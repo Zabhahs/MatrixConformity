@@ -1,6 +1,7 @@
 # Implementation plan: Babylonian sky backup for Jyotish (TODO.md §6)
 
-Status: **awaiting owner approval.** Nothing below is built yet. Research reports are in
+Status: **approved ("continue"), building.** Decisions D1–D6 are taken as recommended (§3) and can
+be revised. Progress is tracked in `task.md`. Research reports are in
 `docs/research/babylonian-sky/` (committed with this plan).
 
 ## 0. What it is
@@ -206,7 +207,63 @@ files) once phase 2 has fixed the key contract.
 - **D6 Date-only births through the server.** Accept a birth with no place. The TODO names this
   case; today `put_birth` refuses it with a 400.
 
-## 4. Known limits
+## 4. Contract (fixed before parallel work)
+
+### 4.1 Names
+- **Bodies**, in canonical order (the horoscopes' order): `Moon Sun Jupiter Venus Mercury Saturn Mars`.
+- **Gods** (in `data/gods.json`): Sîn, Šamaš, Marduk, Ištar, Nabû, Ninurta, Nergal.
+- **Sign keys** (0–11 from 0° of the Babylonian sidereal zodiac), with the Akkadian spelling in
+  `data/signs.json`:
+  `HiredMan Stars Twins Crab Lion Furrow Scales Scorpion Pabilsag GoatFish GreatOne Tails`.
+- **Month keys**:
+  `Nisannu Ayyaru Simanu Duzu Abu Ululu Tashritu Arahsamnu Kislimu Tebetu Shabatu Addaru`.
+  The display spellings (Duʾūzu, Ulūlu, Tašrītu, Araḫsamna, Kislīmu, Ṭebētu, Šabāṭu) are in the
+  data file.
+- **Lands**: `Akkad Elam Amurru Subartu`.
+
+### 4.2 Engine output (`python -m babylonian chart … --out f.json`)
+```
+tradition "babylonian"; name; input_level "date"|"date_place"|"full"
+birth {date, time|null, tz|null, lat|null, lon|null, utc|null}
+zodiac {sid_mode 38, name "Babylonian sidereal (Britton 2010)", ayanamsa_deg}
+reading_utc; window {start_utc, end_utc}       # the span the birth can fall in
+positions {Body: {lon, lat, speed, retro, sign, akkadian, deg,
+                  sign_uncertain, signs[], lon_range[lo,hi]}}
+moon {elongation_deg, illuminated, waxing, age_days}
+calendar {month, month_index, intercalary, day, se_year, day_starts "sunset", computed_at "Babylon"|"birthplace"}
+lunar_three {prev_month_days, na_day, kur_day}
+solstice_equinox {kind, utc, month, day}
+eclipses [{kind "lunar"|"solar", type, utc, month, land, jupiter_present, visible_at_place|null, magnitude}]
+visibility {Jupiter|Venus|Mercury|Saturn|Mars: {status "visible"|"invisible", event|null, event_utc|null}}
+normal_stars [{id, name, gloss, lon, lat, mag}]   # the reference stars in this zodiac
+moon_star {star, name, cubits, direction} | null  # full only
+watch {part "day"|"night", watch "first"|"middle"|"last"} | null   # full only
+frame {frame_known "full"|"place"|"date", ramc_deg|null, obliquity_deg, lat|null, conventional bool}
+omens [{id, source, protasis, apodosis, status}]
+profile {babylonian.* keys below}
+```
+
+### 4.3 Profile keys (`babylonian.*`, station Chokhmah)
+| Key | Type |
+|---|---|
+| `babylonian.input_level` | enum `date`, `date_place`, `full` |
+| `babylonian.sun_sign`, `babylonian.moon_sign` | enum: the 12 sign keys |
+| `babylonian.moon_sign_uncertain` | bool |
+| `babylonian.positions.<Body>` | `$defs/babylonian_position` {lon, sign, akkadian, deg, retro, sign_uncertain} |
+| `babylonian.month` | enum: the 12 month keys |
+| `babylonian.day` | int 1–30 |
+| `babylonian.eclipse.kind` | `lunar`, `solar`, `none` |
+| `babylonian.eclipse.land` | the 4 lands or `none` |
+| `babylonian.eclipse.jupiter_present` | bool |
+| `babylonian.visibility.<Planet>` | `visible`, `invisible` |
+| `babylonian.omens` | array of omen ids |
+
+Everything else goes in `babylonian.extra` (the engine JSON). The observation has:
+- `confidence`: 0.35 / 0.45 / 0.55 by input level;
+- `items_answered`: 1–3 of `items_total` 3 (date, place, time);
+- `source: engine`, `instrument: babylonian`.
+
+## 5. Known limits
 - ORACC refuses TLS: it sends only its leaf certificate. SAA 8 and SAA 10 omen wording is
   therefore from search extracts until it can be fetched.
 - The Babylonian calendar for modern years is a reconstruction (first crescent and intercalation
