@@ -1,8 +1,18 @@
 // headless_check.cjs -- render both sample scenes in headless Chromium (SwiftShader WebGL2),
 // fail on any console error or page error, and save screenshots to ./screens/.
-// The day / golden / night shots pin the clock (Seattle, 47.6 N 122.3 W: local noon, just before
-// sunset, midnight) and render the scene's own scene.armillary (the resolver's chart sphere); they
-// also check the controller's timeOfDay() against the expected hour and regionAt() at a few points.
+// The dome-* shots pin the clock at Seattle (47.6 N 122.3 W) and render the scene's own
+// scene.armillary (the resolver's chart sphere, with its glyphs) as the dome of the firmament:
+//   dome-day     2026-12-10 12:03 PST, local noon
+//   dome-golden  2026-12-10 15:50 PST, just before sunset
+//   dome-night   2026-12-29 00:00 PST, midnight; the waning gibbous Moon is up in the east (about 11 deg)
+//   full-night   the same moment, setView("full") after loading: the camera eases out to the whole globe
+//   full-day     local noon, the full view from the start (opts.view)
+//   moon-eye-night  the same midnight, a narrower lens on the eastern sky: the Moon and the Eye-moon
+//   eye-moon-day    2026-12-18 13:30 PST: the Eye-moon (75% lit) about 15 deg up in the east-north-east
+//                   by day, washed into the cobalt sky, its foot in the cloud banks
+// They check the controller's timeOfDay() against the expected hour, view(), skyBodies(), the dome's
+// triangle budget, and regionAt() at a few points (the soul, the ground, a sign glyph, the Moon, the
+// Eye-moon, the far sky corner).
 //
 //   NODE_PATH=$(npm root -g) node modules/visualizer/renderer/headless_check.cjs [--gl=swiftshader|angle]
 //
@@ -19,12 +29,20 @@ const GL = (process.argv.find((a) => a.startsWith("--gl=")) || "--gl=swiftshader
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".glsl": "text/plain", ".css": "text/css", ".png": "image/png" };
 
 const SEATTLE = { lat: 47.6, lon: -122.3 };
+const NOON = "2026-12-10T20:03:00Z", GOLDEN = "2026-12-10T23:50:00Z", MIDNIGHT_MOON = "2026-12-29T08:00:00Z";
+const EYE_DAY = "2026-12-18T21:30:00Z";
+const DOME_MAX_TRIS = 40000;
 const SHOTS0 = [
   // [scene, label, emergence (null = the scene's own), seconds of play before the shot, hour options]
-  ["sample_full", "day", null, 3, { clock: "2026-12-10T20:03:00Z", ...SEATTLE, expect: "day" }],
-  ["sample_full", "golden", null, 3, { clock: "2026-12-10T23:50:00Z", ...SEATTLE, expect: "golden" }],
-  ["sample_full", "night", null, 3, { clock: "2026-12-10T08:00:00Z", ...SEATTLE, expect: "night" }],
-  ["sample_full", "night-cover", null, 2, { clock: "2026-12-10T08:00:00Z", ...SEATTLE, expect: "night", fit: "cover" }],
+  ["sample_full", "dome-day", null, 3, { clock: NOON, ...SEATTLE, expect: "day", view: "dome" }],
+  // golden: the camera turned to face the setting Sun (azimuth about 228): the red disc in the amber sky
+  ["sample_full", "dome-golden", null, 3, { clock: GOLDEN, ...SEATTLE, expect: "golden", view: "dome", angle: "regard", yaw: -136 }],
+  ["sample_full", "dome-night", null, 3, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", view: "dome", moonUp: true }],
+  ["sample_full", "full-night", null, 1, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", setView: "full", view: "full" }],
+  ["sample_full", "full-day", null, 2, { clock: NOON, ...SEATTLE, expect: "day", start: "full", view: "full" }],
+  ["sample_full", "moon-eye-night", null, 3, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", view: "dome", moonUp: true, fov: 36, angle: "regard", yaw: -3, eyeMoon: true }],
+  ["sample_full", "eye-moon-day", null, 3, { clock: EYE_DAY, ...SEATTLE, expect: "day", view: "dome", angle: "regard", yaw: 13, eyeMoon: true, bodies: true }],
+  ["sample_full", "night-cover", null, 2, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", fit: "cover" }],
   ["sample_full", "own", null, 3],
   ["sample_full", "membrane", 0.4, 3],
   ["sample_full", "struggle", 1.3, 3],
@@ -66,9 +84,19 @@ function serve() {
         q.set("clock", hour.clock); q.set("lat", String(hour.lat)); q.set("lon", String(hour.lon));
         if (hour.armillary) q.set("armillary", hour.armillary);
         if (hour.fit) q.set("fit", hour.fit);
+        if (hour.start) q.set("view", hour.start);
+        if (hour.fov) q.set("fov", String(hour.fov));
+        if (hour.angle) q.set("angle", hour.angle);
+        if (hour.yaw !== undefined) q.set("yaw", String(hour.yaw));
       }
       await page.goto(`http://127.0.0.1:${port}/modules/visualizer/renderer/index.html?${q}`);
       await page.waitForFunction(() => window.__soulReady === true || document.getElementById("err").textContent, null, { timeout: 60000 });
+      if (hour && hour.setView) {
+        await page.waitForTimeout(1000);
+        await page.evaluate((v) => window.__soul.setView(v), hour.setView);
+        const secsView = await page.evaluate(() => window.__soul.renderer.armCfg.full_view_seconds);
+        await page.waitForTimeout(secsView * 1000 + 500);
+      }
       await page.waitForTimeout(secs * 1000);
       const info = await page.evaluate(() => ({
         err: document.getElementById("err").textContent,
@@ -79,27 +107,64 @@ function serve() {
         tod: window.__soul ? window.__soul.timeOfDay() : null,
         armTris: window.__soul ? window.__soul.renderer.armTris : 0,
         sceneSphere: !!(window.__soul && window.__soul.scene().armillary && window.__soul.scene().armillary.vertices),
+        view: window.__soul ? window.__soul.view() : null,
+        bodies: window.__soul ? window.__soul.skyBodies() : null,
+        glyphs: !!(window.__soul && window.__soul.scene().armillary && window.__soul.scene().armillary.glyphs),
         regions: (() => {
-          // the soul at the picture's centre, the armillary's top ring, the ground, the far sky corner
           const s = window.__soul;
           if (!s) return null;
-          const r = s.renderer, v = r.view, c = r.canvas.getBoundingClientRect();
+          const r = s.renderer, v = r.frame, c = r.canvas.getBoundingClientRect();
           if (!v) return null;
+          const [W, H] = v.res;
           const at = (ix, iy) => {                // internal pixels (origin bottom-left) to client
-            const [dx, dy, dw, dh] = v.box, [W, H] = v.res;
+            const [dx, dy, dw, dh] = v.box;
             const cx = dx + (ix / W) * dw, cy = dy + (iy / H) * dh;
             return [c.left + cx * (c.width / r.canvas.width), c.top + (r.canvas.height - cy) * (c.height / r.canvas.height)];
           };
-          const [W, H] = v.res;
-          const top = (() => {                    // projection of the north point of the armillary's horizon ring
-            const M = v.armFixedM, p = [-M[0] + M[12], -M[1] + M[13], -M[2] + M[14]];
-            const k = [v.vp[0] * p[0] + v.vp[4] * p[1] + v.vp[8] * p[2] + v.vp[12], v.vp[1] * p[0] + v.vp[5] * p[1] + v.vp[9] * p[2] + v.vp[13],
-              0, v.vp[3] * p[0] + v.vp[7] * p[1] + v.vp[11] * p[2] + v.vp[15]];
-            return [(k[0] / k[3] * 0.5 + 0.5) * W, (k[1] / k[3] * 0.5 + 0.5) * H];
-          })();
-          const pts = { centre: [W / 2, H * 0.5], ground: [W * 0.5, H * 0.06], armillaryNorth: top, corner: [W * 0.02, H * 0.97] };
+          const proj = (p) => {                   // world point to internal pixels, or null off the picture
+            const m = v.vp, k = [0, 1, 3].map((i) => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i]);
+            if (k[2] <= 0) return null;
+            const q = [(k[0] / k[2] * 0.5 + 0.5) * W, (k[1] / k[2] * 0.5 + 0.5) * H];
+            return q[0] > 2 && q[0] < W - 2 && q[1] > 2 && q[1] < H - 2 ? q : null;
+          };
+          // the soul's centre, the ground a few units in front of the soul toward the camera, the
+          // top corner of the frame
+          const e = v.eye, g = Math.hypot(e[0], e[2]) || 1;
+          const pts = { corner: [W * 0.02, H * 0.97] };
+          const soul = proj([0, 0.1, 0]);
+          if (soul) pts.centre = soul;
+          const gx = -e[0] / g * 10 + e[2] / g * 5, gz = -e[2] / g * 10 - e[0] / g * 5;     // beyond the soul, to its side
+          const gp = proj([gx, r.terrainH(gx, gz) - 0.05, gz]);
+          if (gp && v.full < 0.5) pts.ground = gp;
+          // a sign glyph that shows (above the horizon fade, or anywhere in the full view)
+          const R = v.armR, minY = v.full > 0.5 ? -2 : Math.sin(((r.armCfg.horizon_fade_deg || 25) * 0.6) * Math.PI / 180);
+          for (const g of r.armGlyphPick || []) {
+            const w = [g.c[0] * R, g.c[1] * R, g.c[2] * R];
+            const q = g.c[1] > minY ? proj(w) : null;
+            if (q) { pts.glyph = q; break; }
+          }
+          // else a ring or tick that shows: the midpoint of a fixed-frame segment high enough
+          if (!pts.glyph) for (const [A, B] of r.armPick.fixed) {
+            const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2];
+            const q = m[1] > minY ? proj([m[0] * R, m[1] * R, m[2] * R]) : null;
+            if (q) { pts.glyph = q; break; }
+          }
+          if (v.bodies) for (const k of ["moon", "eye_moon"]) {
+            const b = v.bodies[k];
+            const q = b.visible ? proj([v.eye[0] + b.dir[0] * 1000, v.eye[1] + b.dir[1] * 1000, v.eye[2] + b.dir[2] * 1000]) : null;
+            if (q) pts[k] = q;
+          }
           const out = {};
           for (const k in pts) out[k] = s.regionAt(...at(...pts[k]));
+          // a dome line may cross a body's centre (the dome is in front): try a few points on its face
+          for (const k of ["moon", "eye_moon"]) {
+            if (!pts[k] || out[k] === k) continue;
+            const rpx = (v.bodies[k].radius_deg * Math.PI / 180) / v.fovy * H * 0.5;
+            for (const [ox, oy] of [[0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4], [0.3, 0.3], [-0.3, -0.3]]) {
+              const hit = s.regionAt(...at(pts[k][0] + ox * rpx, pts[k][1] + oy * rpx));
+              if (hit === k) { out[k] = k; break; }
+            }
+          }
           out.outside = s.regionAt(c.left + 1, c.top + c.height - 1);
           return out;
         })(),
@@ -109,7 +174,26 @@ function serve() {
         const w = info.tod, top = ["day", "golden", "night"].reduce((a, b) => (w[b] > w[a] ? b : a));
         if (top !== hour.expect) mine.push(`timeOfDay() says ${top} (${JSON.stringify(w)}), expected ${hour.expect}`);
         if (!(info.armTris > 1000)) mine.push("armillary mesh missing (" + info.armTris + " triangles)");
+        if (info.armTris > DOME_MAX_TRIS) mine.push(`dome over budget: ${info.armTris} triangles`);
         if (!info.sceneSphere) mine.push("scene.armillary is missing: the shot fell back to the rings");
+        if (!info.glyphs) mine.push("scene.armillary.glyphs is missing");
+        const rg = info.regions || {};
+        if (hour.view && info.view !== hour.view) mine.push(`view() is ${info.view}, expected ${hour.view}`);
+        if (hour.view === "dome") {
+          if (rg.glyph !== "armillary") mine.push(`regionAt on a sign glyph is ${rg.glyph}, expected armillary`);
+          if (rg.ground !== "base") mine.push(`regionAt on the ground is ${rg.ground}, expected base`);
+          if (rg.centre !== "form" && rg.centre !== "metal") mine.push(`regionAt on the soul is ${rg.centre}, expected form`);
+        }
+        if (hour.moonUp && !(info.bodies && info.bodies.moon.altitude > 0)) mine.push("the Moon is not up: " + JSON.stringify(info.bodies && info.bodies.moon));
+        if (hour.bodies) {
+          if (rg.moon !== "moon") mine.push(`regionAt on the Moon is ${rg.moon}, expected moon`);
+        }
+        if (hour.moonUp && !rg.moon) {
+          mine.push("the Moon is up but not in the frame");
+        }
+        if (hour.bodies || hour.eyeMoon) {
+          if (rg.eye_moon !== "eye_moon") mine.push(`regionAt on the Eye-moon is ${rg.eye_moon}, expected eye_moon`);
+        }
       }
       if (info.err) mine.push("page reported: " + info.err);
       if (info.glErr !== 0) mine.push("gl.getError() = 0x" + info.glErr.toString(16));
@@ -117,7 +201,10 @@ function serve() {
       const file = path.join(OUT, `${scene}-${label}.png`);
       await page.screenshot({ path: file });
       shots++;
-      const extra = hour ? `, sun ${info.tod.sunAltitude.toFixed(1)} deg (day ${info.tod.day.toFixed(2)}, golden ${info.tod.golden.toFixed(2)}, night ${info.tod.night.toFixed(2)}), armillary ${info.armTris} tris, regions ${JSON.stringify(info.regions)}` : "";
+      const mo = info.bodies && info.bodies.moon;
+      const extra = hour ? `, sun ${info.tod.sunAltitude.toFixed(1)} deg (day ${info.tod.day.toFixed(2)}, golden ${info.tod.golden.toFixed(2)}, night ${info.tod.night.toFixed(2)}), view ${info.view}, dome ${info.armTris} tris`
+        + (mo ? `, moon alt ${mo.altitude.toFixed(1)} az ${mo.azimuth.toFixed(1)} lit ${(mo.illumination * 100).toFixed(0)}% ${mo.waxing ? "waxing" : "waning"}` : "")
+        + `, regions ${JSON.stringify(info.regions)}` : "";
       console.log(`${scene} ${label}: stage ${info.stage}, ${info.frames} frames, hdr ${info.hdr}${extra}${mine.length ? "\n  " + mine.join("\n  ") : ", no console errors"}`);
       errors.push(...mine.map((m) => `${scene}/${label}: ${m}`));
       await page.close();

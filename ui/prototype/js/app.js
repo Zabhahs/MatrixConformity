@@ -196,9 +196,10 @@
   }
 
   // ------------------------------------------------------------------ welcome
-  var heroM = mounter("#heroCanvas", function () { return { hero: true, emergence: window.Soul.emergenceFor(0.48), reduced: reducedMotion() }; }, function (v) { hero = v; });
+  // the porthole always shows the armillary as the dome overhead
+  var heroM = mounter("#heroCanvas", function () { return { hero: true, view: "dome", emergence: window.Soul.emergenceFor(0.48), reduced: reducedMotion() }; }, function (v) { hero = v; showArmView(); });
   var hero = null;
-  function unmountHero() { heroM.unmount(); hero = null; }
+  function unmountHero() { heroM.unmount(); hero = null; showArmView(); }
   renders.welcome = function () { heroM.mount(); };
 
   // ------------------------------------------------------------------ birth data
@@ -582,13 +583,20 @@
 
   // ------------------------------------------------------------------ soul
   var soul = null, soulUserPaused = false, viewDate = S.as_of || "2026-12-10", zoom = "maha", channel = "form";
-  var curF = TOTAL, curP = P, skyTimer = 0;
+  var curF = TOTAL, curP = P, skyTimer = 0, armView = "dome";
   // the renderer shows the scene's own emergence at the latest snapshot, else the snapshot's point
   function soulEmergence() { return curF === TOTAL ? null : window.Soul.emergenceFor(curF); }
-  var soulM = mounter("#soulCanvas", function () { return { emergence: soulEmergence(), reduced: reducedMotion(), paused: soulUserPaused }; }, function (v) {
-    soul = v; v.setEmergence(soulEmergence()); showSky(); clearInterval(skyTimer); skyTimer = setInterval(showSky, 30000);
+  var soulM = mounter("#soulCanvas", function () { return { emergence: soulEmergence(), reduced: reducedMotion(), paused: soulUserPaused, view: armView }; }, function (v) {
+    soul = v; v.setEmergence(soulEmergence()); showSky(); showArmView(); clearInterval(skyTimer); skyTimer = setInterval(showSky, 30000);
   });
-  function unmountSoul() { soulM.unmount(); soul = null; clearInterval(skyTimer); }
+  function unmountSoul() { soulM.unmount(); soul = null; clearInterval(skyTimer); showArmView(); }
+  // the Armillary toggle: the dome overhead (default) or the whole sphere; off while the welcome porthole shows
+  function showArmView() {
+    var b = $("#btnArmillary"); if (!b) return;
+    var full = armView === "full", next = full ? "Back to the dome overhead" : "See the whole sphere";
+    b.disabled = !soul || !!hero;
+    b.setAttribute("aria-pressed", String(full)); b.setAttribute("aria-label", "Armillary: " + next.toLowerCase()); b.title = next;
+  }
   var PHASE = { day: "Day sky", golden: "Golden hour", night: "Night sky" };
   function skyPhase() { return window.Soul.phaseName(soul && soul.timeOfDay()); }
   function showSky() {
@@ -701,9 +709,11 @@
       metal: "<h3>Metal sheen</h3>" + '<div class="trace">' + hop(sw("#7f8796") + " Lead, from Saturn", "the mahadasha lord's metal") + hop(sw("#8d8a88") + " Iron, from Mars", "the antardasha lord's metal") +
         hop("Sheen: " + word(p.sheen), "the metal sharpens with clarity; its own colour shows once the figure has formed") + "</div>",
       sky: "<h3>Sky</h3>" + '<div class="trace">' +
-        hop("Time of day" + (skyPhase() ? ": " + esc(PHASE[skyPhase()].toLowerCase()) : ""), "the real Sun over the birth place, now: blue by day, golden at sunrise and sunset, near-black teal at night") +
-        hop(sw(skyPhase() === "day" ? "#b3261e" : "#e8b44a") + " The armillary", "the natal chart's sphere (AstroFAIT), standing huge on the horizon behind the soul and turning with the real sky: red against the day, gold at night") +
-        hop("Natal sky, Lahiri", "Asc Meena 24°29′: the lagna's dawn on the horizon behind the soul") + hop("Moon at 40°, up-right", "Kumbha in Shatabhisha, a waxing crescent") +
+        hop("Time of day" + (skyPhase() ? ": " + esc(PHASE[skyPhase()].toLowerCase()) : ""), "the real Sun over the birth place, now: cobalt by day, a big red sun in an amber sky at sunrise and sunset, slate teal at night") +
+        hop(sw(skyPhase() === "day" ? "#b3261e" : "#e8b44a") + " The armillary", "your own birth sky from Astrolog, drawn as the dome of the firmament overhead and turning with the real sky; the Armillary button shows the whole sphere") +
+        hop("Rings red by day, gold by night", "the zodiac and planet glyphs are in Astrolog's colours") +
+        hop("The Moon", "at its real place and phase, now") + hop("The Eye-moon", "a vast pale moon engraved with sweeping bands and an eye, washed into the day sky") +
+        hop("Natal sky, Lahiri", "Asc Meena 24°29′: the lagna's dawn on the horizon behind the soul") + hop("Natal Moon", "Kumbha in Shatabhisha, a waxing crescent") +
         hop("Ketu at 240°", "a dark ring below the horizon on the left") + hop("Saturn's ghost ring", "on the horizon behind the soul: Sade Sati setting phase") + "</div>",
       clarity: "<h3>Clarity: " + stageLabel(p.stageName) + "</h3>" + '<p class="small muted">Every module adds to how far the soul has emerged; the better measured a module, the more it adds.</p>' + '<div class="bars">' +
         Object.keys(W).map(function (m) { return '<div class="b"><span>' + NAMES[m] + "</span>" + tube(FID[m].F, "thin") + '<span class="v">' + clarityWord(FID[m].F) + "</span></div>"; }).join("") + "</div>",
@@ -751,7 +761,7 @@
         var reg = soul.regionAt(e.clientX, e.clientY), r = $("#tank").getBoundingClientRect(), pr = $("#probe");
         pr.style.left = (e.clientX - r.left) + "px"; pr.style.top = (e.clientY - r.top) + "px"; pr.style.display = "block";
         setTimeout(function () { pr.style.display = "none"; }, 1200);
-        var ch = reg === "armillary" ? "sky" : reg;
+        var ch = reg === "armillary" || reg === "moon" || reg === "eye_moon" ? "sky" : reg;
         if (!CH.some(function (c) { return c[0] === ch; })) return;
         explain(ch); if (window.innerWidth < 1180) $("#explain").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
       });
@@ -760,6 +770,10 @@
         this.setAttribute("aria-pressed", soulUserPaused); this.innerHTML = icon(soulUserPaused ? "i-play" : "i-pause", 14).replace("<svg", '<svg style="vertical-align:-2px"') + (soulUserPaused ? " Play" : " Pause");
       });
       $("#btnSound").addEventListener("click", function () { if (audio) stopSound(); else if (startSound()) this.setAttribute("aria-pressed", "true"); });
+      $("#btnArmillary").addEventListener("click", function () {
+        if (!soul || hero) return;
+        armView = armView === "full" ? "dome" : "full"; soul.setView(armView); showArmView();
+      });
       $("#btnStill").addEventListener("click", function () {
         if (!soul) return;
         soul.still().then(function (url) { download("soul-" + viewDate + ".png", url); toast("Still image saved."); });

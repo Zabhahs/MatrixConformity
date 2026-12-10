@@ -568,78 +568,75 @@ export function mistCards(count, seed, floorY) {
 
 // ---------------------------------------------------------------- the armillary
 
-// The subject's chart sphere (dw2json.py: unit sphere, +y up, east -z, south +x) as low-poly lit
-// tubes. Every line segment of the wireframe is sorted into a great circle (segments of one
-// circle share the normal of its plane) or a tick (a segment with a free end) or a spoke (from the
-// centre). Circles become tubes resampled to a few degrees per side; ticks of a degree are dropped
-// and the longer ticks kept as thin three-sided prisms, so the mesh stays near 20k triangles.
+// The subject's chart sphere (dw2json.py: unit sphere, +y up, east -z, south +x) as the dome of the
+// firmament: every line of the wireframe becomes a stroke, a quad that the dome shader
+// (shaders/firmament.glsl, DOME_VS) widens on screen to a width given in degrees of sky, so a line
+// keeps its width however far the sphere is scaled (dome_radius 3000) and however far the camera
+// stands. Each segment of each group is sorted into a great circle (segments of one circle share
+// the normal of its plane), a tick (a segment with a free end) or a spoke (from the centre). The
+// group's main circle (the horizon, the prime vertical, the meridian, the ecliptic) and the
+// celestial equator are drawn at style.armillary.line_width_deg, every other circle, house line and
+// degree tick at minor_width_deg. All the degree ticks are kept, as in Astrolog's render: thousands
+// of regular marks that converge toward the horizon.
 //
-// Two meshes come back: `fixed` (the observer's frame: horizon, prime vertical, meridian and house
-// circles, spokes, the central globe) and `celestial` (ecliptic, sign circles, equator, graha
-// orbs), which the renderer turns about the celestial pole at the sidereal rate. The vertex `edge`
-// attribute carries the glow weight of each part (major rings 1, minor lines 0.6, orbs 1.7).
-// `pick` holds the same lines as polylines (unit coordinates) for regionAt.
+// Two stroke sets come back: `fixed` (the observer's frame: horizon, prime vertical, meridian and
+// house circles) and `celestial` (ecliptic and its ticks, the equator, graha orbs), which the
+// renderer turns about the celestial pole at the sidereal rate. `pick` holds the same lines as
+// segments (unit coordinates) for regionAt. Spokes (lines from the centre) are left out: seen from
+// the centre a radial line is a point.
 //
-// cfg: { major, minor, sides, orb } in units of the sphere radius (style.armillary.tube_major,
-// tube_minor, tube_sides, graha_orb); pole: the north celestial pole; eclipticPole: the band axis,
-// used only when the sphere has no ecliptic of its own or no sphere is given (fallback rings).
-const W_MAJOR = 1, W_MINOR = 0.6, W_TICK = 0.5, W_ORB = 1.7, W_GLOBE = 0.45;
+// cfg: { major, minor } stroke widths in degrees; orbDeg: graha orb radius in degrees; pole: the
+// north celestial pole; eclipticPole: the band axis, used only when the sphere has no ecliptic of its
+// own or no sphere is given (fallback rings); maxTris: triangle budget (ticks are thinned to fit).
+
+// Stroke vertex layout (DOME_VS): this end, the other end, corner (side across the stroke, 0 start /
+// 1 end; or the disc corner), colour (rgb, a = 1 own colour, 0 the ring colour), line (width or disc
+// radius in degrees, glow weight, kind 0 stroke / 1 disc, 0).
+export const STROKE_LAYOUT = [["pos", 3], ["other", 3], ["corner", 2], ["colour", 4], ["line", 4]];
+export const W_MAJOR = 1, W_MINOR = 0.8, W_TICK = 0.7, W_GLYPH = 1.1, W_ORB = 1.3;
+
+export class StrokeBuilder {
+  constructor() { this.pos = []; this.other = []; this.corner = []; this.colour = []; this.line = []; this.tris = 0; }
+
+  _v(p, o, cx, cy, col, w, weight, kind) {
+    this.pos.push(p[0], p[1], p[2]);
+    this.other.push(o[0], o[1], o[2]);
+    this.corner.push(cx, cy);
+    if (col) this.colour.push(col[0], col[1], col[2], 1); else this.colour.push(0, 0, 0, 0);
+    this.line.push(w, weight, kind, 0);
+  }
+
+  // one straight stroke from a to b; col: linear rgb, or null for the ring colour
+  seg(a, b, widthDeg, col, weight) {
+    const v = (p, o, side, end) => this._v(p, o, side, end, col, widthDeg, weight, 0);
+    v(a, b, -1, 0); v(a, b, 1, 0); v(b, a, 1, 1);
+    v(a, b, -1, 0); v(b, a, 1, 1); v(b, a, -1, 1);
+    this.tris += 2;
+  }
+
+  polyline(pts, closed, widthDeg, col, weight) {
+    const n = closed ? pts.length : pts.length - 1;
+    for (let i = 0; i < n; i++) this.seg(pts[i], pts[(i + 1) % pts.length], widthDeg, col, weight);
+  }
+
+  // a round disc of radius radiusDeg about c, facing the camera
+  disc(c, radiusDeg, col, weight) {
+    const v = (x, y) => this._v(c, c, x, y, col, radiusDeg, weight, 1);
+    v(-1, -1); v(1, -1); v(1, 1);
+    v(-1, -1); v(1, 1); v(-1, 1);
+    this.tris += 2;
+  }
+
+  build() {
+    return {
+      pos: new Float32Array(this.pos), other: new Float32Array(this.other), corner: new Float32Array(this.corner),
+      colour: new Float32Array(this.colour), line: new Float32Array(this.line), tris: this.tris,
+    };
+  }
+}
 
 function perpTo(n) {
   return norm(cross(n, Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
-}
-
-// one tube along a polyline; `planeN` (great circles) fixes the frame to (radial, plane normal)
-function tubeAlong(b, pts, closed, planeN, r, sides, w) {
-  const m = pts.length;
-  if (m < 2) return 0;
-  const rings = [];
-  let prevA = null;
-  for (let i = 0; i < m; i++) {
-    const p = pts[i];
-    const nxt = pts[closed ? (i + 1) % m : Math.min(i + 1, m - 1)];
-    const prv = pts[closed ? (i - 1 + m) % m : Math.max(i - 1, 0)];
-    const t = norm(sub(nxt, prv));
-    let a, bb;
-    if (planeN) {
-      a = norm(sub(p, scale(t, dot(p, t))));
-      bb = norm(cross(t, a));
-    } else {
-      // parallel transport from the previous frame keeps straight runs from twisting
-      a = prevA ? norm(sub(prevA, scale(t, dot(prevA, t)))) : perpTo(t);
-      bb = norm(cross(t, a));
-    }
-    prevA = a;
-    const ring = [];
-    for (let k = 0; k < sides; k++) {
-      const th = (k / sides) * Math.PI * 2;
-      ring.push(add(p, add(scale(a, Math.cos(th) * r), scale(bb, Math.sin(th) * r))));
-    }
-    rings.push({ ring, p });
-  }
-  let tris = 0;
-  const n = closed ? m : m - 1;
-  for (let i = 0; i < n; i++) {
-    const A = rings[i], B = rings[(i + 1) % m];
-    const mid = scale(add(A.p, B.p), 0.5);
-    for (let k = 0; k < sides; k++) {
-      const k1 = (k + 1) % sides;
-      const q = [A.ring[k], B.ring[k], B.ring[k1], A.ring[k1]];
-      const fn = cross(sub(q[1], q[0]), sub(q[2], q[0]));
-      const out = sub(scale(add(q[0], q[2]), 0.5), mid);
-      if (dot(fn, out) < 0) q.reverse();
-      b.tri(q[0], q[1], q[2], { edge: w });
-      b.tri(q[0], q[2], q[3], { edge: w });
-      tris += 2;
-    }
-  }
-  return tris;
-}
-
-function orbAt(b, c, r, level, w) {
-  const { dirs, tris } = icosphere(level);
-  for (const [i, j, k] of tris) b.tri(add(c, scale(dirs[i], r)), add(c, scale(dirs[j], r)), add(c, scale(dirs[k], r)), { edge: w });
-  return tris.length;
 }
 
 function circlePts(n, stepDeg) {
@@ -651,6 +648,20 @@ function circlePts(n, stepDeg) {
     pts.push(add(scale(u, Math.cos(a)), scale(v, Math.sin(a))));
   }
   return pts;
+}
+
+// Degree ticks across a great circle of normal n: one per degree, longer every 5 and 10 degrees
+// (lengths in unit-sphere units, as Astrolog draws them).
+function circleTicks(n, from) {
+  const u = from ? norm(sub(from, scale(n, dot(from, n)))) : perpTo(n), v = cross(n, u);
+  const out = [];
+  for (let d = 0; d < 360; d++) {
+    const a = (d * Math.PI) / 180;
+    const p = add(scale(u, Math.cos(a)), scale(v, Math.sin(a)));
+    const h = d % 10 === 0 ? 0.035 : d % 5 === 0 ? 0.022 : 0.012;
+    out.push([norm(add(p, scale(n, h))), norm(add(p, scale(n, -h)))]);
+  }
+  return out;
 }
 
 // Sort one group's segments into great-circle clusters, ticks and spokes.
@@ -679,68 +690,15 @@ function sortSegments(V, segs) {
   return { clusters, ticks, spokes };
 }
 
-// Chain a cluster's segments into ordered polylines (open arcs or closed loops).
-function chains(V, segs) {
-  const adj = new Map();
-  const link = (a, b) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push(b); };
-  for (const [a, b] of segs) { link(a, b); link(b, a); }
-  const used = new Set();
-  const key = (a, b) => (a < b ? a + "_" + b : b + "_" + a);
-  const out = [];
-  const walk = (start) => {
-    const path = [start];
-    let cur = start, prev = -1;
-    for (;;) {
-      const next = (adj.get(cur) || []).find((x) => x !== prev && !used.has(key(cur, x)));
-      if (next === undefined) break;
-      used.add(key(cur, next));
-      path.push(next);
-      prev = cur; cur = next;
-      if (cur === start) break;
-    }
-    return path;
-  };
-  // open arcs first (from their free ends), then the loops that remain
-  for (const [v, ns] of adj) if (ns.length === 1 && !used.has(key(v, ns[0]))) out.push(walk(v));
-  for (const [a, b] of segs) if (!used.has(key(a, b))) out.push(walk(a));
-  return out.filter((p) => p.length > 1).map((p) => {
-    let closed = p.length > 3 && p[0] === p[p.length - 1];
-    const pts = (closed ? p.slice(0, -1) : p).map((i) => V[i]);
-    // a full circle whose two ends missed each other by a rounding step is still a loop
-    if (!closed && pts.length > 12 && len(sub(pts[0], pts[pts.length - 1])) < 0.03) closed = true;
-    return { pts, closed };
-  });
-}
-
-// Keep about one point per `stepDeg` of arc (endpoints kept).
-function resample(pts, closed, stepDeg) {
-  if (pts.length < 3) return pts;
-  let arc = 0;
-  for (let i = 1; i < pts.length; i++) arc += Math.acos(Math.max(-1, Math.min(1, dot(norm(pts[i - 1]), norm(pts[i])))));
-  const per = (arc / (pts.length - 1)) * 180 / Math.PI;
-  const k = Math.max(1, Math.round(stepDeg / Math.max(per, 1e-3)));
-  if (k === 1) return pts;
-  const out = [];
-  for (let i = 0; i < pts.length; i += k) out.push(pts[i]);
-  if (!closed && out[out.length - 1] !== pts[pts.length - 1]) out.push(pts[pts.length - 1]);
-  return out;
-}
-
-export function armillaryMesh(sphere, cfg = {}) {
-  const major = cfg.major ?? 0.012, minor = cfg.minor ?? 0.005;
-  const sides = Math.max(3, Math.min(12, Math.round(cfg.sides ?? 5)));
-  const orb = cfg.orb ?? 0.03;
-  const MAJOR_STEP = 3, MINOR_STEP = 5;
-  const fixed = new TriBuilder(), cel = new TriBuilder();
-  const pick = { fixed: [], celestial: [] };
-  const orbs = [];
-  let tris = 0;
+export function domeStrokes(sphere, cfg = {}) {
+  const major = cfg.major ?? 0.12, minor = cfg.minor ?? 0.05;
+  const orbDeg = cfg.orbDeg ?? 0.7;
+  const maxTris = cfg.maxTris ?? 40000;
   const pole = norm(cfg.pole || [-0.7071, 0.7071, 0]);
-  const ring = (b, list, pts, closed, n, r, w, step) => {
-    const q = resample(pts, closed, step);
-    tris += tubeAlong(b, q, closed, n, r, sides, w);
-    list.push({ pts: q, closed, r });
-  };
+  const lines = { fixed: [], celestial: [] };     // [a, b, width, weight]
+  const add2 = (where, a, b, w, weight) => lines[where].push([a, b, w, weight]);
+  const ticks = { fixed: [], celestial: [] };
+  const orbs = [];
 
   const V = sphere && Array.isArray(sphere.vertices) ? sphere.vertices : null;
   const groups = V && Array.isArray(sphere.groups) ? sphere.groups : [];
@@ -749,18 +707,17 @@ export function armillaryMesh(sphere, cfg = {}) {
   const byName = new Map(groups.map((g) => [g.name, g]));
 
   if (V && groups.length) {
-    for (const name of ["horizon", "prime_vertical", "meridian_houses", "zodiac", "spokes"]) {
+    for (const name of ["horizon", "prime_vertical", "meridian_houses", "zodiac"]) {
       const g = byName.get(name);
       if (!g || !Array.isArray(g.segments)) continue;
-      const celestial = name === "zodiac";
-      const b = celestial ? cel : fixed, list = celestial ? pick.celestial : pick.fixed;
-      const { clusters, ticks, spokes } = sortSegments(V, g.segments);
+      const where = name === "zodiac" ? "celestial" : "fixed";
+      const sorted = sortSegments(V, g.segments);
+      const { clusters } = sorted;
       // the main circle of the group: the horizon, the prime vertical, the meridian (the house
-      // circle through the zenith: its plane is vertical), the ecliptic (normal on the ecliptic pole)
+      // circle through the zenith that also holds the celestial pole), the ecliptic
       let main = null;
       if (name === "zodiac") main = ecl ? clusters.find((c) => Math.abs(dot(c.n, ecl)) > 0.999) : null;
       else if (name === "meridian_houses") {
-        // vertical plane that also holds the celestial pole; the largest such circle
         main = clusters.filter((c) => Math.abs(c.n[1]) < 0.05 && c.segs.length >= 90)
           .sort((x, y) => Math.abs(dot(x.n, pole)) - Math.abs(dot(y.n, pole)) || y.segs.length - x.segs.length)[0];
       }
@@ -769,49 +726,205 @@ export function armillaryMesh(sphere, cfg = {}) {
       if (name === "zodiac" && main) haveEcliptic = true;
       for (const c of clusters) {
         const isMain = c === main;
-        if (!isMain && c.segs.length < 4) {
-          // a stray run of one or two segments is a long tick drawn in pieces, not a circle
-          for (const s of c.segs) ticks.push([V[s[0]], V[s[1]], true]);
-          continue;
-        }
-        for (const { pts, closed } of chains(V, c.segs)) {
-          ring(b, list, pts, closed, c.n, isMain ? major : minor, isMain ? W_MAJOR : W_MINOR, isMain ? MAJOR_STEP : MINOR_STEP);
+        // a stray run of one or two segments is a long tick drawn in pieces, not a circle
+        const asTick = !isMain && c.segs.length < 4;
+        for (const [ia, ib] of c.segs) {
+          if (asTick) ticks[where].push([V[ia], V[ib]]);
+          else add2(where, V[ia], V[ib], isMain ? major : minor, isMain ? W_MAJOR : W_MINOR);
         }
       }
-      for (const [A, B, piece] of ticks) {
-        if (!piece && len(sub(A, B)) < 0.02) continue;  // the one-degree ticks are below a pixel
-        tris += tubeAlong(b, [A, B], false, null, minor * 0.8, 3, W_TICK);
-      }
-      for (const [A, B] of spokes) {
-        tris += tubeAlong(fixed, [A, B], false, null, minor, sides, W_MINOR);
-        pick.fixed.push({ pts: [A, B], closed: false, r: minor });
-      }
+      for (const [A, B] of sorted.ticks) ticks[where].push([A, B]);
     }
     for (const o of Array.isArray(sphere.objects) ? sphere.objects : []) {
-      if (!o || !Array.isArray(o.pos)) continue;
-      const point = /^(asc|ascendant|mc|midheaven|lagna)$/i.test(o.name || "");
-      const r = orb * (point ? 0.6 : 1);
-      tris += orbAt(cel, o.pos, r, 1, W_ORB);
-      orbs.push({ name: o.name, pos: o.pos, r });
+      if (!o || !Array.isArray(o.pos) || o.pos.length !== 3) continue;
+      const point = /^(asc|ascendant|mc|midheaven|lagna|dsc|ic)$/i.test(o.name || "");
+      orbs.push({ name: o.name, pos: norm(o.pos), r: orbDeg * (point ? 0.6 : 1), colour: o.astrolog_colour || null });
     }
   } else {
-    // no chart sphere: horizon and meridian from the observer's frame
+    // no chart sphere: horizon, meridian and prime vertical from the observer's frame, with ticks
     const north = norm([pole[0], 0, pole[2]].some((x) => Math.abs(x) > 1e-4) ? [pole[0], 0, pole[2]] : [-1, 0, 0]);
-    ring(fixed, pick.fixed, circlePts([0, 1, 0], MAJOR_STEP), true, [0, 1, 0], major, W_MAJOR, MAJOR_STEP);
-    const mer = norm(cross([0, 1, 0], north));
-    ring(fixed, pick.fixed, circlePts(mer, MAJOR_STEP), true, mer, major, W_MAJOR, MAJOR_STEP);
-    for (const d of [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]]) {
-      tris += tubeAlong(fixed, [[0, 0, 0], d], false, null, minor, sides, W_MINOR);
+    const mer = norm(cross([0, 1, 0], north)), pv = north;
+    for (const n of [[0, 1, 0], mer, pv]) {
+      const pts = circlePts(n, 1);
+      for (let i = 0; i < pts.length; i++) add2("fixed", pts[i], pts[(i + 1) % pts.length], major, W_MAJOR);
     }
+    for (const t of circleTicks([0, 1, 0], north)) ticks.fixed.push(t);
   }
   if (!haveEcliptic) {
     const n = ecl || (cfg.eclipticPole ? norm(cfg.eclipticPole) : null);
-    if (n) ring(cel, pick.celestial, circlePts(n, MAJOR_STEP), true, n, major, W_MAJOR, MAJOR_STEP);
+    if (n) {
+      const pts = circlePts(n, 1);
+      for (let i = 0; i < pts.length; i++) add2("celestial", pts[i], pts[(i + 1) % pts.length], major, W_MAJOR);
+      for (const t of circleTicks(n)) ticks.celestial.push(t);
+    }
   }
   // the celestial equator, about the pole
-  ring(cel, pick.celestial, circlePts(pole, MAJOR_STEP), true, pole, major, W_MAJOR, MAJOR_STEP);
-  // the small central globe
-  tris += orbAt(fixed, [0, 0, 0], 0.06, 1, W_GLOBE);
-  orbs.push({ name: "globe", pos: [0, 0, 0], r: 0.06, fixed: true });
-  return { fixed: fixed.build(), celestial: cel.build(), pick, orbs, tris };
+  {
+    const pts = circlePts(pole, 1);
+    for (let i = 0; i < pts.length; i++) add2("celestial", pts[i], pts[(i + 1) % pts.length], major, W_MAJOR);
+  }
+
+  // the triangle budget: lines and orbs first, then as many ticks as fit (thinned evenly)
+  const fixedB = new StrokeBuilder(), celB = new StrokeBuilder();
+  const pick = { fixed: [], celestial: [] };
+  const base = 2 * (lines.fixed.length + lines.celestial.length + orbs.length);
+  const nTicks = ticks.fixed.length + ticks.celestial.length;
+  const room = Math.max(0, maxTris - base - (cfg.reserveTris ?? 0));
+  const keepEvery = nTicks * 2 > room ? Math.ceil((nTicks * 2) / Math.max(room, 1)) : 1;
+  for (const where of ["fixed", "celestial"]) {
+    const b = where === "fixed" ? fixedB : celB;
+    for (const [a, c, w, weight] of lines[where]) { b.seg(a, c, w, null, weight); pick[where].push([a, c, w]); }
+    ticks[where].forEach(([a, c], i) => {
+      if (i % keepEvery) return;
+      b.seg(a, c, minor, null, W_TICK);
+      pick[where].push([a, c, minor]);
+    });
+  }
+  return { fixed: fixedB.build(), celestial: celB.build(), pick, orbs, tris: fixedB.tris + celB.tris };
 }
+
+// Glyph strokes (contract: polylines normalised to height 1, centred on (0,0), +x right, +y up)
+// drawn on the unit sphere about the direction c, sizeDeg tall, in the tangent frame (right, up).
+export function glyphStrokes(b, polylines, c, right, up, sizeDeg, widthDeg, col, weight) {
+  const k = Math.tan((sizeDeg * Math.PI) / 180);
+  const at = (q) => norm(add(c, add(scale(right, q[0] * k), scale(up, q[1] * k))));
+  for (const line of polylines) {
+    if (!Array.isArray(line) || !line.length) continue;
+    const q = line.filter((v) => Array.isArray(v) && v.length >= 2 && isFinite(v[0]) && isFinite(v[1]));
+    if (!q.length) continue;
+    // a dot (one point, or a polyline of equal points: the Sun's centre) is a small round disc
+    if (q.every((v) => v[0] === q[0][0] && v[1] === q[0][1])) b.disc(at(q[0]), Math.max(widthDeg * 1.6, sizeDeg * 0.05), col, weight);
+    else b.polyline(q.map(at), false, widthDeg, col, weight);
+  }
+}
+
+// ---------------------------------------------------------------- sky bodies
+
+// A low-poly sphere with flat facets (unit radius), for the Moon and the Earth.
+export function bodySphere(level = 2) {
+  const { dirs, tris } = icosphere(level);
+  const b = new TriBuilder();
+  for (const [i, j, k] of tris) {
+    const n = norm(add(add(dirs[i], dirs[j]), dirs[k]));            // flat facet, outward whatever the winding
+    b.tri(dirs[i], dirs[j], dirs[k], { edge: 0, normals: [n, n, n] });
+  }
+  return b.build();
+}
+
+// Surface painters: (w, h, seed, opts) -> RGBA bytes of an equirectangular map, row 0 at latitude -90,
+// column 0 at longitude -180, sampled NEAREST by the body shader (shaders/firmament.glsl). The body's
+// face toward the viewer is longitude 0 (object +x), its up is +y, and the viewer's right is object -z.
+// The renderer looks them up by name (style.sky_bodies.moon_surface / eye_moon_surface, or
+// setBodySurface), so a body's surface can be swapped for another design without touching its
+// lighting, phase, daylight fade or placement. opts: { colour: "#rrggbb", engraving: 0-1 }.
+const fbm = (x, y, z, oct = 4) => {
+  let a = 0, amp = 0.5, f = 1;
+  for (let i = 0; i < oct; i++) { a += amp * noise3(x * f, y * f, z * f); f *= 2.03; amp *= 0.5; }
+  return a;
+};
+function paintMap(w, h, fn) {
+  const data = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const lat = ((y + 0.5) / h - 0.5) * Math.PI, lon = ((x + 0.5) / w) * 2 * Math.PI - Math.PI;
+    const d = [Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)];
+    const c = fn(d, lat, lon);
+    data.set([c[0], c[1], c[2], 255], (y * w + x) * 4);
+  }
+  return data;
+}
+
+// The Moon: grey highlands, dark maria, a few bright craters.
+export function paintMoon(w, h, seed = 1) {
+  const s = (seed % 97) * 1.37;
+  const R = rng(seed ^ 0x6d6f6f6e);
+  const craters = [];
+  for (let i = 0; i < 14; i++) {
+    const z = R() * 2 - 1, a = R() * Math.PI * 2, r = Math.sqrt(1 - z * z);
+    craters.push({ c: [r * Math.cos(a), z, r * Math.sin(a)], r: 0.06 + R() * 0.12 });
+  }
+  return paintMap(w, h, (d) => {
+    const mare = fbm(d[0] * 1.7 + s, d[1] * 1.7, d[2] * 1.7 - s, 3);
+    const fine = noise3(d[0] * 9 + s, d[1] * 9, d[2] * 9);
+    let v = mare > 0.12 ? 0.42 + 0.06 * fine : 0.68 + 0.1 * fine;
+    for (const k of craters) {
+      const a = Math.acos(Math.max(-1, Math.min(1, dot(d, k.c))));
+      if (a < k.r) v = a > k.r * 0.7 ? 0.86 : v * 0.85;
+    }
+    const g = Math.round(Math.max(0, Math.min(1, v)) * 255);
+    return [g, g, Math.min(255, g + 6)];
+  });
+}
+
+// The Mystic Moon's Earth: blue oceans, green and brown continents from seeded noise, white cloud
+// bands and polar caps. An original procedural design.
+export function paintEarth(w, h, seed = 1) {
+  const s = (seed % 89) * 1.91;
+  return paintMap(w, h, (d, lat) => {
+    const alat = Math.abs(lat) * 180 / Math.PI;
+    const landN = fbm(d[0] * 1.6 + s, d[1] * 1.6 - s, d[2] * 1.6, 4);
+    const cloudN = noise3(d[0] * 2.5 - s, d[1] * 11, d[2] * 2.5 + s) + 0.5 * noise3(d[0] * 6, d[1] * 6 + s, d[2] * 6);
+    const band = Math.max(Math.exp(-((alat - 0) ** 2) / 40), Math.exp(-((alat - 55) ** 2) / 60));
+    if (alat > 72 + 6 * noise3(d[0] * 4 + s, d[1] * 4, d[2] * 4)) return [236, 242, 248];     // polar caps
+    if (cloudN + 0.55 * band > 0.62) return [240, 244, 246];                                     // cloud bands
+    if (landN > 0.06) {
+      const dry = Math.exp(-((alat - 24) ** 2) / 90) + 0.4 * noise3(d[0] * 5 - s, d[1] * 5, d[2] * 5);
+      if (landN > 0.3) return [112, 98, 74];                                                    // highlands
+      return dry > 0.55 ? [168, 132, 78] : alat > 55 ? [70, 104, 66] : [58, 128, 56];          // desert, taiga, green
+    }
+    return landN > -0.02 ? [42, 96, 168] : [22, 56, 128];                                       // shelf, deep ocean
+  });
+}
+
+// The Eye-moon: a pale powder-blue face engraved as if cut into stone, the engraving a shade lighter
+// and a shade darker than the face (opts.engraving): great sweeping bands like armillary rings
+// crossing it, fine filigree between them, and one large almond-shaped eye with a ringed iris. An
+// original design.
+export function paintEyeMoon(w, h, seed = 1, opts = {}) {
+  const hex = typeof opts.colour === "string" && /^#[0-9a-fA-F]{6}$/.test(opts.colour) ? opts.colour : "#a8c4e6";
+  const n = parseInt(hex.slice(1), 16), base = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const k = Math.max(0, Math.min(1, opts.engraving ?? 0.12));
+  const s = (seed % 83) * 1.13;
+  // the bands: great circles (unit normals) tilted across the face, each a flat band with cut edges
+  const bands = [[0.25, 0.93, 0.27], [0.2, -0.42, 0.88], [0.35, 0.55, -0.76], [-0.1, 0.2, 0.97]].map(norm);
+  const BW = 0.07;                                     // half-width of a band, radians
+  // the eye, in face coordinates (x right, y up, the orthographic disc of the near hemisphere)
+  const E = { x: -0.1, y: 0.05, a: 0.56, b: 0.24 };
+  const Rv = (E.a * E.a + E.b * E.b) / (2 * E.b), dv = Rv - E.b;
+  const line = (d, wdt) => Math.max(0, 1 - Math.abs(d) / wdt);           // 1 on a cut line
+  return paintMap(w, h, (d) => {
+    // d in object space: +x toward the viewer, +y up, -z the viewer's right
+    const fx = -d[2], fy = d[1], front = d[0];
+    let e = 0.04 * noise3(d[0] * 14 + s, d[1] * 14, d[2] * 14);            // the stone's grain
+    // filigree: fine curling cut lines from the isolines of a small-scale field
+    const fil = fbm(d[0] * 5 + s, d[1] * 5, d[2] * 5 - s, 3);
+    const fl = line(((fil * 9) % 1 + 1) % 1 - 0.5, 0.09);
+    e += 0.55 * fl * (0.5 + 0.5 * noise3(d[0] * 3 - s, d[1] * 3, d[2] * 3));
+    // the bands: a lighter face between two darker cut edges
+    for (const nb of bands) {
+      const off = Math.asin(Math.max(-1, Math.min(1, dot(d, nb))));
+      if (Math.abs(off) < BW) e = 0.45 + 0.15 * Math.cos(off * 40);
+      e -= 1.0 * line(Math.abs(off) - BW, 0.012) + 0.6 * line(Math.abs(off) - BW * 0.55, 0.008);
+    }
+    if (front > 0.05) {
+      const x = fx - E.x, y = fy - E.y;
+      const d1 = Math.hypot(x, y - dv), d2 = Math.hypot(x, y + dv);   // the almond: two circles' lens
+      const inside = d1 < Rv && d2 < Rv;
+      const edge = Math.min(Math.abs(d1 - Rv), Math.abs(d2 - Rv));
+      const lens = Math.abs(x) < E.a + 0.02;
+      if (inside) e = -0.25 + 0.5 * e;
+      if (lens) e -= 1.0 * line(edge, 0.016) + 0.5 * line(edge - 0.045, 0.01) * (inside ? 0 : 1);
+      const r = Math.hypot(x, y);
+      if (inside) {
+        if (r < 0.18) e = 0.35 + 0.5 * line(((r * 60) % 1) - 0.5, 0.25);              // the ringed iris
+        e -= 1.0 * line(r - 0.18, 0.012);
+        if (r < 0.065) e = -0.9;                                                  // the pupil
+        else if (r < 0.08) e = 0.8;
+      }
+    }
+    e = Math.max(-1, Math.min(1, e));
+    const g = 1 + k * e;
+    return [Math.min(255, base[0] * g), Math.min(255, base[1] * g), Math.min(255, base[2] * g)];
+  });
+}
+
+export const BODY_PAINTERS = { moon: paintMoon, eye: paintEyeMoon, earth: paintEarth };

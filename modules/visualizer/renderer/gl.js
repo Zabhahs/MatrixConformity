@@ -184,17 +184,21 @@ export class Target {
   }
 }
 
-// An un-indexed triangle mesh with the attribute layout of ps1_vertex.glsl.
+// An un-indexed triangle mesh. The default attribute layout is ps1_vertex.glsl's (position, normal,
+// uv, tangent, edge, faceCentre at locations 0-5); `layout` gives another as [[name, size], ...],
+// attribute i at location i.
+export const PS1_LAYOUT = [["position", 3], ["normal", 3], ["uv", 2], ["tangent", 4], ["edge", 1], ["faceCentre", 3]];
+
 export class Mesh {
-  constructor(gl, dynamic = false) {
+  constructor(gl, dynamic = false, layout = PS1_LAYOUT) {
     this.gl = gl;
+    this.layout = layout;
     this.vao = gl.createVertexArray();
     this.bufs = [];
     this.count = 0;
     this.usage = dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW;
     gl.bindVertexArray(this.vao);
-    const sizes = [3, 3, 2, 4, 1, 3];
-    sizes.forEach((n, i) => {
+    layout.forEach(([, n], i) => {
       const b = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, b);
       gl.enableVertexAttribArray(i);
@@ -204,15 +208,14 @@ export class Mesh {
     gl.bindVertexArray(null);
   }
 
-  // g: {position, normal, uv, tangent, edge, faceCentre} Float32Arrays
+  // g: one Float32Array per attribute of the layout, by name
   upload(g) {
     const gl = this.gl;
-    const arrs = [g.position, g.normal, g.uv, g.tangent, g.edge, g.faceCentre];
-    arrs.forEach((a, i) => {
+    this.layout.forEach(([name], i) => {
       gl.bindBuffer(gl.ARRAY_BUFFER, this.bufs[i]);
-      gl.bufferData(gl.ARRAY_BUFFER, a, this.usage);
+      gl.bufferData(gl.ARRAY_BUFFER, g[name], this.usage);
     });
-    this.count = g.position.length / 3;
+    this.count = g[this.layout[0][0]].length / this.layout[0][1];
   }
 
   draw() {

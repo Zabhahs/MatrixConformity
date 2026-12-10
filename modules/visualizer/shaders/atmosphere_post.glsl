@@ -7,11 +7,13 @@
 // One file, six passes. The loader inserts ONE of these defines on the line after #version:
 //   PASS_WORLD   fragment for terrain, plinth, grass and mist cards; pairs with ps1_vertex.glsl
 //                (snapped, affine) and adds per-fragment sun light, soft PCF shadows and sky ambient.
-//                With u_landmark = 1 it draws the armillary: lit low-poly tubes with an HDR glow.
-//                Alpha of the scene buffer is the landmark mask (0 sky and world, 1 armillary),
-//                which PASS_FOG reads to cap the fog over it and PASS_RAYS to let it shine into the rays
+//                Alpha of the scene buffer is the landmark mask (0 sky and world, the dome's coverage
+//                where firmament.glsl drew the armillary), which PASS_RAYS reads to let it shine
+//                into the rays
 //   PASS_FOG     full screen: exponential height fog in layered blue-green to amber, sun in-scatter,
-//                the eastern horizon glow, and the soul's own light scattered in the fog
+//                the eastern horizon glow, the dome's glow scattered in the fog, and the soul's own
+//                light scattered in the fog. The dome lies beyond the land (no depth): it takes the
+//                sky's veil, so its foot dissolves into the gloam with the sky's
 //   PASS_RAYS    full screen at half internal resolution: god rays from sky.light.key.*, sourced from
 //                bright sky AND from the afterimage trails (fog and rays catch the trails)
 //   PASS_BRIGHT  bloom prefilter (threshold with soft knee)
@@ -87,10 +89,10 @@ uniform vec2  u_mistScroll;            // style.weather_wind (world units per se
 uniform vec3  u_figurePos;             // soul centre, world
 uniform vec3  u_figureLight;           // style.halo_colour x style.selflight (HDR)
 uniform float u_figureLightRadius;     // style.world_figure_light_radius
-uniform float u_landmark;              // per draw: 1 for the armillary (lit tubes + glow, mask = 1)
 uniform float u_ridgeFrom;             // terrain: distance where the far ridgelines begin
 uniform float u_ridgeDark;             // terrain: albedo multiplier on the far ridges (1 = off)
 uniform float u_mote;                  // per draw: 1 for dust motes (additive specks of u_albedoTint)
+uniform vec4  u_haze;                  // per draw: rgb a haze colour, a its share (the land, seen from the full view)
 
 float shadowPCF(vec3 pW, vec3 n) {
     vec4 lp = u_lightViewProj * vec4(pW + n * u_shadowBias * 4.0, 1.0);
@@ -115,18 +117,6 @@ void main() {
     if (tex.a < u_alphaCut) discard;
     vec3 albedo = tex.rgb * u_albedoTint;
 
-    if (u_landmark > 0.5) {
-        // the armillary: hemisphere ambient and the key light on flat low-poly facets, a coarse
-        // pixel grain from the world texture, and its own glow (u_emissive x the part's weight,
-        // carried in the edge attribute: major rings 1, minor lines 0.6, orbs 1.7)
-        vec3 Nl = normalize(v_normalW);
-        float ndlL = max(dot(Nl, normalize(u_sunDir)), 0.0);
-        vec3 ambL = mix(u_skyGround, u_skyZenith, 0.5 + 0.5 * Nl.y);
-        float grain = 0.7 + 0.3 * tex.r;
-        vec3 cL = u_albedoTint * grain * (ambL + u_sunColour * ndlL) + u_albedoTint * u_emissive * v_edge;
-        o_colour = vec4(cL, 1.0);
-        return;
-    }
     // the far land darkens into ridgelines that read as silhouettes against the sky
     float far = smoothstep(u_ridgeFrom, u_ridgeFrom * 2.5, length(v_posW.xz));
     albedo *= mix(1.0, u_ridgeDark, far);
@@ -153,6 +143,7 @@ void main() {
     lit += albedo * u_figureLight * max(dot(N, toF / max(df, 1e-3)), 0.0)
          / (1.0 + pow(df / max(u_figureLightRadius, 1e-3), 2.0));
     lit += albedo * u_emissive;
+    lit = mix(lit, u_haze.rgb, u_haze.a);
     o_colour = vec4(lit, 0.0);
 }
 
@@ -184,16 +175,7 @@ uniform vec3  u_glowColour;            // sky.horizon_glow.colour x intensity
 uniform vec3  u_figurePos;
 uniform vec3  u_figureGlow;            // style.halo_colour x style.selflight x style.atmo_figure_scatter
 uniform float u_figureGlowRadius;      // style.atmo_figure_scatter_radius
-uniform float u_lmFogCap;              // style.armillary.fog_cap_day/night: most of the armillary fog may hide
-uniform float u_lmSinkTop;             // world y where the armillary starts to sink into the fog
-uniform float u_lmSinkBottom;          // world y where it is gone
-uniform float u_lmBaseY;               // the land line under it: the haze is the full cap here
-uniform float u_lmTopY;                // its top: the haze is u_lmTopShare of the cap here
-uniform float u_lmTopShare;            // style.armillary.fog_top_share
-uniform vec3  u_lmCentre;              // its centre, world
-uniform float u_lmRadius;              // its radius, world units
-uniform vec3  u_lmGlow;                // the light it sheds into the fog (colour x halo_day/halo_night)
-uniform float u_lmHazeDark;            // by day the veil over it is darker than the open fog, so the red stays deep
+uniform vec3  u_domeGlow;              // the light the dome sheds into the fog (colour x halo_day/halo_night)
 
 void main() {
     vec4 sceneA = texture(u_scene, v_uv);
@@ -212,42 +194,29 @@ void main() {
     float k = u_fogFalloff;
     float h0 = u_cameraPos.y - u_fogBaseY;
     float dy = dir.y * L;
-    float base = u_fogDensity * exp(-k * h0);
-    float od = abs(k * dy) > 1e-4 ? base * L * (1.0 - exp(-k * dy)) / (k * dy) : base * L;
+    // written with the heights at both ends, so a camera far above the fog (the full view) neither
+    // overflows nor multiplies zero by infinity
+    float e0 = exp(-k * h0);
+    float od = abs(k * dy) > 1e-4 ? u_fogDensity * L * (e0 - exp(-k * (h0 + dy))) / (k * dy) : u_fogDensity * e0 * L;
     float T = exp(-od);
     if (sky) T = mix(1.0, T, u_skyVeil);
     float Traw = exp(-od);
-    // the armillary sits in the distance: a haze veils it, heaviest at its foot (the fog cap) and
-    // thinning toward the top, and the foot sinks into the fog among the hills
-    if (landmark > 0.5) {
-        float up = smoothstep(u_lmBaseY, u_lmTopY, P.y);
-        float cov = u_lmFogCap * mix(1.0, u_lmTopShare, up);
-        cov = mix(cov, 1.0, smoothstep(u_lmSinkTop, u_lmSinkBottom, P.y));
-        T = 1.0 - cov;
-    }
 
     // layered fog colour by distance, then sun in-scatter, eastern glow, the soul's own light
     vec3 c = mix(u_fogNear, u_fogMid, smoothstep(0.0, u_fogMidDist, L));
     c = mix(c, u_fogFar, smoothstep(u_fogMidDist, u_fogFarDist, L));
     c += u_inscatter * pow(max(dot(dir, normalize(u_sunDir)), 0.0), u_inscatterPow);
     c += u_glowColour * pow(max(dot(dir, normalize(u_glowDir)), 0.0), 6.0);
-    if (landmark > 0.5) c *= 1.0 - u_lmHazeDark;
-    // the armillary as a light in the gloam: a broad soft halo of its colour scattered in the fog,
-    // thicker low over the land
-    vec3 toC = u_lmCentre - u_cameraPos;
-    float dC = length(toC);
-    float aC = acos(clamp(dot(dir, toC / max(dC, 1e-3)), -1.0, 1.0));
-    float aR = asin(clamp(u_lmRadius / max(dC, 1e-3), 0.0, 0.99));
-    float halo = 0.55 * exp(-pow(aC / (aR * 1.05), 4.0)) + 0.45 * exp(-pow(aC / (aR * 1.7), 2.0));
-    halo *= mix(1.0, 0.4, smoothstep(0.0, 0.45, dir.y));
-    vec3 glow = u_lmGlow * halo;
+    // the dome as a light over the gloam: it vaults over every direction, so its colour scatters
+    // into all the fog, most where the eye looks low through the haze toward its fading foot
+    vec3 glow = u_domeGlow * mix(1.0, 0.45, smoothstep(0.0, 0.5, dir.y));
     vec3 toF = u_figurePos - u_cameraPos;
     float tF = dot(toF, dir);
     if (tF > 0.0 && tF < L + u_figureGlowRadius) {
         float d = length(toF - dir * tF);
         c += u_figureGlow * exp(-d * d / max(u_figureGlowRadius * u_figureGlowRadius, 1e-4));
     }
-    // the halo lives in the fog along the whole ray (the veil over the sky dome does not hide it)
+    // the glow lives in the fog along the whole ray (the veil over the sky does not hide it)
     o_colour = vec4(scene * T + c * (1.0 - T) + glow * (1.0 - Traw), landmark);
 }
 

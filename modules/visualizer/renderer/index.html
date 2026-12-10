@@ -39,6 +39,7 @@
     <button id="own" title="Return to this scene's own point">own stage</button>
     <button id="journey" title="Rise from the membrane to this scene's own point">journey</button>
     <button id="play">pause</button>
+    <button id="view" title="The whole armillary from outside, or the dome overhead">full view</button>
     <span id="hour" title="The real Sun for the observer and the clock"></span>
     <span id="when"></span>
     <span id="err"></span>
@@ -50,7 +51,10 @@ import { mountSoul, stageName } from "./embed.js";
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 // ?clock=ISO pins the moment shown; ?lat=&lon= set the observer; ?armillary=URL puts a chart
-// sphere (dw2json.py output) into scene.armillary when the scene has none
+// sphere (dw2json.py output) into scene.armillary when the scene has none; ?glyphs=URL puts a glyph
+// set into scene.armillary.glyphs when it has none; ?view=full starts in the full view; ?fov= and
+// ?angle= set style.cam_fov_deg and a single camera angle (style.cam_angles), ?yaw= style.cam_yaw_deg
+// (degrees, turning every camera angle about the soul), for framing tests
 const pinned = params.has("clock") ? new Date(params.get("clock")) : null;
 const clock = pinned && isFinite(pinned.getTime()) ? () => pinned : undefined;
 const observer = params.has("lat") && params.has("lon") ? { lat: parseFloat(params.get("lat")), lon: parseFloat(params.get("lon")) } : undefined;
@@ -85,9 +89,18 @@ async function load(url) {
     }
     scene.armillary = sphere;
   }
+  if (params.has("glyphs") && scene.armillary && !scene.armillary.glyphs) {
+    const g = await fetch(new URL(params.get("glyphs"), location.href));
+    if (!g.ok) throw new Error("glyphs " + params.get("glyphs") + ": HTTP " + g.status);
+    scene.armillary.glyphs = await g.json();
+  }
+  scene.style = scene.style || {};
+  if (params.has("fov")) scene.style.cam_fov_deg = parseFloat(params.get("fov"));
+  if (params.has("yaw")) scene.style.cam_yaw_deg = parseFloat(params.get("yaw"));
+  if (params.has("angle")) { scene.style.cam_angles = [params.get("angle")]; scene.style.cam_cut_interval_s = 0; }
   if (!soul) {
     soul = await mountSoul(canvas, scene, {
-      paused: params.has("paused"), clock, observer, fit: params.get("fit") || undefined,
+      paused: params.has("paused"), clock, observer, fit: params.get("fit") || undefined, view: params.get("view") || undefined,
       onFrame: (dt) => {
         if (journey) {
           journey.e = Math.min(journey.to, journey.e + dt * 0.35);
@@ -119,6 +132,9 @@ $("play").addEventListener("click", () => {
   if (soul.playing) { soul.pause(); $("play").textContent = "play"; } else { soul.play(); $("play").textContent = "pause"; }
 });
 
+function syncView() { $("view").textContent = soul && soul.view() === "full" ? "dome view" : "full view"; }
+$("view").addEventListener("click", () => { soul.setView(soul.view() === "full" ? "dome" : "full"); syncView(); });
+
 function showHour() {
   if (!soul) return;
   const h = soul.timeOfDay();
@@ -135,7 +151,7 @@ if (pick) {
   const opt = [...$("sample").options].find((o) => o.textContent === pick || o.value === pick);
   if (opt) $("sample").value = opt.value;
 }
-load($("sample").value).then(() => { showHour(); window.__soulReady = true; }).catch(fail);
+load($("sample").value).then(() => { showHour(); syncView(); window.__soulReady = true; }).catch(fail);
 </script>
 </body>
 </html>

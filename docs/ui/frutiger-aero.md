@@ -252,6 +252,8 @@ gloss.
 orb; brightens to aqua on drag-over. Keyboard: Enter or Space opens the file chooser.
 
 **HUD chip** (`.void-chip`): dark translucent pill used only over the viewport; `--void-ink` text.
+As a button it is a toggle: `aria-pressed="true"` fills it with the Saturn blue
+(`rgba(46,58,122,.75)`) and a pale blue edge; disabled, it drops to half opacity.
 
 **Toast**: a glass pill that rises from the bottom on the bubble ease and leaves after 2.6 s;
 `role="status"`.
@@ -281,7 +283,8 @@ Icons are a small set drawn for this project on a 24px grid: 2px round strokes, 
 orb or in the current colour on pearl. Bubble (welcome), birth wheel (a sun with twelve rays),
 water drop with an up arrow (uploads), leaf with a check (exams), the soul's blob with two eyes
 (soul), lens (insights), page (write-up), concentric rings (profile), two knobs (settings), plus
-sun/moon, play/pause, camera, loop, sound, check, arrows, tree, cards, chat, journal and leaf.
+sun/moon, play/pause, camera, loop, sound, armillary (a sphere with two rings and an axis), check,
+arrows, tree, cards, chat, journal and leaf.
 The rule: a natural motif (water, leaf, light, bubble) where one fits, a plain geometric form
 otherwise, never a pictogram borrowed from an operating system.
 
@@ -339,7 +342,9 @@ synthetic subject in `sample_full.json` (as of 2026-12-10); other states are des
 **Contents.** Hero: eyebrow, display headline, a short lede (the README's "multiple effective
 measurements of personal dimensionality" in plain words), four numbered steps, Begin (leaf) and
 "See a sample soul" (pearl). Beside it a porthole: a live, small soul in its tank with a
-reflection, drawn by the soul renderer (section 4.6) and disposed when the screen is left. Below, **How your data is used**: one row per input naming the module it feeds and
+reflection, drawn by the soul renderer (section 4.6) and disposed when the screen is left. The
+porthole always shows the armillary as the dome overhead; the Soul view's Armillary toggle is
+disabled while it shows. Below, **How your data is used**: one row per input naming the module it feeds and
 the channel or output it drives, taken from `docs/OBJECTIVE.md` sections 2-5 and the module
 documents, and the profile rule (immutable, timestamped observations; retakes append). Continue
 to birth data.
@@ -464,25 +469,47 @@ leaf orb with a reflection, "saved as a new observation", links to the soul and 
 
 - **Viewport.** The tank: canvas, HUD chips for the as-of date and running dasha (top left),
   Sound and Pause (top right), stage name and time of day ("Day sky", "Golden hour", "Night sky")
-  (bottom left), the familiar's species (bottom right). Tapping anything places a glowing probe
+  (bottom left), the familiar's species and the **Armillary** toggle (bottom right). The toggle
+  switches the renderer between `setView("dome")`, the default, and `setView("full")`, which eases
+  the camera out to the whole sphere and back; it is pressed (`aria-pressed`) in the full view, and
+  its name and tooltip say which view a press gives ("See the whole sphere", "Back to the dome
+  overhead"). The choice holds while the page is open. Tapping anything places a glowing probe
   ring and opens its explanation: the renderer's `regionAt` names the part under the finger (form,
-  metal, familiar, sky, armillary, base), and the armillary opens the Sky channel. Still (PNG,
+  metal, familiar, sky, armillary, moon, eye_moon, base), and the armillary, the Moon and the Eye-moon
+  open the Sky channel. Still (PNG,
   read from the frame the renderer has just drawn) and Loop (a short recording of the canvas) in
   the screen header. The canvas runs the WebGL soul renderer (`modules/visualizer/renderer`,
   `docs/visualizer/resolver.md`) on the scene: the struggle of the form at its emergence point,
-  the familiar, the metals, and the sky in real time over the observer's place, blue by day,
-  golden at sunrise and sunset and near-black teal at night, with the armillary (the chart's own
-  sphere) standing huge on the horizon behind the soul, red against the day and gold at night
-  (`implementation_plan.md`, "Contract"). The renderer is mounted while the screen shows and
+  the familiar, the metals, and the sky in real time over the observer's place, cobalt by day,
+  a big red sun in an amber sky at golden hour and slate teal at night (`implementation_plan.md`,
+  "Phase 2 amendment"), with the armillary: the person's own
+  birth sky from Astrolog, drawn as the dome of the firmament overhead, its rings red by day and
+  gold by night and its zodiac and planet glyphs in Astrolog's colours, and the real Moon at its
+  place and phase with the Eye-moon hanging low beside it, a vast pale moon engraved with sweeping
+  bands and an eye, washed into the day sky (`implementation_plan.md`, "Phase 2"). The renderer is mounted while the screen shows and
   disposed when it is left; it resizes with the tank. The timeline sets its emergence point:
   the latest snapshot shows the scene's own point, an earlier one the point of that snapshot's
   fidelity (stage by stage, the same thresholds as the stage track).
 - **The 2D view.** Where WebGL2 is missing, or the renderer or the scene cannot be loaded, the
   same controller draws the scene in Canvas 2D (`Soul.create`): the real-time sky in the
-  renderer's palette and weights (the Sun's altitude from the device clock at the observer's
+  renderer's palette and weights (cobalt by day, an amber sky at golden hour, slate teal at
+  night), with the Sun's disc at its real place, small and white by day and a huge red disc at
+  golden hour, and low cloud banks, white by day, dark and rimmed in gold at golden hour with a
+  green-yellow glow on the horizon (the Sun's place and altitude from the device clock at the observer's
   place; with no place known, the device's UTC offset gives the longitude at latitude 45°, as
-  in the renderer), the armillary as glowing rings on the horizon, red by day and gold at night, its
-  foot in the fog, the dasha halos, lagna rim light, Moon phase and Ketu from the scene, a
+  in the renderer); the armillary as a dome across the sky, from the scene's own chart sphere
+  (`scene.armillary`) or, without one, from the observer's latitude: a stereographic view toward
+  the east, so every ring is an arc and the house circles converge on the horizon, half faded and
+  fading out over the last 25° above the horizon, red by day (washed toward the sky behind it) and
+  gold with a glow at night, the sign glyphs on the ecliptic and the planet glyphs and orbs in
+  Astrolog's colours, drawn as strokes from `scene.armillary.glyphs` when the scene carries them,
+  the celestial part turning at the sidereal rate; its `setView("full")` draws the whole sphere
+  from outside instead. The real Moon, small at its place and phase (a low-precision lunar
+  ephemeris), and the Eye-moon at `style.sky_bodies.eye_moon_offset_deg` from it, 16° across: a
+  pale disc with a few engraved bands, fine arcs and an almond eye at low contrast, softly lit from
+  the Sun's side, washed into the day sky and dissolving into the haze at its lower edge, a faint
+  silver-blue glow at night; the dasha
+  halos, lagna rim light and Ketu from the scene; a
   translucent body that is pushed from inside, takes the shape of a figure, melts and shakes the
   melt off at rates set by fidelity, PS1-style vertex snapping and afterimage trails, and the
   familiar lying in front of the soul, facing it. Without a scene it draws the example chart
@@ -501,8 +528,12 @@ leaf orb with a reflection, "saved as a new observation", links to the soul and 
   sample's dasha balance and reproduce the engine's window (Saturn pratyantardasha
   2026-12-04 → 2027-02-06).
 - **Explain this.** A list of channels (texture and form, base colour, colour shift, rhythm,
-  sound, metal sheen, sky, clarity, familiar). The sky channel names the time of day and the
-  armillary. Each shows the trace from dimension to parameter:
+  sound, metal sheen, sky, clarity, familiar). The sky channel names the time of day, the
+  armillary (the person's own birth sky from Astrolog as the dome of the firmament overhead; rings
+  red by day and gold by night, the zodiac and planet glyphs in Astrolog's colours), the Moon at
+  its real place and phase, the Eye-moon (a vast pale moon engraved with sweeping bands and an eye,
+  washed into the day sky), and the natal sky. Each shows
+  the trace from dimension to parameter:
   for example base colour → key light Saturn mahadasha `#2e3a7a`, rim light lagna Meena
   `#8fb9b5`, accent Moon in Shatabhisha (lord Rahu); rhythm → SOI-R facets and the borderline
   coordinate as tubes with words, and how steady the pulse is at this stage; sound → anima stage
@@ -519,12 +550,17 @@ and twinkle); sound on (off by default, user-started); loop recording (toast whi
 WebGL2 unavailable (the 2D view of the same scene, with the explanation list).
 
 **Live mode** (`live.html`). The same screen on the subject's own scene (`GET /api/me/scene`):
-the tank with its HUD (as-of date, running dasha lords, Pause, stage, time of day, familiar),
+the tank with its HUD (as-of date, running dasha lords, Pause, stage, time of day, familiar, the
+Armillary toggle),
 Still and Loop, the emergence track with the stage's description, and Explain this with the
 channels the scene carries, in words: texture and form, base colour, colour shift, metal sheen,
-sky, armillary (the subject's chart sphere: what it is built from, its colour by day and night,
-its sidereal turn), clarity (each module's word, or "not measured yet"), familiar. Tapping the
-image opens the channel under the finger. The sky is real time over the birth place
+sky (time of day, the armillary, the Moon at its real place and phase, the Eye-moon, the lagna, the
+Moon's phase at birth), armillary (the subject's own birth sky from Astrolog as the dome of the
+firmament overhead: its colour by day and night, the glyphs in Astrolog's colours, what it is built
+from, its sidereal turn, and the Eye-moon hanging low beside it), clarity (each module's word, or "not
+measured yet"), familiar. Tapping the image opens the channel under the finger; the Moon and the
+Eye-moon open the sky channel. A `regionAt` that throws is logged once and read as nothing there,
+so tapping keeps working. The sky is real time over the birth place
 (`scene.sky.observer`); when the site already holds the browser's location permission, over where
 the device is instead. The app never asks for that permission. There is no timeline scrubber or
 sound in live mode: the API does not serve a dasha timeline or snapshot history.

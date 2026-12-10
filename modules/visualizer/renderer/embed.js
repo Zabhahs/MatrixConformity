@@ -6,11 +6,16 @@
 //     observer: { lat, lon },            // the viewer's place; overrides scene.sky.observer
 //     clock: () => new Date(),           // the moment shown (default: now); pins the hour in tests
 //     fit: "cover",                      // fill the canvas, cropping the frame (default: integer-scale letterbox)
+//     view: "dome" | "full",             // the first view (default: style.armillary.view)
 //   });
 //   soul.setEmergence(2.4);   // any point of the emergence scale; null returns to the scene's own
 //   soul.setObserver({ lat: 47.6, lon: -122.3 });
 //   soul.timeOfDay();         // { sunAltitude, day, golden, night }: the real Sun and the palette weights
-//   soul.regionAt(ev.clientX, ev.clientY);   // 'form' | 'metal' | 'familiar' | 'sky' | 'armillary' | 'base' | null
+//   soul.regionAt(ev.clientX, ev.clientY);   // 'form' | 'metal' | 'familiar' | 'sky' | 'armillary' | 'moon' | 'earth' | 'base' | null
+//   soul.setView("full");     // ease out (style.armillary.full_view_seconds) to the whole globe; "dome" eases back
+//   soul.view();              // "dome" | "full"
+//   soul.skyBodies();         // { moon: {altitude, azimuth, illumination, waxing, visible, ...}, earth: {...} }
+//   soul.setBodySurface("moon", painter);   // swap a sky body's surface (painter name, function or {width, height, data})
 //   soul.setScene(otherScene);
 //   soul.dispose();
 //
@@ -18,6 +23,10 @@
 // opts.clock(), recomputed every 30 s, blend the day, golden-hour and night palettes of
 // style.time_of_day. Without opts.observer or scene.sky.observer the longitude comes from the
 // device's UTC offset at latitude 45.
+//
+// The armillary (scene.armillary, the subject's chart sphere) is the dome of the firmament: centred
+// on the soul at style.armillary.dome_radius, turning at the sidereal rate, red by day and gold at
+// night. The real Moon (a low-precision lunar ephemeris) and the Mystic Moon's Earth hang in the sky.
 //
 // The prototype reaches it through window.Soul.embedRenderer (ui/prototype/js/soul.js).
 
@@ -41,6 +50,10 @@ export async function mountSoul(canvas, sceneOrUrl, opts = {}) {
     setObserver(o) { renderer.setObserver(o); },
     timeOfDay() { return renderer.timeOfDay(); },
     regionAt(clientX, clientY) { return renderer.regionAt(clientX, clientY); },
+    setView(v, immediate) { renderer.setView(v, !!immediate); },
+    view() { return renderer.view(); },
+    skyBodies() { return renderer.skyBodies(); },
+    setBodySurface(body, surface) { renderer.setBodySurface(body, surface); },
     play() { renderer.playing = true; },
     pause() { renderer.playing = false; },
     get playing() { return renderer.playing; },

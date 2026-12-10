@@ -354,7 +354,7 @@
   // The WebGL renderer on the subject's own scene (/api/me/scene) through Soul.mount; the 2D view
   // where WebGL2 is missing. The sky is real time at the birth place (scene.sky.observer), or where
   // the device is when this site already holds the location permission: it is never asked for.
-  var soulScene = null, soulTok = 0, soulPaused = false, soulSkyTimer = 0, observerSource = "birth", channel = "form";
+  var soulScene = null, soulTok = 0, soulPaused = false, soulSkyTimer = 0, observerSource = "birth", channel = "form", armView = "dome";
   var reducedMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function reducedMotion() { return !!(reducedMq && reducedMq.matches); }
   if (reducedMq && reducedMq.addEventListener) reducedMq.addEventListener("change", function () { if (soulCtl) soulCtl.setReduced(reducedMotion()); });
@@ -416,19 +416,22 @@
           return hop(sw(hexOf(g(sc, "metal.f0." + m))) + esc(m.charAt(0).toUpperCase() + m.slice(1)) + (METAL_LORD[m] ? ", from " + METAL_LORD[m] : ""), "a running lord's metal");
         }).join("") + (cl.sheen_sharpness != null ? hop("Sheen: " + level(cl.sheen_sharpness), "the metal sharpens with clarity") : "") + "</div>";
       case "sky": return "<h3>Sky</h3><div class=\"trace\">" +
-        hop("Time of day" + (ph ? ": " + PHASE[ph].toLowerCase() : ""), "the real Sun over " + (observerSource === "device" ? "where you are" : "your birth place") + ", now: blue by day, golden at sunrise and sunset, near-black teal at night") +
-        hop("The armillary", "your chart's sphere on the horizon behind the soul: see Armillary") +
+        hop("Time of day" + (ph ? ": " + PHASE[ph].toLowerCase() : ""), "the real Sun over " + (observerSource === "device" ? "where you are" : "your birth place") + ", now: cobalt by day, a big red sun in an amber sky at sunrise and sunset, slate teal at night") +
+        hop("The armillary", "your own birth sky as the dome of the firmament overhead: see Armillary") +
+        hop("The Moon", "at its real place and phase, now") + hop("The Eye-moon", "a vast pale moon engraved with sweeping bands and an eye, washed into the day sky") +
         (lagna ? hop("Lagna " + lagna, "its dawn on the horizon behind the soul") : "") +
-        (sky.moon ? hop("Moon: " + moonWords(sky.moon), "its phase at your birth") : "") +
+        (sky.moon ? hop("At your birth: " + moonWords(sky.moon), "the Moon's phase when you were born") : "") +
         (sky.day_birth != null ? hop(sky.day_birth ? "A day birth" : "A night birth", "") : "") +
         (g(sky, "saturn.ghost.visible") ? hop("Saturn's ghost ring", "on the horizon behind the soul: Sade Sati") : "") + "</div>";
       case "armillary":
         var arm = sc.armillary, colour = ph === "day" ? "#b3261e" : "#e8b44a";
-        var parts = arm && arm.groups ? Object.keys(arm.groups).map(words) : ["horizon", "meridian", "equator", "ecliptic"];
+        var parts = arm && arm.groups ? (Array.isArray(arm.groups) ? arm.groups.map(function (x) { return words(x.name); }) : Object.keys(arm.groups).map(words)) : ["horizon", "meridian", "equator", "ecliptic"];
         return "<h3>Armillary</h3><div class=\"trace\">" +
-          hop(sw(colour) + "Your birth chart's sphere", "standing huge on the horizon behind the soul, its foot in the fog; red against the day sky, gold at night") +
-          hop("Built from your birth data", (arm ? "the chart sphere computed for you: " : "the sky frame of your chart: ") + esc(parts.join(", ")) + (arm && arm.objects && arm.objects.length ? ", and the grahas as orbs" : "")) +
-          hop("It turns with the real sky", "once a sidereal day, about the celestial pole") + "</div>";
+          hop(sw(colour) + "Your own birth sky", "from Astrolog, drawn as the dome of the firmament overhead, fading into the haze toward the horizon; the Armillary button shows the whole sphere") +
+          hop("Rings red by day, gold by night", "the zodiac and planet glyphs are in Astrolog's colours") +
+          hop("Built from your birth data", (arm ? "the chart sphere computed for you: " : "the sky frame of your chart: ") + esc(parts.join(", ")) + (arm && arm.objects && arm.objects.length ? ", and the planets at their places" : "")) +
+          hop("It turns with the real sky", "once a sidereal day, about the celestial pole") +
+          hop("The Eye-moon", "hanging low beside the dome: a vast pale moon engraved with sweeping bands and an eye, washed into the day sky") + "</div>";
       case "clarity": return "<h3>Clarity: " + esc(words(cl.emergence_name || (soulCtl && soulCtl.stage()) || "")) + "</h3>" +
         '<p class="small muted">Every module adds to how far the soul has emerged; the better measured a module, the more it adds.</p><div class="trace">' +
         Object.keys(MODULES).map(function (m) { return hop(MODULES[m], cl.gate && cl.gate[m] === false ? "not measured yet" : level(cl[m])); }).join("") + "</div>";
@@ -481,7 +484,18 @@
   function disposeSoul() {
     soulTok++; clearInterval(soulSkyTimer);
     if (soulCtl) { soulCtl.dispose(); soulCtl = null; }
+    showArmView();
   }
+  // the Armillary toggle: the dome overhead (default) or the whole sphere
+  function showArmView() {
+    var b = $("#soulArmillary"), full = armView === "full", next = full ? "Back to the dome overhead" : "See the whole sphere";
+    b.disabled = !soulCtl;
+    b.setAttribute("aria-pressed", String(full)); b.setAttribute("aria-label", "Armillary: " + next.toLowerCase()); b.title = next;
+  }
+  $("#soulArmillary").addEventListener("click", function () {
+    if (!soulCtl) return;
+    armView = armView === "full" ? "dome" : "full"; soulCtl.setView(armView); showArmView();
+  });
 
   renders.soul = function () {
     var tok = ++soulTok;
@@ -495,12 +509,12 @@
       // a device place that arrives quickly is used from the first frame; a later one is applied when it comes
       within(obsP, 1500).then(function (obs) {
         if (tok !== soulTok) return;
-        var opts = { reduced: reducedMotion(), paused: soulPaused };
+        var opts = { reduced: reducedMotion(), paused: soulPaused, view: armView };
         if (obs) { opts.observer = obs; observerSource = "device"; }
         return window.Soul.mount($("#liveSoul"), r.data, opts).then(function (ctl) {
           if (tok !== soulTok) { ctl.dispose(); return; }
           soulCtl = ctl; $("#soulMsg").textContent = "";
-          showScene(r.data);
+          showScene(r.data); showArmView();
           soulSkyTimer = setInterval(showSky, 30000);
           if (obs === undefined) obsP.then(function (late) {
             if (late && soulCtl === ctl) { observerSource = "device"; ctl.setObserver(late); showSky(); }
@@ -515,6 +529,7 @@
     var reg = soulCtl.regionAt(e.clientX, e.clientY), r = $("#tank").getBoundingClientRect(), pr = $("#probe");
     pr.style.left = (e.clientX - r.left) + "px"; pr.style.top = (e.clientY - r.top) + "px"; pr.style.display = "block";
     setTimeout(function () { pr.style.display = "none"; }, 1200);
+    if (reg === "moon" || reg === "eye_moon") reg = "sky";
     if (!CHANNELS.some(function (c) { return c[0] === reg; })) return;
     explain(reg);
     if (window.innerWidth < 1180) $("#explain").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });

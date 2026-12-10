@@ -2,7 +2,8 @@
 // visualizer's own shaders (modules/visualizer/shaders/*.glsl) in plain WebGL2. No libraries,
 // no build step. Frame order follows atmosphere_post.glsl (style.md 7.6):
 //
-//   shadow map -> sky + world (PASS_WORLD) into the HDR scene buffer with depth -> PASS_FOG
+//   shadow map -> sky, sky bodies (firmament.glsl BODY_*), world (PASS_WORLD), the dome of the
+//   firmament (firmament.glsl DOME_*) into the HDR scene buffer with depth -> PASS_FOG
 //   -> soul (inner figure, body, ghost poses, halo, membrane), familiar, hidden layers
 //   -> afterimage_pass (MRT, u_postFollows = 1) -> PASS_RAYS -> PASS_BRIGHT -> PASS_BLUR x levels
 //   -> PASS_GRADE -> blit NEAREST at an integer scale -> native-resolution sheen layer.
@@ -13,10 +14,11 @@
 // travel with it. The struggle cycle (membrane, pushes, melt, shake-off, waver) is a function of the
 // emergence point and time; see docs/visualizer/resolver.md, "Renderer".
 
-import { Program, Target, Mesh, M4, FULLSCREEN_VS, withDefines, texture, hexToLinear, norm, cross, dot, sub, add, scale } from "./gl.js";
+import { Program, Target, Mesh, M4, FULLSCREEN_VS, withDefines, texture, hexToLinear, norm, cross, dot, sub, add, scale, len } from "./gl.js";
 import {
   icosphere, levelForBudget, formShape, blobRadius, radialMesh, innerFigure, familiarMesh,
-  terrainField, terrainMesh, plinthMesh, mistCards, armillaryMesh, hashStr, rng, noise3, TriBuilder,
+  terrainField, terrainMesh, plinthMesh, mistCards, hashStr, rng, noise3, TriBuilder,
+  STROKE_LAYOUT, StrokeBuilder, domeStrokes, glyphStrokes, bodySphere, BODY_PAINTERS, W_GLYPH, W_ORB,
 } from "./geometry.js";
 
 export const STAGES = ["membrane", "struggle", "melt", "shake_off", "figure", "manifest"];
@@ -44,49 +46,80 @@ function get(obj, path, def) {
 
 // ------------------------------------------------------------------ the real hour
 
-// style.time_of_day defaults (maps/style.json carries the same; the scene's values win key by key)
+// style.time_of_day defaults (phase 2 amendment: cobalt day, a red sun in an amber sky, slate-teal
+// night; maps/style.json carries the same; the scene's values win key by key). The night has no Sun
+// disc of its own: it keeps the golden hour's, so the disc stays red through the dusk.
 export const TIME_OF_DAY = {
   day: {
-    sky_zenith: "#2f6fb0", sky_horizon: "#9cc3dc", fog_near: "#6f93a6", fog_mid: "#86a9bd", fog_far: "#b7d0de",
-    ambient_sky: "#8fb4d0", ambient_ground: "#2a2c22", key_colour: "#fff4e0", key_intensity: 2.2,
-    bloom_strength: 0.35, rays_strength: 0.5, exposure: -0.35, figure_exposure: 0.6, star_visibility: 0,
+    sky_zenith: "#1d4fb4", sky_horizon: "#a8c8e4", fog_near: "#6d8fb0", fog_mid: "#8fb0d0", fog_far: "#c4d8ea",
+    ambient_sky: "#7fa6d6", ambient_ground: "#2a2c26", key_colour: "#fff4e6", key_intensity: 2.2,
+    bloom_strength: 0.35, rays_strength: 0.4, exposure: -0.3, figure_exposure: 0.6, star_visibility: 0,
+    sun_disc_colour: "#fff8e8", sun_diameter_deg: 1.5,
   },
   golden: {
-    sky_zenith: "#2a3f6a", sky_horizon: "#e0a070", fog_near: "#4d6b6b", fog_mid: "#738f99", fog_far: "#e6b37a",
-    ambient_sky: "#59808c", ambient_ground: "#1f211a", key_colour: "#ffb070", key_intensity: 2.0,
-    bloom_strength: 0.45, rays_strength: 0.9, exposure: -0.25, figure_exposure: 0.75, star_visibility: 0.25,
+    sky_zenith: "#6a2a1e", sky_horizon: "#f0a040", fog_near: "#5a3a2a", fog_mid: "#a8603a", fog_far: "#f2b060",
+    ambient_sky: "#c87848", ambient_ground: "#2a1610", key_colour: "#ff6a2a", key_intensity: 2.0,
+    bloom_strength: 0.55, rays_strength: 1.0, exposure: -0.2, figure_exposure: 0.75, star_visibility: 0.15,
+    sun_disc_colour: "#d8301e", sun_diameter_deg: 8,
   },
   night: {
-    sky_zenith: "#03060c", sky_horizon: "#0b1a22", fog_near: "#08151a", fog_mid: "#0f2229", fog_far: "#142c35",
-    ambient_sky: "#1a2a36", ambient_ground: "#07090a", key_colour: "#8fa8c8", key_intensity: 0.35,
+    sky_zenith: "#050a14", sky_horizon: "#2a4452", fog_near: "#1a2c34", fog_mid: "#2e4a56", fog_far: "#3d5b6e",
+    ambient_sky: "#2a4250", ambient_ground: "#0c1012", key_colour: "#a8c0d8", key_intensity: 0.35,
     bloom_strength: 0.65, rays_strength: 0.8, exposure: 0.0, figure_exposure: 1.0, star_visibility: 1,
+    sun_disc_colour: "#d8301e", sun_diameter_deg: 8,
   },
 };
 
-// style.armillary defaults
+// style.armillary defaults (contract, phase 2). The renderer additions after the contract keys:
+//   orb_size_deg            radius of a graha orb, degrees of sky
+//   full_view_elevation_deg the camera's elevation over the globe in the full view
+//   min_stroke_px           narrowest stroke drawn, internal pixels (thinner strokes are drawn this
+//                           wide and fainter in proportion)
+//   max_triangles           the dome's triangle budget (degree ticks are thinned to fit)
+//   dome_pitch_deg          in the dome view the camera looks up this far above its aim at the soul,
+//                           so the frame holds the vault and the soul stands low in it
 export const ARMILLARY = {
-  colour_day: "#b3261e", colour_night: "#e8b44a", emissive_day: 1.2, emissive_night: 3.0,
-  distance: 320, radius: 140, centre_elevation_deg: 8, spin: "sidereal", breath_hz: 0.08, breath_depth: 0.12,
-  tube_sides: 5, tube_major: 0.012, tube_minor: 0.005, graha_orb: 0.03, fog_cap_day: 0.7, fog_cap_night: 0.55,
-  // renderer additions (not yet in the contract table): bearing of the centre from the camera's
-  // forward axis (negative: to the left), the share of the fog cap still veiling the top (the base
-  // carries the full cap), and the strength of the glow it sheds into the fog by day and at night
-  azimuth_offset_deg: -18, fog_top_share: 0.55, halo_day: 0.06, halo_night: 0.7,
+  view: "dome", dome_radius: 3000, colour_day: "#b3261e", colour_night: "#e8b44a", emissive_day: 1.0, emissive_night: 3.0,
+  opacity_day: 0.32, opacity_night: 0.6, sky_scatter_day: 0.65, horizon_fade_deg: 25, glyph_size_deg: 4,
+  graha_glyph_size_deg: 2.5, spin: "sidereal", breath_hz: 0.08, breath_depth: 0.12, tube_sides: 4,
+  line_width_deg: 0.12, minor_width_deg: 0.05, halo_day: 0.04, halo_night: 0.6, full_view_distance: 2.6,
+  full_view_seconds: 2.5,
+  orb_size_deg: 0.6, full_view_elevation_deg: 18, min_stroke_px: 1, max_triangles: 40000, dome_pitch_deg: 9,
+};
+
+// style.sky_bodies defaults (phase 2 amendment). Renderer additions: moon_surface and eye_moon_surface
+// name the painter of each body's surface (geometry.js BODY_PAINTERS); a scene, or setBodySurface(),
+// can give another design without changing the body's lighting, phase, daylight fade or placement.
+export const SKY_BODIES = {
+  moon_diameter_deg: 3.0, eye_moon_diameter_deg: 16, eye_moon_offset_deg: [-14, 6], eye_moon_colour: "#a8c4e6",
+  eye_moon_engraving: 0.12, day_fade: 0.6,
+  moon_surface: "moon", eye_moon_surface: "eye",
 };
 
 const SUN_REFRESH_MS = 30000;
-const TERRAIN_OUTER = 800;      // the ridgelines reach this far; the far plane lies beyond
-const FAR_PLANE = 1200;
-// HDR radiance of the armillary's glow per unit of style.armillary.emissive_* (the tubes are a few
-// internal pixels wide, so the glow must stand well above the bloom threshold to bloom at all)
-const ARM_GLOW_DAY = 0.8, ARM_GLOW_NIGHT = 2.6;
-const ARM_RAYS_CATCH = 0.22;
+const TERRAIN_OUTER = 800;      // the ridgelines reach this far; the dome lies far beyond
+// HDR radiance of the dome per unit of style.armillary.emissive_*: by day it stays under the bloom
+// threshold (no bloom, like the daylight Moon); at night the gold rises well above it
+const ARM_GLOW_DAY = 1.6, ARM_GLOW_NIGHT = 1.5;
+const ARM_OWN_GAIN = 1.5;       // Astrolog's own colours (glyphs, orbs) against the rings
+const ARM_HALO_GAIN = 0.12;     // the dome's glow scattered in the fog, per unit of halo_day/halo_night
+const ARM_RAYS_CATCH = 0.22;    // share of the dome's glow that streams into the god rays
+const ARM_MIN_COV = 0.7;        // a stroke far thinner than a pixel still shows this much
+const GLYPH_RESPIN_DEG = 0.05;  // the glyphs are re-laid when the sky has turned this far
+const BODY_DIST = 0.5;          // sky bodies hang at this share of the dome radius (inside it, behind the land)
+const MOON_SUN = 2.4, EYE_SUN = 1.9;     // sunlight on the bodies (HDR)
+const EYE_NIGHT_GLOW = [0.26, 0.27, 0.29];   // the Eye-moon's own faint silver-blue light at night
+const EYE_HAZE_DEG = 7, MOON_HAZE_DEG = 2;   // they dissolve into the haze below these altitudes
+const EYE_LOWER_FADE = 0.85;                 // and the Eye-moon across its own lower part
+const GOLD_GLOW = "#c8d860";   // golden hour: the green-yellow glow near the horizon
+const CLOUD_LIT = "#f4f6fa", CLOUD_DARK = "#2c1a1c", CLOUD_RIM = "#ffb648";   // cloud colours (clouds pass)
 const NIGHT_MOTES = 60;         // dust motes at night (maps/style.json, time of day)
 const MOTE_PX = 2.5;            // a mote's size in internal pixels (2x2 after the PS1 snap)
 const BLOOM_WIDEN = 1.5;        // at night: level i weighs 1 + 1.5 i before normalising
-const CAM_AIM_Y = 0.4;     // share of the armillary's glow that streams into the god rays
+const CAM_AIM_Y = 0.4;          // the camera aims a little above the soul's centre
 const RAYS_BASE = 0.6;          // maps/style.json post_rays_strength default: the scene's ratio to it carries the dasha boost
 const SKY_GAIN_ZENITH = 1.6, SKY_GAIN_HORIZON = 1.4;
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
 function validObserver(o) {
   return o && isNum(o.lat) && isNum(o.lon) ? { lat: clamp(o.lat, -90, 90), lon: ((o.lon + 540) % 360) - 180 } : null;
@@ -154,6 +187,47 @@ export function solarPosition(date, lat, lon) {
 export function horizonVector(altDeg, azDeg) {
   const a = altDeg * RAD, z = azDeg * RAD;
   return [-Math.cos(z) * Math.cos(a), Math.sin(a), -Math.sin(z) * Math.cos(a)];
+}
+
+// The Moon's place for an observer and moment: the low-precision lunar ephemeris of the
+// Astronomical Almanac (the main periodic terms of Meeus' theory, about 0.3 degrees in longitude and
+// 0.2 in latitude), topocentric (parallax from the horizontal parallax), with refraction near the
+// horizon. lat, lon in degrees (east +). Returns { altitude, azimuth, lambda, beta, distance } (degrees;
+// distance in Earth radii).
+export function lunarPosition(date, lat, lon) {
+  const T = (julianDay(date) - 2451545.0) / 36525;
+  const sd = (a) => Math.sin(a * RAD), cd = (a) => Math.cos(a * RAD);
+  const lambda = 218.32 + 481267.881 * T + 6.29 * sd(135.0 + 477198.87 * T) - 1.27 * sd(259.3 - 413335.36 * T)
+    + 0.66 * sd(235.7 + 890534.22 * T) + 0.21 * sd(269.9 + 954397.74 * T) - 0.19 * sd(357.5 + 35999.05 * T)
+    - 0.11 * sd(186.5 + 966404.03 * T);
+  const beta = 5.13 * sd(93.3 + 483202.02 * T) + 0.28 * sd(228.2 + 960400.89 * T) - 0.28 * sd(318.3 + 6003.15 * T)
+    - 0.17 * sd(217.6 - 407332.21 * T);
+  const hp = 0.9508 + 0.0518 * cd(135.0 + 477198.87 * T) + 0.0095 * cd(259.3 - 413335.36 * T)
+    + 0.0078 * cd(235.7 + 890534.22 * T) + 0.0028 * cd(269.9 + 954397.74 * T);
+  const r = 1 / sd(hp);                                                   // Earth radii
+  const eps = 23.439 - 0.0130 * T;
+  // geocentric equatorial direction
+  const l = cd(beta) * cd(lambda);
+  const m = cd(eps) * cd(beta) * sd(lambda) - sd(eps) * sd(beta);
+  const n = sd(eps) * cd(beta) * sd(lambda) + cd(eps) * sd(beta);
+  // topocentric: subtract the observer's place on the Earth (unit radius) at the local sidereal time
+  const lst = gmstDeg(date) + lon;
+  const x = r * l - cd(lat) * cd(lst), y = r * m - cd(lat) * sd(lst), z = r * n - sd(lat);
+  const rt = Math.hypot(x, y, z);
+  const ra = Math.atan2(y, x) / RAD, dec = Math.asin(z / rt) / RAD;
+  const ha = (lst - ra) * RAD, decR = dec * RAD, latR = lat * RAD;
+  const sinAlt = Math.sin(latR) * Math.sin(decR) + Math.cos(latR) * Math.cos(decR) * Math.cos(ha);
+  let alt = Math.asin(clamp(sinAlt, -1, 1)) / RAD;
+  const az = ((Math.atan2(-Math.cos(decR) * Math.sin(ha), Math.sin(decR) * Math.cos(latR) - Math.cos(decR) * Math.sin(latR) * Math.cos(ha)) / RAD) + 360) % 360;
+  if (alt > -1) alt += 1.02 / Math.tan((alt + 10.3 / (alt + 5.11)) * RAD) / 60;   // refraction (Bennett)
+  return { altitude: alt, azimuth: az, lambda: ((lambda % 360) + 360) % 360, beta, distance: rt };
+}
+
+// The Sun's apparent ecliptic longitude, degrees (low precision, for the Moon's waxing or waning).
+function solarLongitude(date) {
+  const d = julianDay(date) - 2451545.0;
+  const L = 280.46 + 0.9856474 * d, g = (357.528 + 0.9856003 * d) * RAD;
+  return (((L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) % 360) + 360) % 360;
 }
 
 // Weights of the three palettes from the Sun's altitude (degrees).
@@ -238,6 +312,14 @@ uniform float u_starVis;      // style.time_of_day.<t>.star_visibility
 uniform float u_grahaVis;     // the chart's grahas: faint by day, full at night
 uniform float u_overcast;     // style.weather_overcast (the saturn veil)
 uniform vec3 u_overcastCol;   // the grey the overcast pulls the sky toward
+uniform float u_sunRadius;    // style.time_of_day.<t>.sun_diameter_deg / 2, radians
+uniform vec3 u_goldGlow;      // golden hour: the green-yellow glow low toward the Sun
+uniform float u_cloudPass;    // 0: the sky; 1: the clouds alone, premultiplied (drawn over the sky bodies)
+uniform float u_cloudDay;     // weight of the day's soft white banks low on the horizon
+uniform float u_cloudGold;    // weight of the golden hour's dark clouds rimmed in gold
+uniform vec3 u_cloudLit;      // the white of the day's banks
+uniform vec3 u_cloudDark;     // the golden hour's cloud bodies
+uniform vec3 u_cloudRim;      // their gold rims
 
 float hash31(vec3 p) {
     p = fract(p * vec3(0.1031, 0.1030, 0.0973) + u_starSeed);
@@ -245,10 +327,58 @@ float hash31(vec3 p) {
     return fract((p.x + p.y) * p.z);
 }
 
+float vnoise(vec3 p) {
+    vec3 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float n000 = hash31(i), n100 = hash31(i + vec3(1, 0, 0)), n010 = hash31(i + vec3(0, 1, 0)), n110 = hash31(i + vec3(1, 1, 0));
+    float n001 = hash31(i + vec3(0, 0, 1)), n101 = hash31(i + vec3(1, 0, 1)), n011 = hash31(i + vec3(0, 1, 1)), n111 = hash31(i + vec3(1, 1, 1));
+    return mix(mix(mix(n000, n100, f.x), mix(n010, n110, f.x), f.y), mix(mix(n001, n101, f.x), mix(n011, n111, f.x), f.y), f.z);
+}
+
+float cloudField(vec3 d, float stretch) {
+    vec3 p = vec3(d.x * 3.0 + u_time * 0.004, d.y * stretch, d.z * 3.0);
+    return 0.55 * vnoise(p) + 0.3 * vnoise(p * 2.3 + 7.1) + 0.15 * vnoise(p * 5.1 + 3.7);
+}
+
+// The clouds, premultiplied: soft white banks low on the horizon by day; dark clouds rimmed in gold,
+// streaking higher across the amber sky, at golden hour. Shading in a few flat steps, as the PS1 would.
+vec4 clouds(vec3 d) {
+    float up = d.y;
+    vec4 o = vec4(0.0);
+    if (u_cloudDay > 0.001) {
+        float band = smoothstep(0.01, 0.05, up) * (1.0 - smoothstep(0.1, 0.24, up));
+        float n = cloudField(d, 22.0);
+        float dens = clamp((n - 0.5) * 3.0 + band * 0.9 - 0.45, 0.0, 1.0) * band;
+        dens = floor(dens * 4.0 + 0.5) / 4.0;
+        vec3 c = u_cloudLit * mix(0.82, 1.0, smoothstep(0.0, 0.15, up));
+        float a = dens * 0.85 * u_cloudDay;
+        o += vec4(c * a, a);
+    }
+    if (u_cloudGold > 0.001) {
+        float band = smoothstep(0.02, 0.07, up) * (1.0 - smoothstep(0.16, 0.38, up));
+        float n = cloudField(vec3(d.x * 0.7, d.y, d.z * 0.7) + 2.0, 15.0);   // long, few, low streaks
+        float dens = clamp((n - 0.6) * 5.0, 0.0, 1.0) * band;
+        float body = step(0.22, dens);
+        float rim = step(0.1, dens) * (1.0 - body);                     // the cut edge catches the light
+        vec3 sunH = normalize(vec3(u_sunDir.x, 0.0, u_sunDir.z) + 1e-4);
+        float toward = max(dot(normalize(vec3(d.x, 0.0, d.z) + 1e-4), sunH), 0.0);
+        vec3 c = u_cloudDark * body + u_cloudRim * rim * (0.2 + 1.1 * pow(toward, 3.0));
+        float a = (body * 0.92 + rim * 0.85) * u_cloudGold;
+        o = o * (1.0 - a) + vec4(c * u_cloudGold, a);
+    }
+    return o;
+}
+
 void main() {
     vec4 wp = u_invViewProj * vec4(v_uv * 2.0 - 1.0, 1.0, 1.0);
     vec3 d = normalize(wp.xyz / wp.w - u_cameraPos);
     float up = d.y;
+    if (u_cloudPass > 0.5) {
+        vec4 cl = clouds(d);
+        cl *= 1.0 - 0.5 * u_veil;
+        o_colour = vec4(cl.rgb, cl.a);
+        return;
+    }
     vec3 c = mix(u_horizon, u_zenith, smoothstep(-0.02, 0.38, up));
 
     // stars: one candidate per cell of a 3D grid on the unit sphere
@@ -296,8 +426,11 @@ void main() {
 
     // the real Sun: a bright sky about it and its disc
     float sa = acos(clamp(dot(d, normalize(u_sunDir)), -1.0, 1.0));
-    c += u_sunGlow * (0.7 * exp(-pow(sa / 0.14, 2.0)) + 0.3 * exp(-sa / 0.6));
-    c = mix(c, u_sunDisc, smoothstep(0.011, 0.008, sa) * step(0.001, dot(u_sunDisc, vec3(1.0))));
+    c += u_sunGlow * (0.7 * exp(-pow(sa / max(0.14, u_sunRadius * 2.5), 2.0)) + 0.3 * exp(-sa / 0.6));
+    // golden hour: a green-yellow glow low over the horizon toward the Sun
+    vec3 sh = normalize(vec3(u_sunDir.x, 0.0, u_sunDir.z) + 1e-4);
+    c += u_goldGlow * exp(-max(up, 0.0) / 0.07) * smoothstep(-0.03, 0.0, up) * pow(max(dot(normalize(vec3(d.x, 0.0, d.z) + 1e-4), sh), 0.0), 3.0);
+    c = mix(c, u_sunDisc, smoothstep(u_sunRadius, u_sunRadius * 0.85, sa) * step(0.001, dot(u_sunDisc, vec3(1.0))));
     c = mix(c, u_overcastCol, u_overcast * 0.6 * smoothstep(-0.1, 0.4, up));
 
     if (up < 0.0) c *= mix(1.0, u_belowDim, smoothstep(0.0, -0.2, up));
@@ -327,7 +460,7 @@ void main() { o_colour = texture(u_src, v_uv) * u_gain; }
 `;
 
 export async function loadShaders(base) {
-  const names = ["ps1_vertex", "hologram_fragment", "metal_sheen", "afterimage_pass", "atmosphere_post"];
+  const names = ["ps1_vertex", "hologram_fragment", "metal_sheen", "afterimage_pass", "atmosphere_post", "firmament"];
   const out = {};
   await Promise.all(names.map(async (n) => {
     const r = await fetch(new URL(n + ".glsl", base));
@@ -362,14 +495,22 @@ export class SoulRenderer {
     this.observerOverride = validObserver(opts.observer);
     this.sun = null;
     this.sunAt = -Infinity;
-    this.view = null;
+    this.frame = null;          // the last frame's camera and transforms (regionAt)
+    // the view: "dome" (inside, the soul under the firmament) or "full" (the whole globe from
+    // outside); the change eases over style.armillary.full_view_seconds of wall-clock time
+    this.viewMode = null;
+    this.viewEase = { from: 0, to: 0, start: 0, dur: 0 };
+    this.viewOverride = opts.view === "full" || opts.view === "dome" ? opts.view : null;
+    this.surfaceOverride = {};
     this._buildPrograms(shaders);
     this._defaults();
     this.meshes = {
       body: new Mesh(gl, true), membrane: new Mesh(gl, true), inner: new Mesh(gl, true),
       familiar: new Mesh(gl, true), halo: new Mesh(gl), terrain: new Mesh(gl), plinth: new Mesh(gl), mist: new Mesh(gl),
-      armFixed: new Mesh(gl), armCelestial: new Mesh(gl), motes: new Mesh(gl, true),
+      domeFixed: new Mesh(gl, false, STROKE_LAYOUT), domeCelestial: new Mesh(gl, false, STROKE_LAYOUT),
+      domeGlyphs: new Mesh(gl, true, STROKE_LAYOUT), skyBody: new Mesh(gl), motes: new Mesh(gl, true),
     };
+    this.meshes.skyBody.upload(bodySphere(3));
     this.targets = null;
     this.res = null;
   }
@@ -390,6 +531,8 @@ export class SoulRenderer {
       sky: new Program(gl, FULLSCREEN_VS, SKY_FS, "sky"),
       depth: new Program(gl, DEPTH_VS, DEPTH_FS, "shadow depth"),
       copy: new Program(gl, FULLSCREEN_VS, COPY_FS, "copy"),
+      dome: new Program(gl, withDefines(src.firmament, ["DOME_VS"]), withDefines(src.firmament, ["DOME_FS"]), "dome (firmament DOME_*)"),
+      skyBody: new Program(gl, withDefines(src.firmament, ["BODY_VS"]), withDefines(src.firmament, ["BODY_FS"]), "sky bodies (firmament BODY_*)"),
     };
     this.emptyVao = gl.createVertexArray();
   }
@@ -494,39 +637,248 @@ export class SoulRenderer {
     return { sunAltitude: h.altitude, day: h.w.day, golden: h.w.golden, night: h.w.night };
   }
 
-  // scene.armillary (the chart sphere) as tube meshes, or rings from sky.frame and the band axis.
-  _armillary() {
-    const sc = this.scene, st = sc.style || {};
+  // style.armillary over the defaults, key by key
+  _armConfig(src) {
     const cfg = { ...ARMILLARY };
-    const src = st.armillary;
     if (src && typeof src === "object") {
       for (const k in ARMILLARY) {
         const v = src[k];
         if (typeof ARMILLARY[k] === "string" ? typeof v === "string" && v : isNum(v)) cfg[k] = v;
       }
     }
+    cfg.view = cfg.view === "full" ? "full" : "dome";
+    cfg.dome_radius = Math.max(TERRAIN_OUTER * 1.5, cfg.dome_radius);
+    cfg.full_view_distance = Math.max(1.2, cfg.full_view_distance);
+    return cfg;
+  }
+
+  _bodyConfig(src) {
+    const cfg = { ...SKY_BODIES, eye_moon_offset_deg: SKY_BODIES.eye_moon_offset_deg.slice() };
+    if (src && typeof src === "object") {
+      for (const k in SKY_BODIES) {
+        const v = src[k];
+        if (k === "eye_moon_offset_deg") { if (Array.isArray(v) && v.length === 2 && v.every(isNum)) cfg[k] = v.slice(); }
+        else if (k === "eye_moon_colour") { if (isHex(v)) cfg[k] = v; }
+        else if (typeof SKY_BODIES[k] === "string" ? typeof v === "string" && v : isNum(v)) cfg[k] = v;
+      }
+    }
+    return cfg;
+  }
+
+  // scene.armillary (the chart sphere) as the dome of the firmament: stroke meshes for the rings and
+  // ticks, discs for the graha orbs, and the glyph set; or rings from sky.frame and the band axis.
+  _armillary() {
+    const sc = this.scene, st = sc.style || {};
+    const cfg = this._armConfig(st.armillary);
     this.armCfg = cfg;
+    if (!this.viewMode) this._setViewNow(this.viewOverride || cfg.view);
     const sphere = sc.armillary && Array.isArray(sc.armillary.vertices) ? sc.armillary : null;
     const birth = validObserver(get(sc, "sky.observer", null));
     const lat = birth ? birth.lat : this.observer().lat;
     const pole = sphere && Array.isArray(sphere.celestial_pole) && sphere.celestial_pole.length === 3
       ? norm(sphere.celestial_pole) : norm([-Math.cos(lat * RAD), Math.sin(lat * RAD), 0]);
     this.armPole = pole;
-    const m = armillaryMesh(sphere, {
-      major: cfg.tube_major, minor: cfg.tube_minor, sides: cfg.tube_sides, orb: cfg.graha_orb, pole, eclipticPole: this.skyU.u_bandN,
+    const glyphs = sphere && sphere.glyphs && typeof sphere.glyphs === "object" ? sphere.glyphs : null;
+    this.armGlyphSet = glyphs;
+    const m = domeStrokes(sphere, {
+      major: cfg.line_width_deg, minor: cfg.minor_width_deg, orbDeg: cfg.orb_size_deg, pole, eclipticPole: this.skyU.u_bandN,
+      maxTris: cfg.max_triangles, reserveTris: 2400,
     });
-    this.meshes.armFixed.upload(m.fixed);
-    this.meshes.armCelestial.upload(m.celestial);
+    // graha orbs ride the celestial part, in Astrolog's colours (objects[].astrolog_colour)
+    const orbB = new StrokeBuilder();
+    for (const o of m.orbs) orbB.disc(o.pos, o.r, isHex(o.colour) ? hexToLinear(o.colour) : null, W_ORB);
+    const orbG = orbB.build();
+    const cel = {};
+    for (const k of ["pos", "other", "corner", "colour", "line"]) {
+      cel[k] = new Float32Array(m.celestial[k].length + orbG[k].length);
+      cel[k].set(m.celestial[k]); cel[k].set(orbG[k], m.celestial[k].length);
+    }
+    this.meshes.domeFixed.upload(m.fixed);
+    this.meshes.domeCelestial.upload(cel);
     this.armPick = m.pick;
     this.armOrbs = m.orbs;
-    this.armTris = m.tris;
+    this.armLineTris = m.tris + orbG.tris;
+    // the ecliptic frame for the sign glyphs: the sphere's own (lon0, lon90, pole), else the sky band
+    const E = sphere && sphere.ecliptic;
+    if (E && [E.lon0, E.lon90, E.pole].every((v) => Array.isArray(v) && v.length === 3)) {
+      this.armEcl = { lon0: norm(E.lon0), lon90: norm(E.lon90), pole: norm(E.pole) };
+    } else {
+      const N = this.skyU.u_bandN, U = this.skyU.u_bandU, Wd = this.skyU.u_bandW, l0 = -this.skyU.u_lon0 * RAD;
+      const lon0 = add(scale(U, Math.cos(l0)), scale(Wd, Math.sin(l0)));
+      this.armEcl = { lon0, lon90: cross(N, lon0), pole: N };
+    }
+    // the sign glyphs to draw: one per sign label (kind "sign", index 0-11), else all twelve
+    const idx = new Set();
+    for (const l of (sphere && Array.isArray(sphere.labels) ? sphere.labels : [])) {
+      if (l && l.kind === "sign" && Number.isInteger(l.index) && l.index >= 0 && l.index < 12) idx.add(l.index);
+    }
+    this.armSigns = idx.size ? [...idx].sort((x, y) => x - y) : [...Array(12).keys()];
+    this.armGlyphKey = null;
+    this.armGlyphPick = [];
+    this.armTris = this.armLineTris;
     // the moment the sphere shows: its birth time when the scene gives one, else the start of the
     // scene's as-of day (UTC); the celestial part turns from there at the sidereal rate
     const t0 = Date.parse((sphere && (sphere.birth_utc || sphere.utc)) || "");
     const asOf = Date.parse(String(sc.as_of || "").slice(0, 10) + "T00:00:00Z");
     this.armEpoch = isFinite(t0) ? { date: new Date(t0), lon: birth ? birth.lon : null }
       : { date: isFinite(asOf) ? new Date(asOf) : new Date(), lon: null };
+    this.bodyCfg = this._bodyConfig(st.sky_bodies);
+    this._bodySurfaces();
   }
+
+  // The glyphs (scene.armillary.glyphs): the sign glyphs on the ecliptic at each sign's centre and
+  // the graha glyphs beside their orbs, laid in the observer's frame for the sky's present turn, each
+  // upright for a viewer at the centre (its up toward the zenith), on the side of the ecliptic nearer
+  // the zenith. Seen from outside (the full view), the near side's glyphs are mirrored back so they
+  // read. Re-laid when the sky has turned GLYPH_RESPIN_DEG or the camera crosses the sphere.
+  _layGlyphs(spin, eyeUnit) {
+    const G = this.armGlyphSet;
+    if (!G) { this.armTris = this.armLineTris; return; }
+    const outside = len(eyeUnit) > 1;
+    const R = M4.rotAxis(this.armPole, spin);
+    const rot = (v) => { const r = M4.xform(R, [v[0], v[1], v[2], 0]); return [r[0], r[1], r[2]]; };
+    const cfg = this.armCfg, minor = cfg.minor_width_deg;
+    const Z = [0, 1, 0];
+    const tangentUp = (c, alt) => {
+      let u = sub(Z, scale(c, dot(Z, c)));
+      if (len(u) < 0.05) u = sub(alt, scale(c, dot(alt, c)));
+      return norm(u);
+    };
+    const flips = [];
+    const items = [];
+    const ecl = this.armEcl, eP = rot(ecl.pole);
+    const signs = G.signs && typeof G.signs === "object" ? G.signs : {};
+    const sCol = G.sign_colours && typeof G.sign_colours === "object" ? G.sign_colours : {};
+    for (const i of this.armSigns) {
+      const lines = signs[String(i + 1)];
+      if (!Array.isArray(lines)) continue;
+      const L = (15 + 30 * i) * RAD;
+      const p = norm(rot(add(scale(ecl.lon0, Math.cos(L)), scale(ecl.lon90, Math.sin(L)))));
+      const up0 = tangentUp(p, eP);
+      const side = norm(sub(eP, scale(p, dot(eP, p))));
+      const off = Math.tan((cfg.glyph_size_deg * 0.5 + 2.4) * RAD) * (dot(side, up0) >= 0 ? 1 : -1);
+      const c = norm(add(p, scale(side, off)));
+      items.push({ lines, c, size: cfg.glyph_size_deg, col: isHex(sCol[String(i + 1)]) ? hexToLinear(sCol[String(i + 1)]) : null, alt: eP });
+    }
+    const objs = G.objects && typeof G.objects === "object" ? G.objects : {};
+    for (const o of this.armOrbs || []) {
+      const lines = objs[o.name];
+      if (!Array.isArray(lines)) continue;
+      const p = rot(o.pos);
+      const up0 = tangentUp(p, eP);
+      const right = norm(cross(p, up0));
+      const c = norm(add(p, scale(right, Math.tan((o.r + cfg.graha_glyph_size_deg * 0.6) * RAD))));
+      items.push({ lines, c, size: cfg.graha_glyph_size_deg, col: isHex(o.colour) ? hexToLinear(o.colour) : null, alt: eP });
+    }
+    for (const it of items) flips.push(outside && dot(it.c, eyeUnit) > dot(it.c, it.c) ? 1 : 0);
+    const key = flips.join("");
+    if (this.armGlyphKey && this.armGlyphKey.key === key && Math.abs(spin - this.armGlyphKey.spin) < GLYPH_RESPIN_DEG * RAD) return;
+    const b = new StrokeBuilder();
+    const pick = [];
+    items.forEach((it, n) => {
+      const up = tangentUp(it.c, it.alt);
+      let right = norm(cross(it.c, up));
+      if (flips[n]) right = scale(right, -1);
+      glyphStrokes(b, it.lines, it.c, right, up, it.size, minor, it.col, W_GLYPH);
+      pick.push({ c: it.c, r: Math.tan(it.size * 0.6 * RAD) });
+    });
+    this.meshes.domeGlyphs.upload(b.build());
+    this.armGlyphPick = pick;
+    this.armGlyphKey = { key, spin };
+    this.armTris = this.armLineTris + b.tris;
+  }
+
+  // the surface maps of the sky bodies, from their painters (style.sky_bodies.*_surface, or
+  // setBodySurface): an equirectangular RGBA map each, sampled NEAREST
+  _bodySurfaces() {
+    const gl = this.gl;
+    this.bodyTex = this.bodyTex || {};
+    const B = this.bodyCfg;
+    const make = (name, def, w, h, opts) => {
+      const o = this.surfaceOverride[name];
+      let data = null, tw = w, th = h;
+      if (o && o.data instanceof Uint8Array && o.width * o.height * 4 === o.data.length) { data = o.data; tw = o.width; th = o.height; }
+      else {
+        const painter = typeof o === "function" ? o : BODY_PAINTERS[typeof o === "string" ? o : B[name + "_surface"]] || BODY_PAINTERS[def];
+        data = painter(w, h, this.seed, opts);
+      }
+      if (this.bodyTex[name]) gl.deleteTexture(this.bodyTex[name]);
+      this.bodyTex[name] = texture(gl, tw, th, { data, wrap: gl.REPEAT });
+    };
+    make("moon", "moon", 48, 24, {});
+    make("eye_moon", "eye", 192, 96, { colour: B.eye_moon_colour, engraving: B.eye_moon_engraving });
+  }
+
+  // Swap a sky body's surface: body "moon" | "eye_moon"; surface a painter name (geometry.js
+  // BODY_PAINTERS), a painter function (w, h, seed, opts) -> RGBA bytes, or {width, height, data};
+  // null returns to style.sky_bodies' choice.
+  setBodySurface(body, surface) {
+    if (body !== "moon" && body !== "eye_moon") return;
+    if (surface === null || surface === undefined) delete this.surfaceOverride[body];
+    else this.surfaceOverride[body] = surface;
+    if (this.scene) this._bodySurfaces();
+  }
+
+  // The real Moon for the observer and the clock (with the Sun, every 30 s), its phase from the real
+  // Sun, and the Eye-moon beside it at style.sky_bodies.eye_moon_offset_deg (+x right, +y up).
+  skyBodies() {
+    const h = this.hour();
+    if (h.bodies) return h.bodies;
+    const obs = h.observer, date = h.date;
+    const mp = lunarPosition(date, obs.lat, obs.lon);
+    const md = horizonVector(mp.altitude, mp.azimuth);
+    const cosE = clamp(dot(md, h.dir), -1, 1);
+    const elong = ((mp.lambda - solarLongitude(date)) % 360 + 360) % 360;
+    // the Eye-moon: offset from the Moon as the viewer sees it (up toward the zenith)
+    const cfg = this.bodyCfg || SKY_BODIES;
+    let up = sub([0, 1, 0], scale(md, md[1]));
+    if (len(up) < 1e-3) up = [1, 0, 0];
+    up = norm(up);
+    const right = norm(cross(md, up));
+    const [ox, oy] = cfg.eye_moon_offset_deg;
+    const ed = norm(add(md, add(scale(right, Math.tan(ox * RAD)), scale(up, Math.tan(oy * RAD)))));
+    const ealt = Math.asin(clamp(ed[1], -1, 1)) / RAD;
+    const eaz = ((Math.atan2(-ed[2], -ed[0]) / RAD) + 360) % 360;
+    const moonR = cfg.moon_diameter_deg / 2, eyeR = cfg.eye_moon_diameter_deg / 2;
+    h.bodies = {
+      moon: {
+        altitude: mp.altitude, azimuth: mp.azimuth, dir: md, radius_deg: moonR, visible: mp.altitude > -moonR,
+        illumination: (1 - cosE) / 2, waxing: elong < 180, elongation: Math.acos(cosE) / RAD, distance_earth_radii: mp.distance,
+      },
+      eye_moon: { altitude: ealt, azimuth: eaz, dir: ed, radius_deg: eyeR, visible: ealt > -eyeR, illumination: (1 - dot(ed, h.dir)) / 2 },
+    };
+    return h.bodies;
+  }
+
+  // ------------------------------------------------------------------ the view
+
+  _setViewNow(v) {
+    this.viewMode = v === "full" ? "full" : "dome";
+    const k = this.viewMode === "full" ? 1 : 0;
+    this.viewEase = { from: k, to: k, start: 0, dur: 0 };
+  }
+
+  // linear progress of the view change, 0 dome .. 1 full
+  _viewProgress() {
+    const e = this.viewEase;
+    if (e.dur <= 0) return e.to;
+    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+    return lerp(e.from, e.to, clamp((now - e.start) / e.dur, 0, 1));
+  }
+
+  // "dome": the soul under the firmament; "full": the camera eases out to full_view_distance x
+  // dome_radius and looks at the whole globe from outside; immediate skips the easing.
+  setView(v, immediate = false) {
+    v = v === "full" ? "full" : "dome";
+    const cur = this._viewProgress();
+    this.viewMode = v;
+    const to = v === "full" ? 1 : 0;
+    const secs = this.armCfg ? this.armCfg.full_view_seconds : ARMILLARY.full_view_seconds;
+    const dur = immediate ? 0 : Math.max(0, secs) * 1000 * Math.abs(to - cur);
+    this.viewEase = { from: cur, to, start: typeof performance !== "undefined" ? performance.now() : Date.now(), dur };
+  }
+
+  view() { return this.viewMode || "dome"; }
 
   // Sidereal turn of the celestial sphere since its epoch, radians about the pole (the sky turns
   // westward: a negative right-handed rotation about the north celestial pole).
@@ -562,10 +914,14 @@ export class SoulRenderer {
     const gl = this.gl;
     if (this.worldTex) return;
     const n = 32, data = new Uint8Array(n * n * 4), mist = new Uint8Array(n * n * 4);
+    // the plinth stone: slate blue-teal in quantised shades, veined with dusky rose-brown accents
+    const SLATE = [86, 112, 122], ROSE = [128, 88, 84];
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
       const v = 0.55 + 0.3 * noise3(x * 0.4, y * 0.4, 2) + 0.15 * noise3(x * 1.3, y * 1.3, 9);
-      const q = Math.floor(clamp(v, 0, 1) * 8) / 8;
-      data.set([q * 230, q * 230, q * 225, 255], (y * n + x) * 4);
+      const q = 0.55 + 0.45 * Math.floor(clamp(v, 0, 1) * 8) / 8;
+      const vein = Math.abs(noise3(x * 0.23, y * 0.31, 21) + 0.35 * noise3(x * 0.9, y * 0.9, 4)) < 0.09 ? 1 : 0;
+      const c = vein ? ROSE : SLATE;
+      data.set([c[0] * q * 1.25, c[1] * q * 1.25, c[2] * q * 1.25].map((u) => Math.min(255, u)).concat(255), (y * n + x) * 4);
       const dx = (x + 0.5) / n - 0.5, dy = (y + 0.5) / n - 0.5;
       const a = clamp(1 - Math.hypot(dx * 1.6, dy * 2.2) * 2, 0, 1) * (0.6 + 0.4 * noise3(x * 0.3, y * 0.3, 5));
       mist.set([255, 255, 255, Math.floor(a * 255)], (y * n + x) * 4);
@@ -596,6 +952,7 @@ export class SoulRenderer {
       if (!e || !Array.isArray(e.position)) continue;
       const d = norm(e.position);
       if (isNum(e.lon)) known.push({ d, lon: e.lon, beta: e.beta || 0 });
+      if (g === "Moon") continue;       // the real Moon is drawn at its real place (sky bodies)
       const size = ((e.size_deg || 2) * Math.PI) / 180;
       const disc = hexToLinear(e.disc_colour || "#ffffff", 1.4 * (e.brightness ?? 0.5) + 0.2);
       const glow = hexToLinear(e.glow_colour || e.disc_colour || "#ffffff", e.brightness ?? 0.5);
@@ -898,11 +1255,20 @@ export class SoulRenderer {
   // ------------------------------------------------------------------ picking
 
   // What lies under a point of the page (client coordinates): 'familiar', 'form' (the soul's
-  // body), 'metal' (near the soul's silhouette, where the planetary sheen lives), 'armillary',
+  // body), 'metal' (near the soul's silhouette, where the planetary sheen lives), 'armillary' (the
+  // dome's rings, ticks, orbs and glyphs, where they show), 'moon' and 'eye_moon' (the sky bodies),
   // 'base' (ground, plinth and hills: anything below the land's horizon), 'sky', or null when the
   // point is off the picture or nothing has been drawn yet. Uses the last frame's geometry.
   regionAt(clientX, clientY) {
-    const v = this.view;
+    try {
+      return this._regionAt(clientX, clientY);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  _regionAt(clientX, clientY) {
+    const v = this.frame;
     if (!v || !this.scene) return null;
     const canvas = this.canvas;
     const rect = typeof canvas.getBoundingClientRect === "function" ? canvas.getBoundingClientRect() : { left: 0, top: 0, width: canvas.width, height: canvas.height };
@@ -935,10 +1301,18 @@ export class SoulRenderer {
     const dir = norm(sub([far[0] / far[3], far[1] / far[3], far[2] / far[3]], o));
     const landT = this._landHit(o, dir);
 
-    // the armillary: near any of its lines or orbs, unless the land is in front
+    // the dome: near any of its visible lines, orbs or glyphs, unless the land is in front
     const arm = this._armillaryHit(v, project, pxPerUnitAt, px, py);
     if (arm !== null && arm < landT) return "armillary";
-    if (landT < Infinity || dir[1] < 0) return "base";
+    if (landT < Infinity) return "base";
+    // the sky bodies (directions; they hang beyond the land)
+    if (v.bodies) {
+      for (const k of ["moon", "eye_moon"]) {
+        const b = v.bodies[k];
+        if (b.visible && Math.acos(clamp(dot(dir, b.dir), -1, 1)) < b.radius_deg * RAD * 1.1) return k;
+      }
+    }
+    if (dir[1] < 0 && v.full < 0.5) return "base";
     return "sky";
   }
 
@@ -950,53 +1324,65 @@ export class SoulRenderer {
       const tp = (this.floorTop - o[1]) / dir[1];
       if (tp > 0 && Math.hypot(o[0] + dir[0] * tp, o[2] + dir[2] * tp) < pr) return tp;
     }
-    let t = 0.05, prev = 0;
-    while (t < TERRAIN_OUTER) {
+    // march only where the ray is over the land (inside the cylinder of radius TERRAIN_OUTER)
+    const a = dir[0] * dir[0] + dir[2] * dir[2], bq = o[0] * dir[0] + o[2] * dir[2];
+    const cq = o[0] * o[0] + o[2] * o[2] - TERRAIN_OUTER * TERRAIN_OUTER;
+    let t0 = 0, t1 = Infinity;
+    if (a > 1e-12) {
+      const disc = bq * bq - a * cq;
+      if (disc < 0) return Infinity;
+      const sq = Math.sqrt(disc);
+      t0 = Math.max(0, (-bq - sq) / a); t1 = (-bq + sq) / a;
+      if (t1 <= 0) return Infinity;
+    } else if (cq > 0) return Infinity;
+    let t = t0 + 0.05, prev = t0;
+    while (t < t1) {
       const p = add(o, scale(dir, t));
-      if (Math.hypot(p[0], p[2]) > TERRAIN_OUTER) break;
       if (p[1] < this.terrainH(p[0], p[2])) {
-        let a = prev, b = t;
+        let lo = prev, hi = t;
         for (let i = 0; i < 8; i++) {
-          const m = (a + b) / 2, q = add(o, scale(dir, m));
-          if (q[1] < this.terrainH(q[0], q[2])) b = m; else a = m;
+          const m = (lo + hi) / 2, q = add(o, scale(dir, m));
+          if (q[1] < this.terrainH(q[0], q[2])) hi = m; else lo = m;
         }
-        return (a + b) / 2;
+        return (lo + hi) / 2;
       }
       prev = t;
-      t += 0.05 + t * 0.02;
+      const h = Math.hypot(p[0], p[2]);
+      t += 0.05 + Math.min(t - t0, h) * 0.02 + (h > TERRAIN_OUTER * 0.5 ? 1 : 0);
     }
     return Infinity;
   }
 
-  // view depth (clip w) of the armillary part under (px, py), or null
+  // distance along the view ray of the dome part under (px, py), or null. Only the parts that show
+  // count: above the horizon fade in the dome view.
   _armillaryHit(v, project, pxPerUnitAt, px, py) {
     if (!this.armPick) return null;
+    const R = v.armR;
+    const minAlt = v.full > 0.5 ? -1 : Math.sin(Math.max(1, v.fade * 0.2) * RAD);
     let best = null;
+    const consider = (w) => { if (best === null || w < best) best = w; };
     const test = (list, M) => {
-      for (const line of list) {
-        const q = line.pts.map((p) => project(M4.xform(M, [p[0], p[1], p[2], 1])));
-        const n = line.closed ? q.length : q.length - 1;
-        for (let i = 0; i < n; i++) {
-          const a = q[i], b = q[(i + 1) % q.length];
-          if (!a || !b) continue;
-          const tol = Math.max(3, line.r * v.armR * pxPerUnitAt((a[2] + b[2]) / 2) * 2 + 2);
-          const d = segDist(px, py, a, b);
-          if (d.dist < tol) {
-            const w = lerp(a[2], b[2], d.t);
-            if (best === null || w < best) best = w;
-          }
-        }
+      for (const [A, B, wDeg] of list) {
+        const pa = M4.xform(M, [A[0], A[1], A[2], 1]), pb = M4.xform(M, [B[0], B[1], B[2], 1]);
+        if ((pa[1] + pb[1]) / (2 * R) < minAlt) continue;
+        const a = project(pa), b = project(pb);
+        if (!a || !b) continue;
+        const tol = Math.max(3, wDeg * RAD * R * pxPerUnitAt((a[2] + b[2]) / 2) + 2);
+        const d = segDist(px, py, a, b);
+        if (d.dist < tol) consider(lerp(a[2], b[2], d.t));
       }
     };
     test(this.armPick.fixed, v.armFixedM);
     test(this.armPick.celestial, v.armCelM);
-    for (const o of this.armOrbs || []) {
-      const M = o.fixed ? v.armFixedM : v.armCelM;
-      const c = project(M4.xform(M, [o.pos[0], o.pos[1], o.pos[2], 1]));
-      if (!c) continue;
-      const r = Math.max(4, o.r * v.armR * pxPerUnitAt(c[2]) * 1.5);
-      if (Math.hypot(px - c[0], py - c[1]) < r && (best === null || c[2] < best)) best = c[2];
-    }
+    const disc = (p, rUnit) => {
+      if (p[1] / R < minAlt) return;
+      const c = project(p);
+      if (!c) return;
+      const r = Math.max(4, rUnit * R * pxPerUnitAt(c[2]));
+      if (Math.hypot(px - c[0], py - c[1]) < r) consider(c[2]);
+    };
+    for (const ob of this.armOrbs || []) disc(M4.xform(v.armCelM, [ob.pos[0], ob.pos[1], ob.pos[2], 1]), Math.max(ob.r * RAD * 1.5, 0.004));
+    for (const g of this.armGlyphPick || []) disc(M4.xform(v.armFixedM, [g.c[0], g.c[1], g.c[2], 1]), g.r);
     return best;
   }
 
@@ -1022,18 +1408,37 @@ export class SoulRenderer {
     const angles = Array.isArray(P.cam_angles) && P.cam_angles.length ? P.cam_angles : ["regard"];
     const cut = P.cam_cut_interval_s > 0 ? Math.floor(t / P.cam_cut_interval_s) : 0;
     const angle = angles[cut % angles.length];
-    const blackout = P.cam_cut_interval_s > 0 && cut > 0 && (t % P.cam_cut_interval_s) < dt * (P.cut_blackout_frames || 1) ? 1 : 0;
+    const AR = this.armCfg;
+    const R = AR.dome_radius;
+    // the view: 0 inside the dome .. 1 the whole globe from outside (eased)
+    const F = easeInOut(this._viewProgress());
+    const blackout = F === 0 && P.cam_cut_interval_s > 0 && cut > 0 && (t % P.cam_cut_interval_s) < dt * (P.cut_blackout_frames || 1) ? 1 : 0;
     const A = { regard: [0, 6, 1], icon: [0, -6, 0.92], witness: [32, 12, 1.2], profile: [78, 4, 1], over: [18, 30, 1.1] }[angle] || [0, 6, 1];
-    const dist = (P.cam_distance || 4.5) * A[2];
-    const az = ((A[0] + Math.sin(t * 0.05) * 20 * Math.min(1, (P.cam_drift_deg_s || 1) / 2)) * Math.PI) / 180;
-    const el = (A[1] * Math.PI) / 180;
-    const eye = [Math.sin(az) * Math.cos(el) * dist, 0.1 + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist];
-    // aimed a little above the soul's centre: the soul stands in the lower middle of the frame and
-    // the armillary towers over the horizon behind it
-    const at = [0, CAM_AIM_Y, 0];
+    const dist0 = (P.cam_distance || 4.5) * A[2];
+    const drift = Math.sin(t * 0.05) * 20 * Math.min(1, (P.cam_drift_deg_s || 1) / 2);
+    const yaw = isNum(P.cam_yaw_deg) ? P.cam_yaw_deg : 0;
+    const az = (lerp(A[0], 0, F) + drift + yaw) * RAD;
+    const el0 = A[1] * RAD;
+    // inside: the soul in the lower middle of the frame, the camera aimed a little above its centre
+    const eyeDome = [Math.sin(az) * Math.cos(el0) * dist0, 0.1 + Math.sin(el0) * dist0, Math.cos(az) * Math.cos(el0) * dist0];
+    // aimed a little above the soul's centre, then lifted by dome_pitch_deg toward the vault
+    const aim0 = [0, CAM_AIM_Y, 0];
+    const f0 = norm(sub(aim0, eyeDome)), dAim = len(sub(aim0, eyeDome));
+    const pitch = clamp(AR.dome_pitch_deg, -30, 45) * RAD;
+    const pr = norm(cross(f0, [0, 1, 0])), pu = cross(pr, f0);
+    const atDome = add(eyeDome, scale(add(scale(f0, Math.cos(pitch)), scale(pu, Math.sin(pitch))), dAim));
+    // out: the same bearing, raised to full_view_elevation_deg, full_view_distance radii from the
+    // centre; the distance eases geometrically so the pull-back feels even
+    const rel0 = sub(eyeDome, atDome), d0 = len(rel0);
+    const elD = Math.asin(clamp(rel0[1] / d0, -1, 1));
+    const camDist = Math.exp(lerp(Math.log(d0), Math.log(AR.full_view_distance * R), F));
+    const camEl = lerp(elD, AR.full_view_elevation_deg * RAD, F);
+    const at = scale(atDome, 1 - F);
+    const eye = F > 0 ? add(at, [Math.sin(az) * Math.cos(camEl) * camDist, Math.sin(camEl) * camDist, Math.cos(az) * Math.cos(camEl) * camDist]) : eyeDome;
     const view = M4.lookAt(eye, at, [0, 1, 0]);
     const fovy = ((P.cam_fov_deg || 50) * Math.PI) / 180;
-    const proj = M4.persp(fovy, W / H, 0.05, FAR_PLANE);
+    const near = Math.max(0.05, camDist * 0.0025), far = len(eye) + R * 1.1;
+    const proj = M4.persp(fovy, W / H, near, far);
     const vp = M4.mul(proj, view);
     const invVP = M4.invert(vp);
 
@@ -1067,20 +1472,18 @@ export class SoulRenderer {
       return md && isHex(md.colour) ? mix3(tod.fog_mid, hexToLinear(md.colour), 0.15) : tod.fog_mid;
     })();
 
-    // ---- the armillary: colour, glow and fog cap blended by the same weights; turning at the
-    // sidereal rate about the celestial pole; breathing
-    const AR = this.armCfg;
+    // ---- the dome of the firmament: colour, glow and opacity blended by the same weights; centred
+    // on the soul at dome_radius; turning at the sidereal rate about the celestial pole; breathing
     const aDay = w.day + 0.5 * w.golden, aNight = w.night + 0.5 * w.golden;
     const armCol = add(scale(hexToLinear(AR.colour_day), aDay), scale(hexToLinear(AR.colour_night), aNight));
     const armBreath = 1 + AR.breath_depth * Math.sin(t * AR.breath_hz * Math.PI * 2);
     const armEmit = (AR.emissive_day * aDay * ARM_GLOW_DAY + AR.emissive_night * aNight * ARM_GLOW_NIGHT) * armBreath;
-    const armHalo = scale(armCol, (AR.halo_day * aDay + AR.halo_night * aNight) * armBreath);
-    const armFogCap = clamp(AR.fog_cap_day * aDay + AR.fog_cap_night * aNight, 0, 1);
-    const armEl = AR.centre_elevation_deg * RAD;
-    const armAz = AR.azimuth_offset_deg * RAD;
-    const armC = [AR.distance * Math.cos(armEl) * Math.sin(armAz), AR.distance * Math.sin(armEl), -AR.distance * Math.cos(armEl) * Math.cos(armAz)];
-    const armFixedM = M4.ts(armC, AR.radius);
-    const armCelM = M4.mul(armFixedM, M4.rotAxis(this.armPole, this._armSpin(hour.observer)));
+    const armHalo = scale(armCol, (AR.halo_day * aDay + AR.halo_night * aNight) * armBreath * ARM_HALO_GAIN);
+    const armOpacity = AR.opacity_day * aDay + AR.opacity_night * aNight;
+    const armSpin = this._armSpin(hour.observer);
+    const armFixedM = M4.ts([0, 0, 0], R);
+    const armCelM = M4.mul(armFixedM, M4.rotAxis(this.armPole, armSpin));
+    this._layGlyphs(armSpin, scale(eye, 1 / R));
 
     // ---- 1. shadow map from the key light
     const lightView = M4.lookAt(scale(keyDir, 25), [0, 0, 0], Math.abs(keyDir[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0]);
@@ -1121,18 +1524,86 @@ export class SoulRenderer {
     gl.depthMask(false);
     gl.bindVertexArray(this.emptyVao);
     const bgTint = clamp(get(sc, "sky.background.tint_amount", 0) || 0, 0, 1);
-    const sunAbove = smooth(-1.0, 1.0, hour.altitude);
+    const sunAbove = smooth(-tod.sun_diameter_deg * 0.5, tod.sun_diameter_deg * 0.5, hour.altitude);
+    const sunGold = w.golden / Math.max(1e-3, w.golden + w.day);         // the red disc glows, not blazes
+    const cloudDay = w.day * (1 - F) * (1 - 0.6 * overcast), cloudGold = w.golden * (1 - F);
     this.prog.sky.use().set({
       ...this.skyU, u_invViewProj: invVP, u_cameraPos: eye, u_time: t, u_detail: get(sc, "clarity.sky_detail", 0.7),
       u_zenith: scale(mix3(tod.sky_zenith, this.skyU.u_zenith, bgTint), SKY_GAIN_ZENITH),
       u_horizon: scale(mix3(tod.sky_horizon, this.skyU.u_horizon, bgTint), SKY_GAIN_HORIZON),
       u_starVis: tod.star_visibility, u_grahaVis: lerp(0.3, 1, tod.star_visibility),
       u_bandOpacity: this.skyU.u_bandOpacity * lerp(0.35, 1, tod.star_visibility),
-      u_sunDir: hour.dir, u_sunDisc: scale(tod.key_colour, 14 * sunAbove * (1 - 0.85 * overcast)),
+      u_sunDir: hour.dir, u_sunDisc: scale(tod.sun_disc_colour, lerp(14, 3.2, sunGold) * sunAbove * (1 - 0.85 * overcast)),
+      u_sunRadius: Math.max(0.2, tod.sun_diameter_deg) * 0.5 * RAD, u_cloudPass: 0,
+      u_goldGlow: scale(hexToLinear(GOLD_GLOW), 0.9 * w.golden * (1 - overcast)),
+      u_cloudDay: cloudDay, u_cloudGold: cloudGold, u_cloudLit: scale(hexToLinear(CLOUD_LIT), 1.25),
+      u_cloudDark: hexToLinear(CLOUD_DARK, 0.9), u_cloudRim: hexToLinear(CLOUD_RIM, 2.2),
       u_sunGlow: scale(tod.key_colour, 0.55 * smooth(-6, 2, hour.altitude) * (1 - w.night) * (1 - 0.6 * overcast)),
       u_overcast: overcast, u_overcastCol: scale(mix3(fogMid, tod.sky_horizon, 0.5), 1.2),
+      u_belowDim: lerp(this.skyU.u_belowDim, 1, F),
     }).tex({ u_naks: this.naksTex }, this.def);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // the sky bodies: the real Moon and the Eye-moon, hung in the sky about the camera behind the
+    // land (which is drawn over them), lit by the real Sun
+    const bodies = this.skyBodies();
+    const BC = this.bodyCfg;
+    const bodyVis = (1 - F) * (1 - 0.85 * overcast);
+    if (bodyVis > 0.01) {
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+      const Bp = this.prog.skyBody.use().set({
+        u_viewProj: vp, u_internalRes: res, u_snapPx: P.snap_px ?? 1, u_sunDir: hour.dir,
+        u_day: aDay, u_dayFade: clamp(BC.day_fade, 0, 1), u_eye: eye,
+      });
+      const north = this.armPole;
+      // oriented with longitude 0 toward the viewer and up toward `upRef` (the Moon: the celestial
+      // pole; the Eye-moon: the zenith, so its eye stands level)
+      const place = (b, rDeg, spinAng, upRef) => {
+        const D = R * BODY_DIST, r = D * Math.tan(rDeg * RAD);
+        const X = scale(b.dir, -1);
+        let Y = sub(upRef, scale(X, dot(upRef, X)));
+        Y = len(Y) < 1e-3 ? perpTo3(X) : norm(Y);
+        let Z = cross(X, Y);
+        const c = Math.cos(spinAng), sn = Math.sin(spinAng);
+        const X2 = add(scale(X, c), scale(Z, sn)), Z2 = sub(scale(Z, c), scale(X, sn));
+        const C = add(eye, scale(b.dir, D));
+        const m = new Float32Array([X2[0] * r, X2[1] * r, X2[2] * r, 0, Y[0] * r, Y[1] * r, Y[2] * r, 0, Z2[0] * r, Z2[1] * r, Z2[2] * r, 0, C[0], C[1], C[2], 1]);
+        return m;
+      };
+      const vis = (b) => bodyVis * smooth(-b.radius_deg, b.radius_deg * 0.5, b.altitude);
+      const draw = (b, tex, upRef, u) => {
+        Bp.set({ u_model: place(b, b.radius_deg, 0, upRef), u_bodyDir: b.dir, u_radiusDeg: b.radius_deg, u_vis: vis(b), ...u })
+          .tex({ u_surface: tex }, this.def);
+        this.meshes.skyBody.draw();
+      };
+      // the Eye-moon first: the real Moon is the nearer body and passes in front of it
+      if (bodies.eye_moon.visible) {
+        // at night it is a faint silver-blue: less sunlight, its blue drawn toward silver
+        const eSun = EYE_SUN * (1 - 0.55 * w.night), sil = w.night;
+        draw(bodies.eye_moon, this.bodyTex.eye_moon, [0, 1, 0], {
+          u_sunCol: [eSun, eSun, eSun], u_ambient: [0.02, 0.025, 0.035],
+          u_tint: [1 + 0.35 * sil, 1 + 0.12 * sil, 1 - 0.12 * sil],
+          u_glow: scale(EYE_NIGHT_GLOW, aNight), u_hazeDeg: EYE_HAZE_DEG, u_lowerFade: EYE_LOWER_FADE,
+        });
+      }
+      if (bodies.moon.visible) {
+        draw(bodies.moon, this.bodyTex.moon, north, {
+          u_sunCol: [MOON_SUN, MOON_SUN, MOON_SUN], u_ambient: [0.025, 0.028, 0.035], u_tint: [0.92, 0.95, 1.05],
+          u_glow: [0, 0, 0], u_hazeDeg: MOON_HAZE_DEG, u_lowerFade: 0,
+        });
+      }
+      gl.disable(gl.BLEND);
+    }
+    // the clouds, over the sky and the bodies (the Eye-moon's foot sinks behind the banks)
+    if (cloudDay + cloudGold > 0.001) {
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
+      gl.bindVertexArray(this.emptyVao);
+      this.prog.sky.use().set({ u_cloudPass: 1 });
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      this.prog.sky.set({ u_cloudPass: 0 });
+      gl.disable(gl.BLEND);
+    }
     gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true);
     gl.depthFunc(gl.LESS);
@@ -1148,31 +1619,49 @@ export class SoulRenderer {
       u_skyZenith: ambSky, u_skyGround: ambGround, u_figurePos: [0, 0, 0],
       u_figureLight: scale(halo, selfLight * 2.0), u_figureLightRadius: P.world_figure_light_radius ?? 2.5,
       u_mistScroll: P.weather_wind || [0.3, 0], u_emissive: 0, u_alphaCut: 0.5, u_mistCard: 0,
-      u_landmark: 0, u_ridgeFrom: 1e6, u_ridgeDark: 1, u_mote: 0,
+      u_ridgeFrom: 1e6, u_ridgeDark: 1, u_mote: 0, u_haze: [0, 0, 0, 0],
     };
     const W0 = this.prog.world.use().set(worldBase);
     W0.set({ u_rimColour: scale(rimCol, 0.5) });
-    W0.set({ u_model: M4.ident(), u_albedoTint: [0.62, 0.6, 0.55], u_ridgeFrom: this.terrainSize * 0.5, u_ridgeDark: 0.35 })
+    // from the full view the fog is gone, so the land wears a haze of its own and reads as land
+    // under the globe rather than a hole in it
+    const landHaze = [...scale(tod.fog_far, 1.3), 0.7 * F];
+    W0.set({ u_model: M4.ident(), u_albedoTint: [0.62, 0.6, 0.55], u_ridgeFrom: this.terrainSize * 0.5, u_ridgeDark: 0.35, u_haze: landHaze })
       .tex({ u_tex: this.groundTex, u_shadowMap: this.shadow.depth }, this.def);
     this.meshes.terrain.draw();
-    W0.set({ u_albedoTint: [0.62, 0.6, 0.58], u_ridgeFrom: 1e6, u_ridgeDark: 1 }).tex({ u_tex: this.worldTex, u_shadowMap: this.shadow.depth }, this.def);
+    W0.set({ u_albedoTint: [0.72, 0.72, 0.72], u_ridgeFrom: 1e6, u_ridgeDark: 1, u_haze: landHaze }).tex({ u_tex: this.worldTex, u_shadowMap: this.shadow.depth }, this.def);
     this.meshes.plinth.draw();
-    // the armillary: far behind the soul, lit and glowing, PS1-snapped like the world
-    W0.set({ u_landmark: 1, u_model: armFixedM, u_albedoTint: armCol, u_emissive: armEmit, u_alphaCut: 0 });
-    this.meshes.armFixed.draw();
-    W0.set({ u_model: armCelM });
-    this.meshes.armCelestial.draw();
-    W0.set({ u_landmark: 0, u_model: M4.ident(), u_emissive: 0, u_alphaCut: 0.5 });
+    // the dome of the firmament: beyond the land (depth tested, no depth write), added in HDR; its
+    // coverage goes into the scene alpha through MAX as the landmark mask
+    gl.enable(gl.BLEND);
+    gl.blendEquationSeparate(gl.FUNC_ADD, gl.MAX);
+    gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ONE, gl.ONE);
+    gl.depthMask(false);
+    const Dp = this.prog.dome.use().set({
+      u_viewProj: vp, u_internalRes: res, u_snapPx: P.snap_px ?? 1, u_radius: R, u_pxPerUnit: 0.5 * H * proj[5],
+      u_minPx: AR.min_stroke_px, u_minDiscPx: 1.5, u_ringCol: armCol, u_emit: armEmit, u_ownGain: ARM_OWN_GAIN,
+      u_opacity: armOpacity, u_fadeDeg: AR.horizon_fade_deg, u_full: F, u_scatter: clamp(AR.sky_scatter_day, 0, 1) * aDay,
+      u_skyZenith: scale(mix3(tod.sky_zenith, this.skyU.u_zenith, bgTint), SKY_GAIN_ZENITH),
+      u_skyHorizon: scale(mix3(tod.sky_horizon, this.skyU.u_horizon, bgTint), SKY_GAIN_HORIZON), u_minCov: ARM_MIN_COV,
+    });
+    Dp.set({ u_model: armFixedM });
+    this.meshes.domeFixed.draw();
+    this.meshes.domeGlyphs.draw();
+    Dp.set({ u_model: armCelM });
+    this.meshes.domeCelestial.draw();
+    gl.blendEquation(gl.FUNC_ADD);
+    gl.disable(gl.BLEND);
+    gl.depthMask(true);
     // mist cards: premultiplied, no depth write; the scene alpha (the landmark mask) is kept
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
     gl.depthMask(false);
-    W0.set({ u_mistCard: 1, u_alphaCut: 0.0, u_albedoTint: [clamp((P.weather_mist ?? 0.3) * 1.5, 0, 1), 1, 1] })
+    W0.use().set({ u_haze: [0, 0, 0, 0], u_mistCard: 1, u_alphaCut: 0.0, u_albedoTint: [clamp((P.weather_mist ?? 0.3) * 1.5, 0, 1), 1, 1] })
       .tex({ u_tex: this.mistTex, u_shadowMap: this.shadow.depth }, this.def);
     this.meshes.mist.draw();
     // dust motes: a few hundred 2-pixel specks drifting on the wind around the soul, catching the
     // key light; style.weather_mote_count by day, thinning toward 60 at night
-    const moteN = Math.round(lerp(P.weather_mote_count ?? 160, NIGHT_MOTES, w.night));
+    const moteN = F > 0.5 ? 0 : Math.round(lerp(P.weather_mote_count ?? 160, NIGHT_MOTES, w.night) * (1 - F));
     if (moteN > 0) {
       this.meshes.motes.upload(this._motes(moteN, t, eye, view, P, res, fovy));
       gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
@@ -1189,20 +1678,19 @@ export class SoulRenderer {
     gl.disable(gl.DEPTH_TEST);
     gl.bindVertexArray(this.emptyVao);
     const fogGlow = P.fog_glow || {};
+    const clearOut = Math.pow(1 - F, 3);      // the fog thins as the camera leaves, so the globe reads
     this.prog.fog.use().set({
-      u_invViewProj: invVP, u_cameraPos: eye, u_fogDensity: P.atmo_fog_density ?? 0.05,
+      u_invViewProj: invVP, u_cameraPos: eye, u_fogDensity: (P.atmo_fog_density ?? 0.05) * clearOut,
       u_fogFalloff: P.atmo_fog_height_falloff ?? 0.3, u_fogBaseY: P.atmo_fog_base_y ?? this.ground,
       u_fogNear: tod.fog_near, u_fogMid: fogMid, u_fogFar: tod.fog_far, u_fogMidDist: P.atmo_fog_mid_dist ?? 12,
-      u_fogFarDist: P.atmo_fog_far_dist ?? 45, u_skyDist: P.world_draw_distance ?? 70, u_skyVeil: P.sky_veil ?? 0.4,
+      u_fogFarDist: P.atmo_fog_far_dist ?? 45, u_skyDist: P.world_draw_distance ?? 70, u_skyVeil: (P.sky_veil ?? 0.4) * clearOut,
       u_sunDir: keyDir,
       u_inscatter: scale(mix3(hexToLinear(P.atmo_inscatter_colour || "#cc8a44"), tod.key_colour, 0.5), 0.8 * keyI / 2.2),
       u_inscatterPow: P.atmo_inscatter_power ?? 12, u_glowDir: fogGlow.dir || [0, 0, -1],
       u_glowColour: hexToLinear(fogGlow.colour || "#8fb9b5", fogGlow.intensity ?? 0.5),
       u_figurePos: [0, 0, 0], u_figureGlow: scale(halo, selfLight * (P.atmo_figure_scatter ?? 0.25)),
       u_figureGlowRadius: P.atmo_figure_scatter_radius ?? 1.8,
-      u_lmFogCap: armFogCap, u_lmSinkTop: this.ground + 0.22 * AR.radius, u_lmSinkBottom: this.ground - 0.02 * AR.radius,
-      u_lmBaseY: this.ground, u_lmTopY: armC[1] + AR.radius, u_lmTopShare: clamp(AR.fog_top_share, 0, 1),
-      u_lmCentre: armC, u_lmRadius: AR.radius, u_lmGlow: armHalo, u_lmHazeDark: 0.35 * aDay,
+      u_domeGlow: scale(armHalo, clearOut),
     }).tex({ u_scene: T.scene.tex[0], u_depth: T.scene.depth }, this.def);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -1395,7 +1883,7 @@ export class SoulRenderer {
       u_lightUV: lightUV, u_lightFacing: smooth(0, 0.3, dot(fwd, keyDir)), u_rayColour: scale(tod.key_colour, 1.6),
       u_threshold: P.post_rays_threshold ?? 0.9, u_trailCatch: P.post_rays_trail_catch ?? 0.2,
       u_density: P.post_rays_density ?? 0.85, u_decay: P.post_rays_decay ?? 0.965,
-      u_exposure: tod.rays_strength * ((P.post_rays_strength ?? RAYS_BASE) / RAYS_BASE),
+      u_exposure: tod.rays_strength * ((P.post_rays_strength ?? RAYS_BASE) / RAYS_BASE) * (1 - F),   // no shafts from the full view
       u_mist: P.weather_mist ?? 0.3, u_landmarkCatch: ARM_RAYS_CATCH,
     }).tex({ u_composite: composite, u_depth: T.scene.depth, u_trail: trail, u_landmark: T.fog.tex[0] }, this.def);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -1485,9 +1973,9 @@ export class SoulRenderer {
       gl.disable(gl.CULL_FACE);
       gl.disable(gl.DEPTH_TEST);
     }
-    this.view = {
+    this.frame = {
       vp, invVP, eye, res: [W, H], box: [dx, dy, dw, dh], fovy, bodyModel, membraneW: S.membraneW, bodyW: S.bodyW,
-      armFixedM, armCelM, armR: AR.radius,
+      armFixedM, armCelM, armR: R, full: F, fade: AR.horizon_fade_deg, bodies: bodyVis > 0.01 ? bodies : null,
     };
     this.frameNo++;
     this.lastStage = stageName(e);
@@ -1495,6 +1983,10 @@ export class SoulRenderer {
 }
 
 // ------------------------------------------------------------------ picking helpers
+
+function perpTo3(n) {
+  return norm(cross(n, Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+}
 
 // Is the point inside any projected triangle of a mesh (positions: un-indexed xyz), with the
 // projected outline scaled by k about the projection of the model's origin?
