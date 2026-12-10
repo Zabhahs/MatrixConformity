@@ -167,8 +167,26 @@ schema and write-up generator.
     (wisdom).
   - **Animus:** man of physical power → man of action → man of the word → man of meaning.
 - **Reads:** stage, polarity (masculine ↔ feminine continuum) and Jungian type (the eight
-  type modes). A male subject is read on the anima spread, a female subject on the animus
-  spread.
+  type modes). Both stage spreads are scored for every subject.
+- **Inputs:** sex at birth, gender identity, partner preference (attraction to men and to
+  women), and gender-role compliance (the self-rated polarity read against the gender
+  identity).
+- **Routing** (research: [research/anima-animus-routing.md](research/anima-animus-routing.md)).
+  Three figure determinations are stored:
+  - **Classical:** opposite of sex at birth (Jung, Emma Jung, von Franz).
+  - **Compensatory:** opposite of the conscious gender position, taken from the self-rated
+    polarity, or from gender identity when the polarity is in the neutral band or missing
+    (Jung CW 6 and CW 9ii; Young-Eisendrath; Colman).
+  - **Eros:** the gender of the desired partner (Walker's Double; Hopcke).
+
+  The **operative figure** is the one on which compensatory and eros agree; if the compensatory
+  figure is undetermined, the eros figure; if the two diverge, the compensatory figure, with
+  the divergence flagged. *Proposed, pending owner ratification:* compensatory over eros when
+  they diverge, and the compensatory figure following the conscious attitude (so it flips for a
+  subject whose compliance crosses the neutral band) rather than gender identity alone. Under
+  these rules a straight trans woman's operative figure is the animus, a gender-conforming gay
+  man's is the anima with a masculine eros figure, and a non-conforming gay man's is the
+  animus.
 - **Instruments evaluated:**
   - **Anima-Animus Continuum Scale** (Chow & Jeffery, 2018, *Education*). Six items on an
     11-point scale, unidimensional, 86% of variance explained, internal consistency .964.
@@ -191,8 +209,9 @@ schema and write-up generator.
   3. **Integration:** how far the contrasexual image has moved from projection to
      integration, anchored on attachment style, emotional intelligence and ego-development
      stage.
-- **Output:** the three axes, plus a stage distribution across the four stages derived from
-  them, so the profile can show transitions between stages.
+- **Output:** the three axes; a stage distribution across the four stages for each figure,
+  so the profile can show transitions between stages; and the classical, compensatory, eros
+  and operative figure determinations with the divergence flag.
 
 ### 2.7 Empathy: Cognitive vs. Affective (QCAE)
 
