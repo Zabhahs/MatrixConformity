@@ -9,6 +9,8 @@ import base64
 import hashlib
 import hmac
 import os
+import secrets
+import sys
 import threading
 import time
 
@@ -71,3 +73,39 @@ class RateLimiter:
             for key in (("client", client), ("all",)):
                 self.hits[key].append(now)
             return 0
+
+
+# ---- a generated passphrase when none is configured ---------------------------------------------
+HASH_FILE = "owner_pass_hash"
+_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"  # no 0/o, 1/l/i
+
+
+def generate(groups=5, size=4):
+    return "-".join("".join(secrets.choice(_ALPHABET) for _ in range(size)) for _ in range(groups))
+
+
+def bootstrap(data_dir, out=None):
+    """When MC_OWNER_PASS_HASH is not set (and the development login is off): use the hash stored in
+    <data_dir>/owner_pass_hash, or make a passphrase, store only its hash there, and print the
+    passphrase once to the terminal. Returns (hash, created)."""
+    path = os.path.join(data_dir, HASH_FILE)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            stored = f.read().strip()
+        parse(stored)
+        return stored, False
+    p = generate()
+    stored = make_hash(p)
+    os.makedirs(data_dir, exist_ok=True)
+    tmp = path + ".tmp"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(stored + "\n")
+    os.replace(tmp, path)
+    out = out or sys.stderr
+    bar = "=" * 72
+    out.write("\n%s\n  MC_OWNER_PASS_HASH is not set, so a one-time owner passphrase was generated:\n\n"
+              "      %s\n\n  Sign in with it (\"Owner access\"). It is shown only now: only its hash is kept,\n"
+              "  in %s\n  To get a new one, delete that file and restart the server.\n%s\n\n" % (bar, p, path, bar))
+    out.flush()
+    return stored, True

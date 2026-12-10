@@ -11,9 +11,11 @@ give that layer each namespace's station and route and an observation's provenan
     s.append("A", "qcae", {"observation": {...}, "values": {...}})
     snap = s.snapshot("A", "2026-12-10")          # profile.schema.json document
 """
+import contextlib
 import json
 
 from . import db, export, ingest
+from .adapter import begin_write
 from .registry import Registry
 
 PROVENANCE_FIELDS = ("observed_at", "confidence", "retake_count", "rater", "source", "instrument",
@@ -24,19 +26,47 @@ class Store:
     def __init__(self, path):
         self.conn = db.open_store(path)
         self.reg = Registry(self.conn)
+        self._tx = False
 
     def close(self):
         self.conn.close()
+
+    @contextlib.contextmanager
+    def transaction(self):
+        """Every append and ingest inside the block is stored together or not at all (one pipeline
+        stage: a scorer's takes, or a set of key observations)."""
+        if self._tx:
+            yield self
+            return
+        self._tx = True
+        try:
+            begin_write(self.conn)
+            yield self
+        except BaseException:
+            self.conn.rollback()
+            self.reg = Registry(self.conn)  # drop axes registered in the rolled-back transaction
+            raise
+        finally:
+            self._tx = False
+        self.conn.commit()
 
     def append(self, subject_id, namespace, observation):
         """Store one observation document ({"observation", "values", ...}) for namespace.
         Returns the stored observation ids (history takes and key observations included)."""
         ing = ingest.ingest(self.conn, self.reg, observation, "observation", subject_id, module=namespace,
-                            origin="Store.append")
+                            origin="Store.append", commit=not self._tx)
         return [self._uid(i) for i in ing.observation_ids]
 
+    def append_keys(self, subject_id, namespace, items, origin="Store.append_keys"):
+        """Store [(key, value, observation meta)] as key observations only, in one transaction."""
+        with self.transaction():
+            ing = ingest.Ingestor(self.conn, self.reg, origin)
+            for k, v, meta in items:
+                ing.store(subject_id, namespace, meta, {k: v}, role="key")
+            return [self._uid(i) for i in ing.observation_ids]
+
     def ingest(self, doc, kind="auto", subject_id=None, **opts):
-        return ingest.ingest(self.conn, self.reg, doc, kind, subject_id, **opts)
+        return ingest.ingest(self.conn, self.reg, doc, kind, subject_id, commit=not self._tx, **opts)
 
     def snapshot(self, subject_id, as_of=None, strict=True):
         snap, _report, _ids = export.build(self.conn, subject_id, as_of, strict=strict, reg=self.reg)

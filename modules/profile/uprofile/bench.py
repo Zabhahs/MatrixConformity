@@ -125,9 +125,17 @@ def run(snapshots, subjects=1000):
                           (s,) + hdr(o) + tuple(v if isinstance(v, (int, float, str)) or v is None else json.dumps(v)
                                                 for v in vals.values()))
 
+    def narrow_indexed(c):
+        narrow(c)
+        c.execute("CREATE INDEX value_by_axis ON value (axis_id, num)")
+
     n_values = sum(len(v) for _, _, v in obs)
     res = {"subjects": subjects, "observations_per_subject": len(obs), "values_per_subject": n_values, "bytes": {}}
     for name, fn in (("narrow", narrow), ("eav", eav), ("json", jsondoc), ("wide", wide)):
         b = _size(fn)
         res["bytes"][name] = {"total": b, "per_subject": round(b / subjects), "per_value": round(b / (subjects * n_values), 1)}
+    # the population index value(axis_id, num), which the store creates (migration 2)
+    extra = _size(narrow_indexed) - res["bytes"]["narrow"]["total"]
+    res["index_value_by_axis"] = {"total": extra, "per_subject": round(extra / subjects),
+                                  "share_of_narrow": round(extra / res["bytes"]["narrow"]["total"], 3)}
     return res

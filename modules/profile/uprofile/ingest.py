@@ -23,6 +23,7 @@ import hashlib
 import json
 from datetime import date, datetime, timezone
 
+from .adapter import begin_write
 from .db import now_iso
 from .registry import RegistryError
 
@@ -445,15 +446,20 @@ def save_snapshot(conn, uid, subject_uid, as_of, previous_uid, meta, observation
 
 
 @mclog.traced("profile.ingest", arg=2, inp=lambda a, k: {"kind": k.get("kind", a[3] if len(a) > 3 else "auto"), "doc": mclog.summarise(a[2] if len(a) > 2 else k.get("doc"))})
-def ingest(conn, reg, doc, kind="auto", subject=None, origin=None, **opts):
-    """Ingest one parsed document. Returns the Ingestor (its log and observation_ids). Commits on success."""
+def ingest(conn, reg, doc, kind="auto", subject=None, origin=None, commit=True, **opts):
+    """Ingest one parsed document. Returns the Ingestor (its log and observation_ids). The document goes
+    in whole or not at all: commits on success, rolls back on any error. commit=False leaves the
+    transaction open for the caller (Store.transaction), which commits or rolls back the whole batch."""
     ing = Ingestor(conn, reg, origin)
     try:
+        begin_write(conn)
         _dispatch(ing, doc, kind, subject, opts)
-    except (IngestError, RegistryError, ValueError, KeyError):
-        conn.rollback()
+    except BaseException:
+        if commit:
+            conn.rollback()
         raise
-    conn.commit()
+    if commit:
+        conn.commit()
     return ing
 
 

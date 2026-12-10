@@ -145,3 +145,32 @@ jobs:
           python -c "import json,sys; n=sum(1 for l in open(sys.argv[1]) if json.loads(l)['stage']); print(n, 'log records')" "$RUNNER_TEMP/mc-log.jsonl"
       - name: Docker image builds (server/Dockerfile, without the GeoNames download)
         run: docker build -f server/Dockerfile --build-arg GEONAMES=0 -t matrixconformity:ci .
+      - name: Data stores from the command line (query, backup, bundle round trip)
+        working-directory: modules/profile
+        run: |
+          python -m uprofile --db "$RUNNER_TEMP/q.sqlite" ingest ../visualizer/samples/sample_full.json
+          python -m uprofile --db "$RUNNER_TEMP/q.sqlite" query --pivot qcae
+          python -m uprofile --db "$RUNNER_TEMP/q.sqlite" query --current --subject A --module raadsr --format csv
+          python -m uprofile --db "$RUNNER_TEMP/q.sqlite" backup "$RUNNER_TEMP/q-backup.sqlite"
+          python -m uprofile --db "$RUNNER_TEMP/q.sqlite" export-bundle -o "$RUNNER_TEMP/bundle"
+          (cd "$RUNNER_TEMP/bundle" && sha256sum -c SHA256SUMS)
+          python -m uprofile --db "$RUNNER_TEMP/q2.sqlite" import-bundle "$RUNNER_TEMP/bundle"
+          python -m uprofile --db "$RUNNER_TEMP/q2.sqlite" export --subject A --as-of 2026-12-10 > /dev/null
+          python -m uprofile schema --dialect postgres > /dev/null
+      - name: Stores on PostgreSQL (profile store, bundle both ways, the whole HTTP flow)
+        env:
+          UPROFILE_TEST_PG: postgresql://postgres:postgres@127.0.0.1:5432/postgres
+        run: |
+          sudo systemctl start postgresql.service
+          for i in $(seq 1 30); do pg_isready -h 127.0.0.1 -p 5432 && break; sleep 1; done
+          sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres'"
+          pip install "psycopg[binary]" -r server/requirements.txt
+          (cd modules/profile && python -m unittest uprofile.tests.test_durable -v)
+          (cd server && python -m unittest tests.test_storage -v)
+      - name: Codespaces setup (.devcontainer/post-create.sh) and the real Jyotish driver
+        run: |
+          mkdir -p "$RUNNER_TEMP/cs-data"
+          cp ~/.cache/geonames/geonames.sqlite "$RUNNER_TEMP/cs-data/"
+          MC_DATA_DIR="$RUNNER_TEMP/cs-data" ASTROFAIT_DIR="$RUNNER_TEMP/astrofait" bash .devcontainer/post-create.sh
+          bash -n .devcontainer/start.sh
+          cd modules && ASTROFAIT="$RUNNER_TEMP/astrofait" python -m unittest discover -s jyotish/tests -t . -v

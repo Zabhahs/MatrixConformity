@@ -95,7 +95,22 @@ def sync(conn, data=None):
         cur.execute("INSERT INTO axis_alias (alias, axis_id, pre_ruling, source) VALUES (?, ?, ?, ?) ON CONFLICT (alias) "
                     "DO UPDATE SET axis_id = excluded.axis_id, pre_ruling = excluded.pre_ruling, source = excluded.source",
                     (al["alias"], aid[0], 1 if al.get("pre_ruling") else 0, al.get("source")))
+    sync_levels(conn)
     conn.commit()
+    from . import views
+    views.refresh(conn)
+
+
+def sync_levels(conn):
+    """axis_level rows for every ordinal and categorical axis (levels only grow, so rows are only added)."""
+    have = {(r[0], r[1]) for r in conn.execute("SELECT axis_id, idx FROM axis_level")}
+    rows = []
+    for r in conn.execute("SELECT id, levels FROM axis WHERE levels IS NOT NULL"):
+        for i, label in enumerate(json.loads(r[1])):
+            if (r[0], i) not in have:
+                rows.append((r[0], i, str(label)))
+    if rows:
+        conn.executemany("INSERT INTO axis_level (axis_id, idx, label) VALUES (?, ?, ?)", rows)
 
 
 class Axis:
@@ -205,6 +220,9 @@ class Registry:
                           (key, module, self.modules[module]["station"], typ,
                            json.dumps(levels) if levels else None, unit, status, source))
         r = self.conn.execute("SELECT * FROM axis WHERE key = ?", (key,)).fetchone()
+        if levels:
+            self.conn.executemany("INSERT INTO axis_level (axis_id, idx, label) VALUES (?, ?, ?)",
+                                  [(r["id"], i, str(x)) for i, x in enumerate(levels)])
         a = Axis(r)
         self._add(a)
         self.warnings.append("registered %s as %s (%s)" % (key, typ, status))

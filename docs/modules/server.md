@@ -15,7 +15,11 @@ MC_DEV_LOGIN=1 python3 -m examrunner serve          # http://127.0.0.1:8750; fir
 python3 -m examrunner.geonames_import build --src tests/fixtures/geonames --db geonames-fixture.sqlite
 MC_DEV_LOGIN=1 MC_GEONAMES_DB=geonames-fixture.sqlite python3 -m examrunner serve
 python3 -m unittest discover -s tests -t . -v       # what CI runs
+python3 -m examrunner backup                        # online copy of both stores (§12)
+python3 -m examrunner query --current               # read the stores with SQL (§12)
 ```
+
+Alpha QA from GitHub, in a Codespace: `docs/ALPHA-QA.md`.
 
 ## 1. Stack, and why
 
@@ -42,8 +46,9 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 | `MC_HOST`, `MC_PORT` | `127.0.0.1`, `8750` | listen address |
 | `MC_PUBLIC_URL` | `http://host:port` | base of the default redirect URIs |
 | `MC_DATA_DIR` | unset | one directory for every store; the three file defaults below are put in it (a persistent volume in deployment) |
-| `MC_DB` | `examrunner.sqlite` | the runner's store: accounts, sign-in sessions, birth data, exam sessions, answers |
-| `MC_PROFILE_DB` | `profile.sqlite` | the Universal Profile store (`modules/profile`) |
+| `MC_DB` | `examrunner.sqlite` | the runner's store: accounts, sign-in sessions, birth data, exam sessions, answers. A path (SQLite) or a `postgresql://` URL (§12) |
+| `MC_PROFILE_DB` | `profile.sqlite` | the Universal Profile store (`modules/profile`); a path or a `postgresql://` URL |
+| `MC_DB_BUSY_TIMEOUT_MS` | `10000` | how long a SQLite writer waits for another before failing |
 | `MC_UI_URL` | the live UI when `MC_SERVE_UI` is on | after a redirect sign-in, send the browser to `MC_UI_URL#token=…`; unset and no UI served: the callback answers JSON |
 | `MC_SERVE_UI` | on | serve `ui/prototype` and the renderer from this origin (§11) |
 | `MC_OWNER_PASS_HASH` | unset | enables owner access (§3.1): the value `python -m examrunner owner-hash` prints |
@@ -106,6 +111,13 @@ A passphrase sign-in for the owner before Google and Apple credentials exist. Se
   Over the limit: `429 {error, retry_after}` with a `Retry-After` header, before the hash is computed.
 - Each attempt is logged as `server.auth.owner` with `outcome` (`ok`, `refused`, `rate_limited`),
   never the passphrase.
+- **No hash configured.** When `python -m examrunner serve` starts with neither
+  `MC_OWNER_PASS_HASH` nor the development login, it uses the hash in
+  `<data dir>/owner_pass_hash`; when that file does not exist it generates a passphrase (five
+  groups of four letters and digits), writes only its hash there (mode 600), and prints the
+  passphrase once to the terminal (stderr, not the log). Deleting the file and restarting gives a
+  new one. `server.start` logs `owner_hash_source` (`environment`, `data dir`, `generated`).
+  Codespaces setup: `docs/ALPHA-QA.md`.
 
 ## 4. Birth data
 
@@ -249,6 +261,11 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   scene (no `explain`), profile, export → logout. Then the owner rate limit (429 even with the
   right passphrase, `Retry-After`) and the log file (stages present, run ids, no personal data).
 - `test_logging.py`: the logging helper (docs/modules/logging.md).
+- `test_storage.py`: the runner's store (versioned migrations, views, WAL and foreign keys, a
+  store from before migrations adopted), the generated owner passphrase (printed once, only the
+  hash kept, not in the log, `serve` without a hash), `backup` → `restore` → `query` →
+  `export-bundle` → `import-bundle` from the command line, and, with `UPROFILE_TEST_PG` set, the
+  whole HTTP flow of `test_e2e.py` with both stores on PostgreSQL.
 - `test_pipeline.py`: all nine exams scored into the store, ask-once, divergence follow-up and
   explanation, the self-harm items, answer checks, retakes, account isolation.
 
@@ -315,10 +332,30 @@ it), logs JSON lines at INFO to stderr, runs as an unprivileged user and checks 
 built from it), `MC_TRUST_PROXY=1` behind a reverse proxy that sets `X-Forwarded-For`, and the
 Google and Apple variables (§2) once those credentials exist. TLS is the proxy's or the platform's.
 
-**Storage: SQLite on a persistent volume (decision, proposed).** A PostgreSQL option is not cheap
-today: the profile store's migrations render to PostgreSQL DDL (`python3 -m uprofile schema
---dialect postgres`), but both stores run on the `sqlite3` API (`?` placeholders, `executescript`,
-`INSERT OR REPLACE`, `PRAGMA`, `sqlite3.Row`) and the place search on SQLite FTS5. Moving needs a
-small connection layer in `uprofile/db.py` and `examrunner/db.py` and a PostgreSQL driver. Until
-then: one instance (the stores are files with in-process locks), `/data` on a volume, backups by
-copying the files (`sqlite3 … ".backup"`).
+**Storage: SQLite on a persistent volume now, PostgreSQL ready (§12).** One instance (the SQLite
+stores are files with in-process locks), `/data` on a volume, `python -m examrunner backup` for
+copies. At launch, set `MC_DB` and `MC_PROFILE_DB` to a `postgresql://` URL (they may be the same
+database) and move the data with `export-bundle` / `import-bundle`; GeoNames is rebuilt there.
+
+## 12. Storage
+
+Both stores open through one adapter (`modules/profile/uprofile/adapter.py`; design and SQL
+details: `docs/modules/profile.md` §3.4-3.9). A path is SQLite, opened with WAL,
+`synchronous=NORMAL`, foreign keys and a busy timeout; a `postgresql://` URL is PostgreSQL
+(`pip install 'psycopg[binary]'`). The runner's schema is the numbered migrations in
+`server/examrunner/migrations/`, tracked in `runner_schema_migration` (the profile store's in
+`schema_migration`); a store made before migrations were tracked is adopted. Every statement is in
+the SQL both databases share (`INSERT … ON CONFLICT … DO UPDATE` replaced `INSERT OR REPLACE`).
+Writes that belong together are one transaction: an account and its identity, an answer and the
+answers it fills, each pipeline stage's observations.
+
+| Command (from `server/`) | What it does |
+|---|---|
+| `python -m examrunner backup [--dest DIR]` | Online copy of both SQLite stores with SQLite's backup API, integrity-checked, into `<data dir>/backups/<UTC time>/` with a manifest of SHA-256 checksums |
+| `python -m examrunner restore DIR` | Checks the checksums, then puts both stores back (stop the server first) |
+| `python -m examrunner export-bundle -o DIR` | Both stores as a lossless JSONL bundle with the registry and checksums |
+| `python -m examrunner import-bundle DIR` | Loads a bundle into empty stores, SQLite or PostgreSQL (`MC_DB`, `MC_PROFILE_DB`) |
+| `python -m examrunner query [--runner] …` | Read-only SQL or named questions over the views: the profile store's `v_current`, `v_history`, `v_item_answer`, `pivot_<module>` …; with `--runner`, `v_answer` and `v_exam_session` |
+
+The GeoNames place database is reference data: rebuilt (`geonames_import build`), not backed up
+or bundled. Its PostgreSQL form (`tsvector` with `unaccent`) is in `docs/modules/profile.md` §3.8.

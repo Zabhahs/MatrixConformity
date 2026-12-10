@@ -35,8 +35,14 @@ cd .. && python3 -m insights run --profile profile/snap.json
 | `subjects` | Subjects, observations per module, saved snapshots. |
 | `schema --dialect sqlite\|postgres` | The DDL. |
 | `bench SNAPSHOT… [--subjects N]` | The storage comparison of §3.3 on any snapshot. |
+| `query [SQL] [--current\|--history KEY\|--answers\|--population KEY\|--pivot M\|--views]` | Read-only SQL, or a named question over the views (§3.5-3.6). `--subject`, `--module`, `--exam`, `--min`, `--max`, `--equals` narrow it; `--format table\|csv\|tsv\|json`. |
+| `export-bundle -o DIR [--runner-db R]` | Every table as JSONL, the registry and checksums (§3.8); with `--runner-db`, the exam runner's store too. |
+| `import-bundle DIR [--runner-db R]` | Load a bundle into empty stores, SQLite or PostgreSQL (§3.8). |
+| `verify-bundle DIR` | Check a bundle's checksums and row counts. |
+| `backup FILE`, `restore FILE` | Online copy of a SQLite store with SQLite's backup API, and putting one back (§3.7). |
 
-The store is `--db` (default `$UPROFILE_DB`, else `profile.sqlite` in the current directory).
+The store is `--db` (default `$UPROFILE_DB`, else `profile.sqlite` in the current directory): a
+path for SQLite, or a `postgresql://` URL for PostgreSQL (needs `pip install 'psycopg[binary]'`).
 
 ## 2. The axes
 
@@ -157,6 +163,7 @@ module(code, station, route, doc, retest_interval_days, default_confidence, half
 axis(id, key, module, station, value_type, levels, min_value, max_value, unit, aggregation,
      retest, time_window, status, source)
 axis_alias(alias, axis_id, pre_ruling, source)
+axis_level(axis_id, idx, label)                                WITHOUT ROWID   (migration 2)
 subject(id, uid, synthetic, created_at)
 instrument(id, name, version)
 observation(id, uid, subject_id, module, role, instrument_id, observed_at, confidence, retake_count,
@@ -168,6 +175,7 @@ time_window(observation_id, kind, seq, label, start_date, end_date)   WITHOUT RO
 snapshot(id, uid, subject_id, as_of, previous_uid, meta, created_at)
 snapshot_member(snapshot_id, observation_id)                   WITHOUT ROWID
 schema_migration(version, name, applied_at)
+store_meta(key, value)                                         (migration 2: the pivot views' hash)
 ```
 
 - **Observation** is one administration of an instrument or one engine run (`role` `take`), a
@@ -213,15 +221,15 @@ reorder levels stops with an error naming the axis.
 ### 3.3 Sizes against the alternatives
 
 `python3 -m uprofile bench ../visualizer/samples/sample_full.json --subjects 1000`: the 19 takes
-(265 values) of `sample_full.json`, copied for 1,000 subjects, stored four ways in SQLite and
-vacuumed. Module `extra` blocks are left out of all four.
+(271 values) of `sample_full.json`, copied for 1,000 subjects, stored four ways in SQLite and
+vacuumed. Module `extra` blocks are left out of all four. Measured again on 2026-12-10.
 
 | Layout | Bytes per subject | Bytes per value | vs narrow |
 |---|---|---|---|
-| **narrow typed (this store)** | 13,382 | 50.5 | 1.00 |
-| wide: one table per module, one column per key | 11,026 | 41.6 | 0.82 |
-| JSON: one row per observation, values as a JSON object | 21,262 | 80.2 | 1.59 |
-| EAV with string keys and JSON text values, keyed by (subject, key, time) | 50,532 | 190.7 | 3.78 |
+| **narrow typed (this store)** | 13,468 | 49.7 | 1.00 |
+| wide: one table per module, one column per key | 11,026 | 40.7 | 0.82 |
+| JSON: one row per observation, values as a JSON object | 21,262 | 78.5 | 1.58 |
+| EAV with string keys and JSON text values, keyed by (subject, key, time) | 51,757 | 191.0 | 3.84 |
 
 In the narrow layout the value table is 9.8 KB per subject, of which 5.2 KB is JSON values
 (`symbol.active`, `consistency.divergences`, the feed values, the positions). The wide layout is
@@ -232,19 +240,162 @@ across the module tables for any question over modules. The JSON layout repeats 
 in every row and cannot be indexed by axis without JSON functions. String-keyed EAV repeats subject,
 module, key and time in every row and in its index.
 
-An index on `value(axis_id, num)` would answer population questions ("everyone with
-`raadsr.social_relatedness` ≥ 31") without a scan. On the benchmark it adds 3.6 KB per subject,
-37% of the value table. It is not created.
+**The population index** `value_by_axis ON value(axis_id, num)` answers population questions
+("everyone with `raadsr.social_relatedness` ≥ 31") without a scan. Measured again: it adds
+3,670 bytes per subject (`bench` reports it as `index_value_by_axis`), 27% on top of the narrow
+store, about 3.7 MB per 1,000 subjects. A population count over 10,000 subjects (2.66 million value
+rows) took 80 ms without it and 0.04 ms with it. That cost is reasonable, so migration 2 creates it.
 
-### 3.4 PostgreSQL
+### 3.4 One interface, SQLite now, PostgreSQL ready
 
-The migrations use the subset both share. Two placeholders are rendered per dialect: `{pk}`
+`uprofile/adapter.py` is the database layer for both stores (this one and the exam runner's,
+`server/examrunner/db.py`). `adapter.connect(target)` opens SQLite for a path or `sqlite:///` URL
+and PostgreSQL for a `postgresql://` URL (through `psycopg`, imported only then). Either way the
+connection behaves like Python's `sqlite3` connection, which the store code is written against:
+`?` placeholders (rewritten to `%s` for PostgreSQL), `execute`, `executemany`, `executescript`,
+rows readable by index and by name, `cursor.lastrowid` after an insert into a table with an `id`
+key (`RETURNING id` on PostgreSQL), `commit`, `rollback`, and `transaction()`. Nothing above the
+adapter knows which database it is on; every SQL statement in both stores is in the shared subset
+(`ON CONFLICT … DO UPDATE` for upserts, window functions in the views).
+
+The migrations are written in that subset. Placeholders rendered per dialect: `{pk}`
 (`INTEGER PRIMARY KEY` / `BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY`) and
 `{without_rowid}` (` WITHOUT ROWID` / nothing). Numbers are `DOUBLE PRECISION`, flags `SMALLINT`,
-times ISO-8601 `TEXT` in UTC (`YYYY-MM-DDTHH:MM:SSZ`, which sorts as time), JSON `TEXT` (a later
-migration may make `jsn`, `meta` and `extra` `JSONB`). Upserts use `ON CONFLICT … DO UPDATE`.
-`python3 -m uprofile schema --dialect postgres` prints the DDL. The connection layer is SQLite
-only today.
+times ISO-8601 `TEXT` in UTC (`YYYY-MM-DDTHH:MM:SSZ`, which sorts as time), JSON `TEXT`.
+`python3 -m uprofile schema --dialect postgres` prints the PostgreSQL DDL from the same migration
+files (`python3 -m uprofile schema` the SQLite DDL).
+
+Checked here on PostgreSQL 16: the whole store (ingest, as-of and pinned export, retakes, views,
+pivots, `query`) and the exam runner's whole HTTP flow (`server/tests/test_storage.py`) run on
+PostgreSQL, and the export of `sample_full.json` from PostgreSQL is byte-identical to the one from
+SQLite. CI runs the same (step "Stores on PostgreSQL").
+
+### 3.5 Views
+
+Migration 2 adds views a person can query directly; the registry sync adds one wide view per
+module. In every view, `num` holds numbers, booleans (0/1) and the level index of ordinal and
+categorical axes; `txt` holds text values and level labels (from `axis_level`); `json` holds
+objects and lists.
+
+| View | One row per | Columns |
+|---|---|---|
+| `v_value` | stored value | subject, module, axis, value_type, num, txt, json, observed_at, observation, role, rater, source, confidence |
+| `v_current` | subject and axis: the latest stored value (takes and key observations) | subject, module, axis, value_type, num, txt, json, observed_at, observation, role, confidence |
+| `v_history` | value an axis has had, numbered oldest first (`take_no`) | subject, module, axis, take_no, observed_at, num, txt, json, observation, role, rater, source, confidence |
+| `v_observation` | observation, with its provenance | subject, module, role, observation, observed_at, instrument, instrument_version, confidence, retake_count, rater, source, items_answered, items_total, origin, ingested_at |
+| `v_item_answer` | item answer, per exam | subject, module, exam, item, num, txt, answered_at, observation, observed_at |
+| `v_time_window` | dated period (dashas, Saturn transits) | subject, module, kind, seq, label, start_date, end_date, observation |
+| `pivot_<module>` | observation of the module | subject, observation, role, observed_at, confidence, then one column per axis of the module, named by the key without the module prefix (`cognitive`, `"dsm.1"`); a key whose remainder clashes with a leading column keeps its full name (`"intake.subject"`) |
+
+`v_current` is the latest value of each axis; the profile snapshot (§5) instead takes each
+module's latest take as a whole. The pivot views are generated from the registry
+(`uprofile/views.py`) and rebuilt only when it changes (a hash in `store_meta`). The exam runner's
+store has `v_answer` (every answer with its subject and session) and `v_exam_session`.
+
+### 3.6 Example queries
+
+```sh
+cd modules/profile
+python3 -m uprofile query --current --subject A --module qcae          # latest values
+python3 -m uprofile query --history raadsr.total --subject A           # every take
+python3 -m uprofile query --population raadsr.total --min 65           # across subjects (index)
+python3 -m uprofile query --answers --subject A --exam qcae            # item answers
+python3 -m uprofile query --pivot qcae --format csv                    # one row per take, a column per axis
+python3 -m uprofile query --views                                      # what there is
+python3 -m uprofile query "SELECT axis, txt FROM v_current WHERE subject = 'A' AND module = 'jyotish'"
+cd ../../server && python3 -m examrunner query --current               # the server's stores (MC_DATA_DIR)
+python3 -m examrunner query --runner "SELECT exam, count(*) FROM v_answer GROUP BY exam"
+```
+
+```sql
+-- the Jyotish period each subject is in on a date
+SELECT subject, kind, label FROM v_time_window
+ WHERE kind = 'mahadasha' AND start_date <= '2026-12-10' AND end_date > '2026-12-10';
+-- change between first and latest take of an axis
+SELECT f.subject, f.num AS first, l.num AS latest, l.num - f.num AS change
+  FROM v_history f JOIN v_current l ON l.subject = f.subject AND l.axis = f.axis
+ WHERE f.axis = 'qcae.cognitive' AND f.take_no = 1;
+-- PAS primitive levels by subject, with the stored level label
+SELECT subject, observed_at, "ei.primitive", "rf.primitive", "au.primitive" FROM pivot_pas;
+-- how many items each take answered
+SELECT subject, module, observation, items_answered, items_total FROM v_observation WHERE role = 'take';
+```
+
+`query` opens the store read-only. Any SQL client works too (`sqlite3 profile.sqlite`, `psql`).
+
+### 3.7 Durability
+
+- **SQLite opened durable** (`adapter.connect_sqlite`): WAL journal (readers never block the
+  writer), `synchronous = NORMAL`, foreign keys on, a busy timeout of 10 s
+  (`MC_DB_BUSY_TIMEOUT_MS`), so a second writer waits instead of failing. A write begins with
+  `BEGIN IMMEDIATE`, taking the write lock before its first read.
+- **Atomic writes.** A document goes in whole or not at all. `Store.transaction()` makes several
+  appends one transaction: the exam runner stores each pipeline stage (one scorer's takes, a set
+  of key observations) that way, so a failure leaves nothing half-written.
+- **Versioned migrations.** `NNNN_name.sql` files, each applied in one transaction together with
+  its row in `schema_migration` (`runner_schema_migration` for the exam runner's store). A failing
+  migration leaves neither tables nor a version row. Applying twice does nothing.
+- **Append-only history.** Retakes are new observations; an id is never overwritten
+  (§4); `v_history` numbers every take.
+- **Online backup**: `python3 -m uprofile backup FILE` (and `python -m examrunner backup` for both
+  of the server's stores, into `<data dir>/backups/<time>/` with a manifest of checksums) copies a
+  live store with SQLite's backup API and checks the copy's integrity. `restore` puts it back
+  (stop writers first). On PostgreSQL use the bundle (§3.8) or `pg_dump`.
+
+### 3.8 Transfer: the export / import bundle
+
+`python3 -m uprofile export-bundle -o DIR [--runner-db R]` writes:
+
+```
+manifest.json         format "matrixconformity-bundle", version 1, created_at; per store: dialect,
+                      schema version, and per table: file, columns, primary key, rows, sha256
+SHA256SUMS            the same checksums (sha256sum -c SHA256SUMS)
+registry/axes.json    the axis registry as it was
+profile/<table>.jsonl one JSON object per row, columns in table order, rows in primary-key order
+runner/<table>.jsonl  the exam runner's store, when included
+```
+
+`python3 -m uprofile --db TARGET import-bundle DIR [--runner-db R]` checks the checksums, builds
+the target's schema from the same migrations, refuses a target that already holds data, writes
+every table in one transaction per store (ids kept; PostgreSQL identities moved past them), checks
+the row counts, then syncs the registry. SQLite → SQLite, SQLite → PostgreSQL and back are
+lossless: re-exporting gives byte-identical table files (tested). Every table of both stores must
+be listed in `bundle.py`; a test fails when a new table is not.
+
+**GeoNames** (`server/examrunner/geonames_import.py`, SQLite FTS5) is reference data: it is
+rebuilt from download.geonames.org on the target, not moved. A PostgreSQL equivalent:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS unaccent;
+CREATE TEXT SEARCH CONFIGURATION places (COPY = simple);
+ALTER TEXT SEARCH CONFIGURATION places ALTER MAPPING FOR hword, hword_part, word WITH unaccent, simple;
+CREATE FUNCTION places_doc(n TEXT, a TEXT, alt TEXT) RETURNS tsvector LANGUAGE sql IMMUTABLE
+  AS $$ SELECT to_tsvector('places', coalesce(n, '') || ' ' || coalesce(a, '') || ' ' || coalesce(alt, '')) $$;
+CREATE TABLE places (                     -- the same columns as the SQLite build
+  geonameid INTEGER PRIMARY KEY, name TEXT NOT NULL, asciiname TEXT, alternatenames TEXT,
+  admin1_code TEXT, admin1 TEXT, country_code TEXT, iso3 TEXT, country TEXT,
+  population BIGINT NOT NULL DEFAULT 0, lat DOUBLE PRECISION NOT NULL, lon DOUBLE PRECISION NOT NULL,
+  timezone TEXT, admin1_fold TEXT, country_fold TEXT,
+  search tsvector GENERATED ALWAYS AS (places_doc(name, asciiname, alternatenames)) STORED);
+CREATE INDEX places_pop ON places (population DESC);
+CREATE INDEX places_search ON places USING GIN (search);
+-- "sao pa" -> prefix match on every word, accents ignored, most populous first:
+SELECT * FROM places WHERE search @@ to_tsquery('places', 'sao:* & pa:*') ORDER BY population DESC LIMIT 10;
+```
+
+(Checked on PostgreSQL 16 with a few rows: "sao pa" finds São Paulo, "koln" finds Köln. Proposed:
+the ranking of `geo.py`, country and admin hints included, would move to SQL or stay in Python.)
+
+### 3.9 New dimensions
+
+A new axis, or a whole new instrument, is a registry entry in `registry/axes.json` (a module row
+and its axes), with no change to any table: values are rows of `value`, levels rows of
+`axis_level`, and the pivot view gains its column at the next open.
+`tests/test_durable.py` `NewDimension` proves it end to end: it registers an instrument with a
+number and an ordinal axis, ingests two takes, exports them (values, history, the module's default
+confidence), queries `v_current` and `pivot_<module>`, checks that no table or index changed and
+no migration was added, and carries the new axis through a bundle into a fresh store. (A new
+module also needs `profile.schema.json` to name it before a strict export includes it, §5.3.)
 
 ## 4. Ingest
 
@@ -330,7 +481,9 @@ gates, routing, merging or as-of re-reading of Jyotish periods. What it gives th
 
 ## 7. Tests
 
-From `modules/profile/`: `python3 -m unittest discover -s uprofile/tests -t . -v`.
+From `modules/profile/`: `python3 -m unittest discover -s uprofile/tests -t . -v`. With
+`UPROFILE_TEST_PG` set to a PostgreSQL URL whose user may create databases
+(`postgresql://postgres@127.0.0.1:5432/postgres`), the PostgreSQL cases run too.
 CI runs them and then ingests `sample_full.json`, exports it, and runs `insights run` on the
 export (`.github/workflows/ci.yml`, step "Universal Profile store tests").
 
@@ -350,6 +503,13 @@ export (`.github/workflows/ci.yml`, step "Universal Profile store tests").
   the export validates.
 - Command line: ingest, export, schema validation, `insights run` on the export, and equality
   with the sample's insights output under `--pre-ruling-names`.
+- Durability, views, growth and transfer (`test_durable.py`): WAL, foreign keys and busy timeout;
+  versioned, atomic, idempotent migrations; whole-or-nothing documents and pipeline stages;
+  retakes kept; a second writer waits; online backup and restore; every view, labels, pivots, the
+  index in the query plan, the `query` command and its read-only connection; a new instrument end
+  to end; bundle round trips SQLite → SQLite (byte-identical re-export, equal exports, pinned
+  snapshot) with the runner's tables, tampering and non-empty targets refused; on PostgreSQL, the
+  bundle both ways and the whole store.
 
 ## 8. Assumed here (proposed)
 
@@ -371,7 +531,8 @@ export (`.github/workflows/ci.yml`, step "Universal Profile store tests").
 ## 9. Decisions for the owner
 
 1. Narrow typed rows (chosen) against per-module wide tables (18% smaller, a migration per key).
-2. Whether to add the population index `value(axis_id, num)`.
+2. The population index `value(axis_id, num)`: created (migration 2), measured at 27% on top of
+   the narrow store (§3.3). Drop it with a migration if storage matters more than population queries.
 3. Several observers for one polarity rating: latest (now) or mean.
 4. Whether to keep `--pre-ruling-names` now that the renames are applied in the schema, the
    samples and the insights rules.

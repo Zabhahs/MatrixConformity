@@ -56,18 +56,16 @@ class ProfileStore:
     def append_keys(self, subject, module, items):
         """Store [(key, value, observation meta)] as key observations only, with no new take, so the
         module's current take keeps its values (profile export: the latest key observation of a key
-        gives its value unless a later take reads the key)."""
-        from uprofile.ingest import Ingestor
+        gives its value unless a later take reads the key). One transaction."""
         with self.open() as s:
-            ing = Ingestor(s.conn, s.reg, "examrunner.pipeline")
-            try:
-                for k, v, meta in items:
-                    ing.store(subject, module, meta, {k: v}, role="key")
-            except Exception:
-                s.conn.rollback()
-                raise
-            s.conn.commit()
-            return list(ing.observation_ids)
+            return s.append_keys(subject, module, items, origin="examrunner.pipeline")
+
+    @contextlib.contextmanager
+    def batch(self):
+        """One pipeline stage as one transaction: yields a Store whose append / append_keys calls are
+        committed together at the end of the block, or not at all."""
+        with self.open() as s, s.transaction():
+            yield s
 
     def snapshot(self, subject, as_of=None, strict=False):
         """strict=False keeps keys the schema does not yet admit (the Borderline flags) in `values`,
@@ -256,12 +254,13 @@ class Pipeline:
             except Exception as e:  # one scorer's refusal does not lose the others
                 errors[module] = "%s: %s" % (type(e).__name__, e)
                 continue
-            try:
-                for n, entry in enumerate(entries):
-                    if entry.pop("_keys_only", False):
-                        self._append_keys(subject, module, sid, entry, at)
-                    else:
-                        self.store.append(subject, module, _finish(entry, module, sid + ("" if n == 0 else "-%d" % n), at))
+            try:  # a scorer's takes are stored together or not at all
+                with self.store.batch() as b:
+                    for n, entry in enumerate(entries):
+                        if entry.pop("_keys_only", False):
+                            self._append_keys(subject, module, sid, entry, at, store=b)
+                        else:
+                            b.append(subject, module, _finish(entry, module, sid + ("" if n == 0 else "-%d" % n), at))
             except Exception as e:
                 errors[module] = "%s: %s" % (type(e).__name__, e)
                 continue
@@ -282,7 +281,7 @@ class Pipeline:
         snap = self.store.snapshot(subject, None, strict=False)
         return ((snap or {}).get("modules") or {}).get(module)
 
-    def _append_keys(self, subject, module, sid, entry, at):
+    def _append_keys(self, subject, module, sid, entry, at, store=None):
         from pas.supplement import key_observations
         items = []
         for k, v, meta in key_observations(entry):
@@ -290,7 +289,7 @@ class Pipeline:
             meta.pop("retake_count", None)
             meta.setdefault("observed_at", at)
             items.append((k, v, meta))
-        return self.store.append_keys(subject, module, items)
+        return (store or self.store).append_keys(subject, module, items)
 
     def _has(self, subject, module):
         snap = self.store.snapshot(subject, None, strict=False)

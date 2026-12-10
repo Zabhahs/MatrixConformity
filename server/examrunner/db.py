@@ -1,58 +1,51 @@
-"""The runner's own SQLite store: accounts, sign-in sessions, birth data, exam sessions and answers.
+"""The runner's own store: accounts, sign-in sessions, birth data, exam sessions and answers.
 
 Scores never live here: scored observations go to the Universal Profile store (modules/profile).
+Both stores open through the same adapter (modules/profile/uprofile/adapter.py): a path is SQLite
+(WAL, foreign keys, busy timeout), a postgresql:// URL is PostgreSQL. The schema is the numbered
+migrations in examrunner/migrations/, tracked in `runner_schema_migration`.
 """
 import json
-import sqlite3
+import os
 import threading
 
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS account (
-  id INTEGER PRIMARY KEY, subject_uid TEXT UNIQUE NOT NULL, email TEXT, created_at TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS identity (
-  provider TEXT NOT NULL, sub TEXT NOT NULL, account_id INTEGER NOT NULL REFERENCES account(id),
-  email TEXT, created_at TEXT NOT NULL, PRIMARY KEY (provider, sub));
-CREATE TABLE IF NOT EXISTS auth_session (
-  token_hash TEXT PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES account(id),
-  created_at TEXT NOT NULL, expires_at TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS login_state (
-  state TEXT PRIMARY KEY, provider TEXT NOT NULL, nonce TEXT NOT NULL, code_verifier TEXT,
-  redirect_uri TEXT, created_at TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS birth (
-  account_id INTEGER PRIMARY KEY REFERENCES account(id), date TEXT NOT NULL, time TEXT,
-  time_uncertainty_min REAL, place_name TEXT, lat REAL, lon REAL, tz TEXT, geocoder TEXT,
-  country_code TEXT, updated_at TEXT NOT NULL, geonameid INTEGER, utc TEXT, utc_offset TEXT,
-  offset_source TEXT, time_check TEXT);
-CREATE TABLE IF NOT EXISTS exam_session (
-  id TEXT PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES account(id), exams TEXT NOT NULL,
-  sequence TEXT NOT NULL, plan TEXT, status TEXT NOT NULL, created_at TEXT NOT NULL,
-  finished_at TEXT, consistency TEXT, scored TEXT);
-CREATE TABLE IF NOT EXISTS answer (
-  session_id TEXT NOT NULL REFERENCES exam_session(id), exam TEXT NOT NULL, item TEXT NOT NULL,
-  answer TEXT, before_16 TEXT, skipped INTEGER NOT NULL DEFAULT 0, via TEXT, answered_at TEXT NOT NULL,
-  PRIMARY KEY (session_id, exam, item));
-"""
+from uprofile import adapter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MIGRATIONS = os.path.join(HERE, "migrations")
+VERSION_TABLE = "runner_schema_migration"
+# columns added to birth before migrations were tracked; a store from then may lack them
 BIRTH_ADDED = (("geonameid", "INTEGER"), ("utc", "TEXT"), ("utc_offset", "TEXT"), ("offset_source", "TEXT"),
                ("time_check", "TEXT"))
+# every table, parents before children (the export / import bundle walks them in this order)
+TABLES = ("account", "identity", "auth_session", "login_state", "birth", "exam_session", "answer")
+
+
+def open_db(target, **kw):
+    conn = adapter.connect(target, **kw)
+    adapter.migrate(conn, MIGRATIONS, VERSION_TABLE)
+    if conn.dialect == "sqlite":
+        have = set(conn.columns("birth"))
+        for col, typ in BIRTH_ADDED:
+            if col not in have:  # a store made before these columns existed
+                conn.execute("ALTER TABLE birth ADD COLUMN %s %s" % (col, typ))
+        conn.commit()
+    return conn
 
 
 class DB:
     def __init__(self, path):
         self.path = path
         self.lock = threading.RLock()
-        self.conn = sqlite3.connect(path, check_same_thread=False)
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute("PRAGMA foreign_keys = ON")
-        self.conn.executescript(SCHEMA)
-        have = {r[1] for r in self.conn.execute("PRAGMA table_info(birth)")}
-        for col, typ in BIRTH_ADDED:
-            if col not in have:  # a store made before these columns existed
-                self.conn.execute("ALTER TABLE birth ADD COLUMN %s %s" % (col, typ))
-        self.conn.commit()
+        self.conn = open_db(path, check_same_thread=False) if adapter.dialect_of(path) == "sqlite" else open_db(path)
+        self.dialect = self.conn.dialect
 
     def q(self, sql, args=()):
         with self.lock:
-            return self.conn.execute(sql, args).fetchall()
+            rows = self.conn.execute(sql, args).fetchall()
+            if self.dialect == "postgres":
+                self.conn.commit()  # end the read's transaction
+            return rows
 
     def one(self, sql, args=()):
         rows = self.q(sql, args)
@@ -60,7 +53,11 @@ class DB:
 
     def x(self, sql, args=()):
         with self.lock:
-            cur = self.conn.execute(sql, args)
+            try:
+                cur = self.conn.execute(sql, args)
+            except Exception:
+                self.conn.rollback()
+                raise
             self.conn.commit()
             return cur
 

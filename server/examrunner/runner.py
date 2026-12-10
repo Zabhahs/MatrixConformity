@@ -250,11 +250,12 @@ class Runner:
         for other in (q.get("merged") or {}).get("answers_for", []):
             oe, oi = other.split(".", 1)
             rows.append((sid, oe, oi, dumps(val), dumps(b16), skipped, "%s.%s" % (exam, item), at))
-        with self.db.lock:
+        with self.db.lock, self.db.conn.transaction():  # an answer and the answers it fills go in together
             for r in rows:
-                self.db.conn.execute("INSERT OR REPLACE INTO answer(session_id, exam, item, answer, before_16, skipped, via, "
-                                     "answered_at) VALUES (?,?,?,?,?,?,?,?)", r)
-            self.db.conn.commit()
+                self.db.conn.execute("INSERT INTO answer(session_id, exam, item, answer, before_16, skipped, via, "
+                                     "answered_at) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT (session_id, exam, item) DO UPDATE SET "
+                                     "answer = excluded.answer, before_16 = excluded.before_16, skipped = excluded.skipped, "
+                                     "via = excluded.via, answered_at = excluded.answered_at", r)
         return self.next_question(account_id, sid)
 
     # ---- answers in the formats downstream reads ---------------------------------------------

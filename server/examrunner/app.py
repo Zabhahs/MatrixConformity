@@ -97,13 +97,12 @@ class App:
         if row:
             return row["account_id"]
         now = now_iso()
-        with self.db.lock:
+        with self.db.lock, self.db.conn.transaction():
             cur = self.db.conn.execute("INSERT INTO account(subject_uid, email, created_at) VALUES (?,?,?)",
                                        ("u-" + secrets.token_hex(8), email, now))
             aid = cur.lastrowid
             self.db.conn.execute("INSERT INTO identity(provider, sub, account_id, email, created_at) VALUES (?,?,?,?,?)",
                                  (provider, sub, aid, email, now))
-            self.db.conn.commit()
         return aid
 
     def _new_session(self, account_id):
@@ -294,9 +293,10 @@ class App:
                "lon": pl["lon"], "tz": tz, "geocoder": pl.get("source"), "country_code": pl.get("country_code"),
                "geonameid": pl.get("geonameid"), "utc": conv.get("utc"), "utc_offset": conv.get("utc_offset"),
                "offset_source": conv.get("offset_source"), "time_check": conv.get("time_check")}
-        self.db.x("INSERT OR REPLACE INTO birth(account_id, date, time, time_uncertainty_min, place_name, lat, lon, tz, "
-                  "geocoder, country_code, updated_at, geonameid, utc, utc_offset, offset_source, time_check) "
-                  "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        cols = ("date", "time", "time_uncertainty_min", "place_name", "lat", "lon", "tz", "geocoder", "country_code",
+                "updated_at", "geonameid", "utc", "utc_offset", "offset_source", "time_check")
+        self.db.x("INSERT INTO birth(account_id, %s) VALUES (?,%s) ON CONFLICT (account_id) DO UPDATE SET %s"
+                  % (", ".join(cols), ",".join("?" * len(cols)), ", ".join("%s = excluded.%s" % (c, c) for c in cols)),
                   (req.account["id"], rec["date"], t, unc, rec["place_name"], rec["lat"], rec["lon"], tz,
                    rec["geocoder"], rec["country_code"], now_iso(), rec["geonameid"], rec["utc"], rec["utc_offset"],
                    rec["offset_source"], rec["time_check"]))

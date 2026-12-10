@@ -117,6 +117,11 @@ python3 jyotish.py --ephe /path/to/astrofait --name A --local "1990-01-01 12:00"
     --tz America/Los_Angeles --lat 47.6 --lon -122.3 --out a.json
 ```
 
+The AstroFAIT checkout: `git clone https://github.com/zabhahs/astrofait.git` (commit `b28a3ab` is
+the one checked). `.devcontainer/post-create.sh` fetches that commit into `~/astrofait`, runs
+`build.sh` and checks a chart; `.devcontainer/start.sh` points the server at it
+(`MC_JYOTISH_DRV`, `MC_JYOTISH_EPHE`). See `docs/ALPHA-QA.md`.
+
 `--local` is the birth date and time on the local clock, `"YYYY-MM-DD HH:MM"`. `--tz` is either an
 IANA zone name (`America/Los_Angeles`) or the fixed UTC offset in force at the birth, written
 `UTC±HH:MM` (`UTC+05:30`, `UTC-08:00`; `UTC-8`, `+05:30` and a `GMT` prefix are also read;

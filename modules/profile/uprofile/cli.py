@@ -8,8 +8,14 @@
   subjects   list subjects, observation counts and saved snapshots
   schema     print the DDL for SQLite or PostgreSQL
   bench      compare storage layouts on a profile snapshot (bytes)
+  query      read-only SQL, or named questions over the views (current values, history, answers, pivots)
+  export-bundle / import-bundle / verify-bundle
+             lossless JSONL bundle of every table, the registry and checksums (SQLite <-> PostgreSQL)
+  backup / restore
+             online copy of a SQLite store with SQLite's backup API, and putting one back
 
-The store is --db (default: $UPROFILE_DB, else profile.sqlite in the current directory).
+The store is --db (default: $UPROFILE_DB, else profile.sqlite in the current directory): a path for
+SQLite, or a postgresql:// URL (needs psycopg).
 """
 import argparse
 import json
@@ -60,6 +66,22 @@ def build_parser():
     p = sub.add_parser("bench", help="compare storage layouts on profile snapshots")
     p.add_argument("files", nargs="+")
     p.add_argument("--subjects", type=int, default=1000, help="subjects to extrapolate to")
+    from . import query
+    query.add_arguments(sub.add_parser("query", help="read-only SQL or named questions over the views"))
+    p = sub.add_parser("export-bundle", help="write every table, the registry and checksums to a directory")
+    p.add_argument("-o", "--out", required=True, help="bundle directory (new or empty)")
+    p.add_argument("--runner-db", help="also the exam runner's store (path or URL)")
+    p.add_argument("--no-profile", action="store_true", help="leave the profile store out")
+    p = sub.add_parser("import-bundle", help="load a bundle into empty stores (--db, --runner-db)")
+    p.add_argument("bundle")
+    p.add_argument("--runner-db", help="exam runner store to load the bundle's runner tables into")
+    p.add_argument("--no-profile", action="store_true", help="leave the profile store out")
+    p = sub.add_parser("verify-bundle", help="check a bundle's checksums and row counts")
+    p.add_argument("bundle")
+    p = sub.add_parser("backup", help="online copy of the SQLite store (backup API)")
+    p.add_argument("dest", help="file to write")
+    p = sub.add_parser("restore", help="put a backup in place of the SQLite store (stop writers first)")
+    p.add_argument("src", help="backup file")
     return ap
 
 
@@ -79,6 +101,8 @@ def main(argv=None):
         from . import bench
         print(json.dumps(bench.run([_read(f) for f in a.files], a.subjects), indent=1))
         return 0
+    if a.cmd in ("export-bundle", "import-bundle", "verify-bundle", "backup", "restore", "query"):
+        return _tools(a)
     try:
         conn = db.open_store(a.db)
     except RegistryError as e:
@@ -177,3 +201,49 @@ def main(argv=None):
 
 def _n(x):
     return "" if x is None else ("%g" % x)
+
+
+def _tools(a):
+    from . import adapter, bundle
+    try:
+        if a.cmd == "query":
+            from . import query
+            db.open_store(a.db).close()  # migrate and refresh the views first
+            conn = adapter.connect(a.db, readonly=True)
+            try:
+                return query.main(conn, a, sys.stdout)
+            finally:
+                conn.close()
+        if a.cmd == "export-bundle":
+            m = bundle.export_bundle(a.out, None if a.no_profile else a.db, a.runner_db)
+            for store, s in m["stores"].items():
+                print("%s: schema %s, %s" % (store, s["schema_version"],
+                                             ", ".join("%s %d" % (t, v["rows"]) for t, v in s["tables"].items())))
+            print("bundle written to %s (manifest.json, SHA256SUMS)" % a.out)
+            return 0
+        if a.cmd == "verify-bundle":
+            m = bundle.verify_bundle(a.bundle)
+            print("%s: ok (%s)" % (a.bundle, ", ".join("%s: %d rows" % (k, sum(t["rows"] for t in s["tables"].values()))
+                                                       for k, s in m["stores"].items())))
+            return 0
+        if a.cmd == "import-bundle":
+            res = bundle.import_bundle(a.bundle, None if a.no_profile else a.db, a.runner_db)
+            for store, counts in res.items():
+                print("%s: %s" % (store, ", ".join("%s %d" % kv for kv in counts.items())))
+            return 0
+        if adapter.dialect_of(a.db) != "sqlite":
+            print("%s: backup and restore are for SQLite; for PostgreSQL use export-bundle or pg_dump" % a.cmd,
+                  file=sys.stderr)
+            return 2
+        if a.cmd == "backup":
+            adapter.backup_sqlite(adapter.sqlite_path(a.db), a.dest)
+            print("%s -> %s" % (a.db, a.dest))
+            return 0
+        if a.cmd == "restore":
+            adapter.restore_sqlite(a.src, adapter.sqlite_path(a.db))
+            print("%s -> %s" % (a.src, a.db))
+            return 0
+    except (bundle.BundleError, ValueError, RuntimeError) as e:
+        print("%s: %s" % (a.cmd, e), file=sys.stderr)
+        return 1
+    return 2
