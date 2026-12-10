@@ -44,14 +44,20 @@ paragraph is an insights rule cut down to what a paragraph needs:
 | `status`, `basis` | `sourced`, `proposed` or `owner`; the document behind it |
 
 `templates/tables.json` holds the write-up's word tables (bands, PAS level words, sign and
-nakshatra names, stage names, Bollas names, counts). They are merged over the insights tables
+nakshatra names, stage names, Bollas names, counts, and what a Babylonian reading was given and
+lacks: `bab_level_given`, `bab_level_missing`, `bab_day_place`). They are merged over the insights tables
 (`modules/insights/rules/tables.json`), which are reused for the PAS, Jyotish, stage, figure,
-type and Borderline texts.
+type and Borderline texts, and the Babylonian names and omen lines (`bab_*`; docs/modules/insights.md
+11.5). The Babylonian section says what the insights rules say, in prose: the date, the seven
+bodies by god and sign, the planets not seen, the birth-month eclipse, the omen lines as list items
+(verbatim), and what unlocks Jyotish. A Babylonian date ("3 Ṭebētu, year 2300 of the Seleucid
+Era") counts as an exact date.
 
 | Order | Section | File |
 |---|---|---|
 | 1 | The whole profile (synthesis) | `synthesis.json` |
 | 2 | Timing: dasha and Sade Sati | `timing.json` |
+| 2 | The Babylonian sky of your birth, in place of Timing while there is no Jyotish chart (the gather drops `babylonian.*` once `jyotish.lagna` exists, so the two never appear together) | `babylonian.json` |
 | 3 | PAS | `pas.json` |
 | 4 | Empathy (QCAE) | `qcae.json` |
 | 5 | RAADS-R | `raadsr.json` |

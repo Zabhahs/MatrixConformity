@@ -19,6 +19,7 @@ writes; they descend like any other vessel.
 from datetime import date, datetime
 
 from descent import descend, load_gathered as _load_gathered
+from descent.gather import SUPERSEDED_BY
 from descent.asof import containing as _containing_rows
 
 LORD_YEARS = {"Ketu": 7, "Venus": 20, "Sun": 6, "Moon": 10, "Mars": 7, "Rahu": 18,
@@ -68,6 +69,10 @@ class Snapshot:
         self.asof = g.as_of
         self.subject = g.subject_id
         self.snapshot_id = g.snapshot_id
+        # Namespaces another reading has replaced (descent.gather.SUPERSEDED_BY): the Babylonian sky
+        # once a Jyotish chart with a lagna exists. Their keys are not counted as unlockable.
+        self.superseded = {ns: (v or {}).get("by") for ns, v in (getattr(g, "superseded", None) or {}).items()}
+        self.superseded.update({ns: by for ns, by in SUPERSEDED_BY.items() if self.has(by)})
 
     @classmethod
     def from_gather(cls, g):

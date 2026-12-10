@@ -1,0 +1,148 @@
+{
+ "section": "babylonian",
+ "title": "The Babylonian sky of your birth",
+ "order": 2,
+ "paragraphs": [
+  {
+   "id": "BAB-WU-INTRO",
+   "kind": "p",
+   "requires": [
+    "babylonian.input_level"
+   ],
+   "when": "babylonian.input_level != 'full'",
+   "says": "There is no Jyotish chart yet: it needs your birth {=lookup('bab_level_missing', babylonian.input_level)}. In its place this is the sky of {=lookup('bab_level_given', babylonian.input_level)} as the cuneiform horoscopes of Babylon and Uruk set a birth down, from the late fifth century before our era to the first: the seven bodies by their signs, the month and the day, the eclipses near the birth and the planets not seen. They have no ascendant and no houses.",
+   "status": "sourced",
+   "basis": "docs/modules/babylonian.md (Tradition of record; Inputs); Rochberg 1998, pp. 2, 28-50 (docs/research/babylonian-sky/horoscopes.md)"
+  },
+  {
+   "id": "BAB-WU-DATE",
+   "kind": "p",
+   "requires": [
+    "babylonian.month",
+    "babylonian.day",
+    "babylonian.input_level"
+   ],
+   "when": "true",
+   "says": "By the Babylonian calendar you were born on {=bab_date()}, the day counted from sunset {=lookup('bab_day_place', babylonian.input_level)} and the month from the evening the new crescent was first seen over Babylon.",
+   "status": "proposed",
+   "basis": "docs/modules/babylonian.md (Method: Calendar); for a modern birth the calendar is a reconstruction (crescent criterion and 19-year cycle), as in insights rule BAB-MONTH"
+  },
+  {
+   "id": "BAB-WU-SKY",
+   "kind": "p",
+   "requires": [
+    "babylonian.positions.*"
+   ],
+   "when": "true",
+   "says": "{=bab_sky()}",
+   "status": "sourced",
+   "basis": "docs/modules/babylonian.md (Method: zodiac and positions); modules/babylonian/data/gods.json and signs.json; as insights rule BAB-SKY"
+  },
+  {
+   "id": "BAB-WU-HIDDEN",
+   "kind": "p",
+   "requires": [
+    "babylonian.visibility.*"
+   ],
+   "when": "len(bab_hidden()) > 0",
+   "says": "{=and_list(bab_hidden())}, which had set, {=if(len(bab_hidden()) == 1, 'was', 'were')} invisible.",
+   "status": "proposed",
+   "basis": "the horoscopes' wording (Rochberg 1998, p. 46); visibility by the engine's arcus-visionis rule, docs/modules/babylonian.md (Method: Visibility); as insights rule BAB-VISIBILITY"
+  },
+  {
+   "id": "BAB-WU-ECLIPSE",
+   "kind": "p",
+   "requires": [
+    "babylonian.eclipse.kind",
+    "babylonian.eclipse.land",
+    "babylonian.eclipse.jupiter_present",
+    "babylonian.month"
+   ],
+   "when": "babylonian.eclipse.kind != 'none'",
+   "says": "In {=bab_month()}, the month of your birth, there was {=bab_eclipse()}. In Enūma Anu Enlil an eclipse in {=bab_month()} concerns {=lookup('bab_land', babylonian.eclipse.land)}. {=if(babylonian.eclipse.jupiter_present, lookup('bab_eae', 'jupiter_present'), lookup('bab_eae', 'jupiter_absent'))}",
+   "status": "proposed",
+   "basis": "docs/modules/babylonian.md (Method: Eclipses); docs/research/babylonian-sky/alexander.md 4 (month scheme and the EAE 20 line, from search extracts and a secondhand quotation, [S]); the Chaldean practice behind the warning to Alexander, 323 BCE; as insights rule BAB-ECLIPSE"
+  },
+  {
+   "id": "BAB-WU-NO-ECLIPSE",
+   "kind": "p",
+   "requires": [
+    "babylonian.eclipse.kind",
+    "babylonian.month"
+   ],
+   "when": "babylonian.eclipse.kind == 'none'",
+   "says": "No eclipse fell in {=bab_month()}, the month of your birth.",
+   "status": "sourced",
+   "basis": "docs/modules/babylonian.md (Method: Eclipses; babylonian.eclipse.kind none)"
+  },
+  {
+   "id": "BAB-WU-OMENS",
+   "kind": "p",
+   "requires": [
+    "babylonian.omens"
+   ],
+   "when": "len(bab_omens('place')) + len(bab_omens('come_forth')) + len(bab_omens('sign_place')) + len(bab_omens('sign_region')) > 0",
+   "says": "The omen tablets read a birth from the places of its bodies. These are the lines your sky calls up, as the tablets give them:",
+   "status": "sourced",
+   "basis": "docs/modules/babylonian.md (Omens); modules/babylonian/data/omens.json"
+  },
+  {
+   "id": "BAB-WU-OMEN-PLACE",
+   "kind": "li",
+   "requires": [
+    "babylonian.omens",
+    "babylonian.positions.*"
+   ],
+   "when": "len(bab_omens('place')) > 0",
+   "says": "From the horoscope written at Uruk for Aristokrates: {=bab_omen_lines('place')}",
+   "status": "sourced",
+   "basis": "MLC 2190 (Rochberg Text 10), Rochberg 1998, p. 84; modules/babylonian/data/omens.json; as insights rule BAB-OMEN-PLACE"
+  },
+  {
+   "id": "BAB-WU-OMEN-COME-FORTH",
+   "kind": "li",
+   "requires": [
+    "babylonian.omens"
+   ],
+   "when": "len(bab_omens('come_forth')) > 0",
+   "says": "From the Uruk tablet of birth omens, on the bodies that had just come forth into view: {=bab_omen_lines('come_forth')}",
+   "status": "sourced",
+   "basis": "TCL 6 14 obv. 27-33, rev. 7-9 (Sachs 1952, Appendix II); modules/babylonian/data/omens.json; as insights rule BAB-OMEN-COME-FORTH"
+  },
+  {
+   "id": "BAB-WU-OMEN-SIGN-PLACE",
+   "kind": "li",
+   "requires": [
+    "babylonian.omens",
+    "babylonian.moon_sign"
+   ],
+   "when": "len(bab_omens('sign_place')) > 0",
+   "says": "From the Uruk tablet of birth omens, for the place of the Moon's sign, {=lookup('bab_sign', babylonian.moon_sign)}: {=bab_omen_lines('sign_place')}",
+   "status": "proposed",
+   "basis": "TCL 6 14 obv. 22-25 (Monroe 2019 after Sachs 1952); applied to the Moon's sign when certain; modules/babylonian/data/omens.json; as insights rule BAB-OMEN-SIGN-PLACE"
+  },
+  {
+   "id": "BAB-WU-OMEN-SIGN-REGION",
+   "kind": "li",
+   "requires": [
+    "babylonian.omens",
+    "babylonian.moon_sign"
+   ],
+   "when": "len(bab_omens('sign_region')) > 0",
+   "says": "From a Babylon tablet of birth omens, for a birth in the region of {=lookup('bab_sign', babylonian.moon_sign)}: {=bab_omen_lines('sign_region')}",
+   "status": "proposed",
+   "basis": "LBAT 1593 (Monroe 2019 after Reiner 2000); applied to the Moon's sign when certain; modules/babylonian/data/omens.json; as insights rule BAB-OMEN-SIGN-REGION"
+  },
+  {
+   "id": "BAB-WU-NEXT",
+   "kind": "p",
+   "requires": [
+    "babylonian.input_level"
+   ],
+   "when": "babylonian.input_level != 'full'",
+   "says": "When you add your birth {=lookup('bab_level_missing', babylonian.input_level)}, the Jyotish reading takes the place of this one, and this reading stays on record as history.",
+   "status": "proposed",
+   "basis": "docs/modules/babylonian.md (Replacement by Jyotish); as insights rule NEXT-BABYLONIAN-TO-JYOTISH"
+  }
+ ]
+}

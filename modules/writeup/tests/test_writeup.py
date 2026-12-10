@@ -128,5 +128,64 @@ class Gather(unittest.TestCase):
             self.assertEqual(main(["check"]), 0)
 
 
+class Babylonian(unittest.TestCase):
+    """The Babylonian sky section (templates/babylonian.json) stands in for the timing section while
+    there is no Jyotish chart, and drops out once there is one."""
+    SAMPLE_BAB = os.path.join(MODULES, "visualizer", "samples", "sample_babylonian_only.json")
+    FIX = os.path.join(MODULES, "insights", "tests", "fixtures")
+
+    def section(self, doc):
+        return next((s for s in doc["sections"] if s["id"] == "babylonian"), None)
+
+    def test_section_renders_for_the_date_only_sample(self):
+        doc = writeup.build(load(self.SAMPLE_BAB))
+        sec = self.section(doc)
+        self.assertIsNotNone(sec)
+        self.assertEqual(sec["title"], "The Babylonian sky of your birth")
+        self.assertNotIn("timing", [s["id"] for s in doc["sections"]])
+        ids = [b["id"] for b in sec["blocks"]]
+        for want in ("BAB-WU-INTRO", "BAB-WU-DATE", "BAB-WU-SKY", "BAB-WU-HIDDEN", "BAB-WU-ECLIPSE", "BAB-WU-NEXT"):
+            self.assertIn(want, ids)
+        self.assertNotIn("BAB-WU-OMENS", ids)  # the sample's omen ids are placeholders: no heading without lines
+        text = " ".join(b["text"] for b in sec["blocks"])
+        self.assertIn("it needs your birth time and place", text)
+        self.assertIn("you were born on 3 Ṭebētu, year 2300 of the Seleucid Era", text)
+        self.assertIn("or the Great One (GU.LA, Aquarius), passing from the one into the other", text)
+        self.assertIn("In Enūma Anu Enlil an eclipse in Ṭebētu concerns Elam.", text)
+        html = render.html_document(doc)
+        self.assertIn('<section id="wu-babylonian">', html)
+
+    def test_omen_lines_as_list_items(self):
+        sec = self.section(writeup.build(load(os.path.join(self.FIX, "babylonian_place.json"))))
+        li = {b["id"]: b["text"] for b in sec["blocks"] if b["kind"] == "li"}
+        self.assertEqual(set(li), {"BAB-WU-OMEN-PLACE", "BAB-WU-OMEN-COME-FORTH", "BAB-WU-OMEN-SIGN-PLACE",
+                                   "BAB-WU-OMEN-SIGN-REGION"})
+        self.assertIn("“The place of Aquarius: at thirty he will have sons; death by water”", li["BAB-WU-OMEN-SIGN-PLACE"])
+
+    def test_words_not_numbers(self):
+        months = "|".join(ins_tables()["bab_month"].values())
+        bab_date = re.compile(r"\b\d{1,2} (?:%s)(?: II)?(?:, year \d+ of the Seleucid Era)?" % months)
+        for path in (self.SAMPLE_BAB, os.path.join(self.FIX, "babylonian_place.json"),
+                     os.path.join(self.FIX, "babylonian_eclipse.json")):
+            for s in writeup.build(load(path))["sections"]:
+                for b in s["blocks"]:
+                    if b["id"].startswith("insight:"):
+                        continue
+                    self.assertEqual(digits_left(bab_date.sub("", b["text"])), [], (b["id"], b["text"]))
+
+    def test_gone_once_jyotish_exists(self):
+        data = load(self.SAMPLE_BAB)
+        data["modules"]["jyotish"] = load(os.path.join(MODULES, "visualizer", "samples",
+                                                       "sample_jyotish_only.json"))["modules"]["jyotish"]
+        doc = writeup.build(data)
+        self.assertIsNone(self.section(doc))
+        self.assertIn("timing", [s["id"] for s in doc["sections"]])
+
+
+def ins_tables():
+    from insights.engine import load_rules
+    return load_rules()[1]
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -8,7 +8,7 @@
    "kind": "p",
    "requires": [],
    "when": "true",
-   "says": "This write-up reads your profile as of {=date(asof())}. It draws on {=join(names(taken()))}.",
+   "says": "This write-up reads your profile as of {=date(asof())}. {=if(len(taken()) > 0, cat('It draws on ', join(names(taken())), '.'), 'It holds no exam results yet.')}",
    "status": "proposed",
    "basis": "the gathered snapshot's as-of date and the self-report modules present"
   },
