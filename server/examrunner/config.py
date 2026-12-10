@@ -1,0 +1,108 @@
+"""Settings, all from environment variables (docs/modules/server.md, Configuration)."""
+import os
+from dataclasses import dataclass, field
+
+
+def _flag(name, default=False):
+    v = os.environ.get(name)
+    return default if v is None else v.strip().lower() in ("1", "true", "yes", "on")
+
+
+def _read_key(env, file_env):
+    if os.environ.get(env):
+        return os.environ[env].replace("\\n", "\n")
+    p = os.environ.get(file_env)
+    if p:
+        with open(p, encoding="utf-8") as f:
+            return f.read()
+    return None
+
+
+@dataclass
+class Provider:
+    id: str
+    name: str
+    client_id: str
+    issuer: tuple
+    jwks_uri: str
+    authorization_endpoint: str
+    token_endpoint: str
+    redirect_uri: str
+    algorithms: tuple = ("RS256",)
+    client_secret: str = None          # Google
+    team_id: str = None                # Apple: the client secret is a JWT signed with this team's key
+    key_id: str = None
+    private_key: str = None
+    scope: str = "openid email"
+    extra_auth_params: dict = field(default_factory=dict)
+    pkce: bool = False
+
+
+@dataclass
+class Config:
+    db_path: str = "examrunner.sqlite"
+    profile_db_path: str = "profile.sqlite"
+    host: str = "127.0.0.1"
+    port: int = 8750
+    public_url: str = "http://127.0.0.1:8750"
+    ui_url: str = None
+    cors_origins: tuple = ()
+    dev_login: bool = False
+    session_days: int = 30
+    providers: dict = field(default_factory=dict)
+    geocoder: str = "nominatim"
+    nominatim_url: str = "https://nominatim.openstreetmap.org"
+    nominatim_user_agent: str = None
+    google_maps_key: str = None
+    timezone_provider: str = "timezonefinder"
+    static_places_file: str = None
+    jyotish_drv: str = None
+    jyotish_ephe: str = None
+    consistency_decisions: str = None
+    borderline_auto: bool = True
+
+    @classmethod
+    def from_env(cls):
+        c = cls(
+            db_path=os.environ.get("MC_DB", "examrunner.sqlite"),
+            profile_db_path=os.environ.get("MC_PROFILE_DB", "profile.sqlite"),
+            host=os.environ.get("MC_HOST", "127.0.0.1"),
+            port=int(os.environ.get("MC_PORT", "8750")),
+            ui_url=os.environ.get("MC_UI_URL") or None,
+            cors_origins=tuple(o.strip() for o in os.environ.get("MC_CORS_ORIGINS", "").split(",") if o.strip()),
+            dev_login=_flag("MC_DEV_LOGIN"),
+            session_days=int(os.environ.get("MC_SESSION_DAYS", "30")),
+            geocoder=os.environ.get("MC_GEOCODER", "nominatim"),
+            nominatim_url=os.environ.get("NOMINATIM_URL", "https://nominatim.openstreetmap.org"),
+            nominatim_user_agent=os.environ.get("NOMINATIM_USER_AGENT") or None,
+            google_maps_key=os.environ.get("GOOGLE_MAPS_API_KEY") or None,
+            timezone_provider=os.environ.get("MC_TIMEZONE", "timezonefinder"),
+            static_places_file=os.environ.get("MC_STATIC_PLACES") or None,
+            jyotish_drv=os.environ.get("MC_JYOTISH_DRV") or None,
+            jyotish_ephe=os.environ.get("MC_JYOTISH_EPHE") or None,
+            consistency_decisions=os.environ.get("MC_CONSISTENCY_DECISIONS") or None,
+            borderline_auto=_flag("MC_BORDERLINE_AUTO", True),
+        )
+        c.public_url = os.environ.get("MC_PUBLIC_URL", "http://%s:%d" % (c.host, c.port)).rstrip("/")
+        if os.environ.get("GOOGLE_CLIENT_ID"):
+            c.providers["google"] = Provider(
+                id="google", name="Google", client_id=os.environ["GOOGLE_CLIENT_ID"],
+                client_secret=os.environ.get("GOOGLE_CLIENT_SECRET"),
+                issuer=("https://accounts.google.com", "accounts.google.com"),
+                jwks_uri=os.environ.get("GOOGLE_JWKS_URI", "https://www.googleapis.com/oauth2/v3/certs"),
+                authorization_endpoint="https://accounts.google.com/o/oauth2/v2/auth",
+                token_endpoint="https://oauth2.googleapis.com/token",
+                redirect_uri=os.environ.get("GOOGLE_REDIRECT_URI", c.public_url + "/api/auth/google/callback"),
+                pkce=True)
+        if os.environ.get("APPLE_CLIENT_ID"):
+            c.providers["apple"] = Provider(
+                id="apple", name="Apple", client_id=os.environ["APPLE_CLIENT_ID"],
+                team_id=os.environ.get("APPLE_TEAM_ID"), key_id=os.environ.get("APPLE_KEY_ID"),
+                private_key=_read_key("APPLE_PRIVATE_KEY", "APPLE_PRIVATE_KEY_FILE"),
+                issuer=("https://appleid.apple.com",),
+                jwks_uri=os.environ.get("APPLE_JWKS_URI", "https://appleid.apple.com/auth/keys"),
+                authorization_endpoint="https://appleid.apple.com/auth/authorize",
+                token_endpoint="https://appleid.apple.com/auth/token",
+                redirect_uri=os.environ.get("APPLE_REDIRECT_URI", c.public_url + "/api/auth/apple/callback"),
+                scope="openid email", extra_auth_params={"response_mode": "form_post"})
+        return c

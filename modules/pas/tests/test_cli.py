@@ -67,7 +67,7 @@ class Cli(unittest.TestCase):
         obs = pas["observation"]
         self.assertEqual(obs["derived_from"], "PASQ")
         self.assertEqual(obs["source"], "in_app")
-        self.assertIn(obs["key_status"], ("provisional", "proposed"))
+        self.assertIn(obs["key_status"], ("provisional", "proposed", "probed"))
         self.assertTrue(obs["key_provisional"])
         self.assertEqual(obs["items_total"], 106)
         self.assertAlmostEqual(obs["confidence"], 0.3)

@@ -1,0 +1,249 @@
+"""After a session: consistency check, the scorers, and ingest into the Universal Profile store.
+
+Each scorer is called through its Python entry point with the input format its document gives; the
+adapters below only reshape the runner's answers. Every observation gets the id
+`<module>-<exam session>` so a retake is a new observation (the store is append-only), and its
+retake count is left to the store, which counts the earlier takes.
+"""
+import contextlib
+import io
+import json
+import os
+import tempfile
+import threading
+
+from consistency import check as ccheck
+from consistency.registry import Registry
+from uprofile.store import Store
+
+from .runner import load_decisions, now_iso
+
+WECHSLER_FORMS = {"WAIS": "WAIS", "WAIS-R": "WAIS-R", "WB": "Wechsler-Bellevue", "WB/G": "WB/G"}
+BORDERLINE_BLOCKS = ("dcs", "icd11bp", "bollas")
+
+
+def _plain(block):
+    return {i: a["answer"] for i, a in block.items()}
+
+
+class ProfileStore:
+    """The Universal Profile store, opened per call (SQLite; one writer at a time)."""
+
+    def __init__(self, path):
+        self.path = path
+        self.lock = threading.RLock()
+
+    @contextlib.contextmanager
+    def open(self):
+        with self.lock:
+            s = Store(self.path)
+            try:
+                yield s
+            finally:
+                s.close()
+
+    def append(self, subject, module, doc):
+        with self.open() as s:
+            return s.append(subject, module, doc)
+
+    def ingest(self, doc, **kw):
+        with self.open() as s:
+            return s.ingest(doc, **kw)
+
+    def snapshot(self, subject, as_of=None, strict=False):
+        """strict=False keeps keys the schema does not yet admit (the Borderline flags) in `values`,
+        so the gather sees them; the JSON export uses strict=True."""
+        with self.open() as s:
+            if s.conn.execute("SELECT 1 FROM subject WHERE uid = ?", (subject,)).fetchone() is None:
+                return None
+            return s.snapshot(subject, as_of, strict=strict)
+
+    def has_subject(self, subject):
+        with self.open() as s:
+            return s.conn.execute("SELECT 1 FROM subject WHERE uid = ?", (subject,)).fetchone() is not None
+
+
+def _finish(entry, module, sid, observed_at):
+    obs = entry.setdefault("observation", {})
+    obs["observation_id"] = "%s-%s" % (module, sid)
+    obs.pop("retake_count", None)
+    obs.setdefault("observed_at", observed_at)
+    entry.pop("history", None)
+    return entry
+
+
+# ---- adapters: runner answers -> each scorer's input -------------------------------------------
+def score_qcae(ans, filled, at):
+    from qcae import scoring
+    block = dict(filled.get("qcae") or {}, _at=at)
+    resp = {"qcae": block}
+    pta = {i.split(".", 1)[1]: a["answer"] for i, a in (ans.get("borderline_pas") or {}).items() if i.startswith("ptarousal.")}
+    if pta:
+        resp["ptarousal"] = pta
+    return scoring.score(resp, observed_at=at, source="in_app")
+
+
+def score_raadsr(check_result, at):
+    from raadsr import scorer
+    return scorer.score(check_result, Registry(), now=at, source="in_app")
+
+
+def score_soir(filled, at):
+    from soir import observe
+    return observe.build({"responses": {i: (a["answer"] if isinstance(a, dict) else a) for i, a in filled["soir"].items()},
+                          "observed_at": at, "source": "in_app"})
+
+
+def score_pas(ans, filled, at):
+    from pas import observe
+    out = []
+    if "pas_wechsler" in ans:
+        w = _plain(ans["pas_wechsler"])
+        form = WECHSLER_FORMS.get(w.pop("form", "WAIS"), "WAIS")
+        out.append(observe.score({"kind": "wechsler", "test_form": form, "scores": w, "source": "in_app",
+                                  "observed_at": at}))
+    inp = {"kind": "pasq", "source": "in_app", "observed_at": at}
+    if filled.get("pasq"):
+        inp["primitive"] = {"answers": {i: (a["answer"] if isinstance(a, dict) else a) for i, a in filled["pasq"].items()}}
+    if "pasqb" in ans:
+        from exams import load
+        x = load("pasqb")
+        order = {i["id"]: i["order"] for i in x["items"]}
+        b = _plain(ans["pasqb"])
+        poles = {d: b[k] for d, k in (("ei", "primd1"), ("rf", "primd2"), ("au", "primd3")) if b.get(k)}
+        inp["basic"] = {"answers": {str(order[i]): v for i, v in b.items() if not i.startswith("primd")},
+                        "primitive_poles": poles}
+    if "primitive" in inp or "basic" in inp:
+        out.append(observe.score(inp))
+    return out
+
+
+def score_anima_animus(ans, at):
+    from anima_animus.scorer import score
+    from exams import load
+    routing = {i["id"] for i in load("anima_animus")["items"] if i["block"] == "routing"}
+    raw = {"anima_animus": {"_at": at}, "jungian": {"_at": at}}
+    for exam in ("anima_animus", "type_modes"):
+        for i, a in (ans.get(exam) or {}).items():
+            raw["anima_animus" if i in routing else "jungian"][i] = a["answer"]
+    if len(raw["jungian"]) == 1:
+        del raw["jungian"]
+    block = score(raw)
+    return block
+
+
+def score_borderline(ans, snapshot, at):
+    from borderline import scorer
+    # The scorer reads the dcs, icd11bp and bollas blocks; ptarousal goes to QCAE. pasqbs and pasqc
+    # have no scorer yet (docs/modules/server.md, Not scored): they stay in the runner's answers.
+    items = {i: a["answer"] for i, a in (ans.get("borderline_pas") or {}).items()
+             if i.split(".", 1)[0] in BORDERLINE_BLOCKS}
+    mod = scorer.score({"items": items, "observed_at": at} if items else {}, snapshot, observed_at=at)
+    ex = mod.get("extra") or {}
+    # Keys the profile schema does not admit yet stay in extra; the store's registry has them, so
+    # they are stored as values (docs/modules/borderline-scorer.md 6-7).
+    for k, v in list((ex.get("flags") or {}).items()) + list((ex.get("keys_outside_schema") or {}).items()):
+        if v is not None:
+            mod["values"].setdefault(k, v)
+    return mod
+
+
+# ---- the run ------------------------------------------------------------------------------------
+class Pipeline:
+    def __init__(self, store, cfg):
+        self.store = store
+        self.cfg = cfg
+        self.decisions = load_decisions(cfg.consistency_decisions)
+
+    def registry(self):
+        r = Registry()
+        if self.decisions:
+            r.apply_decisions(self.decisions)
+        return r
+
+    def consistency(self, responses, at):
+        return ccheck.run(self.registry(), responses, at)
+
+    def run(self, subject, sid, ans, responses, at=None):
+        """ans: {exam: {item: {answer, ...}}} (runner ids); responses: consistency format.
+        -> {"consistency": result or None, "scored": [modules], "errors": {module: message}}"""
+        at = at or now_iso()
+        scored, errors, check = [], {}, None
+        if responses:
+            check = self.consistency(responses, at)
+            check["observation"]["observation_id"] = "consistency-%s" % sid
+            self.store.append(subject, "consistency", _finish(json.loads(json.dumps(check)), "consistency", sid, at))
+        filled = (check or {}).get("extra", {}).get("filled_responses", {})
+        jobs = []
+        if filled.get("qcae"):
+            jobs.append(("qcae", lambda: [score_qcae(ans, filled, at)]))
+        if filled.get("raadsr") and any(k.isdigit() for k in filled["raadsr"]):
+            jobs.append(("raadsr", lambda: [score_raadsr(check, at)]))
+        if filled.get("soir"):
+            jobs.append(("soir", lambda: [score_soir(filled, at)]))
+        if filled.get("pasq") or "pasqb" in ans or "pas_wechsler" in ans:
+            jobs.append(("pas", lambda: score_pas(ans, filled, at)))
+        if "anima_animus" in ans or "type_modes" in ans:
+            jobs.append(("anima_animus", lambda: [score_anima_animus(ans, at)]))
+        for module, job in jobs:
+            try:
+                entries = job()
+            except Exception as e:  # one scorer's refusal does not lose the others
+                errors[module] = "%s: %s" % (type(e).__name__, e)
+                continue
+            for n, entry in enumerate(entries):
+                self.store.append(subject, module, _finish(entry, module, sid + ("" if n == 0 else "-%d" % n), at))
+            scored.append(module)
+        bl_taken = "borderline_pas" in ans
+        if bl_taken or (self.cfg.borderline_auto and scored and self._has(subject, "borderline")):
+            try:
+                snap = self.store.snapshot(subject, None, strict=False) or {"as_of": at[:10], "modules": {}}
+                mod = score_borderline(ans, snap, at)
+                self.store.append(subject, "borderline", _finish(mod, "borderline", sid, at))
+                scored.append("borderline")
+            except Exception as e:
+                errors["borderline"] = "%s: %s" % (type(e).__name__, e)
+        return {"consistency": check, "scored": scored, "errors": errors}
+
+    def _has(self, subject, module):
+        snap = self.store.snapshot(subject, None, strict=False)
+        return bool(snap and module in snap.get("modules", {}))
+
+    def explain(self, subject, sid, check, div_id, text, n):
+        res = ccheck.explain(check, div_id, text)
+        doc = json.loads(json.dumps(res))
+        doc["observation"]["observed_at"] = now_iso()
+        self.store.append(subject, "consistency", _finish(doc, "consistency", "%s-x%d" % (sid, n), doc["observation"]["observed_at"]))
+        return res
+
+    # ---- birth data -> subject.* and Jyotish -------------------------------------------------------
+    def birth(self, subject, b):
+        at = now_iso()
+        vals = {"subject.birth.date": b["date"], "subject.birth.place": b["place_name"],
+                "subject.birth.lat": b["lat"], "subject.birth.lon": b["lon"], "subject.birth.tz": b["tz"]}
+        if b.get("time"):
+            vals["subject.birth.time"] = b["time"]
+        if b.get("time_uncertainty_min") is not None:
+            vals["subject.birth.time_uncertainty_min"] = b["time_uncertainty_min"]
+        self.store.append(subject, "subject", {"observation": {"observation_id": "subject-birth-%s" % at, "observed_at": at,
+                                                               "rater": "self", "source": "in_app", "instrument": "birth data"},
+                                               "values": vals})
+        if not b.get("time"):
+            return "not run: birth time unknown"
+        if not (self.cfg.jyotish_drv and self.cfg.jyotish_ephe):
+            return "not run: MC_JYOTISH_DRV and MC_JYOTISH_EPHE are not set"
+        from jyotish.jyotish import main as jmain
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "jyotish.json")
+            args = ["--ephe", self.cfg.jyotish_ephe, "--drv", self.cfg.jyotish_drv, "--name", subject,
+                    "--local", "%s %s" % (b["date"], b["time"]), "--tz", b["tz"], "--lat", str(b["lat"]),
+                    "--lon", str(b["lon"]), "--asof", at[:10], "--out", out]
+            with contextlib.redirect_stdout(io.StringIO()):
+                jmain(args)
+            with open(out, encoding="utf-8") as f:
+                doc = json.load(f)
+        opts = {"observed_at": at}
+        if b.get("time_uncertainty_min") is not None:
+            opts["uncertainty_min"] = b["time_uncertainty_min"]
+        self.store.ingest(doc, kind="jyotish", subject_id=subject, **opts)
+        return "computed"

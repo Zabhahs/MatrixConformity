@@ -146,7 +146,7 @@ class Context:
 
     # functions whose arguments are key names, not values
     RAW = {"has", "frac", "item_mean", "prev", "delta", "conf", "retakes", "age_days", "soir_frac",
-           "soir_item", "pfrac", "top_key", "top_value", "second_value", "span"}
+           "soir_item", "pfrac", "top_key", "top_value", "second_value", "span", "agree", "raads"}
 
     def call(self, name, args):
         fn = getattr(self, "f_" + name, None)

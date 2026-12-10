@@ -1188,7 +1188,7 @@
       "meaning": "expansion and heading shaped by top demeanour"
     },
     {
-      "name": "motion.demeanour",
+      "name": "motion.demeanour.list",
       "type": "list",
       "range": null,
       "default": [
@@ -1200,7 +1200,7 @@
       "meaning": "weighted list of demeanours (section 6), top three"
     },
     {
-      "name": "motion.emotion",
+      "name": "motion.emotion.input",
       "type": "input",
       "range": null,
       "default": "resting",
@@ -2382,7 +2382,7 @@
     {
       "when": "hi(des)·hi(att)·[pas.ei.primitive ∈ {I, I+}]·[pas.au.primitive ∈ {A, A+}]·[pas.ei.compensation ∈ {u, u+}]·lo(dsm8)",
       "set": {
-        "motion.demeanour[sultry]": "weight = product of terms; centre (v,a,d) = (0.5, 0.45, 0.3)"
+        "motion.demeanour.list[sultry]": "weight = product of terms; centre (v,a,d) = (0.5, 0.45, 0.3)"
       },
       "demeanour": "sultry",
       "signature": "tempo 0.7, amp 1.1; undulation × 1.6; gaze half-turned toward the viewer; approach +0.4 slow with pauses; long curving paths; posture open, arched; teasing partial reach 0.7 held 1-2 s then completed; solutio",
@@ -2392,7 +2392,7 @@
     {
       "when": "hi(beh)·hi(des)·[pas.ei.primitive ∈ {E, E+}]·[pas.au.primitive ∈ {U, U+}]·[pas.rf.primitive ∈ {R, R+}]·(0.5 + 0.5·max(hi(dsm4), hi(antag)))",
       "set": {
-        "motion.demeanour[overtly sexually aggressive]": "weight = product of terms; centre (v,a,d) = (0.2, 0.85, 0.8)"
+        "motion.demeanour.list[overtly sexually aggressive]": "weight = product of terms; centre (v,a,d) = (0.2, 0.85, 0.8)"
       },
       "demeanour": "overtly sexually aggressive",
       "signature": "tempo 1.4, amp 1.3; straight paths at the viewer; approach +0.9; lunges × 2; squared stance; spikes point forward; no pauses; calcinatio, projectio",
@@ -2402,7 +2402,7 @@
     {
       "when": "[pas.ei.primitive ∈ {I, I+}]·hi(sr)·lo(beh)",
       "set": {
-        "motion.demeanour[withdrawn]": "weight = product of terms; centre (v,a,d) = (-0.3, 0.15, -0.4)"
+        "motion.demeanour.list[withdrawn]": "weight = product of terms; centre (v,a,d) = (-0.3, 0.15, -0.4)"
       },
       "demeanour": "withdrawn",
       "signature": "tempo 0.6, amp 0.5; approach −0.6; gaze −0.8; back three-quarters turned; stays far; dwell × 1.5",
@@ -2412,7 +2412,7 @@
     {
       "when": "hi(S)·[face = positive]·hi(stage_mean)·[pas.digit_symbol ∈ {m, h}]",
       "set": {
-        "motion.demeanour[radiant]": "weight = product of terms; centre (v,a,d) = (0.8, 0.5, 0.4)"
+        "motion.demeanour.list[radiant]": "weight = product of terms; centre (v,a,d) = (0.8, 0.5, 0.4)"
       },
       "demeanour": "radiant",
       "signature": "tempo 0.8, amp 1.1; heading up; open; approach +0.2; glow pulses on the breath; coniunctio, coagulatio",
@@ -2422,7 +2422,7 @@
     {
       "when": "hi(cog)·lo(aff)·[pas.rf.primitive ∈ {R, R+}]·hi(antag)",
       "set": {
-        "motion.demeanour[predatory]": "weight = product of terms; centre (v,a,d) = (0.1, 0.55, 0.8)"
+        "motion.demeanour.list[predatory]": "weight = product of terms; centre (v,a,d) = (0.1, 0.55, 0.8)"
       },
       "demeanour": "predatory",
       "signature": "near-stillness with tracking × 1.5; slow orbit at mid distance; a lunge every 6-12 s; approach +0.6 in steps; amp 0.6 between strikes; separatio at duration × 0.5",
@@ -2432,7 +2432,7 @@
     {
       "when": "hi(high_stage)·[face = positive]·lo(dsm8)",
       "set": {
-        "motion.demeanour[devotional]": "weight = product of terms; centre (v,a,d) = (0.7, 0.35, -0.4)"
+        "motion.demeanour.list[devotional]": "weight = product of terms; centre (v,a,d) = (0.7, 0.35, -0.4)"
       },
       "demeanour": "devotional",
       "signature": "tempo 0.5; elevation + 0.3; bowed then rising; gaze up; approach +0.2; sublimatio",
@@ -2442,7 +2442,7 @@
     {
       "when": "[rep_max ≥ 0.62]·[pas.rf.compensation ∈ {c, c+}]·hi(dsm3)",
       "set": {
-        "motion.demeanour[brittle]": "weight = product of terms; centre (v,a,d) = (-0.4, 0.65, -0.5)"
+        "motion.demeanour.list[brittle]": "weight = product of terms; centre (v,a,d) = (-0.4, 0.65, -0.5)"
       },
       "demeanour": "brittle",
       "signature": "stiffness 1; amp 0.4; snaps rather than flows; fractures at any perturbation (fracture threshold − 0.2); tremor × 1.5; separatio, mortificatio",
@@ -2452,7 +2452,7 @@
     {
       "when": "[pas.digit_symbol ∈ {h, h+}]·[pas.au.primitive ∈ {A, A+}]·[pas.rf.primitive ∈ {F, F+}]·lo(b)",
       "set": {
-        "motion.demeanour[playful]": "weight = product of terms; centre (v,a,d) = (0.8, 0.7, 0.3)"
+        "motion.demeanour.list[playful]": "weight = product of terms; centre (v,a,d) = (0.8, 0.7, 0.3)"
       },
       "demeanour": "playful",
       "signature": "tempo 1.3; bouncy; darting with quick reversals; approach oscillating ±0.5 at 0.5 Hz; solve_et_coagula, distillatio",
@@ -2462,7 +2462,7 @@
     {
       "when": "hi(max(dsm9, st_dis))",
       "set": {
-        "motion.demeanour[dissociated]": "weight = product of terms; centre (v,a,d) = (-0.2, 0.05, -0.4)"
+        "motion.demeanour.list[dissociated]": "weight = product of terms; centre (v,a,d) = (-0.2, 0.05, -0.4)"
       },
       "demeanour": "dissociated",
       "signature": "tempo 0.9 with lag; lateral drift; layers out of phase; tracking × 0.2; approach 0; sublimatio",
@@ -2472,7 +2472,7 @@
     {
       "when": "hi(st_narc)·[pas.ei.primitive ∈ {E, E+}]·[pas.rf.primitive ∈ {R, R+}]·hi(cog)",
       "set": {
-        "motion.demeanour[imperious]": "weight = product of terms; centre (v,a,d) = (0.3, 0.4, 0.95)"
+        "motion.demeanour.list[imperious]": "weight = product of terms; centre (v,a,d) = (0.3, 0.4, 0.95)"
       },
       "demeanour": "imperious",
       "signature": "still, squared to the viewer; elevation + 0.2; slow and deliberate; never approaches (approach −0.1); display × 1.5; projectio, coagulatio",
@@ -2482,7 +2482,7 @@
     {
       "when": "hi(dsm1)·hi(f15)·hi(aff)",
       "set": {
-        "motion.demeanour[clinging]": "weight = product of terms; centre (v,a,d) = (-0.3, 0.6, -0.5)"
+        "motion.demeanour.list[clinging]": "weight = product of terms; centre (v,a,d) = (-0.3, 0.6, -0.5)"
       },
       "demeanour": "clinging",
       "signature": "follows the viewer: distance × 0.5, tracking × 1.3; approach +0.7; snap-back × 1.3; tempo 1.1",
@@ -2492,7 +2492,7 @@
     {
       "when": "hi(turb)·hi(dsm6)·[pas.digit_symbol ∈ {l+, h+}]",
       "set": {
-        "motion.demeanour[tempestuous]": "weight = product of terms; centre (v,a,d) = (-0.2, 0.95, 0.1)"
+        "motion.demeanour.list[tempestuous]": "weight = product of terms; centre (v,a,d) = (-0.2, 0.95, 0.1)"
       },
       "demeanour": "tempestuous",
       "signature": "tempo 1.5, amp 1.6; transitions back to back (dwell × 0.5); storm-seeking × 1.5; fracture glows",
@@ -2502,7 +2502,7 @@
     {
       "when": "lo(glob)·[pas.rf.primitive ∈ {R, R+}]·[pas.ei.primitive ∈ {I, I+}]·lo(b)",
       "set": {
-        "motion.demeanour[austere]": "weight = product of terms; centre (v,a,d) = (0.1, 0.1, 0.4)"
+        "motion.demeanour.list[austere]": "weight = product of terms; centre (v,a,d) = (0.1, 0.1, 0.4)"
       },
       "demeanour": "austere",
       "signature": "minimal motion; vertical; symmetric; tempo 0.6; approach 0; mid-far distance",
@@ -2512,7 +2512,7 @@
     {
       "when": "hi(max(st_ptsd, cp_ad))",
       "set": {
-        "motion.demeanour[haunted]": "weight = product of terms; centre (v,a,d) = (-0.6, 0.6, -0.6)"
+        "motion.demeanour.list[haunted]": "weight = product of terms; centre (v,a,d) = (-0.6, 0.6, -0.6)"
       },
       "demeanour": "haunted",
       "signature": "glances back every 3-6 s; startle × 1.5; shadow trail strong (shadow h + 0.3); approach −0.5; irregular tempo",
@@ -2522,7 +2522,7 @@
     {
       "when": "[pas.rf.primitive ∈ {F, F+}]·[pas.au.primitive ∈ {A, A+}]·hi(f1)·hi(cog)",
       "set": {
-        "motion.demeanour[mercurial]": "weight = product of terms; centre (v,a,d) = (0.4, 0.7, 0.2)"
+        "motion.demeanour.list[mercurial]": "weight = product of terms; centre (v,a,d) = (0.4, 0.7, 0.2)"
       },
       "demeanour": "mercurial",
       "signature": "rapid form changes; role range 1; tracking high; transitions short (× 0.6); solutio, projectio",
@@ -2532,7 +2532,7 @@
     {
       "when": "hi(vert)·hi(dsm4)",
       "set": {
-        "motion.demeanour[daredevil]": "weight = product of terms; centre (v,a,d) = (0.4, 0.9, 0.0)"
+        "motion.demeanour.list[daredevil]": "weight = product of terms; centre (v,a,d) = (0.4, 0.9, 0.0)"
       },
       "demeanour": "daredevil",
       "signature": "runs at the viewer then veers off at the last moment; teeter × 1.5; overshoot 1.3",
@@ -2542,7 +2542,7 @@
     {
       "when": "hi(st_dep)·[pas.ei.primitive ∈ {I, I+}]·[pas.digit_symbol ∈ {l, l+}]",
       "set": {
-        "motion.demeanour[melancholic]": "weight = product of terms; centre (v,a,d) = (-0.5, 0.15, -0.4)"
+        "motion.demeanour.list[melancholic]": "weight = product of terms; centre (v,a,d) = (-0.5, 0.15, -0.4)"
       },
       "demeanour": "melancholic",
       "signature": "sinking; head bowed; tempo 0.5; sagging; putrefactio",
@@ -2552,7 +2552,7 @@
     {
       "when": "hi(aff)·hi(prox)·lo(dsm8)·[face = positive]",
       "set": {
-        "motion.demeanour[tender]": "weight = product of terms; centre (v,a,d) = (0.7, 0.25, 0.1)"
+        "motion.demeanour.list[tender]": "weight = product of terms; centre (v,a,d) = (0.7, 0.25, 0.1)"
       },
       "demeanour": "tender",
       "signature": "leans close; small, gentle gestures; approach +0.5 slow; mirrors the viewer softly (contagion × 1.3)",
@@ -2562,7 +2562,7 @@
     {
       "when": "[op_spread.stage.1 ≥ 0.5]·[face = negative]·hi(beh)",
       "set": {
-        "motion.demeanour[feral]": "weight = product of terms; centre (v,a,d) = (-0.1, 0.85, 0.4)"
+        "motion.demeanour.list[feral]": "weight = product of terms; centre (v,a,d) = (-0.1, 0.85, 0.4)"
       },
       "demeanour": "feral",
       "signature": "crouched low; elevation 0; quick, sudden; lunges × 1.5",
@@ -2572,7 +2572,7 @@
     {
       "when": "[op_spread.stage.4 ≥ 0.4]·[anima_animus.type.dominant ∈ {IN, EN}]",
       "set": {
-        "motion.demeanour[oracular]": "weight = product of terms; centre (v,a,d) = (0.4, 0.2, 0.3)"
+        "motion.demeanour.list[oracular]": "weight = product of terms; centre (v,a,d) = (0.4, 0.2, 0.3)"
       },
       "demeanour": "oracular",
       "signature": "still, floating high; slow rotation; eyes on the viewer; rare, deliberate gestures; sublimatio",
@@ -2582,7 +2582,7 @@
     {
       "when": "hi(screen)·[pas.au.compensation ∈ {c, c+}]·lo(aff)",
       "set": {
-        "motion.demeanour[masked]": "weight = product of terms; centre (v,a,d) = (0.0, 0.2, 0.3)"
+        "motion.demeanour.list[masked]": "weight = product of terms; centre (v,a,d) = (0.0, 0.2, 0.3)"
       },
       "demeanour": "masked",
       "signature": "flat affect; mask shell rigid; fixed polite distance; syncopation × 0.3 (metronomic)",
@@ -2592,7 +2592,7 @@
     {
       "when": "hi(merger)·hi(des)·hi(dsm2)",
       "set": {
-        "motion.demeanour[wounded-seductive]": "weight = product of terms; centre (v,a,d) = (-0.1, 0.6, -0.2)"
+        "motion.demeanour.list[wounded-seductive]": "weight = product of terms; centre (v,a,d) = (-0.1, 0.6, -0.2)"
       },
       "demeanour": "wounded-seductive",
       "signature": "approaches showing its fractures; offers then recoils (swing × 1.5); seam strain and seam glow at once",

@@ -69,7 +69,7 @@
   "motion.emotion.arousal",
   "motion.emotion.dominance",
   "motion.emotion.blend",
-  "motion.demeanour",
+  "motion.demeanour.list",
   "motion.demeanour.force",
   "motion.demeanour.recovery",
   "motion.emo.leak",

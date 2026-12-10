@@ -89,3 +89,14 @@ jobs:
         run: |
           python -m unittest discover -s descent/tests -t . -v
           python -m descent gather --profile visualizer/samples/sample_full.json > /dev/null
+      - name: Write-up engine
+        working-directory: modules
+        run: |
+          python -m writeup check
+          python -m unittest discover -s writeup/tests -t . -v
+          python -m writeup run --profile visualizer/samples/sample_full.json --format html > /dev/null
+      - name: Exam runner backend (end to end, dev login, offline geocoder, Jyotish stub)
+        working-directory: server
+        run: |
+          pip install -r requirements.txt
+          python -m unittest discover -s tests -t . -v

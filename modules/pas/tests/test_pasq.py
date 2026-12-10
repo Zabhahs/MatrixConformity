@@ -153,15 +153,46 @@ class InstrumentFormat(unittest.TestCase):
         self.assertNotIn("fallback_reason", k["meta"])
         for part in ("primitive", "basic"):
             self.assertTrue(k["meta"]["parts"][part]["file"].endswith("instruments/pasq_key.json"))
-        # It reads every item the same way as the provisional key.
+        # It keys every item the same way as the provisional key ...
         for share in ({"ei": 16, "rf": 11, "au": 3}, {"ei": 10, "rf": 4, "au": 17}):
             a = prim_answers(share)
-            self.assertEqual(pasq.score_primitive(a, k)["symbols"], pasq.score_primitive(a, KEY)["symbols"])
+            mine, prov = pasq.score_primitive(a, k)["counts"], pasq.score_primitive(a, KEY)["counts"]
+            for d in mine:
+                self.assertEqual(mine[d]["first_pole"], prov[d]["first_pole"])
         for comp in ({"ei": 6, "rf": 1, "au": 11}, {"ei": 3, "rf": 9, "au": 12}):
             for poles in ({"ei": "E", "rf": "R", "au": "A"}, {"ei": "I", "rf": "F", "au": "U"}):
                 b = basic_answers(comp)
-                self.assertEqual(pasq.score_basic(b, k, poles)["symbols"],
-                                 pasq.score_basic(b, KEY, poles)["symbols"])
+                self.assertEqual(pasq.score_basic(b, k, poles)["counts"], pasq.score_basic(b, KEY, poles)["counts"])
+
+    def test_repo_key_reproduces_pasf_probes(self):
+        """Synthetic answer sets sent to PASF's live scorer (docs/instruments/pasq-key.md section 6)
+        and the poles and strengths PASF returned."""
+        if not os.path.exists(pasq.INSTRUMENT_KEY):
+            self.skipTest("modules/instruments/pasq_key.json not present")
+        k = pasq.load_key()
+        prim = {  # probe id: (THEANS, {dim: (symbol without '+', PASF strength)})
+            "p001": ("A" * 70, {"ei": ("E", 24), "rf": ("R", 24), "au": ("A", 24)}),
+            "p002": ("B" * 70, {"ei": ("I", -16), "rf": ("F", -16), "au": ("U", -16)}),
+            "p035": ("BAAAAAABAAAAAABAAAAAABAAAAABBBBABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                     {"ei": ("E", 0), "rf": ("R", 2), "au": ("U", -2)}),
+            "p036": ("BBBBBABBBBBBABBBABBABBAABBABBAAAAABBAAAABABAAAABABAAAABABAAAABABAAAABA",
+                     {"ei": ("E", 14), "rf": ("R", 8), "au": ("A", 4)}),
+            "p075": ("BAAAAAABAAAAAABAAAAAABABAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+                     {"ei": ("I", -2), "rf": ("R", 0), "au": ("A", 0)}),
+        }
+        for pid, (ans, want) in prim.items():
+            with self.subTest(probe=pid):
+                r = pasq.score_primitive(ans, k)
+                for d, (sym, st) in want.items():
+                    self.assertEqual(r["symbols"][d].rstrip("+"), sym)
+                    self.assertEqual(r["counts"][d]["pasf_strength"], st)
+        # Basic: b answers out of 12 -> 0-5 u, 6 o, 7-12 c (p039-p042, p070-p074)
+        expect = {0: "u", 2: "u", 5: "u", 6: "o", 7: "c", 10: "c", 12: "c"}
+        for n, sym in expect.items():
+            for poles in ({"ei": "E", "rf": "R", "au": "A"}, {"ei": "I", "rf": "F", "au": "U"}):
+                with self.subTest(b=n, poles=poles):
+                    r = pasq.score_basic(basic_answers({"ei": n, "rf": n, "au": n}), k, poles)
+                    self.assertEqual(r["symbols"], {"ei": sym, "rf": sym, "au": sym})
 
 
 class KeyResolution(unittest.TestCase):

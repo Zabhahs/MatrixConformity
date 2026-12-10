@@ -1,0 +1,8 @@
+[
+ {"name": "Seattle, King County, Washington, United States", "aliases": ["Seattle"], "lat": 47.6, "lon": -122.3,
+  "country_code": "us", "tz": "America/Los_Angeles"},
+ {"name": "Sydney, New South Wales, Australia", "aliases": ["Sydney"], "lat": -33.87, "lon": 151.21,
+  "country_code": "au", "tz": "Australia/Sydney"},
+ {"name": "Mumbai, Maharashtra, India", "aliases": ["Mumbai", "Bombay"], "lat": 19.08, "lon": 72.88,
+  "country_code": "in", "tz": "Asia/Kolkata"}
+]

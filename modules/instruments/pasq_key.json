@@ -3,8 +3,8 @@
  "title": "PAS Indirect Assessment Inventory (PASQ): item keys, Primitive and Basic levels",
  "doc": "docs/instruments/pasq-key.md",
  "date": "2026-12-10",
- "status": "proposed",
- "status_note": "No scoring key is published. Scoring runs server-side in iairesult.php (Primitive) and iairesultb.php (Basic), and PASF states its scoring criteria 'have been updated based on collected data' (https://www.pasf.org/whatsnew.php line 63), so PASF's live key may weight items or use empirical cut-offs. Every dimension and Basic option reading below is inferred; only the Primitive option poles are sourced. The live server was not probed.",
+ "status": "probed",
+ "status_note": "Measured by submitting 76 labelled synthetic answer sets (68 answered; 8 lost to proxy connection resets) to PASF's live scorers iairesult.php and iairesultb.php (Scoring Algorithm Version 2.0, February 2026) on 2026-12-10, on the owner's instruction. Every item's dimension, direction and weight and the cut-offs below are fitted to the server's output; the fitted rules reproduce all 68 responses exactly. Demographics were held fixed (Male, 35-50, BA), so any dependence of the rules on demographics is untested. Method and confidence: docs/instruments/pasq-key.md section 6.",
  "sources_fetched": {
   "https://www.pasf.org/pasq/pasq.js": "sha256 c1da8d0e7f4f2a56cd370b3b3adf4c9f18328c764041a06594ce33836a25d47f",
   "https://www.pasf.org/pasq/pasqbques.js": "sha256 a07dd1ed4f45573f335ee4736e50cf96e3ab3a60fad6892e01d7cd2bb8779a03",
@@ -19,7 +19,7 @@
  "primitive": {
   "n_items": 70,
   "dimension_cycle": {
-   "status": "inferred",
+   "status": "probed",
    "order": [
     "HL",
     "EI",
@@ -35,19 +35,44 @@
     "EI": 20,
     "RF": 20,
     "AU": 20
-   }
+   },
+   "evidence": [
+    "p001",
+    "p002",
+    "p003",
+    "p010",
+    "p005",
+    "p006",
+    "p007",
+    "p008",
+    "p009"
+   ],
+   "finding": "Flipping each slot's 10 items from B to A moves exactly one reported dimension: slots 1-2 move E-I, 3-4 R-F, 5-6 A-U, each by +20 strength points. Slot 0 (H/L) moves nothing."
   },
   "scoring_rule": {
-   "status": "proposed",
-   "basis": "No published rule. Simple count of the (a) answers per dimension, as the 'natural' order recording suggests.",
+   "status": "probed",
+   "evidence": [
+    "p001",
+    "p002",
+    "p005",
+    "p010",
+    "p013",
+    "p035",
+    "p036",
+    "p075"
+   ],
    "EI_RF_AU": {
-    "score": "number of (a) answers out of 20",
-    "pole": "11-20 -> E / R / A; 0-9 -> I / F / U; 10 -> tie, pole unresolved (report as undetermined)",
-    "plus": "open: the result form offers E+/E, R+/R, A+/A (pasq.htm lines 213-240), but no threshold for '+' is published"
+    "n_first_pole": "number of (a) answers (E, R or A pole) out of the dimension's 20 items; every item weighs the same",
+    "strength": "s = 2 * n_first_pole - 16 (range -16 to +24)",
+    "pole": "s >= 0 (n_first_pole >= 8) -> E / R / A; s < 0 (n_first_pole <= 7) -> I / F / U",
+    "tie": "n_first_pole = 8 gives s = 0 and is reported as the first pole (E, R, A) with strength 0; no tie symbol (p035, p075)",
+    "displayed": "'<pole name> (<pole>) with relative strength (0-20) of |s|'; |s| reaches 24 for all-(a), despite the '0-20' label (p001)",
+    "first_pole_share_cut": 0.4,
+    "plus": "not reported: the result page shows only the pole and |s|, no '+' symbol, so no '+' threshold exists to measure"
    },
    "HL": {
-    "score": "number of (a) answers out of 10",
-    "bands": "open: the result form offers H+, H, M, L+, L (pasq.htm lines 249-252); no cut-offs are published"
+    "finding": "The page always reports 'Medium Activity Level'. Six slot-0 patterns (none, all, two halves, first five, last five) and all-(a)/all-(b) gave Medium every time (p001-p003, p011, p012, p037, p038). The H/L items do not move it, and it does not respond to any other answers tried. It may depend on demographics, which were held fixed.",
+    "bands": "none measurable: constant 'Medium' under the probes"
    }
   },
   "items": [
@@ -61,8 +86,13 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 6-8 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "HL",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p003",
+      "p011",
+      "p037"
+     ],
+     "finding": "Item moves no reported value: not in E-I, R-F or A-U, and the activity level stays 'Medium'. Kept on H/L by its wording (self-rated intelligence); the server's use of it is not visible."
     },
     "poles": {
      "a": "H",
@@ -73,7 +103,8 @@
      "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
     },
     "level": "primitive",
-    "confidence": "high"
+    "confidence": "medium",
+    "weight": 0
    },
    {
     "item": 2,
@@ -85,19 +116,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 9-11 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p010",
+      "p013"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p010",
+      "p013"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 3,
@@ -109,19 +149,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 12-14 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p005",
+      "p014"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p005",
+      "p014"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 4,
@@ -133,19 +182,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 15-17 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p006",
+      "p013"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p006",
+      "p013"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 5,
@@ -157,19 +215,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 18-20 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p007",
+      "p014"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p007",
+      "p014"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 6,
@@ -181,19 +248,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 21-23 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p008",
+      "p013"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p008",
+      "p013"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 7,
@@ -205,19 +281,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 24-26 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p009",
+      "p014"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p009",
+      "p014"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 8,
@@ -229,8 +314,13 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 27-29 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "HL",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p003",
+      "p012",
+      "p037"
+     ],
+     "finding": "Item moves no reported value: not in E-I, R-F or A-U, and the activity level stays 'Medium'. Kept on H/L by its wording (self-rated intelligence); the server's use of it is not visible."
     },
     "poles": {
      "a": "H",
@@ -241,7 +331,8 @@
      "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
     },
     "level": "primitive",
-    "confidence": "high"
+    "confidence": "medium",
+    "weight": 0
    },
    {
     "item": 9,
@@ -253,19 +344,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 30-32 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p010",
+      "p015"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p010",
+      "p015"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 10,
@@ -277,19 +377,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 33-35 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p005",
+      "p016"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p005",
+      "p016"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 11,
@@ -301,19 +410,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 36-38 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p006",
+      "p015"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p006",
+      "p015"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 12,
@@ -325,19 +443,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 39-41 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p007",
+      "p016"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p007",
+      "p016"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 13,
@@ -349,19 +476,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 42-44 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p008",
+      "p015"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p008",
+      "p015"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 14,
@@ -373,19 +509,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 45-47 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p009",
+      "p016"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p009",
+      "p016"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 15,
@@ -397,8 +542,13 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 48-50 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "HL",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p003",
+      "p011",
+      "p037"
+     ],
+     "finding": "Item moves no reported value: not in E-I, R-F or A-U, and the activity level stays 'Medium'. Kept on H/L by its wording (self-rated intelligence); the server's use of it is not visible."
     },
     "poles": {
      "a": "H",
@@ -409,7 +559,8 @@
      "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
     },
     "level": "primitive",
-    "confidence": "high"
+    "confidence": "medium",
+    "weight": 0
    },
    {
     "item": 16,
@@ -421,19 +572,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 51-53 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p010",
+      "p017"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p010",
+      "p017"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 17,
@@ -445,19 +605,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 54-56 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p005",
+      "p018"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p005",
+      "p018"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 18,
@@ -469,19 +638,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 57-59 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p006",
+      "p017"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p006",
+      "p017"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 19,
@@ -493,19 +671,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 60-62 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p007",
+      "p018"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p007",
+      "p018"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 20,
@@ -517,19 +704,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 63-65 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p008",
+      "p017"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p008",
+      "p017"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 21,
@@ -541,19 +737,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 66-68 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p009",
+      "p018"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p009",
+      "p018"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 22,
@@ -565,8 +770,13 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 69-71 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "HL",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p003",
+      "p012",
+      "p037"
+     ],
+     "finding": "Item moves no reported value: not in E-I, R-F or A-U, and the activity level stays 'Medium'. Kept on H/L by its wording (self-rated intelligence); the server's use of it is not visible."
     },
     "poles": {
      "a": "H",
@@ -577,7 +787,8 @@
      "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
     },
     "level": "primitive",
-    "confidence": "high"
+    "confidence": "medium",
+    "weight": 0
    },
    {
     "item": 23,
@@ -589,20 +800,29 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 72-74 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p010",
+      "p019"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p010",
+      "p019"
+     ]
     },
     "level": "primitive",
-    "confidence": "low",
-    "flag": "Option (a) 'others, including teachers, thought I was not very smart' does not read as the E pole on its face; the cycle puts the item on E-I and the driver comment makes (a) the E pole. Kept as keyed; low confidence in the item's direction."
+    "confidence": "high",
+    "weight": 2,
+    "flag_resolved": "Measured: scored as listed, (a) = E, weight 2 like every other item (p010, p019). Earlier flag: Option (a) 'others, including teachers, thought I was not very smart' does not read as the E pole on its face; the cycle puts the item on E-I and the driver comment makes (a) the E pole. Kept as keyed; low confidence in the item's direction."
    },
    {
     "item": 24,
@@ -614,19 +834,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 75-77 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p005",
+      "p034"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p005",
+      "p034"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 25,
@@ -638,19 +867,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 78-80 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p006",
+      "p019"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p006",
+      "p019"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 26,
@@ -662,19 +900,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 81-83 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p007",
+      "p034"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p007",
+      "p034"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 27,
@@ -686,19 +933,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 84-86 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p008",
+      "p019"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p008",
+      "p019"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 28,
@@ -710,19 +966,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 87-89 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p009",
+      "p034"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p009",
+      "p034"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 29,
@@ -734,8 +999,13 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 90-92 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "HL",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p003",
+      "p011",
+      "p037"
+     ],
+     "finding": "Item moves no reported value: not in E-I, R-F or A-U, and the activity level stays 'Medium'. Kept on H/L by its wording (self-rated intelligence); the server's use of it is not visible."
     },
     "poles": {
      "a": "H",
@@ -746,7 +1016,8 @@
      "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
     },
     "level": "primitive",
-    "confidence": "high"
+    "confidence": "medium",
+    "weight": 0
    },
    {
     "item": 30,
@@ -758,19 +1029,26 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 93-95 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p010"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p010"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 31,
@@ -782,19 +1060,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 96-98 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p005",
+      "p022"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p005",
+      "p022"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 32,
@@ -806,19 +1093,26 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 99-101 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p006"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p006"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 33,
@@ -830,19 +1124,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 102-104 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p007",
+      "p022"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p007",
+      "p022"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 34,
@@ -854,19 +1157,26 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 105-107 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p008"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p008"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 35,
@@ -878,19 +1188,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 108-110 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p009",
+      "p022"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p009",
+      "p022"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 36,
@@ -902,8 +1221,13 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 111-113 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "HL",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p003",
+      "p012",
+      "p038"
+     ],
+     "finding": "Item moves no reported value: not in E-I, R-F or A-U, and the activity level stays 'Medium'. Kept on H/L by its wording (self-rated intelligence); the server's use of it is not visible."
     },
     "poles": {
      "a": "H",
@@ -914,7 +1238,8 @@
      "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
     },
     "level": "primitive",
-    "confidence": "high"
+    "confidence": "medium",
+    "weight": 0
    },
    {
     "item": 37,
@@ -926,19 +1251,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 114-116 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p010",
+      "p023"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p010",
+      "p023"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 38,
@@ -950,20 +1284,29 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 117-119 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p005",
+      "p024"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p005",
+      "p024"
+     ]
     },
     "level": "primitive",
-    "confidence": "low",
-    "flag": "Option (a) 'seldom concerned with my own personal security ... I can take care of myself' reads closer to I (self-sufficient) than to E (compare item 10, where (a) 'dependent on others' is E). The driver comment makes (a) the E pole. Kept as keyed; this item may be reverse-keyed on PASF's server."
+    "confidence": "high",
+    "weight": 2,
+    "flag_resolved": "Measured: scored as listed, (a) = E, weight 2 like every other item (p005, p024). Earlier flag: Option (a) 'seldom concerned with my own personal security ... I can take care of myself' reads closer to I (self-sufficient) than to E (compare item 10, where (a) 'dependent on others' is E). The driver comment makes (a) the E pole. Kept as keyed; this item may be reverse-keyed on PASF's server."
    },
    {
     "item": 39,
@@ -975,19 +1318,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 120-122 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p006",
+      "p023"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p006",
+      "p023"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 40,
@@ -999,19 +1351,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 123-125 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p007",
+      "p024"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p007",
+      "p024"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 41,
@@ -1023,19 +1384,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 126-128 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p008",
+      "p023"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p008",
+      "p023"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 42,
@@ -1047,19 +1417,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 129-131 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p009",
+      "p024"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p009",
+      "p024"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 43,
@@ -1071,8 +1450,13 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 132-134 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "HL",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p003",
+      "p011",
+      "p038"
+     ],
+     "finding": "Item moves no reported value: not in E-I, R-F or A-U, and the activity level stays 'Medium'. Kept on H/L by its wording (self-rated intelligence); the server's use of it is not visible."
     },
     "poles": {
      "a": "H",
@@ -1083,7 +1467,8 @@
      "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
     },
     "level": "primitive",
-    "confidence": "high"
+    "confidence": "medium",
+    "weight": 0
    },
    {
     "item": 44,
@@ -1095,19 +1480,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 135-137 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p010",
+      "p025"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p010",
+      "p025"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 45,
@@ -1119,19 +1513,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 138-140 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p005",
+      "p026"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p005",
+      "p026"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 46,
@@ -1143,19 +1546,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 141-143 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p006",
+      "p025"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p006",
+      "p025"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 47,
@@ -1167,19 +1579,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 144-146 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p007",
+      "p026"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p007",
+      "p026"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 48,
@@ -1191,19 +1612,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 147-149 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p008",
+      "p025"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p008",
+      "p025"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 49,
@@ -1215,19 +1645,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 150-152 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p009",
+      "p026"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p009",
+      "p026"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 50,
@@ -1239,8 +1678,13 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 153-155 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "HL",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p003",
+      "p012",
+      "p038"
+     ],
+     "finding": "Item moves no reported value: not in E-I, R-F or A-U, and the activity level stays 'Medium'. Kept on H/L by its wording (self-rated intelligence); the server's use of it is not visible."
     },
     "poles": {
      "a": "H",
@@ -1251,7 +1695,8 @@
      "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
     },
     "level": "primitive",
-    "confidence": "high"
+    "confidence": "medium",
+    "weight": 0
    },
    {
     "item": 51,
@@ -1263,19 +1708,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 156-158 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p010",
+      "p027"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p010",
+      "p027"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 52,
@@ -1287,19 +1741,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 159-161 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p005",
+      "p028"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p005",
+      "p028"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 53,
@@ -1311,19 +1774,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 162-164 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p006",
+      "p027"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p006",
+      "p027"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 54,
@@ -1335,19 +1807,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 165-167 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p007",
+      "p028"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p007",
+      "p028"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 55,
@@ -1359,19 +1840,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 168-170 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p008",
+      "p027"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p008",
+      "p027"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 56,
@@ -1383,19 +1873,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 171-173 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p009",
+      "p028"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p009",
+      "p028"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 57,
@@ -1407,8 +1906,13 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 174-176 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "HL",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p003",
+      "p011",
+      "p038"
+     ],
+     "finding": "Item moves no reported value: not in E-I, R-F or A-U, and the activity level stays 'Medium'. Kept on H/L by its wording (self-rated intelligence); the server's use of it is not visible."
     },
     "poles": {
      "a": "H",
@@ -1419,7 +1923,8 @@
      "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
     },
     "level": "primitive",
-    "confidence": "high"
+    "confidence": "medium",
+    "weight": 0
    },
    {
     "item": 58,
@@ -1431,19 +1936,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 177-179 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p010",
+      "p029"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p010",
+      "p029"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 59,
@@ -1455,19 +1969,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 180-182 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p005",
+      "p030"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p005",
+      "p030"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 60,
@@ -1479,19 +2002,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 183-185 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p006",
+      "p029"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p006",
+      "p029"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 61,
@@ -1503,19 +2035,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 186-188 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p007",
+      "p030"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p007",
+      "p030"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 62,
@@ -1527,19 +2068,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 189-191 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p008",
+      "p029"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p008",
+      "p029"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 63,
@@ -1551,19 +2101,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 192-194 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p009",
+      "p030"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p009",
+      "p030"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 64,
@@ -1575,8 +2134,13 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 195-197 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "HL",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p003",
+      "p012",
+      "p038"
+     ],
+     "finding": "Item moves no reported value: not in E-I, R-F or A-U, and the activity level stays 'Medium'. Kept on H/L by its wording (self-rated intelligence); the server's use of it is not visible."
     },
     "poles": {
      "a": "H",
@@ -1587,7 +2151,8 @@
      "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
     },
     "level": "primitive",
-    "confidence": "high"
+    "confidence": "medium",
+    "weight": 0
    },
    {
     "item": 65,
@@ -1599,19 +2164,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 198-200 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p010",
+      "p031"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p010",
+      "p031"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 66,
@@ -1623,19 +2197,26 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 201-203 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "EI",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p005"
+     ],
+     "finding": "Answering (a) instead of (b) raises the E strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "E",
      "b": "I"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p005"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 67,
@@ -1647,19 +2228,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 204-206 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p006",
+      "p031"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p006",
+      "p031"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 68,
@@ -1671,19 +2261,26 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 207-209 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "RF",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p007"
+     ],
+     "finding": "Answering (a) instead of (b) raises the R strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "R",
      "b": "F"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p007"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 69,
@@ -1695,19 +2292,28 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 210-212 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p008",
+      "p031"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p008",
+      "p031"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    },
    {
     "item": 70,
@@ -1719,19 +2325,26 @@
     "text_source": "https://www.pasf.org/pasq/pasq.js lines 213-215 (copy: scratchpad pasqjs/pasq.js)",
     "dimension": "AU",
     "dimension_basis": {
-     "status": "inferred",
-     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p009"
+     ],
+     "finding": "Answering (a) instead of (b) raises the A strength by 2 and moves no other dimension."
     },
     "poles": {
      "a": "A",
      "b": "U"
     },
     "pole_basis": {
-     "status": "source",
-     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+     "status": "probed",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)",
+     "evidence": [
+      "p009"
+     ]
     },
     "level": "primitive",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 2
    }
   ]
  },
@@ -1750,19 +2363,33 @@
     "AU",
     "AU"
    ],
-   "rule": "dimension = order[(position - 1) % 6]; 12 positions per dimension"
+   "rule": "dimension = order[(position - 1) % 6]; 12 positions per dimension",
+   "evidence": [
+    "p039",
+    "p040",
+    "p041",
+    "p042"
+   ]
   },
   "scoring_rule": {
-   "status": "proposed",
-   "basis": "docs/instruments/borderline-and-pas.md section 3.2 (proposed there); no published rule",
-   "score": "b = number of (b) answers out of 12, per dimension",
+   "status": "probed",
+   "evidence": [
+    "p039",
+    "p040",
+    "p041",
+    "p042",
+    "p043",
+    "p070",
+    "p071",
+    "p072",
+    "p073",
+    "p074",
+    "p076"
+   ],
+   "score": "b = number of (b) answers out of the dimension's 12 positions; every position weighs the same, for every pole variant",
    "bands": {
-    "u+": [
-     0,
-     2
-    ],
     "u": [
-     3,
+     0,
      5
     ],
     "o": [
@@ -1771,14 +2398,14 @@
     ],
     "c": [
      7,
-     9
-    ],
-    "c+": [
-     10,
      12
     ]
    },
-   "o_note": "'o' is PASF's notation for 'not quite compensated' (knowledgebase/pasf/symbols.php.md:304); docs/modules/pas.md lists only u+, u, c, c+ (open owner decision in TODO.md)"
+   "strength": "|12 - 2b|, shown as 'relative strength (1-20)'; not shown for o",
+   "plus": "not distinguished: the page says 'This tool does not attempt to make that distinction' (u+ / c+)",
+   "o_display": "the profile line shows o (e.g. 'Ro'); the details link goes to the c description, and the page says o 'will be interpreted as a \"c\" or compensated'",
+   "primitive_poles": "primd1-primd3 choose the variant only; each dimension is scored on its own (mixed combo IRA, p076)",
+   "o_note": "'o' is PASF's notation for 'not quite compensated' (knowledgebase/pasf/symbols.php.md:304)"
   },
   "items": [
    {
@@ -1801,11 +2428,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p043",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 1,
@@ -1827,12 +2460,18 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p068",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "low",
-    "flag": "Neither option clearly reads as the I left as it is: 'Socially independent' against 'Self-sufficient, but avoiding independence'."
+    "confidence": "high",
+    "weight": 1,
+    "flag_resolved": "Measured: scored (a) = u, (b) = c like every other variant (p068). Earlier flag: Neither option clearly reads as the I left as it is: 'Socially independent' against 'Self-sufficient, but avoiding independence'."
    },
    {
     "position": 2,
@@ -1854,11 +2493,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p045",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 2,
@@ -1880,11 +2525,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p057",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 3,
@@ -1906,11 +2557,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p043",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 3,
@@ -1932,11 +2589,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p068",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 4,
@@ -1958,11 +2621,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p045",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 4,
@@ -1984,11 +2653,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p057",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 5,
@@ -2010,11 +2685,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p043",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 5,
@@ -2036,11 +2717,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p068",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 6,
@@ -2062,11 +2749,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p045",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 6,
@@ -2088,11 +2781,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p057",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 7,
@@ -2114,11 +2813,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p046",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 7,
@@ -2140,11 +2845,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p058",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 8,
@@ -2166,11 +2877,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p047",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 8,
@@ -2192,11 +2909,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p059",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 9,
@@ -2218,11 +2941,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p046",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 9,
@@ -2244,11 +2973,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p058",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 10,
@@ -2270,11 +3005,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p047",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 10,
@@ -2296,11 +3037,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p059",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 11,
@@ -2322,11 +3069,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p046",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 11,
@@ -2348,12 +3101,18 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p058",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "low",
-    "flag": "'Become moody' against 'become anxious': which one is the compensated U is not clear from the wording."
+    "confidence": "high",
+    "weight": 1,
+    "flag_resolved": "Measured: scored (a) = u, (b) = c like every other variant (p058). Earlier flag: 'Become moody' against 'become anxious': which one is the compensated U is not clear from the wording."
    },
    {
     "position": 12,
@@ -2375,11 +3134,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p047",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 12,
@@ -2401,11 +3166,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p059",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 13,
@@ -2427,11 +3198,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p048",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 13,
@@ -2453,11 +3230,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p060",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 14,
@@ -2479,11 +3262,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p050",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 14,
@@ -2505,11 +3294,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p061",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 15,
@@ -2531,11 +3326,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p048",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 15,
@@ -2557,11 +3358,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p060",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 16,
@@ -2583,11 +3390,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p050",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 16,
@@ -2609,11 +3422,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p061",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 17,
@@ -2635,12 +3454,18 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p048",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "low",
-    "flag": "'Unreasonable expectations of you: Yes/No': (a) matches the uncompensated A of Primitive item 20, but the item is weak evidence either way."
+    "confidence": "high",
+    "weight": 1,
+    "flag_resolved": "Measured: scored (a) = u, (b) = c like every other variant (p048). Earlier flag: 'Unreasonable expectations of you: Yes/No': (a) matches the uncompensated A of Primitive item 20, but the item is weak evidence either way."
    },
    {
     "position": 17,
@@ -2662,11 +3487,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p060",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 18,
@@ -2688,11 +3519,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p050",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 18,
@@ -2714,11 +3551,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p061",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 19,
@@ -2740,11 +3583,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p051",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 19,
@@ -2766,11 +3615,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p062",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 20,
@@ -2792,11 +3647,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p052",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 20,
@@ -2818,11 +3679,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p063",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 21,
@@ -2844,11 +3711,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p051",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 21,
@@ -2870,11 +3743,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p062",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 22,
@@ -2896,11 +3775,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p052",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 22,
@@ -2922,11 +3807,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p063",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 23,
@@ -2948,11 +3839,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p051",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 23,
@@ -2974,12 +3871,18 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p062",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "low",
-    "flag": "'Retreat to daydreams' against 'feel treated unjustly': direction not clear from the wording."
+    "confidence": "high",
+    "weight": 1,
+    "flag_resolved": "Measured: scored (a) = u, (b) = c like every other variant (p062). Earlier flag: 'Retreat to daydreams' against 'feel treated unjustly': direction not clear from the wording."
    },
    {
     "position": 24,
@@ -3001,11 +3904,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p052",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 24,
@@ -3027,11 +3936,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p063",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 25,
@@ -3053,11 +3968,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p053",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 25,
@@ -3079,11 +4000,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p064",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 26,
@@ -3105,11 +4032,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p054",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 26,
@@ -3131,11 +4064,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p065",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 27,
@@ -3157,11 +4096,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p053",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 27,
@@ -3183,11 +4128,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p064",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 28,
@@ -3209,11 +4160,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p054",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 28,
@@ -3235,11 +4192,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p065",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 29,
@@ -3261,11 +4224,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p053",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 29,
@@ -3287,12 +4256,18 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p064",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "low",
-    "flag": "'Retreat into your own world' against 'become hostile and suspicious': direction not clear from the wording."
+    "confidence": "high",
+    "weight": 1,
+    "flag_resolved": "Measured: scored (a) = u, (b) = c like every other variant (p064). Earlier flag: 'Retreat into your own world' against 'become hostile and suspicious': direction not clear from the wording."
    },
    {
     "position": 30,
@@ -3314,11 +4289,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p054",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 30,
@@ -3340,11 +4321,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p065",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 31,
@@ -3366,11 +4353,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p055",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 31,
@@ -3392,11 +4385,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p066",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 32,
@@ -3418,11 +4417,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p056",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 32,
@@ -3444,11 +4449,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p067",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 33,
@@ -3470,11 +4481,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p055",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 33,
@@ -3496,11 +4513,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p066",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 34,
@@ -3522,11 +4545,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p056",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 34,
@@ -3548,11 +4577,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p067",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 35,
@@ -3574,11 +4609,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p055",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 35,
@@ -3600,11 +4641,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p066",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 36,
@@ -3626,11 +4673,17 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p056",
+      "p039",
+      "p040"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    },
    {
     "position": 36,
@@ -3652,12 +4705,41 @@
      "b": "c"
     },
     "options_read_basis": {
-     "status": "inferred",
-     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+     "status": "probed",
+     "evidence": [
+      "p067",
+      "p041",
+      "p042"
+     ],
+     "finding": "With primd set to this pole, answering (b) instead of (a) lowers the u strength by 2 and moves no other dimension: (a) = u, (b) = c, weight 1 in the count b."
     },
     "level": "basic",
-    "confidence": "medium"
+    "confidence": "high",
+    "weight": 1
    }
   ]
+ },
+ "probes": {
+  "date": "2026-12-10",
+  "endpoints": [
+   "https://www.pasf.org/pasq/iairesult.php",
+   "https://www.pasf.org/pasq/iairesultb.php"
+  ],
+  "sent": 76,
+  "answered": 68,
+  "lost": [
+   "p004",
+   "p020",
+   "p021",
+   "p032",
+   "p033",
+   "p044",
+   "p049",
+   "p069"
+  ],
+  "lost_reason": "connection reset in the session's egress proxy tunnel (agent-proxy: ws_closed_mid_exchange); no HTTP error, rate limiting or CAPTCHA from PASF",
+  "submission_marking": "name 'SYNTHETIC PROBE n', nationality 'Synthetic', field and comments state the record is a synthetic automated probe to discard; fixed gender Male, age 35-50, education BA; known-profile fields Unknown",
+  "spacing": "at least 10 s between requests (robots.txt Crawl-delay)",
+  "log": "scratchpad pasf_mine/probes/ (raw request/response per probe id; results.json parsed)"
  }
 }

@@ -1,8 +1,9 @@
 # PASQ scoring key: how it was recovered
 
-Key file: `modules/instruments/pasq_key.json`. Status: **proposed**. The dimension assignments
-and the Basic-level option readings are inferred. Only the Primitive option poles come from a
-source. PASF's live scoring server was not probed.
+Key file: `modules/instruments/pasq_key.json`. Status: **probed**. On 2026-12-10, on the
+owner's instruction, 76 labelled synthetic answer sets were sent to PASF's live scorers. The
+item keys, weights, cut-offs and bands below are fitted to what the scorers returned, and the
+fitted rules reproduce all 68 answered probes exactly. The method is in section 6.
 
 ## 1. What PASF publishes
 
@@ -40,13 +41,13 @@ route that has not been tried. It needs the host allowed.
 
 ## 2. Primitive level
 
-### 2.1 Option poles (source)
+### 2.1 Option poles (source, confirmed by probe)
 
-The driver comment says option (a) is always the E, R, A or H pole, and answers are recorded in
-natural order (`A` = option (a)). Confidence is high for this rule as a whole. Two items read
-against it (see 2.3).
+The driver comment says option (a) is always the E, R, A or H pole, and that answers are
+recorded in natural order (`A` = option (a)). Probing confirms this for every E-I, R-F and A-U
+item, including items 23 and 38.
 
-### 2.2 Dimension per item (inferred, strong)
+### 2.2 Dimension per item (probed)
 
 The 70 items follow a fixed 7-item cycle:
 
@@ -54,75 +55,83 @@ The 70 items follow a fixed 7-item cycle:
 |---|---|---|---|---|---|---|---|
 | Dimension | H/L | E-I | E-I | R-F | R-F | A-U | A-U |
 
-That gives 10 H/L items and 20 each for E-I, R-F and A-U. Every item's wording fits its slot.
+That gives 10 H/L items and 20 each for E-I, R-F and A-U.
 
-- **H/L.** All 10 slot-0 items are self-rated intelligence or grades (items 1, 8, … 64).
-- **E-I.** People and action against ideas, plans and inner life (items 2-3, 9-10, …).
-- **R-F.** Rules, schedules, detail, steadiness and calm against feelings, impulse,
-  flexibility and sensitivity.
-- **A-U.** Social ease and adaptability against social anxiety and "being myself".
+- **Slot probes** (p003, p005-p010). Flipping one slot's 10 items from (b) to (a) moves exactly
+  one reported dimension, by +20 strength points. Slots 1-2 move E-I, 3-4 move R-F and 5-6
+  move A-U. Slot 0 moves nothing.
+- **Single-item probes** (p013-p031, p034). Each probe flips one E-I, one R-F and one A-U item.
+  All 60 items move only their own dimension, by 2 points each, in the (a) = E/R/A direction.
 
-Two items that are ambiguous on wording alone are placed by the cycle:
+### 2.3 Items 23 and 38 (resolved)
 
-- Item 24 ("hard to study for a long period"). PASF's Basic E item 1, "mentally 'tired' when
-  doing intellectual work", supports E.
-- Item 6 (talking with strangers) goes to A-U.
+Both were flagged as possibly reverse-keyed. They are scored as listed: (a) = E, weight 2
+(p019 and p024). The flags were moved to `flag_resolved`.
 
-The inference is strong because the cycle is regular and no item contradicts it. It is still
-not confirmed against the server.
+### 2.4 Scoring rule (probed)
 
-### 2.3 Flagged items (low confidence)
+- **E-I, R-F, A-U.** Let n be the number of (a) answers out of the dimension's 20 items. Every
+  item weighs the same. Strength is s = 2n - 16, so it runs from -16 to +24.
+  - s >= 0 (n >= 8) gives E, R or A. s < 0 (n <= 7) gives I, F or U.
+  - The page shows the pole and |s| as "relative strength (0-20)". |s| reaches 24 for an
+    all-(a) set, despite the label (p001).
+  - The cut-off is n = 8, not 10, and is the same on all three dimensions. This is probably
+    the "updated based on collected data" change.
+- **Ties.** n = 8 gives s = 0 and is reported as the first pole (E, R or A) with strength 0.
+  There is no tie symbol (p035 on E-I, p075 on R-F and A-U).
+- **Linearity.** Checked at n = 7, 8, 9, 10, 12 and 15 (p035, p036, p075).
+- **"+".** Not reported. The result page shows no "+" symbol, so there is no "+" threshold to
+  measure. The scorer keeps its proposed `plus_at` of 0.75.
+- **H/L.** The page always reports "Medium Activity Level". Eight patterns gave Medium every
+  time (p001-p003, p011, p012, p037, p038): all-(a), all-(b), and slot 0 as none, all, two
+  interleaved halves, the first five and the last five. The H/L items move no reported value.
+  H/L may depend on the demographics, which were held fixed, or may not be computed at all.
+  H/L bands are **open**. The H/L items carry `weight: 0` in the key.
 
-| Item | Issue |
-|---|---|
-| 23 | Option (a) is "others, including teachers, thought I was not very smart". It sits in an E-I slot, and (a) = E by the driver rule, but the wording does not read as E on its face |
-| 38 | Option (a) is "seldom concerned with my own personal security … I can take care of myself". This reads closer to I (self-sufficient) than to E; compare item 10, where (a) "dependent on others" is E. It may be reverse-keyed on the server |
+## 3. Basic level (probed)
 
-### 2.4 Scoring rule (proposed, no source)
+- **Dimension per position (source, confirmed).** The positions cycle E-I, E-I, R-F, R-F, A-U,
+  A-U, giving 12 per dimension. `primd1`-`primd3` choose the variant per dimension, and each
+  dimension is scored on its own (mixed combination IRA, p076).
+- **Option reading (probed).** Both pole sets were probed: ERA for the E, R and A variants and
+  IFU for the I, F and U variants. All-(a) gives u on every dimension and all-(b) gives c
+  (p039-p042). Flipping any single position from (a) to (b) lowers its own dimension's u
+  strength by 2 and moves nothing else (p043-p068). So (a) = u and (b) = c for all 72
+  variants, at equal weight. The five low-confidence variants (I1, U11, U23, U29, A17) behave
+  the same, and their flags were moved to `flag_resolved`.
+- **Scoring rule (probed).** Let b be the number of (b) answers out of 12.
 
-- **E-I, R-F, A-U.** Count the (a) answers out of 20. 11-20 gives E, R or A; 0-9 gives I, F
-  or U; 10 is a tie and is reported as undetermined.
-- **"+" strength (E+, R+, …).** The result form offers it, but no threshold is published:
-  open.
-- **H/L.** Count the (a) answers out of 10. The form offers H+, H, M, L+ and L. No cut-offs
-  are published: open.
+  | b | Reported | Strength shown ("1-20") |
+  |---|---|---|
+  | 0-5 | u | 12 - 2b (12 down to 2) |
+  | 6 | o | none. The profile line shows o (e.g. `Ro`), the details link goes to the c description, and the page says o "will be interpreted as a 'c'" |
+  | 7-12 | c | 2b - 12 (2 up to 12) |
 
-## 3. Basic level
-
-- **Dimension per position (source).** `pasqbques.js` selects each variant by the
-  respondent's primitive pole. The positions cycle E-I, E-I, R-F, R-F, A-U, A-U, giving 12
-  per dimension.
-- **Option reading (inferred, medium).** In each variant, (a) describes the primitive tendency
-  left as it is (uncompensated, `u`), and (b) its acquired opposite or the strain of
-  acquiring it (compensated, `c`). This was read item by item from the wording.
-- **Low confidence:** I1, U11, U23, U29 and A17 (pole letter, then position); see the `flag`
-  fields in the JSON.
-- **Note.** The "E, R, A, H always the A choice" comment in `pasqblev.js` is copied from the
-  Primitive driver. Read literally it cannot apply to the Basic items, because each variant
-  is written for one pole.
-- **Scoring rule (proposed).** As in `docs/instruments/borderline-and-pas.md` §3.2: b = the
-  number of (b) answers out of 12. 0-2 gives u+, 3-5 u, 6 o, 7-9 c, 10-12 c+. The `o` band is
-  still an open owner decision (TODO.md).
+  Every b from 0 to 12 was observed (p039-p043, p070-p074).
+- **u+ / c+.** Not distinguished. The page says "This tool does not attempt to make that
+  distinction". The proposed five-band split (u+, u, o, c, c+) is replaced in the key by the
+  measured three bands, u, o and c.
 
 ## 4. Confidence summary
 
 | Part | Status | Confidence |
 |---|---|---|
-| Response encoding (THEANS, natural order) | source | high |
-| Primitive option (a) = E/R/A/H | source | high (items 23 and 38 flagged) |
-| Primitive dimension per item (7-cycle) | inferred | medium-high |
-| Basic dimension per position | source | high |
-| Basic (a) = u, (b) = c | inferred | medium (5 variants low) |
-| Cut-offs, "+" thresholds, H/L bands, tie handling, the o band | proposed or open | none from PASF. The live algorithm is data-driven (v2.0) |
+| Response encoding (THEANS, natural order) | source, consistent with every probe | high |
+| Primitive option (a) = E/R/A, weight 2 each (items 23 and 38 included) | probed, every item singly | high |
+| Primitive dimension per item (7-cycle) | probed | high |
+| Primitive cut-off n >= 8 of 20, strength 2n - 16, tie to the first pole | probed | high under the fixed demographics |
+| Primitive "+" | not reported by PASF | scorer value stays proposed |
+| H/L | always "Medium" | open |
+| Basic dimension per position, (a) = u, (b) = c, equal weights | probed, every variant singly | high |
+| Basic bands: u 0-5, o 6, c 7-12 | probed, every b from 0 to 12 | high |
+| Dependence on gender, age or education | not tested (held fixed) | open |
 
-**Ways to confirm:**
+**What is still open:**
 
-1. The Wayback Machine (needs `web.archive.org` allowed).
-2. Probing `iairesult.php` and `iairesultb.php`. This was not done: whether to submit
-   synthetic answer sets to PASF's research database is the owner's decision, and it has to
-   come from the owner directly.
-3. Asking PASF for the key.
-4. The members-area Heyman-Gittinger inventory and key.
+1. H/L bands.
+2. Whether the cut-offs change with demographics. This would take further probes that vary
+   gender, age or education.
+3. The members-area Heyman-Gittinger inventory and key, which may explain H/L.
 
 ## 5. SL-TDI scoring (published literature)
 
@@ -149,3 +158,41 @@ structure of the scoring:
 - **Not published.** No cut-offs or norms are published in these sources. The rule for a
   dominant mode (the highest mode score) comes from the Interpretive Guide, which was not
   accessed.
+
+
+## 6. Probe method (2026-12-10)
+
+On the owner's instruction, synthetic answer sets were posted to
+`https://www.pasf.org/pasq/iairesult.php` (Primitive) and `iairesultb.php` (Basic). The fields
+were the same as the site's own forms.
+
+- **Marking.** Every submission was marked as synthetic so PASF can filter it out:
+  - Name "SYNTHETIC PROBE n" and nationality "Synthetic".
+  - Field "synthetic test data - please discard".
+  - Comment "SYNTHETIC automated probe, not a real respondent - please discard".
+  - Fixed demographics (Male, 35-50, BA). Known-profile fields left at "Unknown".
+- **Spacing.** At least 10 seconds between requests, the `robots.txt` crawl delay.
+- **Counts.** 76 requests (p001-p076) were sent and 68 were answered.
+  - 54 Primitive answers, 14 Basic answers.
+  - 8 requests got no response: p004, p020, p021, p032, p033, p044, p049 and p069. The
+    session's egress proxy reset the connection (`ws_closed_mid_exchange`). Each was retried
+    under a new id. Some of these may still have reached PASF.
+  - PASF returned no HTTP error, rate limiting or CAPTCHA.
+- **Order of the probes.**
+  1. All-(a) and all-(b) sets.
+  2. One probe per slot of the 7-cycle.
+  3. Single flips: one item per dimension per probe, so 3 items read per probe.
+  4. Count sweeps for the cut-offs and bands.
+  5. H/L patterns.
+- **Logs.** Raw requests and responses are in
+  `/tmp/claude-0/s/067666732709/scratchpad/pasf_mine/probes/`, the session scratchpad. They are
+  not in the repo. Each probe has `pNNN.req.json`, `pNNN.resp.html` and `pNNN.status`.
+  `results.json` holds the parsed results and `summary.tsv` the running notes.
+- **Check.** A script refitted the rules in sections 2.4 and 3 against all 68 responses and
+  found no mismatches.
+- **Scorer.** `modules/pas/pasq.py` reads `primitive.scoring_rule.EI_RF_AU.first_pole_share_cut`
+  (0.4) when it is present. With that value the pole is the first pole when share >= 0.4, there
+  are no X/Y/Z ties, and `counts.<dim>.pasf_strength` = 40 x share - 16. Basic bands come from
+  `basic.scoring_rule.bands`. `modules/pas/tests/test_pasq.py`
+  (`test_repo_key_reproduces_pasf_probes`) replays probes p001, p002, p035, p036 and p075 and the
+  Basic bands.

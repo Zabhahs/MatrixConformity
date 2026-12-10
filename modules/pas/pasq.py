@@ -45,10 +45,13 @@ def from_instrument_format(raw):
             if it.get("flag"):
                 flags[iid] = it["flag"]
         out["primitive"] = {"items_total": len(items), "items": items, "flags": flags,
-                            # no '+' threshold or tie symbol in the instruments key: the scorer's
-                            # proposed values are used
+                            # PASF's result page has no '+': the scorer's proposed threshold is used
                             "plus_at": prov["primitive"]["plus_at"],
                             "tie_symbol": prov["primitive"]["tie_symbol"]}
+        rule = (pr.get("scoring_rule") or {}).get("EI_RF_AU") or {}
+        if isinstance(rule.get("first_pole_share_cut"), (int, float)):
+            # probed: first pole when share >= cut (no tie); PASF strength = 2n - 16 of 20
+            out["primitive"]["first_pole_at"] = rule["first_pole_share_cut"]
     ba = raw.get("basic")
     if isinstance(ba, dict) and isinstance(ba.get("items"), list):
         items, flags = {}, {}
@@ -180,7 +183,14 @@ def score_primitive(answers, key):
             continue
         f = c["first_pole"] / c["answered"]
         c["share_first_pole"] = round(f, 4)
-        if f == 0.5:
+        cut = k.get("first_pole_at")
+        if cut is not None:
+            # PASF's measured rule: strength 2n - 16 on 20 items (n scaled when items are missing)
+            c["pasf_strength"] = round(40 * f - 16, 4)
+            symbols[d] = POLES[d][0] if f >= cut else POLES[d][1]
+            if f >= plus_at or f <= 1 - plus_at:
+                symbols[d] += "+"
+        elif f == 0.5:
             symbols[d] = ties[d]
         elif f > 0.5:
             symbols[d] = POLES[d][0] + ("+" if f >= plus_at else "")
