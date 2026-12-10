@@ -5,7 +5,7 @@ Saved verbatim as given on 2026-12-10.
 ---
 
 ```
-@"/root/.claude/uploads/b82809ca-ca01-5b9f-a9fd-2dfac567d967/e5cd04a9-_14259564976.txt" @"/root/.claude/uploads/b82809ca-ca01-5b9f-a9fd-2dfac567d967/8695efc7-CIA-RDP96-00789R002200010001-6.pdf" In matrix conformity delineate an app that does the following 
+@"/root/.claude/uploads/b82809ca-ca01-5b9f-a9fd-2dfac567d967/e5cd04a9-_[redacted].txt" @"/root/.claude/uploads/b82809ca-ca01-5b9f-a9fd-2dfac567d967/8695efc7-CIA-RDP96-00789R002200010001-6.pdf" In matrix conformity delineate an app that does the following 
 
 >PAS primitive, basic, and contact levels
 > supplemental to scrape for development/ literature knowledgebase: https://www.pasf.org/model1.php
