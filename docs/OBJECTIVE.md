@@ -139,7 +139,7 @@ schema and write-up generator.
 - **Dimensional measurement literature:** DOI 10.1177/2167702618769560 (*Clinical
   Psychological Science*). Not yet ingested: the publisher's site blocks automated access.
 - **Method:** this module does not run its own test. It **synthesizes all other modules**
-  (PAS levels, SOI-R, RAADS-R, anima/animus stage, optional supplementary screeners) into:
+  (PAS levels, SOI-R, RAADS-R, QCAE empathy split, anima/animus stage, optional supplementary screeners) into:
   - a **continuous borderline-status coordinate** rather than a yes/no label, and
   - a **vector of adjacent borderline states**, each weighted by how much it contributes, for
     example anxiety, narcissistic, PTSD / complex-trauma, depressive, dissociative and
@@ -159,10 +159,32 @@ schema and write-up generator.
 - **Output:** a stage distribution, not just a single stage, so the profile can show
   transitions between stages.
 
+### 2.7 Empathy: Cognitive vs. Affective (QCAE)
+
+- **Instrument:** the Questionnaire of Cognitive and Affective Empathy (Reniers et al., 2011).
+  It has 31 items rated on a 4-point Likert scale, drawn from the IRI, IVE, Empathy Quotient
+  and Hogan Empathy Scale. Source: https://emerge.ucsd.edu/r_3punmrvubfwa4xc/
+- **Dimensions (separate axes):**
+  - **Cognitive Empathy:**
+    - **Perspective Taking** (items 1–10)
+    - **Online Simulation** (items 11–19)
+  - **Affective Empathy:**
+    - **Emotion Contagion**
+    - **Proximal Responsivity**
+    - **Peripheral Responsivity**
+- **Derived:** a **cognitive-affective split**, the signed gap between the two totals. For
+  example:
+  - high cognitive with low affective is the narcissistic / antagonistic signature;
+  - low cognitive with intact or high affective is the autistic signature, and cross-checks
+    the RAADS-R result;
+  - high affective contagion with unstable perspective taking is the borderline signature.
+- **Feeds:** the Borderline composite (the AMPD empathy and intimacy axes) and the Sound
+  channel of the visualizer.
+
 ## 3. Universal Profile (Data Model)
 
 - One profile per user, made of **independent dimensions**, one namespace per module:
-  `pas.*`, `jyotish.*`, `soir.*`, `raadsr.*`, `borderline.*`, `anima_animus.*`.
+  `pas.*`, `jyotish.*`, `soir.*`, `raadsr.*`, `borderline.*`, `anima_animus.*`, `qcae.*`.
 - Every write is an **immutable, timestamped observation**: the instrument, its version, raw
   responses, derived scores and a confidence value. Retakes append; they never overwrite. This
   supports evolution over time.
@@ -218,4 +240,5 @@ contributing weights, and the changes since the last snapshot.
 - Bollas, C. (1996). *Borderline Desire*. Int. Forum Psychoanal., 5:5-9: https://porquebollasenglish.wordpress.com/2025/09/25/borderline-desire/
 - BPD Foundation Australia, *Diagnostic Criteria* (DSM-5-TR, ICD-11, CPTSD): https://www.bpdfoundation.org.au/diagnostic-criteria.php
 - BPD dimensional measurement: https://doi.org/10.1177/2167702618769560 (pending full text)
+- QCAE, Reniers et al. (2011), via EMERGE: https://emerge.ucsd.edu/r_3punmrvubfwa4xc/
 - AstroFAIT: `zabhahs/astrofait` (Astrolog 7.80 + Swiss Ephemeris)
