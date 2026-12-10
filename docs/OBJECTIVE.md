@@ -153,11 +153,30 @@ schema and write-up generator.
     (wisdom).
   - **Animus:** physical power → initiative and action → the word (meaning, profession) →
     spiritual meaning and guidance.
-- **Task:** research and scrape the existing questionnaires for this. No widely validated
-  instrument is known, so the likely outcome is a custom item bank (forced-choice and
-  image-association items) built from the literature.
-- **Output:** a stage distribution, not just a single stage, so the profile can show
-  transitions between stages.
+- **Instruments evaluated:**
+  - **Anima-Animus Continuum Scale** (Chow & Jeffery, 2018, *Education*). Six items on an
+    11-point scale, unidimensional, 86% of variance explained, internal consistency .964.
+    Respondents rated someone they were close to, so it is an observer rating. It measures
+    masculine ↔ feminine polarity, not developmental stage.
+  - **Singer-Loomis Type Deployment Inventory** (Singer & Loomis; Moving Boundaries,
+    1984–1997). It scores the eight Jungian type modes independently, with no forced choice.
+    Arnau, Rosen & Thompson (2000) support its reliability and validity. The least-deployed
+    mode gives the inferior function, which Beebe's model ties to the anima/animus. It is a
+    proprietary instrument.
+  - **Archetypal Integration & Individuation Assessment (AIIA).** No published source was
+    found for it. It is used here as a design framework: projection → integration, anchored
+    on attachment, emotional intelligence and ego development.
+- **Synthesis: three axes, one per source.**
+  1. **Polarity:** an AACS-style masculine ↔ feminine continuum, rated by the self and by an
+     observer. The self-observer gap is a projection signal.
+  2. **Carrier:** SL-TDI-style independent scores for the eight type modes. The
+     least-deployed mode names the function that carries the anima/animus, and its score
+     shows how developed that function is.
+  3. **Integration:** how far the contrasexual image has moved from projection to
+     integration, anchored on attachment style, emotional intelligence and ego-development
+     stage.
+- **Output:** the three axes, plus a stage distribution across the four stages derived from
+  them, so the profile can show transitions between stages.
 
 ### 2.7 Empathy: Cognitive vs. Affective (QCAE)
 
@@ -240,5 +259,7 @@ contributing weights, and the changes since the last snapshot.
 - Bollas, C. (1996). *Borderline Desire*. Int. Forum Psychoanal., 5:5-9: https://porquebollasenglish.wordpress.com/2025/09/25/borderline-desire/
 - BPD Foundation Australia, *Diagnostic Criteria* (DSM-5-TR, ICD-11, CPTSD): https://www.bpdfoundation.org.au/diagnostic-criteria.php
 - BPD dimensional measurement: https://doi.org/10.1177/2167702618769560 (pending full text)
+- Chow, P. & Jeffery, M. (2018). *The Reliability and Validity of the Anima-Animus Continuum Scale*. Education. https://eric.ed.gov/?id=EJ1171602
+- Singer-Loomis Type Deployment Inventory (Buros listing): https://marketplace.unl.edu/buros/singer-loomis-type-deployment-inventory.html
 - QCAE, Reniers et al. (2011), via EMERGE: https://emerge.ucsd.edu/r_3punmrvubfwa4xc/
 - AstroFAIT: `zabhahs/astrofait` (Astrolog 7.80 + Swiss Ephemeris)
