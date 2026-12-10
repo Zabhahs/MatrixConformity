@@ -150,6 +150,23 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
 
 - [ ] **The Hod analyser** (`intake.*` and `intake.content.*`, architecture council §5).
 - [ ] **Instrument item banks** without wordings in the repository: AACS, PAI-BOR.
+- [ ] **Babylonian sky backup for Jyotish** (owner, 2026-12-10; expected to take several turns).
+  When the Jyotish inputs are missing or incomplete, use the in-repo Astrolog engine
+  (`modules/astrofait`) to produce a real, tradition-grounded Babylonian reading that stands in for
+  Jyotish until the subject submits accurate birth data. The owner's model is the Chaldean
+  practice behind the warning to Alexander before he entered Babylon: Belephantes and the
+  Chaldeans (Diodorus 17.112; Arrian, *Anabasis* 7.16–18; Plutarch, *Alexander* 73–75), with
+  Calanus's foretelling (Arrian 7.18; Plutarch 69) set beside it. Calanus was an Indian ascetic,
+  not a Chaldean, so his tradition needs separate sourcing.
+  - Research: the sources for the Alexander episode; Babylonian celestial divination (Enūma Anu
+    Enlil omens, the Astronomical Diaries, the eclipse and substitute-king rites of 323 BCE); and
+    the Babylonian nativity horoscopes (from about 410 BCE), which read planets by sign on the birth
+    date and need no birth time or place.
+  - Design: what the engine computes from what the subject has given (date only; date and place;
+    date, time and place), using sidereal Babylonian sign boundaries and the period's methods; which
+    profile keys it fills, with their station (Chokhmah) and lower confidence; how the skybox,
+    familiar and insights use it; and how a later Jyotish reading replaces it.
+  - Build and test it in `modules/`, with CI.
 
 ## 7. Future
 
