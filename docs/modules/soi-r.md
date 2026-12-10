@@ -1,0 +1,76 @@
+# SOI-R: Revised Sociosexual Orientation Inventory
+
+**Source of record:** Penke, L., & Asendorpf, J. B. (2008). Beyond global sociosexual
+orientations: A more differentiated look at sociosexuality and its effects on courtship and
+romantic relationships. *Journal of Personality and Social Psychology, 95*, 1113–1135.
+Items, manual and norms are published by the author at
+https://www.larspenke.eu/research/soi-r.html ("Please feel free to use them in your research!").
+
+## Construct
+
+Sociosexual orientation is the tendency to engage in sexual relationships without deeper
+emotional commitment. The SOI-R measures three facets separately: **Behavior**, **Attitude**
+and **Desire**.
+
+## Items (9-point version)
+
+Instruction: "Please respond honestly to the following questions:"
+
+| # | Item | Response scale |
+|---|---|---|
+| 1 | With how many different partners have you had sex within the past 12 months? | 0, 1, 2, 3, 4, 5–6, 7–9, 10–19, 20 or more |
+| 2 | With how many different partners have you had sexual intercourse on one and only one occasion? | same as item 1 |
+| 3 | With how many different partners have you had sexual intercourse without having an interest in a long-term committed relationship with this person? | same as item 1 |
+| 4 | Sex without love is OK. | 1 (strongly disagree) to 9 (strongly agree) |
+| 5 | I can imagine myself being comfortable and enjoying "casual" sex with different partners. | 1 to 9, as item 4 |
+| 6 | I do not want to have sex with a person until I am sure that we will have a long-term, serious relationship. | 1 to 9, as item 4 |
+| 7 | How often do you have fantasies about having sex with someone you are not in a committed romantic relationship with? | 1 to 9 frequency scale |
+| 8 | How often do you experience sexual arousal when you are in contact with someone you are not in a committed romantic relationship with? | 1 to 9 frequency scale |
+| 9 | In everyday life, how often do you have spontaneous fantasies about having sex with someone you have just met? | 1 to 9 frequency scale |
+
+Frequency scale for items 7–9: 1 never; 2 very seldom; 3 about once every two or three
+months; 4 about once a month; 5 about once every two weeks; 6 about once a week; 7 several
+times per week; 8 nearly every day; 9 at least once a day.
+
+## Scoring (from the Short Manual)
+
+1. Code items 1–3 as: 0 = 1, 1 = 2, 2 = 3, 3 = 4, 4 = 5, 5–6 = 6, 7–9 = 7, 10–19 = 8,
+   20 or more = 9.
+2. Reverse-code item 6.
+3. Aggregate (sum or average):
+
+| Score | Items | Internal consistency (α) |
+|---|---|---|
+| Behavior | 1–3 | .85 |
+| Attitude | 4–6 (6 reversed) | .87 |
+| Desire | 7–9 | .86 |
+| Global sociosexual orientation | 1–9 | .83 |
+
+If items 1–3 are given with an open response format, recode the answers to the rating scale
+(0 = 1, 1 = 2, … 20 to max = 9) before scoring. In that format, items 2, 4 and 7 of the
+original SOI can be added so the original SOI total can also be calculated.
+
+## 5-point version
+
+The manual offers this version for less test-experienced samples.
+
+| Items | Alternatives (coded 1–5) |
+|---|---|
+| Behavior (1–3) | 0; 1; 2–3; 4–7; 8 or more |
+| Attitude (4–6) | 1 (strongly disagree) to 5 (strongly agree) |
+| Desire (7–9) | never; very seldom; about once a month; about once a week; nearly every day |
+
+In an online sample of 8,549, α was .83 (total), .81 (Behavior), .82 (Attitude) and
+.85 (Desire).
+
+## Interpretation, per the author
+
+"Sociosexuality is a dimensional construct and thus measured continuously with the SOI-R.
+There is no natural cut-off for a categorization of individuals as 'restricted' vs.
+'unrestricted'. I strongly recommend that you analyze SOI-R data dimensionally."
+
+Norms for both versions are published as PDFs on the author's page.
+
+## Profile dimensions
+
+`soir.behavior`, `soir.attitude`, `soir.desire`, `soir.global`

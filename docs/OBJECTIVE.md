@@ -14,6 +14,19 @@ instruments are completed and as they are retaken over time.
 
 ## 2. Scope: Assessment Modules
 
+Each module has an authoritative document, built from the instrument's original
+documentation:
+
+| Module | Authoritative document |
+|---|---|
+| PAS | [modules/pas.md](modules/pas.md) |
+| Jyotish | [modules/jyotish.md](modules/jyotish.md) |
+| SOI-R | [modules/soi-r.md](modules/soi-r.md) |
+| RAADS-R | [modules/raads-r.md](modules/raads-r.md) |
+| Borderline Status | [modules/borderline.md](modules/borderline.md) |
+| Anima / Animus | [modules/anima-animus.md](modules/anima-animus.md) |
+| Empathy (QCAE) | [modules/qcae.md](modules/qcae.md) |
+
 Each module is an independent engine with its own input form, scoring logic, versioned output
 schema and write-up generator.
 
@@ -151,8 +164,10 @@ schema and write-up generator.
   Symbols*:
   - **Anima:** Eve (instinctual) → Helen (romantic) → Mary (spiritual devotion) → Sophia
     (wisdom).
-  - **Animus:** physical power → initiative and action → the word (meaning, profession) →
-    spiritual meaning and guidance.
+  - **Animus:** man of physical power → man of action → man of the word → man of meaning.
+- **Reads:** stage, polarity (masculine ↔ feminine continuum) and Jungian type (the eight
+  type modes). A male subject is read on the anima spread, a female subject on the animus
+  spread.
 - **Instruments evaluated:**
   - **Anima-Animus Continuum Scale** (Chow & Jeffery, 2018, *Education*). Six items on an
     11-point scale, unidimensional, 86% of variance explained, internal consistency .964.
