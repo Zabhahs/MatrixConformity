@@ -1,0 +1,114 @@
+"""The Babylonian engine's output (implementation_plan.md 4.2-4.3): detection, ingest, export, the
+confidence by input level, and its supersession by a later Jyotish reading in the gather."""
+import copy
+import os
+import sys
+
+from uprofile import export
+from uprofile.ingest import detect
+
+from .helpers import FIX, MODULES, StoreCase, fixture, sample
+
+BODIES = ("Moon", "Sun", "Jupiter", "Venus", "Mercury", "Saturn", "Mars")
+
+
+def date_only(doc):
+    """The fixture as a date-only run whose engine gave no observation object."""
+    d = copy.deepcopy(doc)
+    d["input_level"] = "date"
+    d["profile"]["babylonian.input_level"] = "date"
+    del d["observation"]
+    return d
+
+
+class Babylonian(StoreCase):
+    def test_detected_before_jyotish(self):
+        doc = fixture("babylonian_engine_synthetic.json")
+        self.assertEqual(detect(doc), "babylonian")
+        # shaped like the Jyotish output (profile and positions) and still filed as Babylonian
+        self.assertIn("profile", doc)
+        self.assertIn("positions", doc)
+        self.assertEqual(detect(dict(doc, mahadashas=[])), "babylonian")
+        self.assertEqual(detect(fixture("jyotish_engine_synthetic.json")), "jyotish")
+
+    def test_engine_output(self):
+        doc = fixture("babylonian_engine_synthetic.json")
+        self.ingest(doc, observed_at="2026-12-10T00:00:00Z")
+        snap, report = export.export(self.conn, "B", "2026-12-10")
+        self.assertEqual(report["schema_errors"], [])
+        b = snap["modules"]["babylonian"]
+        o = b["observation"]
+        self.assertEqual((o["instrument"], o["rater"], o["source"]), ("babylonian", "computed", "engine"))
+        self.assertEqual((o["confidence"], o["items_answered"], o["items_total"]), (0.45, 2, 3))
+        self.assertEqual(o["input_level"], "date_place")
+        for k, v in doc["profile"].items():
+            self.assertEqual(b["values"][k], v, k)
+        for body in BODIES:  # every position is a value, also those the profile block leaves out
+            p = b["values"]["babylonian.positions." + body]
+            self.assertEqual(p["lon"], doc["positions"][body]["lon"], body)
+            self.assertEqual(set(p), {"lon", "sign", "akkadian", "deg", "retro", "sign_uncertain"}, body)
+        for k in ("profile", "observation", "name"):
+            self.assertNotIn(k, b["extra"])
+        for k in ("tradition", "zodiac", "window", "positions", "calendar", "eclipses", "frame", "omens"):
+            self.assertEqual(b["extra"][k], doc[k], k)
+        self.assertEqual(b["extra"]["positions"]["Moon"]["lon_range"], doc["positions"]["Moon"]["lon_range"])
+
+    def test_confidence_by_input_level_without_an_observation(self):
+        self.ingest(date_only(fixture("babylonian_engine_synthetic.json")), subject="D",
+                    observed_at="2026-12-10T00:00:00Z")
+        snap, report = export.export(self.conn, "D", "2026-12-10")
+        self.assertEqual(report["schema_errors"], [])
+        o = snap["modules"]["babylonian"]["observation"]
+        self.assertEqual((o["confidence"], o["items_answered"], o["items_total"], o["input_level"]),
+                         (0.35, 1, 3, "date"))
+
+    def test_export_default_confidence(self):
+        """A stored take without confidence gets it from its input level, else the module default."""
+        vals = {"babylonian.sun_sign": "Pabilsag"}
+        self.ingest({"observation": {"instrument": "babylonian", "observed_at": "2026-12-01", "input_level": "full"},
+                     "values": vals}, subject="F")
+        self.ingest({"observation": {"instrument": "babylonian", "observed_at": "2026-12-01"}, "values": vals},
+                    subject="G")
+        f, _ = export.export(self.conn, "F", "2026-12-10")
+        g, _ = export.export(self.conn, "G", "2026-12-10")
+        self.assertEqual(f["modules"]["babylonian"]["observation"]["confidence"], 0.55)
+        self.assertEqual(g["modules"]["babylonian"]["observation"]["confidence"], 0.35)
+        self.assertEqual(f["modules"]["babylonian"]["observation"]["confidence_basis"], export.CONFIDENCE_BASIS)
+
+    def test_samples_round_trip(self):
+        for name in ("sample_babylonian_only.json", "sample_babylonian_place.json"):
+            with self.subTest(name):
+                s = sample(name)
+                self.ingest(s, subject=s["subject_id"] + "-" + name)
+                snap, report = export.export(self.conn, snapshot=s["snapshot_id"])
+                self.assertEqual(report["schema_errors"], [])
+                self.assertEqual(snap["modules"]["babylonian"], s["modules"]["babylonian"])
+
+    def test_superseded_after_a_jyotish_reading(self):
+        """The Babylonian take stays stored and exported; the gather leaves it out once jyotish.lagna exists."""
+        self.ingest(date_only(fixture("babylonian_engine_synthetic.json")), subject="A",
+                    observed_at="2026-01-01T00:00:00Z")
+        self.ingest(fixture("jyotish_engine_synthetic.json"), subject="A", observed_at="2026-12-10T00:00:00Z",
+                    uncertainty_min=15)
+        snap, report = export.export(self.conn, "A", "2026-12-10")
+        self.assertEqual(report["schema_errors"], [])
+        self.assertEqual(snap["modules"]["babylonian"]["values"]["babylonian.sun_sign"], "Pabilsag")
+        self.assertEqual(snap["modules"]["jyotish"]["values"]["jyotish.lagna"], "Meena")
+        sys.path.insert(0, MODULES)
+        try:
+            from descent import descend
+        finally:
+            sys.path.remove(MODULES)
+        g = descend(snap)
+        self.assertFalse(any(k.startswith("babylonian.") for k in g.keys))
+        self.assertEqual(g.superseded["babylonian"]["by"], "jyotish.lagna")
+        self.assertTrue(g.has("jyotish.lagna"))
+        before, _ = export.export(self.conn, "A", "2026-06-01")  # before the Jyotish reading
+        self.assertTrue(descend(before).has("babylonian.sun_sign"))
+
+    def test_cli_kind(self):
+        self.conn.close()
+        self.cli("ingest", "--kind", "babylonian", "--subject", "C", "--observed-at", "2026-12-10",
+                 os.path.join(FIX, "babylonian_engine_synthetic.json"))
+        self.assertIn("babylonian.moon_sign", self.cli("axes", "--module", "babylonian").stdout)
+        self.assertIn("GreatOne", self.cli("series", "--subject", "C", "babylonian.moon_sign").stdout)

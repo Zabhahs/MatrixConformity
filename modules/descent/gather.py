@@ -23,7 +23,13 @@ TREE = os.path.join(MODULES, "structure", "tree.json")
 # Scale fields carried with the values as `measure` (resolution section 2.3, gather step 5).
 MEASURE_FIELDS = ("aggregation", "form", "polarity_range", "polarity_feminine_high", "type_range", "value_range",
                   "test_form", "chart", "birth_time_uncertainty_min", "birth_time_sources", "ayanamsa", "as_of",
-                  "model", "codebook_version", "lexicon_version", "coverage")
+                  "model", "codebook_version", "lexicon_version", "coverage", "input_level")
+# Engine blocks the relay forwards as <namespace>.extra.* (part of their station's vessel).
+ENGINE_EXTRA = ("jyotish", "babylonian")
+# Supersession: once the key is gathered, the namespace drops out of the gather (it stays stored).
+# The Babylonian reading stands in for Jyotish until a full Jyotish reading (with a lagna) exists
+# (TODO.md 6; implementation_plan.md 0).
+SUPERSEDED_BY = {"babylonian": "jyotish.lagna"}
 # Stations below Tiferet whose namespaces the gather adds itself (resolution section 2.3, step 3).
 LOWER = ("netzach", "hod", "yesod")
 PREPARED = "_descent_as_of_view"
@@ -70,6 +76,7 @@ class Gather:
     history: dict = field(default_factory=dict)        # namespace -> [{key: value}] of earlier takes, oldest first
     notes: list = field(default_factory=list)
     provenance_data: dict = field(default_factory=dict, repr=False)
+    superseded: dict = field(default_factory=dict)     # namespace -> {"by", "keys_left_out"}
 
     def get(self, key, default=None):
         g = self.keys.get(key)
@@ -101,7 +108,8 @@ class Gather:
                 "snapshot_id": self.snapshot_id, "subject_id": self.subject_id,
                 "keys": {k: self.keys[k].to_json() for k in sorted(self.keys)},
                 "measure": self.measure, "closed": self.closed, "unresolved": self.unresolved,
-                "history": self.history, "notes": self.notes, "provenance": self.provenance_data}
+                "history": self.history, "notes": self.notes, "provenance": self.provenance_data,
+                "superseded": self.superseded}
 
     @classmethod
     def from_json(cls, d):
@@ -113,7 +121,7 @@ class Gather:
                                tuple(tuple(r) if r else None for r in g.get("via_routes") or ()))
         return cls(to_date(d["as_of"]), d.get("snapshot_id"), keys, d.get("measure") or {}, d.get("closed") or [],
                    d.get("unresolved") or [], d.get("subject_id"), to_date(d.get("snapshot_as_of")),
-                   d.get("history") or {}, d.get("notes") or [], d.get("provenance") or {})
+                   d.get("history") or {}, d.get("notes") or [], d.get("provenance") or {}, d.get("superseded") or {})
 
 
 # ---- the tree ---------------------------------------------------------------------------------
@@ -270,7 +278,8 @@ def _is_surround(key, modules):
 @mclog.traced("descent.relay")
 def tiferet_relay(snapshot, daat, tree=None):
     """Forward every namespace of Keter, Da'at, Chokhmah, Binah, Chesed, Gevurah and Tiferet intact,
-    each key tagged with its station and route. The Jyotish engine block becomes jyotish.extra.*.
+    each key tagged with its station and route. The Jyotish and Babylonian engine blocks become
+    jyotish.extra.* and babylonian.extra.*.
     No gate, no merge, no arithmetic. -> {key: Gathered}"""
     tree = tree or load_tree()
     view = as_of_view(snapshot)
@@ -286,10 +295,10 @@ def tiferet_relay(snapshot, daat, tree=None):
             g = stamp(tree, k, v, ns, km.get("observation_id", oid))
             if g:
                 out[k] = g
-        if mod == "jyotish" and b["extra"]:
+        if mod in ENGINE_EXTRA and mod in relayed and b["extra"]:
             ex = {k: v for k, v in b["extra"].items() if k != "values_outside_schema"}
-            for k, v in _flatten("jyotish.extra", ex, {}).items():
-                out[k] = stamp(tree, k, v, "jyotish", oid)
+            for k, v in _flatten(mod + ".extra", ex, {}).items():
+                out[k] = stamp(tree, k, v, mod, oid)
     modules = set(view["blocks"]) | set(tree["ruling"].get("namespace_stations", {}))
     for k, v in (daat or {}).items():
         if k.split(".", 1)[0] in relayed:
@@ -315,11 +324,25 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
         if g.namespace in closed and not g.surround:
             continue
         keys[k] = g
+    # supersession: a namespace whose successor key is gathered leaves the gather (it stays stored)
+    superseded, notes = {}, list(view["notes"])
+    for ns, by in SUPERSEDED_BY.items():
+        if ns not in view["blocks"] or by not in keys or keys[by].value is None:
+            continue
+        gone = [k for k, g in keys.items() if g.namespace == ns and not g.surround]
+        for k in gone:
+            del keys[k]
+        superseded[ns] = {"by": by, "keys_left_out": len(gone)}
+        notes.append("%s: superseded by %s; %d key(s) left out of the gather (the reading stays stored)"
+                     % (ns, by, len(gone)))
+    closed = [m for m in closed if m not in superseded]
     # 3. lower stations: soir (Tzadi), intake and journal (Qof), anima_animus (at Yesod)
     for mod, b in view["blocks"].items():
         oid = (b["observation"] or {}).get("observation_id")
         for k, v in b["values"].items():
             ns = k.split(".", 1)[0]
+            if ns in superseded:
+                continue
             st = ns_st.get(ns)
             if st is None:
                 unresolved.append({"where": "modules.%s" % mod, "key": k, "reason": "namespace %s has no station" % ns})
@@ -348,7 +371,7 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
     measure, prov, history = {}, {}, {}
     pf = _provenance_fields(tree)
     for mod, b in view["blocks"].items():
-        if mod in closed:
+        if mod in closed or mod in superseded:
             continue
         ns = mod
         st = ns_st.get(ns)
@@ -371,7 +394,7 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
             if mk and k in keys:
                 measure.setdefault(ns, {}).setdefault("keys", {})[k] = mk
     return Gather(view["as_of"], view["snapshot_id"], keys, measure, closed, unresolved, view["subject_id"],
-                  view["snapshot_as_of"], history, list(view["notes"]), prov)
+                  view["snapshot_as_of"], history, notes, prov, superseded)
 
 
 def stored_symbols(snapshot):

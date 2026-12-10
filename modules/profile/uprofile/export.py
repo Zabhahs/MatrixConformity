@@ -20,7 +20,7 @@ import re
 from datetime import datetime, timezone
 
 from .db import SCHEMA
-from .ingest import join_responses, join_windows, save_snapshot
+from .ingest import BABYLONIAN_CONFIDENCE, join_responses, join_windows, save_snapshot
 from .registry import Registry
 
 OBS_ORDER = ("observation_id", "instrument", "instrument_version", "observed_at", "confidence", "retake_count",
@@ -73,6 +73,8 @@ def _default_confidence(module, meta, modules):
     if module == "jyotish" and meta.get("birth_time_uncertainty_min") is not None:
         u = float(meta["birth_time_uncertainty_min"])
         return round(1 - 0.6 * min(1.0, u / 120), 4)
+    if module == "babylonian" and meta.get("input_level") in BABYLONIAN_CONFIDENCE:
+        return BABYLONIAN_CONFIDENCE[meta["input_level"]]
     q = (modules.get(module) or {}).get("default_confidence")
     return q
 

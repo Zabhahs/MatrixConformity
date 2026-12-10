@@ -11,7 +11,10 @@ from datetime import date
 from .expr import clamp
 from .norm import normalise
 
-MODULES = ("jyotish", "pas", "qcae", "raadsr", "soir", "anima_animus", "journal", "borderline")
+MODULES = ("jyotish", "babylonian", "pas", "qcae", "raadsr", "soir", "anima_animus", "journal", "borderline")
+# A module that stands in for another until the other's key exists: it is then superseded (coverage 0),
+# as the Yesod gather drops it (modules/descent/gather.py SUPERSEDED_BY). Babylonian for Jyotish.
+SUPERSEDED_BY = {"babylonian": "jyotish.lagna"}
 
 
 def _date(s):
@@ -49,6 +52,10 @@ class Daat:
     def has_data(self, m):
         v = self.values(m)
         return any(x is not None for x in v.values())
+
+    def superseded(self, m):
+        by = SUPERSEDED_BY.get(m)
+        return by is not None and self.values(by.split(".", 1)[0]).get(by) is not None
 
     def takes(self, m):
         """[(observation, values)] oldest first, the latest last."""
@@ -88,7 +95,7 @@ class Daat:
             return 1 - math.exp(-float(w) / self.t["journal"]["words_scale"])
         if m == "borderline":
             return self._borderline_coverage()
-        if not self.has_data(m):
+        if not self.has_data(m) or self.superseded(m):
             return 0.0
         if m == "anima_animus":
             vals = self.values(m)
@@ -139,6 +146,8 @@ class Daat:
     def n_eff(self, m):
         if m == "jyotish":
             return float(self.obs(m).get("birth_time_sources") or 1)
+        if m == "babylonian":
+            return 1.0  # one engine run from the inputs given; a later run with more inputs refines it
         if m == "journal":
             v = self.values("journal")
             j = self.t["journal"]
@@ -309,6 +318,8 @@ class Daat:
             if m == "jyotish":
                 j = self.t["jyotish"]
                 q = 1 - j["uncertainty_weight"] * min(1, self.birth_time_uncertainty() / j["uncertainty_full_scale_min"])
+            elif m == "babylonian" and o.get("input_level") in self.t["babylonian"]["confidence_by_input_level"]:
+                q = self.t["babylonian"]["confidence_by_input_level"][o["input_level"]]
             else:
                 q = self.t["reliability"].get(m, 0.7)
                 q *= self.t["source_factor"].get(o.get("source") or "in_app", 1.0)
@@ -356,7 +367,10 @@ class Daat:
                    for m in MODULES)
 
     def row_fidelity(self, row):
-        return self.daat() if row == "daat" else self.fidelity(row)
+        if row == "daat":
+            return self.daat()
+        # a stand-in module fills its row while the row's own module is absent (tables.body.row_stand_in)
+        return max([self.fidelity(row)] + [self.fidelity(m) for m in self.t["body"].get("row_stand_in", {}).get(row, [])])
 
     def _sign_names(self):
         return list(self.t["body"]["kalapurusha"]["signs"].keys())

@@ -8,6 +8,7 @@
   "description": "Fidelity metric, clarity gating and the emergence struggle. Main-phase rules read only profile values and observation metadata; every other namespace reads clarity.*. Body-plan rules read form.* parts and therefore run in the compose phase with the struggle manner. Rules marked \"phase\": \"compose\" run after motion and shape the struggle by motion.demeanour.*. Design: docs/visualizer/clarity-and-scene.md. Expression grammar and builtins: same document, section 6.3.",
   "inputs": [
     "jyotish.*",
+    "babylonian.*",
     "pas.*",
     "qcae.*",
     "raadsr.*",
@@ -1081,10 +1082,10 @@
     {
       "when": "true",
       "set": {
-        "clarity.total": "0.18*clarity.pas + 0.14*clarity.jyotish + 0.14*clarity.borderline + 0.14*clarity.anima_animus + 0.11*clarity.qcae + 0.11*clarity.raadsr + 0.10*clarity.soir + 0.08*clarity.journal"
+        "clarity.total": "0.18*clarity.pas + 0.14*clarity.jyotish + 0.14*fidelity('babylonian') + 0.14*clarity.borderline + 0.14*clarity.anima_animus + 0.11*clarity.qcae + 0.11*clarity.raadsr + 0.10*clarity.soir + 0.08*clarity.journal"
       },
       "status": "proposed",
-      "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4."
+      "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Babylonian reading stands in for Jyotish with its weight; it is superseded (fidelity 0) once a Jyotish reading with a lagna exists."
     },
     {
       "when": "true",
@@ -1297,6 +1298,7 @@
     "importance_weights": {
       "pas": 0.18,
       "jyotish": 0.14,
+      "babylonian": 0.14,
       "borderline": 0.14,
       "anima_animus": 0.14,
       "qcae": 0.11,
@@ -1346,6 +1348,7 @@
       "journal": 730
     },
     "reliability": {
+      "babylonian": 0.35,
       "pas": 0.8,
       "qcae": 0.8,
       "raadsr": 0.88,
@@ -1384,6 +1387,15 @@
       "uncertainty_weight": 0.6,
       "default_uncertainty_min": 15
     },
+    "babylonian": {
+      "confidence_by_input_level": {
+        "date": 0.35,
+        "date_place": 0.45,
+        "full": 0.55
+      },
+      "status": "proposed",
+      "basis": "implementation_plan.md D3 (proposed values): used when the observation carries no confidence; the engine supplies one. Coverage is items_answered / items_total over date, place and time (3). The module stands in for Jyotish: it takes the Jyotish importance weight and fills the Jyotish body row, and is superseded (coverage 0) once jyotish.lagna exists, so the two never count together."
+    },
     "journal": {
       "words_scale": 20000,
       "word_count_key": "journal.words",
@@ -1392,6 +1404,7 @@
     },
     "items_total": {
       "jyotish": 5,
+      "babylonian": 3,
       "pas": 10,
       "qcae": 31,
       "raadsr": 80,
@@ -1579,6 +1592,7 @@
         "jyotish.janma_nakshatra",
         "jyotish.mahadasha"
       ],
+      "babylonian": [],
       "pas": [
         "pas.ei.primitive",
         "pas.ei.compensation",
@@ -1877,6 +1891,11 @@
         "borderline",
         "daat"
       ],
+      "row_stand_in": {
+        "jyotish": [
+          "babylonian"
+        ]
+      },
       "zone_defs": {
         "crown": {
           "dir": [

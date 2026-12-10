@@ -221,6 +221,78 @@ class Steps(unittest.TestCase):
         self.assertEqual(s, before)
 
 
+BABYLONIAN_ONLY = os.path.join(SAMPLES, "sample_babylonian_only.json")
+BABYLONIAN_PLACE = os.path.join(SAMPLES, "sample_babylonian_place.json")
+
+
+def full_with_babylonian():
+    """sample_full (a Jyotish reading with a lagna) plus the date-only Babylonian reading stored before it."""
+    s = load(FULL)
+    b = copy.deepcopy(load(BABYLONIAN_ONLY)["modules"]["babylonian"])
+    b["observation"]["observed_at"] = "2026-01-01T00:00:00Z"
+    s["modules"]["babylonian"] = b
+    return s
+
+
+class Babylonian(unittest.TestCase):
+    """The Babylonian reading (babylonian.*, Chokhmah) and its supersession by a Jyotish reading."""
+
+    def test_relayed_with_its_route_and_extra(self):
+        g = descend(load(BABYLONIAN_ONLY))
+        self.assertEqual(g.get("babylonian.sun_sign"), "Pabilsag")
+        self.assertTrue(g.get("babylonian.moon_sign_uncertain"))
+        self.assertEqual(g.route("babylonian.moon_sign"), (14, 9, 10))
+        self.assertEqual(g.keys["babylonian.moon_sign"].station, "chokhmah")
+        self.assertEqual(g.get("babylonian.extra.zodiac.sid_mode"), 38)
+        self.assertEqual(g.get("babylonian.extra.frame.frame_known"), "date")
+        self.assertEqual(g.get("babylonian.extra.positions.Moon.signs"), ["GoatFish", "GreatOne"])
+        self.assertEqual(g.route("babylonian.extra.frame.frame_known"), (14, 9, 10))
+        self.assertEqual(g.measure["babylonian"]["input_level"], "date")
+        self.assertEqual(g.provenance().of("babylonian")["confidence"], 0.35)
+        self.assertEqual(g.superseded, {})
+        self.assertEqual(g.unresolved, [])
+        p = descend(load(BABYLONIAN_PLACE))
+        self.assertEqual(p.get("babylonian.extra.frame.frame_known"), "place")
+        self.assertEqual(p.measure["babylonian"]["input_level"], "date_place")
+
+    def test_superseded_by_a_jyotish_reading(self):
+        s = full_with_babylonian()
+        g = descend(s)
+        self.assertEqual(g.get("jyotish.lagna"), "Meena")
+        self.assertFalse(any(k.startswith("babylonian.") for k in g.keys))
+        self.assertFalse(g.has("babylonian.*"))
+        self.assertEqual(g.superseded["babylonian"]["by"], "jyotish.lagna")
+        self.assertGreater(g.superseded["babylonian"]["keys_left_out"], 20)
+        self.assertTrue(any(n.startswith("babylonian: superseded by jyotish.lagna") for n in g.notes))
+        self.assertNotIn("babylonian", g.measure)
+        self.assertNotIn("babylonian", g.history)
+        self.assertNotIn("babylonian", g.provenance().namespaces())
+        self.assertNotIn("babylonian", g.closed)
+        # everything else gathers as without the Babylonian block
+        base = descend(load(FULL))
+        self.assertEqual(g.values(), base.values())
+        self.assertEqual(g.measure, base.measure)
+
+    def test_superseded_also_when_its_gate_is_closed(self):
+        g = descend(full_with_babylonian(), daat={"clarity.gate.babylonian": False})
+        self.assertIn("babylonian", g.superseded)
+        self.assertNotIn("babylonian", g.closed)
+        self.assertFalse(any(k.startswith("babylonian.") for k in g.keys))
+
+    def test_kept_while_jyotish_has_no_lagna(self):
+        s = full_with_babylonian()
+        s["modules"]["jyotish"]["values"].pop("jyotish.lagna")
+        g = descend(s)
+        self.assertEqual(g.superseded, {})
+        self.assertEqual(g.get("babylonian.sun_sign"), "Pabilsag")
+        self.assertTrue(g.has("babylonian.extra.*"))
+
+    def test_superseded_survives_json_round_trip(self):
+        g = descend(full_with_babylonian())
+        h = Gather.from_json(json.loads(json.dumps(g.to_json(), default=str)))
+        self.assertEqual(h.superseded, g.superseded)
+
+
 def summary(g):
     return {"as_of": str(g.as_of), "closed": g.closed, "unresolved": g.unresolved,
             "measure": g.measure, "notes": g.notes,
