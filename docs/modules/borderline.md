@@ -166,7 +166,7 @@ coordinate and vectors with and without it.
 | `pas.digit_symbol` | PAS: `pas.digit_symbol` | The "episodic" reading (the extreme scores) for mood swings. |
 | `pas.regression` | PAS: `pas.ei`, `pas.rf`, `pas.au` primitive against modification | Regression toward the Primitive pattern under stress. |
 | `soir.behavior` | SOI-R: `soir.behavior` | The sex area of DSM criterion 4 (impulsivity). |
-| `soir.desire_behavior_gap` | SOI-R: `soir.desire` against `soir.behavior` | The gap between Desire and Behavior (the first-pass mapping does not name its target). |
+| `soir.desire_behavior_gap` | SOI-R: `soir.behavior` minus `soir.desire` | DSM criterion 4, sex area: hypersexuality and sociosexual behaviour that runs ahead of, or conflicts with, the subject's own sexual desire and needs. A positive gap (behaviour above desire) raises the criterion. |
 | `raadsr.social_relatedness` | RAADS-R: `raadsr.social_relatedness` | Autistic overlap and differential: social relatedness that can look like relational instability. |
 | `raadsr.sensory_motor` | RAADS-R: `raadsr.sensory_motor` | Autistic overlap and differential: sensory reactivity that can look like relational instability. |
 | `qcae.contagion_vs_perspective` | QCAE: `qcae.emotion_contagion` against `qcae.perspective_taking` | The empathy and intimacy axes. |

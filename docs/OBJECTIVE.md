@@ -27,6 +27,7 @@ documentation:
 | Anima / Animus | [modules/anima-animus.md](modules/anima-animus.md) |
 | Empathy (QCAE) | [modules/qcae.md](modules/qcae.md) |
 | Chat Intake | [modules/intake.md](modules/intake.md) |
+| Symbol Lexicon | [modules/symbols.md](modules/symbols.md) |
 
 Each module is an independent engine with its own input form, scoring logic, versioned output
 schema and write-up generator.
@@ -169,25 +170,20 @@ schema and write-up generator.
   - **Animus:** man of physical power → man of action → man of the word → man of meaning.
 - **Reads:** stage, polarity (masculine ↔ feminine continuum) and Jungian type (the eight
   type modes). Both stage spreads are scored for every subject.
-- **Inputs:** sex at birth, gender identity, partner preference (attraction to men and to
-  women), and gender-role compliance (the self-rated polarity read against the gender
-  identity).
+- **Inputs:** sex at birth, sex now, gender identity, orientation, presentation now (1 very
+  masculine … 7 very feminine), and, for homosexual and bisexual subjects, the presentation
+  they honestly prefer in a partner.
 - **Routing** (research: [research/anima-animus-routing.md](research/anima-animus-routing.md)).
-  Three figure determinations are stored:
-  - **Classical:** opposite of sex at birth (Jung, Emma Jung, von Franz).
-  - **Compensatory:** opposite of the conscious gender position, taken from the self-rated
-    polarity, or from gender identity when the polarity is in the neutral band or missing
-    (Jung CW 6 and CW 9ii; Young-Eisendrath; Colman).
-  - **Eros:** the gender of the desired partner (Walker's Double; Hopcke).
+  Rules are tried in order of fidelity and the first that answers gives the operative figure:
+  1. preferred partner presentation (masculine → animus, feminine → anima);
+  2. own presentation (masculine → anima, feminine → animus);
+  3. gender of desired partners (men → animus, women → anima);
+  4. gender identity; 5. sex now; 6. sex at birth (the classical rule); 7. otherwise both.
 
-  The **operative figure** is the one on which compensatory and eros agree; if the compensatory
-  figure is undetermined, the eros figure; if the two diverge, the compensatory figure, with
-  the divergence flagged. *Proposed, pending owner ratification:* compensatory over eros when
-  they diverge, and the compensatory figure following the conscious attitude (so it flips for a
-  subject whose compliance crosses the neutral band) rather than gender identity alone. Under
-  these rules a straight trans woman's operative figure is the animus, a gender-conforming gay
-  man's is the anima with a masculine eros figure, and a non-conforming gay man's is the
-  animus.
+  Every step's answer is stored, and the figure is flagged `divergent` when a later step
+  disagrees. Under this order a masculine gay man who seeks a masculine partner has an animus,
+  a feminine lesbian who seeks a masculine partner has an animus, and a straight trans woman
+  has an animus.
 - **Instruments evaluated:**
   - **Anima-Animus Continuum Scale** (Chow & Jeffery, 2018, *Education*). Six items on an
     11-point scale, unidimensional, 86% of variance explained, internal consistency .964.
@@ -211,8 +207,8 @@ schema and write-up generator.
      integration, anchored on attachment style, emotional intelligence and ego-development
      stage.
 - **Output:** the three axes; a stage distribution across the four stages for each figure,
-  so the profile can show transitions between stages; and the classical, compensatory, eros
-  and operative figure determinations with the divergence flag.
+  so the profile can show transitions between stages; and each routing step's figure, the
+  operative figure, the step that decided it and the divergence flag.
 
 ### 2.7 Empathy: Cognitive vs. Affective (QCAE)
 
@@ -236,10 +232,25 @@ schema and write-up generator.
 - **Feeds:** the Borderline composite (the AMPD empathy and intimacy axes) and the Sound
   channel of the visualizer.
 
+### 2.8 Symbol Lexicon (Alchemical Dictionary)
+
+- **Purpose:** the place where symbols are kept as semantic stores of value. Each symbol holds
+  a meaning, its position among other symbols, and the colour, texture, rhythm and sound it
+  carries. Modules point to symbols; the visualizer and the write-up read them.
+- **Traditions held:** classical alchemy (prima materia, nigredo, albedo, citrinitas, rubedo,
+  the operations, the rebis, the stone); Jung's alchemical psychology; *The Chymical Wedding of
+  Christian Rosenkreutz*; Dante's *Commedia*; Aczel's *Descartes' Secret Notebook* (2005);
+  *Fullmetal Alchemist: Brotherhood* (equivalent exchange and the rest); Netflix *Castlevania*.
+- **Connections:** sequences and families inside a tradition, correspondences (`echoes`)
+  across traditions, and bindings from profile dimensions to symbols, each marked `sourced` or
+  `proposed`.
+- **Output:** the readable dictionary, [symbols/dictionary.md](symbols/dictionary.md).
+- **Feeds:** every visualizer channel (through the symbol's stored values) and the write-up.
+
 ## 3. Universal Profile (Data Model)
 
 - One profile per user, made of **independent dimensions**, one namespace per module:
-  `pas.*`, `jyotish.*`, `soir.*`, `raadsr.*`, `borderline.*`, `anima_animus.*`, `qcae.*`.
+  `pas.*`, `jyotish.*`, `soir.*`, `raadsr.*`, `borderline.*`, `anima_animus.*`, `qcae.*`, `symbol.*`.
 - Every write is an **immutable, timestamped observation**: the instrument, its version, raw
   responses, derived scores and a confidence value. Retakes append; they never overwrite. This
   supports evolution over time.
@@ -259,6 +270,10 @@ the image stays readable and does not blur into a single average.
 | **Rhythm** (pulse rate, syncopation, tempo) | SOI-R facets, borderline-status coordinate |
 | **Sound** (timbre, harmonic tension, drone vs. motif) | Anima/animus stage, borderline-state vector |
 | **Clarity / resolution** | Profile fidelity metric |
+
+Symbols active for the profile (`symbol.active`, section 2.8) add their stored colour, texture,
+rhythm, sound and clarity values to these channels, and a sequence of symbols gives a path from
+one set of values to the next.
 
 Output modes:
 

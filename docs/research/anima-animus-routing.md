@@ -795,7 +795,21 @@ The width of the neutral band is set once the AACS item wordings and norms are i
 **Both stage spreads are scored for every subject.** The operative figure says which spread is
 primary in the write-up; the other spread is still stored.
 
-### 3.4 Choices between schools (proposed, pending owner ratification)
+### 3.4 Choices between schools
+
+**Owner decision (2026-12-10).** The owner ruled on C1–C3 as follows. The rules written into
+[../modules/anima-animus.md](../modules/anima-animus.md) follow this decision, which replaces
+the case table in section 3.5.
+- The intake asks for sex at birth, sex now, orientation, presentation now, and, for homosexual
+  and bisexual subjects, the presentation they honestly prefer in a partner.
+- C1, C2 and C3 are applied as ordered fallbacks, highest fidelity first: preferred partner
+  presentation (eros), own presentation (compensatory, attitude-anchored), gender of desired
+  partners (eros), gender identity, sex now, sex at birth. A masculine gay man who seeks a
+  masculine partner has an animus, and a feminine lesbian who seeks a masculine partner has an
+  animus, by eros. Both spreads are scored for everyone (C3).
+
+The analysis below is kept as the record of the schools.
+
 
 **C1. What fixes the compensatory figure when gender identity and gender-role compliance point
 different ways** (a non-conforming subject whose self-rated polarity crosses to the other side).
