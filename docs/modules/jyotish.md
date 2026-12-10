@@ -61,7 +61,8 @@ Saturn's transit through three sidereal signs counted from the natal Moon sign:
 | Peak | the Moon's own sign | about 2.5 years |
 | Setting | 2nd sign from the Moon | about 2.5 years |
 
-The engine scans Saturn's sidereal position day by day for 90 years from birth and reports
+The engine scans Saturn's sidereal position day by day from birth for 90 years, or to five
+years past the chosen date if that is later, and reports
 each stay, including the short returns caused by retrograde motion. Stays less than 400 days
 apart are joined into one cycle.
 
@@ -70,7 +71,8 @@ It also reports **Dhaiya** (Small Panoti): Saturn in the 4th and the 8th sign fr
 ## Output
 
 - Planet table and lagna.
-- All nine Mahadashas with dates.
+- All nine Mahadashas with dates. The 120-year cycle repeats; if the chosen date lies past
+  the first cycle, the list continues into the next one up to the running Mahadasha.
 - The Antardashas of the running Mahadasha and the Pratyantardashas of the running
   Antardasha.
 - The running Mahadasha–Antardasha–Pratyantardasha for a chosen date.
@@ -87,6 +89,16 @@ python3 jyotish.py --ephe /path/to/astrofait --name A --local "1990-01-01 12:00"
 
 ## Profile dimensions
 
-`jyotish.lagna`, `jyotish.moon_sign`, `jyotish.janma_nakshatra`, `jyotish.positions.*`,
-`jyotish.mahadasha`, `jyotish.antardasha`, `jyotish.pratyantardasha`,
-`jyotish.sade_sati_phase`, `jyotish.dhaiya`
+The engine writes these under the `profile` key of its JSON output, taken from the other keys:
+
+| Dimension | JSON source |
+|---|---|
+| `jyotish.lagna` | `lagna` |
+| `jyotish.moon_sign` | `moon_sign` |
+| `jyotish.janma_nakshatra` | `janma_nakshatra` |
+| `jyotish.positions.<point>` | `positions.<point>` (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, RahuMean, RahuTrue, KetuMean, Asc) |
+| `jyotish.mahadasha` | `current.mahadasha` |
+| `jyotish.antardasha` | `current.antardasha` |
+| `jyotish.pratyantardasha` | `current.pratyantardasha` |
+| `jyotish.sade_sati_phase` | `saturn_status_now` when it is `rising (12th)`, `peak (1st)` or `setting (2nd)`, otherwise `none` |
+| `jyotish.dhaiya` | `saturn_status_now` when it is `dhaiya (4th)` or `dhaiya (8th)`, otherwise `none` |
