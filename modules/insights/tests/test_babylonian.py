@@ -126,9 +126,12 @@ class TestDateOnly(unittest.TestCase):
                       "greatness.”", t)
         self.assertNotIn("BAB-OMEN-SIGN-PLACE", self.fix)  # the Moon's sign is uncertain by date alone
 
-    def test_placeholder_omen_ids_are_ignored(self):
-        """The visualizer samples carry placeholder omen ids (their note says so): no omen card, no half text."""
-        for rid in ("BAB-OMEN-PLACE", "BAB-OMEN-COME-FORTH", "BAB-OMEN-SIGN-PLACE", "BAB-OMEN-SIGN-REGION"):
+    def test_sample_omen_ids_render(self):
+        """The visualizer samples carry the MLC 2190 place-of ids: the place card renders; the sign omens
+        stay out because the sample's Moon sign is uncertain."""
+        self.assertIn("BAB-OMEN-PLACE", self.sample)
+        self.assertIn("“The place of Jupiter:", self.sample["BAB-OMEN-PLACE"]["text"])
+        for rid in ("BAB-OMEN-SIGN-PLACE", "BAB-OMEN-SIGN-REGION"):
             self.assertNotIn(rid, self.sample)
 
     def test_next_step_names_what_is_missing(self):

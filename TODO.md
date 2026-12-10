@@ -150,23 +150,22 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
 
 - [ ] **The Hod analyser** (`intake.*` and `intake.content.*`, architecture council §5).
 - [ ] **Instrument item banks** without wordings in the repository: AACS, PAI-BOR.
-- [ ] **Babylonian sky backup for Jyotish** (owner, 2026-12-10; expected to take several turns).
-  When the Jyotish inputs are missing or incomplete, use the in-repo Astrolog engine
-  (`modules/astrofait`) to produce a real, tradition-grounded Babylonian reading that stands in for
-  Jyotish until the subject submits accurate birth data. The owner's model is the Chaldean
-  practice behind the warning to Alexander before he entered Babylon: Belephantes and the
-  Chaldeans (Diodorus 17.112; Arrian, *Anabasis* 7.16–18; Plutarch, *Alexander* 73–75), with
-  Calanus's foretelling (Arrian 7.18; Plutarch 69) set beside it. Calanus was an Indian ascetic,
-  not a Chaldean, so his tradition needs separate sourcing.
-  - Research: the sources for the Alexander episode; Babylonian celestial divination (Enūma Anu
-    Enlil omens, the Astronomical Diaries, the eclipse and substitute-king rites of 323 BCE); and
-    the Babylonian nativity horoscopes (from about 410 BCE), which read planets by sign on the birth
-    date and need no birth time or place.
-  - Design: what the engine computes from what the subject has given (date only; date and place;
-    date, time and place), using sidereal Babylonian sign boundaries and the period's methods; which
-    profile keys it fills, with their station (Chokhmah) and lower confidence; how the skybox,
-    familiar and insights use it; and how a later Jyotish reading replaces it.
-  - Build and test it in `modules/`, with CI.
+- [x] **Babylonian sky backup for Jyotish** (owner, 2026-12-10). Built: `modules/babylonian/`
+  (engine and driver), `babylonian.*` at Chokhmah (schema, registry, gather supersession), the
+  server's date-only and no-time births, the Babylonian skybox and familiar tier, the armillary's
+  Babylonian mode (`modules/visualizer/astrofait/sphere.py`), insights and write-up. Research:
+  `docs/research/babylonian-sky/`; plan and decisions D1-D6: `implementation_plan.md`; module doc:
+  `docs/modules/babylonian.md`. Still open:
+  - [ ] Heliacal events use an arcus-visionis rule; the Swiss Ephemeris `swehel` module could not
+    be fetched (astro.com no longer serves sources; GitHub is outside this session's scope). The
+    Ptolemaic arcus visionis values for Jupiter, Mercury, Saturn and Mars are not yet checked
+    against the *Almagest*.
+  - [ ] SAA 8 / SAA 10 omen wording (incl. the EAE 20 Jupiter-in-eclipse line) is from search
+    extracts until ORACC can be fetched (its server omits an intermediate TLS certificate).
+  - [ ] Owner review of the `proposed` choices: sign colours, the familiar creatures for seven
+    signs, the date-only frame, the confidence values (0.35 / 0.45 / 0.55).
+  - [ ] A date-only birth sent after a full one is still superseded by the earlier Jyotish take.
+  - [ ] The Docker image builds neither ephemeris driver (as before for Jyotish).
 
 ## 7. Future
 

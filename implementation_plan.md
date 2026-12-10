@@ -169,18 +169,13 @@ files) once phase 2 has fixed the key contract.
   check (Playwright) that every sample loads with no page errors.
 - [MODIFY] `docs/visualizer/astrofait-render.md` §5: the Babylonian mode.
 
-### Phase 6: insights and write-up
-- [NEW] `modules/insights/rules/babylonian.json`, words only:
-  - BAB-PLACE-<body>: the TCL 6 14 / MLC 2190 apodosis for each body whose line is preserved;
-  - BAB-REGION-<sign>: LBAT 1593, preserved signs only;
-  - BAB-ECLIPSE: the eclipse as a fact, its month's land and Jupiter's presence, with the EAE 20
-    line;
-  - BAB-MOON-TWO-SIGNS;
-  - NEXT-BABYLONIAN-TO-JYOTISH: giving time and place unlocks Jyotish.
-  Every rule has `when: not present('jyotish.lagna')`.
-- [MODIFY] `modules/insights/{keys.py,engine.py}`: `NAMESPACES`, `MODULE_DOCS` and an `EXAMS` row.
-- [MODIFY] `modules/writeup/templates/timing.json` (or [NEW] `babylonian.json`) and
-  `templates/tables.json`: the reading section.
+### Phase 6: insights and write-up (as built)
+- [NEW] `modules/insights/rules/babylonian.json`: BAB-SKY, BAB-MONTH, BAB-VISIBILITY, BAB-ECLIPSE,
+  BAB-OMEN-PLACE (MLC 2190), BAB-OMEN-COME-FORTH (TCL 6 14), BAB-OMEN-SIGN-PLACE and
+  BAB-OMEN-SIGN-REGION (proposed; Moon sign certain only), NEXT-BABYLONIAN-TO-JYOTISH. They stop
+  firing once Jyotish exists because the gather drops `babylonian.*`.
+- [MODIFY] `modules/insights/{keys.py,engine.py,profile.py,rules/tables.json}`; [NEW]
+  `modules/writeup/templates/babylonian.json`. See `docs/modules/insights.md` §11.5.
 
 ### Phase 7: docs and housekeeping
 - [NEW] `docs/modules/babylonian.md`: tradition, inputs, method, output, and the Profile

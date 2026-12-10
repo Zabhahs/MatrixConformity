@@ -5,7 +5,7 @@
   "subject_id": "B",
   "as_of": "2026-12-10",
   "synthetic": true,
-  "note": "Synthetic. The babylonian block is shaped as the Babylonian engine's output (implementation_plan.md 4.2-4.3) from modules/profile/uprofile/tests/fixtures/babylonian_engine_synthetic.json: positions from docs/research/babylonian-sky/armillary.md 4 shifted roughly to the Britton frame; calendar, visibility events and omen entries are placeholders, not engine output. Date only: the reading is at 12:00 UT; the Moon's sign is uncertain over the civil day.",
+  "note": "Synthetic. The babylonian block is shaped as the Babylonian engine's output (implementation_plan.md 4.2-4.3) from modules/profile/uprofile/tests/fixtures/babylonian_engine_synthetic.json: positions from docs/research/babylonian-sky/armillary.md 4 shifted roughly to the Britton frame; calendar and visibility events are placeholders, not engine output; the omen ids are real ids from modules/babylonian/data/omens.json (the MLC 2190 place-of lines apply to every chart). Date only: the reading is at 12:00 UT; the Moon's sign is uncertain over the civil day.",
   "modules": {
     "babylonian": {
       "observation": {
@@ -93,8 +93,9 @@
         "babylonian.visibility.Saturn": "invisible",
         "babylonian.visibility.Mars": "visible",
         "babylonian.omens": [
-          "TCL6.14.Jupiter",
-          "LBAT1593.Pabilsag"
+          "MLC2190-PLACE-JUPITER",
+          "MLC2190-PLACE-VENUS",
+          "MLC2190-PLACE-MERCURY"
         ]
       },
       "extra": {

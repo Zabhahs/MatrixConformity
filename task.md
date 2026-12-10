@@ -7,4 +7,4 @@
 - [x] Phase 4 visualizer (jy.py, sky, familiar, renderer)
 - [x] Phase 5 armillary (sphere.py, armillary.html tradition mode, dw2json.py, render.sh)
 - [x] Phase 6 insights and write-up
-- [ ] Phase 7 docs and TODO
+- [x] Phase 7 docs and TODO

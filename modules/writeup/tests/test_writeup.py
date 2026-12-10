@@ -146,7 +146,8 @@ class Babylonian(unittest.TestCase):
         ids = [b["id"] for b in sec["blocks"]]
         for want in ("BAB-WU-INTRO", "BAB-WU-DATE", "BAB-WU-SKY", "BAB-WU-HIDDEN", "BAB-WU-ECLIPSE", "BAB-WU-NEXT"):
             self.assertIn(want, ids)
-        self.assertNotIn("BAB-WU-OMENS", ids)  # the sample's omen ids are placeholders: no heading without lines
+        self.assertIn("BAB-WU-OMENS", ids)  # the sample carries the MLC 2190 place-of ids
+        self.assertIn("BAB-WU-OMEN-PLACE", ids)
         text = " ".join(b["text"] for b in sec["blocks"])
         self.assertIn("it needs your birth time and place", text)
         self.assertIn("you were born on 3 Ṭebētu, year 2300 of the Seleucid Era", text)
