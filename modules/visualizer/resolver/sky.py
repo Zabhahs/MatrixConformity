@@ -1,5 +1,6 @@
 """sky.*: the skybox (docs/visualizer/skybox.md, maps/skybox.json): the Jyotish chart, the Babylonian
-reading when there is no Jyotish chart (rules 43-53), or the neutral dome.
+reading (rules 43-53), or the neutral dome. The sky can show one reading: when both can be drawn,
+the one with the higher fidelity leads, Jyotish on a tie (rule 54, sky.tradition).
 
 The map's rules are prose; each block below names the rule index it implements and writes through
 Context.set(), so the explain record cites the map, rule, status and basis.
@@ -19,6 +20,19 @@ def _mix(a, b, t):
     ca = [int(a[i:i + 2], 16) for i in (0, 2, 4)]
     cb = [int(b[i:i + 2], 16) for i in (0, 2, 4)]
     return "#" + "".join("%02x" % int(round(x + (y - x) * t)) for x, y in zip(ca, cb))
+
+
+def lead(ctx, jyotish_drawable, babylonian_drawable):
+    """Rule 54: the reading that draws the sky. Of the readings that can be drawn (a Jyotish chart needs
+    its Asc), the one with the higher fidelity (clarity.jyotish, clarity.babylonian), Jyotish on a tie."""
+    if jyotish_drawable and babylonian_drawable:
+        fj, fb = ctx.gv("clarity.jyotish") or 0.0, ctx.gv("clarity.babylonian") or 0.0
+        tradition = "babylonian" if fb > fj else "jyotish"
+        ctx.set("sky.tradition", tradition, rule=54, inputs=["clarity.jyotish", "clarity.babylonian"])
+        return tradition
+    tradition = "jyotish" if jyotish_drawable else ("babylonian" if babylonian_drawable else None)
+    ctx.set("sky.tradition", tradition, rule=54, inputs=[])
+    return tradition
 
 
 def run(ctx):
@@ -42,9 +56,10 @@ def run(ctx):
     bu = ctx.gv("jyotish.extra.birth_utc")
     s("sky.stars.seed", (zlib.crc32(str(bu).encode()) & 0x7fffffff) if bu else 0, rule=41,
       inputs=["jyotish.extra.birth_utc"] if bu else [])
-    if "Asc" not in pos and jy.positions(ctx, jy.BABYLONIAN):
+    tradition = lead(ctx, jy.any_jyotish(ctx) and "Asc" in pos, bool(jy.positions(ctx, jy.BABYLONIAN)))
+    if tradition == "babylonian":
         return babylonian(ctx)
-    if not jy.any_jyotish(ctx) or "Asc" not in pos:
+    if tradition is None:
         n = t["neutral"]
         s("sky.mode", "neutral", rule=0, inputs=[])
         s("sky.light.key.colour", n["key_light_colour"], rule=0)

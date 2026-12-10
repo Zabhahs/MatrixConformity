@@ -188,11 +188,29 @@ the story; nothing is computed from them (decision D5).
 `observation`: `confidence` 0.35 (date), 0.45 (date and place), 0.55 (full); `items_answered` 1–3 of
 `items_total` 3 (date, place, time); `input_level`; `source: engine`; `instrument: babylonian`.
 
-## Replacement by Jyotish
+## Beside Jyotish
 
-The reading stands in for Jyotish while the birth time or place is missing. When a full birth is
-submitted, Jyotish runs; the gather drops every `babylonian.*` key once `jyotish.lagna` is gathered
-(`modules/descent/gather.py`), and the Babylonian observation stays in the store as history.
+The reading complements Jyotish: neither replaces the other (implementation_plan.md D7, the
+owner's ruling). The server runs the Babylonian engine on every birth submission, at whatever level
+is given (date, date and place, or full data: `input_level` `full`, confidence 0.55), and runs
+Jyotish as well when the time and the place are known. Both namespaces are gathered
+(`modules/descent/gather.py`) and both reach the outputs:
+
+- **Insights and write-up.** The `BAB-*` rules fire beside the `JY-*` rules; ranking by key fidelity
+  puts the Jyotish cards first on a full profile. `NEXT-BABYLONIAN-TO-JYOTISH` and the write-up's
+  closing paragraph appear only while there is no Jyotish reading, and say that Jyotish will stand
+  beside this reading. The write-up's Babylonian section follows the timing section.
+- **Da'at.** Both readings have their own fidelity and gate. They share the birth-chart weight of
+  `clarity.total` in proportion to their fidelity (`maps/clarity.json`, `tables.shared_weight`), so a
+  profile with both is not counted twice.
+- **Where only one can be shown** (the skybox, the familiar), the reading with the higher fidelity
+  leads, Jyotish on a tie: with full data that is Jyotish. The scene records the choice as
+  `sky.tradition` and `familiar.tradition`. The armillary page shows both spheres of one birth
+  (`?src=` with both files, `t` to switch; docs/visualizer/astrofait-render.md 5.1).
+
+A later submission with less data (a date only after a full one) adds a Babylonian take at that level;
+it becomes the latest Babylonian observation, the earlier ones stay as history, and the Jyotish
+reading is unchanged.
 
 ## Driver
 

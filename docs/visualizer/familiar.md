@@ -250,9 +250,9 @@ turns toward the lord's place on the dome at dasha boundaries.
    routing the janma lord's vahana, unsexed.
 3. The stage-4 share brings in the fantastic form; a point in Makara adds the makara's tail; the
    soul's colour stage is the coat.
-4. Without a reliable nakshatra the sign figure; without Jyotish the Babylonian sign figure of the
-   Moon (or the Sun) when a Babylonian reading exists, else the tropical Sun sign; without a birth
-   date the lexicon's beast for the figure's stage.
+4. Without a reliable nakshatra the sign figure; when the Babylonian reading has the higher fidelity
+   (always so without Jyotish) the Babylonian sign figure of the Moon (or the Sun); with neither
+   reading the tropical Sun sign; without a birth date the lexicon's beast for the figure's stage.
 
 ---
 
@@ -321,11 +321,13 @@ carries the swan, the eagle and the unicorn, and the red lion is the lion in the
 
 ### 5.5 Babylonian tier: the Babylonian sign figures
 
-With the figure (`clarity.gate.anima_animus`), no Jyotish chart (`clarity.gate.jyotish` closed) and a
-Babylonian reading (`clarity.gate.babylonian`), rule 6 takes the creature from the Babylonian sign
-(implementation_plan.md D4). It replaces the Western fallback; the Western tier stays for a birth
-date with neither reading. Once a Jyotish reading with a lagna exists the gather drops
-`babylonian.*` and the Jyotish tiers apply.
+The familiar is one creature, so it reads one birth-chart reading: the one with the higher fidelity,
+Jyotish on a tie (`clarity.jyotish >= clarity.babylonian`; implementation_plan.md D7), recorded as
+`familiar.tradition`. Both readings stay in the gather. With the figure (`clarity.gate.anima_animus`)
+and the Babylonian reading leading (always so without a Jyotish chart), rule 6 takes the creature
+from the Babylonian sign (implementation_plan.md D4), ahead of the Western fallback; the Western
+tier stays for a birth date with neither reading. With full data Jyotish leads and the Jyotish tiers
+apply (rules 2-4, 8).
 
 - **Unit.** The Moon's Babylonian sign (`babylonian.positions.Moon`, kind `babylonian_moon`) when
   `babylonian.moon_sign_uncertain` is false; otherwise the Sun's (`babylonian_sun`). The horoscopes
@@ -622,7 +624,8 @@ creature fits in 44-340 triangles, a few hundred with its fantastic form.
 | Parameter | Type | Range | Default | Meaning |
 |---|---|---|---|---|
 | `familiar.present` | bool | [false, true] | false | Whether a familiar is drawn at all. |
-| `familiar.tier` | enum | ["yoni", "rashi", "vahana", "babylonian", "western", "lexicon", "none"] | "none" | Which table chose the creature: the nakshatra yoni, the sign figure, a graha's vahana (no routing), the Babylonian sign figure (no Jyotish, a Babylonian reading), the tropical sign (no Jyotish, no Babylonian reading), the lexicon sequence (no birth date). |
+| `familiar.tier` | enum | ["yoni", "rashi", "vahana", "babylonian", "western", "lexicon", "none"] | "none" | Which table chose the creature: the nakshatra yoni, the sign figure, a graha's vahana (no routing), the Babylonian sign figure (the Babylonian reading leads: familiar.tradition), the tropical sign (no birth-chart reading), the lexicon sequence (no birth date). |
+| `familiar.tradition` | enum | ["jyotish", "babylonian", null] | null | The birth-chart reading the familiar's chart tiers read: the one with the higher fidelity (clarity.jyotish, clarity.babylonian), Jyotish on a tie; null with neither. Both readings stay in the profile (implementation_plan.md D7). |
 | `familiar.mode` | enum | ["single", "shifting", "pair", "none"] | "none" | One creature; one creature shifting between the operative and the divergent figure's creature; two creatures (figure 'both'). |
 | `familiar.figure` | enum | ["anima", "animus", "both", "none"] | "none" | The figure the familiar embodies: anima_animus.figure.operative. |
 | `familiar.route` | enum | ["eros", "compensatory", "present_body", "classical", "default", "none"] | "none" | The determination that decided the operative figure (from anima_animus.figure.basis), which names the chart unit read. |

@@ -654,7 +654,7 @@
    "value": 1
   },
   "clarity.babylonian": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -974,7 +974,7 @@
    "value": 0.0
   },
   "clarity.components.babylonian.confidence": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -982,7 +982,7 @@
    "value": 0.45
   },
   "clarity.components.babylonian.consistency": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -990,7 +990,7 @@
    "value": 0.5
   },
   "clarity.components.babylonian.coverage": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -998,7 +998,7 @@
    "value": 0.666667
   },
   "clarity.components.babylonian.retakes": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -1302,7 +1302,7 @@
    "value": false
   },
   "clarity.gate.babylonian": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -1598,7 +1598,7 @@
    "value": 0.1
   },
   "clarity.sky_detail": {
-   "basis": "With no Jyotish chart the Babylonian reading draws the sky (skybox.md, 'The Babylonian sky'), so its fidelity sets the sky's detail as Jyotish does in rule 16.",
+   "basis": "When the Babylonian reading has the higher fidelity (always so without a Jyotish chart) it draws the sky (skybox.md, 'The Babylonian sky'), so its fidelity sets the sky's detail as Jyotish does in rule 16.",
    "inputs": [
     {
      "key": "clarity.babylonian"
@@ -1608,9 +1608,6 @@
     },
     {
      "key": "clarity.gate.babylonian"
-    },
-    {
-     "key": "clarity.gate.jyotish"
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
@@ -1639,16 +1636,13 @@
    "value": 0.0
   },
   "clarity.star_count": {
-   "basis": "With no Jyotish chart the Babylonian reading draws the sky (skybox.md, 'The Babylonian sky'), so its fidelity sets the sky's detail as Jyotish does in rule 16.",
+   "basis": "When the Babylonian reading has the higher fidelity (always so without a Jyotish chart) it draws the sky (skybox.md, 'The Babylonian sky'), so its fidelity sets the sky's detail as Jyotish does in rule 16.",
    "inputs": [
     {
      "key": "clarity.sky_detail"
     },
     {
      "key": "clarity.gate.babylonian"
-    },
-    {
-     "key": "clarity.gate.jyotish"
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
@@ -1975,13 +1969,10 @@
    "value": {}
   },
   "clarity.total": {
-   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Babylonian reading stands in for Jyotish with its weight; it is superseded (fidelity 0) once a Jyotish reading with a lagna exists.",
+   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Jyotish and Babylonian readings complement each other and share the birth-chart weight (0.14) in proportion to their fidelity (tables.shared_weight): chart_fidelity() is the fidelity-weighted mean of the readings present, so a profile with both is not counted twice and a single reading keeps the whole weight.",
    "inputs": [
     {
      "key": "clarity.pas"
-    },
-    {
-     "key": "clarity.jyotish"
     },
     {
      "key": "clarity.borderline"
@@ -2371,6 +2362,27 @@
    "rule": 25,
    "status": "sourced",
    "value": "compensate"
+  },
+  "familiar.tradition": {
+   "basis": "implementation_plan.md D7 (owner's ruling): the Babylonian reading complements Jyotish, and where only one reading can be shown the one with the higher fidelity leads, Jyotish on a tie. The familiar is one creature, so its chart tiers (rules 2, 6, 8) read the leading reading; this records which. With full birth data that is Jyotish.",
+   "inputs": [
+    {
+     "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 46,
+   "status": "proposed",
+   "value": "babylonian"
   },
   "form.attempts": {
    "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
@@ -4140,7 +4152,7 @@
    "value": "2026-12-10"
   },
   "sky.band.nakshatra_opacity": {
-   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 43,
@@ -7016,7 +7028,7 @@
    "value": true
   },
   "sky.light.accent.intensity": {
-   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 43,
@@ -7024,7 +7036,7 @@
    "value": 0.0
   },
   "sky.light.key.colour": {
-   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 43,
@@ -7032,7 +7044,7 @@
    "value": "#f1ece2"
   },
   "sky.light.key.dir": {
-   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 43,
@@ -7044,7 +7056,7 @@
    ]
   },
   "sky.light.key.intensity": {
-   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 43,
@@ -7052,7 +7064,7 @@
    "value": 0.8
   },
   "sky.light.rim.intensity": {
-   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 43,
@@ -7060,7 +7072,7 @@
    "value": 0.0
   },
   "sky.mode": {
-   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "inputs": [
     {
      "key": "babylonian.positions.Moon",
@@ -7213,7 +7225,7 @@
    "value": true
   },
   "sky.saturn.veil": {
-   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 43,
@@ -7233,7 +7245,7 @@
    "value": 1410
   },
   "sky.stars.seed": {
-   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "inputs": [
     {
      "key": "babylonian.extra.reading_utc",
@@ -7254,6 +7266,14 @@
    "rule": 43,
    "status": "proposed",
    "value": 1321015940
+  },
+  "sky.tradition": {
+   "basis": "implementation_plan.md D7 (owner's ruling): the Babylonian reading complements Jyotish, and where only one reading can be shown the one with the higher fidelity leads. The sky shows one chart, so it takes the leading reading; with full birth data that is Jyotish (confidence 0.55 for the full Babylonian reading against Jyotish's own).",
+   "inputs": [],
+   "map": "modules/visualizer/maps/skybox.json",
+   "rule": 54,
+   "status": "proposed",
+   "value": "babylonian"
   },
   "style.agitation": {
    "basis": "Owner brief: faster, more agitated motion leaves longer or more broken trails; contentment (motion.settle) leaves almost none.",
@@ -8317,6 +8337,7 @@
   "sureness": 0.5,
   "symbol": null,
   "tier": "none",
+  "tradition": "babylonian",
   "triangle_budget": 0,
   "unit": null,
   "visibility": 0,
@@ -8395,12 +8416,12 @@
   "vessel": null
  },
  "maps": {
-  "modules/visualizer/maps/clarity.json": "979dd8af44ed7bed227ba32cb5814d00453b7449d08560f5a5c74f3ea6960597",
-  "modules/visualizer/maps/familiar.json": "6b2a82abbcabe0ecfa649e51c5461385089cf1d2acc682019ee2d7b2342a6d70",
+  "modules/visualizer/maps/clarity.json": "87bac78d7e91ce825adb44c521ef679781e1bbdaea70a9eed4a82cdc821fad97",
+  "modules/visualizer/maps/familiar.json": "54e1119ed02cd4bc8c82f55729ec777cc5c50cb56c973e31754c12ee4ffb780a",
   "modules/visualizer/maps/forms.json": "2afc71b0f930661d24cf0cd21677f3f374498abbfaf0778979e7ac5529f414de",
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
   "modules/visualizer/maps/motion.json": "901bce524853ce2df52120b8aac27ab3e37fac69355c1edbd01e8597681f336e",
-  "modules/visualizer/maps/skybox.json": "7b7dd1c0bec3c19890dbbe72c21dcb408b3f61fca72bf2119e7cd1f894842f16",
+  "modules/visualizer/maps/skybox.json": "8fdf6fb57727616fe3604482bb62fd82b3d406eaf3cc0e2a020b87b847b0066c",
   "modules/visualizer/maps/style.json": "e3a0f52d065b2ac01e98226bb3f2bfc91c96cba606f1bee0d3a99310554569e2"
  },
  "metal": {
@@ -9739,6 +9760,7 @@
    "count": 1410,
    "seed": 1321015940
   },
+  "tradition": "babylonian",
   "yogatara": {
    "anchor": "Spica (Chitra) at sidereal 180.0",
    "brightness": 1.0

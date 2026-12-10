@@ -322,8 +322,11 @@ class App:
         except SystemExit as e:  # the engine's argument checks exit
             res = {"chart": "failed: %s" % e, "chart_level": None}
         res.setdefault("jyotish", res["chart"])
+        res.setdefault("charts", [])
+        res.setdefault("babylonian", res["chart"])
         self._birth_keys(subject, rec)
-        out = dict(rec, chart=res["chart"], chart_level=res["chart_level"], jyotish=res["jyotish"])
+        out = dict(rec, chart=res["chart"], chart_level=res["chart_level"], charts=res["charts"],
+                   jyotish=res["jyotish"], babylonian=res["babylonian"])
         for k in ("shifted_time", "shifted_date", "candidates", "tzdata"):
             if k in conv:
                 out[k] = conv[k]

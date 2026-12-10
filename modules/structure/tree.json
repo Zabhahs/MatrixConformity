@@ -950,7 +950,7 @@
         "jyotish -> borderline: feed jyotish.dasha (docs/modules/borderline.md:175)",
         "jyotish -> borderline: feed jyotish.sade_sati (docs/modules/borderline.md:176)"
       ],
-      "proposed_feed": "DESCENT: jyotish.* (or, until a Jyotish reading exists, babylonian.*) relayed down to Tiferet"
+      "proposed_feed": "DESCENT: jyotish.* and babylonian.* (the two readings complement each other) relayed down to Tiferet"
     },
     {
       "n": 15,
@@ -1266,7 +1266,7 @@
       },
       {
         "id": "babylonian",
-        "label": "Babylonian sky reading (backup for Jyotish)",
+        "label": "Babylonian sky reading (beside Jyotish)",
         "type": "module",
         "station": "chokhmah",
         "station_as_found": "chokhmah"
@@ -4009,7 +4009,7 @@
         "ROUTE: records on each key its station, route (path numbers ending in 10) and letters, from ruling.routes and ruling.namespace_stations",
         "MEASURE: carries each module's scale fields (aggregation, form, polarity_range, polarity_feminine_high, type_range, value_range, test_form, chart, birth_time_uncertainty_min, birth_time_sources, ayanamsa, as_of, input_level) with its values",
         "EXTRA: renames the Jyotish engine block to jyotish.extra.* and the Babylonian engine block to babylonian.extra.* (part of Chokhmah's vessel)",
-        "SUPERSEDE: when jyotish.lagna is gathered (a full Jyotish reading), every babylonian.* key, its measure, provenance and history are left out of the gather; the reading stays stored, and gather.superseded and gather.notes record it (implementation_plan.md 0, TODO.md 6)",
+        "BOTH CHARTS: jyotish.* and babylonian.* are both gathered when both are stored; the two readings complement each other (implementation_plan.md D7), and where only one can be shown the output takes the one with the higher fidelity (Da'at)",
         "LETTERS: symbol.active travels with the route of the station of each binding's key (via.key)",
         "REFUSE: a namespace with no station, and any Malkhut namespace (insights.*, scene) offered as a source, is a load error listed under gather.unresolved"
       ],

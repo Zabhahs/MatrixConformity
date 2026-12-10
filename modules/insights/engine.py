@@ -903,8 +903,6 @@ def unlock_map(rules, snap, thresholds):
         if static_block(r, thresholds):
             continue
         miss = [k for k in r.get("requires", []) if not snap.has(k)]
-        if any(k.split(".", 1)[0] in getattr(snap, "superseded", {}) for k in miss):
-            continue  # the reading these keys belong to has been replaced; no exam brings them back
         for k in miss:
             e = by_exam.setdefault(exam_for(k), {"exam": exam_for(k), "rules": set(), "keys": set()})
             e["rules"].add(r["id"])
@@ -930,10 +928,7 @@ def run(snap, rules=None, tables=None, thresholds=None, lexicon=None, top=None):
             continue
         miss = [k for k in r.get("requires", []) if not snap.has(k)]
         if miss:
-            sup = getattr(snap, "superseded", {})
-            skipped.append({"id": r["id"], "missing": miss,
-                            "unlocked_by": sorted({("none: superseded by " + sup[k.split(".", 1)[0]])
-                                                   if k.split(".", 1)[0] in sup else exam_for(k) for k in miss})})
+            skipped.append({"id": r["id"], "missing": miss, "unlocked_by": sorted({exam_for(k) for k in miss})})
             continue
         try:
             if r.get("when") and not expr.evaluate(expr.parse(r["when"]), ctx):

@@ -1,6 +1,6 @@
-"""Birth data without a time or a place (implementation_plan.md D6): the Babylonian reading is
-computed from what is given and ingested as kind "babylonian"; a later full submission computes
-Jyotish, and the Babylonian reading drops out of the gather the outputs read (it stays stored).
+"""Birth data (implementation_plan.md D6, D7): the Babylonian reading is computed on every submission
+from what is given and ingested as kind "babylonian"; with time and place Jyotish is computed as well,
+and the two readings complement each other: both are gathered for the outputs.
 Charts: the ones the Babylonian stub driver has recorded (Seattle 1990-01-01, Sydney 1985-07-13,
 Mumbai 2001-03-21). Run from server/: python -m unittest discover -s tests -t . -v"""
 import json
@@ -73,29 +73,68 @@ class BabylonianBirth(unittest.TestCase):
         st, b = self.call("PUT", "/api/me/birth", {"date": "2001-03-21", "place": {}})
         self.assertEqual((st, b["chart"], b["chart_level"]), (200, "babylonian", "date"), b)
 
-    def test_full_birth_supersedes(self):
+    def test_full_birth_runs_both(self):
+        """Full birth data: Jyotish and the Babylonian reading at the full level (the stub has the full
+        Seattle chart recorded: --date 1990-01-01 --time 12:00 --tz America/Los_Angeles --lat 47.6 --lon -122.3)."""
+        st, b = self.call("PUT", "/api/me/birth", SEATTLE_FULL)
+        self.assertEqual(st, 200, b)
+        self.assertEqual((b["chart"], b["chart_level"], b["jyotish"], b["babylonian"]),
+                         ("jyotish", "full", "computed", "computed"))
+        self.assertEqual(b["charts"], ["jyotish", "babylonian"])
+        ex = self.export()
+        bab = ex["profile"]["modules"]["babylonian"]
+        self.assertEqual(bab["values"]["babylonian.input_level"], "full")
+        self.assertEqual(bab["observation"]["confidence"], 0.55)
+        g = outputs.gathered(ex["profile_loose"])
+        self.assertEqual(g.get("babylonian.extra.frame.frame_known"), "full")
+        self.assertIn("jyotish.lagna", g.keys)
+        self.assertIn("babylonian.input_level", g.keys)
+        self.assertEqual(g.get("babylonian.input_level"), "full")
+        fired = {a["id"] for grp in ex["insights"]["groups"].values() for a in grp}
+        self.assertIn("BAB-SKY", fired)
+        self.assertTrue(any(i.startswith("JY-") for i in fired), fired)
+        self.assertNotIn("NEXT-BABYLONIAN-TO-JYOTISH", fired)
+
+    def test_full_birth_after_date_only_complements(self):
         st, b = self.call("PUT", "/api/me/birth", {"date": "1990-01-01", "place": None})
-        self.assertEqual(b["chart"], "babylonian", b)
-        before = self.export()
-        self.assertTrue(any(k.startswith("babylonian.") for k in self.gathered_keys(before)))
+        self.assertEqual((b["chart"], b["charts"]), ("babylonian", ["babylonian"]), b)
         st, b = self.call("PUT", "/api/me/birth", SEATTLE_FULL)
         self.assertEqual(st, 200, b)
         self.assertEqual((b["chart"], b["chart_level"], b["jyotish"]), ("jyotish", "full", "computed"))
         ex = self.export()
-        # the Babylonian take stays stored (history) ...
-        self.assertIn("babylonian", ex["profile"]["modules"])
         self.assertIn("jyotish.lagna", ex["profile"]["modules"]["jyotish"]["values"])
-        # ... and the gather the insights and write-up read has Jyotish and no babylonian.* key
+        # the gather the insights and write-up read has both readings; the latest Babylonian take is the full one
         g = outputs.gathered(ex["profile_loose"])
         self.assertIn("jyotish.lagna", g.keys)
-        self.assertEqual([k for k in g.keys if k.startswith("babylonian.")], [])
-        self.assertEqual(g.superseded["babylonian"]["by"], "jyotish.lagna")
-        for grp in ex["insights"]["groups"].values():
-            for a in grp:
-                self.assertNotIn("babylonian", a.get("modules") or [], a["id"])
+        self.assertEqual(g.get("babylonian.input_level"), "full")
+        self.assertEqual(len(g.history.get("babylonian") or []), 1)  # the date-only take, as history
+        mods = {m for grp in ex["insights"]["groups"].values() for a in grp for m in a.get("modules") or []}
+        self.assertIn("babylonian", mods)
+        self.assertIn("jyotish", mods)
+        ids = [s["id"] for s in ex["writeup"]["sections"]]
+        self.assertEqual(ids.index("babylonian"), ids.index("timing") + 1)
         subj = ex["profile"]["modules"]["subject"]["values"]
         self.assertEqual((subj["subject.birth.place"], subj["subject.birth.tz"]),
                          ("Seattle, King County, Washington, United States", "America/Los_Angeles"))
+
+    def test_date_only_after_full_adds_a_babylonian_take(self):
+        """A date-only birth after a full one: the Babylonian take at the date level is the latest (the
+        main observation); the Jyotish reading is unchanged."""
+        st, b = self.call("PUT", "/api/me/birth", SEATTLE_FULL)
+        self.assertEqual(b["charts"], ["jyotish", "babylonian"], b)
+        jy_before = self.export()["profile"]["modules"]["jyotish"]
+        st, b = self.call("PUT", "/api/me/birth", {"date": "1990-01-01", "place": None})
+        self.assertEqual((st, b["chart"], b["chart_level"], b["charts"]), (200, "babylonian", "date", ["babylonian"]), b)
+        ex = self.export()
+        self.assertEqual(ex["profile"]["modules"]["jyotish"], jy_before)
+        bab = ex["profile"]["modules"]["babylonian"]
+        self.assertEqual(bab["values"]["babylonian.input_level"], "date")
+        g = outputs.gathered(ex["profile_loose"])
+        self.assertEqual(g.get("babylonian.input_level"), "date")
+        self.assertIn("jyotish.lagna", g.keys)
+        fired = {a["id"] for grp in ex["insights"]["groups"].values() for a in grp}
+        self.assertIn("BAB-SKY", fired)
+        self.assertNotIn("NEXT-BABYLONIAN-TO-JYOTISH", fired)  # Jyotish is there
 
     def test_time_without_place(self):
         """A time with no place and no zone is stored; the reading is the date level."""
@@ -117,12 +156,14 @@ class BabylonianBirth(unittest.TestCase):
                   ["--tz", "America/Los_Angeles", "--time", "12:00"]),
                  ({"date": "1990-01-01", "time": "12:00", "utc_offset": "-08:00"}, ["--tz", "UTC-08:00", "--time", "12:00"]),
                  ({"date": "1985-07-13", "place": {"query": "Sydney"}},
-                  ["--tz", "Australia/Sydney", "--lat", "-33.87", "--lon", "151.21"])]
+                  ["--tz", "Australia/Sydney", "--lat", "-33.87", "--lon", "151.21"]),
+                 ({"date": "1985-07-13", "time": "06:30", "place": {"query": "Sydney"}},
+                  ["--tz", "Australia/Sydney", "--lat", "-33.87", "--lon", "151.21", "--time", "06:30"])]
         with mock.patch("babylonian.cli.main", fake):
             for body, tail in cases:
                 st, b = self.call("PUT", "/api/me/birth", body)
                 self.assertEqual(st, 200, b)
-                self.assertTrue(b["chart"].startswith("failed: "), b)
+                self.assertTrue(b["babylonian"].startswith("failed: "), b)
                 a = seen[-1]
                 self.assertEqual(a[a.index("--date") + 1], body["date"])
                 rest = a[a.index("--out") + 2:]

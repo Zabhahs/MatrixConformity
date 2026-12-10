@@ -1,7 +1,7 @@
 {
  "section": "babylonian",
  "title": "The Babylonian sky of your birth",
- "order": 2,
+ "order": 3,
  "paragraphs": [
   {
    "id": "BAB-WU-INTRO",
@@ -9,8 +9,8 @@
    "requires": [
     "babylonian.input_level"
    ],
-   "when": "babylonian.input_level != 'full'",
-   "says": "There is no Jyotish chart yet: it needs your birth {=lookup('bab_level_missing', babylonian.input_level)}. In its place this is the sky of {=lookup('bab_level_given', babylonian.input_level)} as the cuneiform horoscopes of Babylon and Uruk set a birth down, from the late fifth century before our era to the first: the seven bodies by their signs, the month and the day, the eclipses near the birth and the planets not seen. They have no ascendant and no houses.",
+   "when": "babylonian.input_level != 'full' and not has(jyotish.lagna)",
+   "says": "There is no Jyotish chart yet: it needs your birth {=lookup('bab_level_missing', babylonian.input_level)}. This is the sky of {=lookup('bab_level_given', babylonian.input_level)} as the cuneiform horoscopes of Babylon and Uruk set a birth down, from the late fifth century before our era to the first: the seven bodies by their signs, the month and the day, the eclipses near the birth and the planets not seen. They have no ascendant and no houses.",
    "status": "sourced",
    "basis": "docs/modules/babylonian.md (Tradition of record; Inputs); Rochberg 1998, pp. 2, 28-50 (docs/research/babylonian-sky/horoscopes.md)"
   },
@@ -139,10 +139,10 @@
    "requires": [
     "babylonian.input_level"
    ],
-   "when": "babylonian.input_level != 'full'",
-   "says": "When you add your birth {=lookup('bab_level_missing', babylonian.input_level)}, the Jyotish reading takes the place of this one, and this reading stays on record as history.",
+   "when": "babylonian.input_level != 'full' and not has(jyotish.lagna)",
+   "says": "When you add your birth {=lookup('bab_level_missing', babylonian.input_level)}, the Jyotish reading stands beside this one. The two readings complement each other, and this one stays in your profile.",
    "status": "proposed",
-   "basis": "docs/modules/babylonian.md (Replacement by Jyotish); as insights rule NEXT-BABYLONIAN-TO-JYOTISH"
+   "basis": "docs/modules/babylonian.md (Beside Jyotish; implementation_plan.md D7); as insights rule NEXT-BABYLONIAN-TO-JYOTISH"
   }
  ]
 }

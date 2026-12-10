@@ -1,5 +1,6 @@
 """The Babylonian engine's output (implementation_plan.md 4.2-4.3): detection, ingest, export, the
-confidence by input level, and its supersession by a later Jyotish reading in the gather."""
+confidence by input level, and the gather of both readings once a Jyotish reading exists too (they
+complement each other, implementation_plan.md D7)."""
 import copy
 import os
 import sys
@@ -84,8 +85,8 @@ class Babylonian(StoreCase):
                 self.assertEqual(report["schema_errors"], [])
                 self.assertEqual(snap["modules"]["babylonian"], s["modules"]["babylonian"])
 
-    def test_superseded_after_a_jyotish_reading(self):
-        """The Babylonian take stays stored and exported; the gather leaves it out once jyotish.lagna exists."""
+    def test_beside_a_jyotish_reading(self):
+        """The Babylonian take and a later Jyotish reading are both stored, exported and gathered."""
         self.ingest(date_only(fixture("babylonian_engine_synthetic.json")), subject="A",
                     observed_at="2026-01-01T00:00:00Z")
         self.ingest(fixture("jyotish_engine_synthetic.json"), subject="A", observed_at="2026-12-10T00:00:00Z",
@@ -100,11 +101,12 @@ class Babylonian(StoreCase):
         finally:
             sys.path.remove(MODULES)
         g = descend(snap)
-        self.assertFalse(any(k.startswith("babylonian.") for k in g.keys))
-        self.assertEqual(g.superseded["babylonian"]["by"], "jyotish.lagna")
+        self.assertEqual(g.get("babylonian.sun_sign"), "Pabilsag")
         self.assertTrue(g.has("jyotish.lagna"))
+        self.assertIn("babylonian", g.measure)
         before, _ = export.export(self.conn, "A", "2026-06-01")  # before the Jyotish reading
         self.assertTrue(descend(before).has("babylonian.sun_sign"))
+        self.assertFalse(descend(before).has("jyotish.lagna"))
 
     def test_cli_kind(self):
         self.conn.close()

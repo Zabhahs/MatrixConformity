@@ -12,9 +12,10 @@ from .expr import clamp
 from .norm import normalise
 
 MODULES = ("jyotish", "babylonian", "pas", "qcae", "raadsr", "soir", "anima_animus", "journal", "borderline")
-# A module that stands in for another until the other's key exists: it is then superseded (coverage 0),
-# as the Yesod gather drops it (modules/descent/gather.py SUPERSEDED_BY). Babylonian for Jyotish.
-SUPERSEDED_BY = {"babylonian": "jyotish.lagna"}
+# The two birth-chart readings (Chokhmah). They complement each other (implementation_plan.md D7):
+# both count, sharing one importance weight in proportion to their fidelity (tables.shared_weight),
+# and where only one can be shown the one with the higher fidelity leads (chart_lead), Jyotish on a tie.
+CHART_READINGS = ("jyotish", "babylonian")
 
 
 def _date(s):
@@ -52,10 +53,6 @@ class Daat:
     def has_data(self, m):
         v = self.values(m)
         return any(x is not None for x in v.values())
-
-    def superseded(self, m):
-        by = SUPERSEDED_BY.get(m)
-        return by is not None and self.values(by.split(".", 1)[0]).get(by) is not None
 
     def takes(self, m):
         """[(observation, values)] oldest first, the latest last."""
@@ -95,7 +92,7 @@ class Daat:
             return 1 - math.exp(-float(w) / self.t["journal"]["words_scale"])
         if m == "borderline":
             return self._borderline_coverage()
-        if not self.has_data(m) or self.superseded(m):
+        if not self.has_data(m):
             return 0.0
         if m == "anima_animus":
             vals = self.values(m)
@@ -350,8 +347,37 @@ class Daat:
     def gate(self, m):
         return self.coverage(m) > 0
 
+    def weight(self, m):
+        """The module's importance weight. The modules of tables.shared_weight share one weight in
+        proportion to their fidelity (a single reading keeps all of it), so two readings of one birth
+        never count twice."""
+        sw = self.t.get("shared_weight") or {}
+        group = sw.get("modules") or []
+        if m not in group:
+            return self.t["importance_weights"][m]
+        f = {x: self.fidelity(x) for x in group}
+        tot = sum(f.values())
+        return self.t["importance_weights"][sw["weight_of"]] * (f[m] / tot if tot > 0 else 1.0 / len(group))
+
+    def chart_fidelity(self):
+        """The fidelity the shared birth-chart weight multiplies: sum of share x fidelity over the readings,
+        the fidelity-weighted mean of the readings present (no reading: 0)."""
+        sw = self.t.get("shared_weight") or {}
+        group = sw.get("modules") or []
+        W = self.t["importance_weights"][sw["weight_of"]] if group else 0
+        return sum(self.weight(m) * self.fidelity(m) for m in group) / W if W else 0.0
+
+    def chart_lead(self):
+        """The birth-chart reading with the higher fidelity (Jyotish on a tie); None when neither has data."""
+        best = None
+        for m in CHART_READINGS:
+            f = self.fidelity(m)
+            if f > 0 and (best is None or f > self.fidelity(best)):
+                best = m
+        return best
+
     def total(self):
-        return sum(self.t["importance_weights"][m] * self.fidelity(m) for m in MODULES)
+        return sum(self.weight(m) * self.fidelity(m) for m in MODULES)
 
     # ---- 3.1 helpers ----------------------------------------------------------------------------
     def curve(self):
@@ -363,13 +389,13 @@ class Daat:
 
     # ---- 3.7 zones -----------------------------------------------------------------------------
     def daat(self):
-        return sum(self.t["importance_weights"][m] * (1 if self.gate(m) else 0) * self.consistency(m)
-                   for m in MODULES)
+        return sum(self.weight(m) * (1 if self.gate(m) else 0) * self.consistency(m) for m in MODULES)
 
     def row_fidelity(self, row):
         if row == "daat":
             return self.daat()
-        # a stand-in module fills its row while the row's own module is absent (tables.body.row_stand_in)
+        # the row takes the higher fidelity of its own module and the modules listed for it
+        # (tables.body.row_stand_in: the Babylonian reading fills the Jyotish row while Jyotish is absent)
         return max([self.fidelity(row)] + [self.fidelity(m) for m in self.t["body"].get("row_stand_in", {}).get(row, [])])
 
     def _sign_names(self):

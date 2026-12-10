@@ -20,6 +20,7 @@ def main_functions(daat):
         "confidence": daat.confidence, "fidelity": daat.fidelity,
         "birth_time_uncertainty": daat.birth_time_uncertainty,
         "symbol_clarity": daat.symbol_clarity, "daat": daat.daat,
+        "chart_fidelity": daat.chart_fidelity, "chart_lead": daat.chart_lead,
         "zone_matrix": lambda: {r: {z: round(w, 6) for z, w in row.items()} for r, row in daat.zone_matrix().items()},
         "zone_fidelity": daat.zone_fidelity,
     }

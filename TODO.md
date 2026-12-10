@@ -151,10 +151,12 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
 - [ ] **The Hod analyser** (`intake.*` and `intake.content.*`, architecture council §5).
 - [ ] **Instrument item banks** without wordings in the repository: AACS, PAI-BOR.
 - [x] **Babylonian sky backup for Jyotish** (owner, 2026-12-10). Built: `modules/babylonian/`
-  (engine and driver), `babylonian.*` at Chokhmah (schema, registry, gather supersession), the
-  server's date-only and no-time births, the Babylonian skybox and familiar tier, the armillary's
-  Babylonian mode (`modules/visualizer/astrofait/sphere.py`), insights and write-up. Research:
-  `docs/research/babylonian-sky/`; plan and decisions D1-D6: `implementation_plan.md`; module doc:
+  (engine and driver), `babylonian.*` at Chokhmah (schema, registry, gather), the server's
+  Babylonian reading on every birth (beside Jyotish when time and place are given), the Babylonian
+  skybox and familiar tier, the armillary's Babylonian mode (`modules/visualizer/astrofait/sphere.py`),
+  insights and write-up. The owner's ruling (D7): the reading complements Jyotish, it does not
+  replace it; where only one reading can be shown, the one with the higher fidelity leads. Research:
+  `docs/research/babylonian-sky/`; plan and decisions D1-D7: `implementation_plan.md`; module doc:
   `docs/modules/babylonian.md`. Still open:
   - [ ] Heliacal events use an arcus-visionis rule; the Swiss Ephemeris `swehel` module could not
     be fetched (astro.com no longer serves sources; GitHub is outside this session's scope). The
@@ -164,7 +166,6 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
     extracts until ORACC can be fetched (its server omits an intermediate TLS certificate).
   - [ ] Owner review of the `proposed` choices: sign colours, the familiar creatures for seven
     signs, the date-only frame, the confidence values (0.35 / 0.45 / 0.55).
-  - [ ] A date-only birth sent after a full one is still superseded by the earlier Jyotish take.
   - [ ] The Docker image builds neither ephemeris driver (as before for Jyotish).
 
 ## 7. Future

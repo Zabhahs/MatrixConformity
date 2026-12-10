@@ -99,15 +99,22 @@
 
   // ---- birth data --------------------------------------------------------------------------------
   var CHART_LEVEL = { date: "date only", date_place: "date and place", full: "date, time and place" };
-  function chartLabel(b) {  // the PUT response: chart "jyotish" | "babylonian" | "not run: …" | "failed: …"
-    if (b.chart === "jyotish") return "Jyotish";
-    if (b.chart === "babylonian") return "Babylonian (" + (CHART_LEVEL[b.chart_level] || b.chart_level) + ")";
-    return b.chart || b.jyotish;
+  function chartLabel(b) {  // the PUT response: charts ["jyotish", "babylonian"] computed, leading first;
+    // chart the leading one, or "not run: …" | "failed: …" when none was computed
+    var charts = b.charts || (b.chart === "jyotish" || b.chart === "babylonian" ? [b.chart] : []);
+    if (!charts.length) return b.chart || b.jyotish;
+    var names = charts.map(function (c) {
+      return c === "jyotish" ? "Jyotish" : "Babylonian (" + (CHART_LEVEL[b.chart_level] || b.chart_level) + ")";
+    });
+    if (names.length === 2 && charts[0] === "jyotish") names[1] = "Babylonian";
+    return names.join(" and ");
   }
   function birthKv(b) {
+    var charts = b.charts || [];
     var rows = [["Date", b.date], ["Time", b.time || "unknown"], ["Place", b.place_name || (b.date ? "unknown" : null)], ["Time zone", b.tz],
-      ["UTC", b.utc], ["Clock check", b.time_check], ["Chart", chartLabel(b)]];
-    if (b.chart && b.chart !== "jyotish") rows.push(["Jyotish", b.jyotish]);
+      ["UTC", b.utc], ["Clock check", b.time_check], [charts.length > 1 ? "Charts" : "Chart", chartLabel(b)]];
+    if (b.chart && charts.indexOf("jyotish") < 0) rows.push(["Jyotish", b.jyotish]);
+    if (b.babylonian && b.babylonian !== "computed" && charts.length) rows.push(["Babylonian", b.babylonian]);
     if (b.shifted_time) rows.push(["Read as", b.shifted_time]);
     $("#birthKv").innerHTML = rows.filter(function (r) { return r[1] != null && r[1] !== ""; })
       .map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");

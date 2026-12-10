@@ -64,7 +64,18 @@
     "babylonian"
    ],
    "default": "neutral",
-   "meaning": "chart: the sky is built from the Jyotish chart; babylonian: no Jyotish chart, the sky is built from the Babylonian reading (babylonian.*); neutral: neither, plain night dome."
+   "meaning": "chart: the sky is built from the Jyotish chart; babylonian: the sky is built from the Babylonian reading (babylonian.*); neutral: neither, plain night dome. With both readings the one with the higher fidelity draws the sky (sky.tradition, rule 54)."
+  },
+  {
+   "name": "sky.tradition",
+   "type": "enum",
+   "range": [
+    "jyotish",
+    "babylonian",
+    null
+   ],
+   "default": null,
+   "meaning": "The birth-chart reading that draws the sky: the one with the higher fidelity of those that can be drawn (clarity.jyotish, clarity.babylonian; a Jyotish chart needs jyotish.positions.Asc), Jyotish on a tie; null when neither can be drawn. Both readings stay in the profile and the other outputs (implementation_plan.md D7)."
   },
   {
    "name": "sky.asof",
@@ -978,7 +989,7 @@
  ],
  "rules": [
   {
-   "when": "no jyotish.* key present",
+   "when": "no reading can draw the sky (sky.tradition null)",
    "set": {
     "sky.mode": "neutral",
     "sky.band.*": "hidden",
@@ -994,7 +1005,7 @@
    "basis": "Plain dark dome, star field only; key light high on the right, warm neutral."
   },
   {
-   "when": "jyotish.positions.Asc present",
+   "when": "sky.tradition == jyotish (jyotish.positions.Asc present)",
    "set": {
     "sky.mode": "chart",
     "sky.frame.asc_lon": "positions.Asc.lon"
@@ -1393,7 +1404,7 @@
    "basis": "The birth sky is fixed; time moves the lights and Saturn's shadow across it."
   },
   {
-   "when": "no Jyotish chart (no jyotish.positions.Asc) and babylonian.positions.<Body> present",
+   "when": "sky.tradition == babylonian (babylonian.positions.<Body> present, and no Jyotish chart or a Jyotish chart of lower fidelity)",
    "set": {
     "sky.mode": "babylonian",
     "sky.light.key.*": "tables.neutral",
@@ -1406,7 +1417,7 @@
     "sky.stars.seed": "hash(babylonian.extra.reading_utc)"
    },
    "status": "proposed",
-   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "basis": "implementation_plan.md D4, D7 and section 2 Phase 4: the Babylonian reading draws the sky when it leads (rule 54), always so without a Jyotish chart. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
    "ref": "babylonian.mode"
   },
   {
@@ -1533,6 +1544,15 @@
    "status": "proposed",
    "basis": "As rule 6, only when the hour is known: with a conventional frame (place, date) day or night is not known and the night dome is kept. The horoscopes record the watch of the day or night when known (babylonian.extra.watch).",
    "ref": "babylonian.day"
+  },
+  {
+   "when": "always, before rules 0, 1 and 43",
+   "set": {
+    "sky.tradition": "the reading with the higher fidelity among those that can be drawn: jyotish when jyotish.positions.Asc is present, babylonian when babylonian.positions.<Body> is; clarity.jyotish >= clarity.babylonian gives jyotish; null when neither"
+   },
+   "status": "proposed",
+   "basis": "implementation_plan.md D7 (owner's ruling): the Babylonian reading complements Jyotish, and where only one reading can be shown the one with the higher fidelity leads. The sky shows one chart, so it takes the leading reading; with full birth data that is Jyotish (confidence 0.55 for the full Babylonian reading against Jyotish's own).",
+   "ref": "tradition"
   }
  ],
  "tables": {

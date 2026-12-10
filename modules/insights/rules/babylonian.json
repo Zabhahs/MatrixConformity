@@ -185,15 +185,15 @@
   "requires": [
    "babylonian.input_level"
   ],
-  "when": "babylonian.input_level != 'full'",
-  "when_text": "the Babylonian reading stands in for Jyotish because the birth time (or the time and place) is missing",
+  "when": "babylonian.input_level != 'full' and not has(jyotish.lagna)",
+  "when_text": "there is a Babylonian reading and no Jyotish reading, because the birth time (or the time and place) is missing",
   "strength": "0.7",
-  "says": "This reading is the Babylonian sky of your birth date{=if(babylonian.input_level == 'date', '', ' and place')}. Giving your birth {=if(babylonian.input_level == 'date', 'time and place', 'time')} unlocks the Jyotish reading, with its ascendant, houses and dasha periods, which then takes the place of this one.",
+  "says": "This reading is the Babylonian sky of your birth date{=if(babylonian.input_level == 'date', '', ' and place')}. Giving your birth {=if(babylonian.input_level == 'date', 'time and place', 'time')} adds the Jyotish reading, with its ascendant, houses and dasha periods. It stands beside this one: the two readings complement each other, and this one stays in your profile.",
   "do": [
    "Add your birth {=if(babylonian.input_level == 'date', 'time and place', 'time')} to your birth details."
   ],
   "symbols": [],
   "status": "proposed",
-  "basis": "docs/modules/babylonian.md (Inputs; Replacement by Jyotish: the gather drops every babylonian.* key once jyotish.lagna is gathered, modules/descent/gather.py); docs/modules/jyotish.md (the reading needs date, time and place)"
+  "basis": "docs/modules/babylonian.md (Inputs; Beside Jyotish: both readings are gathered and complement each other, implementation_plan.md D7); docs/modules/jyotish.md (the reading needs date, time and place)"
  }
 ]

@@ -4,7 +4,8 @@
 //   node headless_check.cjs            (needs the playwright package and its Chromium; python3 serves the folder)
 //
 // Loads armillary.html with the default data (sphere.sample.json) and with ?src= for each
-// armillary.babylonian.{date,place,full}.json, waits for window.__ready === true, fails on any page
+// armillary.babylonian.{date,place,full}.json, and with both readings of the 1990 birth (the Jyotish
+// sphere and the Babylonian full one, switched with t), waits for window.__ready === true, fails on any page
 // error, console error or failed request, and writes armillary.babylonian.<frame>.png at 1280x800,
 // deviceScaleFactor 1.
 "use strict";
@@ -19,6 +20,7 @@ const PAGES = [
   { src: "armillary.babylonian.date.json", shot: "armillary.babylonian.date.png" },
   { src: "armillary.babylonian.place.json", shot: "armillary.babylonian.place.png" },
   { src: "armillary.babylonian.full.json", shot: "armillary.babylonian.full.png" },
+  { src: "sphere.sample.json,armillary.babylonian.full.json", shot: null, keys: ["t"] }, // both readings, t switches
 ];
 
 const freePort = () => new Promise((res, rej) => {
@@ -58,6 +60,7 @@ async function waitForServer(port, ms) {
       const ready = await page.evaluate(() => window.__ready);
       if (ready !== true) errors.push("window.__ready = " + JSON.stringify(ready) + ": " + await page.evaluate(() => document.getElementById("err").textContent));
       await page.waitForTimeout(1500); // a few frames, labels placed
+      for (const k of pg.keys || []) { await page.keyboard.press(k); await page.waitForTimeout(500); }
       const hud = await page.evaluate(() => document.getElementById("hud").textContent);
       if (pg.shot) await page.screenshot({ path: path.join(DIR, pg.shot) });
       const name = pg.src || "(default) sphere.sample.json";

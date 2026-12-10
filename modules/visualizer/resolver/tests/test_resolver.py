@@ -234,9 +234,10 @@ BAB_BODIES = {"Moon", "Sun", "Jupiter", "Venus", "Mercury", "Saturn", "Mars"}
 
 
 def with_babylonian(snapshot, name="sample_babylonian_only.json"):
-    """snapshot with the Babylonian sample's babylonian and subject blocks added."""
+    """snapshot with the Babylonian sample's babylonian and subject blocks added (name: a sample file
+    or a snapshot)."""
     s = copy.deepcopy(snapshot)
-    b = sample(name)["modules"]
+    b = (sample(name) if isinstance(name, str) else name)["modules"]
     s["modules"]["babylonian"] = copy.deepcopy(b["babylonian"])
     s["modules"].setdefault("subject", copy.deepcopy(b["subject"]))
     return s
@@ -248,6 +249,7 @@ def babylonian_full():
     b = s["modules"]["babylonian"]
     b["observation"]["items_answered"] = 3
     b["observation"]["input_level"] = "full"
+    b["observation"]["confidence"] = 0.55
     b["values"]["babylonian.input_level"] = "full"
     b["extra"]["input_level"] = "full"
     b["extra"]["frame"] = {"frame_known": "full", "ramc_deg": 341.5, "obliquity_deg": 23.4408, "lat": 47.6,
@@ -341,14 +343,48 @@ class Babylonian(unittest.TestCase):
         self.assertFalse(self.date["familiar"]["present"])
         self.assertEqual(self.date["familiar"]["tier"], "none")
 
-    def test_supersession(self):
-        """A full Jyotish reading and a Babylonian one: the gather drops babylonian.*, Jyotish draws the sky."""
-        sc = resolve(with_babylonian(sample("sample_full.json")), validate=True)
+    def test_sky_tradition_without_jyotish(self):
+        for sc in (self.date, self.place, self.full):
+            self.assertEqual(sc["sky"]["tradition"], "babylonian")
+
+    def test_complement_jyotish_leads(self):
+        """A full Jyotish reading and a full Babylonian one: both are gathered and both count; Jyotish has
+        the higher fidelity, so it draws the sky (implementation_plan.md D7)."""
+        sc = resolve(with_babylonian(sample("sample_full.json"), babylonian_full()), validate=True)
+        c = sc["clarity"]
+        self.assertTrue(c["gate"]["babylonian"])
+        self.assertTrue(c["gate"]["jyotish"])
+        self.assertGreater(c["babylonian"], 0)
+        self.assertGreater(c["jyotish"], c["babylonian"])
         self.assertEqual(sc["sky"]["mode"], "chart")
+        self.assertEqual(sc["sky"]["tradition"], "jyotish")
+        self.assertEqual(sc["explain"]["sky.tradition"]["rule"], 54)
         self.assertIn("Ketu", sc["sky"]["graha"])
-        self.assertFalse(sc["clarity"]["gate"]["babylonian"])
         self.assertEqual(sc["familiar"]["tier"], "yoni")
-        self.assertEqual(dumps(sc["sky"]), dumps(Samples.full_scene()["sky"]))
+        self.assertEqual(sc["familiar"]["tradition"], "jyotish")
+
+    def test_complement_shares_the_chart_weight(self):
+        """The two readings share the birth-chart weight in proportion to their fidelity (tables.shared_weight):
+        the profile with both is not counted twice."""
+        jo = resolve(sample("sample_full.json"))["clarity"]
+        both = resolve(with_babylonian(sample("sample_full.json"), babylonian_full()))["clarity"]
+        fj, fb = both["jyotish"], both["babylonian"]
+        self.assertAlmostEqual(jo["jyotish"], fj, places=6)
+        shared = (fj * fj + fb * fb) / (fj + fb)
+        self.assertAlmostEqual(both["total"] - jo["total"], 0.14 * (shared - fj), places=5)
+        self.assertLessEqual(both["total"], jo["total"] + 1e-9)
+        self.assertGreaterEqual(both["total"], jo["total"] - 0.14 * (fj - fb) - 1e-9)
+
+    def test_higher_fidelity_leads(self):
+        """A Jyotish reading of lower fidelity than the Babylonian one: the Babylonian reading draws the sky."""
+        snap = with_babylonian(sample("sample_full.json"), babylonian_full())
+        snap["modules"]["jyotish"]["observation"]["items_answered"] = 2  # coverage 0.4
+        sc = resolve(snap, validate=True)
+        self.assertGreater(sc["clarity"]["babylonian"], sc["clarity"]["jyotish"])
+        self.assertTrue(sc["clarity"]["gate"]["jyotish"])
+        self.assertEqual(sc["sky"]["tradition"], "babylonian")
+        self.assertEqual(sc["sky"]["mode"], "babylonian")
+        self.assertEqual(set(sc["sky"]["graha"]), BAB_BODIES)
 
     def test_determinism(self):
         for name in ("sample_babylonian_only.json", "sample_babylonian_place.json"):
@@ -463,14 +499,27 @@ class FromScorerFixtures(unittest.TestCase):
         self.assertIsNone(f["fantastic_form"])
         self.assertEqual(f["symbol"], "dog")
 
-    def test_babylonian_superseded_by_jyotish(self):
-        """A full Jyotish reading as well: the gather drops babylonian.*, the familiar is the Jyotish one."""
-        snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=True))
+    def test_babylonian_tier_tradition(self):
+        snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=False))
+        self.assertEqual(resolve(snap)["familiar"]["tradition"], "babylonian")
+
+    def test_complement_jyotish_familiar(self):
+        """A full Jyotish reading as well: both readings are gathered; Jyotish has the higher fidelity, so
+        the familiar is the Jyotish one."""
+        snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=True), babylonian_full())
         sc = resolve(snap, validate=True)
         self.assertEqual(sc["sky"]["mode"], "chart")
-        self.assertFalse(sc["clarity"]["gate"]["babylonian"])
+        self.assertTrue(sc["clarity"]["gate"]["babylonian"])
         self.assertIn(sc["familiar"]["tier"], ("yoni", "rashi"))
+        self.assertEqual(sc["familiar"]["tradition"], "jyotish")
 
+    def test_babylonian_familiar_when_it_leads(self):
+        snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=True), babylonian_full())
+        snap["modules"]["jyotish"]["observation"]["items_answered"] = 1
+        sc = resolve(snap, validate=True)
+        self.assertGreater(sc["clarity"]["babylonian"], sc["clarity"]["jyotish"])
+        self.assertEqual(sc["familiar"]["tradition"], "babylonian")
+        self.assertEqual(sc["familiar"]["tier"], "babylonian")
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,8 +2,9 @@
 
 The sky dome the soul is rendered in front of. It is drawn from the Jyotish engine's output
 (`modules/jyotish/jyotish.py`, output described in
-[`docs/index/jyotish-and-tools.md`](../index/jyotish-and-tools.md) A5), or, when there is no
-Jyotish chart, from the Babylonian reading (section 13). Its scene parameters
+[`docs/index/jyotish-and-tools.md`](../index/jyotish-and-tools.md) A5), or from the Babylonian
+reading (section 13) when that reading has the higher fidelity, as it always has without a Jyotish
+chart. Its scene parameters
 are the `sky.*` namespace; the machine-readable version of every mapping below is
 [`modules/visualizer/maps/skybox.json`](../../modules/visualizer/maps/skybox.json).
 
@@ -42,7 +43,8 @@ crossfades and the Saturn ghost need the dates.
 
 From another namespace: the clarity namespace's 0-1 resolution value (star count, section 9).
 
-With no Jyotish chart, the Babylonian keys of section 13 (`babylonian.*` and `babylonian.extra.*`).
+When the Babylonian reading leads, the Babylonian keys of section 13 (`babylonian.*` and
+`babylonian.extra.*`); to choose the reading, `clarity.jyotish` and `clarity.babylonian`.
 
 ## 3. Coordinate frame
 
@@ -400,9 +402,13 @@ Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMea
 
 ## 13. The Babylonian sky
 
-When there is no Jyotish chart and the gather holds a Babylonian reading, `sky.mode =
-babylonian` (`maps/skybox.json` rules 43-53; implementation_plan.md section 2, Phase 4). The
-gather drops `babylonian.*` once `jyotish.lagna` exists, so the two skies never mix. The
+The Babylonian reading complements the Jyotish one, and the gather holds both when both exist
+(implementation_plan.md D7). The sky shows one of them: the reading with the higher fidelity of
+those that can be drawn (`clarity.jyotish`, `clarity.babylonian`; a Jyotish chart needs
+`jyotish.positions.Asc`), Jyotish on a tie, recorded as `sky.tradition` (rule 54). With full data
+that is Jyotish. When the Babylonian reading leads, always so without a Jyotish chart,
+`sky.mode = babylonian` (`maps/skybox.json` rules 43-53; implementation_plan.md section 2, Phase
+4), and the two skies do not mix. The
 cuneiform horoscopes have no ascendant, no houses and no lunar mansions
 (docs/research/babylonian-sky/horoscopes.md 1.2), and no dasha periods, so this sky has no
 lagna glow, no rim light, no nakshatra band, no dasha halos or dasha key light, and no Sade

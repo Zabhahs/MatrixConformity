@@ -54,7 +54,7 @@
         1
       ],
       "default": 0,
-      "meaning": "Total profile fidelity: importance-weighted sum of the module fidelities. Absent modules count as 0."
+      "meaning": "Total profile fidelity: importance-weighted sum of the module fidelities. Absent modules count as 0. The Jyotish and Babylonian readings share one weight in proportion to their fidelity (tables.shared_weight)."
     },
     {
       "name": "clarity.jyotish",
@@ -74,7 +74,7 @@
         1
       ],
       "default": 0,
-      "meaning": "Fidelity of the Babylonian reading; 0 once a Jyotish reading with a lagna supersedes it."
+      "meaning": "Fidelity of the Babylonian reading. It complements the Jyotish reading: both count, sharing the birth-chart weight in proportion to their fidelity (tables.shared_weight)."
     },
     {
       "name": "clarity.pas",
@@ -546,7 +546,7 @@
         1
       ],
       "default": 0,
-      "meaning": "Detail of the skybox: 0.8 x clarity.jyotish + 0.2 x curve; with no Jyotish chart and a Babylonian reading, 0.8 x clarity.babylonian + 0.2 x curve."
+      "meaning": "Detail of the skybox: 0.8 x the fidelity of the reading that draws the sky (clarity.jyotish, or clarity.babylonian when the Babylonian reading has the higher fidelity: chart_lead()) + 0.2 x curve; 0.2 x curve with neither."
     },
     {
       "name": "clarity.star_count",
@@ -1092,10 +1092,10 @@
     {
       "when": "true",
       "set": {
-        "clarity.total": "0.18*clarity.pas + 0.14*clarity.jyotish + 0.14*fidelity('babylonian') + 0.14*clarity.borderline + 0.14*clarity.anima_animus + 0.11*clarity.qcae + 0.11*clarity.raadsr + 0.10*clarity.soir + 0.08*clarity.journal"
+        "clarity.total": "0.18*clarity.pas + 0.14*chart_fidelity() + 0.14*clarity.borderline + 0.14*clarity.anima_animus + 0.11*clarity.qcae + 0.11*clarity.raadsr + 0.10*clarity.soir + 0.08*clarity.journal"
       },
       "status": "proposed",
-      "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Babylonian reading stands in for Jyotish with its weight; it is superseded (fidelity 0) once a Jyotish reading with a lagna exists."
+      "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Jyotish and Babylonian readings complement each other and share the birth-chart weight (0.14) in proportion to their fidelity (tables.shared_weight): chart_fidelity() is the fidelity-weighted mean of the readings present, so a profile with both is not counted twice and a single reading keeps the whole weight."
     },
     {
       "when": "true",
@@ -1183,7 +1183,7 @@
       "basis": "The sheen lives on the whole figure's edges (global fidelity); which metal shows comes from the dasha lords (Jyotish fidelity)."
     },
     {
-      "when": "clarity.gate.jyotish",
+      "when": "clarity.gate.jyotish and chart_lead() == 'jyotish'",
       "set": {
         "clarity.sky_detail": "0.8*clarity.jyotish + 0.2*clarity.curve",
         "clarity.star_count": "round(300 + 9700*pow(clarity.sky_detail, 2))",
@@ -1194,13 +1194,13 @@
       "basis": "The ascendant moves through 360 deg per sidereal day (1436 min): 0.2507 deg/min; the Moon's mean motion is 13.18 deg/day: 0.00915 deg/min. Sky detail weights are proposed."
     },
     {
-      "when": "not clarity.gate.jyotish",
+      "when": "not clarity.gate.jyotish and not clarity.gate.babylonian",
       "set": {
         "clarity.sky_detail": "0.2*clarity.curve",
         "clarity.star_count": "round(300 + 9700*pow(clarity.sky_detail, 2))"
       },
       "status": "proposed",
-      "basis": "Without birth data the sky has no chart: only a generic star field whose density follows the rest of the profile."
+      "basis": "Without a birth-chart reading the sky has no chart: only a generic star field whose density follows the rest of the profile."
     },
     {
       "when": "true",
@@ -1304,16 +1304,16 @@
         "clarity.gate.babylonian": "coverage('babylonian') > 0"
       },
       "status": "proposed",
-      "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total."
+      "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight."
     },
     {
-      "when": "clarity.gate.babylonian and not clarity.gate.jyotish",
+      "when": "clarity.gate.babylonian and chart_lead() == 'babylonian'",
       "set": {
         "clarity.sky_detail": "0.8*clarity.babylonian + 0.2*clarity.curve",
         "clarity.star_count": "round(300 + 9700*pow(clarity.sky_detail, 2))"
       },
       "status": "proposed",
-      "basis": "With no Jyotish chart the Babylonian reading draws the sky (skybox.md, 'The Babylonian sky'), so its fidelity sets the sky's detail as Jyotish does in rule 16."
+      "basis": "When the Babylonian reading has the higher fidelity (always so without a Jyotish chart) it draws the sky (skybox.md, 'The Babylonian sky'), so its fidelity sets the sky's detail as Jyotish does in rule 16."
     }
   ],
   "tables": {
@@ -1331,13 +1331,21 @@
     "importance_weights": {
       "pas": 0.18,
       "jyotish": 0.14,
-      "babylonian": 0.14,
       "borderline": 0.14,
       "anima_animus": 0.14,
       "qcae": 0.11,
       "raadsr": 0.11,
       "soir": 0.1,
       "journal": 0.08
+    },
+    "shared_weight": {
+      "modules": [
+        "jyotish",
+        "babylonian"
+      ],
+      "weight_of": "jyotish",
+      "status": "proposed",
+      "basis": "implementation_plan.md D7: the Babylonian reading complements the Jyotish one rather than replacing it, and both read the same birth. They share the birth-chart (Chokhmah) weight of importance_weights.jyotish: each reading's share is its fidelity over the sum of both fidelities, so the shared term is (f_j^2 + f_b^2) / (f_j + f_b), the fidelity-weighted mean. It never exceeds the higher reading's fidelity, so two readings of one birth are not over-weighted; a single reading keeps the whole weight. Da'at's consistency sum uses the same shares."
     },
     "ingredient_weights": {
       "retakes": 0.3,
@@ -1427,7 +1435,7 @@
         "full": 0.55
       },
       "status": "proposed",
-      "basis": "implementation_plan.md D3 (proposed values): used when the observation carries no confidence; the engine supplies one. Coverage is items_answered / items_total over date, place and time (3). The module stands in for Jyotish: it takes the Jyotish importance weight and fills the Jyotish body row, and is superseded (coverage 0) once jyotish.lagna exists, so the two never count together."
+      "basis": "implementation_plan.md D3 (proposed values): used when the observation carries no confidence; the engine supplies one. Coverage is items_answered / items_total over date, place and time (3). The reading complements Jyotish (implementation_plan.md D7): the two share the birth-chart weight in proportion to their fidelity (tables.shared_weight), and the Jyotish body row takes the higher of the two fidelities (body.row_stand_in)."
     },
     "journal": {
       "words_scale": 20000,

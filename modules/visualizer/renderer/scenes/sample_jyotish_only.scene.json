@@ -804,7 +804,7 @@
    "value": 2
   },
   "clarity.babylonian": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -1192,7 +1192,7 @@
    "value": 0.0
   },
   "clarity.components.babylonian.confidence": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -1200,7 +1200,7 @@
    "value": 0.0
   },
   "clarity.components.babylonian.consistency": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -1208,7 +1208,7 @@
    "value": 0.5
   },
   "clarity.components.babylonian.coverage": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -1216,7 +1216,7 @@
    "value": 0.0
   },
   "clarity.components.babylonian.retakes": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -1520,7 +1520,7 @@
    "value": false
   },
   "clarity.gate.babylonian": {
-   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total.",
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 25,
@@ -2293,13 +2293,10 @@
    }
   },
   "clarity.total": {
-   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Babylonian reading stands in for Jyotish with its weight; it is superseded (fidelity 0) once a Jyotish reading with a lagna exists.",
+   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Jyotish and Babylonian readings complement each other and share the birth-chart weight (0.14) in proportion to their fidelity (tables.shared_weight): chart_fidelity() is the fidelity-weighted mean of the readings present, so a profile with both is not counted twice and a single reading keeps the whole weight.",
    "inputs": [
     {
      "key": "clarity.pas"
-    },
-    {
-     "key": "clarity.jyotish"
     },
     {
      "key": "clarity.borderline"
@@ -2799,6 +2796,12 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
@@ -2847,6 +2850,12 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
@@ -2862,6 +2871,12 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
@@ -2925,6 +2940,12 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
@@ -2954,6 +2975,12 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
@@ -2984,6 +3011,12 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
@@ -3025,12 +3058,39 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
    "rule": 8,
    "status": "proposed",
    "value": "vahana"
+  },
+  "familiar.tradition": {
+   "basis": "implementation_plan.md D7 (owner's ruling): the Babylonian reading complements Jyotish, and where only one reading can be shown the one with the higher fidelity leads, Jyotish on a tie. The familiar is one creature, so its chart tiers (rules 2, 6, 8) read the leading reading; this records which. With full birth data that is Jyotish.",
+   "inputs": [
+    {
+     "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 46,
+   "status": "proposed",
+   "value": "jyotish"
   },
   "familiar.triangle_budget": {
    "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian.",
@@ -8559,6 +8619,14 @@
    "status": "proposed",
    "value": 1377580296
   },
+  "sky.tradition": {
+   "basis": "implementation_plan.md D7 (owner's ruling): the Babylonian reading complements Jyotish, and where only one reading can be shown the one with the higher fidelity leads. The sky shows one chart, so it takes the leading reading; with full birth data that is Jyotish (confidence 0.55 for the full Babylonian reading against Jyotish's own).",
+   "inputs": [],
+   "map": "modules/visualizer/maps/skybox.json",
+   "rule": 54,
+   "status": "proposed",
+   "value": "jyotish"
+  },
   "sky.yogatara.brightness": {
    "basis": "Junction stars of the 27 nakshatras (Surya Siddhanta ch. 8, identifications as commonly given, access recall); Lahiri ayanamsa fixes Spica (Chitra) at 0 deg Tula.",
    "inputs": [],
@@ -9775,6 +9843,7 @@
   "sureness": 0.5,
   "symbol": "lion",
   "tier": "vahana",
+  "tradition": "jyotish",
   "triangle_budget": 72,
   "unit": null,
   "visibility": 0.096407,
@@ -10091,12 +10160,12 @@
   "vessel": null
  },
  "maps": {
-  "modules/visualizer/maps/clarity.json": "979dd8af44ed7bed227ba32cb5814d00453b7449d08560f5a5c74f3ea6960597",
-  "modules/visualizer/maps/familiar.json": "6b2a82abbcabe0ecfa649e51c5461385089cf1d2acc682019ee2d7b2342a6d70",
+  "modules/visualizer/maps/clarity.json": "87bac78d7e91ce825adb44c521ef679781e1bbdaea70a9eed4a82cdc821fad97",
+  "modules/visualizer/maps/familiar.json": "54e1119ed02cd4bc8c82f55729ec777cc5c50cb56c973e31754c12ee4ffb780a",
   "modules/visualizer/maps/forms.json": "2afc71b0f930661d24cf0cd21677f3f374498abbfaf0778979e7ac5529f414de",
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
   "modules/visualizer/maps/motion.json": "901bce524853ce2df52120b8aac27ab3e37fac69355c1edbd01e8597681f336e",
-  "modules/visualizer/maps/skybox.json": "7b7dd1c0bec3c19890dbbe72c21dcb408b3f61fca72bf2119e7cd1f894842f16",
+  "modules/visualizer/maps/skybox.json": "8fdf6fb57727616fe3604482bb62fd82b3d406eaf3cc0e2a020b87b847b0066c",
   "modules/visualizer/maps/style.json": "e3a0f52d065b2ac01e98226bb3f2bfc91c96cba606f1bee0d3a99310554569e2"
  },
  "metal": {
@@ -11407,6 +11476,7 @@
    "count": 1442,
    "seed": 1377580296
   },
+  "tradition": "jyotish",
   "yogatara": {
    "anchor": "Spica (Chitra) at sidereal 180.0",
    "brightness": 1.0

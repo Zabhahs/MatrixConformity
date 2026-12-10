@@ -109,7 +109,18 @@
     "none"
    ],
    "default": "none",
-   "meaning": "Which table chose the creature: the nakshatra yoni, the sign figure, a graha's vahana (no routing), the Babylonian sign figure (no Jyotish, a Babylonian reading), the tropical sign (no Jyotish, no Babylonian reading), the lexicon sequence (no birth date)."
+   "meaning": "Which table chose the creature: the nakshatra yoni, the sign figure, a graha's vahana (no routing), the Babylonian sign figure (the Babylonian reading leads: familiar.tradition), the tropical sign (no birth-chart reading), the lexicon sequence (no birth date)."
+  },
+  {
+   "name": "familiar.tradition",
+   "type": "enum",
+   "range": [
+    "jyotish",
+    "babylonian",
+    null
+   ],
+   "default": null,
+   "meaning": "The birth-chart reading the familiar's chart tiers read: the one with the higher fidelity (clarity.jyotish, clarity.babylonian), Jyotish on a tie; null with neither. Both readings stay in the profile (implementation_plan.md D7)."
   },
   {
    "name": "familiar.mode",
@@ -737,7 +748,7 @@
    "ref": "figure"
   },
   {
-   "when": "clarity.gate.anima_animus and clarity.gate.jyotish",
+   "when": "clarity.gate.anima_animus and clarity.gate.jyotish and clarity.jyotish >= clarity.babylonian",
    "set": {
     "familiar.tier": "yoni",
     "familiar.unit": "unit(familiar.route, familiar.figure)",
@@ -781,11 +792,11 @@
     "familiar.yoni_sex": null
    },
    "status": "proposed",
-   "basis": "Without Jyotish the tropical Sun sign from the birth date gives the creature (tables.western); the Sun moves about 1 degree a day, so only the day of ingress has two candidates. With a Babylonian reading and no Jyotish the Babylonian tier is used instead (rule 6; implementation_plan.md D4).",
+   "basis": "Without Jyotish the tropical Sun sign from the birth date gives the creature (tables.western); the Sun moves about 1 degree a day, so only the day of ingress has two candidates. With a birth-chart reading the chart tiers are used instead: the Jyotish ones when Jyotish has the higher fidelity, the Babylonian one when the Babylonian reading has (rule 6; implementation_plan.md D4, D7).",
    "ref": "select.western"
   },
   {
-   "when": "clarity.gate.anima_animus and not clarity.gate.jyotish and clarity.gate.babylonian",
+   "when": "clarity.gate.anima_animus and clarity.gate.babylonian and clarity.babylonian > clarity.jyotish",
    "set": {
     "familiar.tier": "babylonian",
     "familiar.unit": "babylonian_unit(babylonian.positions.Moon, babylonian.positions.Sun, babylonian.moon_sign_uncertain)",
@@ -795,7 +806,7 @@
     "familiar.yoni_sex": null
    },
    "status": "proposed",
-   "basis": "Without a Jyotish chart the Babylonian reading gives the creature, replacing the tropical Sun sign (implementation_plan.md D4): the figure of the Babylonian sign of the Moon, whose sign the horoscopes always give (Rochberg 1998 p. 39), or of the Sun when the Moon's sign is uncertain over the day (babylonian.moon_sign_uncertain; docs/research/babylonian-sky/horoscopes.md 6 (a)). The sign figures and their creatures are tables.babylonian; the Babylonian fantastic forms are tables.creatures.*.fantastic_form.babylonian. There are no dasha lords, so rules 26-27 do not bond.",
+   "basis": "When the Babylonian reading has the higher fidelity of the two birth-chart readings (always so without a Jyotish chart) it gives the creature, ahead of the tropical Sun sign (implementation_plan.md D4, D7): the figure of the Babylonian sign of the Moon, whose sign the horoscopes always give (Rochberg 1998 p. 39), or of the Sun when the Moon's sign is uncertain over the day (babylonian.moon_sign_uncertain; docs/research/babylonian-sky/horoscopes.md 6 (a)). The sign figures and their creatures are tables.babylonian; the Babylonian fantastic forms are tables.creatures.*.fantastic_form.babylonian. There are no dasha lords, so rules 26-27 do not bond.",
    "ref": "select.babylonian"
   },
   {
@@ -810,7 +821,7 @@
    "ref": "select.lexicon"
   },
   {
-   "when": "not clarity.gate.anima_animus and clarity.gate.jyotish",
+   "when": "not clarity.gate.anima_animus and clarity.gate.jyotish and clarity.jyotish >= clarity.babylonian",
    "set": {
     "familiar.present": true,
     "familiar.tier": "vahana",
@@ -1199,6 +1210,15 @@
    "status": "proposed",
    "basis": "At a dasha boundary the lord's mount turns to its lord.",
    "ref": "frame.lord"
+  },
+  {
+   "when": "true",
+   "set": {
+    "familiar.tradition": "(clarity.gate.jyotish and clarity.jyotish >= clarity.babylonian) ? 'jyotish' : ((clarity.gate.babylonian and clarity.babylonian > clarity.jyotish) ? 'babylonian' : null)"
+   },
+   "status": "proposed",
+   "basis": "implementation_plan.md D7 (owner's ruling): the Babylonian reading complements Jyotish, and where only one reading can be shown the one with the higher fidelity leads, Jyotish on a tie. The familiar is one creature, so its chart tiers (rules 2, 6, 8) read the leading reading; this records which. With full birth data that is Jyotish.",
+   "ref": "select.tradition"
   }
  ],
  "tables": {

@@ -21,16 +21,20 @@
 <script>
 // Prototype: a chart sphere drawn as a line armillary around a placeholder soul. The data is either
 // Astrolog 7.80's chart sphere (AstroFAIT, by Walter D. Pullen; -XX -X3 converted by dw2json.py) or
-// sphere.py's output from an engine JSON (route (c)); `?src=` picks the file.
+// sphere.py's output from an engine JSON (route (c)); `?src=` picks the file. A comma-separated list
+// shows several readings of one birth on the same page, the leading one first (the Jyotish and the
+// Babylonian sphere complement each other, implementation_plan.md D7); `t` switches between them.
 // Frame (docs/visualizer/skybox.md section 3): +y up, east -z (behind the soul), south +x.
 // Tradition and frame come from the data: `tradition` "jyotish" (default) or "babylonian";
 // `frame_known` "full" (true horizon), "place" (horizon at a conventional noon, turning: the hour is
 // unknown) or "date" (ecliptic up, the Sun at the east point, no horizon).
 // Jyotish colours: signs and grahas from skybox.md sections 4-5. Babylonian colours: see BAB_* below.
 // Keys: d diurnal turn, a Astrolog colours, h house lines, x aspect lines (Jyotish), p Paths of Enlil,
-// Anu and Ea, n Normal Star labels (Babylonian); drag to orbit, wheel to zoom, hover a body or star.
+// Anu and Ea, n Normal Star labels (Babylonian), t next reading (with several files); drag to orbit,
+// wheel to zoom, hover a body or star.
 "use strict";
-const SRC = new URLSearchParams(location.search).get("src") || "sphere.sample.json";
+const SRCS = (new URLSearchParams(location.search).get("src") || "sphere.sample.json").split(",").filter(Boolean);
+let readings = [], current = 0;                     // the loaded files, in the order given
 
 const SIGN_HEX = ["#a8261d","#e9e6dc","#5da34a","#e4a3a0","#b9ad8f","#a99bb5","#1e1e26","#c8952c","#c79a4b","#7c7a6a","#8a6a4c","#8fb9b5"];
 const SIGN_NAME = ["Mesha","Vrishabha","Mithuna","Karka","Simha","Kanya","Tula","Vrischika","Dhanu","Makara","Kumbha","Meena"];
@@ -147,6 +151,15 @@ function lagna() { // the Asc longitude and sign name, from the data (sphere.py:
   const lon = data.lagna ? data.lagna.lon : o && o.lon != null ? o.lon : chk ? chk.given : o ? lonOf(o.pos) : null;
   if (lon == null) return null;
   return { lon, name: data.lagna && data.lagna.name || SIGN_NAME[Math.floor(lon / 30) % 12] };
+}
+
+function use(i) { // show reading i: tradition, frame and buffers from its data
+  current = i; data = readings[i];
+  BAB = data.tradition === "babylonian"; FRAME = data.frame_known || "full";
+  HAS_HZ = FRAME !== "date" && data.groups.some(g => g.name === "horizon");
+  state.diurnal = FRAME === "place"; // the hour is unknown: the sky turns
+  labels3d = []; hoverables = [];
+  build();
 }
 
 function build() {
@@ -336,7 +349,13 @@ function tipText(h) {
 }
 
 const fmtPlace = (lat, lon) => lat == null ? "" : `${Math.abs(lat).toFixed(2)}${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(2)}${lon >= 0 ? "E" : "W"}`;
-function hudText() { // built from the data only
+function readingsLine() { // with several readings: which one is shown, and the others
+  if (readings.length < 2) return "";
+  const name = d => d.tradition === "babylonian" ? "Babylonian" : "Jyotish";
+  return `\nt reading ${current + 1} of ${readings.length}: ` + readings.map((d, i) => i === current ? `[${name(d)}]` : name(d)).join(" · ");
+}
+function hudText() { return hudBody() + readingsLine(); }
+function hudBody() { // built from the data only
   const ch = data.chart || {}, keys = [];
   const turn = FRAME === "date" ? "d diurnal n/a (no horizon)" : `d diurnal ${state.diurnal ? "on" : "off"}`;
   if (BAB) {
@@ -363,7 +382,8 @@ function hudText() { // built from the data only
 addEventListener("keydown", e => { const k = e.key.toLowerCase();
   if (k === "d") state.diurnal = !state.diurnal; if (k === "a") state.astrolog = !state.astrolog;
   if (k === "h") state.houses = !state.houses; if (k === "x") state.aspects = !state.aspects;
-  if (k === "p") state.paths = !state.paths; if (k === "n") state.starLabels = !state.starLabels; });
+  if (k === "p") state.paths = !state.paths; if (k === "n") state.starLabels = !state.starLabels;
+  if (k === "t" && readings.length > 1) use((current + 1) % readings.length); });
 addEventListener("pointerdown", e => state.drag = [e.clientX, e.clientY, state.yaw, state.pitch]);
 addEventListener("pointerup", () => state.drag = null);
 addEventListener("pointermove", e => { state.mouse = [e.clientX, e.clientY]; if (!state.drag) return; const [x0, y0, yw, pt] = state.drag;
@@ -374,11 +394,8 @@ addEventListener("wheel", e => state.dist = Math.max(0.6, Math.min(6, state.dist
   try {
     if (!gl) throw new Error("WebGL2 is not available");
     lineProg = prog(LINE_VS, LINE_FS); ptProg = prog(PT_VS, PT_FS);
-    data = await (await fetch(SRC)).json();
-    BAB = data.tradition === "babylonian"; FRAME = data.frame_known || "full";
-    HAS_HZ = FRAME !== "date" && data.groups.some(g => g.name === "horizon");
-    if (FRAME === "place") state.diurnal = true; // the hour is unknown: the sky turns
-    build(); requestAnimationFrame(frame);
+    readings = await Promise.all(SRCS.map(async s => (await fetch(s)).json()));
+    use(0); requestAnimationFrame(frame);
     window.__ready = true;
   } catch (e) { document.getElementById("err").textContent = String(e) + " (serve this folder over http, e.g. python3 -m http.server)"; window.__ready = "error"; }
 })();

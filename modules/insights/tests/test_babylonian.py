@@ -1,6 +1,6 @@
 """The Babylonian sky rules (rules/babylonian.json; docs/modules/babylonian.md): they fire on the
-Babylonian samples and engine fixtures, quote the omen tablets verbatim, and stay silent once a
-Jyotish chart exists (the gather drops babylonian.* when jyotish.lagna is gathered)."""
+Babylonian samples and engine fixtures, quote the omen tablets verbatim, and fire beside the Jyotish
+rules when a Jyotish chart exists too (the two readings complement each other, implementation_plan.md D7)."""
 import json
 import os
 import re
@@ -23,6 +23,16 @@ def user_text(a):
 def with_jyotish(path):
     data = load_json(path)
     data["modules"]["jyotish"] = load_json(SAMPLE_JYOTISH)["modules"]["jyotish"]
+    return data
+
+
+def full_with_babylonian():
+    """sample_full with a full-level Babylonian reading (the date + place fixture with the time given)."""
+    data = load_json(SAMPLE_FULL)
+    b = load_json(BAB_PLACE)["modules"]["babylonian"]
+    b["observation"].update(confidence=0.55, items_answered=3, input_level="full")
+    b["values"]["babylonian.input_level"] = "full"
+    data["modules"]["babylonian"] = b
     return data
 
 
@@ -137,7 +147,8 @@ class TestDateOnly(unittest.TestCase):
     def test_next_step_names_what_is_missing(self):
         a = self.fix["NEXT-BABYLONIAN-TO-JYOTISH"]
         self.assertEqual(a["title"], "Add your birth time and place for the Jyotish reading")
-        self.assertIn("takes the place of this one", a["text"])
+        self.assertIn("It stands beside this one: the two readings complement each other", a["text"])
+        self.assertNotIn("takes the place", a["text"])
 
     def test_birth_data_is_not_an_unfinished_exam(self):
         """items_answered and confidence of the Babylonian reading count the birth data given."""
@@ -174,27 +185,42 @@ class TestPlaceAndEclipse(unittest.TestCase):
         self.assertIn("secondhand", a["basis"])
 
 
-class TestSupersededByJyotish(unittest.TestCase):
-    def test_no_babylonian_rule_fires_with_a_jyotish_chart(self):
+class TestBesideJyotish(unittest.TestCase):
+    """The Babylonian rules fire beside the Jyotish rules when both readings exist (D7: complement)."""
+
+    def test_both_rule_sets_fire_with_a_jyotish_chart(self):
         for path in (SAMPLE_BAB, BAB_DATE, BAB_PLACE, BAB_ECLIPSE):
+            alone = set(fired(run(path))) & BAB_RULES
             snap = profile.Snapshot(with_jyotish(path))
-            self.assertEqual(snap.superseded, {"babylonian": "jyotish.lagna"})
+            self.assertFalse(hasattr(snap, "superseded"))
             res = engine.run(snap, *rules())
             f = fired(res)
-            self.assertFalse(BAB_RULES & set(f), path)
             self.assertIn("JY-MD", f)
+            self.assertIn("BAB-SKY", f, path)
+            # the next step offers Jyotish only while it is absent
+            self.assertEqual(set(f) & BAB_RULES, alone - {"NEXT-BABYLONIAN-TO-JYOTISH"}, path)
             exams = [u["exam"] for u in res["unlock"]]
             self.assertFalse(any(e.startswith("Babylonian") for e in exams), exams)
-            sk = {s["id"]: s for s in res["skipped"]}
-            self.assertEqual(sk["BAB-SKY"]["unlocked_by"], ["none: superseded by jyotish.lagna"])
 
-    def test_full_profiles_are_not_offered_the_babylonian_reading(self):
-        """A chart with a lagna supersedes the Babylonian reading even when none was stored (the cross
-        fixture has Jyotish periods but no lagna, so it is not used here)."""
+    def test_jyotish_rules_outrank_babylonian_rules_on_a_full_profile(self):
+        """Ranking uses key fidelity: the full Jyotish reading (confidence 1.0) leads the full Babylonian one
+        (0.55), so every Jyotish card ranks above every Babylonian card."""
+        res = engine.run(profile.Snapshot(full_with_babylonian()), *rules())
+        f = fired(res)
+        jy = [a["rank"] for i, a in f.items() if i.startswith("JY-")]
+        bab = [a["rank"] for i, a in f.items() if i in BAB_RULES]
+        self.assertTrue(jy and bab)
+        self.assertNotIn("NEXT-BABYLONIAN-TO-JYOTISH", f)
+        self.assertGreater(min(jy), max(bab))
+
+    def test_full_profile_without_a_babylonian_reading(self):
+        """A Jyotish profile with no Babylonian reading stored: the Babylonian rules are skipped and the
+        Babylonian reading is listed as what would add them."""
         for path in (SAMPLE_FULL, SAMPLE_JYOTISH):
             res = run(path)
             self.assertFalse(BAB_RULES & set(fired(res)))
-            self.assertFalse(any(u["exam"].startswith("Babylonian") for u in res["unlock"]))
+            sk = {s["id"]: s for s in res["skipped"]}
+            self.assertEqual(sk["BAB-SKY"]["unlocked_by"], ["Babylonian sky (birth date, and place if known)"])
 
 
 class TestNoDigits(unittest.TestCase):

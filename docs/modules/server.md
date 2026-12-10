@@ -70,7 +70,7 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 | `MC_TIMEZONE` | `timezonefinder` | zone lookup for coordinates entered directly or by map pin: `timezonefinder` (offline), `google` or `static`. A GeoNames place brings its own zone |
 | `MC_STATIC_PLACES` | | JSON list of places for `static` (`tests/fixtures/places.json`) |
 | `MC_JYOTISH_DRV`, `MC_JYOTISH_EPHE` | unset | the Jyotish driver (`modules/jyotish/build/drv`) and ephemeris directory; unset: no chart. CI uses `modules/jyotish/stub/drv_stub.py` |
-| `MC_BABYLONIAN_DRV` | `modules/babylonian/build/drv_bab` when it exists, else unset | the Babylonian driver (`modules/babylonian/build.sh`); unset: no reading for a birth without time or place. Tests use `modules/babylonian/stub/drv_stub.py` |
+| `MC_BABYLONIAN_DRV` | `modules/babylonian/build/drv_bab` when it exists, else unset | the Babylonian driver (`modules/babylonian/build.sh`); unset: no Babylonian reading. Tests use `modules/babylonian/stub/drv_stub.py` |
 | `MC_BABYLONIAN_EPHE` | `MC_JYOTISH_EPHE`, else the engine's default `modules/astrofait` | the Swiss Ephemeris directory for the Babylonian driver |
 | `MC_CONSISTENCY_DECISIONS` | none | overlap decisions JSON, as `python3 -m consistency check --decisions` takes |
 | `MC_BORDERLINE_AUTO` | on | re-run the Borderline composite after a session when the profile already has one |
@@ -134,25 +134,32 @@ A passphrase sign-in for the owner before Google and Apple credentials exist. Se
   place the zone is the place's.
 - The local time is read as UTC (§4.2) when a zone or `utc_offset` is known; the record is stored
   (place fields null when there is no place), and a `subject.birth.*` observation is appended
-  (Keter) with the fields that were given. Then one chart is computed:
-  - **time and place known**: the Jyotish engine runs and its output is ingested (`--kind jyotish`,
-    with the birth-time uncertainty);
-  - **otherwise** (no time, or no place): the Babylonian engine (`docs/modules/babylonian.md`) runs
-    on what is there and its output is ingested (`--kind babylonian`, `observed_at` as for
-    Jyotish): `--date`; `--tz` when a zone is known; `--lat --lon` with a place (input level
-    `date_place`, confidence 0.45); `--time` with a zone and no place (the `date` level read at
-    that instant). Date only, or date and zone: level `date`, confidence 0.35.
-- When a later submission gives the time and the place, Jyotish runs; the Babylonian reading stays
-  in the store as history, and the gather the outputs read leaves every `babylonian.*` key out once
-  `jyotish.lagna` is gathered (`modules/descent/gather.py`, `SUPERSEDED_BY`).
+  (Keter) with the fields that were given. Then the readings are computed; they complement each
+  other (implementation_plan.md D7):
+  - **always**: the Babylonian engine (`docs/modules/babylonian.md`) runs on what is there and its
+    output is ingested (`--kind babylonian`, `observed_at` as for Jyotish): `--date`; `--tz` when a
+    zone is known; `--lat --lon` with a place; `--time` with a place or a zone. Date only, or date and
+    zone: level `date`, confidence 0.35 (with a time and a zone but no place, the `date` level read
+    at that instant); date and place: `date_place`, 0.45; date, time and place: `full`, 0.55;
+  - **time and place known**: the Jyotish engine runs as well and its output is ingested
+    (`--kind jyotish`, with the birth-time uncertainty).
+- Every submission adds a take of each reading it computes. A later full submission adds Jyotish
+  beside the Babylonian reading; a later submission with less data adds a Babylonian take at that
+  level (the latest take is the main observation, the earlier ones history) and leaves Jyotish as it
+  was. The gather the outputs read holds both `jyotish.*` and `babylonian.*`.
 - Stored and returned: `place_name`, `lat`, `lon`, `tz`, `geonameid`, `utc`, `utc_offset`,
   `offset_source` (`tzdb`, `tzdb_fold`, `manual`), `time_check` (`ok`, `ambiguous`,
   `nonexistent`, `manual`). Returned only:
-  - `chart`: `jyotish`, `babylonian`, `not run: <reason>` (the driver is not configured) or
-    `failed: <error>`;
-  - `chart_level`: `full` (Jyotish), the Babylonian `input_level` (`date`, `date_place`), or null;
+  - `chart`: the leading reading computed (`jyotish` when it was, else `babylonian`), or the status
+    of the one that was due when none was computed: `not run: <reason>` (the driver is not
+    configured) or `failed: <error>`;
+  - `charts`: the readings computed, leading first: `["jyotish", "babylonian"]` with full data,
+    `["babylonian"]` otherwise, `[]` when none was;
+  - `chart_level`: `full` (time and place known), the Babylonian `input_level` (`date`,
+    `date_place`), or null;
   - `jyotish`: `computed`, or `not run: <reason>` (for example `not run: birth time unknown;
-    Babylonian reading computed`), or `failed: <error>`.
+    Babylonian reading computed`), or `failed: <error>`;
+  - `babylonian`: `computed`, `not run: <reason>` or `failed: <error>`.
 - Logged as `pipeline.birth` with `in: {time_known, place_known}` and `out: {chart, chart_level}`
   (the status word only, no error text).
 
@@ -235,8 +242,8 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
    `raadsr.scorer.score` (on the check result), `soir.observe.build`, `pas.observe.score`
    (Wechsler, and PASQ Primitive and Basic in one input), `anima_animus.scorer.score` (routing,
    TMF, stages, type modes), then `borderline.scorer.score` on the `dcs`, `icd11bp` and `bollas`
-   answers with the profile snapshot as its feeds. Jyotish, or the Babylonian reading, runs at
-   birth-data time (§4).
+   answers with the profile snapshot as its feeds. The Babylonian reading, and Jyotish when the
+   time and place are known, run at birth-data time (§4).
 3. Each output is appended to the profile store with observation id `<module>-<session>`; the
    store counts retakes. One scorer's error does not stop the others (`not_scored` in the reply).
 
@@ -289,11 +296,14 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   hash kept, not in the log, `serve` without a hash), `backup` → `restore` → `query` →
   `export-bundle` → `import-bundle` from the command line, and, with `UPROFILE_TEST_PG` set, the
   whole HTTP flow of `test_e2e.py` with both stores on PostgreSQL.
-- `test_babylonian.py`: births without a time or a place, on the Babylonian stub's recorded charts:
-  date only (level `date`, confidence 0.35), date and place (`date_place`, 0.45), place omitted or
-  `{}`, a time without place; then a full submission (Jyotish computed; the Babylonian take kept,
-  no `babylonian.*` key in the gather or the insights); the engine arguments for zone-only births;
-  validation; the driver not configured; an unrecorded chart failing softly; the configuration.
+- `test_babylonian.py`: the Babylonian reading on every birth, on the Babylonian stub's recorded
+  charts: date only (level `date`, confidence 0.35), date and place (`date_place`, 0.45), place
+  omitted or `{}`, a time without place; full Seattle data (Jyotish and the Babylonian reading at
+  `full`, 0.55, `charts: ["jyotish", "babylonian"]`, both in the gather, `BAB-*` and `JY-*` insights);
+  a full submission after a date-only one (both readings gathered, the latest Babylonian take full,
+  the write-up's Babylonian section after Timing); a date-only submission after a full one (a
+  Babylonian take at `date`, Jyotish unchanged); the engine arguments; validation; the driver not
+  configured; an unrecorded chart failing softly; the configuration.
 - `test_pipeline.py`: all nine exams scored into the store, ask-once, divergence follow-up and
   explanation, the self-harm items, answer checks, retakes, account isolation.
 
@@ -340,8 +350,8 @@ to it): sign-in (Google and Apple when configured, owner access, the development
 birth data with the GeoNames place search (candidates as you type; a GeoNames candidate is sent as
 `{geonameid}`, a vendor geocoder's as `{query: name}`; the repeated-hour question when the server
 answers 409; time and place optional, with "I don't know the time" and "I don't know the place";
-the stored record shows "Chart: Jyotish" or "Chart: Babylonian (date only | date and place)" from
-the reply's `chart` and `chart_level`), the exam list, the runner (one question at a time, option buttons or a typed answer,
+the stored record shows "Charts: Jyotish and Babylonian" or "Chart: Babylonian (date only | date
+and place)" from the reply's `charts`, `chart` and `chart_level`), the exam list, the runner (one question at a time, option buttons or a typed answer,
 "I don't know" where allowed, the split part B, skip; questions answered once are not asked again),
 the divergence text boxes after finish, then insights, the write-up (Markdown and HTML downloads),
 the soul viewport (`/api/me/scene` through `window.Soul.embedRenderer`, `ui/prototype/js/soul.js`)

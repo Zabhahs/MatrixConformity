@@ -46,7 +46,9 @@ From Python: `from visualizer.resolver import resolve, dumps, validate_scene`, t
   body plan and the push targets.
 - **sky.** The frame (lagna east, culmination, mirror), each graha's longitude, theta and
   position, dig bala, combustion, the dasha halos, the Saturn fields, the band, the lights and the
-  stars. With no Jyotish chart and a Babylonian reading, `sky.mode = "babylonian"`: the seven
+  stars. The sky shows one birth-chart reading, the one with the higher fidelity (Jyotish on a
+  tie; `sky.tradition`); both stay in the gather (implementation_plan.md D7). When the Babylonian
+  reading leads, always so with no Jyotish chart, `sky.mode = "babylonian"`: the seven
   bodies with their gods, the frame from `babylonian.extra.frame` (true for `full`, conventional
   for `place` and `date`, `sky.frame.conventional`), the band in the 12 Babylonian signs, the
   Moon's uncertain arc, no nodes, lagna, nakshatras, halos or Saturn layer (skybox.md section
@@ -71,8 +73,9 @@ From Python: `from visualizer.resolver import resolve, dumps, validate_scene`, t
 - **familiar.**
   - From Jyotish: the yoni of the seventh or of the Moon, the vahana, the fantastic form, the
     tier and the sureness.
-  - Without a Jyotish chart and with a Babylonian reading, the Babylonian tier: the sign figure
-    of the Moon's Babylonian sign, or the Sun's when the Moon's is uncertain (familiar.md 5.5).
+  - When the Babylonian reading has the higher fidelity (always so without a Jyotish chart), the
+    Babylonian tier: the sign figure of the Moon's Babylonian sign, or the Sun's when the Moon's
+    is uncertain (familiar.md 5.5). `familiar.tradition` records which reading the familiar read.
   - With neither, the western zodiac is the fallback: the tropical Sun sign from the birth date
     at local mean noon.
   - `familiar.body` gives the renderer the creature's parts (features, size class, silhouette,

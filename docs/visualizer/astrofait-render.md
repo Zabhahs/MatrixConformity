@@ -351,10 +351,10 @@ letters stay fixed while `d` turns the sky (dimming follows the turned position)
 
 ### 5.1 Babylonian mode (`sphere.py`, route (c))
 
-Phase 5 of [`implementation_plan.md`](../../implementation_plan.md). When the birth time or place is
-missing, the Babylonian engine (`modules/babylonian`) gives the reading, and the armillary is built
-straight from its JSON by `sphere.py` (route (c), section 4.3) for every input level; Astrolog stays
-the oracle. `sphere.py` reads the Jyotish engine JSON as well. The study behind it, with the
+Phase 5 of [`implementation_plan.md`](../../implementation_plan.md). The Babylonian engine
+(`modules/babylonian`) gives a reading for every birth, beside Jyotish when the time and place are
+known (the two complement each other, D7), and the armillary is built straight from its JSON by
+`sphere.py` (route (c), section 4.3) for every input level; Astrolog stays the oracle. `sphere.py` reads the Jyotish engine JSON as well. The study behind it, with the
 prototype it grew from, is
 [`docs/research/babylonian-sky/armillary.md`](../research/babylonian-sky/armillary.md).
 
@@ -365,7 +365,7 @@ prototype it grew from, is
 | `samples_input/bab_{full,place,date}.engine.json` | the inputs: contract-shaped engine JSON (plan section 4.2); see their `_about` |
 | `samples_input/bab_full.astrolog_ref.json` | Astrolog's object and star positions for the full chart (`render.sh --babylonian`), the test reference |
 | `test_sphere.py` | unittest, standard library: `python3 -m unittest test_sphere -v` in this folder |
-| `headless_check.cjs` | Playwright: every sample loads with no page errors; writes the screenshots below |
+| `headless_check.cjs` | Playwright: every sample, and the Jyotish and Babylonian spheres together, load with no page errors; writes the screenshots below |
 
 **Pipeline.**
 
@@ -373,6 +373,7 @@ prototype it grew from, is
 python3 -m babylonian chart --date 1990-01-01 [--tz …] [--lat … --lon …] [--time …] --out chart.json
 python3 sphere.py chart.json sphere.json            # or a Jyotish engine JSON (jyotish.py --out)
 armillary.html?src=sphere.json
+armillary.html?src=jyotish_sphere.json,babylonian_sphere.json   # both readings of one birth; t switches
 ```
 
 The input is told apart by its `tradition` field (`"babylonian"`; absent means Jyotish). The sample
@@ -420,6 +421,11 @@ labels[]         sign (Akkadian, with gloss), direction (only with a horizon), p
 lagna            {lon, name} (Jyotish);  sun_altitude_deg, ramc_deg, lat (when there is a horizon)
 ```
 
+**Both readings on one page.** `?src=` takes a comma-separated list of sphere files of one birth,
+the leading reading (the higher fidelity; Jyotish with full data) first: the page loads them all,
+shows the first, and `t` steps through them; the HUD names each reading and marks the one shown.
+`headless_check.cjs` loads `sphere.sample.json,armillary.babylonian.full.json` and presses `t`.
+
 **Page in Babylonian mode** (`armillary.html`, chosen by the data alone; `?src=` picks the file and
 the default is still `sphere.sample.json`):
 
@@ -442,6 +448,7 @@ the default is still `sphere.sample.json`):
 | `n` | labels for all Normal Stars (hover shows one) |
 | `a` | Astrolog's colours |
 | `h`, `x` | house lines, aspect lines (Jyotish) |
+| `t` | the next reading, when `?src=` lists several |
 | drag, wheel, hover | orbit, zoom, details of a body or star |
 
 Colours: Mars red (MUL ŠI.PA / Makrû "red star") and Jupiter white (MUL.BABBAR "the White Star"),

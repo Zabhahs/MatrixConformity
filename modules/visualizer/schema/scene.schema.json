@@ -49,7 +49,7 @@
     "sky": {
       "type": "object",
       "$comment": "Contents defined by modules/visualizer/maps/sky.json (design: docs/visualizer/sky.md). Keys are that map's parameter names without the 'sky.' prefix, split on dots into nested objects.",
-      "description": "The skybox behind the soul: the Jyotish chart (mode chart), the Babylonian reading when there is no Jyotish chart (mode babylonian), or the neutral dome.",
+      "description": "The skybox behind the soul: the Jyotish chart (mode chart), the Babylonian reading (mode babylonian), or the neutral dome. With both readings the one with the higher fidelity draws it (tradition).",
       "properties": {
         "mode": {
           "enum": [
@@ -57,7 +57,15 @@
             "neutral",
             "babylonian"
           ],
-          "description": "chart: from the Jyotish chart; babylonian: from the Babylonian reading (no Jyotish chart); neutral: neither."
+          "description": "chart: from the Jyotish chart; babylonian: from the Babylonian reading; neutral: neither."
+        },
+        "tradition": {
+          "enum": [
+            "jyotish",
+            "babylonian",
+            null
+          ],
+          "description": "The birth-chart reading that draws the sky: the one with the higher fidelity of those that can be drawn, Jyotish on a tie; null with neither (maps/skybox.json rule 54)."
         }
       }
     },
@@ -97,6 +105,14 @@
             "none"
           ],
           "description": "Which table chose the creature (maps/familiar.json familiar.tier)."
+        },
+        "tradition": {
+          "enum": [
+            "jyotish",
+            "babylonian",
+            null
+          ],
+          "description": "The birth-chart reading the familiar is read from: the one with the higher fidelity, Jyotish on a tie; null with neither (maps/familiar.json familiar.tradition)."
         }
       }
     },
@@ -126,7 +142,7 @@
           "maximum": 1
         },
         "babylonian": {
-          "description": "Fidelity of the Babylonian reading; 0 once a Jyotish reading with a lagna supersedes it.",
+          "description": "Fidelity of the Babylonian reading. It complements Jyotish; the two share the birth-chart weight in proportion to their fidelity.",
           "type": "number",
           "minimum": 0,
           "maximum": 1
@@ -740,7 +756,7 @@
           "maximum": 1
         },
         "sky_detail": {
-          "description": "Detail of the skybox: 0.8 x clarity.jyotish + 0.2 x curve; with no Jyotish chart and a Babylonian reading, 0.8 x clarity.babylonian + 0.2 x curve.",
+          "description": "Detail of the skybox: 0.8 x the fidelity of the birth-chart reading that leads (clarity.jyotish, or clarity.babylonian when it is higher) + 0.2 x curve; 0.2 x curve with neither.",
           "type": "number",
           "minimum": 0,
           "maximum": 1

@@ -94,8 +94,9 @@ def any_jyotish(ctx):
 
 
 def tradition(ctx):
-    """The chart tradition the gather holds: Jyotish when any jyotish.* key is gathered, else Babylonian
-    when babylonian.* is (the gather drops babylonian.* once jyotish.lagna exists), else None."""
+    """The first chart tradition the gather holds: Jyotish when any jyotish.* key is gathered, else
+    Babylonian when babylonian.* is, else None. Both can be gathered (they complement each other);
+    the sky and the familiar choose between them by fidelity (sky.lead, familiar.json)."""
     for tr in TRADITIONS:
         if any_of(ctx, tr):
             return tr

@@ -10,8 +10,9 @@ data files in AstroFAIT (Astrolog 7.80), kept as a system module at `modules/ast
 
 Birth date, local clock time, IANA time zone of the birth place, latitude and longitude.
 
-When the time or the place is missing, the Babylonian engine stands in until they are given
-([`babylonian.md`](babylonian.md)); a later Jyotish reading with a lagna supersedes it.
+The Babylonian engine runs on every birth, with or without the time and place, and complements
+this reading ([`babylonian.md`](babylonian.md), "Beside Jyotish"); where only one chart can be shown,
+the one with the higher fidelity leads, which with full data is this one.
 
 ## Chart
 

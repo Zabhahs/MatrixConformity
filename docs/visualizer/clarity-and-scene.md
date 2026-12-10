@@ -73,15 +73,22 @@ full.
 Total:
 
 ```
-F_total = Σ_m W_m · F_m        (sum over all eight modules; absent modules have F_m = 0)
+F_total = Σ_m W_m · F_m        (sum over all modules; absent modules have F_m = 0)
 ```
+
+The two birth-chart readings, Jyotish and Babylonian, complement each other (implementation_plan.md
+D7) and share one weight, `W_jyotish` (section 2.8), in proportion to their fidelity: each reading's
+weight is `W_jyotish · F_m / (F_jyotish + F_babylonian)`, so their joint term is
+`W_jyotish · (F_jyotish² + F_babylonian²) / (F_jyotish + F_babylonian)`, the fidelity-weighted mean
+(`chart_fidelity()`; `tables.shared_weight`, proposed). It never exceeds the higher reading's
+fidelity, so a profile with both is not counted twice; a single reading keeps the whole weight.
 
 ### 2.2 Coverage `C_m`
 
 | Module | Coverage |
 |---|---|
 | Jyotish | inputs present / 5 (date, clock time, time zone, latitude, longitude) |
-| Babylonian | items answered / 3 (date, place, time); 0 once `jyotish.lagna` exists (superseded) |
+| Babylonian | items answered / 3 (date, place, time) |
 | PAS | weighted subtest scores present / 10 (Vocabulary is omitted, `docs/modules/pas.md`) |
 | QCAE | items answered / 31 |
 | RAADS-R | items answered / 80 |
@@ -195,9 +202,12 @@ F_borderline = C_borderline · mean(F_source(f) over feeds f that are on) · Q_b
 
 From how many channels of OBJECTIVE section 4 each module drives and how much the others read it:
 
-| PAS | Jyotish | Borderline | Anima / Animus | QCAE | RAADS-R | SOI-R | Journal |
+| PAS | Jyotish and Babylonian (shared) | Borderline | Anima / Animus | QCAE | RAADS-R | SOI-R | Journal |
 |---|---|---|---|---|---|---|---|
 | 0.18 | 0.14 | 0.14 | 0.14 | 0.11 | 0.11 | 0.10 | 0.08 |
+
+The Babylonian reading has no weight of its own: it shares the Jyotish weight with the Jyotish
+reading in proportion to fidelity (section 2.1). Da'at (`F_daat`, section 3.7.2) uses the same shares.
 
 PAS carries texture and form (nine dimensions). Jyotish carries base colour, colour shift, sky and
 metal. Borderline carries rhythm and sound and synthesises the rest. Anima / Animus carries sound
@@ -272,7 +282,7 @@ All are set by `modules/visualizer/maps/clarity.json`. `curve = smoothstep(0.05,
 
 | Parameter | Formula | Meaning |
 |---|---|---|
-| `clarity.total` | Σ W_m · clarity.m | Total fidelity |
+| `clarity.total` | Σ W_m · clarity.m, Jyotish and Babylonian through their shared weight (2.1) | Total fidelity |
 | `clarity.<module>` | F_m | One per module: jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline |
 | `clarity.symbol` | per active symbol: evidence, stored, value, trend | Section 3.5 |
 | `clarity.gate.<module>` | coverage > 0 | Whether the module contributes at all |
@@ -299,7 +309,7 @@ All are set by `modules/visualizer/maps/clarity.json`. `curve = smoothstep(0.05,
 | `clarity.hold` | 0.15 + 0.75 · curve | Share of a cycle a form holds |
 | `clarity.sheen_sharpness` | 0.1 + 0.9 · smoothstep(0.1, 0.9, total) | Metal sheen sharpness |
 | `clarity.metal_identity` | clarity.jyotish | Certainty of which metal shows |
-| `clarity.sky_detail` | 0.8 · clarity.jyotish + 0.2 · curve; 0.8 · clarity.babylonian + 0.2 · curve with a Babylonian reading and no Jyotish; 0.2 · curve with neither | Skybox detail |
+| `clarity.sky_detail` | 0.8 · the fidelity of the leading birth-chart reading (`chart_lead()`: clarity.jyotish, or clarity.babylonian when it is higher) + 0.2 · curve; 0.2 · curve with neither | Skybox detail |
 | `clarity.star_count` | round(300 + 9700 · sky_detail²) | Stars in the skybox |
 | `clarity.sky_jitter_deg.asc` | 0.2507 · u | Ascendant uncertainty in degrees |
 | `clarity.sky_jitter_deg.moon` | 0.00915 · u | Moon uncertainty in degrees |
@@ -1042,6 +1052,8 @@ call    := name "(" ( expr ( "," expr )* )? ")"
 | `symbol_clarity()` | the `clarity.symbol` object (section 3.5) |
 | `local('m')`, `local_saturation('m')` | section 3.1 |
 | `daat()` | F_daat (section 3.7.2) |
+| `chart_fidelity()` | the shared birth-chart term of section 2.1: Σ share_m · F_m over Jyotish and Babylonian |
+| `chart_lead()` | the birth-chart reading with the higher fidelity, `'jyotish'` on a tie, `null` with neither |
 | `zone_matrix()` | the static matrix with the kalapurusha boost, columns renormalised (3.7.4) |
 | `zone_fidelity('z')` | Σ_row W[row][z] · F_row (3.7.4) |
 | `body_plan()` | the part list of 3.7.6, from `form.attempts`, `symbol.active`, `tables.body` and `maps/forms.json`; compose phase only |

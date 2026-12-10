@@ -1,17 +1,18 @@
 # Implementation plan: Babylonian sky backup for Jyotish (TODO.md §6)
 
 Status: **approved ("continue"), building.** Decisions D1–D6 are taken as recommended (§3) and can
-be revised. Progress is tracked in `task.md`. Research reports are in
+be revised; D7 is the owner's ruling. Progress is tracked in `task.md`. Research reports are in
 `docs/research/babylonian-sky/` (committed with this plan).
 
 ## 0. What it is
 
-When the Jyotish inputs are incomplete (no birth time, or no place), a new engine,
-`modules/babylonian/`, computes a Babylonian nativity reading from what the subject gave, with the
-in-repo Swiss Ephemeris (`modules/astrofait`). It fills its own namespace, `babylonian.*`, at
-station Chokhmah, with lower confidence. It feeds the skybox, familiar, insights and write-up, and
-draws its own armillary. Once a full Jyotish reading exists it takes over and the Babylonian
-reading drops out of the gather.
+A new engine, `modules/babylonian/`, computes a Babylonian nativity reading from what the subject
+gave (date; date and place; date, time and place), with the in-repo Swiss Ephemeris
+(`modules/astrofait`). It fills its own namespace, `babylonian.*`, at station Chokhmah, with lower
+confidence. It feeds the skybox, familiar, insights and write-up, and draws its own armillary. When
+the Jyotish inputs are incomplete (no birth time, or no place) it is the only birth chart; when
+they are complete Jyotish runs as well, and the two readings complement each other (D7): both are
+gathered, and where only one can be shown the one with the higher fidelity leads.
 
 Tradition of record:
 - **The cuneiform nativity horoscopes, 410–69 BCE** (Sachs 1952; Rochberg 1998). These give planets
@@ -40,7 +41,7 @@ Tradition of record:
 |---|---|---|---|---|
 | date | 7 bodies at local noon if a zone is known, else 12:00 UT | sign range over the civil day anywhere on Earth (UTC+14 … UTC−12); two signs on ~44% of days, so it gets a `sign_uncertain` flag | ecliptic-up, Sun at the east point, no horizon | phase, Babylonian month and day (computed at Babylon), Lunar Three of the month, nearest solstice or equinox, eclipses ±1 month with land and Jupiter presence, visibility status |
 | date + place | at local noon; day window from sunset to sunset at the place | sign range over the local Babylonian day | horizon at conventional local noon, turning (the hour is unknown) | as above, plus rise and set times and eclipse visibility at the place |
-| date + time + place | exact | exact, plus cubits to the nearest Normal Star | true horizon from RAMC and latitude | as above, plus watch of the night or day. Jyotish also runs; Babylonian is kept as history and superseded. |
+| date + time + place | exact | exact, plus cubits to the nearest Normal Star | true horizon from RAMC and latitude | as above, plus watch of the night or day. Jyotish also runs; the two readings complement each other (D7). |
 
 Zodiac: Babylonian sidereal, Swiss Ephemeris mode **38 BABYL_BRITTON** (D1). Normal Stars come
 from `sefstars.txt` (31 of 32); θ Cnc is added as one record in a project star file.
@@ -102,24 +103,28 @@ files) once phase 2 has fixed the key contract.
   - a graph node;
   - a design edge on path 14 to `tiferet.relay`;
   - the chokhmah `assigned` list.
-- [MODIFY] `modules/descent/gather.py`: relay `babylonian.extra`. **Supersession:** drop
-  `babylonian.*` from the gather when `jyotish.lagna` is gathered.
+- [MODIFY] `modules/descent/gather.py`: relay `babylonian.extra`. Both `babylonian.*` and
+  `jyotish.*` relay when both are stored (D7; the first build dropped `babylonian.*` once
+  `jyotish.lagna` was gathered, which D7 reverses).
 - [MODIFY] `modules/visualizer/resolver/fidelity.py` and `maps/clarity.json`: the module in
-  `MODULES`, weights, rows and coverage (date, place, time = items 1–3 of 3).
+  `MODULES`, weights, rows and coverage (date, place, time = items 1–3 of 3). Jyotish and Babylonian
+  share the birth-chart weight in proportion to their fidelity (`tables.shared_weight`, D7).
 - [NEW] `modules/visualizer/samples/sample_babylonian_only.json` (date-only) and
   `sample_babylonian_place.json`.
 
 ### Phase 3: server and UI
-- [MODIFY] `server/examrunner/pipeline.py`: `birth()` runs the Babylonian engine where it now
-  returns "not run: birth time unknown". It also runs when there is no place, and returns
-  `"babylonian"`.
+- [MODIFY] `server/examrunner/pipeline.py`: `birth()` runs the Babylonian engine on every birth
+  (date only, date and place, or full data at input level `full`), and Jyotish as well when the time
+  and place are known (D7).
 - [MODIFY] `server/examrunner/app.py`: `put_birth` accepts a birth with date only, place optional
-  (D6). The response carries `chart: "jyotish" | "babylonian"`.
+  (D6). The response carries `chart` (the leading reading, `"jyotish" | "babylonian"`) and
+  `charts` (every reading computed, e.g. `["jyotish", "babylonian"]`).
 - [MODIFY] `server/examrunner/config.py`: `MC_BABYLONIAN_DRV`, defaulting next to the Jyotish
   driver.
 - [MODIFY] `server/tests/*`:
   - date-only and no-time births give a Babylonian reading;
-  - a later full submission gives Jyotish and the Babylonian reading drops out of the export.
+  - a full submission gives both readings, both gathered; a later date-only one adds a Babylonian
+    take and leaves Jyotish as it was.
 - [MODIFY] `ui/prototype/js/live.js`: a date-only option on the birth form; the chart status.
 
 ### Phase 4: visualizer (skybox, familiar, renderer)
@@ -129,12 +134,14 @@ files) once phase 2 has fixed the key contract.
   - `sky.mode = "babylonian"`, with 7 bodies, no nodes, no lagna and no nakshatra band;
   - the band coloured by the 12 Babylonian signs;
   - the frame from `babylonian.extra.frame`;
-  - `sky.frame.conventional` set for date-only and place-only charts.
+  - `sky.frame.conventional` set for date-only and place-only charts;
+  - with both readings, the one with the higher fidelity draws the sky (`sky.tradition`, D7).
 - [MODIFY] `resolver/familiar.py` and `maps/familiar.json`:
   - a `babylonian` tier: the creature of the Moon's sign, else the Sun's, from the Babylonian
     sign figures (Hired Man, Bull of Heaven, Great Twins, Crab, Lion, Furrow, Scales, Scorpion,
     Pabilsag, Goat-fish, Great One, Tails);
-  - placed per D4 relative to the `western` tier;
+  - placed per D4 relative to the `western` tier; with both readings, the one with the higher
+    fidelity gives the creature (`familiar.tradition`, D7);
   - `fantastic_form.babylonian`.
 - [MODIFY] `renderer/renderer.js`: a body count of 7, and a 12-segment band texture when
   `sky.mode == "babylonian"`. [NEW] `renderer/scenes/sample_babylonian_only.scene.json`.
@@ -172,8 +179,9 @@ files) once phase 2 has fixed the key contract.
 ### Phase 6: insights and write-up (as built)
 - [NEW] `modules/insights/rules/babylonian.json`: BAB-SKY, BAB-MONTH, BAB-VISIBILITY, BAB-ECLIPSE,
   BAB-OMEN-PLACE (MLC 2190), BAB-OMEN-COME-FORTH (TCL 6 14), BAB-OMEN-SIGN-PLACE and
-  BAB-OMEN-SIGN-REGION (proposed; Moon sign certain only), NEXT-BABYLONIAN-TO-JYOTISH. They stop
-  firing once Jyotish exists because the gather drops `babylonian.*`.
+  BAB-OMEN-SIGN-REGION (proposed; Moon sign certain only), NEXT-BABYLONIAN-TO-JYOTISH. They fire
+  beside the Jyotish rules when both readings exist (D7); NEXT-BABYLONIAN-TO-JYOTISH only while
+  Jyotish is absent.
 - [MODIFY] `modules/insights/{keys.py,engine.py,profile.py,rules/tables.json}`; [NEW]
   `modules/writeup/templates/babylonian.json`. See `docs/modules/insights.md` §11.5.
 
@@ -201,6 +209,13 @@ files) once phase 2 has fixed the key contract.
   leave him out of the subject's reading. The alternative is one write-up line quoting Arrian 7.18.6.
 - **D6 Date-only births through the server.** Accept a birth with no place. The TODO names this
   case; today `put_birth` refuses it with a 400.
+- **D7 Complement, not replacement** (owner's ruling, 2026-12-10: "It should not override but
+  complement; higher fidelity."). The Babylonian reading runs on every birth and stays beside
+  Jyotish: both namespaces are gathered, both count in Da'at (sharing the birth-chart weight in
+  proportion to their fidelity, so a profile with both is not over-weighted), and both appear in
+  the insights, the write-up and the armillary page. Where only one reading can be shown (the
+  skybox, the familiar), the one with the higher fidelity leads, Jyotish on a tie; with full data
+  that is Jyotish.
 
 ## 4. Contract (fixed before parallel work)
 

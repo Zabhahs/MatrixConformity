@@ -303,17 +303,22 @@ class Pipeline:
         self.store.append(subject, "consistency", _finish(doc, "consistency", "%s-x%d" % (sid, n), doc["observation"]["observed_at"]))
         return res
 
-    # ---- birth data -> subject.*, then Jyotish or the Babylonian reading --------------------------
+    # ---- birth data -> subject.*, then the Babylonian reading and, with time and place, Jyotish ---
     @mclog.traced("pipeline.birth", arg=None,
                   inp=lambda a, k: {"time_known": bool(a[2].get("time")), "place_known": a[2].get("lat") is not None}
                   if len(a) > 2 else None,
                   out=lambda r: {"chart": r["chart"].split(":", 1)[0], "chart_level": r["chart_level"]})
     def birth(self, subject, b):
-        """Stores the subject.birth.* take, then computes a chart: Jyotish when the time and the place
-        are known, else the Babylonian reading from what is given (date; date and zone; date and place).
-        -> {"chart": "jyotish" | "babylonian" | "not run: ..." | "failed: ...",
-            "chart_level": "full" | "date" | "date_place" | None, "jyotish": "computed" | "not run: ..."}
-        A Jyotish failure raises (the caller reports it); a Babylonian failure is returned in `chart`."""
+        """Stores the subject.birth.* take, then computes the readings: the Babylonian reading from
+        whatever is given (date; date and zone; date and place; date, time and place), and Jyotish as
+        well when the time and the place are known. The two complement each other (implementation_plan.md
+        D7). -> {"chart": the leading reading, "jyotish" when computed, else "babylonian", else the
+                  status of the one that was due ("not run: ..." | "failed: ..."),
+                 "chart_level": "full" | "date" | "date_place" | None (the leading reading's input level),
+                 "charts": the readings computed, leading first (e.g. ["jyotish", "babylonian"]),
+                 "jyotish": "computed" | "not run: ...", "babylonian": "computed" | "not run: ..." | "failed: ..."}
+        A Jyotish failure raises (the caller reports it; the Babylonian take is stored before it); a
+        Babylonian failure is returned in `babylonian`."""
         at = now_iso()
         vals = {"subject.birth.date": b["date"]}
         for key, f in (("place", "place_name"), ("lat", "lat"), ("lon", "lon"), ("tz", "tz")):
@@ -327,15 +332,21 @@ class Pipeline:
                                                                "rater": "self", "source": "in_app", "instrument": "birth data"},
                                                "values": vals})
         place = b.get("lat") is not None and b.get("lon") is not None
+        bab, level = self._babylonian(subject, b, at)
+        bab_ok = bab == "babylonian"
+        bab_status = "computed" if bab_ok else bab
         if b.get("time") and place:
             jy = self._jyotish(subject, b, at)
             ok = jy == "computed"
-            return {"chart": "jyotish" if ok else jy, "chart_level": "full" if ok else None, "jyotish": jy}
+            charts = (["jyotish"] if ok else []) + (["babylonian"] if bab_ok else [])
+            chart = charts[0] if charts else jy
+            return {"chart": chart, "chart_level": "full" if charts else None, "charts": charts,
+                    "jyotish": jy, "babylonian": bab_status}
         why = ("birth time and place unknown" if not (b.get("time") or place)
                else "birth time unknown" if not b.get("time") else "birth place unknown")
-        chart, level = self._babylonian(subject, b, at)
-        jy = "not run: %s" % why + ("; Babylonian reading computed" if chart == "babylonian" else "")
-        return {"chart": chart, "chart_level": level, "jyotish": jy}
+        jy = "not run: %s" % why + ("; Babylonian reading computed" if bab_ok else "")
+        return {"chart": bab, "chart_level": level, "charts": ["babylonian"] if bab_ok else [], "jyotish": jy,
+                "babylonian": bab_status}
 
     def _jyotish(self, subject, b, at):
         if not (self.cfg.jyotish_drv and self.cfg.jyotish_ephe):
@@ -358,8 +369,9 @@ class Pipeline:
 
     def _babylonian(self, subject, b, at):
         """The Babylonian engine (docs/modules/babylonian.md) on what is given: --date, --tz when a zone
-        is known, --lat/--lon with a place, --time with a zone and no place (the date level read at that
-        instant). Ingested as kind "babylonian". -> (chart status, input level or None)."""
+        is known, --lat/--lon with a place, --time with a zone or a place (with a place the full level;
+        with a zone and no place the date level read at that instant). Ingested as kind "babylonian".
+        -> (chart status, input level or None)."""
         if not self.cfg.babylonian_drv:
             return "not run: MC_BABYLONIAN_DRV is not set", None
         from babylonian.cli import main as bmain
@@ -372,9 +384,10 @@ class Pipeline:
                     args += ["--ephe", self.cfg.babylonian_ephe]
                 if b.get("tz"):
                     args += ["--tz", b["tz"]]
-                if b.get("lat") is not None and b.get("lon") is not None:
+                place = b.get("lat") is not None and b.get("lon") is not None
+                if place:
                     args += ["--lat", str(b["lat"]), "--lon", str(b["lon"])]
-                elif b.get("time") and b.get("tz"):
+                if b.get("time") and (place or b.get("tz")):
                     args += ["--time", b["time"]]
                 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
                     bmain(args)

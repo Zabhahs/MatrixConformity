@@ -129,8 +129,8 @@ class Gather(unittest.TestCase):
 
 
 class Babylonian(unittest.TestCase):
-    """The Babylonian sky section (templates/babylonian.json) stands in for the timing section while
-    there is no Jyotish chart, and drops out once there is one."""
+    """The Babylonian sky section (templates/babylonian.json): its own section after Timing, rendered
+    beside it when a Jyotish chart exists too (the two readings complement each other, D7)."""
     SAMPLE_BAB = os.path.join(MODULES, "visualizer", "samples", "sample_babylonian_only.json")
     FIX = os.path.join(MODULES, "insights", "tests", "fixtures")
 
@@ -174,14 +174,28 @@ class Babylonian(unittest.TestCase):
                         continue
                     self.assertEqual(digits_left(bab_date.sub("", b["text"])), [], (b["id"], b["text"]))
 
-    def test_gone_once_jyotish_exists(self):
+    def test_beside_timing_once_jyotish_exists(self):
         data = load(self.SAMPLE_BAB)
         data["modules"]["jyotish"] = load(os.path.join(MODULES, "visualizer", "samples",
                                                        "sample_jyotish_only.json"))["modules"]["jyotish"]
         doc = writeup.build(data)
-        self.assertIsNone(self.section(doc))
-        self.assertIn("timing", [s["id"] for s in doc["sections"]])
+        sec = self.section(doc)
+        self.assertIsNotNone(sec)
+        order = [s["id"] for s in doc["sections"]]
+        self.assertIn("timing", order)
+        self.assertEqual(order.index("babylonian"), order.index("timing") + 1)
+        ids = [b["id"] for b in sec["blocks"]]
+        for want in ("BAB-WU-DATE", "BAB-WU-SKY"):
+            self.assertIn(want, ids)
+        # Jyotish is there, so the section does not offer it
+        self.assertNotIn("BAB-WU-INTRO", ids)
+        self.assertNotIn("BAB-WU-NEXT", ids)
 
+    def test_next_paragraph_says_complement(self):
+        sec = self.section(writeup.build(load(self.SAMPLE_BAB)))
+        text = {b["id"]: b["text"] for b in sec["blocks"]}["BAB-WU-NEXT"]
+        self.assertIn("the Jyotish reading stands beside this one", text)
+        self.assertNotIn("takes the place", text)
 
 def ins_tables():
     from insights.engine import load_rules

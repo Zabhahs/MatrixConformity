@@ -246,7 +246,7 @@
         },
         "babylonian": {
           "type": "object",
-          "description": "docs/modules/babylonian.md, Profile dimensions; engine profile key, modules/babylonian (python -m babylonian chart). The Babylonian sky reading that stands in for Jyotish while the birth time or place is missing; the gather drops it once jyotish.lagna is gathered (modules/descent/gather.py).",
+          "description": "docs/modules/babylonian.md, Profile dimensions; engine profile key, modules/babylonian (python -m babylonian chart). The Babylonian sky reading, computed from whatever birth data is given; it complements Jyotish and both are gathered (implementation_plan.md D7).",
           "required": [
             "observation",
             "values"
