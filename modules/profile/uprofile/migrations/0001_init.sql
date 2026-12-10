@@ -13,7 +13,7 @@ CREATE TABLE station (
 CREATE TABLE module (
   code                  TEXT PRIMARY KEY,
   station               TEXT NOT NULL REFERENCES station(code),
-  route                 TEXT,
+  route                 TEXT,      -- channel numbers to Malkhut, e.g. '14 9 10' (tree.json ruling.routes + Tav)
   doc                   TEXT,
   retest_interval_days  INTEGER,
   default_confidence    DOUBLE PRECISION,
@@ -42,6 +42,7 @@ CREATE TABLE axis (
 CREATE TABLE axis_alias (
   alias       TEXT PRIMARY KEY,
   axis_id     INTEGER NOT NULL REFERENCES axis(id),
+  pre_ruling  SMALLINT NOT NULL DEFAULT 0,  -- the name readers used before the decisions council's renames
   source      TEXT
 );
 

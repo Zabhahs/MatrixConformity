@@ -9,7 +9,8 @@ MODULES = os.path.abspath(os.path.join(HERE, "..", ".."))
 SAMPLES = os.path.join(MODULES, "visualizer", "samples")
 
 CROSS = os.path.join(FIX, "profile_cross.json")
-MANIFEST = os.path.join(FIX, "intake_manifest.json")
+INTAKE = os.path.join(FIX, "intake_observation.json")
+MANIFEST = INTAKE  # the intake.* observation that replaced the export manifest
 SAMPLE_FULL = os.path.join(SAMPLES, "sample_full.json")
 SAMPLE_JYOTISH = os.path.join(SAMPLES, "sample_jyotish_only.json")
 
@@ -28,11 +29,15 @@ def ctx_for(snap):
     return engine.Context(snap, tables, thresholds, engine.unlock_map(rs, snap, thresholds))
 
 
+def with_intake(path, intake=INTAKE):
+    """The snapshot at path with the intake.* observation added as its `intake` vessel."""
+    data = load_json(path)
+    data["modules"]["intake"] = load_json(intake)
+    return data
+
+
 def run(path, asof=None, top=None, manifest=None):
-    snap = profile.load(path, asof)
-    if manifest:
-        vals, obs = profile.load_intake_manifest(manifest)
-        snap.add_values(vals, "intake", obs)
+    snap = profile.Snapshot(with_intake(path, manifest), asof) if manifest else profile.load(path, asof)
     rs, tables, thresholds = rules()
     return engine.run(snap, rs, tables, thresholds, top=top)
 

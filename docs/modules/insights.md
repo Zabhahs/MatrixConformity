@@ -1,7 +1,8 @@
 # Insights (modules/insights)
 
 The insights module turns a completed profile into statements a subject can act on. It reads a
-Universal Profile snapshot, evaluates a set of JSON rules against it, ranks what fires, fills each
+Universal Profile snapshot through the Yesod gather (`modules/descent`, `descend()`;
+docs/audit/architecture-council/resolution.md §2), evaluates a set of JSON rules against it, ranks what fires, fills each
 rule's text from the subject's own values, and returns the result as JSON for the UI and as
 Markdown for the write-up. It also writes the result back to the profile as the `insights.*`
 observation.
@@ -22,19 +23,19 @@ Rules come in four kinds:
 Run from `modules/`. Standard library only.
 
 ```
-python3 -m insights run --profile SNAPSHOT.json [--asof YYYY-MM-DD] [--top N] [--format json|md]
-                        [--intake-manifest manifest.json] [--observation OUT.json] [--no-basis]
-python3 -m insights check                 # validate rules against the module docs and the lexicon
+python3 -m insights run (--profile SNAPSHOT.json | --gathered GATHERED.json) [--asof YYYY-MM-DD]
+                        [--top N] [--format json|md] [--observation OUT.json] [--no-basis]
+python3 -m insights check                 # validate rules against the module docs, the lexicon and the tree
 python3 -m insights catalogue [--blocked] # rule catalogue (or the blocked list) as Markdown
 ```
 
 | Option | Effect |
 |---|---|
-| `--profile` | Snapshot in the visualizer's format (`modules/visualizer/schema/profile.schema.json`), or a flat object of profile keys. |
-| `--asof` | Date the timing windows, ages and "ends soon" readings are computed for. Default: the snapshot's `as_of`. When it differs, the running dasha and Saturn status are re-read from the Jyotish period lists in `extra` where they cover the date, and each change is listed under `notes`. |
+| `--profile` | Snapshot in the profile format (`modules/visualizer/schema/profile.schema.json`; the Universal Profile store's `snapshot(as_of)` export), or a flat object of profile keys. It is passed through `descent.descend()`; the engine reads only the gathered keys. |
+| `--gathered` | A gathered snapshot written by `python3 -m descent gather --profile SNAPSHOT.json`, read as is. |
+| `--asof` | Passed to the gather: the date the timing windows, ages and "ends soon" readings are computed for. Default: the snapshot's `as_of`. A snapshot dated after it is refused (exit 2; export the snapshot at that date). When it is later than the snapshot, the gather's Jyotish as-of reader re-reads the running dasha and Saturn status from the period lists (`jyotish.extra.*`) where they cover the date, and each change is listed under `notes`. |
 | `--top N` | Show only the N highest-ranked insights (across all groups). |
 | `--format` | `json` (default; for the UI) or `md` (for the write-up). |
-| `--intake-manifest` | A chat intake `manifest.json` (docs/modules/intake.md 3.5); its volume and span become the `intake.*` keys below. |
 | `--observation` | Also write the `insights.*` observation (section 8) to this file. |
 | `--no-basis` | Markdown: leave out the small id / status / basis line under each insight. |
 
@@ -44,16 +45,18 @@ dimensions" section (or in the open keys of section 3); every expression parses;
 and function exists; every key an expression reads is declared in `requires`; every symbol id
 (also those reachable through `symbols_from` tables) exists in `modules/symbols/lexicon`; every
 lookup table exists; every timing window is a known kind; every `docs/...` file the basis cites
-exists; every undefined threshold names who defines it.
+exists; every undefined threshold names who defines it; every `requires` key has a route to Yesod
+(`route_for_key()` of `modules/structure/audit.py`; otherwise "requires X, which has no route to
+Yesod").
 
 ## 2. Files
 
 | File | Contents |
 |---|---|
 | `modules/insights/expr.py` | Condition-language tokenizer, parser and evaluator. |
-| `modules/insights/profile.py` | Snapshot loading, per-key metadata, history, Jyotish timing windows, intake manifest reader. |
+| `modules/insights/profile.py` | The engine's view of a gathered snapshot (`Snapshot.from_gather()`): values from the gather, metadata from the provenance view and the gather's `measure`, earlier takes, Jyotish timing windows from `jyotish.extra.*`. |
 | `modules/insights/engine.py` | Rule loading, evaluation context and functions, ranking, templates, JSON / Markdown / observation output. |
-| `modules/insights/keys.py` | Profile keys parsed from the module documents; rule validation. |
+| `modules/insights/keys.py` | Profile keys parsed from the module documents; rule validation, including the route check. |
 | `modules/insights/cli.py` | Command line. |
 | `modules/insights/rules/*.json` | Rules: `pas`, `qcae`, `raadsr`, `soir`, `anima_animus`, `borderline`, `jyotish`, `cross`, `writing`, `data`. |
 | `modules/insights/rules/thresholds.json` | Every named threshold (`T.name`): documented cut points, response-label anchors, engine parameters, and the values no document defines yet (`null`). |
@@ -62,31 +65,33 @@ exists; every undefined threshold names who defines it.
 
 ## 3. Inputs
 
-**Snapshot.** Values, the observation block of each module (confidence, retake_count,
-items_answered / items_total, observed_at, and module fields such as SOI-R `aggregation` and
-`form`, Anima / Animus `polarity_range` and `polarity_feminine_high`, Borderline `value_range`,
-Jyotish `birth_time_uncertainty_min`), per-key metadata, earlier takes (`history`) and the
-Jyotish engine's `extra` block.
+**Gathered keys.** Every value comes from the Yesod gather (`modules/descent`): the snapshot's
+values after the as-of step and the gates, each with its station and route. Observation metadata
+(confidence, retake_count, items_answered / items_total, observed_at, rater, source) comes from the
+provenance view, per vessel and per key observed on its own; scale fields (SOI-R `aggregation` and
+`form`, Anima / Animus `polarity_range`, `polarity_feminine_high` and `type_range`, Borderline
+`value_range`, Jyotish `birth_time_uncertainty_min`) from the gather's `measure`; earlier takes
+from the gather's history. The Jyotish engine block arrives as `jyotish.extra.*`.
 
 **Keys.** Module keys are the ones the module documents list under "Profile dimensions". Keys of
 namespaces that have no module document:
 
 | Key | Named in |
 |---|---|
-| `journal.word_count`, `journal.entry_count`, `journal.span_days` | profile.schema.json, `modules.journal` |
-| `consistency.divergences` (items, modules, severity, explanation) | profile.schema.json, `modules.consistency` |
-| `intake.messages`, `intake.coverage`, `intake.chunks_total`, `intake.actors`, `intake.first_day`, `intake.last_day`, `intake.span_days` | docs/modules/intake.md 3.5 (`manifest.json`; span from the chunks' first and last day) |
+| `journal.words`, `journal.entries_count`, `journal.span_days` | the producer's names (`python3 -m intake stats --journal`, docs/modules/intake.md 9.7) |
+| `consistency.divergences` (items with `exam`, `magnitude`, explanation; a divergence's modules are those of `items[].exam`) | docs/modules/consistency.md 5 |
+| `intake.messages`, `intake.coverage`, `intake.chunks_total`, `intake.actors`, `intake.first_day`, `intake.last_day`, `intake.span_days` | docs/audit/architecture-council/resolution.md 5.4: the `intake.*` observation the Hod analyser writes; it descends by Qof (22) and Tav |
 
 Keys that name inputs no module produces yet, usable only in rules marked `blocked_until`:
-`journal.content.*` (content analysis of the subject's writing), `intake.content.*` ("the
-analysis tool" of the intake document), `pas.indirect.*` (PAS indirect assessment by reading
+`journal.content.*` (content analysis of the subject's writing), `intake.content.*` (the Hod
+analyser, resolution.md §5; both move to the open keys when it writes them), `pas.indirect.*` (PAS indirect assessment by reading
 speeches; no scoring is specified).
 
-**Jyotish timing.** `extra.mahadashas`, `extra.antardashas_in_current_md`,
-`extra.pratyantardashas_in_current_ad` (rows of `lord`, `start`, `end`),
-`extra.saturn_transits` (rows of `phase`, `start`, `end`) and `extra.sade_sati_cycles`. Where a
-list is absent the engine falls back: the pratyantardasha window from
-`extra.current.pratyantardasha_window`; the Sade Sati phase window from the cycle that holds the
+**Jyotish timing.** `jyotish.extra.mahadashas`, `jyotish.extra.antardashas_in_current_md`,
+`jyotish.extra.pratyantardashas_in_current_ad` (rows of `lord`, `start`, `end`),
+`jyotish.extra.saturn_transits` (rows of `phase`, `start`, `end`) and
+`jyotish.extra.sade_sati_cycles`. Where a list is absent the engine falls back: the
+pratyantardasha window from `jyotish.extra.current.pratyantardasha_window`; the Sade Sati phase window from the cycle that holds the
 date (marked as cycle dates); a sub-period's successor from the fixed Vimshottari order.
 
 ## 4. Rule format
@@ -241,14 +246,18 @@ highest-ranked across groups.
 {"observation": {"instrument": "insights", "instrument_version": "1.0.0", "observed_at": "...",
                  "rater": "computed", "source": "computed", "retake_count": 0, "snapshot_id": "..."},
  "values": {
-   "insights.active":  [{"id", "group", "strength", "rank", "status", "inputs": {key: value},
+   "insights.active":  [{"id", "group", "strength", "rank", "status",
+                         "inputs": {key: {"value", "route": [17, 9, 10]}},
                          "text", "actions": [...], "timing": {"kind", "label", "start", "end"}}],
    "insights.unlock":  [{"exam", "count"}],
    "insights.blocked": ["rule id", ...]}}
 ```
 
-`insights.active` is ordered by rank. `inputs` holds every profile value the rule required, so an
-insight can be traced to the answers behind it.
+`insights.active` is ordered by rank. `inputs` holds every profile value the rule required with the
+route it descended by (channel numbers ending in 10, Tav), so an insight can be traced to the
+answers behind it and to the station they came from. In the JSON result each fired item carries
+`routes: {key: route}` beside `inputs`. `insights.*` is Malkhut's own record: the gather never
+reads it back as a source.
 
 ## 9. Timing windows
 
@@ -417,7 +426,7 @@ Generated by `python3 -m insights catalogue`. Status "(blocked)" marks a rule li
 | BL-STATE-DEPRESSIVE | now | borderline | `borderline.states.depressive` | depressive state weight high (no range defined) | proposed (blocked) |
 | BL-STATE-TOP | now | borderline | `borderline.states.*` | always, when related-state weights are present and one is above zero | proposed |
 | BL-AMPD-ANTAGONISM | relationship | borderline | `borderline.ampd.antagonism` | Section III Antagonism high (no range or sub-key names defined) | proposed (blocked) |
-| BL-CPTSD-ALL | now | borderline | `borderline.cptsd.affect_regulation`, `borderline.cptsd.negative_self_concept`, `borderline.cptsd.relationship_difficulty` | all three CPTSD disturbances high (no range or sub-key names defined) | sourced (blocked) |
+| BL-CPTSD-ALL | now | borderline | `borderline.cptsd.affect_dysregulation`, `borderline.cptsd.negative_self_concept`, `borderline.cptsd.disturbed_relationships` | all three CPTSD disturbances high (no range or sub-key names defined) | sourced (blocked) |
 | BL-FEED-OFF | next_step | borderline | `borderline.feeds.*` | one or more feeds recorded as off or fixed | sourced |
 | X-AUTISTIC-SIGNATURE-CONFIRMED | pattern | qcae, raadsr | `qcae.cognitive`, `qcae.affective`, `raadsr.social_relatedness` | QCAE cognitive low (mean item 2 or less) with affective intact or high, and RAADS-R Social Relatedness at or above 31 | sourced |
 | X-AUTISTIC-SIGNATURE-UNCONFIRMED | pattern | qcae, raadsr | `qcae.cognitive`, `qcae.affective`, `raadsr.social_relatedness` | QCAE cognitive low with affective intact or high, and RAADS-R Social Relatedness below 31 | sourced |
@@ -454,7 +463,7 @@ Generated by `python3 -m insights catalogue`. Status "(blocked)" marks a rule li
 | NEXT-RETAKE | next_step | insights | none | a self-report exam taken once, 180 or more days ago | proposed |
 | NEXT-DIVERGENCES | next_step | consistency | `consistency.divergences` | at least one cross-exam divergence without an explanation | sourced |
 | NEXT-CONSISTENCY-RUN | next_step | consistency | none | two or more self-report exams and no consistency check | sourced |
-| NEXT-JYOTISH-PERIODS | next_step | jyotish | `jyotish.mahadasha`, `jyotish.antardasha` | Jyotish present but its extra lacks the antardasha list | proposed |
+| NEXT-JYOTISH-PERIODS | next_step | jyotish | `jyotish.mahadasha`, `jyotish.antardasha` | Jyotish present but jyotish.extra lacks the antardasha list | proposed |
 | NEXT-CONFIDENCE-LOW | next_step | insights | none | an observation's confidence low (no formula or range defined) | proposed (blocked) |
 | JY-MD | timing | jyotish | `jyotish.mahadasha` | always, when the mahadasha is known | sourced |
 | JY-AD | timing | jyotish | `jyotish.mahadasha`, `jyotish.antardasha` | antardasha lord differs from the mahadasha lord | sourced |
@@ -534,9 +543,9 @@ Generated by `python3 -m insights catalogue`. Status "(blocked)" marks a rule li
 | SOIR-DESIRE-NORM | relationship | soir | `soir.desire` | Desire above the norm (norms not reproduced) | proposed (blocked) |
 | SOIR-GLOBAL-NORM | relationship | soir | `soir.global` | Global above the norm (norms not reproduced) | proposed (blocked) |
 | SOIR-RECORD-SCORING | next_step | soir | `soir.desire` | the SOI-R observation lacks aggregation or form | sourced |
-| JOURNAL-VOLUME | pattern | journal | `journal.word_count`, `journal.entry_count`, `journal.span_days` | journal word count above zero | proposed |
-| JOURNAL-RHYTHM | pattern | journal | `journal.word_count`, `journal.entry_count`, `journal.span_days` | at least one entry a week on average over the span | proposed |
-| JOURNAL-SPARSE | next_step | journal | `journal.word_count`, `journal.entry_count`, `journal.span_days` | fewer than one entry a week on average over the span | proposed |
+| JOURNAL-VOLUME | pattern | journal | `journal.words`, `journal.entries_count`, `journal.span_days` | journal word count above zero | proposed |
+| JOURNAL-RHYTHM | pattern | journal | `journal.words`, `journal.entries_count`, `journal.span_days` | at least one entry a week on average over the span | proposed |
+| JOURNAL-SPARSE | next_step | journal | `journal.words`, `journal.entries_count`, `journal.span_days` | fewer than one entry a week on average over the span | proposed |
 | JOURNAL-SHORT-SPAN | next_step | journal | `journal.span_days` | journal span under 180 days | proposed |
 | JOURNAL-CONTENT | pattern | journal | `journal.content.*` | when journal content analysis exists | proposed (blocked) |
 | INTAKE-VOLUME | pattern | intake | `intake.messages`, `intake.actors`, `intake.span_days` | chat intake export with messages | proposed |
@@ -544,7 +553,7 @@ Generated by `python3 -m insights catalogue`. Status "(blocked)" marks a rule li
 | INTAKE-CONTENT | relationship | intake | `intake.content.*` | when chat content analysis exists | proposed (blocked) |
 | PAS-INDIRECT | pattern | pas, journal, intake | `pas.indirect.*` | when an indirect PAS scoring exists | proposed (blocked) |
 | WRITING-NONE | next_step | journal, intake | none | no journal and no chat intake | proposed |
-| WRITING-BOTH | next_step | journal, intake | `journal.word_count`, `intake.messages` | both journal and chat intake present | proposed |
+| WRITING-BOTH | next_step | journal, intake | `journal.words`, `intake.messages` | both journal and chat intake present | proposed |
 | X-JOURNAL-BEFORE-SADE-SATI | timing | journal, jyotish | `journal.span_days`, `jyotish.sade_sati_phase` | in Sade Sati, and the journal span is longer than the time since the cycle began | proposed |
 
 ### 11.3 Rules blocked until a module defines a value
@@ -638,11 +647,12 @@ cd modules && python3 -m unittest discover -s insights/tests -t .
 | File | Covers |
 |---|---|
 | `test_expr.py` | Precedence, `in`, parse errors, unknown functions, key and threshold discovery; missing keys, null thresholds, short-circuiting, item means and fractions, PAS, SOI-R and family functions. |
-| `test_engine.py` | Skipping with the unlocking exam, the unlock map and NEXT-EXAM, until-defined and runtime blocks; rank = strength × fidelity × status, fidelity from confidence / completeness / retakes, `--top`; template slots and number formatting, no open slots in any fired text; timing windows from period lists and fallbacks, `--asof` re-reading the dasha and Saturn status, window rules by date, birth-time shift; cross-module rules on the fixture; intake manifest; observation shape, lexicon symbols, CLI JSON / Markdown / observation file. |
+| `test_engine.py` | Skipping with the unlocking exam, the unlock map and NEXT-EXAM, until-defined and runtime blocks; rank = strength × fidelity × status, fidelity from confidence / completeness / retakes, `--top`; template slots and number formatting, no open slots in any fired text; timing windows from period lists and fallbacks, `--asof` re-reading the dasha and Saturn status, window rules by date, birth-time shift; cross-module rules on the fixture; the intake observation; observation shape, lexicon symbols, CLI JSON / Markdown / observation file; gathered snapshot: routes beside `inputs` and in the observation, `jyotish.extra.*` read from values, measure and provenance, the route check, `--gathered`, an earlier `--asof` refused. |
 | `test_disclosure.py` | Section 10.1: the rule files pass; score slots, literal numbers and undeclared thresholds are refused; rendered text on the fixtures and samples carries no score; machine fields keep the numbers; timing titles match the time left; exact spans and dates. |
 | `test_rules.py` | `check` clean; at least 60 rules, unique ids; every `requires` key in a module document's key list; every symbol id in the lexicon; parseable conditions with a basis; keys read are declared; undefined thresholds name their module; cross-module share; all groups used. |
 
 Fixtures: `tests/fixtures/profile_cross.json` (every exam module, Jyotish period lists and Saturn
 transit segments, one earlier take of QCAE and of the Borderline coordinate) and
-`tests/fixtures/intake_manifest.json` (a sampled two-actor chat export). The visualizer samples
+`tests/fixtures/intake_observation.json` (the `intake.*` observation of a sampled two-actor chat
+export, added to a snapshot as its `intake` vessel). The visualizer samples
 `modules/visualizer/samples/sample_full.json` and `sample_jyotish_only.json` are also run.

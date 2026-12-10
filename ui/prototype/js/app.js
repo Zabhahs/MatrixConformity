@@ -244,10 +244,10 @@
     $("#chatFiles").innerHTML = fileRows(chats, "messages");
     $("#journalFiles").innerHTML = fileRows(journals, "entries");
     var jv = (M.journal || {}).values || {};
-    var words = jv["journal.word_count"] || 48000, cov = 1 - Math.exp(-words / 20000);
+    var words = jv["journal.words"] || 48000, cov = 1 - Math.exp(-words / 20000);
     $("#foundStats").innerHTML = [
       ["29,939", "messages"], ["4", "speakers"], ["11", "conversations"], ["2017-03 → 2026-11", "span"],
-      ["1,206", "duplicates collapsed"], [String(jv["journal.entry_count"] || 120) + " + 64", "journal entries + blog posts"],
+      ["1,206", "duplicates collapsed"], [String(jv["journal.entries_count"] || 120) + " + 64", "journal entries + blog posts"],
       [words.toLocaleString("en"), "words of your own"], ["2,310", "quoted words"], ["171", "active days"], ["9", "dates inferred from the file"],
       [clarityWord(cov), "how clearly the journal reads"]
     ].map(function (s) { return '<div class="stat"><b>' + esc(s[0]) + '</b><span class="small dim">' + esc(s[1]) + "</span></div>"; }).join("");
@@ -797,7 +797,7 @@
   renders.writeup = function (_, first) {
     if (!first) return;
     var sec = [];
-    sec.push(["whole", "The whole profile", "<p>As of " + S.as_of + " the profile holds eight modules and the soul stands at the <b>" + stageLabel(P.stageName) + "</b> stage: a defined figure whose rare melts are shaken off at once. Since the previous snapshot (" + (S.previous_snapshot_id || "").replace(/^snap-full-synthetic-/, "") + ") QCAE, RAADS-R, SOI-R and Anima / Animus were each retaken, an observer rated polarity, the Borderline composite was run and " + (val("journal.entry_count") || 0) + " journal entries were added.</p>" +
+    sec.push(["whole", "The whole profile", "<p>As of " + S.as_of + " the profile holds eight modules and the soul stands at the <b>" + stageLabel(P.stageName) + "</b> stage: a defined figure whose rare melts are shaken off at once. Since the previous snapshot (" + (S.previous_snapshot_id || "").replace(/^snap-full-synthetic-/, "") + ") QCAE, RAADS-R, SOI-R and Anima / Animus were each retaken, an observer rated polarity, the Borderline composite was run and " + (val("journal.entries_count") || 0) + " journal entries were added.</p>" +
       "<p>The strongest single reading is the PAS shape <b>" + esc(pasShape(val("pas.formula"))) + "</b>: a primitive Externalizer, Flexible and role-adaptive person who compensated on E-I and A-U and modified all three at the Contact level. Cognitive and affective empathy sit close together, RAADS-R sits below every published cut point, and the operative contrasexual figure is the anima, mostly at the Helen stage.</p>"]);
     sec.push(["timing", "Timing: dasha and Sade Sati", "<p>The running periods are <b>Saturn–Mars–Saturn</b>. The Saturn mahadasha runs 2014-01-14 to 2033-01-14, the Mars antardasha 2026-07-19 to 2027-08-28, and the Saturn pratyantardasha 2026-12-04 to 2027-02-06, followed by Mercury.</p><p>Saturn is in the <b>setting (2nd)</b> phase of Sade Sati: the current cycle began 2020-01-24 and ends 2028-02-23. The next begins 2049-03-06.</p>"]);
     sec.push(["pas", "PAS", "<p>Shape <b>" + esc(pasShape(val("pas.formula"))) + "</b>, with " + readWord(val("pas.digit_symbol")) + " on Digit Symbol. E-I: primitive " + readWord(val("pas.ei.primitive")) + ", " + readWord(val("pas.ei.compensation")) + " at the Basic level, " + readWord(val("pas.ei.modification")) + " at Contact. R-F: primitive " + readWord(val("pas.rf.primitive")) + ", " + readWord(val("pas.rf.compensation")) + " at Basic, " + readWord(val("pas.rf.modification")) + " at Contact. A-U: primitive " + readWord(val("pas.au.primitive")) + ", " + readWord(val("pas.au.compensation")) + " at Basic, " + readWord(val("pas.au.modification")) + " at Contact.</p><p>Between the 2025-06-02 and 2026-06-10 entries the R-F modification moved from uncompensated to compensated (" + esc(pasShape(prevOf("pas")["pas.formula"])) + " → " + esc(pasShape(val("pas.formula"))) + "): the adult surface on R-F acquired procedural control over an uncompensated Flexible base.</p>"]);
@@ -831,7 +831,7 @@
       case "raadsr": return "Below every published cut point";
       case "soir": return "Attitude ahead of desire and behavior";
       case "anima_animus": return "Operative " + val("anima_animus.figure.operative") + " · mostly Helen · face " + val("anima_animus.anima.face");
-      case "journal": return (val("journal.entry_count") || 0) + " entries over " + Math.round((val("journal.span_days") || 0) / 30.4) + " months";
+      case "journal": return (val("journal.entries_count") || 0) + " entries over " + Math.round((val("journal.span_days") || 0) / 30.4) + " months";
       case "borderline": return "Composite " + esc(word(val("borderline.coordinate"))) + " · widening gyre strongest";
     }
     return "";
@@ -887,9 +887,9 @@
       return '<div class="next-step"><span class="orb s ' + (ORB[s.m] || "") + '">' + icon(ICON[s.m] || "i-exam") + '</span><div><b>' + esc(s.t) + '</b><br><span class="small dim">' + esc(s.d) + '</span></div><a class="btn pearl small" href="' + s.href + '" aria-label="' + esc(s.t) + ", " + (s.g / gmax > .66 ? "large" : s.g / gmax > .33 ? "medium" : "small") + ' lift">' + pips(s.g / gmax, "lift") + "</a></div>";
     }).join("");
     var cv = (M.consistency || {}).values || {};
-    $("#consistencyBox").innerHTML = '<p class="small muted">Checked: ' + (cv["consistency.checked_modules"] || []).map(function (m) { return NAMES[m] || m; }).join(", ") + ".</p>" + '<ul class="list">' +
+    $("#consistencyBox").innerHTML = '<p class="small muted">Checked: ' + Object.keys(cv).filter(function (k) { return k.indexOf("consistency.score.") === 0 && k !== "consistency.score.total"; }).map(function (k) { var e = k.slice(18); e = { pasq: "pas", pasqb: "pas" }[e] || e; return NAMES[e] || e; }).join(", ") + ".</p>" + '<ul class="list">' +
       (cv["consistency.divergences"] || []).map(function (d) {
-        return '<li><span class="orb s ' + (d.explanation ? "leaf" : "pearl") + '">' + icon(d.explanation ? "i-check" : "i-chat") + '</span><div><b>' + d.items.map(esc).join(" · ") + '</b><br><span class="small dim">' + (d.severity >= .67 ? "far apart" : d.severity >= .34 ? "apart" : "slightly apart") + (d.explanation ? " · “" + esc(d.explanation) + "”" : " · no note yet") + "</span></div>" + (d.explanation ? "" : '<span class="spacer"></span><button class="btn pearl small" type="button" data-toast="A note box opens beside both answers.">Add a note</button>') + "</li>";
+        return '<li><span class="orb s ' + (d.explanation ? "leaf" : "pearl") + '">' + icon(d.explanation ? "i-check" : "i-chat") + '</span><div><b>' + d.items.map(function (i) { return esc(typeof i === "string" ? i : (NAMES[i.exam] || i.exam) + " item " + i.item); }).join(" · ") + '</b><br><span class="small dim">' + (d.magnitude >= .67 ? "far apart" : d.magnitude >= .34 ? "apart" : "slightly apart") + (d.explanation ? " · “" + esc(d.explanation) + "”" : " · no note yet") + "</span></div>" + (d.explanation ? "" : '<span class="spacer"></span><button class="btn pearl small" type="button" data-toast="A note box opens beside both answers.">Add a note</button>') + "</li>";
       }).join("") + "</ul>" +
       '<p class="small dim" style="margin:10px 0 0">' + (D.overlaps || []).length + " overlapping questions are registered across the exams.</p>";
     var rows = [];

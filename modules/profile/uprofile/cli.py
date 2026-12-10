@@ -16,7 +16,7 @@ import json
 import os
 import sys
 
-from . import db, export as export_mod, gather as gather_mod, ingest as ingest_mod
+from . import db, export as export_mod, ingest as ingest_mod
 from .registry import Registry, RegistryError
 
 
@@ -43,7 +43,9 @@ def build_parser():
     p.add_argument("--save", action="store_true", help="record the snapshot and the observations it holds")
     p.add_argument("--loose", action="store_true",
                    help="keep keys and modules the schema does not name in place (output may not validate)")
-    p.add_argument("--gather", help="gather callable package.module:function (default: passthrough)")
+    p.add_argument("--pre-ruling-names", action="store_true",
+                   help="write the key names readers used before the decisions council's renames "
+                        "(journal.word_count, borderline.cptsd.affect_regulation, ...)")
     p.add_argument("--no-validate", action="store_true")
     p.add_argument("-o", "--out", help="output file (default stdout)")
     p = sub.add_parser("axes", help="list the axis registry")
@@ -112,8 +114,8 @@ def main(argv=None):
             print("export: pass --subject or --snapshot", file=sys.stderr)
             return 2
         try:
-            snap, report = export_mod.export(conn, a.subject, a.as_of, a.snapshot, gather_mod.load(a.gather),
-                                             strict=not a.loose, save=a.save, validate_output=not a.no_validate)
+            snap, report = export_mod.export(conn, a.subject, a.as_of, a.snapshot, strict=not a.loose, save=a.save,
+                                             validate_output=not a.no_validate, pre_ruling_names=a.pre_ruling_names)
         except export_mod.ExportError as e:
             print("export: %s" % e, file=sys.stderr)
             return 2

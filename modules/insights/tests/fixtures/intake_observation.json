@@ -1,0 +1,28 @@
+{
+ "observation": {
+  "observation_id": "obs-intake-fixture",
+  "instrument": "intake-analysis",
+  "instrument_version": "fixture",
+  "observed_at": "2026-01-03T00:00:00Z",
+  "confidence": 0.6,
+  "retake_count": 0,
+  "rater": "computed",
+  "source": "computed",
+  "items_answered": 2,
+  "items_total": 2,
+  "coverage": "sample"
+ },
+ "values": {
+  "intake.messages": 4200,
+  "intake.coverage": "sample",
+  "intake.chunks_total": 2,
+  "intake.actors": [
+   "alex",
+   "sam"
+  ],
+  "intake.first_day": "2025-01-03",
+  "intake.last_day": "2026-01-02",
+  "intake.span_days": 365
+ },
+ "note": "The intake.* observation the Hod analyser writes (docs/audit/architecture-council/resolution.md 5.4), from the volume and span of the synthetic export manifest that this fixture replaced."
+}

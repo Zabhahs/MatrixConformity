@@ -73,4 +73,16 @@ Norms for both versions are published as PDFs on the author's page.
 
 ## Profile dimensions
 
-`soir.behavior`, `soir.attitude`, `soir.desire`, `soir.global`
+`soir.behavior`, `soir.attitude`, `soir.desire`, `soir.global`, `soir.desire_behavior_gap` (desire minus behavior, the Borderline feed)
+
+## Decisions council rulings (proposed)
+
+`docs/audit/decisions-council/resolution.md` §4 and `rulings.json` `formulas.soir`; proposed until the owner ratifies them.
+
+- **Aggregation: average, 9-point form by default.** Facet = mean of its three coded items;
+  global = mean of all nine (item 6 reversed: 10 − x on the 9-point form, 6 − x on the 5-point
+  form). Range 1-9 (1-5 on the 5-point form) for facets and global alike.
+- **Minimum answered:** 2 of 3 items per facet, 7 of 9 for the global.
+- **Form:** the 5-point form is accepted and recorded as `observation.form`; `observation.aggregation`
+  is `average`. One range for facets and global serves the Borderline feed
+  `soir.desire_behavior_gap` and retest agreement, and a mean tolerates a missing item.

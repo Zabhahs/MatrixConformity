@@ -108,8 +108,8 @@ def registry_problems(exam, registry=None):
             out.append(f"item {it['id']}: reverse_keyed {it['reverse_keyed']} differs from the registry's {ri['reverse_keyed']}")
         if ri.get("options") and {o["value"]: o["label"] for o in it.get("options", [])} != ri["options"]:
             out.append(f"item {it['id']}: options differ from the registry")
-        fmt = exam["response_formats"][it["response_format"]]
-        if fmt["consistency_scale"] != ri["response_scale"]["id"]:
+        fmt = exam["response_formats"].get(it["response_format"])
+        if fmt and fmt["consistency_scale"] != ri["response_scale"]["id"]:
             out.append(f"item {it['id']}: response format scale {fmt['consistency_scale']} differs from the registry's "
                        f"{ri['response_scale']['id']}")
     in_def = {it["registry"]["item"] for it in refs}

@@ -132,21 +132,22 @@ K_m = ( 0.2 · 0.5 + Σ_j w_j · A_j ) / ( 0.2 + Σ_j w_j )      over the A_j th
 |---|---|---|
 | Retest `A_rt` | 0.5 | Latest take against the take before it, over the module's `tables.retest_keys`. Numeric key: `max(0, 1 − |Δ| / 0.25)` on values normalised to their range. Ordinal symbol (PAS ladders E+ E I I+, R+ R F F+, A+ A U U+, u+ u c c+, l+ l m h h+): 1 same, 0.5 one step, 0 further. Other values: 1 equal, 0 not. Mean over keys. Jyotish compares lagna, Moon sign, janma nakshatra and Mahadasha between birth-time sources. |
 | Self-observer `A_so` | 0.3 | Anima / Animus polarity: `max(0, 1 − |self − observer| / 0.5)` on the normalised polarity scale. Needs `observation.polarity_range`. |
-| Cross-module `A_x` | 0.2 | Pairs in `tables.cross_checks`. Each key is normalised; for direction −1 the second is flipped; `A = 1 − |u − v|`; weighted mean over pairs. Both modules of a pair receive it. |
-| Cross-exam `A_div` | 0.3 | `exp(−S_m / 3)`, `S_m` = sum of the severities of `consistency.divergences` that name module *m*; a divergence with an `explanation` counts at 0.5 of its severity. A module in `consistency.checked_modules` with no divergence scores 1. |
+| Cross-module `A_x` | 0.2 | Pairs in `tables.cross_checks`. Each key is normalised; for direction −1 the second is flipped; `A = 1 − |u − v|`; weighted mean over pairs. Both modules of a pair receive it. A pair whose `consistency_group` the consistency module also compares is counted once: it is skipped when `consistency.score.<exam>` is present for every exam in its `consistency_exams` (the shared evidence then enters only through `A_div`; decisions council, `docs/audit/decisions-council/resolution.md` §4, proposed). |
+| Cross-exam `A_div` | 0.3 | `exp(−S_m / 3)`, `S_m` = sum of the `magnitude`s of the `consistency.divergences` whose `items[].exam` include module *m* (PASQ exams count for PAS); a divergence with an `explanation` counts at 0.5 of its magnitude. A module is checked when its exam carries `consistency.score.<exam>` (`docs/modules/consistency.md` §5; there is no `consistency.checked_modules`); a checked module with no divergence scores 1. |
 
 Cross-check pairs:
 
-| a | b | Direction | Normalisation | Weight | Basis |
-|---|---|---|---|---|---|
-| `qcae.cognitive` | `raadsr.social_relatedness` | −1 | a: (x − 19) / 57; b: x / (2 · 31), so the cut point sits at 0.5 | 1.0 | OBJECTIVE 2.7: low cognitive empathy is the autistic signature and cross-checks RAADS-R |
-| `anima_animus.polarity.self` | `anima_animus.input.presentation` | +1 | a: polarity range, feminine high; b: (p − 1) / 6 | 0.5 | both are the self's masculine-feminine position |
+| a | b | Direction | Normalisation | Weight | `consistency_group` | Basis |
+|---|---|---|---|---|---|---|
+| `qcae.cognitive` | `raadsr.social_relatedness` | −1 | a: (x − 19) / 57; b: x / (2 · 31), so the cut point sits at 0.5 | 1.0 | `qcae_cognitive-raadsr_social_relatedness` (exams qcae, raadsr) | OBJECTIVE 2.7: low cognitive empathy is the autistic signature and cross-checks RAADS-R |
+| `anima_animus.polarity.self` | `anima_animus.input.presentation` | +1 | a: polarity range, feminine high; b: (p − 1) / 6 | 0.5 | `anima_presentation-aacs_self` (exams anima_animus, aacs) | both are the self's masculine-feminine position |
 
 With no agreement available, `K_m` = 0.5.
 
-`consistency.divergences` is read in either of two shapes: a list of
-`{items, modules, severity 0-1, explanation}`, or a summary `{count, severity}` (then
-`S = count · severity` for every checked module).
+`consistency.divergences` is the consistency module's list (`docs/modules/consistency.md` §5):
+each divergence has `items` (with `exam`), `magnitude` 0-1 and, once given, `explanation`. A
+summary `{count, severity}` is still read (then `S = count · severity` for every checked
+module).
 
 ### 2.5 Confidence `Q_m`
 
@@ -175,10 +176,10 @@ ago keeps half its confidence.
 
 ### 2.6 Journal
 
-The subject's own writing (journal entries, blog posts) is read through `journal.word_count`,
-`journal.entry_count` and `journal.span_days`. These names are placeholders until the journal
-pipeline settles its keys; the map reads them through `tables.journal`, so a rename is a table
-edit. Journal fidelity uses coverage from word volume, retakes from the span of writing,
+The subject's own writing (journal entries, blog posts) is read through `journal.words`,
+`journal.entries_count` and `journal.span_days`, the producer's names (`python3 -m intake stats
+--journal`, `docs/modules/intake.md` §9.7; decisions council §6). The map reads them through
+`tables.journal`, so a rename is a table edit. Journal fidelity uses coverage from word volume, retakes from the span of writing,
 consistency 0.5, confidence 0.70.
 
 ### 2.7 Borderline
@@ -380,10 +381,12 @@ fall as dissolving.
 
 ### 3.4 Per-module gating
 
-A module with no data contributes nothing. Every rule in every map that reads a module's keys is
-applied only when `clarity.gate.<module>` is true; when the gate is closed, the parameters that
-module would set keep the map's `default`, and each map's defaults are the null contribution
-(weight 0, no shape, no voice), not a typical value.
+A module with no data contributes nothing. The gate is applied once, in the Yesod gather
+(`modules/descent`, `yesod_gather()`): when `clarity.gate.<module>` is false, the vessel puts no
+key in the gather and is listed under `closed`, so no map can read it. Map rules may keep their
+`clarity.gate.*` conditions; they read surround keys and are harmless. When the gate is closed,
+the parameters that module would set keep the map's `default`, and each map's defaults are the
+null contribution (weight 0, no shape, no voice), not a typical value.
 
 **The soul with Jyotish only** (`sample_jyotish_only.json`, total 0.089, stage membrane):
 
@@ -554,7 +557,10 @@ crown, wings, horns, a second head, a tail, a serpent coil, a glyph inscribed on
 part sits on one or more **body zones**. Each zone corresponds esoterically to one station of the
 Tree of Life on the body of Adam Kadmon, and through it to the module that occupies that station
 in `docs/audit/tree-of-life.md`. Every module reaches every zone through a floor, so no module
-ever stops mattering anywhere on the body; its own zones it carries strongly.
+ever stops mattering anywhere on the body; its own zones it carries strongly. As ruled
+(`docs/audit/council/resolution.md` §5.1): the floor (0.04) and the `*` shares are the
+surrounding light; they carry each vessel's fidelity, not its values. The owner shares are the
+yosher figure. Every value reaches the body through the Yesod gather.
 
 All of it is in `tables.body` of `maps/clarity.json`.
 
@@ -562,8 +568,8 @@ All of it is in `tables.body` of `maps/clarity.json`.
 
 | Scheme | Source (lexicon `access`) | Status | Used for |
 |---|---|---|---|
-| Sefirot on the body (Adam Kadmon) | Tikkunei Zohar, second introduction, *Patach Eliyahu* (recall): Chesed right arm, Gevurah left arm, Tiferet the body, Netzach and Hod the two thighs, Yesod the sign of the covenant, Malkhut the mouth, Chokhmah the brain, Binah the heart; Cordovero, *Pardes Rimonim*; Kircher, *Oedipus Aegyptiacus* (1652) figure of the sefirotic man (recall) | sourced | The primary scheme: owners of every zone |
-| Module stations | `docs/audit/tree-of-life.md`: Keter the subject's inputs, Chokhmah Jyotish, Binah PAS, Chesed QCAE, Gevurah RAADS-R, Tiferet Borderline, Netzach SOI-R, Hod chat and journal intake, Yesod Anima / Animus, Malkhut the rendered soul, Da'at the consistency check | sourced (project) | Maps each sefirah to a module row |
+| Sefirot on the body (Adam Kadmon) | Tikkunei Zohar 17a, second introduction, *Patach Eliyahu* (full text; confirmed "mocha chokhmah", "Binah libba", "Malkhut peh"): Chesed right arm, Gevurah left arm, Tiferet the body, Netzach and Hod the two thighs, Yesod the sign of the covenant, Malkhut the mouth, Chokhmah the brain, Binah the heart; Cordovero, *Pardes Rimonim*. Kircher's figure is replaced (the Lurianic tree, owner decision 1) | sourced | The primary scheme: owners of every zone |
+| Module stations | `docs/audit/tree-of-life.md`: Keter the subject's inputs, Chokhmah Jyotish, Binah PAS, Chesed QCAE, Gevurah RAADS-R, Tiferet Borderline (and the relay), Netzach SOI-R, Hod chat and journal intake (and the text analysis), Yesod Anima / Animus (and the gather), Malkhut the rendered soul, Da'at the consistency check; the Universal Profile is the vessels, not Malkhut | sourced (project) | Maps each sefirah to a module row. The `journal` row is Hod (journal and chat intake); it is named `hod` if the owner accepts `docs/audit/architecture-council/resolution.md` §6 item 6 |
 | Kalapurusha (Jyotish) | Brihat Parashara Hora Shastra ch. 4, the limbs of Kalapurusha (recall): Mesha head, Vrishabha face, Mithuna arms and shoulders, Karka heart, Simha belly, Kanya waist, Tula lower belly, Vrischika genitals, Dhanu thighs, Makara knees, Kumbha calves, Meena feet | sourced | Raises the Jyotish row in the zones its chart occupies (3.7.4) |
 | Zodiacal melothesia | Manilius, *Astronomica* IV (recall) | sourced | Noted alternative, not used (3.7.3) |
 | Planetary organs | Ptolemy, *Tetrabiblos* III.12 (recall): Saturn right ear, spleen, bladder, bones; Jupiter lungs, arteries, seed; Mars left ear, kidneys, veins, genitals; Sun eyes, brain, heart, right side; Venus liver, flesh; Mercury tongue, speech, bile, buttocks; Moon stomach, belly, womb, left side | sourced | Where a planetary or metal glyph is inscribed on the body (3.7.5) |
@@ -580,7 +586,7 @@ present (case 1 0.070, case 2 0.231, case 3 0.785). `*` is a uniform share over 
 | `crown` | Keter | `*` 1.0 | sourced | Keter the crown; its occupant is the subject's inputs to every module, so every row owns it equally |
 | `head_right` | Chokhmah | jyotish 1.0 | sourced | Chokhmah the right brain of Adam Kadmon |
 | `head_left` | Binah | pas 1.0 | sourced | Binah the left brain |
-| `face` | Malkhut (mouth), with Hod | `*` 0.6, journal 0.4 | proposed | *Patach Eliyahu*: Malkhut the mouth, which receives every station; speech is Hod's articulation (audit 3.1) |
+| `face` | Malkhut (mouth), with Hod | `*` 0.6, journal 0.4 | proposed | *Patach Eliyahu*: Malkhut the mouth, which receives every station through Yesod; speech is Hod's articulation (audit 3.1); Malkhut's aspect toward Netzach and Hod in the union (*Pardes Rimonim* 8:23, confirmed). Fidelity weights delivered through the gather |
 | `throat` | Da'at | daat 1.0 | proposed | Da'at drawn at the throat or nape in later diagrams (recall) |
 | `chest` | Tiferet, with Binah | borderline 0.7, pas 0.3 | sourced | *Patach Eliyahu*: Tiferet the body; "Binah is the heart" |
 | `back` | Tiferet between Chesed and Gevurah | borderline 0.5, qcae 0.25, raadsr 0.25 | proposed | The back of the Tiferet torso; the shoulder blades join the two arms |
@@ -590,8 +596,8 @@ present (case 1 0.070, case 2 0.231, case 3 0.785). `*` is a uniform share over 
 | `loins` | Yesod | anima_animus 1.0 | sourced | *Patach Eliyahu*: Yesod the sign of the covenant |
 | `right_leg` | Netzach | soir 1.0 | sourced | *Patach Eliyahu*: Netzach the right thigh |
 | `left_leg` | Hod | journal 1.0 | sourced | *Patach Eliyahu*: Hod the left thigh |
-| `tail` | Yesod into Malkhut | anima_animus 0.6, `*` 0.4 | proposed | The base of the spine, where Yesod passes into Malkhut; for tails, coils and roots |
-| `feet` | Malkhut | `*` 0.6, soir 0.2, journal 0.2 | proposed | Malkhut the feet on the earth in Adam Kadmon diagrams; the Netzach and Hod legs run into them |
+| `tail` | Yesod into Malkhut | anima_animus 0.6, `*` 0.4 | proposed | The base of the spine, where Yesod passes into Malkhut by the channel Tav (path 10); for tails, coils and roots |
+| `feet` | Malkhut | `*` 0.6, soir 0.2, journal 0.2 | proposed | Malkhut the feet on the earth in Adam Kadmon diagrams; Malkhut's aspect toward Netzach and Hod in the union (*Pardes Rimonim* 8:23, confirmed; the Ari tree has no Netzach-Malkhut or Hod-Malkhut path). Fidelity weights delivered through the gather |
 | `envelope` | Binah (the palace) and Malkhut | pas 0.4, `*` 0.6 | proposed | The space and walls around the body: vessel, halo, orbit, flames; Binah is the palace that gives form (audit 1.1) |
 
 Malkhut, the rendered soul, is the whole figure; it shows in the zones as the uniform shares in
@@ -603,7 +609,8 @@ Malkhut, the rendered soul, is the whole figure; it shows in the zones as the un
   *Patach Eliyahu* says "Binah is the heart". Both are used: PAS owns `head_left` and takes 0.3
   of `chest` beside Tiferet's 0.7.
 - **Malkhut: mouth or feet.** *Patach Eliyahu* has the mouth; the standing figure has the feet.
-  Both are used, each as a uniform share: Malkhut receives every station.
+  Both are used, each as a uniform share: Malkhut receives every station through Yesod and faces
+  all six (*Pardes Rimonim* 8:23).
 - **Da'at's place.** Da'at has no limb in *Patach Eliyahu*; the throat is taken from later
   diagrams (proposed).
 - **Kalapurusha against Manilius.** Manilius gives Taurus the neck, Leo the flanks and back,
@@ -640,7 +647,8 @@ Every module carries at least 0.04 of every zone; a module's own zone carries 0.
 
 **Kalapurusha boost.** For each chart point the sign gives zone shares
 (`tables.body.kalapurusha.signs`, e.g. Dhanu: right_leg 0.5, left_leg 0.5). Point weights: Asc 2,
-Moon 2, Sun, Mars, Mercury, Jupiter, Venus, Saturn 1 each, Rahu and Ketu 0.5. Without
+Moon 2, Sun, Mars, Mercury, Jupiter, Venus, Saturn 1 each, Rahu and Ketu 0.5. The positions are
+the gathered `jyotish.positions.*` (Chokhmah's route, Chet, Resh, Tav). Without
 `jyotish.positions.*` the resolver falls back to `jyotish.lagna` for Asc and
 `jyotish.moon_sign` for the Moon. Occupancy
 `o(z)` is the weighted sum; the Jyotish row gains `0.12 · o(z) / max o`, then each column is
@@ -786,14 +794,19 @@ Schema: `modules/visualizer/schema/profile.schema.json` (JSON Schema 2020-12).
       "history":     [ { "observation": { }, "values": { } } ],
       "extra":       { }
     },
+    "subject": { },
     "journal": { },
+    "intake": { },
     "consistency": { }
   }
 }
 ```
 
 - Modules: `jyotish`, `pas`, `qcae`, `raadsr`, `soir`, `anima_animus`, `borderline`, `symbol`,
-  plus the open objects `journal` and `consistency`. Every module and every value is optional.
+  plus the open objects `subject` (Keter's inputs), `journal`, `intake` (owned by the Hod
+  analyser, `docs/audit/architecture-council/resolution.md` §5.4) and `consistency`. Every module
+  and every value is optional. This is the format of the Universal Profile store's
+  `snapshot(subject, as_of)`; outputs read it only through the Yesod gather (section 6).
 - `values` keys are the full dotted profile keys, as the Jyotish engine writes them under its
   `profile` key (`modules/jyotish/jyotish.py`).
 - `observation` is the latest take; it requires `observed_at`, `confidence`, `retake_count` and
@@ -807,11 +820,17 @@ Schema: `modules/visualizer/schema/profile.schema.json` (JSON Schema 2020-12).
 - `history` holds earlier takes, oldest first, with their values. Retakes and retest agreement
   read it.
 - `extra` carries module output that is not a profile key (the engine's `current` block and Sade
-  Sati cycles).
-- `journal` and `consistency` are open objects owned by their pipelines. The clarity map reads
-  `journal.word_count`, `journal.entry_count`, `journal.span_days`, `consistency.divergences`
-  and `consistency.checked_modules`; both samples keep the same `observation` / `values` layout
-  for them.
+  Sati cycles). The Jyotish `extra` is part of Chokhmah's vessel: the gather reads it as
+  `jyotish.extra.*` (`jyotish.extra.current.pratyantardasha_window`, `jyotish.extra.mahadashas`
+  …). Other modules' `extra` does not descend.
+- The observation's scale fields (`aggregation`, `form`, `polarity_range`,
+  `polarity_feminine_high`, `type_range`, `value_range`, `test_form`, `chart`,
+  `birth_time_uncertainty_min`, `birth_time_sources`, `ayanamsa`, `as_of`; for Hod `model`,
+  `codebook_version`, `coverage`) travel with the values as the gather's `measure`.
+- `journal`, `intake` and `consistency` are open objects owned by their pipelines. The clarity
+  map reads `journal.words`, `journal.entries_count`, `journal.span_days`,
+  `consistency.divergences` and `consistency.score.<exam>`; the samples keep the same
+  `observation` / `values` layout for them.
 
 ### 4.2 Keys and ranges in the schema
 
@@ -828,34 +847,36 @@ Schema: `modules/visualizer/schema/profile.schema.json` (JSON Schema 2020-12).
 
 ### 4.3 Names and ranges the documents leave open
 
-Names proposed here (the schema accepts them; the owner may rename):
+Names proposed here and the decisions council's rulings on them (`docs/audit/decisions-council/resolution.md`
+§6; every ruling is proposed until the owner ratifies it):
 
-| Key | Proposed | Why |
+| Key | Name | Why |
 |---|---|---|
-| PAS formula string | `pas.formula` | `docs/modules/pas.md` names "the full PAS formula string" but no key |
-| `borderline.ampd.*` | `identity`, `self_direction`, `empathy`, `intimacy`, `negative_affectivity`, `antagonism`, `disinhibition` | Section III axes, no sub-key names |
-| `borderline.icd11.*` | `severity`, `borderline_pattern` | no sub-key names |
-| `borderline.cptsd.*` | `affect_regulation`, `negative_self_concept`, `relationship_difficulty` | no sub-key names |
-| `borderline.bollas.*` | snake case of the nine construct names without a leading "The": `turbulence_as_primary_object`, `borderline_objects`, `widening_gyre`, `merger_through_affliction`, `fullness_and_emptiness`, `screen_objects_and_the_contractual_false_self`, `vertiginous_self`, `catastrophe_affinity`, `retreat_and_return` | lexicon conditions use the construct names; the slug rule makes them match |
-| `borderline.features.*` | `1` … `24`, numbered as in the module's feature table | lexicon conditions start with the number ("4 Intense moods: high") |
-| `borderline.states.*` | `anxiety`, `narcissistic`, `ptsd`, `cptsd`, `depressive`, `dissociative`, `autistic_overlap` | examples in the document, no names |
-| `journal.*` | `word_count`, `entry_count`, `span_days` | journal pipeline not settled |
-| `consistency.*` | `divergences`, `checked_modules` | cross-exam check not settled |
+| PAS formula string | `pas.formula`, `'<NL>(<nine symbols>)'` plus marks (ratified by the council) | `docs/modules/pas.md` names "the full PAS formula string" but no key |
+| `borderline.ampd.*` | `identity`, `self_direction`, `empathy`, `intimacy`, `negative_affectivity`, `antagonism`, `disinhibition` (ratified) | Section III axes, no sub-key names |
+| `borderline.icd11.*` | `severity`, `pattern.1` … `pattern.9`, `pattern.count`, `pattern.score` (ruled; `pattern.score` replaces `borderline_pattern`) | a leaf and a parent cannot share the name `pattern` in the scene nest |
+| `borderline.cptsd.*` | the ITQ names: `ptsd`, `affect_dysregulation`, `negative_self_concept`, `disturbed_relationships`, `impairment` (ruled) | the International Trauma Questionnaire's own names |
+| `borderline.bollas.*` | snake case of the nine construct names without a leading "The": `turbulence_as_primary_object`, `borderline_objects`, `widening_gyre`, `merger_through_affliction`, `fullness_and_emptiness`, `screen_objects_and_the_contractual_false_self`, `vertiginous_self`, `catastrophe_affinity`, `retreat_and_return`, plus `total` (ratified) | lexicon conditions use the construct names; the slug rule makes them match |
+| `borderline.features.*` | `1` … `24`, numbered as in the module's feature table (ratified) | lexicon conditions start with the number ("4 Intense moods: high") |
+| `borderline.states.*` | `anxiety`, `narcissistic`, `ptsd`, `cptsd`, `depressive`, `dissociative`, `autistic_overlap` (ratified) | examples in the document, no names |
+| `journal.*` | the producer's names: `words`, `entries_count`, `span_days` and the rest of `docs/modules/intake.md` §9.7 (ruled) | the intake CLI emits them |
+| `intake.*` | as `docs/audit/architecture-council/resolution.md` §5.4 | the Hod analyser |
+| `consistency.*` | the module's names (`docs/modules/consistency.md` §5): `divergences` (with `magnitude`, `items[].exam`), `count`, `unexplained`, `severity`, `score.total`, `score.<exam>` …; no `checked_modules` (ruled) | the cross-exam check emits them |
 
 Ranges left out of the schema (the resolver normalises them from observation metadata or from
 `tables.key_ranges`):
 
 | Key | Open point | How the resolver normalises |
 |---|---|---|
-| `soir.*` | sum or average, 9- or 5-point | `observation.aggregation` and `form`: average 1-9 or 1-5; sum facets 3-27 or 3-15, global 9-81 or 9-45 |
-| `anima_animus.polarity.self`, `.observer` | AACS scale and sign convention | `observation.polarity_range`, `polarity_feminine_high` |
+| `soir.*` | ruled: average, 9-point by default (facet = mean of its three items, global = mean of nine; 5-point accepted and recorded) | `observation.aggregation` and `form`: average 1-9 or 1-5; sum facets 3-27 or 3-15, global 9-81 or 9-45 |
+| `anima_animus.polarity.self`, `.observer` | ruled: TMF 1-7, feminine high (1 very masculine … 7 very feminine; normalised (mean − 1) / 6); neutral band raw 3.5-4.5 | `observation.polarity_range`, `polarity_feminine_high` |
 | `anima_animus.polarity.gap` | as above | ± the polarity span |
 | `anima_animus.type.*` | SL-TDI score range | `observation.type_range` |
 | `anima_animus.anima.stage.*`, `.animus.stage.*` | spread scale | read as shares; normalised by the spread's sum |
-| `borderline.coordinate`, `.dsm.1-9`, every vector and weight | no formula or range | `observation.value_range`, else 0-1 |
-| `pas.normal_level` | rounded or unrounded | number, not normalised |
-| `pas.digit_symbol` | l/m/h (charts) or u/c (prose) | string; ladder l+ l m h h+ for retest agreement |
-| `qcae.split` | sign direction | −1 to 1, read as cognitive minus affective |
+| `borderline.coordinate`, `.dsm.1-9`, every vector and weight | ruled: coordinate = Σ w_k·s_k / Σ w_k over the components present, 0-1, higher = more borderline (weights in `docs/audit/decisions-council/rulings.json`) | `observation.value_range` [0, 1], else 0-1 |
+| `pas.normal_level` | ruled: unrounded NL29 to one decimal; deviations read against `round_half_up` of it | number, not normalised |
+| `pas.digit_symbol` | ruled: l+ l m h h+ (the charts); prose u/c not stored | string; ladder l+ l m h h+ for retest agreement |
+| `qcae.split` | ruled: `(cog − 19)/57 − (aff − 12)/36`, positive = cognitive higher | −1 to 1 |
 
 ---
 
@@ -870,7 +891,7 @@ Schema: `modules/visualizer/schema/scene.schema.json`.
   "resolved_at": "...", "maps": { "clarity.json": "<hash>", "...": "..." },
   "sky": { }, "metal": { }, "form": { }, "motion": { }, "style": { },
   "clarity": { "total": 0.757, "curve": 0.962, "emergence": 4.53, "emergence_stage": 4, "emergence_name": "figure", "gate": { }, "...": "..." },
-  "explain": { "<ns>.<param>": { "map": "...", "rule": 3, "status": "proposed", "basis": "...", "inputs": [ ], "value": 0 } },
+  "explain": { "<ns>.<param>": { "map": "...", "rule": 3, "status": "proposed", "basis": "...", "inputs": [ { "key": "...", "route": [17, 9, 10], "letters": ["Lamed", "Resh", "Tav"], "station": "chesed" } ], "value": 0 } },
   "symbols": [ { "id": "...", "via": { }, "status": "...", "values": { } } ],
   "unresolved": [ { "where": "...", "expression": "...", "reason": "..." } ]
 }
@@ -881,9 +902,14 @@ Schema: `modules/visualizer/schema/scene.schema.json`.
 - `sky`, `metal`, `form`, `motion`, `style` are open objects; each carries a `$comment`
   naming its map.
 - `clarity` is fully specified, generated from the clarity map's parameter list.
-- `explain` backs the "explain this colour/sound" view of OBJECTIVE section 4.
+- `explain` backs the "explain this colour/sound" view of OBJECTIVE section 4. Each entry of
+  `explain[...].inputs` carries the key's `route` (channel numbers ending in 10, Tav), its
+  `letters` and its `station`, from the gather (`Gather.route(key)`): Malkhut naming each
+  station. Scene parameters read as inputs carry no route.
 - `symbols` is `symbol.active` with each symbol's stored `values`.
-- `unresolved` lists binding conditions and expressions the resolver could not evaluate.
+- `unresolved` lists binding conditions and expressions the resolver could not evaluate, and the
+  gather's refusals (a key whose namespace has no station, or a Malkhut namespace offered as a
+  source).
 
 ---
 
@@ -891,21 +917,39 @@ Schema: `modules/visualizer/schema/scene.schema.json`.
 
 ### 6.1 Steps
 
-1. **Load the snapshot** and keep only observations with `observed_at` on or before `as_of`
-   (the timeline scrubber resolves the same profile at earlier dates).
-2. **Evaluate symbol bindings.** For every lexicon entry and binding whose dimension's module is
-   present, evaluate the condition (section 6.4) against the snapshot. Matches become
-   `symbol.active` with `via` and `status`. A computed list replaces a stored one.
-3. **Apply the maps in fixed order:**
-   **clarity → sky → metal → form → motion → clarity (compose phase) → style.**
-4. **Assemble the scene,** record `explain` for every parameter set, and validate against
-   `scene.schema.json`.
+The descent (`docs/audit/architecture-council/resolution.md` §2; `modules/descent`):
+load (snapshot at as-of) → letters → **Da'at** (clarity main phase) → **Tiferet relay** →
+**Yesod gather** → sky → metal → form → motion → familiar → clarity compose → style.
+
+1. **Load the snapshot** at `as_of` from the Universal Profile store (`snapshot(subject, as_of)`,
+   profile.schema.json format). The gather keeps only observations with `observed_at` on or
+   before `as_of` (the timeline scrubber resolves the same profile at earlier dates) and refuses
+   a snapshot dated after it.
+2. **Letters: evaluate symbol bindings.** For every lexicon entry and binding whose dimension's
+   module is present, evaluate the condition (section 6.4) against the snapshot. Matches become
+   `symbol.active` with `via` and `status`. A computed list replaces a stored one. Each binding
+   travels with the route of the station of its key (`via.key`).
+3. **Da'at: the clarity main phase** (the masach) reads vessel metadata and sets
+   `clarity.gate.*`, the fidelities and the other main-phase `clarity.*` keys.
+4. **Tiferet relay** (`tiferet_relay()`): forwards `subject.*`, `consistency.*` and Da'at's
+   `clarity.*` (Bet), `jyotish.*` and `jyotish.extra.*` (Chet), `pas.*` (Yod), `qcae.*` (Lamed),
+   `raadsr.*` (Nun) and `borderline.*`, intact, never merged.
+5. **Yesod gather** (`yesod_gather()`): as-of; gates applied once; adds `soir.*` (Tzadi),
+   `intake.*` and `journal.*` (Qof), `anima_animus.*` and `symbol.active`; stamps each key's
+   route (ending in Tav, 10); carries the scale fields as `measure`; refuses unknown and Malkhut
+   namespaces. `descend()` runs steps 1-5 and is what every output calls.
+6. **Apply the maps in fixed order:**
+   **sky → metal → form → motion → familiar → clarity (compose phase) → style.**
+7. **Assemble the scene,** record `explain` for every parameter set (with each input's route),
+   and validate against `scene.schema.json`.
 
 ### 6.2 Why this order
 
-- **Clarity first.** It reads only profile values, observation metadata and `symbol.active`,
-  never another namespace, and every other namespace reads its gates and multipliers. Running it
-  first means every map sees the final clarity values and the gates before it reads a module.
+- **Clarity first.** Its main phase is Da'at's: it reads only profile values, observation
+  metadata and `symbol.active`, never another namespace, and every other namespace reads its
+  gates and multipliers. Reading vessel metadata is the masach's reading, not a Malkhut read; its
+  results reach the scene through the relay and the gather. Running it first means every map
+  sees the final clarity values and the gates before it reads a module.
 - **Sky** next: it reads Jyotish and clarity only, and its colours are the environment the metal
   reflects.
 - **Metal** reads Jyotish, clarity and sky (the reflected environment).
@@ -924,6 +968,11 @@ Schema: `modules/visualizer/schema/scene.schema.json`.
 
 A map may read its own namespace and any namespace earlier in the order; a reference to a later
 namespace is a load error. `previous.<ns>.<param>` reads the previous snapshot's scene.
+
+A profile key is readable only as a gathered key. Any other access to `profile.modules[m]` is the
+provenance view (`Provenance.of(namespace)`: `ruling.provenance_fields` of
+`modules/structure/tree.json` plus station and route; it raises on anything else), and a key
+with no route is listed in `scene.unresolved`.
 
 ### 6.3 Map semantics and expression grammar
 
@@ -961,7 +1010,7 @@ list    := "[" ( expr ( "," expr )* )? "]"
 call    := name "(" ( expr ( "," expr )* )? ")"
 ```
 
-- A dotted name is a profile key (`jyotish.mahadasha`), a scene parameter (`clarity.total`,
+- A dotted name is a gathered profile key (`jyotish.mahadasha`), a scene parameter (`clarity.total`,
   `sky.moon_colour`), `previous.<parameter>`, or a table path `tables.<name>....` of the map
   being run.
 - Arithmetic on null gives null. Comparisons with null are false. `==` on strings is exact.
@@ -985,7 +1034,7 @@ call    := name "(" ( expr ( "," expr )* )? ")"
 | `active('symbol_id')` | true if the symbol is in `symbol.active` |
 | `symbol_values('symbol_id')` | the symbol's stored `values` |
 | `coverage('m')`, `retakes('m')`, `consistency('m')`, `confidence('m')`, `fidelity('m')` | section 2 |
-| `birth_time_uncertainty()` | `jyotish.observation.birth_time_uncertainty_min`, default 15 |
+| `birth_time_uncertainty()` | the gather's `measure.jyotish.birth_time_uncertainty_min`, default 15 |
 | `symbol_clarity()` | the `clarity.symbol` object (section 3.5) |
 | `local('m')`, `local_saturation('m')` | section 3.1 |
 | `daat()` | F_daat (section 3.7.2) |
@@ -1024,8 +1073,8 @@ symbol.
 ### 6.5 Pseudocode
 
 ```
-resolve(snapshot, lexicon, maps, previous_scene=None):
-    profile = filter_observations(snapshot, as_of=snapshot.as_of)
+resolve(store, subject, as_of, lexicon, maps, previous_scene=None):
+    snapshot = store.snapshot(subject, as_of)            # profile.schema.json
 
     active, unresolved = [], []
     for entry in lexicon:
@@ -1034,25 +1083,29 @@ resolve(snapshot, lexicon, maps, previous_scene=None):
             hit, key = eval_condition(b.dimension, b.condition, profile)
             if hit is None: unresolved.append((entry.id, b))
             elif hit: active.append({id: entry.id, via: {dimension, condition, key}, status: b.status})
-    profile.symbol.active = active
+    # active = bind(snapshot): the letters
 
-    scene = {sky: {}, metal: {}, form: {}, motion: {}, style: {}, clarity: {}, explain: {}}
-    passes = [("clarity", "main"), ("sky", "main"), ("metal", "main"), ("form", "main"),
-              ("motion", "main"), ("clarity", "compose"), ("style", "main")]
+    daat = clarity_main(snapshot)                        # Da'at: clarity.* (gates, fidelities)
+    g = descend(snapshot, tree, lexicon, as_of)          # relay + gather (modules/descent)
+    unresolved += g.unresolved
+    scene = {sky: {}, metal: {}, form: {}, motion: {}, style: {}, clarity: daat, explain: {}}
+    passes = [("sky", "main"), ("metal", "main"), ("form", "main"), ("motion", "main"),
+              ("familiar", "main"), ("clarity", "compose"), ("style", "main")]
     for ns, phase in passes:
         m = maps[ns]
         if phase == "main":
             for p in expand_wildcards(m.parameters): put(scene, p.name, p.default)
         for i, rule in enumerate(m.rules):
             if rule.get("phase", "main") != phase: continue
-            env = Env(profile, scene, previous_scene, m.tables, readable=namespaces_up_to(ns))
+            env = Env(g, scene, previous_scene, m.tables, readable=namespaces_up_to(ns))
             if not truthy(eval(rule.when or "true", env)): continue
             for name, rhs in rule.set.items():
                 v = eval(rhs, env) if is_expression(rhs) else rhs
                 if v is None: continue
                 put(scene, name, coerce(v, param_type(m, name)))
                 scene.explain[name] = {map: ns, rule: i, status: rule.status, basis: rule.basis,
-                                       inputs: names_read(rhs) + names_read(rule.when), value: v}
+                                       inputs: [{key: k, route: g.route(k)} for k in
+                                                names_read(rhs) + names_read(rule.when)], value: v}
 
     scene.symbols = [a + {values: lexicon[a.id].values} for a in active]
     scene.unresolved = unresolved
@@ -1060,9 +1113,10 @@ resolve(snapshot, lexicon, maps, previous_scene=None):
     return scene
 ```
 
-The fidelity functions (section 2) used by `coverage()` … `fidelity()` read only
-`profile.modules[m].observation`, `values`, `key_meta`, `history`, and
-`profile.modules.consistency` / `journal`.
+The fidelity functions (section 2) used by `coverage()` … `fidelity()` are the clarity main
+phase (Da'at) and read only `snapshot.modules[m].observation`, `values`, `key_meta`,
+`history`, and `snapshot.modules.consistency` / `journal`. Every map after it reads the gather
+`g`; vessel identity only through `g.provenance()`.
 
 ---
 

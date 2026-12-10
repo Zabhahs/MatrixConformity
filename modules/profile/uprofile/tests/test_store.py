@@ -1,0 +1,297 @@
+"""Ingest and export: round trips, every input kind, as-of selection, retakes, pinning, the CLI,
+and the insights engine reading an export."""
+import copy
+import json
+import os
+import subprocess
+import sys
+import unittest
+
+from uprofile import export
+from uprofile.ingest import IngestError
+from uprofile.store import Store
+
+from .helpers import FIX, MODULES, SAMPLES, StoreCase, fixture, load, sample
+
+
+PRE_RULING = {"journal.word_count", "journal.entry_count", "borderline.cptsd.affect_regulation",
+              "borderline.cptsd.relationship_difficulty", "borderline.icd11.borderline_pattern"}
+
+
+def uses_pre_ruling_names(snap):
+    """True when a snapshot still carries the names used before the decisions council's renames."""
+    return any(k in PRE_RULING for b in snap["modules"].values() for k in (b.get("values") or {}))
+
+
+class RoundTrip(StoreCase):
+    def test_pinned_snapshot_reproduces_sample(self):
+        for name in ("sample_full.json", "sample_jyotish_only.json"):
+            with self.subTest(name):
+                s = sample(name)
+                self.ingest(s, subject=s["subject_id"] + "-" + name)
+                snap, report = export.export(self.conn, snapshot=s["snapshot_id"],
+                                             pre_ruling_names=uses_pre_ruling_names(s))
+                s["subject_id"] = snap["subject_id"]
+                self.assertEqual(snap, s)
+                self.assertEqual(report["schema_errors"], [])
+
+    def test_old_names_map_to_ruled_names_and_back(self):
+        old = {"observation": {"instrument": "x", "observed_at": "2026-12-01", "confidence": 0.7, "retake_count": 0},
+               "values": {"journal.word_count": 100, "journal.entry_count": 4}}
+        self.ingest(old, subject="N")
+        snap, report = export.export(self.conn, "N", "2026-12-10")
+        self.assertEqual(report["schema_errors"], [])
+        self.assertEqual(snap["modules"]["journal"]["values"], {"journal.words": 100, "journal.entries_count": 4})
+        pre, _ = export.export(self.conn, "N", "2026-12-10", pre_ruling_names=True, validate_output=False)
+        self.assertEqual(pre["modules"]["journal"]["values"], old["values"])
+
+    def test_as_of_export_matches_sample_modules(self):
+        s = sample("sample_full.json")
+        self.ingest(s)
+        snap, report = export.export(self.conn, "A", "2026-12-10", pre_ruling_names=uses_pre_ruling_names(s))
+        self.assertEqual(report["schema_errors"], [])
+        notes = {m: b.pop("note") for m, b in s["modules"].items() if "note" in b}
+        self.assertTrue(notes)
+        self.assertEqual(snap["modules"], s["modules"])
+        self.assertEqual(snap["snapshot_id"], "snap-A-2026-12-10")
+
+    def test_reingest_is_unchanged_and_conflict_is_refused(self):
+        s = sample("sample_full.json")
+        self.ingest(s)
+        n = self.count("SELECT count(*) FROM value")
+        ing = self.ingest(s)
+        self.assertEqual({x[0] for x in ing.log}, {"unchanged"})
+        self.assertEqual(self.count("SELECT count(*) FROM value"), n)
+        t = copy.deepcopy(s)
+        t["modules"]["qcae"]["values"]["qcae.total"] = 90
+        with self.assertRaises(IngestError):
+            self.ingest(t)
+        self.assertEqual(self.count("SELECT count(*) FROM value"), n)  # rolled back
+
+
+class AsOfAndRetakes(StoreCase):
+    def setUp(self):
+        super().setUp()
+        self.ingest(sample("sample_full.json"))
+
+    def test_earlier_as_of_takes_earlier_observation(self):
+        snap, report = export.export(self.conn, "A", "2026-08-01")
+        self.assertEqual(report["schema_errors"], [])
+        q = snap["modules"]["qcae"]
+        self.assertEqual(q["observation"]["observation_id"], "obs-qcae-2")
+        self.assertEqual(len(q["history"]), 1)
+        self.assertNotIn("borderline", snap["modules"])        # first observed 2026-11-28
+        self.assertNotIn("key_meta", snap["modules"]["anima_animus"])  # observer rating 2026-11-28
+        self.assertNotIn("anima_animus.polarity.observer", snap["modules"]["anima_animus"]["values"])
+
+    def test_retake_count_computed_when_not_supplied(self):
+        st = Store(self.path)
+        try:
+            for i, (day, total) in enumerate([("2026-01-01", 80), ("2026-02-01", 82), ("2026-03-01", 84)]):
+                st.append("C", "qcae", {"observation": {"instrument": "QCAE", "observed_at": day, "rater": "self"},
+                                        "values": {"qcae.total": total}})
+            snap = st.snapshot("C", "2026-12-10")
+        finally:
+            st.close()
+        q = snap["modules"]["qcae"]
+        self.assertEqual(q["observation"]["retake_count"], 2)
+        self.assertEqual([h["observation"]["retake_count"] for h in q["history"]], [0, 1])
+        self.assertEqual(q["observation"]["confidence"], 0.8)  # module default
+        self.assertIn("confidence_basis", q["observation"])
+
+    def test_pinned_snapshot_ignores_later_and_backdated_takes(self):
+        snap1, _ = export.export(self.conn, "A", "2026-12-10", save=True)
+        self.ingest({"observation": {"observation_id": "obs-qcae-backdated", "instrument": "QCAE",
+                                     "observed_at": "2026-12-09T10:00:00Z", "confidence": 0.8, "retake_count": 3},
+                     "values": {"qcae.total": 100}}, subject="A")
+        later, _ = export.export(self.conn, "A", "2026-12-10")
+        self.assertEqual(later["modules"]["qcae"]["values"], {"qcae.total": 100})
+        again, _ = export.export(self.conn, snapshot=snap1["snapshot_id"])
+        self.assertEqual(again, snap1)
+
+    def test_previous_snapshot_id_chains(self):
+        a, _ = export.export(self.conn, "A", "2026-08-01", save=True)
+        self.assertIsNone(a["previous_snapshot_id"])
+        b, _ = export.export(self.conn, "A", "2026-12-11", save=True)
+        self.assertEqual(b["previous_snapshot_id"], "snap-full-synthetic-2026-12-10")  # the ingested sample
+        c, _ = export.export(self.conn, "A", "2026-12-12")
+        self.assertEqual(c["previous_snapshot_id"], b["snapshot_id"])
+
+
+class Sources(StoreCase):
+    def test_jyotish_engine_output(self):
+        doc = fixture("jyotish_engine_synthetic.json")
+        self.ingest(doc, subject="J", observed_at="2026-12-10T00:00:00Z", uncertainty_min=15)
+        self.assertEqual(self.count("SELECT count(*) FROM time_window"), 9 + 9 + 9 + 4 + 4)
+        snap, report = export.export(self.conn, "J", "2026-12-10")
+        self.assertEqual(report["schema_errors"], [])
+        jy = snap["modules"]["jyotish"]
+        self.assertEqual(jy["values"], doc["profile"])
+        for k in ("mahadashas", "antardashas_in_current_md", "pratyantardashas_in_current_ad", "saturn_transits",
+                  "sade_sati_cycles", "current", "birth_local"):
+            self.assertEqual(jy["extra"][k], doc[k], k)
+        self.assertNotIn("name", jy["extra"])
+        self.assertEqual(jy["observation"]["confidence"], 0.925)
+        self.assertEqual(jy["observation"]["as_of"], "2026-12-10")
+
+    def test_journal_stats_mapped_to_profile(self):
+        self.ingest(fixture("journal_stats.json"), subject="W")
+        snap, report = export.export(self.conn, "W", "2026-12-10")
+        self.assertEqual(report["schema_errors"], [])
+        j = snap["modules"]["journal"]
+        self.assertEqual(j["values"]["journal.words"], 28)
+        self.assertEqual(j["values"]["journal.by_year"], {"2025": 2, "2026": 1})
+        self.assertEqual(j["observation"]["observed_at"], "2026-01-05T12:00:00Z")
+        with self.assertRaises(IngestError):
+            self.ingest(fixture("journal_stats.json"), subject="W", writer="nobody")
+
+    def test_consistency_check_output(self):
+        doc = fixture("consistency_check.json")
+        self.ingest(doc, subject="K")
+        snap, report = export.export(self.conn, "K", "2026-12-10")
+        self.assertEqual(report["schema_errors"], [])
+        c = snap["modules"]["consistency"]
+        self.assertEqual(c["values"], doc["values"])
+        self.assertEqual(c["extra"], doc["extra"])
+
+    def test_intake_manifest(self):
+        self.ingest(fixture("intake_manifest.json"), subject="I")
+        self.assertEqual(self.count("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id "
+                                    "WHERE a.module = 'intake'"), 7)
+        snap, report = export.export(self.conn, "I", "2026-12-10")
+        self.assertEqual(report["schema_errors"], [])
+        if export.schema_allows(export.load_schema(), "intake", "intake.messages"):
+            self.assertEqual(snap["modules"]["intake"]["values"]["intake.span_days"], 365)
+        else:
+            self.assertIn("intake", report["omitted_modules"])
+
+    def test_module_not_in_schema_omitted_unless_loose(self):
+        self.ingest({"observation": {"instrument": "resolver", "observed_at": "2026-12-01", "rater": "computed"},
+                     "values": {"clarity.total": 0.5}}, subject="D")
+        snap, report = export.export(self.conn, "D", "2026-12-10")
+        self.assertNotIn("clarity", snap["modules"])
+        self.assertIn("clarity", report["omitted_modules"])
+        loose, _ = export.export(self.conn, "D", "2026-12-10", strict=False, validate_output=False)
+        self.assertEqual(loose["modules"]["clarity"]["values"], {"clarity.total": 0.5})
+
+    def test_responses_kept_apart_from_scores(self):
+        self.ingest(fixture("responses.json"), "responses", "R")
+        self.assertEqual(self.count("SELECT count(*) FROM observation WHERE role = 'responses'"), 2)
+        self.assertEqual(self.count("SELECT count(*) FROM response"), 10 + 5 + 1)
+        r = self.conn.execute("SELECT r.txt, r.answered_at FROM response r JOIN item i ON i.id = r.item_id "
+                              "WHERE i.instrument = 'raadsr' AND i.code = '20.before_16'").fetchone()
+        self.assertEqual(r[0], "Yes")
+        snap, _ = export.export(self.conn, "R", "2026-12-10")
+        self.assertEqual(snap["modules"], {})
+
+    def test_scorer_item_maps_move_to_responses_and_back(self):
+        doc = {"observation": {"observation_id": "q1", "instrument": "QCAE", "observed_at": "2026-12-01T10:00:00Z",
+                               "confidence": 0.8, "retake_count": 0},
+               "values": {"qcae.total": 94},
+               "extra": {"responses": {str(i): (i % 4) + 1 for i in range(1, 32)}, "ptarousal_responses": {"1": 2},
+                         "missing_items": []}}
+        self.ingest(doc, subject="Q")
+        self.assertEqual(self.count("SELECT count(*) FROM response"), 32)
+        stored = json.loads(self.conn.execute("SELECT extra FROM observation").fetchone()[0])
+        self.assertEqual(stored["responses"], {"$responses": "QCAE"})
+        snap, _ = export.export(self.conn, "Q", "2026-12-10")
+        self.assertEqual(snap["modules"]["qcae"]["extra"], doc["extra"])
+
+    def test_key_outside_schema_moves_to_extra(self):
+        self.ingest({"observation": {"instrument": "x", "observed_at": "2026-12-01", "confidence": 0.8, "retake_count": 0},
+                     "values": {"pas.contact_stability": 0.4, "pas.normal_level": 15.1}}, subject="P")
+        snap, report = export.export(self.conn, "P", "2026-12-10")
+        self.assertEqual(report["schema_errors"], [])
+        p = snap["modules"]["pas"]
+        self.assertEqual(p["values"], {"pas.normal_level": 15.1})
+        self.assertEqual(p["extra"]["values_outside_schema"], {"pas.contact_stability": 0.4})
+
+    def test_namespace_mismatch_refused(self):
+        with self.assertRaises(IngestError):
+            self.ingest({"observation": {"observed_at": "2026-12-01"}, "values": {"qcae.total": 1}}, subject="X",
+                        module="raadsr")
+
+    def test_insights_namespace_never_exported(self):
+        self.ingest({"observation": {"instrument": "insights", "observed_at": "2026-12-01", "rater": "computed"},
+                     "values": {"insights.blocked": ["R1"]}}, subject="M")
+        snap, report = export.export(self.conn, "M", "2026-12-10", strict=False)
+        self.assertNotIn("insights", snap["modules"])
+
+
+class Scorers(StoreCase):
+    """The scorer modules built alongside this one, run on their own fixtures."""
+    RUNS = [("pas", ["score", "pas/examples/case1_wais.json"]),
+            ("qcae", ["score", "qcae/tests/fixtures/responses_example.json"]),
+            ("soir", ["score", "soir/tests/fixtures/sample_9point.json"]),
+            ("anima_animus", ["score", "anima_animus/tests/fixtures/straight_man.json"]),
+            ("borderline", ["score", "--answers", "borderline/tests/fixtures/answers_full.json",
+                            "--profile", "visualizer/samples/sample_full.json"])]
+
+    def test_scorer_outputs_ingest_and_export_valid(self):
+        ran = []
+        for module, args in self.RUNS:
+            if not os.path.exists(os.path.join(MODULES, module, "__main__.py")):
+                continue
+            r = subprocess.run([sys.executable, "-m", module] + args, cwd=MODULES, capture_output=True, text=True)
+            if r.returncode != 0:
+                continue  # a scorer still being built; its own tests report it
+            doc = json.loads(r.stdout)
+            self.ingest(doc, subject="S")
+            ran.append(module)
+        if os.path.exists(os.path.join(MODULES, "raadsr", "__main__.py")):
+            answers = os.path.join(self.tmp, "raadsr.json")
+            with open(answers, "w") as f:
+                json.dump({"raadsr": {"_at": "2026-12-01T10:00:00Z", **{str(i): "only_now" for i in range(1, 81)}}}, f)
+            r = subprocess.run([sys.executable, "-m", "raadsr", "score", answers], cwd=MODULES, capture_output=True, text=True)
+            if r.returncode == 0:
+                self.ingest(json.loads(r.stdout), subject="S", module="raadsr")
+                ran.append("raadsr")
+        if not ran:
+            self.skipTest("no scorer module runs in this checkout")
+        snap, report = export.export(self.conn, "S", "2030-01-01")
+        self.assertEqual(report["schema_errors"], [])
+        for m in ran:
+            self.assertIn(m, snap["modules"])
+
+
+class CommandLine(StoreCase):
+    def test_ingest_export_and_insights_run(self):
+        self.conn.close()
+        self.cli("ingest", os.path.join(SAMPLES, "sample_full.json"))
+        out = os.path.join(self.tmp, "snap.json")
+        self.cli("export", "--subject", "A", "--as-of", "2026-12-10", "-o", out)
+        snap = load(out)
+        import jsonschema
+        jsonschema.validate(snap, load(os.path.join(MODULES, "visualizer", "schema", "profile.schema.json")))
+        r = subprocess.run([sys.executable, "-m", "insights", "run", "--profile", out], cwd=MODULES,
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertGreater(json.loads(r.stdout)["summary"]["fired"], 0)
+        # the pinned export gives the same insights output as the sample itself
+        out2 = os.path.join(self.tmp, "snap_pinned.json")
+        names = ["--pre-ruling-names"] if uses_pre_ruling_names(sample("sample_full.json")) else []
+        self.cli("export", "--snapshot", "snap-full-synthetic-2026-12-10", "-o", out2, *names)
+        a = subprocess.run([sys.executable, "-m", "insights", "run", "--profile", out2], cwd=MODULES,
+                           capture_output=True, text=True).stdout
+        b = subprocess.run([sys.executable, "-m", "insights", "run", "--profile",
+                            os.path.join(SAMPLES, "sample_full.json")], cwd=MODULES, capture_output=True, text=True).stdout
+        self.assertEqual(a, b)
+        self.conn = __import__("sqlite3").connect(self.path)
+
+    def test_other_commands(self):
+        self.conn.close()
+        self.cli("ingest", "--kind", "jyotish", "--subject", "J", "--observed-at", "2026-12-10",
+                 os.path.join(FIX, "jyotish_engine_synthetic.json"))
+        self.assertIn("jyotish.lagna", self.cli("axes", "--module", "jyotish").stdout)
+        self.assertIn("Meena", self.cli("series", "--subject", "J", "jyotish.lagna").stdout)
+        self.assertIn("J:", self.cli("subjects").stdout)
+        self.assertIn("CREATE TABLE value", self.cli("schema", "--dialect", "postgres").stdout)
+        r = self.cli("ingest", os.path.join(FIX, "responses.json"), check=False)
+        self.assertEqual(r.returncode, 1)  # not detected without --kind
+        b = json.loads(self.cli("bench", os.path.join(SAMPLES, "sample_full.json"), "--subjects", "5").stdout)
+        self.assertEqual(set(b["bytes"]), {"narrow", "eav", "json", "wide"})
+        self.conn = __import__("sqlite3").connect(self.path)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -69,3 +69,23 @@ jobs:
         run: |
           python -m unittest discover -s borderline/tests -t . -v
           python -m borderline score --answers borderline/tests/fixtures/answers_full.json --profile visualizer/samples/sample_full.json --validate > /dev/null
+      - name: Jyotish engine tests (stub driver, no AstroFAIT)
+        working-directory: modules
+        run: python -m unittest discover -s jyotish/tests -t . -v
+      - name: Exam definitions
+        working-directory: modules
+        run: |
+          python -m exams validate
+          python -m unittest discover -s exams/tests -t . -v
+      - name: Universal Profile store tests
+        working-directory: modules/profile
+        run: |
+          python -m unittest discover -s uprofile/tests -t . -v
+          python -m uprofile --db "$RUNNER_TEMP/profile.sqlite" ingest ../visualizer/samples/sample_full.json
+          python -m uprofile --db "$RUNNER_TEMP/profile.sqlite" export --subject A --as-of 2026-12-10 -o "$RUNNER_TEMP/profile_export.json"
+          cd .. && python -m insights run --profile "$RUNNER_TEMP/profile_export.json" > /dev/null
+      - name: Descent (relay, gather, provenance) tests
+        working-directory: modules
+        run: |
+          python -m unittest discover -s descent/tests -t . -v
+          python -m descent gather --profile visualizer/samples/sample_full.json > /dev/null

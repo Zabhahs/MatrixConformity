@@ -1,0 +1,102 @@
+{
+ "section": "pas",
+ "title": "PAS",
+ "order": 3,
+ "paragraphs": [
+  {
+   "id": "PAS-SHAPE",
+   "kind": "p",
+   "requires": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ],
+   "when": "true",
+   "says": "On E-I you are a primitive {=lookup('pas_prim_word', pas.ei.primitive)}, on R-F {=lookup('pas_prim_word', pas.rf.primitive)}, and on A-U {=lookup('pas_prim_word', pas.au.primitive)}.",
+   "status": "sourced",
+   "basis": "docs/modules/pas.md, primitive level"
+  },
+  {
+   "id": "PAS-EI",
+   "kind": "p",
+   "requires": [
+    "pas.ei.compensation"
+   ],
+   "when": "true",
+   "says": "E-I: {=lookup('pas_comp_word', pas.ei.compensation)} at the Basic level{=if(has(pas.ei.modification), cat(', ', lookup('pas_mod_word', pas.ei.modification), ' at Contact'), '')}.",
+   "status": "sourced",
+   "basis": "docs/modules/pas.md, Basic and Contact levels"
+  },
+  {
+   "id": "PAS-RF",
+   "kind": "p",
+   "requires": [
+    "pas.rf.compensation"
+   ],
+   "when": "true",
+   "says": "R-F: {=lookup('pas_comp_word', pas.rf.compensation)} at the Basic level{=if(has(pas.rf.modification), cat(', ', lookup('pas_mod_word', pas.rf.modification), ' at Contact'), '')}.",
+   "status": "sourced",
+   "basis": "docs/modules/pas.md, Basic and Contact levels"
+  },
+  {
+   "id": "PAS-AU",
+   "kind": "p",
+   "requires": [
+    "pas.au.compensation"
+   ],
+   "when": "true",
+   "says": "A-U: {=lookup('pas_comp_word', pas.au.compensation)} at the Basic level{=if(has(pas.au.modification), cat(', ', lookup('pas_mod_word', pas.au.modification), ' at Contact'), '')}.",
+   "status": "sourced",
+   "basis": "docs/modules/pas.md, Basic and Contact levels"
+  },
+  {
+   "id": "PAS-PRIM-TEXT",
+   "kind": "p",
+   "requires": [
+    "pas.ei.primitive"
+   ],
+   "when": "pole(pas.ei.primitive) in ['E', 'I']",
+   "says": "As a primitive {=lookup('pas_pole_name', pole(pas.ei.primitive))} you are {=lookup('pas_prim', pole(pas.ei.primitive))}.",
+   "status": "sourced",
+   "basis": "modules/insights/rules/tables.json pas_prim (docs/modules/pas.md)"
+  },
+  {
+   "id": "PAS-CLUSTER",
+   "kind": "p",
+   "requires": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive",
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ],
+   "when": "pole(pas.ei.primitive) in ['E', 'I'] and pole(pas.rf.primitive) in ['R', 'F'] and pole(pas.au.primitive) in ['A', 'U']",
+   "says": "Taken together, the three dimensions read as {=lookup('pas_cluster', pas_cluster())}.",
+   "status": "proposed",
+   "basis": "docs/modules/pas.md, clusters (insights table pas_cluster)"
+  },
+  {
+   "id": "PAS-DS",
+   "kind": "p",
+   "requires": [
+    "pas.digit_symbol"
+   ],
+   "when": "true",
+   "says": "Digit Symbol reads {=lookup('ds_band_text', ds_band(pas.digit_symbol))}.",
+   "status": "proposed",
+   "basis": "docs/modules/pas.md, Digit Symbol"
+  },
+  {
+   "id": "PAS-CHANGE",
+   "kind": "p",
+   "requires": [
+    "pas.formula"
+   ],
+   "when": "has(pas.formula) and prev(pas.formula) != pas.formula",
+   "says": "Since the last take the shape has changed.",
+   "status": "proposed",
+   "basis": "history of pas.formula"
+  }
+ ]
+}

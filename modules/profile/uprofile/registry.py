@@ -8,6 +8,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AXES_JSON = os.path.join(HERE, "registry", "axes.json")
+TREE_JSON = os.path.abspath(os.path.join(HERE, "..", "..", "structure", "tree.json"))
 
 LEVEL_TYPES = ("ordinal", "categorical")
 
@@ -21,10 +22,30 @@ def load_data(path=AXES_JSON):
         return json.load(f)
 
 
+def tree_ruling(path=TREE_JSON):
+    """(namespace -> station, station -> route) from modules/structure/tree.json `ruling`, or ({}, {})."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            r = json.load(f).get("ruling") or {}
+    except (OSError, ValueError):
+        return {}, {}
+    return r.get("namespace_stations") or {}, r.get("routes") or {}
+
+
+def route_text(station, routes):
+    """Channel numbers from a station to Malkhut: its route in tree.json plus Tav (10)."""
+    r = routes.get(station)
+    if isinstance(r, list):
+        return " ".join(str(n) for n in r + [10])
+    return r  # 'letters': with the station of the binding's key; None for Malkhut
+
+
 def sync(conn, data=None):
-    """Insert or update stations, modules, axes and aliases from axes.json. Axis ids are kept.
-    Level lists may only grow at the end: stored values are level indexes."""
+    """Insert or update stations, modules, axes and aliases from axes.json. A module's station and
+    route come from tree.json's ruling when it names the namespace (axes.json is the fallback).
+    Axis ids are kept. Level lists may only grow at the end: stored values are level indexes."""
     data = data or load_data()
+    ns_station, routes = tree_ruling()
     cur = conn.cursor()
     for s in data["stations"]:
         cur.execute("INSERT INTO station (code, name, occupant) VALUES (?, ?, ?) "
@@ -32,6 +53,10 @@ def sync(conn, data=None):
                     (s["code"], s["name"], s.get("occupant")))
     station_of = {}
     for m in data["modules"]:
+        m = dict(m)
+        if m["code"] in ns_station:
+            m["station"] = ns_station[m["code"]]
+            m["route"] = route_text(m["station"], routes) if m["station"] in routes else m.get("route")
         station_of[m["code"]] = m["station"]
         cur.execute("INSERT INTO module (code, station, route, doc, retest_interval_days, default_confidence, "
                     "half_life_days, items_total) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (code) DO UPDATE SET "
@@ -67,8 +92,9 @@ def sync(conn, data=None):
         aid = cur.execute("SELECT id FROM axis WHERE key = ?", (al["key"],)).fetchone()
         if aid is None:
             raise RegistryError("alias %s: no axis %s" % (al["alias"], al["key"]))
-        cur.execute("INSERT INTO axis_alias (alias, axis_id, source) VALUES (?, ?, ?) ON CONFLICT (alias) DO UPDATE "
-                    "SET axis_id = excluded.axis_id, source = excluded.source", (al["alias"], aid[0], al.get("source")))
+        cur.execute("INSERT INTO axis_alias (alias, axis_id, pre_ruling, source) VALUES (?, ?, ?, ?) ON CONFLICT (alias) "
+                    "DO UPDATE SET axis_id = excluded.axis_id, pre_ruling = excluded.pre_ruling, source = excluded.source",
+                    (al["alias"], aid[0], 1 if al.get("pre_ruling") else 0, al.get("source")))
     conn.commit()
 
 
@@ -143,8 +169,11 @@ class Registry:
         self.by_key, self.by_id = {}, {}
         for r in conn.execute("SELECT * FROM axis ORDER BY id"):
             self._add(Axis(r))
-        self.alias = {r["alias"]: self.by_id[r["axis_id"]].key
-                      for r in conn.execute("SELECT alias, axis_id FROM axis_alias")}
+        self.alias, self.pre_ruling = {}, {}
+        for r in conn.execute("SELECT alias, axis_id, pre_ruling FROM axis_alias"):
+            self.alias[r["alias"]] = self.by_id[r["axis_id"]].key
+            if r["pre_ruling"]:
+                self.pre_ruling[self.by_id[r["axis_id"]].key] = r["alias"]
         self.warnings = []
 
     def _add(self, a):

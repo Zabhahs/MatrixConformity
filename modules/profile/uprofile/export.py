@@ -4,14 +4,17 @@ As of a date: per module, the latest take observed on or before that date is the
 `observation` and `values`; earlier takes are `history`, oldest first; the latest key observation
 of a key (an observer rating) gives that key's value and its `key_meta`. A pinned snapshot
 (`--snapshot UID`) is rebuilt from exactly the observations it was saved with.
+
+The export is the store side of the descent (docs/audit/architecture-council/resolution.md 2):
+the Tiferet relay and the Yesod gather are pure functions over this snapshot and are not built
+here. Malkhut namespaces (insights) are never exported as sources.
 """
 import json
 import re
 from datetime import datetime, timezone
 
-from . import gather as gather_mod
 from .db import SCHEMA
-from .ingest import join_windows, save_snapshot
+from .ingest import join_responses, join_windows, save_snapshot
 from .registry import Registry
 
 OBS_ORDER = ("observation_id", "instrument", "instrument_version", "observed_at", "confidence", "retake_count",
@@ -68,7 +71,7 @@ def _default_confidence(module, meta, modules):
     return q
 
 
-def build(conn, subject, as_of=None, snapshot=None, gather=None, strict=True, schema=None, reg=None):
+def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, reg=None, pre_ruling_names=False):
     """-> (snapshot dict, report dict, observation ids used)."""
     reg = reg or Registry(conn)
     schema = schema or load_schema()
@@ -91,8 +94,10 @@ def build(conn, subject, as_of=None, snapshot=None, gather=None, strict=True, sc
     else:
         rows = conn.execute(sel + "o.subject_id = ? AND o.role IN ('take', 'key') AND substr(o.observed_at, 1, 10) <= ? "
                             "ORDER BY o.observed_at, o.id", (srow["id"], as_of)).fetchall()
+    malkhut = {m for m, info in reg.modules.items() if info["station"] == "malkhut"}
+    rows = [r for r in rows if r["module"] not in malkhut]
     ids = [r["id"] for r in rows]
-    values, windows = {}, {}
+    values, windows, responses = {}, {}, {}
     if ids:
         q = ",".join("?" * len(ids))
         for v in conn.execute("SELECT * FROM value WHERE observation_id IN (%s) ORDER BY observation_id, axis_id" % q, ids):
@@ -100,6 +105,9 @@ def build(conn, subject, as_of=None, snapshot=None, gather=None, strict=True, sc
             values.setdefault(v["observation_id"], {})[a.key] = a.decode(v["num"], v["txt"], v["jsn"])
         for w in conn.execute("SELECT * FROM time_window WHERE observation_id IN (%s)" % q, ids):
             windows.setdefault(w["observation_id"], []).append((w["kind"], w["seq"], w["label"], w["start_date"], w["end_date"]))
+        for x in conn.execute("SELECT r.observation_id, i.instrument, i.code, r.num, r.txt FROM response r "
+                              "JOIN item i ON i.id = r.item_id WHERE r.observation_id IN (%s)" % q, ids):
+            responses.setdefault(x[0], []).append(tuple(x)[1:])
     takes, keyobs = {}, {}
     for r in rows:
         if r["role"] == "take":
@@ -131,12 +139,15 @@ def build(conn, subject, as_of=None, snapshot=None, gather=None, strict=True, sc
             block["history"] = [{"observation": _obs(conn, t, reg, report), "values": values.get(t["id"], {})}
                                 for t in mt[:-1]]
         extra = join_windows(json.loads(main["extra"]) if main["extra"] else None, windows.get(main["id"], []))
+        extra = join_responses(extra, responses.get(main["id"], []))
         if extra is not None:
             block["extra"] = extra
         blocks[module] = block
-    ctx = gather_mod.GatherContext(as_of, reg.modules, lambda k: (reg.get(k, register=False).station
-                                                                  if reg.get(k, register=False) else None))
-    blocks = (gather or gather_mod.passthrough)(blocks, ctx)
+    if pre_ruling_names and reg.pre_ruling:
+        for block in blocks.values():
+            for part in [block["values"], block.get("key_meta") or {}] + [t["values"] for t in block.get("history") or []]:
+                for k in [k for k in part if k in reg.pre_ruling]:
+                    part[reg.pre_ruling[k]] = part.pop(k)
     if strict:
         for module in list(blocks):
             block = blocks[module]
@@ -215,10 +226,11 @@ def _obs(conn, r, reg, report, key=None):
     return d
 
 
-def export(conn, subject=None, as_of=None, snapshot=None, gather=None, strict=True, save=False, validate_output=True):
+def export(conn, subject=None, as_of=None, snapshot=None, strict=True, save=False, validate_output=True,
+           pre_ruling_names=False):
     """build() plus optional save and schema validation. -> (snapshot, report)."""
     schema = load_schema()
-    snap, report, ids = build(conn, subject, as_of, snapshot, gather, strict, schema)
+    snap, report, ids = build(conn, subject, as_of, snapshot, strict, schema, pre_ruling_names=pre_ruling_names)
     if validate_output:
         try:
             report["schema_errors"] = validate(snap, schema)

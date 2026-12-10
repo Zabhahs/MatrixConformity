@@ -7,19 +7,19 @@
    "journal"
   ],
   "requires": [
-   "journal.word_count",
-   "journal.entry_count",
+   "journal.words",
+   "journal.entries_count",
    "journal.span_days"
   ],
-  "when": "journal.word_count > 0",
+  "when": "journal.words > 0",
   "when_text": "journal word count above zero",
-  "strength": "0.3 + 0.4 * ramp(journal.word_count, 0, T.journal_words_full)",
-  "says": "Your journal holds {=if(journal.word_count >= T.journal_words_full, 'a large body of writing', if(journal.word_count >= T.journal_words_full / 4, 'a fair amount of writing', 'only a little writing so far'))}, gathered over {=dur(journal.span_days)}. {=if(journal.word_count >= T.journal_words_full, 'That is enough to read patterns from across seasons and periods.', 'More writing makes the patterns in it readable.')}",
+  "strength": "0.3 + 0.4 * ramp(journal.words, 0, T.journal_words_full)",
+  "says": "Your journal holds {=if(journal.words >= T.journal_words_full, 'a large body of writing', if(journal.words >= T.journal_words_full / 4, 'a fair amount of writing', 'only a little writing so far'))}, gathered over {=dur(journal.span_days)}. {=if(journal.words >= T.journal_words_full, 'That is enough to read patterns from across seasons and periods.', 'More writing makes the patterns in it readable.')}",
   "do": [
    "Keep writing on the days something from these insights shows up in your life; date it so it lines up with the Timing section."
   ],
   "status": "proposed",
-  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); 'full corpus' is the engine's journal_words_full",
+  "basis": "docs/modules/intake.md 9.7 (journal.words, journal.entries_count, journal.span_days; python3 -m intake stats --journal); 'full corpus' is the engine's journal_words_full",
   "symbols": []
  },
  {
@@ -30,19 +30,19 @@
    "journal"
   ],
   "requires": [
-   "journal.word_count",
-   "journal.entry_count",
+   "journal.words",
+   "journal.entries_count",
    "journal.span_days"
   ],
-  "when": "journal.span_days > 0 and journal.entry_count / journal.span_days >= T.journal_weekly",
+  "when": "journal.span_days > 0 and journal.entries_count / journal.span_days >= T.journal_weekly",
   "when_text": "at least one entry a week on average over the span",
-  "strength": "0.35 + 0.3 * clamp(journal.entry_count / journal.span_days, 0, 1)",
-  "says": "You write {=freq(7 * journal.entry_count / journal.span_days)}: the journal is a steady record, close enough to follow mood and events week to week.",
+  "strength": "0.35 + 0.3 * clamp(journal.entries_count / journal.span_days, 0, 1)",
+  "says": "You write {=freq(7 * journal.entries_count / journal.span_days)}: the journal is a steady record, close enough to follow mood and events week to week.",
   "do": [
    "Note your mood in one word at the top of each entry; with this rhythm it becomes a mood record for free."
   ],
   "status": "proposed",
-  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); 'weekly' is the engine's journal_weekly",
+  "basis": "docs/modules/intake.md 9.7 (journal.words, journal.entries_count, journal.span_days; python3 -m intake stats --journal); 'weekly' is the engine's journal_weekly",
   "symbols": []
  },
  {
@@ -53,19 +53,19 @@
    "journal"
   ],
   "requires": [
-   "journal.word_count",
-   "journal.entry_count",
+   "journal.words",
+   "journal.entries_count",
    "journal.span_days"
   ],
-  "when": "journal.span_days > 0 and journal.entry_count / journal.span_days < T.journal_weekly",
+  "when": "journal.span_days > 0 and journal.entries_count / journal.span_days < T.journal_weekly",
   "when_text": "fewer than one entry a week on average over the span",
   "strength": "0.45",
-  "says": "You write {=freq(7 * journal.entry_count / journal.span_days)}, less than once a week: the journal records the moments you chose to write, not the weeks between them.",
+  "says": "You write {=freq(7 * journal.entries_count / journal.span_days)}, less than once a week: the journal records the moments you chose to write, not the weeks between them.",
   "do": [
    "Write three lines every Sunday for the next three months, whatever happened."
   ],
   "status": "proposed",
-  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); 'weekly' is the engine's journal_weekly",
+  "basis": "docs/modules/intake.md 9.7 (journal.words, journal.entries_count, journal.span_days; python3 -m intake stats --journal); 'weekly' is the engine's journal_weekly",
   "symbols": []
  },
  {
@@ -86,7 +86,7 @@
    "Add older writing if you have it (notes, letters, old journals) through the journal intake."
   ],
   "status": "proposed",
-  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); 'six months' is the engine's journal_span_short",
+  "basis": "docs/modules/intake.md 9.7 (journal.words, journal.entries_count, journal.span_days; python3 -m intake stats --journal); 'six months' is the engine's journal_span_short",
   "symbols": []
  },
  {
@@ -222,7 +222,7 @@
    "intake"
   ],
   "requires": [],
-  "when": "not has(journal.word_count) and not has(intake.messages)",
+  "when": "not has(journal.words) and not has(intake.messages)",
   "when_text": "no journal and no chat intake",
   "strength": "0.45",
   "says": "The profile has none of your own writing. The exams measure you through questions; your writing shows you in your own words.",
@@ -231,7 +231,7 @@
    "Export a long chat with someone close through the chat intake."
   ],
   "status": "proposed",
-  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); docs/modules/intake.md 3.5 (manifest.json)",
+  "basis": "docs/modules/intake.md 9.7 (journal.words, journal.entries_count, journal.span_days; python3 -m intake stats --journal); docs/modules/intake.md 3.5 (manifest.json)",
   "symbols": []
  },
  {
@@ -243,10 +243,10 @@
    "intake"
   ],
   "requires": [
-   "journal.word_count",
+   "journal.words",
    "intake.messages"
   ],
-  "when": "journal.word_count > 0 and intake.messages > 0",
+  "when": "journal.words > 0 and intake.messages > 0",
   "when_text": "both journal and chat intake present",
   "strength": "0.4",
   "says": "You have both private writing and conversations. The gap between what you write to yourself and what you say to others is one of the most telling things in a profile.",
@@ -254,7 +254,7 @@
    "Pick one event that appears in both, and read how you told it each way."
   ],
   "status": "proposed",
-  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); docs/modules/intake.md 3.5 (manifest.json)",
+  "basis": "docs/modules/intake.md 9.7 (journal.words, journal.entries_count, journal.span_days; python3 -m intake stats --journal); docs/modules/intake.md 3.5 (manifest.json)",
   "symbols": []
  },
  {
@@ -281,7 +281,7 @@
    "says": "Sade Sati began on {timing.start}, {timing.since} ago."
   },
   "status": "proposed",
-  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); docs/modules/jyotish.md (Sade Sati)",
+  "basis": "docs/modules/intake.md 9.7 (journal.words, journal.entries_count, journal.span_days; python3 -m intake stats --journal); docs/modules/jyotish.md (Sade Sati)",
   "symbols": []
  }
 ]

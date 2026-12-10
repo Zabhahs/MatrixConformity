@@ -1,0 +1,65 @@
+{
+ "section": "changes",
+ "title": "Changes since the last take",
+ "order": 12,
+ "paragraphs": [
+  {
+   "id": "CH-QCAE-COG",
+   "kind": "li",
+   "requires": [
+    "qcae.cognitive",
+    "qcae.affective"
+   ],
+   "when": "true",
+   "says": "Cognitive empathy {=if(delta(qcae.cognitive) > 0, 'rose', if(delta(qcae.cognitive) < 0, 'fell', 'held'))}; affective empathy {=if(delta(qcae.affective) > 0, 'rose', if(delta(qcae.affective) < 0, 'fell', 'held'))}.",
+   "status": "proposed",
+   "basis": "history of the QCAE takes"
+  },
+  {
+   "id": "CH-RAADSR",
+   "kind": "li",
+   "requires": [
+    "raadsr.total"
+   ],
+   "when": "true",
+   "says": "The RAADS-R total {=if(delta(raadsr.total) > 0, 'rose', if(delta(raadsr.total) < 0, 'fell', 'held'))}.",
+   "status": "proposed",
+   "basis": "history of the RAADS-R takes"
+  },
+  {
+   "id": "CH-SOIR",
+   "kind": "li",
+   "requires": [
+    "soir.attitude",
+    "soir.desire",
+    "soir.behavior"
+   ],
+   "when": "true",
+   "says": "SOI-R attitude {=if(delta(soir.attitude) > 0, 'rose', if(delta(soir.attitude) < 0, 'fell', 'held'))}, desire {=if(delta(soir.desire) > 0, 'rose', if(delta(soir.desire) < 0, 'fell', 'held'))} and behavior {=if(delta(soir.behavior) > 0, 'rose', if(delta(soir.behavior) < 0, 'fell', 'held'))}.",
+   "status": "proposed",
+   "basis": "history of the SOI-R takes"
+  },
+  {
+   "id": "CH-BL",
+   "kind": "li",
+   "requires": [
+    "borderline.coordinate"
+   ],
+   "when": "true",
+   "says": "The Borderline composite {=if(delta(borderline.coordinate) > 0, 'moved up', if(delta(borderline.coordinate) < 0, 'moved down', 'held'))} on its axis.",
+   "status": "proposed",
+   "basis": "history of the Borderline takes"
+  },
+  {
+   "id": "CH-AA",
+   "kind": "li",
+   "requires": [
+    "anima_animus.anima.stage.*"
+   ],
+   "when": "true",
+   "says": "The anima's weight {=if(stage_top('anima') == stage_top_prev('anima'), 'stayed at the same stage', 'moved to another stage')}.",
+   "status": "proposed",
+   "basis": "history of the Anima / Animus takes"
+  }
+ ]
+}

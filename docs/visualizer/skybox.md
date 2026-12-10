@@ -30,7 +30,8 @@ Venus, Saturn, RahuMean, RahuTrue, KetuMean, Asc (each `{lon, sign_pos, nakshatr
 retro}`), `jyotish.mahadasha`, `jyotish.antardasha`, `jyotish.pratyantardasha`,
 `jyotish.sade_sati_phase`, `jyotish.dhaiya`.
 
-From the engine JSON beside the profile (written `engine:<key>` in the map file):
+From the Jyotish engine block, gathered as `jyotish.extra.<key>` (the Yesod gather renames
+`modules.jyotish.extra` to `jyotish.extra.*`; docs/audit/architecture-council/resolution.md §2.3):
 `current.as_of`, `current.pratyantardasha_window`, `antardashas_in_current_md`,
 `pratyantardashas_in_current_ad`, `mahadashas`, `saturn_transits`, `sade_sati_cycles`,
 `ayanamsa_deg`, `lat`, `frame.ecliptic_tilt_deg`, `frame.asc_azimuth_deg`, `frame.mc_lon` and
@@ -73,7 +74,7 @@ N = unit normal of the E-C plane, upper side    ecliptic pole
 position(lon, beta) = cos(beta) * (cos(theta) E + sin(theta) C) + sin(beta) N
 ```
 
-`alt` (`sky.frame.culmination_alt`) = `engine:frame.ecliptic_tilt_deg`, the altitude of the
+`alt` (`sky.frame.culmination_alt`) = `jyotish.extra.frame.ecliptic_tilt_deg`, the altitude of the
 nonagesimal (`theta = 90`, the ecliptic's highest point) at the birth instant, 0–180. The
 ecliptic is the horizon tilted about the Asc direction, so with the sky turned until the
 lagna lies at `-z` this frame is exact, not an approximation (**sourced**, astronomy; the
@@ -81,14 +82,14 @@ engine's tests check every point against its true horizon position). Above 90 th
 lies across the zenith, which is where a southern birth's ecliptic culminates, so
 `sky.frame.mirror_x` is false with the engine frame. `N = unit(C × E)`, the north ecliptic pole
 side. The lagna's true compass azimuth is `sky.frame.asc_azimuth` =
-`engine:frame.asc_azimuth_deg`; the camera looks toward it, so true east is turned
+`jyotish.extra.frame.asc_azimuth_deg`; the camera looks toward it, so true east is turned
 `asc_azimuth - 90` from `-z` (79.4° in the example, 10.6° north of east).
 
 Fallback, for an engine JSON without `frame`: `alt = clamp(90 - |lat|, 20, 80)`, default 50
 (the ecliptic culminates at `90 - lat ± 23.44°` through the day; the mean is used), mirrored
 left/right when `lat < 0`, `N` the upper side, lagna due east (**proposed**).
 
-`beta` is the graha's ecliptic latitude, `engine:ecliptic_lat.<G>` (Moon up to ±5.3°, the
+`beta` is the graha's ecliptic latitude, `jyotish.extra.ecliptic_lat.<G>` (Moon up to ±5.3°, the
 planets less; 0 when absent); it also sets the band's width.
 
 **Horizon.** Everything below the horizon is multiplied by `sky.below_horizon_dim = 0.35` and
@@ -175,7 +176,7 @@ dome by its blue-black halo.
 angle and falls linearly to zero at the opposite one: Jupiter and Mercury in the 1st (theta 0),
 Sun and Mars in the 10th (theta 90), Saturn in the 7th (theta 180), Moon and Venus in the 4th
 (theta 270). `brightness = 0.7 + 0.6 * (1 - angdist(theta_G, strong_theta) / 180)`. The scale
-is proposed. With `engine:frame` the 10th point is the MC, `theta(frame.mc_lon)`, and the 4th
+is proposed. With `jyotish.extra.frame` the 10th point is the MC, `theta(frame.mc_lon)`, and the 4th
 the IC opposite it; without it theta 90 stands in for the MC.
 
 **Halo size: uchcha bala (sourced, BPHS ch. 3 and 27).** Strength is greatest at the
@@ -338,8 +339,8 @@ Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMea
 | none present | `sky.mode`, `sky.light.key.*`, `sky.background.*` | neutral dome, key `#f1ece2` 0.8 from `[0.42,0.57,-0.70]` | proposed | section 9 |
 | `jyotish.positions.Asc` | `sky.mode`, `sky.frame.asc_lon`, `sky.frame.theta` | `theta = (Asc.lon - lon) mod 360`; east point behind soul | sourced | ascendant = rising ecliptic point; 1st house tanu (BPHS ch. 11) |
 | `jyotish.positions.Asc` | `sky.frame.position` | `cos(beta)(cos theta E + sin theta C) + sin(beta) N` | sourced | ecliptic/horizon geometry |
-| `engine:frame.ecliptic_tilt_deg`, `engine:frame.asc_azimuth_deg` | `sky.frame.culmination_alt`, `sky.frame.asc_azimuth`, `sky.frame.mirror_x` | tilt; Asc azimuth; mirror false | sourced | ecliptic/horizon geometry from RAMC, obliquity, latitude |
-| `engine:lat` (no `engine:frame`) | `sky.frame.culmination_alt`, `sky.frame.mirror_x` | `clamp(90-|lat|,20,80)`; mirror if `lat<0` | proposed | mean culmination altitude |
+| `jyotish.extra.frame.ecliptic_tilt_deg`, `jyotish.extra.frame.asc_azimuth_deg` | `sky.frame.culmination_alt`, `sky.frame.asc_azimuth`, `sky.frame.mirror_x` | tilt; Asc azimuth; mirror false | sourced | ecliptic/horizon geometry from RAMC, obliquity, latitude |
+| `jyotish.extra.lat` (no `jyotish.extra.frame`) | `sky.frame.culmination_alt`, `sky.frame.mirror_x` | `clamp(90-|lat|,20,80)`; mirror if `lat<0` | proposed | mean culmination altitude |
 | (chart mode) | `sky.below_horizon_dim` | 0.35 | proposed | |
 | `jyotish.positions.Sun` | `sky.day_birth`, `sky.background.*` | day if `0<theta(Sun)<180`; colours section 3 | sourced / proposed colours | Sun above horizon; BPHS kala bala |
 | `jyotish.lagna` | `sky.horizon_glow.*`, `sky.light.rim.*`, `sky.band.sign_opacity[lagna]` | sign colour, glow 0.55, rim 0.45, band 0.22 | proposed | colour from sign table (sourced) |
@@ -350,13 +351,13 @@ Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMea
 | `jyotish.janma_nakshatra` | `sky.band.nakshatra_opacity[janma]` | 0.25 | proposed | |
 | `jyotish.positions.*.nakshatra` | `sky.band.nakshatra_opacity[i]` | `min(0.04 + 0.05 n, 0.2)` | proposed | |
 | (chart mode) | `sky.yogatara.*` | 27 junction stars; Spica at 180.0 | sourced | Surya Siddhanta ch. 8; Lahiri definition |
-| `engine:ayanamsa_deg` | `sky.equinox_marker.lon` | `(360 - ayanamsa_deg) mod 360` | proposed | |
+| `jyotish.extra.ayanamsa_deg` | `sky.equinox_marker.lon` | `(360 - ayanamsa_deg) mod 360` | proposed | |
 | `jyotish.positions.<G>.lon` | `sky.graha.<G>.theta` | `theta(lon)` | sourced | geometry |
-| `engine:ecliptic_lat.<G>` | `sky.graha.<G>.beta` | `beta` in `position(lon, beta)`; 0 when absent | sourced | geometry |
+| `jyotish.extra.ecliptic_lat.<G>` | `sky.graha.<G>.beta` | `beta` in `position(lon, beta)`; 0 when absent | sourced | geometry |
 | `jyotish.positions.<G>` | `sky.graha.<G>.disc_colour`, `.variegation` | graha table, disc | sourced | Brihat Jataka 2.4 |
 | `jyotish.positions.<G>` | `sky.graha.<G>.glow_colour` | graha table, light | sourced | Navagraha Stotra |
 | `jyotish.positions.<G>` | `sky.graha.<G>.size_deg` | graha table | proposed | luminaries large; naked-eye brightness |
-| `jyotish.positions.<G>.lon` + Asc, `engine:frame.mc_lon` | `sky.graha.<G>.brightness` | `0.7 + 0.6 (1 - angdist(theta, strong)/180)`; 10th/4th at MC/IC | sourced (scale proposed) | dig bala, BPHS ch. 27 |
+| `jyotish.positions.<G>.lon` + Asc, `jyotish.extra.frame.mc_lon` | `sky.graha.<G>.brightness` | `0.7 + 0.6 (1 - angdist(theta, strong)/180)`; 10th/4th at MC/IC | sourced (scale proposed) | dig bala, BPHS ch. 27 |
 | `jyotish.positions.<G>.lon` | `sky.graha.<G>.glow_radius_deg` | `size (1.5 + 2.5 (1 - angdist(lon, exalt)/180))` | sourced (scale proposed) | uchcha bala, BPHS ch. 3, 27 |
 | `jyotish.positions.<G>.retro` | `sky.graha.<G>.retro_trail_deg`, `.brightness` | trail 6°, × 1.15 | sourced (values proposed) | cheshta bala, BPHS ch. 27 |
 | `jyotish.positions.<G>.lon`, Sun | `sky.graha.<G>.combust`, `.brightness`, `.glow_colour` | within orb: × 0.4, halo 60% to Sun | sourced (factors proposed) | asta orbs, Surya Siddhanta ch. 9 |
@@ -368,15 +369,15 @@ Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMea
 | `jyotish.antardasha` | `sky.dasha.ad_halo` | 22°, 0.22, lord's lustre | proposed | OBJECTIVE s.4 colour shifting |
 | `jyotish.pratyantardasha` | `sky.dasha.pd_halo` | 10°, 0.15, 0.25 Hz | proposed | OBJECTIVE s.4 colour shifting |
 | shared lords | `sky.dasha.ad_halo`, `sky.dasha.pd_halo` | merge into higher, +0.1 | proposed | |
-| `engine:current.pratyantardasha_window`, `engine:pratyantardashas_in_current_ad` | `sky.dasha.pd_blend`, `sky.dasha.pd_next_lord` | smoothstep over last 15% | proposed | |
-| `engine:antardashas_in_current_md` | `sky.dasha.ad_blend`, `sky.dasha.ad_next_lord` | smoothstep over last 5% | proposed | |
+| `jyotish.extra.current.pratyantardasha_window`, `jyotish.extra.pratyantardashas_in_current_ad` | `sky.dasha.pd_blend`, `sky.dasha.pd_next_lord` | smoothstep over last 15% | proposed | |
+| `jyotish.extra.antardashas_in_current_md` | `sky.dasha.ad_blend`, `sky.dasha.ad_next_lord` | smoothstep over last 5% | proposed | |
 | `jyotish.janma_nakshatra`, `jyotish.positions.Moon` | `sky.light.accent.*` | lord's lustre from the Moon, 0.30 | proposed | OBJECTIVE s.4 base colour |
 | `jyotish.sade_sati_phase` (any phase) | `sky.saturn.arc`, `sky.saturn.ghost.visible` | signs `m-1..m+1` | sourced | Sade Sati doctrine, docs/modules/jyotish.md |
 | `jyotish.sade_sati_phase` | `sky.saturn.veil`, `sky.saturn.sign_darkness`, `sky.saturn.albedo_lift` | section 8 table | proposed | Saturn krishna; lexicon bindings |
 | `jyotish.dhaiya` | `sky.saturn.veil`, `sky.saturn.sign_darkness` | 0.08; 0.30 on `m+3` / `m+7` | proposed | |
 | both `none` | `sky.saturn.*` | all 0, no ghost | proposed | |
 | `sky.saturn.veil` | `sky.background.*`, `sky.dasha.saturation` | mix to `#15151c`; `1 - 0.4 veil` | proposed | |
-| `engine:saturn_transits` | `sky.saturn.phase_progress`, `sky.saturn.ghost.lon` | linear within the segment's sign | proposed | |
+| `jyotish.extra.saturn_transits` | `sky.saturn.phase_progress`, `sky.saturn.ghost.lon` | linear within the segment's sign | proposed | |
 | clarity namespace | `sky.stars.count`, `sky.stars.seed` | `600 + 5400 clarity`; hash(birth_utc) | proposed | |
 | scrubber | `sky.asof` and the as-of layer | natal layer fixed; lights and Saturn re-read | proposed | section 6 |
 

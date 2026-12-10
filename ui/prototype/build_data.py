@@ -46,9 +46,9 @@ def main():
     insights = None
     try:
         import subprocess
-        res = subprocess.run([sys.executable, "-B", "-m", "modules.insights", "run", "--profile",
-                              "modules/visualizer/samples/sample_full.json", "--format", "json"],
-                             cwd=ROOT, capture_output=True, text=True, timeout=120)
+        res = subprocess.run([sys.executable, "-B", "-m", "insights", "run", "--profile",
+                              "visualizer/samples/sample_full.json", "--format", "json"],
+                             cwd=os.path.join(ROOT, "modules"), capture_output=True, text=True, timeout=120)
         if res.returncode == 0:
             insights = json.loads(res.stdout)
     except Exception:

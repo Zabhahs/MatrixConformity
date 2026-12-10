@@ -1,5 +1,7 @@
 {
  "namespace": "sky",
+ "light": "surround",
+ "reads": "All profile keys are read from the Yesod gather (modules/descent, descend()): a dotted name is a gathered key; observation metadata only through the provenance view; scale fields from the gather's measure (docs/audit/architecture-council/resolution.md section 2; proposed).",
  "inputs": [
   "jyotish.lagna",
   "jyotish.moon_sign",
@@ -20,19 +22,19 @@
   "jyotish.pratyantardasha",
   "jyotish.sade_sati_phase",
   "jyotish.dhaiya",
-  "engine:current.as_of",
-  "engine:current.pratyantardasha_window",
-  "engine:antardashas_in_current_md",
-  "engine:pratyantardashas_in_current_ad",
-  "engine:mahadashas",
-  "engine:saturn_transits",
-  "engine:sade_sati_cycles",
-  "engine:ayanamsa_deg",
-  "engine:lat",
-  "engine:frame.ecliptic_tilt_deg",
-  "engine:frame.asc_azimuth_deg",
-  "engine:frame.mc_lon",
-  "engine:ecliptic_lat.<point>",
+  "jyotish.extra.current.as_of",
+  "jyotish.extra.current.pratyantardasha_window",
+  "jyotish.extra.antardashas_in_current_md",
+  "jyotish.extra.pratyantardashas_in_current_ad",
+  "jyotish.extra.mahadashas",
+  "jyotish.extra.saturn_transits",
+  "jyotish.extra.sade_sati_cycles",
+  "jyotish.extra.ayanamsa_deg",
+  "jyotish.extra.lat",
+  "jyotish.extra.frame.ecliptic_tilt_deg",
+  "jyotish.extra.frame.asc_azimuth_deg",
+  "jyotish.extra.frame.mc_lon",
+  "jyotish.extra.ecliptic_lat.<point>",
   "clarity:<resolution value, 0..1, owned by the clarity namespace>"
  ],
  "parameters": [
@@ -71,7 +73,7 @@
     180
    ],
    "default": 50,
-   "meaning": "Altitude of the culminating ecliptic point (theta = 90, the nonagesimal) above the horizon point 90 deg clockwise of the lagna; sets how steeply the zodiac rises. Above 90 the culmination lies across the zenith. From engine:frame.ecliptic_tilt_deg when present, otherwise the mean value 20..80."
+   "meaning": "Altitude of the culminating ecliptic point (theta = 90, the nonagesimal) above the horizon point 90 deg clockwise of the lagna; sets how steeply the zodiac rises. Above 90 the culmination lies across the zenith. From jyotish.extra.frame.ecliptic_tilt_deg when present, otherwise the mean value 20..80."
   },
   {
    "name": "sky.frame.mirror_x",
@@ -81,7 +83,7 @@
     true
    ],
    "default": false,
-   "meaning": "Mirror left/right for a southern-hemisphere birth (the ecliptic then culminates to the north, on the viewer's left). Used only with the mean frame; with engine:frame the tilt (above 90) places the culmination on the far side itself."
+   "meaning": "Mirror left/right for a southern-hemisphere birth (the ecliptic then culminates to the north, on the viewer's left). Used only with the mean frame; with jyotish.extra.frame the tilt (above 90) places the culmination on the far side itself."
   },
   {
    "name": "sky.frame.asc_azimuth",
@@ -857,7 +859,7 @@
    "basis": "The ascendant is the ecliptic point rising on the eastern horizon (astronomical definition); the 1st house is tanu, the self (BPHS ch. 11, access recall), so the rising point sits behind the soul."
   },
   {
-   "when": "engine:lat present and engine:frame absent",
+   "when": "jyotish.extra.lat present and jyotish.extra.frame absent",
    "set": {
     "sky.frame.culmination_alt": "clamp(90 - abs(lat), 20, 80)",
     "sky.frame.mirror_x": "lat < 0"
@@ -866,7 +868,7 @@
    "basis": "The ecliptic culminates at 90 - latitude +/- 23.44 deg; the mean value is the fallback when the engine JSON has no frame (an engine run from before the frame was added)."
   },
   {
-   "when": "engine:frame present",
+   "when": "jyotish.extra.frame present",
    "set": {
     "sky.frame.culmination_alt": "frame.ecliptic_tilt_deg",
     "sky.frame.asc_azimuth": "frame.asc_azimuth_deg",
@@ -879,7 +881,7 @@
    "when": "always in chart mode",
    "set": {
     "sky.frame.theta": "(asc_lon - lon) mod 360",
-    "sky.frame.position": "cos(beta)*(cos(theta)*E + sin(theta)*C) + sin(beta)*N, with E = (0,0,-1) the lagna point (behind the soul), C = (cos(alt), sin(alt), 0) culmination (x negated when mirror_x), N = unit normal of the E-C plane: unit(C x E) with engine:frame (the north ecliptic pole side, so positive beta is north of the ecliptic), the upper side with the mean frame"
+    "sky.frame.position": "cos(beta)*(cos(theta)*E + sin(theta)*C) + sin(beta)*N, with E = (0,0,-1) the lagna point (behind the soul), C = (cos(alt), sin(alt), 0) culmination (x negated when mirror_x), N = unit normal of the E-C plane: unit(C x E) with jyotish.extra.frame (the north ecliptic pole side, so positive beta is north of the ecliptic), the upper side with the mean frame"
    },
    "status": "sourced",
    "basis": "Points that have risen (houses 12 to 7 by sign) are above the horizon, those not yet risen (2 to 6) below: the geometry of the ecliptic and horizon."
@@ -973,7 +975,7 @@
    "basis": "Junction stars of the 27 nakshatras (Surya Siddhanta ch. 8, identifications as commonly given, access recall); Lahiri ayanamsa fixes Spica (Chitra) at 0 deg Tula."
   },
   {
-   "when": "engine:ayanamsa_deg present",
+   "when": "jyotish.extra.ayanamsa_deg present",
    "set": {
     "sky.equinox_marker.lon": "(360 - ayanamsa_deg) mod 360"
    },
@@ -1003,10 +1005,10 @@
   {
    "when": "G in Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn",
    "set": {
-    "sky.graha.<G>.brightness": "0.7 + 0.6 * (1 - angdist(theta_G, strong) / 180), strong = tables.graha[G].dig_strength_theta, except that with engine:frame the 10th-house strength (Sun, Mars) is at theta(frame.mc_lon) and the 4th-house strength (Moon, Venus) at theta(frame.mc_lon) + 180"
+    "sky.graha.<G>.brightness": "0.7 + 0.6 * (1 - angdist(theta_G, strong) / 180), strong = tables.graha[G].dig_strength_theta, except that with jyotish.extra.frame the 10th-house strength (Sun, Mars) is at theta(frame.mc_lon) and the 4th-house strength (Moon, Venus) at theta(frame.mc_lon) + 180"
    },
    "status": "sourced",
-   "basis": "Dig bala (BPHS ch. 27): Jupiter and Mercury strongest in the 1st (east), Sun and Mars in the 10th (culmination), Saturn in the 7th (west), Moon and Venus in the 4th (below), falling linearly to zero at the opposite point. The 0.7-1.3 brightness scale is proposed. With engine:frame the 10th and 4th points are the MC and IC; without it theta 90 stands in for the MC."
+   "basis": "Dig bala (BPHS ch. 27): Jupiter and Mercury strongest in the 1st (east), Sun and Mars in the 10th (culmination), Saturn in the 7th (west), Moon and Venus in the 4th (below), falling linearly to zero at the opposite point. The 0.7-1.3 brightness scale is proposed. With jyotish.extra.frame the 10th and 4th points are the MC and IC; without it theta 90 stands in for the MC."
   },
   {
    "when": "G in Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn",
@@ -1127,19 +1129,19 @@
    "basis": "Avoids stacked halos in Saturn-Saturn-Saturn style periods; the repetition shows as a stronger single light."
   },
   {
-   "when": "engine:current.pratyantardasha_window present",
+   "when": "jyotish.extra.current.pratyantardasha_window present",
    "set": {
     "sky.dasha.pd_blend": "smoothstep(0.85, 1.0, (asof - window.start) / (window.end - window.start))",
-    "sky.dasha.pd_next_lord": "next entry of engine:pratyantardashas_in_current_ad, or at its end the next antardasha lord"
+    "sky.dasha.pd_next_lord": "next entry of jyotish.extra.pratyantardashas_in_current_ad, or at its end the next antardasha lord"
    },
    "status": "proposed",
    "basis": "The colour shift OBJECTIVE assigns to pratyantardasha transitions, as a crossfade over the last 15% of the period."
   },
   {
-   "when": "engine:antardashas_in_current_md present",
+   "when": "jyotish.extra.antardashas_in_current_md present",
    "set": {
     "sky.dasha.ad_blend": "smoothstep(0.95, 1.0, (asof - ad.start) / (ad.end - ad.start))",
-    "sky.dasha.ad_next_lord": "next entry of engine:antardashas_in_current_md, or at its end the next mahadasha lord"
+    "sky.dasha.ad_next_lord": "next entry of jyotish.extra.antardashas_in_current_md, or at its end the next mahadasha lord"
    },
    "status": "proposed",
    "basis": "Antardasha crossfade over its last 5%."
@@ -1218,7 +1220,7 @@
    "basis": "The veil darkens toward Saturn's krishna and mutes the dasha lights; the light directions stay."
   },
   {
-   "when": "engine:saturn_transits holds the segment containing asof",
+   "when": "jyotish.extra.saturn_transits holds the segment containing asof",
    "set": {
     "sky.saturn.phase_progress": "(asof - seg.start) / (seg.end - seg.start)",
     "sky.saturn.ghost.lon": "30 * sign_of(seg.phase) + 30 * phase_progress, sign_of: rising m-1, peak m, setting m+1, dhaiya (4th) m+3, dhaiya (8th) m+7"
@@ -1241,7 +1243,7 @@
     "sky.asof": "scrubber date",
     "sky.frame.*, sky.band.*, sky.graha.*, sky.moon.*, sky.horizon_glow.*, sky.light.rim.*, sky.light.accent.*": "unchanged (natal)",
     "sky.dasha.*, sky.light.key.*, sky.background.tint_amount": "re-read from engine dasha lists for sky.asof",
-    "sky.saturn.*": "re-read from engine:saturn_transits for sky.asof"
+    "sky.saturn.*": "re-read from jyotish.extra.saturn_transits for sky.asof"
    },
    "status": "proposed",
    "basis": "The birth sky is fixed; time moves the lights and Saturn's shadow across it."

@@ -704,13 +704,13 @@
   "title": "All three Complex PTSD disturbances",
   "group": "now",
   "requires": [
-   "borderline.cptsd.affect_regulation",
+   "borderline.cptsd.affect_dysregulation",
    "borderline.cptsd.negative_self_concept",
-   "borderline.cptsd.relationship_difficulty"
+   "borderline.cptsd.disturbed_relationships"
   ],
-  "when": "borderline.cptsd.affect_regulation >= T.bl_axis_high and borderline.cptsd.negative_self_concept >= T.bl_axis_high and borderline.cptsd.relationship_difficulty >= T.bl_axis_high",
+  "when": "borderline.cptsd.affect_dysregulation >= T.bl_axis_high and borderline.cptsd.negative_self_concept >= T.bl_axis_high and borderline.cptsd.disturbed_relationships >= T.bl_axis_high",
   "when_text": "all three CPTSD disturbances high (no range or sub-key names defined)",
-  "strength": "mean(frac(borderline.cptsd.affect_regulation), frac(borderline.cptsd.negative_self_concept), frac(borderline.cptsd.relationship_difficulty))",
+  "strength": "mean(frac(borderline.cptsd.affect_dysregulation), frac(borderline.cptsd.negative_self_concept), frac(borderline.cptsd.disturbed_relationships))",
   "says": "All three disturbances of self-organisation that Complex PTSD adds to PTSD are high: affect regulation, a diminished self-concept and difficulty in relationships. About half of women diagnosed with BPD also meet CPTSD.",
   "do": [
    "Ask for a trauma assessment (ITQ or a CPTSD interview); phase-based trauma treatment fits this pattern better than BPD treatment alone."

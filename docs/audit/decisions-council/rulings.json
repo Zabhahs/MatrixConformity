@@ -314,37 +314,23 @@
     }
   },
   "safety": {
-    "ruling": "parameterised; recommended default shown below; the owner chooses the action",
+    "ruling": "owner decision 2026-12-10: no support card or pause during the exam; a positive answer is raised in the analysis phase (write-up and insights)",
     "items": [
       "dcs.5a",
       "dcs.5b"
     ],
     "trigger": "answer >= threshold on either item",
     "parameters": {
-      "safety.self_harm.action": "support_card",
-      "safety.self_harm.action_options": [
-        "none",
-        "support_card",
-        "support_card_and_pause"
-      ],
+      "safety.self_harm.action": "none",
       "safety.self_harm.threshold": 1,
-      "safety.self_harm.when": "after_answer",
-      "safety.self_harm.once_per": "session",
-      "safety.self_harm.resources": "table by country, chosen from the account's country; fallback to an international directory"
+      "safety.self_harm.raise_in": [
+        "writeup",
+        "insights"
+      ]
     },
-    "scoring": "unchanged: the answer is scored into borderline.dsm.5 as drafted; no score is shown on the card",
-    "status": "proposed",
-    "card_text_proposed": "Thank you for answering. If you are thinking about hurting yourself or ending your life, you don't have to deal with it alone. You can talk to someone now:",
-    "resources_example": {
-      "US": "call or text 988",
-      "CA": "call or text 988",
-      "GB": "Samaritans 116 123",
-      "IE": "Samaritans 116 123",
-      "AU": "Lifeline 13 11 14",
-      "fallback": "findahelpline.com"
-    },
-    "resources_note": "Example entries from the clinical councilor; check each before filling the table.",
-    "basis": "Clinical and Jungian/systems councilors: support card by default; psychometric councilor: no change to scoring and the card only after the answer is recorded. resolution.md §5."
+    "scoring": "unchanged: the answer is scored into borderline.dsm.5; borderline.flags.self_harm_positive carries it to the analysis phase",
+    "status": "owner",
+    "owner_words": "i dont want a support card. i am not here to infantilize people. after they mark it, it can be raised in the analysis phase."
   },
   "overlaps": {
     "A_split_response": {

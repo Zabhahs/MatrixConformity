@@ -1,0 +1,2489 @@
+{
+ "sample_full": {
+  "as_of": "2026-12-10",
+  "closed": [],
+  "keys": {
+   "anima_animus.anima.face": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.anima.stage.1": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.anima.stage.2": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.anima.stage.3": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.anima.stage.4": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.animus.face": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.animus.stage.1": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.animus.stage.2": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.animus.stage.3": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.animus.stage.4": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.figure.basis": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.figure.divergent": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.figure.divergent_steps": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.figure.operative": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.figure.step.1": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.figure.step.2": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.figure.step.3": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.figure.step.4": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.figure.step.5": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.figure.step.6": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.input.gender_identity": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.input.orientation": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.input.presentation": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.input.sex_at_birth": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.input.sex_now": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.polarity.gap": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.polarity.observer": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.polarity.self": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.EF": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.EN": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.ES": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.ET": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.IF": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.IN": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.IS": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.IT": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.auxiliary": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.dominant": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "anima_animus.type.inferior": [
+    "yesod",
+    [
+     10
+    ]
+   ],
+   "borderline.ampd.antagonism": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.ampd.disinhibition": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.ampd.empathy": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.ampd.identity": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.ampd.intimacy": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.ampd.negative_affectivity": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.ampd.self_direction": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.bollas.borderline_objects": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.bollas.catastrophe_affinity": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.bollas.fullness_and_emptiness": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.bollas.merger_through_affliction": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.bollas.retreat_and_return": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.bollas.screen_objects_and_the_contractual_false_self": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.bollas.turbulence_as_primary_object": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.bollas.vertiginous_self": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.bollas.widening_gyre": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.coordinate": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.cptsd.affect_dysregulation": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.cptsd.disturbed_relationships": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.cptsd.negative_self_concept": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.dsm.1": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.dsm.2": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.dsm.3": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.dsm.4": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.dsm.5": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.dsm.6": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.dsm.7": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.dsm.8": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.dsm.9": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.dsm.count": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.1": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.10": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.11": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.12": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.13": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.14": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.15": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.16": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.17": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.18": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.19": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.2": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.20": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.21": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.22": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.23": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.24": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.3": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.4": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.5": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.6": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.7": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.8": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.features.9": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.anima_animus.projection.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.anima_animus.projection.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.anima_animus.stage.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.anima_animus.stage.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.jyotish.dasha.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.jyotish.dasha.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.jyotish.sade_sati.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.jyotish.sade_sati.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.pas.compensation.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.pas.compensation.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.pas.contact.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.pas.contact.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.pas.digit_symbol.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.pas.digit_symbol.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.pas.regression.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.pas.regression.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.qcae.contagion_vs_perspective.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.qcae.contagion_vs_perspective.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.raadsr.sensory_motor.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.raadsr.sensory_motor.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.raadsr.social_relatedness.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.raadsr.social_relatedness.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.soir.behavior.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.soir.behavior.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.soir.desire_behavior_gap.state": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.feeds.soir.desire_behavior_gap.value": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.icd11.pattern.score": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.icd11.severity": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.states.anxiety": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.states.autistic_overlap": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.states.cptsd": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.states.depressive": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.states.dissociative": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.states.narcissistic": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "borderline.states.ptsd": [
+    "tiferet",
+    [
+     9,
+     10
+    ]
+   ],
+   "consistency.count": [
+    "daat",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "consistency.divergences": [
+    "daat",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "consistency.score.anima_animus": [
+    "daat",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "consistency.score.pasq": [
+    "daat",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "consistency.score.qcae": [
+    "daat",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "consistency.score.raadsr": [
+    "daat",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "consistency.score.soir": [
+    "daat",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "consistency.unexplained": [
+    "daat",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "journal.entries_count": [
+    "hod",
+    [
+     22,
+     10
+    ]
+   ],
+   "journal.span_days": [
+    "hod",
+    [
+     22,
+     10
+    ]
+   ],
+   "journal.words": [
+    "hod",
+    [
+     22,
+     10
+    ]
+   ],
+   "jyotish.antardasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.dhaiya": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.ayanamsa": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.ayanamsa_deg": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.birth_local": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.birth_utc": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.antardasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.as_of": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.label": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.mahadasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.pratyantardasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.pratyantardasha_window": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.dasha_balance_at_birth": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.lat": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.lon": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.sade_sati_cycles": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.saturn_status_now": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.janma_nakshatra": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.lagna": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.mahadasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.moon_sign": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.positions.Asc": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.positions.KetuMean": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.positions.Moon": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.positions.Sun": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.pratyantardasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.sade_sati_phase": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "pas.au.compensation": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.au.modification": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.au.primitive": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.digit_symbol": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.ei.compensation": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.ei.modification": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.ei.primitive": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.formula": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.normal_level": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.rf.compensation": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.rf.modification": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.rf.primitive": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "qcae.affective": [
+    "chesed",
+    [
+     17,
+     9,
+     10
+    ]
+   ],
+   "qcae.cognitive": [
+    "chesed",
+    [
+     17,
+     9,
+     10
+    ]
+   ],
+   "qcae.emotion_contagion": [
+    "chesed",
+    [
+     17,
+     9,
+     10
+    ]
+   ],
+   "qcae.online_simulation": [
+    "chesed",
+    [
+     17,
+     9,
+     10
+    ]
+   ],
+   "qcae.peripheral_responsivity": [
+    "chesed",
+    [
+     17,
+     9,
+     10
+    ]
+   ],
+   "qcae.perspective_taking": [
+    "chesed",
+    [
+     17,
+     9,
+     10
+    ]
+   ],
+   "qcae.proximal_responsivity": [
+    "chesed",
+    [
+     17,
+     9,
+     10
+    ]
+   ],
+   "qcae.split": [
+    "chesed",
+    [
+     17,
+     9,
+     10
+    ]
+   ],
+   "qcae.total": [
+    "chesed",
+    [
+     17,
+     9,
+     10
+    ]
+   ],
+   "raadsr.circumscribed_interests": [
+    "gevurah",
+    [
+     18,
+     9,
+     10
+    ]
+   ],
+   "raadsr.language": [
+    "gevurah",
+    [
+     18,
+     9,
+     10
+    ]
+   ],
+   "raadsr.sensory_motor": [
+    "gevurah",
+    [
+     18,
+     9,
+     10
+    ]
+   ],
+   "raadsr.social_relatedness": [
+    "gevurah",
+    [
+     18,
+     9,
+     10
+    ]
+   ],
+   "raadsr.total": [
+    "gevurah",
+    [
+     18,
+     9,
+     10
+    ]
+   ],
+   "soir.attitude": [
+    "netzach",
+    [
+     21,
+     10
+    ]
+   ],
+   "soir.behavior": [
+    "netzach",
+    [
+     21,
+     10
+    ]
+   ],
+   "soir.desire": [
+    "netzach",
+    [
+     21,
+     10
+    ]
+   ],
+   "soir.global": [
+    "netzach",
+    [
+     21,
+     10
+    ]
+   ],
+   "symbol.active": [
+    "letters",
+    null
+   ]
+  },
+  "measure": {
+   "anima_animus": {
+    "polarity_feminine_high": true,
+    "polarity_range": [
+     0,
+     60
+    ],
+    "type_range": [
+     0,
+     100
+    ]
+   },
+   "borderline": {
+    "value_range": [
+     0,
+     1
+    ]
+   },
+   "jyotish": {
+    "as_of": "2026-12-10",
+    "ayanamsa": "Lahiri",
+    "birth_time_sources": 2,
+    "birth_time_uncertainty_min": 0
+   },
+   "pas": {
+    "chart": "Table 2 (WAIS)",
+    "test_form": "WAIS"
+   },
+   "soir": {
+    "aggregation": "average",
+    "form": "9-point"
+   }
+  },
+  "notes": [],
+  "unresolved": [],
+  "values": {
+   "anima_animus.anima.face": "positive",
+   "anima_animus.anima.stage.1": 0.15,
+   "anima_animus.anima.stage.2": 0.45,
+   "anima_animus.anima.stage.3": 0.3,
+   "anima_animus.anima.stage.4": 0.1,
+   "anima_animus.animus.face": "positive",
+   "anima_animus.animus.stage.1": 0.3,
+   "anima_animus.animus.stage.2": 0.4,
+   "anima_animus.animus.stage.3": 0.2,
+   "anima_animus.animus.stage.4": 0.1,
+   "anima_animus.figure.basis": 2,
+   "anima_animus.figure.divergent": false,
+   "anima_animus.figure.divergent_steps": [],
+   "anima_animus.figure.operative": "anima",
+   "anima_animus.figure.step.1": null,
+   "anima_animus.figure.step.2": "anima",
+   "anima_animus.figure.step.3": "anima",
+   "anima_animus.figure.step.4": "anima",
+   "anima_animus.figure.step.5": "anima",
+   "anima_animus.figure.step.6": "anima",
+   "anima_animus.input.gender_identity": "man",
+   "anima_animus.input.orientation": "heterosexual",
+   "anima_animus.input.presentation": 3,
+   "anima_animus.input.sex_at_birth": "male",
+   "anima_animus.input.sex_now": "male",
+   "anima_animus.polarity.gap": 3,
+   "anima_animus.polarity.observer": 19,
+   "anima_animus.polarity.self": 22,
+   "anima_animus.type.EF": 47,
+   "anima_animus.type.EN": 66,
+   "anima_animus.type.ES": 61,
+   "anima_animus.type.ET": 58,
+   "anima_animus.type.IF": 41,
+   "anima_animus.type.IN": 70,
+   "anima_animus.type.IS": 52,
+   "anima_animus.type.IT": 74,
+   "anima_animus.type.auxiliary": "IN",
+   "anima_animus.type.dominant": "IT",
+   "anima_animus.type.inferior": "IF",
+   "borderline.ampd.antagonism": 0.15,
+   "borderline.ampd.disinhibition": 0.3,
+   "borderline.ampd.empathy": 0.2,
+   "borderline.ampd.identity": 0.3,
+   "borderline.ampd.intimacy": 0.35,
+   "borderline.ampd.negative_affectivity": 0.45,
+   "borderline.ampd.self_direction": 0.25,
+   "borderline.bollas.borderline_objects": 0.25,
+   "borderline.bollas.catastrophe_affinity": 0.1,
+   "borderline.bollas.fullness_and_emptiness": 0.35,
+   "borderline.bollas.merger_through_affliction": 0.15,
+   "borderline.bollas.retreat_and_return": 0.45,
+   "borderline.bollas.screen_objects_and_the_contractual_false_self": 0.4,
+   "borderline.bollas.turbulence_as_primary_object": 0.3,
+   "borderline.bollas.vertiginous_self": 0.2,
+   "borderline.bollas.widening_gyre": 0.7,
+   "borderline.coordinate": 0.31,
+   "borderline.cptsd.affect_dysregulation": 0.35,
+   "borderline.cptsd.disturbed_relationships": 0.3,
+   "borderline.cptsd.negative_self_concept": 0.3,
+   "borderline.dsm.1": 0.2,
+   "borderline.dsm.2": 0.35,
+   "borderline.dsm.3": 0.25,
+   "borderline.dsm.4": 0.4,
+   "borderline.dsm.5": 0.05,
+   "borderline.dsm.6": 0.55,
+   "borderline.dsm.7": 0.3,
+   "borderline.dsm.8": 0.2,
+   "borderline.dsm.9": 0.15,
+   "borderline.dsm.count": 1,
+   "borderline.features.1": 0.45,
+   "borderline.features.10": 0.2,
+   "borderline.features.11": 0.5,
+   "borderline.features.12": 0.35,
+   "borderline.features.13": 0.4,
+   "borderline.features.14": 0.3,
+   "borderline.features.15": 0.25,
+   "borderline.features.16": 0.3,
+   "borderline.features.17": 0.05,
+   "borderline.features.18": 0.35,
+   "borderline.features.19": 0.4,
+   "borderline.features.2": 0.35,
+   "borderline.features.20": 0.3,
+   "borderline.features.21": 0.35,
+   "borderline.features.22": 0.4,
+   "borderline.features.23": 0.3,
+   "borderline.features.24": 0.35,
+   "borderline.features.3": 0.3,
+   "borderline.features.4": 0.55,
+   "borderline.features.5": 0.4,
+   "borderline.features.6": 0.25,
+   "borderline.features.7": 0.4,
+   "borderline.features.8": 0.35,
+   "borderline.features.9": 0.3,
+   "borderline.feeds.anima_animus.projection.state": "on",
+   "borderline.feeds.anima_animus.projection.value": {
+    "anima.face": "positive",
+    "animus.face": "positive",
+    "operative": "anima"
+   },
+   "borderline.feeds.anima_animus.stage.state": "on",
+   "borderline.feeds.anima_animus.stage.value": {
+    "anima": [
+     0.15,
+     0.45,
+     0.3,
+     0.1
+    ],
+    "animus": [
+     0.3,
+     0.4,
+     0.2,
+     0.1
+    ]
+   },
+   "borderline.feeds.jyotish.dasha.state": "on",
+   "borderline.feeds.jyotish.dasha.value": {
+    "antardasha": "Mars",
+    "mahadasha": "Saturn",
+    "pratyantardasha": "Saturn"
+   },
+   "borderline.feeds.jyotish.sade_sati.state": "on",
+   "borderline.feeds.jyotish.sade_sati.value": "setting (2nd)",
+   "borderline.feeds.pas.compensation.state": "on",
+   "borderline.feeds.pas.compensation.value": {
+    "au": "c",
+    "ei": "c",
+    "rf": "u"
+   },
+   "borderline.feeds.pas.contact.state": "on",
+   "borderline.feeds.pas.contact.value": {
+    "au": "c",
+    "ei": "c",
+    "rf": "c"
+   },
+   "borderline.feeds.pas.digit_symbol.state": "on",
+   "borderline.feeds.pas.digit_symbol.value": "m",
+   "borderline.feeds.pas.regression.state": "on",
+   "borderline.feeds.pas.regression.value": 0.2,
+   "borderline.feeds.qcae.contagion_vs_perspective.state": "on",
+   "borderline.feeds.qcae.contagion_vs_perspective.value": {
+    "emotion_contagion": 11,
+    "perspective_taking": 30
+   },
+   "borderline.feeds.raadsr.sensory_motor.state": "on",
+   "borderline.feeds.raadsr.sensory_motor.value": 14,
+   "borderline.feeds.raadsr.social_relatedness.state": "on",
+   "borderline.feeds.raadsr.social_relatedness.value": 24,
+   "borderline.feeds.soir.behavior.state": "on",
+   "borderline.feeds.soir.behavior.value": 3.33,
+   "borderline.feeds.soir.desire_behavior_gap.state": "on",
+   "borderline.feeds.soir.desire_behavior_gap.value": -1.0,
+   "borderline.icd11.pattern.score": 0.3,
+   "borderline.icd11.severity": 0.25,
+   "borderline.states.anxiety": 0.4,
+   "borderline.states.autistic_overlap": 0.2,
+   "borderline.states.cptsd": 0.15,
+   "borderline.states.depressive": 0.3,
+   "borderline.states.dissociative": 0.1,
+   "borderline.states.narcissistic": 0.15,
+   "borderline.states.ptsd": 0.1,
+   "consistency.count": 2,
+   "consistency.divergences": [
+    {
+     "explanation": "I read one as about strangers and the other as about friends.",
+     "items": [
+      {
+       "exam": "qcae",
+       "item": "4"
+      },
+      {
+       "exam": "raadsr",
+       "item": "20"
+      }
+     ],
+     "magnitude": 0.4
+    },
+    {
+     "items": [
+      {
+       "exam": "soir",
+       "item": "5"
+      },
+      {
+       "at": "2026-07-17",
+       "exam": "soir",
+       "item": "5"
+      }
+     ],
+     "magnitude": 0.3
+    }
+   ],
+   "consistency.score.anima_animus": 1.0,
+   "consistency.score.pasq": 1.0,
+   "consistency.score.qcae": 0.86,
+   "consistency.score.raadsr": 0.86,
+   "consistency.score.soir": 0.9,
+   "consistency.unexplained": 1,
+   "journal.entries_count": 120,
+   "journal.span_days": 900,
+   "journal.words": 48000,
+   "jyotish.antardasha": "Mars",
+   "jyotish.dhaiya": "none",
+   "jyotish.extra.ayanamsa": "Lahiri",
+   "jyotish.extra.ayanamsa_deg": 23.7174,
+   "jyotish.extra.birth_local": "1990-01-01 12:00 America/Los_Angeles",
+   "jyotish.extra.birth_utc": "1990-01-01T20:00:00",
+   "jyotish.extra.current.antardasha": "Mars",
+   "jyotish.extra.current.as_of": "2026-12-10",
+   "jyotish.extra.current.label": "Saturn–Mars–Saturn",
+   "jyotish.extra.current.mahadasha": "Saturn",
+   "jyotish.extra.current.pratyantardasha": "Saturn",
+   "jyotish.extra.current.pratyantardasha_window": [
+    "2026-12-04",
+    "2027-02-06"
+   ],
+   "jyotish.extra.dasha_balance_at_birth": "Rahu 8.035y",
+   "jyotish.extra.lat": 47.6,
+   "jyotish.extra.lon": -122.3,
+   "jyotish.extra.sade_sati_cycles": [
+    {
+     "end": "1998-04-17",
+     "start": "1990-03-21"
+    },
+    {
+     "end": "2028-02-23",
+     "start": "2020-01-24"
+    },
+    {
+     "end": "2057-04-07",
+     "start": "2049-03-06"
+    },
+    {
+     "end": null,
+     "start": "2079-01-14"
+    }
+   ],
+   "jyotish.extra.saturn_status_now": "setting (2nd)",
+   "jyotish.janma_nakshatra": "Shatabhisha",
+   "jyotish.lagna": "Meena",
+   "jyotish.mahadasha": "Saturn",
+   "jyotish.moon_sign": "Kumbha",
+   "jyotish.positions.Asc": {
+    "lon": 354.4883,
+    "nakshatra": "Revati",
+    "pada": 3,
+    "retro": false,
+    "sign_pos": "Meena 24°29'"
+   },
+   "jyotish.positions.KetuMean": {
+    "lon": 114.6966,
+    "nakshatra": "Ashlesha",
+    "pada": 3,
+    "retro": false,
+    "sign_pos": "Karka 24°41'"
+   },
+   "jyotish.positions.Moon": {
+    "lon": 314.0481,
+    "nakshatra": "Shatabhisha",
+    "pada": 3,
+    "retro": false,
+    "sign_pos": "Kumbha 14°02'"
+   },
+   "jyotish.positions.Sun": {
+    "lon": 257.4334,
+    "nakshatra": "PurvaAshadha",
+    "pada": 2,
+    "retro": false,
+    "sign_pos": "Dhanu 17°26'"
+   },
+   "jyotish.pratyantardasha": "Saturn",
+   "jyotish.sade_sati_phase": "setting (2nd)",
+   "pas.au.compensation": "c",
+   "pas.au.modification": "c",
+   "pas.au.primitive": "A",
+   "pas.digit_symbol": "m",
+   "pas.ei.compensation": "c",
+   "pas.ei.modification": "c",
+   "pas.ei.primitive": "E",
+   "pas.formula": "15(EccFucAcc)",
+   "pas.normal_level": 15,
+   "pas.rf.compensation": "u",
+   "pas.rf.modification": "c",
+   "pas.rf.primitive": "F",
+   "qcae.affective": 33,
+   "qcae.cognitive": 56,
+   "qcae.emotion_contagion": 11,
+   "qcae.online_simulation": 26,
+   "qcae.peripheral_responsivity": 10,
+   "qcae.perspective_taking": 30,
+   "qcae.proximal_responsivity": 12,
+   "qcae.split": 0.0658,
+   "qcae.total": 89,
+   "raadsr.circumscribed_interests": 12,
+   "raadsr.language": 3,
+   "raadsr.sensory_motor": 14,
+   "raadsr.social_relatedness": 24,
+   "raadsr.total": 53,
+   "soir.attitude": 5.67,
+   "soir.behavior": 3.33,
+   "soir.desire": 4.33,
+   "soir.global": 4.44,
+   "symbol.active": [
+    {
+     "id": "prima_materia",
+     "status": "proposed",
+     "via": {
+      "condition": "any",
+      "dimension": "pas.ei.primitive"
+     }
+    },
+    {
+     "id": "prima_materia",
+     "status": "proposed",
+     "via": {
+      "condition": "any",
+      "dimension": "pas.rf.primitive"
+     }
+    },
+    {
+     "id": "prima_materia",
+     "status": "proposed",
+     "via": {
+      "condition": "any",
+      "dimension": "pas.au.primitive"
+     }
+    },
+    {
+     "id": "nigredo",
+     "status": "proposed",
+     "via": {
+      "condition": "Saturn",
+      "dimension": "jyotish.mahadasha"
+     }
+    },
+    {
+     "id": "albedo",
+     "status": "proposed",
+     "via": {
+      "condition": "setting (2nd)",
+      "dimension": "jyotish.sade_sati_phase"
+     }
+    },
+    {
+     "id": "solutio",
+     "status": "proposed",
+     "via": {
+      "condition": "Widening gyre: high",
+      "dimension": "borderline.bollas.*",
+      "key": "borderline.bollas.widening_gyre"
+     }
+    },
+    {
+     "id": "coniunctio",
+     "status": "proposed",
+     "via": {
+      "condition": "small",
+      "dimension": "anima_animus.polarity.gap"
+     }
+    },
+    {
+     "id": "coagulatio",
+     "status": "proposed",
+     "via": {
+      "condition": "u+, u, c or c+",
+      "dimension": "pas.ei.compensation"
+     }
+    },
+    {
+     "id": "coagulatio",
+     "status": "proposed",
+     "via": {
+      "condition": "u+, u, c or c+",
+      "dimension": "pas.rf.compensation"
+     }
+    },
+    {
+     "id": "coagulatio",
+     "status": "proposed",
+     "via": {
+      "condition": "u+, u, c or c+",
+      "dimension": "pas.au.compensation"
+     }
+    },
+    {
+     "id": "coagulatio",
+     "status": "proposed",
+     "via": {
+      "condition": "u+, u, c or c+",
+      "dimension": "pas.ei.modification"
+     }
+    },
+    {
+     "id": "coagulatio",
+     "status": "proposed",
+     "via": {
+      "condition": "u+, u, c or c+",
+      "dimension": "pas.rf.modification"
+     }
+    },
+    {
+     "id": "coagulatio",
+     "status": "proposed",
+     "via": {
+      "condition": "u+, u, c or c+",
+      "dimension": "pas.au.modification"
+     }
+    },
+    {
+     "id": "coagulatio",
+     "status": "proposed",
+     "via": {
+      "condition": "low",
+      "dimension": "borderline.dsm.3"
+     }
+    },
+    {
+     "id": "white_queen",
+     "status": "proposed",
+     "via": {
+      "condition": "anima",
+      "dimension": "anima_animus.figure.operative"
+     }
+    },
+    {
+     "id": "sol",
+     "status": "sourced",
+     "via": {
+      "condition": "the graha's position",
+      "dimension": "jyotish.positions.Sun"
+     }
+    },
+    {
+     "id": "luna",
+     "status": "sourced",
+     "via": {
+      "condition": "the graha's position",
+      "dimension": "jyotish.positions.Moon"
+     }
+    },
+    {
+     "id": "luna",
+     "status": "proposed",
+     "via": {
+      "condition": "any",
+      "dimension": "jyotish.moon_sign"
+     }
+    },
+    {
+     "id": "metal_lead",
+     "status": "sourced",
+     "via": {
+      "condition": "Saturn",
+      "dimension": "jyotish.mahadasha"
+     }
+    },
+    {
+     "id": "metal_lead",
+     "status": "proposed",
+     "via": {
+      "condition": "rising (12th), peak (1st) or setting (2nd)",
+      "dimension": "jyotish.sade_sati_phase"
+     }
+    },
+    {
+     "id": "metal_iron",
+     "status": "sourced",
+     "via": {
+      "condition": "Mars",
+      "dimension": "jyotish.antardasha"
+     }
+    },
+    {
+     "id": "metal_gold",
+     "status": "sourced",
+     "via": {
+      "condition": "the graha's position",
+      "dimension": "jyotish.positions.Sun"
+     }
+    },
+    {
+     "id": "metal_silver",
+     "status": "sourced",
+     "via": {
+      "condition": "the graha's position",
+      "dimension": "jyotish.positions.Moon"
+     }
+    },
+    {
+     "id": "planet_saturn",
+     "status": "sourced",
+     "via": {
+      "condition": "Saturn",
+      "dimension": "jyotish.mahadasha"
+     }
+    },
+    {
+     "id": "planet_saturn",
+     "status": "proposed",
+     "via": {
+      "condition": "rising (12th), peak (1st) or setting (2nd)",
+      "dimension": "jyotish.sade_sati_phase"
+     }
+    },
+    {
+     "id": "as_above_so_below",
+     "status": "proposed",
+     "via": {
+      "condition": "any",
+      "dimension": "jyotish.positions.*"
+     }
+    },
+    {
+     "id": "transmutation",
+     "status": "proposed",
+     "via": {
+      "condition": "spread moving between observations",
+      "dimension": "anima_animus.anima.stage.1"
+     }
+    },
+    {
+     "id": "anima_figure",
+     "status": "sourced",
+     "via": {
+      "condition": "anima",
+      "dimension": "anima_animus.figure.operative"
+     }
+    },
+    {
+     "id": "anima_figure",
+     "status": "sourced",
+     "via": {
+      "condition": "Helen",
+      "dimension": "anima_animus.anima.stage.2"
+     }
+    },
+    {
+     "id": "anima_figure",
+     "status": "proposed",
+     "via": {
+      "condition": "positive or negative",
+      "dimension": "anima_animus.anima.face"
+     }
+    },
+    {
+     "id": "animus_figure",
+     "status": "sourced",
+     "via": {
+      "condition": "Man of action",
+      "dimension": "anima_animus.animus.stage.2"
+     }
+    },
+    {
+     "id": "individuation",
+     "status": "proposed",
+     "via": {
+      "condition": "spread moving toward higher stages across observations",
+      "dimension": "anima_animus.anima.stage.1"
+     }
+    },
+    {
+     "id": "senex",
+     "status": "proposed",
+     "via": {
+      "condition": "Saturn",
+      "dimension": "jyotish.mahadasha"
+     }
+    },
+    {
+     "id": "senex",
+     "status": "proposed",
+     "via": {
+      "condition": "rising (12th), peak (1st) or setting (2nd)",
+      "dimension": "jyotish.sade_sati_phase"
+     }
+    },
+    {
+     "id": "cw_sleeping_venus",
+     "status": "proposed",
+     "via": {
+      "dimension": "anima_animus.anima.stage.2"
+     }
+    },
+    {
+     "id": "dante_heaven_mars",
+     "status": "proposed",
+     "via": {
+      "condition": "Mars",
+      "dimension": "jyotish.antardasha"
+     }
+    },
+    {
+     "id": "dante_heaven_saturn",
+     "status": "proposed",
+     "via": {
+      "condition": "Saturn",
+      "dimension": "jyotish.mahadasha"
+     }
+    }
+   ]
+  }
+ },
+ "sample_jyotish_only": {
+  "as_of": "2026-12-10",
+  "closed": [],
+  "keys": {
+   "jyotish.antardasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.dhaiya": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.ayanamsa": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.ayanamsa_deg": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.birth_local": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.birth_utc": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.antardasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.as_of": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.label": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.mahadasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.pratyantardasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.current.pratyantardasha_window": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.dasha_balance_at_birth": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.lat": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.lon": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.sade_sati_cycles": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.extra.saturn_status_now": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.janma_nakshatra": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.lagna": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.mahadasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.moon_sign": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.positions.Asc": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.positions.KetuMean": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.positions.Moon": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.positions.Sun": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.pratyantardasha": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.sade_sati_phase": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "symbol.active": [
+    "letters",
+    null
+   ]
+  },
+  "measure": {
+   "jyotish": {
+    "as_of": "2026-12-10",
+    "ayanamsa": "Lahiri",
+    "birth_time_sources": 1,
+    "birth_time_uncertainty_min": 15
+   }
+  },
+  "notes": [],
+  "unresolved": [],
+  "values": {
+   "jyotish.antardasha": "Mars",
+   "jyotish.dhaiya": "none",
+   "jyotish.extra.ayanamsa": "Lahiri",
+   "jyotish.extra.ayanamsa_deg": 23.7174,
+   "jyotish.extra.birth_local": "1990-01-01 12:00 America/Los_Angeles",
+   "jyotish.extra.birth_utc": "1990-01-01T20:00:00",
+   "jyotish.extra.current.antardasha": "Mars",
+   "jyotish.extra.current.as_of": "2026-12-10",
+   "jyotish.extra.current.label": "Saturn–Mars–Saturn",
+   "jyotish.extra.current.mahadasha": "Saturn",
+   "jyotish.extra.current.pratyantardasha": "Saturn",
+   "jyotish.extra.current.pratyantardasha_window": [
+    "2026-12-04",
+    "2027-02-06"
+   ],
+   "jyotish.extra.dasha_balance_at_birth": "Rahu 8.035y",
+   "jyotish.extra.lat": 47.6,
+   "jyotish.extra.lon": -122.3,
+   "jyotish.extra.sade_sati_cycles": [
+    {
+     "end": "1998-04-17",
+     "start": "1990-03-21"
+    },
+    {
+     "end": "2028-02-23",
+     "start": "2020-01-24"
+    },
+    {
+     "end": "2057-04-07",
+     "start": "2049-03-06"
+    },
+    {
+     "end": null,
+     "start": "2079-01-14"
+    }
+   ],
+   "jyotish.extra.saturn_status_now": "setting (2nd)",
+   "jyotish.janma_nakshatra": "Shatabhisha",
+   "jyotish.lagna": "Meena",
+   "jyotish.mahadasha": "Saturn",
+   "jyotish.moon_sign": "Kumbha",
+   "jyotish.positions.Asc": {
+    "lon": 354.4883,
+    "nakshatra": "Revati",
+    "pada": 3,
+    "retro": false,
+    "sign_pos": "Meena 24°29'"
+   },
+   "jyotish.positions.KetuMean": {
+    "lon": 114.6966,
+    "nakshatra": "Ashlesha",
+    "pada": 3,
+    "retro": false,
+    "sign_pos": "Karka 24°41'"
+   },
+   "jyotish.positions.Moon": {
+    "lon": 314.0481,
+    "nakshatra": "Shatabhisha",
+    "pada": 3,
+    "retro": false,
+    "sign_pos": "Kumbha 14°02'"
+   },
+   "jyotish.positions.Sun": {
+    "lon": 257.4334,
+    "nakshatra": "PurvaAshadha",
+    "pada": 2,
+    "retro": false,
+    "sign_pos": "Dhanu 17°26'"
+   },
+   "jyotish.pratyantardasha": "Saturn",
+   "jyotish.sade_sati_phase": "setting (2nd)",
+   "symbol.active": [
+    {
+     "id": "nigredo",
+     "status": "proposed",
+     "via": {
+      "condition": "Saturn",
+      "dimension": "jyotish.mahadasha"
+     }
+    },
+    {
+     "id": "albedo",
+     "status": "proposed",
+     "via": {
+      "condition": "setting (2nd)",
+      "dimension": "jyotish.sade_sati_phase"
+     }
+    },
+    {
+     "id": "sol",
+     "status": "sourced",
+     "via": {
+      "condition": "the graha's position",
+      "dimension": "jyotish.positions.Sun"
+     }
+    },
+    {
+     "id": "luna",
+     "status": "sourced",
+     "via": {
+      "condition": "the graha's position",
+      "dimension": "jyotish.positions.Moon"
+     }
+    },
+    {
+     "id": "luna",
+     "status": "proposed",
+     "via": {
+      "condition": "any",
+      "dimension": "jyotish.moon_sign"
+     }
+    },
+    {
+     "id": "metal_lead",
+     "status": "sourced",
+     "via": {
+      "condition": "Saturn",
+      "dimension": "jyotish.mahadasha"
+     }
+    },
+    {
+     "id": "metal_lead",
+     "status": "proposed",
+     "via": {
+      "condition": "rising (12th), peak (1st) or setting (2nd)",
+      "dimension": "jyotish.sade_sati_phase"
+     }
+    },
+    {
+     "id": "metal_iron",
+     "status": "sourced",
+     "via": {
+      "condition": "Mars",
+      "dimension": "jyotish.antardasha"
+     }
+    },
+    {
+     "id": "metal_gold",
+     "status": "sourced",
+     "via": {
+      "condition": "the graha's position",
+      "dimension": "jyotish.positions.Sun"
+     }
+    },
+    {
+     "id": "metal_silver",
+     "status": "sourced",
+     "via": {
+      "condition": "the graha's position",
+      "dimension": "jyotish.positions.Moon"
+     }
+    },
+    {
+     "id": "planet_saturn",
+     "status": "sourced",
+     "via": {
+      "condition": "Saturn",
+      "dimension": "jyotish.mahadasha"
+     }
+    },
+    {
+     "id": "planet_saturn",
+     "status": "proposed",
+     "via": {
+      "condition": "rising (12th), peak (1st) or setting (2nd)",
+      "dimension": "jyotish.sade_sati_phase"
+     }
+    },
+    {
+     "id": "as_above_so_below",
+     "status": "proposed",
+     "via": {
+      "condition": "any",
+      "dimension": "jyotish.positions.*"
+     }
+    },
+    {
+     "id": "senex",
+     "status": "proposed",
+     "via": {
+      "condition": "Saturn",
+      "dimension": "jyotish.mahadasha"
+     }
+    },
+    {
+     "id": "senex",
+     "status": "proposed",
+     "via": {
+      "condition": "rising (12th), peak (1st) or setting (2nd)",
+      "dimension": "jyotish.sade_sati_phase"
+     }
+    },
+    {
+     "id": "dante_heaven_mars",
+     "status": "proposed",
+     "via": {
+      "condition": "Mars",
+      "dimension": "jyotish.antardasha"
+     }
+    },
+    {
+     "id": "dante_heaven_saturn",
+     "status": "proposed",
+     "via": {
+      "condition": "Saturn",
+      "dimension": "jyotish.mahadasha"
+     }
+    }
+   ]
+  }
+ }
+}

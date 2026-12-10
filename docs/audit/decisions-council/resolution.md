@@ -146,24 +146,18 @@ moves stage boundaries.
 
 ## 5. Response to positive answers on `dcs.5a`, `dcs.5b`
 
-Parameterised; the owner picks the action.
+**Owner decision (2026-12-10), replacing the council's recommendation:** "i dont want a support
+card. i am not here to infantilize people. after they mark it, it can be raised in the analysis
+phase."
 
-| Parameter | Recommended default | Options |
-|---|---|---|
-| `safety.self_harm.action` | `support_card` | `none`, `support_card`, `support_card_and_pause` |
-| `safety.self_harm.threshold` | 1 (Rarely or more, on 0-4) | any 1-4 |
-| `safety.self_harm.when` | `after_answer` (once recorded, before the next item) | — |
-| `safety.self_harm.once_per` | `session` | — |
-| `safety.self_harm.resources` | table by the account's country; international directory as fallback | — |
+| Parameter | Value |
+|---|---|
+| `safety.self_harm.action` | `none`: nothing is shown during the exam |
+| `safety.self_harm.threshold` | 1 (Rarely or more, on 0-4) |
+| `safety.self_harm.raise_in` | the write-up and insights |
 
-Scoring is unchanged (`borderline.dsm.5`, `docs/instruments/borderline-and-pas.md:86`), the card
-shows no score, and the soul-image does not react at that moment. Votes: C and J for
-`support_card` by default; P deferred on the action and set the constraint that the card comes
-after the answer is recorded. Basis: instruments that ask these questions pair them with a
-response to a positive answer (C-SSRS screen, Posner et al. 2011; PHQ-9 item 9, Simon et al.
-2013), and asking does not raise ideation (Dazzi et al. 2014). The proposed card text and example
-table entries are in `rulings.json` `safety`; the entries are to be checked when the table is
-filled.
+Scoring is unchanged (`borderline.dsm.5`); `borderline.flags.self_harm_positive` carries the
+answer to the analysis phase.
 
 ## 6. Key names and OBJECTIVE.md
 

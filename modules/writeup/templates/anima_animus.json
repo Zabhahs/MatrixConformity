@@ -1,0 +1,68 @@
+{
+ "section": "anima",
+ "title": "Anima / Animus",
+ "order": 7,
+ "paragraphs": [
+  {
+   "id": "AA-FIGURE",
+   "kind": "p",
+   "requires": [
+    "anima_animus.figure.operative",
+    "anima_animus.figure.basis",
+    "anima_animus.figure.divergent"
+   ],
+   "when": "true",
+   "says": "The operative figure is {=lookup('figure_text', anima_animus.figure.operative)}, decided by {=lookup('routing_basis', anima_animus.figure.basis)}. {=if(anima_animus.figure.divergent, 'A later routing step points to the other figure, so the reading is divergent.', 'Every later routing step agrees, so it is not divergent.')}",
+   "status": "sourced",
+   "basis": "docs/modules/anima-animus.md, Routing"
+  },
+  {
+   "id": "AA-ANIMA-STAGE",
+   "kind": "p",
+   "requires": [
+    "anima_animus.anima.stage.*",
+    "anima_animus.anima.face"
+   ],
+   "when": "anima_animus.figure.operative == 'anima'",
+   "says": "Its weight sits mostly at the {=lookup('anima_stage_name', stage_top('anima'))} stage: {=lookup('aa_anima_stage', stage_top('anima'))}. Its face is {=lookup('face_word', anima_animus.anima.face)}.",
+   "status": "proposed",
+   "basis": "docs/modules/anima-animus.md, Stages"
+  },
+  {
+   "id": "AA-ANIMUS-STAGE",
+   "kind": "p",
+   "requires": [
+    "anima_animus.animus.stage.*",
+    "anima_animus.animus.face"
+   ],
+   "when": "anima_animus.figure.operative == 'animus'",
+   "says": "Its weight sits mostly at the stage of {=lookup('animus_stage_name', stage_top('animus'))}: {=lookup('aa_animus_stage', stage_top('animus'))}. Its face is {=lookup('face_word', anima_animus.animus.face)}.",
+   "status": "proposed",
+   "basis": "docs/modules/anima-animus.md, Stages"
+  },
+  {
+   "id": "AA-POLARITY",
+   "kind": "p",
+   "requires": [
+    "anima_animus.polarity.gap"
+   ],
+   "when": "anima_animus.polarity.gap != 0",
+   "says": "An observer rates you {=polarity_dir()} than you rate yourself.",
+   "status": "proposed",
+   "basis": "docs/modules/anima-animus.md, Polarity"
+  },
+  {
+   "id": "AA-TYPE",
+   "kind": "p",
+   "requires": [
+    "anima_animus.type.dominant",
+    "anima_animus.type.auxiliary",
+    "anima_animus.type.inferior"
+   ],
+   "when": "true",
+   "says": "Your dominant function is {=lookup('sltdi_mode', anima_animus.type.dominant)}, the auxiliary {=lookup('sltdi_mode', anima_animus.type.auxiliary)}, and the inferior, which carries the figure, {=lookup('sltdi_mode', anima_animus.type.inferior)}.",
+   "status": "proposed",
+   "basis": "docs/modules/anima-animus.md, Type"
+  }
+ ]
+}

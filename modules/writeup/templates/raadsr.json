@@ -1,0 +1,122 @@
+{
+ "section": "raadsr",
+ "title": "RAADS-R",
+ "order": 5,
+ "paragraphs": [
+  {
+   "id": "RAADSR-SOCIAL_RELATEDNESS",
+   "kind": "li",
+   "requires": [
+    "raadsr.social_relatedness"
+   ],
+   "when": "true",
+   "says": "Social relatedness: {=if(raadsr.social_relatedness >= T.raadsr_sr_asd_mean, 'at or beyond the typical level of the autistic adults in the validation study', if(raadsr.social_relatedness >= T.raadsr_sr_cut, 'at or past its published cut point', 'below its published cut point'))}.",
+   "status": "sourced",
+   "basis": "docs/modules/raads-r.md, Subscales (Ritvo et al. 2011)",
+   "threshold_disclosure": [
+    {
+     "threshold": "raadsr_sr_cut",
+     "aligns_with": null,
+     "why": "the line is where the subscale stands against the authors' cut point"
+    },
+    {
+     "threshold": "raadsr_sr_asd_mean",
+     "aligns_with": null,
+     "why": "the line names the autistic group's typical level, as the authors report it"
+    }
+   ]
+  },
+  {
+   "id": "RAADSR-CIRCUMSCRIBED_INTERESTS",
+   "kind": "li",
+   "requires": [
+    "raadsr.circumscribed_interests"
+   ],
+   "when": "true",
+   "says": "Circumscribed interests: {=if(raadsr.circumscribed_interests >= T.raadsr_ci_asd_mean, 'at or beyond the typical level of the autistic adults in the validation study', if(raadsr.circumscribed_interests >= T.raadsr_ci_cut, 'at or past its published cut point', 'below its published cut point'))}.",
+   "status": "sourced",
+   "basis": "docs/modules/raads-r.md, Subscales (Ritvo et al. 2011)",
+   "threshold_disclosure": [
+    {
+     "threshold": "raadsr_ci_cut",
+     "aligns_with": null,
+     "why": "the line is where the subscale stands against the authors' cut point"
+    },
+    {
+     "threshold": "raadsr_ci_asd_mean",
+     "aligns_with": null,
+     "why": "the line names the autistic group's typical level, as the authors report it"
+    }
+   ]
+  },
+  {
+   "id": "RAADSR-LANGUAGE",
+   "kind": "li",
+   "requires": [
+    "raadsr.language"
+   ],
+   "when": "true",
+   "says": "Language: {=if(raadsr.language >= T.raadsr_lang_asd_mean, 'at or beyond the typical level of the autistic adults in the validation study', if(raadsr.language >= T.raadsr_lang_cut, 'at or past its published cut point', 'below its published cut point'))}.",
+   "status": "sourced",
+   "basis": "docs/modules/raads-r.md, Subscales (Ritvo et al. 2011)",
+   "threshold_disclosure": [
+    {
+     "threshold": "raadsr_lang_cut",
+     "aligns_with": null,
+     "why": "the line is where the subscale stands against the authors' cut point"
+    },
+    {
+     "threshold": "raadsr_lang_asd_mean",
+     "aligns_with": null,
+     "why": "the line names the autistic group's typical level, as the authors report it"
+    }
+   ]
+  },
+  {
+   "id": "RAADSR-SENSORY_MOTOR",
+   "kind": "li",
+   "requires": [
+    "raadsr.sensory_motor"
+   ],
+   "when": "true",
+   "says": "Sensory motor: {=if(raadsr.sensory_motor >= T.raadsr_sm_asd_mean, 'at or beyond the typical level of the autistic adults in the validation study', if(raadsr.sensory_motor >= T.raadsr_sm_cut, 'at or past its published cut point', 'below its published cut point'))}.",
+   "status": "sourced",
+   "basis": "docs/modules/raads-r.md, Subscales (Ritvo et al. 2011)",
+   "threshold_disclosure": [
+    {
+     "threshold": "raadsr_sm_cut",
+     "aligns_with": null,
+     "why": "the line is where the subscale stands against the authors' cut point"
+    },
+    {
+     "threshold": "raadsr_sm_asd_mean",
+     "aligns_with": null,
+     "why": "the line names the autistic group's typical level, as the authors report it"
+    }
+   ]
+  },
+  {
+   "id": "RAADSR-TOTAL",
+   "kind": "li",
+   "requires": [
+    "raadsr.total"
+   ],
+   "when": "true",
+   "says": "The total: {=if(raadsr.total >= T.raadsr_total_asd_mean, 'at or beyond the typical level of the autistic adults in the validation study', if(raadsr.total >= T.raadsr_total_cut, 'at or past its published cut point', 'below its published cut point'))}.",
+   "status": "sourced",
+   "basis": "docs/modules/raads-r.md, Subscales (Ritvo et al. 2011)",
+   "threshold_disclosure": [
+    {
+     "threshold": "raadsr_total_cut",
+     "aligns_with": null,
+     "why": "the line is where the subscale stands against the authors' cut point"
+    },
+    {
+     "threshold": "raadsr_total_asd_mean",
+     "aligns_with": null,
+     "why": "the line names the autistic group's typical level, as the authors report it"
+    }
+   ]
+  }
+ ]
+}

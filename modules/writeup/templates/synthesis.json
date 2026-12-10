@@ -1,0 +1,133 @@
+{
+ "section": "whole",
+ "title": "The whole profile",
+ "order": 1,
+ "paragraphs": [
+  {
+   "id": "WHOLE-ASOF",
+   "kind": "p",
+   "requires": [],
+   "when": "true",
+   "says": "This write-up reads your profile as of {=date(asof())}. It draws on {=join(names(taken()))}.",
+   "status": "proposed",
+   "basis": "the gathered snapshot's as-of date and the self-report modules present"
+  },
+  {
+   "id": "WHOLE-PAS",
+   "kind": "p",
+   "requires": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive",
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ],
+   "when": "true",
+   "says": "The strongest single reading is your PAS shape: a primitive {=lookup('pas_prim_word', pas.ei.primitive)}, {=lookup('pas_prim_word', pas.rf.primitive)} and {=lookup('pas_prim_word', pas.au.primitive)} person, {=if(len(pas_dims('compensated')) > 0, cat('who compensated on ', join(pas_dims('compensated'), ' and ')), 'who compensated on none of the three dimensions')}.",
+   "status": "proposed",
+   "basis": "docs/modules/pas.md: primitive and Basic (compensation) readings"
+  },
+  {
+   "id": "WHOLE-QCAE",
+   "kind": "p",
+   "requires": [
+    "qcae.split"
+   ],
+   "when": "true",
+   "says": "Cognitive and affective empathy {=if(abs(qcae.split) < 0.15, 'sit close together', if(qcae.split > 0, 'lean toward the cognitive side: you read others more readily than you feel with them', 'lean toward the affective side: you feel with others more readily than you read them'))}.",
+   "status": "proposed",
+   "basis": "docs/modules/qcae.md; qcae.split (decisions council ruling)"
+  },
+  {
+   "id": "WHOLE-RAADSR",
+   "kind": "p",
+   "requires": [
+    "raadsr.social_relatedness",
+    "raadsr.circumscribed_interests",
+    "raadsr.language",
+    "raadsr.sensory_motor",
+    "raadsr.total"
+   ],
+   "when": "true",
+   "says": "{=if(raadsr.social_relatedness < T.raadsr_sr_cut and raadsr.circumscribed_interests < T.raadsr_ci_cut and raadsr.language < T.raadsr_lang_cut and raadsr.sensory_motor < T.raadsr_sm_cut and raadsr.total < T.raadsr_total_cut, 'RAADS-R sits below every published cut point.', 'RAADS-R reaches at least one of its published cut points; the RAADS-R section names which.')}",
+   "status": "sourced",
+   "basis": "docs/modules/raads-r.md, Subscales (Ritvo et al. 2011)",
+   "threshold_disclosure": [
+    {
+     "threshold": "raadsr_sr_cut",
+     "aligns_with": null,
+     "why": "the sentence is about where the subscales stand against the authors' cut points"
+    },
+    {
+     "threshold": "raadsr_ci_cut",
+     "aligns_with": null,
+     "why": "the sentence is about where the subscales stand against the authors' cut points"
+    },
+    {
+     "threshold": "raadsr_lang_cut",
+     "aligns_with": null,
+     "why": "the sentence is about where the subscales stand against the authors' cut points"
+    },
+    {
+     "threshold": "raadsr_sm_cut",
+     "aligns_with": null,
+     "why": "the sentence is about where the subscales stand against the authors' cut points"
+    },
+    {
+     "threshold": "raadsr_total_cut",
+     "aligns_with": null,
+     "why": "the sentence is about where the subscales stand against the authors' cut points"
+    }
+   ]
+  },
+  {
+   "id": "WHOLE-FIGURE",
+   "kind": "p",
+   "requires": [
+    "anima_animus.figure.operative",
+    "anima_animus.anima.stage.*",
+    "anima_animus.animus.stage.*"
+   ],
+   "when": "true",
+   "says": "The operative contrasexual figure is {=lookup('figure_text', anima_animus.figure.operative)}{=if(anima_animus.figure.operative == 'anima', cat(', mostly at the ', lookup('anima_stage_name', stage_top('anima')), ' stage'), if(anima_animus.figure.operative == 'animus', cat(', mostly at the stage of ', lookup('animus_stage_name', stage_top('animus'))), ''))}.",
+   "status": "proposed",
+   "basis": "docs/modules/anima-animus.md, Routing and Stages"
+  },
+  {
+   "id": "WHOLE-BL",
+   "kind": "p",
+   "requires": [
+    "borderline.coordinate"
+   ],
+   "when": "true",
+   "says": "The Borderline composite sits {=lookup('band5', round(clamp(frac(borderline.coordinate), 0, 1) * 4))} on its axis.",
+   "status": "proposed",
+   "basis": "docs/modules/borderline.md; borderline.coordinate on its value_range"
+  },
+  {
+   "id": "WHOLE-SELFHARM",
+   "kind": "p",
+   "requires": [
+    "borderline.flags.self_harm_positive"
+   ],
+   "when": "borderline.flags.self_harm_positive == true",
+   "says": "You marked that you hurt yourself on purpose, or thought about, threatened or attempted ending your life, in the past two years. It is part of this reading and is taken up in the Borderline section.",
+   "status": "owner",
+   "basis": "owner decision 2026-12-10 (docs/audit/decisions-council/rulings.json safety): raised in the analysis phase"
+  },
+  {
+   "id": "WHOLE-TIMING",
+   "kind": "p",
+   "requires": [
+    "jyotish.mahadasha",
+    "jyotish.antardasha",
+    "jyotish.pratyantardasha"
+   ],
+   "when": "true",
+   "says": "The running periods are {jyotish.mahadasha}, {jyotish.antardasha} and {jyotish.pratyantardasha}: mahadasha, antardasha and pratyantardasha.",
+   "status": "sourced",
+   "basis": "docs/modules/jyotish.md, Vimshottari dasha"
+  }
+ ]
+}

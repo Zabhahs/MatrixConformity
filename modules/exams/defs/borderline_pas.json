@@ -108,7 +108,7 @@
    "values_in_repo": true,
    "consistency_scale": null,
    "time_frame": "in general",
-   "stem": "How far do you agree with each statement? (QCAE anchors, docs/modules/qcae.md:34)"
+   "stem": "How far do you agree with each statement?"
   }
  },
  "blocks": [
@@ -192,7 +192,7 @@
     "bollas.18"
    ],
    "scoring_ref": {
-    "rule": "Reverse items keyed '-' (6 - x). borderline.bollas.<construct> = (mean of its two items - 1) / 4, range 0-1. borderline.bollas.total = mean of the nine construct scores. The construct slugs under borderline.bollas.* are proposed names taken from docs/modules/borderline.md section 1.",
+    "rule": "Reverse items keyed '-' (6 - x). borderline.bollas.<construct> = (mean of its two items - 1) / 4, range 0-1. borderline.bollas.total = mean of the nine construct scores. The construct slugs under borderline.bollas.* are the long slugs of the decisions council (docs/audit/decisions-council/resolution.md section 6; proposed): turbulence_as_primary_object, borderline_objects, widening_gyre, merger_through_affliction, fullness_and_emptiness, screen_objects_and_the_contractual_false_self, vertiginous_self, catastrophe_affinity, retreat_and_return. The item subscale ids stay short (turbulence, fullness_emptiness, screen_objects, ...) and map to these slugs.",
     "status": "proposed"
    },
    "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation)."
@@ -260,7 +260,7 @@
    "order": 6,
    "respondent": "subject",
    "status": "draft",
-   "instructions": "How far do you agree with each statement? (QCAE anchors, docs/modules/qcae.md:34)",
+   "instructions": "How far do you agree with each statement?",
    "items": [
     "ptarousal.1",
     "ptarousal.2",
@@ -642,7 +642,7 @@
    "source": "modules/instruments/borderline_pas.json",
    "subscale": "turbulence",
    "time_frame": "in general, as an adult",
-   "profile_key": "borderline.bollas.turbulence",
+   "profile_key": "borderline.bollas.turbulence_as_primary_object",
    "construct": "Bollas: Turbulence as primary object"
   },
   {
@@ -658,7 +658,7 @@
    "source": "modules/instruments/borderline_pas.json",
    "subscale": "turbulence",
    "time_frame": "in general, as an adult",
-   "profile_key": "borderline.bollas.turbulence",
+   "profile_key": "borderline.bollas.turbulence_as_primary_object",
    "construct": "Bollas: Turbulence as primary object"
   },
   {
@@ -770,7 +770,7 @@
    "source": "modules/instruments/borderline_pas.json",
    "subscale": "fullness_emptiness",
    "time_frame": "in general, as an adult",
-   "profile_key": "borderline.bollas.fullness_emptiness",
+   "profile_key": "borderline.bollas.fullness_and_emptiness",
    "construct": "Bollas: Fullness and emptiness"
   },
   {
@@ -786,7 +786,7 @@
    "source": "modules/instruments/borderline_pas.json",
    "subscale": "fullness_emptiness",
    "time_frame": "in general, as an adult",
-   "profile_key": "borderline.bollas.fullness_emptiness",
+   "profile_key": "borderline.bollas.fullness_and_emptiness",
    "construct": "Bollas: Fullness and emptiness"
   },
   {
@@ -802,7 +802,7 @@
    "source": "modules/instruments/borderline_pas.json",
    "subscale": "screen_objects",
    "time_frame": "in general, as an adult",
-   "profile_key": "borderline.bollas.screen_objects",
+   "profile_key": "borderline.bollas.screen_objects_and_the_contractual_false_self",
    "construct": "Bollas: Screen objects and the contractual false self"
   },
   {
@@ -818,7 +818,7 @@
    "source": "modules/instruments/borderline_pas.json",
    "subscale": "screen_objects",
    "time_frame": "in general, as an adult",
-   "profile_key": "borderline.bollas.screen_objects",
+   "profile_key": "borderline.bollas.screen_objects_and_the_contractual_false_self",
    "construct": "Bollas: Screen objects and the contractual false self"
   },
   {

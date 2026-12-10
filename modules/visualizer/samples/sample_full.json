@@ -556,10 +556,10 @@
         "borderline.ampd.antagonism": 0.15,
         "borderline.ampd.disinhibition": 0.3,
         "borderline.icd11.severity": 0.25,
-        "borderline.icd11.borderline_pattern": 0.3,
-        "borderline.cptsd.affect_regulation": 0.35,
+        "borderline.icd11.pattern.score": 0.3,
+        "borderline.cptsd.affect_dysregulation": 0.35,
         "borderline.cptsd.negative_self_concept": 0.3,
-        "borderline.cptsd.relationship_difficulty": 0.3,
+        "borderline.cptsd.disturbed_relationships": 0.3,
         "borderline.bollas.turbulence_as_primary_object": 0.3,
         "borderline.bollas.borderline_objects": 0.25,
         "borderline.bollas.widening_gyre": 0.7,
@@ -671,11 +671,11 @@
         "source": "synthetic"
       },
       "values": {
-        "journal.word_count": 48000,
-        "journal.entry_count": 120,
+        "journal.words": 48000,
+        "journal.entries_count": 120,
         "journal.span_days": 900
       },
-      "note": "Open object; key names here are placeholders read by the clarity map until the journal pipeline settles them."
+      "note": "Open object; producer names (python3 -m intake stats --journal, docs/modules/intake.md section 9.7). Values invented."
     },
     "consistency": {
       "observation": {
@@ -688,39 +688,45 @@
         "source": "synthetic"
       },
       "values": {
-        "consistency.checked_modules": [
-          "pas",
-          "qcae",
-          "raadsr",
-          "soir",
-          "anima_animus"
-        ],
         "consistency.divergences": [
           {
             "items": [
-              "qcae.item.4",
-              "raadsr.item.20"
+              {
+                "exam": "qcae",
+                "item": "4"
+              },
+              {
+                "exam": "raadsr",
+                "item": "20"
+              }
             ],
-            "modules": [
-              "qcae",
-              "raadsr"
-            ],
-            "severity": 0.4,
-            "explanation": "I read one as about strangers and the other as about friends."
+            "explanation": "I read one as about strangers and the other as about friends.",
+            "magnitude": 0.4
           },
           {
             "items": [
-              "soir.item.5",
-              "soir.item.5@2026-07-17"
+              {
+                "exam": "soir",
+                "item": "5"
+              },
+              {
+                "exam": "soir",
+                "item": "5",
+                "at": "2026-07-17"
+              }
             ],
-            "modules": [
-              "soir"
-            ],
-            "severity": 0.3
+            "magnitude": 0.3
           }
-        ]
+        ],
+        "consistency.count": 2,
+        "consistency.unexplained": 1,
+        "consistency.score.qcae": 0.86,
+        "consistency.score.raadsr": 0.86,
+        "consistency.score.soir": 0.9,
+        "consistency.score.pasq": 1.0,
+        "consistency.score.anima_animus": 1.0
       },
-      "note": "Open object; shape of consistency.divergences is the cross-exam agent's. The clarity map reads count, severity, modules and explanation."
+      "note": "Open object; shape as docs/modules/consistency.md section 5 (divergences with magnitude and items[].exam; consistency.score.<exam> for each exam compared). Values invented."
     },
     "symbol": {
       "observation": {

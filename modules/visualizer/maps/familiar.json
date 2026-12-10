@@ -1,5 +1,6 @@
 {
  "namespace": "familiar",
+ "reads": "All profile keys are read from the Yesod gather (modules/descent, descend()): a dotted name is a gathered key; observation metadata only through the provenance view; scale fields from the gather's measure (docs/audit/architecture-council/resolution.md section 2; proposed).",
  "version": "1",
  "doc": "docs/visualizer/familiar.md",
  "pipeline": "clarity -> sky -> metal -> form -> motion -> familiar -> style. familiar reads clarity, sky, form and motion; style reads familiar.* (style.familiar_*).",
@@ -46,9 +47,9 @@
   "jyotish.positions.Sun",
   "jyotish.mahadasha",
   "jyotish.antardasha",
-  "jyotish.observation.birth_time_uncertainty_min",
-  "engine:ayanamsa_deg",
-  "birth.date (date of birth from intake, for the Western fallback when Jyotish was not run; proposed key)",
+  "measure: jyotish.birth_time_uncertainty_min",
+  "jyotish.extra.ayanamsa_deg",
+  "subject.birth.date (date of birth from intake, for the Western fallback when Jyotish was not run; proposed key; route Bet, Resh, Tav)",
   "symbol.active",
   "clarity.gate.anima_animus",
   "clarity.gate.jyotish",
@@ -704,7 +705,7 @@
  ],
  "rules": [
   {
-   "when": "not clarity.gate.anima_animus and not clarity.gate.jyotish and not present('birth.date')",
+   "when": "not clarity.gate.anima_animus and not clarity.gate.jyotish and not present('subject.birth.date')",
    "set": {
     "familiar.present": false,
     "familiar.tier": "none",
@@ -762,10 +763,10 @@
    "ref": "select.rashi_fail"
   },
   {
-   "when": "clarity.gate.anima_animus and (not clarity.gate.jyotish or familiar.tier == 'western') and present('birth.date')",
+   "when": "clarity.gate.anima_animus and (not clarity.gate.jyotish or familiar.tier == 'western') and present('subject.birth.date')",
    "set": {
     "familiar.tier": "western",
-    "familiar.unit": "{kind: 'sun_tropical', lon: sun_tropical(birth.date)}",
+    "familiar.unit": "{kind: 'sun_tropical', lon: sun_tropical(subject.birth.date)}",
     "familiar.species": "tables.western[tropical_sign(familiar.unit.lon)].creature",
     "familiar.fantastic_form": "tables.western[tropical_sign(familiar.unit.lon)].fantastic_form",
     "familiar.candidates": "sign_candidates(familiar.unit, 720)",
@@ -776,7 +777,7 @@
    "ref": "select.western"
   },
   {
-   "when": "clarity.gate.anima_animus and not clarity.gate.jyotish and not present('birth.date')",
+   "when": "clarity.gate.anima_animus and not clarity.gate.jyotish and not present('subject.birth.date')",
    "set": {
     "familiar.tier": "lexicon",
     "familiar.species": "tables.lexicon_sequence[familiar.figure][argmax(familiar.stage_spread)].creature",

@@ -1,0 +1,120 @@
+{
+ "section": "timing",
+ "title": "Timing: dasha and Sade Sati",
+ "order": 2,
+ "paragraphs": [
+  {
+   "id": "TIME-CHART",
+   "kind": "p",
+   "requires": [
+    "jyotish.lagna",
+    "jyotish.moon_sign",
+    "jyotish.janma_nakshatra"
+   ],
+   "when": "true",
+   "says": "Your ascendant is {=lookup('sign_name', jyotish.lagna)}, your Moon is in {=lookup('sign_name', jyotish.moon_sign)}, and your birth star is {=lookup('nakshatra_name', jyotish.janma_nakshatra)}.",
+   "status": "sourced",
+   "basis": "docs/modules/jyotish.md, Chart"
+  },
+  {
+   "id": "TIME-MD",
+   "kind": "p",
+   "requires": [
+    "jyotish.mahadasha"
+   ],
+   "when": "true",
+   "says": "The {jyotish.mahadasha} mahadasha runs {timing.start} to {timing.end}, with {timing.left} left; {timing.next} follows. Its lord stands for {=lookup('lord_text', jyotish.mahadasha)}.",
+   "status": "sourced",
+   "basis": "docs/modules/jyotish.md, Vimshottari dasha",
+   "timing": {
+    "window": "mahadasha"
+   }
+  },
+  {
+   "id": "TIME-MD-NOWIN",
+   "kind": "p",
+   "requires": [
+    "jyotish.mahadasha"
+   ],
+   "when": "not has_window('mahadasha')",
+   "says": "You are in the {jyotish.mahadasha} mahadasha. Its lord stands for {=lookup('lord_text', jyotish.mahadasha)}.",
+   "status": "sourced",
+   "basis": "docs/modules/jyotish.md"
+  },
+  {
+   "id": "TIME-AD",
+   "kind": "p",
+   "requires": [
+    "jyotish.antardasha"
+   ],
+   "when": "true",
+   "says": "Within it, the {jyotish.antardasha} antardasha runs {timing.start} to {timing.end}, and {timing.next} follows.",
+   "status": "sourced",
+   "basis": "docs/modules/jyotish.md",
+   "timing": {
+    "window": "antardasha"
+   }
+  },
+  {
+   "id": "TIME-PD",
+   "kind": "p",
+   "requires": [
+    "jyotish.pratyantardasha"
+   ],
+   "when": "true",
+   "says": "The {jyotish.pratyantardasha} pratyantardasha runs {timing.start} to {timing.end}, followed by {timing.next}.",
+   "status": "sourced",
+   "basis": "docs/modules/jyotish.md",
+   "timing": {
+    "window": "pratyantardasha"
+   }
+  },
+  {
+   "id": "TIME-SADE",
+   "kind": "p",
+   "requires": [
+    "jyotish.sade_sati_phase"
+   ],
+   "when": "jyotish.sade_sati_phase in ['rising (12th)', 'peak (1st)', 'setting (2nd)']",
+   "says": "Saturn is in {=lookup('sade_phase_name', jyotish.sade_sati_phase)} of Sade Sati, from {timing.start} to {timing.end}: {=lookup('sade_text', jyotish.sade_sati_phase)}.",
+   "status": "sourced",
+   "basis": "docs/modules/jyotish.md, Sade Sati",
+   "timing": {
+    "window": "sade_sati_phase"
+   }
+  },
+  {
+   "id": "TIME-SADE-NOWIN",
+   "kind": "p",
+   "requires": [
+    "jyotish.sade_sati_phase"
+   ],
+   "when": "jyotish.sade_sati_phase in ['rising (12th)', 'peak (1st)', 'setting (2nd)'] and not has_window('sade_sati_phase')",
+   "says": "Saturn is in {=lookup('sade_phase_name', jyotish.sade_sati_phase)} of Sade Sati: {=lookup('sade_text', jyotish.sade_sati_phase)}.",
+   "status": "sourced",
+   "basis": "docs/modules/jyotish.md, Sade Sati"
+  },
+  {
+   "id": "TIME-NOSADE",
+   "kind": "p",
+   "requires": [
+    "jyotish.sade_sati_phase"
+   ],
+   "when": "jyotish.sade_sati_phase not in ['rising (12th)', 'peak (1st)', 'setting (2nd)']",
+   "says": "Saturn is not in Sade Sati at this date.",
+   "status": "sourced",
+   "basis": "docs/modules/jyotish.md, Sade Sati"
+  },
+  {
+   "id": "TIME-DHAIYA",
+   "kind": "p",
+   "requires": [
+    "jyotish.dhaiya"
+   ],
+   "when": "jyotish.dhaiya in ['dhaiya (4th)', 'dhaiya (8th)']",
+   "says": "Saturn is also in a dhaiya: {=lookup('dhaiya_text', jyotish.dhaiya)}.",
+   "status": "sourced",
+   "basis": "docs/modules/jyotish.md, Dhaiya"
+  }
+ ]
+}

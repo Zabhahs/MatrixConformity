@@ -6,9 +6,10 @@ import re
 import unittest
 from datetime import date
 
-from insights import engine, keys
+from descent import DescentError
+from insights import engine, keys, profile
 
-from .helpers import CROSS, MANIFEST, SAMPLE_FULL, SAMPLE_JYOTISH, fired, rules, run
+from .helpers import CROSS, MANIFEST, SAMPLE_FULL, SAMPLE_JYOTISH, fired, load_json, rules, run
 
 DATE = re.compile(r"\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|"
                   r"December) \d{4}\b")
@@ -95,7 +96,13 @@ class TestTimingTitles(unittest.TestCase):
         a = fired(run(CROSS))["JY-MD-ENDS"]
         self.assertEqual(a["title"], "Your Saturn mahadasha ends in 2 months")
         self.assertIn("1 May 2027", a["text"])
-        a = fired(run(CROSS, "2026-01-01"))["JY-MD-ENDS"]
+        # an earlier date needs a snapshot exported at that date (the gather refuses a later one)
+        with self.assertRaises(DescentError):
+            run(CROSS, "2026-01-01")
+        data = load_json(CROSS)
+        data["as_of"] = "2026-01-01"
+        data["modules"]["jyotish"]["observation"]["observed_at"] = "2026-01-01T00:00:00Z"
+        a = fired(engine.run(profile.Snapshot(data), *rules()))["JY-MD-ENDS"]
         self.assertEqual(a["title"], "Your Saturn mahadasha ends in 1 year and 4 months")
 
     def test_exact_spans(self):

@@ -121,6 +121,13 @@ schema and write-up generator.
   - **Screen / tertiary objects and the contractual false self:** an affectless defense that
     works through rules, agreements and assurances.
   - **The "vertiginous self":** living on the edge, with catastrophe experienced as enlivening.
+  - **Catastrophe affinity:** drawn to disaster and victim work; the "unconsciously devoted
+    victim".
+  - **Retreat and return:** withdrawal into isolation to recover, then return to the object of
+    desire.
+
+  Nine constructs, as `docs/modules/borderline.md` lists them (decisions council,
+  `docs/audit/decisions-council/resolution.md` §6; the module document wins; proposed).
 - **PAS bridge:** Bollas's turbulence and fragmentation map naturally onto PAS stress
   dynamics, where the Contact layer collapses and repressed Compensation breaks through.
 - **Clinical criteria as dimensions** (source: BPD Foundation, *Diagnostic Criteria*,
@@ -188,7 +195,9 @@ schema and write-up generator.
   - **Anima-Animus Continuum Scale** (Chow & Jeffery, 2018, *Education*). Six items on an
     11-point scale, unidimensional, 86% of variance explained, internal consistency .964.
     Respondents rated someone they were close to, so it is an observer rating. It measures
-    masculine ↔ feminine polarity, not developmental stage.
+    masculine ↔ feminine polarity, not developmental stage. Not adopted: the polarity read uses
+    the TMF 7-point rating in its place (decisions council §3); the AACS stays a convergent
+    target if the paper is obtained.
   - **Singer-Loomis Type Deployment Inventory** (Singer & Loomis; Moving Boundaries,
     1984–1997). It scores the eight Jungian type modes independently, with no forced choice.
     Arnau, Rosen & Thompson (2000) support its reliability and validity. The least-deployed
@@ -198,15 +207,19 @@ schema and write-up generator.
     found for it. It is used here as a design framework: projection → integration, anchored
     on attachment, emotional intelligence and ego development.
 - **Synthesis: three axes, one per source.**
-  1. **Polarity:** an AACS-style masculine ↔ feminine continuum, rated by the self and by an
-     observer. The self-observer gap is a projection signal.
-  2. **Carrier:** SL-TDI-style independent scores for the eight type modes. The
-     least-deployed mode names the function that carries the anima/animus, and its score
-     shows how developed that function is.
-  3. **Integration:** how far the contrasexual image has moved from projection to
+  The module document's three reads govern (`docs/modules/anima-animus.md`; decisions council,
+  `docs/audit/decisions-council/resolution.md` §6; proposed): **stage**, **polarity** and
+  **type**.
+  1. **Stage:** the stage spread of each figure, organised by the AIIA frame (projection →
      integration, anchored on attachment style, emotional intelligence and ego-development
-     stage.
-- **Output:** the three axes; a stage distribution across the four stages for each figure,
+     stage). Integration is that frame, not a separate scored axis.
+  2. **Polarity:** the TMF 7-point masculine ↔ feminine rating (1 very masculine … 7 very
+     feminine; feminine high), self-rated and rated by an observer, not the AACS 11-point
+     scale. The self-observer gap is a projection signal.
+  3. **Type:** SL-TDI-style independent scores for the eight type modes. The least-deployed
+     (inferior) mode is the carrier: the function that carries the anima/animus, and its score
+     shows how developed that function is.
+- **Output:** the three reads; a stage distribution across the four stages for each figure,
   so the profile can show transitions between stages; and each routing step's figure, the
   operative figure, the step that decided it and the divergence flag.
 
@@ -223,8 +236,10 @@ schema and write-up generator.
     - **Emotion Contagion**
     - **Proximal Responsivity**
     - **Peripheral Responsivity**
-- **Derived:** a **cognitive-affective split**, the signed gap between the two totals. For
-  example:
+- **Derived:** a **cognitive-affective split**, the range-normalised gap
+  `(cognitive − 19)/57 − (affective − 12)/36`, −1 to 1, positive when cognitive is higher
+  (`docs/modules/qcae.md`; decisions council, `docs/audit/decisions-council/resolution.md` §6;
+  proposed). For example:
   - high cognitive with low affective is the narcissistic / antagonistic signature;
   - low cognitive with intact or high affective is the autistic signature, and cross-checks
     the RAADS-R result;
@@ -264,7 +279,7 @@ the image stays readable and does not blur into a single average.
 
 | Channel | Driven by (initial mapping, to be tuned) |
 |---|---|
-| **Texture / form** (grain, density, symmetry, fractal depth) | PAS levels, RAADS-R sensory and structure subscales |
+| **Texture / form** (grain, density, symmetry, fractal depth) | PAS levels, RAADS-R Sensory Motor and Circumscribed Interests subscales (RAADS-R has no "structure" subscale) |
 | **Base color / palette** | Jyotish: current Mahadasha lord, Moon nakshatra, lagna |
 | **Color shifting** (hue drift, blending) | Antardasha and Pratyantardasha transitions, Sade Sati phase |
 | **Rhythm** (pulse rate, syncopation, tempo) | SOI-R facets, borderline-status coordinate |

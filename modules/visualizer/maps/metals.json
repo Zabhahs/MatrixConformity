@@ -1,5 +1,7 @@
 {
   "namespace": "metal",
+  "light": "line",
+  "reads": "All profile keys are read from the Yesod gather (modules/descent, descend()): a dotted name is a gathered key; observation metadata only through the provenance view; scale fields from the gather's measure (docs/audit/architecture-council/resolution.md section 2; proposed).",
   "doc": "docs/visualizer/metals.md",
   "shader": "modules/visualizer/shaders/metal_sheen.glsl",
   "inputs": [

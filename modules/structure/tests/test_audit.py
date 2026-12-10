@@ -34,6 +34,18 @@ class RealTree(unittest.TestCase):
         self.assertIsNone(audit.route_for_key(TREE, "nosuch.key"))
 
 
+class Worlds(unittest.TestCase):
+    def test_worlds_out_of_order_fail(self):
+        t = copy.deepcopy(TREE)
+        t["ruling"]["worlds"]["stages"].reverse()
+        self.assertTrue(any("ruling.worlds" in x for x in audit.integrity(t)))
+
+    def test_world_missing_a_station_fails(self):
+        t = copy.deepcopy(TREE)
+        t["ruling"]["worlds"]["stages"][1]["stations"].remove("hod")
+        self.assertTrue(any("ruling.worlds.beriah" in x for x in audit.integrity(t)))
+
+
 class CorruptedDesign(unittest.TestCase):
     def mutate(self, fn):
         t = copy.deepcopy(TREE)

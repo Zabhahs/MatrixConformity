@@ -323,3 +323,16 @@ Background from the site:
 For each of `pas.ei`, `pas.rf`, `pas.au`: `primitive` (pole and strength), `compensation`
 (u+, u, c, c+), `modification` (u+, u, c, c+). Plus `pas.digit_symbol`, `pas.normal_level`
 and the full PAS formula string.
+
+## Decisions council rulings (proposed)
+
+`docs/audit/decisions-council/resolution.md` §6 and `rulings.json` `keys.pas`; proposed until the owner ratifies them.
+
+- **`pas.formula`** (ratified): the string `'<NL>(<nine symbols>)'`, D A I BD S C PA PC OA, plus
+  marks kept, e.g. `15.1(EccF+ucAcc+)`; `<NL>` is `pas.normal_level` to one decimal, a trailing
+  `.0` dropped.
+- **`pas.normal_level`:** stored unrounded (NL29 before rounding, one decimal). Deviations are
+  read against `round_half_up(pas.normal_level)` (parameter `pas.normal_level_rounding` =
+  `half_up`).
+- **`pas.digit_symbol`:** the chart notation `l+`, `l`, `m`, `h`, `h+` (Table 2 / Table 1 rows).
+  The prose names u / c are display aliases and are never stored.

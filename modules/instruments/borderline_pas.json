@@ -128,18 +128,18 @@
       "gap": 4,
       "verdict": "generate a new short instrument: no published instrument measures Bollas's constructs",
       "profile_keys": [
-        "borderline.bollas.turbulence",
+        "borderline.bollas.turbulence_as_primary_object",
         "borderline.bollas.borderline_objects",
         "borderline.bollas.widening_gyre",
         "borderline.bollas.merger_through_affliction",
-        "borderline.bollas.fullness_emptiness",
-        "borderline.bollas.screen_objects",
+        "borderline.bollas.fullness_and_emptiness",
+        "borderline.bollas.screen_objects_and_the_contractual_false_self",
         "borderline.bollas.vertiginous_self",
         "borderline.bollas.catastrophe_affinity",
         "borderline.bollas.retreat_and_return",
         "borderline.bollas.total"
       ],
-      "scoring": "Reverse items keyed '-' (6 - x). borderline.bollas.<construct> = (mean of its two items - 1) / 4, range 0-1. borderline.bollas.total = mean of the nine construct scores. The construct slugs under borderline.bollas.* are proposed names taken from docs/modules/borderline.md section 1.",
+      "scoring": "Reverse items keyed '-' (6 - x). borderline.bollas.<construct> = (mean of its two items - 1) / 4, range 0-1. borderline.bollas.total = mean of the nine construct scores. The construct slugs under borderline.bollas.* are the long slugs of the decisions council (docs/audit/decisions-council/resolution.md section 6; proposed): turbulence_as_primary_object, borderline_objects, widening_gyre, merger_through_affliction, fullness_and_emptiness, screen_objects_and_the_contractual_false_self, vertiginous_self, catastrophe_affinity, retreat_and_return. The item subscale ids stay short (turbulence, fullness_emptiness, screen_objects, ...) and map to these slugs.",
       "references": [
         "bollas1996"
       ],
@@ -689,7 +689,7 @@
       },
       "keyed": "+",
       "subscale": "turbulence",
-      "profile_key": "borderline.bollas.turbulence",
+      "profile_key": "borderline.bollas.turbulence_as_primary_object",
       "captures": "Turmoil sought in place of the object: calm is disturbed rather than kept.",
       "status": "draft"
     },
@@ -708,7 +708,7 @@
       },
       "keyed": "-",
       "subscale": "turbulence",
-      "profile_key": "borderline.bollas.turbulence",
+      "profile_key": "borderline.bollas.turbulence_as_primary_object",
       "captures": "Reverse pole: ordinary calm is tolerated and enough.",
       "status": "draft"
     },
@@ -841,7 +841,7 @@
       },
       "keyed": "+",
       "subscale": "fullness_emptiness",
-      "profile_key": "borderline.bollas.fullness_emptiness",
+      "profile_key": "borderline.bollas.fullness_and_emptiness",
       "captures": "Emptiness as the absence of the turbulent object once it has passed.",
       "status": "draft"
     },
@@ -860,7 +860,7 @@
       },
       "keyed": "+",
       "subscale": "fullness_emptiness",
-      "profile_key": "borderline.bollas.fullness_emptiness",
+      "profile_key": "borderline.bollas.fullness_and_emptiness",
       "captures": "The cycle of being stirred up and then abandoned.",
       "status": "draft"
     },
@@ -879,7 +879,7 @@
       },
       "keyed": "+",
       "subscale": "screen_objects",
-      "profile_key": "borderline.bollas.screen_objects",
+      "profile_key": "borderline.bollas.screen_objects_and_the_contractual_false_self",
       "captures": "Conflict managed by agreements and assurances, outside the primary object.",
       "status": "draft"
     },
@@ -898,7 +898,7 @@
       },
       "keyed": "+",
       "subscale": "screen_objects",
-      "profile_key": "borderline.bollas.screen_objects",
+      "profile_key": "borderline.bollas.screen_objects_and_the_contractual_false_self",
       "captures": "The affectless, contractual false self.",
       "status": "draft"
     },

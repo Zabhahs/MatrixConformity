@@ -114,3 +114,15 @@ Reverse scoring on the 4-point scale: 1 ↔ 4, 2 ↔ 3.
 MatrixConformity also stores a derived `qcae.split`. It is the gap between the cognitive and
 affective scores, each first expressed as a fraction of its own range. This is a project
 addition; it is not part of the published instrument.
+
+## Decisions council rulings (proposed)
+
+`docs/audit/decisions-council/resolution.md` §6 and `rulings.json` `keys.qcae`; proposed until the owner ratifies them.
+
+- **`qcae.split`** = `(qcae.cognitive − 19) / 57 − (qcae.affective − 12) / 36`, range −1 to 1.
+  Positive: cognitive above affective (the narcissistic / antagonistic direction of OBJECTIVE
+  §2.7); negative: affective above cognitive (the autistic direction). It is the range-normalised
+  gap, not the gap between raw totals.
+- **Counted once in fidelity:** the clarity cross-check `qcae.cognitive` / `raadsr.social_relatedness`
+  is skipped in `K_m` when the consistency module compared the group
+  `qcae_cognitive-raadsr_social_relatedness` (`docs/visualizer/clarity-and-scene.md` §2.4).

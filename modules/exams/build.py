@@ -14,6 +14,7 @@ Run from modules/:  python -m exams build          (writes defs/*.json)
 """
 import json
 import os
+import re
 
 from consistency import scales as cscales
 
@@ -82,7 +83,7 @@ def _instrument_format(scale_id, sc, time_frame=None, stem=None):
     if time_frame:
         f["time_frame"] = time_frame
     if stem:
-        f["stem"] = stem
+        f["stem"] = re.sub(r"\s*\([^)]*docs/[^)]*\)$", "", stem)  # drop a trailing source note
     return f
 
 

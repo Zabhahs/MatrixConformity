@@ -1,0 +1,78 @@
+{
+ "section": "borderline",
+ "title": "Borderline composite",
+ "order": 8,
+ "paragraphs": [
+  {
+   "id": "BL-COORD",
+   "kind": "p",
+   "requires": [
+    "borderline.coordinate"
+   ],
+   "when": "true",
+   "says": "The composite sits {=lookup('band5', round(clamp(frac(borderline.coordinate), 0, 1) * 4))} on its axis.",
+   "status": "proposed",
+   "basis": "docs/modules/borderline.md"
+  },
+  {
+   "id": "BL-TOPCRIT",
+   "kind": "p",
+   "requires": [
+    "borderline.dsm.1",
+    "borderline.dsm.2",
+    "borderline.dsm.3",
+    "borderline.dsm.4",
+    "borderline.dsm.5",
+    "borderline.dsm.6",
+    "borderline.dsm.7",
+    "borderline.dsm.8",
+    "borderline.dsm.9"
+   ],
+   "when": "true",
+   "says": "The criterion that weighs most is {=lookup('bl_dsm_text', argmax([borderline.dsm.1, borderline.dsm.2, borderline.dsm.3, borderline.dsm.4, borderline.dsm.5, borderline.dsm.6, borderline.dsm.7, borderline.dsm.8, borderline.dsm.9]))}.",
+   "status": "proposed",
+   "basis": "docs/modules/borderline.md section 2"
+  },
+  {
+   "id": "BL-SELFHARM",
+   "kind": "p",
+   "requires": [
+    "borderline.flags.self_harm_positive"
+   ],
+   "when": "borderline.flags.self_harm_positive == true",
+   "says": "You marked that in the past two years you hurt yourself on purpose when upset, or thought about, threatened or attempted ending your life. That answer is the fifth DSM-5-TR criterion, recurrent suicidal behaviour or self-harm, and it is weighed in the composite with the other eight.",
+   "status": "owner",
+   "basis": "owner decision 2026-12-10 (rulings.json safety: raise_in writeup); docs/modules/borderline-scorer.md section 7"
+  },
+  {
+   "id": "BL-TOPSTATE",
+   "kind": "p",
+   "requires": [
+    "borderline.states.*"
+   ],
+   "when": "true",
+   "says": "Of the adjacent states, {=lookup('bl_state_text', top_key(borderline.states.*))} contributes most.",
+   "status": "proposed",
+   "basis": "docs/modules/borderline.md section 4.3"
+  },
+  {
+   "id": "BL-BOLLAS",
+   "kind": "p",
+   "requires": [
+    "borderline.bollas.turbulence_as_primary_object",
+    "borderline.bollas.borderline_objects",
+    "borderline.bollas.widening_gyre",
+    "borderline.bollas.merger_through_affliction",
+    "borderline.bollas.fullness_and_emptiness",
+    "borderline.bollas.screen_objects_and_the_contractual_false_self",
+    "borderline.bollas.vertiginous_self",
+    "borderline.bollas.catastrophe_affinity",
+    "borderline.bollas.retreat_and_return"
+   ],
+   "when": "true",
+   "says": "The strongest Bollas construct is {=lookup('bollas_name', argmax([borderline.bollas.turbulence_as_primary_object, borderline.bollas.borderline_objects, borderline.bollas.widening_gyre, borderline.bollas.merger_through_affliction, borderline.bollas.fullness_and_emptiness, borderline.bollas.screen_objects_and_the_contractual_false_self, borderline.bollas.vertiginous_self, borderline.bollas.catastrophe_affinity, borderline.bollas.retreat_and_return]))}.",
+   "status": "proposed",
+   "basis": "docs/modules/borderline.md (Bollas)"
+  }
+ ]
+}

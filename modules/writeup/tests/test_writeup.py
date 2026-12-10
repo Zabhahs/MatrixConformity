@@ -1,0 +1,132 @@
+"""Tests for the write-up engine. Run from modules/: python -m unittest discover -s writeup/tests -t . -v"""
+import copy
+import json
+import os
+import re
+import unittest
+from unittest import mock
+
+from insights.keys import NAME_DIGITS
+
+import writeup
+from writeup import check, engine, render, source
+
+MODULES = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SAMPLE = os.path.join(MODULES, "visualizer", "samples", "sample_full.json")
+
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+DATE = re.compile(r"\b\d{1,2} (?:%s) \d{4}\b" % MONTHS)
+SPAN = re.compile(r"\b\d+ (?:years?|months?|days?|minutes?)\b")
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def digits_left(text):
+    """Digits that are not an exact date, an exact span, or an instrument name."""
+    t = NAME_DIGITS.sub("", SPAN.sub("", DATE.sub("", text)))
+    return re.findall(r"\d", t)
+
+
+class Templates(unittest.TestCase):
+    def test_check_passes(self):
+        self.assertEqual(check.validate(), [])
+
+    def test_number_in_template_is_caught(self):
+        sections, tables = engine.load_templates()
+        sections = copy.deepcopy(sections)
+        sections[0]["paragraphs"][0]["says"] = "Your total is 53."
+        sections[0]["paragraphs"].append(dict(sections[0]["paragraphs"][0], id="X-SLOT", says="Total {raadsr.total}."))
+        sections[0]["paragraphs"].append(dict(sections[0]["paragraphs"][0], id="X-EXPR", says="Total {=raadsr.total * 1}."))
+        probs = check.validate((sections, tables))
+        self.assertTrue(any("number in its text" in p for p in probs), probs)
+        self.assertTrue(any("X-SLOT" in p and "shows a profile value" in p for p in probs), probs)
+        self.assertTrue(any("X-EXPR" in p and "can show a score" in p for p in probs), probs)
+
+    def test_digit_in_table_is_caught(self):
+        sections, tables = engine.load_templates()
+        tables = dict(tables, band5=dict(tables["band5"], **{"0": "below 20 points"}))
+        self.assertTrue(any("table band5" in p for p in check.validate((sections, tables))))
+
+
+class Sample(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = writeup.build(load(SAMPLE))
+
+    def test_sections(self):
+        ids = [s["id"] for s in self.doc["sections"]]
+        for want in ("whole", "timing", "pas", "qcae", "raadsr", "soir", "anima", "borderline", "consistency",
+                     "insights", "changes"):
+            self.assertIn(want, ids)
+        self.assertEqual(ids[0], "whole")
+        self.assertEqual(self.doc["as_of"], "2026-12-10")
+
+    def test_words_not_numbers(self):
+        for s in self.doc["sections"]:
+            for b in s["blocks"]:
+                if b["id"].startswith("insight:"):
+                    continue  # the insights engine's own text, checked by `insights check`
+                self.assertEqual(digits_left(b["text"]), [], (b["id"], b["text"]))
+
+    def test_exact_dates_kept(self):
+        md = render.markdown(self.doc)
+        self.assertIn("24 January 2020 to 23 February 2028", md)
+        self.assertIn("# Write-up, 10 December 2026", md)
+
+    def test_raadsr_reads_against_cut_points(self):
+        sec = next(s for s in self.doc["sections"] if s["id"] == "raadsr")
+        self.assertTrue(all("below its published cut point" in b["text"] for b in sec["blocks"]))
+
+    def test_html(self):
+        h = render.html_document(self.doc)
+        self.assertTrue(h.startswith("<!DOCTYPE html>"))
+        self.assertIn('<section id="wu-qcae"><h2>Empathy (QCAE)</h2>', h)
+        self.assertIn("&#x27;", h)  # quotes in insight text are escaped
+        self.assertNotIn("<script", h)
+
+
+class SelfHarm(unittest.TestCase):
+    """Owner decision 2026-12-10: a positive self-harm answer is raised in the analysis, plainly."""
+
+    def flat(self, flag):
+        return {"as_of": "2026-12-10", "values": {"borderline.coordinate": 0.4, "borderline.flags.self_harm_positive": flag}}
+
+    def test_raised_when_true(self):
+        doc = writeup.build(self.flat(True))
+        ids = [b["id"] for s in doc["sections"] for b in s["blocks"]]
+        self.assertIn("BL-SELFHARM", ids)
+        self.assertIn("WHOLE-SELFHARM", ids)
+        text = render.markdown(doc)
+        self.assertIn("ending your life", text)
+        for word in ("hotline", "helpline", "988", "Samaritans"):
+            self.assertNotIn(word, text)
+
+    def test_absent_when_false(self):
+        ids = [b["id"] for s in writeup.build(self.flat(False))["sections"] for b in s["blocks"]]
+        self.assertNotIn("BL-SELFHARM", ids)
+
+
+class Gather(unittest.TestCase):
+    def test_reads_only_through_the_gather(self):
+        real = source.gather
+        with mock.patch.object(source, "gather", side_effect=real) as spy:
+            writeup.build(load(SAMPLE))
+        spy.assert_called_once()
+
+    def test_cli(self):
+        from writeup.cli import main
+        import contextlib
+        import io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(main(["run", "--profile", SAMPLE, "--format", "html"]), 0)
+        self.assertIn("<h1>Write-up, 10 December 2026</h1>", buf.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(["check"]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

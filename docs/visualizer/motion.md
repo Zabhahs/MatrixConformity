@@ -127,7 +127,7 @@ q30). Motion assumes each arrives as 0-1, 1 = more of the named thing.
 | `borderline.dsm.1` … `.dsm.9` | `dsm1` … `dsm9` |
 | `borderline.ampd.negative_affectivity`, `.antagonism` | `negaff`, `antag` |
 | `borderline.cptsd.affect_dysregulation`, `.negative_self_concept` | `cp_ad`, `nsc` |
-| `borderline.bollas.turbulence`, `.widening_gyre`, `.merger_through_affliction`, `.fullness_emptiness`, `.screen_objects`, `.vertiginous_self`, `.catastrophe_affinity`, `.retreat_and_return` | `turb`, `gyre`, `merger`, `fullempty`, `screen`, `vert`, `catas`, `retreat` |
+| `borderline.bollas.turbulence_as_primary_object`, `.widening_gyre`, `.merger_through_affliction`, `.fullness_and_emptiness`, `.screen_objects_and_the_contractual_false_self`, `.vertiginous_self`, `.catastrophe_affinity`, `.retreat_and_return` | `turb`, `gyre`, `merger`, `fullempty`, `screen`, `vert`, `catas`, `retreat` |
 | `borderline.features.<n>`, n = 1-24 in the paper's numbering, reverse-scored items already turned to the symptom direction | `f1` … `f24` |
 | `borderline.states.anxiety`, `.ptsd`, `.depressive`, `.dissociative`, `.narcissistic` | `st_anx`, `st_ptsd`, `st_dep`, `st_dis`, `st_narc` |
 | `borderline.feeds.pas.regression.value` | `reg` (else computed, 2.3) |
@@ -201,13 +201,13 @@ Each row is one input axis and the one quality it sets. No two rows set the same
 | 35 | `borderline.dsm.7` | Hollow | `motion.hollow = dsm7` | Interior of the form turns transparent and empty, the core visible as absence | sourced | borderline.md:54 chronic emptiness; lexicon `caput_mortuum` ← dsm.7 |
 | 36 | `borderline.dsm.8` | Spikes | `motion.spike_amp` base `dsm8` | Spikes from the surface on flares | sourced | borderline.md:55; lexicon `calcinatio` ← dsm.8 |
 | 37 | `borderline.dsm.9` | Detachment | `motion.detach = dsm9` | Outer layer floats off by `0.08·detach` radius, out of phase with the core | sourced | borderline.md:56; lexicon `sublimatio` ← dsm.9 |
-| 38 | `borderline.bollas.turbulence` | Storm-seeking | `motion.storm_seek = turb` | Next-form draw favours the most distant form: weight × `(1 + 2·storm_seek·track_distance)` | sourced | borderline.md:29 storms sought |
+| 38 | `borderline.bollas.turbulence_as_primary_object` | Storm-seeking | `motion.storm_seek = turb` | Next-form draw favours the most distant form: weight × `(1 + 2·storm_seek·track_distance)` | sourced | borderline.md:29 storms sought |
 | 39 | `borderline.bollas.vertiginous_self` | Teeter | `motion.teeter = vert` | Holds at blend 0.4-0.6 before committing, overshoot `1 + 0.3·teeter` | sourced | borderline.md:35 living on the edge |
 | 40 | `borderline.bollas.widening_gyre` | Orbit | `motion.orbit = gyre` | Circles an empty centre, radius `0.3·orbit`, never arriving at it | sourced | borderline.md:31 |
 | 41 | `borderline.bollas.retreat_and_return` | Retreat | `motion.retreat = retreat` | Every `20 − 12·retreat` s withdraws to the back of the stage, then returns | sourced | borderline.md:37 |
-| 42 | `borderline.bollas.screen_objects` | Screen | `motion.screen = screen` | Amplitude capped at `1 − 0.6·screen`; a flat still plane held between it and the viewer | sourced | borderline.md:34 affectless, contractual |
+| 42 | `borderline.bollas.screen_objects_and_the_contractual_false_self` | Screen | `motion.screen = screen` | Amplitude capped at `1 − 0.6·screen`; a flat still plane held between it and the viewer | sourced | borderline.md:34 affectless, contractual |
 | 43 | `borderline.bollas.catastrophe_affinity` | Fall pull | `motion.fall_pull = catas` | Drawn toward collapse: failed attempts collapse when `P ≥ 0.6 − 0.3·fall_pull` | sourced | borderline.md:36 |
-| 44 | `borderline.bollas.fullness_emptiness` | Fill cycle | `motion.fill_cycle = fullempty` | Swells full then empties, period 12 s, depth `0.15·fill_cycle` of volume | sourced | borderline.md:33 |
+| 44 | `borderline.bollas.fullness_and_emptiness` | Fill cycle | `motion.fill_cycle = fullempty` | Swells full then empties, period 12 s, depth `0.15·fill_cycle` of volume | sourced | borderline.md:33 |
 | 45 | `jyotish.mahadasha` | Era gait | `motion.era_gait` from the lord table (section 11) | The character of a whole period: tempo and amplitude multipliers, `lord_dwell` | proposed | traditional planetary significations (recall) |
 | 46 | `jyotish.antardasha`, `.pratyantardasha` | Period turn | `motion.period_boundary` | A forced `projectio` transition at every boundary | proposed | OBJECTIVE:258 |
 | 47 | `jyotish.sade_sati_phase`, `jyotish.dhaiya` | Gravity | `motion.gravity` (section 11) | Heaviness: sinks lower, rises slower, `elevation − 0.5·gravity` | proposed | lexicon `nigredo`, `metal_lead`, `senex` ← Sade Sati |
@@ -860,7 +860,7 @@ composite mappings:
 |---|---|---|---|---|
 | `borderline.coordinate`, `dsm.6`, `dsm.3`, `features.1/4/7`, `pas.digit_symbol`, regression, `bollas.retreat_and_return` | `motion.instability` | section 4 | proposed | borderline.md:48, :52-53, :139-144; pas.md:225 |
 | `dsm.3`, `dsm.6`, `dsm.7`, coordinate, `features.1/4/5/12`, compensation, regression, `polarity.gap`, face, stage spread, `cptsd.negative_self_concept` | `motion.pain` | section 4 | proposed | borderline.md:48-54, :101-102, :125-133; pas.md:238; anima-animus.md:111-117, :129-131 |
-| compensation, repression, `ampd.negative_affectivity`, `dsm.1`, `features.18`, `bollas.screen_objects`, `soir.behavior − soir.desire` | `motion.tension` | section 4 | proposed | pas.md:238-241; borderline.md:34, :45, :68, :144, :169 |
+| compensation, repression, `ampd.negative_affectivity`, `dsm.1`, `features.18`, `bollas.screen_objects_and_the_contractual_false_self`, `soir.behavior − soir.desire` | `motion.tension` | section 4 | proposed | pas.md:238-241; borderline.md:34, :45, :68, :144, :169 |
 | `dsm.8`, `ampd.antagonism`, `features.10`, `qcae.cognitive − qcae.affective` | `motion.anger` | section 4 | proposed | borderline.md:55, :68, :143; OBJECTIVE:231 |
 | all drivers and ground terms | `motion.security` | `(1 − R)·(0.5 + 0.5·G)` | proposed | pas.md:236-237 uncompensated = relaxed |
 | per section 5.4 | `motion.affect` (profile presets) and the resting point `e0` | `w_a = level_a² / Σ level²`; resolved by 5.2 | proposed | section 5.4 |

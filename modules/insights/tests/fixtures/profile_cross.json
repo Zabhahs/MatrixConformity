@@ -311,8 +311,8 @@
     "source": "fixture"
    },
    "values": {
-    "journal.word_count": 12000,
-    "journal.entry_count": 80,
+    "journal.words": 12000,
+    "journal.entries_count": 80,
     "journal.span_days": 120
    }
   },

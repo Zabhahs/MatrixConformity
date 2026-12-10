@@ -1,5 +1,10 @@
 {
   "namespace": "clarity",
+  "stations": {
+    "main": "daat",
+    "compose": "malkhut"
+  },
+  "reads": "Main phase (Da'at, the masach): profile values and vessel metadata (<module>.observation.*, history, key_meta) of the snapshot. Compose phase (Malkhut): gathered keys only, as every other map. All profile keys are read from the Yesod gather (modules/descent, descend()): a dotted name is a gathered key; observation metadata only through the provenance view; scale fields from the gather's measure (docs/audit/architecture-council/resolution.md section 2; proposed).",
   "description": "Fidelity metric, clarity gating and the emergence struggle. Main-phase rules read only profile values and observation metadata; every other namespace reads clarity.*. Body-plan rules read form.* parts and therefore run in the compose phase with the struggle manner. Rules marked \"phase\": \"compose\" run after motion and shape the struggle by motion.demeanour.*. Design: docs/visualizer/clarity-and-scene.md. Expression grammar and builtins: same document, section 6.3.",
   "inputs": [
     "jyotish.*",
@@ -10,11 +15,11 @@
     "anima_animus.*",
     "borderline.*",
     "symbol.active",
-    "journal.word_count",
-    "journal.entry_count",
+    "journal.words",
+    "journal.entries_count",
     "journal.span_days",
     "consistency.divergences",
-    "consistency.checked_modules",
+    "consistency.score.<exam>",
     "<module>.observation.observed_at",
     "<module>.observation.confidence",
     "<module>.observation.retake_count",
@@ -22,8 +27,8 @@
     "<module>.observation.items_total",
     "<module>.history[]",
     "<module>.key_meta",
-    "jyotish.observation.birth_time_uncertainty_min",
-    "jyotish.observation.birth_time_sources",
+    "measure: jyotish.birth_time_uncertainty_min",
+    "measure: jyotish.birth_time_sources",
     "previous.clarity.total",
     "motion.demeanour.force",
     "motion.demeanour.urgency",
@@ -1314,7 +1319,11 @@
       "retest_tolerance": 0.25,
       "self_observer_tolerance": 0.5,
       "divergence_scale": 3.0,
-      "explained_factor": 0.5
+      "explained_factor": 0.5,
+      "divergence_severity_field": "magnitude",
+      "divergence_modules_from": "items[].exam",
+      "checked_modules_from": "consistency.score.<exam>: a module is checked when its exam carries a score",
+      "_council": "docs/audit/decisions-council/resolution.md section 6 (consistency.*): consistency.checked_modules is not emitted; severity is magnitude; modules from items[].exam. Proposed."
     },
     "retake": {
       "tau": 2.0,
@@ -1377,8 +1386,8 @@
     },
     "journal": {
       "words_scale": 20000,
-      "word_count_key": "journal.word_count",
-      "entry_count_key": "journal.entry_count",
+      "word_count_key": "journal.words",
+      "entry_count_key": "journal.entries_count",
       "span_days_key": "journal.span_days"
     },
     "items_total": {
@@ -1501,7 +1510,12 @@
         "norm_b": "cut_anchored",
         "direction": -1,
         "weight": 1.0,
-        "basis": "OBJECTIVE section 2.7: low cognitive empathy is the autistic signature and cross-checks the RAADS-R result."
+        "basis": "OBJECTIVE section 2.7: low cognitive empathy is the autistic signature and cross-checks the RAADS-R result.",
+        "consistency_group": "qcae_cognitive-raadsr_social_relatedness",
+        "consistency_exams": [
+          "qcae",
+          "raadsr"
+        ]
       },
       {
         "a": "anima_animus.polarity.self",
@@ -1510,7 +1524,12 @@
         "norm_b": "presentation",
         "direction": 1,
         "weight": 0.5,
-        "basis": "Self-rated polarity and self-reported presentation describe the same masculine-feminine position."
+        "basis": "Self-rated polarity and self-reported presentation describe the same masculine-feminine position.",
+        "consistency_group": "anima_presentation-aacs_self",
+        "consistency_exams": [
+          "anima_animus",
+          "aacs"
+        ]
       }
     ],
     "cut_points": {
@@ -2990,6 +3009,7 @@
         }
       },
       "push_parts_rule": "A push picks a part of the active body plan with probability proportional to prominence x push_affinity; its direction is the share-weighted mean direction of the part's zones, jittered by 35 degrees (envelope: uniform over the sphere)."
-    }
+    },
+    "cross_checks_counted_once": "A pair whose consistency_group the consistency module also compares is counted once: the A_x pair is skipped when consistency.score.<exam> is present for every exam in consistency_exams (the check compared that group), so the shared evidence enters K_m only through A_div. Decisions council, resolution.md section 4, fidelity amendment; proposed."
   }
 }

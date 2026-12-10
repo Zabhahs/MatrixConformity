@@ -1,0 +1,144 @@
+{
+ "_about": "Word tables of the write-up templates (modules/writeup). Merged over the insights tables (modules/insights/rules/tables.json) for lookup(). Words only: no digits in any entry.",
+ "band5": {
+  "0": "very low",
+  "1": "low",
+  "2": "in the middle",
+  "3": "high",
+  "4": "very high"
+ },
+ "pas_prim_word": {
+  "E": "Externalizer",
+  "E+": "strong Externalizer",
+  "I": "Internalizer",
+  "I+": "strong Internalizer",
+  "R": "Regulated",
+  "R+": "strongly Regulated",
+  "F": "Flexible",
+  "F+": "strongly Flexible",
+  "A": "role-Adaptive",
+  "A+": "strongly role-Adaptive",
+  "U": "role-Uniform",
+  "U+": "strongly role-Uniform",
+  "X": "evenly balanced between Externalizer and Internalizer",
+  "Y": "evenly balanced between Regulated and Flexible",
+  "Z": "evenly balanced between role-Adaptive and role-Uniform"
+ },
+ "pas_comp_word": {
+  "u+": "strongly uncompensated",
+  "u": "uncompensated",
+  "o": "in the middle band",
+  "c": "compensated",
+  "c+": "strongly compensated"
+ },
+ "pas_mod_word": {
+  "u+": "strongly unmodified",
+  "u": "unmodified",
+  "o": "in the middle band",
+  "c": "modified",
+  "c+": "strongly modified"
+ },
+ "sign_name": {
+  "Mesha": "Mesha (Aries)",
+  "Vrishabha": "Vrishabha (Taurus)",
+  "Mithuna": "Mithuna (Gemini)",
+  "Karka": "Karka (Cancer)",
+  "Simha": "Simha (Leo)",
+  "Kanya": "Kanya (Virgo)",
+  "Tula": "Tula (Libra)",
+  "Vrischika": "Vrischika (Scorpio)",
+  "Dhanu": "Dhanu (Sagittarius)",
+  "Makara": "Makara (Capricorn)",
+  "Kumbha": "Kumbha (Aquarius)",
+  "Meena": "Meena (Pisces)"
+ },
+ "nakshatra_name": {
+  "Ashwini": "Ashwini",
+  "Bharani": "Bharani",
+  "Krittika": "Krittika",
+  "Rohini": "Rohini",
+  "Mrigashira": "Mrigashira",
+  "Ardra": "Ardra",
+  "Punarvasu": "Punarvasu",
+  "Pushya": "Pushya",
+  "Ashlesha": "Ashlesha",
+  "Magha": "Magha",
+  "PurvaPhalguni": "Purva Phalguni",
+  "UttaraPhalguni": "Uttara Phalguni",
+  "Hasta": "Hasta",
+  "Chitra": "Chitra",
+  "Swati": "Swati",
+  "Vishakha": "Vishakha",
+  "Anuradha": "Anuradha",
+  "Jyeshtha": "Jyeshtha",
+  "Mula": "Mula",
+  "PurvaAshadha": "Purva Ashadha",
+  "UttaraAshadha": "Uttara Ashadha",
+  "Shravana": "Shravana",
+  "Dhanishta": "Dhanishta",
+  "Shatabhisha": "Shatabhisha",
+  "PurvaBhadrapada": "Purva Bhadrapada",
+  "UttaraBhadrapada": "Uttara Bhadrapada",
+  "Revati": "Revati"
+ },
+ "anima_stage_name": {
+  "1": "Eve",
+  "2": "Helen",
+  "3": "Mary",
+  "4": "Sophia"
+ },
+ "animus_stage_name": {
+  "1": "the man of physical power",
+  "2": "the man of action",
+  "3": "the man of the word",
+  "4": "the man of meaning"
+ },
+ "count_name": {
+  "0": "no",
+  "1": "one",
+  "2": "two",
+  "3": "three",
+  "4": "four",
+  "5": "five",
+  "6": "six",
+  "7": "seven",
+  "8": "eight",
+  "9": "nine",
+  "10": "ten or more"
+ },
+ "figure_short": {
+  "anima": "anima",
+  "animus": "animus",
+  "both": "both figures"
+ },
+ "routing_basis": {
+  "1": "the presentation you are drawn to in a partner",
+  "2": "your own presentation",
+  "3": "the gender of the people you are drawn to",
+  "4": "your gender identity",
+  "5": "your sex now",
+  "6": "your sex at birth",
+  "7": "the fallback for when nothing decides"
+ },
+ "face_word": {
+  "positive": "positive",
+  "negative": "negative"
+ },
+ "bollas_name": {
+  "1": "turbulence as the primary object",
+  "2": "borderline objects",
+  "3": "the widening gyre",
+  "4": "merger through affliction",
+  "5": "fullness and emptiness",
+  "6": "screen objects and the contractual false self",
+  "7": "the vertiginous self",
+  "8": "catastrophe affinity",
+  "9": "retreat and return"
+ },
+ "qcae_agree_word": {
+  "1": "hardly at all",
+  "2": "only weakly",
+  "3": "clearly",
+  "4": "strongly"
+ }
+}

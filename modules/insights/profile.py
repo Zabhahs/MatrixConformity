@@ -1,24 +1,32 @@
-"""Profile snapshot loading: values, per-key observation metadata, history, Jyotish timing windows.
+"""Profile snapshot loading: the gathered snapshot (modules/descent), the provenance view and the
+Jyotish timing windows.
 
-Accepted inputs:
+Every value the engine reads comes through the Yesod gather (descent.descend(); docs/audit/
+architecture-council/resolution.md section 2 and 3.2). Accepted inputs:
 
-- a snapshot in the visualizer's format (modules/visualizer/schema/profile.schema.json):
-  {"as_of", "modules": {<module>: {"observation", "values", "key_meta", "history", "extra"}}};
-- a flat object of profile keys ({"qcae.affective": 33, ...}), optionally under "values".
+- a snapshot in the profile format (modules/visualizer/schema/profile.schema.json), as the
+  Universal Profile store exports it ({"as_of", "modules": {<module>: {"observation", "values",
+  "key_meta", "history", "extra"}}}); it is passed through descend();
+- a flat object of profile keys ({"qcae.affective": 33, ...}), optionally under "values";
+- a gathered file (python3 -m descent gather), read as is (load_gathered()).
 
-Chat intake has no profile namespace (docs/index/dimensions.md section 6, item 6). Its export
-manifest (docs/modules/intake.md section 3.5) is read with load_intake_manifest() into the
-`intake.*` keys this module names: intake.messages, intake.coverage, intake.chunks_total,
-intake.actors, intake.span_days, intake.first_day, intake.last_day.
+Observation metadata (confidence, observed_at, retake_count, items_answered / items_total, rater,
+source) comes from the provenance view; scale fields (aggregation, form, polarity_range,
+type_range, value_range, ...) from the gather's `measure`. The Jyotish engine block is read as
+`jyotish.extra.*`. Chat intake keys (`intake.*`) are an `intake` observation the Hod analyser
+writes; they descend like any other vessel.
 """
-import json
 from datetime import date, datetime
 
-SADE_SATI = ("rising (12th)", "peak (1st)", "setting (2nd)")
-DHAIYA = ("dhaiya (4th)", "dhaiya (8th)")
+from descent import descend, load_gathered as _load_gathered
+from descent.asof import containing as _containing_rows
+
 LORD_YEARS = {"Ketu": 7, "Venus": 20, "Sun": 6, "Moon": 10, "Mars": 7, "Rahu": 18,
               "Jupiter": 16, "Saturn": 19, "Mercury": 17}  # docs/modules/jyotish.md, Vimshottari Dasha
 LORD_ORDER = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"]
+SADE_SATI = ("rising (12th)", "peak (1st)", "setting (2nd)")
+DHAIYA = ("dhaiya (4th)", "dhaiya (8th)")
+EXTRA = "jyotish.extra."
 
 
 def to_date(s):
@@ -36,31 +44,38 @@ def module_of(key):
 
 
 class Snapshot:
-    def __init__(self, data, asof=None):
-        self.raw = data
-        self.values, self.obs, self.key_meta, self.history, self.extra = {}, {}, {}, {}, {}
-        self.notes = []
-        if "modules" in data:
-            for mod, block in data["modules"].items():
-                if not isinstance(block, dict):
-                    continue
-                vals = block.get("values")
-                if vals is None:  # open modules (journal, consistency) may carry keys directly
-                    vals = {k: v for k, v in block.items() if "." in k}
-                self.values.update(vals)
-                if isinstance(block.get("observation"), dict):
-                    self.obs[mod] = block["observation"]
-                self.key_meta.update(block.get("key_meta") or {})
-                self.history[mod] = block.get("history") or []
-                self.extra[mod] = block.get("extra") or {}
-        else:
-            flat = data.get("values", data)
-            self.values.update({k: v for k, v in flat.items() if "." in k})
-        self.snapshot_as_of = to_date(data.get("as_of")) if data.get("as_of") else None
-        self.asof = to_date(asof) if asof else (self.snapshot_as_of or date.today())
-        self.subject = data.get("subject_id")
-        self.snapshot_id = data.get("snapshot_id")
-        self._recompute_jyotish()
+    """The engine's view of one gathered snapshot."""
+
+    def __init__(self, data=None, asof=None, gather=None):
+        g = gather if gather is not None else descend(data, as_of=asof)
+        self.gather = g
+        prov = g.provenance()
+        self.values = g.values()
+        self.measure = g.measure
+        self.obs, self.key_meta = {}, {}
+        for ns in prov.namespaces():
+            m = {k: v for k, v in (g.measure.get(ns) or {}).items() if k != "keys"}
+            self.obs[ns] = dict(m, **prov.of(ns))
+            for k in prov.observed_apart(ns):
+                km = ((g.measure.get(ns) or {}).get("keys") or {}).get(k) or {}
+                self.key_meta[k] = dict(m, **km, **prov.of(ns, k))
+        for ns, m in g.measure.items():  # a vessel with scale fields but no observation
+            if ns not in self.obs:
+                self.obs[ns] = {k: v for k, v in m.items() if k != "keys"}
+        self.history = {ns: [{"values": h} for h in takes] for ns, takes in g.history.items()}
+        self.notes = list(g.notes)
+        self.snapshot_as_of = g.snapshot_as_of
+        self.asof = g.as_of
+        self.subject = g.subject_id
+        self.snapshot_id = g.snapshot_id
+
+    @classmethod
+    def from_gather(cls, g):
+        return cls(gather=g)
+
+    def route(self, key):
+        r = self.gather.route(key)
+        return list(r) if r is not None else None
 
     # ---- values and metadata -------------------------------------------------------------
     def has(self, key):
@@ -92,30 +107,21 @@ class Snapshot:
                 return v
         return None
 
-    def add_values(self, vals, module=None, observation=None):
-        self.values.update(vals)
-        if module and observation:
-            self.obs[module] = observation
-
     # ---- Jyotish timing ------------------------------------------------------------------
-    def _jx(self):
-        return self.extra.get("jyotish") or {}
+    def _x(self, name):
+        """jyotish.extra.<name>, the Jyotish engine block as the gather carries it."""
+        return self.values.get(EXTRA + name)
 
     @staticmethod
     def _containing(rows, d):
-        for i, r in enumerate(rows or []):
-            s, e = to_date(r.get("start")), to_date(r.get("end"))
-            if s and s <= d and (e is None or d < e):
-                return i, r
-        return None, None
+        return _containing_rows(rows, d)
 
     def window(self, kind):
         """Timing window holding the as-of date: dict(kind, label, start, end, days_left, next, next_start) or None."""
-        d, x = self.asof, self._jx()
-        cur = x.get("current") or {}
+        d, x = self.asof, self._x
         if kind in ("mahadasha", "antardasha", "pratyantardasha"):
-            rows = {"mahadasha": x.get("mahadashas"), "antardasha": x.get("antardashas_in_current_md"),
-                    "pratyantardasha": x.get("pratyantardashas_in_current_ad")}[kind]
+            rows = {"mahadasha": x("mahadashas"), "antardasha": x("antardashas_in_current_md"),
+                    "pratyantardasha": x("pratyantardashas_in_current_ad")}[kind]
             i, r = self._containing(rows, d)
             if r:
                 nxt = rows[i + 1] if i + 1 < len(rows) else None
@@ -124,8 +130,8 @@ class Snapshot:
                     nxt = {"lord": LORD_ORDER[(k + 1) % 9], "start": r.get("end")} if k is not None else None
                 return self._win(kind, r.get("lord"), r.get("start"), r.get("end"), nxt and nxt.get("lord"),
                                  nxt and nxt.get("start"))
-            if kind == "pratyantardasha" and cur.get("pratyantardasha_window"):
-                s, e = cur["pratyantardasha_window"]
+            if kind == "pratyantardasha" and x("current.pratyantardasha_window"):
+                s, e = x("current.pratyantardasha_window")
                 if to_date(s) <= d < to_date(e):
                     lord = self.values.get("jyotish.pratyantardasha")
                     k = LORD_ORDER.index(lord) if lord in LORD_ORDER else None
@@ -133,7 +139,7 @@ class Snapshot:
             return None
         if kind in ("sade_sati_phase", "dhaiya"):
             want = SADE_SATI if kind == "sade_sati_phase" else DHAIYA
-            segs = x.get("saturn_transits")
+            segs = x("saturn_transits")
             if segs:
                 i, r = self._containing(segs, d)
                 if r and r.get("phase") in want:
@@ -149,12 +155,12 @@ class Snapshot:
                 return w
             return None
         if kind == "sade_sati_cycle":
-            i, r = self._containing(x.get("sade_sati_cycles"), d)
+            i, r = self._containing(x("sade_sati_cycles"), d)
             if r:
                 return self._win(kind, "Sade Sati", r["start"], r["end"], None, None)
             return None
         if kind == "next_sade_sati":
-            for r in x.get("sade_sati_cycles") or []:
+            for r in x("sade_sati_cycles") or []:
                 if to_date(r["start"]) > d:
                     return self._win(kind, "Sade Sati", r["start"], r.get("end"), None, None)
             return None
@@ -169,46 +175,21 @@ class Snapshot:
                 "years_left": round((e - self.asof).days / 365.25, 1) if e else None,
                 "next": nxt, "next_start": str(to_date(nxt_start)) if nxt_start else None}
 
-    def _recompute_jyotish(self):
-        """When --asof differs from the snapshot date, read the running periods for --asof from the
-        engine's lists (extra) where they cover it."""
-        if not self.snapshot_as_of or self.asof == self.snapshot_as_of or not self._jx():
-            return
-        for kind in ("mahadasha", "antardasha", "pratyantardasha"):
-            w = self.window(kind)
-            key = "jyotish." + kind
-            if w and w["label"] and self.values.get(key) != w["label"]:
-                self.values[key] = w["label"]
-                self.notes.append("%s read for %s from the engine's period list: %s" % (key, self.asof, w["label"]))
-        segs = self._jx().get("saturn_transits")
-        if segs:
-            i, r = self._containing(segs, self.asof)
-            ph = r.get("phase") if r else "none"
-            self.values["jyotish.sade_sati_phase"] = ph if ph in SADE_SATI else "none"
-            self.values["jyotish.dhaiya"] = ph if ph in DHAIYA else "none"
-            self.notes.append("Saturn status read for %s from saturn_transits: %s" % (self.asof, ph))
-        elif (self.values.get("jyotish.sade_sati_phase") not in (None, "none")
-              and self._jx().get("sade_sati_cycles") and not self.window("sade_sati_cycle")):
-            self.values["jyotish.sade_sati_phase"] = "none"
-            self.notes.append("jyotish.sade_sati_phase set to none for %s: no Sade Sati cycle holds that date" % self.asof)
-
 
 def load(path, asof=None):
+    """A profile snapshot (passed through descend()) or a gathered file (read as is)."""
+    import json
     with open(path, encoding="utf-8") as f:
-        return Snapshot(json.load(f), asof)
+        data = json.load(f)
+    if data.get("gather") == "descent":
+        return Snapshot(gather=_load_gathered(path)) if asof is None or str(asof) == data.get("as_of") else \
+            _regather_refused(path, asof)
+    return Snapshot(data, asof)
 
 
-def load_intake_manifest(path):
-    """Chat intake export manifest -> intake.* keys (volume and span; no content analysis exists)."""
-    with open(path, encoding="utf-8") as f:
-        m = json.load(f)
-    chunks = m.get("chunks") or []
-    days = sorted(d for c in chunks for d in (c.get("first_day"), c.get("last_day")) if d)
-    vals = {"intake.messages": m.get("messages"), "intake.coverage": m.get("coverage"),
-            "intake.chunks_total": m.get("chunks_total"), "intake.actors": m.get("actors")}
-    if days:
-        vals["intake.first_day"], vals["intake.last_day"] = days[0], days[-1]
-        vals["intake.span_days"] = (date.fromisoformat(days[-1]) - date.fromisoformat(days[0])).days + 1
-    obs = {"instrument": "chat intake manifest", "source": "computed", "rater": "computed",
-           "confidence": None, "retake_count": 0}
-    return {k: v for k, v in vals.items() if v is not None}, obs
+def load_gathered(path):
+    return Snapshot(gather=_load_gathered(path))
+
+
+def _regather_refused(path, asof):
+    raise ValueError("%s is a gathered file; it holds one as-of date. Gather the snapshot again for %s" % (path, asof))

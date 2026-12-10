@@ -1,0 +1,44 @@
+{
+ "section": "soir",
+ "title": "Sociosexual orientation (SOI-R)",
+ "order": 6,
+ "paragraphs": [
+  {
+   "id": "SOIR-FACETS",
+   "kind": "p",
+   "requires": [
+    "soir.behavior",
+    "soir.attitude",
+    "soir.desire"
+   ],
+   "when": "true",
+   "says": "Behavior is {=lookup('band5', round(clamp(soir_frac(soir.behavior), 0, 1) * 4))}, attitude {=lookup('band5', round(clamp(soir_frac(soir.attitude), 0, 1) * 4))} and desire {=lookup('band5', round(clamp(soir_frac(soir.desire), 0, 1) * 4))} on the scale.",
+   "status": "proposed",
+   "basis": "docs/modules/soi-r.md; facet means on the recorded form"
+  },
+  {
+   "id": "SOIR-ORDER",
+   "kind": "p",
+   "requires": [
+    "soir.behavior",
+    "soir.attitude",
+    "soir.desire"
+   ],
+   "when": "true",
+   "says": "{=if(soir.attitude > soir.behavior and soir.attitude > soir.desire, 'Attitude runs ahead of behavior and desire', if(soir.desire > soir.behavior, 'Desire runs ahead of behavior', 'Behavior keeps pace with what you want'))}{=if(soir.desire > soir.behavior and soir.attitude > soir.desire, '; desire runs ahead of behavior.', '.')}",
+   "status": "proposed",
+   "basis": "docs/modules/soi-r.md"
+  },
+  {
+   "id": "SOIR-GLOBAL",
+   "kind": "p",
+   "requires": [
+    "soir.global"
+   ],
+   "when": "true",
+   "says": "Overall your orientation is {=lookup('band5', round(clamp(soir_frac(soir.global), 0, 1) * 4))}: {=if(soir_frac(soir.global) >= 0.5, 'more open to sex without commitment', 'more inclined to keep sex within commitment')}.",
+   "status": "proposed",
+   "basis": "docs/modules/soi-r.md (Penke & Asendorpf 2008)"
+  }
+ ]
+}

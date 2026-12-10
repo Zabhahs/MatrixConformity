@@ -16,24 +16,40 @@ MODULE_DOCS = ["pas.md", "qcae.md", "raads-r.md", "soi-r.md", "anima-animus.md",
 
 # Namespaces without a module document. Each key is named where stated.
 OPEN_KEYS = {
-    "journal.word_count": "modules/visualizer/schema/profile.schema.json, modules.journal",
-    "journal.entry_count": "modules/visualizer/schema/profile.schema.json, modules.journal",
-    "journal.span_days": "modules/visualizer/schema/profile.schema.json, modules.journal",
-    "consistency.divergences": "modules/visualizer/schema/profile.schema.json, modules.consistency",
-    "intake.messages": "docs/modules/intake.md 3.5 manifest.json `messages` (read by modules/insights/profile.py)",
-    "intake.coverage": "docs/modules/intake.md 3.5 manifest.json `coverage`",
-    "intake.chunks_total": "docs/modules/intake.md 3.5 manifest.json `chunks_total`",
-    "intake.actors": "docs/modules/intake.md 3.5 manifest.json `actors`",
-    "intake.span_days": "docs/modules/intake.md 3.5 manifest.json chunks[].first_day/last_day",
-    "intake.first_day": "docs/modules/intake.md 3.5 manifest.json chunks[].first_day",
-    "intake.last_day": "docs/modules/intake.md 3.5 manifest.json chunks[].last_day",
+    "journal.words": "docs/modules/intake.md 9.7 (python3 -m intake stats --journal), modules.journal",
+    "journal.entries_count": "docs/modules/intake.md 9.7 (python3 -m intake stats --journal), modules.journal",
+    "journal.span_days": "docs/modules/intake.md 9.7 (python3 -m intake stats --journal), modules.journal",
+    "consistency.divergences": "docs/modules/consistency.md 5, modules.consistency",
+    "intake.messages": "docs/audit/architecture-council/resolution.md 5.4 (Hod intake analysis), modules.intake",
+    "intake.coverage": "docs/audit/architecture-council/resolution.md 5.4",
+    "intake.chunks_total": "docs/audit/architecture-council/resolution.md 5.4",
+    "intake.actors": "docs/audit/architecture-council/resolution.md 5.4",
+    "intake.span_days": "docs/audit/architecture-council/resolution.md 5.4",
+    "intake.first_day": "docs/audit/architecture-council/resolution.md 5.4",
+    "intake.last_day": "docs/audit/architecture-council/resolution.md 5.4",
 }
-# Inputs named here that no module produces yet; only blocked rules may require them.
+# Inputs named here that no module produces yet; only blocked rules may require them. They move to
+# OPEN_KEYS when the Hod analyser writes them (resolution.md 3.2).
 FUTURE_KEYS = {
-    "journal.content.*": "content analysis of the subject's writing: not built",
-    "intake.content.*": "content analysis of chat intake: not built ('the analysis tool', docs/modules/intake.md)",
+    "journal.content.*": "content analysis of the subject's writing: the Hod analyser (resolution.md 5), not built",
+    "intake.content.*": "content analysis of chat intake: the Hod analyser (resolution.md 5), not built",
     "pas.indirect.*": "PAS indirect assessment (PASQ, reading speeches): no scoring specified (docs/modules/pas.md)",
 }
+
+
+def route_problems(rules, tree=None):
+    """Every key a rule requires must have a route to Yesod (structure.audit.route_for_key)."""
+    from structure.audit import route_for_key
+    if tree is None:
+        from descent import load_tree
+        tree = load_tree()
+    out = []
+    for r in rules:
+        for k in r.get("requires", []):
+            probe = k[:-2] + ".x" if k.endswith(".*") else k
+            if route_for_key(tree, probe) is None:
+                out.append("%s: requires %s, which has no route to Yesod" % (r.get("id", "?"), k))
+    return out
 
 
 def _section(text, title="## Profile dimensions"):
@@ -179,6 +195,7 @@ def validate(rules=None, tables=None, thresholds=None, lexicon=None, repo=REPO):
         if th.get("value") is None and not th.get("defined_by"):
             problems.append("threshold %s: null value needs defined_by" % name)
     problems += disclosure_problems(rules, tables, thresholds)
+    problems += route_problems(rules)
     return problems
 
 

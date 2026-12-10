@@ -19,6 +19,7 @@ ORDER = ["keter", "chokhmah", "binah", "chesed", "gevurah", "tiferet", "netzach"
 LINE_CLASS = {"horizontal": "mother", "vertical": "double", "diagonal": "simple"}
 SHORT_PLANETS = {"Bet": "Saturn", "Gimel": "Jupiter", "Dalet": "Mars", "Kaf": "Sun", "Peh": "Venus", "Resh": "Mercury", "Tav": "Moon"}
 OFF_STATIONS = ("daat", "letters", "vessels")
+WORLDS = ["atzilut", "beriah", "yetzirah", "assiah"]
 
 
 def integrity(t):
@@ -31,7 +32,13 @@ def integrity(t):
         for k in ("id", "name", "pillar", "triad", "world", "assigned", "status", "basis", "ratified"):
             if k not in s: err.append(f"sefirah {s.get('id')}: {k} missing")
         if s.get("status") not in ("as-found", "proposed"): err.append(f"sefirah {s['id']}: status {s.get('status')!r}")
-    if len(t["meta"].get("ratified_decisions", [])) != 3: err.append("meta.ratified_decisions: expected 3 decisions")
+    if [d.get("n") for d in t["meta"].get("ratified_decisions", [])] != list(range(1, 8)):
+        err.append("meta.ratified_decisions: expected decisions 1..7")
+    # Ratified decision 6 (docs/audit/tree-council-2): the four worlds are pipeline stages, each a whole tree.
+    stages = t.get("ruling", {}).get("worlds", {}).get("stages", [])
+    if [w.get("world") for w in stages] != WORLDS: err.append(f"ruling.worlds: expected stages {WORLDS}")
+    for w in stages:
+        if sorted(w.get("stations", [])) != sorted(ORDER + ["daat"]): err.append(f"ruling.worlds.{w.get('world')}: does not hold every station")
     if t["meta"].get("arrangement") != "ari": err.append("meta.arrangement is not 'ari'")
 
     paths = t["paths"]

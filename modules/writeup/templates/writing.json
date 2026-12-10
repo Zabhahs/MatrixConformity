@@ -1,0 +1,30 @@
+{
+ "section": "writing",
+ "title": "Your writing",
+ "order": 10,
+ "paragraphs": [
+  {
+   "id": "WRITE-JOURNAL",
+   "kind": "p",
+   "requires": [
+    "journal.span_days"
+   ],
+   "when": "true",
+   "says": "Your journal covers {=dur(journal.span_days)} of writing.",
+   "status": "proposed",
+   "basis": "docs/modules/intake.md 9.7"
+  },
+  {
+   "id": "WRITE-CHAT",
+   "kind": "p",
+   "requires": [
+    "intake.first_day",
+    "intake.last_day"
+   ],
+   "when": "true",
+   "says": "The chat intake runs from {=date(intake.first_day)} to {=date(intake.last_day)}.",
+   "status": "proposed",
+   "basis": "docs/audit/architecture-council/resolution.md 5.4"
+  }
+ ]
+}

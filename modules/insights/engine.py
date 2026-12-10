@@ -104,6 +104,22 @@ def first_sentence(text):
     return (m.group(1) if m else text or "").strip()
 
 
+EXAM_MODULE = {"pasq": "pas", "pasqb": "pas", "pas_wechsler": "pas", "aacs": "anima_animus", "tmf": "anima_animus",
+               "type_modes": "anima_animus", "borderline_pas": "borderline"}
+
+
+def div_modules(d):
+    """Modules of a divergence: those of its items[].exam (docs/modules/consistency.md section 5)."""
+    out = []
+    if isinstance(d, dict):
+        for it in d.get("items") or []:
+            ex = it.get("exam") if isinstance(it, dict) else str(it).split(".", 1)[0]
+            m = EXAM_MODULE.get(ex, ex)
+            if m and m not in out:
+                out.append(m)
+    return out
+
+
 # ---- evaluation context ------------------------------------------------------------------
 class Context:
     def __init__(self, snap, tables, thresholds, unlock):
@@ -310,6 +326,7 @@ class Context:
         return str(self.s.asof)
 
     def f_meta(self, module, field):
+        """A vessel's field: the gather's measure (scale fields) first, then the provenance view."""
         v = self.s.module_meta(module).get(field)
         if v is None:
             raise Missing("%s observation field %s" % (module, field))
@@ -398,7 +415,8 @@ class Context:
         out = []
         for d in divs:
             if isinstance(d, dict):
-                out.append(" vs ".join(str(i) for i in d.get("items", [])) or str(d))
+                out.append(" vs ".join(("%s item %s" % (i.get("exam"), i.get("item"))) if isinstance(i, dict) else str(i)
+                                       for i in d.get("items", [])) or str(d))
             else:
                 out.append(str(d))
         return "; ".join(out)
@@ -501,7 +519,7 @@ class Context:
         """Divergences named by the exams they sit between."""
         out = []
         for d in divs:
-            mods = (d.get("modules") if isinstance(d, dict) else None) or []
+            mods = (d.get("modules") if isinstance(d, dict) else None) or div_modules(d)
             names = [MODULE_NAMES.get(m, m) for m in mods]
             if len(set(names)) == 1:
                 out.append("two of your %s answers" % names[0])
@@ -788,7 +806,7 @@ def run(snap, rules=None, tables=None, thresholds=None, lexicon=None, top=None):
             window = snap.window(r["timing"]["window"]) if r.get("timing") else None
             if r.get("timing", {}).get("required") and not window:
                 skipped.append({"id": r["id"], "missing": ["timing window " + r["timing"]["window"]],
-                                "unlocked_by": ["Jyotish engine period lists (extra)"]})
+                                "unlocked_by": ["Jyotish engine period lists (jyotish.extra.*)"]})
                 continue
             title = fill(r["title"], ctx, window)
             text = fill(r["says"], ctx, window)
@@ -811,10 +829,11 @@ def run(snap, rules=None, tables=None, thresholds=None, lexicon=None, top=None):
             continue
         if strength <= 0:
             continue
-        inputs = {}
+        inputs, routes = {}, {}
         for k in r.get("requires", []):
             for kk in snap.matching(k):
                 inputs[kk] = snap.values[kk]
+                routes[kk] = snap.route(kk)
         fids = [key_fidelity(snap, k) for k in inputs] or [DEFAULT_CONFIDENCE]
         fidelity = math.exp(sum(math.log(max(f, 1e-6)) for f in fids) / len(fids))
         rank = strength * fidelity * STATUS_WEIGHT.get(r.get("status"), 0.85)
@@ -833,7 +852,7 @@ def run(snap, rules=None, tables=None, thresholds=None, lexicon=None, top=None):
             symbols.append({"id": sid, "name": lexicon[sid]["name"], "means": first_sentence(lexicon[sid]["definition"])})
         item = {"id": r["id"], "title": title, "group": r["group"], "modules": r.get("modules", []),
                 "strength": round(strength, 3), "fidelity": round(fidelity, 3), "rank": round(rank, 3),
-                "status": r["status"], "inputs": inputs, "text": text, "actions": actions,
+                "status": r["status"], "inputs": inputs, "routes": routes, "text": text, "actions": actions,
                 "symbols": symbols, "basis": r["basis"]}
         if window:
             item["timing"] = dict(window, text=timing_text)
@@ -866,7 +885,10 @@ def observation(result, observed_at=None):
                         "snapshot_id": result["snapshot_id"]},
         "values": {
             "insights.active": [{"id": a["id"], "group": a["group"], "strength": a["strength"],
-                                 "rank": a["rank"], "inputs": a["inputs"], "text": a["text"],
+                                 "rank": a["rank"],
+                                 "inputs": {k: {"value": v, "route": (a.get("routes") or {}).get(k)}
+                                            for k, v in a["inputs"].items()},
+                                 "text": a["text"],
                                  "actions": a["actions"], "status": a["status"],
                                  **({"timing": {k: a["timing"][k] for k in ("kind", "label", "start", "end")}}
                                     if a.get("timing") else {})}

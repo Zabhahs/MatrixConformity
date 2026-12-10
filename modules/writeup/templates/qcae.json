@@ -1,0 +1,86 @@
+{
+ "section": "qcae",
+ "title": "Empathy (QCAE)",
+ "order": 4,
+ "paragraphs": [
+  {
+   "id": "QCAE-BAL",
+   "kind": "p",
+   "requires": [
+    "qcae.cognitive",
+    "qcae.affective",
+    "qcae.split"
+   ],
+   "when": "true",
+   "says": "Cognitive empathy is {=lookup('band5', round(clamp(frac(qcae.cognitive), 0, 1) * 4))} on its range and affective empathy is {=lookup('band5', round(clamp(frac(qcae.affective), 0, 1) * 4))} on its own. {=if(abs(qcae.split) < 0.15, 'The two are close.', if(qcae.split > 0, 'Cognitive empathy runs ahead.', 'Affective empathy runs ahead.'))}",
+   "status": "proposed",
+   "basis": "docs/modules/qcae.md, Scoring"
+  },
+  {
+   "id": "QCAE-PERSPECTIVE_TAKING",
+   "kind": "li",
+   "requires": [
+    "qcae.perspective_taking"
+   ],
+   "when": "true",
+   "says": "Perspective taking: on average you agree {=lookup('qcae_agree_word', round(clamp(item_mean(qcae.perspective_taking), 1, 4)))} with its statements.",
+   "status": "proposed",
+   "basis": "docs/modules/qcae.md; item mean in the instrument's own labels"
+  },
+  {
+   "id": "QCAE-ONLINE_SIMULATION",
+   "kind": "li",
+   "requires": [
+    "qcae.online_simulation"
+   ],
+   "when": "true",
+   "says": "Online simulation: on average you agree {=lookup('qcae_agree_word', round(clamp(item_mean(qcae.online_simulation), 1, 4)))} with its statements.",
+   "status": "proposed",
+   "basis": "docs/modules/qcae.md; item mean in the instrument's own labels"
+  },
+  {
+   "id": "QCAE-EMOTION_CONTAGION",
+   "kind": "li",
+   "requires": [
+    "qcae.emotion_contagion"
+   ],
+   "when": "true",
+   "says": "Emotion contagion: on average you agree {=lookup('qcae_agree_word', round(clamp(item_mean(qcae.emotion_contagion), 1, 4)))} with its statements.",
+   "status": "proposed",
+   "basis": "docs/modules/qcae.md; item mean in the instrument's own labels"
+  },
+  {
+   "id": "QCAE-PROXIMAL_RESPONSIVITY",
+   "kind": "li",
+   "requires": [
+    "qcae.proximal_responsivity"
+   ],
+   "when": "true",
+   "says": "Proximal responsivity: on average you agree {=lookup('qcae_agree_word', round(clamp(item_mean(qcae.proximal_responsivity), 1, 4)))} with its statements.",
+   "status": "proposed",
+   "basis": "docs/modules/qcae.md; item mean in the instrument's own labels"
+  },
+  {
+   "id": "QCAE-PERIPHERAL_RESPONSIVITY",
+   "kind": "li",
+   "requires": [
+    "qcae.peripheral_responsivity"
+   ],
+   "when": "true",
+   "says": "Peripheral responsivity: on average you agree {=lookup('qcae_agree_word', round(clamp(item_mean(qcae.peripheral_responsivity), 1, 4)))} with its statements.",
+   "status": "proposed",
+   "basis": "docs/modules/qcae.md; item mean in the instrument's own labels"
+  },
+  {
+   "id": "QCAE-STAB",
+   "kind": "p",
+   "requires": [
+    "qcae.perspective_taking_stability"
+   ],
+   "when": "true",
+   "says": "Your perspective taking {=if(qcae.perspective_taking_stability >= 0.5, 'mostly holds', 'tends to slip')} when you are stirred up.",
+   "status": "proposed",
+   "basis": "draft PT-arousal block (proposed)"
+  }
+ ]
+}

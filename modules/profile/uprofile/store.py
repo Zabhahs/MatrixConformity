@@ -1,0 +1,83 @@
+"""The store's interface to the rest of the system.
+
+This is the contract the architecture council binds the descent to
+(docs/audit/architecture-council/resolution.md 2.2): `append`, `snapshot`, `observation`. The
+Tiferet relay and the Yesod gather (proposed package modules/descent/) run as pure functions over
+`snapshot()`; nothing in this package routes, gates or merges. `routes()` and `provenance()`
+give that layer each namespace's station and route and an observation's provenance fields.
+
+    from uprofile.store import Store
+    s = Store("profile.sqlite")
+    s.append("A", "qcae", {"observation": {...}, "values": {...}})
+    snap = s.snapshot("A", "2026-12-10")          # profile.schema.json document
+"""
+import json
+
+from . import db, export, ingest
+from .registry import Registry
+
+PROVENANCE_FIELDS = ("observed_at", "confidence", "retake_count", "rater", "source", "instrument",
+                     "instrument_version", "items_answered", "items_total")
+
+
+class Store:
+    def __init__(self, path):
+        self.conn = db.open_store(path)
+        self.reg = Registry(self.conn)
+
+    def close(self):
+        self.conn.close()
+
+    def append(self, subject_id, namespace, observation):
+        """Store one observation document ({"observation", "values", ...}) for namespace.
+        Returns the stored observation ids (history takes and key observations included)."""
+        ing = ingest.ingest(self.conn, self.reg, observation, "observation", subject_id, module=namespace,
+                            origin="Store.append")
+        return [self._uid(i) for i in ing.observation_ids]
+
+    def ingest(self, doc, kind="auto", subject_id=None, **opts):
+        return ingest.ingest(self.conn, self.reg, doc, kind, subject_id, **opts)
+
+    def snapshot(self, subject_id, as_of=None, strict=True):
+        snap, _report, _ids = export.build(self.conn, subject_id, as_of, strict=strict, reg=self.reg)
+        return snap
+
+    def observation(self, observation_id, subject_id=None):
+        """One stored observation: its metadata, values, station and route."""
+        sql = ("SELECT o.*, s.uid AS subject_uid, i.name AS instrument, i.version AS instrument_version FROM observation o "
+               "JOIN subject s ON s.id = o.subject_id LEFT JOIN instrument i ON i.id = o.instrument_id WHERE o.uid = ?")
+        args = [observation_id]
+        if subject_id:
+            sql += " AND s.uid = ?"
+            args.append(subject_id)
+        rows = self.conn.execute(sql, args).fetchall()
+        if len(rows) != 1:
+            raise KeyError("%d observations with id %s" % (len(rows), observation_id))
+        r = rows[0]
+        vals = {}
+        for v in self.conn.execute("SELECT axis_id, num, txt, jsn FROM value WHERE observation_id = ? ORDER BY axis_id",
+                                   (r["id"],)):
+            a = self.reg.by_id[v["axis_id"]]
+            vals[a.key] = a.decode(v["num"], v["txt"], v["jsn"])
+        out = {"observation_id": r["uid"], "subject_id": r["subject_uid"], "namespace": r["module"], "role": r["role"]}
+        out.update(self.routes()[r["module"]])
+        out.update({f: r[f] for f in PROVENANCE_FIELDS})
+        out["meta"] = json.loads(r["meta"]) if r["meta"] else {}
+        out["values"] = vals
+        return out
+
+    def provenance(self, observation_id, subject_id=None):
+        """Namespace, station, route and the provenance fields of tree.json ruling.provenance_fields."""
+        o = self.observation(observation_id, subject_id)
+        return {k: o[k] for k in ("namespace", "station", "route") + PROVENANCE_FIELDS}
+
+    def routes(self):
+        """namespace -> {"station", "route"} as synced from tree.json's ruling (axes.json as fallback)."""
+        return {m: {"station": info["station"], "route": info["route"]} for m, info in self.reg.modules.items()}
+
+    def key_station(self, key):
+        a = self.reg.get(key, register=False)
+        return a.station if a else None
+
+    def _uid(self, oid):
+        return self.conn.execute("SELECT uid FROM observation WHERE id = ?", (oid,)).fetchone()[0]

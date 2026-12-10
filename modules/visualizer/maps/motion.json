@@ -1,5 +1,6 @@
 {
   "namespace": "motion",
+  "reads": "All profile keys are read from the Yesod gather (modules/descent, descend()): a dotted name is a gathered key; observation metadata only through the provenance view; scale fields from the gather's measure (docs/audit/architecture-council/resolution.md section 2; proposed).",
   "version": "0.2.0",
   "document": "docs/visualizer/motion.md",
   "reads_from_other_layers": {
@@ -67,11 +68,11 @@
     "borderline.ampd.antagonism",
     "borderline.ampd.negative_affectivity",
     "borderline.bollas.catastrophe_affinity",
-    "borderline.bollas.fullness_emptiness",
+    "borderline.bollas.fullness_and_emptiness",
     "borderline.bollas.merger_through_affliction",
     "borderline.bollas.retreat_and_return",
-    "borderline.bollas.screen_objects",
-    "borderline.bollas.turbulence",
+    "borderline.bollas.screen_objects_and_the_contractual_false_self",
+    "borderline.bollas.turbulence_as_primary_object",
     "borderline.bollas.vertiginous_self",
     "borderline.bollas.widening_gyre",
     "borderline.coordinate",
@@ -108,14 +109,17 @@
     "form.hidden.<source>",
     "form.primary",
     "form.tracks",
-    "jyotish engine: mahadashas, antardashas_in_current_md, pratyantardashas_in_current_ad, saturn_transits",
+    "jyotish.extra.mahadashas",
+    "jyotish.extra.antardashas_in_current_md",
+    "jyotish.extra.pratyantardashas_in_current_ad",
+    "jyotish.extra.saturn_transits",
     "jyotish.antardasha",
     "jyotish.dhaiya",
     "jyotish.mahadasha",
     "jyotish.pratyantardasha",
     "jyotish.sade_sati_phase",
     "motion.emotion (UI / timeline input)",
-    "observation timestamps (successive snapshots)",
+    "provenance: observed_at (successive takes, Provenance.history)",
     "pas.au.compensation",
     "pas.au.modification",
     "pas.au.primitive",
@@ -1901,7 +1905,7 @@
       "basis": "borderline.md:56; lexicon `sublimatio` ← dsm.9"
     },
     {
-      "when": "always (axis flag 38: borderline.bollas.turbulence)",
+      "when": "always (axis flag 38: borderline.bollas.turbulence_as_primary_object)",
       "set": {
         "motion.storm_seek": "motion.storm_seek = turb"
       },
@@ -1941,7 +1945,7 @@
       "basis": "borderline.md:37"
     },
     {
-      "when": "always (axis flag 42: borderline.bollas.screen_objects)",
+      "when": "always (axis flag 42: borderline.bollas.screen_objects_and_the_contractual_false_self)",
       "set": {
         "motion.screen": "motion.screen = screen"
       },
@@ -1961,7 +1965,7 @@
       "basis": "borderline.md:36"
     },
     {
-      "when": "always (axis flag 44: borderline.bollas.fullness_emptiness)",
+      "when": "always (axis flag 44: borderline.bollas.fullness_and_emptiness)",
       "set": {
         "motion.fill_cycle": "motion.fill_cycle = fullempty"
       },

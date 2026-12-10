@@ -118,19 +118,19 @@ negative face is showing.
 
 ## 2. Polarity read
 
-**Instrument:** the Anima-Animus Continuum Scale (Chow & Jeffery, 2018).
-
-- 6 items on an 11-point scale.
-- Unidimensional: one factor accounts for 86% of the variance.
-- Internal consistency: .964.
-- In the validation study, 245 participants rated someone they were close to. It is an
-  observer rating of where a person sits between the masculine and feminine poles.
+**Instrument:** the TMF, 6 items, 7-point, 1 very masculine … 7 very feminine (Kachel et al. 2016;
+`docs/instruments/jungian.md`), self-rated, plus the drafted 6-item observer form. Not the AACS.
+- The AACS (Chow & Jeffery 2018), 6 items on an 11-point scale (.964), is not adopted; it stays
+  a convergent target if the paper is obtained. Decisions council §3 (`docs/audit/decisions-council/`).
+- Normalised `(mean − 1) / 6`, feminine high (`polarity_range` [1, 7], `polarity_feminine_high`).
+- Neutral band (proposed): raw mean 3.5-4.5 (0.417-0.583 normalised), parameter
+  `anima_animus.polarity.neutral_band_raw`; it affects the compliance read and the write-up only.
 
 The polarity read is taken twice: once rated by the subject and once by an observer. The gap
 between the two is stored as its own value. Routing uses the `presentation` input, not the
 polarity read.
 
-The six item wordings are in the published paper and are not yet in hand.
+The TMF item stems are printed in the article; the observer form is drafted in the instruments document.
 
 ## 3. Jungian type read
 
@@ -191,3 +191,20 @@ The figures, stages and unions this module scores are held as entries in the
 [Symbol Lexicon](symbols.md): `anima_figure`, `animus_figure`, `syzygy`, `coniunctio`, `rebis`,
 `mixtum_compositum` and the stage sequences. Bindings from `anima_animus.*` dimensions to those
 entries are listed by `python3 symbols.py bound anima_animus` (run from `modules/symbols/`).
+
+## Decisions council rulings (proposed)
+
+`docs/audit/decisions-council/resolution.md` §3 and §6; proposed until the owner ratifies them.
+
+- **Polarity instrument:** the TMF 7-point (self) plus the drafted observer form, in place of
+  the AACS 11-point; sign 1 very masculine … 7 very feminine, normalised `(mean − 1) / 6`,
+  feminine high (section 2).
+- **Neutral band:** raw mean 3.5-4.5 (0.417-0.583 normalised), parameter
+  `anima_animus.polarity.neutral_band_raw`. Polarity does not route, so the band affects only the
+  compliance read and the write-up, not the operative figure.
+- **Routing C1, C2:** settled by the owner's ordered-fallback ruling of 2026-12-10; ratified with
+  no change.
+- **Conscious gender position:** self-rated; the observer read and the self-observer gap are kept.
+- **Axes:** the three reads of this document (stage, polarity, type). OBJECTIVE's "carrier" is the
+  type read's inferior mode; "integration" is the AIIA frame that organises the stage read, not a
+  separate scored axis.

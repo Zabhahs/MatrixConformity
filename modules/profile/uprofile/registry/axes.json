@@ -86,7 +86,7 @@
   {
    "code": "subject",
    "station": "keter",
-   "route": "Bet (4) > Tiferet relay > Resh (9)",
+   "route": "4 9 10",
    "doc": "modules/structure/tree.json (Keter)",
    "retest_interval_days": null,
    "default_confidence": null,
@@ -96,7 +96,7 @@
   {
    "code": "jyotish",
    "station": "chokhmah",
-   "route": "Chet (14) > Resh (9)",
+   "route": "14 9 10",
    "doc": "docs/modules/jyotish.md",
    "retest_interval_days": null,
    "default_confidence": 0.925,
@@ -106,7 +106,7 @@
   {
    "code": "pas",
    "station": "binah",
-   "route": "Yod (16) > Resh (9)",
+   "route": "16 9 10",
    "doc": "docs/modules/pas.md",
    "retest_interval_days": 180,
    "default_confidence": 0.8,
@@ -116,7 +116,7 @@
   {
    "code": "consistency",
    "station": "daat",
-   "route": "Bet (4) > Tiferet relay > Resh (9)",
+   "route": "4 9 10",
    "doc": "docs/modules/consistency.md",
    "retest_interval_days": null,
    "default_confidence": null,
@@ -126,7 +126,7 @@
   {
    "code": "qcae",
    "station": "chesed",
-   "route": "Lamed (17) > Resh (9)",
+   "route": "17 9 10",
    "doc": "docs/modules/qcae.md",
    "retest_interval_days": 14,
    "default_confidence": 0.8,
@@ -136,7 +136,7 @@
   {
    "code": "raadsr",
    "station": "gevurah",
-   "route": "Nun (18) > Resh (9)",
+   "route": "18 9 10",
    "doc": "docs/modules/raads-r.md",
    "retest_interval_days": 30,
    "default_confidence": 0.88,
@@ -146,7 +146,7 @@
   {
    "code": "borderline",
    "station": "tiferet",
-   "route": "Resh (9)",
+   "route": "9 10",
    "doc": "docs/modules/borderline.md",
    "retest_interval_days": null,
    "default_confidence": 0.7,
@@ -156,7 +156,7 @@
   {
    "code": "soir",
    "station": "netzach",
-   "route": "Tzadi (21)",
+   "route": "21 10",
    "doc": "docs/modules/soi-r.md",
    "retest_interval_days": 30,
    "default_confidence": 0.83,
@@ -166,7 +166,7 @@
   {
    "code": "journal",
    "station": "hod",
-   "route": "Qof (22)",
+   "route": "22 10",
    "doc": "docs/modules/intake.md 9.7",
    "retest_interval_days": 30,
    "default_confidence": 0.7,
@@ -176,8 +176,8 @@
   {
    "code": "intake",
    "station": "hod",
-   "route": "Qof (22)",
-   "doc": "docs/modules/intake.md 3.5",
+   "route": "22 10",
+   "doc": "docs/modules/intake.md 3.5; docs/audit/architecture-council/resolution.md 5.4",
    "retest_interval_days": null,
    "default_confidence": null,
    "half_life_days": null,
@@ -186,7 +186,7 @@
   {
    "code": "anima_animus",
    "station": "yesod",
-   "route": "none: at the gather",
+   "route": "10",
    "doc": "docs/modules/anima-animus.md",
    "retest_interval_days": 30,
    "default_confidence": 0.8,
@@ -196,10 +196,30 @@
   {
    "code": "symbol",
    "station": "letters",
-   "route": "the route of the station whose key the binding reads",
+   "route": "with the station of the binding's key",
    "doc": "docs/modules/symbols.md 4",
    "retest_interval_days": null,
    "default_confidence": 1.0,
+   "half_life_days": null,
+   "items_total": null
+  },
+  {
+   "code": "clarity",
+   "station": "daat",
+   "route": "4 9 10",
+   "doc": "docs/visualizer/clarity-and-scene.md 2-3 (resolver not built)",
+   "retest_interval_days": null,
+   "default_confidence": null,
+   "half_life_days": null,
+   "items_total": null
+  },
+  {
+   "code": "insights",
+   "station": "malkhut",
+   "route": null,
+   "doc": "docs/modules/insights.md 8 (Malkhut's own record; never read as a source)",
+   "retest_interval_days": null,
+   "default_confidence": null,
    "half_life_days": null,
    "items_total": null
   }
@@ -511,9 +531,10 @@
     "E+",
     "E",
     "I",
-    "I+"
+    "I+",
+    "X"
    ],
-   "unit": "pole and strength",
+   "unit": "pole and strength; X = PASQ tie, off the ladder",
    "aggregation": "chart reading of the primitive subtest's deviation from NL",
    "retest": "ladder",
    "status": "sourced",
@@ -525,10 +546,11 @@
    "levels": [
     "u+",
     "u",
+    "o",
     "c",
     "c+"
    ],
-   "unit": "u+ u c c+",
+   "unit": "u+ u o c c+",
    "aggregation": "chart reading of the compensation subtest's deviation from NL",
    "retest": "ladder",
    "status": "sourced",
@@ -540,10 +562,11 @@
    "levels": [
     "u+",
     "u",
+    "o",
     "c",
     "c+"
    ],
-   "unit": "u+ u c c+",
+   "unit": "u+ u o c c+",
    "aggregation": "chart reading of the modification subtest's deviation from NL",
    "retest": "ladder",
    "status": "sourced",
@@ -556,9 +579,10 @@
     "R+",
     "R",
     "F",
-    "F+"
+    "F+",
+    "Y"
    ],
-   "unit": "pole and strength",
+   "unit": "pole and strength; Y = PASQ tie, off the ladder",
    "aggregation": "chart reading of the primitive subtest's deviation from NL",
    "retest": "ladder",
    "status": "sourced",
@@ -570,10 +594,11 @@
    "levels": [
     "u+",
     "u",
+    "o",
     "c",
     "c+"
    ],
-   "unit": "u+ u c c+",
+   "unit": "u+ u o c c+",
    "aggregation": "chart reading of the compensation subtest's deviation from NL",
    "retest": "ladder",
    "status": "sourced",
@@ -585,10 +610,11 @@
    "levels": [
     "u+",
     "u",
+    "o",
     "c",
     "c+"
    ],
-   "unit": "u+ u c c+",
+   "unit": "u+ u o c c+",
    "aggregation": "chart reading of the modification subtest's deviation from NL",
    "retest": "ladder",
    "status": "sourced",
@@ -601,9 +627,10 @@
     "A+",
     "A",
     "U",
-    "U+"
+    "U+",
+    "Z"
    ],
-   "unit": "pole and strength",
+   "unit": "pole and strength; Z = PASQ tie, off the ladder",
    "aggregation": "chart reading of the primitive subtest's deviation from NL",
    "retest": "ladder",
    "status": "sourced",
@@ -615,10 +642,11 @@
    "levels": [
     "u+",
     "u",
+    "o",
     "c",
     "c+"
    ],
-   "unit": "u+ u c c+",
+   "unit": "u+ u o c c+",
    "aggregation": "chart reading of the compensation subtest's deviation from NL",
    "retest": "ladder",
    "status": "sourced",
@@ -630,10 +658,11 @@
    "levels": [
     "u+",
     "u",
+    "o",
     "c",
     "c+"
    ],
-   "unit": "u+ u c c+",
+   "unit": "u+ u o c c+",
    "aggregation": "chart reading of the modification subtest's deviation from NL",
    "retest": "ladder",
    "status": "sourced",
@@ -649,29 +678,29 @@
     "h",
     "h+"
    ],
-   "unit": "l+ l m h h+ (chart) or u / c (prose)",
+   "unit": "l+ l m h h+ (chart notation; prose u / c names are display aliases only)",
    "aggregation": "Digit Symbol deviation from NL",
    "retest": "ladder",
-   "status": "sourced",
-   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+   "status": "proposed",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1; docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
    "key": "pas.normal_level",
    "type": "number",
-   "unit": "Wechsler weighted-score points",
-   "aggregation": "NL29 = round((R3 + 6 R4 + 2 R5 + I + S - DSy - 2) / 10)",
+   "unit": "Wechsler weighted-score points, unrounded, one decimal",
+   "aggregation": "NL29 before rounding: (R3 + 6 R4 + 2 R5 + I + S - DSy - 2) / 10",
    "retest": "numeric",
-   "status": "sourced",
-   "source": "docs/modules/pas.md, Normal Level"
+   "status": "proposed",
+   "source": "docs/modules/pas.md, Normal Level; docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
    "key": "pas.formula",
    "type": "text",
-   "unit": "PAS formula string, e.g. 15(EccFucAcc)",
-   "aggregation": "concatenation of NL and the nine readings",
+   "unit": "'<NL>(<nine readings>)', e.g. 15.1(EccF+ucAcc+)",
+   "aggregation": "NL to one decimal, then the nine readings",
    "retest": "equal",
    "status": "proposed",
-   "source": "docs/visualizer/clarity-and-scene.md 4.3 (name)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
    "key": "pas.ei.compensation_state",
@@ -894,38 +923,57 @@
   {
    "key": "soir.behavior",
    "type": "number",
-   "unit": "sum or mean of 1-9 (or 1-5) codes; observation.aggregation and form",
-   "aggregation": "items 1-3, summed or averaged",
+   "min": 1,
+   "max": 9,
+   "unit": "mean of 1-9 codes (5-point form: 1-5); observation.aggregation and form",
+   "aggregation": "mean of items 1-3 (ruled: average, 9-point)",
    "retest": "numeric",
    "status": "sourced",
-   "source": "docs/modules/soi-r.md, Scoring"
+   "source": "docs/modules/soi-r.md, Scoring; docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
    "key": "soir.attitude",
    "type": "number",
-   "unit": "sum or mean of 1-9 (or 1-5) codes; observation.aggregation and form",
-   "aggregation": "items 4-6, 6 reversed, summed or averaged",
+   "min": 1,
+   "max": 9,
+   "unit": "mean of 1-9 codes (5-point form: 1-5); observation.aggregation and form",
+   "aggregation": "mean of items 4-6, 6 reversed (ruled: average, 9-point)",
    "retest": "numeric",
    "status": "sourced",
-   "source": "docs/modules/soi-r.md, Scoring"
+   "source": "docs/modules/soi-r.md, Scoring; docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
    "key": "soir.desire",
    "type": "number",
-   "unit": "sum or mean of 1-9 (or 1-5) codes; observation.aggregation and form",
-   "aggregation": "items 7-9, summed or averaged",
+   "min": 1,
+   "max": 9,
+   "unit": "mean of 1-9 codes (5-point form: 1-5); observation.aggregation and form",
+   "aggregation": "mean of items 7-9 (ruled: average, 9-point)",
    "retest": "numeric",
    "status": "sourced",
-   "source": "docs/modules/soi-r.md, Scoring"
+   "source": "docs/modules/soi-r.md, Scoring; docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
    "key": "soir.global",
    "type": "number",
-   "unit": "sum or mean of 1-9 (or 1-5) codes; observation.aggregation and form",
-   "aggregation": "items 1-9, summed or averaged",
+   "min": 1,
+   "max": 9,
+   "unit": "mean of 1-9 codes (5-point form: 1-5); observation.aggregation and form",
+   "aggregation": "mean of items 1-9 (ruled: average, 9-point)",
    "retest": "numeric",
    "status": "sourced",
-   "source": "docs/modules/soi-r.md, Scoring"
+   "source": "docs/modules/soi-r.md, Scoring; docs/audit/decisions-council/rulings.json (proposed)"
+  },
+  {
+   "key": "soir.desire_behavior_gap",
+   "type": "number",
+   "min": -8,
+   "max": 8,
+   "unit": "± facet span",
+   "aggregation": "soir.behavior - soir.desire (Borderline feed soir.desire_behavior_gap)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/modules/borderline.md 7; modules/soir scorer"
   },
   {
    "key": "anima_animus.input.sex_at_birth",
@@ -1569,20 +1617,11 @@
   {
    "key": "borderline.icd11.severity",
    "type": "number",
-   "unit": "observation.value_range, else 0-1",
-   "aggregation": "ICD-11 severity / Borderline pattern",
+   "unit": "scale range of the severity instrument",
+   "aggregation": "ICD-11 PD severity (PDS-ICD-11 total as its authors score it)",
    "retest": "numeric",
    "status": "proposed",
-   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
-  },
-  {
-   "key": "borderline.icd11.borderline_pattern",
-   "type": "number",
-   "unit": "observation.value_range, else 0-1",
-   "aggregation": "ICD-11 severity / Borderline pattern",
-   "retest": "numeric",
-   "status": "proposed",
-   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
    "key": "borderline.icd11.pattern.1",
@@ -1590,10 +1629,10 @@
    "min": 0,
    "max": 1,
    "unit": "0-1",
-   "aggregation": "draft: pattern descriptor k",
+   "aggregation": "Borderline pattern descriptor 1",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed); modules/instruments/borderline_pas.json (draft instrument)"
   },
   {
    "key": "borderline.icd11.pattern.2",
@@ -1601,10 +1640,10 @@
    "min": 0,
    "max": 1,
    "unit": "0-1",
-   "aggregation": "draft: pattern descriptor k",
+   "aggregation": "Borderline pattern descriptor 2",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed); modules/instruments/borderline_pas.json (draft instrument)"
   },
   {
    "key": "borderline.icd11.pattern.3",
@@ -1612,10 +1651,10 @@
    "min": 0,
    "max": 1,
    "unit": "0-1",
-   "aggregation": "draft: pattern descriptor k",
+   "aggregation": "Borderline pattern descriptor 3",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed); modules/instruments/borderline_pas.json (draft instrument)"
   },
   {
    "key": "borderline.icd11.pattern.4",
@@ -1623,10 +1662,10 @@
    "min": 0,
    "max": 1,
    "unit": "0-1",
-   "aggregation": "draft: pattern descriptor k",
+   "aggregation": "Borderline pattern descriptor 4",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed); modules/instruments/borderline_pas.json (draft instrument)"
   },
   {
    "key": "borderline.icd11.pattern.5",
@@ -1634,10 +1673,10 @@
    "min": 0,
    "max": 1,
    "unit": "0-1",
-   "aggregation": "draft: pattern descriptor k",
+   "aggregation": "Borderline pattern descriptor 5",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed); modules/instruments/borderline_pas.json (draft instrument)"
   },
   {
    "key": "borderline.icd11.pattern.6",
@@ -1645,10 +1684,10 @@
    "min": 0,
    "max": 1,
    "unit": "0-1",
-   "aggregation": "draft: pattern descriptor k",
+   "aggregation": "Borderline pattern descriptor 6",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed); modules/instruments/borderline_pas.json (draft instrument)"
   },
   {
    "key": "borderline.icd11.pattern.7",
@@ -1656,10 +1695,10 @@
    "min": 0,
    "max": 1,
    "unit": "0-1",
-   "aggregation": "draft: pattern descriptor k",
+   "aggregation": "Borderline pattern descriptor 7",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed); modules/instruments/borderline_pas.json (draft instrument)"
   },
   {
    "key": "borderline.icd11.pattern.8",
@@ -1667,10 +1706,10 @@
    "min": 0,
    "max": 1,
    "unit": "0-1",
-   "aggregation": "draft: pattern descriptor k",
+   "aggregation": "Borderline pattern descriptor 8",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed); modules/instruments/borderline_pas.json (draft instrument)"
   },
   {
    "key": "borderline.icd11.pattern.9",
@@ -1678,10 +1717,10 @@
    "min": 0,
    "max": 1,
    "unit": "0-1",
-   "aggregation": "draft: pattern descriptor k",
+   "aggregation": "Borderline pattern descriptor 9",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed); modules/instruments/borderline_pas.json (draft instrument)"
   },
   {
    "key": "borderline.icd11.pattern.count",
@@ -1692,34 +1731,73 @@
    "aggregation": "number of pattern descriptors >= 0.5",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
-   "key": "borderline.cptsd.affect_regulation",
+   "key": "borderline.icd11.pattern.score",
    "type": "number",
-   "unit": "observation.value_range, else 0-1",
-   "aggregation": "CPTSD disturbance-in-self-organisation cluster",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "mean of pattern.1-9",
    "retest": "numeric",
    "status": "proposed",
-   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed)"
+  },
+  {
+   "key": "borderline.cptsd.ptsd",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "ITQ cluster (higher = more disturbance)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/audit/decisions-council/rulings.json (proposed)"
+  },
+  {
+   "key": "borderline.cptsd.affect_dysregulation",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "ITQ cluster (higher = more disturbance)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
    "key": "borderline.cptsd.negative_self_concept",
    "type": "number",
-   "unit": "observation.value_range, else 0-1",
-   "aggregation": "CPTSD disturbance-in-self-organisation cluster",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "ITQ cluster (higher = more disturbance)",
    "retest": "numeric",
    "status": "proposed",
-   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
-   "key": "borderline.cptsd.relationship_difficulty",
+   "key": "borderline.cptsd.disturbed_relationships",
    "type": "number",
-   "unit": "observation.value_range, else 0-1",
-   "aggregation": "CPTSD disturbance-in-self-organisation cluster",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "ITQ cluster (higher = more disturbance)",
    "retest": "numeric",
    "status": "proposed",
-   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+   "source": "docs/audit/decisions-council/rulings.json (proposed)"
+  },
+  {
+   "key": "borderline.cptsd.impairment",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "ITQ cluster (higher = more disturbance)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
    "key": "borderline.bollas.turbulence_as_primary_object",
@@ -2093,6 +2171,15 @@
    "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
   },
   {
+   "key": "borderline.flags.self_harm_positive",
+   "type": "boolean",
+   "unit": "flag",
+   "aggregation": "answer >= threshold on dcs.5a or dcs.5b",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/borderline scorer; docs/audit/decisions-council/rulings.json (proposed) safety"
+  },
+  {
    "key": "borderline.sexual_avoidance",
    "type": "number",
    "unit": "observation.value_range, else 0-1",
@@ -2401,24 +2488,24 @@
    "source": "docs/modules/borderline.md 7"
   },
   {
-   "key": "journal.entry_count",
+   "key": "journal.entries_count",
    "type": "integer",
    "min": 0,
    "unit": "entries",
    "aggregation": "count of entries",
    "retest": "none",
    "status": "proposed",
-   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7; name from profile.schema.json / clarity 2.6 (pipeline name journal.entries_count)"
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7; docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
-   "key": "journal.word_count",
+   "key": "journal.words",
    "type": "integer",
    "min": 0,
    "unit": "words",
    "aggregation": "own words over all entries (quoted paragraphs excluded)",
    "retest": "none",
    "status": "proposed",
-   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7; name from profile.schema.json / clarity 2.6 (pipeline name journal.words)"
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7; docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
    "key": "journal.quoted_words",
@@ -2721,22 +2808,13 @@
    "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
   },
   {
-   "key": "consistency.checked_modules",
-   "type": "list",
-   "unit": "module names",
-   "aggregation": "modules the check covered",
-   "retest": "none",
-   "status": "proposed",
-   "source": "docs/visualizer/clarity-and-scene.md 2.4 / 4.3 (not emitted by check.py)"
-  },
-  {
    "key": "intake.messages",
    "type": "integer",
    "unit": "messages",
    "aggregation": "manifest messages",
    "retest": "none",
    "status": "proposed",
-   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+   "source": "docs/modules/intake.md 3.5 manifest.json; docs/audit/architecture-council/resolution.md 5.4"
   },
   {
    "key": "intake.coverage",
@@ -2745,7 +2823,7 @@
    "aggregation": "manifest coverage",
    "retest": "none",
    "status": "proposed",
-   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+   "source": "docs/modules/intake.md 3.5 manifest.json; docs/audit/architecture-council/resolution.md 5.4"
   },
   {
    "key": "intake.chunks_total",
@@ -2754,7 +2832,7 @@
    "aggregation": "manifest chunks_total",
    "retest": "none",
    "status": "proposed",
-   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+   "source": "docs/modules/intake.md 3.5 manifest.json; docs/audit/architecture-council/resolution.md 5.4"
   },
   {
    "key": "intake.actors",
@@ -2763,7 +2841,7 @@
    "aggregation": "manifest actors",
    "retest": "none",
    "status": "proposed",
-   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+   "source": "docs/modules/intake.md 3.5 manifest.json; docs/audit/architecture-council/resolution.md 5.4"
   },
   {
    "key": "intake.span_days",
@@ -2772,7 +2850,7 @@
    "aggregation": "last_day - first_day + 1 over chunks",
    "retest": "none",
    "status": "proposed",
-   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+   "source": "docs/modules/intake.md 3.5 manifest.json; docs/audit/architecture-council/resolution.md 5.4"
   },
   {
    "key": "intake.first_day",
@@ -2781,7 +2859,7 @@
    "aggregation": "earliest chunk day",
    "retest": "none",
    "status": "proposed",
-   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+   "source": "docs/modules/intake.md 3.5 manifest.json; docs/audit/architecture-council/resolution.md 5.4"
   },
   {
    "key": "intake.last_day",
@@ -2790,7 +2868,64 @@
    "aggregation": "latest chunk day",
    "retest": "none",
    "status": "proposed",
-   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+   "source": "docs/modules/intake.md 3.5 manifest.json; docs/audit/architecture-council/resolution.md 5.4"
+  },
+  {
+   "key": "intake.reactions",
+   "type": "integer",
+   "min": 0,
+   "unit": "reactions",
+   "aggregation": "chat intake analysis",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/audit/architecture-council/resolution.md 5.4"
+  },
+  {
+   "key": "intake.subject",
+   "type": "text",
+   "unit": "actor id",
+   "aggregation": "chat intake analysis",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/audit/architecture-council/resolution.md 5.4"
+  },
+  {
+   "key": "intake.subject_share",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "chat intake analysis",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/audit/architecture-council/resolution.md 5.4"
+  },
+  {
+   "key": "insights.active",
+   "type": "list",
+   "unit": "insight records",
+   "aggregation": "rules that fired, by rank",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/insights.md 8"
+  },
+  {
+   "key": "insights.unlock",
+   "type": "list",
+   "unit": "{exam, count}",
+   "aggregation": "exams that would unlock rules",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/insights.md 8"
+  },
+  {
+   "key": "insights.blocked",
+   "type": "list",
+   "unit": "rule ids",
+   "aggregation": "rules blocked until a value is defined",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/insights.md 8"
   },
   {
    "key": "symbol.active",
@@ -2854,6 +2989,66 @@
    "unit": "0-1"
   },
   {
+   "pattern": "intake.lang.*",
+   "type": "number",
+   "unit": "per 1,000 words (question_share, mattr: 0-1)"
+  },
+  {
+   "pattern": "intake.affect.*",
+   "type": "number",
+   "unit": "see architecture-council resolution 5.4"
+  },
+  {
+   "pattern": "intake.rel.*",
+   "type": "any",
+   "unit": "per actor"
+  },
+  {
+   "pattern": "intake.evidence.*",
+   "type": "object",
+   "unit": "{direction, strength, n, chunks, confidence, refs}"
+  },
+  {
+   "pattern": "intake.content.*",
+   "type": "any",
+   "unit": "content analysis"
+  },
+  {
+   "pattern": "journal.lang.*",
+   "type": "number",
+   "unit": "as intake.lang.*"
+  },
+  {
+   "pattern": "journal.affect.*",
+   "type": "number",
+   "unit": "as intake.affect.*"
+  },
+  {
+   "pattern": "journal.evidence.*",
+   "type": "object",
+   "unit": "as intake.evidence.*"
+  },
+  {
+   "pattern": "borderline.flags.*",
+   "type": "boolean",
+   "unit": "flag"
+  },
+  {
+   "pattern": "clarity.*",
+   "type": "any",
+   "unit": "resolver output"
+  },
+  {
+   "pattern": "subject.*",
+   "type": "any",
+   "unit": "the subject's own inputs (Keter), e.g. subject.birth.date"
+  },
+  {
+   "pattern": "intake.*",
+   "type": "any",
+   "unit": "chat intake"
+  },
+  {
    "pattern": "journal.*",
    "type": "any",
    "unit": "journal pipeline"
@@ -2866,29 +3061,49 @@
  ],
  "aliases": [
   {
-   "alias": "journal.entries_count",
-   "key": "journal.entry_count",
-   "source": "modules/intake/cli.py journal_stats"
+   "alias": "journal.entry_count",
+   "key": "journal.entries_count",
+   "source": "docs/audit/decisions-council/rulings.json key_renames",
+   "pre_ruling": true
   },
   {
-   "alias": "journal.words",
-   "key": "journal.word_count",
-   "source": "modules/intake/cli.py journal_stats"
+   "alias": "journal.word_count",
+   "key": "journal.words",
+   "source": "docs/audit/decisions-council/rulings.json key_renames",
+   "pre_ruling": true
+  },
+  {
+   "alias": "borderline.cptsd.affect_regulation",
+   "key": "borderline.cptsd.affect_dysregulation",
+   "source": "docs/audit/decisions-council/rulings.json key_renames",
+   "pre_ruling": true
+  },
+  {
+   "alias": "borderline.cptsd.relationship_difficulty",
+   "key": "borderline.cptsd.disturbed_relationships",
+   "source": "docs/audit/decisions-council/rulings.json key_renames",
+   "pre_ruling": true
+  },
+  {
+   "alias": "borderline.icd11.borderline_pattern",
+   "key": "borderline.icd11.pattern.score",
+   "source": "docs/audit/decisions-council/rulings.json key_renames",
+   "pre_ruling": true
   },
   {
    "alias": "borderline.bollas.turbulence",
    "key": "borderline.bollas.turbulence_as_primary_object",
-   "source": "modules/instruments/borderline_pas.json; modules/visualizer/maps/motion.json"
+   "source": "docs/audit/decisions-council/rulings.json key_renames; used by modules/visualizer/maps/motion.json"
   },
   {
    "alias": "borderline.bollas.fullness_emptiness",
    "key": "borderline.bollas.fullness_and_emptiness",
-   "source": "modules/instruments/borderline_pas.json; modules/visualizer/maps/motion.json"
+   "source": "docs/audit/decisions-council/rulings.json key_renames; used by modules/visualizer/maps/motion.json"
   },
   {
    "alias": "borderline.bollas.screen_objects",
    "key": "borderline.bollas.screen_objects_and_the_contractual_false_self",
-   "source": "modules/instruments/borderline_pas.json; modules/visualizer/maps/motion.json"
+   "source": "docs/audit/decisions-council/rulings.json key_renames; used by modules/visualizer/maps/motion.json"
   }
  ]
 }

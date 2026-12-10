@@ -32,6 +32,11 @@ WINDOW_LISTS = {
     "sade_sati_cycles": ("sade_sati_cycle", None),
 }
 JYOTISH_VALUE_FIELDS = ("profile", "positions", "lagna", "moon_sign", "janma_nakshatra", "name")
+# Item answers that scorers put in extra as flat {item: answer} maps: module -> extra fields.
+# The first field's items are filed under the instrument, the others under "<instrument>:<field>".
+RESPONSE_MAPS = {"qcae": ("responses", "ptarousal_responses"), "soir": ("item_codes",)}
+RESPONSES_MARK = "$responses"
+
 
 
 class IngestError(Exception):
@@ -109,6 +114,34 @@ def split_windows(extra):
     return rest, rows
 
 
+def split_responses(module, instrument, extra):
+    """Move flat item-answer maps out of a scorer's extra into response rows. Returns
+    (extra with a {"$responses": item instrument} placeholder per moved field, [(item instrument, code, answer)])."""
+    fields = RESPONSE_MAPS.get(module)
+    if not fields or not isinstance(extra, dict):
+        return extra, []
+    extra, rows = dict(extra), []
+    for i, f in enumerate(fields):
+        v = extra.get(f)
+        if isinstance(v, dict) and v and all(x is None or (isinstance(x, (int, float, str)) and not isinstance(x, bool))
+                                             for x in v.values()):
+            inst = instrument if i == 0 else "%s:%s" % (instrument, f)
+            rows += [(inst, str(code), a) for code, a in v.items()]
+            extra[f] = {RESPONSES_MARK: inst}
+    return extra, rows
+
+
+def join_responses(extra, rows):
+    """Inverse of split_responses: rows (item instrument, code, num, txt) back into the placeholders."""
+    if not isinstance(extra, dict):
+        return extra
+    for f, v in list(extra.items()):
+        if isinstance(v, dict) and set(v) == {RESPONSES_MARK}:
+            extra[f] = {code: (txt if txt is not None else (int(num) if isinstance(num, float) and num.is_integer() else num))
+                        for inst, code, num, txt in rows if inst == v[RESPONSES_MARK]}
+    return extra
+
+
 def join_windows(extra, rows):
     """Inverse of split_windows: rows (kind, seq, label, start, end) back into the lists."""
     if extra is None and not rows:
@@ -144,6 +177,8 @@ class Ingestor:
                 raise IngestError("key %s is not in module %s's namespace (a module writes only its own)" % (k, module))
             canon_values[ck] = v
         extra_rest, windows = split_windows(extra) if module == "jyotish" else (extra, [])
+        instrument = obs.get("instrument") or module
+        extra_rest, extra_resp = split_responses(module, instrument, extra_rest)
         resp_rows = list(_responses(responses))
         subject_id = ensure_subject(self.conn, subject_uid, synthetic)
         h = hashlib.sha256(_canon([subject_uid, module, role, obs, canon_values, extra, resp_rows]).encode()).hexdigest()
@@ -160,20 +195,13 @@ class Ingestor:
             self.observation_ids.append(old["id"])
             return old["id"]
         if old:
-            oid = old["id"]
-            for t in ("value", "response", "time_window"):
-                self.conn.execute("DELETE FROM %s WHERE observation_id = ?" % t, (oid,))
-            self.conn.execute("UPDATE observation SET subject_id = ?, module = ?, role = ?, instrument_id = ?, observed_at = ?, "
-                              "confidence = ?, retake_count = ?, rater = ?, source = ?, items_answered = ?, items_total = ?, "
-                              "meta = ?, extra = ?, origin = ?, content_hash = ?, ingested_at = ? WHERE id = ?",
-                              row + (now_iso(), oid))
-            self.log.append(("replaced", uid, module, role))
-        else:
-            oid = self.conn.execute("INSERT INTO observation (subject_id, module, role, instrument_id, observed_at, confidence, "
-                                    "retake_count, rater, source, items_answered, items_total, meta, extra, origin, "
-                                    "content_hash, ingested_at, uid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                                    row + (now_iso(), uid)).lastrowid
-            self.log.append(("added", uid, module, role))
+            raise IngestError("observation %s of subject %s is already stored with other content; the store is "
+                              "append-only, so a correction or retake needs a new observation_id" % (uid, subject_uid))
+        oid = self.conn.execute("INSERT INTO observation (subject_id, module, role, instrument_id, observed_at, confidence, "
+                                "retake_count, rater, source, items_answered, items_total, meta, extra, origin, "
+                                "content_hash, ingested_at, uid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                                row + (now_iso(), uid)).lastrowid
+        self.log.append(("added", uid, module, role))
         vrows = []
         for k, v in canon_values.items():
             a = self.reg.get(k, v)
@@ -181,10 +209,10 @@ class Ingestor:
         self.conn.executemany("INSERT INTO value (observation_id, axis_id, num, txt, jsn) VALUES (?, ?, ?, ?, ?)", vrows)
         self.conn.executemany("INSERT INTO time_window (observation_id, kind, seq, label, start_date, end_date) "
                               "VALUES (?, ?, ?, ?, ?, ?)", [(oid,) + w for w in windows])
-        instrument = obs.get("instrument") or module
+        rrows = [(oid, ensure_item(self.conn, instrument, code), num, txt, at) for code, num, txt, at in resp_rows]
+        rrows += [(oid, ensure_item(self.conn, inst, code)) + _num_txt(a) + (None,) for inst, code, a in extra_resp]
         self.conn.executemany("INSERT INTO response (observation_id, item_id, num, txt, answered_at) VALUES (?, ?, ?, ?, ?)",
-                              [(oid, ensure_item(self.conn, instrument, code), num, txt, at)
-                               for code, num, txt, at in resp_rows])
+                              rrows)
         self.observation_ids.append(oid)
         return oid
 
@@ -244,6 +272,8 @@ class Ingestor:
         obs = {"instrument": "jyotish.py", "instrument_version": version, "observed_at": observed_at or now_iso(),
                "rater": "computed", "source": "engine", "items_answered": 5, "items_total": 5}
         if uncertainty_min is not None:
+            if float(uncertainty_min).is_integer():
+                uncertainty_min = int(uncertainty_min)
             obs["confidence"] = round(1 - 0.6 * min(1.0, float(uncertainty_min) / 120), 4)
             obs["birth_time_uncertainty_min"] = uncertainty_min
         if sources is not None:

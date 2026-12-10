@@ -208,3 +208,35 @@ the value used (the source module's value, the fixed value, or none), under
 `borderline.coordinate`, `borderline.dsm.1` … `borderline.dsm.9`, `borderline.dsm.count`,
 `borderline.ampd.*`, `borderline.icd11.*`, `borderline.cptsd.*`, `borderline.bollas.*`, `borderline.features.*`,
 `borderline.states.*`, `borderline.sexual_avoidance`, `borderline.feeds.<feed ID>.state`, `borderline.feeds.<feed ID>.value`
+
+## Decisions council rulings (proposed)
+
+`docs/audit/decisions-council/resolution.md` §4 and §6, `rulings.json` `formulas.borderline_coordinate` and `keys.borderline`; proposed
+until the owner ratifies them. The scorer reads them (`modules/borderline/rulings.py`).
+
+**Coordinate.** `coordinate = Σ w_k · s_k / Σ w_k` over the components that have a value; null
+when none has one. Range 0-1, higher = more borderline; `observation.value_range` = [0, 1].
+Q_borderline is scaled by the sum of the weights present.
+
+| Component | `s_k` | `w_k` |
+|---|---|---|
+| DSM-5-TR criteria | mean of `borderline.dsm.1-9` | 0.30 |
+| PAI-BOR features | centrality-weighted mean of `borderline.features.1-24` (central 1, 4, 5, 12, 14, 21, 23 at 2.0, others 1.0) | 0.20 |
+| AMPD | mean of `borderline.ampd.*` | 0.20 |
+| ICD-11 severity | `borderline.icd11.severity`, normalised | 0.10 |
+| Bollas | `borderline.bollas.total` | 0.10 |
+| Feeds | mean of the normalised feeds with a borderline direction (PAS, SOI-R gap, QCAE, Anima / Animus) | 0.10 |
+
+The RAADS-R feeds go to `borderline.states.autistic_overlap` and the Jyotish feeds to the reading
+window; neither enters the coordinate. CPTSD stays its own dimensions.
+
+**Key members.**
+
+| Group | Members |
+|---|---|
+| `borderline.ampd.*` | `identity`, `self_direction`, `empathy`, `intimacy`, `negative_affectivity`, `antagonism`, `disinhibition` |
+| `borderline.icd11.*` | `severity`, `pattern.1` … `pattern.9`, `pattern.count`, `pattern.score` (replaces `borderline_pattern`) |
+| `borderline.cptsd.*` | the ITQ names `ptsd`, `affect_dysregulation`, `negative_self_concept`, `disturbed_relationships`, `impairment` |
+| `borderline.bollas.*` | `turbulence_as_primary_object`, `borderline_objects`, `widening_gyre`, `merger_through_affliction`, `fullness_and_emptiness`, `screen_objects_and_the_contractual_false_self`, `vertiginous_self`, `catastrophe_affinity`, `retreat_and_return`, `total` |
+| `borderline.features.*` | `1` … `24` |
+| `borderline.states.*` | `anxiety`, `narcissistic`, `ptsd`, `cptsd`, `depressive`, `dissociative`, `autistic_overlap` |

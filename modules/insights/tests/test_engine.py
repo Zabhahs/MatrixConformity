@@ -9,7 +9,8 @@ from datetime import date
 
 from insights import engine, expr, profile
 
-from .helpers import CROSS, MANIFEST, MODULES, SAMPLE_FULL, SAMPLE_JYOTISH, ctx_for, fired, load_json, rules, run
+from .helpers import (CROSS, MANIFEST, MODULES, SAMPLE_FULL, SAMPLE_JYOTISH, ctx_for, fired, load_json, rules, run,
+                      with_intake)
 
 
 class TestSkipAndUnlock(unittest.TestCase):
@@ -215,10 +216,11 @@ class TestCrossModule(unittest.TestCase):
         self.assertIn("X-AUTISTIC-SIGNATURE-UNCONFIRMED", ids)
         self.assertNotIn("X-AUTISTIC-SIGNATURE-CONFIRMED", ids)
 
-    def test_intake_manifest(self):
-        vals, obs = profile.load_intake_manifest(MANIFEST)
-        self.assertEqual(vals["intake.messages"], 4200)
-        self.assertEqual(vals["intake.span_days"], 365)
+    def test_intake_observation(self):
+        s = profile.Snapshot(with_intake(CROSS))
+        self.assertEqual(s.values["intake.messages"], 4200)
+        self.assertEqual(s.values["intake.span_days"], 365)
+        self.assertEqual(s.route("intake.messages"), [22, 10])
         ids = fired(run(CROSS, manifest=MANIFEST))
         self.assertIn("INTAKE-VOLUME", ids)
         self.assertIn("INTAKE-SAMPLE", ids)
@@ -259,6 +261,67 @@ class TestOutput(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertTrue(p.stdout.startswith("# Insights"))
         self.assertIn("## Timing", p.stdout)
+
+
+class TestGathered(unittest.TestCase):
+    """The engine reads the gathered snapshot (docs/audit/architecture-council/resolution.md 3.2)."""
+
+    def test_routes_beside_inputs_and_in_the_observation(self):
+        res = run(CROSS)
+        for a in fired(res).values():
+            self.assertEqual(set(a["routes"]), set(a["inputs"]), a["id"])
+            for k, r in a["routes"].items():
+                self.assertEqual(r[-1], 10, (a["id"], k))
+        a = fired(res)["X-AUTISTIC-SIGNATURE-CONFIRMED"]
+        self.assertEqual(a["routes"]["qcae.cognitive"], [17, 9, 10])
+        self.assertEqual(a["routes"]["raadsr.social_relatedness"], [18, 9, 10])
+        for item in engine.observation(res)["values"]["insights.active"]:
+            for k, v in item["inputs"].items():
+                self.assertEqual(set(v), {"value", "route"}, (item["id"], k))
+
+    def test_jyotish_extra_read_from_values(self):
+        s = profile.load(CROSS)
+        self.assertTrue(s.has("jyotish.extra.*"))
+        self.assertFalse(hasattr(s, "extra"))
+        self.assertEqual(s.route("jyotish.extra.mahadashas"), [14, 9, 10])
+
+    def test_scale_fields_from_measure_metadata_from_provenance(self):
+        s = profile.load(SAMPLE_FULL)
+        self.assertEqual(s.module_meta("soir")["aggregation"], "average")
+        self.assertEqual(s.measure["soir"]["aggregation"], "average")
+        self.assertEqual(s.module_meta("qcae")["retake_count"], 2)
+        self.assertEqual(s.meta("anima_animus.polarity.observer")["rater"], "observer")
+
+    def test_route_check(self):
+        from insights import keys
+        bad = [{"id": "T-NO-ROUTE", "requires": ["nowhere.key", "insights.active", "qcae.cognitive"]}]
+        probs = keys.route_problems(bad)
+        self.assertEqual(len(probs), 2)
+        self.assertIn("requires nowhere.key, which has no route to Yesod", probs[0])
+        self.assertEqual(keys.route_problems(rules()[0]), [])
+
+    def test_cli_gathered_file(self):
+        env = dict(os.environ, PYTHONPATH=MODULES)
+        with tempfile.TemporaryDirectory() as d:
+            g = os.path.join(d, "g.json")
+            p = subprocess.run([sys.executable, "-m", "descent", "gather", "--profile", CROSS], cwd=MODULES, env=env,
+                               capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            with open(g, "w", encoding="utf-8") as f:
+                f.write(p.stdout)
+            a = subprocess.run([sys.executable, "-m", "insights", "run", "--gathered", g], cwd=MODULES, env=env,
+                               capture_output=True, text=True)
+            b = subprocess.run([sys.executable, "-m", "insights", "run", "--profile", CROSS], cwd=MODULES, env=env,
+                               capture_output=True, text=True)
+            self.assertEqual(a.returncode, 0, a.stderr)
+            self.assertEqual(json.loads(a.stdout), json.loads(b.stdout))
+
+    def test_cli_refuses_an_earlier_asof(self):
+        env = dict(os.environ, PYTHONPATH=MODULES)
+        p = subprocess.run([sys.executable, "-m", "insights", "run", "--profile", CROSS, "--asof", "2026-01-01"],
+                           cwd=MODULES, env=env, capture_output=True, text=True)
+        self.assertEqual(p.returncode, 2)
+        self.assertIn("after the gather's as-of", p.stderr)
 
 
 if __name__ == "__main__":

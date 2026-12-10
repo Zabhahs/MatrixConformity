@@ -1067,13 +1067,21 @@
             }
           }
         },
+        "subject": {
+          "type": "object",
+          "description": "Open. Keter: the subject's own inputs (subject.*, e.g. subject.birth.date), relayed by Bet, Resh and Tav (modules/structure/tree.json ruling.routes; docs/audit/architecture-council/resolution.md section 2). Proposed."
+        },
         "journal": {
           "type": "object",
-          "description": "Open. The subject's own writing (journal entries, blog posts) from the journal intake pipeline; key names are settled by that pipeline. The fidelity metric reads journal.word_count, journal.entry_count and journal.span_days when present (docs/visualizer/clarity-and-scene.md section 2.6)."
+          "description": "Open. Hod: the subject's own writing (journal entries, blog posts), under the producer's names (python3 -m intake stats --journal; docs/modules/intake.md section 9.7): journal.words, journal.entries_count, journal.span_days and the rest. The fidelity metric reads journal.words, journal.entries_count and journal.span_days when present (docs/visualizer/clarity-and-scene.md section 2.6)."
+        },
+        "intake": {
+          "type": "object",
+          "description": "Open. Hod: the chat intake analysis (intake.*), owned by the Hod analyser; keys as docs/audit/architecture-council/resolution.md section 5.4 names them. Proposed."
         },
         "consistency": {
           "type": "object",
-          "description": "Open. The cross-exam check: where redundant or identical questions in different exams were answered divergently, with the subject's explanation. The fidelity metric reads consistency.divergences (docs/visualizer/clarity-and-scene.md section 2.4)."
+          "description": "Open. The cross-exam check (python3 -m consistency check; docs/modules/consistency.md section 5): where redundant or identical questions in different exams were answered divergently, with the subject's explanation. The fidelity metric reads consistency.divergences (each with magnitude and items[].exam) and consistency.score.<exam> (docs/visualizer/clarity-and-scene.md section 2.4)."
         },
         "symbol": {
           "type": "object",

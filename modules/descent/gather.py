@@ -1,0 +1,404 @@
+"""The Yesod gather: Malkhut's only inlet (docs/audit/architecture-council/resolution.md section 2).
+
+    snapshot(as_of) -> as-of view -> letters -> Da'at -> Tiferet relay -> Yesod gather -> outputs
+
+`descend()` is what every output (resolver maps, insights, write-up) calls. Its input is a
+profile snapshot in the modules/visualizer/schema/profile.schema.json format, as the Universal
+Profile store's `snapshot(subject, as_of)` exports it. Status: proposed.
+"""
+import copy
+import json
+import os
+from dataclasses import dataclass, field, replace
+from datetime import date
+
+from . import asof as asof_mod
+from .asof import to_date
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODULES = os.path.dirname(HERE)
+TREE = os.path.join(MODULES, "structure", "tree.json")
+
+# Scale fields carried with the values as `measure` (resolution section 2.3, gather step 5).
+MEASURE_FIELDS = ("aggregation", "form", "polarity_range", "polarity_feminine_high", "type_range", "value_range",
+                  "test_form", "chart", "birth_time_uncertainty_min", "birth_time_sources", "ayanamsa", "as_of",
+                  "model", "codebook_version", "lexicon_version", "coverage")
+# Stations below Tiferet whose namespaces the gather adds itself (resolution section 2.3, step 3).
+LOWER = ("netzach", "hod", "yesod")
+PREPARED = "_descent_as_of_view"
+
+
+class DescentError(Exception):
+    """A snapshot the descent cannot read (for example one dated after the gather's as-of)."""
+
+
+Route = tuple
+
+
+@dataclass(frozen=True)
+class Gathered:
+    key: str
+    value: object
+    namespace: str
+    station: str
+    route: tuple
+    letters: tuple
+    observation_id: object = None
+    surround: bool = False          # clarity.gate.*, clarity.<module>, clarity.daat, clarity.total
+    via_routes: tuple = ()          # symbol.active only: the route of each binding's key, in order
+
+    def to_json(self):
+        d = {"value": self.value, "namespace": self.namespace, "station": self.station,
+             "route": list(self.route) if self.route is not None else None, "letters": list(self.letters or ()),
+             "observation_id": self.observation_id, "surround": self.surround}
+        if self.via_routes:
+            d["via_routes"] = [list(r) if r else None for r in self.via_routes]
+        return d
+
+
+@dataclass
+class Gather:
+    as_of: date
+    snapshot_id: object
+    keys: dict
+    measure: dict = field(default_factory=dict)        # namespace -> scale fields
+    closed: list = field(default_factory=list)         # namespaces with a closed gate
+    unresolved: list = field(default_factory=list)     # {"where", "key", "reason"}
+    subject_id: object = None
+    snapshot_as_of: object = None
+    history: dict = field(default_factory=dict)        # namespace -> [{key: value}] of earlier takes, oldest first
+    notes: list = field(default_factory=list)
+    provenance_data: dict = field(default_factory=dict, repr=False)
+
+    def get(self, key, default=None):
+        g = self.keys.get(key)
+        return default if g is None else g.value
+
+    def has(self, key):
+        if key.endswith(".*"):
+            p = key[:-1]
+            return any(k.startswith(p) and g.value is not None for k, g in self.keys.items())
+        g = self.keys.get(key)
+        return g is not None and g.value is not None
+
+    def route(self, key):
+        g = self.keys.get(key)
+        if g is None and key.endswith(".*"):
+            g = next((v for k, v in sorted(self.keys.items()) if k.startswith(key[:-1])), None)
+        return None if g is None or g.route is None else tuple(g.route)
+
+    def values(self):
+        return {k: g.value for k, g in self.keys.items()}
+
+    def provenance(self):
+        from .provenance import Provenance
+        return Provenance(self)
+
+    def to_json(self):
+        return {"gather": "descent", "version": "1", "as_of": str(self.as_of),
+                "snapshot_as_of": str(self.snapshot_as_of) if self.snapshot_as_of else None,
+                "snapshot_id": self.snapshot_id, "subject_id": self.subject_id,
+                "keys": {k: self.keys[k].to_json() for k in sorted(self.keys)},
+                "measure": self.measure, "closed": self.closed, "unresolved": self.unresolved,
+                "history": self.history, "notes": self.notes, "provenance": self.provenance_data}
+
+    @classmethod
+    def from_json(cls, d):
+        keys = {}
+        for k, g in d["keys"].items():
+            keys[k] = Gathered(k, g["value"], g["namespace"], g["station"],
+                               tuple(g["route"]) if g.get("route") is not None else None,
+                               tuple(g.get("letters") or ()), g.get("observation_id"), bool(g.get("surround")),
+                               tuple(tuple(r) if r else None for r in g.get("via_routes") or ()))
+        return cls(to_date(d["as_of"]), d.get("snapshot_id"), keys, d.get("measure") or {}, d.get("closed") or [],
+                   d.get("unresolved") or [], d.get("subject_id"), to_date(d.get("snapshot_as_of")),
+                   d.get("history") or {}, d.get("notes") or [], d.get("provenance") or {})
+
+
+# ---- the tree ---------------------------------------------------------------------------------
+_TREE = None
+
+
+def load_tree(path=None):
+    global _TREE
+    if path is None and _TREE is not None:
+        return _TREE
+    with open(path or TREE, encoding="utf-8") as f:
+        t = json.load(f)
+    if path is None:
+        _TREE = t
+    return t
+
+
+def _route_for_key(tree, key):
+    """audit.route_for_key() from modules/structure/audit.py."""
+    from structure.audit import route_for_key
+    return route_for_key(tree, key)
+
+
+def station_of(tree, namespace):
+    return tree["ruling"].get("namespace_stations", {}).get(namespace)
+
+
+def relay_namespaces(tree):
+    """Namespaces whose station's route passes Resh (path 9): what the Tiferet relay forwards."""
+    r = tree["ruling"]
+    ok = {s for s, route in r["routes"].items() if isinstance(route, list) and 9 in route}
+    return {ns for ns, st in r["namespace_stations"].items() if st in ok}
+
+
+def stamp(tree, key, value, namespace, observation_id=None, surround=False):
+    """A Gathered with its station, route (ending in 10, Tav) and letters; None for a key with no route."""
+    r = _route_for_key(tree, key)
+    if r is None:
+        return None
+    st, route, letters = r
+    return Gathered(key, value, namespace, st, tuple(route) if route is not None else None,
+                    tuple(letters or ()), observation_id, surround)
+
+
+# ---- as-of view of a snapshot -----------------------------------------------------------------
+def _obs_date(o):
+    return to_date((o or {}).get("observed_at"))
+
+
+def _block_values(block):
+    vals = block.get("values")
+    if vals is None:  # open modules may carry keys directly
+        vals = {k: v for k, v in block.items() if "." in k}
+    return dict(vals)
+
+
+def as_of_view(snapshot, as_of=None):
+    """Normalise a snapshot and keep what was observed on or before as_of (gather step 1).
+
+    -> {"as_of", "snapshot_as_of", "snapshot_id", "subject_id", "notes",
+        "blocks": {module: {"observation", "values", "key_meta", "history", "extra"}}}"""
+    if isinstance(snapshot, dict) and snapshot.get(PREPARED):
+        if as_of is None or to_date(as_of) == snapshot["as_of"]:
+            return snapshot
+        snapshot = snapshot["source"]
+    data = snapshot
+    if "modules" not in data:  # a flat key object, optionally under "values"
+        flat = data.get("values", data)
+        mods = {}
+        for k, v in flat.items():
+            if "." in k:
+                mods.setdefault(k.split(".", 1)[0], {"values": {}})["values"][k] = v
+        data = {k: v for k, v in data.items() if k not in flat or k in ("as_of", "subject_id", "snapshot_id")}
+        data["modules"] = mods
+    snap_as_of = to_date(data.get("as_of")) if data.get("as_of") else None
+    want = to_date(as_of) if as_of else (snap_as_of or date.today())
+    if snap_as_of and snap_as_of > want:
+        raise DescentError("snapshot %s is dated %s, after the gather's as-of %s; export the snapshot at %s"
+                           % (data.get("snapshot_id"), snap_as_of, want, want))
+    notes, blocks = [], {}
+    for mod, block in (data.get("modules") or {}).items():
+        if not isinstance(block, dict):
+            continue
+        takes = [{"observation": h.get("observation") or {}, "values": dict(h.get("values") or {})}
+                 for h in block.get("history") or []]
+        main = {"observation": block.get("observation") if isinstance(block.get("observation"), dict) else None,
+                "values": _block_values(block)}
+        takes.append(main)
+        dated = [t for t in takes if t["observation"] and _obs_date(t["observation"])]
+        if dated or main["observation"]:
+            kept = [t for t in takes if t["observation"] is None or _obs_date(t["observation"]) is None
+                    or _obs_date(t["observation"]) <= want]
+            if len(kept) < len(takes):
+                notes.append("%s: %d take(s) observed after %s left out" % (mod, len(takes) - len(kept), want))
+            if not kept:
+                continue
+            main, earlier = kept[-1], kept[:-1]
+        else:
+            earlier = []
+        vals = dict(main["values"])
+        latest = takes[-1]["values"]
+        key_meta = {}
+        for k, m in (block.get("key_meta") or {}).items():
+            if _obs_date(m) and _obs_date(m) > want:  # a key observed on its own, after as_of
+                vals.pop(k, None)
+                notes.append("%s: observed %s, after %s; left out" % (k, m.get("observed_at"), want))
+                continue
+            if k in latest:  # its own observation stands whichever take is the main one
+                vals[k] = latest[k]
+                key_meta[k] = m
+        out = {"observation": main["observation"], "values": vals, "key_meta": key_meta,
+               "history": earlier, "extra": copy.deepcopy(block.get("extra") or {}) if main is takes[-1] else {}}
+        if main is not takes[-1] and block.get("extra"):
+            notes.append("%s: engine block left out with the later take" % mod)
+        blocks[mod] = out
+    view = {PREPARED: True, "source": snapshot, "as_of": want, "snapshot_as_of": snap_as_of,
+            "snapshot_id": data.get("snapshot_id"), "subject_id": data.get("subject_id"),
+            "notes": notes, "blocks": blocks}
+    # stations' as-of readers: values descend already dated
+    if snap_as_of and want != snap_as_of:
+        for mod, reader in asof_mod.READERS.items():
+            b = blocks.get(mod)
+            if b and b["extra"]:
+                b["values"], n = reader(b["values"], b["extra"], want)
+                view["notes"] += n
+    return view
+
+
+def _flatten(prefix, obj, out):
+    if isinstance(obj, dict) and obj:
+        for k, v in obj.items():
+            _flatten(prefix + "." + str(k), v, out)
+    else:
+        out[prefix] = obj
+    return out
+
+
+def _measure(obs):
+    return {f: obs[f] for f in MEASURE_FIELDS if obs and obs.get(f) is not None}
+
+
+def _provenance_fields(tree):
+    return tuple(tree["ruling"].get("provenance_fields") or ())
+
+
+def _is_surround(key, modules):
+    parts = key.split(".")
+    if parts[0] != "clarity" or len(parts) < 2:
+        return False
+    return parts[1] == "gate" or (len(parts) == 2 and (parts[1] in ("daat", "total") or parts[1] in modules))
+
+
+# ---- the Tiferet relay ------------------------------------------------------------------------
+def tiferet_relay(snapshot, daat, tree=None):
+    """Forward every namespace of Keter, Da'at, Chokhmah, Binah, Chesed, Gevurah and Tiferet intact,
+    each key tagged with its station and route. The Jyotish engine block becomes jyotish.extra.*.
+    No gate, no merge, no arithmetic. -> {key: Gathered}"""
+    tree = tree or load_tree()
+    view = as_of_view(snapshot)
+    relayed = relay_namespaces(tree)
+    out = {}
+    for mod, b in view["blocks"].items():
+        oid = (b["observation"] or {}).get("observation_id")
+        for k, v in b["values"].items():
+            ns = k.split(".", 1)[0]
+            if ns not in relayed:
+                continue
+            km = b["key_meta"].get(k) or {}
+            g = stamp(tree, k, v, ns, km.get("observation_id", oid))
+            if g:
+                out[k] = g
+        if mod == "jyotish" and b["extra"]:
+            ex = {k: v for k, v in b["extra"].items() if k != "values_outside_schema"}
+            for k, v in _flatten("jyotish.extra", ex, {}).items():
+                out[k] = stamp(tree, k, v, "jyotish", oid)
+    modules = set(view["blocks"]) | set(tree["ruling"].get("namespace_stations", {}))
+    for k, v in (daat or {}).items():
+        if k.split(".", 1)[0] in relayed:
+            g = stamp(tree, k, v, k.split(".", 1)[0], None, _is_surround(k, modules))
+            if g:
+                out[k] = g
+    return out
+
+
+# ---- the Yesod gather -------------------------------------------------------------------------
+def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
+    """Gates, the lower stations, route stamps, measure, refusals (resolution section 2.3)."""
+    tree = tree or load_tree()
+    view = as_of_view(snapshot, as_of)
+    ns_st = tree["ruling"].get("namespace_stations", {})
+    daat = daat or {}
+    # 2. gates, applied once
+    closed = sorted(m for m in set(view["blocks"]) | set(ns_st)
+                    if daat.get("clarity.gate." + m) is False)
+    keys, unresolved = {}, []
+    for k, g in relay.items():
+        if g.namespace in closed and not g.surround:
+            continue
+        keys[k] = g
+    # 3. lower stations: soir (Tzadi), intake and journal (Qof), anima_animus (at Yesod)
+    for mod, b in view["blocks"].items():
+        oid = (b["observation"] or {}).get("observation_id")
+        for k, v in b["values"].items():
+            ns = k.split(".", 1)[0]
+            st = ns_st.get(ns)
+            if st is None:
+                unresolved.append({"where": "modules.%s" % mod, "key": k, "reason": "namespace %s has no station" % ns})
+                continue
+            if st in ("malkhut", "vessels"):
+                unresolved.append({"where": "modules.%s" % mod, "key": k,
+                                   "reason": "%s is Malkhut's own record; outputs do not read it as a source" % ns})
+                continue
+            if st not in LOWER or ns in closed:
+                continue
+            km = b["key_meta"].get(k) or {}
+            g = stamp(tree, k, v, ns, km.get("observation_id", oid))
+            if g:
+                keys[k] = g
+    # letters: symbol.active, each binding with the route of its key
+    if active_symbols is not None:
+        routes = []
+        for s in active_symbols:
+            via = s.get("via") or {}
+            k = via.get("key") or (via.get("dimension") or "").replace(".*", ".x")
+            r = _route_for_key(tree, k) if k else None
+            routes.append(tuple(r[1]) if r and r[1] else None)
+        keys["symbol.active"] = Gathered("symbol.active", active_symbols, "symbol", ns_st.get("symbol", "letters"),
+                                         None, (), None, False, tuple(routes))
+    # 5. measure and the provenance the view may open
+    measure, prov, history = {}, {}, {}
+    pf = _provenance_fields(tree)
+    for mod, b in view["blocks"].items():
+        if mod in closed:
+            continue
+        ns = mod
+        st = ns_st.get(ns)
+        if st is None or st in ("malkhut", "vessels"):
+            continue
+        m = _measure(b["observation"])
+        if m:
+            measure[ns] = m
+        if b["observation"]:
+            prov[ns] = {"observation": {f: b["observation"][f] for f in pf if f in b["observation"]},
+                        "key_meta": {k: {f: v[f] for f in pf if f in v} for k, v in b["key_meta"].items()
+                                     if k in keys},
+                        "history": [{f: t["observation"][f] for f in pf if f in (t["observation"] or {})}
+                                    for t in b["history"]]}
+        if b["history"]:
+            history[ns] = [{k: v for k, v in t["values"].items() if k in keys or k.split(".", 1)[0] == ns}
+                           for t in b["history"]]
+        for k, km in b["key_meta"].items():
+            mk = _measure(km)
+            if mk and k in keys:
+                measure.setdefault(ns, {}).setdefault("keys", {})[k] = mk
+    return Gather(view["as_of"], view["snapshot_id"], keys, measure, closed, unresolved, view["subject_id"],
+                  view["snapshot_as_of"], history, list(view["notes"]), prov)
+
+
+def stored_symbols(snapshot):
+    """symbol.active as the snapshot stores it (the resolver's binding step writes it)."""
+    view = as_of_view(snapshot)
+    b = view["blocks"].get("symbol")
+    return None if b is None else b["values"].get("symbol.active")
+
+
+def descend(snapshot, tree=None, lexicon=None, as_of=None, daat=None, bind=None):
+    """What every output calls: snapshot -> letters -> Da'at -> relay -> gather.
+
+    snapshot: profile.schema.json document (the store's snapshot(subject, as_of)), or a flat key object.
+    lexicon, bind: bind(view, lexicon) -> symbol.active. Without a binder the stored symbol.active is used
+        (no Python binder exists yet; the resolver's step 2 writes it; proposed).
+    daat: the clarity main phase's clarity.* keys, or a callable(view) -> dict. None: no clarity keys,
+        every gate open (no Python clarity main phase exists yet; proposed).
+    """
+    tree = tree or load_tree()
+    view = as_of_view(snapshot, as_of)
+    active = bind(view, lexicon) if bind else stored_symbols(view)
+    d = daat(view) if callable(daat) else (daat or {})
+    relay = tiferet_relay(view, d, tree)
+    return yesod_gather(relay, view, d, active, tree, view["as_of"])
+
+
+def load_gathered(path):
+    with open(path, encoding="utf-8") as f:
+        return Gather.from_json(json.load(f))
+
+
+__all__ = ["Gathered", "Gather", "DescentError", "tiferet_relay", "yesod_gather", "descend", "as_of_view",
+           "load_tree", "load_gathered", "relay_namespaces", "stamp", "replace"]

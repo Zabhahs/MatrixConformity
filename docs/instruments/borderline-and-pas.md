@@ -140,26 +140,29 @@ Two items per construct, written to the construct descriptions in
 
 **Scoring.** Reverse `-` items (6 − x). `borderline.bollas.<construct>` = (mean of its two
 items − 1) / 4, range 0-1. `borderline.bollas.total` = mean of the nine construct scores.
-Construct slugs (proposed): `turbulence`, `borderline_objects`, `widening_gyre`,
-`merger_through_affliction`, `fullness_emptiness`, `screen_objects`, `vertiginous_self`,
-`catastrophe_affinity`, `retreat_and_return`.
+Profile key slugs (decisions council, `docs/audit/decisions-council/resolution.md` §6; proposed):
+`turbulence_as_primary_object`, `borderline_objects`, `widening_gyre`,
+`merger_through_affliction`, `fullness_and_emptiness`,
+`screen_objects_and_the_contractual_false_self`, `vertiginous_self`, `catastrophe_affinity`,
+`retreat_and_return`. The Subscale column keeps the short ids (`turbulence`,
+`fullness_emptiness`, `screen_objects`, ...), which map to these slugs.
 
 #### Items: `bollas` (18 items)
 
 | ID | Item | Key | Subscale | Profile key | Meant to capture |
 |---|---|---|---|---|---|
-| `bollas.1` | When things are calm between me and the people close to me, I find myself stirring something up. | + | turbulence | `borderline.bollas.turbulence` | Turmoil sought in place of the object: calm is disturbed rather than kept. |
-| `bollas.2` | I am content when my relationships are quiet and uneventful. | - | turbulence | `borderline.bollas.turbulence` | Reverse pole: ordinary calm is tolerated and enough. |
+| `bollas.1` | When things are calm between me and the people close to me, I find myself stirring something up. | + | turbulence | `borderline.bollas.turbulence_as_primary_object` | Turmoil sought in place of the object: calm is disturbed rather than kept. |
+| `bollas.2` | I am content when my relationships are quiet and uneventful. | - | turbulence | `borderline.bollas.turbulence_as_primary_object` | Reverse pole: ordinary calm is tolerated and enough. |
 | `bollas.3` | There is a grievance or cause I can return to whenever I want to feel something strongly. | + | borderline_objects | `borderline.bollas.borderline_objects` | An object on the border of inside and outside that can be conjured at will to escalate feeling. |
 | `bollas.4` | Thinking about one particular person can set off intense feelings in me at any moment, even when they are nowhere near. | + | borderline_objects | `borderline.bollas.borderline_objects` | A partner held as a borderline object, available inside whatever the outer situation. |
 | `bollas.5` | Once something upsets me, I go over it again and again in my head without getting anywhere. | + | widening_gyre | `borderline.bollas.widening_gyre` | 'Thinking and thinking and thinking again about x' without resolution. |
 | `bollas.6` | When I talk about something that upset me, I keep going even when I can see the listener is overwhelmed. | + | widening_gyre | `borderline.bollas.widening_gyre` | Talk that floods the self and overwhelms the listener. |
 | `bollas.7` | I feel closest to someone after we have been through an upset together. | + | merger_through_affliction | `borderline.bollas.merger_through_affliction` | Closeness reached through shared turbulence: 'breaking bread in the communion of turbulence'. |
 | `bollas.8` | I sometimes find that I have made someone close to me as upset as I am. | + | merger_through_affliction | `borderline.bollas.merger_through_affliction` | Bringing about distress in the other as the route to merger. |
-| `bollas.9` | After a stretch of intense feeling, I am left feeling hollow. | + | fullness_emptiness | `borderline.bollas.fullness_emptiness` | Emptiness as the absence of the turbulent object once it has passed. |
-| `bollas.10` | I swing between being flooded with feeling and feeling nothing at all. | + | fullness_emptiness | `borderline.bollas.fullness_emptiness` | The cycle of being stirred up and then abandoned. |
-| `bollas.11` | I prefer to settle things with people through clear agreements rather than through feelings. | + | screen_objects | `borderline.bollas.screen_objects` | Conflict managed by agreements and assurances, outside the primary object. |
-| `bollas.12` | In some of my relationships I say the right things while feeling very little. | + | screen_objects | `borderline.bollas.screen_objects` | The affectless, contractual false self. |
+| `bollas.9` | After a stretch of intense feeling, I am left feeling hollow. | + | fullness_emptiness | `borderline.bollas.fullness_and_emptiness` | Emptiness as the absence of the turbulent object once it has passed. |
+| `bollas.10` | I swing between being flooded with feeling and feeling nothing at all. | + | fullness_emptiness | `borderline.bollas.fullness_and_emptiness` | The cycle of being stirred up and then abandoned. |
+| `bollas.11` | I prefer to settle things with people through clear agreements rather than through feelings. | + | screen_objects | `borderline.bollas.screen_objects_and_the_contractual_false_self` | Conflict managed by agreements and assurances, outside the primary object. |
+| `bollas.12` | In some of my relationships I say the right things while feeling very little. | + | screen_objects | `borderline.bollas.screen_objects_and_the_contractual_false_self` | The affectless, contractual false self. |
 | `bollas.13` | I feel most alive when things are close to falling apart. | + | vertiginous_self | `borderline.bollas.vertiginous_self` | 'The catastrophic feels enlivening.' |
 | `bollas.14` | I prefer a life that is calm and predictable. | - | vertiginous_self | `borderline.bollas.vertiginous_self` | Reverse pole: no pull toward the edge. |
 | `bollas.15` | I am drawn to people and situations in crisis. | + | catastrophe_affinity | `borderline.bollas.catastrophe_affinity` | The pull toward disaster and victim work. |

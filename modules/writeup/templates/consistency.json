@@ -1,0 +1,31 @@
+{
+ "section": "consistency",
+ "title": "Where your answers disagreed",
+ "order": 9,
+ "paragraphs": [
+  {
+   "id": "CONS-NONE",
+   "kind": "p",
+   "requires": [
+    "consistency.count"
+   ],
+   "when": "consistency.count == 0",
+   "says": "Your answers to questions that ask about the same thing agree with one another.",
+   "status": "proposed",
+   "basis": "docs/modules/consistency.md"
+  },
+  {
+   "id": "CONS-SOME",
+   "kind": "p",
+   "requires": [
+    "consistency.count",
+    "consistency.divergences",
+    "consistency.unexplained"
+   ],
+   "when": "consistency.count > 0",
+   "says": "{=cap(lookup('count_name', min(consistency.count, 10)))} pair{=if(consistency.count == 1, '', 's')} of answers pointed different ways, between {=div_text(divergences())}. {=if(consistency.unexplained == 0, 'You explained each of them.', if(consistency.unexplained == consistency.count, 'None has an explanation yet.', 'Some still have no explanation.'))}",
+   "status": "proposed",
+   "basis": "docs/modules/consistency.md sections 4-5"
+  }
+ ]
+}

@@ -8,7 +8,7 @@
       "gra: not reproduced path by path"
     ],
     "planetary_attribution_used": "short / long (SY 4:5-11, Warsaw 1884 on Sefaria, full text): Bet Saturn, Gimel Jupiter, Dalet Mars, Kaf Sun, Peh Venus, Resh Mercury, Tav Moon",
-    "world_scheme": "YHVH: Keter/Chokhmah Atzilut, Binah Beriah, Chesed-Yesod Yetzirah, Malkhut Assiah; world_alt_by_triad gives the triad scheme",
+    "world_scheme": "Ratified (decision 6): each world is a pipeline stage and a whole tree, see ruling.worlds. sefirot[].world keeps the YHVH correspondence (Keter/Chokhmah Atzilut, Binah Beriah, Chesed-Yesod Yetzirah, Malkhut Assiah) as a property of the station, not the stage; world_alt_by_triad gives the triad scheme",
     "access": "The audit's statements were access 'recall'. The resolution checked the council's load-bearing citations on Sefaria and the Kircher OCR on archive.org; paths[].sy_attribution and ruling.verified give the access per item.",
     "doc": "docs/audit/tree-of-life.md",
     "arrangement": "ari",
@@ -28,6 +28,30 @@
         "n": 3,
         "decision": "The RAADS-R cover-page gender field means the gender the subject identifies with.",
         "effect": "Recorded for the RAADS-R observation; no station or path changes."
+      },
+      {
+        "n": 4,
+        "decision": "The Ari station table is ratified as is: Keter subject.*, Chokhmah Jyotish, Binah PAS, Da'at (uncounted) consistency + fidelity, Chesed QCAE, Gevurah RAADS-R, Tiferet Borderline + relay, Netzach SOI-R, Hod intake + journal, Yesod Anima / Animus + gather, Malkhut outputs; the profile the vessels, the lexicon the letters.",
+        "effect": "sefirot[].ratified, ruling.namespace_stations and ruling.routes stand unchanged.",
+        "by": "docs/audit/tree-council-2/resolution.md (owner-delegated council)"
+      },
+      {
+        "n": 5,
+        "decision": "The path letters stay as derived from the Sefer Yetzirah classes and letter order (paths[].letter_rule); every path keeps letter_derived: true.",
+        "effect": "No change to paths[]. No traditional letter-per-line source could be read: Pardes 7:1-7:5 assigns none (7:2 sends the 22 letters through the one Chokhmah-Binah channel), nor do Etz Chaim 1:2 or HaGra on SY 1:1; Kaplan's Ari diagram was not available. Routes are stored by path number, so a later source changes labels only.",
+        "by": "docs/audit/tree-council-2/resolution.md (owner-delegated council)"
+      },
+      {
+        "n": 6,
+        "decision": "The four worlds are the four pipeline stages, each a whole tree: Atzilut input, Beriah scoring, Yetzirah composition (Da'at, letters, relay, gather), Assiah output. sefirot[].world (YHVH) is kept as a correspondence of each station, not as the stage.",
+        "effect": "ruling.worlds records the stages; audit.py checks them. Resolves finding 11.",
+        "by": "docs/audit/tree-council-2/resolution.md (owner-delegated council)"
+      },
+      {
+        "n": 7,
+        "decision": "Netzach and Hod maintain their share: the Netzach and Hod shares in Malkhut's face and feet zones stay where they are, on the Pardes 8:23 basis (Malkhut's aspect toward 'the thighs, which are Netzach and Hod'); they do not move to Yesod.",
+        "effect": "No change to the zone shares; their cited basis in docs/visualizer/clarity-and-scene.md 3.7.2 is Pardes 8:23, not the Golden Dawn Netzach-Malkhut / Hod-Malkhut paths.",
+        "by": "owner"
       }
     ]
   },
@@ -2219,7 +2243,7 @@
       {
         "from": "journal",
         "to": "fidelity",
-        "value": "journal.word_count, entry_count, span_days (journal fidelity)",
+        "value": "journal.words, entries_count, span_days (journal fidelity)",
         "declared_at": "docs/visualizer/clarity-and-scene.md §2.6, §4.1 (:811-813)",
         "untracked": true,
         "added": "resolution 2026-12-10",
@@ -2228,7 +2252,7 @@
       {
         "from": "consistency",
         "to": "fidelity",
-        "value": "consistency.divergences, checked_modules (K_m)",
+        "value": "consistency.divergences (magnitude, items[].exam), consistency.score.<exam> (K_m)",
         "declared_at": "docs/visualizer/clarity-and-scene.md §2.4, §4.1 (:811-813)",
         "untracked": true,
         "added": "resolution 2026-12-10",
@@ -2318,7 +2342,7 @@
       {
         "from": "journal",
         "to": "insights",
-        "value": "journal.word_count, entry_count, span_days",
+        "value": "journal.words, entries_count, span_days",
         "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
         "untracked": true,
         "added": "resolution 2026-12-10",
@@ -2419,7 +2443,7 @@
       "item": "11. Four worlds against the pipeline",
       "verdict": "deviates",
       "evidence": "Input matches Atzilut and the rendered output matches Assiah. Scoring and the composite are not separated by any world boundary: both fall in Yetzirah on the YHVH scheme, and on the triad scheme they are spread over Beriah and Yetzirah, with feeds running up from Yetzirah to Beriah's Tiferet.",
-      "ruling_note": "Resolved by reading each world as a whole tree (Lurianic): the four worlds are the four pipeline stages, see ruling.descent."
+      "ruling_note": "Ratified (decision 6): each world is a pipeline stage holding all ten stations, see ruling.worlds."
     },
     {
       "item": "12. Ari tree as the arrangement",
@@ -3673,7 +3697,7 @@
       {
         "stage": "Atzilut, Beriah, Yetzirah, Assiah, each a whole tree",
         "system": "Atzilut: subject.*; Beriah: scoring into the vessels; Yetzirah: composition, letters, relay and gather; Assiah: resolver maps, render, write-up, insights",
-        "source": "EC 1:2 seg. 7; audit 1.1"
+        "source": "EC 1:2 seg. 5 ('every world has in it ten specific sefirot', read 2026-12-10); audit 1.1"
       },
       {
         "stage": "Adam in Assiah",
@@ -4072,6 +4096,120 @@
           }
         ]
       }
+    },
+    "worlds": {
+      "status": "ratified (decision 6)",
+      "doc": "docs/audit/tree-council-2/resolution.md",
+      "source": "Etz Chaim 1:2 seg. 5: every world has in it ten specific sefirot (Sefaria, read)",
+      "stages": [
+        {
+          "world": "atzilut",
+          "stage": "input",
+          "reads": "the subject's givens",
+          "writes": "subject.* observations, append-only",
+          "where": [
+            "modules/profile",
+            "modules/instruments",
+            "modules/intake (capture)"
+          ],
+          "stations": [
+            "keter",
+            "chokhmah",
+            "binah",
+            "daat",
+            "chesed",
+            "gevurah",
+            "tiferet",
+            "netzach",
+            "hod",
+            "yesod",
+            "malkhut"
+          ]
+        },
+        {
+          "world": "beriah",
+          "stage": "scoring",
+          "reads": "subject.*",
+          "writes": "each station's own namespace, scored alone",
+          "where": [
+            "modules/jyotish",
+            "modules/pas",
+            "modules/qcae",
+            "modules/raadsr",
+            "modules/borderline",
+            "modules/soir",
+            "modules/intake",
+            "modules/anima_animus"
+          ],
+          "stations": [
+            "keter",
+            "chokhmah",
+            "binah",
+            "daat",
+            "chesed",
+            "gevurah",
+            "tiferet",
+            "netzach",
+            "hod",
+            "yesod",
+            "malkhut"
+          ]
+        },
+        {
+          "world": "yetzirah",
+          "stage": "composition",
+          "reads": "snapshot(as_of)",
+          "writes": "consistency.* / clarity.* (Da'at), symbol.active (the letters), the Tiferet relay, the Yesod gather with routes",
+          "where": [
+            "modules/consistency",
+            "modules/symbols",
+            "modules/descent"
+          ],
+          "stations": [
+            "keter",
+            "chokhmah",
+            "binah",
+            "daat",
+            "chesed",
+            "gevurah",
+            "tiferet",
+            "netzach",
+            "hod",
+            "yesod",
+            "malkhut"
+          ]
+        },
+        {
+          "world": "assiah",
+          "stage": "output",
+          "reads": "the gathered set (Tav) and the provenance view",
+          "writes": "scene, write-up, insights.*",
+          "where": [
+            "modules/visualizer",
+            "modules/writeup",
+            "modules/insights"
+          ],
+          "stations": [
+            "keter",
+            "chokhmah",
+            "binah",
+            "daat",
+            "chesed",
+            "gevurah",
+            "tiferet",
+            "netzach",
+            "hod",
+            "yesod",
+            "malkhut"
+          ]
+        }
+      ],
+      "boundaries": [
+        "atzilut -> beriah: a stored observation",
+        "beriah -> yetzirah: snapshot(as_of)",
+        "yetzirah -> assiah: the gathered set on Tav (path 10)"
+      ],
+      "feedback": "retakes, explanations and journal entries re-enter as new atzilut observations"
     }
   }
 }
