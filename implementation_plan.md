@@ -105,3 +105,39 @@ top of the blended palette. `style.atmo_time` is no longer chosen by the resolve
 | C. App | `ui/prototype/*`, `docs/ui/*` |
 
 Integration, screenshots of day, golden and night, commit and push: lead session.
+
+---
+
+# Phase 2: the armillary as the dome of the firmament (owner, 2026-12-10)
+
+The owner wants the soul scene to look like Astrolog's chart sphere seen from inside (`renders/sphere.png`): its
+zodiac with sign glyphs and degree ticks, planet glyphs, horizon, meridian and house circles, as a glowing,
+half-faded hemisphere vaulting over the whole sky. It should give the skybox titanic scale, the way the tree
+does in Valheim. A toggle zooms out to a full view of the whole sphere.
+
+## How it reads as titanic
+
+- **Inside, overhead.** The sphere is centred on the soul and is far larger than the land: radius 3000 against
+  ridges at 800. Its upper hemisphere is the sky; the ridgelines overlap its foot.
+- **Perspective does the work.** Thousands of evenly spaced degree ticks and house lines converge toward the
+  horizon, so the eye reads a structure that spans the world.
+- **Haze grades it.** Clear and glowing near the zenith, fading into the gloam toward the horizon; overall about
+  half opacity, so stars and sky show through. Glow scatters into the fog at night.
+- **Glyphs at monumental size.** The 12 sign glyphs ride the ecliptic, about 4° tall. Planet glyphs sit at their
+  chart places. All are Astrolog's own turtle strokes, extruded as thin lit tubes.
+
+## Changes
+
+| Stream | Change |
+|---|---|
+| Glyphs (new) | `modules/visualizer/astrofait/glyphs.py` parses `szDrawSign*` / `szDrawObject*` from `modules/astrofait/xdata.cpp` with `DrawTurtle`'s rules into `glyphs.json` (polylines per sign and graha). `sphere.py` attaches the glyph ids to the sphere's labels and objects. |
+| Resolver/map/schema | `style.armillary` gains `view` ("dome" default, "full"), `dome_radius` 3000, `opacity_day`, `opacity_night`, `horizon_fade_deg`, `glyph_size_deg` 4, `tick_*`. The off-axis keys (`distance`, `centre_elevation_deg`, `azimuth_offset_deg`) go. |
+| Renderer | The armillary is centred on the soul at `dome_radius`, oriented by the chart frame, turning at the sidereal rate. Horizon-graded fade, additive glow, glyph meshes. `setView("dome" \| "full")` eases the camera out beyond the sphere to show the whole globe, as in `armillary.png`, and back. `regionAt` → `armillary` on lines and glyphs. |
+| App | An "Armillary" toggle in the Soul view's HUD (index and live) calling `setView`. |
+| Docs/tests | style.md, skybox.md, astrofait-render.md; glyph parser tests against Astrolog's strings; headless shots for dome day, dome night and full view. |
+
+## Open question
+
+Colour: (a) Astrolog's palette (white horizon, green house circles, blue zodiac, planet colours) tinted by the
+hour; (b) one red-by-day, gold-by-night glow for the whole dome; or (c) structure in red/gold with the glyphs and
+planets in Astrolog's colours.
