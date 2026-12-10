@@ -71,7 +71,7 @@
    "instrument": "SL-TDI (Singer-Loomis Type Deployment Inventory)",
    "module": "anima_animus",
    "what_is_in_repo": "Eight mode scales IS, ES, IN, EN, IT, ET, IF, EF; scored independently.",
-   "missing": "Item set, item count, response scale (proprietary, not in hand).",
+   "missing": "Item set, item count, response scale (not in hand).",
    "ref": "docs/modules/anima-animus.md:135-158"
   },
   {
@@ -8184,7 +8184,7 @@
     "subscale": null,
     "note": "scoring key not in repository"
    },
-   "time_frame": "now (none stated)",
+   "time_frame": "school years / growing up",
    "construct_tags": {
     "sourced": [],
     "proposed": [

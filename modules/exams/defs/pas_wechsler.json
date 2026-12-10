@@ -1,0 +1,259 @@
+{
+ "format": "exam-definition/1",
+ "id": "pas_wechsler",
+ "title": "PAS: weighted Wechsler subtest scores (entry form)",
+ "short_title": "PAS Wechsler entry",
+ "module": "pas",
+ "registry_exam": null,
+ "status": "adopted",
+ "sources": [
+  "docs/modules/pas.md"
+ ],
+ "generated_by": "python -m exams build (modules/exams/build.py)",
+ "kind": "entry_form",
+ "scoring_ref": {
+  "rule": "docs/modules/pas.md (Normal Level, Scoring rules)",
+  "status": "sourced"
+ },
+ "instructions": null,
+ "response_formats": {
+  "test_form": {
+   "type": "choice",
+   "points": 4,
+   "direction": "unordered",
+   "values_in_repo": true,
+   "consistency_scale": null,
+   "options": [
+    {
+     "value": "WAIS",
+     "label": "WAIS",
+     "table": "Table 2"
+    },
+    {
+     "value": "WAIS-R",
+     "label": "WAIS-R on WAIS-R norms",
+     "table": "Table 1"
+    },
+    {
+     "value": "WB",
+     "label": "Wechsler-Bellevue",
+     "table": "Table 2"
+    },
+    {
+     "value": "WB/G",
+     "label": "Wechsler-Bellevue, modified (WB/G)",
+     "table": "Table 2"
+    }
+   ]
+  },
+  "weighted_score": {
+   "type": "integer",
+   "min": 0,
+   "max": 19,
+   "range_status": "proposed",
+   "direction": "higher = higher weighted (scaled) score",
+   "values_in_repo": true,
+   "consistency_scale": null,
+   "note": "Weighted subtest scores; pas.md gives no range. 0-19 is the usual Wechsler scaled-score range and the prototype's input range (proposed)."
+  }
+ },
+ "blocks": [
+  {
+   "id": "form",
+   "title": "Test form",
+   "order": 1,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": null,
+   "items": [
+    "form"
+   ]
+  },
+  {
+   "id": "subtests",
+   "title": "Weighted Wechsler subtest scores",
+   "order": 2,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": "Enter the weighted (scaled) score of each subtest, as printed on the report. Vocabulary is not used.",
+   "items": [
+    "D",
+    "A",
+    "I",
+    "BD",
+    "S",
+    "C",
+    "PA",
+    "PC",
+    "OA",
+    "DSy"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "form",
+   "block": "form",
+   "order": 1,
+   "text": "Test form",
+   "text_kind": "field label",
+   "response_format": "test_form",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Scoring rules step 3; Inputs accepted)",
+   "subscale": null,
+   "time_frame": null
+  },
+  {
+   "id": "D",
+   "block": "subtests",
+   "order": 1,
+   "text": "Digit Span",
+   "text_kind": "field label",
+   "response_format": "weighted_score",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Wechsler subtest map)",
+   "subscale": "E-I primitive",
+   "time_frame": null,
+   "required": true
+  },
+  {
+   "id": "A",
+   "block": "subtests",
+   "order": 2,
+   "text": "Arithmetic",
+   "text_kind": "field label",
+   "response_format": "weighted_score",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Wechsler subtest map)",
+   "subscale": "E-I compensation",
+   "time_frame": null,
+   "required": true
+  },
+  {
+   "id": "I",
+   "block": "subtests",
+   "order": 3,
+   "text": "Information",
+   "text_kind": "field label",
+   "response_format": "weighted_score",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Wechsler subtest map)",
+   "subscale": "E-I modification",
+   "time_frame": null,
+   "required": true
+  },
+  {
+   "id": "BD",
+   "block": "subtests",
+   "order": 4,
+   "text": "Block Design",
+   "text_kind": "field label",
+   "response_format": "weighted_score",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Wechsler subtest map)",
+   "subscale": "R-F primitive",
+   "time_frame": null,
+   "required": true
+  },
+  {
+   "id": "S",
+   "block": "subtests",
+   "order": 5,
+   "text": "Similarities",
+   "text_kind": "field label",
+   "response_format": "weighted_score",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Wechsler subtest map)",
+   "subscale": "R-F compensation",
+   "time_frame": null,
+   "required": true
+  },
+  {
+   "id": "C",
+   "block": "subtests",
+   "order": 6,
+   "text": "Comprehension",
+   "text_kind": "field label",
+   "response_format": "weighted_score",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Wechsler subtest map)",
+   "subscale": "R-F modification",
+   "time_frame": null,
+   "required": true
+  },
+  {
+   "id": "PA",
+   "block": "subtests",
+   "order": 7,
+   "text": "Picture Arrangement",
+   "text_kind": "field label",
+   "response_format": "weighted_score",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Wechsler subtest map)",
+   "subscale": "A-U primitive",
+   "time_frame": null,
+   "required": true
+  },
+  {
+   "id": "PC",
+   "block": "subtests",
+   "order": 8,
+   "text": "Picture Completion",
+   "text_kind": "field label",
+   "response_format": "weighted_score",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Wechsler subtest map)",
+   "subscale": "A-U compensation",
+   "time_frame": null,
+   "required": true
+  },
+  {
+   "id": "OA",
+   "block": "subtests",
+   "order": 9,
+   "text": "Object Assembly",
+   "text_kind": "field label",
+   "response_format": "weighted_score",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Wechsler subtest map)",
+   "subscale": "A-U modification",
+   "time_frame": null,
+   "required": true
+  },
+  {
+   "id": "DSy",
+   "block": "subtests",
+   "order": 10,
+   "text": "Digit Symbol",
+   "text_kind": "field label",
+   "response_format": "weighted_score",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "docs/modules/pas.md (Wechsler subtest map)",
+   "subscale": "quality of functioning",
+   "time_frame": null,
+   "required": true
+  }
+ ]
+}

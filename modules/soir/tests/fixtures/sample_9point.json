@@ -1,0 +1,8 @@
+{
+  "observation_id": "obs-soir-example",
+  "observed_at": "2026-11-22T19:00:00Z",
+  "source": "in_app",
+  "retake_count": 0,
+  "form": "9-point",
+  "responses": {"1": "2", "2": "1", "3": "3", "4": 6, "5": 5, "6": 4, "7": 6, "8": 4, "9": 5}
+}

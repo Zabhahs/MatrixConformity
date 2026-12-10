@@ -344,44 +344,6 @@ horizon in a 60° arc from Mars (Vrischika) through Surya, Shani, Budha, Shukra 
 Kumbha, because the ecliptic is only 19.5° high at noon in a Seattle winter; Guru and Ketu are
 below the northern horizon. The Meena lagna glows behind the soul at the east point.
 
-## 6. Licensing facts
-
-**What the AstroFAIT copy carries.** Its README states it is an unmodified copy of Astrolog 7.80
-from `astrolog.org/ftp/ast78src.zip`. Each Astrolog source file (e.g. `xdevice.cpp:1-52`) and the
-Makefile carry Pullen's notice: Astrolog and all chart display routines are Copyright (C) 1991-2025
-Walter D. Pullen; "Permission is granted to freely use, modify, and distribute these routines
-provided these credits and notices remain unmodified with any altered or distributed versions of
-the program." The same headers add: "More formally", the program is distributed under the GNU
-General Public License version 2 or (at your option) any later version, with the GPL text in
-`license.htm`; the Swiss Ephemeris parts are Astrodienst's, "subject to license for Swiss
-Ephemeris Free Edition"; the PLACALC parts are Copyright Astrodienst and Alois Treindl and "not in
-the public domain"; the PostScript code is Copyright Brian D. Willoughby; the atlas uses GeoNames
-data under CC BY 4.0. Each notice says it must not be changed or removed.
-
-**Swiss Ephemeris** (`swe*.cpp`, `swe*.h`, header of `sweph.cpp`; the `.se1` data files are
-Astrodienst's ephemeris files distributed with it): dual-licensed by Astrodienst under (a) the GNU
-Affero General Public License or (b) the Swiss Ephemeris Professional License, bought from
-Astrodienst. The header states that the choice is made before distributing software containing
-parts of Swiss Ephemeris and before activating a public service using it, and that choosing the
-AGPL includes placing the whole software project under the AGPL or a compatible licence. The
-header also states that the authors' and Astrodienst's names may not be used to promote software
-using it, and that the trademarks "Swiss Ephemeris" and "Swiss Ephemeris inside" may be.
-
-**This repository** has no LICENSE file and no copy of Astrolog or Swiss Ephemeris sources;
-`modules/jyotish/build.sh` copies `swe*.cpp`/`swe*.h` from an external checkout into
-`modules/jyotish/build/` and compiles the driver there (`drv.cpp` links Swiss Ephemeris today).
-This work adds no Astrolog source either: `render.sh` copies the external checkout into a
-separate work directory. The PNG renders and `sphere.sample.json` are output of the program.
-
-**What each route distributes:**
-
-| Route | Code distributed to users | Facts that attach |
-|---|---|---|
-| (a) server-side / offline | none; images and JSON only. The binary runs on the project's machine. | GPL v2 obligations attach to distributing the program (source, notices); running it and serving its output is not distribution of the program. The GPL FAQ's position is that program output is not covered by the program's licence unless it contains parts of the program. The AGPL (Swiss Ephemeris option a) adds section 13: a *modified* version that users interact with over a network must offer them its source. The headless build modifies one line of `astrolog.h` (the `X11` define); the Swiss Ephemeris files are unmodified. |
-| (b) WASM to browsers or phones | Astrolog's compiled code (GPL v2+ with Pullen's notice) and, if positions are computed in the client, Swiss Ephemeris code and `.se1` files | distribution of object code: GPL v2 sections 1-3 (license text, notices, corresponding source) and, for Swiss Ephemeris, either the AGPL (including its whole-project condition as stated in the header) or a Swiss Ephemeris Professional License. The FSF has stated that Apple App Store terms are incompatible with the GPL (VLC was removed from the App Store in 2011 over this). |
-| (c) JavaScript re-implementation | the project's own code; positions still from the server-side engine | a translation of Astrolog's source code into JavaScript is a derivative work of that code (GPL v2+ with Pullen's notice applies to it); geometry written independently from the mathematics (spherical astronomy formulas, which Astrolog also implements) is not a copy of Astrolog. Swiss Ephemeris stays on the server as today. |
-| Widget, image refresh (a) | images only | as route (a) |
-
 ## 7. Assessment: does a global container add something the skybox does not?
 
 What it adds:

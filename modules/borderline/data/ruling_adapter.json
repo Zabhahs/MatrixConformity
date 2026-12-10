@@ -1,0 +1,28 @@
+{
+  "note": "How the scorer reads docs/audit/decisions-council/rulings.json when the coordinate ruling is written as prose plus a components table (formulas.borderline_coordinate) rather than as a formula object. Each council component name maps to a scorer component (docs/modules/borderline-scorer.md section 5). A council component not listed here is reported in extra.formula.unmapped and left out.",
+  "components": {
+    "dsm": "dsm_mean",
+    "features": "features_weighted_paibor",
+    "ampd": "ampd_mean",
+    "icd11": "icd11_severity",
+    "icd11_pattern": "icd11_pattern",
+    "bollas": "bollas_mean",
+    "cptsd": "cptsd_dso",
+    "feeds": "feeds_mean",
+    "pas": "pas_stress"
+  },
+  "feeds_mean": {
+    "note": "The feeds the council's 'feeds' component names, with the signal each is read through. anima_animus.projection and anima_animus.stage are named by the council but no normalisation to 0-1 is defined for them, so they are listed under unnormalised and left out until one is.",
+    "signals": {
+      "pas.contact": "pas_contact_instability",
+      "pas.compensation": "pas_repression",
+      "pas.digit_symbol": "pas_episodic",
+      "pas.regression": "pas_regression",
+      "soir.desire_behavior_gap": "soir_gap_abs",
+      "qcae.contagion_vs_perspective": "qcae_signature"
+    },
+    "unnormalised": ["anima_animus.projection", "anima_animus.stage"]
+  },
+  "central_features_pattern": "central features ([0-9][0-9,\\s]*[0-9])",
+  "central_weight_pattern": "c_i\\s*=\\s*([0-9.]+)"
+}

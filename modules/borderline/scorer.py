@@ -1,0 +1,557 @@
+"""Borderline composite scorer (docs/modules/borderline.md; docs/modules/borderline-scorer.md).
+
+score(answers, snapshot, feed_overrides) -> the `borderline` module object of a profile snapshot
+({"observation", "values", "extra"}), in the format of
+modules/visualizer/schema/profile.schema.json. Every value is 0-1 unless the coordinate ruling
+sets another range (then observation.value_range says which).
+"""
+import copy
+import datetime as _dt
+import json
+import os
+import re
+
+from . import feeds as feeds_mod
+from . import formula as formula_mod
+from . import rulings as rulings_mod
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODULES = os.path.abspath(os.path.join(HERE, ".."))
+PARAMS_PATH = os.path.join(HERE, "data", "params.json")
+SCHEMA_PATH = os.path.join(MODULES, "visualizer", "schema", "profile.schema.json")
+VERSION = "1"
+DRAFT_BLOCKS = ("dcs", "icd11bp", "bollas")
+
+AMPD_A = ("identity", "self_direction", "empathy", "intimacy")
+AMPD_B = ("negative_affectivity", "antagonism", "disinhibition")
+STATES = ("anxiety", "narcissistic", "ptsd", "cptsd", "depressive", "dissociative", "autistic_overlap")
+
+
+class InputError(ValueError):
+    pass
+
+
+def load_params(path=PARAMS_PATH):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_items(params):
+    path = os.path.join(MODULES, params["instrument_file"])
+    with open(path, encoding="utf-8") as f:
+        inst = json.load(f)
+    items = {i["id"]: i for i in inst["items"] if i["block"] in DRAFT_BLOCKS}
+    return items, inst["response_scales"]
+
+
+def _r(x):
+    return None if x is None else round(float(x), 4)
+
+
+def _mean(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+def _wmean(pairs):
+    pairs = [(v, w) for v, w in pairs if v is not None and w]
+    den = sum(w for _, w in pairs)
+    return sum(v * w for v, w in pairs) / den if den else None
+
+
+def _seq(x, n, name):
+    """List of n answers, or a dict keyed "1".."n", -> {1: value, ...} (missing left out)."""
+    if x is None:
+        return {}
+    if isinstance(x, list):
+        if len(x) != n:
+            raise InputError("%s: expected %d answers, got %d" % (name, n, len(x)))
+        return {i + 1: v for i, v in enumerate(x) if v is not None}
+    if isinstance(x, dict):
+        out = {}
+        for k, v in x.items():
+            try:
+                i = int(str(k).split(".")[-1])
+            except ValueError:
+                raise InputError("%s: item key %r is not a number" % (name, k))
+            if not 1 <= i <= n:
+                raise InputError("%s: item %d out of 1-%d" % (name, i, n))
+            if v is not None:
+                out[i] = v
+        return out
+    raise InputError("%s: expected a list or an object" % name)
+
+
+def _check_range(name, vals, lo, hi):
+    for i, v in vals.items():
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not lo <= v <= hi:
+            raise InputError("%s item %s: %r is not in %s-%s" % (name, i, v, lo, hi))
+
+
+# ---- blocks ----------------------------------------------------------------------------------
+
+def _draft_items(answers, items, scales):
+    given = answers.get("items") or {}
+    out = {}
+    for iid, v in given.items():
+        if iid not in items:
+            raise InputError("unknown item %r (known blocks: %s)" % (iid, ", ".join(DRAFT_BLOCKS)))
+        if v is None:
+            continue
+        allowed = scales[items[iid]["response_scale"]]["values"]
+        if v not in allowed or isinstance(v, bool):
+            raise InputError("item %s: %r is not one of %s" % (iid, v, allowed))
+        out[iid] = v
+    return out
+
+
+def _freq01(v):
+    return v / 4.0
+
+
+def _agree01(v, keyed):
+    x = 6 - v if keyed == "-" else v
+    return (x - 1) / 4.0
+
+
+def score_dsm(ans):
+    """borderline.dsm.k from dcs: (ka + kb) / 8; with one item answered, that item / 4."""
+    out = {}
+    for k in range(1, 10):
+        out[k] = _mean([_freq01(ans[i]) for i in ("dcs.%da" % k, "dcs.%db" % k) if i in ans])
+    return out
+
+
+def score_bollas(ans, items, params):
+    by = {}
+    for iid, it in items.items():
+        if it["block"] == "bollas" and iid in ans:
+            by.setdefault(it["subscale"], []).append(_agree01(ans[iid], it["keyed"]))
+    return {slug: _mean(by.get(slug, [])) for slug in params["bollas_slugs"]}
+
+
+def score_icd11(ans, dsm_raw, params):
+    p = params["icd11"]
+    pat = {k: dsm_raw.get(k) for k in p["pattern_from_dsm"]}
+    pat[4] = _mean([_freq01(ans[i]) for i in p["pattern_4_items"] if i in ans]) \
+        if any(i in ans for i in p["pattern_4_items"]) else None
+    pat[9] = _mean([_freq01(ans[i]) for i in p["pattern_9_items"] if i in ans]) \
+        if any(i in ans for i in p["pattern_9_items"]) else None
+    return dict(sorted(pat.items()))
+
+
+def score_msi(x, params):
+    vals = _seq(x, 10, "msi_bpd")
+    if not vals:
+        return None
+    for i, v in vals.items():
+        if v not in (0, 1, True, False):
+            raise InputError("msi_bpd item %d: %r is not yes/no (1/0)" % (i, v))
+    crit = params["msi_bpd"]["criteria"]
+    by = {}
+    for i, v in vals.items():
+        by.setdefault(str(crit[i - 1]), []).append(bool(v))
+    return {"count": sum(1 for v in vals.values() if v), "items_answered": len(vals),
+            "by_criterion": {k: any(v) for k, v in sorted(by.items(), key=lambda kv: int(kv[0]))}}
+
+
+def score_lpfs(x, params):
+    p = params["lpfs_bf"]
+    vals = _seq(x, 12, "lpfs_bf")
+    _check_range("lpfs_bf", vals, p["item_min"], p["item_max"])
+    span = p["item_max"] - p["item_min"]
+    return {el: _mean([(vals[i] - p["item_min"]) / span for i in idx if i in vals])
+            for el, idx in p["elements"].items()}
+
+
+def score_pid(x, params):
+    p = params["pid5bf"]
+    vals = _seq(x, 25, "pid5bf")
+    _check_range("pid5bf", vals, p["item_min"], p["item_max"])
+    span = p["item_max"] - p["item_min"]
+    return {d: _mean([(vals[i] - p["item_min"]) / span for i in idx if i in vals])
+            for d, idx in p["domains"].items()}
+
+
+def score_itq(x, params):
+    if not x:
+        return None
+    p = params["itq"]
+    if not isinstance(x, dict):
+        raise InputError("itq: expected an object keyed P1-P9, C1-C9")
+    labels = ["P%d" % i for i in range(1, 10)] + ["C%d" % i for i in range(1, 10)]
+    vals = {}
+    for k, v in x.items():
+        k2 = str(k).upper().replace("ITQ.", "")
+        if k2 not in labels:
+            raise InputError("itq: unknown item %r" % k)
+        if v is not None:
+            vals[k2] = v
+    _check_range("itq", vals, 0, p["item_max"])
+    mx = p["item_max"]
+
+    def frac(ids):
+        got = [vals[i] for i in ids if i in vals]
+        return sum(got) / (mx * len(got)) if got else None
+
+    e = p["endorsed_at"]
+
+    def met(clusters, impairment):
+        if not all(i in vals for c in clusters for i in c) or not all(i in vals for i in impairment):
+            return None
+        return all(any(vals[i] >= e for i in c) for c in clusters) and any(vals[i] >= e for i in impairment)
+
+    ptsd_met = met(p["ptsd_clusters"], p["ptsd_impairment"])
+    dso_met = met(p["dso_clusters"], p["dso_impairment"])
+    ptsd_items = ["P%d" % i for i in range(1, 7)]
+    dso_items = ["C%d" % i for i in range(1, 7)]
+    return {
+        "dso": {k: frac(ids) for k, ids in p["dso"].items()},
+        "ptsd": frac(ptsd_items),
+        "cptsd": frac(ptsd_items + dso_items) if any(i in vals for i in ptsd_items) and
+        any(i in vals for i in dso_items) else None,
+        "impairment": frac(p["ptsd_impairment"] + p["dso_impairment"]),
+        "ptsd_met": None if ptsd_met is None or dso_met is None else (ptsd_met and not dso_met),
+        "cptsd_met": None if ptsd_met is None or dso_met is None else (ptsd_met and dso_met),
+        "items_answered": len(vals),
+    }
+
+
+def score_scaled_total(name, x, spec):
+    """A screener given as items (list or dict) or {"total": t} or {"score", "min", "max"} -> 0-1."""
+    if x is None:
+        return None
+    lo, hi, n = spec.get("item_min", 0), spec.get("item_max"), spec.get("items")
+    if isinstance(x, dict) and ("total" in x or "score" in x):
+        t = x.get("total", x.get("score"))
+        tmin = x.get("min", lo * n if n else None)
+        tmax = x.get("max", hi * n if n else None)
+        if tmin is None or tmax is None:
+            raise InputError("%s: give min and max with the score" % name)
+        if not isinstance(t, (int, float)) or not tmin <= t <= tmax:
+            raise InputError("%s: score %r not in %s-%s" % (name, t, tmin, tmax))
+        return (t - tmin) / (tmax - tmin)
+    vals = _seq(x, n, name)
+    _check_range(name, vals, lo, hi)
+    return _mean([(v - lo) / (hi - lo) for v in vals.values()])
+
+
+def score_paibor(x, params):
+    if not x:
+        return None
+    p = params["paibor"]
+    raw = x.get("items") if isinstance(x, dict) and "items" in x else x
+    vals = _seq(raw, p["items"], "paibor")
+    _check_range("paibor", vals, p["item_min"], p["item_max"])
+    applied = x.get("reverse_applied", True) if isinstance(x, dict) else True
+    if not applied:
+        vals = {i: (p["item_max"] + p["item_min"] - v) if i in p["reverse_scored"] else v for i, v in vals.items()}
+    span = p["item_max"] - p["item_min"]
+    total = sum(vals.values()) if len(vals) == p["items"] else None
+    if isinstance(x, dict) and isinstance(x.get("total"), (int, float)):
+        total = x["total"]
+    return {"features": {i: (v - p["item_min"]) / span for i, v in vals.items()}, "total": total,
+            "group": None if total is None else ("high" if total >= p["high_group_total"] else "low")}
+
+
+def _central_weighted(feats, central, cw, ow):
+    return _wmean([(v, cw if i in central else ow) for i, v in feats.items()])
+
+
+def score_features(ans, items, pai, params):
+    fp = params["features"]
+    out, source = {}, {}
+    if pai:
+        for i, v in pai["features"].items():
+            out[i], source[i] = v, "paibor"
+    for fid, srcs in fp["mapped_from_free_items"].items():
+        if fid == "note" or int(fid) in out:
+            continue
+        vals = []
+        for iid in srcs:
+            if iid in ans:
+                it = items[iid]
+                vals.append(_freq01(ans[iid]) if it["response_scale"] == "freq5_2y"
+                            else _agree01(ans[iid], it["keyed"]))
+        if vals:
+            out[int(fid)], source[int(fid)] = _mean(vals), "mapped"
+    group = (pai or {}).get("group") or "full"
+    c = fp["centrality"]
+    central = set(c[group])
+    weighted = _central_weighted(out, central, c["central_weight"], c["other_weight"])
+    return dict(sorted(out.items())), source, weighted, group
+
+
+# ---- schema placement --------------------------------------------------------------------------
+
+def _adapter_feeds_mean():
+    with open(rulings_mod.ADAPTER_PATH, encoding="utf-8") as f:
+        return json.load(f)["feeds_mean"]
+
+
+def _member_values(icd_sev, pattern, have_pat, cptsd, itq, bollas, params, th):
+    """Every sub-key the scorer can write, by group and member name (aliases included)."""
+    pmean = _mean(have_pat)
+    icd = {"severity": icd_sev, "borderline_pattern": pmean, "pattern.score": pmean,
+           "pattern.count": sum(1 for v in have_pat if v >= th) if have_pat else None}
+    icd.update({"pattern.%d" % k: v for k, v in pattern.items()})
+    cp = {"affect_regulation": cptsd.get("affect_regulation"),
+          "affect_dysregulation": cptsd.get("affect_regulation"),
+          "negative_self_concept": cptsd.get("negative_self_concept"),
+          "relationship_difficulty": cptsd.get("relationship_difficulty"),
+          "disturbed_relationships": cptsd.get("relationship_difficulty"),
+          "ptsd": (itq or {}).get("ptsd"), "impairment": (itq or {}).get("impairment")}
+    bo = {}
+    for short, long_ in params["bollas_slugs"].items():
+        bo[short] = bo[long_] = bollas[short]
+    bo["total"] = _mean(list(bollas.values()))
+    return {"icd11": icd, "cptsd": cp, "bollas": bo}
+
+
+def _schema_matchers(path=SCHEMA_PATH):
+    try:
+        with open(path, encoding="utf-8") as f:
+            s = json.load(f)
+        v = s["properties"]["modules"]["properties"]["borderline"]["properties"]["values"]
+    except (OSError, KeyError, ValueError):
+        return None
+    names = set(v.get("properties", {}))
+    pats = [re.compile(p) for p in v.get("patternProperties", {})]
+    return lambda k: k in names or any(p.search(k) for p in pats)
+
+
+# ---- main --------------------------------------------------------------------------------------
+
+def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None, rulings_path=None,
+          params=None, schema_path=SCHEMA_PATH, observed_at=None, retake_count=0):
+    answers = answers or {}
+    params = copy.deepcopy(params or load_params())
+    items, scales = load_items(params)
+    ans = _draft_items(answers, items, scales)
+
+    # Rulings and formula.
+    rulings = rulings_mod.read(rulings_path if rulings_path is not None else rulings_mod.RULINGS_PATH)
+    formula_info = {"source": "default", "status": "proposed"}
+    if formula_path:
+        spec = formula_mod.load(formula_path)
+        formula_info = {"source": "file", "path": formula_path, "status": spec.get("status", "explicit")}
+    elif rulings["coordinate"] and rulings["coordinate"]["status"] == "ruled":
+        spec = rulings["coordinate"]["formula"]
+        formula_info = {"source": "ruling", "status": spec.get("status", "ruled"),
+                        "ref": rulings["coordinate"]["ref"], "unmapped": spec.get("unmapped") or None}
+    else:
+        spec = formula_mod.load()
+        if rulings["coordinate"]:
+            formula_info["ruling_unreadable"] = rulings["coordinate"].get("error")
+    formula_info["id"] = spec.get("id")
+    if rulings["self_harm"]:
+        params["flags"]["self_harm_positive"].update(
+            {k: v for k, v in rulings["self_harm"].items() if k in ("items", "positive_at")})
+        params["flags"]["self_harm_positive"]["basis"] = "ruling"
+
+    # Feeds.
+    feeds, obs = feeds_mod.resolve(snapshot, feed_overrides, params)
+    sig = feeds_mod.signals(feeds, obs, params)
+
+    # DSM-5-TR.
+    dsm_raw = score_dsm(ans)
+    dsm = dict(dsm_raw)
+    w4 = params["dsm"]["soir_weight_on_criterion_4"]
+    if dsm[4] is not None and sig.get("soir_sex_area") is not None:
+        dsm[4] = (1 - w4) * dsm[4] + w4 * sig["soir_sex_area"]
+    have_dsm = [v for v in dsm.values() if v is not None]
+    th = params["dsm"]["count_threshold"]
+    dsm_count = sum(1 for v in have_dsm if v >= th) if have_dsm else None
+    msi = score_msi(answers.get("msi_bpd"), params)
+
+    # ICD-11.
+    pattern = score_icd11(ans, dsm_raw, params)
+    have_pat = [v for v in pattern.values() if v is not None]
+    pds = answers.get("pds_icd11")
+    icd_sev = score_scaled_total("pds_icd11", pds, {}) if pds is not None else None
+
+    # AMPD (Section III).
+    lpfs = score_lpfs(answers.get("lpfs_bf"), params) if answers.get("lpfs_bf") else {}
+    pid = score_pid(answers.get("pid5bf"), params) if answers.get("pid5bf") else {}
+    ampd = {k: lpfs.get(k) for k in AMPD_A}
+    ampd.update({k: pid.get(k) for k in AMPD_B})
+    q = params["feeds"]["qcae"]
+    if sig.get("qcae_signature") is not None:
+        for axis, wk in (("empathy", "weight_on_empathy"), ("intimacy", "weight_on_intimacy")):
+            ampd[axis] = _wmean([(ampd[axis], 1 - q[wk]), (sig["qcae_signature"], q[wk])]) \
+                if ampd[axis] is not None else sig["qcae_signature"]
+
+    # CPTSD and related states.
+    itq = score_itq(answers.get("itq"), params)
+    cptsd = (itq or {}).get("dso") or {}
+    states = {s: None for s in STATES}
+    for name, spec_ in params["screeners"].items():
+        states[spec_["state"]] = score_scaled_total(name, answers.get(name), spec_)
+    if itq:
+        states["ptsd"], states["cptsd"] = itq["ptsd"], itq["cptsd"]
+    states["autistic_overlap"] = sig.get("autistic_overlap")
+
+    # Bollas.
+    bollas = score_bollas(ans, items, params)
+
+    # Features and core deficits.
+    pai = score_paibor(answers.get("paibor"), params)
+    feats, feat_src, feats_weighted, group = score_features(ans, items, pai, params)
+    deficits = {d: _mean([feats.get(i) for i in idx]) for d, idx in params["features"]["deficits"].items()}
+    if sig.get("sexual_avoidance") is not None:
+        members = [feats.get(i) for i in params["features"]["deficits"]["interpersonal_problems"]]
+        deficits["interpersonal_problems"] = _mean(members + [sig["sexual_avoidance"]])
+    if deficits["interpersonal_problems"] is not None and sig.get("autistic_overlap") is not None:
+        deficits["interpersonal_problems"] *= 1 - params["features"]["differential_discount_on_interpersonal"] \
+            * sig["autistic_overlap"]
+
+    # Ruled extras: the council's central set and its feeds component.
+    c = params["features"]["centrality"]
+    central = set(spec.get("central_features") or c[group])
+    cw = spec.get("central_weight", c["central_weight"])
+    paibor_feats = {i: v for i, v in feats.items() if feat_src.get(i) == "paibor"}
+    fm = spec.get("feeds_mean") or _adapter_feeds_mean()
+    fm_parts = {fid: sig.get(sname) for fid, sname in fm["signals"].items() if feeds[fid]["state"] != "off"}
+    feeds_mean = _mean(list(fm_parts.values()))
+
+    # Components and the coordinate.
+    comps = {
+        "ampd_mean": _mean(list(ampd.values())),
+        "features_weighted_paibor": _central_weighted(paibor_feats, central, cw, c["other_weight"]),
+        "feeds_mean": feeds_mean,
+        "dsm_mean": _mean(have_dsm),
+        "dsm_count_frac": None if dsm_count is None else dsm_count / 9.0,
+        "icd11_pattern": _mean(have_pat),
+        "icd11_severity": icd_sev,
+        "ampd_a": _mean([ampd[k] for k in AMPD_A]),
+        "ampd_b": _mean([ampd[k] for k in AMPD_B]),
+        "cptsd_dso": _mean(list(cptsd.values())),
+        "bollas_mean": _mean(list(bollas.values())),
+        "features_weighted": feats_weighted,
+        "deficit_emotion_dysregulation": deficits["emotion_dysregulation"],
+        "deficit_interpersonal_problems": deficits["interpersonal_problems"],
+        "deficit_self_identity": deficits["self_identity"],
+        "pas_stress": sig.get("pas_stress"),
+        "pas_contact_instability": sig.get("pas_contact_instability"),
+        "pas_repression": sig.get("pas_repression"),
+        "pas_episodic": sig.get("pas_episodic"),
+        "pas_regression": sig.get("pas_regression"),
+        "soir_sex_area": sig.get("soir_sex_area"),
+        "sexual_avoidance": sig.get("sexual_avoidance"),
+        "autistic_overlap": sig.get("autistic_overlap"),
+        "qcae_signature": sig.get("qcae_signature"),
+    }
+    comps = {k: _r(v) for k, v in comps.items()}
+    coordinate, fdetail = formula_mod.evaluate(spec, comps)
+    lo, hi = spec.get("range", [0, 1])
+
+    def scale(x):
+        return None if x is None else lo + (hi - lo) * x
+
+    # Flag.
+    fl = params["flags"]["self_harm_positive"]
+    answered = [ans[i] for i in fl["items"] if i in ans]
+    self_harm = any(v >= fl["positive_at"] for v in answered) if answered else None
+
+    # Assemble the keys (canonical names, docs/visualizer/clarity-and-scene.md 4.3).
+    keys = {"borderline.coordinate": coordinate}
+    for k in range(1, 10):
+        keys["borderline.dsm.%d" % k] = scale(dsm[k])
+    keys["borderline.dsm.count"] = dsm_count
+    pth = params["icd11"]["pattern_count_threshold"]
+    lookup = _member_values(icd_sev, pattern, have_pat, cptsd, itq, bollas, params, pth)
+    lookup["ampd"] = ampd
+    lookup["states"] = states
+    members = {g: params["key_members"][g] for g in ("ampd", "icd11", "cptsd", "bollas", "states")}
+    member_basis = {g: "proposed" for g in members}
+    for g, r in rulings["keys"].items():
+        if g in members and isinstance(r["members"], list):
+            members[g], member_basis[g] = r["members"], "ruling"
+    unknown_members = []
+    for g, names in members.items():
+        for name in names:
+            if name not in lookup[g]:
+                unknown_members.append("borderline.%s.%s" % (g, name))
+                continue
+            v = lookup[g][name]
+            keys["borderline.%s.%s" % (g, name)] = v if name == "pattern.count" else scale(v)
+    for i, v in feats.items():
+        keys["borderline.features.%d" % i] = scale(v)
+    keys["borderline.sexual_avoidance"] = scale(sig.get("sexual_avoidance"))
+    for fid, f in feeds.items():
+        keys["borderline.feeds.%s.state" % fid] = f["state"]
+        keys["borderline.feeds.%s.value" % fid] = f["value"]
+    keys[fl["key"]] = self_harm
+    keys = {k: (_r(v) if isinstance(v, float) else v) for k, v in keys.items()
+            if v is not None or k.startswith("borderline.feeds.")}
+
+    renames = rulings["renames"]
+    if renames:
+        keys = {rulings_mod.rename_key(k, renames): v for k, v in keys.items()}
+
+    accepts = _schema_matchers(schema_path) if schema_path else None
+    values, outside = {}, {}
+    for k, v in keys.items():
+        (values if accepts is None or accepts(k) else outside)[k] = v
+
+    answered_draft = len(ans)
+    when = observed_at or answers.get("observed_at") or \
+        _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    obs_out = {
+        "observation_id": "obs-bl-" + re.sub(r"[^0-9]", "", when)[:14],
+        "instrument": "borderline composite",
+        "instrument_version": "borderline-scorer %s; formula %s" % (VERSION, spec.get("id")),
+        "observed_at": when,
+        "confidence": round(fdetail.get("coverage", 0.0), 4),
+        "retake_count": int(answers.get("retake_count", retake_count)),
+        "rater": "computed",
+        "source": "computed",
+        "items_answered": answered_draft,
+        "items_total": len(items),
+        "value_range": [lo, hi],
+    }
+    feature_labels = params["features"]["labels"]
+    extra = {
+        "scorer": {"version": VERSION, "status": "proposed", "doc": "docs/modules/borderline-scorer.md"},
+        "formula": dict(formula_info, **fdetail),
+        "components": comps,
+        "keys_outside_schema": outside,
+        "flags": {fl["key"]: self_harm},
+        "flag_rules": {"self_harm_positive": {k: fl[k] for k in ("items", "positive_at")} |
+                       {"basis": fl.get("basis", "proposed")}},
+        "dsm": {"count_threshold": th, "dcs_only": {str(k): _r(v) for k, v in dsm_raw.items()},
+                "soir_weight_on_criterion_4": w4, "msi_bpd": msi},
+        "icd11_pattern": {"descriptors": {str(k): _r(v) for k, v in pattern.items()},
+                          "count": sum(1 for v in have_pat if v >= params["icd11"]["pattern_count_threshold"])
+                          if have_pat else None},
+        "cptsd": None if not itq else {k: (_r(v) if isinstance(v, float) else v)
+                                       for k, v in itq.items() if k != "dso"},
+        "bollas_total": _r(comps["bollas_mean"]),
+        "pid5bf_domains": {k: _r(v) for k, v in pid.items()} if pid else None,
+        "features": {"source": {str(i): feat_src[i] for i in sorted(feat_src)},
+                     "labels": {str(i): feature_labels[str(i)] for i in sorted(feats)},
+                     "centrality_group": group,
+                     "paibor_total": (pai or {}).get("total")},
+        "core_deficits": {k: _r(v) for k, v in deficits.items()},
+        "feed_signals": sig,
+        "renames_applied": renames or None,
+        "key_members": {"basis": member_basis, "unknown": unknown_members or None},
+        "feeds_mean": {"parts": {k: _r(v) for k, v in fm_parts.items()},
+                       "unnormalised": fm.get("unnormalised", [])},
+        "rulings_file": os.path.relpath(rulings["file"], rulings_mod.REPO_ROOT) if rulings["file"] else None,
+    }
+    return {"observation": obs_out, "values": values, "extra": extra}
+
+
+def merge_into_snapshot(snapshot, module):
+    """Put the module object into a profile snapshot; a previous borderline take goes to history."""
+    snap = copy.deepcopy(snapshot)
+    mods = snap.setdefault("modules", {})
+    prev = mods.get("borderline")
+    if prev:
+        hist = list(prev.get("history") or [])
+        hist.append({"observation": prev["observation"], "values": prev["values"]})
+        module = dict(module, history=hist)
+        module["observation"] = dict(module["observation"], retake_count=len(hist))
+    mods["borderline"] = module
+    return snap

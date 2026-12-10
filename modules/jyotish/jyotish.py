@@ -6,29 +6,15 @@ Example:
   ./build.sh ../../../astrofait
   python3 jyotish.py --ephe ../../../astrofait --name A --local "1990-01-01 12:00" \
       --tz America/Los_Angeles --lat 47.6 --lon -122.3
+
+Without an AstroFAIT build, --drv stub/drv_stub.py replays recorded driver output for the
+charts in stub/fixtures.json (used by the tests).
 """
 import argparse, json, os, subprocess
 from datetime import datetime, timedelta, timezone
+from math import asin, atan2, cos, degrees, radians, sin, tan
 from zoneinfo import ZoneInfo
 
-ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument("--ephe", required=True, help="directory holding the Swiss Ephemeris .se1 files (an AstroFAIT checkout)")
-ap.add_argument("--drv", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "drv"))
-ap.add_argument("--name", default="native")
-ap.add_argument("--local", required=True, help='birth date and time, local clock: "YYYY-MM-DD HH:MM"')
-ap.add_argument("--tz", required=True, help="IANA time zone of the birth place, e.g. America/Los_Angeles")
-ap.add_argument("--lat", type=float, required=True)
-ap.add_argument("--lon", type=float, required=True, help="east positive")
-ap.add_argument("--asof", default=None, help="date the running periods are read for, YYYY-MM-DD (default today)")
-ap.add_argument("--out", default=None, help="write the full result as JSON to this path")
-A = ap.parse_args()
-EPHE = A.ephe
-try:
-    NOW = datetime.fromisoformat(A.asof) if A.asof else datetime.now(timezone.utc)
-except ValueError:
-    ap.error(f"--asof {A.asof!r} is not an ISO date, e.g. 2026-12-10 or 2026-12-10T08:00+05:30")
-if NOW.tzinfo is not None:  # a given UTC offset: compare in UTC like the birth time
-    NOW = NOW.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
 J2000 = datetime(2000, 1, 1, 12)
 jd = lambda dt: 2451545.0 + (dt - J2000).total_seconds() / 86400
 dt = lambda j: J2000 + timedelta(days=j - 2451545.0)
@@ -39,18 +25,49 @@ NAKS = ("Ashwini Bharani Krittika Rohini Mrigashira Ardra Punarvasu Pushya Ashle
 SEQ = [("Ketu",7),("Venus",20),("Sun",6),("Moon",10),("Mars",7),("Rahu",18),("Jupiter",16),("Saturn",19),("Mercury",17)]
 YR = 365.25
 def fmt(lon): s = int(lon // 30); d = lon % 30; return f"{SIGNS[s]} {int(d):02d}°{int((d%1)*60):02d}'"
-def run(*a): return subprocess.run([A.drv, EPHE, *map(str, a)], capture_output=True, text=True, check=True).stdout
-def chart(name, utc, lat, lon, local):
+ANGLES = ("MC", "RAMC", "Obliquity", "Ayanamsa")  # driver lines that are angles, not chart points
+def horizon(lon, beta, ayanamsa, obliquity, ramc, lat):
+    """Altitude and azimuth (degrees; azimuth 0 = north, 90 = east) of the point at sidereal
+    ecliptic longitude lon and ecliptic latitude beta, for the sky with this RAMC seen from lat."""
+    lam, b, e, r, p = (radians(v) for v in (lon + ayanamsa, beta, obliquity, ramc, lat))
+    ra = atan2(sin(lam) * cos(e) - tan(b) * sin(e), cos(lam))
+    dec = asin(max(-1.0, min(1.0, sin(b) * cos(e) + cos(b) * sin(e) * sin(lam))))
+    h = r - ra
+    alt = asin(max(-1.0, min(1.0, sin(p) * sin(dec) + cos(p) * cos(dec) * cos(h))))
+    az = atan2(-cos(dec) * sin(h), sin(dec) * cos(p) - cos(dec) * sin(p) * cos(h))
+    return degrees(alt), degrees(az) % 360
+def frame(asc, mc, ramc, obliquity, ayanamsa, lat):
+    """The birth sky's horizon frame (docs/modules/jyotish.md, Frame).
+    ecliptic_tilt_deg: altitude of the nonagesimal (the ecliptic point 90 deg before the Asc, the
+    ecliptic's highest point), measured from the horizon point 90 deg clockwise of the Asc
+    (south of the zenith for an Asc near east) over the zenith, 0..180."""
+    hz = lambda l: horizon(l, 0.0, ayanamsa, obliquity, ramc, lat)
+    asc_az = hz(asc)[1]; mc_alt, mc_az = hz(mc); n_alt, n_az = hz((asc - 90) % 360)
+    # the nonagesimal lies in the vertical plane at right angles to the Asc direction
+    side = cos(radians(n_az - (asc_az + 90)))  # +1 on the clockwise side of the Asc, -1 across the zenith
+    tilt = n_alt if side >= 0 else 180 - n_alt
+    return {"ramc_deg": round(ramc, 4), "mc_lon": round(mc, 4), "obliquity_deg": round(obliquity, 4),
+            "asc_azimuth_deg": round(asc_az, 4),
+            "mc_altitude_deg": round(mc_alt, 4), "mc_azimuth_deg": round(mc_az, 4),
+            "ecliptic_tilt_deg": round(tilt, 4), "nonagesimal_lon": round((asc - 90) % 360, 4)}
+def chart(name, utc, lat, lon, local, run, now):
+    NOW = now
     d = lambda x: x.strftime("%Y-%m-%d")
     out = {"name": name, "birth_local": local, "birth_utc": utc.isoformat(), "lat": lat, "lon": lon, "ayanamsa": "Lahiri"}
-    pos = {}; 
+    pos = {}
     for ln in run("pos", f"{jd(utc):.6f}", lat, lon).splitlines():
-        n, l, sp, fl = ln.split(); pos[n] = (float(l), float(sp), int(fl))
-    assert pos["Moon"][2] & 2, "not using Swiss ephemeris files"
-    pos["KetuMean"] = ((pos["RahuMean"][0] + 180) % 360, 0, 0)
-    out["ayanamsa_deg"] = round(pos.pop("Ayanamsa")[0], 4)
+        f = ln.split()
+        if len(f) != 5:
+            raise SystemExit("error: the driver prints the old 4-column format; rebuild it with build.sh")
+        n, l, b, sp, fl = f; pos[n] = (float(l), float(b), float(sp), int(fl))
+    assert pos["Moon"][3] & 2, "not using Swiss ephemeris files"
+    pos["KetuMean"] = ((pos["RahuMean"][0] + 180) % 360, -pos["RahuMean"][1], 0, 0)
+    ang = {k: pos.pop(k)[0] for k in ANGLES}
+    out["ayanamsa_deg"] = round(ang["Ayanamsa"], 4)
+    out["frame"] = frame(pos["Asc"][0], ang["MC"], ang["RAMC"], ang["Obliquity"], ang["Ayanamsa"], lat)
+    out["ecliptic_lat"] = {n: round(v[1], 4) + 0.0 for n, v in pos.items()}
     out["positions"] = {n: {"lon": round(v[0], 4), "sign_pos": fmt(v[0]), "nakshatra": NAKS[int(v[0] // (360/27))],
-                            "pada": int((v[0] % (360/27)) // (360/108)) + 1, "retro": v[1] < 0 and n not in ("RahuMean","RahuTrue","KetuMean","Asc")}
+                            "pada": int((v[0] % (360/27)) // (360/108)) + 1, "retro": v[2] < 0 and n not in ("RahuMean","RahuTrue","KetuMean","Asc")}
                         for n, v in pos.items()}
     moon = pos["Moon"][0]; span = 360 / 27; nk = int(moon // span); f = (moon % span) / span
     out["moon_sign"] = SIGNS[int(moon // 30)]; out["lagna"] = SIGNS[int(pos["Asc"][0] // 30)]
@@ -106,30 +123,58 @@ def chart(name, utc, lat, lon, local):
         "jyotish.sade_sati_phase": st if st in ("rising (12th)", "peak (1st)", "setting (2nd)") else "none",
         "jyotish.dhaiya": st if "dhaiya" in st else "none"}
     return out
-try:
-    naive = datetime.strptime(A.local, "%Y-%m-%d %H:%M"); TZ = ZoneInfo(A.tz)
-except ValueError:
-    ap.error(f'--local {A.local!r} must be "YYYY-MM-DD HH:MM"')
-except Exception:
-    ap.error(f"--tz {A.tz!r} is not an IANA time zone")
-hm = lambda t: "UTC" + t.strftime("%z")
-loc, loc1 = naive.replace(tzinfo=TZ), naive.replace(tzinfo=TZ, fold=1)
-if loc.utcoffset() != loc1.utcoffset():
-    back = loc.astimezone(ZoneInfo("UTC")).astimezone(TZ).replace(tzinfo=None)
-    off = int(loc.utcoffset().total_seconds())
-    fix = "Etc/GMT{:+d}".format(-off // 3600) if off % 3600 == 0 else "a fixed-offset zone"
-    if back != naive:
-        ap.error(f"--local {A.local} does not exist in {A.tz} (clocks were moved forward); "
-                 f"check the birth time, or give --tz as a fixed offset such as {fix}")
-    ap.error(f"--local {A.local} occurs twice in {A.tz} (clocks were moved back; UTC offsets "
-             f"{hm(loc)} and {hm(loc1)}); give --tz as the fixed offset that was in force, e.g. {fix}")
-utc = loc.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
-r = chart(A.name, utc, A.lat, A.lon, f"{A.local} {A.tz}")
-if A.out:
-    json.dump(r, open(A.out, "w"), indent=1)
-print(r["name"], r["birth_local"], "| Lahiri ayanamsa", r["ayanamsa_deg"])
-print(" lagna", r["lagna"], "| moon", r["moon_sign"], r["janma_nakshatra"], "| balance at birth", r["dasha_balance_at_birth"])
-for n, v in r["positions"].items():
-    print("  ", n.ljust(9), v["sign_pos"].ljust(18), v["nakshatra"], "pada %d" % v["pada"], "R" if v["retro"] else "")
-print(" running:", r["current"]["label"], "as of", r["current"]["as_of"], r["current"]["pratyantardasha_window"])
-print(" sade sati cycles:", [(c["start"], c["end"]) for c in r["sade_sati_cycles"]], "| saturn now:", r["saturn_status_now"])
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--ephe", required=True, help="directory holding the Swiss Ephemeris .se1 files (an AstroFAIT checkout)")
+    ap.add_argument("--drv", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "drv"))
+    ap.add_argument("--name", default="native")
+    ap.add_argument("--local", required=True, help='birth date and time, local clock: "YYYY-MM-DD HH:MM"')
+    ap.add_argument("--tz", required=True, help="IANA time zone of the birth place, e.g. America/Los_Angeles")
+    ap.add_argument("--lat", type=float, required=True)
+    ap.add_argument("--lon", type=float, required=True, help="east positive")
+    ap.add_argument("--asof", default=None, help="date the running periods are read for, YYYY-MM-DD (default today)")
+    ap.add_argument("--out", default=None, help="write the full result as JSON to this path")
+    A = ap.parse_args(argv)
+    try:
+        NOW = datetime.fromisoformat(A.asof) if A.asof else datetime.now(timezone.utc)
+    except ValueError:
+        ap.error(f"--asof {A.asof!r} is not an ISO date, e.g. 2026-12-10 or 2026-12-10T08:00+05:30")
+    if NOW.tzinfo is not None:  # a given UTC offset: compare in UTC like the birth time
+        NOW = NOW.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
+    def run(*a): return subprocess.run([A.drv, A.ephe, *map(str, a)], capture_output=True, text=True, check=True).stdout
+    try:
+        naive = datetime.strptime(A.local, "%Y-%m-%d %H:%M"); TZ = ZoneInfo(A.tz)
+    except ValueError:
+        ap.error(f'--local {A.local!r} must be "YYYY-MM-DD HH:MM"')
+    except Exception:
+        ap.error(f"--tz {A.tz!r} is not an IANA time zone")
+    hm = lambda t: "UTC" + t.strftime("%z")
+    loc, loc1 = naive.replace(tzinfo=TZ), naive.replace(tzinfo=TZ, fold=1)
+    if loc.utcoffset() != loc1.utcoffset():
+        back = loc.astimezone(ZoneInfo("UTC")).astimezone(TZ).replace(tzinfo=None)
+        off = int(loc.utcoffset().total_seconds())
+        fix = "Etc/GMT{:+d}".format(-off // 3600) if off % 3600 == 0 else "a fixed-offset zone"
+        if back != naive:
+            ap.error(f"--local {A.local} does not exist in {A.tz} (clocks were moved forward); "
+                     f"check the birth time, or give --tz as a fixed offset such as {fix}")
+        ap.error(f"--local {A.local} occurs twice in {A.tz} (clocks were moved back; UTC offsets "
+                 f"{hm(loc)} and {hm(loc1)}); give --tz as the fixed offset that was in force, e.g. {fix}")
+    utc = loc.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
+    r = chart(A.name, utc, A.lat, A.lon, f"{A.local} {A.tz}", run, NOW)
+    if A.out:
+        with open(A.out, "w", encoding="utf-8") as f:
+            json.dump(r, f, indent=1)
+    print(r["name"], r["birth_local"], "| Lahiri ayanamsa", r["ayanamsa_deg"])
+    print(" lagna", r["lagna"], "| moon", r["moon_sign"], r["janma_nakshatra"], "| balance at birth", r["dasha_balance_at_birth"])
+    for n, v in r["positions"].items():
+        print("  ", n.ljust(9), v["sign_pos"].ljust(18), v["nakshatra"], "pada %d" % v["pada"], "R" if v["retro"] else "")
+    print(" running:", r["current"]["label"], "as of", r["current"]["as_of"], r["current"]["pratyantardasha_window"])
+    print(" sade sati cycles:", [(c["start"], c["end"]) for c in r["sade_sati_cycles"]], "| saturn now:", r["saturn_status_now"])
+    fr = r["frame"]
+    print(" frame: RAMC %.2f, MC %s at altitude %.1f, Asc azimuth %.1f, ecliptic tilt %.1f" % (
+        fr["ramc_deg"], fmt(fr["mc_lon"]), fr["mc_altitude_deg"], fr["asc_azimuth_deg"], fr["ecliptic_tilt_deg"]))
+    return r
+
+
+if __name__ == "__main__":
+    main()

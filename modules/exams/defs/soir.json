@@ -1,0 +1,475 @@
+{
+ "format": "exam-definition/1",
+ "id": "soir",
+ "title": "Revised Sociosexual Orientation Inventory (SOI-R)",
+ "short_title": "SOI-R",
+ "module": "soir",
+ "registry_exam": "soir",
+ "status": "adopted",
+ "sources": [
+  "docs/modules/soi-r.md",
+  "modules/consistency/registry/items.json"
+ ],
+ "generated_by": "python -m exams build (modules/exams/build.py)",
+ "instructions": "Please respond honestly to the following questions:",
+ "forms": {
+  "default": "9-point",
+  "9-point": {
+   "response_formats": {}
+  },
+  "5-point": {
+   "response_formats": {
+    "soir_count9": "soir_count5",
+    "agree9": "agree5",
+    "freq9": "freq5"
+   },
+   "note": "Responses carry _meta.form = \"5-point\" (consistency scales.scale_for)."
+  }
+ },
+ "kind": "questionnaire",
+ "ask_once": {
+  "planner": "modules/consistency/plan.py",
+  "registry_exam": "soir",
+  "note": "Ask-once suppression, merged wordings and split responses come from the consistency planner at run time (exams.sequence.administration); they are not copied into this file."
+ },
+ "response_formats": {
+  "agree9": {
+   "consistency_scale": "agree9",
+   "direction": "9 = strongly agree",
+   "values_in_repo": true,
+   "type": "likert",
+   "points": 9,
+   "min": 1,
+   "max": 9,
+   "options": [
+    {
+     "value": 1,
+     "label": "strongly disagree"
+    },
+    {
+     "value": 2,
+     "label": null
+    },
+    {
+     "value": 3,
+     "label": null
+    },
+    {
+     "value": 4,
+     "label": null
+    },
+    {
+     "value": 5,
+     "label": null
+    },
+    {
+     "value": 6,
+     "label": null
+    },
+    {
+     "value": 7,
+     "label": null
+    },
+    {
+     "value": 8,
+     "label": null
+    },
+    {
+     "value": 9,
+     "label": "strongly agree"
+    }
+   ]
+  },
+  "freq9": {
+   "consistency_scale": "freq9",
+   "direction": "9 = at least once a day",
+   "values_in_repo": true,
+   "type": "likert",
+   "points": 9,
+   "min": 1,
+   "max": 9,
+   "options": [
+    {
+     "value": 1,
+     "label": "never"
+    },
+    {
+     "value": 2,
+     "label": "very seldom"
+    },
+    {
+     "value": 3,
+     "label": "about once every two or three months"
+    },
+    {
+     "value": 4,
+     "label": "about once a month"
+    },
+    {
+     "value": 5,
+     "label": "about once every two weeks"
+    },
+    {
+     "value": 6,
+     "label": "about once a week"
+    },
+    {
+     "value": 7,
+     "label": "several times per week"
+    },
+    {
+     "value": 8,
+     "label": "nearly every day"
+    },
+    {
+     "value": 9,
+     "label": "at least once a day"
+    }
+   ]
+  },
+  "soir_count9": {
+   "consistency_scale": "soir_count9",
+   "direction": "more partners = higher code (1-9)",
+   "values_in_repo": true,
+   "type": "count_bands",
+   "points": 9,
+   "min": 1,
+   "max": 9,
+   "options": [
+    {
+     "value": 1,
+     "label": "0",
+     "count_min": 0,
+     "count_max": 0
+    },
+    {
+     "value": 2,
+     "label": "1",
+     "count_min": 1,
+     "count_max": 1
+    },
+    {
+     "value": 3,
+     "label": "2",
+     "count_min": 2,
+     "count_max": 2
+    },
+    {
+     "value": 4,
+     "label": "3",
+     "count_min": 3,
+     "count_max": 3
+    },
+    {
+     "value": 5,
+     "label": "4",
+     "count_min": 4,
+     "count_max": 4
+    },
+    {
+     "value": 6,
+     "label": "5–6",
+     "count_min": 5,
+     "count_max": 6
+    },
+    {
+     "value": 7,
+     "label": "7–9",
+     "count_min": 7,
+     "count_max": 9
+    },
+    {
+     "value": 8,
+     "label": "10–19",
+     "count_min": 10,
+     "count_max": 19
+    },
+    {
+     "value": 9,
+     "label": "20 or more",
+     "count_min": 20,
+     "count_max": null
+    }
+   ]
+  },
+  "soir_count5": {
+   "consistency_scale": "soir_count5",
+   "direction": "more partners = higher code (1-5)",
+   "values_in_repo": true,
+   "type": "count_bands",
+   "points": 5,
+   "min": 1,
+   "max": 5,
+   "options": [
+    {
+     "value": 1,
+     "label": "0",
+     "count_min": 0,
+     "count_max": 0
+    },
+    {
+     "value": 2,
+     "label": "1",
+     "count_min": 1,
+     "count_max": 1
+    },
+    {
+     "value": 3,
+     "label": "2–3",
+     "count_min": 2,
+     "count_max": 3
+    },
+    {
+     "value": 4,
+     "label": "4–7",
+     "count_min": 4,
+     "count_max": 7
+    },
+    {
+     "value": 5,
+     "label": "8 or more",
+     "count_min": 8,
+     "count_max": null
+    }
+   ]
+  },
+  "agree5": {
+   "consistency_scale": "agree5",
+   "direction": "5 = strongly agree",
+   "values_in_repo": true,
+   "type": "likert",
+   "points": 5,
+   "min": 1,
+   "max": 5,
+   "options": [
+    {
+     "value": 1,
+     "label": "strongly disagree"
+    },
+    {
+     "value": 2,
+     "label": null
+    },
+    {
+     "value": 3,
+     "label": null
+    },
+    {
+     "value": 4,
+     "label": null
+    },
+    {
+     "value": 5,
+     "label": "strongly agree"
+    }
+   ]
+  },
+  "freq5": {
+   "consistency_scale": "freq5",
+   "direction": "5 = nearly every day",
+   "values_in_repo": true,
+   "type": "likert",
+   "points": 5,
+   "min": 1,
+   "max": 5,
+   "options": [
+    {
+     "value": 1,
+     "label": "never"
+    },
+    {
+     "value": 2,
+     "label": "very seldom"
+    },
+    {
+     "value": 3,
+     "label": "about once a month"
+    },
+    {
+     "value": 4,
+     "label": "about once a week"
+    },
+    {
+     "value": 5,
+     "label": "nearly every day"
+    }
+   ]
+  }
+ },
+ "blocks": [
+  {
+   "id": "soir",
+   "title": "SOI-R",
+   "order": 1,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": null,
+   "items": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "1",
+   "block": "soir",
+   "order": 1,
+   "text": "With how many different partners have you had sex within the past 12 months?",
+   "text_kind": "item wording",
+   "response_format": "soir_count9",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "soir",
+    "item": "1"
+   },
+   "source": "docs/modules/soi-r.md:21",
+   "subscale": "Behavior",
+   "time_frame": "the past 12 months"
+  },
+  {
+   "id": "2",
+   "block": "soir",
+   "order": 2,
+   "text": "With how many different partners have you had sexual intercourse on one and only one occasion?",
+   "text_kind": "item wording",
+   "response_format": "soir_count9",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "soir",
+    "item": "2"
+   },
+   "source": "docs/modules/soi-r.md:22",
+   "subscale": "Behavior",
+   "time_frame": "none stated"
+  },
+  {
+   "id": "3",
+   "block": "soir",
+   "order": 3,
+   "text": "With how many different partners have you had sexual intercourse without having an interest in a long-term committed relationship with this person?",
+   "text_kind": "item wording",
+   "response_format": "soir_count9",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "soir",
+    "item": "3"
+   },
+   "source": "docs/modules/soi-r.md:23",
+   "subscale": "Behavior",
+   "time_frame": "none stated"
+  },
+  {
+   "id": "4",
+   "block": "soir",
+   "order": 4,
+   "text": "Sex without love is OK.",
+   "text_kind": "item wording",
+   "response_format": "agree9",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "soir",
+    "item": "4"
+   },
+   "source": "docs/modules/soi-r.md:24",
+   "subscale": "Attitude",
+   "time_frame": "none stated"
+  },
+  {
+   "id": "5",
+   "block": "soir",
+   "order": 5,
+   "text": "I can imagine myself being comfortable and enjoying \"casual\" sex with different partners.",
+   "text_kind": "item wording",
+   "response_format": "agree9",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "soir",
+    "item": "5"
+   },
+   "source": "docs/modules/soi-r.md:25",
+   "subscale": "Attitude",
+   "time_frame": "none stated"
+  },
+  {
+   "id": "6",
+   "block": "soir",
+   "order": 6,
+   "text": "I do not want to have sex with a person until I am sure that we will have a long-term, serious relationship.",
+   "text_kind": "item wording",
+   "response_format": "agree9",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "soir",
+    "item": "6"
+   },
+   "source": "docs/modules/soi-r.md:26",
+   "subscale": "Attitude",
+   "time_frame": "none stated"
+  },
+  {
+   "id": "7",
+   "block": "soir",
+   "order": 7,
+   "text": "How often do you have fantasies about having sex with someone you are not in a committed romantic relationship with?",
+   "text_kind": "item wording",
+   "response_format": "freq9",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "soir",
+    "item": "7"
+   },
+   "source": "docs/modules/soi-r.md:27",
+   "subscale": "Desire",
+   "time_frame": "none stated"
+  },
+  {
+   "id": "8",
+   "block": "soir",
+   "order": 8,
+   "text": "How often do you experience sexual arousal when you are in contact with someone you are not in a committed romantic relationship with?",
+   "text_kind": "item wording",
+   "response_format": "freq9",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "soir",
+    "item": "8"
+   },
+   "source": "docs/modules/soi-r.md:28",
+   "subscale": "Desire",
+   "time_frame": "none stated"
+  },
+  {
+   "id": "9",
+   "block": "soir",
+   "order": 9,
+   "text": "In everyday life, how often do you have spontaneous fantasies about having sex with someone you have just met?",
+   "text_kind": "item wording",
+   "response_format": "freq9",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "soir",
+    "item": "9"
+   },
+   "source": "docs/modules/soi-r.md:29",
+   "subscale": "Desire",
+   "time_frame": "none stated"
+  }
+ ]
+}

@@ -220,7 +220,7 @@
         "kachel_2016"
       ],
       "status": "draft",
-      "notes": "Adapted from the TMF under its CC BY licence (attribution: Kachel, Steffens & Niedlich 2016)."
+      "notes": "Adapted from the TMF (Kachel, Steffens & Niedlich 2016)."
     },
     {
       "id": "aa_pol_obs_2",
@@ -278,7 +278,7 @@
         "kachel_2016"
       ],
       "status": "draft",
-      "notes": "Adapted from the TMF under its CC BY licence (attribution: Kachel, Steffens & Niedlich 2016)."
+      "notes": "Adapted from the TMF (Kachel, Steffens & Niedlich 2016)."
     },
     {
       "id": "aa_pol_obs_4",
@@ -307,7 +307,7 @@
         "kachel_2016"
       ],
       "status": "draft",
-      "notes": "Adapted from the TMF under its CC BY licence (attribution: Kachel, Steffens & Niedlich 2016)."
+      "notes": "Adapted from the TMF (Kachel, Steffens & Niedlich 2016)."
     },
     {
       "id": "aa_pol_obs_5",
@@ -336,7 +336,7 @@
         "kachel_2016"
       ],
       "status": "draft",
-      "notes": "Adapted from the TMF under its CC BY licence (attribution: Kachel, Steffens & Niedlich 2016)."
+      "notes": "Adapted from the TMF (Kachel, Steffens & Niedlich 2016)."
     },
     {
       "id": "aa_pol_obs_6",
@@ -365,7 +365,7 @@
         "kachel_2016"
       ],
       "status": "draft",
-      "notes": "Adapted from the TMF under its CC BY licence (attribution: Kachel, Steffens & Niedlich 2016)."
+      "notes": "Adapted from the TMF (Kachel, Steffens & Niedlich 2016)."
     },
     {
       "id": "aa_anima_s1_1",
@@ -2659,7 +2659,7 @@
         "kachel_2016"
       ],
       "status": "adopted",
-      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1."
     },
     {
       "id": "tmf_2",
@@ -2687,7 +2687,7 @@
         "kachel_2016"
       ],
       "status": "adopted",
-      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1."
     },
     {
       "id": "tmf_3",
@@ -2715,7 +2715,7 @@
         "kachel_2016"
       ],
       "status": "adopted",
-      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1."
     },
     {
       "id": "tmf_4",
@@ -2743,7 +2743,7 @@
         "kachel_2016"
       ],
       "status": "adopted",
-      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1."
     },
     {
       "id": "tmf_5",
@@ -2771,7 +2771,7 @@
         "kachel_2016"
       ],
       "status": "adopted",
-      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1."
     },
     {
       "id": "tmf_6",
@@ -2799,7 +2799,7 @@
         "kachel_2016"
       ],
       "status": "adopted",
-      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1."
     }
   ],
   "sources": [
@@ -2808,70 +2808,62 @@
       "citation": "Chow, P., & Jeffery, M. (2018). The reliability and validity of the Anima-Animus Continuum Scale. Education, 138(3), 264-270. ERIC EJ1171602.",
       "access": "search result",
       "access_note": "ERIC record (abstract) read at eric.ed.gov; ERIC holds no full text; the item text was not seen.",
-      "licence": "Item text not publicly released: published in Education (Project Innovation), not open access; no licence for the items is stated in the ERIC record."
+      "availability": "Item text not publicly released."
     },
     {
       "id": "kachel_2016",
       "citation": "Kachel, S., Steffens, M. C., & Niedlich, C. (2016). Traditional masculinity and femininity: Validation of a new scale assessing gender roles. Frontiers in Psychology, 7, 956. doi:10.3389/fpsyg.2016.00956. PMC4932111.",
       "access": "full text",
-      "access_note": "Read at pmc.ncbi.nlm.nih.gov (main text; the supplementary DataSheet1.docx was not read).",
-      "licence": "Open access under the Creative Commons Attribution License (CC BY), as stated in the article; reuse and adaptation permitted with attribution. Copyright 2016 Kachel, Steffens and Niedlich."
+      "access_note": "Read at pmc.ncbi.nlm.nih.gov (main text; the supplementary DataSheet1.docx was not read)."
     },
     {
       "id": "jung_cw6",
       "citation": "Jung, C. G. Psychological Types (Collected Works vol. 6), ch. X 'General Description of the Types' and ch. XI 'Definitions'.",
       "access": "recall",
-      "access_note": "Mode definitions stated from knowledge of the work, not re-read in this session.",
-      "licence": "In copyright (Princeton University Press / Routledge); no text reproduced."
+      "access_note": "Mode definitions stated from knowledge of the work, not re-read in this session."
     },
     {
       "id": "von_franz_1964",
       "citation": "von Franz, M.-L. (1964). The process of individuation. In C. G. Jung (Ed.), Man and His Symbols (pp. 158-229). Aldus Books.",
       "access": "recall",
-      "access_note": "Stage and face descriptions taken from docs/modules/anima-animus.md (the module's source of record) and from knowledge of the chapter; not re-read in this session.",
-      "licence": "In copyright; no text reproduced."
+      "access_note": "Stage and face descriptions taken from docs/modules/anima-animus.md (the module's source of record) and from knowledge of the chapter; not re-read in this session."
     },
     {
       "id": "emma_jung_1957",
       "citation": "Jung, E. (1957). Animus and Anima. Spring Publications.",
       "access": "recall",
-      "access_note": "Animus sequence power, deed, word, meaning as given in docs/modules/anima-animus.md and docs/research/anima-animus-routing.md (secondary access there).",
-      "licence": "In copyright; no text reproduced."
+      "access_note": "Animus sequence power, deed, word, meaning as given in docs/modules/anima-animus.md and docs/research/anima-animus-routing.md (secondary access there)."
     },
     {
       "id": "jung_cw16",
       "citation": "Jung, C. G. The Psychology of the Transference (Collected Works vol. 16): the four stages of the anima (Eve, Helen, Mary, Sophia).",
       "access": "recall",
-      "access_note": "As cited in docs/modules/anima-animus.md; not re-read in this session.",
-      "licence": "In copyright; no text reproduced."
+      "access_note": "As cited in docs/modules/anima-animus.md; not re-read in this session."
     },
     {
       "id": "arnau_1997",
       "citation": "Arnau, R. C., Thompson, B., & Rosen, D. H. (1997). Measurement of Jungian personality types. Paper presented at the Southwestern Psychological Association, Fort Worth, TX. ERIC ED414335.",
       "access": "full text",
-      "access_note": "PDF from files.eric.ed.gov read in full (text layer).",
-      "licence": "ERIC document; the paper does not reproduce SL-TDI items."
+      "access_note": "PDF from files.eric.ed.gov read in full (text layer)."
     },
     {
       "id": "arnau_2000",
       "citation": "Arnau, R. C., Rosen, D. H., & Thompson, B. (2000). Reliability and validity of scores from the Singer-Loomis Type Deployment Inventory. Journal of Analytical Psychology, 45, 409-426. doi:10.1111/1465-5922.00173.",
       "access": "search result",
-      "access_note": "Abstract seen through search; the publisher host (onlinelibrary.wiley.com) was refused by the network policy. Volume and pages from the reference list of Lee & Kim (2024), read in full.",
-      "licence": "Journal article (Wiley); does not reproduce SL-TDI items as far as the abstract shows."
+      "access_note": "Abstract seen through search; the publisher host (onlinelibrary.wiley.com) was refused by the network policy. Volume and pages from the reference list of Lee & Kim (2024), read in full."
     },
     {
       "id": "lee_kim_2024",
       "citation": "Lee, S., & Kim, J. (2024). Testing the bipolar assumption of Singer-Loomis Type Deployment Inventory for Korean adults using classification and multidimensional scaling. Frontiers in Psychology, 14, 1249185. doi:10.3389/fpsyg.2023.1249185. PMC10864660.",
       "access": "full text",
-      "access_note": "Read at pmc.ncbi.nlm.nih.gov.",
-      "licence": "Article CC BY. The authors state their data are 'not publicly available due to copyright issues related to the scales'."
+      "access_note": "Read at pmc.ncbi.nlm.nih.gov."
     },
     {
       "id": "sl_tdi",
       "citation": "Singer, J., Loomis, M., Kirkhart, E., & Kirkhart, L. (1996). The Singer-Loomis Type Deployment Inventory, Version 4.1, and Interpretive Guide. Gresham, OR: Moving Boundaries.",
       "access": "quotation",
       "access_note": "Format (20 situations x 8 reactions = 160 items; 1 = never, 5 = always) as described in Arnau et al. 1997 and Lee & Kim 2024. The publisher's site (movingboundaries.com) was refused by the network policy.",
-      "licence": "Proprietary, sold by Moving Boundaries; item text not publicly released. No item of this inventory was seen or used."
+      "availability": "Item text not publicly released. No item of this inventory was seen or used."
     }
   ]
 }

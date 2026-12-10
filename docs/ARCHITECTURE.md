@@ -348,13 +348,6 @@ The highest-effect points per stage. The full tables are in the index and module
 
 From [`TODO.md`](../TODO.md), where each line points to its detail.
 
-**Licensing and access**
-
-- Swiss Ephemeris licence (AGPL or the paid professional licence); Astrolog is GPL v2+. The repo
-  has no LICENSE file.
-- PASQ scoring keys and item-text permission from PASF; a PAI-BOR licence or the free
-  alternatives drafted; an SL-TDI licence or replacement.
-
 **Structure (Tree of Life)**
 
 - Ratify the Ari station table, the derived path letters and the four worlds as pipeline stages.
@@ -379,7 +372,7 @@ From [`TODO.md`](../TODO.md), where each line points to its detail.
 **Display and product**
 
 - Whether profile JSON exports follow the no-scores rule; the prototype's word and pearl bands.
-- Consent and retention terms, accounts, the observer flow; a geocoding service for birth place.
+- Accounts, the observer flow; a geocoding service for birth place.
 - The chat intake consumer (the analysis tool) and an `intake.*` namespace.
 - `docs/modules/intake.md` against the code: minimum length, Facebook reaction time, bracketed
   timestamps.

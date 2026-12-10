@@ -112,7 +112,7 @@ Visualizer v1 (color, texture, rhythm), v2 (sound, timeline); 7 Write-up engine 
 | QCAE | Cognitive and affective empathy | Reniers et al. (2011); items/key from EMERGE (`docs/modules/qcae.md:3-10`) | 31 (`docs/modules/qcae.md:214`) | Self-report, 4-point Likert (`docs/modules/qcae.md:221`) | Subscale sums; items 17, 24, 25, 27 reversed 1↔4, 2↔3 (`docs/modules/qcae.md:282-293`) | PT 10-40, OS 9-36, Cognitive 19-76, EC 4-16, PerR 4-16, ProxR 4-16, Affective 12-48, Total 31-124; `qcae.split` (`docs/modules/qcae.md:282-303`) | None stated | Spec only |
 | RAADS-R | Autism-spectrum traits | Ritvo et al. (2011), Appendix 1-2 (`docs/modules/raads-r.md:3-10`) | 80 (`docs/modules/raads-r.md:14`) | Self-report, 4 options (now and young / only now / only < 16 / never) (`docs/modules/raads-r.md:18-23`) | Symptom items 3/2/1/0; 17 normative items 0/1/2/3; subscale sums (`docs/modules/raads-r.md:18-23`, `:140-154`) | SR 0-117, CI 0-42, Language 0-21, Sensory Motor 0-60, Total 0-240 (`docs/modules/raads-r.md:150-154`) | SR 31, CI 15, Language 4, SM 16, Total 65 (≥ 65 consistent with ASD) (`docs/modules/raads-r.md:150-154`, `:177`) | Spec only |
 | SOI-R | Sociosexual orientation: Behavior, Attitude, Desire | Penke & Asendorpf (2008); author's manual (`docs/modules/soi-r.md:3-7`) | 9 (`docs/modules/soi-r.md:207-217`) | Self-report: items 1-3 partner counts, 4-6 agreement 1-9, 7-9 frequency 1-9 (`docs/modules/soi-r.md:207-221`) | Code items 1-3 to 1-9; reverse item 6; sum or average (`docs/modules/soi-r.md:225-235`) | Behavior, Attitude, Desire, Global (`docs/modules/soi-r.md:264`); range depends on sum/average and 9- or 5-point version (not stated) | None: "no natural cut-off" (`docs/modules/soi-r.md:256-258`) | Spec only |
-| Anima / Animus | Contrasexual figure stage, polarity, Jungian type; figure routing | Jung, von Franz, Emma Jung; AACS (Chow & Jeffery 2018); SL-TDI; Beebe; routing research (`docs/modules/anima-animus.md:3-16`) | AACS 6 items × 11-point (`:130`); SL-TDI (proprietary, not in hand, `:165`); stage items not specified | Demographic routing fields (sex at birth, gender identity, attraction to men/women 0-1); self and observer polarity ratings; type inventory (`docs/modules/anima-animus.md:26-31`, `:136-138`) | Routing rules (`docs/modules/anima-animus.md:35-61`); no numeric scoring formula for stage, polarity or type | Figures (classical, compensatory, eros, operative, divergent); stage spreads 1-4 per figure; face; polarity self/observer/gap; 8 type scores; dominant/auxiliary/inferior (`docs/modules/anima-animus.md:179-197`) | Neutral band on polarity (width unset, `docs/modules/anima-animus.md:47`) | Spec only |
+| Anima / Animus | Contrasexual figure stage, polarity, Jungian type; figure routing | Jung, von Franz, Emma Jung; AACS (Chow & Jeffery 2018); SL-TDI; Beebe; routing research (`docs/modules/anima-animus.md:3-16`) | AACS 6 items × 11-point (`:130`); SL-TDI (not in hand, `:165`); stage items not specified | Demographic routing fields (sex at birth, gender identity, attraction to men/women 0-1); self and observer polarity ratings; type inventory (`docs/modules/anima-animus.md:26-31`, `:136-138`) | Routing rules (`docs/modules/anima-animus.md:35-61`); no numeric scoring formula for stage, polarity or type | Figures (classical, compensatory, eros, operative, divergent); stage spreads 1-4 per figure; face; polarity self/observer/gap; 8 type scores; dominant/auxiliary/inferior (`docs/modules/anima-animus.md:179-197`) | Neutral band on polarity (width unset, `docs/modules/anima-animus.md:47`) | Spec only |
 
 Connected modules (internals out of scope): Jyotish, input birth date/time/zone/lat/long
 (`docs/modules/jyotish.md:11`), profile keys `jyotish.*` (`docs/modules/jyotish.md:90-104`),
@@ -441,7 +441,7 @@ cases: `docs/research/anima-animus-routing.md:411-441`. School choices C1-C3:
    observer-rated; gap stored. Item wordings "not yet in hand" (`:140`).
 3. **Jungian type** — SL-TDI, eight modes (IS, ES, IN, EN, IT, ET, IF, EF) scored independently;
    ranking gives dominant, auxiliary, least-deployed; least-deployed (inferior) carries the
-   anima/animus (Beebe) (`docs/modules/anima-animus.md:142-163`). Item set proprietary, "not yet in
+   anima/animus (Beebe) (`docs/modules/anima-animus.md:142-163`). Item set "not yet in
    hand" (`:165`).
 
 **Combination** (`docs/modules/anima-animus.md:167-177`): stage = how far developed; polarity =
@@ -662,7 +662,7 @@ Observations only, with references.
     Integration axis has no profile key (`docs/modules/anima-animus.md:179-197`).
 29. No item bank or scoring exists for the stage spreads or for positive/negative face
     (`docs/modules/anima-animus.md:94-124`; `docs/OBJECTIVE.md:285`). AACS items and norms not in
-    hand (`docs/modules/anima-animus.md:140`); SL-TDI proprietary, not in hand (`:165`); AIIA has
+    hand (`docs/modules/anima-animus.md:140`); SL-TDI not in hand (`:165`); AIIA has
     no published instrument (`:174-177`).
 30. Neutral band width and polarity sign convention unset (`docs/modules/anima-animus.md:47`;
     `docs/research/anima-animus-routing.md:468-469`). Polarity range follows from AACS (6 items ×

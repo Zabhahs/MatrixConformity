@@ -210,18 +210,18 @@ class RaadsrFromRaadsr(unittest.TestCase):
             self.assertEqual(asked(res), {("raadsr", "62"): opt}, opt)
 
     def test_reversed_item_flips_endorsement_and_keeps_period(self):
-        g = [group("raadsr62-4")]  # 4 is flipped against 62
+        g = [group("raadsr62-49")]  # 49 is flipped against 62
         want = {"now_and_young": "never", "never": "now_and_young", "only_now": "only_young",
                 "only_young": "only_now"}
         for opt, exp in want.items():
-            res = run({"raadsr": {"62": opt}}, decisions={"raadsr62-4": "ask_once"}, overlaps=g)
-            self.assertEqual(asked(res), {("raadsr", "4"): exp}, opt)
+            res = run({"raadsr": {"62": opt}}, decisions={"raadsr62-49": "ask_once"}, overlaps=g)
+            self.assertEqual(asked(res), {("raadsr", "49"): exp}, opt)
 
     def test_rule_text(self):
         reg = registry()
         self.assertEqual(reg.ask_once_effects(reg.by_id["raadsr33-62"])[0]["rule"],
                          "copy the four-option answer as given")
-        self.assertIn("only_now <-> only_young", reg.ask_once_effects(reg.by_id["raadsr62-4"])[0]["rule"])
+        self.assertIn("only_now <-> only_young", reg.ask_once_effects(reg.by_id["raadsr62-49"])[0]["rule"])
 
 
 class SplitResponse(unittest.TestCase):

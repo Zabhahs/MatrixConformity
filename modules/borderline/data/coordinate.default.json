@@ -1,0 +1,22 @@
+{
+  "id": "borderline.coordinate.default.v1",
+  "status": "proposed",
+  "note": "Default used until docs/audit/decisions-council/rulings.json carries a coordinate ruling. Every weight is proposed. See docs/modules/borderline-scorer.md section 5.",
+  "kind": "weighted_mean",
+  "range": [0, 1],
+  "missing": "renormalise",
+  "terms": [
+    {"component": "dsm_mean", "weight": 0.25},
+    {"component": "features_weighted", "weight": 0.20},
+    {"component": "ampd_a", "weight": 0.10},
+    {"component": "ampd_b", "weight": 0.05},
+    {"component": "icd11_severity", "weight": 0.10},
+    {"component": "icd11_pattern", "weight": 0.05},
+    {"component": "cptsd_dso", "weight": 0.05},
+    {"component": "bollas_mean", "weight": 0.10},
+    {"component": "pas_stress", "weight": 0.10}
+  ],
+  "adjustments": [
+    {"component": "autistic_overlap", "op": "discount", "factor": 0.15}
+  ]
+}

@@ -1,4 +1,8 @@
 // Sidereal (Lahiri) positions via the Swiss Ephemeris sources shipped in AstroFAIT.
+// pos prints one line per point: NAME LON LAT SPEED RETFLAG (sidereal ecliptic longitude and
+// ecliptic latitude in degrees, longitude speed in degrees per day, swe_calc_ut return flag),
+// then the angles as NAME VALUE 0 0 0: Asc and MC (sidereal longitudes), RAMC (right ascension
+// of the MC, degrees), Obliquity (true obliquity of the ecliptic), Ayanamsa.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -28,12 +32,16 @@ int main(int argc, char **argv) {
     for (int i = 0; i < 9; i++) {
       int r = swe_calc_ut(jd, ids[i], fl, x, err);
       if (r < 0) { fprintf(stderr, "ERR %s\n", err); return 1; }
-      printf("%s %.6f %.6f %d\n", nm[i], x[0], x[3], r);
+      printf("%s %.6f %.6f %.6f %d\n", nm[i], x[0], x[1], x[3], r);
     }
     double cusps[13], ascmc[10];
     if (swe_houses_ex(jd, SEFLG_SIDEREAL, lat, lon, 'W', cusps, ascmc) < 0) { fprintf(stderr, "ERR houses failed\n"); return 1; }
-    printf("Asc %.6f 0 0\n", ascmc[0]);
-    printf("Ayanamsa %.6f 0 0\n", swe_get_ayanamsa_ut(jd));
+    printf("Asc %.6f 0 0 0\n", ascmc[0]);
+    printf("MC %.6f 0 0 0\n", ascmc[1]);
+    printf("RAMC %.6f 0 0 0\n", ascmc[2]);
+    if (swe_calc_ut(jd, SE_ECL_NUT, 0, x, err) < 0) { fprintf(stderr, "ERR %s\n", err); return 1; }
+    printf("Obliquity %.6f 0 0 0\n", x[0]);
+    printf("Ayanamsa %.6f 0 0 0\n", swe_get_ayanamsa_ut(jd));
   } else {
     double j0 = a3, j1 = a4, st = a5;
     if (!(st > 0)) { fprintf(stderr, "ERR STEP must be positive\n"); return usage(); }

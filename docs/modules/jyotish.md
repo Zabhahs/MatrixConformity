@@ -77,6 +77,36 @@ It also reports **Dhaiya** (Small Panoti): Saturn in the 4th and the 8th sign fr
   Antardasha.
 - The running Mahadasha–Antardasha–Pratyantardasha for a chosen date.
 - Sade Sati cycles, each phase with dates, and the Saturn status on the chosen date.
+- The birth sky's frame and the ecliptic latitudes (below). They feed the skybox
+  (`docs/visualizer/skybox.md`) and are engine JSON keys, not profile dimensions.
+
+## Frame and ecliptic latitudes
+
+The driver also prints, for the birth instant, the MC (sidereal longitude), the RAMC (right
+ascension of the MC), the true obliquity of the ecliptic and each point's ecliptic latitude.
+`jyotish.py` turns them into horizon coordinates with the standard ecliptic → equatorial →
+horizon conversion (no refraction).
+
+`frame`:
+
+| Key | Meaning |
+|---|---|
+| `ramc_deg` | right ascension of the MC (local sidereal time in degrees) |
+| `mc_lon` | sidereal longitude of the MC |
+| `obliquity_deg` | true obliquity of the ecliptic |
+| `asc_azimuth_deg` | azimuth of the Asc, 0 = north, 90 = east |
+| `mc_altitude_deg`, `mc_azimuth_deg` | where the MC stands; its azimuth is 180 (south) or 0 (north) |
+| `nonagesimal_lon` | `Asc − 90`, the ecliptic's highest point |
+| `ecliptic_tilt_deg` | altitude of the nonagesimal, counted from the horizon point 90° clockwise of the Asc over the zenith, 0–180; above 90 the ecliptic culminates on the far side of the zenith (north of it for an Asc near east) |
+
+`ecliptic_lat`: ecliptic latitude in degrees of every point in `positions`. The Asc is 0;
+KetuMean is the negative of RahuMean (both 0 for the mean node).
+
+Checked against Astrolog 7.80's own listings for the example chart below: Asc azimuth 79.4°
+(Astrolog: 10°37' north of east), MC 14°27' Dhanu at altitude 19.2° (19°12'), ecliptic tilt
+19.5° (the chart-sphere wireframe), latitudes Moon +1°51', Venus +1°59', Mercury +0°44' to the
+arcminute; and for a southern birth (Sydney, 1985-07-13 06:30), Asc azimuth 62.0°, MC altitude
+44.1° to the north, tilt 132.3°.
 
 ## Running it
 
@@ -86,6 +116,19 @@ cd modules/jyotish
 python3 jyotish.py --ephe /path/to/astrofait --name A --local "1990-01-01 12:00" \
     --tz America/Los_Angeles --lat 47.6 --lon -122.3 --out a.json
 ```
+
+Without an AstroFAIT build, `--drv stub/drv_stub.py` replays driver output recorded from a real
+build for the three charts in `stub/fixtures.json` (Saturn interpolated from 10-day samples, so
+transit dates can differ from a real run by a few days). The tests use it:
+
+```
+cd modules
+python -m unittest discover -s jyotish/tests -t . -v
+```
+
+With `ASTROFAIT=/path/to/astrofait` set and `build.sh` run, the tests also check the recorded
+output against the build. The driver's `pos` lines are `NAME LON LAT SPEED RETFLAG`; a driver
+built before this format is refused with a message to rebuild.
 
 ## Profile dimensions
 

@@ -1,0 +1,2792 @@
+{
+ "format": "exam-definition/1",
+ "id": "pasq",
+ "title": "PAS Indirect Assessment Inventory (PASQ), Primitive level",
+ "short_title": "PASQ Primitive",
+ "module": "pas",
+ "registry_exam": "pasq",
+ "status": "adopted",
+ "sources": [
+  "knowledgebase/pasf/pasq/pasq.js.md",
+  "modules/consistency/registry/items.json",
+  "modules/instruments/pasq_key.json",
+  "docs/instruments/pasq-key.md"
+ ],
+ "generated_by": "python -m exams build (modules/exams/build.py)",
+ "scoring_ref": {
+  "rule": "modules/instruments/pasq_key.json primitive.scoring_rule",
+  "status": "proposed"
+ },
+ "kind": "questionnaire",
+ "instructions": null,
+ "ask_once": {
+  "planner": "modules/consistency/plan.py",
+  "registry_exam": "pasq",
+  "note": "Ask-once suppression, merged wordings and split responses come from the consistency planner at run time (exams.sequence.administration); they are not copied into this file."
+ },
+ "response_formats": {
+  "pasq_ab": {
+   "consistency_scale": "pasq_ab",
+   "direction": "1 = option (a) chosen, 0 = option (b) chosen",
+   "values_in_repo": true,
+   "type": "forced_choice",
+   "points": 2,
+   "options": [
+    {
+     "value": "a",
+     "label": null
+    },
+    {
+     "value": "b",
+     "label": null
+    }
+   ],
+   "note": "option wording is per item (item.options)"
+  }
+ },
+ "blocks": [
+  {
+   "id": "pasq",
+   "title": "PASQ Primitive",
+   "order": 1,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": null,
+   "items": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "70"
+   ],
+   "display": "Show the two options in random order; store the option's natural letter (a or b). Source: pasq.htm lines 69-71 (docs/instruments/pasq-key.md)."
+  }
+ ],
+ "items": [
+  {
+   "id": "1",
+   "block": "pasq",
+   "order": 1,
+   "text": "I believe I am",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "1"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:7",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "above average in intelligence for my age group."
+    },
+    {
+     "value": "b",
+     "label": "about average in intelligence for my age group."
+    }
+   ],
+   "dimension": "HL",
+   "keying": {
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "2",
+   "block": "pasq",
+   "order": 2,
+   "text": "I am generally more",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "2"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:10",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "realistic or practical in solving everyday problems."
+    },
+    {
+     "value": "b",
+     "label": "imaginative or planning for the future in looking at everyday problems."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "3",
+   "block": "pasq",
+   "order": 3,
+   "text": "I prefer",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "3"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:13",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "many friends, some of whom I may know only slightly."
+    },
+    {
+     "value": "b",
+     "label": "a few friends. whom I know more intimately, to whom I might \"bare my soul\"."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "4",
+   "block": "pasq",
+   "order": 4,
+   "text": "I work best",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "4"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:16",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "with a schedule set by someone else."
+    },
+    {
+     "value": "b",
+     "label": "by setting my own time."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "5",
+   "block": "pasq",
+   "order": 5,
+   "text": "I choose things, such as clothing,",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "5"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:19",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "very carefully."
+    },
+    {
+     "value": "b",
+     "label": "impulsively."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "6",
+   "block": "pasq",
+   "order": 6,
+   "text": "In new activities, especially where I don't know many people, I usually",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "6"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:22",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "talk with many of those present, even strangers."
+    },
+    {
+     "value": "b",
+     "label": "talk with only a few, mostly with those I've already known."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "7",
+   "block": "pasq",
+   "order": 7,
+   "text": "In high school I",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "7"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:25",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "easily started conversations with other students in my classes and in the halls."
+    },
+    {
+     "value": "b",
+     "label": "waited to be approached by someone else."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "8",
+   "block": "pasq",
+   "order": 8,
+   "text": "I have always believed that my intelligence was",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "8"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:28",
+   "subscale": null,
+   "time_frame": "growing up and now",
+   "options": [
+    {
+     "value": "a",
+     "label": "above average."
+    },
+    {
+     "value": "b",
+     "label": "about average."
+    }
+   ],
+   "dimension": "HL",
+   "keying": {
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "9",
+   "block": "pasq",
+   "order": 9,
+   "text": "I am more interested in",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "9"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:31",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "working on a report or completing assignments."
+    },
+    {
+     "value": "b",
+     "label": "designing plans or doing research in a laboratory."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "10",
+   "block": "pasq",
+   "order": 10,
+   "text": "I am more",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "10"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:34",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "dependent on others to help me find satisfaction in things I do."
+    },
+    {
+     "value": "b",
+     "label": "self sufficient."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "11",
+   "block": "pasq",
+   "order": 11,
+   "text": "I prefer to start an activity",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "11"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:37",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "on time, according to a schedule."
+    },
+    {
+     "value": "b",
+     "label": "when everyone is ready."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "12",
+   "block": "pasq",
+   "order": 12,
+   "text": "I learn best by",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "12"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:40",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "memorizing or by outlining my lessons."
+    },
+    {
+     "value": "b",
+     "label": "understanding first what I have to do."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "13",
+   "block": "pasq",
+   "order": 13,
+   "text": "As I was growing up, I usually",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "13"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:43",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "felt at ease, even with people I didn't know very well."
+    },
+    {
+     "value": "b",
+     "label": "felt nervous, when I was with people I didn't know very well."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "14",
+   "block": "pasq",
+   "order": 14,
+   "text": "On a school playground I remember",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "14"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:46",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "being able to join most groups easily."
+    },
+    {
+     "value": "b",
+     "label": "having difficulty joining a group I didn't know."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "15",
+   "block": "pasq",
+   "order": 15,
+   "text": "Now I feel",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "15"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:49",
+   "subscale": null,
+   "time_frame": "now",
+   "options": [
+    {
+     "value": "a",
+     "label": "more intelligent than people with the same amount of education."
+    },
+    {
+     "value": "b",
+     "label": "about as intelligent as people with the same amount of education."
+    }
+   ],
+   "dimension": "HL",
+   "keying": {
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "16",
+   "block": "pasq",
+   "order": 16,
+   "text": "I respond more to",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "16"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:52",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "other people and to activities going on around me."
+    },
+    {
+     "value": "b",
+     "label": "my own ideas and day-dreams."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "17",
+   "block": "pasq",
+   "order": 17,
+   "text": "When I feel troubled, my feelings are",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "17"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:55",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "open and obvious to others."
+    },
+    {
+     "value": "b",
+     "label": "kept to myself."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "18",
+   "block": "pasq",
+   "order": 18,
+   "text": "I see myself more often as",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "18"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:58",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "guided by a set of rules or regulations."
+    },
+    {
+     "value": "b",
+     "label": "guided by my own feelings."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "19",
+   "block": "pasq",
+   "order": 19,
+   "text": "When the situation seems threatening to me,",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "19"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:61",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "if there are rules, I will follow, them."
+    },
+    {
+     "value": "b",
+     "label": "my feelings are my guide. even if there are rules."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "20",
+   "block": "pasq",
+   "order": 20,
+   "text": "I usually",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "20"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:64",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "make good, first impressions, causing others to expect more of me later on."
+    },
+    {
+     "value": "b",
+     "label": "do not make good first impressions, causing others to underestimate me."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "21",
+   "block": "pasq",
+   "order": 21,
+   "text": "I usually",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "21"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:67",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "get along well with others, am socially adaptive."
+    },
+    {
+     "value": "b",
+     "label": "am more comfortable just being myself rather than trying to be someone other people accept."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "22",
+   "block": "pasq",
+   "order": 22,
+   "text": "In high school and in other schools I have attended, my grades were",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "22"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:70",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "above \"C\"."
+    },
+    {
+     "value": "b",
+     "label": "mostly just \"C\"."
+    }
+   ],
+   "dimension": "HL",
+   "keying": {
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "23",
+   "block": "pasq",
+   "order": 23,
+   "text": "In high school I usually felt",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "23"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:73",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "that others, including teachers, thought I was not very smart."
+    },
+    {
+     "value": "b",
+     "label": "as smart as my classmates."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "low",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "24",
+   "block": "pasq",
+   "order": 24,
+   "text": "I usually found it",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "24"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:76",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "hard to study for a long period. without a break."
+    },
+    {
+     "value": "b",
+     "label": "easy to prepare for a term paper, even though it might take a long time."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "25",
+   "block": "pasq",
+   "order": 25,
+   "text": "I consider myself",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "25"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:79",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "not artistic or musical by nature, but might be if I practiced long and hard."
+    },
+    {
+     "value": "b",
+     "label": "artistic or musical by nature."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "26",
+   "block": "pasq",
+   "order": 26,
+   "text": "In school the subjects I liked were usually",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "26"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:82",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "mathematics, science, English grammar, and mechanical drawing."
+    },
+    {
+     "value": "b",
+     "label": "history, social studies. English literature, and music."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "27",
+   "block": "pasq",
+   "order": 27,
+   "text": "I have always",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "27"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:85",
+   "subscale": null,
+   "time_frame": "growing up and now",
+   "options": [
+    {
+     "value": "a",
+     "label": "naturally known to act so people easily liked me."
+    },
+    {
+     "value": "b",
+     "label": "been anxious or nervous in my first contacts with people."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "28",
+   "block": "pasq",
+   "order": 28,
+   "text": "People have often thought of me as",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "28"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:88",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "the \"life of the party\", as a person who gets along well with others."
+    },
+    {
+     "value": "b",
+     "label": "being proud of \"being just myself\", not trying to influence others."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "29",
+   "block": "pasq",
+   "order": 29,
+   "text": "During school, on tests, I usually score",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "29"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:91",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "higher than average."
+    },
+    {
+     "value": "b",
+     "label": "about average."
+    }
+   ],
+   "dimension": "HL",
+   "keying": {
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "30",
+   "block": "pasq",
+   "order": 30,
+   "text": "After an active day with people I usually feel",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "30"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:94",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "responsive to others, still enjoy being with people."
+    },
+    {
+     "value": "b",
+     "label": "reluctant to continue to respond to others, enjoy reading"
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "31",
+   "block": "pasq",
+   "order": 31,
+   "text": "I usually appear to be",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "31"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:97",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "sincerely interested in others."
+    },
+    {
+     "value": "b",
+     "label": "interested but actually I am indifferent to others."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "32",
+   "block": "pasq",
+   "order": 32,
+   "text": "I am",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "32"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:100",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "a person of habits or patterns."
+    },
+    {
+     "value": "b",
+     "label": "a more flexible person. able to change easily."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "33",
+   "block": "pasq",
+   "order": 33,
+   "text": "I am",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "33"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:103",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "a logical person, who pays attention to small details to solve problems."
+    },
+    {
+     "value": "b",
+     "label": "an understanding person, who pays attention to people's feelings."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "34",
+   "block": "pasq",
+   "order": 34,
+   "text": "I usually",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "34"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:106",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "take advantage of my getting along well with other people."
+    },
+    {
+     "value": "b",
+     "label": "have difficulty in quickly understanding what other people expect of me."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "35",
+   "block": "pasq",
+   "order": 35,
+   "text": "I usually",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "35"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:109",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "sense quickly in a group what is expected of me."
+    },
+    {
+     "value": "b",
+     "label": "don't change very much at all as I go from one group to another."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "36",
+   "block": "pasq",
+   "order": 36,
+   "text": "In school I was",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "36"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:112",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "always confident my grades would show how intelligent I was."
+    },
+    {
+     "value": "b",
+     "label": "not very confident of making average grades."
+    }
+   ],
+   "dimension": "HL",
+   "keying": {
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "37",
+   "block": "pasq",
+   "order": 37,
+   "text": "I have often",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "37"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:115",
+   "subscale": null,
+   "time_frame": "growing up and now",
+   "options": [
+    {
+     "value": "a",
+     "label": "shown a willingness to be close and to share my feelings and thoughts with others."
+    },
+    {
+     "value": "b",
+     "label": "avoided close relationships with others."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "38",
+   "block": "pasq",
+   "order": 38,
+   "text": "Normally, I have",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "38"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:118",
+   "subscale": null,
+   "time_frame": "growing up and now",
+   "options": [
+    {
+     "value": "a",
+     "label": "seldom been concerned with my own personal security, since I feel I can take care of myself."
+    },
+    {
+     "value": "b",
+     "label": "needed to feel that someone or something was really taking care of me."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "low",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "39",
+   "block": "pasq",
+   "order": 39,
+   "text": "I prefer to be",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "39"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:121",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "an engineer."
+    },
+    {
+     "value": "b",
+     "label": "a poet."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "40",
+   "block": "pasq",
+   "order": 40,
+   "text": "When the \"chips are down\", I usually react",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "40"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:124",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "by following the rules."
+    },
+    {
+     "value": "b",
+     "label": "by depending upon my feelings, by being able to \"sense\" the right way."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "41",
+   "block": "pasq",
+   "order": 41,
+   "text": "I was growing up, I was described as",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "41"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:127",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "likeable, even charming when I first met someone."
+    },
+    {
+     "value": "b",
+     "label": "awkward in new social situations."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "42",
+   "block": "pasq",
+   "order": 42,
+   "text": "In school I usually was able to",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "42"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:130",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "talk easily or act comfortably, whether I was in class, at a dance, or at a game."
+    },
+    {
+     "value": "b",
+     "label": "handle myself adequately in only a few kinds of social situations."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "43",
+   "block": "pasq",
+   "order": 43,
+   "text": "In my present work I have",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "43"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:133",
+   "subscale": null,
+   "time_frame": "now",
+   "options": [
+    {
+     "value": "a",
+     "label": "above average ability, compared to others."
+    },
+    {
+     "value": "b",
+     "label": "about average ability, compared to others."
+    }
+   ],
+   "dimension": "HL",
+   "keying": {
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "44",
+   "block": "pasq",
+   "order": 44,
+   "text": "I usually",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "44"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:136",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "want to talk to others about my feelings and thoughts."
+    },
+    {
+     "value": "b",
+     "label": "am reluctant to share my thoughts and feelings with people I don't know very well."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "45",
+   "block": "pasq",
+   "order": 45,
+   "text": "Most of the time I",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "45"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:139",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "pay attention to what others are saying or doing, because I am interested in what they have to say."
+    },
+    {
+     "value": "b",
+     "label": "am preoccupied. with my own thoughts."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "46",
+   "block": "pasq",
+   "order": 46,
+   "text": "I have always been attracted to a situation more by",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "46"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:142",
+   "subscale": null,
+   "time_frame": "growing up and now",
+   "options": [
+    {
+     "value": "a",
+     "label": "its clearcut rules and regulations and by the fact that it is well organized."
+    },
+    {
+     "value": "b",
+     "label": "my feelings that I would enjoy it."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "47",
+   "block": "pasq",
+   "order": 47,
+   "text": "As far back as I can remember, I have been",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "47"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:145",
+   "subscale": null,
+   "time_frame": "growing up and now",
+   "options": [
+    {
+     "value": "a",
+     "label": "slow to arouse to anger."
+    },
+    {
+     "value": "b",
+     "label": "easily angered."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "48",
+   "block": "pasq",
+   "order": 48,
+   "text": "Even in elementary school I was able",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "48"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:148",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "to express the \"proper\" feelings, even if I didn't really feel that way."
+    },
+    {
+     "value": "b",
+     "label": "to get along well with only a certain group of students and a few teachers."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "49",
+   "block": "pasq",
+   "order": 49,
+   "text": "As I was growing up, and even today, I",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "49"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:151",
+   "subscale": null,
+   "time_frame": "growing up and now",
+   "options": [
+    {
+     "value": "a",
+     "label": "seldom worry about whether I will make a good impression on people, since I always have been able to do this."
+    },
+    {
+     "value": "b",
+     "label": "am anxious about people rejecting me."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "50",
+   "block": "pasq",
+   "order": 50,
+   "text": "Actually, if I were to rate myself honestly in general intelligence, I believe",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "50"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:154",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "I would be above the average in the general population around me."
+    },
+    {
+     "value": "b",
+     "label": "I would be about the level of the average person I know."
+    }
+   ],
+   "dimension": "HL",
+   "keying": {
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "51",
+   "block": "pasq",
+   "order": 51,
+   "text": "I feel I am",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "51"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:157",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "very responsive to others, even though sometimes I might not show it."
+    },
+    {
+     "value": "b",
+     "label": "often reacting to my own ideas, even though I might appear to be listening to what another person is saying."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "52",
+   "block": "pasq",
+   "order": 52,
+   "text": "When I am tired, I often",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "52"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:160",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "feel better when involved with people and things around me."
+    },
+    {
+     "value": "b",
+     "label": "withdraw and just want to be left alone."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "53",
+   "block": "pasq",
+   "order": 53,
+   "text": "In my writing I prefer to",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "53"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:163",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "follow an outline."
+    },
+    {
+     "value": "b",
+     "label": "express my ideas based on feelings, and to write spontaneously."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "54",
+   "block": "pasq",
+   "order": 54,
+   "text": "As I was growing up and learning a new game, I",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "54"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:166",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "learned by the rules."
+    },
+    {
+     "value": "b",
+     "label": "usually acted upon impulse or was able to \"feel\" what to do next"
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "55",
+   "block": "pasq",
+   "order": 55,
+   "text": "Even when I was young, I can remember",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "55"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:169",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "being able to handle social situations like a person much older than myself."
+    },
+    {
+     "value": "b",
+     "label": "trying hard to gain approval from adults around me and fearing rejection."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "56",
+   "block": "pasq",
+   "order": 56,
+   "text": "When I think about myself during my school years, I know I was",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "56"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:172",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "usually chosen by my classmates to be a part of what they were doing."
+    },
+    {
+     "value": "b",
+     "label": "afraid of rejection and often felt \"left out\"."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "57",
+   "block": "pasq",
+   "order": 57,
+   "text": "As far as my intelligence is concerned, I have had",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "57"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:175",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "little or no trouble in making A's and B's in school subjects."
+    },
+    {
+     "value": "b",
+     "label": "many report cards with mostly C's on them...."
+    }
+   ],
+   "dimension": "HL",
+   "keying": {
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "58",
+   "block": "pasq",
+   "order": 58,
+   "text": "Even today, just as I remember when I was young. I",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "58"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:178",
+   "subscale": null,
+   "time_frame": "growing up and now",
+   "options": [
+    {
+     "value": "a",
+     "label": "can not stay alone for very long or remain by myself for a long period without calling or going to see someone."
+    },
+    {
+     "value": "b",
+     "label": "am able to stay in my room for a long time, listening to my music alone, or just day-dreaming."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "59",
+   "block": "pasq",
+   "order": 59,
+   "text": "I am",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "59"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:181",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "more interested in action than in just planning."
+    },
+    {
+     "value": "b",
+     "label": "always a person who tends to think before acting."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "60",
+   "block": "pasq",
+   "order": 60,
+   "text": "I tend to judge others",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "60"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:184",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "as either good or bad, or that they are either right or wrong."
+    },
+    {
+     "value": "b",
+     "label": "sometimes good and sometimes bad, as sometimes right and sometimes wrong, depending on the situation."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "61",
+   "block": "pasq",
+   "order": 61,
+   "text": "Even in school I",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "61"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:187",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "was not easily distracted."
+    },
+    {
+     "value": "b",
+     "label": "had to try hard to keep from being distracted by what was going on around me."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "62",
+   "block": "pasq",
+   "order": 62,
+   "text": "When speaking in front of a group, I",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "62"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:190",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "could speak easily, without being nervous, and without much preparation."
+    },
+    {
+     "value": "b",
+     "label": "would get nervous, before I got up to speak."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "63",
+   "block": "pasq",
+   "order": 63,
+   "text": "I still remember",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "63"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:193",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "being able to get people to do what I wanted."
+    },
+    {
+     "value": "b",
+     "label": "having a lot of trouble trying to get people to do what 1 wanted."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "64",
+   "block": "pasq",
+   "order": 64,
+   "text": "When it comes to solving problems. I know",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "64"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:196",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "I am above average in understanding the problem."
+    },
+    {
+     "value": "b",
+     "label": "I am about average in understanding the problem."
+    }
+   ],
+   "dimension": "HL",
+   "keying": {
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "65",
+   "block": "pasq",
+   "order": 65,
+   "text": "As I was growing up, I was",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "65"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:199",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "more aware of things and people around me, more interested in relating to them."
+    },
+    {
+     "value": "b",
+     "label": "more interested in devising plans, than carrying them out."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "66",
+   "block": "pasq",
+   "order": 66,
+   "text": "When I was in school. even after high school, I consistently had",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "66"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:202",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "a dislike for working with or developing ideas, rather than doing things with others."
+    },
+    {
+     "value": "b",
+     "label": "little or no trouble developing plans and ideas and was not bothered by wanting to be involved with people."
+    }
+   ],
+   "dimension": "EI",
+   "keying": {
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "67",
+   "block": "pasq",
+   "order": 67,
+   "text": "I normally have been able to",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "67"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:205",
+   "subscale": null,
+   "time_frame": "growing up and now",
+   "options": [
+    {
+     "value": "a",
+     "label": "focus on one subject until I completed it."
+    },
+    {
+     "value": "b",
+     "label": "stay with one subject only with difficulty and often have turned to other things before finishing what I started."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "68",
+   "block": "pasq",
+   "order": 68,
+   "text": "I think of myself as being",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "68"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:208",
+   "subscale": null,
+   "time_frame": "now (none stated)",
+   "options": [
+    {
+     "value": "a",
+     "label": "strong, stable, hard to arouse to anger, calm, and even insensitive."
+    },
+    {
+     "value": "b",
+     "label": "sensitive, easily aroused, intuitive, and a \"feeling\" person."
+    }
+   ],
+   "dimension": "RF",
+   "keying": {
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "69",
+   "block": "pasq",
+   "order": 69,
+   "text": "As I was growing up, I",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "69"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:211",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "could easily behave like most of the others in any group I was in."
+    },
+    {
+     "value": "b",
+     "label": "found it difficult to change my own ways to fit the majority of the group I was in."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "70",
+   "block": "pasq",
+   "order": 70,
+   "text": "In my early school years I",
+   "text_kind": "item wording",
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": {
+    "exam": "pasq",
+    "item": "70"
+   },
+   "source": "knowledgebase/pasf/pasq/pasq.js.md:214",
+   "subscale": null,
+   "time_frame": "school years / growing up",
+   "options": [
+    {
+     "value": "a",
+     "label": "was well liked because I could act any way my group wanted me to act."
+    },
+    {
+     "value": "b",
+     "label": "found it hard to get used to a new place or a new group, without feeling nervous that others might not like me."
+    }
+   ],
+   "dimension": "AU",
+   "keying": {
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "status": "source",
+    "dimension_status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  }
+ ]
+}

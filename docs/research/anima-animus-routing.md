@@ -585,7 +585,7 @@ it is McKenzie's own restatement and development of her 2006 and 2010 papers.
 
 **Taxidis, G. (2024). "Living your animal: listening to wild gender and sexuality."
 *Psychological Perspectives* 67(4), 378–393. doi:10.1080/00332925.2024.2442280. Published
-online 11 March 2025; open access (CC BY-NC-ND 4.0).**
+online 11 March 2025.**
 (https://research.gold.ac.uk/id/eprint/38843). Access: full text read. Page numbers are the
 journal's. Author: George Taxidis, Jungian analyst (British Jungian Analytic Association),
 lecturer at Goldsmiths, University of London, co-founder of the International Queer Jungian

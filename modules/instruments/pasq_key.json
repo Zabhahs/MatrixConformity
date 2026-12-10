@@ -1,0 +1,3663 @@
+{
+ "instrument": "pasq",
+ "title": "PAS Indirect Assessment Inventory (PASQ): item keys, Primitive and Basic levels",
+ "doc": "docs/instruments/pasq-key.md",
+ "date": "2026-12-10",
+ "status": "proposed",
+ "status_note": "No scoring key is published. Scoring runs server-side in iairesult.php (Primitive) and iairesultb.php (Basic), and PASF states its scoring criteria 'have been updated based on collected data' (https://www.pasf.org/whatsnew.php line 63), so PASF's live key may weight items or use empirical cut-offs. Every dimension and Basic option reading below is inferred; only the Primitive option poles are sourced. The live server was not probed.",
+ "sources_fetched": {
+  "https://www.pasf.org/pasq/pasq.js": "sha256 c1da8d0e7f4f2a56cd370b3b3adf4c9f18328c764041a06594ce33836a25d47f",
+  "https://www.pasf.org/pasq/pasqbques.js": "sha256 a07dd1ed4f45573f335ee4736e50cf96e3ab3a60fad6892e01d7cd2bb8779a03",
+  "https://www.pasf.org/pasq/pasqblev.js": "sha256 f3bbed003bbf1df70810d040423c99bf22e6c416d746ca422194b522038b33fd",
+  "https://www.pasf.org/pasq/pasqb.htm": "sha256 30b2f6cddba253fbfee2d81470fad7eb44517f485fe119cdb75105d676c4b50d"
+ },
+ "response_encoding": {
+  "status": "source",
+  "source": "https://www.pasf.org/pasq/pasq.htm lines 102-111 (setChoice) and 182-183 (form); https://www.pasf.org/pasq/pasqblev.js lines 93-102 and 174-175",
+  "description": "Answers are posted as THEANS, a comma-separated string of 'A'/'B' in item order. Display order is randomised, but the answer is recorded in natural order: 'A' = option (a) as listed in the question file. The Basic form also posts primd1, primd2, primd3 (the primitive poles entered) and totques (36)."
+ },
+ "primitive": {
+  "n_items": 70,
+  "dimension_cycle": {
+   "status": "inferred",
+   "order": [
+    "HL",
+    "EI",
+    "EI",
+    "RF",
+    "RF",
+    "AU",
+    "AU"
+   ],
+   "rule": "dimension = order[(item - 1) % 7]",
+   "counts": {
+    "HL": 10,
+    "EI": 20,
+    "RF": 20,
+    "AU": 20
+   }
+  },
+  "scoring_rule": {
+   "status": "proposed",
+   "basis": "No published rule. Simple count of the (a) answers per dimension, as the 'natural' order recording suggests.",
+   "EI_RF_AU": {
+    "score": "number of (a) answers out of 20",
+    "pole": "11-20 -> E / R / A; 0-9 -> I / F / U; 10 -> tie, pole unresolved (report as undetermined)",
+    "plus": "open: the result form offers E+/E, R+/R, A+/A (pasq.htm lines 213-240), but no threshold for '+' is published"
+   },
+   "HL": {
+    "score": "number of (a) answers out of 10",
+    "bands": "open: the result form offers H+, H, M, L+, L (pasq.htm lines 249-252); no cut-offs are published"
+   }
+  },
+  "items": [
+   {
+    "item": 1,
+    "stem": "I believe I am",
+    "options": {
+     "a": "above average in intelligence for my age group.",
+     "b": "about average in intelligence for my age group."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 6-8 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "HL",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "high"
+   },
+   {
+    "item": 2,
+    "stem": "I am generally more",
+    "options": {
+     "a": "realistic or practical in solving everyday problems.",
+     "b": "imaginative or planning for the future in looking at everyday problems."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 9-11 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 3,
+    "stem": "I prefer",
+    "options": {
+     "a": "many friends, some of whom I may know only slightly.",
+     "b": "a few friends. whom I know more intimately, to whom I might \"bare my soul\"."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 12-14 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 4,
+    "stem": "I work best",
+    "options": {
+     "a": "with a schedule set by someone else.",
+     "b": "by setting my own time."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 15-17 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 5,
+    "stem": "I choose things, such as clothing,",
+    "options": {
+     "a": "very carefully.",
+     "b": "impulsively."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 18-20 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 6,
+    "stem": "In new activities, especially where I don't know many people, I usually",
+    "options": {
+     "a": "talk with many of those present, even strangers.",
+     "b": "talk with only a few, mostly with those I've already known."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 21-23 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 7,
+    "stem": "In high school I",
+    "options": {
+     "a": "easily started conversations with other students in my classes and in the halls.",
+     "b": "waited to be approached by someone else."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 24-26 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 8,
+    "stem": "I have always believed that my intelligence was",
+    "options": {
+     "a": "above average.",
+     "b": "about average."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 27-29 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "HL",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "high"
+   },
+   {
+    "item": 9,
+    "stem": "I am more interested in",
+    "options": {
+     "a": "working on a report or completing assignments.",
+     "b": "designing plans or doing research in a laboratory."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 30-32 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 10,
+    "stem": "I am more",
+    "options": {
+     "a": "dependent on others to help me find satisfaction in things I do.",
+     "b": "self sufficient."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 33-35 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 11,
+    "stem": "I prefer to start an activity",
+    "options": {
+     "a": "on time, according to a schedule.",
+     "b": "when everyone is ready."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 36-38 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 12,
+    "stem": "I learn best by",
+    "options": {
+     "a": "memorizing or by outlining my lessons.",
+     "b": "understanding first what I have to do."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 39-41 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 13,
+    "stem": "As I was growing up, I usually",
+    "options": {
+     "a": "felt at ease, even with people I didn't know very well.",
+     "b": "felt nervous, when I was with people I didn't know very well."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 42-44 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 14,
+    "stem": "On a school playground I remember",
+    "options": {
+     "a": "being able to join most groups easily.",
+     "b": "having difficulty joining a group I didn't know."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 45-47 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 15,
+    "stem": "Now I feel",
+    "options": {
+     "a": "more intelligent than people with the same amount of education.",
+     "b": "about as intelligent as people with the same amount of education."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 48-50 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "HL",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "high"
+   },
+   {
+    "item": 16,
+    "stem": "I respond more to",
+    "options": {
+     "a": "other people and to activities going on around me.",
+     "b": "my own ideas and day-dreams."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 51-53 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 17,
+    "stem": "When I feel troubled, my feelings are",
+    "options": {
+     "a": "open and obvious to others.",
+     "b": "kept to myself."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 54-56 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 18,
+    "stem": "I see myself more often as",
+    "options": {
+     "a": "guided by a set of rules or regulations.",
+     "b": "guided by my own feelings."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 57-59 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 19,
+    "stem": "When the situation seems threatening to me,",
+    "options": {
+     "a": "if there are rules, I will follow, them.",
+     "b": "my feelings are my guide. even if there are rules."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 60-62 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 20,
+    "stem": "I usually",
+    "options": {
+     "a": "make good, first impressions, causing others to expect more of me later on.",
+     "b": "do not make good first impressions, causing others to underestimate me."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 63-65 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 21,
+    "stem": "I usually",
+    "options": {
+     "a": "get along well with others, am socially adaptive.",
+     "b": "am more comfortable just being myself rather than trying to be someone other people accept."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 66-68 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 22,
+    "stem": "In high school and in other schools I have attended, my grades were",
+    "options": {
+     "a": "above \"C\".",
+     "b": "mostly just \"C\"."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 69-71 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "HL",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "high"
+   },
+   {
+    "item": 23,
+    "stem": "In high school I usually felt",
+    "options": {
+     "a": "that others, including teachers, thought I was not very smart.",
+     "b": "as smart as my classmates."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 72-74 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "low",
+    "flag": "Option (a) 'others, including teachers, thought I was not very smart' does not read as the E pole on its face; the cycle puts the item on E-I and the driver comment makes (a) the E pole. Kept as keyed; low confidence in the item's direction."
+   },
+   {
+    "item": 24,
+    "stem": "I usually found it",
+    "options": {
+     "a": "hard to study for a long period. without a break.",
+     "b": "easy to prepare for a term paper, even though it might take a long time."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 75-77 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 25,
+    "stem": "I consider myself",
+    "options": {
+     "a": "not artistic or musical by nature, but might be if I practiced long and hard.",
+     "b": "artistic or musical by nature."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 78-80 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 26,
+    "stem": "In school the subjects I liked were usually",
+    "options": {
+     "a": "mathematics, science, English grammar, and mechanical drawing.",
+     "b": "history, social studies. English literature, and music."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 81-83 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 27,
+    "stem": "I have always",
+    "options": {
+     "a": "naturally known to act so people easily liked me.",
+     "b": "been anxious or nervous in my first contacts with people."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 84-86 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 28,
+    "stem": "People have often thought of me as",
+    "options": {
+     "a": "the \"life of the party\", as a person who gets along well with others.",
+     "b": "being proud of \"being just myself\", not trying to influence others."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 87-89 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 29,
+    "stem": "During school, on tests, I usually score",
+    "options": {
+     "a": "higher than average.",
+     "b": "about average."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 90-92 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "HL",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "high"
+   },
+   {
+    "item": 30,
+    "stem": "After an active day with people I usually feel",
+    "options": {
+     "a": "responsive to others, still enjoy being with people.",
+     "b": "reluctant to continue to respond to others, enjoy reading"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 93-95 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 31,
+    "stem": "I usually appear to be",
+    "options": {
+     "a": "sincerely interested in others.",
+     "b": "interested but actually I am indifferent to others."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 96-98 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 32,
+    "stem": "I am",
+    "options": {
+     "a": "a person of habits or patterns.",
+     "b": "a more flexible person. able to change easily."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 99-101 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 33,
+    "stem": "I am",
+    "options": {
+     "a": "a logical person, who pays attention to small details to solve problems.",
+     "b": "an understanding person, who pays attention to people's feelings."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 102-104 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 34,
+    "stem": "I usually",
+    "options": {
+     "a": "take advantage of my getting along well with other people.",
+     "b": "have difficulty in quickly understanding what other people expect of me."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 105-107 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 35,
+    "stem": "I usually",
+    "options": {
+     "a": "sense quickly in a group what is expected of me.",
+     "b": "don't change very much at all as I go from one group to another."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 108-110 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 36,
+    "stem": "In school I was",
+    "options": {
+     "a": "always confident my grades would show how intelligent I was.",
+     "b": "not very confident of making average grades."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 111-113 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "HL",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "high"
+   },
+   {
+    "item": 37,
+    "stem": "I have often",
+    "options": {
+     "a": "shown a willingness to be close and to share my feelings and thoughts with others.",
+     "b": "avoided close relationships with others."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 114-116 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 38,
+    "stem": "Normally, I have",
+    "options": {
+     "a": "seldom been concerned with my own personal security, since I feel I can take care of myself.",
+     "b": "needed to feel that someone or something was really taking care of me."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 117-119 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "low",
+    "flag": "Option (a) 'seldom concerned with my own personal security ... I can take care of myself' reads closer to I (self-sufficient) than to E (compare item 10, where (a) 'dependent on others' is E). The driver comment makes (a) the E pole. Kept as keyed; this item may be reverse-keyed on PASF's server."
+   },
+   {
+    "item": 39,
+    "stem": "I prefer to be",
+    "options": {
+     "a": "an engineer.",
+     "b": "a poet."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 120-122 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 40,
+    "stem": "When the \"chips are down\", I usually react",
+    "options": {
+     "a": "by following the rules.",
+     "b": "by depending upon my feelings, by being able to \"sense\" the right way."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 123-125 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 41,
+    "stem": "I was growing up, I was described as",
+    "options": {
+     "a": "likeable, even charming when I first met someone.",
+     "b": "awkward in new social situations."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 126-128 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 42,
+    "stem": "In school I usually was able to",
+    "options": {
+     "a": "talk easily or act comfortably, whether I was in class, at a dance, or at a game.",
+     "b": "handle myself adequately in only a few kinds of social situations."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 129-131 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 43,
+    "stem": "In my present work I have",
+    "options": {
+     "a": "above average ability, compared to others.",
+     "b": "about average ability, compared to others."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 132-134 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "HL",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "high"
+   },
+   {
+    "item": 44,
+    "stem": "I usually",
+    "options": {
+     "a": "want to talk to others about my feelings and thoughts.",
+     "b": "am reluctant to share my thoughts and feelings with people I don't know very well."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 135-137 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 45,
+    "stem": "Most of the time I",
+    "options": {
+     "a": "pay attention to what others are saying or doing, because I am interested in what they have to say.",
+     "b": "am preoccupied. with my own thoughts."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 138-140 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 46,
+    "stem": "I have always been attracted to a situation more by",
+    "options": {
+     "a": "its clearcut rules and regulations and by the fact that it is well organized.",
+     "b": "my feelings that I would enjoy it."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 141-143 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 47,
+    "stem": "As far back as I can remember, I have been",
+    "options": {
+     "a": "slow to arouse to anger.",
+     "b": "easily angered."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 144-146 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 48,
+    "stem": "Even in elementary school I was able",
+    "options": {
+     "a": "to express the \"proper\" feelings, even if I didn't really feel that way.",
+     "b": "to get along well with only a certain group of students and a few teachers."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 147-149 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 49,
+    "stem": "As I was growing up, and even today, I",
+    "options": {
+     "a": "seldom worry about whether I will make a good impression on people, since I always have been able to do this.",
+     "b": "am anxious about people rejecting me."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 150-152 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 50,
+    "stem": "Actually, if I were to rate myself honestly in general intelligence, I believe",
+    "options": {
+     "a": "I would be above the average in the general population around me.",
+     "b": "I would be about the level of the average person I know."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 153-155 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "HL",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "high"
+   },
+   {
+    "item": 51,
+    "stem": "I feel I am",
+    "options": {
+     "a": "very responsive to others, even though sometimes I might not show it.",
+     "b": "often reacting to my own ideas, even though I might appear to be listening to what another person is saying."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 156-158 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 52,
+    "stem": "When I am tired, I often",
+    "options": {
+     "a": "feel better when involved with people and things around me.",
+     "b": "withdraw and just want to be left alone."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 159-161 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 53,
+    "stem": "In my writing I prefer to",
+    "options": {
+     "a": "follow an outline.",
+     "b": "express my ideas based on feelings, and to write spontaneously."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 162-164 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 54,
+    "stem": "As I was growing up and learning a new game, I",
+    "options": {
+     "a": "learned by the rules.",
+     "b": "usually acted upon impulse or was able to \"feel\" what to do next"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 165-167 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 55,
+    "stem": "Even when I was young, I can remember",
+    "options": {
+     "a": "being able to handle social situations like a person much older than myself.",
+     "b": "trying hard to gain approval from adults around me and fearing rejection."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 168-170 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 56,
+    "stem": "When I think about myself during my school years, I know I was",
+    "options": {
+     "a": "usually chosen by my classmates to be a part of what they were doing.",
+     "b": "afraid of rejection and often felt \"left out\"."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 171-173 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 57,
+    "stem": "As far as my intelligence is concerned, I have had",
+    "options": {
+     "a": "little or no trouble in making A's and B's in school subjects.",
+     "b": "many report cards with mostly C's on them...."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 174-176 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "HL",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "high"
+   },
+   {
+    "item": 58,
+    "stem": "Even today, just as I remember when I was young. I",
+    "options": {
+     "a": "can not stay alone for very long or remain by myself for a long period without calling or going to see someone.",
+     "b": "am able to stay in my room for a long time, listening to my music alone, or just day-dreaming."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 177-179 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 59,
+    "stem": "I am",
+    "options": {
+     "a": "more interested in action than in just planning.",
+     "b": "always a person who tends to think before acting."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 180-182 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 60,
+    "stem": "I tend to judge others",
+    "options": {
+     "a": "as either good or bad, or that they are either right or wrong.",
+     "b": "sometimes good and sometimes bad, as sometimes right and sometimes wrong, depending on the situation."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 183-185 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 61,
+    "stem": "Even in school I",
+    "options": {
+     "a": "was not easily distracted.",
+     "b": "had to try hard to keep from being distracted by what was going on around me."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 186-188 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 62,
+    "stem": "When speaking in front of a group, I",
+    "options": {
+     "a": "could speak easily, without being nervous, and without much preparation.",
+     "b": "would get nervous, before I got up to speak."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 189-191 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 63,
+    "stem": "I still remember",
+    "options": {
+     "a": "being able to get people to do what I wanted.",
+     "b": "having a lot of trouble trying to get people to do what 1 wanted."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 192-194 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 64,
+    "stem": "When it comes to solving problems. I know",
+    "options": {
+     "a": "I am above average in understanding the problem.",
+     "b": "I am about average in understanding the problem."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 195-197 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "HL",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "H",
+     "b": "L"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "high"
+   },
+   {
+    "item": 65,
+    "stem": "As I was growing up, I was",
+    "options": {
+     "a": "more aware of things and people around me, more interested in relating to them.",
+     "b": "more interested in devising plans, than carrying them out."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 198-200 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 66,
+    "stem": "When I was in school. even after high school, I consistently had",
+    "options": {
+     "a": "a dislike for working with or developing ideas, rather than doing things with others.",
+     "b": "little or no trouble developing plans and ideas and was not bothered by wanting to be involved with people."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 201-203 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "E",
+     "b": "I"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 67,
+    "stem": "I normally have been able to",
+    "options": {
+     "a": "focus on one subject until I completed it.",
+     "b": "stay with one subject only with difficulty and often have turned to other things before finishing what I started."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 204-206 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 68,
+    "stem": "I think of myself as being",
+    "options": {
+     "a": "strong, stable, hard to arouse to anger, calm, and even insensitive.",
+     "b": "sensitive, easily aroused, intuitive, and a \"feeling\" person."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 207-209 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "R",
+     "b": "F"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 69,
+    "stem": "As I was growing up, I",
+    "options": {
+     "a": "could easily behave like most of the others in any group I was in.",
+     "b": "found it difficult to change my own ways to fit the majority of the group I was in."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 210-212 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   },
+   {
+    "item": 70,
+    "stem": "In my early school years I",
+    "options": {
+     "a": "was well liked because I could act any way my group wanted me to act.",
+     "b": "found it hard to get used to a new place or a new group, without feeling nervous that others might not like me."
+    },
+    "text_source": "https://www.pasf.org/pasq/pasq.js lines 213-215 (copy: scratchpad pasqjs/pasq.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "inferred",
+     "reasoning": "The 70 items run in a fixed 7-item cycle (H/L, E-I, E-I, R-F, R-F, A-U, A-U): every item's wording matches its slot in the cycle, giving 10 H/L items and 20 each for E-I, R-F and A-U. Not confirmed against PASF's server key."
+    },
+    "poles": {
+     "a": "A",
+     "b": "U"
+    },
+    "pole_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasq.htm lines 69-71: \"Randomly reverse the choices from the 'natural' order in which they occur with E, R, A, H always the A choice. Make the answers recorded the 'natural' order.\" (same comment in https://www.pasf.org/pasq/pasqblev.js lines 60-62)"
+    },
+    "level": "primitive",
+    "confidence": "medium"
+   }
+  ]
+ },
+ "basic": {
+  "n_items_per_respondent": 36,
+  "n_variants": 72,
+  "requires": "primitive poles for E-I, R-F and A-U (entered on pasqb.htm)",
+  "dimension_cycle": {
+   "status": "source",
+   "source": "https://www.pasf.org/pasq/pasqbques.js",
+   "order": [
+    "EI",
+    "EI",
+    "RF",
+    "RF",
+    "AU",
+    "AU"
+   ],
+   "rule": "dimension = order[(position - 1) % 6]; 12 positions per dimension"
+  },
+  "scoring_rule": {
+   "status": "proposed",
+   "basis": "docs/instruments/borderline-and-pas.md section 3.2 (proposed there); no published rule",
+   "score": "b = number of (b) answers out of 12, per dimension",
+   "bands": {
+    "u+": [
+     0,
+     2
+    ],
+    "u": [
+     3,
+     5
+    ],
+    "o": [
+     6,
+     6
+    ],
+    "c": [
+     7,
+     9
+    ],
+    "c+": [
+     10,
+     12
+    ]
+   },
+   "o_note": "'o' is PASF's notation for 'not quite compensated' (knowledgebase/pasf/symbols.php.md:304); docs/modules/pas.md lists only u+, u, c, c+ (open owner decision in TODO.md)"
+  },
+  "items": [
+   {
+    "position": 1,
+    "primitive_pole": "E",
+    "id": "E1",
+    "stem": "Do you get mentally 'tired' when doing intellectual work?",
+    "options": {
+     "a": "Yes",
+     "b": "No"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 8-10 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 1,
+    "primitive_pole": "I",
+    "id": "I1",
+    "stem": "Would you describe yourself as more:",
+    "options": {
+     "a": "Socially independent",
+     "b": "Self-sufficient, but avoiding independence"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 17-19 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "low",
+    "flag": "Neither option clearly reads as the I left as it is: 'Socially independent' against 'Self-sufficient, but avoiding independence'."
+   },
+   {
+    "position": 2,
+    "primitive_pole": "E",
+    "id": "E2",
+    "stem": "When you get interested in a subject or activity or hobby, do you",
+    "options": {
+     "a": "Easily move on to another interest",
+     "b": "Stay with an interest - have very strong interests"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 11-13 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 2,
+    "primitive_pole": "I",
+    "id": "I2",
+    "stem": "Are you more inclined to be",
+    "options": {
+     "a": "Apathetic (and even moody)",
+     "b": "Idealistic (and even humanitarian)"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 20-22 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 3,
+    "primitive_pole": "R",
+    "id": "R3",
+    "stem": "What is your reaction to discovering that you have been insensitive to another person's emotions?",
+    "options": {
+     "a": "I may not understand what happen or have been quite unaware",
+     "b": "I strongly dislike the feeling of having 'missed' another person's emotions"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 26-28 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 3,
+    "primitive_pole": "F",
+    "id": "F3",
+    "stem": "Would people be more likely to describe you as",
+    "options": {
+     "a": "Sensitive and perceptive",
+     "b": "Having a 'chip on the shoulder' or defensive"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 35-37 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 4,
+    "primitive_pole": "R",
+    "id": "R4",
+    "stem": "Would you prefer a seminar on",
+    "options": {
+     "a": "Ten phrases to use in a negotiation",
+     "b": "How to understand how another party in a negotiation is thinking"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 29-31 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 4,
+    "primitive_pole": "F",
+    "id": "F4",
+    "stem": "How do you feel about taking on dangerous activities (recreational or professionl)?",
+    "options": {
+     "a": "Less inclined that most people",
+     "b": "Have little reluctance to choose such activity"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 38-40 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 5,
+    "primitive_pole": "A",
+    "id": "A5",
+    "stem": "It is best to make friends by",
+    "options": {
+     "a": "Being charming and social",
+     "b": "Finding common ground in your accomplishments"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 53-55 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 5,
+    "primitive_pole": "U",
+    "id": "U5",
+    "stem": "People generally say that",
+    "options": {
+     "a": "I make a lot of social mistakes",
+     "b": "I am quite good socially"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 44-46 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 6,
+    "primitive_pole": "A",
+    "id": "A6",
+    "stem": "Do people ever say your are 'hostile'?",
+    "options": {
+     "a": "No",
+     "b": "Yes"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 56-58 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 6,
+    "primitive_pole": "U",
+    "id": "U6",
+    "stem": "Do you find",
+    "options": {
+     "a": "Few new groups of people with whom you are socially comfortable",
+     "b": "That you are often socially adept with new groups of people"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 47-49 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 7,
+    "primitive_pole": "E",
+    "id": "E7",
+    "stem": "Which do you dislike the most?",
+    "options": {
+     "a": "Being isolated from people",
+     "b": "Pressure to expose your inner-most being"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 62-64 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 7,
+    "primitive_pole": "I",
+    "id": "I7",
+    "stem": "Would say that your loyalties tend to be more towards",
+    "options": {
+     "a": "A system that can provide you security",
+     "b": "A group that you are part of"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 71-73 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 8,
+    "primitive_pole": "E",
+    "id": "E8",
+    "stem": "Realistically, do you consider yourself:",
+    "options": {
+     "a": "Dependent upon relationships for psychological satisfaction",
+     "b": "Somewhat self-sufficient"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 65-67 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 8,
+    "primitive_pole": "I",
+    "id": "I8",
+    "stem": "Would people say you are",
+    "options": {
+     "a": "Detached and Passive",
+     "b": "Active"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 74-76 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 9,
+    "primitive_pole": "R",
+    "id": "R9",
+    "stem": "If someone tells you that you accidentally insulted another person",
+    "options": {
+     "a": "You shrug it off",
+     "b": "I really bothers you to have done such a thing"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 80-82 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 9,
+    "primitive_pole": "F",
+    "id": "F9",
+    "stem": "When there are emotional distractions from a task (a person in need, hearing or reading of an injustice),",
+    "options": {
+     "a": "You are easily distracted",
+     "b": "You can work through the distraction"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 89-91 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 10,
+    "primitive_pole": "R",
+    "id": "R10",
+    "stem": "When you see (or are told about) an injustice done,",
+    "options": {
+     "a": "You can hear it and just 'move on' with your business",
+     "b": "It really bothers you a lot"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 83-85 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 10,
+    "primitive_pole": "F",
+    "id": "F10",
+    "stem": "How do you deal with external control or discipline (in a workplace or a club for example)?",
+    "options": {
+     "a": "You resent attempts to control you - you can be quite negative about it",
+     "b": "You can work within the situation, perhaps using the external control to keep your own emotions in check"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 92-94 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 11,
+    "primitive_pole": "A",
+    "id": "A11",
+    "stem": "Which is more likely to happen to you:",
+    "options": {
+     "a": "You are having so much fun being liked and liking others you make mistakes in trusting people you should not have",
+     "b": "You tend to be suspicious so that you do not end up trusting people you shouldn't"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 107-109 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 11,
+    "primitive_pole": "U",
+    "id": "U11",
+    "stem": "With social stress, are you more likely to",
+    "options": {
+     "a": "Become Moody (feel down or alternately elated)",
+     "b": "Become anxious"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 98-100 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "low",
+    "flag": "'Become moody' against 'become anxious': which one is the compensated U is not clear from the wording."
+   },
+   {
+    "position": 12,
+    "primitive_pole": "A",
+    "id": "A12",
+    "stem": "Which is more your experience?",
+    "options": {
+     "a": "You prefer social activities to other kinds of activity",
+     "b": "You shun purely social activities to focus on what interests you"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 110-112 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 12,
+    "primitive_pole": "U",
+    "id": "U12",
+    "stem": "Are you more",
+    "options": {
+     "a": "Proud of 'being yourself'",
+     "b": "Intentionally charming according to the situation"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 101-103 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 13,
+    "primitive_pole": "E",
+    "id": "E13",
+    "stem": "When working in groups of people, do find that you have",
+    "options": {
+     "a": "A shorter attention span than some people",
+     "b": "A longer attention span than most other people"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 116-118 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 13,
+    "primitive_pole": "I",
+    "id": "I13",
+    "stem": "Do you find you are more productive when",
+    "options": {
+     "a": "You have strong external direction or authority",
+     "b": "You have more control of the task"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 125-127 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 14,
+    "primitive_pole": "E",
+    "id": "E14",
+    "stem": "After a period of intense interaction (a family gathering or conference for example), do you find yourself felling down or depressed the next day?",
+    "options": {
+     "a": "Yes",
+     "b": "No"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 119-121 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 14,
+    "primitive_pole": "I",
+    "id": "I14",
+    "stem": "Under stress",
+    "options": {
+     "a": "You become indeifferent, apathetic, or inert",
+     "b": "Usually maintain your emotional status"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 128-130 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 15,
+    "primitive_pole": "R",
+    "id": "R15",
+    "stem": "When you see a lot of tragedy (bad things that really did not have to happen), whether in person, or even in movies,",
+    "options": {
+     "a": "You can maintain a 'stiff upper lip' and remain insulated from the pain",
+     "b": "It 'gets to you' and you find yourself constantly thinking about how the tragedy could have (or should have) been avoided"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 134-136 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 15,
+    "primitive_pole": "F",
+    "id": "F15",
+    "stem": "When you see someone who freely expresses emotion and is easily distracted,",
+    "options": {
+     "a": "You are sympathetic because you understand them.",
+     "b": "You think poorly of them"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 143-145 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 16,
+    "primitive_pole": "R",
+    "id": "R16",
+    "stem": "When you hear teaching by analogy (e.g. moral lessons from a practical story),",
+    "options": {
+     "a": "You find you often don't get the lesson by yourself - you would have preferred to just have someone teach you the lesson",
+     "b": "You really enjoy following the analogy and  maybe even thinking about how to extend the analogy"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 137-139 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 16,
+    "primitive_pole": "F",
+    "id": "F16",
+    "stem": "Are you better at",
+    "options": {
+     "a": "Truly comforting someone who is hurting emotionally",
+     "b": "Purposefully bothering someone (who may deserve it)"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 146-148 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 17,
+    "primitive_pole": "A",
+    "id": "A17",
+    "stem": "Do you experience people having unreasonable expectations of you (e.g. think you are smarter than you are)?",
+    "options": {
+     "a": "Yes",
+     "b": "No"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 161-163 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "low",
+    "flag": "'Unreasonable expectations of you: Yes/No': (a) matches the uncompensated A of Primitive item 20, but the item is weak evidence either way."
+   },
+   {
+    "position": 17,
+    "primitive_pole": "U",
+    "id": "U17",
+    "stem": "If you are not socially fitting in, which is your preferred response?",
+    "options": {
+     "a": "Seek a new locale rather than change your social role",
+     "b": "Develop a 'typical' role"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 152-154 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 18,
+    "primitive_pole": "A",
+    "id": "A18",
+    "stem": "Do others most often call you",
+    "options": {
+     "a": "Fickle",
+     "b": "Suspicious"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 164-166 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 18,
+    "primitive_pole": "U",
+    "id": "U18",
+    "stem": "When you see someone be socially awkward or 'put their foot in their mouth', do you",
+    "options": {
+     "a": "Feel the tension and try to ignore them or identify with them",
+     "b": "Get irritated at the person making the social mistakes"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 155-157 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 19,
+    "primitive_pole": "E",
+    "id": "E19",
+    "stem": "Do people call you",
+    "options": {
+     "a": "Active and involving",
+     "b": "The 'stong silent type'"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 170-172 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 19,
+    "primitive_pole": "I",
+    "id": "I19",
+    "stem": "Are you more comfortable and successful in",
+    "options": {
+     "a": "Positions which require neither personal investment nor close, interpersonal connection",
+     "b": "Positions in which you are part of a group"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 179-181 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 20,
+    "primitive_pole": "E",
+    "id": "E20",
+    "stem": "Are you more",
+    "options": {
+     "a": "Prone to feel intellectually inferior (to those in your educational peers)",
+     "b": "Self-sufficient and self-confident"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 173-175 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 20,
+    "primitive_pole": "I",
+    "id": "I20",
+    "stem": "When studying (like in school) or listening to a lecture",
+    "options": {
+     "a": "You tend to easity drift into day-dreaming",
+     "b": "You seem to be able to pay attention at least as well as most people"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 182-184 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 21,
+    "primitive_pole": "R",
+    "id": "R21",
+    "stem": "Would you say you are better at",
+    "options": {
+     "a": "Rote learning - even in the absence of any understanding of the bigger picture",
+     "b": "Learning when you are able to do some learning by understanding even if the fundamental process is rote"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 188-190 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 21,
+    "primitive_pole": "F",
+    "id": "F21",
+    "stem": "When your emotions just flow out freely,",
+    "options": {
+     "a": "You feel you are truly being yourself",
+     "b": "You are a bit irritated at yourself for your lack of control"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 197-199 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 22,
+    "primitive_pole": "R",
+    "id": "R22",
+    "stem": "Would others say that you tend to",
+    "options": {
+     "a": "Have narrow interests and stay with interests a long time and to exclusion of others",
+     "b": "Have a wide range of interests"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 191-193 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 22,
+    "primitive_pole": "F",
+    "id": "F22",
+    "stem": "With regard to expressing emotions and feelings vs keeping them in check, how would you describe your life:",
+    "options": {
+     "a": "Events and people have mostly allowed me to be who I am",
+     "b": "Events and people have forced me to learn that I must control my emotions and feelings"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 200-202 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 23,
+    "primitive_pole": "A",
+    "id": "A23",
+    "stem": "How would you describe your social interaction style",
+    "options": {
+     "a": "Free wheeling responding to whatever the social environment is at the moment",
+     "b": "Disciplined in your interactions"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 215-217 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 23,
+    "primitive_pole": "U",
+    "id": "U23",
+    "stem": "When you feel sociall rejected,",
+    "options": {
+     "a": "You retreat to daydreams, or personal activity or thinking or intellectual pursuite",
+     "b": "You feel that you have been treated unjustly"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 206-208 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "low",
+    "flag": "'Retreat to daydreams' against 'feel treated unjustly': direction not clear from the wording."
+   },
+   {
+    "position": 24,
+    "primitive_pole": "A",
+    "id": "A24",
+    "stem": "If you are agressive or hostile to someone (who may deserve it), are you likely to feel guilty about it?",
+    "options": {
+     "a": "Yes",
+     "b": "No"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 218-220 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 24,
+    "primitive_pole": "U",
+    "id": "U24",
+    "stem": "Do you think that you",
+    "options": {
+     "a": "Really are not particularly adept at knowing when you need to be suspicious of people or circumstances",
+     "b": "Tend to be suspicious at the right times except that you might be too quick to be suspicious"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 209-211 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 25,
+    "primitive_pole": "E",
+    "id": "E25",
+    "stem": "Under stress, are you more likely to",
+    "options": {
+     "a": "Be moody - feel 'down' and alternately 'elated'",
+     "b": "Experience anxiety and internal conflict"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 224-226 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 25,
+    "primitive_pole": "I",
+    "id": "I25",
+    "stem": "You are more interested in studies or activities which are",
+    "options": {
+     "a": "Often quite abstract, things you can think about",
+     "b": "Useful socially and in society"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 233-235 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 26,
+    "primitive_pole": "E",
+    "id": "E26",
+    "stem": "Comared to people with similar educational backgrounds, do you consider yourself",
+    "options": {
+     "a": "Mentally undisciplined prone to be fickle and with a poor ability to memorize",
+     "b": "Intellectually disciplined and able to grind out intellectual work"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 227-229 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 26,
+    "primitive_pole": "I",
+    "id": "I26",
+    "stem": "Are you",
+    "options": {
+     "a": "Somewhat indifferent to learning how to work with people vs. learning study skills",
+     "b": "More interested in learning about how to work with people than in study skills"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 236-238 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 27,
+    "primitive_pole": "R",
+    "id": "R27",
+    "stem": "Do you think you",
+    "options": {
+     "a": "Have trouble seeing how two ideas or situations are alike",
+     "b": "Are especially good at seeing similarities such as one idea or philosophy to another or of one kind of situation to another"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 242-244 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 27,
+    "primitive_pole": "F",
+    "id": "F27",
+    "stem": "Compared to other people (especially those who seem at least a lot like you in other ways), do you usually",
+    "options": {
+     "a": "Feel generally inferior",
+     "b": "While have some inferiority, it is not a general issue with me"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 251-253 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 28,
+    "primitive_pole": "R",
+    "id": "R28",
+    "stem": "Would you rather be taught by",
+    "options": {
+     "a": "The 'reality' of the situation, concept, or procedure",
+     "b": "By using an anology of this situation, concept, or procedure to a story or some other situation, concept, or procedure"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 245-247 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 28,
+    "primitive_pole": "F",
+    "id": "F28",
+    "stem": "When a situation calls for comforting an emotionally hurting person",
+    "options": {
+     "a": "You will do it without regard for whether it situation at the moment is public",
+     "b": "While you may comfort in private, you control yourself if the situation is public"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 254-256 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 29,
+    "primitive_pole": "A",
+    "id": "A29",
+    "stem": "Which is more likely to be questioned about you?",
+    "options": {
+     "a": "Your skills",
+     "b": "The way you treat (mistreat) other people"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 269-271 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 29,
+    "primitive_pole": "U",
+    "id": "U29",
+    "stem": "When you are in a situation in which demands are placed upon you to act more socially correctly,",
+    "options": {
+     "a": "Retreat into your own world of thoughts, activities or interests",
+     "b": "Become hostile and suspicious of the social environment"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 260-262 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "low",
+    "flag": "'Retreat into your own world' against 'become hostile and suspicious': direction not clear from the wording."
+   },
+   {
+    "position": 30,
+    "primitive_pole": "A",
+    "id": "A30",
+    "stem": "Would you say that you are more preoccupied with",
+    "options": {
+     "a": "Social interactions",
+     "b": "Intelectual activiy"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 272-274 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 30,
+    "primitive_pole": "U",
+    "id": "U30",
+    "stem": "When in an environment in which you frequently operate (profession, club etc.), others would say that you",
+    "options": {
+     "a": "Can be socially inept at times",
+     "b": "Are quite charming"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 263-265 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 31,
+    "primitive_pole": "E",
+    "id": "E31",
+    "stem": "If you meet new people and they appear to quickly want to be good friends, what is your response?",
+    "options": {
+     "a": "You embrace the opportunity to have a close relationship",
+     "b": "You keep them at a safe distance"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 278-280 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 31,
+    "primitive_pole": "I",
+    "id": "I31",
+    "stem": "Do others who know you well",
+    "options": {
+     "a": "Tend to think of you as passive",
+     "b": "Tend to think of you as quite involving"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 287-289 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 32,
+    "primitive_pole": "E",
+    "id": "E32",
+    "stem": "Do others ever tell you (or others) that you can be hostile?",
+    "options": {
+     "a": "No",
+     "b": "Yes"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 281-283 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"E\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 32,
+    "primitive_pole": "I",
+    "id": "I32",
+    "stem": "Have people been more likely to say of you",
+    "options": {
+     "a": "You don't perform up to your ability",
+     "b": "You do perform up to your ability"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 290-292 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "EI",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d1 == \"I\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 33,
+    "primitive_pole": "R",
+    "id": "R33",
+    "stem": "Would others see you as",
+    "options": {
+     "a": "Not particularly devoted to acquiring and following the moral, ethical, or regligious codes of your society",
+     "b": "Quite devoted to acquiring and following the moral, ethical, or regligious codes of your society"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 296-298 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 33,
+    "primitive_pole": "F",
+    "id": "F33",
+    "stem": "When you consider your own motives (even if you would never share this with others),",
+    "options": {
+     "a": "You never are cruel or hurtful on purpose",
+     "b": "At times, you do things to protect your own emotions that might be cruel or hurtful"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 305-307 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 34,
+    "primitive_pole": "R",
+    "id": "R34",
+    "stem": "When you see others being mistreated or an injustice being done or someone getting away with lying,",
+    "options": {
+     "a": "You may not like it, but you can continue on without being bogged down in thinking about what you have seen",
+     "b": "You are quite disturbed and may continue to ruminate about what you have seen and how the situation could be corrected"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 299-301 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"R\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 34,
+    "primitive_pole": "F",
+    "id": "F34",
+    "stem": "When you get really emotional, is it more likely to be",
+    "options": {
+     "a": "A steady outpouring of emotion",
+     "b": "Control, then explosive emotions"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 308-310 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "RF",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d2 == \"F\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 35,
+    "primitive_pole": "A",
+    "id": "A35",
+    "stem": "In a situation with social direction provided (think of being instructed in how to act during a major event of a company or government agency),",
+    "options": {
+     "a": "You adapt well and flow with the direction and the situation",
+     "b": "You resist the direction knowing it is important to be yourself"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 323-325 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 35,
+    "primitive_pole": "U",
+    "id": "U35",
+    "stem": "Some people are naturally charming",
+    "options": {
+     "a": "I don't count myself as one of them",
+     "b": "I think that most of the time that includes me"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 314-316 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 36,
+    "primitive_pole": "A",
+    "id": "A36",
+    "stem": "What do you think about the whole idea of 'personality' in the sense of 's/he just has personality...'",
+    "options": {
+     "a": "I think others would correctly say that of me",
+     "b": "I dislike this whole notion of 'personality' (charm)"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 326-328 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"A\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   },
+   {
+    "position": 36,
+    "primitive_pole": "U",
+    "id": "U36",
+    "stem": "When around people who are socially awkward",
+    "options": {
+     "a": "I feel their pain and while inwardly sympathetic, I still find it uncomfortable",
+     "b": "I don't like seeing this kind of behavior"
+    },
+    "text_source": "https://www.pasf.org/pasq/pasqbques.js lines 317-319 (copy: scratchpad pasq_basic/pasqbques.js)",
+    "dimension": "AU",
+    "dimension_basis": {
+     "status": "source",
+     "source": "https://www.pasf.org/pasq/pasqbques.js: the item sits under `if (d3 == \"U\")`; d1/d2/d3 are the Intellectual (E/I), Procedural (R/F) and Social (A/U) dimensions entered on https://www.pasf.org/pasq/pasqb.htm"
+    },
+    "options_read": {
+     "a": "u",
+     "b": "c"
+    },
+    "options_read_basis": {
+     "status": "inferred",
+     "reasoning": "Option (a) describes the primitive tendency left as it is (uncompensated) and option (b) its acquired opposite or the strain of acquiring it (compensated). Read item by item from the wording, and consistent with the driver recording answers in a fixed 'natural' order. Not confirmed against PASF's server key."
+    },
+    "level": "basic",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

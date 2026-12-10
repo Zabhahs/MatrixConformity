@@ -93,6 +93,26 @@ class OverlapRegistry(unittest.TestCase):
         self.assertEqual(rulings, {"merge": 2, "keep-both": 92, "drop-overlap": 4})
         self.assertEqual(sorted(o["council"]["rank"] for o in reg.overlaps), list(range(1, 99)))
 
+    def test_decisions_council_rulings_applied(self):
+        """docs/audit/decisions-council/resolution.md section 2: A-F."""
+        reg = registry()
+        dc = {o["id"]: o["decisions_council"]["ruling"] for o in reg.overlaps if "decisions_council" in o}
+        kept = {"qcae7-raadsr68", "qcae8-raadsr44", "qcae19-raadsr6", "qcae24-25", "qcae21-23",
+                "pasq22-29-57", "pasq30-52", "qcae3-raadsr3", "qcae17-raadsr6", "raadsr26-21",
+                "pasq35-raadsr76", "qcae17-19", "qcae26-raadsr38"}
+        dropped = {"raadsr62-4", "pasq52-raadsr69", "pasq62-raadsr21", "pasq33-qcae29", "paibor10-pasq47"}
+        self.assertEqual(set(dc), kept | dropped)
+        for gid in kept:
+            o = reg.by_id[gid]
+            self.assertEqual((dc[gid], o["status"], o["decision"]), ("keep-both", "proposed", "ask_both"), gid)
+        for gid in dropped:
+            self.assertEqual((dc[gid], reg.by_id[gid]["status"]), ("drop-overlap", "dropped"), gid)
+        self.assertFalse([o["id"] for o in reg.overlaps if "open" in o["council"]])
+        self.assertEqual(sum(o["status"] == "dropped" for o in reg.overlaps), 8)
+
+    def test_pasq57_time_frame(self):
+        self.assertEqual(registry().item("pasq", "57")["time_frame"], "school years / growing up")
+
     def test_relation_corrections(self):
         reg = registry()
         fixed = {o["id"] for o in reg.overlaps if "relation_corrected" in o["council"]}

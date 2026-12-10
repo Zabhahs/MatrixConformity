@@ -1,0 +1,623 @@
+{
+ "format": "exam-definition/1",
+ "id": "qcae",
+ "title": "Questionnaire of Cognitive and Affective Empathy (QCAE)",
+ "short_title": "QCAE",
+ "module": "qcae",
+ "registry_exam": "qcae",
+ "status": "adopted",
+ "sources": [
+  "docs/modules/qcae.md",
+  "modules/consistency/registry/items.json"
+ ],
+ "generated_by": "python -m exams build (modules/exams/build.py)",
+ "order_basis": "EMERGE numbering (items grouped by subscale). The published order is printed in Reniers et al. (2011), not in hand (docs/modules/qcae.md); administering in EMERGE order is proposed.",
+ "kind": "questionnaire",
+ "instructions": null,
+ "ask_once": {
+  "planner": "modules/consistency/plan.py",
+  "registry_exam": "qcae",
+  "note": "Ask-once suppression, merged wordings and split responses come from the consistency planner at run time (exams.sequence.administration); they are not copied into this file."
+ },
+ "response_formats": {
+  "qcae4": {
+   "consistency_scale": "qcae4",
+   "direction": "4 = strongly agree with the statement",
+   "values_in_repo": true,
+   "type": "likert",
+   "points": 4,
+   "min": 1,
+   "max": 4,
+   "options": [
+    {
+     "value": 1,
+     "label": "Strongly disagree"
+    },
+    {
+     "value": 2,
+     "label": "Slightly disagree"
+    },
+    {
+     "value": 3,
+     "label": "Slightly agree"
+    },
+    {
+     "value": 4,
+     "label": "Strongly agree"
+    }
+   ]
+  }
+ },
+ "blocks": [
+  {
+   "id": "qcae",
+   "title": "QCAE",
+   "order": 1,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": null,
+   "items": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "1",
+   "block": "qcae",
+   "order": 1,
+   "text": "I can easily work out what another person might want to talk about.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "1"
+   },
+   "source": "docs/modules/qcae.md:44",
+   "subscale": "Perspective Taking",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "2",
+   "block": "qcae",
+   "order": 2,
+   "text": "I can tell if someone is masking their true emotion.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "2"
+   },
+   "source": "docs/modules/qcae.md:45",
+   "subscale": "Perspective Taking",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "3",
+   "block": "qcae",
+   "order": 3,
+   "text": "I can sense if I am intruding, even if the other person does not tell me.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "3"
+   },
+   "source": "docs/modules/qcae.md:46",
+   "subscale": "Perspective Taking",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "4",
+   "block": "qcae",
+   "order": 4,
+   "text": "I am good at predicting how someone will feel.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "4"
+   },
+   "source": "docs/modules/qcae.md:47",
+   "subscale": "Perspective Taking",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "5",
+   "block": "qcae",
+   "order": 5,
+   "text": "I am good at predicting what someone will do.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "5"
+   },
+   "source": "docs/modules/qcae.md:48",
+   "subscale": "Perspective Taking",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "6",
+   "block": "qcae",
+   "order": 6,
+   "text": "I am quick to spot when someone in a group is feeling awkward or uncomfortable.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "6"
+   },
+   "source": "docs/modules/qcae.md:49",
+   "subscale": "Perspective Taking",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "7",
+   "block": "qcae",
+   "order": 7,
+   "text": "I can pick up quickly if someone says one thing but means another.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "7"
+   },
+   "source": "docs/modules/qcae.md:50",
+   "subscale": "Perspective Taking",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "8",
+   "block": "qcae",
+   "order": 8,
+   "text": "I can easily tell if someone else is interested or bored with what I am saying.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "8"
+   },
+   "source": "docs/modules/qcae.md:51",
+   "subscale": "Perspective Taking",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "9",
+   "block": "qcae",
+   "order": 9,
+   "text": "I can easily tell if someone else wants to enter a conversation.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "9"
+   },
+   "source": "docs/modules/qcae.md:52",
+   "subscale": "Perspective Taking",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "10",
+   "block": "qcae",
+   "order": 10,
+   "text": "Other people tell me I am good at understanding how they are feeling and what they are thinking.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "10"
+   },
+   "source": "docs/modules/qcae.md:53",
+   "subscale": "Perspective Taking",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "11",
+   "block": "qcae",
+   "order": 11,
+   "text": "I try to look at everybody's side of a disagreement before I make a decision.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "11"
+   },
+   "source": "docs/modules/qcae.md:58",
+   "subscale": "Online Simulation",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "12",
+   "block": "qcae",
+   "order": 12,
+   "text": "Before criticizing somebody, I try to imagine how I would feel if I was in their place.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "12"
+   },
+   "source": "docs/modules/qcae.md:59",
+   "subscale": "Online Simulation",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "13",
+   "block": "qcae",
+   "order": 13,
+   "text": "When I am upset at someone, I usually try to \"put myself in his shoes\" for a while.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "13"
+   },
+   "source": "docs/modules/qcae.md:60",
+   "subscale": "Online Simulation",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "14",
+   "block": "qcae",
+   "order": 14,
+   "text": "I always try to consider the other fellow's feelings before I do something.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "14"
+   },
+   "source": "docs/modules/qcae.md:61",
+   "subscale": "Online Simulation",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "15",
+   "block": "qcae",
+   "order": 15,
+   "text": "I sometimes try to understand my friends better by imagining how things look from their perspective.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "15"
+   },
+   "source": "docs/modules/qcae.md:62",
+   "subscale": "Online Simulation",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "16",
+   "block": "qcae",
+   "order": 16,
+   "text": "I can usually appreciate the other person's viewpoint, even if I do not agree with it.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "16"
+   },
+   "source": "docs/modules/qcae.md:64",
+   "subscale": "Online Simulation",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "17",
+   "block": "qcae",
+   "order": 17,
+   "text": "I sometimes find it difficult to see things from the \"other guy's\" point of view.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "17"
+   },
+   "source": "docs/modules/qcae.md:65",
+   "subscale": "Online Simulation",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "18",
+   "block": "qcae",
+   "order": 18,
+   "text": "Before I do something I try to consider how my friends will react to it.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "18"
+   },
+   "source": "docs/modules/qcae.md:66",
+   "subscale": "Online Simulation",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "19",
+   "block": "qcae",
+   "order": 19,
+   "text": "I find it easy to put myself in somebody else's shoes.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "19"
+   },
+   "source": "docs/modules/qcae.md:67",
+   "subscale": "Online Simulation",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "20",
+   "block": "qcae",
+   "order": 20,
+   "text": "I am happy when I am with a cheerful group and sad when the others are glum.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "20"
+   },
+   "source": "docs/modules/qcae.md:73",
+   "subscale": "Emotion Contagion",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "21",
+   "block": "qcae",
+   "order": 21,
+   "text": "It worries me when others are worrying and panicky.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "21"
+   },
+   "source": "docs/modules/qcae.md:74",
+   "subscale": "Emotion Contagion",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "22",
+   "block": "qcae",
+   "order": 22,
+   "text": "People I am with have a strong influence on my mood.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "22"
+   },
+   "source": "docs/modules/qcae.md:75",
+   "subscale": "Emotion Contagion",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "23",
+   "block": "qcae",
+   "order": 23,
+   "text": "I am inclined to get nervous when others around me seem to be nervous.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "23"
+   },
+   "source": "docs/modules/qcae.md:76",
+   "subscale": "Emotion Contagion",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "24",
+   "block": "qcae",
+   "order": 24,
+   "text": "I usually stay emotionally detached when watching a film.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "24"
+   },
+   "source": "docs/modules/qcae.md:80",
+   "subscale": "Peripheral Responsivity",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "25",
+   "block": "qcae",
+   "order": 25,
+   "text": "I am usually objective when I watch a film or play, and I don't often get completely caught up in it.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "25"
+   },
+   "source": "docs/modules/qcae.md:81",
+   "subscale": "Peripheral Responsivity",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "26",
+   "block": "qcae",
+   "order": 26,
+   "text": "I often get deeply involved with the feelings of a character in a film, play, or novel.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "26"
+   },
+   "source": "docs/modules/qcae.md:83",
+   "subscale": "Peripheral Responsivity",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "27",
+   "block": "qcae",
+   "order": 27,
+   "text": "It is hard for me to see why some things upset people so much.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "27"
+   },
+   "source": "docs/modules/qcae.md:84",
+   "subscale": "Peripheral Responsivity",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "28",
+   "block": "qcae",
+   "order": 28,
+   "text": "I often get emotionally involved with my friends' problems.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "28"
+   },
+   "source": "docs/modules/qcae.md:88",
+   "subscale": "Proximal Responsivity",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "29",
+   "block": "qcae",
+   "order": 29,
+   "text": "Friends talk to me about their problems as they say that I am very understanding.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "29"
+   },
+   "source": "docs/modules/qcae.md:89",
+   "subscale": "Proximal Responsivity",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "30",
+   "block": "qcae",
+   "order": 30,
+   "text": "It affects me very much when one of my friends seems upset.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "30"
+   },
+   "source": "docs/modules/qcae.md:90",
+   "subscale": "Proximal Responsivity",
+   "time_frame": "none stated (present tense)"
+  },
+  {
+   "id": "31",
+   "block": "qcae",
+   "order": 31,
+   "text": "I get very upset when I see someone cry.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "qcae",
+    "item": "31"
+   },
+   "source": "docs/modules/qcae.md:91",
+   "subscale": "Proximal Responsivity",
+   "time_frame": "none stated (present tense)"
+  }
+ ]
+}

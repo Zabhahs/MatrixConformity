@@ -61,7 +61,7 @@ EXAMS = {
 INSTRUMENTS_WITHOUT_ITEMS = [
     {"instrument": "SL-TDI (Singer-Loomis Type Deployment Inventory)", "module": "anima_animus",
      "what_is_in_repo": "Eight mode scales IS, ES, IN, EN, IT, ET, IF, EF; scored independently.",
-     "missing": "Item set, item count, response scale (proprietary, not in hand).",
+     "missing": "Item set, item count, response scale (not in hand).",
      "ref": "docs/modules/anima-animus.md:135-158"},
     {"instrument": "Anima / Animus stage item bank", "module": "anima_animus",
      "what_is_in_repo": "Four stages per figure and positive/negative face.",
@@ -193,10 +193,13 @@ PASQ_TIME = [
 ]
 
 
-def pasq_time(stem):
-    for pat, tf in PASQ_TIME:
-        if re.search(pat, stem):
-            return tf
+def pasq_time(stem, options=None):
+    # The stem decides; when it names no period, the options may (PASQ 57: "... in school
+    # subjects"). Decisions council, docs/audit/decisions-council/resolution.md §2 F.
+    for text in (stem, " ".join((options or {}).values())):
+        for pat, tf in PASQ_TIME:
+            if re.search(pat, text):
+                return tf
     return "now (none stated)"
 
 
@@ -220,7 +223,7 @@ def pasq_items(tags):
                     "options": it["options"], "source": it["source"], "response_scale": scale,
                     "reverse_keyed": None, "scoring": {"subscale": None,
                                                        "note": "scoring key not in repository"},
-                    "time_frame": pasq_time(it["stem"]),
+                    "time_frame": pasq_time(it["stem"], it["options"]),
                     "_proposed": tags.get(int(it["item"]), [])})
     return res
 

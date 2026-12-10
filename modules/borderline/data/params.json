@@ -1,0 +1,443 @@
+{
+  "status": "proposed",
+  "note": "Scoring parameters of the Borderline composite that the module documents leave open. Everything here is proposed and meant to be tuned. See docs/modules/borderline-scorer.md.",
+  "instrument_file": "instruments/borderline_pas.json",
+  "dsm": {
+    "count_threshold": 0.5,
+    "soir_weight_on_criterion_4": 0.2
+  },
+  "icd11": {
+    "pattern_from_dsm": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pattern_4_items": [
+      "icd11bp.1",
+      "icd11bp.2"
+    ],
+    "pattern_9_items": [
+      "dcs.9a",
+      "dcs.9b",
+      "icd11bp.3",
+      "icd11bp.4"
+    ],
+    "pattern_count_threshold": 0.5,
+    "borderline_pattern": "mean of the nine descriptors"
+  },
+  "bollas_slugs": {
+    "turbulence": "turbulence_as_primary_object",
+    "borderline_objects": "borderline_objects",
+    "widening_gyre": "widening_gyre",
+    "merger_through_affliction": "merger_through_affliction",
+    "fullness_emptiness": "fullness_and_emptiness",
+    "screen_objects": "screen_objects_and_the_contractual_false_self",
+    "vertiginous_self": "vertiginous_self",
+    "catastrophe_affinity": "catastrophe_affinity",
+    "retreat_and_return": "retreat_and_return"
+  },
+  "msi_bpd": {
+    "note": "Item order recalled from Zanarini et al. (2003): the DSM criterion each yes/no item reads. Stored beside dsm.count, not scored into it.",
+    "criteria": [
+      2,
+      5,
+      4,
+      6,
+      8,
+      9,
+      9,
+      7,
+      3,
+      1
+    ]
+  },
+  "lpfs_bf": {
+    "note": "LPFS-BF 2.0, 12 items scored 1-4; element items recalled from Weekers et al. (2019).",
+    "item_min": 1,
+    "item_max": 4,
+    "elements": {
+      "identity": [
+        1,
+        2,
+        3
+      ],
+      "self_direction": [
+        4,
+        5,
+        6
+      ],
+      "empathy": [
+        7,
+        8,
+        9
+      ],
+      "intimacy": [
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  "pid5bf": {
+    "note": "PID-5-BF, 25 items scored 0-3; domain items recalled from the APA scoring sheet.",
+    "item_min": 0,
+    "item_max": 3,
+    "domains": {
+      "negative_affectivity": [
+        8,
+        9,
+        10,
+        11,
+        15
+      ],
+      "detachment": [
+        4,
+        13,
+        14,
+        16,
+        18
+      ],
+      "antagonism": [
+        17,
+        19,
+        20,
+        22,
+        25
+      ],
+      "disinhibition": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "psychoticism": [
+        7,
+        12,
+        21,
+        23,
+        24
+      ]
+    },
+    "ampd_axes": [
+      "negative_affectivity",
+      "antagonism",
+      "disinhibition"
+    ]
+  },
+  "itq": {
+    "note": "ITQ, 18 items scored 0-4. Labels P1-P6 (PTSD), P7-P9 (PTSD impairment), C1-C6 (DSO), C7-C9 (DSO impairment); diagnostic rule recalled from Cloitre et al. (2018): an item is endorsed at 2 or more.",
+    "item_max": 4,
+    "endorsed_at": 2,
+    "dso": {
+      "affect_regulation": [
+        "C1",
+        "C2"
+      ],
+      "negative_self_concept": [
+        "C3",
+        "C4"
+      ],
+      "relationship_difficulty": [
+        "C5",
+        "C6"
+      ]
+    },
+    "ptsd_clusters": [
+      [
+        "P1",
+        "P2"
+      ],
+      [
+        "P3",
+        "P4"
+      ],
+      [
+        "P5",
+        "P6"
+      ]
+    ],
+    "ptsd_impairment": [
+      "P7",
+      "P8",
+      "P9"
+    ],
+    "dso_clusters": [
+      [
+        "C1",
+        "C2"
+      ],
+      [
+        "C3",
+        "C4"
+      ],
+      [
+        "C5",
+        "C6"
+      ]
+    ],
+    "dso_impairment": [
+      "C7",
+      "C8",
+      "C9"
+    ]
+  },
+  "screeners": {
+    "gad7": {
+      "state": "anxiety",
+      "items": 7,
+      "item_min": 0,
+      "item_max": 3
+    },
+    "phq9": {
+      "state": "depressive",
+      "items": 9,
+      "item_min": 0,
+      "item_max": 3
+    },
+    "desb": {
+      "state": "dissociative",
+      "items": 8,
+      "item_min": 0,
+      "item_max": 4
+    },
+    "bpni": {
+      "state": "narcissistic",
+      "items": 28,
+      "item_min": 0,
+      "item_max": 5
+    }
+  },
+  "paibor": {
+    "items": 24,
+    "item_min": 0,
+    "item_max": 3,
+    "reverse_scored": [
+      7,
+      12,
+      14,
+      19,
+      20,
+      24
+    ],
+    "high_group_total": 38
+  },
+  "features": {
+    "labels": {
+      "1": "Sudden mood shifts",
+      "2": "Attitude about self changes",
+      "3": "Stormy relationships",
+      "4": "Intense moods",
+      "5": "Chronic emptiness",
+      "6": "Let people know they've hurt me",
+      "7": "Steady mood (RS)",
+      "8": "Worry about people leaving",
+      "9": "People let me down",
+      "10": "Little control over anger",
+      "11": "Wonder about life",
+      "12": "Rarely lonely (RS)",
+      "13": "Do things impulsively",
+      "14": "Happy person (RS)",
+      "15": "Can't handle separation",
+      "16": "Mistakes in picking friends",
+      "17": "Hurt self when upset",
+      "18": "Can't express all of anger",
+      "19": "Don't get bored (RS)",
+      "20": "Stay friends with people (RS)",
+      "21": "Too impulsive",
+      "22": "Spend money easily",
+      "23": "Reckless person",
+      "24": "Careful about money (RS)"
+    },
+    "deficits": {
+      "emotion_dysregulation": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        14,
+        17,
+        18,
+        21,
+        22,
+        23,
+        24
+      ],
+      "interpersonal_problems": [
+        3,
+        6,
+        8,
+        9,
+        12,
+        15,
+        16,
+        20
+      ],
+      "self_identity": [
+        2,
+        5,
+        11,
+        19
+      ]
+    },
+    "centrality": {
+      "note": "Southward & Cheavens (2018) most central features. 'high' when the PAI-BOR total is 38 or more, 'low' below it, 'full' when no total is known.",
+      "central_weight": 2.0,
+      "other_weight": 1.0,
+      "high": [
+        12,
+        23,
+        21,
+        4
+      ],
+      "low": [
+        5,
+        4,
+        1,
+        14
+      ],
+      "full": [
+        5,
+        4,
+        1
+      ]
+    },
+    "mapped_from_free_items": {
+      "note": "Only the overlap groups docs/instruments/borderline-and-pas.md section 6.3 names. Used when no PAI-BOR score is given for the feature.",
+      "1": [
+        "dcs.6a"
+      ],
+      "4": [
+        "dcs.6a"
+      ],
+      "5": [
+        "dcs.7a",
+        "dcs.7b",
+        "bollas.9"
+      ],
+      "10": [
+        "dcs.8a",
+        "dcs.8b"
+      ]
+    },
+    "differential_discount_on_interpersonal": 0.25
+  },
+  "feeds": {
+    "primitive_strength": {
+      "E+": 1.0,
+      "I+": 1.0,
+      "R+": 1.0,
+      "F+": 1.0,
+      "A+": 1.0,
+      "U+": 1.0,
+      "E": 0.5,
+      "I": 0.5,
+      "R": 0.5,
+      "F": 0.5,
+      "A": 0.5,
+      "U": 0.5
+    },
+    "level_strength": {
+      "u+": 0.0,
+      "u": 0.3333,
+      "o": 0.5,
+      "c": 0.6667,
+      "c+": 1.0
+    },
+    "compensation_state": {
+      "none": 0.0,
+      "suppressed": 0.5,
+      "repressed": 1.0
+    },
+    "digit_symbol_episodic": {
+      "l+": 1.0,
+      "h+": 1.0,
+      "l": 0.0,
+      "m": 0.0,
+      "h": 0.0
+    },
+    "soir_default_scale": {
+      "aggregation": "average",
+      "form": "9-point"
+    },
+    "raadsr": {
+      "social_relatedness": {
+        "cut": 31,
+        "max": 117
+      },
+      "sensory_motor": {
+        "cut": 16,
+        "max": 60
+      }
+    },
+    "qcae": {
+      "emotion_contagion": [
+        4,
+        16
+      ],
+      "perspective_taking": [
+        10,
+        40
+      ],
+      "weight_on_empathy": 0.25,
+      "weight_on_intimacy": 0.25
+    }
+  },
+  "flags": {
+    "self_harm_positive": {
+      "key": "borderline.flags.self_harm_positive",
+      "items": [
+        "dcs.5a",
+        "dcs.5b"
+      ],
+      "positive_at": 1,
+      "note": "Positive when either item is answered at 1 (Rarely) or above. The response to a positive answer is left to the decisions council and the exam runner."
+    }
+  },
+  "key_members": {
+    "basis": "docs/visualizer/clarity-and-scene.md section 4.3 (proposed names). Replaced group by group by the members a rulings.json key ruling gives.",
+    "ampd": [
+      "identity",
+      "self_direction",
+      "empathy",
+      "intimacy",
+      "negative_affectivity",
+      "antagonism",
+      "disinhibition"
+    ],
+    "icd11": [
+      "severity",
+      "borderline_pattern"
+    ],
+    "cptsd": [
+      "affect_regulation",
+      "negative_self_concept",
+      "relationship_difficulty"
+    ],
+    "bollas": [
+      "turbulence_as_primary_object",
+      "borderline_objects",
+      "widening_gyre",
+      "merger_through_affliction",
+      "fullness_and_emptiness",
+      "screen_objects_and_the_contractual_false_self",
+      "vertiginous_self",
+      "catastrophe_affinity",
+      "retreat_and_return"
+    ],
+    "states": [
+      "anxiety",
+      "narcissistic",
+      "ptsd",
+      "cptsd",
+      "depressive",
+      "dissociative",
+      "autistic_overlap"
+    ]
+  }
+}

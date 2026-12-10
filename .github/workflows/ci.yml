@@ -45,3 +45,27 @@ jobs:
           for f in files: json.load(open(f))
           print(len(files), "JSON files parse")
           PY
+      - name: QCAE scorer tests
+        working-directory: modules
+        run: python -m unittest discover -s qcae/tests -t . -v
+      - name: SOI-R scorer tests
+        working-directory: modules
+        run: python -m unittest discover -s soir/tests -t . -v
+      - name: RAADS-R scorer tests
+        working-directory: modules
+        run: python -m unittest discover -s raadsr/tests -t . -v
+      - name: Tree audit tests
+        run: python -m unittest discover -s modules/structure/tests -v
+      - name: Anima / Animus scorer tests
+        working-directory: modules
+        run: |
+          python -m unittest discover -s anima_animus/tests -t . -v
+          python -m anima_animus score anima_animus/tests/fixtures/straight_man.json --profile --validate > /dev/null
+      - name: PAS scorer tests
+        working-directory: modules
+        run: python -m unittest discover -s pas/tests -t . -v
+      - name: Borderline scorer tests
+        working-directory: modules
+        run: |
+          python -m unittest discover -s borderline/tests -t . -v
+          python -m borderline score --answers borderline/tests/fixtures/answers_full.json --profile visualizer/samples/sample_full.json --validate > /dev/null

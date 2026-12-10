@@ -1,0 +1,182 @@
+"""The axis registry: every profile key, its type, range, unit, aggregation, retest semantics,
+module and Tree of Life station. Source data: registry/axes.json. sync() writes it into the store;
+Registry gives lookups and the typed encoding of values into the narrow value columns.
+"""
+import fnmatch
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+AXES_JSON = os.path.join(HERE, "registry", "axes.json")
+
+LEVEL_TYPES = ("ordinal", "categorical")
+
+
+class RegistryError(Exception):
+    pass
+
+
+def load_data(path=AXES_JSON):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def sync(conn, data=None):
+    """Insert or update stations, modules, axes and aliases from axes.json. Axis ids are kept.
+    Level lists may only grow at the end: stored values are level indexes."""
+    data = data or load_data()
+    cur = conn.cursor()
+    for s in data["stations"]:
+        cur.execute("INSERT INTO station (code, name, occupant) VALUES (?, ?, ?) "
+                    "ON CONFLICT (code) DO UPDATE SET name = excluded.name, occupant = excluded.occupant",
+                    (s["code"], s["name"], s.get("occupant")))
+    station_of = {}
+    for m in data["modules"]:
+        station_of[m["code"]] = m["station"]
+        cur.execute("INSERT INTO module (code, station, route, doc, retest_interval_days, default_confidence, "
+                    "half_life_days, items_total) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (code) DO UPDATE SET "
+                    "station = excluded.station, route = excluded.route, doc = excluded.doc, "
+                    "retest_interval_days = excluded.retest_interval_days, default_confidence = excluded.default_confidence, "
+                    "half_life_days = excluded.half_life_days, items_total = excluded.items_total",
+                    (m["code"], m["station"], m.get("route"), m.get("doc"), m.get("retest_interval_days"),
+                     m.get("default_confidence"), m.get("half_life_days"), m.get("items_total")))
+    existing = {r["key"]: r for r in conn.execute("SELECT key, levels FROM axis")}
+    for a in data["axes"]:
+        module = a["key"].split(".", 1)[0]
+        if module not in station_of:
+            raise RegistryError("axis %s: namespace %s is not a module in axes.json" % (a["key"], module))
+        levels = a.get("levels")
+        old = existing.get(a["key"])
+        if old is not None and old["levels"]:
+            ol = json.loads(old["levels"])
+            if levels is None or levels[:len(ol)] != ol:
+                raise RegistryError("axis %s: levels %s would change stored codes (was %s); write a migration"
+                                    % (a["key"], levels, ol))
+        row = (module, a.get("station") or station_of[module], a["type"], json.dumps(levels) if levels else None,
+               a.get("min"), a.get("max"), a.get("unit"), a.get("aggregation"), a.get("retest"), a.get("window"),
+               a.get("status", "sourced"), a.get("source"))
+        if old is None:
+            cur.execute("INSERT INTO axis (module, station, value_type, levels, min_value, max_value, unit, aggregation, "
+                        "retest, time_window, status, source, key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        row + (a["key"],))
+        else:
+            cur.execute("UPDATE axis SET module = ?, station = ?, value_type = ?, levels = ?, min_value = ?, max_value = ?, "
+                        "unit = ?, aggregation = ?, retest = ?, time_window = ?, status = ?, source = ? WHERE key = ?",
+                        row + (a["key"],))
+    for al in data.get("aliases", []):
+        aid = cur.execute("SELECT id FROM axis WHERE key = ?", (al["key"],)).fetchone()
+        if aid is None:
+            raise RegistryError("alias %s: no axis %s" % (al["alias"], al["key"]))
+        cur.execute("INSERT INTO axis_alias (alias, axis_id, source) VALUES (?, ?, ?) ON CONFLICT (alias) DO UPDATE "
+                    "SET axis_id = excluded.axis_id, source = excluded.source", (al["alias"], aid[0], al.get("source")))
+    conn.commit()
+
+
+class Axis:
+    __slots__ = ("id", "key", "module", "station", "type", "levels", "min", "max", "unit", "aggregation",
+                 "retest", "window", "status", "source")
+
+    def __init__(self, row):
+        self.id, self.key, self.module, self.station = row["id"], row["key"], row["module"], row["station"]
+        self.type = row["value_type"]
+        self.levels = json.loads(row["levels"]) if row["levels"] else None
+        self.min, self.max, self.unit = row["min_value"], row["max_value"], row["unit"]
+        self.aggregation, self.retest, self.window = row["aggregation"], row["retest"], row["time_window"]
+        self.status, self.source = row["status"], row["source"]
+
+    # ---- typed encoding into (num, txt, jsn) ---------------------------------------------
+    def encode(self, v):
+        if v is None:
+            return (None, None, None)
+        if self.type in LEVEL_TYPES and isinstance(v, str) and self.levels and v in self.levels:
+            return (self.levels.index(v), None, None)
+        if isinstance(v, bool):
+            return (int(v), None, None) if self.type == "boolean" else (None, None, _dumps(v))
+        if isinstance(v, (int, float)):
+            return (v, None, None) if self.type in ("integer", "number") else (None, None, _dumps(v))
+        if isinstance(v, str):
+            return (None, v, None)
+        return (None, None, _dumps(v))
+
+    def decode(self, num, txt, jsn):
+        if jsn is not None:
+            return json.loads(jsn)
+        if txt is not None:
+            return txt
+        if num is None:
+            return None
+        if self.type in LEVEL_TYPES:
+            return self.levels[int(num)]
+        if self.type == "boolean":
+            return bool(num)
+        if isinstance(num, float) and num.is_integer() and self.type in ("integer", "number"):
+            return int(num)
+        return num
+
+
+def _dumps(v):
+    return json.dumps(v, ensure_ascii=False, separators=(",", ":"), sort_keys=False)
+
+
+def _infer_type(v):
+    if isinstance(v, bool):
+        return "boolean"
+    if isinstance(v, int):
+        return "integer"
+    if isinstance(v, float):
+        return "number"
+    if isinstance(v, str):
+        return "text"
+    if isinstance(v, list):
+        return "list"
+    return "object"
+
+
+class Registry:
+    """In-memory view of the axis table, with alias resolution and auto-registration."""
+
+    def __init__(self, conn, data=None):
+        self.conn = conn
+        self.data = data or load_data()
+        self.families = self.data.get("families", [])
+        self.modules = {r["code"]: dict(r) for r in conn.execute("SELECT * FROM module")}
+        self.by_key, self.by_id = {}, {}
+        for r in conn.execute("SELECT * FROM axis ORDER BY id"):
+            self._add(Axis(r))
+        self.alias = {r["alias"]: self.by_id[r["axis_id"]].key
+                      for r in conn.execute("SELECT alias, axis_id FROM axis_alias")}
+        self.warnings = []
+
+    def _add(self, a):
+        self.by_key[a.key] = a
+        self.by_id[a.id] = a
+
+    def canonical(self, key):
+        return self.alias.get(key, key)
+
+    def get(self, key, value=None, register=True):
+        """Axis for key (aliases resolved). An unknown key in a known module is registered from its
+        family (status proposed) or, failing that, with a type inferred from the value (unregistered)."""
+        key = self.canonical(key)
+        a = self.by_key.get(key)
+        if a is not None or not register:
+            return a
+        module = key.split(".", 1)[0]
+        if module not in self.modules:
+            raise RegistryError("key %s: namespace %s is not a module of the profile" % (key, module))
+        fam = next((f for f in self.families if fnmatch.fnmatchcase(key, f["pattern"])), None)
+        if fam:
+            typ, levels, status = fam["type"], fam.get("levels"), "proposed"
+            source, unit = "auto-registered from family %s" % fam["pattern"], fam.get("unit")
+        else:
+            typ, levels, status = _infer_type(value), None, "unregistered"
+            source, unit = "auto-registered at ingest; not in registry/axes.json", None
+        self.conn.execute("INSERT INTO axis (key, module, station, value_type, levels, unit, retest, status, source) "
+                          "VALUES (?, ?, ?, ?, ?, ?, 'none', ?, ?)",
+                          (key, module, self.modules[module]["station"], typ,
+                           json.dumps(levels) if levels else None, unit, status, source))
+        r = self.conn.execute("SELECT * FROM axis WHERE key = ?", (key,)).fetchone()
+        a = Axis(r)
+        self._add(a)
+        self.warnings.append("registered %s as %s (%s)" % (key, typ, status))
+        return a

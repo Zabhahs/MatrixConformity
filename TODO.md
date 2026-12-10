@@ -20,18 +20,11 @@ or tested there is listed under "Modules to code".
 | Visualizer maps and schemas | validation only | CI validates samples | Needs the resolver and renderer (see §3) |
 | Shaders | compile in headless Chromium | no | Shader compile check in CI (Playwright) |
 | UI prototype (`ui/prototype/`) | static, opens from disk | no | **Owner:** turn on GitHub Pages (Pages on a private repo needs a paid plan) |
-| AstroFAIT armillary | `render.sh` with a local build | no | Needs the Astrolog source and ephemeris in CI; licence decision first (§2) |
-| Jyotish engine | builds with AstroFAIT supplied | no | Same as above; then a workflow that takes birth data and returns `jyotish.*` |
+| AstroFAIT armillary | `render.sh` with a local build | no | Needs the Astrolog source and ephemeris in CI |
+| Jyotish engine | builds with AstroFAIT supplied | no | Astrolog source and ephemeris in CI; then a workflow that takes birth data and returns `jyotish.*` |
 | PASF knowledgebase builder | synthetic mirror only | no | Decide whether a CI run against pasf.org is wanted |
 
 ## 2. Open decisions for the owner
-
-### Licensing and access
-- [ ] **Swiss Ephemeris licence**: AGPL (then the project is AGPL when distributed) or the paid professional licence. Astrolog is GPL v2+ and needs credits. The repo has no LICENSE file. (`docs/visualizer/astrofait-render.md`)
-- [ ] **PASQ**: ask PASF for the Primitive and Basic scoring keys and permission to use the item text. The key is server-side (`iairesult.php`, `iairesultb.php`) and isn't public. (`docs/instruments/borderline-and-pas.md`)
-- [ ] **PAI-BOR**: buy a PAR licence, or use the free alternatives drafted (MSI-BPD, LPFS-BF 2.0, PID-5-BF, PDS-ICD-11, ITQ). (`docs/instruments/borderline-and-pas.md`)
-- [ ] **SL-TDI**: proprietary; find a licence or a replacement (24-item type-mode set drafted). (`docs/instruments/jungian.md`)
-- [ ] Licence statements from memory need checking; publisher sites were blocked from this session. (`docs/instruments/borderline-and-pas.md`)
 
 ### Structure (Tree of Life), from `docs/audit/council/resolution.md`
 - [ ] Ratify the Ari-tree station table (all three council members agree on every station).
@@ -69,10 +62,9 @@ or tested there is listed under "Modules to code".
 - [ ] Journal key names disagree: `journal.word_count` against `journal.words` / `entries_count`.
 
 ### Display and product
-- [ ] Profile JSON export holds every score. Should exports follow the no-numbers rule? (`docs/ui/frutiger-aero.md` §6)
+- [x] Profile JSON export may carry the scores (owner, 2026-12-10).
+- [ ] Accounts: Google OAuth and Apple OAuth (owner, 2026-12-10). Birth place via a geocoding service.
 - [ ] Words and pearl counts for magnitudes are the prototype's own bands; ratify. (`docs/ui/frutiger-aero.md`)
-- [ ] Consent and retention terms; accounts; the observer flow.
-- [ ] Geocoding service for birth place.
 - [ ] Chat intake consumer (the analysis tool) and an `intake.*` profile namespace.
 - [ ] `docs/modules/intake.md` against the code: resolve minimum length, Facebook reaction time, bracketed timestamps.
 
@@ -93,11 +85,9 @@ Specified but not code (no scorer, nothing to test on GitHub):
 - [ ] **Write-up engine**: no templates yet.
 - [ ] **Exam runner backend**: the prototype's exam screens with real storage, ask-once and divergence text boxes wired to `modules/consistency`.
 - [ ] **Jyotish driver outputs**: RAMC/MC and planetary latitudes, so the skybox stops approximating ecliptic tilt and lagna azimuth (`docs/visualizer/astrofait-render.md`).
-- [ ] **AstroFAIT widget**: daily armillary PNG (phone widget) and zoom-out view.
 - [ ] **Instrument item banks into exams**: `modules/instruments/jungian.json` (68 items), `borderline_pas.json` (73 items). All are drafts without validation; pilot sizes are in the documents.
-- [ ] 39 insight rules wait on module values that don't exist yet (`docs/modules/insights.md`).
+- [ ] **Review once all agents are done:** 39 insight rules wait on module values that don't exist yet (`docs/modules/insights.md`); list which module values are still missing afterwards.
 
 ## 4. Housekeeping
 - [x] Update `docs/system-map.html` and `docs/ARCHITECTURE.md` with the new modules, then republish the artifact.
-- [ ] PASQ client files (`pasq*.js`, `pasq*.htm`) are kept outside the repo: PASF copyright, no reuse licence.
 - [ ] `modules/consistency/registry/items.json` records doc line numbers, so any edit to a module doc fails CI until `python3 -m consistency build` is rerun (from `modules/`).

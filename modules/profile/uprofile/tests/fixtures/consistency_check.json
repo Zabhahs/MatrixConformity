@@ -1,0 +1,342 @@
+{
+ "observation": {
+  "instrument": "consistency",
+  "instrument_version": "1",
+  "observed_at": "2026-11-28T12:10:00Z",
+  "confidence": 0.0189,
+  "retake_count": 0,
+  "rater": "computed",
+  "source": "computed",
+  "items_answered": 15,
+  "items_total": 123
+ },
+ "values": {
+  "consistency.severity": 0.0,
+  "consistency.score.total": 1.0,
+  "consistency.score.qcae": 1.0,
+  "consistency.score.raadsr": 1.0,
+  "consistency.divergences": [],
+  "consistency.count": 0,
+  "consistency.unexplained": 0,
+  "consistency.asked_once": [],
+  "consistency.compared": 1
+ },
+ "extra": {
+  "comparisons": [
+   {
+    "id": "qcae7-raadsr68",
+    "relation": "near-identical",
+    "level": "wording",
+    "construct": "detecting_said_vs_meant",
+    "status": "proposed",
+    "decision": "ask_both",
+    "items": [
+     {
+      "exam": "qcae",
+      "item": "7",
+      "answer": 1,
+      "answer_label": "Strongly disagree",
+      "normalised": 0.0,
+      "at": null,
+      "flip": false,
+      "text": "I can pick up quickly if someone says one thing but means another."
+     },
+     {
+      "exam": "raadsr",
+      "item": "68",
+      "answer": "never",
+      "answer_label": "Never true",
+      "normalised": 0.0,
+      "at": "2026-11-21T19:00:00Z",
+      "flip": false,
+      "footing": "now",
+      "text": "I can tell when someone says one thing but means something else."
+     }
+    ],
+    "magnitude": 0.0,
+    "threshold": 0.5,
+    "weight": 1.0,
+    "flagged": false,
+    "interval_days": null,
+    "long_interval": false
+   }
+  ],
+  "skipped": [
+   {
+    "id": "qcae8-raadsr44",
+    "skipped": "raadsr.44: not answered"
+   },
+   {
+    "id": "qcae19-raadsr6",
+    "skipped": "qcae.19: not answered"
+   },
+   {
+    "id": "qcae17-raadsr6",
+    "skipped": "qcae.17: not answered"
+   },
+   {
+    "id": "qcae19-raadsr15",
+    "skipped": "qcae.19: not answered; raadsr.15: not answered"
+   },
+   {
+    "id": "qcae26-raadsr38",
+    "skipped": "qcae.26: not answered; raadsr.38: not answered"
+   },
+   {
+    "id": "qcae24-raadsr38",
+    "skipped": "qcae.24: not answered; raadsr.38: not answered"
+   },
+   {
+    "id": "qcae4-raadsr25",
+    "skipped": "raadsr.25: not answered"
+   },
+   {
+    "id": "qcae27-raadsr25",
+    "skipped": "qcae.27: not answered; raadsr.25: not answered"
+   },
+   {
+    "id": "qcae6-raadsr28",
+    "skipped": "raadsr.28: not answered"
+   },
+   {
+    "id": "qcae2-raadsr45",
+    "skipped": "raadsr.45: not answered"
+   },
+   {
+    "id": "qcae9-raadsr60",
+    "skipped": "raadsr.60: not answered"
+   },
+   {
+    "id": "qcae3-raadsr3",
+    "skipped": "raadsr.3: not answered"
+   },
+   {
+    "id": "qcae10-raadsr37",
+    "skipped": "raadsr.37: not answered"
+   },
+   {
+    "id": "qcae29-raadsr37",
+    "skipped": "qcae.29: not answered; raadsr.37: not answered"
+   },
+   {
+    "id": "qcae29-raadsr48",
+    "skipped": "qcae.29: not answered; raadsr.48: not answered"
+   },
+   {
+    "id": "raadsr1-37-53",
+    "skipped": "raadsr.37: not answered; raadsr.53: not answered"
+   },
+   {
+    "id": "raadsr6-15",
+    "skipped": "raadsr.15: not answered"
+   },
+   {
+    "id": "raadsr33-62",
+    "skipped": "raadsr.33: not answered; raadsr.62: not answered"
+   },
+   {
+    "id": "raadsr62-49",
+    "skipped": "raadsr.62: not answered; raadsr.49: not answered"
+   },
+   {
+    "id": "raadsr36-57",
+    "skipped": "raadsr.36: not answered; raadsr.57: not answered"
+   },
+   {
+    "id": "raadsr19-29",
+    "skipped": "raadsr.19: not answered; raadsr.29: not answered"
+   },
+   {
+    "id": "raadsr34-46-71",
+    "skipped": "raadsr.34: not answered; raadsr.46: not answered; raadsr.71: not answered"
+   },
+   {
+    "id": "raadsr23-47",
+    "skipped": "raadsr.23: not answered; raadsr.47: not answered"
+   },
+   {
+    "id": "raadsr26-21",
+    "skipped": "raadsr.26: not answered; raadsr.21: not answered"
+   },
+   {
+    "id": "raadsr26-72",
+    "skipped": "raadsr.26: not answered; raadsr.72: not answered"
+   },
+   {
+    "id": "raadsr43-72",
+    "skipped": "raadsr.43: not answered; raadsr.72: not answered"
+   },
+   {
+    "id": "raadsr11-77",
+    "skipped": "raadsr.11: not answered; raadsr.77: not answered"
+   },
+   {
+    "id": "raadsr61-69",
+    "skipped": "raadsr.61: not answered; raadsr.69: not answered"
+   },
+   {
+    "id": "raadsr30-63",
+    "skipped": "raadsr.30: not answered; raadsr.63: not answered"
+   },
+   {
+    "id": "raadsr24-56",
+    "skipped": "raadsr.24: not answered; raadsr.56: not answered"
+   },
+   {
+    "id": "raadsr32-50",
+    "skipped": "raadsr.32: not answered; raadsr.50: not answered"
+   },
+   {
+    "id": "raadsr7-66",
+    "skipped": "raadsr.7: not answered; raadsr.66: not answered"
+   },
+   {
+    "id": "raadsr27-7",
+    "skipped": "raadsr.27: not answered; raadsr.7: not answered"
+   },
+   {
+    "id": "raadsr68-27",
+    "skipped": "raadsr.27: not answered"
+   },
+   {
+    "id": "raadsr44-45",
+    "skipped": "raadsr.44: not answered; raadsr.45: not answered"
+   },
+   {
+    "id": "raadsr25-28",
+    "skipped": "raadsr.25: not answered; raadsr.28: not answered"
+   },
+   {
+    "id": "raadsr58-23",
+    "skipped": "raadsr.58: not answered; raadsr.23: not answered"
+   },
+   {
+    "id": "raadsr5-64",
+    "skipped": "raadsr.5: not answered; raadsr.64: not answered"
+   },
+   {
+    "id": "raadsr20-22-54",
+    "skipped": "raadsr.22: not answered; raadsr.54: not answered"
+   },
+   {
+    "id": "raadsr18-48",
+    "skipped": "raadsr.18: not answered; raadsr.48: not answered"
+   },
+   {
+    "id": "raadsr73-67",
+    "skipped": "raadsr.73: not answered; raadsr.67: not answered"
+   },
+   {
+    "id": "qcae17-19",
+    "skipped": "qcae.19: not answered; qcae.17: not answered"
+   },
+   {
+    "id": "qcae13-19",
+    "skipped": "qcae.19: not answered; qcae.13: not answered"
+   },
+   {
+    "id": "qcae15-19",
+    "skipped": "qcae.19: not answered; qcae.15: not answered"
+   },
+   {
+    "id": "qcae24-26",
+    "skipped": "qcae.26: not answered; qcae.24: not answered"
+   },
+   {
+    "id": "qcae25-26",
+    "skipped": "qcae.26: not answered; qcae.25: not answered"
+   },
+   {
+    "id": "qcae24-25",
+    "skipped": "qcae.24: not answered; qcae.25: not answered"
+   },
+   {
+    "id": "qcae21-23",
+    "skipped": "qcae.21: not answered; qcae.23: not answered"
+   },
+   {
+    "id": "qcae30-31",
+    "skipped": "qcae.30: not answered; qcae.31: not answered"
+   },
+   {
+    "id": "qcae11-16",
+    "skipped": "qcae.11: not answered; qcae.16: not answered"
+   },
+   {
+    "id": "qcae14-18",
+    "skipped": "qcae.14: not answered; qcae.18: not answered"
+   },
+   {
+    "id": "qcae_cognitive-raadsr_social_relatedness",
+    "skipped": "qcae.scale: 10 of 19 items answered; raadsr.scale: 5 of 39 items answered"
+   }
+  ],
+  "filled_responses": {
+   "qcae": {
+    "1": {
+     "answer": 4,
+     "at": null
+    },
+    "2": {
+     "answer": 3,
+     "at": null
+    },
+    "3": {
+     "answer": 4,
+     "at": null
+    },
+    "4": {
+     "answer": 4,
+     "at": null
+    },
+    "5": {
+     "answer": 3,
+     "at": null
+    },
+    "6": {
+     "answer": 4,
+     "at": null
+    },
+    "7": {
+     "answer": 1,
+     "at": null
+    },
+    "8": {
+     "answer": 4,
+     "at": null
+    },
+    "9": {
+     "answer": 3,
+     "at": null
+    },
+    "10": {
+     "answer": 4,
+     "at": null
+    }
+   },
+   "raadsr": {
+    "1": {
+     "answer": "now_and_young",
+     "at": "2026-11-21T19:00:00Z"
+    },
+    "6": {
+     "answer": "never",
+     "at": "2026-11-21T19:00:00Z"
+    },
+    "8": {
+     "answer": "only_now",
+     "at": "2026-11-21T19:00:00Z"
+    },
+    "20": {
+     "answer": "only_young",
+     "at": "2026-11-21T19:00:00Z",
+     "before_16": true
+    },
+    "68": {
+     "answer": "never",
+     "at": "2026-11-21T19:00:00Z"
+    }
+   }
+  }
+ }
+}

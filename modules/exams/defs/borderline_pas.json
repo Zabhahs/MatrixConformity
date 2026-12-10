@@ -1,0 +1,1629 @@
+{
+ "format": "exam-definition/1",
+ "id": "borderline_pas",
+ "title": "Borderline and PAS draft blocks",
+ "short_title": "Borderline / PAS drafts",
+ "module": "borderline",
+ "registry_exam": null,
+ "status": "draft",
+ "sources": [
+  "docs/instruments/borderline-and-pas.md",
+  "modules/instruments/borderline_pas.json"
+ ],
+ "generated_by": "python -m exams build (modules/exams/build.py)",
+ "note": "Each block can be administered on its own; pasqbs needs the subject's primitive PAS poles for its fills, ptarousal supplements the QCAE.",
+ "kind": "questionnaire",
+ "instructions": null,
+ "response_formats": {
+  "freq5_2y": {
+   "type": "likert",
+   "points": 5,
+   "min": 0,
+   "max": 4,
+   "options": [
+    {
+     "value": 0,
+     "label": "Never"
+    },
+    {
+     "value": 1,
+     "label": "Rarely"
+    },
+    {
+     "value": 2,
+     "label": "Sometimes"
+    },
+    {
+     "value": 3,
+     "label": "Often"
+    },
+    {
+     "value": 4,
+     "label": "Very often"
+    }
+   ],
+   "direction": "4 = Very often",
+   "values_in_repo": true,
+   "consistency_scale": null,
+   "time_frame": "the past two years",
+   "stem": "Over the past two years, how often has this been true of you?"
+  },
+  "agree5": {
+   "type": "likert",
+   "points": 5,
+   "min": 1,
+   "max": 5,
+   "options": [
+    {
+     "value": 1,
+     "label": "Strongly disagree"
+    },
+    {
+     "value": 2,
+     "label": "Disagree"
+    },
+    {
+     "value": 3,
+     "label": "Neither agree nor disagree"
+    },
+    {
+     "value": 4,
+     "label": "Agree"
+    },
+    {
+     "value": 5,
+     "label": "Strongly agree"
+    }
+   ],
+   "direction": "5 = Strongly agree",
+   "values_in_repo": true,
+   "consistency_scale": null,
+   "time_frame": "in general, as an adult",
+   "stem": "How far do you agree with each statement?"
+  },
+  "qcae4": {
+   "type": "likert",
+   "points": 4,
+   "min": 1,
+   "max": 4,
+   "options": [
+    {
+     "value": 1,
+     "label": "Strongly disagree"
+    },
+    {
+     "value": 2,
+     "label": "Slightly disagree"
+    },
+    {
+     "value": 3,
+     "label": "Slightly agree"
+    },
+    {
+     "value": 4,
+     "label": "Strongly agree"
+    }
+   ],
+   "direction": "4 = Strongly agree",
+   "values_in_repo": true,
+   "consistency_scale": null,
+   "time_frame": "in general",
+   "stem": "How far do you agree with each statement? (QCAE anchors, docs/modules/qcae.md:34)"
+  }
+ },
+ "blocks": [
+  {
+   "id": "dcs",
+   "title": "DSM-5-TR Criterion Severity supplement",
+   "order": 1,
+   "respondent": "subject",
+   "status": "draft",
+   "instructions": "Over the past two years, how often has this been true of you?",
+   "items": [
+    "dcs.1a",
+    "dcs.1b",
+    "dcs.2a",
+    "dcs.2b",
+    "dcs.3a",
+    "dcs.3b",
+    "dcs.4a",
+    "dcs.4b",
+    "dcs.5a",
+    "dcs.5b",
+    "dcs.6a",
+    "dcs.6b",
+    "dcs.7a",
+    "dcs.7b",
+    "dcs.8a",
+    "dcs.8b",
+    "dcs.9a",
+    "dcs.9b"
+   ],
+   "scoring_ref": {
+    "rule": "borderline.dsm.k = (item k.a + item k.b) / 8, range 0-1. borderline.dsm.count = number of k with borderline.dsm.k >= 0.5 (proposed threshold: both items at 'Sometimes' or above on average). The MSI-BPD yes count (0-10) is stored beside it for comparison. Section 7 feeds (soir.behavior, soir.desire_behavior_gap on criterion 4) combine with dsm.4 as the module's feed states decide; no weight is set here.",
+    "status": "proposed"
+   },
+   "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation)."
+  },
+  {
+   "id": "icd11bp",
+   "title": "ICD-11 Borderline pattern supplement",
+   "order": 2,
+   "respondent": "subject",
+   "status": "draft",
+   "instructions": "Over the past two years, how often has this been true of you?",
+   "items": [
+    "icd11bp.1",
+    "icd11bp.2",
+    "icd11bp.3",
+    "icd11bp.4"
+   ],
+   "scoring_ref": {
+    "rule": "borderline.icd11.pattern.k = borderline.dsm.k for k in 1, 2, 3, 5, 6, 7, 8. borderline.icd11.pattern.4 = (icd11bp.1 + icd11bp.2) / 8. borderline.icd11.pattern.9 = (dcs.9a + dcs.9b + icd11bp.3 + icd11bp.4) / 16. borderline.icd11.pattern.count = number of descriptors >= 0.5. borderline.icd11.severity = the PDS-ICD-11 total as its authors score it (sub-keys under borderline.icd11.* are proposed names).",
+    "status": "proposed"
+   },
+   "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation)."
+  },
+  {
+   "id": "bollas",
+   "title": "Borderline Desire Scale (Bollas constructs)",
+   "order": 3,
+   "respondent": "subject",
+   "status": "draft",
+   "instructions": "How far do you agree with each statement?",
+   "items": [
+    "bollas.1",
+    "bollas.2",
+    "bollas.3",
+    "bollas.4",
+    "bollas.5",
+    "bollas.6",
+    "bollas.7",
+    "bollas.8",
+    "bollas.9",
+    "bollas.10",
+    "bollas.11",
+    "bollas.12",
+    "bollas.13",
+    "bollas.14",
+    "bollas.15",
+    "bollas.16",
+    "bollas.17",
+    "bollas.18"
+   ],
+   "scoring_ref": {
+    "rule": "Reverse items keyed '-' (6 - x). borderline.bollas.<construct> = (mean of its two items - 1) / 4, range 0-1. borderline.bollas.total = mean of the nine construct scores. The construct slugs under borderline.bollas.* are proposed names taken from docs/modules/borderline.md section 1.",
+    "status": "proposed"
+   },
+   "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation)."
+  },
+  {
+   "id": "pasqbs",
+   "title": "PASQ Basic-level supplement: suppressed or repressed Compensation",
+   "order": 4,
+   "respondent": "subject",
+   "status": "draft",
+   "instructions": "How far do you agree with each statement?",
+   "items": [
+    "pasqbs.1",
+    "pasqbs.2",
+    "pasqbs.3",
+    "pasqbs.4",
+    "pasqbs.5",
+    "pasqbs.6",
+    "pasqbs.7",
+    "pasqbs.8",
+    "pasqbs.9",
+    "pasqbs.10",
+    "pasqbs.11",
+    "pasqbs.12"
+   ],
+   "scoring_ref": {
+    "rule": "Each item is shown with {natural} and {acquired} filled from the subject's primitive pole on that dimension (fills below). Per dimension: awareness Aw = (mean of the two 'awareness' items - 1) / 4; defended tension T = (mean of the two 'defended_tension' items - 1) / 4. If pas.<dim>.compensation is u or u+: compensation_state = none. Otherwise: repressed if Aw < 0.5 and T >= 0.5; suppressed in every other case. compensation_state is a proposed key (docs/index/dimensions.md section 6 item 8 records that OBJECTIVE's none / suppressed / repressed has no key in docs/modules/pas.md).",
+    "status": "proposed"
+   },
+   "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation)."
+  },
+  {
+   "id": "pasqc",
+   "title": "PAS Contact-level inventory (Modification)",
+   "order": 5,
+   "respondent": "subject",
+   "status": "draft",
+   "instructions": "How far do you agree with each statement?",
+   "items": [
+    "pasqc.1",
+    "pasqc.2",
+    "pasqc.3",
+    "pasqc.4",
+    "pasqc.5",
+    "pasqc.6",
+    "pasqc.7",
+    "pasqc.8",
+    "pasqc.9",
+    "pasqc.10",
+    "pasqc.11",
+    "pasqc.12",
+    "pasqc.13",
+    "pasqc.14",
+    "pasqc.15"
+   ],
+   "scoring_ref": {
+    "rule": "Reverse items keyed '-' (6 - x). Per dimension M = (mean of its four items - 1) / 4, range 0-1. Symbol: M < 0.25 -> u+; 0.25 <= M < 0.50 -> u; 0.50 <= M < 0.75 -> c; M >= 0.75 -> c+. Modification is read in the same direction for both poles of each dimension (Information and Comprehension high = modified for both poles; Object Assembly low = modified for both poles; knowledgebase/pasf/wechsler.php.md), so the items need no pole fill. pas.contact_stability (proposed key) = 1 - (mean of pasqc.13-15 after reversal - 1) / 4; it serves the borderline feed pas.contact ('stability of the Contact level').",
+    "status": "proposed"
+   },
+   "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation)."
+  },
+  {
+   "id": "ptarousal",
+   "title": "Perspective Taking Under Arousal",
+   "order": 6,
+   "respondent": "subject",
+   "status": "draft",
+   "instructions": "How far do you agree with each statement? (QCAE anchors, docs/modules/qcae.md:34)",
+   "items": [
+    "ptarousal.1",
+    "ptarousal.2",
+    "ptarousal.3",
+    "ptarousal.4",
+    "ptarousal.5",
+    "ptarousal.6"
+   ],
+   "scoring_ref": {
+    "rule": "Reverse items keyed '-' (5 - x). Instability = (mean of six items - 1) / 3, range 0-1. qcae.perspective_taking_stability (proposed key) = 1 - instability. A second, item-free reading is the spread of qcae.perspective_taking across retakes; both are reported.",
+    "status": "proposed"
+   },
+   "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation)."
+  }
+ ],
+ "items": [
+  {
+   "id": "dcs.1a",
+   "block": "dcs",
+   "order": 1,
+   "text": "When I thought someone close to me might leave, I did desperate things to keep them.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_1",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.1",
+   "construct": "DSM-5-TR criterion 1: Frantic efforts to avoid abandonment"
+  },
+  {
+   "id": "dcs.1b",
+   "block": "dcs",
+   "order": 2,
+   "text": "The thought of being left by someone I depend on filled me with panic.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_1",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.1",
+   "construct": "DSM-5-TR criterion 1: Frantic efforts to avoid abandonment"
+  },
+  {
+   "id": "dcs.2a",
+   "block": "dcs",
+   "order": 3,
+   "text": "My view of someone close to me swung between thinking they were wonderful and thinking they were awful.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_2",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.2",
+   "construct": "DSM-5-TR criterion 2: Unstable, intense relationships (idealisation and devaluation)"
+  },
+  {
+   "id": "dcs.2b",
+   "block": "dcs",
+   "order": 4,
+   "text": "My close relationships went through intense ups and downs.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_2",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.2",
+   "construct": "DSM-5-TR criterion 2: Unstable, intense relationships (idealisation and devaluation)"
+  },
+  {
+   "id": "dcs.3a",
+   "block": "dcs",
+   "order": 5,
+   "text": "My sense of who I am changed sharply from one period to the next.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_3",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.3",
+   "construct": "DSM-5-TR criterion 3: Identity disturbance"
+  },
+  {
+   "id": "dcs.3b",
+   "block": "dcs",
+   "order": 6,
+   "text": "I was unsure what I really valued or wanted from my life.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_3",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.3",
+   "construct": "DSM-5-TR criterion 3: Identity disturbance"
+  },
+  {
+   "id": "dcs.4a",
+   "block": "dcs",
+   "order": 7,
+   "text": "I acted on impulse in ways that harmed me, for example with money, sex, alcohol or drugs, driving, or eating.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_4",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.4",
+   "construct": "DSM-5-TR criterion 4: Self-damaging impulsivity"
+  },
+  {
+   "id": "dcs.4b",
+   "block": "dcs",
+   "order": 8,
+   "text": "I did things on the spur of the moment that I regretted soon after.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_4",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.4",
+   "construct": "DSM-5-TR criterion 4: Self-damaging impulsivity"
+  },
+  {
+   "id": "dcs.5a",
+   "block": "dcs",
+   "order": 9,
+   "text": "I hurt myself on purpose when I was upset.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_5",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.5",
+   "construct": "DSM-5-TR criterion 5: Recurrent suicidal behaviour or self-harm"
+  },
+  {
+   "id": "dcs.5b",
+   "block": "dcs",
+   "order": 10,
+   "text": "I thought about, threatened or attempted ending my life.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_5",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.5",
+   "construct": "DSM-5-TR criterion 5: Recurrent suicidal behaviour or self-harm"
+  },
+  {
+   "id": "dcs.6a",
+   "block": "dcs",
+   "order": 11,
+   "text": "My mood changed sharply within a few hours in reaction to what was happening around me.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_6",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.6",
+   "construct": "DSM-5-TR criterion 6: Affective instability"
+  },
+  {
+   "id": "dcs.6b",
+   "block": "dcs",
+   "order": 12,
+   "text": "I had spells of intense sadness, irritability or anxiety that lasted hours rather than days.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_6",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.6",
+   "construct": "DSM-5-TR criterion 6: Affective instability"
+  },
+  {
+   "id": "dcs.7a",
+   "block": "dcs",
+   "order": 13,
+   "text": "I felt empty inside.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_7",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.7",
+   "construct": "DSM-5-TR criterion 7: Chronic emptiness"
+  },
+  {
+   "id": "dcs.7b",
+   "block": "dcs",
+   "order": 14,
+   "text": "I felt a hollowness that nothing seemed to fill.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_7",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.7",
+   "construct": "DSM-5-TR criterion 7: Chronic emptiness"
+  },
+  {
+   "id": "dcs.8a",
+   "block": "dcs",
+   "order": 15,
+   "text": "My anger was stronger than the situation called for.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_8",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.8",
+   "construct": "DSM-5-TR criterion 8: Inappropriate, intense anger"
+  },
+  {
+   "id": "dcs.8b",
+   "block": "dcs",
+   "order": 16,
+   "text": "I had trouble controlling my temper.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_8",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.8",
+   "construct": "DSM-5-TR criterion 8: Inappropriate, intense anger"
+  },
+  {
+   "id": "dcs.9a",
+   "block": "dcs",
+   "order": 17,
+   "text": "When I was under stress, I became suspicious that people were against me.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_9",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.9",
+   "construct": "DSM-5-TR criterion 9: Stress-related paranoia or dissociation"
+  },
+  {
+   "id": "dcs.9b",
+   "block": "dcs",
+   "order": 18,
+   "text": "When I was under stress, I felt unreal, cut off from myself, or as if things around me were not real.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "criterion_9",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.dsm.9",
+   "construct": "DSM-5-TR criterion 9: Stress-related paranoia or dissociation"
+  },
+  {
+   "id": "icd11bp.1",
+   "block": "icd11bp",
+   "order": 1,
+   "text": "When I was very upset, I acted before I thought.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "descriptor_4",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.icd11.pattern.4",
+   "construct": "ICD-11 Borderline pattern descriptor 4"
+  },
+  {
+   "id": "icd11bp.2",
+   "block": "icd11bp",
+   "order": 2,
+   "text": "Things I did in moments of intense distress caused me serious problems later.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "descriptor_4",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.icd11.pattern.4",
+   "construct": "ICD-11 Borderline pattern descriptor 4"
+  },
+  {
+   "id": "icd11bp.3",
+   "block": "icd11bp",
+   "order": 3,
+   "text": "When my feelings were running very high, I heard, saw or sensed things that other people did not.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "descriptor_9",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.icd11.pattern.9",
+   "construct": "ICD-11 Borderline pattern descriptor 9"
+  },
+  {
+   "id": "icd11bp.4",
+   "block": "icd11bp",
+   "order": 4,
+   "text": "When my feelings were running very high, I became convinced of things about people that I later realised were not true.",
+   "text_kind": "item wording",
+   "response_format": "freq5_2y",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "descriptor_9",
+   "time_frame": "the past two years",
+   "profile_key": "borderline.icd11.pattern.9",
+   "construct": "ICD-11 Borderline pattern descriptor 9"
+  },
+  {
+   "id": "bollas.1",
+   "block": "bollas",
+   "order": 1,
+   "text": "When things are calm between me and the people close to me, I find myself stirring something up.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "turbulence",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.turbulence",
+   "construct": "Bollas: Turbulence as primary object"
+  },
+  {
+   "id": "bollas.2",
+   "block": "bollas",
+   "order": 2,
+   "text": "I am content when my relationships are quiet and uneventful.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "turbulence",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.turbulence",
+   "construct": "Bollas: Turbulence as primary object"
+  },
+  {
+   "id": "bollas.3",
+   "block": "bollas",
+   "order": 3,
+   "text": "There is a grievance or cause I can return to whenever I want to feel something strongly.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "borderline_objects",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.borderline_objects",
+   "construct": "Bollas: Borderline objects"
+  },
+  {
+   "id": "bollas.4",
+   "block": "bollas",
+   "order": 4,
+   "text": "Thinking about one particular person can set off intense feelings in me at any moment, even when they are nowhere near.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "borderline_objects",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.borderline_objects",
+   "construct": "Bollas: Borderline objects"
+  },
+  {
+   "id": "bollas.5",
+   "block": "bollas",
+   "order": 5,
+   "text": "Once something upsets me, I go over it again and again in my head without getting anywhere.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "widening_gyre",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.widening_gyre",
+   "construct": "Bollas: Widening gyre"
+  },
+  {
+   "id": "bollas.6",
+   "block": "bollas",
+   "order": 6,
+   "text": "When I talk about something that upset me, I keep going even when I can see the listener is overwhelmed.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "widening_gyre",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.widening_gyre",
+   "construct": "Bollas: Widening gyre"
+  },
+  {
+   "id": "bollas.7",
+   "block": "bollas",
+   "order": 7,
+   "text": "I feel closest to someone after we have been through an upset together.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "merger_through_affliction",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.merger_through_affliction",
+   "construct": "Bollas: Merger through affliction"
+  },
+  {
+   "id": "bollas.8",
+   "block": "bollas",
+   "order": 8,
+   "text": "I sometimes find that I have made someone close to me as upset as I am.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "merger_through_affliction",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.merger_through_affliction",
+   "construct": "Bollas: Merger through affliction"
+  },
+  {
+   "id": "bollas.9",
+   "block": "bollas",
+   "order": 9,
+   "text": "After a stretch of intense feeling, I am left feeling hollow.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "fullness_emptiness",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.fullness_emptiness",
+   "construct": "Bollas: Fullness and emptiness"
+  },
+  {
+   "id": "bollas.10",
+   "block": "bollas",
+   "order": 10,
+   "text": "I swing between being flooded with feeling and feeling nothing at all.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "fullness_emptiness",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.fullness_emptiness",
+   "construct": "Bollas: Fullness and emptiness"
+  },
+  {
+   "id": "bollas.11",
+   "block": "bollas",
+   "order": 11,
+   "text": "I prefer to settle things with people through clear agreements rather than through feelings.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "screen_objects",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.screen_objects",
+   "construct": "Bollas: Screen objects and the contractual false self"
+  },
+  {
+   "id": "bollas.12",
+   "block": "bollas",
+   "order": 12,
+   "text": "In some of my relationships I say the right things while feeling very little.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "screen_objects",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.screen_objects",
+   "construct": "Bollas: Screen objects and the contractual false self"
+  },
+  {
+   "id": "bollas.13",
+   "block": "bollas",
+   "order": 13,
+   "text": "I feel most alive when things are close to falling apart.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "vertiginous_self",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.vertiginous_self",
+   "construct": "Bollas: The vertiginous self"
+  },
+  {
+   "id": "bollas.14",
+   "block": "bollas",
+   "order": 14,
+   "text": "I prefer a life that is calm and predictable.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "vertiginous_self",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.vertiginous_self",
+   "construct": "Bollas: The vertiginous self"
+  },
+  {
+   "id": "bollas.15",
+   "block": "bollas",
+   "order": 15,
+   "text": "I am drawn to people and situations in crisis.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "catastrophe_affinity",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.catastrophe_affinity",
+   "construct": "Bollas: Catastrophe affinity"
+  },
+  {
+   "id": "bollas.16",
+   "block": "bollas",
+   "order": 16,
+   "text": "I tend to end up as the one who is hurt or wronged.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "catastrophe_affinity",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.catastrophe_affinity",
+   "construct": "Bollas: Catastrophe affinity"
+  },
+  {
+   "id": "bollas.17",
+   "block": "bollas",
+   "order": 17,
+   "text": "After an emotional storm, I withdraw from everyone until I have recovered.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "retreat_and_return",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.retreat_and_return",
+   "construct": "Bollas: Retreat and return"
+  },
+  {
+   "id": "bollas.18",
+   "block": "bollas",
+   "order": 18,
+   "text": "After I have pulled away to recover, I go back to the same person or situation that upset me.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "retreat_and_return",
+   "time_frame": "in general, as an adult",
+   "profile_key": "borderline.bollas.retreat_and_return",
+   "construct": "Bollas: Retreat and return"
+  },
+  {
+   "id": "pasqbs.1",
+   "block": "pasqbs",
+   "order": 1,
+   "text": "I know that I had to learn to be {acquired}; it did not come naturally to me.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "ei.awareness",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.ei.compensation_state",
+   "construct": "PAS E-I Compensation state",
+   "fills": {
+    "by": "pas.ei.primitive",
+    "values": {
+     "E": {
+      "natural": "outgoing and caught up in what is going on around me",
+      "acquired": "quiet, self-contained and inward"
+     },
+     "I": {
+      "natural": "self-contained and absorbed in my own thoughts",
+      "acquired": "outgoing and caught up in what is going on around me"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.2",
+   "block": "pasqbs",
+   "order": 2,
+   "text": "I can still feel the pull to be {natural}, even when I act otherwise.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "ei.awareness",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.ei.compensation_state",
+   "construct": "PAS E-I Compensation state",
+   "fills": {
+    "by": "pas.ei.primitive",
+    "values": {
+     "E": {
+      "natural": "outgoing and caught up in what is going on around me",
+      "acquired": "quiet, self-contained and inward"
+     },
+     "I": {
+      "natural": "self-contained and absorbed in my own thoughts",
+      "acquired": "outgoing and caught up in what is going on around me"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.3",
+   "block": "pasqbs",
+   "order": 3,
+   "text": "When I am being {acquired}, I feel a strain that I cannot explain.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "ei.defended_tension",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.ei.compensation_state",
+   "construct": "PAS E-I Compensation state",
+   "fills": {
+    "by": "pas.ei.primitive",
+    "values": {
+     "E": {
+      "natural": "outgoing and caught up in what is going on around me",
+      "acquired": "quiet, self-contained and inward"
+     },
+     "I": {
+      "natural": "self-contained and absorbed in my own thoughts",
+      "acquired": "outgoing and caught up in what is going on around me"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.4",
+   "block": "pasqbs",
+   "order": 4,
+   "text": "People who are openly {natural} irritate me more than I can account for.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "ei.defended_tension",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.ei.compensation_state",
+   "construct": "PAS E-I Compensation state",
+   "fills": {
+    "by": "pas.ei.primitive",
+    "values": {
+     "E": {
+      "natural": "outgoing and caught up in what is going on around me",
+      "acquired": "quiet, self-contained and inward"
+     },
+     "I": {
+      "natural": "self-contained and absorbed in my own thoughts",
+      "acquired": "outgoing and caught up in what is going on around me"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.5",
+   "block": "pasqbs",
+   "order": 5,
+   "text": "I know that I had to learn to be {acquired}; it did not come naturally to me.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "rf.awareness",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.rf.compensation_state",
+   "construct": "PAS R-F Compensation state",
+   "fills": {
+    "by": "pas.rf.primitive",
+    "values": {
+     "R": {
+      "natural": "steady, literal and fixed on the task in front of me",
+      "acquired": "sensitive to feelings and to everything going on around me"
+     },
+     "F": {
+      "natural": "sensitive to feelings and easily drawn by everything going on around me",
+      "acquired": "steady, controlled and fixed on the task in front of me"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.6",
+   "block": "pasqbs",
+   "order": 6,
+   "text": "I can still feel the pull to be {natural}, even when I act otherwise.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "rf.awareness",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.rf.compensation_state",
+   "construct": "PAS R-F Compensation state",
+   "fills": {
+    "by": "pas.rf.primitive",
+    "values": {
+     "R": {
+      "natural": "steady, literal and fixed on the task in front of me",
+      "acquired": "sensitive to feelings and to everything going on around me"
+     },
+     "F": {
+      "natural": "sensitive to feelings and easily drawn by everything going on around me",
+      "acquired": "steady, controlled and fixed on the task in front of me"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.7",
+   "block": "pasqbs",
+   "order": 7,
+   "text": "When I am being {acquired}, I feel a strain that I cannot explain.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "rf.defended_tension",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.rf.compensation_state",
+   "construct": "PAS R-F Compensation state",
+   "fills": {
+    "by": "pas.rf.primitive",
+    "values": {
+     "R": {
+      "natural": "steady, literal and fixed on the task in front of me",
+      "acquired": "sensitive to feelings and to everything going on around me"
+     },
+     "F": {
+      "natural": "sensitive to feelings and easily drawn by everything going on around me",
+      "acquired": "steady, controlled and fixed on the task in front of me"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.8",
+   "block": "pasqbs",
+   "order": 8,
+   "text": "People who are openly {natural} irritate me more than I can account for.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "rf.defended_tension",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.rf.compensation_state",
+   "construct": "PAS R-F Compensation state",
+   "fills": {
+    "by": "pas.rf.primitive",
+    "values": {
+     "R": {
+      "natural": "steady, literal and fixed on the task in front of me",
+      "acquired": "sensitive to feelings and to everything going on around me"
+     },
+     "F": {
+      "natural": "sensitive to feelings and easily drawn by everything going on around me",
+      "acquired": "steady, controlled and fixed on the task in front of me"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.9",
+   "block": "pasqbs",
+   "order": 9,
+   "text": "I know that I had to learn to be {acquired}; it did not come naturally to me.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "au.awareness",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.au.compensation_state",
+   "construct": "PAS A-U Compensation state",
+   "fills": {
+    "by": "pas.au.primitive",
+    "values": {
+     "A": {
+      "natural": "at ease taking on whatever social role a situation calls for",
+      "acquired": "the same person with everyone, whatever the situation"
+     },
+     "U": {
+      "natural": "the same person with everyone, whatever the situation",
+      "acquired": "at ease taking on whatever social role a situation calls for"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.10",
+   "block": "pasqbs",
+   "order": 10,
+   "text": "I can still feel the pull to be {natural}, even when I act otherwise.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "au.awareness",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.au.compensation_state",
+   "construct": "PAS A-U Compensation state",
+   "fills": {
+    "by": "pas.au.primitive",
+    "values": {
+     "A": {
+      "natural": "at ease taking on whatever social role a situation calls for",
+      "acquired": "the same person with everyone, whatever the situation"
+     },
+     "U": {
+      "natural": "the same person with everyone, whatever the situation",
+      "acquired": "at ease taking on whatever social role a situation calls for"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.11",
+   "block": "pasqbs",
+   "order": 11,
+   "text": "When I am being {acquired}, I feel a strain that I cannot explain.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "au.defended_tension",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.au.compensation_state",
+   "construct": "PAS A-U Compensation state",
+   "fills": {
+    "by": "pas.au.primitive",
+    "values": {
+     "A": {
+      "natural": "at ease taking on whatever social role a situation calls for",
+      "acquired": "the same person with everyone, whatever the situation"
+     },
+     "U": {
+      "natural": "the same person with everyone, whatever the situation",
+      "acquired": "at ease taking on whatever social role a situation calls for"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqbs.12",
+   "block": "pasqbs",
+   "order": 12,
+   "text": "People who are openly {natural} irritate me more than I can account for.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "au.defended_tension",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.au.compensation_state",
+   "construct": "PAS A-U Compensation state",
+   "fills": {
+    "by": "pas.au.primitive",
+    "values": {
+     "A": {
+      "natural": "at ease taking on whatever social role a situation calls for",
+      "acquired": "the same person with everyone, whatever the situation"
+     },
+     "U": {
+      "natural": "the same person with everyone, whatever the situation",
+      "acquired": "at ease taking on whatever social role a situation calls for"
+     }
+    },
+    "status": "proposed",
+    "note": "replace {natural} and {acquired} with the values for the subject's primitive pole"
+   }
+  },
+  {
+   "id": "pasqc.1",
+   "block": "pasqc",
+   "order": 1,
+   "text": "As an adult I have made a point of keeping up with what is going on in the world.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "ei",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.ei.modification",
+   "construct": "PAS E-I Modification"
+  },
+  {
+   "id": "pasqc.2",
+   "block": "pasqc",
+   "order": 2,
+   "text": "Since leaving school I have built up a broad store of general knowledge.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "ei",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.ei.modification",
+   "construct": "PAS E-I Modification"
+  },
+  {
+   "id": "pasqc.3",
+   "block": "pasqc",
+   "order": 3,
+   "text": "I make an effort to remember facts I come across, even when they are of no use to me right away.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "ei",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.ei.modification",
+   "construct": "PAS E-I Modification"
+  },
+  {
+   "id": "pasqc.4",
+   "block": "pasqc",
+   "order": 4,
+   "text": "Outside my own interests, I pay little attention to news or general knowledge.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "ei",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.ei.modification",
+   "construct": "PAS E-I Modification"
+  },
+  {
+   "id": "pasqc.5",
+   "block": "pasqc",
+   "order": 5,
+   "text": "In everyday practical matters, I know the sensible thing to do and I do it.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "rf",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.rf.modification",
+   "construct": "PAS R-F Modification"
+  },
+  {
+   "id": "pasqc.6",
+   "block": "pasqc",
+   "order": 6,
+   "text": "As an adult I have come to understand the reasons behind social rules and customs, not just the rules themselves.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "rf",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.rf.modification",
+   "construct": "PAS R-F Modification"
+  },
+  {
+   "id": "pasqc.7",
+   "block": "pasqc",
+   "order": 7,
+   "text": "When a situation calls for following procedure, I can set my own inclinations aside and follow it.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "rf",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.rf.modification",
+   "construct": "PAS R-F Modification"
+  },
+  {
+   "id": "pasqc.8",
+   "block": "pasqc",
+   "order": 8,
+   "text": "I often find I have misjudged what was expected of me in practical situations.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "rf",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.rf.modification",
+   "construct": "PAS R-F Modification"
+  },
+  {
+   "id": "pasqc.9",
+   "block": "pasqc",
+   "order": 9,
+   "text": "As an adult I set out to change the way I come across to people.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "au",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.au.modification",
+   "construct": "PAS A-U Modification"
+  },
+  {
+   "id": "pasqc.10",
+   "block": "pasqc",
+   "order": 10,
+   "text": "I am not satisfied with the way I naturally deal with people.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "au",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.au.modification",
+   "construct": "PAS A-U Modification"
+  },
+  {
+   "id": "pasqc.11",
+   "block": "pasqc",
+   "order": 11,
+   "text": "I pay close attention to what other people expect of me.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "au",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.au.modification",
+   "construct": "PAS A-U Modification"
+  },
+  {
+   "id": "pasqc.12",
+   "block": "pasqc",
+   "order": 12,
+   "text": "I am comfortable with the way I deal with people and see no need to change it.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "au",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.au.modification",
+   "construct": "PAS A-U Modification"
+  },
+  {
+   "id": "pasqc.13",
+   "block": "pasqc",
+   "order": 13,
+   "text": "Under heavy stress, the manner I show the world falls away and an older way of being comes through.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "stability",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.contact_stability",
+   "construct": "PAS Contact-level stability under stress"
+  },
+  {
+   "id": "pasqc.14",
+   "block": "pasqc",
+   "order": 14,
+   "text": "The person people meet at first is not the person they find when I am under pressure.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "stability",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.contact_stability",
+   "construct": "PAS Contact-level stability under stress"
+  },
+  {
+   "id": "pasqc.15",
+   "block": "pasqc",
+   "order": 15,
+   "text": "Under stress I come across to people much the same as I usually do.",
+   "text_kind": "item wording",
+   "response_format": "agree5",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "stability",
+   "time_frame": "in general, as an adult",
+   "profile_key": "pas.contact_stability",
+   "construct": "PAS Contact-level stability under stress"
+  },
+  {
+   "id": "ptarousal.1",
+   "block": "ptarousal",
+   "order": 1,
+   "text": "When I am upset with someone, I lose sight of how things look from their side.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "instability",
+   "time_frame": "in general",
+   "profile_key": "qcae.perspective_taking_stability",
+   "construct": "Perspective taking stability under arousal"
+  },
+  {
+   "id": "ptarousal.2",
+   "block": "ptarousal",
+   "order": 2,
+   "text": "In an argument, I can still work out why the other person is reacting as they are.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "instability",
+   "time_frame": "in general",
+   "profile_key": "qcae.perspective_taking_stability",
+   "construct": "Perspective taking stability under arousal"
+  },
+  {
+   "id": "ptarousal.3",
+   "block": "ptarousal",
+   "order": 3,
+   "text": "Once my feelings run high, I cannot imagine what the other person might be thinking.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "instability",
+   "time_frame": "in general",
+   "profile_key": "qcae.perspective_taking_stability",
+   "construct": "Perspective taking stability under arousal"
+  },
+  {
+   "id": "ptarousal.4",
+   "block": "ptarousal",
+   "order": 4,
+   "text": "After I calm down, I see the other person's point of view quite differently from how I saw it in the moment.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "instability",
+   "time_frame": "in general",
+   "profile_key": "qcae.perspective_taking_stability",
+   "construct": "Perspective taking stability under arousal"
+  },
+  {
+   "id": "ptarousal.5",
+   "block": "ptarousal",
+   "order": 5,
+   "text": "Even when I am hurt, I can usually tell what someone meant.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "instability",
+   "time_frame": "in general",
+   "profile_key": "qcae.perspective_taking_stability",
+   "construct": "Perspective taking stability under arousal"
+  },
+  {
+   "id": "ptarousal.6",
+   "block": "ptarousal",
+   "order": 6,
+   "text": "How well I understand other people depends a lot on my mood.",
+   "text_kind": "item wording",
+   "response_format": "qcae4",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/borderline_pas.json",
+   "subscale": "instability",
+   "time_frame": "in general",
+   "profile_key": "qcae.perspective_taking_stability",
+   "construct": "Perspective taking stability under arousal"
+  }
+ ]
+}

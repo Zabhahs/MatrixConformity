@@ -46,14 +46,14 @@
       "basis": "Keter is the crown and source, will before any differentiation. The system's source is the subject's raw givens, which enter before any scoring. No module occupies it: the inputs are not a module and have no profile namespace.",
       "proposed": {
         "assigned": [
-          "subject.* input record (new): birth data, Wechsler scores, answer sheets, raw journal / blog texts, chat exports, consent"
+          "subject.* input record (new): birth data, Wechsler scores, answer sheets, raw journal / blog texts, chat exports"
         ],
         "status": "proposed",
         "basis": "Name Keter's occupant: one input record per subject that every station draws from. With it the count is ten stations by name, not nine modules plus an unnamed source (SY 1:4, 'ten and not nine')."
       },
       "ratified": {
         "assigned": [
-          "subject.* input record: birth data, Wechsler scores, answer sheets, chat exports, journal / blog texts, consent"
+          "subject.* input record: birth data, Wechsler scores, answer sheets, chat exports, journal / blog texts"
         ],
         "basis": "Will before differentiation (EC 1:2); the undivided record every station draws on. All three members.",
         "by": "docs/audit/council/resolution.md"
@@ -1195,7 +1195,7 @@
     "nodes": [
       {
         "id": "input",
-        "label": "subject.* input record: birth data, Wechsler scores, answers, chat and journal exports, consent",
+        "label": "subject.* input record: birth data, Wechsler scores, answers, chat and journal exports",
         "type": "input",
         "station": "keter",
         "station_as_found": "keter"
@@ -3607,7 +3607,7 @@
       },
       {
         "stage": "ratzon, the will",
-        "system": "consent to be read",
+        "system": "the will to be read",
         "source": "EC 1:2 seg. 2"
       },
       {
@@ -3667,12 +3667,12 @@
       },
       {
         "stage": "partzufim",
-        "system": "Atik = consent; Arikh Anpin = subject.* (Keter); Abba and Imma = Jyotish and PAS; Ze'ir Anpin = the six from QCAE to Anima / Animus around the composite; Nukva = the rendered soul-image and its texts",
+        "system": "Atik = the will to be read; Arikh Anpin = subject.* (Keter); Abba and Imma = Jyotish and PAS; Ze'ir Anpin = the six from QCAE to Anima / Animus around the composite; Nukva = the rendered soul-image and its texts",
         "source": "EC 10:1"
       },
       {
         "stage": "Atzilut, Beriah, Yetzirah, Assiah, each a whole tree",
-        "system": "Atzilut: subject.* and consent; Beriah: scoring into the vessels; Yetzirah: composition, letters, relay and gather; Assiah: resolver maps, render, write-up, insights",
+        "system": "Atzilut: subject.*; Beriah: scoring into the vessels; Yetzirah: composition, letters, relay and gather; Assiah: resolver maps, render, write-up, insights",
         "source": "EC 1:2 seg. 7; audit 1.1"
       },
       {
@@ -3685,150 +3685,393 @@
       {
         "from": "jyotish",
         "to": "tiferet.relay",
-        "path": 14
+        "path": 14,
+        "kind": "line"
       },
       {
         "from": "pas",
         "to": "tiferet.relay",
-        "path": 16
+        "path": 16,
+        "kind": "line"
       },
       {
         "from": "qcae",
         "to": "tiferet.relay",
-        "path": 17
+        "path": 17,
+        "kind": "line"
       },
       {
         "from": "raadsr",
         "to": "tiferet.relay",
-        "path": 18
+        "path": 18,
+        "kind": "line"
       },
       {
         "from": "input",
         "to": "tiferet.relay",
-        "path": 4
+        "path": 4,
+        "kind": "line"
       },
       {
         "from": "fidelity",
         "to": "tiferet.relay",
-        "path": 4
+        "path": 4,
+        "kind": "line"
       },
       {
         "from": "borderline",
         "to": "tiferet.relay",
-        "path": "internal"
+        "path": "internal",
+        "kind": "line"
       },
       {
         "from": "tiferet.relay",
         "to": "yesod.gather",
-        "path": 9
+        "path": 9,
+        "kind": "line"
       },
       {
         "from": "soir",
         "to": "yesod.gather",
-        "path": 21
+        "path": 21,
+        "kind": "line"
       },
       {
         "from": "intake",
         "to": "yesod.gather",
-        "path": 22
+        "path": 22,
+        "kind": "line"
       },
       {
         "from": "journal",
         "to": "yesod.gather",
-        "path": 22
+        "path": 22,
+        "kind": "line"
       },
       {
         "from": "anima_animus",
         "to": "yesod.gather",
-        "path": "internal"
+        "path": "internal",
+        "kind": "line"
       },
       {
         "from": "symbols",
         "to": "yesod.gather",
-        "path": "letter layer, with the route of the binding's station"
+        "path": "letter layer, with the route of the binding's station",
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "vis.sky",
-        "path": 10
+        "path": 10,
+        "kind": "surround"
       },
       {
         "from": "yesod.gather",
         "to": "vis.metal",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "vis.form",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "vis.motion",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "vis.familiar",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "vis.style",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "vis.clarity",
-        "path": 10
+        "path": 10,
+        "kind": "surround"
       },
       {
         "from": "yesod.gather",
         "to": "vis.texture",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "vis.base_colour",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "vis.colour_shift",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "vis.rhythm",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "vis.sound",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "writeup",
-        "path": 10
+        "path": 10,
+        "kind": "line"
       },
       {
         "from": "yesod.gather",
         "to": "insights",
-        "path": 10
+        "path": 10,
+        "kind": "line"
+      },
+      {
+        "from": "consistency",
+        "to": "tiferet.relay",
+        "path": 4,
+        "kind": "line",
+        "note": "Da'at's consistency.* descends Bet with clarity.* (the masach's results)"
+      },
+      {
+        "from": "analysis_tool",
+        "to": "yesod.gather",
+        "path": 22,
+        "kind": "line",
+        "note": "the Hod text analysis writes intake.* / journal.* evidence keys; they descend Qof"
+      },
+      {
+        "from": "profile",
+        "to": "writeup",
+        "path": "vessel read",
+        "kind": "provenance",
+        "note": "attributions: namespace, station, route, observed_at, confidence ... (ruling.provenance_fields)"
+      },
+      {
+        "from": "profile",
+        "to": "insights",
+        "path": "vessel read",
+        "kind": "provenance",
+        "note": "insight inputs and ranking fidelity: confidence, items_answered/items_total, retake_count"
+      },
+      {
+        "from": "profile",
+        "to": "vis.motion",
+        "path": "vessel read",
+        "kind": "provenance",
+        "note": "observation timestamps of successive snapshots"
+      },
+      {
+        "from": "insights",
+        "to": "profile",
+        "path": "vessel write (own namespace)",
+        "kind": "write",
+        "note": "insights.* is Malkhut's own record; no station reads it as a source"
       }
     ],
     "design_nodes": [
       {
         "id": "tiferet.relay",
         "station": "tiferet",
-        "label": "resolver step: Tiferet relay"
+        "label": "descent step: Tiferet relay (modules/descent/relay.py, proposed)"
       },
       {
         "id": "yesod.gather",
         "station": "yesod",
-        "label": "resolver step: Yesod gather (map layer)"
+        "label": "descent step: Yesod gather, Malkhut's only inlet (modules/descent/gather.py, proposed)"
       }
-    ]
+    ],
+    "namespace_stations": {
+      "subject": "keter",
+      "consistency": "daat",
+      "clarity": "daat",
+      "jyotish": "chokhmah",
+      "pas": "binah",
+      "qcae": "chesed",
+      "raadsr": "gevurah",
+      "borderline": "tiferet",
+      "soir": "netzach",
+      "intake": "hod",
+      "journal": "hod",
+      "anima_animus": "yesod",
+      "symbol": "letters",
+      "insights": "malkhut",
+      "sky": "malkhut",
+      "metal": "malkhut",
+      "form": "malkhut",
+      "motion": "malkhut",
+      "familiar": "malkhut",
+      "style": "malkhut",
+      "scene": "malkhut",
+      "writeup": "malkhut"
+    },
+    "design_doc": "docs/audit/architecture-council/resolution.md",
+    "gather_contract": {
+      "status": "proposed",
+      "doc": "docs/audit/architecture-council/resolution.md section 2",
+      "order": [
+        "snapshot(as_of) from the profile store",
+        "letters: symbol bindings",
+        "Da'at: clarity main phase (masach)",
+        "Tiferet relay",
+        "Yesod gather",
+        "Malkhut: maps, insights, write-up"
+      ],
+      "relay": "forwards every namespace of keter, daat, chokhmah, binah, chesed, gevurah and tiferet intact (never merged), each key tagged with its station and the route prefix; applies no gate",
+      "gather": [
+        "AS-OF: keeps only observations (main, key_meta, history) with observed_at on or before as_of; refuses a snapshot whose as_of is later than the gather's",
+        "GATES: applies clarity.gate.<module> once; a closed vessel contributes no key (listed under gather.closed)",
+        "ROUTE: records on each key its station, route (path numbers ending in 10) and letters, from ruling.routes and ruling.namespace_stations",
+        "MEASURE: carries each module's scale fields (aggregation, form, polarity_range, polarity_feminine_high, type_range, value_range, test_form, chart, birth_time_uncertainty_min, birth_time_sources, ayanamsa, as_of) with its values",
+        "EXTRA: renames the Jyotish engine block to jyotish.extra.* (part of Chokhmah's vessel)",
+        "LETTERS: symbol.active travels with the route of the station of each binding's key (via.key)",
+        "REFUSE: a namespace with no station, and any Malkhut namespace (insights.*, scene) offered as a source, is a load error listed under gather.unresolved"
+      ],
+      "provenance_view": "outputs may open a vessel directly only through a provenance view that exposes ruling.provenance_fields and the names / values of keys already gathered"
+    },
+    "design_verification": "audit.py verify_design(): every design edge joins two known nodes on a channel that exists between their stations; each station's first edge follows its route (ruling.routes); every route is a connected chain of channels ending at Yesod; the gather is the only line or surround inlet to Malkhut and every Malkhut node has it; every node that reads into Malkhut as found has a design source edge; provenance edges leave only the vessels; Malkhut writes only its own record; every namespace maps to a station; the proposals cover each owner question.",
+    "proposals": {
+      "status": "proposed",
+      "doc": "docs/audit/architecture-council/resolution.md section 4",
+      "input_routes": {
+        "question": "Route the inputs below Keter (answer sheets and text exports into QCAE, RAADS-R, SOI-R, Anima / Animus and intake) via Bet to Tiferet, or leave them off-path (council resolution 7.3)",
+        "recommendation": "route via Bet, as a label on the input delivery only: the answer sheet is handed to its scorer directly in code and never passes through the Borderline composite or the relay",
+        "routes": {
+          "qcae": [
+            4,
+            17
+          ],
+          "raadsr": [
+            4,
+            18
+          ],
+          "soir": [
+            4,
+            19
+          ],
+          "intake": [
+            4,
+            20
+          ],
+          "journal": [
+            4,
+            20
+          ],
+          "anima_animus": [
+            4,
+            9
+          ]
+        },
+        "basis": "Etz Chaim 1:2 seg. 5 (the thin line 'passes and descends from circle to circle until the end of all of them, and through this line extends the light needed for each one'); Pardes 7:1 channel counts (Keter has only Chokhmah, Binah and Tiferet)"
+      },
+      "empty_paths": {
+        "question": "Adopt or reject the proposed feeds for the 12 empty paths (council resolution 7.4)",
+        "rule": "adopt a feed only when a module document defines the computation that uses it; an empty channel is not a defect (Pardes 7:1: channels multiply as specific faces turn toward each other)",
+        "verdicts": [
+          {
+            "n": 1,
+            "letter": "Shin",
+            "feed": "Jyotish timing -> PAS",
+            "verdict": "reject",
+            "why": "PAS is scored from fixed Wechsler scores; a timing tag is provenance (observed_at), already available to every output"
+          },
+          {
+            "n": 3,
+            "letter": "Mem",
+            "feed": "chat timeline <-> soir.behavior",
+            "verdict": "adopt (with the intake analysis)",
+            "why": "the analysis yields intake.evidence.soir.behavior, compared with soir.behavior at Da'at"
+          },
+          {
+            "n": 4,
+            "letter": "Bet",
+            "feed": "supplementary screeners -> Borderline",
+            "verdict": "defer",
+            "why": "no screener is specified; Bet already carries the Da'at and Keter descent"
+          },
+          {
+            "n": 5,
+            "letter": "Gimel",
+            "feed": "Jyotish timing -> QCAE retakes",
+            "verdict": "reject",
+            "why": "retake timing is a next-step insight in Malkhut, not a value QCAE scores with"
+          },
+          {
+            "n": 6,
+            "letter": "Dalet",
+            "feed": "pas.rf.primitive -> RAADS-R",
+            "verdict": "defer",
+            "why": "no computation defined in raads-r.md; the cross-check belongs to Da'at if one is defined"
+          },
+          {
+            "n": 7,
+            "letter": "Kaf",
+            "feed": "QCAE -> SOI-R context",
+            "verdict": "defer",
+            "why": "no computation defined in soi-r.md"
+          },
+          {
+            "n": 8,
+            "letter": "Peh",
+            "feed": "intake language <-> raadsr.language",
+            "verdict": "adopt (with the intake analysis)",
+            "why": "the analysis yields intake.evidence.raadsr.language; the agreement is read at Da'at"
+          },
+          {
+            "n": 13,
+            "letter": "Zayin",
+            "feed": "Jyotish timing -> RAADS-R retakes",
+            "verdict": "reject",
+            "why": "as Gimel: a next-step insight, not a feed"
+          },
+          {
+            "n": 15,
+            "letter": "Tet",
+            "feed": "PAS Primitive -> QCAE context",
+            "verdict": "defer",
+            "why": "no computation defined in qcae.md"
+          },
+          {
+            "n": 20,
+            "letter": "Ayin",
+            "feed": "intake / journal text -> Borderline (Bollas widening gyre, merger through affliction, DSM 8)",
+            "verdict": "adopt (with the intake analysis), as a Borderline feed with on / fixed / off states",
+            "why": "borderline.md section 7 already runs every feed under a state; the text evidence keys are the source"
+          },
+          {
+            "n": 21,
+            "letter": "Tzadi",
+            "feed": "soir.desire -> Anima / Animus eros routing",
+            "verdict": "defer the feed; the descent (soir.* to the gather) is ruled",
+            "why": "the routing rules in anima-animus.md read no SOI-R value"
+          },
+          {
+            "n": 22,
+            "letter": "Qof",
+            "feed": "partner language -> anima_animus.polarity.observer, .face",
+            "verdict": "adopt (with the intake analysis) as evidence, not as the observer rating; the descent (intake.*, journal.* to the gather) is ruled",
+            "why": "a partner's speech about the subject is observer evidence; the AACS observer rating stays the measured value"
+          }
+        ]
+      }
+    }
   }
 }

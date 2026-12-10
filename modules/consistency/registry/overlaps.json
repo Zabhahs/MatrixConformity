@@ -1,5 +1,5 @@
 {
- "about": "Overlap registry. `decision` (undecided | ask_once | ask_both) and `canonical` (index of the member asked under ask_once) are set from the overlap council's rulings; `status` dropped marks a group that is not compared; `ask_once` holds the wording asked, its response format and mapping rule; `council` holds the three verdicts, gaps, rank and the ruling's reason. See docs/modules/consistency.md.",
+ "about": "Overlap registry. `decision` (undecided | ask_once | ask_both) and `canonical` (index of the member asked under ask_once) are set from the overlap council's rulings; `status` dropped marks a group that is not compared; `ask_once` holds the wording asked, its response format and mapping rule; `council` holds the overlap council's three verdicts, gaps, rank and the ruling's reason; `decisions_council` holds the decisions council's ruling on groups it was asked to settle (docs/audit/decisions-council/resolution.md), which takes precedence where the two differ. See docs/modules/consistency.md.",
  "overlaps": [
   {
    "id": "qcae7-raadsr68",
@@ -51,8 +51,14 @@
     },
     "rank": 4,
     "ruling": "keep-both",
-    "reason": "Two of three for merge-with-split-response (dissent: construct, keep-both). The construct member's dissent names a concrete downstream loss that the majority did not address: one shared answer would sit in both QCAE Cognitive and RAADS-R Social Relatedness, the two scores that the sourced cross-check (qcae_cognitive-raadsr_social_relatedness), the clarity pair qcae.cognitive / raadsr.social_relatedness (modules/visualizer/maps/clarity.json:1498-1500) and the insights cross rules (modules/insights/rules/cross.json: 'two separate instruments point the same way', 'the cross-check fails', camouflaging) read as independent. The psychometric member noted the shared answer in the cross-check but gave no remedy; the linguistic member did not mention it. The split response does answer the dissent's other point (the period is kept). Ruling: keep both (ask_both). The split-response merge is left open for the owner, with the fallback wording below.",
-    "open": "merge offered to the owner; ask_once holds the fallback wording"
+    "reason": "Two of three for merge-with-split-response (dissent: construct, keep-both). The construct member's dissent names a concrete downstream loss that the majority did not address: one shared answer would sit in both QCAE Cognitive and RAADS-R Social Relatedness, the two scores that the sourced cross-check (qcae_cognitive-raadsr_social_relatedness), the clarity pair qcae.cognitive / raadsr.social_relatedness (modules/visualizer/maps/clarity.json:1498-1500) and the insights cross rules (modules/insights/rules/cross.json: 'two separate instruments point the same way', 'the cross-check fails', camouflaging) read as independent. The psychometric member noted the shared answer in the cross-check but gave no remedy; the linguistic member did not mention it. The split response does answer the dissent's other point (the period is kept). Ruling: keep both (ask_both). The split-response merge is left open for the owner, with the fallback wording below."
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Kept, closed. A shared answer would put one response in both QCAE Cognitive and RAADS-R Social Relatedness, which the cross-check, the clarity pair and the insights cross rules read as independent; RAADS-R cut points and the QCAE validation assume every item answered by the subject; the saving is one question per group. All three councilors: keep both. The split-response mechanism and the fallback wording stay in ask_once for reference.",
+    "record": "docs/audit/decisions-council/resolution.md §2 A",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -106,8 +112,14 @@
     },
     "rank": 6,
     "ruling": "keep-both",
-    "reason": "Two of three for merge-with-split-response (dissent: construct, keep-both). The construct member's dissent names a concrete downstream loss that the majority did not address: one shared answer would sit in both QCAE Cognitive and RAADS-R Social Relatedness, the two scores that the sourced cross-check (qcae_cognitive-raadsr_social_relatedness), the clarity pair qcae.cognitive / raadsr.social_relatedness (modules/visualizer/maps/clarity.json:1498-1500) and the insights cross rules (modules/insights/rules/cross.json: 'two separate instruments point the same way', 'the cross-check fails', camouflaging) read as independent. The psychometric member noted the shared answer in the cross-check but gave no remedy; the linguistic member did not mention it. The split response does answer the dissent's other point (the period is kept). Ruling: keep both (ask_both). The split-response merge is left open for the owner, with the fallback wording below.",
-    "open": "merge offered to the owner; ask_once holds the fallback wording"
+    "reason": "Two of three for merge-with-split-response (dissent: construct, keep-both). The construct member's dissent names a concrete downstream loss that the majority did not address: one shared answer would sit in both QCAE Cognitive and RAADS-R Social Relatedness, the two scores that the sourced cross-check (qcae_cognitive-raadsr_social_relatedness), the clarity pair qcae.cognitive / raadsr.social_relatedness (modules/visualizer/maps/clarity.json:1498-1500) and the insights cross rules (modules/insights/rules/cross.json: 'two separate instruments point the same way', 'the cross-check fails', camouflaging) read as independent. The psychometric member noted the shared answer in the cross-check but gave no remedy; the linguistic member did not mention it. The split response does answer the dissent's other point (the period is kept). Ruling: keep both (ask_both). The split-response merge is left open for the owner, with the fallback wording below."
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Kept, closed. A shared answer would put one response in both QCAE Cognitive and RAADS-R Social Relatedness, which the cross-check, the clarity pair and the insights cross rules read as independent; RAADS-R cut points and the QCAE validation assume every item answered by the subject; the saving is one question per group. All three councilors: keep both. The split-response mechanism and the fallback wording stay in ask_once for reference.",
+    "record": "docs/audit/decisions-council/resolution.md §2 A",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -160,8 +172,14 @@
     },
     "rank": 5,
     "ruling": "keep-both",
-    "reason": "Two of three for merge-with-split-response (dissent: construct, keep-both). The construct member's dissent names a concrete downstream loss that the majority did not address: one shared answer would sit in both QCAE Cognitive and RAADS-R Social Relatedness, the two scores that the sourced cross-check (qcae_cognitive-raadsr_social_relatedness), the clarity pair qcae.cognitive / raadsr.social_relatedness (modules/visualizer/maps/clarity.json:1498-1500) and the insights cross rules (modules/insights/rules/cross.json: 'two separate instruments point the same way', 'the cross-check fails', camouflaging) read as independent. The psychometric member noted the shared answer in the cross-check but gave no remedy; the linguistic member did not mention it. The split response does answer the dissent's other point (the period is kept). Ruling: keep both (ask_both). The split-response merge is left open for the owner, with the fallback wording below.",
-    "open": "merge offered to the owner; ask_once holds the fallback wording"
+    "reason": "Two of three for merge-with-split-response (dissent: construct, keep-both). The construct member's dissent names a concrete downstream loss that the majority did not address: one shared answer would sit in both QCAE Cognitive and RAADS-R Social Relatedness, the two scores that the sourced cross-check (qcae_cognitive-raadsr_social_relatedness), the clarity pair qcae.cognitive / raadsr.social_relatedness (modules/visualizer/maps/clarity.json:1498-1500) and the insights cross rules (modules/insights/rules/cross.json: 'two separate instruments point the same way', 'the cross-check fails', camouflaging) read as independent. The psychometric member noted the shared answer in the cross-check but gave no remedy; the linguistic member did not mention it. The split response does answer the dissent's other point (the period is kept). Ruling: keep both (ask_both). The split-response merge is left open for the owner, with the fallback wording below."
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Kept, closed. A shared answer would put one response in both QCAE Cognitive and RAADS-R Social Relatedness, which the cross-check, the clarity pair and the insights cross rules read as independent; RAADS-R cut points and the QCAE validation assume every item answered by the subject; the saving is one question per group. All three councilors: keep both. The split-response mechanism and the fallback wording stay in ask_once for reference.",
+    "record": "docs/audit/decisions-council/resolution.md §2 A",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -215,6 +233,13 @@
      "to": "same construct",
      "why": "All three: 'sometimes find it difficult' does not negate 'can put myself in other people's shoes' (linguistic: 'the relation is same construct, not opposite pole')."
     }
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Relation correction ratified: same construct, flip kept (threshold 0.67, weight 0.5). The two statements are compatible or the implication runs one way, so 'opposite pole' (the same statement worded in the opposite direction) does not hold. All three councilors: ratify.",
+    "record": "docs/audit/decisions-council/resolution.md §2 E",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -316,6 +341,13 @@
      "to": "same construct",
      "why": "Psychometric and linguistic: disagreeing with 'often deeply involved' does not entail 'do not connect and cannot feel'."
     }
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Relation correction ratified: same construct, flip kept (threshold 0.67, weight 0.5). The two statements are compatible or the implication runs one way, so 'opposite pole' (the same statement worded in the opposite direction) does not hold. All three councilors: ratify.",
+    "record": "docs/audit/decisions-council/resolution.md §2 E",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -650,6 +682,13 @@
     "rank": 92,
     "ruling": "keep-both",
     "reason": "Two of three for keep-both (dissent: psychometric, drop-overlap). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Sensing that one is intruding (self-monitoring without feedback) is not the same as being surprised by feedback about rudeness, which is often about content. The two items do not ask the same thing."
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Kept, compared. The QCAE side is 4-point, so at the same-construct threshold (0.67) only a far-end QCAE answer against the RAADS-R answer is flagged, and that combination (strong claim to sense intrusion, often surprised to be called rude) is a real inconsistency. Two of three councilors: keep.",
+    "record": "docs/audit/decisions-council/resolution.md §2 C",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -1003,7 +1042,7 @@
     }
    ],
    "comparator": "scale",
-   "status": "proposed",
+   "status": "dropped",
    "basis": "Usually speak in a normal tone vs sometimes talk too loudly or too softly without being aware of it.",
    "decision": "ask_both",
    "canonical": 0,
@@ -1033,6 +1072,13 @@
     "rank": 77,
     "ruling": "keep-both",
     "reason": "Two of three for keep-both (dissent: linguistic, drop-overlap). The linguistic member's dissent (drop) names a concrete loss: 'usually normal tone' and 'sometimes too loud or soft, not aware of it' are compatible, so with the flip a consistent pair is flagged. The majority did not address it. Ruling: keep both, as the majority; the drop is left open for the owner."
+   },
+   "decisions_council": {
+    "ruling": "drop-overlap",
+    "reason": "Dropped. 'I usually speak in a normal tone' and 'Sometimes I talk too loudly or too softly' are both true of most people. With the flip, endorsing both gives magnitude 1 on the two-level footing, so the modal coherent answer is always flagged. The pair stays inside the RAADS-R Language subscale, which already scores both. All three councilors: drop.",
+    "record": "docs/audit/decisions-council/resolution.md §2 C",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -1278,6 +1324,13 @@
      "to": "same construct",
      "why": "All three: liking group conversation and finding it intimidating can both be true; the items are not complements."
     }
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Relation correction ratified: same construct, flip kept (threshold 0.67, weight 0.5). The two statements are compatible or the implication runs one way, so 'opposite pole' (the same statement worded in the opposite direction) does not hold. All three councilors: ratify.",
+    "record": "docs/audit/decisions-council/resolution.md §2 E",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -2135,6 +2188,13 @@
      "to": "same construct",
      "why": "Psychometric and linguistic: 'sometimes difficult' is compatible with 'easy', so the opposite-pole flip overstates the conflict."
     }
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Relation correction ratified: same construct, flip kept (threshold 0.67, weight 0.5). The two statements are compatible or the implication runs one way, so 'opposite pole' (the same statement worded in the opposite direction) does not hold. All three councilors: ratify.",
+    "record": "docs/audit/decisions-council/resolution.md §2 E",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -2376,8 +2436,14 @@
     },
     "rank": 3,
     "ruling": "keep-both",
-    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Both are reverse-keyed Peripheral Responsivity items stating detachment while watching a film. QCAE 25 adds 'play' and 'completely caught up'. There is no cut point; the subscale and totals stay computable.",
-    "open": "merge offered to the owner; ask_once holds the fallback wording"
+    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Both are reverse-keyed Peripheral Responsivity items stating detachment while watching a film. QCAE 25 adds 'play' and 'completely caught up'. There is no cut point; the subscale and totals stay computable."
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Kept, closed. Merging two items of one subscale counts one answer twice and changes the subscale's published internal consistency (QCAE: Reniers et al. 2011 validated all 31 items); the PASQ key is not in the repository, so the effect of a merged PASQ answer on scoring cannot be checked. All three councilors: keep both. The fallback wording stays in ask_once for reference.",
+    "record": "docs/audit/decisions-council/resolution.md §2 B",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -2429,8 +2495,14 @@
     },
     "rank": 15,
     "ruling": "keep-both",
-    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Both are forward-keyed Emotion Contagion items about catching anxiety from others. 'Worrying and panicky' and 'nervous' are the same affect class. There is no cut point.",
-    "open": "merge offered to the owner; ask_once holds the fallback wording"
+    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Both are forward-keyed Emotion Contagion items about catching anxiety from others. 'Worrying and panicky' and 'nervous' are the same affect class. There is no cut point."
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Kept, closed. Merging two items of one subscale counts one answer twice and changes the subscale's published internal consistency (QCAE: Reniers et al. 2011 validated all 31 items); the PASQ key is not in the repository, so the effect of a merged PASQ answer on scoring cannot be checked. All three councilors: keep both. The fallback wording stays in ask_once for reference.",
+    "record": "docs/audit/decisions-council/resolution.md §2 B",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -2882,8 +2954,14 @@
     },
     "rank": 10,
     "ruling": "keep-both",
-    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: All three are about school attainment, with the same poles (above average against C or average) and the same period (school years). Item 29 says tests and 57 adds an intelligence frame. The PASQ has no published key or norms.",
-    "open": "merge offered to the owner; ask_once holds the fallback wording"
+    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: All three are about school attainment, with the same poles (above average against C or average) and the same period (school years). Item 29 says tests and 57 adds an intelligence frame. The PASQ has no published key or norms."
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Kept, closed. Merging two items of one subscale counts one answer twice and changes the subscale's published internal consistency (QCAE: Reniers et al. 2011 validated all 31 items); the PASQ key is not in the repository, so the effect of a merged PASQ answer on scoring cannot be checked. All three councilors: keep both. The fallback wording stays in ask_once for reference.",
+    "record": "docs/audit/decisions-council/resolution.md §2 B",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -3211,8 +3289,14 @@
     },
     "rank": 8,
     "ruling": "keep-both",
-    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Both are about social energy when depleted: still enjoy people (a) against withdraw (b). Item 30(b) adds 'enjoy reading'. Same period (now) and same poles.",
-    "open": "merge offered to the owner; ask_once holds the fallback wording"
+    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Both are about social energy when depleted: still enjoy people (a) against withdraw (b). Item 30(b) adds 'enjoy reading'. Same period (now) and same poles."
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Kept, closed. Merging two items of one subscale counts one answer twice and changes the subscale's published internal consistency (QCAE: Reniers et al. 2011 validated all 31 items); the PASQ key is not in the repository, so the effect of a merged PASQ answer on scoring cannot be checked. All three councilors: keep both. The fallback wording stays in ask_once for reference.",
+    "record": "docs/audit/decisions-council/resolution.md §2 B",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -3673,6 +3757,13 @@
      "to": "same construct",
      "why": "All three: the implication runs one way only; PASQ 35(b) 'don't change between groups' does not imply RAADS-R 76."
     }
+   },
+   "decisions_council": {
+    "ruling": "keep-both",
+    "reason": "Relation correction ratified: same construct, flip kept (threshold 0.67, weight 0.5). The two statements are compatible or the implication runs one way, so 'opposite pole' (the same statement worded in the opposite direction) does not hold. All three councilors: ratify.",
+    "record": "docs/audit/decisions-council/resolution.md §2 E",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -3787,7 +3878,7 @@
     }
    ],
    "comparator": "scale",
-   "status": "proposed",
+   "status": "dropped",
    "basis": "When tired withdraw and want to be left alone / like to be by myself as much as I can.",
    "decision": "ask_both",
    "canonical": 0,
@@ -3817,6 +3908,13 @@
     "rank": 86,
     "ruling": "keep-both",
     "reason": "Two of three for keep-both (dissent: linguistic, drop-overlap). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: A state-conditional ('when I am tired ... withdraw') against an unconditional trait ('as much as I can'). Withdrawal when tired is near-universal, so neither answer implies the other."
+   },
+   "decisions_council": {
+    "ruling": "drop-overlap",
+    "reason": "Dropped. The implication runs one way: liking to be alone as much as possible implies withdrawing when tired, but withdrawing when tired (near-universal) does not imply RAADS-R 69. Both members are two-level, so a disagreement always has magnitude 1, and the common, coherent direction (b, never) would be flagged. Two of three councilors: drop.",
+    "record": "docs/audit/decisions-council/resolution.md §2 C",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -4075,7 +4173,7 @@
     }
    ],
    "comparator": "scale",
-   "status": "proposed",
+   "status": "dropped",
    "basis": "Get nervous before speaking in front of a group / intimidating to talk to more than one person at the same time.",
    "decision": "ask_both",
    "canonical": 0,
@@ -4105,6 +4203,13 @@
     "rank": 78,
     "ruling": "keep-both",
     "reason": "Two of three for keep-both (dissent: linguistic, drop-overlap). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Public-speaking nerves are a normative experience. PASQ (b) 'would get nervous before I got up to speak' is endorsed by most people; RAADS-R 21 is about multi-party conversation. Different situations."
+   },
+   "decisions_council": {
+    "ruling": "drop-overlap",
+    "reason": "Dropped. Nervousness before public speaking is normative; RAADS-R 21 is about multi-party conversation. On two two-level members the common coherent pattern (b, never) has magnitude 1 and is flagged. Two of three councilors: drop.",
+    "record": "docs/audit/decisions-council/resolution.md §2 C",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -4315,7 +4420,7 @@
     }
    ],
    "comparator": "scale",
-   "status": "proposed",
+   "status": "dropped",
    "basis": "An understanding person who pays attention to people's feelings / friends say I am very understanding.",
    "decision": "ask_both",
    "canonical": 0,
@@ -4345,6 +4450,13 @@
     "rank": 90,
     "ruling": "keep-both",
     "reason": "Two of three for keep-both (dissent: construct, drop-overlap). The construct member's dissent (drop) names a concrete loss: no pole of PASQ 33 denies QCAE 29, so a flag reads a coherent profile as inconsistent. The majority did not address it. Ruling: keep both, as the majority; the drop is left open for the owner."
+   },
+   "decisions_council": {
+    "ruling": "drop-overlap",
+    "reason": "Dropped. PASQ 33 is a forced choice between 'logical' and 'understanding'; neither pole denies that friends confide in the subject (QCAE 29), so a logical subject whom friends confide in is flagged although coherent. Three of three councilors: drop.",
+    "record": "docs/audit/decisions-council/resolution.md §2 C",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   },
   {
@@ -4778,7 +4890,7 @@
     },
     "rank": 85,
     "ruling": "keep-both",
-    "reason": "Unanimous keep-both. Feature labels only. A symptom item against its reverse-scored (RS) counterpart, the instrument's acquiescence control. The PAI-BOR is proprietary and is not administered by any module."
+    "reason": "Unanimous keep-both. Feature labels only. A symptom item against its reverse-scored (RS) counterpart, the instrument's acquiescence control. The PAI-BOR is not administered by any module."
    }
   },
   {
@@ -4922,6 +5034,13 @@
     "rank": 95,
     "ruling": "drop-overlap",
     "reason": "Two of three for drop-overlap (dissent: linguistic, keep-both). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Control over anger (regulation) against threshold ('easily angered', lifetime). The PAI-BOR wording is absent and PAI-BOR is not administered."
+   },
+   "decisions_council": {
+    "ruling": "drop-overlap",
+    "reason": "Drop ratified. PAI-BOR is not administered and its item wording is not in the repository; 'little control over anger' (regulation) and 'easily angered' (threshold) are different facets. All three councilors: drop stands.",
+    "record": "docs/audit/decisions-council/resolution.md §2 D",
+    "date": "2026-12-10",
+    "status": "proposed"
    }
   }
  ]

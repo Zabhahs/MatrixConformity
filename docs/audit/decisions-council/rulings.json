@@ -1,0 +1,419 @@
+{
+  "about": "Decisions council rulings, 2026-12-10. Machine-readable companion to docs/audit/decisions-council/resolution.md. Every ruling is `proposed` until the owner ratifies it. Scorers should read formulas and parameters from here and keep every parameter configurable (the owner will revisit them once built).",
+  "status": "proposed",
+  "date": "2026-12-10",
+  "councilors": {
+    "psychometric": "docs/audit/decisions-council/psychometric.md",
+    "clinical": "docs/audit/decisions-council/clinical.md",
+    "jungian_systems": "docs/audit/decisions-council/jungian-systems.md"
+  },
+  "keys": {
+    "pas": {
+      "pas.formula": {
+        "ruling": "ratify",
+        "value": "string: '<NL>(<D><A><I><BD><S><C><PA><PC><OA>)' with plus marks kept, e.g. '15.1(EccF+ucAcc+)'; <NL> = pas.normal_level printed to one decimal, a trailing '.0' dropped"
+      },
+      "pas.normal_level": {
+        "ruling": "store unrounded",
+        "value": "NL29 before rounding, to one decimal (number). Deviations are read against round_half_up(pas.normal_level), as docs/modules/pas.md:62-63 and :280 require",
+        "parameter": "pas.normal_level_rounding = 'half_up'"
+      },
+      "pas.digit_symbol": {
+        "ruling": "chart notation",
+        "value": "one of l+, l, m, h, h+ (Table 2/Table 1 rows, docs/modules/pas.md:90). The prose u/c names (pas.md:206-213) are display aliases only: l+ = u+, l = u, m = c, h = c, h+ = c+ is NOT a bijection, so the prose names are never stored"
+      }
+    },
+    "qcae": {
+      "qcae.split": {
+        "ruling": "cognitive minus affective, range-normalised",
+        "formula": "(qcae.cognitive - 19) / 57 - (qcae.affective - 12) / 36",
+        "range": [
+          -1,
+          1
+        ],
+        "sign": "positive = cognitive above affective (the narcissistic/antagonistic direction of OBJECTIVE 2.7); negative = affective above cognitive (the autistic direction)"
+      }
+    },
+    "borderline": {
+      "borderline.ampd.*": {
+        "ruling": "ratify",
+        "members": [
+          "identity",
+          "self_direction",
+          "empathy",
+          "intimacy",
+          "negative_affectivity",
+          "antagonism",
+          "disinhibition"
+        ],
+        "range": [
+          0,
+          1
+        ],
+        "direction": "higher = more impairment (Criterion A) or more maladaptive trait (Criterion B)"
+      },
+      "borderline.icd11.*": {
+        "ruling": "instrument names",
+        "members": [
+          "severity",
+          "pattern.1",
+          "pattern.2",
+          "pattern.3",
+          "pattern.4",
+          "pattern.5",
+          "pattern.6",
+          "pattern.7",
+          "pattern.8",
+          "pattern.9",
+          "pattern.count",
+          "pattern.score"
+        ],
+        "notes": "pattern.score = mean of pattern.1-9 (0-1) and replaces the clarity proposal `borderline.icd11.borderline_pattern` (a leaf and a parent cannot share the name `pattern` in the scene nesting)"
+      },
+      "borderline.cptsd.*": {
+        "ruling": "ITQ names",
+        "members": [
+          "ptsd",
+          "affect_dysregulation",
+          "negative_self_concept",
+          "disturbed_relationships",
+          "impairment"
+        ],
+        "range": [
+          0,
+          1
+        ],
+        "direction": "higher = more disturbance",
+        "replaces": {
+          "affect_regulation": "affect_dysregulation",
+          "relationship_difficulty": "disturbed_relationships"
+        }
+      },
+      "borderline.bollas.*": {
+        "ruling": "slug of the module document's construct names (clarity-and-scene §6.4 slug rule)",
+        "members": [
+          "turbulence_as_primary_object",
+          "borderline_objects",
+          "widening_gyre",
+          "merger_through_affliction",
+          "fullness_and_emptiness",
+          "screen_objects_and_the_contractual_false_self",
+          "vertiginous_self",
+          "catastrophe_affinity",
+          "retreat_and_return",
+          "total"
+        ],
+        "replaces": {
+          "turbulence": "turbulence_as_primary_object",
+          "fullness_emptiness": "fullness_and_emptiness",
+          "screen_objects": "screen_objects_and_the_contractual_false_self"
+        },
+        "range": [
+          0,
+          1
+        ]
+      },
+      "borderline.features.*": {
+        "ruling": "ratify",
+        "members": "1 ... 24, numbered as docs/modules/borderline.md:150-155",
+        "range": [
+          0,
+          1
+        ],
+        "direction": "higher = more of the feature; RS features reversed before storing"
+      },
+      "borderline.states.*": {
+        "ruling": "ratify",
+        "members": [
+          "anxiety",
+          "narcissistic",
+          "ptsd",
+          "cptsd",
+          "depressive",
+          "dissociative",
+          "autistic_overlap"
+        ],
+        "range": [
+          0,
+          1
+        ]
+      }
+    },
+    "journal": {
+      "ruling": "the intake module's names (producer and source of truth, docs/modules/intake.md:439-453, modules/intake/cli.py:259-277)",
+      "keys": {
+        "journal.words": "own words",
+        "journal.entries_count": "entries",
+        "journal.span_days": "days first to last"
+      },
+      "replaces": {
+        "journal.word_count": "journal.words",
+        "journal.entry_count": "journal.entries_count"
+      }
+    },
+    "consistency": {
+      "ruling": "the consistency module's names (docs/modules/consistency.md §5)",
+      "keys": [
+        "consistency.divergences",
+        "consistency.count",
+        "consistency.unexplained",
+        "consistency.severity",
+        "consistency.asked_once",
+        "consistency.compared",
+        "consistency.score.total",
+        "consistency.score.<exam>"
+      ],
+      "replaces": {
+        "consistency.checked_modules": "derived by the reader: the modules of the exams that carry a consistency.score.<exam> key (exam -> module from modules/consistency/registry/items.json `exams.<exam>.module`)"
+      },
+      "divergence_reading": "clarity A_div reads each divergence's severity as its `magnitude` and its modules as the modules of its items[].exam"
+    }
+  },
+  "objective_vs_module_docs": {
+    "rule": "The module document is the source of truth; OBJECTIVE.md is amended to match.",
+    "anima_axes": {
+      "ruling": "module doc: three reads = stage, polarity, type",
+      "map": {
+        "polarity": "polarity (TMF self + observer, not AACS)",
+        "carrier": "type read (the inferior mode)",
+        "integration": "the AIIA frame that organises the stage read, not a separate scored axis"
+      },
+      "objective_lines": "docs/OBJECTIVE.md §2.6 (Instruments evaluated, Synthesis: three axes)"
+    },
+    "qcae_split": {
+      "ruling": "module doc: range-normalised gap",
+      "objective_lines": "docs/OBJECTIVE.md §2.7 'signed gap between the two totals'"
+    },
+    "raadsr_structure_subscale": {
+      "ruling": "there is no structure subscale; read 'structure' as Circumscribed Interests",
+      "objective_lines": "docs/OBJECTIVE.md §4 table, Texture/form row",
+      "already_done_in": "docs/visualizer/forms.md:1153 (raadsr.circumscribed_interests -> form.depth)"
+    },
+    "bollas_constructs": {
+      "ruling": "nine (module doc), adding Catastrophe affinity and Retreat and return to OBJECTIVE's seven",
+      "objective_lines": "docs/OBJECTIVE.md §2.5 Bollas constructs list"
+    }
+  },
+  "formulas": {
+    "fidelity": {
+      "ruling": "ratify the form, keep every weight a table value",
+      "formula": "F_m = C_m * (w_R * R_m + w_K * K_m + w_Q * Q_m)",
+      "parameters": {
+        "w_R": 0.3,
+        "w_K": 0.3,
+        "w_Q": 0.4,
+        "table": "modules/visualizer/maps/clarity.json tables.ingredient_weights"
+      },
+      "amendment": "A cross-module pair in tables.cross_checks that the consistency module also compares as an overlap group is counted once: if consistency.score carries the group, the A_x pair is skipped. Proposed field cross_checks[].consistency_group = 'qcae_cognitive-raadsr_social_relatedness' and 'anima_presentation-aacs_self'.",
+      "status": "proposed",
+      "basis": "All three councilors ratify the form; the double-count amendment is the psychometric councilor's, with no objection from the other two. resolution.md §4."
+    },
+    "borderline_coordinate": {
+      "ruling": "weighted mean of available components, each 0-1, higher = more borderline",
+      "formula": "coordinate = sum_k(w_k * s_k) / sum_k(w_k) over components k with a value; null when none has a value",
+      "range": [
+        0,
+        1
+      ],
+      "components": {
+        "dsm": {
+          "w": 0.3,
+          "s": "mean(borderline.dsm.1 ... .9)"
+        },
+        "features": {
+          "w": 0.2,
+          "s": "sum_i(c_i * borderline.features.i) / sum_i(c_i); c_i = 2.0 for the central features 1, 4, 5, 12, 14, 21, 23 (Southward & Cheavens 2018, docs/modules/borderline.md:136-143), else 1.0",
+          "note": "only when PAI-BOR is administered"
+        },
+        "ampd": {
+          "w": 0.2,
+          "s": "mean(borderline.ampd.*)"
+        },
+        "icd11": {
+          "w": 0.1,
+          "s": "borderline.icd11.severity normalised to 0-1 by its scale range"
+        },
+        "bollas": {
+          "w": 0.1,
+          "s": "borderline.bollas.total"
+        },
+        "feeds": {
+          "w": 0.1,
+          "s": "mean of the normalised values of the feeds in state on or fixed that carry a borderline direction: pas.contact, pas.compensation, pas.digit_symbol (1 at l+ or h+, else 0), pas.regression, soir.desire_behavior_gap (|gap| / span), qcae.contagion_vs_perspective, anima_animus.projection, anima_animus.stage. Timing feeds (jyotish.*) and the autistic differential feeds (raadsr.*) are not in the coordinate; they go to the window and to borderline.states.autistic_overlap"
+        }
+      },
+      "observation": {
+        "value_range": [
+          0,
+          1
+        ],
+        "confidence_scale": "Q_borderline is multiplied by sum of the weights present"
+      },
+      "status": "proposed",
+      "basis": "Weights: the median, per component, of the three councilors' weights (psychometric, clinical, Jungian/systems); they sum to 1.0. Form: a rational-weight composite with missing components dropped (Dawes 1979; Wainer 1976). resolution.md §4."
+    },
+    "soir": {
+      "ruling": "average, 9-point form by default; the 5-point form is accepted",
+      "formula": "facet = mean of its three coded items; global = mean of all nine (item 6 reversed: 10 - x on 9-point, 6 - x on 5-point)",
+      "range": {
+        "9-point": [
+          1,
+          9
+        ],
+        "5-point": [
+          1,
+          5
+        ]
+      },
+      "min_answered": {
+        "facet": 2,
+        "global": 7
+      },
+      "parameters": {
+        "soir.aggregation": "average",
+        "soir.form": "9-point"
+      },
+      "observation_fields": {
+        "aggregation": "average",
+        "form": "9-point | 5-point"
+      },
+      "status": "proposed",
+      "basis": "Unanimous. resolution.md §4."
+    },
+    "polarity": {
+      "ruling": "TMF 7-point replaces the AACS 11-point; sign 1 = very masculine, 7 = very feminine",
+      "formula": "anima_animus.polarity.self = (mean(tmf_1..6) - 1) / 6; .observer = (mean(aa_pol_obs_1..6) - 1) / 6; .gap = self - observer",
+      "neutral_band": {
+        "raw": [
+          3.5,
+          4.5
+        ],
+        "normalised": [
+          0.4167,
+          0.5833
+        ],
+        "basis": "the TMF midpoint 4, which is also the midpoint of the published pilot means 2.56 (men) and 5.28 (women), 3.92; a mean that rounds to 4 matches the presentation input's 4 = neither"
+      },
+      "conscious_position": "self-rated (observer kept; the gap is the projection signal)",
+      "routing": "polarity does not route; routing uses the presentation input (docs/modules/anima-animus.md:129-131)",
+      "aacs": "not adopted; kept as a convergent-validity target if its paper is obtained",
+      "agency_communion": "not adopted as the polarity coordinates",
+      "parameters": {
+        "anima_animus.polarity.neutral_band_raw": [
+          3.5,
+          4.5
+        ],
+        "anima_animus.polarity.min_items": 5
+      },
+      "status": "proposed",
+      "basis": "Unanimous on TMF, band, sign and self-rated position. resolution.md §3."
+    },
+    "anima_routing": {
+      "ruling": "C1 and C2 are settled by the owner's ordered-fallback decision of 2026-12-10 (docs/research/anima-animus-routing.md:800-809; docs/modules/anima-animus.md:44-52). C1 = attitude-anchored (step 2, own presentation, before step 4, identity). C2 = eros-first when a partner-presentation preference exists (step 1), then compensatory by presentation (step 2), then eros by partner gender (step 3). Ratify; no change.",
+      "status": "ratify"
+    }
+  },
+  "safety": {
+    "ruling": "parameterised; recommended default shown below; the owner chooses the action",
+    "items": [
+      "dcs.5a",
+      "dcs.5b"
+    ],
+    "trigger": "answer >= threshold on either item",
+    "parameters": {
+      "safety.self_harm.action": "support_card",
+      "safety.self_harm.action_options": [
+        "none",
+        "support_card",
+        "support_card_and_pause"
+      ],
+      "safety.self_harm.threshold": 1,
+      "safety.self_harm.when": "after_answer",
+      "safety.self_harm.once_per": "session",
+      "safety.self_harm.resources": "table by country, chosen from the account's country; fallback to an international directory"
+    },
+    "scoring": "unchanged: the answer is scored into borderline.dsm.5 as drafted; no score is shown on the card",
+    "status": "proposed",
+    "card_text_proposed": "Thank you for answering. If you are thinking about hurting yourself or ending your life, you don't have to deal with it alone. You can talk to someone now:",
+    "resources_example": {
+      "US": "call or text 988",
+      "CA": "call or text 988",
+      "GB": "Samaritans 116 123",
+      "IE": "Samaritans 116 123",
+      "AU": "Lifeline 13 11 14",
+      "fallback": "findahelpline.com"
+    },
+    "resources_note": "Example entries from the clinical councilor; check each before filling the table.",
+    "basis": "Clinical and Jungian/systems councilors: support card by default; psychometric councilor: no change to scoring and the card only after the answer is recorded. resolution.md §5."
+  },
+  "overlaps": {
+    "A_split_response": {
+      "groups": [
+        "qcae7-raadsr68",
+        "qcae8-raadsr44",
+        "qcae19-raadsr6"
+      ],
+      "ruling": "keep both (ask_both); close",
+      "applied": true
+    },
+    "B_psychometric_only_merges": {
+      "groups": [
+        "qcae24-25",
+        "qcae21-23",
+        "pasq22-29-57",
+        "pasq30-52"
+      ],
+      "ruling": "keep both (ask_both); close",
+      "applied": true
+    },
+    "C_contested_keeps": {
+      "qcae3-raadsr3": {
+        "ruling": "keep (compared)"
+      },
+      "raadsr62-4": {
+        "ruling": "drop"
+      },
+      "pasq52-raadsr69": {
+        "ruling": "drop"
+      },
+      "pasq62-raadsr21": {
+        "ruling": "drop"
+      },
+      "pasq33-qcae29": {
+        "ruling": "drop"
+      },
+      "applied": true
+    },
+    "D_paibor10-pasq47": {
+      "ruling": "drop stands",
+      "applied": true
+    },
+    "E_relation_corrections": {
+      "groups": [
+        "qcae17-raadsr6",
+        "raadsr26-21",
+        "pasq35-raadsr76",
+        "qcae17-19",
+        "qcae26-raadsr38"
+      ],
+      "ruling": "ratify: same construct, flip kept",
+      "applied": true
+    },
+    "F_pasq57_time_frame": {
+      "ruling": "school years / growing up (the school frame is in the options); extract.pasq_time falls back to the options text when the stem names no period",
+      "applied": true
+    }
+  },
+  "renames_needed_elsewhere": "docs/audit/decisions-council/resolution.md §7",
+  "key_renames": {
+    "about": "Old key -> ruled key, for the files listed in resolution.md §7.",
+    "borderline.cptsd.affect_regulation": "borderline.cptsd.affect_dysregulation",
+    "borderline.cptsd.relationship_difficulty": "borderline.cptsd.disturbed_relationships",
+    "borderline.icd11.borderline_pattern": "borderline.icd11.pattern.score",
+    "borderline.bollas.turbulence": "borderline.bollas.turbulence_as_primary_object",
+    "borderline.bollas.fullness_emptiness": "borderline.bollas.fullness_and_emptiness",
+    "borderline.bollas.screen_objects": "borderline.bollas.screen_objects_and_the_contractual_false_self",
+    "journal.word_count": "journal.words",
+    "journal.entry_count": "journal.entries_count"
+  }
+}

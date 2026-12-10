@@ -1,0 +1,20 @@
+{
+ "kind": "wechsler",
+ "note": "pasf.org/cases.php Case 3; published 11.5(EucRucAuu)",
+ "synthetic": false,
+ "test_form": "WAIS-R",
+ "source": "transcribed",
+ "observed_at": "2026-12-10T00:00:00Z",
+ "scores": {
+  "DS": 9,
+  "A": 9,
+  "I": 11,
+  "BD": 14,
+  "S": 9,
+  "C": 12,
+  "PA": 11,
+  "PC": 12,
+  "OA": 16,
+  "DSy": 9
+ }
+}

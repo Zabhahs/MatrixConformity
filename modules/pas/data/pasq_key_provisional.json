@@ -1,0 +1,561 @@
+{
+ "key_id": "pasq-provisional-2026-12-10",
+ "status": "provisional",
+ "description": "Provisional PASQ scoring key inferred from item wording and the PASF drivers. Replace with PASF's key (modules/instruments/pasq_key.json, same format) when it is in hand.",
+ "sources": [
+  "knowledgebase/pasf/pasq/pasq.js.md (Primitive stems, 70 items)",
+  "pasf.org/pasq/pasq.htm driver note: 'Randomly reverse the choices from the \"natural\" order in which they occur with E, R, A, H always the A choice. Make the answers recorded the \"natural\" order.'",
+  "docs/instruments/borderline-and-pas.md 3.2 (Basic: 36 positions, dimension per position, proposed key (a) uncompensated / (b) compensated, bands with 6 -> o)",
+  "knowledgebase/pasf/symbols.php.md (X/Y/Z for a primitive 'in the middle'; 'o' for 'not quite compensated')"
+ ],
+ "confidence_base": 0.3,
+ "confidence_basis": "proposed: provisional key, no published reliability; PASF: 'Questionnaire measures have been tried, none of which are satisfactory' (knowledgebase/pasf/summary.htm.md)",
+ "primitive": {
+  "items_total": 70,
+  "item_layout": "proposed: the stems cycle in sevens: H (self-rated intelligence), E-I, E-I, R-F, R-F, A-U, A-U; 10 H items and 20 items per dimension",
+  "items": {
+   "1": {
+    "dimension": "hl",
+    "a": "H",
+    "b": "L"
+   },
+   "2": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "3": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "4": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "5": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "6": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "7": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "8": {
+    "dimension": "hl",
+    "a": "H",
+    "b": "L"
+   },
+   "9": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "10": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "11": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "12": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "13": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "14": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "15": {
+    "dimension": "hl",
+    "a": "H",
+    "b": "L"
+   },
+   "16": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "17": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "18": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "19": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "20": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "21": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "22": {
+    "dimension": "hl",
+    "a": "H",
+    "b": "L"
+   },
+   "23": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "24": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "25": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "26": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "27": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "28": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "29": {
+    "dimension": "hl",
+    "a": "H",
+    "b": "L"
+   },
+   "30": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "31": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "32": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "33": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "34": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "35": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "36": {
+    "dimension": "hl",
+    "a": "H",
+    "b": "L"
+   },
+   "37": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "38": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "39": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "40": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "41": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "42": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "43": {
+    "dimension": "hl",
+    "a": "H",
+    "b": "L"
+   },
+   "44": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "45": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "46": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "47": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "48": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "49": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "50": {
+    "dimension": "hl",
+    "a": "H",
+    "b": "L"
+   },
+   "51": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "52": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "53": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "54": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "55": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "56": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "57": {
+    "dimension": "hl",
+    "a": "H",
+    "b": "L"
+   },
+   "58": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "59": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "60": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "61": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "62": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "63": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "64": {
+    "dimension": "hl",
+    "a": "H",
+    "b": "L"
+   },
+   "65": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "66": {
+    "dimension": "ei",
+    "a": "E",
+    "b": "I"
+   },
+   "67": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "68": {
+    "dimension": "rf",
+    "a": "R",
+    "b": "F"
+   },
+   "69": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   },
+   "70": {
+    "dimension": "au",
+    "a": "A",
+    "b": "U"
+   }
+  },
+  "flags": {
+   "3": "Wording (many friends vs a few intimate friends) could also read A-U; keyed E-I by position.",
+   "23": "Wording reads as self-rated intelligence ((a) others thought I was not very smart); keyed E-I by position, (a) = E per the driver note.",
+   "38": "Wording alone would read (a) (takes care of myself) as I and (b) (needs someone taking care of me) as E; keyed (a) = E per the driver note."
+  },
+  "plus_at": 0.75,
+  "tie_symbol": {
+   "ei": "X",
+   "rf": "Y",
+   "au": "Z"
+  },
+  "scoring": "proposed: f = share of answered items on the dimension where the first pole (E, R, A) was chosen. f > 0.5 -> E/R/A, f < 0.5 -> I/F/U, f = 0.5 -> X/Y/Z. '+' when f >= plus_at or f <= 1 - plus_at. H items are reported in extra only."
+ },
+ "basic": {
+  "items_total": 36,
+  "items_per_dimension": 12,
+  "items": {
+   "1": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "2": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "3": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "4": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "5": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "6": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "7": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "8": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "9": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "10": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "11": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "12": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "13": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "14": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "15": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "16": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "17": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "18": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "19": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "20": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "21": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "22": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "23": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "24": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "25": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "26": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "27": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "28": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "29": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "30": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "31": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "32": {
+    "dimension": "ei",
+    "compensated": "b"
+   },
+   "33": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "34": {
+    "dimension": "rf",
+    "compensated": "b"
+   },
+   "35": {
+    "dimension": "au",
+    "compensated": "b"
+   },
+   "36": {
+    "dimension": "au",
+    "compensated": "b"
+   }
+  },
+  "flags": {
+   "I1": "Direction not clear from the wording (docs/instruments/borderline-and-pas.md 3.2).",
+   "U11": "Direction not clear from the wording.",
+   "A17": "Direction not clear from the wording.",
+   "U23": "Direction not clear from the wording.",
+   "U29": "Direction not clear from the wording."
+  },
+  "bands": [
+   [
+    2.5,
+    "u+"
+   ],
+   [
+    5.5,
+    "u"
+   ],
+   [
+    6.5,
+    "o"
+   ],
+   [
+    9.5,
+    "c"
+   ],
+   [
+    null,
+    "c+"
+   ]
+  ],
+  "scoring": "proposed: s = 12 * (compensated answers) / (answered items on the dimension); the symbol is the first band whose bound s is below (null = no bound). With all 12 answered: 0-2 u+, 3-5 u, 6 o, 7-9 c, 10-12 c+."
+ }
+}

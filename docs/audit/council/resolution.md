@@ -87,7 +87,7 @@ strongest text the member gives, marked **(confirmed)** where §1 confirmed it.
 
 | Station | Occupant | Kircher-hermetic | Classical-lurianic | Jungian-alchemical | Ruling |
 |---|---|---|---|---|---|
-| Keter | `subject.*` input record: birth data, Wechsler scores, answer sheets, chat and journal exports, consent | Keter, 0.85; Kircher pp. 292, 295 | Keter, medium-high; EC 1:2 (confirmed) | Keter, 0.7; *Aesch Mezareph* | **Keter** |
+| Keter | `subject.*` input record: birth data, Wechsler scores, answer sheets, chat and journal exports | Keter, 0.85; Kircher pp. 292, 295 | Keter, medium-high; EC 1:2 (confirmed) | Keter, 0.7; *Aesch Mezareph* | **Keter** |
 | Chokhmah | Jyotish | Chokhmah, 0.9; Kircher pp. 217, 292 | Chokhmah, high; Zohar Bereshit 1:2, TZ 17a (confirmed) | Chokhmah, 0.8; Fludd | **Chokhmah** |
 | Binah | PAS, with the PASF knowledgebase | Binah, 0.85; Kircher p. 290 *Intelligentia* | Binah, high; Pardes 7:2, TZ 17a (confirmed) | Binah, 0.85; *Aesch Mezareph* (lead) | **Binah** |
 | *Da'at* (uncounted) | cross-exam consistency check and the fidelity metric | Da'at on canal 3 (Keter-Tiferet), 0.65; Knorr s.v. Avir | Da'at, high; EC 9:1 (confirmed) | Da'at, 0.65; CW 8 | **Da'at, on the Keter-Tiferet line (Ari Bet)** |
@@ -277,7 +277,7 @@ An output reads a vessel directly only to name it.
 | Stage | In MatrixConformity |
 |---|---|
 | Ein Sof | the person, before and beyond any measurement |
-| *Ratzon*, the will | consent to be read |
+| *Ratzon*, the will | the will to be read |
 | Tzimtzum and *reshimu* | the empty profile schema, with its limits fixed in advance; the append-only store |
 | Kav, the thin line that spreads slowly | one reading at a time entering the `subject.*` record; retakes append and never overwrite |
 | Iggulim and *or makif* | the surround: each vessel's presence and fidelity, the floor in every body zone, the sky dome, the ambient and key light, the armillary view |
@@ -289,8 +289,8 @@ An output reads a vessel directly only to name it.
 | The 288 sparks; the light kept in Yesod | divergent answers and their explanations, kept; the Yesod gather, which gives Malkhut what she shows |
 | Da'at, the first king; the masach and parsa | the consistency check and the fidelity metric (the clarity main phase): how much light each vessel may show |
 | Tikkun: lines and clothing | the feeds into Tiferet, the Tiferet relay and the Yesod gather; on screen, the shake-off |
-| The partzufim | Atik: consent. Arikh Anpin: `subject.*` (Keter). Abba and Imma: Jyotish and PAS. Ze'ir Anpin: the six stations from QCAE to Anima / Animus, around the composite. Nukva: the rendered soul-image and its texts. |
-| The four worlds, each a whole tree | Atzilut: `subject.*` and consent. Beriah: scoring into the vessels. Yetzirah: composition, the letters, the relay and the gather. Assiah: the resolver maps, the render, the write-up, the insights. |
+| The partzufim | Atik: the will to be read. Arikh Anpin: `subject.*` (Keter). Abba and Imma: Jyotish and PAS. Ze'ir Anpin: the six stations from QCAE to Anima / Animus, around the composite. Nukva: the rendered soul-image and its texts. |
+| The four worlds, each a whole tree | Atzilut: `subject.*`. Beriah: scoring into the vessels. Yetzirah: composition, the letters, the relay and the gather. Assiah: the resolver maps, the render, the write-up, the insights. |
 | Adam in Assiah | the soul-image reaching *manifest* as fidelity rises |
 
 ### 4.4 The read / write rule for outputs

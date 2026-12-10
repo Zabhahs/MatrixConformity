@@ -1,0 +1,3005 @@
+{
+ "format": "exam-definition/1",
+ "id": "pasqb",
+ "title": "PAS Indirect Assessment Inventory (PASQ), Basic level",
+ "short_title": "PASQ Basic",
+ "module": "pas",
+ "registry_exam": null,
+ "status": "adopted",
+ "sources": [
+  "modules/instruments/pasq_key.json",
+  "docs/instruments/pasq-key.md",
+  "docs/instruments/borderline-and-pas.md"
+ ],
+ "generated_by": "python -m exams build (modules/exams/build.py)",
+ "requires": [
+  {
+   "item_or_profile_key": "pas.ei.primitive",
+   "for": "show_if of the basic block"
+  },
+  {
+   "item_or_profile_key": "pas.rf.primitive",
+   "for": "show_if of the basic block"
+  },
+  {
+   "item_or_profile_key": "pas.au.primitive",
+   "for": "show_if of the basic block"
+  }
+ ],
+ "scoring_ref": {
+  "rule": "modules/instruments/pasq_key.json basic.scoring_rule",
+  "status": "proposed"
+ },
+ "kind": "questionnaire",
+ "instructions": null,
+ "response_formats": {
+  "pasq_ab": {
+   "consistency_scale": "pasq_ab",
+   "direction": "1 = option (a) chosen, 0 = option (b) chosen",
+   "values_in_repo": true,
+   "type": "forced_choice",
+   "points": 2,
+   "options": [
+    {
+     "value": "a",
+     "label": null
+    },
+    {
+     "value": "b",
+     "label": null
+    }
+   ],
+   "note": "option wording is per item (item.options)"
+  },
+  "pole_EI": {
+   "type": "choice",
+   "points": 2,
+   "options": [
+    {
+     "value": "E",
+     "label": "E"
+    },
+    {
+     "value": "I",
+     "label": "I"
+    }
+   ],
+   "direction": "unordered",
+   "values_in_repo": true,
+   "consistency_scale": null
+  },
+  "pole_RF": {
+   "type": "choice",
+   "points": 2,
+   "options": [
+    {
+     "value": "R",
+     "label": "R"
+    },
+    {
+     "value": "F",
+     "label": "F"
+    }
+   ],
+   "direction": "unordered",
+   "values_in_repo": true,
+   "consistency_scale": null
+  },
+  "pole_AU": {
+   "type": "choice",
+   "points": 2,
+   "options": [
+    {
+     "value": "A",
+     "label": "A"
+    },
+    {
+     "value": "U",
+     "label": "U"
+    }
+   ],
+   "direction": "unordered",
+   "values_in_repo": true,
+   "consistency_scale": null
+  }
+ },
+ "blocks": [
+  {
+   "id": "primitive_poles",
+   "title": "Your primitive PAS factors",
+   "order": 1,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": "Enter the three primitive factors before the Basic level questions.",
+   "items": [
+    "primd1",
+    "primd2",
+    "primd3"
+   ]
+  },
+  {
+   "id": "basic",
+   "title": "PASQ Basic level",
+   "order": 2,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": null,
+   "items": [
+    "E1",
+    "I1",
+    "E2",
+    "I2",
+    "R3",
+    "F3",
+    "R4",
+    "F4",
+    "A5",
+    "U5",
+    "A6",
+    "U6",
+    "E7",
+    "I7",
+    "E8",
+    "I8",
+    "R9",
+    "F9",
+    "R10",
+    "F10",
+    "A11",
+    "U11",
+    "A12",
+    "U12",
+    "E13",
+    "I13",
+    "E14",
+    "I14",
+    "R15",
+    "F15",
+    "R16",
+    "F16",
+    "A17",
+    "U17",
+    "A18",
+    "U18",
+    "E19",
+    "I19",
+    "E20",
+    "I20",
+    "R21",
+    "F21",
+    "R22",
+    "F22",
+    "A23",
+    "U23",
+    "A24",
+    "U24",
+    "E25",
+    "I25",
+    "E26",
+    "I26",
+    "R27",
+    "F27",
+    "R28",
+    "F28",
+    "A29",
+    "U29",
+    "A30",
+    "U30",
+    "E31",
+    "I31",
+    "E32",
+    "I32",
+    "R33",
+    "F33",
+    "R34",
+    "F34",
+    "A35",
+    "U35",
+    "A36",
+    "U36"
+   ],
+   "display": "Each position has two variants; show the one whose show_if matches the subject's primitive pole (36 questions per subject). Show the options in random order and store the natural letter (a or b).",
+   "per_subject": 36
+  }
+ ],
+ "items": [
+  {
+   "id": "primd1",
+   "block": "primitive_poles",
+   "order": 1,
+   "text": "Your primitive Intellectual dimension (E-I)",
+   "text_kind": "field label",
+   "response_format": "pole_EI",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqb.htm (modules/instruments/pasq_key.json basic.requires)",
+   "subscale": null,
+   "time_frame": null,
+   "prefill": {
+    "profile_key": "pas.ei.primitive",
+    "status": "proposed",
+    "note": "the pole letter of the subject's primitive reading, when one exists"
+   }
+  },
+  {
+   "id": "primd2",
+   "block": "primitive_poles",
+   "order": 2,
+   "text": "Your primitive Procedural dimension (R-F)",
+   "text_kind": "field label",
+   "response_format": "pole_RF",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqb.htm (modules/instruments/pasq_key.json basic.requires)",
+   "subscale": null,
+   "time_frame": null,
+   "prefill": {
+    "profile_key": "pas.rf.primitive",
+    "status": "proposed",
+    "note": "the pole letter of the subject's primitive reading, when one exists"
+   }
+  },
+  {
+   "id": "primd3",
+   "block": "primitive_poles",
+   "order": 3,
+   "text": "Your primitive Social dimension (A-U)",
+   "text_kind": "field label",
+   "response_format": "pole_AU",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqb.htm (modules/instruments/pasq_key.json basic.requires)",
+   "subscale": null,
+   "time_frame": null,
+   "prefill": {
+    "profile_key": "pas.au.primitive",
+    "status": "proposed",
+    "note": "the pole letter of the subject's primitive reading, when one exists"
+   }
+  },
+  {
+   "id": "E1",
+   "block": "basic",
+   "order": 1,
+   "text": "Do you get mentally 'tired' when doing intellectual work?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Yes"
+    },
+    {
+     "value": "b",
+     "label": "No"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 8-10 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I1",
+   "block": "basic",
+   "order": 1,
+   "text": "Would you describe yourself as more:",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Socially independent"
+    },
+    {
+     "value": "b",
+     "label": "Self-sufficient, but avoiding independence"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 17-19 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "low",
+    "source": "modules/instruments/pasq_key.json",
+    "flag": "Neither option clearly reads as the I left as it is: 'Socially independent' against 'Self-sufficient, but avoiding independence'."
+   }
+  },
+  {
+   "id": "E2",
+   "block": "basic",
+   "order": 2,
+   "text": "When you get interested in a subject or activity or hobby, do you",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Easily move on to another interest"
+    },
+    {
+     "value": "b",
+     "label": "Stay with an interest - have very strong interests"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 11-13 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I2",
+   "block": "basic",
+   "order": 2,
+   "text": "Are you more inclined to be",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Apathetic (and even moody)"
+    },
+    {
+     "value": "b",
+     "label": "Idealistic (and even humanitarian)"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 20-22 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R3",
+   "block": "basic",
+   "order": 3,
+   "text": "What is your reaction to discovering that you have been insensitive to another person's emotions?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "I may not understand what happen or have been quite unaware"
+    },
+    {
+     "value": "b",
+     "label": "I strongly dislike the feeling of having 'missed' another person's emotions"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 26-28 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F3",
+   "block": "basic",
+   "order": 3,
+   "text": "Would people be more likely to describe you as",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Sensitive and perceptive"
+    },
+    {
+     "value": "b",
+     "label": "Having a 'chip on the shoulder' or defensive"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 35-37 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R4",
+   "block": "basic",
+   "order": 4,
+   "text": "Would you prefer a seminar on",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Ten phrases to use in a negotiation"
+    },
+    {
+     "value": "b",
+     "label": "How to understand how another party in a negotiation is thinking"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 29-31 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F4",
+   "block": "basic",
+   "order": 4,
+   "text": "How do you feel about taking on dangerous activities (recreational or professionl)?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Less inclined that most people"
+    },
+    {
+     "value": "b",
+     "label": "Have little reluctance to choose such activity"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 38-40 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "A5",
+   "block": "basic",
+   "order": 5,
+   "text": "It is best to make friends by",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Being charming and social"
+    },
+    {
+     "value": "b",
+     "label": "Finding common ground in your accomplishments"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 53-55 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U5",
+   "block": "basic",
+   "order": 5,
+   "text": "People generally say that",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "I make a lot of social mistakes"
+    },
+    {
+     "value": "b",
+     "label": "I am quite good socially"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 44-46 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "A6",
+   "block": "basic",
+   "order": 6,
+   "text": "Do people ever say your are 'hostile'?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "No"
+    },
+    {
+     "value": "b",
+     "label": "Yes"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 56-58 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U6",
+   "block": "basic",
+   "order": 6,
+   "text": "Do you find",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Few new groups of people with whom you are socially comfortable"
+    },
+    {
+     "value": "b",
+     "label": "That you are often socially adept with new groups of people"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 47-49 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "E7",
+   "block": "basic",
+   "order": 7,
+   "text": "Which do you dislike the most?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Being isolated from people"
+    },
+    {
+     "value": "b",
+     "label": "Pressure to expose your inner-most being"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 62-64 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I7",
+   "block": "basic",
+   "order": 7,
+   "text": "Would say that your loyalties tend to be more towards",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "A system that can provide you security"
+    },
+    {
+     "value": "b",
+     "label": "A group that you are part of"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 71-73 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "E8",
+   "block": "basic",
+   "order": 8,
+   "text": "Realistically, do you consider yourself:",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Dependent upon relationships for psychological satisfaction"
+    },
+    {
+     "value": "b",
+     "label": "Somewhat self-sufficient"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 65-67 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I8",
+   "block": "basic",
+   "order": 8,
+   "text": "Would people say you are",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Detached and Passive"
+    },
+    {
+     "value": "b",
+     "label": "Active"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 74-76 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R9",
+   "block": "basic",
+   "order": 9,
+   "text": "If someone tells you that you accidentally insulted another person",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You shrug it off"
+    },
+    {
+     "value": "b",
+     "label": "I really bothers you to have done such a thing"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 80-82 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F9",
+   "block": "basic",
+   "order": 9,
+   "text": "When there are emotional distractions from a task (a person in need, hearing or reading of an injustice),",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You are easily distracted"
+    },
+    {
+     "value": "b",
+     "label": "You can work through the distraction"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 89-91 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R10",
+   "block": "basic",
+   "order": 10,
+   "text": "When you see (or are told about) an injustice done,",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You can hear it and just 'move on' with your business"
+    },
+    {
+     "value": "b",
+     "label": "It really bothers you a lot"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 83-85 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F10",
+   "block": "basic",
+   "order": 10,
+   "text": "How do you deal with external control or discipline (in a workplace or a club for example)?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You resent attempts to control you - you can be quite negative about it"
+    },
+    {
+     "value": "b",
+     "label": "You can work within the situation, perhaps using the external control to keep your own emotions in check"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 92-94 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "A11",
+   "block": "basic",
+   "order": 11,
+   "text": "Which is more likely to happen to you:",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You are having so much fun being liked and liking others you make mistakes in trusting people you should not have"
+    },
+    {
+     "value": "b",
+     "label": "You tend to be suspicious so that you do not end up trusting people you shouldn't"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 107-109 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U11",
+   "block": "basic",
+   "order": 11,
+   "text": "With social stress, are you more likely to",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Become Moody (feel down or alternately elated)"
+    },
+    {
+     "value": "b",
+     "label": "Become anxious"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 98-100 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "low",
+    "source": "modules/instruments/pasq_key.json",
+    "flag": "'Become moody' against 'become anxious': which one is the compensated U is not clear from the wording."
+   }
+  },
+  {
+   "id": "A12",
+   "block": "basic",
+   "order": 12,
+   "text": "Which is more your experience?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You prefer social activities to other kinds of activity"
+    },
+    {
+     "value": "b",
+     "label": "You shun purely social activities to focus on what interests you"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 110-112 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U12",
+   "block": "basic",
+   "order": 12,
+   "text": "Are you more",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Proud of 'being yourself'"
+    },
+    {
+     "value": "b",
+     "label": "Intentionally charming according to the situation"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 101-103 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "E13",
+   "block": "basic",
+   "order": 13,
+   "text": "When working in groups of people, do find that you have",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "A shorter attention span than some people"
+    },
+    {
+     "value": "b",
+     "label": "A longer attention span than most other people"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 116-118 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I13",
+   "block": "basic",
+   "order": 13,
+   "text": "Do you find you are more productive when",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You have strong external direction or authority"
+    },
+    {
+     "value": "b",
+     "label": "You have more control of the task"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 125-127 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "E14",
+   "block": "basic",
+   "order": 14,
+   "text": "After a period of intense interaction (a family gathering or conference for example), do you find yourself felling down or depressed the next day?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Yes"
+    },
+    {
+     "value": "b",
+     "label": "No"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 119-121 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I14",
+   "block": "basic",
+   "order": 14,
+   "text": "Under stress",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You become indeifferent, apathetic, or inert"
+    },
+    {
+     "value": "b",
+     "label": "Usually maintain your emotional status"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 128-130 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R15",
+   "block": "basic",
+   "order": 15,
+   "text": "When you see a lot of tragedy (bad things that really did not have to happen), whether in person, or even in movies,",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You can maintain a 'stiff upper lip' and remain insulated from the pain"
+    },
+    {
+     "value": "b",
+     "label": "It 'gets to you' and you find yourself constantly thinking about how the tragedy could have (or should have) been avoided"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 134-136 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F15",
+   "block": "basic",
+   "order": 15,
+   "text": "When you see someone who freely expresses emotion and is easily distracted,",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You are sympathetic because you understand them."
+    },
+    {
+     "value": "b",
+     "label": "You think poorly of them"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 143-145 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R16",
+   "block": "basic",
+   "order": 16,
+   "text": "When you hear teaching by analogy (e.g. moral lessons from a practical story),",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You find you often don't get the lesson by yourself - you would have preferred to just have someone teach you the lesson"
+    },
+    {
+     "value": "b",
+     "label": "You really enjoy following the analogy and  maybe even thinking about how to extend the analogy"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 137-139 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F16",
+   "block": "basic",
+   "order": 16,
+   "text": "Are you better at",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Truly comforting someone who is hurting emotionally"
+    },
+    {
+     "value": "b",
+     "label": "Purposefully bothering someone (who may deserve it)"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 146-148 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "A17",
+   "block": "basic",
+   "order": 17,
+   "text": "Do you experience people having unreasonable expectations of you (e.g. think you are smarter than you are)?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Yes"
+    },
+    {
+     "value": "b",
+     "label": "No"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 161-163 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "low",
+    "source": "modules/instruments/pasq_key.json",
+    "flag": "'Unreasonable expectations of you: Yes/No': (a) matches the uncompensated A of Primitive item 20, but the item is weak evidence either way."
+   }
+  },
+  {
+   "id": "U17",
+   "block": "basic",
+   "order": 17,
+   "text": "If you are not socially fitting in, which is your preferred response?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Seek a new locale rather than change your social role"
+    },
+    {
+     "value": "b",
+     "label": "Develop a 'typical' role"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 152-154 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "A18",
+   "block": "basic",
+   "order": 18,
+   "text": "Do others most often call you",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Fickle"
+    },
+    {
+     "value": "b",
+     "label": "Suspicious"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 164-166 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U18",
+   "block": "basic",
+   "order": 18,
+   "text": "When you see someone be socially awkward or 'put their foot in their mouth', do you",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Feel the tension and try to ignore them or identify with them"
+    },
+    {
+     "value": "b",
+     "label": "Get irritated at the person making the social mistakes"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 155-157 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "E19",
+   "block": "basic",
+   "order": 19,
+   "text": "Do people call you",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Active and involving"
+    },
+    {
+     "value": "b",
+     "label": "The 'stong silent type'"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 170-172 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I19",
+   "block": "basic",
+   "order": 19,
+   "text": "Are you more comfortable and successful in",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Positions which require neither personal investment nor close, interpersonal connection"
+    },
+    {
+     "value": "b",
+     "label": "Positions in which you are part of a group"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 179-181 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "E20",
+   "block": "basic",
+   "order": 20,
+   "text": "Are you more",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Prone to feel intellectually inferior (to those in your educational peers)"
+    },
+    {
+     "value": "b",
+     "label": "Self-sufficient and self-confident"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 173-175 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I20",
+   "block": "basic",
+   "order": 20,
+   "text": "When studying (like in school) or listening to a lecture",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You tend to easity drift into day-dreaming"
+    },
+    {
+     "value": "b",
+     "label": "You seem to be able to pay attention at least as well as most people"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 182-184 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R21",
+   "block": "basic",
+   "order": 21,
+   "text": "Would you say you are better at",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Rote learning - even in the absence of any understanding of the bigger picture"
+    },
+    {
+     "value": "b",
+     "label": "Learning when you are able to do some learning by understanding even if the fundamental process is rote"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 188-190 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F21",
+   "block": "basic",
+   "order": 21,
+   "text": "When your emotions just flow out freely,",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You feel you are truly being yourself"
+    },
+    {
+     "value": "b",
+     "label": "You are a bit irritated at yourself for your lack of control"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 197-199 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R22",
+   "block": "basic",
+   "order": 22,
+   "text": "Would others say that you tend to",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Have narrow interests and stay with interests a long time and to exclusion of others"
+    },
+    {
+     "value": "b",
+     "label": "Have a wide range of interests"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 191-193 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F22",
+   "block": "basic",
+   "order": 22,
+   "text": "With regard to expressing emotions and feelings vs keeping them in check, how would you describe your life:",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Events and people have mostly allowed me to be who I am"
+    },
+    {
+     "value": "b",
+     "label": "Events and people have forced me to learn that I must control my emotions and feelings"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 200-202 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "A23",
+   "block": "basic",
+   "order": 23,
+   "text": "How would you describe your social interaction style",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Free wheeling responding to whatever the social environment is at the moment"
+    },
+    {
+     "value": "b",
+     "label": "Disciplined in your interactions"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 215-217 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U23",
+   "block": "basic",
+   "order": 23,
+   "text": "When you feel sociall rejected,",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You retreat to daydreams, or personal activity or thinking or intellectual pursuite"
+    },
+    {
+     "value": "b",
+     "label": "You feel that you have been treated unjustly"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 206-208 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "low",
+    "source": "modules/instruments/pasq_key.json",
+    "flag": "'Retreat to daydreams' against 'feel treated unjustly': direction not clear from the wording."
+   }
+  },
+  {
+   "id": "A24",
+   "block": "basic",
+   "order": 24,
+   "text": "If you are agressive or hostile to someone (who may deserve it), are you likely to feel guilty about it?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Yes"
+    },
+    {
+     "value": "b",
+     "label": "No"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 218-220 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U24",
+   "block": "basic",
+   "order": 24,
+   "text": "Do you think that you",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Really are not particularly adept at knowing when you need to be suspicious of people or circumstances"
+    },
+    {
+     "value": "b",
+     "label": "Tend to be suspicious at the right times except that you might be too quick to be suspicious"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 209-211 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "E25",
+   "block": "basic",
+   "order": 25,
+   "text": "Under stress, are you more likely to",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Be moody - feel 'down' and alternately 'elated'"
+    },
+    {
+     "value": "b",
+     "label": "Experience anxiety and internal conflict"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 224-226 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I25",
+   "block": "basic",
+   "order": 25,
+   "text": "You are more interested in studies or activities which are",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Often quite abstract, things you can think about"
+    },
+    {
+     "value": "b",
+     "label": "Useful socially and in society"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 233-235 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "E26",
+   "block": "basic",
+   "order": 26,
+   "text": "Comared to people with similar educational backgrounds, do you consider yourself",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Mentally undisciplined prone to be fickle and with a poor ability to memorize"
+    },
+    {
+     "value": "b",
+     "label": "Intellectually disciplined and able to grind out intellectual work"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 227-229 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I26",
+   "block": "basic",
+   "order": 26,
+   "text": "Are you",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Somewhat indifferent to learning how to work with people vs. learning study skills"
+    },
+    {
+     "value": "b",
+     "label": "More interested in learning about how to work with people than in study skills"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 236-238 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R27",
+   "block": "basic",
+   "order": 27,
+   "text": "Do you think you",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Have trouble seeing how two ideas or situations are alike"
+    },
+    {
+     "value": "b",
+     "label": "Are especially good at seeing similarities such as one idea or philosophy to another or of one kind of situation to another"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 242-244 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F27",
+   "block": "basic",
+   "order": 27,
+   "text": "Compared to other people (especially those who seem at least a lot like you in other ways), do you usually",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Feel generally inferior"
+    },
+    {
+     "value": "b",
+     "label": "While have some inferiority, it is not a general issue with me"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 251-253 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R28",
+   "block": "basic",
+   "order": 28,
+   "text": "Would you rather be taught by",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "The 'reality' of the situation, concept, or procedure"
+    },
+    {
+     "value": "b",
+     "label": "By using an anology of this situation, concept, or procedure to a story or some other situation, concept, or procedure"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 245-247 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F28",
+   "block": "basic",
+   "order": 28,
+   "text": "When a situation calls for comforting an emotionally hurting person",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You will do it without regard for whether it situation at the moment is public"
+    },
+    {
+     "value": "b",
+     "label": "While you may comfort in private, you control yourself if the situation is public"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 254-256 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "A29",
+   "block": "basic",
+   "order": 29,
+   "text": "Which is more likely to be questioned about you?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Your skills"
+    },
+    {
+     "value": "b",
+     "label": "The way you treat (mistreat) other people"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 269-271 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U29",
+   "block": "basic",
+   "order": 29,
+   "text": "When you are in a situation in which demands are placed upon you to act more socially correctly,",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Retreat into your own world of thoughts, activities or interests"
+    },
+    {
+     "value": "b",
+     "label": "Become hostile and suspicious of the social environment"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 260-262 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "low",
+    "source": "modules/instruments/pasq_key.json",
+    "flag": "'Retreat into your own world' against 'become hostile and suspicious': direction not clear from the wording."
+   }
+  },
+  {
+   "id": "A30",
+   "block": "basic",
+   "order": 30,
+   "text": "Would you say that you are more preoccupied with",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Social interactions"
+    },
+    {
+     "value": "b",
+     "label": "Intelectual activiy"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 272-274 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U30",
+   "block": "basic",
+   "order": 30,
+   "text": "When in an environment in which you frequently operate (profession, club etc.), others would say that you",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Can be socially inept at times"
+    },
+    {
+     "value": "b",
+     "label": "Are quite charming"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 263-265 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "E31",
+   "block": "basic",
+   "order": 31,
+   "text": "If you meet new people and they appear to quickly want to be good friends, what is your response?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You embrace the opportunity to have a close relationship"
+    },
+    {
+     "value": "b",
+     "label": "You keep them at a safe distance"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 278-280 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I31",
+   "block": "basic",
+   "order": 31,
+   "text": "Do others who know you well",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Tend to think of you as passive"
+    },
+    {
+     "value": "b",
+     "label": "Tend to think of you as quite involving"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 287-289 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "E32",
+   "block": "basic",
+   "order": 32,
+   "text": "Do others ever tell you (or others) that you can be hostile?",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "No"
+    },
+    {
+     "value": "b",
+     "label": "Yes"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 281-283 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "E"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "I32",
+   "block": "basic",
+   "order": 32,
+   "text": "Have people been more likely to say of you",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You don't perform up to your ability"
+    },
+    {
+     "value": "b",
+     "label": "You do perform up to your ability"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 290-292 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "EI",
+   "show_if": {
+    "item": "primd1",
+    "equals": "I"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R33",
+   "block": "basic",
+   "order": 33,
+   "text": "Would others see you as",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "Not particularly devoted to acquiring and following the moral, ethical, or regligious codes of your society"
+    },
+    {
+     "value": "b",
+     "label": "Quite devoted to acquiring and following the moral, ethical, or regligious codes of your society"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 296-298 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F33",
+   "block": "basic",
+   "order": 33,
+   "text": "When you consider your own motives (even if you would never share this with others),",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You never are cruel or hurtful on purpose"
+    },
+    {
+     "value": "b",
+     "label": "At times, you do things to protect your own emotions that might be cruel or hurtful"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 305-307 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "R34",
+   "block": "basic",
+   "order": 34,
+   "text": "When you see others being mistreated or an injustice being done or someone getting away with lying,",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You may not like it, but you can continue on without being bogged down in thinking about what you have seen"
+    },
+    {
+     "value": "b",
+     "label": "You are quite disturbed and may continue to ruminate about what you have seen and how the situation could be corrected"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 299-301 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "R"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "F34",
+   "block": "basic",
+   "order": 34,
+   "text": "When you get really emotional, is it more likely to be",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "A steady outpouring of emotion"
+    },
+    {
+     "value": "b",
+     "label": "Control, then explosive emotions"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 308-310 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "RF",
+   "show_if": {
+    "item": "primd2",
+    "equals": "F"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "A35",
+   "block": "basic",
+   "order": 35,
+   "text": "In a situation with social direction provided (think of being instructed in how to act during a major event of a company or government agency),",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "You adapt well and flow with the direction and the situation"
+    },
+    {
+     "value": "b",
+     "label": "You resist the direction knowing it is important to be yourself"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 323-325 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U35",
+   "block": "basic",
+   "order": 35,
+   "text": "Some people are naturally charming",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "I don't count myself as one of them"
+    },
+    {
+     "value": "b",
+     "label": "I think that most of the time that includes me"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 314-316 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "A36",
+   "block": "basic",
+   "order": 36,
+   "text": "What do you think about the whole idea of 'personality' in the sense of 's/he just has personality...'",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "I think others would correctly say that of me"
+    },
+    {
+     "value": "b",
+     "label": "I dislike this whole notion of 'personality' (charm)"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 326-328 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "A"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  },
+  {
+   "id": "U36",
+   "block": "basic",
+   "order": 36,
+   "text": "When around people who are socially awkward",
+   "text_kind": "item wording",
+   "options": [
+    {
+     "value": "a",
+     "label": "I feel their pain and while inwardly sympathetic, I still find it uncomfortable"
+    },
+    {
+     "value": "b",
+     "label": "I don't like seeing this kind of behavior"
+    }
+   ],
+   "response_format": "pasq_ab",
+   "reverse_keyed": null,
+   "status": "adopted",
+   "registry": null,
+   "source": "https://www.pasf.org/pasq/pasqbques.js lines 317-319 (copy: scratchpad pasq_basic/pasqbques.js)",
+   "subscale": null,
+   "time_frame": null,
+   "dimension": "AU",
+   "show_if": {
+    "item": "primd3",
+    "equals": "U"
+   },
+   "keying": {
+    "reads": {
+     "a": "u",
+     "b": "c"
+    },
+    "status": "inferred",
+    "confidence": "medium",
+    "source": "modules/instruments/pasq_key.json"
+   }
+  }
+ ]
+}

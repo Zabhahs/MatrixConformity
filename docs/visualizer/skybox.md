@@ -33,7 +33,9 @@ retro}`), `jyotish.mahadasha`, `jyotish.antardasha`, `jyotish.pratyantardasha`,
 From the engine JSON beside the profile (written `engine:<key>` in the map file):
 `current.as_of`, `current.pratyantardasha_window`, `antardashas_in_current_md`,
 `pratyantardashas_in_current_ad`, `mahadashas`, `saturn_transits`, `sade_sati_cycles`,
-`ayanamsa_deg`, `lat`. The profile keys carry the running lords but not their dates; the
+`ayanamsa_deg`, `lat`, `frame.ecliptic_tilt_deg`, `frame.asc_azimuth_deg`, `frame.mc_lon` and
+`ecliptic_lat.<point>` (the frame and latitudes are described in `docs/modules/jyotish.md`,
+"Frame and ecliptic latitudes"). The profile keys carry the running lords but not their dates; the
 crossfades and the Saturn ghost need the dates.
 
 From another namespace: the clarity namespace's 0-1 resolution value (star count, section 9).
@@ -71,10 +73,23 @@ N = unit normal of the E-C plane, upper side    ecliptic pole
 position(lon, beta) = cos(beta) * (cos(theta) E + sin(theta) C) + sin(beta) N
 ```
 
-`alt` (`sky.frame.culmination_alt`) = `clamp(90 - |lat|, 20, 80)`, default 50. The ecliptic
-culminates at `90 - lat ± 23.44°` through the day; the mean is used because the engine gives
-no MC or sidereal time (**proposed**). `beta` is 0 for every graha (the engine gives no
-ecliptic latitude); it is used only for the band's width.
+`alt` (`sky.frame.culmination_alt`) = `engine:frame.ecliptic_tilt_deg`, the altitude of the
+nonagesimal (`theta = 90`, the ecliptic's highest point) at the birth instant, 0–180. The
+ecliptic is the horizon tilted about the Asc direction, so with the sky turned until the
+lagna lies at `-z` this frame is exact, not an approximation (**sourced**, astronomy; the
+engine's tests check every point against its true horizon position). Above 90 the culmination
+lies across the zenith, which is where a southern birth's ecliptic culminates, so
+`sky.frame.mirror_x` is false with the engine frame. `N = unit(C × E)`, the north ecliptic pole
+side. The lagna's true compass azimuth is `sky.frame.asc_azimuth` =
+`engine:frame.asc_azimuth_deg`; the camera looks toward it, so true east is turned
+`asc_azimuth - 90` from `-z` (79.4° in the example, 10.6° north of east).
+
+Fallback, for an engine JSON without `frame`: `alt = clamp(90 - |lat|, 20, 80)`, default 50
+(the ecliptic culminates at `90 - lat ± 23.44°` through the day; the mean is used), mirrored
+left/right when `lat < 0`, `N` the upper side, lagna due east (**proposed**).
+
+`beta` is the graha's ecliptic latitude, `engine:ecliptic_lat.<G>` (Moon up to ±5.3°, the
+planets less; 0 when absent); it also sets the band's width.
 
 **Horizon.** Everything below the horizon is multiplied by `sky.below_horizon_dim = 0.35` and
 seen through a horizon haze, so the unrisen half is present but quiet. In the default view the
@@ -134,7 +149,7 @@ tropical 0° Aries on the birth date, the gap between the two zodiacs (**propose
 
 ## 5. The grahas
 
-Each graha `G` sits at `position(positions.G.lon, 0)`.
+Each graha `G` sits at `position(positions.G.lon, ecliptic_lat.G)`.
 
 **Colour (sourced).** The disc takes the graha's body colour from Brihat Jataka 2.4; the halo
 takes its lustre from the Navagraha Stotra. Rahu's and Ketu's discs are dhumra, smoky (BPHS
@@ -160,7 +175,8 @@ dome by its blue-black halo.
 angle and falls linearly to zero at the opposite one: Jupiter and Mercury in the 1st (theta 0),
 Sun and Mars in the 10th (theta 90), Saturn in the 7th (theta 180), Moon and Venus in the 4th
 (theta 270). `brightness = 0.7 + 0.6 * (1 - angdist(theta_G, strong_theta) / 180)`. The scale
-is proposed; theta 90 stands in for the MC.
+is proposed. With `engine:frame` the 10th point is the MC, `theta(frame.mc_lon)`, and the 4th
+the IC opposite it; without it theta 90 stands in for the MC.
 
 **Halo size: uchcha bala (sourced, BPHS ch. 3 and 27).** Strength is greatest at the
 exaltation degree and least at the debilitation point opposite: Sun 10° Mesha, Moon 3°
@@ -301,6 +317,9 @@ Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMea
 2026-12-10, Saturn-Mars-Saturn, Saturn status setting (2nd).
 
 - The lagna dawn behind the soul is Meena's sea-pale `#8fb9b5`, and the rim light is the same.
+- Frame: the ecliptic stands 19.5° high at its culmination (`frame.ecliptic_tilt_deg`; the mean
+  fallback would give 42.4°), and the lagna rises at azimuth 79.4°, 10.6° north of east. The MC
+  (14°27' Dhanu) is at `theta = 100°`, at altitude 19.2°.
 - Sun: `theta = 97°`, just past culmination: a day birth (the birth was at noon), so the dusk-blue
   dome. Sun and Mars are strongest at theta 90, so the Sun is near full dig bala.
 - Moon: `theta = 40°`, up-right of the soul in the Kumbha segment; elongation 56.6°, a waxing
@@ -319,7 +338,8 @@ Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMea
 | none present | `sky.mode`, `sky.light.key.*`, `sky.background.*` | neutral dome, key `#f1ece2` 0.8 from `[0.42,0.57,-0.70]` | proposed | section 9 |
 | `jyotish.positions.Asc` | `sky.mode`, `sky.frame.asc_lon`, `sky.frame.theta` | `theta = (Asc.lon - lon) mod 360`; east point behind soul | sourced | ascendant = rising ecliptic point; 1st house tanu (BPHS ch. 11) |
 | `jyotish.positions.Asc` | `sky.frame.position` | `cos(beta)(cos theta E + sin theta C) + sin(beta) N` | sourced | ecliptic/horizon geometry |
-| `engine:lat` | `sky.frame.culmination_alt`, `sky.frame.mirror_x` | `clamp(90-|lat|,20,80)`; mirror if `lat<0` | proposed | mean culmination altitude |
+| `engine:frame.ecliptic_tilt_deg`, `engine:frame.asc_azimuth_deg` | `sky.frame.culmination_alt`, `sky.frame.asc_azimuth`, `sky.frame.mirror_x` | tilt; Asc azimuth; mirror false | sourced | ecliptic/horizon geometry from RAMC, obliquity, latitude |
+| `engine:lat` (no `engine:frame`) | `sky.frame.culmination_alt`, `sky.frame.mirror_x` | `clamp(90-|lat|,20,80)`; mirror if `lat<0` | proposed | mean culmination altitude |
 | (chart mode) | `sky.below_horizon_dim` | 0.35 | proposed | |
 | `jyotish.positions.Sun` | `sky.day_birth`, `sky.background.*` | day if `0<theta(Sun)<180`; colours section 3 | sourced / proposed colours | Sun above horizon; BPHS kala bala |
 | `jyotish.lagna` | `sky.horizon_glow.*`, `sky.light.rim.*`, `sky.band.sign_opacity[lagna]` | sign colour, glow 0.55, rim 0.45, band 0.22 | proposed | colour from sign table (sourced) |
@@ -332,10 +352,11 @@ Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMea
 | (chart mode) | `sky.yogatara.*` | 27 junction stars; Spica at 180.0 | sourced | Surya Siddhanta ch. 8; Lahiri definition |
 | `engine:ayanamsa_deg` | `sky.equinox_marker.lon` | `(360 - ayanamsa_deg) mod 360` | proposed | |
 | `jyotish.positions.<G>.lon` | `sky.graha.<G>.theta` | `theta(lon)` | sourced | geometry |
+| `engine:ecliptic_lat.<G>` | `sky.graha.<G>.beta` | `beta` in `position(lon, beta)`; 0 when absent | sourced | geometry |
 | `jyotish.positions.<G>` | `sky.graha.<G>.disc_colour`, `.variegation` | graha table, disc | sourced | Brihat Jataka 2.4 |
 | `jyotish.positions.<G>` | `sky.graha.<G>.glow_colour` | graha table, light | sourced | Navagraha Stotra |
 | `jyotish.positions.<G>` | `sky.graha.<G>.size_deg` | graha table | proposed | luminaries large; naked-eye brightness |
-| `jyotish.positions.<G>.lon` + Asc | `sky.graha.<G>.brightness` | `0.7 + 0.6 (1 - angdist(theta, strong)/180)` | sourced (scale proposed) | dig bala, BPHS ch. 27 |
+| `jyotish.positions.<G>.lon` + Asc, `engine:frame.mc_lon` | `sky.graha.<G>.brightness` | `0.7 + 0.6 (1 - angdist(theta, strong)/180)`; 10th/4th at MC/IC | sourced (scale proposed) | dig bala, BPHS ch. 27 |
 | `jyotish.positions.<G>.lon` | `sky.graha.<G>.glow_radius_deg` | `size (1.5 + 2.5 (1 - angdist(lon, exalt)/180))` | sourced (scale proposed) | uchcha bala, BPHS ch. 3, 27 |
 | `jyotish.positions.<G>.retro` | `sky.graha.<G>.retro_trail_deg`, `.brightness` | trail 6°, × 1.15 | sourced (values proposed) | cheshta bala, BPHS ch. 27 |
 | `jyotish.positions.<G>.lon`, Sun | `sky.graha.<G>.combust`, `.brightness`, `.glow_colour` | within orb: × 0.4, halo 60% to Sun | sourced (factors proposed) | asta orbs, Surya Siddhanta ch. 9 |
@@ -364,8 +385,8 @@ Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMea
 | Needed | Used for | Today |
 |---|---|---|
 | Transit positions of all grahas at the as-of date | as-of ghosts of every graha, not only Saturn | only Saturn's sign relative to the Moon; the driver's `pos` call at `jd(asof)` would give them |
-| MC, RAMC or local sidereal time | true dome orientation and the 10th point for dig bala | not output; `drv.cpp` discards `ascmc[1..]` and the cusps |
-| Ecliptic latitude of each graha | Moon up to ±5° off the ecliptic, the planets less | not output; grahas are drawn on the ecliptic |
+| MC, RAMC or local sidereal time | true dome orientation and the 10th point for dig bala | output since 2026-12-10 as `frame` (engine JSON, not the profile) |
+| Ecliptic latitude of each graha | Moon up to ±5° off the ecliptic, the planets less | output since 2026-12-10 as `ecliptic_lat` (engine JSON, not the profile) |
 | Speed in degrees per day | retrograde trail length, stationary grahas | only the `retro` boolean |
 | Dates in the profile | crossfades, Saturn ghost, scrubber | dates are in the engine JSON, not among the 19 profile keys |
 | Antardashas outside the running Mahadasha | scrubbing across a Mahadasha boundary | re-run with `--asof` |

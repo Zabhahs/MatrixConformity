@@ -14,7 +14,7 @@ interface. A clickable static prototype implements it: [`ui/prototype/index.html
 | `ui/prototype/js/app.js` | Routing, exam runner, timeline scrubber, explain view, write-up, profile |
 | `ui/prototype/js/soul.js` | Placeholder soul viewport (Canvas 2D) |
 | `ui/prototype/js/data.js` | Content generated from the repository by `ui/prototype/build_data.py` |
-| `ui/prototype/fonts/` | Mukta (Ek Type), SIL Open Font License 1.1, latin subset, four weights |
+| `ui/prototype/fonts/` | Mukta (Ek Type), latin subset, four weights |
 
 Content in the prototype comes from the repository: exam items and response scales from
 `modules/consistency/extract.py`, the overlap registry, the sample profiles in
@@ -337,10 +337,6 @@ the channel or output it drives, taken from `docs/OBJECTIVE.md` sections 2-5 and
 documents, and the profile rule (immutable, timestamped observations; retakes append). Continue
 to birth data.
 
-**Consent.** The owner's documents define what each input is used for and nothing more; the
-screen shows exactly that and asks nothing further. No terms, warnings or restrictions are
-added. If the owner later defines consent wording, it goes in this panel.
-
 **States.** First visit (the porthole shows the membrane stage); returning (the porthole shows the
 person's own soul at its current stage and Begin becomes "Continue where you left off").
 
@@ -405,7 +401,7 @@ when, how clear the module is in the image (a word), when a retake next counts i
 percentage; the nav shows how many exams are open.
 
 **Not yet available.** Instruments named in the documents whose items are not in the repository:
-AACS (wordings not in hand), PAI-BOR (not administered), SL-TDI (proprietary), the stage item bank,
+AACS (wordings not in hand), PAI-BOR (not administered), SL-TDI (item set not in hand), the stage item bank,
 PASQ basic and contact levels. They are listed, not hidden, so the profile's empty axes have a
 visible reason.
 
@@ -603,8 +599,6 @@ form. **Your data.** Sources and observations, with links to manage them.
 The UI shows these as the documents leave them; nothing is invented to fill them in a way that
 would read as settled.
 
-- **Consent and data-use terms**: only what each input is used for is defined. No retention,
-  sharing or deletion behaviour is specified.
 - **The analysis tool** that reads chat intake output is named but not specified; chat intake
   has no `intake.*` profile namespace, so chats show "what was found" but no axis on the profile.
 - **Journal keys**: the clarity map reads placeholder names (`journal.word_count`,

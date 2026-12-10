@@ -52,12 +52,12 @@ convention and the neutral band open until the item wording and norms are in han
 
 ### 1.1 Survey
 
-| Instrument | Items, format, subscales | Validation studies | Item text: licence and availability | Access |
+| Instrument | Items, format, subscales | Validation studies | Item text availability | Access |
 |---|---|---|---|---|
-| **Anima-Animus Continuum Scale (AACS)**, Chow & Jeffery 2018 | 6 items, 11-point scale; unidimensional | One study: Chow & Jeffery (2018), *Education* 138(3), 264–270. n = 245, each rating a person close to them (observer rating). One factor, 86% of variance; internal consistency .964. No test-retest or convergent validity reported in the abstract. | Item text not publicly released. *Education* (Project Innovation) is not open access; ERIC holds the record only and links to the publisher. No licence for the items is stated. | `search result` (ERIC record) |
-| **Traditional Masculinity-Femininity scale (TMF)**, Kachel, Steffens & Niedlich 2016 | 6 items, 7-point; bipolar form 1 "very masculine" to 7 "very feminine" (pilot and Study 2); a two-unipolar form (separate masculinity and femininity ratings, 1–7) in Study 1. Single factor. | Kachel et al. (2016), *Frontiers in Psychology* 7, 956. Pilot: n = 306 German students (188 women, 118 men), α = .94, one factor 77% of variance; means 2.56 (men) and 5.28 (women); gender classified with 97% accuracy. Study 1: 126 women (47 heterosexual, 32 bisexual, 47 lesbian), α = .90 (femininity) and .89 (masculinity), one factor 61%; TMF femininity lower in lesbian (3.20) than bisexual (4.47) and heterosexual women (5.13), where the BSRI showed no group difference; r = .71 with childhood gender-role behaviour, .42 with BSRI femininity, .41 with gender-role behaviour femininity; related to an IAT measure. Study 2: n ≈ 96 (lesbian, heterosexual women, gay, heterosexual men), α = .86 (women) and .89 (men), one factor 71%; distinguished all four groups (gender × orientation interaction); related to perceived straightness from faces and voices and to voice pitch in women; test-retest after one year in men r = .75. | Open access under the Creative Commons Attribution License (CC BY), as stated in the article. The six item stems and the bipolar anchors are printed in the article (Pilot Study, Table 1). Adaptation is permitted with attribution. | `full text` |
-| **Bem Sex Role Inventory (BSRI)**, Bem 1974 | 60 items (20 masculine, 20 feminine, 20 filler), 7-point self-description; short form 30 items. Masculinity and femininity scored as two separate scales (androgyny model), not one continuum. | Bem (1974), *J. Consult. Clin. Psychol.* 42, 155–162 (`recall`); many later studies. In Kachel et al. 2016 Study 1 it did not separate lesbian, bisexual and heterosexual women (`full text`). | Proprietary, sold by Mind Garden: a licence to administer or reproduce, priced per administration, for research use; the short form is offered on Mind Garden's hosting. | `search result` (Mind Garden pages), `recall` |
-| **Personal Attributes Questionnaire (PAQ)**, Spence, Helmreich & Stapp 1974 | 24 bipolar trait items, 5-point; Masculinity (M+), Femininity (F+) and Masculinity-Femininity (M-F) subscales of 8 items each. Instrumental and expressive traits, two scales. | Spence, Helmreich & Stapp (1974), JSAS Catalog of Selected Documents; Spence & Helmreich (1978), *Masculinity and Femininity* (`recall`). A 1982 study of 1,007 male and 78 female West Point cadets reports high reliability (`search result`). | Licence not established. One aggregator lists "no restrictions"; no statement from the rights holder was found. | `search result`, `recall` |
+| **Anima-Animus Continuum Scale (AACS)**, Chow & Jeffery 2018 | 6 items, 11-point scale; unidimensional | One study: Chow & Jeffery (2018), *Education* 138(3), 264–270. n = 245, each rating a person close to them (observer rating). One factor, 86% of variance; internal consistency .964. No test-retest or convergent validity reported in the abstract. | Item text not publicly released. ERIC holds the record only and links to the publisher. | `search result` (ERIC record) |
+| **Traditional Masculinity-Femininity scale (TMF)**, Kachel, Steffens & Niedlich 2016 | 6 items, 7-point; bipolar form 1 "very masculine" to 7 "very feminine" (pilot and Study 2); a two-unipolar form (separate masculinity and femininity ratings, 1–7) in Study 1. Single factor. | Kachel et al. (2016), *Frontiers in Psychology* 7, 956. Pilot: n = 306 German students (188 women, 118 men), α = .94, one factor 77% of variance; means 2.56 (men) and 5.28 (women); gender classified with 97% accuracy. Study 1: 126 women (47 heterosexual, 32 bisexual, 47 lesbian), α = .90 (femininity) and .89 (masculinity), one factor 61%; TMF femininity lower in lesbian (3.20) than bisexual (4.47) and heterosexual women (5.13), where the BSRI showed no group difference; r = .71 with childhood gender-role behaviour, .42 with BSRI femininity, .41 with gender-role behaviour femininity; related to an IAT measure. Study 2: n ≈ 96 (lesbian, heterosexual women, gay, heterosexual men), α = .86 (women) and .89 (men), one factor 71%; distinguished all four groups (gender × orientation interaction); related to perceived straightness from faces and voices and to voice pitch in women; test-retest after one year in men r = .75. | The six item stems and the bipolar anchors are printed in the article (Pilot Study, Table 1). | `full text` |
+| **Bem Sex Role Inventory (BSRI)**, Bem 1974 | 60 items (20 masculine, 20 feminine, 20 filler), 7-point self-description; short form 30 items. Masculinity and femininity scored as two separate scales (androgyny model), not one continuum. | Bem (1974), *J. Consult. Clin. Psychol.* 42, 155–162 (`recall`); many later studies. In Kachel et al. 2016 Study 1 it did not separate lesbian, bisexual and heterosexual women (`full text`). | Published by Mind Garden; the short form is offered on Mind Garden's hosting. | `search result` (Mind Garden pages), `recall` |
+| **Personal Attributes Questionnaire (PAQ)**, Spence, Helmreich & Stapp 1974 | 24 bipolar trait items, 5-point; Masculinity (M+), Femininity (F+) and Masculinity-Femininity (M-F) subscales of 8 items each. Instrumental and expressive traits, two scales. | Spence, Helmreich & Stapp (1974), JSAS Catalog of Selected Documents; Spence & Helmreich (1978), *Masculinity and Femininity* (`recall`). A 1982 study of 1,007 male and 78 female West Point cadets reports high reliability (`search result`). | Item text availability not established. | `search result`, `recall` |
 
 Other candidates named in the brief or the research document were checked and set aside for
 this gap: Walker's Double, Hopcke, Kulkarni, McKenzie and the other routing sources are
@@ -69,20 +69,19 @@ reports, not a self-report scale.
 
 **Adopt extant plus a short project supplement.**
 
-- **Adopt the TMF** (Kachel, Steffens & Niedlich 2016; CC BY, attribution required) in its
+- **Adopt the TMF** (Kachel, Steffens & Niedlich 2016) in its
   bipolar 1–7 form for `anima_animus.polarity.self`. Reasons: it measures exactly the read the
   module and routing need, self-ascribed position between the masculine and feminine poles, on
-  one bipolar continuum; its item text and licence are open; it has three samples, a one-year
+  one bipolar continuum; its item text is printed in the article; it has three samples, a one-year
   retest and evidence that it separates sexual-orientation groups that the BSRI does not, which
   matters for the routing rules that act on gay, lesbian and bisexual subjects. It has the
   same item count as the AACS (6), so the six `aacs` slots in the consistency registry map onto
   it one to one.
-- **Supplement: a 6-item observer form** (below), adapted from the TMF under its CC BY licence,
+- **Supplement: a 6-item observer form** (below), adapted from the TMF,
   for `anima_animus.polarity.observer`. The TMF has no published observer form.
 - **The AACS is not adopted**: its item text is not available and it has one study. It is kept
   as a convergent-validity target if the paper is obtained.
-- BSRI is proprietary and measures two separate scales; PAQ's licence is unestablished and it
-  also scores two scales. Neither gives the single continuum the module defines.
+- BSRI measures two separate scales; PAQ also scores two scales. Neither gives the single continuum the module defines.
 
 **Sign convention fixed by this adoption:** 1 = very masculine, 7 = very feminine, the same
 direction as the `presentation` routing input (1 very masculine … 7 very feminine), and the
@@ -148,11 +147,11 @@ silent obstinate ideas).
 
 ### 2.1 Survey
 
-| Instrument | What it measures | Validation | Item text: licence and availability | Access |
+| Instrument | What it measures | Validation | Item text availability | Access |
 |---|---|---|---|---|
 | AACS (Chow & Jeffery 2018) | Masculine ↔ feminine position of a person, observer-rated. Not developmental stage. | See 1.1. | Not publicly released. | `search result` |
 | TMF, BSRI, PAQ | Gender-role self-concept or traits. Not stage. | See 1.1. | See 1.1. | see 1.1 |
-| **Pearson-Marr Archetype Indicator (PMAI)**, Pearson & Marr | Twelve archetypes (Innocent, Orphan, Warrior and so on) from Pearson's hero's-journey model. Does not measure anima/animus or its stages. | Manual published by CAPT (2003); a 2020 re-release. No independent psychometric study was found; item count and reliability not confirmed. | Proprietary; sold through CAPT / StoryWell. | `search result` |
+| **Pearson-Marr Archetype Indicator (PMAI)**, Pearson & Marr | Twelve archetypes (Innocent, Orphan, Warrior and so on) from Pearson's hero's-journey model. Does not measure anima/animus or its stages. | Manual published by CAPT (2003); a 2020 re-release. No independent psychometric study was found; item count and reliability not confirmed. | Published by CAPT / StoryWell. | `search result` |
 | Dream-figure coding (Saiz et al. 2023; Dietze, Schredl & Gisch 2024) | Frequency of anima, animus and androgynous figures, or of male and female characters, in dream reports. | Saiz: 141 dreams of 9 dreamers; Dietze et al.: 55 homosexual and 64 heterosexual men. | Coding schemes, not self-report items. | `search result` (via the routing research) |
 | Archetypal Integration & Individuation Assessment (AIIA) | Named in the module as a framework. | No published source found (module document). | — | — |
 
@@ -163,7 +162,7 @@ validation for it were found, and it is not counted here (`search result`).
 ### 2.2 Verdict
 
 **Generate a new short instrument.** No extant instrument measures the stage of the anima or
-animus, under any licence. The drafted bank has two blocks of 16 items: 12 stage items (3 per
+animus, The drafted bank has two blocks of 16 items: 12 stage items (3 per
 stage) and 4 face items (2 positive, 2 negative) per figure. Both blocks are given to every
 subject, as the module requires.
 
@@ -257,29 +256,27 @@ least-deployed mode, which carries the anima/animus in Beebe's model).
 
 ### 3.1 Survey
 
-| Instrument | Items, format, subscales | Validation studies | Item text: licence and availability | Access |
+| Instrument | Items, format, subscales | Validation studies | Item text availability | Access |
 |---|---|---|---|---|
-| **Singer-Loomis Type Deployment Inventory (SL-TDI)**, version 4.1 (Singer, Loomis, Kirkhart & Kirkhart 1996) | 20 hypothetical situations, each followed by 8 reactions, one per mode: 160 items. Each reaction rated for how often the respondent would make it, 1 = never to 5 = always. Scores the eight modes independently; aggregates to four functions and to introversion and extraversion. | Arnau, Thompson & Rosen (1997, ERIC ED414335): n = 305 undergraduates (40% male, mean age 19); α per mode .64 (IF) to .75 (EF) (IT .74, ET .74, EF .75, IS .67, ES .67, IN .74, EN .70); functions .79–.85; introversion and extraversion .90 each. Construct validity against the NEO-FFI: SL-TDI Extraversion–NEO Extraversion r = .36, Introversion–Neuroticism .31, Thinking–Conscientiousness .31, Intuition–Neuroticism .31, Feeling–Agreeableness .14; Intuition–Openness not found (r = .07). Against the PPSDQ: Feeling–T/F r = .34, Extraversion–E/I r = −.28, Intuition–S/N r = .13. Arnau, Rosen & Thompson (2000), *J. Anal. Psychol.* 45, 409–426: abstract reports strong support for reliability and validity and a test-retest analysis (`search result`; full text refused). Arnau et al. (1999), *Meas. Eval. Couns. Dev.*: SL-TDI and PPSDQ scores "reasonably reliable and valid" (`search result`, ERIC). Lee & Kim (2024), Korean version: n = 521 adults; α total .94, per mode EF .74, IF .61, ET .69, IT .73, ES .71, IS .69, EN .69, IN .76; MDS and classification supported the four bipolar dimensions (S–N not significant in the higher-distress cluster). | Proprietary, sold by Moving Boundaries (Gresham, OR); item text not publicly released. Lee & Kim state their data are not public "due to copyright issues related to the scales". | `full text` (Arnau 1997; Lee & Kim 2024); `search result` (Arnau 2000) |
+| **Singer-Loomis Type Deployment Inventory (SL-TDI)**, version 4.1 (Singer, Loomis, Kirkhart & Kirkhart 1996) | 20 hypothetical situations, each followed by 8 reactions, one per mode: 160 items. Each reaction rated for how often the respondent would make it, 1 = never to 5 = always. Scores the eight modes independently; aggregates to four functions and to introversion and extraversion. | Arnau, Thompson & Rosen (1997, ERIC ED414335): n = 305 undergraduates (40% male, mean age 19); α per mode .64 (IF) to .75 (EF) (IT .74, ET .74, EF .75, IS .67, ES .67, IN .74, EN .70); functions .79–.85; introversion and extraversion .90 each. Construct validity against the NEO-FFI: SL-TDI Extraversion–NEO Extraversion r = .36, Introversion–Neuroticism .31, Thinking–Conscientiousness .31, Intuition–Neuroticism .31, Feeling–Agreeableness .14; Intuition–Openness not found (r = .07). Against the PPSDQ: Feeling–T/F r = .34, Extraversion–E/I r = −.28, Intuition–S/N r = .13. Arnau, Rosen & Thompson (2000), *J. Anal. Psychol.* 45, 409–426: abstract reports strong support for reliability and validity and a test-retest analysis (`search result`; full text refused). Arnau et al. (1999), *Meas. Eval. Couns. Dev.*: SL-TDI and PPSDQ scores "reasonably reliable and valid" (`search result`, ERIC). Lee & Kim (2024), Korean version: n = 521 adults; α total .94, per mode EF .74, IF .61, ET .69, IT .73, ES .71, IS .69, EN .69, IN .76; MDS and classification supported the four bipolar dimensions (S–N not significant in the higher-distress cluster). | Published by Moving Boundaries (Gresham, OR); item text not publicly released. | `full text` (Arnau 1997; Lee & Kim 2024); `search result` (Arnau 2000) |
 | Singer-Loomis Inventory of Personality (SLIP), 1984 experimental edition (the SL-TDI's predecessor) | 15 situations × 8 items, 120 responses; 5-point Likert-type scale. | Manual data reported in Shou (1993, ERIC ED356253): α per mode .56–.71 (mean .64), functions .73–.80, introversion .85, extraversion .88. | Published by Consulting Psychologists Press (1984); superseded by the SL-TDI. | `full text` (partial text layer of the ERIC PDF) |
-| **Open Extended Jungian Type Scales (OEJTS)**, Jorgenson 2014/2015, version 1.2 | Described as 60 items in two sections (bipolar descriptions on a 5-point scale, then first-person statements); scores four MBTI-style dichotomies. Does not score the eight attitude-function modes. | Jorgenson's online development report (openpsychometrics.org, refused). No peer-reviewed validation found. | Released by Open Psychometrics as an open alternative to the MBTI; licence terms not read (host refused). From recall, the site releases its tests under a Creative Commons non-commercial licence; this is not verified. | `search result`, `recall` |
-| **Gray-Wheelwright Jungian Type Survey (GW/JTS)**, 16th revision 1964 | 81 forced-choice items; three bipolar scales (I–E, S–U, T–F). No J–P, no eight modes. | Davis & Mattoon (2006), *European Journal of Psychological Assessment* 22(4), 233: n = 187 adults, with the MBTI and self- and peer-ratings; reliability I–E .72, S–U .70, T–F .38; I–E and S–U reasonable construct validity, T–F limited. Not reviewed by Buros (does not meet its criteria). A Korean 45-item short form (2018). | Availability and licence not established. | `search result` |
-| **Myers-Briggs Type Indicator (MBTI)**, Form M | Forced choice between opposites on four dichotomies (Form M: 93 items, `recall`). Gives a four-letter type; the eight modes are inferred from type dynamics, not scored. | Extensive literature (`recall`); its dichotomous assumption is the criticism the SL-TDI was built to answer (Arnau et al. 1997, `full text`). | Proprietary, The Myers-Briggs Company; a restricted instrument whose purchase requires certification or qualifying credentials; copying or modifying requires written permission. | `search result` |
+| **Open Extended Jungian Type Scales (OEJTS)**, Jorgenson 2014/2015, version 1.2 | Described as 60 items in two sections (bipolar descriptions on a 5-point scale, then first-person statements); scores four MBTI-style dichotomies. Does not score the eight attitude-function modes. | Jorgenson's online development report (openpsychometrics.org, refused). No peer-reviewed validation found. | Released by Open Psychometrics as an open alternative to the MBTI. | `search result`, `recall` |
+| **Gray-Wheelwright Jungian Type Survey (GW/JTS)**, 16th revision 1964 | 81 forced-choice items; three bipolar scales (I–E, S–U, T–F). No J–P, no eight modes. | Davis & Mattoon (2006), *European Journal of Psychological Assessment* 22(4), 233: n = 187 adults, with the MBTI and self- and peer-ratings; reliability I–E .72, S–U .70, T–F .38; I–E and S–U reasonable construct validity, T–F limited. Not reviewed by Buros (does not meet its criteria). A Korean 45-item short form (2018). | Availability not established. | `search result` |
+| **Myers-Briggs Type Indicator (MBTI)**, Form M | Forced choice between opposites on four dichotomies (Form M: 93 items, `recall`). Gives a four-letter type; the eight modes are inferred from type dynamics, not scored. | Extensive literature (`recall`); its dichotomous assumption is the criticism the SL-TDI was built to answer (Arnau et al. 1997, `full text`). | Published by The Myers-Briggs Company. | `search result` |
 | Personal Preferences Self-Description Questionnaire (PPSDQ), Thompson 1996 | 55 word-pair items and 38 sentence items, 7-point; four bipolar scales. | Arnau et al. (1997): α .83–.90; strong correlations with the NEO-FFI (e.g. E/I with Extraversion r = −.77). | "Unpublished instrument" (Arnau et al. 1997 reference list); no release found. | `full text` (as described in Arnau 1997) |
-| Pearson-Marr Archetype Indicator | Twelve archetypes, not type modes. | See 2.1. | Proprietary (CAPT). | `search result` |
+| Pearson-Marr Archetype Indicator | Twelve archetypes, not type modes. | See 2.1. | Published by CAPT. | `search result` |
 
 ### 3.2 Verdict
 
 **Generate a new short instrument.** The SL-TDI is the only instrument with published
-validation that scores all eight modes independently, and its items are proprietary and not
-released; using it would need a licence from Moving Boundaries, whose terms could not be read
-(host refused). Every open or semi-open alternative (OEJTS, GW/JTS, PPSDQ) and the MBTI score
+validation that scores all eight modes independently, and its items are not
+released. Every open or semi-open alternative (OEJTS, GW/JTS, PPSDQ) and the MBTI score
 bipolar dichotomies, which is the forced-choice structure the module rejects.
 
 The drafted instrument keeps the SL-TDI's design principles (eight modes, each scored on its
 own, frequency ratings from never to always, no forced choice) and none of its content or its
 situation-and-reaction format: the items are first-person statements written from Jung's
-definitions of the attitude-types (CW 6). Three items per mode, 24 in all. If a SL-TDI licence
-is bought, the SL-TDI is the convergent target for the pilot (section 5).
+definitions of the attitude-types (CW 6). Three items per mode, 24 in all. The SL-TDI is the convergent target for the pilot (section 5), if it is obtained.
 
 ### 3.3 Drafted items (24 items)
 
@@ -330,11 +327,11 @@ for their mode.
 
 ## 4. Summary
 
-| Gap | Extant candidates (licence) | Verdict | Drafted items |
+| Gap | Extant candidates | Verdict | Drafted items |
 |---|---|---|---|
-| 1. Polarity | AACS (not released); TMF (CC BY); BSRI (proprietary, Mind Garden); PAQ (licence not established) | Adopt the TMF self form plus a 6-item observer supplement | 6 (observer form) + 6 adopted TMF items |
-| 2. Stage item bank | None measures stage. Adjacent: AACS, TMF, BSRI, PAQ (gender role); PMAI (proprietary, CAPT; other archetypes); dream coding schemes | Generate new | 32: anima 16 (12 stage, 4 face), animus 16 (12 stage, 4 face) |
-| 3. Type modes | SL-TDI (proprietary, Moving Boundaries, not released); SLIP (superseded, CPP); OEJTS (open, licence terms not read; bipolar); GW/JTS (licence not established; bipolar); MBTI (proprietary, restricted); PPSDQ (unpublished) | Generate new | 24 (3 per mode) |
+| 1. Polarity | AACS (not released); TMF; BSRI (Mind Garden); PAQ | Adopt the TMF self form plus a 6-item observer supplement | 6 (observer form) + 6 adopted TMF items |
+| 2. Stage item bank | None measures stage. Adjacent: AACS, TMF, BSRI, PAQ (gender role); PMAI (CAPT; other archetypes); dream coding schemes | Generate new | 32: anima 16 (12 stage, 4 face), animus 16 (12 stage, 4 face) |
+| 3. Type modes | SL-TDI (Moving Boundaries, not released); SLIP (superseded, CPP); OEJTS (bipolar); GW/JTS (bipolar); MBTI (bipolar); PPSDQ (unpublished) | Generate new | 24 (3 per mode) |
 
 ---
 
@@ -351,7 +348,7 @@ inherit it.
 |---|---|---|---|---|---|
 | Polarity observer form (6) | α or ω for the 6 items | Same observer, 2–4 weeks | With the TMF self form completed by the same subject (self–observer agreement), and with the AACS if the paper is obtained; with the `presentation` routing input | One factor, as in the TMF | 100 subject–observer pairs; 85 pairs detect r = .30 at 80% power (α = .05, two-tailed) |
 | Anima block (16) and animus block (16) | α or ω per stage triplet and per face pair (a 3-item scale needs inter-item r ≈ .40 to reach α ≈ .67) | 2–4 weeks for the spread and face; the stage model predicts slow change, so later retakes test movement, not error | No stage instrument exists. Proposed: stage 1 with SOI-R Desire, stage 4 with the TMF and with ego development where measured; face with the borderline composite's affective-instability axes; the AACS and TMF for discriminant evidence (stage should not reduce to polarity) | 4-factor model per figure (CFA) against a 1-factor model | 200 minimum, 300 for an 8-factor CFA over both blocks |
-| Type modes (24) | α or ω per mode | 2–4 weeks | With the SL-TDI under a licence, per mode; failing that, at the function and attitude level with the OEJTS or the GW/JTS, and with NEO-FFI or BFI Extraversion and Openness as Arnau et al. (1997) did | 8 correlated factors (CFA); and the SL-TDI's three aggregation levels | 300 (8-factor CFA with 24 items) |
+| Type modes (24) | α or ω per mode | 2–4 weeks | With the SL-TDI, per mode; failing that, at the function and attitude level with the OEJTS or the GW/JTS, and with NEO-FFI or BFI Extraversion and Openness as Arnau et al. (1997) did | 8 correlated factors (CFA); and the SL-TDI's three aggregation levels | 300 (8-factor CFA with 24 items) |
 
 ### 5.2 How the system's own data could accumulate it
 
@@ -380,6 +377,6 @@ consistency module compares overlapping questions (`docs/OBJECTIVE.md` section 3
    which items are misread.
 5. **Structure.** At n ≥ 300, fit the CFA models in 5.1 and drop or rewrite items whose
    loadings fall below .40.
-6. **External convergence.** A one-off licensed administration of the SL-TDI to a pilot
+6. **External convergence.** A one-off administration of the SL-TDI to a pilot
    subsample (n ≥ 85) is the only route to the convergent coefficient the type block needs;
    the system cannot generate it from its own data.

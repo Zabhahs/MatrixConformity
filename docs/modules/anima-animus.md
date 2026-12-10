@@ -155,7 +155,7 @@ least-deployed. In Beebe's model the least-deployed (inferior) function is the o
 carries the anima/animus. Its mode names the carrier of the operative figure, and its score
 shows how developed the carrier is.
 
-The SL-TDI item set is proprietary to its publisher and is not yet in hand.
+The SL-TDI item set is not yet in hand.
 
 ## How the three reads combine
 

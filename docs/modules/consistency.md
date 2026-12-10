@@ -37,7 +37,7 @@ scale values and direction are added.
 | Jyotish birth data | `jyotish` | Field definitions | 5 | `docs/modules/jyotish.md:11` |
 | AACS (self-rated polarity) | `aacs` | **No.** Count (6) and scale length (11 points) only; wordings, anchors and sign convention not in hand | 6, text null | `docs/modules/anima-animus.md:121-133` |
 | PAI-BOR | `paibor` | **No.** The paper's 24 feature labels and reverse-scored marks only; no module administers it | 24, text null, label kept | `docs/modules/borderline.md:117-146` |
-| SL-TDI | — | **No.** Proprietary; item count and scale not in the repo | 0 | `docs/modules/anima-animus.md:135-158` |
+| SL-TDI | — | **No.** Item count and scale not in the repo | 0 | `docs/modules/anima-animus.md:135-158` |
 | Anima / Animus stage item bank | — | **No.** No items specified | 0 | `docs/modules/anima-animus.md:87-117` |
 | PASQ basic level | — | **No.** `pasq/pasqbques.js` was skipped by the knowledgebase builder | 0 | `knowledgebase/pasf/SKIPPED.md:22-23` |
 | PASQ contact level | — | Not developed by the source | 0 | `knowledgebase/pasf/pasq/pasqc.htm.md` |
@@ -90,6 +90,7 @@ One entry per group (`registry/overlaps.json`):
 | `canonical` | Index of the member asked under `ask_once` |
 | `ask_once` (optional) | What is asked when the decision is `ask_once`: `wording` (the replacement single-fit question, shown in place of the canonical item's text), `response_format`, `mapping_rule` (how the answer maps back to every member's scored value), optional `options` (PASQ replacement (a)/(b) texts) and optional `split: true` (split response, section 3.4). On an `ask_both` group it holds the fallback wording offered to the owner |
 | `council` | The overlap council's record: `verdicts` (psychometric, linguistic, construct), `lexical_gap` and `semantic_gap` (each member's and the mean), `member_ranks`, `rank` (combined), `ruling`, `reason`; `open` when a merge is left to the owner; `relation_corrected` (`from`, `to`, `why`) where the council judged the relation misclassified |
+| `decisions_council` (optional) | The decisions council's ruling on a group it was asked to settle: `ruling`, `reason`, `record` (section of `docs/audit/decisions-council/resolution.md`), `date`, `status`. Takes precedence over `council.ruling` where they differ (section 12.5) |
 | `level` (computed) | `wording` (every member's text is in the repo), `construct` (some member's text is not), `scale` (scale scores compared) |
 
 `python3 -m consistency overlaps [--id ID]` prints each group with its level, threshold,
@@ -496,7 +497,7 @@ fraction of its range; `docs/OBJECTIVE.md:229-230`).
 - **PAI-BOR** (24 items, 4-point): wordings and anchors belong to the PAI's publisher; the
   repository has the paper's feature labels. Registered with text null and the label; its four
   overlaps are construct-level, from the labels. No module administers it.
-- **SL-TDI**: item set proprietary; not registered.
+- **SL-TDI**: item set not in hand; not registered.
 - **Anima / Animus stage item bank**: not specified; not registered.
 - **PASQ basic level**: questions not in the knowledgebase (`pasqbques.js` skipped); not
   registered. **PASQ contact level**: not developed.
@@ -511,7 +512,7 @@ construct-level overlaps can be re-checked against the wording.
 Observations, for the owner:
 
 1. Every group's `decision` is set from the overlap council's rulings (section 12); the
-   decisions left to the owner are listed in 12.5.
+   points it left open were settled by the decisions council (12.5).
 2. All item-level overlaps are `proposed` (found here from the wording) or `dropped`; only the
    QCAE–RAADS-R cross-check is named in a project document.
 3. `canonical` is the first member except in the two field groups (where the routing field
@@ -520,14 +521,16 @@ Observations, for the owner:
    identifies with. Its options on the sheet are still not in the repository; it is filled
    from the Anima / Animus answer.
 5. PASQ 57 ("As far as my intelligence is concerned, I have had ... A's and B's in school
-   subjects") is tagged `now (none stated)` by the period reader; its content is about school
-   (construct member, `pasq22-29-57`).
+   subjects") is tagged `school years / growing up`: the period reader falls back to the
+   options when the stem names no period (decisions council, 12.5 F).
 6. The QCAE item numbers are EMERGE's, not the published order (`docs/modules/qcae.md:9-23`).
 7. `docs/index/dimensions.md` §3.6 still describes the earlier anima/animus routing inputs
    (attraction values, polarity band); this module uses the current inputs in
    `docs/modules/anima-animus.md:28-35`.
-8. The fidelity metric has no formula yet (`docs/OBJECTIVE.md:257-258`); `consistency.score.*`
-   and `consistency.severity` are the values it can read.
+8. The fidelity metric (`docs/visualizer/clarity-and-scene.md` §2) reads
+   `consistency.divergences` (severity = `magnitude`, modules from `items[].exam`) and the
+   `consistency.score.<exam>` keys (decisions council, `docs/audit/decisions-council/rulings.json`
+   `keys.consistency`).
 
 ## 12. Overlap council rulings
 
@@ -574,8 +577,9 @@ independent instruments.
 
 Merged (`ask_once`): `raadsr_cover_gender-anima_gender_identity` and
 `raadsr_cover_age-jyotish_birth_date`. Dropped (`status: dropped`, not compared):
-`pasq33-raadsr9`, `pasq35-qcae3`, `anima_orientation-soir_desire`, `paibor10-pasq47`. All other
-groups: `ask_both`.
+`pasq33-raadsr9`, `pasq35-qcae3`, `anima_orientation-soir_desire`, `paibor10-pasq47`, and, by
+the decisions council (12.5), `raadsr62-4`, `pasq52-raadsr69`, `pasq62-raadsr21`,
+`pasq33-qcae29`. All other groups: `ask_both`.
 
 | Group | Question asked | Response format | Mapping rule |
 |---|---|---|---|
@@ -594,8 +598,9 @@ groups: `ask_both`.
 | SOI-R, Anima / Animus, Jyotish, AACS, PAI-BOR | 0 | 0 |
 | **Total** | **2** (243 → 241; the six administered exams 213 → 211) | **10** |
 
-Under the rulings the planner compares 92 groups across the full list, 88 across the six
-administered exams.
+Under the rulings the planner compares 88 groups across the full list, 84 across the six
+administered exams (92 and 88 before the decisions council dropped four groups, 12.5). The
+"open merge" column is kept for reference: the decisions council closed those merges.
 
 ### 12.3 What the merges change in the published instruments' administered wording
 
@@ -621,11 +626,33 @@ to 0.5.
 | `qcae17-19` | opposite pole | same construct | Psychometric and linguistic: 'sometimes difficult' is compatible with 'easy', so the opposite-pole flip overstates the conflict. |
 | `qcae26-raadsr38` | opposite pole | same construct | Psychometric and linguistic: disagreeing with 'often deeply involved' does not entail 'do not connect and cannot feel'. |
 
-### 12.5 Decisions left open for the owner
+### 12.5 Decisions council rulings on the open points (proposed)
 
-To adopt a merge, set the group's `decision` to `ask_once`. The `ask_once` field already holds
-the wording, format and mapping, and the code applies them, including the split response. To
-drop a group, set `status` to `dropped`.
+The points this section left open were settled by the decisions council
+(`docs/audit/decisions-council/resolution.md` §2, machine-readable in
+`docs/audit/decisions-council/rulings.json`). Each affected group carries a
+`decisions_council` record (`ruling`, `reason`, `record`, `date`, `status`) in
+`registry/overlaps.json`; where it differs from `council.ruling`, it takes precedence. The
+overlap council's `open` notes were removed.
+
+| Point | Groups | Ruling |
+|---|---|---|
+| A | `qcae7-raadsr68`, `qcae8-raadsr44`, `qcae19-raadsr6` | Keep both (`ask_both`); closed |
+| B | `qcae24-25`, `qcae21-23`, `pasq22-29-57`, `pasq30-52` | Keep both (`ask_both`); closed |
+| C | `qcae3-raadsr3` | Keep (compared) |
+| C | `raadsr62-4`, `pasq52-raadsr69`, `pasq62-raadsr21`, `pasq33-qcae29` | Dropped (`status: dropped`) |
+| D | `paibor10-pasq47` | Drop stands |
+| E | the five groups in 12.4 | Relation corrections ratified |
+| F | PASQ 57 | Time frame `school years / growing up`: `extract.pasq_time` reads the options when the stem names no period, and PASQ 57's school frame is in its options |
+
+The drops in C share one reason: both members are two-level (PASQ (a)/(b), RAADS-R on the
+`now` footing) or the pair is endorsed together by most people, so any disagreement has
+magnitude 1 and the common, coherent combination is flagged whatever the threshold.
+
+The material below is the overlap council's record of the open points, kept for reference. The
+`ask_once` field of the A and B groups still holds the fallback wording; to adopt a merge
+anyway, set the group's `decision` to `ask_once`, and the code applies it, including the split
+response. To drop a group, set `status` to `dropped`.
 
 **A. Split-response merges, two of three members for.** These are kept under the ruling
 (12.1). If adopted, one answer feeds both QCAE Cognitive and RAADS-R Social Relatedness: the
@@ -647,7 +674,7 @@ merged item. Response format: Part A: Strongly disagree / Slightly disagree / Sl
 | `pasq22-29-57` | In school, my grades and test scores were usually (a) above average, mostly A's and B's. (b) about average, mostly C's. | PASQ forced choice (a) / (b). | PASQ 22 = PASQ 29 = PASQ 57 = the chosen option ((a) above average; (b) average). | Three posted PASQ stems and their options become one. The PASQ has no published norms or cut points; its scoring key is not in the repository. |
 | `pasq30-52` | After an active day with people, or when I am tired, I usually (a) feel better staying involved with the people and things around me. (b) withdraw and want to be left alone. | PASQ forced choice (a) / (b). | PASQ 30 = PASQ 52 = the chosen option. | Two posted PASQ stems become one, and 30(b)'s 'enjoy reading' is dropped. The PASQ has no published norms; its scoring key is not in the repository. |
 
-**C. Kept groups where one member voted to drop.**
+**C. Kept groups where one member voted to drop** (four now dropped, see the table above).
 
 - `qcae3-raadsr3` (psychometric): sensing intrusion is not being surprised at feedback about
   rudeness.
@@ -662,7 +689,7 @@ merged item. Response format: Part A: Strongly disagree / Slightly disagree / Sl
 **D. Dropped group with one member for keeping it.** `paibor10-pasq47` (linguistic: keep).
 PAI-BOR is not administered, so the group has no effect at present.
 
-**E. The five relation corrections in 12.4**, which the owner may revert.
+**E. The five relation corrections in 12.4** (ratified by the decisions council).
 
 ### 12.6 Ruling table
 
@@ -692,7 +719,7 @@ gave one). The full per-member record is in `docs/audit/overlap-council/resoluti
 | 18 | `raadsr6-15` | raadsr.6, raadsr.15 (flipped) | 0.60 | 0.55 | K / K / K | keep-both |  | 91 |
 | 19 | `raadsr33-62` | raadsr.33, raadsr.62 | 0.38 | 0.33 | K / K / K | keep-both |  | 12 |
 | 20 | `raadsr62-49` | raadsr.62, raadsr.49 (flipped) | 0.68 | 0.45 | K / K / K | keep-both |  | 73 |
-| 21 | `raadsr62-4` | raadsr.62, raadsr.4 (flipped) | 0.67 | 0.47 | K / D / K | keep-both |  | 77 |
+| 21 | `raadsr62-4` | raadsr.62, raadsr.4 (flipped) | 0.67 | 0.47 | K / D / K | keep-both; dropped by the decisions council |  | 77 |
 | 22 | `raadsr36-57` | raadsr.36, raadsr.57 | 0.52 | 0.30 | K / K / K | keep-both |  | 25 |
 | 23 | `raadsr19-29` | raadsr.19, raadsr.29 | 0.58 | 0.32 | K / K / K | keep-both |  | 33 |
 | 24 | `raadsr34-46-71` | raadsr.34, raadsr.46, raadsr.71 | 0.43 | 0.23 | K / K / K | keep-both |  | 9 |
@@ -748,18 +775,18 @@ gave one). The full per-member record is in `docs/audit/overlap-council/resoluti
 | 74 | `pasq35-raadsr76` | pasq.35(a), raadsr.76 (flipped) | 0.55 | 0.53 | K / K / K | keep-both |  | 66 |
 | 75 | `pasq13-raadsr23` | pasq.13(a), raadsr.23 | 0.58 | 0.45 | K / K / K | keep-both |  | 56 |
 | 76 | `pasq6-raadsr23` | pasq.6(a), raadsr.23 | 0.65 | 0.47 | K / K / K | keep-both |  | 69 |
-| 77 | `pasq52-raadsr69` | pasq.52(b), raadsr.69 | 0.65 | 0.53 | K / D / K | keep-both |  | 86 |
+| 77 | `pasq52-raadsr69` | pasq.52(b), raadsr.69 | 0.65 | 0.53 | K / D / K | keep-both; dropped by the decisions council |  | 86 |
 | 78 | `pasq58-raadsr69` | pasq.58(b), raadsr.69 | 0.65 | 0.47 | K / K / K | keep-both |  | 70 |
 | 79 | `pasq37-raadsr77` | pasq.37(a), raadsr.77 | 0.65 | 0.47 | K / K / K | keep-both |  | 72 |
 | 80 | `pasq44-raadsr43` | pasq.44(a), raadsr.43 | 0.57 | 0.45 | K / K / K | keep-both |  | 53 |
 | 81 | `pasq41-raadsr5` | pasq.41(b), raadsr.5 | 0.67 | 0.48 | K / K / K | keep-both |  | 75 |
 | 82 | `pasq32-raadsr63` | pasq.32(a), raadsr.63 | 0.67 | 0.50 | K / K / K | keep-both |  | 81 |
-| 83 | `pasq62-raadsr21` | pasq.62(b), raadsr.21 | 0.62 | 0.52 | K / D / K | keep-both |  | 78 |
+| 83 | `pasq62-raadsr21` | pasq.62(b), raadsr.21 | 0.62 | 0.52 | K / D / K | keep-both; dropped by the decisions council |  | 78 |
 | 84 | `pasq42-raadsr47` | pasq.42(a), raadsr.47 | 0.65 | 0.48 | K / K / K | keep-both |  | 74 |
 | 85 | `pasq48-raadsr22` | pasq.48(a), raadsr.22 | 0.68 | 0.53 | K / K / K | keep-both |  | 87 |
 | 86 | `pasq33-raadsr9` | pasq.33(a), raadsr.9 | 0.72 | 0.65 | D / D / D | drop-overlap |  | 97 |
 | 87 | `pasq33-raadsr37` | pasq.33(b), raadsr.37 | 0.32 | 0.52 | K / K / K | keep-both |  | 30 |
-| 88 | `pasq33-qcae29` | pasq.33(b), qcae.29 | 0.68 | 0.58 | K / K / D | keep-both |  | 90 |
+| 88 | `pasq33-qcae29` | pasq.33(b), qcae.29 | 0.68 | 0.58 | K / K / D | keep-both; dropped by the decisions council |  | 90 |
 | 89 | `pasq35-qcae3` | pasq.35(a), qcae.3 | 0.73 | 0.62 | D / D / D | drop-overlap |  | 96 |
 | 90 | `raadsr_cover_gender-anima_gender_identity` | raadsr.cover.gender, anima_animus.gender_identity | 0.27 | 0.05 | M / M / M | merge | What gender do you identify with? | 1 |
 | 91 | `raadsr_cover_age-jyotish_birth_date` | raadsr.cover.age, jyotish.birth_date | 0.35 | 0.02 | M / M / M | merge | What is your date of birth? | 2 |

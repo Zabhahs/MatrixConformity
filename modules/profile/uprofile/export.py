@@ -1,0 +1,233 @@
+"""Export a profile snapshot (modules/visualizer/schema/profile.schema.json) from the store.
+
+As of a date: per module, the latest take observed on or before that date is the module's
+`observation` and `values`; earlier takes are `history`, oldest first; the latest key observation
+of a key (an observer rating) gives that key's value and its `key_meta`. A pinned snapshot
+(`--snapshot UID`) is rebuilt from exactly the observations it was saved with.
+"""
+import json
+import re
+from datetime import datetime, timezone
+
+from . import gather as gather_mod
+from .db import SCHEMA
+from .ingest import join_windows, save_snapshot
+from .registry import Registry
+
+OBS_ORDER = ("observation_id", "instrument", "instrument_version", "observed_at", "confidence", "retake_count",
+             "rater", "source", "items_answered", "items_total")
+CONFIDENCE_BASIS = "module default, docs/visualizer/clarity-and-scene.md 2.5"
+
+
+class ExportError(Exception):
+    pass
+
+
+def load_schema(path=SCHEMA):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def schema_modules(schema):
+    return list(schema["properties"]["modules"]["properties"])
+
+
+def schema_allows(schema, module, key):
+    """True if the schema accepts key under modules.<module>.values; None if the module itself is not in it."""
+    mods = schema["properties"]["modules"]["properties"]
+    if module not in mods:
+        return None
+    vals = (mods[module].get("properties") or {}).get("values")
+    if vals is None:
+        return True
+    if key in (vals.get("properties") or {}):
+        return True
+    if any(re.search(p, key) for p in (vals.get("patternProperties") or {})):
+        return True
+    return vals.get("additionalProperties", True) is not False
+
+
+def validate(snapshot, schema=None):
+    """List of schema errors (empty when valid). Raises ImportError without jsonschema."""
+    import jsonschema
+    schema = schema or load_schema()
+    v = jsonschema.Draft202012Validator(schema)
+    return ["%s: %s" % ("/".join(map(str, e.absolute_path)) or "(root)", e.message)
+            for e in sorted(v.iter_errors(snapshot), key=lambda e: list(map(str, e.absolute_path)))]
+
+
+def _today():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def _default_confidence(module, meta, modules):
+    if module == "jyotish" and meta.get("birth_time_uncertainty_min") is not None:
+        u = float(meta["birth_time_uncertainty_min"])
+        return round(1 - 0.6 * min(1.0, u / 120), 4)
+    q = (modules.get(module) or {}).get("default_confidence")
+    return q
+
+
+def build(conn, subject, as_of=None, snapshot=None, gather=None, strict=True, schema=None, reg=None):
+    """-> (snapshot dict, report dict, observation ids used)."""
+    reg = reg or Registry(conn)
+    schema = schema or load_schema()
+    srow = conn.execute("SELECT * FROM subject WHERE uid = ?", (subject,)).fetchone() if subject else None
+    pinned = None
+    if snapshot:
+        pinned = conn.execute("SELECT * FROM snapshot WHERE uid = ?", (snapshot,)).fetchone()
+        if pinned is None:
+            raise ExportError("no snapshot %s" % snapshot)
+        srow = conn.execute("SELECT * FROM subject WHERE id = ?", (pinned["subject_id"],)).fetchone()
+        as_of = pinned["as_of"]
+    if srow is None:
+        raise ExportError("no subject %s" % subject)
+    as_of = as_of or _today()
+    sel = ("SELECT o.*, i.name AS instrument, i.version AS instrument_version FROM observation o "
+           "LEFT JOIN instrument i ON i.id = o.instrument_id WHERE ")
+    if pinned:
+        rows = conn.execute(sel + "o.id IN (SELECT observation_id FROM snapshot_member WHERE snapshot_id = ?) "
+                            "AND o.role IN ('take', 'key') ORDER BY o.observed_at, o.id", (pinned["id"],)).fetchall()
+    else:
+        rows = conn.execute(sel + "o.subject_id = ? AND o.role IN ('take', 'key') AND substr(o.observed_at, 1, 10) <= ? "
+                            "ORDER BY o.observed_at, o.id", (srow["id"], as_of)).fetchall()
+    ids = [r["id"] for r in rows]
+    values, windows = {}, {}
+    if ids:
+        q = ",".join("?" * len(ids))
+        for v in conn.execute("SELECT * FROM value WHERE observation_id IN (%s) ORDER BY observation_id, axis_id" % q, ids):
+            a = reg.by_id[v["axis_id"]]
+            values.setdefault(v["observation_id"], {})[a.key] = a.decode(v["num"], v["txt"], v["jsn"])
+        for w in conn.execute("SELECT * FROM time_window WHERE observation_id IN (%s)" % q, ids):
+            windows.setdefault(w["observation_id"], []).append((w["kind"], w["seq"], w["label"], w["start_date"], w["end_date"]))
+    takes, keyobs = {}, {}
+    for r in rows:
+        if r["role"] == "take":
+            takes.setdefault(r["module"], []).append(r)
+        else:
+            for k in values.get(r["id"], {}):
+                keyobs.setdefault(r["module"], {}).setdefault(k, []).append(r)
+    # retake counts when not supplied: earlier takes of the module (all stored takes, not only selected)
+    report = {"omitted_modules": {}, "outside_schema": {}, "defaults": []}
+    blocks = {}
+    for module in sorted(set(takes) | set(keyobs), key=_module_sort(schema)):
+        mt = takes.get(module, [])
+        kobs = keyobs.get(module, {})
+        main = mt[-1] if mt else max((o for lst in kobs.values() for o in lst), key=lambda o: (o["observed_at"], o["id"]))
+        block = {"observation": _obs(conn, main, reg, report)}
+        vals = dict(values.get(main["id"], {})) if mt else {}
+        key_meta = {}
+        for k, lst in kobs.items():
+            ko = lst[-1]
+            if k in vals and mt and main["observed_at"] > ko["observed_at"]:
+                continue
+            vals[k] = values[ko["id"]][k]
+            if ko["id"] != main["id"]:
+                key_meta[k] = _obs(conn, ko, reg, report, key=k)
+        block["values"] = vals
+        if key_meta:
+            block["key_meta"] = key_meta
+        if len(mt) > 1:
+            block["history"] = [{"observation": _obs(conn, t, reg, report), "values": values.get(t["id"], {})}
+                                for t in mt[:-1]]
+        extra = join_windows(json.loads(main["extra"]) if main["extra"] else None, windows.get(main["id"], []))
+        if extra is not None:
+            block["extra"] = extra
+        blocks[module] = block
+    ctx = gather_mod.GatherContext(as_of, reg.modules, lambda k: (reg.get(k, register=False).station
+                                                                  if reg.get(k, register=False) else None))
+    blocks = (gather or gather_mod.passthrough)(blocks, ctx)
+    if strict:
+        for module in list(blocks):
+            block = blocks[module]
+            ok = {k: schema_allows(schema, module, k) for k in block["values"]}
+            if any(v is None for v in ok.values()) or (not ok and schema_allows(schema, module, module + ".x") is None):
+                report["omitted_modules"][module] = sorted(block["values"])
+                del blocks[module]
+                continue
+            out = {k: v for k, v in block["values"].items() if not ok[k]}
+            if out:
+                report["outside_schema"][module] = sorted(out)
+                block["values"] = {k: v for k, v in block["values"].items() if ok[k]}
+                block.setdefault("extra", {})["values_outside_schema"] = out
+    meta = json.loads(pinned["meta"]) if pinned and pinned["meta"] else {}
+    for module, note in (meta.get("module_notes") or {}).items():
+        if module in blocks:
+            blocks[module]["note"] = note
+    if pinned:
+        uid, prev = pinned["uid"], pinned["previous_uid"]
+    else:
+        uid = "snap-%s-%s" % (srow["uid"], as_of)
+        p = conn.execute("SELECT uid FROM snapshot WHERE subject_id = ? AND as_of < ? ORDER BY as_of DESC, id DESC LIMIT 1",
+                         (srow["id"], as_of)).fetchone()
+        prev = p["uid"] if p else None
+    snap = {"schema_version": "1", "snapshot_id": uid, "previous_snapshot_id": prev, "subject_id": srow["uid"],
+            "as_of": as_of}
+    if "synthetic" in meta:
+        snap["synthetic"] = meta["synthetic"]
+    elif srow["synthetic"]:
+        snap["synthetic"] = True
+    if meta.get("note"):
+        snap["note"] = meta["note"]
+    snap["modules"] = blocks
+    return snap, report, ids
+
+
+def _module_sort(schema):
+    order = schema_modules(schema)
+    return lambda m: (order.index(m) if m in order else len(order), m)
+
+
+def _obs(conn, r, reg, report, key=None):
+    meta = json.loads(r["meta"]) if r["meta"] else {}
+    d = {}
+    if not r["uid"].startswith("h-"):
+        d["observation_id"] = r["uid"]
+    d["instrument"] = r["instrument"]
+    d["instrument_version"] = r["instrument_version"] or None
+    d["observed_at"] = r["observed_at"]
+    conf = r["confidence"]
+    if conf is None:
+        conf = _default_confidence(r["module"], meta, reg.modules)
+        if conf is None:
+            conf = 1.0
+            meta["confidence_basis"] = "no default defined for this module; 1.0 (proposed)"
+        else:
+            meta["confidence_basis"] = CONFIDENCE_BASIS
+        report["defaults"].append("%s %s: confidence %s" % (r["module"], key or r["uid"], conf))
+    d["confidence"] = conf
+    rc = r["retake_count"]
+    if rc is None:
+        if key:
+            rc = conn.execute("SELECT count(*) FROM observation o JOIN value v ON v.observation_id = o.id "
+                              "JOIN axis a ON a.id = v.axis_id WHERE o.subject_id = ? AND o.role = 'key' AND a.key = ? "
+                              "AND (o.observed_at < ? OR (o.observed_at = ? AND o.id < ?))",
+                              (r["subject_id"], key, r["observed_at"], r["observed_at"], r["id"])).fetchone()[0]
+        else:
+            rc = conn.execute("SELECT count(*) FROM observation WHERE subject_id = ? AND module = ? AND role = 'take' "
+                              "AND (observed_at < ? OR (observed_at = ? AND id < ?))",
+                              (r["subject_id"], r["module"], r["observed_at"], r["observed_at"], r["id"])).fetchone()[0]
+    d["retake_count"] = rc
+    for c in ("rater", "source", "items_answered", "items_total"):
+        d[c] = r[c]
+    d = {k: v for k, v in d.items() if v is not None}
+    d.update(meta)
+    return d
+
+
+def export(conn, subject=None, as_of=None, snapshot=None, gather=None, strict=True, save=False, validate_output=True):
+    """build() plus optional save and schema validation. -> (snapshot, report)."""
+    schema = load_schema()
+    snap, report, ids = build(conn, subject, as_of, snapshot, gather, strict, schema)
+    if validate_output:
+        try:
+            report["schema_errors"] = validate(snap, schema)
+        except ImportError:
+            report["schema_errors"] = None
+            report["note"] = "jsonschema not installed; output not validated"
+    if save and not snapshot:
+        meta = {k: snap[k] for k in ("synthetic", "note") if k in snap}
+        save_snapshot(conn, snap["snapshot_id"], snap["subject_id"], snap["as_of"], snap["previous_snapshot_id"],
+                      meta, ids)
+        conn.commit()
+    return snap, report

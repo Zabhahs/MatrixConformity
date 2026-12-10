@@ -39,12 +39,12 @@ tables; run `python3 audit.py` from `modules/structure/`) and
 
 **How the traditional statements are known.** Each statement about the Tree or Sefer Yetzirah
 (SY) carries an access mark, following the lexicon's `sources[].access` convention. Here every
-one is `recall`. A public-domain translation could not be read because this session's network
+one is `recall`. A full-text translation could not be read because this session's network
 policy refused the host, so no statement below is marked `full text`. Where recall is uncertain,
 the confidence is stated: low or medium-low for the Saadia and Gra planet tables, and the Gra
 tree is not reproduced at all. Chapter and mishnah numbers follow the Gra-Ari recension as
 numbered in Aryeh Kaplan, *Sefer Yetzirah: The Book of Creation* (1990); other editions number
-differently. Westcott's (1887) and Kalisch's (1877) public-domain translations are the texts to
+differently. Westcott's (1887) and Kalisch's (1877) translations are the texts to
 check against.
 
 **What was read.** `docs/ARCHITECTURE.md`, `docs/OBJECTIVE.md`, `docs/index/dimensions.md`,
@@ -445,7 +445,7 @@ This is a proposal. Nothing in it has been applied to any module document.
 
 | Sefirah | Proposed occupant | Change |
 |---|---|---|
-| Keter | `subject.*`, one input record per subject: birth data, Wechsler scores, answer sheets, raw journal / blog texts, chat exports, consent | new; names Keter, so ten stations are ten by name (1:4) |
+| Keter | `subject.*`, one input record per subject: birth data, Wechsler scores, answer sheets, raw journal / blog texts, chat exports | new; names Keter, so ten stations are ten by name (1:4) |
 | Chokhmah | Jyotish | unchanged |
 | Binah | PAS, with the PASF knowledgebase as its own reference corpus | pasf_kb moves out of Da'at |
 | *Da'at* (uncounted) | cross-exam consistency check (`modules/consistency/`, being written) and the fidelity metric | new; the hidden knowledge of how the stations agree, driving clarity |

@@ -1,0 +1,177 @@
+{
+  "about": "Test fixture: the Borderline parts of docs/audit/decisions-council/rulings.json as of 2026-12-10.",
+  "keys": {
+    "borderline": {
+      "borderline.ampd.*": {
+        "ruling": "ratify",
+        "members": [
+          "identity",
+          "self_direction",
+          "empathy",
+          "intimacy",
+          "negative_affectivity",
+          "antagonism",
+          "disinhibition"
+        ],
+        "range": [
+          0,
+          1
+        ],
+        "direction": "higher = more impairment (Criterion A) or more maladaptive trait (Criterion B)"
+      },
+      "borderline.icd11.*": {
+        "ruling": "instrument names",
+        "members": [
+          "severity",
+          "pattern.1",
+          "pattern.2",
+          "pattern.3",
+          "pattern.4",
+          "pattern.5",
+          "pattern.6",
+          "pattern.7",
+          "pattern.8",
+          "pattern.9",
+          "pattern.count",
+          "pattern.score"
+        ],
+        "notes": "pattern.score = mean of pattern.1-9 (0-1) and replaces the clarity proposal `borderline.icd11.borderline_pattern` (a leaf and a parent cannot share the name `pattern` in the scene nesting)"
+      },
+      "borderline.cptsd.*": {
+        "ruling": "ITQ names",
+        "members": [
+          "ptsd",
+          "affect_dysregulation",
+          "negative_self_concept",
+          "disturbed_relationships",
+          "impairment"
+        ],
+        "range": [
+          0,
+          1
+        ],
+        "direction": "higher = more disturbance",
+        "replaces": {
+          "affect_regulation": "affect_dysregulation",
+          "relationship_difficulty": "disturbed_relationships"
+        }
+      },
+      "borderline.bollas.*": {
+        "ruling": "slug of the module document's construct names (clarity-and-scene \u00a76.4 slug rule)",
+        "members": [
+          "turbulence_as_primary_object",
+          "borderline_objects",
+          "widening_gyre",
+          "merger_through_affliction",
+          "fullness_and_emptiness",
+          "screen_objects_and_the_contractual_false_self",
+          "vertiginous_self",
+          "catastrophe_affinity",
+          "retreat_and_return",
+          "total"
+        ],
+        "replaces": {
+          "turbulence": "turbulence_as_primary_object",
+          "fullness_emptiness": "fullness_and_emptiness",
+          "screen_objects": "screen_objects_and_the_contractual_false_self"
+        },
+        "range": [
+          0,
+          1
+        ]
+      },
+      "borderline.features.*": {
+        "ruling": "ratify",
+        "members": "1 ... 24, numbered as docs/modules/borderline.md:150-155",
+        "range": [
+          0,
+          1
+        ],
+        "direction": "higher = more of the feature; RS features reversed before storing"
+      },
+      "borderline.states.*": {
+        "ruling": "ratify",
+        "members": [
+          "anxiety",
+          "narcissistic",
+          "ptsd",
+          "cptsd",
+          "depressive",
+          "dissociative",
+          "autistic_overlap"
+        ],
+        "range": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "formulas": {
+    "borderline_coordinate": {
+      "ruling": "weighted mean of available components, each 0-1, higher = more borderline",
+      "formula": "coordinate = sum_k(w_k * s_k) / sum_k(w_k) over components k with a value; null when none has a value",
+      "range": [
+        0,
+        1
+      ],
+      "components": {
+        "dsm": {
+          "w": 0.3,
+          "s": "mean(borderline.dsm.1 ... .9)"
+        },
+        "features": {
+          "w": 0.2,
+          "s": "sum_i(c_i * borderline.features.i) / sum_i(c_i); c_i = 2.0 for the central features 1, 4, 5, 12, 14, 21, 23 (Southward & Cheavens 2018, docs/modules/borderline.md:136-143), else 1.0",
+          "note": "only when PAI-BOR is administered"
+        },
+        "ampd": {
+          "w": 0.2,
+          "s": "mean(borderline.ampd.*)"
+        },
+        "icd11": {
+          "w": 0.1,
+          "s": "borderline.icd11.severity normalised to 0-1 by its scale range"
+        },
+        "bollas": {
+          "w": 0.1,
+          "s": "borderline.bollas.total"
+        },
+        "feeds": {
+          "w": 0.1,
+          "s": "mean of the normalised values of the feeds in state on or fixed that carry a borderline direction: pas.contact, pas.compensation, pas.digit_symbol (1 at l+ or h+, else 0), pas.regression, soir.desire_behavior_gap (|gap| / span), qcae.contagion_vs_perspective, anima_animus.projection, anima_animus.stage. Timing feeds (jyotish.*) and the autistic differential feeds (raadsr.*) are not in the coordinate; they go to the window and to borderline.states.autistic_overlap"
+        }
+      },
+      "observation": {
+        "value_range": [
+          0,
+          1
+        ],
+        "confidence_scale": "Q_borderline is multiplied by sum of the weights present"
+      },
+      "status": "proposed"
+    }
+  },
+  "safety": {
+    "ruling": "parameterised; recommended default shown below; the owner chooses the action",
+    "items": [
+      "dcs.5a",
+      "dcs.5b"
+    ],
+    "trigger": "answer >= threshold on either item",
+    "parameters": {
+      "safety.self_harm.action": "support_card",
+      "safety.self_harm.action_options": [
+        "none",
+        "support_card",
+        "support_card_and_pause"
+      ],
+      "safety.self_harm.threshold": 1,
+      "safety.self_harm.when": "after_answer",
+      "safety.self_harm.once_per": "session",
+      "safety.self_harm.resources": "table by country, chosen from the account's country; fallback to an international directory"
+    },
+    "scoring": "unchanged: the answer is scored into borderline.dsm.5 as drafted; no score is shown on the card",
+    "status": "proposed"
+  }
+}

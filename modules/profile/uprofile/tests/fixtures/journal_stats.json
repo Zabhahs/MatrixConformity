@@ -1,0 +1,35 @@
+{
+ "actor": null,
+ "namespace": "journal",
+ "profiles": [
+  {
+   "journal.active_days": 3,
+   "journal.by_year": {
+    "2025": 2,
+    "2026": 1
+   },
+   "journal.conversations": 1,
+   "journal.entries_count": 3,
+   "journal.first": "2025-03-01T12:00:00Z",
+   "journal.first_local": "2025-03-01T12:00:00+00:00",
+   "journal.last": "2026-01-05T12:00:00Z",
+   "journal.last_local": "2026-01-05T12:00:00+00:00",
+   "journal.max_gap_days": 207,
+   "journal.max_words": 12,
+   "journal.mean_words": 9.3,
+   "journal.median_words": 10,
+   "journal.quoted_words": 5,
+   "journal.sources": [
+    "journal"
+   ],
+   "journal.span_days": 310.0,
+   "journal.time_inferred": 3,
+   "journal.titled": 0,
+   "journal.with_quotes": 1,
+   "journal.words": 28,
+   "subject": "journal:Writer A",
+   "subject_kind": "identity"
+  }
+ ],
+ "source": null
+}

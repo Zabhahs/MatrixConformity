@@ -76,6 +76,139 @@ def integrity(t):
     return err
 
 
+MALKHUT_INLET_KINDS = ("line", "surround")
+
+
+def route_chain_ok(t, start, route, end):
+    """A route is a chain of channels: the first touches start, each next shares a sefirah with the last, it ends at end."""
+    pj = {p["n"]: tuple(p["joins"]) for p in t["paths"]}
+    at = start
+    for n in route:
+        if n not in pj or at not in pj[n]:
+            return False
+        at = pj[n][1] if pj[n][0] == at else pj[n][0]
+    return at == end
+
+
+def route_for_key(t, key):
+    """(station, route ending in Tav, letters) of a profile key, by its namespace; None for an unknown namespace.
+    The gather records this on every key; insights check can call it for each rule's requires."""
+    r = t["ruling"]
+    ns = key.split(".", 1)[0]
+    st = r.get("namespace_stations", {}).get(ns)
+    if st is None or st in ("malkhut", "vessels"):
+        return None
+    route = r["routes"].get(st)
+    if not isinstance(route, list):  # the letters travel with the station of the binding's key
+        return (st, None, None)
+    tav = r["malkhut_inlet"]["path"]
+    full = list(route) + [tav]
+    letters = {p["n"]: p["translit"] for p in t["paths"]}
+    return (st, full, [letters[n] for n in full])
+
+
+def verify_design(t):
+    """Problems with the ruled design (ruling.design_nodes / design_edges / routes / namespace_stations / proposals)."""
+    err = []
+    r = t.get("ruling", {})
+    sef = {s["id"] for s in t["sefirot"]}
+    st = {n["id"]: n["station"] for n in t["graph"]["nodes"]}
+    st.update({n["id"]: n["station"] for n in r.get("design_nodes", [])})
+    pj = {p["n"]: frozenset(p["joins"]) for p in t["paths"]}
+    routes = r.get("routes", {})
+    inlet, tav = r["malkhut_inlet"]["station"], r["malkhut_inlet"]["path"]
+    D = r.get("design_edges", [])
+    kinds = ("line", "surround", "provenance", "write")
+
+    # routes: each a chain of channels ending at the inlet station
+    for s, route in routes.items():
+        if not isinstance(route, list):
+            continue
+        if s not in sef and s != "daat":
+            err.append(f"routes: unknown station {s}")
+        start = "keter" if s == "daat" else s  # Da'at sits on Bet, the Keter-Tiferet line
+        if not route_chain_ok(t, start, route, inlet):
+            err.append(f"routes.{s} {route} is not a chain of channels from {s} to {inlet}")
+    # namespaces
+    ns = r.get("namespace_stations", {})
+    for name, s in ns.items():
+        if s not in sef | {"daat", "letters", "vessels"}:
+            err.append(f"namespace_stations.{name}: unknown station {s}")
+    for s in routes:
+        if not any(v == s for v in ns.values()):
+            err.append(f"station {s} has a route but no namespace")
+
+    # edges
+    relay = [n["id"] for n in r.get("design_nodes", []) if n["station"] == "tiferet"]
+    gather = [n["id"] for n in r.get("design_nodes", []) if n["station"] == inlet]
+    if len(gather) != 1:
+        err.append(f"design_nodes: expected one gather node at {inlet}, found {gather}")
+    for e in D:
+        a, b, k, p = e.get("from"), e.get("to"), e.get("kind"), e.get("path")
+        if a not in st or b not in st:
+            err.append(f"design edge {a} -> {b}: unknown node"); continue
+        if k not in kinds:
+            err.append(f"design edge {a} -> {b}: kind {k!r} not one of {kinds}"); continue
+        sa, sb = st[a], st[b]
+        if isinstance(p, int):
+            if p not in pj:
+                err.append(f"design edge {a} -> {b}: no channel {p}")
+            elif pj[p] != frozenset((("keter" if sa == "daat" else sa), sb)):
+                err.append(f"design edge {a} -> {b}: channel {p} joins {sorted(pj[p])}, not {sa}-{sb}")
+        elif p == "internal" and sa != sb:
+            err.append(f"design edge {a} -> {b}: 'internal' across stations {sa}-{sb}")
+        elif isinstance(p, str) and p.startswith("letter") and sa != "letters":
+            err.append(f"design edge {a} -> {b}: letter layer from {sa}")
+        if k == "provenance" and sa != "vessels":
+            err.append(f"design edge {a} -> {b}: provenance read from {sa}, only the vessels may be read for provenance")
+        if k == "write" and not (sa == "malkhut" and sb == "vessels"):
+            err.append(f"design edge {a} -> {b}: a write must go from Malkhut to its own record in the vessels")
+        if sa == "malkhut" and k != "write" and sb != "malkhut":
+            err.append(f"design edge {a} -> {b}: Malkhut is read as a source")
+        if sb == "malkhut" and k in MALKHUT_INLET_KINDS and not (a in gather and p == tav):
+            err.append(f"design edge {a} -> {b}: Malkhut's inlet is the gather on channel {tav}")
+        # a station's value enters the descent on the first channel of its route
+        if a not in relay + gather and k == "line" and sa in routes and isinstance(routes[sa], list):
+            route = routes[sa]
+            want = route[0] if route else "internal"
+            if sa == "tiferet" or sa == inlet:
+                want = "internal"
+            if p != want:
+                err.append(f"design edge {a} -> {b}: {sa} enters on {p}, its route starts {want}")
+            target = relay if (route and route[-1] == 9 and sa != "tiferet") or sa == "tiferet" else gather
+            if b not in target:
+                err.append(f"design edge {a} -> {b}: {sa} must descend into {target}")
+    for a in relay:
+        outs = [e for e in D if e["from"] == a]
+        if [(e["to"], e.get("path")) for e in outs] != [(g, 9) for g in gather]:
+            err.append(f"{a}: must feed the gather on Resh (9) only, found {[(e['to'], e.get('path')) for e in outs]}")
+
+    # coverage: every Malkhut node is fed by the gather; every as-found reader into Malkhut has a design source
+    mk = {n for n, s in st.items() if s == "malkhut"}
+    fed = {e["to"] for e in D if e["from"] in gather and e.get("kind") in MALKHUT_INLET_KINDS}
+    for n in sorted(mk - fed):
+        err.append(f"Malkhut node {n} has no inlet from the gather")
+    srcs = {e["from"] for e in D}
+    for e in t["graph"]["edges"]:
+        if st.get(e["to"]) == "malkhut" and st.get(e["from"]) not in ("malkhut",) and e["from"] not in srcs:
+            err.append(f"as-found reader {e['from']} -> {e['to']} has no design edge")
+    bad = malkhut_inlet([e for e in D if e.get("kind") in MALKHUT_INLET_KINDS], st.get, inlet)
+    for e in bad:
+        err.append(f"design edge {e['from']} -> {e['to']} reads into Malkhut from outside {inlet}")
+
+    # proposals answer the owner's two questions
+    pr = r.get("proposals", {})
+    for m, route in pr.get("input_routes", {}).get("routes", {}).items():
+        s = ns.get(m)
+        if not s or not route_chain_ok(t, "keter", route, s):
+            err.append(f"proposals.input_routes.{m} {route} is not a chain of channels from keter to {s}")
+    empty = sorted(p["n"] for p in t["paths"] if not p["feed"])
+    got = sorted(v["n"] for v in pr.get("empty_paths", {}).get("verdicts", []))
+    if pr and got != empty:
+        err.append(f"proposals.empty_paths covers {got}, the empty paths are {empty}")
+    return err
+
+
 def cycles(nodes, edges):
     adj = defaultdict(set)
     for e in edges:
@@ -130,10 +263,15 @@ def malkhut_inlet(edges, station, inlet):
 
 def main(argv):
     path = argv[0] if argv else os.path.join(HERE, "tree.json")
-    t = json.load(open(path, encoding="utf-8"))
+    with open(path, encoding="utf-8") as f:
+        t = json.load(f)
     err = integrity(t)
     print("INTEGRITY:", "OK" if not err else f"{len(err)} problem(s)")
     for x in err: print("  -", x)
+    derr = verify_design(t)
+    print("DESIGN (ruling.design_edges, routes, namespaces, proposals):", "OK" if not derr else f"{len(derr)} problem(s)")
+    for x in derr: print("  -", x)
+    err += derr
 
     print("\nRATIFIED DECISIONS")
     for d in t["meta"].get("ratified_decisions", []): print(f"  {d['n']}. {d['decision']}")
@@ -206,6 +344,25 @@ def main(argv):
     dbad = malkhut_inlet(r.get("design_edges", []), dst.get, inlet)
     print(f"  ruled design (ruling.design_edges): {len(dbad)} edges into Malkhut from outside Yesod"
           + "".join(f"\n    {e['from']} -> {e['to']}" for e in dbad))
+
+    print("\nROUTES BY NAMESPACE (what the gather records on each key; ruling.namespace_stations, ruling.routes)")
+    rows = []
+    for name in sorted(r.get("namespace_stations", {})):
+        rk = route_for_key(t, name + ".x")
+        if rk is None: continue
+        s, route, letters = rk
+        rows.append((name, s, " ".join(map(str, route)) if route else "with the binding's key", " ".join(letters) if letters else "-"))
+    table(rows, ("namespace", "station", "route", "letters"))
+    pr = r.get("proposals")
+    if pr:
+        print(f"\nPROPOSALS FOR THE OWNER ({pr['status']}; {pr['doc']})")
+        ir = pr["input_routes"]
+        print("  inputs below Keter:", ir["recommendation"])
+        print("    " + "; ".join(f"{m} {' '.join(map(str, v))}" for m, v in ir["routes"].items()))
+        c = Counter(v["verdict"].split(" ")[0] for v in pr["empty_paths"]["verdicts"])
+        print("  empty paths:", ", ".join(f"{k} {n}" for k, n in sorted(c.items())))
+        for v in pr["empty_paths"]["verdicts"]:
+            print(f"    {v['n']:>2} {v['letter']:<6} {v['verdict'].split()[0]:<8} {v['feed']}")
 
     print("\nSTATIONS (as found -> ratified)")
     rows = [(s["name"], s["pillar"], s["world"], s["assigned"][0][:40], "; ".join(s["ratified"]["assigned"])[:70]) for s in t["sefirot"]]

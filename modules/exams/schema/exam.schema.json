@@ -1,0 +1,144 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "modules/exams/schema/exam.schema.json",
+ "title": "Exam definition (exam-definition/1)",
+ "description": "One administrable exam: its blocks, items, wording, response formats, reverse keys and status. Documented in docs/modules/exams.md.",
+ "type": "object",
+ "required": ["format", "id", "title", "short_title", "module", "registry_exam", "status", "sources", "instructions", "response_formats", "blocks", "items"],
+ "properties": {
+  "format": {"const": "exam-definition/1"},
+  "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+  "title": {"type": "string", "minLength": 1},
+  "short_title": {"type": "string", "minLength": 1},
+  "module": {"type": "string"},
+  "registry_exam": {"type": ["string", "null"], "description": "Exam id in modules/consistency/registry/items.json whose items this exam carries, or null."},
+  "status": {"enum": ["adopted", "draft", "mixed"]},
+  "kind": {"enum": ["questionnaire", "entry_form"]},
+  "sources": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+  "generated_by": {"type": "string"},
+  "instructions": {"type": ["string", "null"]},
+  "order_basis": {"type": "string"},
+  "note": {"type": "string"},
+  "ask_once": {
+   "type": "object",
+   "required": ["planner", "registry_exam"],
+   "properties": {"planner": {"type": "string"}, "registry_exam": {"type": "string"}, "note": {"type": "string"}}
+  },
+  "forms": {"type": "object"},
+  "requires": {"type": "array"},
+  "scoring_ref": {"$ref": "#/$defs/scoring_ref"},
+  "not_included": {"type": "array"},
+  "response_formats": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": {"$ref": "#/$defs/response_format"}
+  },
+  "blocks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/block"}},
+  "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/item"}}
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "scoring_ref": {
+   "type": "object",
+   "required": ["rule", "status"],
+   "properties": {
+    "rule": {"type": ["string", "object"]},
+    "status": {"enum": ["sourced", "proposed"]}
+   },
+   "additionalProperties": false
+  },
+  "option": {
+   "type": "object",
+   "required": ["value", "label"],
+   "properties": {
+    "value": {"type": ["string", "integer"]},
+    "label": {"type": ["string", "null"]}
+   }
+  },
+  "response_format": {
+   "type": "object",
+   "required": ["type", "direction", "values_in_repo", "consistency_scale"],
+   "properties": {
+    "type": {"enum": ["likert", "choice", "forced_choice", "count_bands", "text", "number", "integer", "date", "time", "unanchored"]},
+    "points": {"type": ["integer", "null"]},
+    "min": {"type": "integer"},
+    "max": {"type": "integer"},
+    "options": {"type": ["array", "null"], "items": {"$ref": "#/$defs/option"}},
+    "direction": {"type": "string"},
+    "values_in_repo": {"type": "boolean"},
+    "consistency_scale": {"type": ["string", "null"], "description": "Scale id in modules/consistency/scales.py that parses answers in this format."},
+    "time_frame": {"type": "string"},
+    "stem": {"type": "string"},
+    "range_status": {"enum": ["sourced", "proposed"]},
+    "note": {"type": "string"}
+   },
+   "additionalProperties": false
+  },
+  "block": {
+   "type": "object",
+   "required": ["id", "title", "order", "respondent", "status", "instructions", "items"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "title": {"type": "string"},
+    "order": {"type": "integer", "minimum": 1},
+    "respondent": {"enum": ["subject", "observer"]},
+    "status": {"enum": ["adopted", "draft"]},
+    "instructions": {"type": ["string", "null"]},
+    "items": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "display": {"type": "string"},
+    "per_subject": {"type": "integer"},
+    "scoring_ref": {"$ref": "#/$defs/scoring_ref"},
+    "validation_status": {"type": ["string", "null"]}
+   },
+   "additionalProperties": false
+  },
+  "show_if": {
+   "type": "object",
+   "required": ["item"],
+   "properties": {
+    "item": {"type": "string"},
+    "equals": {"type": ["string", "integer"]},
+    "in": {"type": "array", "items": {"type": ["string", "integer"]}, "minItems": 1}
+   },
+   "oneOf": [{"required": ["equals"]}, {"required": ["in"]}],
+   "additionalProperties": false
+  },
+  "item": {
+   "type": "object",
+   "required": ["id", "block", "order", "text", "text_kind", "response_format", "reverse_keyed", "status", "registry", "source"],
+   "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "block": {"type": "string"},
+    "order": {"type": "integer", "minimum": 1},
+    "text": {"type": "string", "minLength": 1},
+    "text_kind": {"enum": ["item wording", "field description", "field label"]},
+    "label": {"type": ["string", "null"]},
+    "label_status": {"enum": ["sourced", "proposed"]},
+    "options": {"type": "array", "items": {"$ref": "#/$defs/option"}, "minItems": 2},
+    "response_format": {"type": "string"},
+    "reverse_keyed": {"type": ["boolean", "null"], "description": "true: scored in reverse; null: keying is per option (see keying) or not applicable."},
+    "keying": {"type": "object"},
+    "dimension": {"type": "string"},
+    "status": {"enum": ["adopted", "draft"]},
+    "registry": {
+     "type": ["object", "null"],
+     "required": ["exam", "item"],
+     "properties": {"exam": {"type": "string"}, "item": {"type": "string"}},
+     "additionalProperties": false
+    },
+    "source": {"type": "string"},
+    "subscale": {"type": ["string", "null"]},
+    "time_frame": {"type": ["string", "null"]},
+    "profile_key": {"type": ["string", "null"]},
+    "construct": {"type": ["string", "null"]},
+    "show_if": {"$ref": "#/$defs/show_if"},
+    "allow_unknown": {"type": "boolean"},
+    "fills": {"type": "object", "required": ["by", "values"]},
+    "prefill": {"type": "object"},
+    "required": {"type": "boolean"},
+    "scored": {"type": "boolean"}
+   },
+   "additionalProperties": false
+  }
+ }
+}

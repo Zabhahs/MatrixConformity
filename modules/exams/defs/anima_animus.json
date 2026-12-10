@@ -1,0 +1,1180 @@
+{
+ "format": "exam-definition/1",
+ "id": "anima_animus",
+ "title": "Anima / Animus: routing form, polarity (TMF) and stage blocks",
+ "short_title": "Anima / Animus",
+ "module": "anima_animus",
+ "registry_exam": "anima_animus",
+ "status": "mixed",
+ "sources": [
+  "docs/modules/anima-animus.md",
+  "docs/instruments/jungian.md",
+  "modules/consistency/registry/items.json",
+  "modules/instruments/jungian.json"
+ ],
+ "generated_by": "python -m exams build (modules/exams/build.py)",
+ "not_included": [
+  {
+   "instrument": "AACS (registry exam aacs)",
+   "reason": "item wordings not in the repository; the TMF block is the polarity scale drafted in its place (docs/instruments/jungian.md section 1)"
+  }
+ ],
+ "kind": "questionnaire",
+ "instructions": null,
+ "ask_once": {
+  "planner": "modules/consistency/plan.py",
+  "registry_exam": "anima_animus",
+  "note": "Ask-once suppression, merged wordings and split responses come from the consistency planner at run time (exams.sequence.administration); they are not copied into this file."
+ },
+ "response_formats": {
+  "gender_identity": {
+   "consistency_scale": "gender_identity",
+   "direction": "unordered",
+   "values_in_repo": true,
+   "type": "choice",
+   "points": 4,
+   "options": [
+    {
+     "value": "man",
+     "label": "man"
+    },
+    {
+     "value": "woman",
+     "label": "woman"
+    },
+    {
+     "value": "non-binary",
+     "label": "non-binary"
+    },
+    {
+     "value": "unknown",
+     "label": "unknown"
+    }
+   ]
+  },
+  "orientation": {
+   "consistency_scale": "orientation",
+   "direction": "unordered",
+   "values_in_repo": true,
+   "type": "choice",
+   "points": 6,
+   "options": [
+    {
+     "value": "heterosexual",
+     "label": "heterosexual"
+    },
+    {
+     "value": "homosexual",
+     "label": "homosexual"
+    },
+    {
+     "value": "bisexual",
+     "label": "bisexual"
+    },
+    {
+     "value": "asexual",
+     "label": "asexual"
+    },
+    {
+     "value": "other",
+     "label": "other"
+    },
+    {
+     "value": "unknown",
+     "label": "unknown"
+    }
+   ]
+  },
+  "polarity7": {
+   "type": "likert",
+   "points": 7,
+   "min": 1,
+   "max": 7,
+   "options": [
+    {
+     "value": 1,
+     "label": "very masculine"
+    },
+    {
+     "value": 2,
+     "label": null
+    },
+    {
+     "value": 3,
+     "label": null
+    },
+    {
+     "value": 4,
+     "label": null
+    },
+    {
+     "value": 5,
+     "label": null
+    },
+    {
+     "value": 6,
+     "label": null
+    },
+    {
+     "value": 7,
+     "label": "very feminine"
+    }
+   ],
+   "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)",
+   "values_in_repo": true,
+   "consistency_scale": null
+  },
+  "presentation7": {
+   "consistency_scale": "presentation7",
+   "direction": "7 = very feminine",
+   "values_in_repo": true,
+   "type": "likert",
+   "points": 7,
+   "min": 1,
+   "max": 7,
+   "options": [
+    {
+     "value": 1,
+     "label": "very masculine"
+    },
+    {
+     "value": 2,
+     "label": null
+    },
+    {
+     "value": 3,
+     "label": null
+    },
+    {
+     "value": 4,
+     "label": "neither"
+    },
+    {
+     "value": 5,
+     "label": null
+    },
+    {
+     "value": 6,
+     "label": null
+    },
+    {
+     "value": 7,
+     "label": "very feminine"
+    }
+   ]
+  },
+  "sex": {
+   "consistency_scale": "sex",
+   "direction": "unordered",
+   "values_in_repo": true,
+   "type": "choice",
+   "points": 4,
+   "options": [
+    {
+     "value": "male",
+     "label": "male"
+    },
+    {
+     "value": "female",
+     "label": "female"
+    },
+    {
+     "value": "intersex",
+     "label": "intersex"
+    },
+    {
+     "value": "unknown",
+     "label": "unknown"
+    }
+   ]
+  },
+  "stage5": {
+   "type": "likert",
+   "points": 5,
+   "min": 1,
+   "max": 5,
+   "options": [
+    {
+     "value": 1,
+     "label": "not at all true of me"
+    },
+    {
+     "value": 2,
+     "label": "slightly true of me"
+    },
+    {
+     "value": 3,
+     "label": "moderately true of me"
+    },
+    {
+     "value": 4,
+     "label": "very true of me"
+    },
+    {
+     "value": 5,
+     "label": "completely true of me"
+    }
+   ],
+   "direction": "5 = the statement is completely true of the respondent",
+   "values_in_repo": true,
+   "consistency_scale": null
+  }
+ },
+ "blocks": [
+  {
+   "id": "routing",
+   "title": "About you",
+   "order": 1,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": null,
+   "items": [
+    "sex_at_birth",
+    "sex_now",
+    "gender_identity",
+    "orientation",
+    "presentation",
+    "partner_presentation"
+   ],
+   "scoring_ref": {
+    "rule": "docs/modules/anima-animus.md (Routing)",
+    "status": "sourced"
+   }
+  },
+  {
+   "id": "polarity_self",
+   "title": "Masculine and feminine (TMF, self form)",
+   "order": 2,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": "Please rate yourself on each statement. 1 = very masculine, 7 = very feminine.",
+   "items": [
+    "tmf_1",
+    "tmf_2",
+    "tmf_3",
+    "tmf_4",
+    "tmf_5",
+    "tmf_6"
+   ],
+   "scoring_ref": {
+    "rule": "(mean of tmf_1..tmf_6 - 1) / 6; 0 = very masculine, 1 = very feminine; requires 5 of 6 answered",
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "polarity_observer",
+   "title": "Masculine and feminine (observer form)",
+   "order": 3,
+   "respondent": "observer",
+   "status": "draft",
+   "instructions": "Think of the person you are rating. Rate them on each statement. 1 = very masculine, 7 = very feminine.",
+   "items": [
+    "aa_pol_obs_1",
+    "aa_pol_obs_2",
+    "aa_pol_obs_3",
+    "aa_pol_obs_4",
+    "aa_pol_obs_5",
+    "aa_pol_obs_6"
+   ],
+   "scoring_ref": {
+    "rule": "(mean of aa_pol_obs_1..6 - 1) / 6; same direction; requires 5 of 6 answered; with several observers, the mean of their scores",
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "anima_stage",
+   "title": "Feminine figures",
+   "order": 4,
+   "respondent": "subject",
+   "status": "draft",
+   "instructions": "The statements below are about feminine figures that move you: real people you are drawn to or admire, figures in your dreams, and figures in films, books, art or religion. Answer for how things are now.",
+   "items": [
+    "aa_anima_s1_1",
+    "aa_anima_s1_2",
+    "aa_anima_s1_3",
+    "aa_anima_s2_1",
+    "aa_anima_s2_2",
+    "aa_anima_s2_3",
+    "aa_anima_s3_1",
+    "aa_anima_s3_2",
+    "aa_anima_s3_3",
+    "aa_anima_s4_1",
+    "aa_anima_s4_2",
+    "aa_anima_s4_3",
+    "aa_anima_face_pos_1",
+    "aa_anima_face_pos_2",
+    "aa_anima_face_neg_1",
+    "aa_anima_face_neg_2"
+   ],
+   "scoring_ref": {
+    "rule": {
+     "anima_animus.anima.stage.k (k = 1..4)": "d_k = (mean of the three stage-k items - 1) / 4; stage.k = d_k / (d_1 + d_2 + d_3 + d_4); the four values sum to 1; null if the sum is 0 or if any stage has fewer than 2 answered items",
+     "anima_animus.anima.face": "F = mean(face_pos) - mean(face_neg), range -4..4; 'positive' if F > 0, 'negative' if F < 0, null if F = 0 or unanswered; F itself is kept in the observation's derived scores"
+    },
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "animus_stage",
+   "title": "Masculine figures",
+   "order": 5,
+   "respondent": "subject",
+   "status": "draft",
+   "instructions": "The statements below are about masculine figures that move you: real people you are drawn to or admire, figures in your dreams, and figures in films, books, art or religion. Answer for how things are now.",
+   "items": [
+    "aa_animus_s1_1",
+    "aa_animus_s1_2",
+    "aa_animus_s1_3",
+    "aa_animus_s2_1",
+    "aa_animus_s2_2",
+    "aa_animus_s2_3",
+    "aa_animus_s3_1",
+    "aa_animus_s3_2",
+    "aa_animus_s3_3",
+    "aa_animus_s4_1",
+    "aa_animus_s4_2",
+    "aa_animus_s4_3",
+    "aa_animus_face_pos_1",
+    "aa_animus_face_pos_2",
+    "aa_animus_face_neg_1",
+    "aa_animus_face_neg_2"
+   ],
+   "scoring_ref": {
+    "rule": {
+     "anima_animus.animus.stage.k (k = 1..4)": "as for the anima block, on the animus items",
+     "anima_animus.animus.face": "as for the anima block, on the animus face items"
+    },
+    "status": "proposed"
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "sex_at_birth",
+   "block": "routing",
+   "order": 1,
+   "text": "male, female, intersex, unknown",
+   "text_kind": "field description",
+   "response_format": "sex",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "anima_animus",
+    "item": "sex_at_birth"
+   },
+   "source": "docs/modules/anima-animus.md:30",
+   "subscale": "routing input",
+   "time_frame": "at birth",
+   "label": "Sex at birth",
+   "label_status": "proposed"
+  },
+  {
+   "id": "sex_now",
+   "block": "routing",
+   "order": 2,
+   "text": "male, female, intersex, unknown",
+   "text_kind": "field description",
+   "response_format": "sex",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "anima_animus",
+    "item": "sex_now"
+   },
+   "source": "docs/modules/anima-animus.md:31",
+   "subscale": "routing input",
+   "time_frame": "now",
+   "label": "Sex now",
+   "label_status": "proposed"
+  },
+  {
+   "id": "gender_identity",
+   "block": "routing",
+   "order": 3,
+   "text": "man, woman, non-binary, unknown",
+   "text_kind": "field description",
+   "response_format": "gender_identity",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "anima_animus",
+    "item": "gender_identity"
+   },
+   "source": "docs/modules/anima-animus.md:32",
+   "subscale": "routing input",
+   "time_frame": "none stated",
+   "label": "Gender identity",
+   "label_status": "proposed"
+  },
+  {
+   "id": "orientation",
+   "block": "routing",
+   "order": 4,
+   "text": "heterosexual, homosexual, bisexual, asexual, other, unknown",
+   "text_kind": "field description",
+   "response_format": "orientation",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "anima_animus",
+    "item": "orientation"
+   },
+   "source": "docs/modules/anima-animus.md:33",
+   "subscale": "routing input",
+   "time_frame": "none stated",
+   "label": "Orientation",
+   "label_status": "proposed"
+  },
+  {
+   "id": "presentation",
+   "block": "routing",
+   "order": 5,
+   "text": "How the subject presents now: 1 very masculine … 4 neither … 7 very feminine, or unknown",
+   "text_kind": "field description",
+   "response_format": "presentation7",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "anima_animus",
+    "item": "presentation"
+   },
+   "source": "docs/modules/anima-animus.md:34",
+   "subscale": "routing input",
+   "time_frame": "now",
+   "label": "How you present now",
+   "label_status": "proposed",
+   "allow_unknown": true
+  },
+  {
+   "id": "partner_presentation",
+   "block": "routing",
+   "order": 6,
+   "text": "Asked when `orientation` is homosexual or bisexual: the presentation the subject honestly prefers in a partner, on the same 1–7 scale (4 = no preference), or unknown",
+   "text_kind": "field description",
+   "response_format": "presentation7",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "anima_animus",
+    "item": "partner_presentation"
+   },
+   "source": "docs/modules/anima-animus.md:35",
+   "subscale": "routing input",
+   "time_frame": "now",
+   "label": "The presentation you honestly prefer in a partner",
+   "label_status": "proposed",
+   "allow_unknown": true,
+   "show_if": {
+    "item": "orientation",
+    "in": [
+     "homosexual",
+     "bisexual"
+    ]
+   }
+  },
+  {
+   "id": "tmf_1",
+   "block": "polarity_self",
+   "order": 1,
+   "text": "I consider myself as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "TMF (unidimensional)",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.self",
+   "construct": "masculine-feminine polarity (self-rated)"
+  },
+  {
+   "id": "tmf_2",
+   "block": "polarity_self",
+   "order": 2,
+   "text": "Ideally, I would like to be…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "TMF (unidimensional)",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.self",
+   "construct": "masculine-feminine polarity (self-rated)"
+  },
+  {
+   "id": "tmf_3",
+   "block": "polarity_self",
+   "order": 3,
+   "text": "Traditionally, my interests would be considered as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "TMF (unidimensional)",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.self",
+   "construct": "masculine-feminine polarity (self-rated)"
+  },
+  {
+   "id": "tmf_4",
+   "block": "polarity_self",
+   "order": 4,
+   "text": "Traditionally, my attitudes and beliefs would be considered as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "TMF (unidimensional)",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.self",
+   "construct": "masculine-feminine polarity (self-rated)"
+  },
+  {
+   "id": "tmf_5",
+   "block": "polarity_self",
+   "order": 5,
+   "text": "Traditionally, my behavior would be considered as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "TMF (unidimensional)",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.self",
+   "construct": "masculine-feminine polarity (self-rated)"
+  },
+  {
+   "id": "tmf_6",
+   "block": "polarity_self",
+   "order": 6,
+   "text": "Traditionally, my outer appearance would be considered as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "TMF (unidimensional)",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.self",
+   "construct": "masculine-feminine polarity (self-rated)"
+  },
+  {
+   "id": "aa_pol_obs_1",
+   "block": "polarity_observer",
+   "order": 1,
+   "text": "I consider this person as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "polarity observer",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.observer",
+   "construct": "masculine-feminine polarity (observer-rated)"
+  },
+  {
+   "id": "aa_pol_obs_2",
+   "block": "polarity_observer",
+   "order": 2,
+   "text": "People who know this person well would consider them as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "polarity observer",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.observer",
+   "construct": "masculine-feminine polarity (observer-rated)"
+  },
+  {
+   "id": "aa_pol_obs_3",
+   "block": "polarity_observer",
+   "order": 3,
+   "text": "Traditionally, this person's interests would be considered as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "polarity observer",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.observer",
+   "construct": "masculine-feminine polarity (observer-rated)"
+  },
+  {
+   "id": "aa_pol_obs_4",
+   "block": "polarity_observer",
+   "order": 4,
+   "text": "Traditionally, this person's attitudes and beliefs would be considered as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "polarity observer",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.observer",
+   "construct": "masculine-feminine polarity (observer-rated)"
+  },
+  {
+   "id": "aa_pol_obs_5",
+   "block": "polarity_observer",
+   "order": 5,
+   "text": "Traditionally, this person's behavior would be considered as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "polarity observer",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.observer",
+   "construct": "masculine-feminine polarity (observer-rated)"
+  },
+  {
+   "id": "aa_pol_obs_6",
+   "block": "polarity_observer",
+   "order": 6,
+   "text": "Traditionally, this person's outer appearance would be considered as…",
+   "text_kind": "item wording",
+   "response_format": "polarity7",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "polarity observer",
+   "time_frame": null,
+   "profile_key": "anima_animus.polarity.observer",
+   "construct": "masculine-feminine polarity (observer-rated)"
+  },
+  {
+   "id": "aa_anima_s1_1",
+   "block": "anima_stage",
+   "order": 1,
+   "text": "What draws me to a woman or a feminine figure is mostly physical: her body, her closeness, her warmth.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 1",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.1",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s1_2",
+   "block": "anima_stage",
+   "order": 2,
+   "text": "I want a feminine presence near me to care for me or comfort me more than I want to know her as a person.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 1",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.1",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s1_3",
+   "block": "anima_stage",
+   "order": 3,
+   "text": "The feminine figures in my dreams and fantasies are mostly about bodily desire or physical comfort.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 1",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.1",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s2_1",
+   "block": "anima_stage",
+   "order": 4,
+   "text": "I am drawn to feminine figures whose beauty seems almost like a work of art.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 2",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.2",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s2_2",
+   "block": "anima_stage",
+   "order": 5,
+   "text": "A feminine figure can captivate me through romance and allure, and for a while I idealise her.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 2",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.2",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s2_3",
+   "block": "anima_stage",
+   "order": 6,
+   "text": "The feminine figures who move me most are found in love stories, poetry, music or art.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 2",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.2",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s3_1",
+   "block": "anima_stage",
+   "order": 7,
+   "text": "I feel a devotion toward a feminine figure, real or sacred, that is more reverent than romantic.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 3",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.3",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s3_2",
+   "block": "anima_stage",
+   "order": 8,
+   "text": "A feminine figure I admire makes me want to be a better and kinder person.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 3",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.3",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s3_3",
+   "block": "anima_stage",
+   "order": 9,
+   "text": "I want to serve what a feminine figure stands for without asking anything back.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 3",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.3",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s4_1",
+   "block": "anima_stage",
+   "order": 10,
+   "text": "The feminine figures that matter most to me are those who carry wisdom: they see through to what is true.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 4",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.4",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s4_2",
+   "block": "anima_stage",
+   "order": 11,
+   "text": "When I am lost, an inner feminine voice or image guides me toward understanding.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 4",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.4",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_s4_3",
+   "block": "anima_stage",
+   "order": 12,
+   "text": "I relate to the feminine less as someone to love or worship than as a source of insight into life itself.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima stage 4",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.stage.4",
+   "construct": "anima stage"
+  },
+  {
+   "id": "aa_anima_face_pos_1",
+   "block": "anima_stage",
+   "order": 13,
+   "text": "Contact with the feminine figures that fascinate me leaves me more alive, creative and in touch with my feelings.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima face positive",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.face",
+   "construct": "anima face"
+  },
+  {
+   "id": "aa_anima_face_pos_2",
+   "block": "anima_stage",
+   "order": 14,
+   "text": "When a feminine side of me comes forward, I become more open and related to other people.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima face positive",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.face",
+   "construct": "anima face"
+  },
+  {
+   "id": "aa_anima_face_neg_1",
+   "block": "anima_stage",
+   "order": 15,
+   "text": "When a feminine side of me takes over, I become moody, touchy or resentful.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima face negative",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.face",
+   "construct": "anima face"
+  },
+  {
+   "id": "aa_anima_face_neg_2",
+   "block": "anima_stage",
+   "order": 16,
+   "text": "A feminine figure I am drawn to lures me toward choices that harm me.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "anima face negative",
+   "time_frame": null,
+   "profile_key": "anima_animus.anima.face",
+   "construct": "anima face"
+  },
+  {
+   "id": "aa_animus_s1_1",
+   "block": "animus_stage",
+   "order": 1,
+   "text": "What draws me to a man or a masculine figure is mostly physical strength and an imposing body.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 1",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.1",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s1_2",
+   "block": "animus_stage",
+   "order": 2,
+   "text": "I admire masculine figures most when they are physically powerful: athletes, fighters, people who work with their bodies.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 1",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.1",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s1_3",
+   "block": "animus_stage",
+   "order": 3,
+   "text": "The masculine figures in my dreams and fantasies are mostly about raw physical force.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 1",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.1",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s2_1",
+   "block": "animus_stage",
+   "order": 4,
+   "text": "I am drawn to masculine figures who take the initiative and make things happen.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 2",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.2",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s2_2",
+   "block": "animus_stage",
+   "order": 5,
+   "text": "A masculine figure who plans his course and carries it through boldly captivates me.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 2",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.2",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s2_3",
+   "block": "animus_stage",
+   "order": 6,
+   "text": "I am drawn to the romantic, adventurous man who throws himself into life.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 2",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.2",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s3_1",
+   "block": "animus_stage",
+   "order": 7,
+   "text": "I am drawn to masculine figures who think and speak well: teachers, writers, speakers, scholars.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 3",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.3",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s3_2",
+   "block": "animus_stage",
+   "order": 8,
+   "text": "A masculine figure wins my respect mainly through his knowledge and his command of words.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 3",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.3",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s3_3",
+   "block": "animus_stage",
+   "order": 9,
+   "text": "The masculine figures I admire most are those whose ideas and arguments change how I think.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 3",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.3",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s4_1",
+   "block": "animus_stage",
+   "order": 10,
+   "text": "The masculine figures that matter most to me are guides who open a spiritual path.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 4",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.4",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s4_2",
+   "block": "animus_stage",
+   "order": 11,
+   "text": "An inner masculine figure helps me find the meaning in what happens to me.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 4",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.4",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_s4_3",
+   "block": "animus_stage",
+   "order": 12,
+   "text": "I relate to the masculine less as strength or cleverness than as a source of purpose and spiritual direction.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus stage 4",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.stage.4",
+   "construct": "animus stage"
+  },
+  {
+   "id": "aa_animus_face_pos_1",
+   "block": "animus_stage",
+   "order": 13,
+   "text": "When a masculine side of me comes forward, it gives me courage, focus and the power to act.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus face positive",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.face",
+   "construct": "animus face"
+  },
+  {
+   "id": "aa_animus_face_pos_2",
+   "block": "animus_stage",
+   "order": 14,
+   "text": "Contact with the masculine figures that fascinate me helps me think clearly and stand by my own judgement.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": false,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus face positive",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.face",
+   "construct": "animus face"
+  },
+  {
+   "id": "aa_animus_face_neg_1",
+   "block": "animus_stage",
+   "order": 15,
+   "text": "When a masculine side of me takes over, I become harsh, reckless or cutting.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus face negative",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.face",
+   "construct": "animus face"
+  },
+  {
+   "id": "aa_animus_face_neg_2",
+   "block": "animus_stage",
+   "order": 16,
+   "text": "I get caught in fixed opinions or cold thoughts that I hold onto stubbornly, even when they cut me off from others.",
+   "text_kind": "item wording",
+   "response_format": "stage5",
+   "reverse_keyed": true,
+   "status": "draft",
+   "registry": null,
+   "source": "modules/instruments/jungian.json",
+   "subscale": "animus face negative",
+   "time_frame": null,
+   "profile_key": "anima_animus.animus.face",
+   "construct": "animus face"
+  }
+ ]
+}

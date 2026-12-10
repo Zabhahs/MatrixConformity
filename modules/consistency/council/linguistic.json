@@ -1422,7 +1422,7 @@
   "score_dependencies": null,
   "published_wording_change": null,
   "rank": 88,
-  "reason": "Labels only. PAI-BOR pairs a mood-shift item with its reverse-scored opposite as acquiescence control. The wording is proprietary and not in the repository, and PAI-BOR is not administered."
+  "reason": "Labels only. PAI-BOR pairs a mood-shift item with its reverse-scored opposite as acquiescence control. The wording is not in the repository, and PAI-BOR is not administered."
  },
  {
   "id": "paibor13-21",
@@ -1437,7 +1437,7 @@
   "score_dependencies": null,
   "published_wording_change": null,
   "rank": 22,
-  "reason": "Labels only; 'too' adds an evaluative judgement to the behaviour. The proprietary wording and the ≥38 cut rest on all 24 items."
+  "reason": "Labels only; 'too' adds an evaluative judgement to the behaviour. The wording and the ≥38 cut rest on all 24 items."
  },
  {
   "id": "paibor22-24",

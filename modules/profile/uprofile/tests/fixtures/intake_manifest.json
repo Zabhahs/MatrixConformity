@@ -1,0 +1,32 @@
+{
+ "format": "analysis-reader",
+ "input": "synth/alex-sam",
+ "mode": "synthesized",
+ "actors": [
+  "alex",
+  "sam"
+ ],
+ "budget": 235000,
+ "day_offset_hours": 5,
+ "seed": 0,
+ "coverage": "sample",
+ "chunks_total": 2,
+ "messages": 4200,
+ "reactions_total": 10,
+ "reactions_rendered": 9,
+ "reactions_unrendered": 1,
+ "chunks": [
+  {
+   "file": "chunk_001.txt",
+   "first_day": "2025-01-03",
+   "last_day": "2025-06-30",
+   "messages": 2000
+  },
+  {
+   "file": "chunk_002.txt",
+   "first_day": "2025-07-01",
+   "last_day": "2026-01-02",
+   "messages": 2200
+  }
+ ]
+}

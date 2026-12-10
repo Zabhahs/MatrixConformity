@@ -192,8 +192,8 @@ schema and write-up generator.
   - **Singer-Loomis Type Deployment Inventory** (Singer & Loomis; Moving Boundaries,
     1984–1997). It scores the eight Jungian type modes independently, with no forced choice.
     Arnau, Rosen & Thompson (2000) support its reliability and validity. The least-deployed
-    mode gives the inferior function, which Beebe's model ties to the anima/animus. It is a
-    proprietary instrument.
+    mode gives the inferior function, which Beebe's model ties to the anima/animus. Its item
+    set is not in hand.
   - **Archetypal Integration & Individuation Assessment (AIIA).** No published source was
     found for it. It is used here as a design framework: projection → integration, anchored
     on attachment, emotional intelligence and ego development.

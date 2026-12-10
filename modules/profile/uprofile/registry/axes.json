@@ -1,0 +1,2894 @@
+{
+ "about": "Universal Profile axis registry: every dimension the system measures. Data; edit by hand. Design: docs/modules/profile.md. status 'proposed' marks names or ranges this registry or an upstream document had to assume.",
+ "version": 1,
+ "types": {
+  "integer": "whole number (num column)",
+  "number": "real number (num column)",
+  "boolean": "true / false (num column 0 / 1)",
+  "ordinal": "ordered levels, stored as the level index (num column)",
+  "categorical": "unordered levels, stored as the level index (num column)",
+  "text": "string (txt column)",
+  "vector": "fixed-shape object (jsn column)",
+  "list": "array (jsn column)",
+  "object": "open object (jsn column)",
+  "any": "whatever the producer writes (column by value)"
+ },
+ "retest": {
+  "numeric": "max(0, 1 - |delta| / 0.25) on values normalised to the range (clarity-and-scene 2.4)",
+  "ladder": "1 same level, 0.5 one step, 0 further",
+  "equal": "1 equal, 0 not",
+  "sources": "compared between independent birth-time sources, not between dates (Jyotish)",
+  "none": "not compared across takes (date-dependent, derived or bookkeeping)"
+ },
+ "stations": [
+  {
+   "code": "keter",
+   "name": "Keter",
+   "occupant": "inputs: subject.*"
+  },
+  {
+   "code": "chokhmah",
+   "name": "Chokhmah",
+   "occupant": "Jyotish"
+  },
+  {
+   "code": "binah",
+   "name": "Binah",
+   "occupant": "PAS"
+  },
+  {
+   "code": "daat",
+   "name": "Da'at",
+   "occupant": "consistency and fidelity"
+  },
+  {
+   "code": "chesed",
+   "name": "Chesed",
+   "occupant": "QCAE"
+  },
+  {
+   "code": "gevurah",
+   "name": "Gevurah",
+   "occupant": "RAADS-R"
+  },
+  {
+   "code": "tiferet",
+   "name": "Tiferet",
+   "occupant": "Borderline, and the Tiferet relay"
+  },
+  {
+   "code": "netzach",
+   "name": "Netzach",
+   "occupant": "SOI-R"
+  },
+  {
+   "code": "hod",
+   "name": "Hod",
+   "occupant": "intake: chat and journal"
+  },
+  {
+   "code": "yesod",
+   "name": "Yesod",
+   "occupant": "Anima / Animus, and the Yesod gather"
+  },
+  {
+   "code": "malkhut",
+   "name": "Malkhut",
+   "occupant": "outputs: soul-image, write-up, insights"
+  },
+  {
+   "code": "letters",
+   "name": "the letters",
+   "occupant": "symbol lexicon"
+  }
+ ],
+ "modules": [
+  {
+   "code": "subject",
+   "station": "keter",
+   "route": "Bet (4) > Tiferet relay > Resh (9)",
+   "doc": "modules/structure/tree.json (Keter)",
+   "retest_interval_days": null,
+   "default_confidence": null,
+   "half_life_days": null,
+   "items_total": null
+  },
+  {
+   "code": "jyotish",
+   "station": "chokhmah",
+   "route": "Chet (14) > Resh (9)",
+   "doc": "docs/modules/jyotish.md",
+   "retest_interval_days": null,
+   "default_confidence": 0.925,
+   "half_life_days": null,
+   "items_total": 5
+  },
+  {
+   "code": "pas",
+   "station": "binah",
+   "route": "Yod (16) > Resh (9)",
+   "doc": "docs/modules/pas.md",
+   "retest_interval_days": 180,
+   "default_confidence": 0.8,
+   "half_life_days": 3650,
+   "items_total": 10
+  },
+  {
+   "code": "consistency",
+   "station": "daat",
+   "route": "Bet (4) > Tiferet relay > Resh (9)",
+   "doc": "docs/modules/consistency.md",
+   "retest_interval_days": null,
+   "default_confidence": null,
+   "half_life_days": null,
+   "items_total": null
+  },
+  {
+   "code": "qcae",
+   "station": "chesed",
+   "route": "Lamed (17) > Resh (9)",
+   "doc": "docs/modules/qcae.md",
+   "retest_interval_days": 14,
+   "default_confidence": 0.8,
+   "half_life_days": 1095,
+   "items_total": 31
+  },
+  {
+   "code": "raadsr",
+   "station": "gevurah",
+   "route": "Nun (18) > Resh (9)",
+   "doc": "docs/modules/raads-r.md",
+   "retest_interval_days": 30,
+   "default_confidence": 0.88,
+   "half_life_days": 3650,
+   "items_total": 80
+  },
+  {
+   "code": "borderline",
+   "station": "tiferet",
+   "route": "Resh (9)",
+   "doc": "docs/modules/borderline.md",
+   "retest_interval_days": null,
+   "default_confidence": 0.7,
+   "half_life_days": 730,
+   "items_total": 13
+  },
+  {
+   "code": "soir",
+   "station": "netzach",
+   "route": "Tzadi (21)",
+   "doc": "docs/modules/soi-r.md",
+   "retest_interval_days": 30,
+   "default_confidence": 0.83,
+   "half_life_days": 730,
+   "items_total": 9
+  },
+  {
+   "code": "journal",
+   "station": "hod",
+   "route": "Qof (22)",
+   "doc": "docs/modules/intake.md 9.7",
+   "retest_interval_days": 30,
+   "default_confidence": 0.7,
+   "half_life_days": 730,
+   "items_total": null
+  },
+  {
+   "code": "intake",
+   "station": "hod",
+   "route": "Qof (22)",
+   "doc": "docs/modules/intake.md 3.5",
+   "retest_interval_days": null,
+   "default_confidence": null,
+   "half_life_days": null,
+   "items_total": null
+  },
+  {
+   "code": "anima_animus",
+   "station": "yesod",
+   "route": "none: at the gather",
+   "doc": "docs/modules/anima-animus.md",
+   "retest_interval_days": 30,
+   "default_confidence": 0.8,
+   "half_life_days": 730,
+   "items_total": null
+  },
+  {
+   "code": "symbol",
+   "station": "letters",
+   "route": "the route of the station whose key the binding reads",
+   "doc": "docs/modules/symbols.md 4",
+   "retest_interval_days": null,
+   "default_confidence": 1.0,
+   "half_life_days": null,
+   "items_total": null
+  }
+ ],
+ "axes": [
+  {
+   "key": "jyotish.lagna",
+   "type": "categorical",
+   "levels": [
+    "Mesha",
+    "Vrishabha",
+    "Mithuna",
+    "Karka",
+    "Simha",
+    "Kanya",
+    "Tula",
+    "Vrischika",
+    "Dhanu",
+    "Makara",
+    "Kumbha",
+    "Meena"
+   ],
+   "unit": "sidereal sign (Lahiri)",
+   "aggregation": "engine: sign of the ascendant longitude",
+   "retest": "sources",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.moon_sign",
+   "type": "categorical",
+   "levels": [
+    "Mesha",
+    "Vrishabha",
+    "Mithuna",
+    "Karka",
+    "Simha",
+    "Kanya",
+    "Tula",
+    "Vrischika",
+    "Dhanu",
+    "Makara",
+    "Kumbha",
+    "Meena"
+   ],
+   "unit": "sidereal sign (Lahiri)",
+   "aggregation": "engine: sign of the Moon's longitude",
+   "retest": "sources",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.janma_nakshatra",
+   "type": "categorical",
+   "levels": [
+    "Ashwini",
+    "Bharani",
+    "Krittika",
+    "Rohini",
+    "Mrigashira",
+    "Ardra",
+    "Punarvasu",
+    "Pushya",
+    "Ashlesha",
+    "Magha",
+    "PurvaPhalguni",
+    "UttaraPhalguni",
+    "Hasta",
+    "Chitra",
+    "Swati",
+    "Vishakha",
+    "Anuradha",
+    "Jyeshtha",
+    "Mula",
+    "PurvaAshadha",
+    "UttaraAshadha",
+    "Shravana",
+    "Dhanishta",
+    "Shatabhisha",
+    "PurvaBhadrapada",
+    "UttaraBhadrapada",
+    "Revati"
+   ],
+   "unit": "nakshatra (27)",
+   "aggregation": "engine: nakshatra of the Moon's longitude",
+   "retest": "sources",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.Sun",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.Moon",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.Mars",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.Mercury",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.Jupiter",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.Venus",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.Saturn",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.RahuMean",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.RahuTrue",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.KetuMean",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.positions.Asc",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 sidereal, sign_pos, nakshatra, pada 1-4, retro}",
+   "aggregation": "engine: Swiss Ephemeris position at birth",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.mahadasha",
+   "type": "categorical",
+   "levels": [
+    "Ketu",
+    "Venus",
+    "Sun",
+    "Moon",
+    "Mars",
+    "Rahu",
+    "Jupiter",
+    "Saturn",
+    "Mercury"
+   ],
+   "unit": "Vimshottari lord",
+   "aggregation": "engine: Mahadasha holding the engine's as-of date",
+   "retest": "sources",
+   "status": "sourced",
+   "window": "mahadasha",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.antardasha",
+   "type": "categorical",
+   "levels": [
+    "Ketu",
+    "Venus",
+    "Sun",
+    "Moon",
+    "Mars",
+    "Rahu",
+    "Jupiter",
+    "Saturn",
+    "Mercury"
+   ],
+   "unit": "Vimshottari lord",
+   "aggregation": "engine: Antardasha holding the as-of date",
+   "retest": "none",
+   "status": "sourced",
+   "window": "antardasha",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.pratyantardasha",
+   "type": "categorical",
+   "levels": [
+    "Ketu",
+    "Venus",
+    "Sun",
+    "Moon",
+    "Mars",
+    "Rahu",
+    "Jupiter",
+    "Saturn",
+    "Mercury"
+   ],
+   "unit": "Vimshottari lord",
+   "aggregation": "engine: Pratyantardasha holding the as-of date",
+   "retest": "none",
+   "status": "sourced",
+   "window": "pratyantardasha",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.sade_sati_phase",
+   "type": "categorical",
+   "levels": [
+    "rising (12th)",
+    "peak (1st)",
+    "setting (2nd)",
+    "none"
+   ],
+   "unit": "phase",
+   "aggregation": "engine: saturn_status_now when a Sade Sati phase, else none",
+   "retest": "none",
+   "status": "sourced",
+   "window": "saturn_transit",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "jyotish.dhaiya",
+   "type": "categorical",
+   "levels": [
+    "dhaiya (4th)",
+    "dhaiya (8th)",
+    "none"
+   ],
+   "unit": "phase",
+   "aggregation": "engine: saturn_status_now when a dhaiya, else none",
+   "retest": "none",
+   "status": "sourced",
+   "window": "saturn_transit",
+   "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "pas.ei.primitive",
+   "type": "ordinal",
+   "levels": [
+    "E+",
+    "E",
+    "I",
+    "I+"
+   ],
+   "unit": "pole and strength",
+   "aggregation": "chart reading of the primitive subtest's deviation from NL",
+   "retest": "ladder",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+  },
+  {
+   "key": "pas.ei.compensation",
+   "type": "ordinal",
+   "levels": [
+    "u+",
+    "u",
+    "c",
+    "c+"
+   ],
+   "unit": "u+ u c c+",
+   "aggregation": "chart reading of the compensation subtest's deviation from NL",
+   "retest": "ladder",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+  },
+  {
+   "key": "pas.ei.modification",
+   "type": "ordinal",
+   "levels": [
+    "u+",
+    "u",
+    "c",
+    "c+"
+   ],
+   "unit": "u+ u c c+",
+   "aggregation": "chart reading of the modification subtest's deviation from NL",
+   "retest": "ladder",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+  },
+  {
+   "key": "pas.rf.primitive",
+   "type": "ordinal",
+   "levels": [
+    "R+",
+    "R",
+    "F",
+    "F+"
+   ],
+   "unit": "pole and strength",
+   "aggregation": "chart reading of the primitive subtest's deviation from NL",
+   "retest": "ladder",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+  },
+  {
+   "key": "pas.rf.compensation",
+   "type": "ordinal",
+   "levels": [
+    "u+",
+    "u",
+    "c",
+    "c+"
+   ],
+   "unit": "u+ u c c+",
+   "aggregation": "chart reading of the compensation subtest's deviation from NL",
+   "retest": "ladder",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+  },
+  {
+   "key": "pas.rf.modification",
+   "type": "ordinal",
+   "levels": [
+    "u+",
+    "u",
+    "c",
+    "c+"
+   ],
+   "unit": "u+ u c c+",
+   "aggregation": "chart reading of the modification subtest's deviation from NL",
+   "retest": "ladder",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+  },
+  {
+   "key": "pas.au.primitive",
+   "type": "ordinal",
+   "levels": [
+    "A+",
+    "A",
+    "U",
+    "U+"
+   ],
+   "unit": "pole and strength",
+   "aggregation": "chart reading of the primitive subtest's deviation from NL",
+   "retest": "ladder",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+  },
+  {
+   "key": "pas.au.compensation",
+   "type": "ordinal",
+   "levels": [
+    "u+",
+    "u",
+    "c",
+    "c+"
+   ],
+   "unit": "u+ u c c+",
+   "aggregation": "chart reading of the compensation subtest's deviation from NL",
+   "retest": "ladder",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+  },
+  {
+   "key": "pas.au.modification",
+   "type": "ordinal",
+   "levels": [
+    "u+",
+    "u",
+    "c",
+    "c+"
+   ],
+   "unit": "u+ u c c+",
+   "aggregation": "chart reading of the modification subtest's deviation from NL",
+   "retest": "ladder",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+  },
+  {
+   "key": "pas.digit_symbol",
+   "type": "ordinal",
+   "levels": [
+    "l+",
+    "l",
+    "m",
+    "h",
+    "h+"
+   ],
+   "unit": "l+ l m h h+ (chart) or u / c (prose)",
+   "aggregation": "Digit Symbol deviation from NL",
+   "retest": "ladder",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
+  },
+  {
+   "key": "pas.normal_level",
+   "type": "number",
+   "unit": "Wechsler weighted-score points",
+   "aggregation": "NL29 = round((R3 + 6 R4 + 2 R5 + I + S - DSy - 2) / 10)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/pas.md, Normal Level"
+  },
+  {
+   "key": "pas.formula",
+   "type": "text",
+   "unit": "PAS formula string, e.g. 15(EccFucAcc)",
+   "aggregation": "concatenation of NL and the nine readings",
+   "retest": "equal",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (name)"
+  },
+  {
+   "key": "pas.ei.compensation_state",
+   "type": "categorical",
+   "levels": [
+    "none",
+    "suppressed",
+    "repressed"
+   ],
+   "unit": "none / suppressed / repressed",
+   "aggregation": "PASQ-BS: none when compensation is u or u+; repressed if awareness < 0.5 and tension >= 0.5; else suppressed",
+   "retest": "equal",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "pas.rf.compensation_state",
+   "type": "categorical",
+   "levels": [
+    "none",
+    "suppressed",
+    "repressed"
+   ],
+   "unit": "none / suppressed / repressed",
+   "aggregation": "PASQ-BS: none when compensation is u or u+; repressed if awareness < 0.5 and tension >= 0.5; else suppressed",
+   "retest": "equal",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "pas.au.compensation_state",
+   "type": "categorical",
+   "levels": [
+    "none",
+    "suppressed",
+    "repressed"
+   ],
+   "unit": "none / suppressed / repressed",
+   "aggregation": "PASQ-BS: none when compensation is u or u+; repressed if awareness < 0.5 and tension >= 0.5; else suppressed",
+   "retest": "equal",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "pas.contact_stability",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "1 - (mean of pasqc.13-15 after reversal - 1) / 4",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "qcae.perspective_taking",
+   "type": "integer",
+   "min": 10,
+   "max": 40,
+   "unit": "sum of 1-4 ratings",
+   "aggregation": "sum of items 1-10",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/qcae.md, Scoring"
+  },
+  {
+   "key": "qcae.online_simulation",
+   "type": "integer",
+   "min": 9,
+   "max": 36,
+   "unit": "sum of 1-4 ratings",
+   "aggregation": "sum of items 11-19, 17 reversed",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/qcae.md, Scoring"
+  },
+  {
+   "key": "qcae.cognitive",
+   "type": "integer",
+   "min": 19,
+   "max": 76,
+   "unit": "sum of 1-4 ratings",
+   "aggregation": "perspective_taking + online_simulation",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/qcae.md, Scoring"
+  },
+  {
+   "key": "qcae.emotion_contagion",
+   "type": "integer",
+   "min": 4,
+   "max": 16,
+   "unit": "sum of 1-4 ratings",
+   "aggregation": "sum of items 20-23",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/qcae.md, Scoring"
+  },
+  {
+   "key": "qcae.peripheral_responsivity",
+   "type": "integer",
+   "min": 4,
+   "max": 16,
+   "unit": "sum of 1-4 ratings",
+   "aggregation": "sum of items 24-27, 24 25 27 reversed",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/qcae.md, Scoring"
+  },
+  {
+   "key": "qcae.proximal_responsivity",
+   "type": "integer",
+   "min": 4,
+   "max": 16,
+   "unit": "sum of 1-4 ratings",
+   "aggregation": "sum of items 28-31",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/qcae.md, Scoring"
+  },
+  {
+   "key": "qcae.affective",
+   "type": "integer",
+   "min": 12,
+   "max": 48,
+   "unit": "sum of 1-4 ratings",
+   "aggregation": "sum of the three affective subscales",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/qcae.md, Scoring"
+  },
+  {
+   "key": "qcae.total",
+   "type": "integer",
+   "min": 31,
+   "max": 124,
+   "unit": "sum of 1-4 ratings",
+   "aggregation": "cognitive + affective",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/qcae.md, Scoring"
+  },
+  {
+   "key": "qcae.split",
+   "type": "number",
+   "min": -1,
+   "max": 1,
+   "unit": "fraction of range",
+   "aggregation": "(cognitive - 19) / 57 - (affective - 12) / 36",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/modules/qcae.md (project addition); sign: clarity-and-scene 4.3"
+  },
+  {
+   "key": "qcae.perspective_taking_stability",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "1 - (mean of six PT-arousal items - 1) / 3",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "raadsr.social_relatedness",
+   "type": "integer",
+   "min": 0,
+   "max": 117,
+   "unit": "sum of 0-3 codes",
+   "aggregation": "sum of 39 items (normative items reverse-keyed)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/raads-r.md, Subscales"
+  },
+  {
+   "key": "raadsr.circumscribed_interests",
+   "type": "integer",
+   "min": 0,
+   "max": 42,
+   "unit": "sum of 0-3 codes",
+   "aggregation": "sum of 14 items (normative items reverse-keyed)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/raads-r.md, Subscales"
+  },
+  {
+   "key": "raadsr.language",
+   "type": "integer",
+   "min": 0,
+   "max": 21,
+   "unit": "sum of 0-3 codes",
+   "aggregation": "sum of 7 items (normative items reverse-keyed)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/raads-r.md, Subscales"
+  },
+  {
+   "key": "raadsr.sensory_motor",
+   "type": "integer",
+   "min": 0,
+   "max": 60,
+   "unit": "sum of 0-3 codes",
+   "aggregation": "sum of 20 items (normative items reverse-keyed)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/raads-r.md, Subscales"
+  },
+  {
+   "key": "raadsr.total",
+   "type": "integer",
+   "min": 0,
+   "max": 240,
+   "unit": "sum of 0-3 codes",
+   "aggregation": "sum of 80 items (normative items reverse-keyed)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/raads-r.md, Subscales"
+  },
+  {
+   "key": "soir.behavior",
+   "type": "number",
+   "unit": "sum or mean of 1-9 (or 1-5) codes; observation.aggregation and form",
+   "aggregation": "items 1-3, summed or averaged",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/soi-r.md, Scoring"
+  },
+  {
+   "key": "soir.attitude",
+   "type": "number",
+   "unit": "sum or mean of 1-9 (or 1-5) codes; observation.aggregation and form",
+   "aggregation": "items 4-6, 6 reversed, summed or averaged",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/soi-r.md, Scoring"
+  },
+  {
+   "key": "soir.desire",
+   "type": "number",
+   "unit": "sum or mean of 1-9 (or 1-5) codes; observation.aggregation and form",
+   "aggregation": "items 7-9, summed or averaged",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/soi-r.md, Scoring"
+  },
+  {
+   "key": "soir.global",
+   "type": "number",
+   "unit": "sum or mean of 1-9 (or 1-5) codes; observation.aggregation and form",
+   "aggregation": "items 1-9, summed or averaged",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/soi-r.md, Scoring"
+  },
+  {
+   "key": "anima_animus.input.sex_at_birth",
+   "type": "categorical",
+   "levels": [
+    "male",
+    "female",
+    "intersex",
+    "unknown"
+   ],
+   "unit": "field",
+   "aggregation": "answer",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.input.sex_now",
+   "type": "categorical",
+   "levels": [
+    "male",
+    "female",
+    "intersex",
+    "unknown"
+   ],
+   "unit": "field",
+   "aggregation": "answer",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.input.gender_identity",
+   "type": "categorical",
+   "levels": [
+    "man",
+    "woman",
+    "non-binary",
+    "unknown"
+   ],
+   "unit": "field",
+   "aggregation": "answer",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.input.orientation",
+   "type": "categorical",
+   "levels": [
+    "heterosexual",
+    "homosexual",
+    "bisexual",
+    "asexual",
+    "other",
+    "unknown"
+   ],
+   "unit": "field",
+   "aggregation": "answer",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.input.presentation",
+   "type": "integer",
+   "min": 1,
+   "max": 7,
+   "unit": "1 very masculine - 7 very feminine, or unknown",
+   "aggregation": "answer",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.input.partner_presentation",
+   "type": "integer",
+   "min": 1,
+   "max": 7,
+   "unit": "1-7 (4 = no preference), or unknown",
+   "aggregation": "answer; asked when orientation is homosexual or bisexual",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.figure.step.1",
+   "type": "categorical",
+   "levels": [
+    "anima",
+    "animus"
+   ],
+   "unit": "anima / animus / null",
+   "aggregation": "routing rule 1's answer",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.figure.step.2",
+   "type": "categorical",
+   "levels": [
+    "anima",
+    "animus"
+   ],
+   "unit": "anima / animus / null",
+   "aggregation": "routing rule 2's answer",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.figure.step.3",
+   "type": "categorical",
+   "levels": [
+    "anima",
+    "animus"
+   ],
+   "unit": "anima / animus / null",
+   "aggregation": "routing rule 3's answer",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.figure.step.4",
+   "type": "categorical",
+   "levels": [
+    "anima",
+    "animus"
+   ],
+   "unit": "anima / animus / null",
+   "aggregation": "routing rule 4's answer",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.figure.step.5",
+   "type": "categorical",
+   "levels": [
+    "anima",
+    "animus"
+   ],
+   "unit": "anima / animus / null",
+   "aggregation": "routing rule 5's answer",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.figure.step.6",
+   "type": "categorical",
+   "levels": [
+    "anima",
+    "animus"
+   ],
+   "unit": "anima / animus / null",
+   "aggregation": "routing rule 6's answer",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.figure.operative",
+   "type": "categorical",
+   "levels": [
+    "anima",
+    "animus",
+    "both"
+   ],
+   "unit": "figure",
+   "aggregation": "first routing step that answers",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.figure.basis",
+   "type": "integer",
+   "min": 1,
+   "max": 7,
+   "unit": "routing step",
+   "aggregation": "the step that decided",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.figure.divergent",
+   "type": "boolean",
+   "unit": "flag",
+   "aggregation": "true if any step gave the other figure",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.figure.divergent_steps",
+   "type": "list",
+   "unit": "routing step numbers",
+   "aggregation": "steps that gave the other figure",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.anima.stage.1",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of the spread (sums to 1)",
+   "aggregation": "d_k = (mean of stage-k items - 1) / 4; share = d_k / sum d",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.anima.stage.2",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of the spread (sums to 1)",
+   "aggregation": "d_k = (mean of stage-k items - 1) / 4; share = d_k / sum d",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.anima.stage.3",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of the spread (sums to 1)",
+   "aggregation": "d_k = (mean of stage-k items - 1) / 4; share = d_k / sum d",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.anima.stage.4",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of the spread (sums to 1)",
+   "aggregation": "d_k = (mean of stage-k items - 1) / 4; share = d_k / sum d",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.anima.face",
+   "type": "categorical",
+   "levels": [
+    "positive",
+    "negative"
+   ],
+   "unit": "positive / negative",
+   "aggregation": "sign of mean(positive face items) - mean(negative face items)",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.animus.stage.1",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of the spread (sums to 1)",
+   "aggregation": "d_k = (mean of stage-k items - 1) / 4; share = d_k / sum d",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.animus.stage.2",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of the spread (sums to 1)",
+   "aggregation": "d_k = (mean of stage-k items - 1) / 4; share = d_k / sum d",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.animus.stage.3",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of the spread (sums to 1)",
+   "aggregation": "d_k = (mean of stage-k items - 1) / 4; share = d_k / sum d",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.animus.stage.4",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of the spread (sums to 1)",
+   "aggregation": "d_k = (mean of stage-k items - 1) / 4; share = d_k / sum d",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.animus.face",
+   "type": "categorical",
+   "levels": [
+    "positive",
+    "negative"
+   ],
+   "unit": "positive / negative",
+   "aggregation": "sign of mean(positive face items) - mean(negative face items)",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.polarity.self",
+   "type": "number",
+   "unit": "observation.polarity_range (draft 0-1, feminine high)",
+   "aggregation": "AACS / TMF self rating: (mean - 1) / 6",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.polarity.observer",
+   "type": "number",
+   "unit": "observation.polarity_range",
+   "aggregation": "AACS observer rating: (mean - 1) / 6; several observers: mean",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.polarity.gap",
+   "type": "number",
+   "unit": "± polarity span",
+   "aggregation": "self - observer",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.type.IS",
+   "type": "number",
+   "unit": "observation.type_range (draft 0-1)",
+   "aggregation": "SL-TDI mode score (draft: (mean of three items - 1) / 4)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.type.ES",
+   "type": "number",
+   "unit": "observation.type_range (draft 0-1)",
+   "aggregation": "SL-TDI mode score (draft: (mean of three items - 1) / 4)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.type.IN",
+   "type": "number",
+   "unit": "observation.type_range (draft 0-1)",
+   "aggregation": "SL-TDI mode score (draft: (mean of three items - 1) / 4)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.type.EN",
+   "type": "number",
+   "unit": "observation.type_range (draft 0-1)",
+   "aggregation": "SL-TDI mode score (draft: (mean of three items - 1) / 4)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.type.IT",
+   "type": "number",
+   "unit": "observation.type_range (draft 0-1)",
+   "aggregation": "SL-TDI mode score (draft: (mean of three items - 1) / 4)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.type.ET",
+   "type": "number",
+   "unit": "observation.type_range (draft 0-1)",
+   "aggregation": "SL-TDI mode score (draft: (mean of three items - 1) / 4)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.type.IF",
+   "type": "number",
+   "unit": "observation.type_range (draft 0-1)",
+   "aggregation": "SL-TDI mode score (draft: (mean of three items - 1) / 4)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.type.EF",
+   "type": "number",
+   "unit": "observation.type_range (draft 0-1)",
+   "aggregation": "SL-TDI mode score (draft: (mean of three items - 1) / 4)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.type.dominant",
+   "type": "categorical",
+   "levels": [
+    "IS",
+    "ES",
+    "IN",
+    "EN",
+    "IT",
+    "ET",
+    "IF",
+    "EF"
+   ],
+   "unit": "type mode",
+   "aggregation": "rank of the eight mode scores",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.type.auxiliary",
+   "type": "categorical",
+   "levels": [
+    "IS",
+    "ES",
+    "IN",
+    "EN",
+    "IT",
+    "ET",
+    "IF",
+    "EF"
+   ],
+   "unit": "type mode",
+   "aggregation": "rank of the eight mode scores",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "anima_animus.type.inferior",
+   "type": "categorical",
+   "levels": [
+    "IS",
+    "ES",
+    "IN",
+    "EN",
+    "IT",
+    "ET",
+    "IF",
+    "EF"
+   ],
+   "unit": "type mode",
+   "aggregation": "rank of the eight mode scores",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "borderline.coordinate",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "composite; formula not specified",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.dsm.1",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "criterion severity (draft: (item a + item b) / 8)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.dsm.2",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "criterion severity (draft: (item a + item b) / 8)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.dsm.3",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "criterion severity (draft: (item a + item b) / 8)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.dsm.4",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "criterion severity (draft: (item a + item b) / 8)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.dsm.5",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "criterion severity (draft: (item a + item b) / 8)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.dsm.6",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "criterion severity (draft: (item a + item b) / 8)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.dsm.7",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "criterion severity (draft: (item a + item b) / 8)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.dsm.8",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "criterion severity (draft: (item a + item b) / 8)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.dsm.9",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "criterion severity (draft: (item a + item b) / 8)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.dsm.count",
+   "type": "integer",
+   "min": 0,
+   "max": 9,
+   "unit": "criteria",
+   "aggregation": "number of dsm.k >= 0.5 (draft threshold)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md, Output and Profile dimensions"
+  },
+  {
+   "key": "borderline.ampd.identity",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Section III axis severity",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.ampd.self_direction",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Section III axis severity",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.ampd.empathy",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Section III axis severity",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.ampd.intimacy",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Section III axis severity",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.ampd.negative_affectivity",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Section III axis severity",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.ampd.antagonism",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Section III axis severity",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.ampd.disinhibition",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Section III axis severity",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.icd11.severity",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "ICD-11 severity / Borderline pattern",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.icd11.borderline_pattern",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "ICD-11 severity / Borderline pattern",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.icd11.pattern.1",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "draft: pattern descriptor k",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.icd11.pattern.2",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "draft: pattern descriptor k",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.icd11.pattern.3",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "draft: pattern descriptor k",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.icd11.pattern.4",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "draft: pattern descriptor k",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.icd11.pattern.5",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "draft: pattern descriptor k",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.icd11.pattern.6",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "draft: pattern descriptor k",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.icd11.pattern.7",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "draft: pattern descriptor k",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.icd11.pattern.8",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "draft: pattern descriptor k",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.icd11.pattern.9",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "draft: pattern descriptor k",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.icd11.pattern.count",
+   "type": "integer",
+   "min": 0,
+   "max": 9,
+   "unit": "descriptors",
+   "aggregation": "number of pattern descriptors >= 0.5",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.cptsd.affect_regulation",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "CPTSD disturbance-in-self-organisation cluster",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.cptsd.negative_self_concept",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "CPTSD disturbance-in-self-organisation cluster",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.cptsd.relationship_difficulty",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "CPTSD disturbance-in-self-organisation cluster",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.bollas.turbulence_as_primary_object",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Bollas construct (draft: (mean of two items - 1) / 4)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.bollas.borderline_objects",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Bollas construct (draft: (mean of two items - 1) / 4)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.bollas.widening_gyre",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Bollas construct (draft: (mean of two items - 1) / 4)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.bollas.merger_through_affliction",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Bollas construct (draft: (mean of two items - 1) / 4)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.bollas.fullness_and_emptiness",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Bollas construct (draft: (mean of two items - 1) / 4)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.bollas.screen_objects_and_the_contractual_false_self",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Bollas construct (draft: (mean of two items - 1) / 4)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.bollas.vertiginous_self",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Bollas construct (draft: (mean of two items - 1) / 4)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.bollas.catastrophe_affinity",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Bollas construct (draft: (mean of two items - 1) / 4)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.bollas.retreat_and_return",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "Bollas construct (draft: (mean of two items - 1) / 4)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.bollas.total",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "mean of the nine construct scores",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+  },
+  {
+   "key": "borderline.features.1",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 1",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.2",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 2",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.3",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 3",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.4",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 4",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.5",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 5",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.6",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 6",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.7",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 7",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.8",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 8",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.9",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 9",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.10",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 10",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.11",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 11",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.12",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 12",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.13",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 13",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.14",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 14",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.15",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 15",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.16",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 16",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.17",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 17",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.18",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 18",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.19",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 19",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.20",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 20",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.21",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 21",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.22",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 22",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.23",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 23",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.features.24",
+   "type": "number",
+   "unit": "range open",
+   "aggregation": "Southward & Cheavens feature 24",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 6"
+  },
+  {
+   "key": "borderline.states.anxiety",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "related-state weight",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.states.narcissistic",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "related-state weight",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.states.ptsd",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "related-state weight",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.states.cptsd",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "related-state weight",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.states.depressive",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "related-state weight",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.states.dissociative",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "related-state weight",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.states.autistic_overlap",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "related-state weight",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
+  },
+  {
+   "key": "borderline.sexual_avoidance",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "soir.desire_behavior_gap feed, behaviour below desire",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.pas.contact.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.pas.contact.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.pas.compensation.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.pas.compensation.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.pas.digit_symbol.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.pas.digit_symbol.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.pas.regression.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.pas.regression.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.soir.behavior.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.soir.behavior.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.soir.desire_behavior_gap.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.soir.desire_behavior_gap.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.raadsr.social_relatedness.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.raadsr.social_relatedness.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.raadsr.sensory_motor.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.raadsr.sensory_motor.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.qcae.contagion_vs_perspective.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.qcae.contagion_vs_perspective.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.anima_animus.projection.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.anima_animus.projection.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.anima_animus.stage.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.anima_animus.stage.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.jyotish.dasha.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.jyotish.dasha.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.jyotish.sade_sati.state",
+   "type": "categorical",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ],
+   "unit": "feed state",
+   "aggregation": "per scoring run",
+   "retest": "equal",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "borderline.feeds.jyotish.sade_sati.value",
+   "type": "any",
+   "unit": "the source value, the fixed value, or null",
+   "aggregation": "value the feed passed",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/borderline.md 7"
+  },
+  {
+   "key": "journal.entry_count",
+   "type": "integer",
+   "min": 0,
+   "unit": "entries",
+   "aggregation": "count of entries",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7; name from profile.schema.json / clarity 2.6 (pipeline name journal.entries_count)"
+  },
+  {
+   "key": "journal.word_count",
+   "type": "integer",
+   "min": 0,
+   "unit": "words",
+   "aggregation": "own words over all entries (quoted paragraphs excluded)",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7; name from profile.schema.json / clarity 2.6 (pipeline name journal.words)"
+  },
+  {
+   "key": "journal.quoted_words",
+   "type": "integer",
+   "unit": "words",
+   "aggregation": "words in quoted paragraphs",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.mean_words",
+   "type": "number",
+   "unit": "words per entry",
+   "aggregation": "mean own words",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.median_words",
+   "type": "number",
+   "unit": "words per entry",
+   "aggregation": "median own words",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.max_words",
+   "type": "integer",
+   "unit": "words",
+   "aggregation": "largest entry",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.first",
+   "type": "text",
+   "unit": "ISO-8601 UTC",
+   "aggregation": "time of the first entry",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.last",
+   "type": "text",
+   "unit": "ISO-8601 UTC",
+   "aggregation": "time of the last entry",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.first_local",
+   "type": "text",
+   "unit": "ISO-8601 local",
+   "aggregation": "first entry, local time",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.last_local",
+   "type": "text",
+   "unit": "ISO-8601 local",
+   "aggregation": "last entry, local time",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.span_days",
+   "type": "number",
+   "unit": "days",
+   "aggregation": "last - first, 2 decimals",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.active_days",
+   "type": "integer",
+   "unit": "days",
+   "aggregation": "distinct local dates with an entry",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.max_gap_days",
+   "type": "integer",
+   "unit": "days",
+   "aggregation": "largest gap between active dates",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.titled",
+   "type": "integer",
+   "unit": "entries",
+   "aggregation": "entries with a title",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.time_inferred",
+   "type": "integer",
+   "unit": "entries",
+   "aggregation": "entries whose time is not from the source",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.with_quotes",
+   "type": "integer",
+   "unit": "entries",
+   "aggregation": "entries with quoted material",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.by_year",
+   "type": "object",
+   "unit": "entries per year",
+   "aggregation": "{year: count}",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.sources",
+   "type": "list",
+   "unit": "source names",
+   "aggregation": "distinct sources",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "journal.conversations",
+   "type": "integer",
+   "unit": "journals / blogs",
+   "aggregation": "distinct conversations",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
+  },
+  {
+   "key": "consistency.divergences",
+   "type": "list",
+   "unit": "divergence records",
+   "aggregation": "flagged comparisons, most divergent first",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.count",
+   "type": "integer",
+   "min": 0,
+   "unit": "divergences",
+   "aggregation": "flagged divergences",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.unexplained",
+   "type": "integer",
+   "min": 0,
+   "unit": "divergences",
+   "aggregation": "flagged divergences without an explanation",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.severity",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "weighted magnitude of flagged comparisons",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.asked_once",
+   "type": "list",
+   "unit": "derived answers",
+   "aggregation": "answers derived under ask_once",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.compared",
+   "type": "integer",
+   "min": 0,
+   "unit": "groups",
+   "aggregation": "groups compared",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.score.total",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "1 - weighted mean magnitude; null when nothing compared",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.score.qcae",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "per exam that took part in a comparison",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.score.raadsr",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "per exam that took part in a comparison",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.score.soir",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "per exam that took part in a comparison",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.score.pasq",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "per exam that took part in a comparison",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.score.anima_animus",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "per exam that took part in a comparison",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.score.jyotish",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "per exam that took part in a comparison",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.score.aacs",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "per exam that took part in a comparison",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.checked_modules",
+   "type": "list",
+   "unit": "module names",
+   "aggregation": "modules the check covered",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/visualizer/clarity-and-scene.md 2.4 / 4.3 (not emitted by check.py)"
+  },
+  {
+   "key": "intake.messages",
+   "type": "integer",
+   "unit": "messages",
+   "aggregation": "manifest messages",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+  },
+  {
+   "key": "intake.coverage",
+   "type": "text",
+   "unit": "complete / sample",
+   "aggregation": "manifest coverage",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+  },
+  {
+   "key": "intake.chunks_total",
+   "type": "integer",
+   "unit": "chunks",
+   "aggregation": "manifest chunks_total",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+  },
+  {
+   "key": "intake.actors",
+   "type": "list",
+   "unit": "actor names",
+   "aggregation": "manifest actors",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+  },
+  {
+   "key": "intake.span_days",
+   "type": "integer",
+   "unit": "days",
+   "aggregation": "last_day - first_day + 1 over chunks",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+  },
+  {
+   "key": "intake.first_day",
+   "type": "text",
+   "unit": "ISO date",
+   "aggregation": "earliest chunk day",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+  },
+  {
+   "key": "intake.last_day",
+   "type": "text",
+   "unit": "ISO date",
+   "aggregation": "latest chunk day",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/modules/intake.md 3.5 manifest.json; modules/insights/profile.py load_intake_manifest"
+  },
+  {
+   "key": "symbol.active",
+   "type": "list",
+   "unit": "{id, via {dimension, condition, key}, status}",
+   "aggregation": "symbol bindings matched against the profile",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/symbols.md 4"
+  }
+ ],
+ "families": [
+  {
+   "pattern": "borderline.ampd.*",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1"
+  },
+  {
+   "pattern": "borderline.icd11.*",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1"
+  },
+  {
+   "pattern": "borderline.cptsd.*",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1"
+  },
+  {
+   "pattern": "borderline.bollas.*",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1"
+  },
+  {
+   "pattern": "borderline.states.*",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1"
+  },
+  {
+   "pattern": "borderline.features.*",
+   "type": "number",
+   "unit": "range open"
+  },
+  {
+   "pattern": "borderline.feeds.*.state",
+   "type": "categorical",
+   "unit": "feed state",
+   "levels": [
+    "on",
+    "fixed",
+    "off"
+   ]
+  },
+  {
+   "pattern": "borderline.feeds.*.value",
+   "type": "any",
+   "unit": "feed value"
+  },
+  {
+   "pattern": "consistency.score.*",
+   "type": "number",
+   "unit": "0-1"
+  },
+  {
+   "pattern": "journal.*",
+   "type": "any",
+   "unit": "journal pipeline"
+  },
+  {
+   "pattern": "consistency.*",
+   "type": "any",
+   "unit": "consistency check"
+  }
+ ],
+ "aliases": [
+  {
+   "alias": "journal.entries_count",
+   "key": "journal.entry_count",
+   "source": "modules/intake/cli.py journal_stats"
+  },
+  {
+   "alias": "journal.words",
+   "key": "journal.word_count",
+   "source": "modules/intake/cli.py journal_stats"
+  },
+  {
+   "alias": "borderline.bollas.turbulence",
+   "key": "borderline.bollas.turbulence_as_primary_object",
+   "source": "modules/instruments/borderline_pas.json; modules/visualizer/maps/motion.json"
+  },
+  {
+   "alias": "borderline.bollas.fullness_emptiness",
+   "key": "borderline.bollas.fullness_and_emptiness",
+   "source": "modules/instruments/borderline_pas.json; modules/visualizer/maps/motion.json"
+  },
+  {
+   "alias": "borderline.bollas.screen_objects",
+   "key": "borderline.bollas.screen_objects_and_the_contractual_false_self",
+   "source": "modules/instruments/borderline_pas.json; modules/visualizer/maps/motion.json"
+  }
+ ]
+}
