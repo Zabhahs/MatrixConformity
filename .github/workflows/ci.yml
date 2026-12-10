@@ -95,7 +95,12 @@ jobs:
           python -m writeup check
           python -m unittest discover -s writeup/tests -t . -v
           python -m writeup run --profile visualizer/samples/sample_full.json --format html > /dev/null
-      - name: Exam runner backend (end to end, dev login, offline geocoder, Jyotish stub)
+      - name: Headless Astrolog (AstroFAIT) and the per-subject chart sphere (scene.armillary)
+        working-directory: modules
+        run: |
+          bash visualizer/astrofait/build.sh
+          python -m unittest discover -s visualizer/astrofait/tests -t . -v
+      - name: Exam runner backend (end to end, dev login, offline geocoder, Jyotish stub, real chart sphere)
         working-directory: server
         run: |
           pip install -r requirements.txt
@@ -139,7 +144,7 @@ jobs:
           MC_LOG_LEVEL: DEBUG
           MC_LOG_FILE: ${{ runner.temp }}/mc-log.jsonl
         run: |
-          (cd modules && for s in consistency qcae soir raadsr anima_animus pas borderline descent insights writeup visualizer/resolver; do python -m unittest discover -s $s/tests -t . || exit 1; done)
+          (cd modules && for s in consistency qcae soir raadsr anima_animus pas borderline descent insights writeup visualizer/resolver visualizer/astrofait; do python -m unittest discover -s $s/tests -t . || exit 1; done)
           (cd modules/profile && python -m unittest discover -s uprofile/tests -t .)
           (cd server && python -m unittest discover -s tests -t .)
           python -c "import json,sys; n=sum(1 for l in open(sys.argv[1]) if json.loads(l)['stage']); print(n, 'log records')" "$RUNNER_TEMP/mc-log.jsonl"

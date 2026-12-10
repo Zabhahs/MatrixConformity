@@ -20,6 +20,33 @@ def _mix(a, b, t):
     return "#" + "".join("%02x" % int(round(x + (y - x) * t)) for x, y in zip(ca, cb))
 
 
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _zone_of(birth_local):
+    """The zone at the end of the engine's 'YYYY-MM-DD HH:MM <zone>' (an IANA name or an offset)."""
+    parts = str(birth_local or "").split()
+    return parts[2] if len(parts) >= 3 else None
+
+
+def observer(ctx):
+    """-> ({lat, lon, tz} or None, the keys read). Rule 43."""
+    given = getattr(ctx, "observer", None)
+    if given:
+        return {"lat": float(given["lat"]), "lon": float(given["lon"]), "tz": given.get("tz")}, []
+    lat, lon = ctx.gv("subject.birth.lat"), ctx.gv("subject.birth.lon")
+    if _num(lat) and _num(lon):
+        tz = ctx.gv("subject.birth.tz")
+        return ({"lat": lat, "lon": lon, "tz": tz if isinstance(tz, str) else None},
+                ["subject.birth.lat", "subject.birth.lon", "subject.birth.tz"])
+    lat, lon = ctx.gv("jyotish.extra.lat"), ctx.gv("jyotish.extra.lon")
+    if _num(lat) and _num(lon):
+        return ({"lat": lat, "lon": lon, "tz": _zone_of(ctx.gv("jyotish.extra.birth_local"))},
+                ["jyotish.extra.lat", "jyotish.extra.lon", "jyotish.extra.birth_local"])
+    return None, []
+
+
 def run(ctx):
     m = ctx.maps[NS]
     t = m["tables"]
@@ -34,6 +61,9 @@ def run(ctx):
     pos = jy.positions(ctx)
     asof = jy.as_of(ctx)
     s("sky.asof", ctx.g.as_of, rule=42, inputs=[])
+    obs, keys = observer(ctx)
+    s("sky.observer", obs, rule=43, inputs=keys,
+      basis="given by the caller (resolve(observer=...))" if getattr(ctx, "observer", None) else None)
     clar = ctx.param("clarity.form_resolution")
     if clar is None:
         clar = 0.15

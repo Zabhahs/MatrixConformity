@@ -1,5 +1,6 @@
 """The HTTP API (standard library http.server). Routes: docs/modules/server.md, API."""
 import datetime as dt
+import gzip
 import hashlib
 import json
 import mimetypes
@@ -428,12 +429,23 @@ class App:
                      "exam_sessions": sessions}
 
     def scene(self, req):
-        """The soul viewport's scene: the visualizer resolver on the schema-valid snapshot. Render
-        parameters only: the resolver's explain and unresolved lists (inputs and values) stay out."""
+        """The soul viewport's scene: the visualizer resolver on the schema-valid snapshot, with the
+        subject's own chart sphere as scene.armillary. Render parameters only: the resolver's explain and
+        unresolved lists (inputs and values) stay out."""
         from visualizer.resolver.resolve import resolve
         snap = self._snapshot(req, strict=True)
-        scene = resolve(snap, as_of=req.query.get("as_of"))
+        scene = resolve(snap, as_of=req.query.get("as_of"), armillary=self._sphere(req.account["id"]))
         return 200, {k: v for k, v in scene.items() if k not in ("explain", "unresolved")}
+
+    def _sphere(self, account_id):
+        """The chart sphere for the account's birth data (cached per birth), or None: no birth time, no
+        Astrolog (MC_ASTROLOG), or a failed run, which is logged; the scene never fails on it."""
+        from visualizer.astrofait import sphere
+        row = self.db.one("SELECT date, time, tz, lat, lon, utc FROM birth WHERE account_id = ?", (account_id,))
+        if row is None:
+            return None
+        return sphere.for_birth(dict(row), astrolog=self.cfg.astrolog or "", ephe=self.cfg.astrolog_ephe,
+                                cache_dir=self.cfg.sphere_cache)
 
     # ---- static files (the UI and the renderer, same origin) -------------------------------------
     def static(self, path):
@@ -538,6 +550,15 @@ def make_handler(app):
                 return self.headers["X-Forwarded-For"].split(",")[0].strip()
             return self.client_address[0]
 
+        def _gzip(self, data, ctype):
+            """Compress text and JSON over 1 KiB when the client accepts gzip (the scene carries the
+            chart sphere, a few hundred KiB of numbers)."""
+            if len(data) < 1024 or "gzip" not in (self.headers.get("Accept-Encoding") or ""):
+                return data, False
+            if not (ctype.startswith("text/") or "json" in ctype or "javascript" in ctype):
+                return data, False
+            return gzip.compress(data, 6), True
+
         def _static(self, u):
             if not app.cfg.serve_static or self.command not in ("GET", "HEAD") or u.path.startswith("/api/"):
                 return False
@@ -551,7 +572,11 @@ def make_handler(app):
                 self.send_header("Content-Length", "0")
                 self.end_headers()
                 return True
+            data, gz = self._gzip(data, ctype)
             self.send_header("Content-Type", ctype)
+            if gz:
+                self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-cache")
             self.send_header("X-Content-Type-Options", "nosniff")
@@ -584,7 +609,11 @@ def make_handler(app):
             self.send_response(status)
             if status == 429 and body.get("retry_after"):
                 self.send_header("Retry-After", str(body["retry_after"]))
+            data, gz = self._gzip(data, ctype)
             self.send_header("Content-Type", ctype)
+            if gz:
+                self.send_header("Content-Encoding", "gzip")
+            self.send_header("Vary", "Accept-Encoding")
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
             self._cors()

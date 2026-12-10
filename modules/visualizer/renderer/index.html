@@ -18,6 +18,7 @@
   .col { display: flex; flex-direction: column; gap: 2px; }
   #when { margin-left: auto; color: #9a94a8; font-size: 13px; }
   #err { color: #e2531f; }
+  #hour { color: #9a94a8; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -38,6 +39,7 @@
     <button id="own" title="Return to this scene's own point">own stage</button>
     <button id="journey" title="Rise from the membrane to this scene's own point">journey</button>
     <button id="play">pause</button>
+    <span id="hour" title="The real Sun for the observer and the clock"></span>
     <span id="when"></span>
     <span id="err"></span>
   </div>
@@ -47,6 +49,12 @@ import { mountSoul, stageName } from "./embed.js";
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+// ?clock=ISO pins the moment shown; ?lat=&lon= set the observer; ?armillary=URL puts a chart
+// sphere (dw2json.py output) into scene.armillary when the scene has none
+const pinned = params.has("clock") ? new Date(params.get("clock")) : null;
+const clock = pinned && isFinite(pinned.getTime()) ? () => pinned : undefined;
+const observer = params.has("lat") && params.has("lon") ? { lat: parseFloat(params.get("lat")), lon: parseFloat(params.get("lon")) } : undefined;
+let sphere = null;
 const canvas = $("soul");
 let soul = null, journey = null;
 
@@ -69,9 +77,17 @@ function syncStage() {
 async function load(url) {
   const r = await fetch(url);
   const scene = await r.json();
+  if (params.has("armillary") && !scene.armillary) {
+    if (!sphere) {
+      const a = await fetch(new URL(params.get("armillary"), location.href));
+      if (!a.ok) throw new Error("armillary " + params.get("armillary") + ": HTTP " + a.status);
+      sphere = await a.json();
+    }
+    scene.armillary = sphere;
+  }
   if (!soul) {
     soul = await mountSoul(canvas, scene, {
-      paused: params.has("paused"),
+      paused: params.has("paused"), clock, observer, fit: params.get("fit") || undefined,
       onFrame: (dt) => {
         if (journey) {
           journey.e = Math.min(journey.to, journey.e + dt * 0.35);
@@ -103,6 +119,15 @@ $("play").addEventListener("click", () => {
   if (soul.playing) { soul.pause(); $("play").textContent = "play"; } else { soul.play(); $("play").textContent = "pause"; }
 });
 
+function showHour() {
+  if (!soul) return;
+  const h = soul.timeOfDay();
+  const name = h.night > 0.5 ? "night" : h.day > 0.5 ? "day" : "golden hour";
+  $("hour").textContent = `sun ${h.sunAltitude.toFixed(1)}° · ${name}`;
+}
+setInterval(showHour, 1000);
+canvas.addEventListener("click", (ev) => { if (soul) $("hour").textContent = "tapped: " + soul.regionAt(ev.clientX, ev.clientY); });
+
 function fail(e) { $("err").textContent = String(e && e.message || e); console.error(e); }
 
 const pick = params.get("scene");
@@ -110,7 +135,7 @@ if (pick) {
   const opt = [...$("sample").options].find((o) => o.textContent === pick || o.value === pick);
   if (opt) $("sample").value = opt.value;
 }
-load($("sample").value).then(() => { window.__soulReady = true; }).catch(fail);
+load($("sample").value).then(() => { showHour(); window.__soulReady = true; }).catch(fail);
 </script>
 </body>
 </html>

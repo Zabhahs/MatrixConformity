@@ -35,6 +35,11 @@
   "jyotish.extra.frame.asc_azimuth_deg",
   "jyotish.extra.frame.mc_lon",
   "jyotish.extra.ecliptic_lat.<point>",
+  "subject.birth.lat",
+  "subject.birth.lon",
+  "subject.birth.tz",
+  "jyotish.extra.lon",
+  "jyotish.extra.birth_local",
   "clarity:<resolution value, 0..1, owned by the clarity namespace>"
  ],
  "parameters": [
@@ -54,6 +59,13 @@
    "range": "birth date ..",
    "default": null,
    "meaning": "The date the as-of layer (dasha lights, Saturn transit) is drawn for; the timeline scrubber sets it."
+  },
+  {
+   "name": "sky.observer",
+   "type": "{lat: degrees north, lon: degrees east, tz: IANA zone} or null",
+   "range": null,
+   "default": null,
+   "meaning": "The viewer's place, for the real Sun and Moon of the hour and the armillary's sidereal turn (style.time_of_day, style.armillary): the birth place from subject.birth.lat, .lon and .tz; without subject.birth, the place the Jyotish engine ran for (jyotish.extra.lat, .lon, and the zone of jyotish.extra.birth_local). The app may pass a better place to the renderer (opts.observer: the device's location, only when permission is already granted). Null when no place is known."
   },
   {
    "name": "sky.frame.asc_lon",
@@ -1247,6 +1259,14 @@
    },
    "status": "proposed",
    "basis": "The birth sky is fixed; time moves the lights and Saturn's shadow across it."
+  },
+  {
+   "when": "always",
+   "set": {
+    "sky.observer": "{lat: subject.birth.lat, lon: subject.birth.lon, tz: subject.birth.tz}; without them {lat: jyotish.extra.lat, lon: jyotish.extra.lon, tz: zone of jyotish.extra.birth_local}; else null"
+   },
+   "status": "proposed",
+   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life, from the real Sun's altitude for the viewer's place; the place is the subject's birth place unless the app has the device's. The Jyotish engine's own place is the same birth place, for profiles without the subject.* record."
   }
  ],
  "tables": {

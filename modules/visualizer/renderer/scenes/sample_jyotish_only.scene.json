@@ -1,4 +1,5 @@
 {
+ "armillary": null,
  "as_of": "2026-12-10",
  "clarity": {
   "afterimage_persistence": 0.895092,
@@ -8264,6 +8265,61 @@
    "status": "sourced",
    "value": true
   },
+  "sky.observer": {
+   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life, from the real Sun's altitude for the viewer's place; the place is the subject's birth place unless the app has the device's. The Jyotish engine's own place is the same birth place, for profiles without the subject.* record.",
+   "inputs": [
+    {
+     "key": "jyotish.extra.lat",
+     "letters": [
+      "Chet",
+      "Resh",
+      "Tav"
+     ],
+     "route": [
+      14,
+      9,
+      10
+     ],
+     "station": "chokhmah"
+    },
+    {
+     "key": "jyotish.extra.lon",
+     "letters": [
+      "Chet",
+      "Resh",
+      "Tav"
+     ],
+     "route": [
+      14,
+      9,
+      10
+     ],
+     "station": "chokhmah"
+    },
+    {
+     "key": "jyotish.extra.birth_local",
+     "letters": [
+      "Chet",
+      "Resh",
+      "Tav"
+     ],
+     "route": [
+      14,
+      9,
+      10
+     ],
+     "station": "chokhmah"
+    }
+   ],
+   "map": "modules/visualizer/maps/skybox.json",
+   "rule": 43,
+   "status": "proposed",
+   "value": {
+    "lat": 47.6,
+    "lon": -122.3,
+    "tz": "America/Los_Angeles"
+   }
+  },
   "sky.saturn.albedo_lift": {
    "basis": "Leaving: the signs behind lighten toward white; lexicon binds setting to albedo (proposed).",
    "inputs": [
@@ -8526,17 +8582,34 @@
    "status": "proposed",
    "value": 0.0
   },
-  "style.atmo_ambient_sky": {
-   "basis": "skybox.md 7: the key light comes from the mahadasha lord's natal place on the dome; its height above the horizon is read as the hour of the day.",
-   "inputs": [
-    {
-     "key": "sky.light.key.dir"
-    }
-   ],
+  "style.armillary": {
+   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life; the renderer computes the real Sun's altitude for the viewer's place and the current clock and blends day, golden hour and night continuously. The armillary is red against the blue day sky and gold in the night sky, a distant enormous landmark towering over the horizon behind the soul and glowing through the fog. The resolver no longer chooses the hour.",
+   "inputs": [],
    "map": "modules/visualizer/maps/style.json",
    "rule": 32,
-   "status": "proposed",
-   "value": "#7fa3b3"
+   "status": "sourced",
+   "value": {
+    "azimuth_offset_deg": -18,
+    "breath_depth": 0.12,
+    "breath_hz": 0.08,
+    "centre_elevation_deg": 8,
+    "colour_day": "#b3261e",
+    "colour_night": "#e8b44a",
+    "distance": 320,
+    "emissive_day": 1.2,
+    "emissive_night": 3.0,
+    "fog_cap_day": 0.7,
+    "fog_cap_night": 0.55,
+    "fog_top_share": 0.55,
+    "graha_orb": 0.03,
+    "halo_day": 0.06,
+    "halo_night": 0.7,
+    "radius": 140,
+    "spin": "sidereal",
+    "tube_major": 0.012,
+    "tube_minor": 0.005,
+    "tube_sides": 5
+   }
   },
   "style.atmo_fog_density": {
    "basis": "clarity-and-scene.md 3.3: sky detail follows Jyotish fidelity; a thin chart leaves the world in mist.",
@@ -8552,18 +8625,6 @@
    "rule": 35,
    "status": "proposed",
    "value": 0.08419
-  },
-  "style.atmo_fog_far_colour": {
-   "basis": "skybox.md 7: the key light comes from the mahadasha lord's natal place on the dome; its height above the horizon is read as the hour of the day.",
-   "inputs": [
-    {
-     "key": "sky.light.key.dir"
-    }
-   ],
-   "map": "modules/visualizer/maps/style.json",
-   "rule": 32,
-   "status": "proposed",
-   "value": "#c8d6d8"
   },
   "style.atmo_fog_height_falloff": {
    "basis": "skybox.md 8: sky.saturn.veil darkens and desaturates the dome under Sade Sati and Dhaiya (peak strongest); the world below takes it as overcast and mist.",
@@ -8589,18 +8650,6 @@
    "status": "proposed",
    "value": "#698294"
   },
-  "style.atmo_fog_near_colour": {
-   "basis": "skybox.md 7: the key light comes from the mahadasha lord's natal place on the dome; its height above the horizon is read as the hour of the day.",
-   "inputs": [
-    {
-     "key": "sky.light.key.dir"
-    }
-   ],
-   "map": "modules/visualizer/maps/style.json",
-   "rule": 32,
-   "status": "proposed",
-   "value": "#5f7f7a"
-  },
   "style.atmo_inscatter_power": {
    "basis": "skybox.md 8: sky.saturn.veil darkens and desaturates the dome under Sade Sati and Dhaiya (peak strongest); the world below takes it as overcast and mist.",
    "inputs": [
@@ -8613,18 +8662,6 @@
    "status": "proposed",
    "value": 12.28
   },
-  "style.atmo_key_elevation_deg": {
-   "basis": "skybox.md 7: the key light comes from the mahadasha lord's natal place on the dome; its height above the horizon is read as the hour of the day.",
-   "inputs": [
-    {
-     "key": "sky.light.key.dir"
-    }
-   ],
-   "map": "modules/visualizer/maps/style.json",
-   "rule": 32,
-   "status": "proposed",
-   "value": 30.001
-  },
   "style.atmo_sun_intensity": {
    "basis": "skybox.md 8: sky.saturn.veil darkens and desaturates the dome under Sade Sati and Dhaiya (peak strongest); the world below takes it as overcast and mist.",
    "inputs": [
@@ -8636,18 +8673,6 @@
    "rule": 34,
    "status": "proposed",
    "value": 1.9228
-  },
-  "style.atmo_time": {
-   "basis": "skybox.md 7: the key light comes from the mahadasha lord's natal place on the dome; its height above the horizon is read as the hour of the day.",
-   "inputs": [
-    {
-     "key": "sky.light.key.dir"
-    }
-   ],
-   "map": "modules/visualizer/maps/style.json",
-   "rule": 32,
-   "status": "proposed",
-   "value": "day"
   },
   "style.audio_lowpass_hz": {
    "basis": "clarity-and-scene.md 3.3 (sound focus); the Nyquist cap is arithmetic.",
@@ -8760,7 +8785,7 @@
    "value": "#f4f4f0"
   },
   "style.figure_exposure": {
-   "basis": "Coordinator: the avatar stays the strange translucent thing in a grounded world; fog and god rays catch its trails.",
+   "basis": "Coordinator: the avatar stays the strange translucent thing in a grounded world; fog and god rays catch its trails. The hour's gain is style.time_of_day.<t>.figure_exposure, blended in the renderer.",
    "inputs": [
     {
      "key": "clarity.emergence_stage"
@@ -9008,7 +9033,7 @@
    ]
   },
   "style.post_rays_strength": {
-   "basis": "skybox.md 5: grahas are bright where Jyotish calls them strong; a strong (exalted) period lord gives a clear golden hour.",
+   "basis": "skybox.md 5: grahas are bright where Jyotish calls them strong; a strong (exalted) period lord clears the sky and lengthens the shafts, at whatever hour it is.",
    "inputs": [
     {
      "key": "sky.graha"
@@ -9020,7 +9045,7 @@
    "value": 0.6
   },
   "style.post_rays_trail_catch": {
-   "basis": "Coordinator: the avatar stays the strange translucent thing in a grounded world; fog and god rays catch its trails.",
+   "basis": "Coordinator: the avatar stays the strange translucent thing in a grounded world; fog and god rays catch its trails. The hour's gain is style.time_of_day.<t>.figure_exposure, blended in the renderer.",
    "inputs": [],
    "map": "modules/visualizer/maps/style.json",
    "rule": 40,
@@ -9517,6 +9542,63 @@
     "style.selflight",
     "style.texture_res"
    ]
+  },
+  "style.time_of_day": {
+   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life; the renderer computes the real Sun's altitude for the viewer's place and the current clock and blends day, golden hour and night continuously. The armillary is red against the blue day sky and gold in the night sky, a distant enormous landmark towering over the horizon behind the soul and glowing through the fog. The resolver no longer chooses the hour.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/style.json",
+   "rule": 32,
+   "status": "sourced",
+   "value": {
+    "day": {
+     "ambient_ground": "#2a2c22",
+     "ambient_sky": "#8fb4d0",
+     "bloom_strength": 0.35,
+     "exposure": -0.35,
+     "figure_exposure": 0.6,
+     "fog_far": "#b7d0de",
+     "fog_mid": "#86a9bd",
+     "fog_near": "#6f93a6",
+     "key_colour": "#fff4e0",
+     "key_intensity": 2.2,
+     "rays_strength": 0.5,
+     "sky_horizon": "#9cc3dc",
+     "sky_zenith": "#2f6fb0",
+     "star_visibility": 0
+    },
+    "golden": {
+     "ambient_ground": "#1f211a",
+     "ambient_sky": "#59808c",
+     "bloom_strength": 0.45,
+     "exposure": -0.25,
+     "figure_exposure": 0.75,
+     "fog_far": "#e6b37a",
+     "fog_mid": "#738f99",
+     "fog_near": "#4d6b6b",
+     "key_colour": "#ffb070",
+     "key_intensity": 2.0,
+     "rays_strength": 0.9,
+     "sky_horizon": "#e0a070",
+     "sky_zenith": "#2a3f6a",
+     "star_visibility": 0.25
+    },
+    "night": {
+     "ambient_ground": "#07090a",
+     "ambient_sky": "#1a2a36",
+     "bloom_strength": 0.65,
+     "exposure": 0.0,
+     "figure_exposure": 1.0,
+     "fog_far": "#142c35",
+     "fog_mid": "#0f2229",
+     "fog_near": "#08151a",
+     "key_colour": "#8fa8c8",
+     "key_intensity": 0.35,
+     "rays_strength": 0.8,
+     "sky_horizon": "#0b1a22",
+     "sky_zenith": "#03060c",
+     "star_visibility": 1
+    }
+   }
   },
   "style.tint": {
    "basis": "OBJECTIVE 2.8 and 4: symbols carry colour into the visualizer channels; docs/modules/symbols.md section 5.",
@@ -10037,8 +10119,8 @@
   "modules/visualizer/maps/forms.json": "2afc71b0f930661d24cf0cd21677f3f374498abbfaf0778979e7ac5529f414de",
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
   "modules/visualizer/maps/motion.json": "901bce524853ce2df52120b8aac27ab3e37fac69355c1edbd01e8597681f336e",
-  "modules/visualizer/maps/skybox.json": "4552721d157f49bb207a7c722f78fcb62d6c4f0f6d3260caffc410830f032949",
-  "modules/visualizer/maps/style.json": "e3a0f52d065b2ac01e98226bb3f2bfc91c96cba606f1bee0d3a99310554569e2"
+  "modules/visualizer/maps/skybox.json": "f4e21f0a6e42a3eb4381a956ba04c9a3b0c26391abea6f1dd3c5689dcc0e948a",
+  "modules/visualizer/maps/style.json": "138e8f01cc704517398118c17c06ffd6fc7cfe8b89bef37ff6d1b0cddb3c4db0"
  },
  "metal": {
   "aniso_angle": {
@@ -11315,6 +11397,11 @@
    "illumination": 0.2249,
    "waxing": true
   },
+  "observer": {
+   "lat": 47.6,
+   "lon": -122.3,
+   "tz": "America/Los_Angeles"
+  },
   "saturn": {
    "albedo_lift": 0.0,
    "arc": {
@@ -11355,24 +11442,44 @@
  "style": {
   "affine": 1.0,
   "agitation": 0.0,
+  "armillary": {
+   "azimuth_offset_deg": -18,
+   "breath_depth": 0.12,
+   "breath_hz": 0.08,
+   "centre_elevation_deg": 8,
+   "colour_day": "#b3261e",
+   "colour_night": "#e8b44a",
+   "distance": 320,
+   "emissive_day": 1.2,
+   "emissive_night": 3.0,
+   "fog_cap_day": 0.7,
+   "fog_cap_night": 0.55,
+   "fog_top_share": 0.55,
+   "graha_orb": 0.03,
+   "halo_day": 0.06,
+   "halo_night": 0.7,
+   "radius": 140,
+   "spin": "sidereal",
+   "tube_major": 0.012,
+   "tube_minor": 0.005,
+   "tube_sides": 5
+  },
   "atmo_ambient_ground": "#1f211a",
-  "atmo_ambient_sky": "#7fa3b3",
+  "atmo_ambient_sky": "#59808c",
   "atmo_figure_scatter": 0.25,
   "atmo_figure_scatter_radius": 1.8,
   "atmo_fog_base_y": -1.6,
   "atmo_fog_density": 0.08419,
-  "atmo_fog_far_colour": "#c8d6d8",
+  "atmo_fog_far_colour": "#e6b37a",
   "atmo_fog_far_dist": 45,
   "atmo_fog_height_falloff": 0.308,
   "atmo_fog_mid_colour": "#698294",
   "atmo_fog_mid_dist": 12,
-  "atmo_fog_near_colour": "#5f7f7a",
+  "atmo_fog_near_colour": "#4d6b6b",
   "atmo_inscatter_colour": "#cc8a44",
   "atmo_inscatter_power": 12.28,
-  "atmo_key_elevation_deg": 30.001,
   "atmo_sun_colour": "#ffc98c",
   "atmo_sun_intensity": 1.9228,
-  "atmo_time": "day",
   "audio_bits": 8,
   "audio_dropout_link": 0.5,
   "audio_echo_feedback": 0.45,
@@ -11941,6 +12048,56 @@
   ],
   "texture_mix": 0.17865,
   "texture_res": 13,
+  "time_of_day": {
+   "day": {
+    "ambient_ground": "#2a2c22",
+    "ambient_sky": "#8fb4d0",
+    "bloom_strength": 0.35,
+    "exposure": -0.35,
+    "figure_exposure": 0.6,
+    "fog_far": "#b7d0de",
+    "fog_mid": "#86a9bd",
+    "fog_near": "#6f93a6",
+    "key_colour": "#fff4e0",
+    "key_intensity": 2.2,
+    "rays_strength": 0.5,
+    "sky_horizon": "#9cc3dc",
+    "sky_zenith": "#2f6fb0",
+    "star_visibility": 0
+   },
+   "golden": {
+    "ambient_ground": "#1f211a",
+    "ambient_sky": "#59808c",
+    "bloom_strength": 0.45,
+    "exposure": -0.25,
+    "figure_exposure": 0.75,
+    "fog_far": "#e6b37a",
+    "fog_mid": "#738f99",
+    "fog_near": "#4d6b6b",
+    "key_colour": "#ffb070",
+    "key_intensity": 2.0,
+    "rays_strength": 0.9,
+    "sky_horizon": "#e0a070",
+    "sky_zenith": "#2a3f6a",
+    "star_visibility": 0.25
+   },
+   "night": {
+    "ambient_ground": "#07090a",
+    "ambient_sky": "#1a2a36",
+    "bloom_strength": 0.65,
+    "exposure": 0.0,
+    "figure_exposure": 1.0,
+    "fog_far": "#142c35",
+    "fog_mid": "#0f2229",
+    "fog_near": "#08151a",
+    "key_colour": "#8fa8c8",
+    "key_intensity": 0.35,
+    "rays_strength": 0.8,
+    "sky_horizon": "#0b1a22",
+    "sky_zenith": "#03060c",
+    "star_visibility": 1
+   }
+  },
   "tint": "#f2b705",
   "trail_braid": 0.5,
   "trail_braid_px": 6,

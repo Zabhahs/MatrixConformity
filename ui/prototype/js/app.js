@@ -106,14 +106,7 @@
   function Rn(n) { return 1 - Math.exp(-n / 2); }
   var TOTAL = 0.757; // documented total for the sample (clarity-and-scene.md 2.9, Case 3)
   var P = window.Soul.derive(TOTAL);
-  var STAGE_TEXT = {
-    membrane: "An amorphous membrane blob; someone inside pushes against it. Attempts to take shape are rare and collapse at once.",
-    struggle: "The blob fights: pushes come harder, imprints become readable, and the first brief shapes rise and slump back.",
-    melt: "A figure takes shape, holds a second or two, then melts and mostly slumps back. Parts from well-measured modules hold longer.",
-    shake_off: "The figure holds for several seconds; melts go about halfway and are usually shaken off.",
-    figure: "A defined figure. Melts are rare, shallow and shaken off at once; a small waver now and then.",
-    manifest: "A defined, stable figure that still occasionally wavers."
-  };
+  var STAGE_TEXT = window.Soul.STAGE_TEXT;
   function lastObserved(m) { var o = M[m] && M[m].observation; return o ? (o.observed_at || "").slice(0, 10) : ""; }
   function stageLabel(n) { return n.replace("_", " "); }
   $("#clarityStage").textContent = stageLabel(P.stageName);
@@ -171,8 +164,8 @@
     });
     if (renders[name]) renders[name](parts.slice(1), !rendered[name]);
     rendered[name] = true;
-    if (soul) soul.setPaused(name !== "soul" || soulUserPaused);
-    if (hero) hero.setPaused(name !== "welcome");
+    if (name !== "soul") unmountSoul();
+    if (name !== "welcome") unmountHero();
     if (name !== "soul") stopSound();
     if (parts[1] === "data" && name === "welcome") { setTimeout(function () { $("#dataUse").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" }); }, 50); }
     else window.scrollTo(0, 0);
@@ -180,11 +173,33 @@
   }
   window.addEventListener("hashchange", route);
 
+  // ------------------------------------------------------------------ the soul renderer on the sample scene
+  // (modules/visualizer/renderer through Soul.mount; the 2D view where WebGL2 is missing). A view is
+  // mounted while its screen shows and disposed when it is left.
+  var SCENE_URL = "../../modules/visualizer/renderer/scenes/sample_full.scene.json", sceneP = null;
+  function sampleScene() {
+    if (location.protocol === "file:") return Promise.resolve(null);  // opened from disk: the 2D view on the example chart
+    return sceneP || (sceneP = fetch(SCENE_URL).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+  }
+  function mounter(canvasSel, optsFn, onReady) {
+    var m = { view: null, token: 0 };
+    m.mount = function () {
+      if (m.view || m.pending) return;
+      var tok = ++m.token; m.pending = true;
+      sampleScene().then(function (scene) { return window.Soul.mount($(canvasSel), scene, optsFn()); }).then(function (v) {
+        if (tok !== m.token) { v.dispose(); return; }
+        m.pending = false; m.view = v; if (onReady) onReady(v);
+      });
+    };
+    m.unmount = function () { m.token++; m.pending = false; if (m.view) { m.view.dispose(); m.view = null; } };
+    return m;
+  }
+
   // ------------------------------------------------------------------ welcome
+  var heroM = mounter("#heroCanvas", function () { return { hero: true, emergence: window.Soul.emergenceFor(0.48), reduced: reducedMotion() }; }, function (v) { hero = v; });
   var hero = null;
-  renders.welcome = function (_, first) {
-    if (first) hero = window.Soul.create($("#heroCanvas"), { hero: true, fidelity: 0.48, reduced: reducedMotion(), familiar: true });
-  };
+  function unmountHero() { heroM.unmount(); hero = null; }
+  renders.welcome = function () { heroM.mount(); };
 
   // ------------------------------------------------------------------ birth data
   renders.birth = function (_, first) {
@@ -567,6 +582,20 @@
 
   // ------------------------------------------------------------------ soul
   var soul = null, soulUserPaused = false, viewDate = S.as_of || "2026-12-10", zoom = "maha", channel = "form";
+  var curF = TOTAL, curP = P, skyTimer = 0;
+  // the renderer shows the scene's own emergence at the latest snapshot, else the snapshot's point
+  function soulEmergence() { return curF === TOTAL ? null : window.Soul.emergenceFor(curF); }
+  var soulM = mounter("#soulCanvas", function () { return { emergence: soulEmergence(), reduced: reducedMotion(), paused: soulUserPaused }; }, function (v) {
+    soul = v; v.setEmergence(soulEmergence()); showSky(); clearInterval(skyTimer); skyTimer = setInterval(showSky, 30000);
+  });
+  function unmountSoul() { soulM.unmount(); soul = null; clearInterval(skyTimer); }
+  var PHASE = { day: "Day sky", golden: "Golden hour", night: "Night sky" };
+  function skyPhase() { return window.Soul.phaseName(soul && soul.timeOfDay()); }
+  function showSky() {
+    var ph = skyPhase(), el = $("#hudSky"); if (!el) return;
+    el.textContent = PHASE[ph] || ""; el.hidden = !ph;
+    if (channel === "sky") explain("sky");
+  }
   var ZOOMS = {
     life: [Date.UTC(1990, 0, 1), Date.UTC(2050, 0, 1)],
     maha: [0, 0], antar: [0, 0]
@@ -616,7 +645,8 @@
     $("#scrubReadout").innerHTML = '<span class="chip info"><span class="dot"></span>' + d + "</span>" +
       (da ? '<span class="chip">' + label + "</span>" + '<span class="chip">pratyantar ' + iso(da.pd.s) + " → " + iso(da.pd.e) + "</span>" : "") +
       '<span class="chip">Sade Sati: ' + sadeAt(t) + "</span>" + (future ? '<span class="chip warn"><span class="dot"></span>Ahead of the latest snapshot: timing only</span>' : "");
-    if (soul) soul.setFidelity(f);
+    curF = f; curP = p;
+    if (soul) soul.setEmergence(soulEmergence());
     updateFid(p, f);
     renderTimeline();
   }
@@ -644,7 +674,7 @@
   function hop(a, b) { return '<div class="hop"><span><b>' + a + "</b>" + (b ? '<br><span class="dim">' + b + "</span>" : "") + "</span></div>"; }
   function sw(c) { return '<span class="swatch" style="background:' + c + '"></span>'; }
   function explain(ch) {
-    channel = ch; var p = soul ? soul.params() : P, f = p.total;
+    channel = ch; var p = curP, f = p.total;
     $$("#channelList button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ch") === ch); });
     var sym = ((val("symbol.active") || []).map(function (s) { return s.id; })).filter(function (x, i, a) { return a.indexOf(x) === i; });
     var B = {
@@ -670,7 +700,10 @@
         '<p class="small muted" style="margin-top:10px">More voices join and the drone opens up as clarity grows; at the ' + stageLabel(p.stageName) + " stage it is nearly in tune.</p>",
       metal: "<h3>Metal sheen</h3>" + '<div class="trace">' + hop(sw("#7f8796") + " Lead, from Saturn", "the mahadasha lord's metal") + hop(sw("#8d8a88") + " Iron, from Mars", "the antardasha lord's metal") +
         hop("Sheen: " + word(p.sheen), "the metal sharpens with clarity; its own colour shows once the figure has formed") + "</div>",
-      sky: "<h3>Sky</h3>" + '<div class="trace">' + hop("Natal sky, Lahiri", "Asc Meena 24°29′ · day birth, so a dusk-blue dome") + hop("Moon at 40°, up-right", "Kumbha in Shatabhisha, a waxing crescent") +
+      sky: "<h3>Sky</h3>" + '<div class="trace">' +
+        hop("Time of day" + (skyPhase() ? ": " + esc(PHASE[skyPhase()].toLowerCase()) : ""), "the real Sun over the birth place, now: blue by day, golden at sunrise and sunset, near-black teal at night") +
+        hop(sw(skyPhase() === "day" ? "#b3261e" : "#e8b44a") + " The armillary", "the natal chart's sphere (AstroFAIT), standing huge on the horizon behind the soul and turning with the real sky: red against the day, gold at night") +
+        hop("Natal sky, Lahiri", "Asc Meena 24°29′: the lagna's dawn on the horizon behind the soul") + hop("Moon at 40°, up-right", "Kumbha in Shatabhisha, a waxing crescent") +
         hop("Ketu at 240°", "a dark ring below the horizon on the left") + hop("Saturn's ghost ring", "on the horizon behind the soul: Sade Sati setting phase") + "</div>",
       clarity: "<h3>Clarity: " + stageLabel(p.stageName) + "</h3>" + '<p class="small muted">Every module adds to how far the soul has emerged; the better measured a module, the more it adds.</p>' + '<div class="bars">' +
         Object.keys(W).map(function (m) { return '<div class="b"><span>' + NAMES[m] + "</span>" + tube(FID[m].F, "thin") + '<span class="v">' + clarityWord(FID[m].F) + "</span></div>"; }).join("") + "</div>",
@@ -699,7 +732,7 @@
   function startSound() {
     try {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { toast("Sound is not available in this browser."); return false; }
-      var p = soul ? soul.params() : P, ac = new AC(), out = ac.createGain(), lp = ac.createBiquadFilter();
+      var p = curP, ac = new AC(), out = ac.createGain(), lp = ac.createBiquadFilter();
       lp.type = "lowpass"; lp.frequency.value = p.lowpass_hz; out.gain.value = 0; out.gain.linearRampToValueAtTime(0.05, ac.currentTime + 1.5);
       lp.connect(out); out.connect(ac.destination);
       var ratios = [1, 1.5, 2, 2.5, 3], oscs = [];
@@ -710,24 +743,30 @@
   function stopSound() { if (audio) { try { audio.ac.close(); } catch (e) { } audio = null; } var b = $("#btnSound"); if (b) b.setAttribute("aria-pressed", "false"); }
   renders.soul = function (_, first) {
     if (first) {
-      soul = window.Soul.create($("#soulCanvas"), { fidelity: TOTAL, reduced: reducedMotion() });
       $("#channelList").innerHTML = CH.map(function (c) { return '<button type="button" data-ch="' + c[0] + '" aria-pressed="false">' + c[1] + "</button>"; }).join("");
       $$("#channelList button").forEach(function (b) { b.addEventListener("click", function () { explain(b.getAttribute("data-ch")); }); });
-      $("#soulCanvas").addEventListener("click", function (e) {
+      // tap to explain: listened on the tank, so it holds if the 2D view replaces the canvas
+      $("#tank").addEventListener("click", function (e) {
+        if (!soul || e.target.closest("button")) return;
         var reg = soul.regionAt(e.clientX, e.clientY), r = $("#tank").getBoundingClientRect(), pr = $("#probe");
         pr.style.left = (e.clientX - r.left) + "px"; pr.style.top = (e.clientY - r.top) + "px"; pr.style.display = "block";
         setTimeout(function () { pr.style.display = "none"; }, 1200);
-        explain(reg); if (window.innerWidth < 1180) $("#explain").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+        var ch = reg === "armillary" ? "sky" : reg;
+        if (!CH.some(function (c) { return c[0] === ch; })) return;
+        explain(ch); if (window.innerWidth < 1180) $("#explain").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
       });
       $("#btnPause").addEventListener("click", function () {
-        soulUserPaused = !soulUserPaused; soul.setPaused(soulUserPaused);
+        soulUserPaused = !soulUserPaused; if (soul) { if (soulUserPaused) soul.pause(); else soul.play(); }
         this.setAttribute("aria-pressed", soulUserPaused); this.innerHTML = icon(soulUserPaused ? "i-play" : "i-pause", 14).replace("<svg", '<svg style="vertical-align:-2px"') + (soulUserPaused ? " Play" : " Pause");
       });
       $("#btnSound").addEventListener("click", function () { if (audio) stopSound(); else if (startSound()) this.setAttribute("aria-pressed", "true"); });
-      $("#btnStill").addEventListener("click", function () { download("soul-" + viewDate + ".png", soul.still()); toast("Still image saved."); });
+      $("#btnStill").addEventListener("click", function () {
+        if (!soul) return;
+        soul.still().then(function (url) { download("soul-" + viewDate + ".png", url); toast("Still image saved."); });
+      });
       $("#btnLoop").addEventListener("click", function () {
-        var c = $("#soulCanvas");
-        if (!c.captureStream || typeof MediaRecorder === "undefined") { toast("Loop export needs a browser with canvas recording."); return; }
+        var c = soul && soul.canvas;
+        if (!c || !c.captureStream || typeof MediaRecorder === "undefined") { toast("Loop export needs a browser with canvas recording."); return; }
         var rec = new MediaRecorder(c.captureStream(30), { mimeType: MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "" }), chunks = [];
         rec.ondataavailable = function (e) { chunks.push(e.data); };
         rec.onstop = function () { download("soul-loop-" + viewDate + ".webm", new Blob(chunks, { type: "video/webm" }), "video/webm"); toast("Loop saved."); };
@@ -746,6 +785,7 @@
       familiarCard(); explain("form"); setDate(viewDate);
       if (prefs.sound && startSound()) $("#btnSound").setAttribute("aria-pressed", "true");
     }
+    soulM.mount();
   };
 
   // ------------------------------------------------------------------ insights (engine output, modules/insights)

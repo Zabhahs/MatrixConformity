@@ -58,6 +58,7 @@ logging. Logging never changes a result; an error inside the logger is swallowed
 | Profile | `profile.ingest`, `profile.export` | `profile/uprofile/ingest.py`, `export.py` |
 | Descent | `descent.relay` (Tiferet), `descent.gather` (Yesod), `descent.descend` | `descent/gather.py` |
 | Resolver | `resolver.resolve`, and its steps `resolver.bind`, `resolver.clarity_main`, `resolver.descend`, `resolver.sky`, `resolver.metal`, `resolver.form`, `resolver.motion`, `resolver.familiar`, `resolver.clarity_compose`, `resolver.style` (each step's `out` is the namespace it wrote) | `visualizer/resolver/resolve.py` |
+| Chart sphere (AstroFAIT) | `astrofait.sphere`: `status` (computed, cached, failed, no birth time, no birth place, not run), `duration_ms`, and on failure the error at WARNING; never the birth data | `visualizer/astrofait/sphere.py` |
 | Insights | `insights.run`: rules, fired, shown, skipped, blocked, per group, unlock count | `insights/engine.py` |
 | Write-up | `writeup.build`, `writeup.render.md`, `writeup.render.html` | `writeup/engine.py`, `render.py` |
 | Server | `server.start`, `server.request`, `server.auth.owner`, `pipeline.run`, `pipeline.consistency`, `pipeline.score.<module>`, `pipeline.birth`, `pipeline.explain` | `server/examrunner/` |

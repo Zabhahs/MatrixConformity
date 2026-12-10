@@ -49,7 +49,20 @@
     "sky": {
       "type": "object",
       "$comment": "Contents defined by modules/visualizer/maps/sky.json (design: docs/visualizer/sky.md). Keys are that map's parameter names without the 'sky.' prefix, split on dots into nested objects.",
-      "description": "Jyotish skybox behind the soul."
+      "description": "Jyotish skybox behind the soul.",
+      "properties": {
+        "observer": {
+          "description": "The viewer's place for the real Sun and Moon of the hour and the armillary's turn: the birth place (subject.birth.*; maps/skybox.json rule 43). The app may pass a better place to the renderer (opts.observer). Null when no place is known.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/observer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
     },
     "metal": {
       "type": "object",
@@ -69,12 +82,49 @@
     "style": {
       "type": "object",
       "$comment": "Contents defined by modules/visualizer/maps/style.json (design: docs/visualizer/style.md). Keys are that map's parameter names without the 'style.' prefix, split on dots into nested objects.",
-      "description": "Render style: PS1 low-poly, hologram, afterimage."
+      "description": "Render style: PS1 low-poly, hologram, afterimage.",
+      "properties": {
+        "time_of_day": {
+          "description": "Day, golden-hour and night palettes; the renderer blends them from the real Sun's altitude (night = 1 - smoothstep(-8, -2, a), day = smoothstep(8, 18, a), golden = the rest). maps/style.json rule 32.",
+          "type": "object",
+          "required": [
+            "day",
+            "golden",
+            "night"
+          ],
+          "properties": {
+            "day": {
+              "$ref": "#/$defs/palette"
+            },
+            "golden": {
+              "$ref": "#/$defs/palette"
+            },
+            "night": {
+              "$ref": "#/$defs/palette"
+            }
+          }
+        },
+        "armillary": {
+          "description": "The armillary landmark's look: red by day, gold by night, distant and enormous behind the soul. maps/style.json.",
+          "$ref": "#/$defs/armillary_style"
+        }
+      }
     },
     "familiar": {
       "type": "object",
       "$comment": "Contents defined by modules/visualizer/maps/familiar.json (design: docs/visualizer/familiar.md). Keys are that map's parameter names without the 'familiar.' prefix, split on dots into nested objects.",
       "description": "The familiar: a creature near the soul, from Jyotish (yoni, rashi or vahana) or the western zodiac."
+    },
+    "armillary": {
+      "description": "The subject's own chart sphere for the armillary landmark (scene.armillary), from their birth data on the server (GET /api/me/scene; modules/visualizer/astrofait/sphere.py). Null only when the chart cannot be computed (no birth time, no Astrolog); the renderer then builds horizon, meridian, equator and ecliptic rings from sky.frame and sky.band.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sphere"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "clarity": {
       "type": "object",
@@ -1092,6 +1142,410 @@
           "reason": {
             "type": "string"
           }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "palette": {
+      "type": "object",
+      "required": [
+        "sky_zenith",
+        "sky_horizon",
+        "fog_near",
+        "fog_mid",
+        "fog_far",
+        "ambient_sky",
+        "ambient_ground",
+        "key_colour",
+        "key_intensity",
+        "bloom_strength",
+        "rays_strength",
+        "exposure",
+        "figure_exposure",
+        "star_visibility"
+      ],
+      "properties": {
+        "sky_zenith": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "sky_horizon": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "fog_near": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "fog_mid": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "fog_far": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "ambient_sky": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "ambient_ground": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "key_colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "key_intensity": {
+          "type": "number"
+        },
+        "bloom_strength": {
+          "type": "number"
+        },
+        "rays_strength": {
+          "type": "number"
+        },
+        "exposure": {
+          "type": "number"
+        },
+        "figure_exposure": {
+          "type": "number"
+        },
+        "star_visibility": {
+          "type": "number"
+        }
+      }
+    },
+    "sphere": {
+      "type": "object",
+      "description": "The subject's chart sphere: Astrolog's -XX -X3 Daedalus wireframe converted by modules/visualizer/astrofait/dw2json.py (sphere.py computes it per subject; sphere.sample.json is the example chart). Frame: +y up, east -z, south +x, west +z; unit sphere; horizon y = 0; turned about +y so the Ascendant lies at east. Coordinates to 4 decimals.",
+      "required": [
+        "frame",
+        "vertices",
+        "groups",
+        "objects",
+        "ecliptic",
+        "celestial_pole",
+        "labels"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "frame": {
+          "type": "string"
+        },
+        "astrolog_radius": {
+          "type": "number",
+          "description": "Astrolog's integer sphere radius, before scaling to 1."
+        },
+        "asc_azimuth_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "True compass azimuth of the Ascendant (0 north, 90 east)."
+        },
+        "align_yaw_deg": {
+          "type": "number",
+          "description": "Turn about +y applied so the Ascendant sits at east."
+        },
+        "colours": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hex"
+          },
+          "description": "Astrolog palette entries; segments index into this list."
+        },
+        "vertices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vec3"
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "segments"
+            ],
+            "properties": {
+              "name": {
+                "enum": [
+                  "horizon",
+                  "prime_vertical",
+                  "meridian_houses",
+                  "zodiac",
+                  "spokes",
+                  "aspects"
+                ]
+              },
+              "segments": {
+                "type": "array",
+                "description": "[vertex a, vertex b, colour index]",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "sign": {
+                "type": "array",
+                "description": "zodiac only: sign index 0-11 of each segment's midpoint, -1 off the band",
+                "items": {
+                  "type": "integer",
+                  "minimum": -1,
+                  "maximum": 11
+                }
+              }
+            }
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "pos"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Rahu, Ketu, Asc, MC"
+              },
+              "pos": {
+                "$ref": "#/$defs/vec3"
+              },
+              "astrolog_colour": {
+                "$ref": "#/$defs/hex"
+              },
+              "marker_radius": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "ecliptic": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "pole",
+            "lon0",
+            "lon90"
+          ],
+          "properties": {
+            "pole": {
+              "$ref": "#/$defs/vec3"
+            },
+            "lon0": {
+              "$ref": "#/$defs/vec3"
+            },
+            "lon90": {
+              "$ref": "#/$defs/vec3"
+            },
+            "fitted_from": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "point(lon, b) = cos b (cos lon lon0 + sin lon lon90) + sin b pole, sidereal longitude."
+        },
+        "longitude_check": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "celestial_pole": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/vec3"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "North celestial pole, the axis of the armillary's sidereal turn."
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "text",
+              "pos"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "sign",
+                  "house",
+                  "direction"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "index": {
+                "type": "integer"
+              },
+              "pos": {
+                "$ref": "#/$defs/vec3"
+              },
+              "colour": {
+                "$ref": "#/$defs/hex"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "observer": {
+      "type": "object",
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "description": "degrees east"
+        },
+        "tz": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IANA zone (or a UTC offset)"
+        }
+      }
+    },
+    "armillary_style": {
+      "type": "object",
+      "required": [
+        "colour_day",
+        "colour_night",
+        "emissive_day",
+        "emissive_night",
+        "distance",
+        "radius",
+        "centre_elevation_deg",
+        "spin",
+        "breath_hz",
+        "breath_depth",
+        "tube_sides",
+        "tube_major",
+        "tube_minor",
+        "graha_orb",
+        "fog_cap_day",
+        "fog_cap_night"
+      ],
+      "properties": {
+        "colour_day": {
+          "$ref": "#/$defs/hex"
+        },
+        "colour_night": {
+          "$ref": "#/$defs/hex"
+        },
+        "emissive_day": {
+          "type": "number"
+        },
+        "emissive_night": {
+          "type": "number"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number"
+        },
+        "centre_elevation_deg": {
+          "type": "number"
+        },
+        "spin": {
+          "enum": [
+            "sidereal"
+          ]
+        },
+        "breath_hz": {
+          "type": "number"
+        },
+        "breath_depth": {
+          "type": "number"
+        },
+        "tube_sides": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "tube_major": {
+          "type": "number"
+        },
+        "tube_minor": {
+          "type": "number"
+        },
+        "graha_orb": {
+          "type": "number"
+        },
+        "fog_cap_day": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fog_cap_night": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "azimuth_offset_deg": {
+          "type": "number"
+        },
+        "fog_top_share": {
+          "type": "number"
+        },
+        "halo_day": {
+          "type": "number"
+        },
+        "halo_night": {
+          "type": "number"
         }
       }
     }

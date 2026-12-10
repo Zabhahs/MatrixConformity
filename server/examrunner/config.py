@@ -61,6 +61,9 @@ class Config:
     static_places_file: str = None
     jyotish_drv: str = None
     jyotish_ephe: str = None
+    astrolog: str = None               # headless Astrolog for the chart sphere (scene.armillary); unset: none
+    astrolog_ephe: str = None          # its ephemeris directory (default modules/astrofait)
+    sphere_cache: str = None           # computed chart spheres, one file per birth (default <data dir>/spheres)
     consistency_decisions: str = None
     borderline_auto: bool = True
     data_dir: str = None
@@ -97,6 +100,9 @@ class Config:
             static_places_file=os.environ.get("MC_STATIC_PLACES") or None,
             jyotish_drv=os.environ.get("MC_JYOTISH_DRV") or None,
             jyotish_ephe=os.environ.get("MC_JYOTISH_EPHE") or None,
+            astrolog=os.environ.get("MC_ASTROLOG") or None,
+            astrolog_ephe=os.environ.get("MC_ASTROLOG_EPHE") or None,
+            sphere_cache=path("MC_SPHERE_CACHE", "spheres"),
             consistency_decisions=os.environ.get("MC_CONSISTENCY_DECISIONS") or None,
             borderline_auto=_flag("MC_BORDERLINE_AUTO", True),
             data_dir=data,

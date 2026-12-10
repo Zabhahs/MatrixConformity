@@ -17,6 +17,12 @@ SERVER = os.path.dirname(HERE)
 REPO = os.path.dirname(SERVER)
 PLACES = os.path.join(HERE, "fixtures", "places.json")
 STUB_DRV = os.path.join(REPO, "modules", "jyotish", "stub", "drv_stub.py")
+# The headless Astrolog for the chart sphere (modules/visualizer/astrofait/build.sh), when it is built.
+_BUILT = os.path.join(REPO, "modules", "visualizer", "astrofait", "build", "astrolog")
+ASTROLOG = os.environ.get("MC_ASTROLOG") or (_BUILT if os.path.isfile(_BUILT) else None)
+NO_ASTROLOG = ("headless Astrolog not built: run modules/visualizer/astrofait/build.sh (or set MC_ASTROLOG) "
+               "to check the real chart sphere in the scene")
+SPHERE_SAMPLE = os.path.join(REPO, "modules", "visualizer", "astrofait", "sphere.sample.json")
 GOOGLE_JWKS = "https://keys.test/google"
 APPLE_JWKS = "https://keys.test/apple"
 
@@ -76,6 +82,8 @@ def config(tmp, dev_login=True, jyotish=True):
                public_url="http://test.local")
     if jyotish:
         c.jyotish_drv, c.jyotish_ephe = STUB_DRV, "unused"
+    c.astrolog = ASTROLOG  # None: scene.armillary is null
+    c.sphere_cache = os.path.join(tmp, "spheres")
     c.providers["google"] = Provider(
         id="google", name="Google", client_id="google-client", client_secret="google-secret",
         issuer=("https://accounts.google.com", "accounts.google.com"), jwks_uri=GOOGLE_JWKS,

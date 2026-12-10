@@ -14,7 +14,10 @@ z = -r sin(alt) with azimuth 0 = north, 90 = east (xdevice.cpp:2239-2254, data.c
 callers pass negative alt for points above the horizon (the zenith label is drawn at alt -90,
 xdevice.cpp:2512-2517), so +z is up.
 
-Example (Astrolog built headless, see docs/visualizer/astrofait-render.md):
+Library: parse_text() / parse() and convert() are what sphere.py (the per-subject chart sphere the
+server puts in scene.armillary) runs; this file is also the command-line converter.
+
+Example (Astrolog built headless by build.sh, see docs/visualizer/astrofait-render.md):
   astrolog -qa 1 1 1990 12:00 8W 122.3W 47.6N -s Lahiri -c 14 \
       -R0 Sun Moon Mercury Venus Mars Jupiter Saturn Node South Ascendant Midheaven \
       -XX -X3 -Xo sphere.dw
@@ -37,11 +40,12 @@ SIGNS = ["Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya", "Tula", "Vr
 DIRS = ["N", "E", "S", "W", "Zenith", "Nadir"]  # xdevice.cpp:2497-2518, rgszDir order
 
 
-def parse(path):
+def parse_text(text):
+    """Daedalus wireframe text -> [(colour, (x1, y1, z1), (x2, y2, z2))]."""
     segs, colour = [], "White"
-    with open(path) as f:
-        lines = f.read().split("\n")
-    assert lines[0].strip() == "DW#", "not a Daedalus wireframe"
+    lines = text.split("\n")
+    if not lines or lines[0].strip() != "DW#":
+        raise ValueError("not a Daedalus wireframe")
     for ln in lines[2:]:
         p = ln.split()
         if not p:
@@ -55,8 +59,17 @@ def parse(path):
                 colour = p[0]
             continue
         v = [int(t) for t in p]
+        if len(v) != 6:
+            raise ValueError("wireframe line with %d numbers, expected 6" % len(v))
         segs.append((colour, tuple(v[:3]), tuple(v[3:])))
+    if not segs:
+        raise ValueError("empty wireframe")
     return segs
+
+
+def parse(path):
+    with open(path) as f:
+        return parse_text(f.read())
 
 
 def norm(p):
@@ -81,24 +94,20 @@ def is_octahedron(run, i):
     return (a[0], a[1], a[2] + r), r
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("dw")
-    ap.add_argument("out")
-    ap.add_argument("--objects", nargs="+", required=True,
-                    help="names of the drawn objects in Astrolog's object order")
-    ap.add_argument("--no-align", action="store_true", help="keep Astrolog's azimuth, do not turn the Asc to east")
-    ap.add_argument("--keep-glyphs", action="store_true", help="also write the stroke glyphs (horizontal-plane vector text)")
-    ap.add_argument("--lon", nargs="*", default=[], metavar="NAME=DEG",
-                    help="sidereal longitudes of drawn objects (e.g. from the Jyotish engine JSON); with two or more "
-                         "the ecliptic frame is fitted, every object is checked, and zodiac segments get a sign index")
-    ap.add_argument("--lat", type=float, default=None, help="birth latitude, for the celestial pole vector")
-    ap.add_argument("--digits", type=int, default=4, help="decimals kept in coordinates")
-    A = ap.parse_args()
+def convert(segs, objects, lons=None, lat=None, digits=4, align=True, keep_glyphs=False):
+    """Parsed wireframe segments (parse / parse_text) -> the sphere object (see the module docstring).
 
-    segs = parse(A.dw)
+    objects: names of the drawn objects in Astrolog's object order; lons: {name: sidereal longitude}
+    for the ecliptic fit and the longitude check; lat: birth latitude, for the celestial pole;
+    align: turn the sphere so the Asc marker lies due east. Raises ValueError on a wireframe that is
+    not a chart sphere with these objects."""
+    names = list(objects)
+    lons = dict(lons or {})
     # Sphere radius: the horizon is drawn first, at alt 0.
-    zr = sorted(norm(s[1]) for s in segs[:300] if s[0] == "White")[150]
+    white = sorted(norm(s[1]) for s in segs[:300] if s[0] == "White")
+    if len(white) < 151:
+        raise ValueError("no horizon circle at the start of the wireframe: not a chart sphere (-XX -X3)")
+    zr = white[150]
     tol = max(4.0, 0.0015 * zr)  # integer rounding only; glyph strokes near the poles come close
 
     def on_sphere(p):
@@ -151,26 +160,25 @@ def main():
     # The last marker is the centre point (xdevice.cpp:2606).
     centre = markers.pop() if markers and markers[-1][0] == (0, 0, 0) else None
     obj_markers = markers
-    if len(obj_markers) != len(A.objects):
-        raise SystemExit(f"found {len(obj_markers)} object markers, --objects names {len(A.objects)}")
+    if len(obj_markers) != len(names):
+        raise ValueError(f"found {len(obj_markers)} object markers, objects names {len(names)}")
 
     # Align: turn about the vertical so the Asc marker sits due east.
     def to_frame(p, yaw=0.0):
         # Astrolog (x, y, z) -> visualizer (x=south, y=up, z=west), unit radius.
         x, y, z = p[0] / zr, p[2] / zr, p[1] / zr
         cy, sy = math.cos(yaw), math.sin(yaw)
-        d = A.digits
+        d = digits
         return (round(cy * x + sy * z, d), round(y, d), round(-sy * x + cy * z, d))
 
     yaw = 0.0
-    names = list(A.objects)
     asc_i = next((k for k, n in enumerate(names) if n.lower() in ("asc", "ascendant", "lagna")), None)
     asc_azimuth = None
     if asc_i is not None:
         ax, _, az = to_frame(obj_markers[asc_i][0])
         # azimuth in the visualizer frame, 0 = north (-x), 90 = east (-z)
         asc_azimuth = math.degrees(math.atan2(-az, -ax)) % 360
-        if not A.no_align:
+        if align:
             # rotate so (ax, az) maps to (0, -|.|): yaw = angle from current to east
             cur = math.atan2(az, ax)
             yaw = cur - math.atan2(-1.0, 0.0)
@@ -194,10 +202,6 @@ def main():
 
     # Ecliptic frame from two objects of known sidereal longitude: point(lon, beta) =
     # cos(beta) (cos(lon) X + sin(lon) Y) + sin(beta) P.
-    lons = {}
-    for item in A.lon:
-        n, v = item.split("=")
-        lons[n] = float(v)
     known = [(names.index(n), lons[n]) for n in names if n in lons]
     # Fit only from points that lie on the ecliptic by definition (latitude 0): Asc, Sun, nodes.
     on_ecl = [kl for kl in known if names[kl[0]].lower() in ("asc", "ascendant", "lagna", "sun", "rahu", "ketu", "node")]
@@ -234,7 +238,7 @@ def main():
             if n in lons:
                 lo, be = lonlat(to_frame(obj_markers[k][0], yaw))
                 err = (lo - lons[n] + 180) % 360 - 180
-                lon_check.append({"name": n, "given": lons[n], "from_wireframe": round(lo, 3), "error_deg": round(err, 3),
+                lon_check.append({"name": n, "given": round(lons[n], 6), "from_wireframe": round(lo, 3), "error_deg": round(err, 3),
                                   "beta_deg": round(be, 3)})
 
     groups = []
@@ -290,9 +294,9 @@ def main():
     else:
         notes.append(f"direction label runs: {len(dir_runs)} (expected 6); direction labels omitted")
 
-    objects = []
+    objs = []
     for k, (p, r, c) in enumerate(obj_markers):
-        objects.append({"name": names[k], "pos": list(to_frame(p, yaw)), "astrolog_colour": PALETTE.get(c, c),
+        objs.append({"name": names[k], "pos": list(to_frame(p, yaw)), "astrolog_colour": PALETTE.get(c, c),
                         "marker_radius": round(r / zr, 5)})
 
     out = {
@@ -304,7 +308,7 @@ def main():
         "colours": [None] * len(colours),
         "vertices": vertices,
         "groups": groups,
-        "objects": objects,
+        "objects": objs,
         "ecliptic": ecl,
         "longitude_check": lon_check,
         "celestial_pole": None,
@@ -313,26 +317,62 @@ def main():
     }
     for hexc, k in colours.items():
         out["colours"][k] = hexc
-    if A.lat is not None:
+    if lat is not None:
         # north celestial pole: north point (-x) raised by the latitude, then the same yaw
-        la = math.radians(A.lat)
+        la = math.radians(lat)
         x, y, z = -math.cos(la), math.sin(la), 0.0
         cy, sy = math.cos(yaw), math.sin(yaw)
         out["celestial_pole"] = [round(cy * x + sy * z, 6), round(y, 6), round(-sy * x + cy * z, 6)]
-    if A.keep_glyphs:
+    if keep_glyphs:
         out["glyph_strokes"] = [{"phase": r[0], "colour": PALETTE.get(r[1], r[1]),
                                  "segments": [[vid(a), vid(b)] for _, a, b in r[2]]} for r in glyph_runs]
-    with open(A.out, "w") as f:
+    return out
+
+
+def summary(out, nsegs_in=None, name="wireframe"):
+    """The converter's report: counts, the Asc alignment and the longitude check, as lines."""
+    nseg = sum(len(g["segments"]) for g in out["groups"])
+    lines = [f"{name}: {'' if nsegs_in is None else str(nsegs_in) + ' segments in, '}{nseg} sphere/aspect segments, "
+             f"{len(out['vertices'])} vertices, {len(out['objects'])} objects, {len(out['labels'])} labels; "
+             f"asc azimuth {out['asc_azimuth_deg']}, yaw {out['align_yaw_deg']}"]
+    lines += ["note: " + n for n in out["notes"]]
+    for c in out["longitude_check"]:
+        lines.append(f"  {c['name']:8s} lon given {c['given']:9.4f}  from wireframe {c['from_wireframe']:9.3f}  "
+                     f"error {c['error_deg']:+.3f}  beta {c['beta_deg']:+.2f}")
+    return lines
+
+
+def write(out, path):
+    with open(path, "w") as f:
         json.dump(out, f, separators=(",", ":"))
-    nseg = sum(len(g["segments"]) for g in groups)
-    print(f"{A.dw}: {len(segs)} segments in, {nseg} sphere/aspect segments, {len(vertices)} vertices, "
-          f"{len(objects)} objects, {len(labels)} labels, {len(glyph_runs)} glyph runs; "
-          f"asc azimuth {out['asc_azimuth_deg']}, yaw {out['align_yaw_deg']}")
-    for n in notes:
-        print("note:", n)
-    for c in lon_check:
-        print(f"  {c['name']:8s} lon given {c['given']:9.4f}  from wireframe {c['from_wireframe']:9.3f}  "
-              f"error {c['error_deg']:+.3f}  beta {c['beta_deg']:+.2f}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("dw")
+    ap.add_argument("out")
+    ap.add_argument("--objects", nargs="+", required=True,
+                    help="names of the drawn objects in Astrolog's object order")
+    ap.add_argument("--no-align", action="store_true", help="keep Astrolog's azimuth, do not turn the Asc to east")
+    ap.add_argument("--keep-glyphs", action="store_true", help="also write the stroke glyphs (horizontal-plane vector text)")
+    ap.add_argument("--lon", nargs="*", default=[], metavar="NAME=DEG",
+                    help="sidereal longitudes of drawn objects (e.g. from the Jyotish engine JSON); with two or more "
+                         "the ecliptic frame is fitted, every object is checked, and zodiac segments get a sign index")
+    ap.add_argument("--lat", type=float, default=None, help="birth latitude, for the celestial pole vector")
+    ap.add_argument("--digits", type=int, default=4, help="decimals kept in coordinates")
+    A = ap.parse_args(argv)
+    lons = {}
+    for item in A.lon:
+        n, v = item.split("=")
+        lons[n] = float(v)
+    segs = parse(A.dw)
+    try:
+        out = convert(segs, A.objects, lons=lons, lat=A.lat, digits=A.digits, align=not A.no_align,
+                      keep_glyphs=A.keep_glyphs)
+    except ValueError as e:
+        raise SystemExit(str(e))
+    write(out, A.out)
+    print("\n".join(summary(out, len(segs), A.dw)))
 
 
 if __name__ == "__main__":

@@ -4,7 +4,13 @@ The owner: "I want the UI design to be laid out in a very Frutiger Aero style."
 
 This document is the design system and screen specification for MatrixConformity's user
 interface. A clickable static prototype implements it: [`ui/prototype/index.html`](../../ui/prototype/index.html)
-(open it from disk; no build step, no network). Screenshots at 1440 × 900 and 390 × 844 are in
+(no build step, no network). Served over HTTP from the repository root
+(`python3 -m http.server` there, then `/ui/prototype/index.html`), the Soul view and the welcome
+porthole run the WebGL soul renderer on `modules/visualizer/renderer/scenes/sample_full.scene.json`;
+opened from disk, where the browser loads neither the renderer module nor the scene, they draw the
+2D view of the example chart. [`ui/prototype/live.html`](../../ui/prototype/live.html) is the same
+interface on the server API (`docs/modules/server.md`, "Live mode"), with the renderer on the
+subject's own scene. Screenshots at 1440 × 900 and 390 × 844 are in
 [`ui/prototype/screens/`](../../ui/prototype/screens/).
 
 | File | Content |
@@ -12,7 +18,8 @@ interface. A clickable static prototype implements it: [`ui/prototype/index.html
 | `ui/prototype/index.html` | Every screen, reachable by hash route |
 | `ui/prototype/css/aero.css` | Tokens, glass recipe, components, layout, modes (this document's CSS, in full) |
 | `ui/prototype/js/app.js` | Routing, exam runner, timeline scrubber, explain view, write-up, profile |
-| `ui/prototype/js/soul.js` | Placeholder soul viewport (Canvas 2D) |
+| `ui/prototype/js/soul.js` | The soul viewport: `Soul.mount` runs the WebGL soul renderer (`modules/visualizer/renderer`) and, where WebGL2 is missing, its Canvas 2D view, behind one controller |
+| `ui/prototype/live.html`, `js/live.js` | The interface on the server API (sign-in, birth data, exams, insights, write-up, soul, profile) |
 | `ui/prototype/js/data.js` | Content generated from the repository by `ui/prototype/build_data.py` |
 | `ui/prototype/fonts/` | Mukta (Ek Type), latin subset, four weights |
 
@@ -332,7 +339,7 @@ synthetic subject in `sample_full.json` (as of 2026-12-10); other states are des
 **Contents.** Hero: eyebrow, display headline, a short lede (the README's "multiple effective
 measurements of personal dimensionality" in plain words), four numbered steps, Begin (leaf) and
 "See a sample soul" (pearl). Beside it a porthole: a live, small soul in its tank with a
-reflection. Below, **How your data is used**: one row per input naming the module it feeds and
+reflection, drawn by the soul renderer (section 4.6) and disposed when the screen is left. Below, **How your data is used**: one row per input naming the module it feeds and
 the channel or output it drives, taken from `docs/OBJECTIVE.md` sections 2-5 and the module
 documents, and the profile rule (immutable, timestamped observations; retakes append). Continue
 to birth data.
@@ -456,14 +463,30 @@ leaf orb with a reflection, "saved as a new observation", links to the soul and 
 **Contents.**
 
 - **Viewport.** The tank: canvas, HUD chips for the as-of date and running dasha (top left),
-  Sound and Pause (top right), stage name (bottom left), the familiar's species
-  (bottom right). Tapping anything places a glowing probe ring and opens its explanation. Still
-  (PNG) and Loop (a short recording of the canvas) in the screen header. The prototype's
-  placeholder draws the example chart's sky (Meena dawn rim light, Saturn key light, Mars halo,
-  waxing crescent Moon up-right, Ketu's dark ring, Saturn's ghost ring on the horizon), a
+  Sound and Pause (top right), stage name and time of day ("Day sky", "Golden hour", "Night sky")
+  (bottom left), the familiar's species (bottom right). Tapping anything places a glowing probe
+  ring and opens its explanation: the renderer's `regionAt` names the part under the finger (form,
+  metal, familiar, sky, armillary, base), and the armillary opens the Sky channel. Still (PNG,
+  read from the frame the renderer has just drawn) and Loop (a short recording of the canvas) in
+  the screen header. The canvas runs the WebGL soul renderer (`modules/visualizer/renderer`,
+  `docs/visualizer/resolver.md`) on the scene: the struggle of the form at its emergence point,
+  the familiar, the metals, and the sky in real time over the observer's place, blue by day,
+  golden at sunrise and sunset and near-black teal at night, with the armillary (the chart's own
+  sphere) standing huge on the horizon behind the soul, red against the day and gold at night
+  (`implementation_plan.md`, "Contract"). The renderer is mounted while the screen shows and
+  disposed when it is left; it resizes with the tank. The timeline sets its emergence point:
+  the latest snapshot shows the scene's own point, an earlier one the point of that snapshot's
+  fidelity (stage by stage, the same thresholds as the stage track).
+- **The 2D view.** Where WebGL2 is missing, or the renderer or the scene cannot be loaded, the
+  same controller draws the scene in Canvas 2D (`Soul.create`): the real-time sky in the
+  renderer's palette and weights (the Sun's altitude from the device clock at the observer's
+  place; with no place known, the device's UTC offset gives the longitude at latitude 45°, as
+  in the renderer), the armillary as glowing rings on the horizon, red by day and gold at night, its
+  foot in the fog, the dasha halos, lagna rim light, Moon phase and Ketu from the scene, a
   translucent body that is pushed from inside, takes the shape of a figure, melts and shakes the
   melt off at rates set by fidelity, PS1-style vertex snapping and afterimage trails, and the
-  familiar (a white tigress lying in front of the soul, facing it, `familiar.md` section 10).
+  familiar lying in front of the soul, facing it. Without a scene it draws the example chart
+  (`skybox.md` section 10, `familiar.md` section 10).
 - **Emergence meter.** The stage name in large type ("figure"), the change since the previous
   snapshot in words ("Up from shake off since 2026-07-20"), the six-stage track with the stages
   reached filled and a marker inside the current one, and a one-line description of the stage
@@ -478,7 +501,8 @@ leaf orb with a reflection, "saved as a new observation", links to the soul and 
   sample's dasha balance and reproduce the engine's window (Saturn pratyantardasha
   2026-12-04 → 2027-02-06).
 - **Explain this.** A list of channels (texture and form, base colour, colour shift, rhythm,
-  sound, metal sheen, sky, clarity, familiar). Each shows the trace from dimension to parameter:
+  sound, metal sheen, sky, clarity, familiar). The sky channel names the time of day and the
+  armillary. Each shows the trace from dimension to parameter:
   for example base colour → key light Saturn mahadasha `#2e3a7a`, rim light lagna Meena
   `#8fb9b5`, accent Moon in Shatabhisha (lord Rahu); rhythm → SOI-R facets and the borderline
   coordinate as tubes with words, and how steady the pulse is at this stage; sound → anima stage
@@ -490,9 +514,20 @@ leaf orb with a reflection, "saved as a new observation", links to the soul and 
 
 **States.** No data (a membrane blob and a sky of 300 stars: "add birth data or take an exam");
 Jyotish only (membrane with a sharp sky, the case in `clarity-and-scene.md` 3.4); paused;
-reduced motion (the soul changes slowly, no pushes or twinkle, still frames on request); sound on
-(off by default, user-started); loop recording (toast while recording); WebGL unavailable (a still
-image with the explanation list).
+reduced motion (the renderer's clock runs at a fifth of real time; the 2D view also drops pushes
+and twinkle); sound on (off by default, user-started); loop recording (toast while recording);
+WebGL2 unavailable (the 2D view of the same scene, with the explanation list).
+
+**Live mode** (`live.html`). The same screen on the subject's own scene (`GET /api/me/scene`):
+the tank with its HUD (as-of date, running dasha lords, Pause, stage, time of day, familiar),
+Still and Loop, the emergence track with the stage's description, and Explain this with the
+channels the scene carries, in words: texture and form, base colour, colour shift, metal sheen,
+sky, armillary (the subject's chart sphere: what it is built from, its colour by day and night,
+its sidereal turn), clarity (each module's word, or "not measured yet"), familiar. Tapping the
+image opens the channel under the finger. The sky is real time over the birth place
+(`scene.sky.observer`); when the site already holds the browser's location permission, over where
+the device is instead. The app never asks for that permission. There is no timeline scrubber or
+sound in live mode: the API does not serve a dasha timeline or snapshot history.
 
 ### 4.7 Insights (`#/insights`)
 
@@ -577,7 +612,7 @@ form. **Your data.** Sources and observations, with links to manage them.
   Drop zones: Enter / Space.
 - **Reduced motion** (`prefers-reduced-motion` or the setting): no ambient bubbles, no ripples,
   no screen-entry animation, no auto-advance in the runner; the soul runs at a fifth of its speed
-  without pushes or twinkle and can be paused.
+  (the 2D view also without pushes or twinkle) and can be paused.
 - **Reduced transparency** (`prefers-reduced-transparency` or the setting): glass becomes solid
   `#f4fbff` / `#0b3550`, no backdrop blur, no ambient layer, no reflections.
 - **Forced colours.** Glass, buttons, options and orbs fall back to system colours with a
@@ -615,9 +650,7 @@ would read as settled.
   The prototype's sentences are built from the sample's values.
 - **Insights**: 7 rules are blocked until a module defines a value (the engine's `blocked` list; docs/modules/insights.md 11.4),
   so some readings cannot appear yet.
-- **The real renderer**: the viewport is a 2D stand-in; the visualizer's scene contract, maps and
-  shaders (`docs/visualizer/*.md`, `modules/visualizer/`) are not implemented. Loop export with
-  sound is not defined (the prototype records video only).
+- **Loop export with sound** is not defined (Loop records video only).
 - **Borderline**: coordinate formula, range and weights are undefined; values shown are the
   sample's synthetic ones.
 - **Birth place lookup** (geocoding to latitude, longitude and zone) has no specified service.

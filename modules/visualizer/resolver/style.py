@@ -3,6 +3,7 @@
 Static terms are resolved here; per-frame terms (pushes, melt progress, struggle state, motion
 velocity and definition) are left to the renderer, which reads the same parameters.
 """
+import copy
 import math
 import re
 
@@ -242,26 +243,16 @@ def run(ctx):
         s("style.push_width", round(st["push_width"] * (1.2 - 0.4 * force), 4), rule=22, inputs=["motion.demeanour.force"])
     if rec is not None:
         s("style.shake_jitter_mult", round(1.5 - rec, 4), rule=22, inputs=["motion.demeanour.recovery"])
-    # 32-40 atmosphere
-    kd = ((sky.get("light") or {}).get("key") or {}).get("dir") or [0.42, 0.57, -0.7]
-    n = math.sqrt(sum(x * x for x in kd)) or 1.0
-    elev = math.degrees(math.asin(clamp(kd[1] / n, -1, 1)))
-    golden = (1 - smoothstep(10, 25, elev)) if elev >= -2 else 0.0
-    night = 1 - smoothstep(-8, -2, elev)
+    # 32-40 atmosphere. The hour is the real one: the renderer blends style.time_of_day from the real
+    # Sun's altitude for sky.observer and the clock (rule 32); the dasha layers below apply on top.
+    s("style.time_of_day", copy.deepcopy(st["time_of_day"]), rule=32, inputs=[])
+    s("style.armillary", copy.deepcopy(st["armillary"]), rule=32, inputs=[])
     md = ctx.gv("jyotish.mahadasha")
     br = (((sky.get("graha") or {}).get(md) or {}).get("brightness")) if md else None
     clear = smoothstep(1.0, 1.5, br) if br is not None else 0.0
-    golden = max(golden, 0.8 * clear)
-    atime = "night" if night > 0.5 else ("golden" if golden > 0.5 else "day")
-    s("style.atmo_time", atime, rule=32, inputs=["sky.light.key.dir"])
-    s("style.atmo_key_elevation_deg", round(elev, 3), rule=32, inputs=["sky.light.key.dir"])
-    tod = t["time_of_day"][atime]
-    s("style.atmo_fog_far_colour", tod["fog_far"], rule=32, inputs=["sky.light.key.dir"])
-    s("style.atmo_fog_near_colour", tod["fog_near"], rule=32, inputs=["sky.light.key.dir"])
-    s("style.atmo_ambient_sky", tod["ambient_sky"], rule=32, inputs=["sky.light.key.dir"])
     over = clamp(0.9 * veil - 0.5 * clear)
     mist = 0.15 + 0.8 * veil
-    s("style.weather_overcast", round(over, 4), rule=34, inputs=["sky.saturn.veil"])
+    s("style.weather_overcast", round(over, 4), rule=34, inputs=["sky.saturn.veil"] + (["sky.graha"] if clear else []))
     s("style.weather_mist", round(mist, 4), rule=34, inputs=["sky.saturn.veil"])
     s("style.atmo_fog_height_falloff", round(st["atmo_fog_height_falloff"] * (1 - 0.6 * veil), 4), rule=34, inputs=["sky.saturn.veil"])
     s("style.atmo_sun_intensity", round(st["atmo_sun_intensity"] * (1 - 0.7 * over), 4), rule=34, inputs=["style.weather_overcast"])
@@ -278,18 +269,10 @@ def run(ctx):
     if hg.get("colour"):
         s("style.fog_glow", {"colour": hg["colour"], "intensity": hg.get("intensity", 0), "dir": [0, 0, -1]}, rule=37,
           inputs=["sky.horizon_glow.colour"])
-    if atime == "night":
-        acc = (sky.get("light") or {}).get("accent") or {}
-        ill = (sky.get("moon") or {}).get("illumination", 1.0)
-        s("style.atmo_sun_colour", _mix(acc.get("colour") or "#b8c8e0", "#b8c8e0", 1 - ill), rule=38, inputs=["sky.light.accent.colour"])
-        s("style.atmo_sun_intensity", round(0.35 * ill, 4), rule=38, inputs=["sky.moon.illumination"])
-        s("style.atmo_fog_far_colour", "#10202a", rule=38, inputs=[])
-        s("style.weather_mote_count", 60, rule=38, inputs=[])
     s("style.weather_wind", [round(0.2 + 0.6 * (mo.get("instability") or 0), 4), round(0.05 * (1 + 2 * flick), 4)], rule=39,
       inputs=["motion.instability", "sky.light.key.flicker"])
     s("style.weather_ember_count", int(round(150 * max(mo.get("heat") or 0, 0.5 * flick))), rule=39, inputs=["motion.heat"])
-    s("style.figure_exposure", round(stage_row.get("figure_exposure_day", 0.55) + (1.0 - stage_row.get("figure_exposure_day", 0.55)) * night, 4),
-      rule=40, inputs=["clarity.emergence_stage"])
+    s("style.figure_exposure", round(stage_row.get("figure_exposure_day", 0.55), 4), rule=40, inputs=["clarity.emergence_stage"])
     s("style.post_rays_trail_catch", round(0.6 * st["trail_gain"], 4), rule=40, inputs=[])
     # 41-42 familiar
     fam = ctx.scene.get("familiar") or {}

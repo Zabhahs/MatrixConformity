@@ -261,6 +261,21 @@ export const M4 = {
     o[12] = t[0]; o[13] = t[1]; o[14] = t[2];
     return o;
   },
+  // rotation by angle (radians, right-handed) about a unit axis
+  rotAxis(axis, angle) {
+    const [x, y, z] = norm(axis), c = Math.cos(angle), s = Math.sin(angle), t = 1 - c, o = M4.ident();
+    o[0] = t * x * x + c; o[1] = t * x * y + s * z; o[2] = t * x * z - s * y;
+    o[4] = t * x * y - s * z; o[5] = t * y * y + c; o[6] = t * y * z + s * x;
+    o[8] = t * x * z + s * y; o[9] = t * y * z - s * x; o[10] = t * z * z + c;
+    return o;
+  },
+  // translation and uniform scale
+  ts(t, s) {
+    const o = M4.ident();
+    o[0] = o[5] = o[10] = s;
+    o[12] = t[0]; o[13] = t[1]; o[14] = t[2];
+    return o;
+  },
   invert(m) {
     const inv = new Float32Array(16);
     inv[0] = m[5] * m[10] * m[15] - m[5] * m[11] * m[14] - m[9] * m[6] * m[15] + m[9] * m[7] * m[14] + m[13] * m[6] * m[11] - m[13] * m[7] * m[10];

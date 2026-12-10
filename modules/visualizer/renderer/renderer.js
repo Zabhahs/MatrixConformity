@@ -16,7 +16,7 @@
 import { Program, Target, Mesh, M4, FULLSCREEN_VS, withDefines, texture, hexToLinear, norm, cross, dot, sub, add, scale } from "./gl.js";
 import {
   icosphere, levelForBudget, formShape, blobRadius, radialMesh, innerFigure, familiarMesh,
-  terrainMesh, plinthMesh, mistCards, hashStr, rng, noise3, TriBuilder,
+  terrainField, terrainMesh, plinthMesh, mistCards, armillaryMesh, hashStr, rng, noise3, TriBuilder,
 } from "./geometry.js";
 
 export const STAGES = ["membrane", "struggle", "melt", "shake_off", "figure", "manifest"];
@@ -41,6 +41,163 @@ function get(obj, path, def) {
   }
   return o == null ? def : o;
 }
+
+// ------------------------------------------------------------------ the real hour
+
+// style.time_of_day defaults (maps/style.json carries the same; the scene's values win key by key)
+export const TIME_OF_DAY = {
+  day: {
+    sky_zenith: "#2f6fb0", sky_horizon: "#9cc3dc", fog_near: "#6f93a6", fog_mid: "#86a9bd", fog_far: "#b7d0de",
+    ambient_sky: "#8fb4d0", ambient_ground: "#2a2c22", key_colour: "#fff4e0", key_intensity: 2.2,
+    bloom_strength: 0.35, rays_strength: 0.5, exposure: -0.35, figure_exposure: 0.6, star_visibility: 0,
+  },
+  golden: {
+    sky_zenith: "#2a3f6a", sky_horizon: "#e0a070", fog_near: "#4d6b6b", fog_mid: "#738f99", fog_far: "#e6b37a",
+    ambient_sky: "#59808c", ambient_ground: "#1f211a", key_colour: "#ffb070", key_intensity: 2.0,
+    bloom_strength: 0.45, rays_strength: 0.9, exposure: -0.25, figure_exposure: 0.75, star_visibility: 0.25,
+  },
+  night: {
+    sky_zenith: "#03060c", sky_horizon: "#0b1a22", fog_near: "#08151a", fog_mid: "#0f2229", fog_far: "#142c35",
+    ambient_sky: "#1a2a36", ambient_ground: "#07090a", key_colour: "#8fa8c8", key_intensity: 0.35,
+    bloom_strength: 0.65, rays_strength: 0.8, exposure: 0.0, figure_exposure: 1.0, star_visibility: 1,
+  },
+};
+
+// style.armillary defaults
+export const ARMILLARY = {
+  colour_day: "#b3261e", colour_night: "#e8b44a", emissive_day: 1.2, emissive_night: 3.0,
+  distance: 320, radius: 140, centre_elevation_deg: 8, spin: "sidereal", breath_hz: 0.08, breath_depth: 0.12,
+  tube_sides: 5, tube_major: 0.012, tube_minor: 0.005, graha_orb: 0.03, fog_cap_day: 0.7, fog_cap_night: 0.55,
+  // renderer additions (not yet in the contract table): bearing of the centre from the camera's
+  // forward axis (negative: to the left), the share of the fog cap still veiling the top (the base
+  // carries the full cap), and the strength of the glow it sheds into the fog by day and at night
+  azimuth_offset_deg: -18, fog_top_share: 0.55, halo_day: 0.06, halo_night: 0.7,
+};
+
+const SUN_REFRESH_MS = 30000;
+const TERRAIN_OUTER = 800;      // the ridgelines reach this far; the far plane lies beyond
+const FAR_PLANE = 1200;
+// HDR radiance of the armillary's glow per unit of style.armillary.emissive_* (the tubes are a few
+// internal pixels wide, so the glow must stand well above the bloom threshold to bloom at all)
+const ARM_GLOW_DAY = 0.8, ARM_GLOW_NIGHT = 2.6;
+const ARM_RAYS_CATCH = 0.22;
+const NIGHT_MOTES = 60;         // dust motes at night (maps/style.json, time of day)
+const MOTE_PX = 2.5;            // a mote's size in internal pixels (2x2 after the PS1 snap)
+const BLOOM_WIDEN = 1.5;        // at night: level i weighs 1 + 1.5 i before normalising
+const CAM_AIM_Y = 0.4;     // share of the armillary's glow that streams into the god rays
+const RAYS_BASE = 0.6;          // maps/style.json post_rays_strength default: the scene's ratio to it carries the dasha boost
+const SKY_GAIN_ZENITH = 1.6, SKY_GAIN_HORIZON = 1.4;
+
+function validObserver(o) {
+  return o && isNum(o.lat) && isNum(o.lon) ? { lat: clamp(o.lat, -90, 90), lon: ((o.lon + 540) % 360) - 180 } : null;
+}
+const RAD = Math.PI / 180;
+const isHex = (v) => typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v);
+
+// Julian day of a Date.
+export function julianDay(date) { return date.getTime() / 86400000 + 2440587.5; }
+
+// Greenwich mean sidereal time, degrees.
+export function gmstDeg(date) {
+  const d = julianDay(date) - 2451545.0;
+  return (((280.46061837 + 360.98564736629 * d) % 360) + 360) % 360;
+}
+
+// The Sun's position for a place and moment: NOAA's solar position algorithm (the spreadsheet
+// version of Meeus), with its refraction correction. lat, lon in degrees (east +).
+// Returns { altitude, azimuth } in degrees, azimuth clockwise from north.
+export function solarPosition(date, lat, lon) {
+  const jd = julianDay(date);
+  const T = (jd - 2451545.0) / 36525;
+  const L0 = (((280.46646 + T * (36000.76983 + T * 0.0003032)) % 360) + 360) % 360;
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const Mr = M * RAD;
+  const C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * Mr) * (0.019993 - 0.000101 * T)
+    + Math.sin(3 * Mr) * 0.000289;
+  const omega = 125.04 - 1934.136 * T;
+  const lambda = L0 + C - 0.00569 - 0.00478 * Math.sin(omega * RAD);
+  const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+  const eps = eps0 + 0.00256 * Math.cos(omega * RAD);
+  const decl = Math.asin(Math.sin(eps * RAD) * Math.sin(lambda * RAD));
+  const y = Math.tan((eps / 2) * RAD) ** 2;
+  const L0r = L0 * RAD;
+  const eqTime = (4 / RAD) * (y * Math.sin(2 * L0r) - 2 * e * Math.sin(Mr) + 4 * e * y * Math.sin(Mr) * Math.cos(2 * L0r)
+    - 0.5 * y * y * Math.sin(4 * L0r) - 1.25 * e * e * Math.sin(2 * Mr));                       // minutes
+  const utcMin = ((date.getTime() / 60000) % 1440 + 1440) % 1440;
+  const tst = (((utcMin + eqTime + 4 * lon) % 1440) + 1440) % 1440;                            // true solar time
+  const ha = (tst / 4 - 180) * RAD;                                                           // hour angle
+  const latR = lat * RAD;
+  const cosZ = clamp(Math.sin(latR) * Math.sin(decl) + Math.cos(latR) * Math.cos(decl) * Math.cos(ha), -1, 1);
+  const zen = Math.acos(cosZ);
+  let az;
+  const den = Math.cos(latR) * Math.sin(zen);
+  if (Math.abs(den) > 0.001) {
+    const a = clamp((Math.sin(latR) * Math.cos(zen) - Math.sin(decl)) / den, -1, 1);
+    az = 180 - Math.acos(a) / RAD;
+    if (ha > 0) az = -az;
+  } else az = lat > 0 ? 180 : 0;
+  az = ((az % 360) + 360) % 360;
+  let alt = 90 - zen / RAD;
+  // atmospheric refraction (NOAA)
+  const te = Math.tan(alt * RAD);
+  let refr = 0;
+  if (alt > 85) refr = 0;
+  else if (alt > 5) refr = 58.1 / te - 0.07 / te ** 3 + 0.000086 / te ** 5;
+  else if (alt > -0.575) refr = 1735 + alt * (-518.2 + alt * (103.4 + alt * (-12.79 + alt * 0.711)));
+  else refr = -20.774 / te;
+  alt += refr / 3600;
+  return { altitude: alt, azimuth: az };
+}
+
+// Altitude and azimuth to a direction in the visualizer frame (+y up, north -x, east -z, south +x).
+export function horizonVector(altDeg, azDeg) {
+  const a = altDeg * RAD, z = azDeg * RAD;
+  return [-Math.cos(z) * Math.cos(a), Math.sin(a), -Math.sin(z) * Math.cos(a)];
+}
+
+// Weights of the three palettes from the Sun's altitude (degrees).
+export function hourWeights(alt) {
+  const night = 1 - smooth(-8, -2, alt);
+  const day = smooth(8, 18, alt);
+  return { day, golden: Math.max(0, 1 - night - day), night };
+}
+
+// style.time_of_day merged over the defaults, key by key. Accepts {day, golden, night} of keys
+// (the contract) or {key: {day, golden, night}} / {key: [day, golden, night]}.
+export function timeOfDayTable(src) {
+  const out = { day: { ...TIME_OF_DAY.day }, golden: { ...TIME_OF_DAY.golden }, night: { ...TIME_OF_DAY.night } };
+  if (!src || typeof src !== "object") return out;
+  const ok = (k, v) => (typeof TIME_OF_DAY.day[k] === "string" ? isHex(v) : isNum(v));
+  for (const h of ["day", "golden", "night"]) {
+    const row = src[h];
+    if (row && typeof row === "object" && !Array.isArray(row)) for (const k in TIME_OF_DAY.day) if (ok(k, row[k])) out[h][k] = row[k];
+  }
+  for (const k in TIME_OF_DAY.day) {
+    const v = src[k];
+    if (Array.isArray(v) && v.length === 3) ["day", "golden", "night"].forEach((h, i) => { if (ok(k, v[i])) out[h][k] = v[i]; });
+    else if (v && typeof v === "object") for (const h of ["day", "golden", "night"]) if (ok(k, v[h])) out[h][k] = v[h];
+  }
+  return out;
+}
+
+// One blended palette: colours mixed in linear light, numbers weighted.
+function blendHour(table, w) {
+  const out = {};
+  for (const k in TIME_OF_DAY.day) {
+    if (typeof TIME_OF_DAY.day[k] === "string") {
+      const c = [0, 0, 0];
+      for (const h of ["day", "golden", "night"]) {
+        const l = hexToLinear(table[h][k]);
+        c[0] += l[0] * w[h]; c[1] += l[1] * w[h]; c[2] += l[2] * w[h];
+      }
+      out[k] = c;
+    } else out[k] = table.day[k] * w.day + table.golden[k] * w.golden + table.night[k] * w.night;
+  }
+  return out;
+}
+
+const mix3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
 const SKY_FS = `#version 300 es
 precision highp float;
@@ -74,6 +231,13 @@ uniform float u_starSeed;
 uniform float u_detail;
 uniform float u_veil;
 uniform float u_time;
+uniform vec3 u_sunDir;        // the real Sun (toward it)
+uniform vec3 u_sunDisc;       // its disc radiance (0 below the horizon)
+uniform vec3 u_sunGlow;       // the bright sky around it
+uniform float u_starVis;      // style.time_of_day.<t>.star_visibility
+uniform float u_grahaVis;     // the chart's grahas: faint by day, full at night
+uniform float u_overcast;     // style.weather_overcast (the saturn veil)
+uniform vec3 u_overcastCol;   // the grey the overcast pulls the sky toward
 
 float hash31(vec3 p) {
     p = fract(p * vec3(0.1031, 0.1030, 0.0973) + u_starSeed);
@@ -85,7 +249,7 @@ void main() {
     vec4 wp = u_invViewProj * vec4(v_uv * 2.0 - 1.0, 1.0, 1.0);
     vec3 d = normalize(wp.xyz / wp.w - u_cameraPos);
     float up = d.y;
-    vec3 c = mix(u_horizon, u_zenith, smoothstep(-0.05, 0.6, up));
+    vec3 c = mix(u_horizon, u_zenith, smoothstep(-0.02, 0.38, up));
 
     // stars: one candidate per cell of a 3D grid on the unit sphere
     vec3 g = d * 90.0;
@@ -95,7 +259,7 @@ void main() {
         vec3 sp = cell + 0.2 + 0.6 * vec3(hash31(cell + 1.7), hash31(cell + 3.1), hash31(cell + 5.3));
         float dd = length(g - sp);
         float tw = 0.75 + 0.25 * sin(u_time * (1.0 + 4.0 * h / max(u_starP, 1e-4)) + h * 40.0);
-        c += vec3(0.9, 0.92, 1.0) * smoothstep(0.32, 0.0, dd) * (0.4 + 1.6 * h / max(u_starP, 1e-4)) * tw * u_detail;
+        c += vec3(0.9, 0.92, 1.0) * smoothstep(0.32, 0.0, dd) * (0.4 + 1.6 * h / max(u_starP, 1e-4)) * tw * u_detail * u_starVis;
     }
 
     // the ecliptic band and its 27 nakshatra segments
@@ -126,13 +290,19 @@ void main() {
         if (i >= u_gCount) break;
         float a = acos(clamp(dot(d, u_gDir[i].xyz), -1.0, 1.0));
         float disc = smoothstep(u_gDir[i].w, u_gDir[i].w * 0.7, a);
-        c += u_gGlow[i].rgb * exp(-pow(a / max(u_gGlow[i].w, 1e-3), 2.0)) * 0.5;
-        c = mix(c, u_gDisc[i].rgb, disc * u_gDisc[i].a);
+        c += u_gGlow[i].rgb * exp(-pow(a / max(u_gGlow[i].w, 1e-3), 2.0)) * 0.5 * u_grahaVis;
+        c = mix(c, u_gDisc[i].rgb, disc * u_gDisc[i].a * u_grahaVis);
     }
+
+    // the real Sun: a bright sky about it and its disc
+    float sa = acos(clamp(dot(d, normalize(u_sunDir)), -1.0, 1.0));
+    c += u_sunGlow * (0.7 * exp(-pow(sa / 0.14, 2.0)) + 0.3 * exp(-sa / 0.6));
+    c = mix(c, u_sunDisc, smoothstep(0.011, 0.008, sa) * step(0.001, dot(u_sunDisc, vec3(1.0))));
+    c = mix(c, u_overcastCol, u_overcast * 0.6 * smoothstep(-0.1, 0.4, up));
 
     if (up < 0.0) c *= mix(1.0, u_belowDim, smoothstep(0.0, -0.2, up));
     c *= 1.0 - 0.5 * u_veil;
-    o_colour = vec4(c, 1.0);
+    o_colour = vec4(c, 0.0);      // alpha is the landmark mask: 0 for the sky
 }
 `;
 
@@ -186,11 +356,19 @@ export class SoulRenderer {
     this.playing = false;
     this.emergence = null;      // null: the scene's own point
     this.frameNo = 0;
+    // the real hour: opts.clock() (default: now) and the observer (opts.observer, else
+    // scene.sky.observer, else a longitude from the device's UTC offset at latitude 45)
+    this.clock = typeof opts.clock === "function" ? opts.clock : () => new Date();
+    this.observerOverride = validObserver(opts.observer);
+    this.sun = null;
+    this.sunAt = -Infinity;
+    this.view = null;
     this._buildPrograms(shaders);
     this._defaults();
     this.meshes = {
       body: new Mesh(gl, true), membrane: new Mesh(gl, true), inner: new Mesh(gl, true),
       familiar: new Mesh(gl, true), halo: new Mesh(gl), terrain: new Mesh(gl), plinth: new Mesh(gl), mist: new Mesh(gl),
+      armFixed: new Mesh(gl), armCelestial: new Mesh(gl), motes: new Mesh(gl, true),
     };
     this.targets = null;
     this.res = null;
@@ -262,11 +440,102 @@ export class SoulRenderer {
     const ground = this.floorTop - (pl.height || 0.35);
     this.ground = ground;
     this.meshes.plinth.upload(plinthMesh(pl.sides || 8, pl.radius || 1.6, pl.height || 0.35, this.floorTop));
-    this.meshes.terrain.upload(terrainMesh(get(st, "world_terrain_grid", 40) * 2, clamp(get(st, "world_draw_distance", 70) * 2.2, 60, 180),
-      get(st, "world_hill_height", 5), get(st, "world_clearing_radius", 4), ground, this.seed % 97));
+    const size = clamp(get(st, "world_draw_distance", 70) * 2.2, 60, 180);
+    this.terrainSize = size;
+    this.terrainH = terrainField({
+      size, hill: get(st, "world_hill_height", 5), clearing: get(st, "world_clearing_radius", 4), floorY: ground, seed: this.seed % 97,
+    });
+    this.meshes.terrain.upload(terrainMesh(this.terrainH, get(st, "world_terrain_grid", 40) * 2, size, TERRAIN_OUTER));
     this.meshes.mist.upload(mistCards(get(st, "weather_mist_cards", 6), this.seed, ground));
+    this.todTable = timeOfDayTable(st.time_of_day);
     this._sky();
     this._metals();
+    this._armillary();
+    this.sun = null;
+  }
+
+  // ------------------------------------------------------------------ observer, hour, armillary
+
+  _now() {
+    const d = this.clock();
+    if (d instanceof Date && isFinite(d.getTime())) return d;
+    const n = new Date(d);
+    return isFinite(n.getTime()) ? n : new Date();
+  }
+
+  // The viewer's place: setObserver / opts.observer, else scene.sky.observer, else a longitude from
+  // the device's UTC offset (15 degrees per hour) at latitude 45.
+  observer() {
+    const o = this.observerOverride || validObserver(get(this.scene, "sky.observer", null));
+    if (o) return { lat: o.lat, lon: o.lon, derived: false };
+    const off = -this._now().getTimezoneOffset();
+    return { lat: 45, lon: clamp(off / 4, -180, 180), derived: true };
+  }
+
+  setObserver(o) {
+    this.observerOverride = validObserver(o);
+    this.sun = null;
+  }
+
+  // The real Sun for the observer and the clock, recomputed every 30 s.
+  hour(force = false) {
+    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+    if (!force && this.sun && now - this.sunAt < SUN_REFRESH_MS) return this.sun;
+    const date = this._now();
+    const obs = this.observer();
+    const sp = solarPosition(date, obs.lat, obs.lon);
+    this.sun = { date, observer: obs, altitude: sp.altitude, azimuth: sp.azimuth, dir: horizonVector(sp.altitude, sp.azimuth), w: hourWeights(sp.altitude) };
+    this.sunAt = now;
+    return this.sun;
+  }
+
+  timeOfDay() {
+    const h = this.hour();
+    return { sunAltitude: h.altitude, day: h.w.day, golden: h.w.golden, night: h.w.night };
+  }
+
+  // scene.armillary (the chart sphere) as tube meshes, or rings from sky.frame and the band axis.
+  _armillary() {
+    const sc = this.scene, st = sc.style || {};
+    const cfg = { ...ARMILLARY };
+    const src = st.armillary;
+    if (src && typeof src === "object") {
+      for (const k in ARMILLARY) {
+        const v = src[k];
+        if (typeof ARMILLARY[k] === "string" ? typeof v === "string" && v : isNum(v)) cfg[k] = v;
+      }
+    }
+    this.armCfg = cfg;
+    const sphere = sc.armillary && Array.isArray(sc.armillary.vertices) ? sc.armillary : null;
+    const birth = validObserver(get(sc, "sky.observer", null));
+    const lat = birth ? birth.lat : this.observer().lat;
+    const pole = sphere && Array.isArray(sphere.celestial_pole) && sphere.celestial_pole.length === 3
+      ? norm(sphere.celestial_pole) : norm([-Math.cos(lat * RAD), Math.sin(lat * RAD), 0]);
+    this.armPole = pole;
+    const m = armillaryMesh(sphere, {
+      major: cfg.tube_major, minor: cfg.tube_minor, sides: cfg.tube_sides, orb: cfg.graha_orb, pole, eclipticPole: this.skyU.u_bandN,
+    });
+    this.meshes.armFixed.upload(m.fixed);
+    this.meshes.armCelestial.upload(m.celestial);
+    this.armPick = m.pick;
+    this.armOrbs = m.orbs;
+    this.armTris = m.tris;
+    // the moment the sphere shows: its birth time when the scene gives one, else the start of the
+    // scene's as-of day (UTC); the celestial part turns from there at the sidereal rate
+    const t0 = Date.parse((sphere && (sphere.birth_utc || sphere.utc)) || "");
+    const asOf = Date.parse(String(sc.as_of || "").slice(0, 10) + "T00:00:00Z");
+    this.armEpoch = isFinite(t0) ? { date: new Date(t0), lon: birth ? birth.lon : null }
+      : { date: isFinite(asOf) ? new Date(asOf) : new Date(), lon: null };
+  }
+
+  // Sidereal turn of the celestial sphere since its epoch, radians about the pole (the sky turns
+  // westward: a negative right-handed rotation about the north celestial pole).
+  _armSpin(obs) {
+    if (this.armCfg.spin !== "sidereal") return 0;
+    const now = this._now();
+    const lonNow = obs.lon, lon0 = this.armEpoch.lon ?? obs.lon;
+    const deg = gmstDeg(now) + lonNow - (gmstDeg(this.armEpoch.date) + lon0);
+    return -(((deg % 360) + 360) % 360) * RAD;
   }
 
   _soulTexture(size) {
@@ -302,6 +571,18 @@ export class SoulRenderer {
       mist.set([255, 255, 255, Math.floor(a * 255)], (y * n + x) * 4);
     }
     this.worldTex = texture(gl, n, n, { data, wrap: gl.REPEAT });
+    // the land: earth, moss, grass and dry grass in patches, 16 colours, nearest
+    const GROUND = [[58, 46, 33], [74, 58, 40], [52, 70, 36], [66, 88, 42], [86, 104, 50], [104, 98, 58], [44, 56, 32], [92, 80, 54]];
+    const ground = new Uint8Array(n * n * 4);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const patch = 0.5 + 0.5 * noise3(x * 0.22, y * 0.22, 11);
+      const fine = 0.5 + 0.5 * noise3(x * 0.9, y * 0.9, 17);
+      const k = clamp(Math.floor((patch * 0.7 + fine * 0.3) * GROUND.length), 0, GROUND.length - 1);
+      const shade = 0.82 + 0.18 * Math.floor(fine * 2) ;
+      const c = GROUND[k];
+      ground.set([c[0] * shade, c[1] * shade, c[2] * shade, 255], (y * n + x) * 4);
+    }
+    this.groundTex = texture(gl, n, n, { data: ground, wrap: gl.REPEAT });
     this.mistTex = texture(gl, n, n, { data: mist, filter: gl.LINEAR, wrap: gl.REPEAT });
   }
 
@@ -593,6 +874,132 @@ export class SoulRenderer {
     return radii;
   }
 
+  // camera-facing specks, deterministic per scene: drift with style.weather_wind inside a box around
+  // the soul, bob gently, about MOTE_PX internal pixels across
+  _motes(n, t, eye, view, P, res, fovy) {
+    const b = new TriBuilder();
+    const R = rng(this.seed ^ 0x6d6f7465);
+    const right = [view[0], view[4], view[8]], up = [view[1], view[5], view[9]];
+    const wind = Array.isArray(P.weather_wind) ? P.weather_wind : [0.3, 0.05];
+    const box = 11, pxPerUnit = res[1] / (2 * Math.tan(fovy / 2));
+    const wrap = (x) => ((((x + box) % (2 * box)) + 2 * box) % (2 * box)) - box;
+    for (let i = 0; i < n; i++) {
+      const x0 = R() * 2 * box - box, z0 = R() * 2 * box - box, h = R() * 3.5, ph = R() * 6.283, sp = 0.6 + R() * 0.8;
+      const p = [wrap(x0 + wind[0] * t * sp), this.ground + 0.2 + h + 0.25 * Math.sin(t * 0.7 * sp + ph), wrap(z0 + wind[1] * t * sp + 0.15 * Math.sin(t * 0.3 + ph))];
+      const d = Math.hypot(p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]);
+      if (d < 0.6) continue;
+      const s = (MOTE_PX * 0.5 * d) / pxPerUnit;
+      const r = scale(right, s), u = scale(up, s);
+      b.quad(sub(sub(p, r), u), sub(add(p, r), u), add(add(p, r), u), add(sub(p, r), u), { edge: 0 });
+    }
+    return b.build();
+  }
+
+  // ------------------------------------------------------------------ picking
+
+  // What lies under a point of the page (client coordinates): 'familiar', 'form' (the soul's
+  // body), 'metal' (near the soul's silhouette, where the planetary sheen lives), 'armillary',
+  // 'base' (ground, plinth and hills: anything below the land's horizon), 'sky', or null when the
+  // point is off the picture or nothing has been drawn yet. Uses the last frame's geometry.
+  regionAt(clientX, clientY) {
+    const v = this.view;
+    if (!v || !this.scene) return null;
+    const canvas = this.canvas;
+    const rect = typeof canvas.getBoundingClientRect === "function" ? canvas.getBoundingClientRect() : { left: 0, top: 0, width: canvas.width, height: canvas.height };
+    if (!rect.width || !rect.height) return null;
+    const cx = (clientX - rect.left) * (canvas.width / rect.width);
+    const cy = canvas.height - (clientY - rect.top) * (canvas.height / rect.height);
+    const [dx, dy, dw, dh] = v.box;
+    if (cx < dx || cy < dy || cx > dx + dw || cy > dy + dh) return null;
+    const [W, H] = v.res;
+    const px = ((cx - dx) / dw) * W, py = ((cy - dy) / dh) * H;           // internal pixels, origin bottom-left
+    const project = (p) => {
+      const c = M4.xform(v.vp, [p[0], p[1], p[2], 1]);
+      return c[3] > 1e-4 ? [(c[0] / c[3] * 0.5 + 0.5) * W, (c[1] / c[3] * 0.5 + 0.5) * H, c[3]] : null;
+    };
+    const pxPerUnitAt = (w) => H / (2 * Math.tan(v.fovy / 2) * w);
+
+    // the familiar, then the soul: inside its silhouette is the form, the rim band is the metal
+    if (this.famModel && this.famG && hitMesh(this.famG.position, this.famModel, project, px, py, 1)) return "familiar";
+    const soulG = v.membraneW > v.bodyW && this.membraneG ? this.membraneG : this.bodyG;
+    const soulM = soulG === this.membraneG ? M4.ident() : v.bodyModel;
+    if (soulG) {
+      if (hitMesh(soulG.position, soulM, project, px, py, 0.82)) return "form";
+      if (hitMesh(soulG.position, soulM, project, px, py, 1.12)) return "metal";
+    }
+
+    // the view ray, and where it meets the land
+    const near = M4.xform(v.invVP, [(px / W) * 2 - 1, (py / H) * 2 - 1, -1, 1]);
+    const far = M4.xform(v.invVP, [(px / W) * 2 - 1, (py / H) * 2 - 1, 1, 1]);
+    const o = [near[0] / near[3], near[1] / near[3], near[2] / near[3]];
+    const dir = norm(sub([far[0] / far[3], far[1] / far[3], far[2] / far[3]], o));
+    const landT = this._landHit(o, dir);
+
+    // the armillary: near any of its lines or orbs, unless the land is in front
+    const arm = this._armillaryHit(v, project, pxPerUnitAt, px, py);
+    if (arm !== null && arm < landT) return "armillary";
+    if (landT < Infinity || dir[1] < 0) return "base";
+    return "sky";
+  }
+
+  // distance along a ray to the land (terrain height field, plinth top), or Infinity
+  _landHit(o, dir) {
+    if (!this.terrainH) return Infinity;
+    const pr = get(this.scene, "style.world_plinth.radius", 1.6) || 1.6;
+    if (dir[1] < -1e-4) {
+      const tp = (this.floorTop - o[1]) / dir[1];
+      if (tp > 0 && Math.hypot(o[0] + dir[0] * tp, o[2] + dir[2] * tp) < pr) return tp;
+    }
+    let t = 0.05, prev = 0;
+    while (t < TERRAIN_OUTER) {
+      const p = add(o, scale(dir, t));
+      if (Math.hypot(p[0], p[2]) > TERRAIN_OUTER) break;
+      if (p[1] < this.terrainH(p[0], p[2])) {
+        let a = prev, b = t;
+        for (let i = 0; i < 8; i++) {
+          const m = (a + b) / 2, q = add(o, scale(dir, m));
+          if (q[1] < this.terrainH(q[0], q[2])) b = m; else a = m;
+        }
+        return (a + b) / 2;
+      }
+      prev = t;
+      t += 0.05 + t * 0.02;
+    }
+    return Infinity;
+  }
+
+  // view depth (clip w) of the armillary part under (px, py), or null
+  _armillaryHit(v, project, pxPerUnitAt, px, py) {
+    if (!this.armPick) return null;
+    let best = null;
+    const test = (list, M) => {
+      for (const line of list) {
+        const q = line.pts.map((p) => project(M4.xform(M, [p[0], p[1], p[2], 1])));
+        const n = line.closed ? q.length : q.length - 1;
+        for (let i = 0; i < n; i++) {
+          const a = q[i], b = q[(i + 1) % q.length];
+          if (!a || !b) continue;
+          const tol = Math.max(3, line.r * v.armR * pxPerUnitAt((a[2] + b[2]) / 2) * 2 + 2);
+          const d = segDist(px, py, a, b);
+          if (d.dist < tol) {
+            const w = lerp(a[2], b[2], d.t);
+            if (best === null || w < best) best = w;
+          }
+        }
+      }
+    };
+    test(this.armPick.fixed, v.armFixedM);
+    test(this.armPick.celestial, v.armCelM);
+    for (const o of this.armOrbs || []) {
+      const M = o.fixed ? v.armFixedM : v.armCelM;
+      const c = project(M4.xform(M, [o.pos[0], o.pos[1], o.pos[2], 1]));
+      if (!c) continue;
+      const r = Math.max(4, o.r * v.armR * pxPerUnitAt(c[2]) * 1.5);
+      if (Math.hypot(px - c[0], py - c[1]) < r && (best === null || c[2] < best)) best = c[2];
+    }
+    return best;
+  }
+
   // ------------------------------------------------------------------ frame
 
   render(t, dt = 1 / 30) {
@@ -621,22 +1028,59 @@ export class SoulRenderer {
     const az = ((A[0] + Math.sin(t * 0.05) * 20 * Math.min(1, (P.cam_drift_deg_s || 1) / 2)) * Math.PI) / 180;
     const el = (A[1] * Math.PI) / 180;
     const eye = [Math.sin(az) * Math.cos(el) * dist, 0.1 + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist];
-    const at = [0, -0.05, 0];
+    // aimed a little above the soul's centre: the soul stands in the lower middle of the frame and
+    // the armillary towers over the horizon behind it
+    const at = [0, CAM_AIM_Y, 0];
     const view = M4.lookAt(eye, at, [0, 1, 0]);
-    const proj = M4.persp(((P.cam_fov_deg || 50) * Math.PI) / 180, W / H, 0.05, 200);
+    const fovy = ((P.cam_fov_deg || 50) * Math.PI) / 180;
+    const proj = M4.persp(fovy, W / H, 0.05, FAR_PLANE);
     const vp = M4.mul(proj, view);
     const invVP = M4.invert(vp);
 
-    // ---- lights
+    // ---- the hour: the real Sun's place for the observer and the clock, three palettes blended
+    const hour = this.hour();
+    const w = hour.w;
+    const tod = blendHour(this.todTable, w);
+    const overcast = clamp(P.weather_overcast ?? 0, 0, 1);
+
+    // ---- lights. By day and at golden hour the key is the Sun at its real direction (held a hair
+    // above the horizon as it sets, so the land is grazed rather than lit from below); at night
+    // it is the Moon (sky.light.accent.dir) scaled by its illumination. The key fades out across
+    // the middle of twilight, where it changes from one to the other.
     const L = get(sc, "sky.light", {});
-    const keyDir = norm(get(L, "key.dir", [0.3, 0.6, 0.7]));
-    const keyCol = hexToLinear(get(L, "key.colour", "#ffffff"), get(L, "key.intensity", 0.6) * 1.6);
-    const rimCol = hexToLinear(get(L, "rim.colour", "#8fb9b5"), get(L, "rim.intensity", 0.4) * 1.6);
     const accDir = norm(get(L, "accent.dir", [-0.5, 0.3, -0.5]));
-    const accCol = hexToLinear(get(L, "accent.colour", "#6b6f80"), get(L, "accent.intensity", 0.3) * 1.6);
-    const sunCol = hexToLinear(P.atmo_sun_colour || "#ffc98c", P.atmo_sun_intensity ?? 1.5);
+    const sunLit = norm([hour.dir[0], Math.max(hour.dir[1], 0.035), hour.dir[2]]);
+    const keyDir = w.night < 0.5 ? sunLit : accDir;
+    const illum = clamp(get(sc, "sky.moon.illumination", 1) ?? 1, 0, 1);
+    const flicker = clamp(get(L, "key.flicker", 0) || 0, 0, 1);
+    const flick = 1 + flicker * 0.35 * noise3(t * 2.3, 0.5, (this.seed % 17) + 0.5);
+    const keyI = tod.key_intensity * lerp(1, 0.15 + 0.85 * illum, w.night) * smooth(0, 0.3, Math.abs(w.night - 0.5))
+      * (1 - 0.7 * overcast) * flick;
+    const sunCol = scale(tod.key_colour, keyI);                     // radiance on the world
+    const keyCol = scale(sunCol, 0.45);                             // and on the soul (Gouraud)
+    const rimCol = hexToLinear(get(L, "rim.colour", "#8fb9b5"), get(L, "rim.intensity", 0.4) * 1.6);
+    const accCol = hexToLinear(get(L, "accent.colour", "#6b6f80"), get(L, "accent.intensity", 0.3) * 1.6 * (1 - 0.6 * w.night));
     const halo = hexToLinear(P.halo_colour || "#e0c36c");
     const selfLight = P.selflight ?? 0.4;
+    const fogMid = (() => {
+      const md = get(sc, "sky.dasha.md_halo", null);
+      return md && isHex(md.colour) ? mix3(tod.fog_mid, hexToLinear(md.colour), 0.15) : tod.fog_mid;
+    })();
+
+    // ---- the armillary: colour, glow and fog cap blended by the same weights; turning at the
+    // sidereal rate about the celestial pole; breathing
+    const AR = this.armCfg;
+    const aDay = w.day + 0.5 * w.golden, aNight = w.night + 0.5 * w.golden;
+    const armCol = add(scale(hexToLinear(AR.colour_day), aDay), scale(hexToLinear(AR.colour_night), aNight));
+    const armBreath = 1 + AR.breath_depth * Math.sin(t * AR.breath_hz * Math.PI * 2);
+    const armEmit = (AR.emissive_day * aDay * ARM_GLOW_DAY + AR.emissive_night * aNight * ARM_GLOW_NIGHT) * armBreath;
+    const armHalo = scale(armCol, (AR.halo_day * aDay + AR.halo_night * aNight) * armBreath);
+    const armFogCap = clamp(AR.fog_cap_day * aDay + AR.fog_cap_night * aNight, 0, 1);
+    const armEl = AR.centre_elevation_deg * RAD;
+    const armAz = AR.azimuth_offset_deg * RAD;
+    const armC = [AR.distance * Math.cos(armEl) * Math.sin(armAz), AR.distance * Math.sin(armEl), -AR.distance * Math.cos(armEl) * Math.cos(armAz)];
+    const armFixedM = M4.ts(armC, AR.radius);
+    const armCelM = M4.mul(armFixedM, M4.rotAxis(this.armPole, this._armSpin(hour.observer)));
 
     // ---- 1. shadow map from the key light
     const lightView = M4.lookAt(scale(keyDir, 25), [0, 0, 0], Math.abs(keyDir[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0]);
@@ -672,18 +1116,28 @@ export class SoulRenderer {
 
     // ---- 2. sky + world into the HDR scene buffer
     const voidC = hexToLinear(P.void_colour || "#07060c");
-    T.scene.bind([voidC[0], voidC[1], voidC[2], 1]);
+    T.scene.bind([voidC[0], voidC[1], voidC[2], 0]);
     gl.disable(gl.DEPTH_TEST);
     gl.depthMask(false);
     gl.bindVertexArray(this.emptyVao);
-    this.prog.sky.use().set({ ...this.skyU, u_invViewProj: invVP, u_cameraPos: eye, u_time: t, u_detail: get(sc, "clarity.sky_detail", 0.7) })
-      .tex({ u_naks: this.naksTex }, this.def);
+    const bgTint = clamp(get(sc, "sky.background.tint_amount", 0) || 0, 0, 1);
+    const sunAbove = smooth(-1.0, 1.0, hour.altitude);
+    this.prog.sky.use().set({
+      ...this.skyU, u_invViewProj: invVP, u_cameraPos: eye, u_time: t, u_detail: get(sc, "clarity.sky_detail", 0.7),
+      u_zenith: scale(mix3(tod.sky_zenith, this.skyU.u_zenith, bgTint), SKY_GAIN_ZENITH),
+      u_horizon: scale(mix3(tod.sky_horizon, this.skyU.u_horizon, bgTint), SKY_GAIN_HORIZON),
+      u_starVis: tod.star_visibility, u_grahaVis: lerp(0.3, 1, tod.star_visibility),
+      u_bandOpacity: this.skyU.u_bandOpacity * lerp(0.35, 1, tod.star_visibility),
+      u_sunDir: hour.dir, u_sunDisc: scale(tod.key_colour, 14 * sunAbove * (1 - 0.85 * overcast)),
+      u_sunGlow: scale(tod.key_colour, 0.55 * smooth(-6, 2, hour.altitude) * (1 - w.night) * (1 - 0.6 * overcast)),
+      u_overcast: overcast, u_overcastCol: scale(mix3(fogMid, tod.sky_horizon, 0.5), 1.2),
+    }).tex({ u_naks: this.naksTex }, this.def);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true);
     gl.depthFunc(gl.LESS);
-    const ambSky = hexToLinear(P.atmo_ambient_sky || "#7fa3b3", 0.55);
-    const ambGround = hexToLinear(P.atmo_ambient_ground || "#1f211a", 0.6);
+    const ambSky = scale(mix3(tod.ambient_sky, fogMid, overcast), 0.55);
+    const ambGround = scale(tod.ambient_ground, 0.6);
     const worldBase = {
       u_view: view, u_proj: proj, u_cameraPos: eye, u_internalRes: res, u_snapPx: P.snap_px ?? 1,
       u_objQuant: 0, u_lightSteps: 0, u_fogNear: 1000, u_fogFar: 2000, u_selfLight: 0, u_selfColour: [0, 0, 0],
@@ -694,20 +1148,39 @@ export class SoulRenderer {
       u_skyZenith: ambSky, u_skyGround: ambGround, u_figurePos: [0, 0, 0],
       u_figureLight: scale(halo, selfLight * 2.0), u_figureLightRadius: P.world_figure_light_radius ?? 2.5,
       u_mistScroll: P.weather_wind || [0.3, 0], u_emissive: 0, u_alphaCut: 0.5, u_mistCard: 0,
+      u_landmark: 0, u_ridgeFrom: 1e6, u_ridgeDark: 1, u_mote: 0,
     };
     const W0 = this.prog.world.use().set(worldBase);
     W0.set({ u_rimColour: scale(rimCol, 0.5) });
-    W0.set({ u_model: M4.ident(), u_albedoTint: [0.36, 0.42, 0.3] }).tex({ u_tex: this.worldTex, u_shadowMap: this.shadow.depth }, this.def);
+    W0.set({ u_model: M4.ident(), u_albedoTint: [0.62, 0.6, 0.55], u_ridgeFrom: this.terrainSize * 0.5, u_ridgeDark: 0.35 })
+      .tex({ u_tex: this.groundTex, u_shadowMap: this.shadow.depth }, this.def);
     this.meshes.terrain.draw();
-    W0.set({ u_albedoTint: [0.62, 0.6, 0.58] });
+    W0.set({ u_albedoTint: [0.62, 0.6, 0.58], u_ridgeFrom: 1e6, u_ridgeDark: 1 }).tex({ u_tex: this.worldTex, u_shadowMap: this.shadow.depth }, this.def);
     this.meshes.plinth.draw();
-    // mist cards: premultiplied, no depth write
+    // the armillary: far behind the soul, lit and glowing, PS1-snapped like the world
+    W0.set({ u_landmark: 1, u_model: armFixedM, u_albedoTint: armCol, u_emissive: armEmit, u_alphaCut: 0 });
+    this.meshes.armFixed.draw();
+    W0.set({ u_model: armCelM });
+    this.meshes.armCelestial.draw();
+    W0.set({ u_landmark: 0, u_model: M4.ident(), u_emissive: 0, u_alphaCut: 0.5 });
+    // mist cards: premultiplied, no depth write; the scene alpha (the landmark mask) is kept
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE);
     gl.depthMask(false);
     W0.set({ u_mistCard: 1, u_alphaCut: 0.0, u_albedoTint: [clamp((P.weather_mist ?? 0.3) * 1.5, 0, 1), 1, 1] })
       .tex({ u_tex: this.mistTex, u_shadowMap: this.shadow.depth }, this.def);
     this.meshes.mist.draw();
+    // dust motes: a few hundred 2-pixel specks drifting on the wind around the soul, catching the
+    // key light; style.weather_mote_count by day, thinning toward 60 at night
+    const moteN = Math.round(lerp(P.weather_mote_count ?? 160, NIGHT_MOTES, w.night));
+    if (moteN > 0) {
+      this.meshes.motes.upload(this._motes(moteN, t, eye, view, P, res, fovy));
+      gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
+      W0.set({ u_mote: 1, u_mistCard: 0, u_alphaCut: 0, u_model: M4.ident(),
+        u_albedoTint: add(scale(sunCol, 0.08), add(scale(ambSky, 0.25), scale(armHalo, 0.5))) });
+      this.meshes.motes.draw();
+      W0.set({ u_mote: 0 });
+    }
     gl.depthMask(true);
     gl.disable(gl.BLEND);
 
@@ -719,14 +1192,17 @@ export class SoulRenderer {
     this.prog.fog.use().set({
       u_invViewProj: invVP, u_cameraPos: eye, u_fogDensity: P.atmo_fog_density ?? 0.05,
       u_fogFalloff: P.atmo_fog_height_falloff ?? 0.3, u_fogBaseY: P.atmo_fog_base_y ?? this.ground,
-      u_fogNear: hexToLinear(P.atmo_fog_near_colour || "#5f7f7a"), u_fogMid: hexToLinear(P.atmo_fog_mid_colour || "#698294"),
-      u_fogFar: hexToLinear(P.atmo_fog_far_colour || "#c8d6d8"), u_fogMidDist: P.atmo_fog_mid_dist ?? 12,
+      u_fogNear: tod.fog_near, u_fogMid: fogMid, u_fogFar: tod.fog_far, u_fogMidDist: P.atmo_fog_mid_dist ?? 12,
       u_fogFarDist: P.atmo_fog_far_dist ?? 45, u_skyDist: P.world_draw_distance ?? 70, u_skyVeil: P.sky_veil ?? 0.4,
-      u_sunDir: keyDir, u_inscatter: hexToLinear(P.atmo_inscatter_colour || "#cc8a44", 0.8),
+      u_sunDir: keyDir,
+      u_inscatter: scale(mix3(hexToLinear(P.atmo_inscatter_colour || "#cc8a44"), tod.key_colour, 0.5), 0.8 * keyI / 2.2),
       u_inscatterPow: P.atmo_inscatter_power ?? 12, u_glowDir: fogGlow.dir || [0, 0, -1],
       u_glowColour: hexToLinear(fogGlow.colour || "#8fb9b5", fogGlow.intensity ?? 0.5),
       u_figurePos: [0, 0, 0], u_figureGlow: scale(halo, selfLight * (P.atmo_figure_scatter ?? 0.25)),
       u_figureGlowRadius: P.atmo_figure_scatter_radius ?? 1.8,
+      u_lmFogCap: armFogCap, u_lmSinkTop: this.ground + 0.22 * AR.radius, u_lmSinkBottom: this.ground - 0.02 * AR.radius,
+      u_lmBaseY: this.ground, u_lmTopY: armC[1] + AR.radius, u_lmTopShare: clamp(AR.fog_top_share, 0, 1),
+      u_lmCentre: armC, u_lmRadius: AR.radius, u_lmGlow: armHalo, u_lmHazeDark: 0.35 * aDay,
     }).tex({ u_scene: T.scene.tex[0], u_depth: T.scene.depth }, this.def);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -837,6 +1313,7 @@ export class SoulRenderer {
     gl.clear(gl.COLOR_BUFFER_BIT);
     const fam = sc.familiar || {};
     let famPos = null;
+    this.famModel = null;
     if (fam.present !== false && fam.body) {
       const homeTheta = isNum(fam.home_theta) ? fam.home_theta : 180;
       const circling = fam.behaviour === "circling" || get(fam, "frame.behaviour", "") === "circling";
@@ -848,10 +1325,12 @@ export class SoulRenderer {
       famPos = [Math.sin(ang) * R, this.floorTop, Math.cos(ang) * R * 0.8];
       const face = Math.atan2(-famPos[0], -famPos[2]);
       const s = 0.9 * (fam.scale || 0.8);
-      this.meshes.familiar.upload(familiarMesh(fam.body, tt, tt * 2.2));
+      this.famG = familiarMesh(fam.body, tt, tt * 2.2);
+      this.famModel = M4.trs(famPos, face, s);
+      this.meshes.familiar.upload(this.famG);
       const fstage = clamp(P.familiar_stage ?? e, 0, 5);
       soul.use().set(soulBase).set({
-        u_model: M4.trs(famPos, face, s), u_tint: hexToLinear(P.familiar_tint || fam.colour || "#f0f0f0"),
+        u_model: this.famModel, u_tint: hexToLinear(P.familiar_tint || fam.colour || "#f0f0f0"),
         u_scanPhase: P.familiar_scan_phase ?? 0.5, u_scanSpeed: P.familiar_scan_speed ?? -6,
         u_bandSpeed: P.familiar_band_speed ?? -0.13, u_layerGain: (fam.visibility ?? 0.8) * smooth(-0.5, 2, fstage + e * 0.2),
         u_melt: 0, u_scatter: 0, u_jitterBurst: 0, u_waver: 0, u_floorY: -100, u_selfLight: selfLight + 0.5, u_objQuant: Math.min(P.obj_quant ?? 256, 256),
@@ -895,6 +1374,9 @@ export class SoulRenderer {
       u_lift: P.grade_lift || [0, 0, 0], u_gamma: P.grade_gamma || [1, 1, 1], u_gain3: P.grade_gain || [1, 1, 1],
       u_saturation: P.grade_saturation ?? 1, u_colourBits: P.colour_bits ?? 5, u_dither: P.dither ?? 0.8,
       u_blackout: blackout, u_postFollows: 1,
+      // the stage's daytime gain, lifted by the hour's ratio to the day value (night 1.0 / day 0.6)
+      u_figureExposure: isNum(P.figure_exposure)
+        ? P.figure_exposure * (tod.figure_exposure / Math.max(this.todTable.day.figure_exposure, 1e-3)) : tod.figure_exposure,
     }).tex({
       u_scene: T.fog.tex[0], u_figure: T.figure.tex[0], u_hidden: T.hidden.tex[0], u_history: T.ping[prev][0],
       u_figureF: T.familiar.tex[0], u_historyF: T.ping[prev][1],
@@ -910,11 +1392,12 @@ export class SoulRenderer {
     const fwd = norm(sub(at, eye));
     T.rays.bind();
     this.prog.rays.use().set({
-      u_lightUV: lightUV, u_lightFacing: smooth(0, 0.3, dot(fwd, keyDir)), u_rayColour: sunCol,
+      u_lightUV: lightUV, u_lightFacing: smooth(0, 0.3, dot(fwd, keyDir)), u_rayColour: scale(tod.key_colour, 1.6),
       u_threshold: P.post_rays_threshold ?? 0.9, u_trailCatch: P.post_rays_trail_catch ?? 0.2,
-      u_density: P.post_rays_density ?? 0.85, u_decay: P.post_rays_decay ?? 0.965, u_exposure: P.post_rays_strength ?? 0.5,
-      u_mist: P.weather_mist ?? 0.3,
-    }).tex({ u_composite: composite, u_depth: T.scene.depth, u_trail: trail }, this.def);
+      u_density: P.post_rays_density ?? 0.85, u_decay: P.post_rays_decay ?? 0.965,
+      u_exposure: tod.rays_strength * ((P.post_rays_strength ?? RAYS_BASE) / RAYS_BASE),
+      u_mist: P.weather_mist ?? 0.3, u_landmarkCatch: ARM_RAYS_CATCH,
+    }).tex({ u_composite: composite, u_depth: T.scene.depth, u_trail: trail, u_landmark: T.fog.tex[0] }, this.def);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     const levels = clamp(Math.round(P.post_bloom_levels || 3), 1, 4);
@@ -940,15 +1423,20 @@ export class SoulRenderer {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
     this.prog.copy.use();
+    // at night the deeper (wider) levels weigh more, so the glow spreads into a broad soft halo
+    const wide = w.night * BLOOM_WIDEN;
+    let wsum = 0;
+    const lw = [];
+    for (let i = 0; i < levels; i++) { lw.push(1 + wide * i); wsum += lw[i]; }
     for (let i = 0; i < levels; i++) {
-      this.prog.copy.set({ u_gain: 1 / levels }).tex({ u_src: T.levels[i][0].tex[0] }, this.def);
+      this.prog.copy.set({ u_gain: lw[i] / wsum }).tex({ u_src: T.levels[i][0].tex[0] }, this.def);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     gl.disable(gl.BLEND);
 
     T.final.bind();
     this.prog.grade.use().set({
-      u_bloomStrength: (P.post_bloom_strength ?? 0.35) * (0.5 + (P.bloom ?? 0.3)), u_exposure: P.post_exposure ?? 0,
+      u_bloomStrength: tod.bloom_strength * (0.5 + (P.bloom ?? 0.3)), u_exposure: tod.exposure,
       u_shadowTint: P.post_grade_shadows || [1, 1, 1], u_highTint: P.post_grade_highlights || [1, 1, 1],
       u_splitBalance: P.post_grade_balance ?? 0.5, u_contrast: P.post_grade_contrast ?? 1.1,
       u_midSat: P.post_grade_mid_saturation ?? 1.1, u_vignette: P.post_vignette ?? 0.3,
@@ -958,11 +1446,19 @@ export class SoulRenderer {
     }).tex({ u_composite: composite, u_rays: T.rays.tex[0], u_bloom: T.bloom.tex[0] }, this.def);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-    // ---- 7. blit NEAREST at an integer scale, letterboxed, then the native-resolution sheen
+    // ---- 7. blit NEAREST, then the native-resolution sheen. Default: the largest integer scale,
+    // letterboxed in the void colour. opts.fit = "cover": scaled (not to an integer) until the
+    // frame fills the canvas, centred and cropped; NEAREST keeps the pixels square-edged.
     const cw = this.canvas.width, ch = this.canvas.height;
-    const fit = Math.min(cw / W, ch / H);
-    const k = fit >= 1 ? Math.floor(fit) : fit;
-    const dw = Math.round(W * k), dh = Math.round(H * k);
+    let dw, dh;
+    if (this.opts.fit === "cover") {
+      const k = Math.max(cw / W, ch / H);
+      dw = Math.ceil(W * k); dh = Math.ceil(H * k);
+    } else {
+      const fit = Math.min(cw / W, ch / H);
+      const k = fit >= 1 ? Math.floor(fit) : fit;
+      dw = Math.round(W * k); dh = Math.round(H * k);
+    }
     const dx = Math.floor((cw - dw) / 2), dy = Math.floor((ch - dh) / 2);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, cw, ch);
@@ -989,9 +1485,44 @@ export class SoulRenderer {
       gl.disable(gl.CULL_FACE);
       gl.disable(gl.DEPTH_TEST);
     }
+    this.view = {
+      vp, invVP, eye, res: [W, H], box: [dx, dy, dw, dh], fovy, bodyModel, membraneW: S.membraneW, bodyW: S.bodyW,
+      armFixedM, armCelM, armR: AR.radius,
+    };
     this.frameNo++;
     this.lastStage = stageName(e);
   }
+}
+
+// ------------------------------------------------------------------ picking helpers
+
+// Is the point inside any projected triangle of a mesh (positions: un-indexed xyz), with the
+// projected outline scaled by k about the projection of the model's origin?
+function hitMesh(pos, model, project, px, py, k) {
+  const c = project(M4.xform(model, [0, 0, 0, 1]));
+  if (!c) return false;
+  const P = [];
+  for (let i = 0; i < pos.length; i += 3) {
+    const p = project(M4.xform(model, [pos[i], pos[i + 1], pos[i + 2], 1]));
+    P.push(p ? [c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k] : null);
+  }
+  for (let i = 0; i + 2 < P.length; i += 3) {
+    const a = P[i], b = P[i + 1], d = P[i + 2];
+    if (!a || !b || !d) continue;
+    const s1 = (b[0] - a[0]) * (py - a[1]) - (b[1] - a[1]) * (px - a[0]);
+    const s2 = (d[0] - b[0]) * (py - b[1]) - (d[1] - b[1]) * (px - b[0]);
+    const s3 = (a[0] - d[0]) * (py - d[1]) - (a[1] - d[1]) * (px - d[0]);
+    if ((s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0)) return true;
+  }
+  return false;
+}
+
+// distance from a point to a 2D segment, and the parameter of the nearest point
+function segDist(px, py, a, b) {
+  const ex = b[0] - a[0], ey = b[1] - a[1];
+  const l2 = ex * ex + ey * ey;
+  const t = l2 > 1e-9 ? clamp(((px - a[0]) * ex + (py - a[1]) * ey) / l2, 0, 1) : 0;
+  return { dist: Math.hypot(px - a[0] - ex * t, py - a[1] - ey * t), t };
 }
 
 // ------------------------------------------------------------------ convenience

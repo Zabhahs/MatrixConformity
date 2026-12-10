@@ -1,20 +1,24 @@
-# Visualizer: AstroFAIT's chart graphics (evaluation and prototype)
+# Visualizer: AstroFAIT's chart graphics and the armillary
 
 The Jyotish engine (`modules/jyotish/`) uses only the Swiss Ephemeris sources inside AstroFAIT, an
 copy of Astrolog 7.80 by Walter D. Pullen, originally unmodified (github.com/zabhahs/astrofait, commit
 `b28a3ab`), now kept as a system module in `modules/astrofait/` and maintained here. Astrolog also draws charts: wheels, a 3D chart sphere, local horizon maps, orbits,
 globes, sky maps. This document catalogues those charts, records real headless renders of the
 engine's documented example, assesses three ways of bringing them into the visualizer, and
-prototypes the chart sphere as a "global container" (an armillary around the soul).
+describes the one in production: each subject's own chart sphere, computed on the server and drawn
+by the renderer as the armillary, a distant landmark over the horizon (section 5; style.md 7).
 
 Files: [`modules/visualizer/astrofait/`](../../modules/visualizer/astrofait/)
 
 | File | What it is |
 |---|---|
-| `render.sh` | builds a headless Astrolog from `modules/astrofait` (or a path given as the first argument) into a work directory and renders every chart below; converts BMP to PNG and the sphere wireframe to JSON |
-| `dw2json.py` | converts a `-XX -X3` Daedalus wireframe of the chart sphere into a JSON line set in the visualizer's frame |
-| `sphere.sample.json` | its output for the example chart (336 KB) |
-| `armillary.html` | standalone WebGL2 page: the sphere as a line armillary around a placeholder soul |
+| `build.sh` | builds the headless Astrolog from `modules/astrofait` (or a path given as the first argument) into `build/astrolog` (or a directory given as the second); used by the server's setups and by `render.sh` |
+| `sphere.py` | the per-subject chart sphere: runs that Astrolog for one birth and converts the wireframe; cached per birth; what the server puts in `scene.armillary` (section 5) |
+| `render.sh` | builds a headless Astrolog into a work directory and renders every chart below; converts BMP to PNG, and the sphere to JSON with `sphere.py` |
+| `dw2json.py` | converts a `-XX -X3` Daedalus wireframe of the chart sphere into a JSON line set in the visualizer's frame (library for `sphere.py`, and a command) |
+| `sphere.sample.json` | `sphere.py`'s output for the example chart (341 KB); attached as the armillary of the sample scene `renderer/scenes/sample_full.scene.json` |
+| `tests/test_sphere.py` | time conversion, arguments, cache and failure handling; with the build, real Astrolog runs (the example chart must equal `sphere.sample.json`) |
+| `armillary.html` | standalone WebGL2 page: the sphere as a line armillary around a placeholder soul (the first prototype) |
 | `armillary.png` | headless Chromium screenshot of that page |
 | `renders/*.png` | the Astrolog renders listed in section 3 |
 
@@ -29,7 +33,7 @@ sidereal Lahiri, whole-sign houses, the engine's run in
 129), `WIRE` (Daedalus wireframe, 132), `SWISS` (Swiss Ephemeris, 114), `CONSTEL` (constellation
 outlines, 144). `ISG` (screen graphics) is defined by `X11`, `WIN` or `WCLI` (`astrolog.h:330-351`).
 
-**Headless build.** Comment out `#define X11` and drop `-lX11` from the Makefile's `LIBS`
+**Headless build** (`build.sh`). Comment out `#define X11` and drop `-lX11` from the Makefile's `LIBS`
 (Makefile lines 26-28 say so). Everything else stays: `GRAPH`, `PS`, `META`, `WIRE` all write
 files. On this machine (g++, glibc) the whole program compiled in about 6 s with
 `make -j8 LIBS="-lm -ldl"`; the binary is 1.6 MB and links only libc and libm. One chart takes
@@ -156,7 +160,9 @@ every object's longitude and latitude back out of it (`--lon` takes the engine's
 
 (Engine values to four decimals where the docs give them, otherwise from the printed sign
 positions to the minute.) The wireframe's integer grid (radius 2,860 units) limits it to about
-0.02°; within that the geometry is the engine's.
+0.02°; within that the geometry is the engine's. `sphere.py` fits and checks with Astrolog's own
+longitudes of the same chart instead (its text chart with `-sd =b0`, to 1e-7°), so production needs
+no engine run; the fitted frame agrees with the one above to 1e-6.
 
 Two facts the sphere shows that the skybox design does not use:
 
@@ -277,17 +283,62 @@ that owns the widget.
 | Use | Route | Why |
 |---|---|---|
 | Skybox | (c), with (a) as the reference oracle | skybox.md is already a complete design driven by the engine JSON; Astrolog adds the true ecliptic frame (RAMC) and graha latitudes, which the engine can print, and the `-XX -X3` wireframe serves as a test fixture for the JS sky's positions (section 3.1) |
-| Global container | (a) now: `-XX -X3` → `dw2json.py` → WebGL lines; (c) later | a one-off per birth chart, already working; the armillary is static for a natal chart, and the diurnal turn is a rigid rotation about the pole, so nothing has to be recomputed while it animates |
+| Global container (the armillary) | (a), in production: `sphere.py` on the server, `-XX -X3` → `dw2json.convert()` → `scene.armillary` → the renderer's tubes | a one-off per birth chart, cached; the armillary is static for a natal chart, and the sidereal turn is a rigid rotation about the pole, so nothing has to be recomputed while it animates |
 | Explain view | (c): an SVG South/North Indian chart | Jyotish-native, tiny, interactive, in the project's colours; Astrolog's `-XJ` render is the reference for the layout |
 | Phone widget | (a): server-rendered PNG on a timeline | widgets show images; the server keeps Astrolog and the ephemeris off the phone; the Astrolog look (sphere or Indian chart) is what the widget would show |
 
-## 5. Prototype: the chart sphere as an armillary
+## 5. The chart sphere per subject: `scene.armillary`
+
+The owner's decision (2026-12-10, `implementation_plan.md`): the armillary is built from AstroFAIT's
+chart sphere, generated per subject from their own birth data on the server, and drawn as a
+distant, enormous landmark over the horizon behind the soul, red against the blue day sky and gold
+in the night sky (style.md 7.1-7.2).
+
+**Pipeline.** `GET /api/me/scene` (server/examrunner/app.py) reads the account's birth record and
+calls `sphere.for_birth()`, then hands the result to the resolver (`resolve(..., armillary=...)`),
+which puts it in the scene as `scene.armillary`. `sphere.py`:
+
+1. converts the birth to UTC (the record's `utc` when present, else the local date and time at the
+   IANA zone or fixed offset); no birth time gives no sphere;
+2. looks the birth up in the cache: `<cache>/<sha256>.json`, the hash of the UTC moment, latitude,
+   longitude, the chart arguments and the converter's format version (no birth data in the name);
+3. otherwise runs Astrolog twice in the ephemeris directory (`modules/astrofait`, where it finds
+   the `.se1` files and `astrolog.as`, as `render.sh` does):
+   `astrolog -qb M D Y HH:MM:SS 0 0 <lon>E|W <lat>N|S -s Lahiri -c 14 -R0 Sun Moon Mercury Venus
+   Mars Jupiter Saturn Node South Ascendant Midheaven` with `-sd =b0` (the text chart: the eleven
+   sidereal longitudes to 1e-7°) and with `-XX -X3 -Xo <tmp>/sphere.dw` (the wireframe). The time
+   is given in UTC with daylight 0 and zone 0, so Astrolog's own zone and daylight defaults never
+   enter;
+4. converts the wireframe with `dw2json.convert()` (objects named Sun … Ketu, Asc, MC; the
+   ecliptic fitted from the Asc and the Sun; the celestial pole from the latitude) and writes the
+   cache file atomically.
+
+A computation takes about 0.1 s (two Astrolog runs of about 5-10 ms each, the rest the conversion); a
+cached sphere is one file read.
+Anything that fails (no Astrolog configured, the binary missing or exiting non-zero, no
+wireframe, a conversion error) gives `null`, logged as stage `astrofait.sphere` (status and error,
+never the birth data); the scene is still served. With `null` the renderer draws horizon, meridian,
+equator and ecliptic rings from `sky.frame` and `sky.band`.
+
+**Build and configuration.** `build.sh` compiles the headless binary from `modules/astrofait`
+(about 5 s). `server/run.sh` builds it when missing and sets `MC_ASTROLOG`;
+`.devcontainer/post-create.sh` builds it and runs a smoke sphere; the server image builds it in its
+own Docker stage (`/app/bin/astrolog`); CI builds it and runs `tests/test_sphere.py` and the
+server's scene tests against it. Settings: `MC_ASTROLOG` (the binary; unset: no sphere),
+`MC_ASTROLOG_EPHE` (default `modules/astrofait`), `MC_SPHERE_CACHE` (default `<data dir>/spheres`).
+
+From `modules/`, for one birth:
+
+```
+python -m visualizer.astrofait.sphere --date 1990-01-01 --time 12:00 --tz America/Los_Angeles \
+    --lat 47.6 --lon -122.3 -o sphere.json
+```
+
+**The first prototype page** (`armillary.html`, below) draws the same JSON as a line armillary
+around a placeholder soul; the renderer's landmark (low-poly tubes, red by day and gold by night)
+replaced it in the app.
 
 ![armillary](../../modules/visualizer/astrofait/armillary.png)
-
-**Pipeline.** `render.sh` → `astrolog $CHART $GRAHAS Ascendant Midheaven -XX -X3 -Xo
-sphere_asc.dw` → `python3 dw2json.py sphere_asc.dw sphere.json --lat 47.6 --objects Sun Moon
-Mercury Venus Mars Jupiter Saturn Rahu Ketu Asc MC --lon Sun=257.4334 ...` → `armillary.html`.
 
 **Converter (`dw2json.py`).** Parses the wireframe, sorts segments back into the parts
 `WireChartSphere` draws, in its order: segments on the sphere by colour (White horizon, Gray prime
@@ -306,7 +357,7 @@ Astrolog's sphere frame, for reference: `x = r cos(alt) sin(270 − azi)`, `y = 
 drawn at −90, :2512-2517), so +z is up and the frame is left-handed. The converter maps
 (x, y, z) → (x, z, y), which is right-handed with x south, y up, z west.
 
-**JSON (`sphere.sample.json`).**
+**JSON (`sphere.sample.json`, and every `scene.armillary`).**
 
 ```
 source, frame, astrolog_radius, asc_azimuth_deg (79.38), align_yaw_deg (-10.62)
@@ -316,7 +367,7 @@ groups       [{name, segments: [[v1, v2, colour], ...], sign?: [0..11 | -1]}]
              horizon 1080, prime_vertical 1080, meridian_houses 3240, zodiac 3216, spokes 4, aspects 12
 objects      [{name, pos, astrolog_colour, marker_radius}]   11, in Astrolog's object order
 ecliptic     {pole, lon0, lon90, fitted_from}  point(lon, b) = cos b (cos lon lon0 + sin lon lon90) + sin b pole
-longitude_check [{name, given, from_wireframe, error_deg, beta_deg}]
+longitude_check [{name, given, from_wireframe, error_deg, beta_deg}]   given: Astrolog's text chart
 celestial_pole [x, y, z]                       north celestial pole, for the diurnal turn
 labels       [{kind: sign|house|direction, text, pos, colour}]
 glyph_strokes (with --keep-glyphs) Astrolog's stroke glyphs as line runs
@@ -363,6 +414,11 @@ both visible the scene shows the same zodiac twice at two scales. Astrolog's sph
 Western furniture (3D house wedges, aspect chords, prime vertical) that the Jyotish frame of the
 skybox (whole signs, nakshatras, dasha light) does not use; the prototype dims it and hides the
 aspects.
+
+**Decided (owner, 2026-12-10):** the armillary is a permanent landmark, not a view state: the
+subject's own chart sphere stands far behind the soul over the horizon, enormous, red by day and
+gold by night (section 5; style.md 7). The assessment that led there, as written before the
+decision:
 
 My view: the container is not a gimmick, but it is a **view state rather than a permanent layer**:
 the camera pulling out of the skybox until the sky becomes the armillary around the soul (and back

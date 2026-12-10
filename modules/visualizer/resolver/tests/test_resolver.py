@@ -222,6 +222,140 @@ class Metals(unittest.TestCase):
         self.assertEqual(g["Venus"]["retro_trail_deg"], 6)
 
 
+# The approved contract (implementation_plan.md): style.time_of_day and style.armillary.
+TIME_OF_DAY = {
+    "day": {"sky_zenith": "#2f6fb0", "sky_horizon": "#9cc3dc", "fog_near": "#6f93a6", "fog_mid": "#86a9bd",
+            "fog_far": "#b7d0de", "ambient_sky": "#8fb4d0", "ambient_ground": "#2a2c22", "key_colour": "#fff4e0",
+            "key_intensity": 2.2, "bloom_strength": 0.35, "rays_strength": 0.5, "exposure": -0.35,
+            "figure_exposure": 0.6, "star_visibility": 0},
+    "golden": {"sky_zenith": "#2a3f6a", "sky_horizon": "#e0a070", "fog_near": "#4d6b6b", "fog_mid": "#738f99",
+               "fog_far": "#e6b37a", "ambient_sky": "#59808c", "ambient_ground": "#1f211a", "key_colour": "#ffb070",
+               "key_intensity": 2.0, "bloom_strength": 0.45, "rays_strength": 0.9, "exposure": -0.25,
+               "figure_exposure": 0.75, "star_visibility": 0.25},
+    "night": {"sky_zenith": "#03060c", "sky_horizon": "#0b1a22", "fog_near": "#08151a", "fog_mid": "#0f2229",
+              "fog_far": "#142c35", "ambient_sky": "#1a2a36", "ambient_ground": "#07090a", "key_colour": "#8fa8c8",
+              "key_intensity": 0.35, "bloom_strength": 0.65, "rays_strength": 0.8, "exposure": 0.0,
+              "figure_exposure": 1.0, "star_visibility": 1},
+}
+ARMILLARY_STYLE = {"colour_day": "#b3261e", "colour_night": "#e8b44a", "emissive_day": 1.2, "emissive_night": 3.0,
+                   "distance": 320, "radius": 140, "centre_elevation_deg": 8, "spin": "sidereal", "breath_hz": 0.08,
+                   "breath_depth": 0.12, "tube_sides": 5, "tube_major": 0.012, "tube_minor": 0.005, "graha_orb": 0.03,
+                   "fog_cap_day": 0.7, "fog_cap_night": 0.55,
+                   "azimuth_offset_deg": -18, "fog_top_share": 0.55, "halo_day": 0.06, "halo_night": 0.7}
+SPHERE = os.path.join(MODULES, "visualizer", "astrofait", "sphere.sample.json")
+SEATTLE = {"lat": 47.6, "lon": -122.3, "tz": "America/Los_Angeles"}
+
+
+def with_birth(snapshot, lat, lon, tz):
+    s = copy.deepcopy(snapshot)
+    s["modules"]["subject"] = {"observation": {"observed_at": "2026-01-01T00:00:00Z", "confidence": 1.0,
+                                               "retake_count": 0, "rater": "self", "source": "in_app"},
+                               "values": {"subject.birth.date": "1990-01-01", "subject.birth.time": "12:00",
+                                          "subject.birth.lat": lat, "subject.birth.lon": lon, "subject.birth.tz": tz}}
+    return s
+
+
+class RealSkyAndArmillary(unittest.TestCase):
+    """The hour comes from the real Sun in the renderer; the resolver gives the palettes, the landmark's
+    look, the viewer's place and the subject's chart sphere."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.full = resolve(sample("sample_full.json"))
+        cls.sphere = load(SPHERE)
+
+    def test_time_of_day_and_armillary_style_are_the_contract(self):
+        for sc in (self.full, resolve(sample("sample_jyotish_only.json"))):
+            self.assertEqual(sc["style"]["time_of_day"], TIME_OF_DAY)
+            self.assertEqual(sc["style"]["armillary"], ARMILLARY_STYLE)
+            self.assertEqual(sc["explain"]["style.time_of_day"]["rule"], 32)
+
+    def test_no_chosen_hour(self):
+        st = self.full["style"]
+        for k in ("atmo_time", "atmo_key_elevation_deg"):
+            self.assertNotIn(k, st)
+            self.assertNotIn("style." + k, self.full["explain"])
+        # the colours of an hour are not chosen either: the golden defaults stay as the map gives them
+        self.assertEqual(st["atmo_fog_far_colour"], "#e6b37a")
+        self.assertNotIn("style.atmo_fog_far_colour", self.full["explain"])
+
+    def test_dasha_layers_still_apply(self):
+        st, sky = self.full["style"], self.full["sky"]
+        veil = sky["saturn"]["veil"]
+        self.assertAlmostEqual(st["weather_mist"], round(0.15 + 0.8 * veil, 4))
+        self.assertIn("style.weather_overcast", self.full["explain"])
+        self.assertIn("style.flicker", self.full["explain"])
+        md = sky["dasha"]["md_halo"]["colour"]
+        self.assertEqual(self.full["explain"]["style.atmo_fog_mid_colour"]["rule"], 36)
+        self.assertNotEqual(st["atmo_fog_mid_colour"], "#738f99", md)
+        self.assertEqual(st["fog_glow"]["colour"], sky["horizon_glow"]["colour"])
+
+    def test_figure_exposure_is_the_stage_value(self):
+        sc = self.full
+        rows = load(os.path.join(MODULES, "visualizer", "maps", "style.json"))["tables"]["stages"]
+        k = sc["clarity"]["emergence_stage"]
+        want = next(r["figure_exposure_day"] for r in rows.values() if r["index"] == k)
+        self.assertAlmostEqual(sc["style"]["figure_exposure"], want)
+
+    def test_observer_from_the_engine_place(self):
+        self.assertEqual(self.full["sky"]["observer"], SEATTLE)
+        keys = [i["key"] for i in self.full["explain"]["sky.observer"]["inputs"]]
+        self.assertEqual(keys, ["jyotish.extra.lat", "jyotish.extra.lon", "jyotish.extra.birth_local"])
+
+    def test_observer_from_subject_birth(self):
+        sc = resolve(with_birth(sample("sample_full.json"), -33.87, 151.21, "Australia/Sydney"), validate=True)
+        self.assertEqual(sc["sky"]["observer"], {"lat": -33.87, "lon": 151.21, "tz": "Australia/Sydney"})
+        self.assertEqual(sc["explain"]["sky.observer"]["inputs"][0]["key"], "subject.birth.lat")
+
+    def test_observer_given(self):
+        sc = resolve(sample("sample_full.json"), observer={"lat": 51.5, "lon": -0.12, "tz": "Europe/London"},
+                     validate=True)
+        self.assertEqual(sc["sky"]["observer"], {"lat": 51.5, "lon": -0.12, "tz": "Europe/London"})
+        with self.assertRaises(ValueError):
+            resolve(sample("sample_full.json"), observer={"lat": 95, "lon": 0})
+
+    def test_observer_unknown(self):
+        snap = copy.deepcopy(sample("sample_full.json"))
+        for k in ("lat", "lon", "birth_local"):
+            snap["modules"]["jyotish"]["extra"].pop(k)
+        sc = resolve(snap, validate=True)
+        self.assertIsNone(sc["sky"]["observer"])
+
+    def test_armillary_null_unless_given(self):
+        self.assertIn("armillary", self.full)
+        self.assertIsNone(self.full["armillary"])
+        sc = resolve(sample("sample_full.json"), armillary=self.sphere, validate=True)
+        self.assertEqual(sc["armillary"], self.sphere)
+        bad = copy.deepcopy(self.sphere)
+        del bad["groups"]
+        import jsonschema
+        with self.assertRaises(jsonschema.ValidationError):
+            resolve(sample("sample_full.json"), armillary=bad, validate=True)
+
+    def test_cli_armillary_and_observer(self):
+        out = subprocess.run([sys.executable, "-m", "visualizer.resolver", "resolve", "--profile",
+                              os.path.join(SAMPLES, "sample_full.json"), "--armillary", SPHERE,
+                              "--observer", "40.71,-74.01,America/New_York", "--validate"], cwd=MODULES,
+                             capture_output=True, text=True, check=True).stdout
+        sc = json.loads(out)
+        self.assertEqual(sc["armillary"], self.sphere)
+        self.assertEqual(sc["sky"]["observer"], {"lat": 40.71, "lon": -74.01, "tz": "America/New_York"})
+        self.assertLess(len(out.splitlines()), 30000)  # the line set stays on one line
+
+    def test_sample_scenes_carry_the_contract(self):
+        full = load(os.path.join(MODULES, "visualizer", "renderer", "scenes", "sample_full.scene.json"))
+        jy = load(os.path.join(MODULES, "visualizer", "renderer", "scenes", "sample_jyotish_only.scene.json"))
+        validate_scene(full)
+        validate_scene(jy)
+        self.assertEqual(full["armillary"], self.sphere)
+        self.assertEqual(full["sky"]["observer"], SEATTLE)
+        self.assertIsNone(jy["armillary"])  # the renderer's fallback rings
+        for sc in (full, jy):
+            self.assertEqual(sc["style"]["time_of_day"], TIME_OF_DAY)
+            self.assertEqual(sc["style"]["armillary"], ARMILLARY_STYLE)
+            self.assertNotIn("atmo_time", sc["style"])
+
+
 def _store():
     sys.path.insert(0, os.path.join(MODULES, "profile"))
     from uprofile.store import Store

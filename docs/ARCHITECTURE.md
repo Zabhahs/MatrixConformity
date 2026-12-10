@@ -33,13 +33,13 @@ locally as of 2026-12-10.
 | Tiferet relay, Yesod gather, provenance | Tiferet, Yesod | `modules/descent/` | Code, tested: 19 tests in CI, plus a gather of the full sample. |
 | Tree of Life structure | all | `modules/structure/tree.json`, `audit.py` | `tree.json` is data; `audit.py` is code, run in CI with 17 tests. |
 | Symbol lexicon | the letters | `modules/symbols/` | Data. |
-| Visualizer resolver | Malkhut | `modules/visualizer/resolver/` | Code, tested: 21 tests in CI, plus both samples resolved to a valid `scene.json`. |
+| Visualizer resolver | Malkhut | `modules/visualizer/resolver/` | Code, tested: 32 tests in CI, plus both samples resolved to a valid `scene.json`. |
 | WebGL renderer | Malkhut | `modules/visualizer/renderer/` | Code, not tested in CI: `headless_check.cjs` renders both sample scenes in headless Chromium by hand. |
 | Visualizer maps, schemas, samples, shaders | Malkhut | `modules/visualizer/{maps,schema,samples,shaders}/` | Data / spec. CI validates the samples against the profile schema; the renderer compiles the shaders. |
-| AstroFAIT armillary render | Malkhut (surround) | `modules/visualizer/astrofait/` | Code, not tested in CI. Prototype; needs a local Astrolog build. |
+| AstroFAIT armillary (chart sphere per subject) | Malkhut (surround) | `modules/visualizer/astrofait/` | Code, tested: CI builds the headless Astrolog (`build.sh`) and runs 20 tests against it; the server computes each subject's sphere into `scene.armillary`, cached per birth. `render.sh` and `armillary.html` remain the catalogue renders and the first prototype page. |
 | Insights engine | Malkhut | `modules/insights/` | Code, tested: 70 tests and `insights check` in CI. 175 rules, 7 blocked. |
 | Write-up engine | Malkhut | `modules/writeup/` | Code, tested: `writeup check`, 12 tests and an HTML run in CI. |
-| Exam runner backend | all (runs the pipeline) | `server/` | Code, tested in CI end to end over HTTP: Google and Apple sign-in, dev login, birth data and the local GeoNames geocoder, every exam, the scorers, the store, insights, write-up, export. |
+| Exam runner backend | all (runs the pipeline) | `server/` | Code, tested in CI end to end over HTTP: Google and Apple sign-in, dev login, birth data and the local GeoNames geocoder, every exam, the scorers, the store, insights, write-up, export, and the scene with the subject's chart sphere. |
 | GeoNames place database | | `server/examrunner/geonames_import.py` | Code, run in CI: the full cities1000 build (cached monthly) and a search smoke test. |
 | Frutiger Aero UI prototype | | `ui/prototype/` | Code, not tested in CI. Static; `pages.yml` publishes it with the renderer demo once Pages is switched on. |
 | PASF knowledgebase builder | Binah | `tools/pasf_kb.py` | Code, not tested in CI. |
@@ -162,10 +162,11 @@ flowchart TD
     end
     RN["Renderer: WebGL, PS1 / Valheim style"]
     SH["Shaders, maps and schemas"]
-    A1["A1 AstroFAIT armillary prototype"]
+    A1["A1 AstroFAIT chart sphere: scene.armillary (code, tested)"]
     O3["O3 Insights engine: 175 rules"]
     O2["O2 Write-up engine"]
     V8 -->|"scene.json"| RN
+    A1 -->|"scene.armillary"| RN
     SH --> RN
     O3 --> O2
   end
@@ -185,14 +186,15 @@ flowchart TD
   classDef spec fill:#ffffff,stroke:#5d6282,stroke-dasharray:6 4
   classDef todo fill:#ffffff,stroke:#b4530f,stroke-dasharray:2 4
   class X0,X1,A0,B0 io
-  class I1,I2,E1,I3,I4,I5,I6,I7,I8,E2,C1,C2,C3,C4,XA,XG,XR,XP,M1,M2,M3,M4,M5,M6,J1,J2,J3,J4,J5,J6,P,R,G,V1,V2,V3,V4,V5,V6,V7,V8,O3,O2 code
-  class RN,A1,U codent
+  class I1,I2,E1,I3,I4,I5,I6,I7,I8,E2,C1,C2,C3,C4,XA,XG,XR,XP,M1,M2,M3,M4,M5,M6,J1,J2,J3,J4,J5,J6,P,R,G,V1,V2,V3,V4,V5,V6,V7,V8,O3,O2,A1 code
+  class RN,U codent
   class REG,DI,LX,SH spec
   class AT todo
 ```
 
 The Jyotish engine is tested in CI on its stub driver and, in the Codespaces setup step, against a real build from `modules/astrofait/`. The
-renderer, the armillary and the UI prototype are checked by hand. The only stage not built is the
+chart sphere for the armillary is tested in CI against a real headless Astrolog built from the same sources. The
+renderer and the UI prototype are checked by hand. The only stage not built is the
 Hod analyser.
 
 ## How intake works
@@ -326,9 +328,14 @@ latitudes. Details: [`modules/jyotish.md`](modules/jyotish.md),
 (modules and dates, no values), the insights and write-up screens (words only) and the JSON
 export (with the scores). Details: [`modules/server.md`](modules/server.md).
 
-**AstroFAIT armillary.** `render.sh` builds a headless Astrolog from the kept as a system module AstroFAIT
-(`modules/astrofait/`); `dw2json.py` converts the chart sphere to JSON; `armillary.html` draws it. Details:
-[`visualizer/astrofait-render.md`](visualizer/astrofait-render.md).
+**AstroFAIT armillary.** `build.sh` builds a headless Astrolog from AstroFAIT, kept as a system module
+(`modules/astrofait/`). For each subject the server runs it on their birth data (`sphere.py`: the chart
+sphere, `-XX -X3`, sidereal Lahiri, whole signs), converts the wireframe with `dw2json.py`, caches the
+result per birth and serves it as `scene.armillary`; the renderer draws it as the landmark behind the
+soul, red by day and gold by night, under a sky whose hour is the real one (`scene.sky.observer`,
+`style.time_of_day`). `render.sh` renders the catalogue of Astrolog's charts; `armillary.html` is the
+first prototype page. Details: [`visualizer/astrofait-render.md`](visualizer/astrofait-render.md),
+[`visualizer/style.md`](visualizer/style.md) 7.
 
 **UI prototype.** Every screen of the Frutiger Aero design as a static page, with content
 generated from the repository by `ui/prototype/build_data.py`. Details:
@@ -366,7 +373,7 @@ The highest-effect points per stage. The full tables are in the index and module
 | J3 | Node choice | `jyotish.py:50` | Ketu = mean node + 180 |
 | J4 | Year length; dasha sequence | `jyotish.py:39-40` | 365.25 days; Vimshottari 120 |
 | J5 | Scan length and step; phase map; merge gap | `jyotish.py:81-94` | birth + 90 y; 1 day; 400 days |
-| A1 | Chart and view | `modules/visualizer/astrofait/render.sh`, `armillary.html` | example chart; `?src=` loads another |
+| A1 | Chart conventions; cache; landmark look | `modules/visualizer/astrofait/sphere.py` (`CHART_FLAGS`, `OBJECTS`, `FORMAT`); `MC_SPHERE_CACHE`; `maps/style.json` `style.armillary` | sidereal Lahiri, whole signs, grahas, mean nodes, Asc, MC; one file per birth; red #b3261e by day, gold #e8b44a by night, distance 320, radius 140 |
 | M1 | Normal Level formula; threshold charts; PASQ key | `docs/modules/pas.md`, `modules/pas/`, `modules/instruments/pasq_key.json` | NL29; deviations -6 to +3; PASQ cut n ≥ 8 of 20, Basic u 0-5 / o 6 / c 7-12 (probed) |
 | M2 | Reverse-scored items; split definition | `docs/modules/qcae.md` | 17, 24, 25, 27; two definitions |
 | M3 | Cut points; normative item list | `docs/modules/raads-r.md` | total 65; 31 / 15 / 4 / 16 |

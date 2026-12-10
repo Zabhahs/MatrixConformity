@@ -82,6 +82,7 @@ uniform float u_colourBits;     // style.colour_bits
 uniform float u_dither;         // style.dither
 uniform float u_blackout;       // camera cut: 1 for the cut frame(s), 0 otherwise
 uniform int   u_postFollows;    // 1: atmosphere_post.glsl grades and dithers; write linear HDR here
+uniform float u_figureExposure; // style.figure_exposure against the HDR world (0.6 day .. 1 night); 0 = unset = 1
 
 const mat4 PS1_DITHER = mat4(
     -4.0,  2.0, -3.0,  3.0,
@@ -158,8 +159,9 @@ void main() {
 
     // ---- composite: scene under figure, plus the afterimage of earlier frames (not this one)
     vec3 scene = texture(u_scene, v_uv).rgb;
-    vec3 c = scene * (1.0 - fig.a) * (1.0 - figF.a) + fig.rgb + figF.rgb
-           + hist * u_gain + histF * u_gainF + braid;
+    float fx = u_figureExposure > 0.0 ? u_figureExposure : 1.0;
+    vec3 c = scene * (1.0 - fig.a) * (1.0 - figF.a)
+           + (fig.rgb + figF.rgb + hist * u_gain + histF * u_gainF + braid) * fx;
 
     if (u_postFollows == 1) {                              // world register: grade happens later
         o_composite = vec4(c, 1.0);

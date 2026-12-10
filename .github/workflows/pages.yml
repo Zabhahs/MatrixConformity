@@ -30,10 +30,13 @@ jobs:
       - name: Resolve the sample scenes
         working-directory: modules
         run: |
-          for s in sample_full sample_jyotish_only; do
-            python -m visualizer.resolver resolve --profile visualizer/samples/$s.json \
-              -o visualizer/renderer/scenes/$s.scene.json --validate
-          done
+          # sample_full carries the example chart's sphere as its armillary; sample_jyotish_only shows the
+          # renderer's fallback rings (armillary null)
+          python -m visualizer.resolver resolve --profile visualizer/samples/sample_full.json \
+            --armillary visualizer/astrofait/sphere.sample.json \
+            -o visualizer/renderer/scenes/sample_full.scene.json --validate
+          python -m visualizer.resolver resolve --profile visualizer/samples/sample_jyotish_only.json \
+            -o visualizer/renderer/scenes/sample_jyotish_only.scene.json --validate
       - name: Assemble the site
         run: |
           mkdir -p _site/ui _site/modules/visualizer

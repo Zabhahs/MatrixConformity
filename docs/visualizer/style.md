@@ -77,7 +77,7 @@ metal's `bodyAtten`, and the sheen adds on top (metals.md 5.4).
 | Flicker and dropout | `style.flicker` 0.6 → 0.03 at `style.flicker_hz` (= `motion.flicker_hz`); `style.dropout_rate` 0.6 → 0.02 per s, `dropout_len_s` 0.12, `dropout_rows` 4 | Whole-figure brightness drops per tick; row blocks go dark for 0.12 s like tape dropout. `style.audio_dropout_link` 0.5 gates the sound with them. |
 | Halo / nimbus | `style.halo_intensity` 0.4 → 0.75, `style.halo_radius` 1.8 → 1.4 radii, `style.halo_colour` | A camera-facing disc behind the soul, (1 − r)² falloff, dithered, with three thin rings. Colour: the gold-to-white ramp of the heaviest `metal.weight.<m>`, mixed 50% with the tint. |
 | Secondary geometry | `style.halo_kind`, `style.secondary_opacity` 0 → 1, `style.secondary_spin_hz` 0.03, `style.secondary_register` | Drawn from `form.attributes` (halo, wings, veil, crown, wreath), `form.glyphs` placed orbit or crown, and `form.vessel`. If the form gives none of halo, wings or veil, the shape comes from the lexicon (`tables.secondary`): rings from `dante_three_circles` and `dante_nine_heavens`; petal tiers from `dante_celestial_rose`; nested shells from `descartes_kepler_mysterium` and `vas_hermeticum`; a glyph disc from `fmab_transmutation_circle` and `self_mandala`; a tube torus from `ouroboros`; feathered vanes (thin blade fans, never bird anatomy) from `phoenix`, `puer` and `cw_bird`. Secondary geometry is drawn thinner, fully additive, edge-only and scanning 1.6× faster. |
-| Light from the figure | `style.selflight` 0.25 → 0.55 | A term in its own Gouraud lighting; a point light on the plinth and ground (`style.world_figure_light_radius` 2.5); light scattered in the fog around it (`style.atmo_figure_scatter` 0.25, radius 1.8). At night `style.figure_exposure` goes to 1.0 and the soul is the brightest thing in the world. |
+| Light from the figure | `style.selflight` 0.25 → 0.55 | A term in its own Gouraud lighting; a point light on the plinth and ground (`style.world_figure_light_radius` 2.5); light scattered in the fog around it (`style.atmo_figure_scatter` 0.25, radius 1.8). At night the soul's exposure goes to 1.0 (`style.time_of_day.night.figure_exposure`) and it is the brightest thing in the world. |
 | Tint | `style.tint`, `style.rim_tint` | Base #cfe6ff (cold angelic white-blue) mixed toward the top palette colour by `clarity.saturation`. The rim takes 0.6 of `sky.light.rim.*` (the lagna dawn behind the soul) and 0.4 of the tint's complement. |
 
 ## 3. The afterimage
@@ -231,34 +231,65 @@ only strange thing in it.
 
 ### 7.1 Lighting and atmosphere stack
 
-| Layer | Parameters (defaults at golden hour) | Implementation |
+The hour is the real one (7.2): the renderer blends three palettes, `style.time_of_day.day`,
+`.golden` and `.night`, from the real Sun's altitude. Values below are given as day / golden /
+night where the palette sets them; the dasha layers (7.2) apply on top of the blend.
+
+| Layer | Parameters | Implementation |
 |---|---|---|
-| Sun / key light | `style.atmo_sun_colour` #ffc98c, `style.atmo_sun_intensity` 2.2 (= 2.75·`sky.light.key.intensity`); direction `sky.light.key.dir` | Per-fragment Lambert on the world (`PASS_WORLD`), per-vertex on the avatar |
-| Sky-dome ambient | `style.atmo_ambient_sky` #59808c, `style.atmo_ambient_ground` #1f211a | Hemisphere ambient by normal.y |
+| Sky dome | `sky_zenith` #2f6fb0 / #2a3f6a / #03060c, `sky_horizon` #9cc3dc / #e0a070 / #0b1a22; stars `star_visibility` 0 / 0.25 / 1 | The skybox's dome (skybox.md) under the blended colours: a blue day sky, a warm horizon at golden hour, a near-black night with the stars out |
+| Key light | by day the Sun at its real direction, `key_colour` #fff4e0 / #ffb070, `key_intensity` 2.2 / 2.0; at night the Moon from `sky.light.accent.dir`, `key_colour` #8fa8c8, `key_intensity` 0.35 × `sky.moon.illumination`; × (1 − 0.7·overcast) (`style.atmo_sun_intensity`) | Per-fragment Lambert on the world (`PASS_WORLD`), per-vertex on the avatar; the shadow map and the god rays follow it |
+| Sky-dome ambient | `ambient_sky` #8fb4d0 / #59808c / #1a2a36, `ambient_ground` #2a2c22 / #1f211a / #07090a | Hemisphere ambient by normal.y |
 | Soft shadows | `style.shadow_res` 128 → 1024 by stage, `style.shadow_softness` 2.5 texels PCF 5×5, `style.shadow_bias` 0.003, `style.shadow_strength` 1 − 0.7·overcast | A crude orthographic shadow map (12-unit half extent) made soft by wide PCF. The soul casts a partial shadow: in the shadow pass it is stippled to `style.avatar_shadow` 0.25 coverage, and PCF turns the stipple into a faint grey. |
 | Height fog | `style.atmo_fog_density` 0.03 per unit at `style.atmo_fog_base_y` −1.6, `style.atmo_fog_height_falloff` 0.35 | Analytic optical depth of exponential height fog along each view ray (`PASS_FOG`) |
-| Layered depth haze | near #4d6b6b (blue-green), mid #738f99 at 12 units, far #e6b37a (amber) at 45 units | Colour by distance; the mid colour leans 15% toward the mahadasha halo colour |
-| Sun in-scatter | `style.atmo_inscatter_colour` = 0.55·sun, `style.atmo_inscatter_power` 8 (4 in mist, 16 clear) | Fog brightens looking toward the light |
+| Layered depth haze | `fog_near` #6f93a6 / #4d6b6b / #08151a; `fog_mid` #86a9bd / #738f99 / #0f2229 at 12 units; `fog_far` #b7d0de / #e6b37a / #142c35 at 45 units | Colour by distance; the mid colour leans 15% toward the mahadasha halo colour (`style.atmo_fog_mid_colour` is that lean on the golden colour) |
+| Sun in-scatter | `style.atmo_inscatter_colour` = 0.55·key, `style.atmo_inscatter_power` 8 (4 in mist, 16 clear) | Fog brightens looking toward the light |
 | Eastern glow | `sky.horizon_glow.colour × intensity`, toward the east point | Sits in the fog directly behind the soul, which therefore reads as a rim-lit silhouette against a bright horizon |
-| God rays | `style.post_rays_strength` 0.6, `style.post_rays_threshold` 0.9, `style.post_rays_density` 0.85, `style.post_rays_decay` 0.965, 32 samples, half resolution | Screen-space radial march toward the key light's screen position, fading as the light moves behind the camera |
-| Bloom | `style.post_bloom_threshold` 1.1, `style.post_bloom_knee` 0.4, `style.post_bloom_strength` 0.35 (+0.2·mist), `style.post_bloom_levels` 2 → 4 | HDR, half resolution, separable 9-tap Gaussian with LINEAR filtering: the bloom is the one smooth thing over a pixelated frame |
-| Tone curve and exposure | `style.post_exposure` −0.35 stops; fitted filmic curve | `PASS_GRADE` |
+| The armillary | `style.armillary`: `colour_day` #b3261e (red), `colour_night` #e8b44a (gold), `emissive_day` 1.2, `emissive_night` 3.0; `distance` 320, `radius` 140, `centre_elevation_deg` 8; `spin` sidereal; `breath_hz` 0.08, `breath_depth` 0.12; `tube_sides` 5, `tube_major` 0.012, `tube_minor` 0.005, `graha_orb` 0.03; `fog_cap_day` 0.7, `fog_cap_night` 0.55 | The landmark: the subject's own chart sphere (`scene.armillary`, 7.2) as low-poly tubes and orbs, far behind the soul (world −z) and enormous, its centre just above the horizon so its lower part sinks into fog and hills. Red against the blue day sky, gold in the night sky, blooming at night; it turns about the celestial pole at the real sidereal rate and breathes gently. Fog hides at most `fog_cap_*` of it, so it always shows through the gloam. |
+| God rays | `rays_strength` 0.5 / 0.9 / 0.8 × (1 − 0.7·overcast) × (1 + 0.5·clear), `style.post_rays_threshold` 0.9, `style.post_rays_density` 0.85, `style.post_rays_decay` 0.965, 32 samples, half resolution | Screen-space radial march toward the key light's screen position, fading as the light moves behind the camera |
+| Bloom | `bloom_strength` 0.35 / 0.45 / 0.65 (+0.2·mist), `style.post_bloom_threshold` 1.1, `style.post_bloom_knee` 0.4, `style.post_bloom_levels` 2 → 4 | HDR, half resolution, separable 9-tap Gaussian with LINEAR filtering: the bloom is the one smooth thing over a pixelated frame |
+| Tone curve and exposure | `exposure` −0.35 / −0.25 / 0.0 stops; soul `figure_exposure` 0.6 / 0.75 / 1.0; fitted filmic curve | `PASS_GRADE` |
 | Painterly grade (the LUT, as a function) | shadows × (0.88, 1.0, 1.04) toward teal, highlights × (1.08, 1.0, 0.86) toward amber, crossing at luminance 0.45; S-curve contrast 1.12 about mid grey; midtone saturation 1.15 (calm extremes, rich middles); vignette 0.3; then `style.grade_*`; final 15-bit dither 0.8 | Procedural in `PASS_GRADE`. A 32³ LUT strip can be baked from the same function for engines that want a texture. |
 
-### 7.2 Time of day and weather from the sky
+The flat `style.atmo_*`, `style.post_exposure`, `style.post_bloom_strength` and
+`style.post_rays_strength` keep their golden-hour defaults with the dasha factors applied; the
+renderer reads the hour's values from `style.time_of_day` and carries the same defaults.
 
-The sky namespace already says where the light comes from (the mahadasha lord's natal place,
-skybox.md 7). Style reads its height above the horizon as the hour.
+### 7.2 Time of day from the real Sun; weather from the sky
+
+**Time of day matches real life** (owner, 2026-12-10). The renderer computes the real Sun's
+altitude `a` (degrees) for the viewer's place and the current clock (NOAA solar position,
+recomputed every 30 s) and blends the palettes continuously:
+
+```
+night  = 1 − smoothstep(−8, −2, a)
+day    = smoothstep(8, 18, a)
+golden = max(0, 1 − night − day)
+```
+
+The place is `scene.sky.observer` = `{lat, lon, tz}`, the birth place from `subject.birth.*`
+(maps/skybox.json rule 43); the app may pass a better one (`opts.observer`, the device's location,
+only when permission is already granted; the app never prompts for it). By day the key light is the
+Sun at its real direction; at night it is the Moon (`sky.light.accent.dir`), scaled by
+`sky.moon.illumination`. The resolver no longer chooses an hour: there is no `style.atmo_time`.
+
+**The armillary landmark.** `scene.armillary` is the subject's own chart sphere: Astrolog's chart
+sphere (`-XX -X3`, sidereal Lahiri, whole signs, the grahas, mean nodes, Ascendant and MC),
+computed on the server from their birth data and cached per birth (astrofait-render.md section 5).
+It stands over the land behind the soul the way the world tree stands over Valheim: red against
+the blue day sky, gold in the night sky, glowing through the fog, turning with the real sky. When
+it is null (no birth time, no Astrolog) the renderer builds horizon, meridian, equator and
+ecliptic rings from `sky.frame` and `sky.band`, so the landmark is never missing.
+
+**Weather and the dasha layers** keep their meaning and apply on top of the blended palette:
 
 | Sky input | World response | Status |
 |---|---|---|
-| `sky.light.key.dir` elevation < −2° | **night**: the moon lights the world (`sky.light.accent.colour × sky.moon.illumination`, toward #b8c8e0, intensity 0.35·illumination); fog far #10202a; motes 60; soul exposure 1.0 | proposed |
-| elevation −2° to 15° | **golden hour**: sun toward #ffb070, amber far fog, rays ×1.5 | proposed |
-| elevation > 15° | **day**: sun toward #fff4e0, far fog #c8d6d8, rays ×0.8 | proposed |
-| `sky.graha.<mahadasha lord>.brightness` (strong or exalted lord) | clear = smoothstep(1.0, 1.5, brightness): golden weight ≥ 0.8·clear, overcast −0.5·clear, rays ×(1 + 0.5·clear). A clear golden hour with long amber shafts. | proposed (brightness rule sourced in skybox.md 5) |
+| `sky.graha.<mahadasha lord>.brightness` (strong or exalted lord) | clear = smoothstep(1.0, 1.5, brightness): overcast −0.5·clear, rays ×(1 + 0.5·clear). A clear sky with long shafts, at whatever hour it is. | proposed (brightness rule sourced in skybox.md 5) |
 | `sky.saturn.veil` (Sade Sati, Dhaiya; peak strongest) | overcast 0.9·veil, mist 0.15 + 0.8·veil, fog climbs (falloff ×(1 − 0.6·veil)), sun ×(1 − 0.7·overcast), shadows soft and grey, in-scatter wide, mist cards up to 24, saturation ×(1 − 0.4·veil). A Sade Sati peak is an overcast, misted, grey-green world with the soul as the only bright thing. | proposed |
-| `sky.light.key.flicker` (Mars period) | wind gusts ×(1 + 2·flicker), embers 75·flicker | proposed |
-| `sky.dasha.md_halo`, `ad_blend`, `pd_blend` | the mid fog colour leans to the lord's colour and crossfades with the sky on the same frame | proposed |
+| `sky.light.key.flicker` (Mars period) | figure flicker +0.5·flicker, wind gusts ×(1 + 2·flicker), embers 75·flicker | proposed |
+| `sky.dasha.md_halo`, `ad_blend`, `pd_blend` | the mid fog colour leans 15% to the lord's colour and crossfades with the sky on the same frame; the halos stay on the dome | proposed |
+| `sky.horizon_glow` | the lagna's glow in the fog behind the soul | proposed |
 | `clarity.sky_detail` | fog density ×(1 + 1.5·(1 − sky_detail)): a thin chart leaves the world in mist | proposed |
 
 ### 7.3 Ground and setting
@@ -285,9 +316,9 @@ skybox.md 7). Style reads its height above the horizon as the hour.
 
 - The world is lit, shadowed and fogged per fragment; the soul is Gouraud-lit, translucent,
   scanlined and snapped. The contrast between the two registers is the point.
-- The soul's buffers are scaled by `style.figure_exposure` (0.5-0.65 by day, 1.0 at night)
-  against the HDR world, so the hologram stays translucent against a bright sky instead of
-  blowing out.
+- The soul's buffers are scaled against the HDR world by the hour's `figure_exposure` (0.6 by
+  day, 0.75 at golden hour, 1.0 at night; `style.figure_exposure` is the stage's daytime value,
+  0.45-0.65), so the hologram stays translucent against a bright sky instead of blowing out.
 - **Fog and god rays catch the afterimage.** The soul's trail history is a second source in
   `PASS_RAYS` (`style.post_rays_trail_catch = 0.6·trail_gain`): wherever the soul has just been,
   light streams away from the key light through the fog. The trail also passes through bloom,
@@ -298,9 +329,11 @@ skybox.md 7). Style reads its height above the horizon as the hour.
 
 ### 7.5 Frame order
 
-1. Shadow map from `sky.light.key.dir`: plinth, near terrain, the soul stippled.
-2. Sky (sky layer) and world (`PASS_WORLD`: terrain, plinth, grass, mist cards, motes, embers)
-   into an HDR RGBA16F scene buffer with depth; the plinth reflection.
+1. Shadow map from the key light (the real Sun by day, the Moon at night): plinth, near terrain,
+   the soul stippled.
+2. Sky (sky layer, under the blended `style.time_of_day` palette), the armillary landmark and the
+   world (`PASS_WORLD`: terrain, plinth, grass, mist cards, motes, embers) into an HDR RGBA16F
+   scene buffer with depth; the plinth reflection.
 3. `PASS_FOG` over the scene.
 4. The soul (membrane, inner figure, ghost poses, secondary geometry, nimbus) into the figure
    buffer. Hidden traits and the melt-linger pose go into the hidden buffer, and the familiar into
@@ -391,7 +424,8 @@ place from its sky.
 - **Modern low-poly survival-game lighting (the owner's reference, as techniques):** low-poly
   terrain and nearest-filtered pixel textures under HDR lighting; exponential height fog in
   layered blue-greens and ambers; screen-space god rays; strong soft bloom; soft filtered
-  shadows; hemisphere sky ambient; time-of-day sun colour; mist, motes, embers and wind; a
+  shadows; hemisphere sky ambient; a real-time day, golden-hour and night sky with a giant
+  landmark on the horizon (the armillary); mist, motes, embers and wind; a
   painterly teal-and-amber split-tone grade with rich midtones.
 
 ## 11. Mapping table
@@ -426,12 +460,15 @@ Input → `style.*` parameter → rule → status → basis. "Stage row" means t
 | `form.union` | `trail_braid` | 0.2 + 0.6·union | proposed | the union of paired bodies |
 | `metal.weight.<m>` | `halo_colour` | ramp of the heaviest metal, mixed with tint | proposed | metals.md 2 |
 | (metal sheen) | `sheen_res_mix`, `sheen_dither` | sheen per fragment; native layer from figure stage | proposed | metals.md 5 |
-| `sky.light.key.dir`, `.colour`, `.intensity` | `atmo_time`, `atmo_sun_*`, shadow direction, god-ray source | elevation → night / golden / day | proposed | skybox.md 7 (key light at the mahadasha lord's place) |
-| `sky.graha.<lord>.brightness` | `weather_overcast`, golden weight, `post_rays_strength` | clear = smoothstep(1.0, 1.5, b) | proposed | skybox.md 5 |
+| (the real Sun for `sky.observer` and the clock, in the renderer) | `time_of_day` blend weights; key light direction, colour and intensity; shadow direction, god-ray source | night = 1 − smoothstep(−8, −2, a), day = smoothstep(8, 18, a), golden = the rest | sourced | owner, 2026-12-10: the time of day matches real life |
+| `subject.birth.lat`, `.lon`, `.tz` (else `jyotish.extra.lat`, `.lon`, `.birth_local`) | `sky.observer`, the place of that Sun | as given | proposed | owner, 2026-12-10; skybox.json rule 43 |
+| `scene.armillary` (the subject's chart sphere, server) | the armillary landmark, `armillary` | red by day, gold by night, sidereal turn about the celestial pole | sourced | owner, 2026-12-10: the armillary built from AstroFAIT's chart sphere, a distant landmark over the horizon |
+| `sky.light.key.colour`, `.intensity` | `atmo_sun_colour`, `atmo_sun_intensity` (golden-hour base with the overcast factor) | as given | proposed | skybox.md 7 (key light at the mahadasha lord's place) |
+| `sky.graha.<lord>.brightness` | `weather_overcast`, `post_rays_strength` | clear = smoothstep(1.0, 1.5, b) | proposed | skybox.md 5 |
 | `sky.saturn.veil` | `weather_overcast`, `weather_mist`, fog falloff, `shadow_*`, `atmo_inscatter_power`, `grade_saturation`, `grade_lift` | see 7.2 | proposed | skybox.md 8 |
 | `sky.light.key.flicker` | `flicker`, `weather_wind`, `weather_ember_count` | +0.5·f; gusts ×(1 + 2f); embers | proposed | skybox.md 7 (Mars) |
 | `sky.light.rim.*` | `rim_tint`, world rim light | 0.6·rim + 0.4·complement(tint) | proposed | skybox.md 7 (lagna dawn behind the soul) |
-| `sky.light.accent.*`, `sky.moon.illumination` | night sun colour and intensity | moonlight | proposed | skybox.md 7 |
+| `sky.light.accent.*`, `sky.moon.illumination` | the night key light (renderer) | the Moon at `sky.light.accent.dir`, × illumination | sourced | owner, 2026-12-10; skybox.md 7 |
 | `sky.horizon_glow.*` | fog glow behind the soul | glow colour in `PASS_FOG` | proposed | skybox.md 1 |
 | `sky.dasha.md_halo`, `ad_blend`, `pd_blend` | `atmo_fog_mid_colour` | 15% toward the lord colour, crossfaded | proposed | skybox.md 7 |
 | `motion.instability`, `anger`, `pain_inst`, `flare_env`, `settle` | `trail_decay`, `ghost_count` (agitation) | +0.25·agitation, +5·agitation; settle ≥ 0.5 caps at 0.35 and 0 ghosts | proposed | owner brief on trails |

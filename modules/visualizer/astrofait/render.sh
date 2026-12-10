@@ -1,30 +1,26 @@
 #!/usr/bin/env bash
-# Build a headless Astrolog 7.80 (AstroFAIT) from the copy kept in this repo (modules/astrofait) and render the engine's
-# documented example chart (1990-01-01 12:00 PST, 47.6 N 122.3 W, sidereal Lahiri, whole signs)
-# as bitmaps, PostScript and a Daedalus wireframe; convert the bitmaps to PNG and the sphere
-# wireframe to JSON. See docs/visualizer/astrofait-render.md.
+# Build a headless Astrolog 7.80 (AstroFAIT) from the copy kept in this repo (modules/astrofait) with
+# build.sh and render the engine's documented example chart (1990-01-01 12:00 PST, 47.6 N 122.3 W,
+# sidereal Lahiri, whole signs) as bitmaps, PostScript and a Daedalus wireframe; convert the bitmaps
+# to PNG, and compute the chart sphere JSON with sphere.py (the code the server runs for each
+# subject's scene.armillary). See docs/visualizer/astrofait-render.md.
 #
 #   ./render.sh [<astrofait-dir>|-] <work-dir> [<out-dir>]    (- or empty: modules/astrofait)
 #
-# The checkout is copied to <work-dir>/build and compiled there; nothing is written into it.
+# The sources are compiled under <work-dir>/build; nothing is written into the checkout.
 set -euo pipefail
-HERE0=$(cd "$(dirname "$0")" && pwd); A1="${1:--}"; [ "$A1" = "-" ] && A1="$HERE0/../../astrofait"
+HERE=$(cd "$(dirname "$0")" && pwd); A1="${1:--}"; [ "$A1" = "-" ] && A1="$HERE/../../astrofait"
 SRC=$(cd "$A1" && pwd); WORK=$(mkdir -p "$2" && cd "$2" && pwd)
 OUT=$(mkdir -p "${3:-$WORK/out}" && cd "${3:-$WORK/out}" && pwd)
-HERE=$(cd "$(dirname "$0")" && pwd)
 B="$WORK/build"
 
-if [ ! -x "$B/astrolog" ]; then
-  rm -rf "$B"; mkdir -p "$B"; cp -r "$SRC"/. "$B"/
-  # No X11: comment out the X11 define (astrolog.h:69) and link without -lX11 (Makefile LIBS).
-  sed -i 's|^#define X11 |//#define X11 |' "$B/astrolog.h"
-  make -C "$B" -j8 LIBS="-lm -ldl" > "$WORK/make.log" 2>&1
-fi
-cd "$B"   # Astrolog finds the .se1 ephemeris files in the current directory
+[ -x "$B/astrolog" ] || bash "$HERE/build.sh" "$SRC" "$B"
+cd "$SRC"   # Astrolog finds the .se1 ephemeris files (and astrolog.as) in the current directory
+AST="$B/astrolog"
 
 CHART="-qa 1 1 1990 12:00 8W 122.3W 47.6N -s Lahiri -c 14"
 GRAHAS="-R0 Sun Moon Mercury Venus Mars Jupiter Saturn Node South"
-r() { local f=$1; shift; ./astrolog $CHART $GRAHAS "$@" -Xo "$OUT/$f" > "$OUT/$f.log" 2>&1 \
+r() { local f=$1; shift; "$AST" $CHART $GRAHAS "$@" -Xo "$OUT/$f" > "$OUT/$f.log" 2>&1 \
       && echo "ok   $f  :: astrolog $CHART $GRAHAS $* -Xo $f" || echo "FAIL $f"; }
 
 r wheel.bmp              -X -Xbw -Xw 800 800                   # standard wheel (-v -X)
@@ -51,9 +47,8 @@ for f in sorted(glob.glob(os.path.join(sys.argv[1], "*.bmp"))):
     print("png ", os.path.basename(f[:-4] + ".png"))
 EOF
 
-# Longitudes: the engine's documented example (docs/index/jyotish-and-tools.md A2), to the minute
-# where the docs give only the sign position.
-python3 "$HERE/dw2json.py" "$OUT/sphere_asc.dw" "$OUT/sphere.json" --lat 47.6 \
-  --objects Sun Moon Mercury Venus Mars Jupiter Saturn Rahu Ketu Asc MC \
-  --lon Sun=257.4334 Moon=314.0481 Mercury=271.8333 Venus=282.45 Mars=226.5 Jupiter=71.3667 \
-        Saturn=261.9667 Rahu=294.6833 Ketu=114.6966 Asc=354.4883
+# The chart sphere as JSON, exactly as the server computes it for a subject (sphere.py: the same chart
+# in UTC, Astrolog's own longitudes for the ecliptic fit and the check; dw2json.convert()).
+PYTHONPATH="$HERE/../..${PYTHONPATH:+:$PYTHONPATH}" MC_ASTROLOG_EPHE="$SRC" python3 -m visualizer.astrofait.sphere \
+  --astrolog "$AST" --date 1990-01-01 --time 12:00 --tz America/Los_Angeles --lat 47.6 --lon -122.3 \
+  -o "$OUT/sphere.json"

@@ -70,6 +70,9 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 | `MC_TIMEZONE` | `timezonefinder` | zone lookup for coordinates entered directly or by map pin: `timezonefinder` (offline), `google` or `static`. A GeoNames place brings its own zone |
 | `MC_STATIC_PLACES` | | JSON list of places for `static` (`tests/fixtures/places.json`) |
 | `MC_JYOTISH_DRV`, `MC_JYOTISH_EPHE` | unset | the Jyotish driver (`modules/jyotish/build/drv`) and ephemeris directory; unset: no chart. CI uses `modules/jyotish/stub/drv_stub.py` |
+| `MC_ASTROLOG` | unset (`run.sh`, the devcontainer and the image set it) | the headless Astrolog for each subject's chart sphere, `scene.armillary` (`modules/visualizer/astrofait/build.sh` builds `build/astrolog`); unset: `scene.armillary` is null |
+| `MC_ASTROLOG_EPHE` | `modules/astrofait` | the directory Astrolog runs in: the `.se1` ephemeris files and `astrolog.as` |
+| `MC_SPHERE_CACHE` | `spheres` (in `MC_DATA_DIR`) | computed chart spheres, one JSON file per birth, named by the SHA-256 of the birth moment, place and chart arguments |
 | `MC_CONSISTENCY_DECISIONS` | none | overlap decisions JSON, as `python3 -m consistency check --decisions` takes |
 | `MC_BORDERLINE_AUTO` | on | re-run the Borderline composite after a session when the profile already has one |
 
@@ -232,7 +235,7 @@ Screens get words. The JSON export may carry scores (owner decision).
 | `GET /api/me/insights` | the insights engine on the gathered profile: title, group, text, actions, timing, symbols, unlock counts. No strength, rank, fidelity, inputs or basis |
 | `GET /api/me/writeup[?format=md\|html]` | the write-up (`modules/writeup`) as JSON blocks, Markdown or HTML |
 | `GET /api/me/export` | everything: the profile snapshot (schema-valid) and the loose one, the full insights result, the write-up, birth data and every answer |
-| `GET /api/me/scene` | the soul viewport's scene: `visualizer.resolver.resolve` on the schema-valid snapshot, without its `explain` and `unresolved` lists. Render parameters for the renderer, not text for the screen |
+| `GET /api/me/scene` | the soul viewport's scene: `visualizer.resolver.resolve` on the schema-valid snapshot, without its `explain` and `unresolved` lists. Render parameters for the renderer, not text for the screen. `armillary` is the subject's own chart sphere, computed from the birth record with the headless Astrolog (`modules/visualizer/astrofait/sphere.py`) and cached per birth; it is null when there is no birth time, no `MC_ASTROLOG`, or the run fails (logged as `astrofait.sphere`, never a 500). `sky.observer` is the birth place `{lat, lon, tz}`, for the renderer's real Sun; `style.time_of_day` and `style.armillary` are the palettes of the hour and the landmark's look (docs/visualizer/style.md 7) |
 | `GET /healthz` | `{ok, db, profile_db}`: both stores answer; 503 when one does not. No sign-in |
 
 `?as_of=YYYY-MM-DD` reads the profile as of that date. Outputs read the profile through the Yesod
@@ -251,6 +254,11 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   (fall-back ambiguity, spring-forward gap, manual offset, historic offsets in 1940s Europe and
   India 1945); the birth route over the fixture (geonameid, ambiguity → fold, gap, map pin,
   manual offset to the engine, the stored `subject.birth.*` keys).
+- `test_scene.py`: `GET /api/me/scene` with the chart sphere: attached from the birth record
+  (birth moment in UTC, the cache directory), `sky.observer` from the birth place, null without
+  Astrolog, without a birth time, with a failing or missing binary (logged, no 500); with the
+  headless Astrolog built, the real sphere (the example chart equals `sphere.sample.json`), its
+  cache file named by the birth hash, and another birth giving another sphere.
 - `test_e2e.py`: over a real socket: dev login → birth data (static geocoder, Jyotish stub) →
   the full QCAE → profile → insights → write-up (JSON, Markdown, HTML) → export.
 - `test_e2e.py` `LiveUI`: the calls `ui/prototype/js/live.js` makes, in its order: the UI, the
@@ -258,7 +266,7 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   refused, `/healthz`; owner access (dev login off) → `/api/me` → place search and a chosen
   candidate → birth data → exam list → QCAE and SOI-R in one session with a skip → finish →
   divergence follow-ups (no percentages) and an explanation → insights, write-up (JSON, Markdown),
-  scene (no `explain`), profile, export → logout. Then the owner rate limit (429 even with the
+  scene (no `explain`; `sky.observer`, `armillary`, `style.time_of_day`), profile, export → logout. Then the owner rate limit (429 even with the
   right passphrase, `Retry-After`) and the log file (stages present, run ids, no personal data).
 - `test_logging.py`: the logging helper (docs/modules/logging.md).
 - `test_storage.py`: the runner's store (versioned migrations, views, WAL and foreign keys, a
@@ -299,7 +307,9 @@ in `server/data/` (`MC_DATA_DIR`), enables the development login (`MC_DEV_LOGIN=
 and set `MC_OWNER_PASS_HASH` to use owner access instead), and on first start downloads and builds
 the GeoNames database (`--offline` uses the test fixture instead). Any variable already set wins.
 Without `MC_JYOTISH_DRV` and `MC_JYOTISH_EPHE` birth data is stored but no chart is computed; the
-real driver needs the Swiss Ephemeris files (`docs/modules/jyotish.md`).
+real driver needs the Swiss Ephemeris files (`docs/modules/jyotish.md`). `run.sh` also builds the
+headless Astrolog when it is missing (g++ and make) and sets `MC_ASTROLOG`, so the soul viewport's
+armillary is the subject's own chart sphere.
 
 **Same origin.** With `MC_SERVE_UI` on, `GET /` redirects to `/ui/prototype/live.html`; the server
 serves `ui/prototype/` and `modules/visualizer/{renderer,shaders}/` under the same URL paths as in
@@ -327,7 +337,8 @@ docker run -p 8750:8750 -v mc-data:/data -e MC_PUBLIC_URL=https://app.example \
 
 The image listens on `0.0.0.0:8750`, keeps both stores in `/data` (`MC_DATA_DIR`; mount a
 persistent volume), has the GeoNames cities1000 database built in (`--build-arg GEONAMES=0` skips
-it), logs JSON lines at INFO to stderr, runs as an unprivileged user and checks `/healthz`. Set
+it) and the headless Astrolog compiled in its own build stage (`/app/bin/astrolog`, `MC_ASTROLOG`;
+chart spheres cached in `/data/spheres`), logs JSON lines at INFO to stderr, runs as an unprivileged user and checks `/healthz`. Set
 `MC_PUBLIC_URL` to the public origin (the OAuth redirect URIs and the post-sign-in redirect are
 built from it), `MC_TRUST_PROXY=1` behind a reverse proxy that sets `X-Forwarded-For`, and the
 Google and Apple variables (§2) once those credentials exist. TLS is the proxy's or the platform's.

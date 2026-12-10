@@ -1,5 +1,5 @@
 /* MatrixConformity prototype, live mode: drives the exam runner API (server/, docs/modules/server.md)
-   from the same origin. Plain JS, no build step. The demo (index.html, js/app.js) is untouched.
+   from the same origin. Plain JS, no build step. index.html and js/app.js show the same screens on the sample profile.
    Screens get words only: no score reaches this page except inside the JSON export download. */
 (function () {
   "use strict";
@@ -43,7 +43,7 @@
     if (!token && name !== "signin") name = "signin";
     $$(".screen").forEach(function (s) { s.classList.toggle("active", s.getAttribute("data-route") === name); });
     $$(".navlink").forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#/" + name ? "page" : "false"); });
-    if (name !== "soul" && soulCtl) { soulCtl.dispose(); soulCtl = null; }
+    if (name !== "soul") disposeSoul();
     if (renders[name]) renders[name]();
   }
   window.addEventListener("hashchange", route);
@@ -350,21 +350,195 @@
   $("#wuHtml").addEventListener("click", function () { fetchDownload("/api/me/writeup?format=html", "writeup.html", "text/html"); });
   $("#btnExport").addEventListener("click", function () { fetchDownload("/api/me/export", "matrixconformity-export.json", "application/json"); });
 
+  // ---- the soul -----------------------------------------------------------------------------------
+  // The WebGL renderer on the subject's own scene (/api/me/scene) through Soul.mount; the 2D view
+  // where WebGL2 is missing. The sky is real time at the birth place (scene.sky.observer), or where
+  // the device is when this site already holds the location permission: it is never asked for.
+  var soulScene = null, soulTok = 0, soulPaused = false, soulSkyTimer = 0, observerSource = "birth", channel = "form";
+  var reducedMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function reducedMotion() { return !!(reducedMq && reducedMq.matches); }
+  if (reducedMq && reducedMq.addEventListener) reducedMq.addEventListener("change", function () { if (soulCtl) soulCtl.setReduced(reducedMotion()); });
+
+  function deviceObserver() {
+    if (!navigator.permissions || !navigator.permissions.query || !navigator.geolocation) return Promise.resolve(null);
+    return navigator.permissions.query({ name: "geolocation" }).then(function (st) {
+      if (st.state !== "granted") return null;
+      return new Promise(function (ok) {
+        navigator.geolocation.getCurrentPosition(function (pos) { ok({ lat: pos.coords.latitude, lon: pos.coords.longitude }); },
+          function () { ok(null); }, { maximumAge: 600000, timeout: 10000 });
+      });
+    }).catch(function () { return null; });
+  }
+  function within(p, ms) { return Promise.race([p, new Promise(function (ok) { setTimeout(function () { ok(undefined); }, ms); })]); }
+
+  function g(o, path) { return path.split(".").reduce(function (x, k) { return x == null ? x : x[k]; }, o); }
+  function words(s) { return String(s == null ? "" : s).replace(/_/g, " "); }
+  function sw(c) { return c ? '<span class="swatch" style="background:' + esc(c) + '"></span> ' : ""; }
+  function hop(a, b) { return '<div class="hop"><span><b>' + a + "</b>" + (b ? '<br><span class="dim">' + b + "</span>" : "") + "</span></div>"; }
+  function level(v) { return v == null ? "" : v < .3 ? "faint" : v < .5 ? "forming" : v < .7 ? "clearing" : v < .85 ? "clear" : "sharp"; }
+  function hexOf(rgb) { return rgb && rgb.length >= 3 ? "#" + rgb.slice(0, 3).map(function (v) { return ("0" + Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16)).slice(-2); }).join("") : null; }
+  var SIGNS = ["Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanu", "Makara", "Kumbha", "Meena"];
+  var METAL_LORD = { lead: "Saturn", tin: "Jupiter", iron: "Mars", gold: "the Sun", copper: "Venus", quicksilver: "Mercury", silver: "the Moon" };
+  var MODULES = { jyotish: "Jyotish", pas: "PAS", qcae: "QCAE", raadsr: "RAADS-R", soir: "SOI-R", anima_animus: "Anima / Animus", journal: "Journal", borderline: "Borderline" };
+  var PHASE = { day: "Day sky", golden: "Golden hour", night: "Night sky" };
+  function moonWords(m) {
+    if (!m || m.illumination == null) return "";
+    var i = m.illumination, wx = m.waxing ? "waxing" : "waning";
+    return i < 0.03 ? "new moon" : i > 0.97 ? "full moon" : i < 0.47 ? wx + " crescent" : i <= 0.53 ? (m.waxing ? "first" : "last") + " quarter" : wx + " gibbous";
+  }
+  function skyPhase() { return soulCtl ? window.Soul.phaseName(soulCtl.timeOfDay()) : ""; }
+
+  // the channels this scene can explain, in words (no scores reach the screen)
+  var CHANNELS = [["form", "Texture and form"], ["base", "Base colour"], ["shift", "Colour shift"], ["metal", "Metal sheen"],
+    ["sky", "Sky"], ["armillary", "Armillary"], ["clarity", "Clarity"], ["familiar", "Familiar"]];
+  function explainHtml(ch, sc) {
+    var sky = sc.sky || {}, d = sky.dasha || {}, fam = sc.familiar || {}, cl = sc.clarity || {}, fo = sc.form || {}, mo = sc.motion || {};
+    var md = d.md_halo || {}, ad = d.ad_halo || {}, pd = d.pd_halo || {}, asc = g(sky, "frame.asc_lon");
+    var lagna = typeof asc === "number" ? SIGNS[Math.floor(((asc % 360) + 360) % 360 / 30)] : null, ph = skyPhase();
+    switch (ch) {
+      case "form": return "<h3>Texture and form</h3><div class=\"trace\">" +
+        (fo.primary ? hop("Figure: " + esc(words(fo.primary)), "the form the soul takes as it emerges") : "") +
+        (g(fo, "surface.treatment") ? hop("Surface" + (g(fo, "surface.id") ? ": " + esc(words(fo.surface.id)) : ""), esc(fo.surface.treatment)) : "") +
+        (mo.style || mo.figure_gait ? hop("Movement" + (mo.style ? ": " + esc(words(mo.style)) : ""), esc(words(mo.figure_gait || ""))) : "") +
+        (cl.form_resolution != null ? hop("Form resolution: " + level(cl.form_resolution), "how far a form condenses out of the blob at this clarity") : "") + "</div>";
+      case "base": return "<h3>Base colour</h3><div class=\"trace\">" +
+        hop(sw(g(sky, "light.key.colour")) + "Key light" + (md.lord ? ": " + esc(md.lord) + " mahadasha" : ""), "the running mahadasha lord's lustre, from its natal place") +
+        hop(sw(g(sky, "light.rim.colour")) + "Rim light" + (lagna ? ": lagna " + lagna : ""), "the lagna's colour: the dawn behind the soul") +
+        (g(sky, "light.accent.colour") ? hop(sw(sky.light.accent.colour) + "Accent: the Moon", "the light of the birth star's lord") : "") + "</div>";
+      case "shift": return "<h3>Colour shift</h3><div class=\"trace\">" +
+        (ad.lord ? hop(sw(ad.colour) + "Antardasha " + esc(ad.lord), "the middle halo") : "") +
+        (pd.lord ? hop(sw(pd.colour) + "Pratyantardasha " + esc(pd.lord), pd.lord === md.lord ? "shares its lord with the mahadasha, so it merges into the key light" : "the small halo") : "") +
+        (d.ad_next_lord ? hop("Next antardasha: " + esc(d.ad_next_lord), "its halo crossfades in as the period ends") : "") +
+        (d.pd_next_lord ? hop("Next pratyantardasha: " + esc(d.pd_next_lord), "its halo crossfades in as the period ends") : "") + "</div>";
+      case "metal":
+        var wts = sc.metal && sc.metal.weight || {}, top = Object.keys(wts).sort(function (a, b) { return wts[b] - wts[a]; }).slice(0, 2);
+        return "<h3>Metal sheen</h3><div class=\"trace\">" + top.map(function (m) {
+          return hop(sw(hexOf(g(sc, "metal.f0." + m))) + esc(m.charAt(0).toUpperCase() + m.slice(1)) + (METAL_LORD[m] ? ", from " + METAL_LORD[m] : ""), "a running lord's metal");
+        }).join("") + (cl.sheen_sharpness != null ? hop("Sheen: " + level(cl.sheen_sharpness), "the metal sharpens with clarity") : "") + "</div>";
+      case "sky": return "<h3>Sky</h3><div class=\"trace\">" +
+        hop("Time of day" + (ph ? ": " + PHASE[ph].toLowerCase() : ""), "the real Sun over " + (observerSource === "device" ? "where you are" : "your birth place") + ", now: blue by day, golden at sunrise and sunset, near-black teal at night") +
+        hop("The armillary", "your chart's sphere on the horizon behind the soul: see Armillary") +
+        (lagna ? hop("Lagna " + lagna, "its dawn on the horizon behind the soul") : "") +
+        (sky.moon ? hop("Moon: " + moonWords(sky.moon), "its phase at your birth") : "") +
+        (sky.day_birth != null ? hop(sky.day_birth ? "A day birth" : "A night birth", "") : "") +
+        (g(sky, "saturn.ghost.visible") ? hop("Saturn's ghost ring", "on the horizon behind the soul: Sade Sati") : "") + "</div>";
+      case "armillary":
+        var arm = sc.armillary, colour = ph === "day" ? "#b3261e" : "#e8b44a";
+        var parts = arm && arm.groups ? Object.keys(arm.groups).map(words) : ["horizon", "meridian", "equator", "ecliptic"];
+        return "<h3>Armillary</h3><div class=\"trace\">" +
+          hop(sw(colour) + "Your birth chart's sphere", "standing huge on the horizon behind the soul, its foot in the fog; red against the day sky, gold at night") +
+          hop("Built from your birth data", (arm ? "the chart sphere computed for you: " : "the sky frame of your chart: ") + esc(parts.join(", ")) + (arm && arm.objects && arm.objects.length ? ", and the grahas as orbs" : "")) +
+          hop("It turns with the real sky", "once a sidereal day, about the celestial pole") + "</div>";
+      case "clarity": return "<h3>Clarity: " + esc(words(cl.emergence_name || (soulCtl && soulCtl.stage()) || "")) + "</h3>" +
+        '<p class="small muted">Every module adds to how far the soul has emerged; the better measured a module, the more it adds.</p><div class="trace">' +
+        Object.keys(MODULES).map(function (m) { return hop(MODULES[m], cl.gate && cl.gate[m] === false ? "not measured yet" : level(cl[m])); }).join("") + "</div>";
+      case "familiar": return "<h3>Familiar" + (fam.species ? ": " + esc(words(fam.species)) : "") + "</h3><div class=\"trace\">" +
+        (fam.present === false ? hop("Not present yet", "") : "") +
+        (fam.figure && fam.figure !== "none" ? hop("Figure: " + esc(words(fam.figure)), fam.sex && fam.sex !== "none" ? esc(fam.sex) : "") : "") +
+        (fam.coat ? hop(sw(fam.colour) + "Coat: " + esc(words(fam.coat)), "") : "") +
+        (fam.behaviour ? hop("Behaviour: " + esc(words(fam.behaviour)), fam.gaze ? "gaze on the " + esc(words(fam.gaze)) : "") : "") +
+        (fam.face && fam.face !== "unknown" ? hop("Face: " + esc(words(fam.face)), "") : "") + "</div>";
+    }
+    return "";
+  }
+  function explain(ch) {
+    channel = ch;
+    $$("#channelList button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ch") === ch); });
+    $("#explainBody").innerHTML = soulScene ? explainHtml(ch, soulScene) : "";
+  }
+
+  function showStage() {
+    if (!soulCtl) return;
+    var e = soulCtl.emergence(), st = Math.max(0, Math.min(5, Math.floor(e))), name = window.Soul.STAGES[st].name;
+    $("#soulStage").textContent = words(name); $("#soulStage").hidden = false;
+    $("#fidStage").textContent = words(name);
+    $("#stages").innerHTML = window.Soul.STAGES.map(function (s, i) {
+      var x = i === st ? Math.max(6, Math.min(94, (e - i) * 100)) : 50;
+      return '<span class="' + (i < st ? "on" : i === st ? "on here" : "") + '" style="--x:' + x + '%">' + words(s.name) + "</span>";
+    }).join("");
+    $("#stageText").textContent = window.Soul.STAGE_TEXT[name] || "";
+  }
+  function showSky() {
+    var ph = skyPhase();
+    $("#hudSky").textContent = PHASE[ph] || ""; $("#hudSky").hidden = !ph;
+    $("#hudSky").title = "The sky follows the real time of day over " + (observerSource === "device" ? "where you are" : "your birth place");
+    if (channel === "sky" || channel === "armillary") explain(channel);
+  }
+  function showHud(sc) {
+    var d = g(sc, "sky.dasha") || {}, lords = [g(d, "md_halo.lord"), g(d, "ad_halo.lord"), g(d, "pd_halo.lord")].filter(Boolean);
+    $("#hudDate").textContent = sc.as_of || ""; $("#hudDate").hidden = !sc.as_of;
+    $("#hudDasha").textContent = lords.join("–"); $("#hudDasha").hidden = !lords.length;
+    var fam = sc.familiar || {};
+    $("#hudFamiliar").textContent = fam.species && fam.present !== false ? "Familiar: " + words(fam.species) : ""; $("#hudFamiliar").hidden = !(fam.species && fam.present !== false);
+  }
+  function showScene(sc) {
+    soulScene = sc; showHud(sc); showStage(); showSky();
+    $("#emergence").classList.remove("live-hidden"); $("#explain").classList.remove("live-hidden");
+    $("#channelList").innerHTML = CHANNELS.map(function (c) { return '<button type="button" data-ch="' + c[0] + '" aria-pressed="false">' + c[1] + "</button>"; }).join("");
+    $$("#channelList button").forEach(function (b) { b.addEventListener("click", function () { explain(b.getAttribute("data-ch")); }); });
+    explain(channel);
+  }
+  function disposeSoul() {
+    soulTok++; clearInterval(soulSkyTimer);
+    if (soulCtl) { soulCtl.dispose(); soulCtl = null; }
+  }
+
   renders.soul = function () {
-    $("#soulMsg").textContent = "Resolving your scene…";
+    var tok = ++soulTok;
+    $("#soulMsg").textContent = soulCtl ? "" : "Resolving your scene…";
+    var obsP = deviceObserver();
     api("GET", "/api/me/scene").then(function (r) {
+      if (tok !== soulTok) return;
       if (r.status === 404) { $("#soulMsg").textContent = "Nothing to show yet: add birth data or take an exam first."; return; }
       if (!r.ok) { $("#soulMsg").textContent = errText(r); return; }
-      if (soulCtl) { soulCtl.setScene(r.data); $("#soulMsg").textContent = ""; return; }
-      window.Soul.embedRenderer($("#liveSoul"), r.data).then(function (ctl) {
-        soulCtl = ctl; $("#soulMsg").textContent = "";
-        $("#soulStage").textContent = String(ctl.stage() || "").replace("_", " ");
-      }).catch(function (e) { $("#soulMsg").textContent = "The renderer could not start here (" + (e && e.message || e) + ")."; });
+      if (soulCtl) { soulCtl.setScene(r.data); $("#soulMsg").textContent = ""; showScene(r.data); return; }
+      // a device place that arrives quickly is used from the first frame; a later one is applied when it comes
+      within(obsP, 1500).then(function (obs) {
+        if (tok !== soulTok) return;
+        var opts = { reduced: reducedMotion(), paused: soulPaused };
+        if (obs) { opts.observer = obs; observerSource = "device"; }
+        return window.Soul.mount($("#liveSoul"), r.data, opts).then(function (ctl) {
+          if (tok !== soulTok) { ctl.dispose(); return; }
+          soulCtl = ctl; $("#soulMsg").textContent = "";
+          showScene(r.data);
+          soulSkyTimer = setInterval(showSky, 30000);
+          if (obs === undefined) obsP.then(function (late) {
+            if (late && soulCtl === ctl) { observerSource = "device"; ctl.setObserver(late); showSky(); }
+          });
+        });
+      }).catch(function (e) { $("#soulMsg").textContent = "The soul could not be drawn here (" + (e && e.message || e) + ")."; });
     });
   };
+  // tap to explain: listened on the tank, so it holds if the 2D view replaces the canvas
+  $("#tank").addEventListener("click", function (e) {
+    if (!soulCtl || !soulScene || e.target.closest("button")) return;
+    var reg = soulCtl.regionAt(e.clientX, e.clientY), r = $("#tank").getBoundingClientRect(), pr = $("#probe");
+    pr.style.left = (e.clientX - r.left) + "px"; pr.style.top = (e.clientY - r.top) + "px"; pr.style.display = "block";
+    setTimeout(function () { pr.style.display = "none"; }, 1200);
+    if (!CHANNELS.some(function (c) { return c[0] === reg; })) return;
+    explain(reg);
+    if (window.innerWidth < 1180) $("#explain").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+  });
   $("#soulPause").addEventListener("click", function () {
+    soulPaused = !soulPaused;
+    if (soulCtl) { if (soulPaused) soulCtl.pause(); else soulCtl.play(); }
+    this.textContent = soulPaused ? "Play" : "Pause"; this.setAttribute("aria-pressed", String(soulPaused));
+  });
+  function soulFile(ext) { return "soul-" + ((soulScene && soulScene.as_of) || new Date().toISOString().slice(0, 10)) + ext; }
+  $("#btnStill").addEventListener("click", function () {
     if (!soulCtl) return;
-    if (soulCtl.playing) { soulCtl.pause(); this.textContent = "Play"; } else { soulCtl.play(); this.textContent = "Pause"; }
+    soulCtl.still().then(function (url) {
+      var a = document.createElement("a"); a.href = url; a.download = soulFile(".png"); document.body.appendChild(a); a.click(); a.remove();
+      toast("Still image saved.");
+    });
+  });
+  $("#btnLoop").addEventListener("click", function () {
+    var c = soulCtl && soulCtl.canvas;
+    if (!c || !c.captureStream || typeof MediaRecorder === "undefined") { toast("Loop export needs a browser with canvas recording."); return; }
+    var rec = new MediaRecorder(c.captureStream(30), { mimeType: MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "" }), chunks = [];
+    rec.ondataavailable = function (e) { chunks.push(e.data); };
+    rec.onstop = function () { download(soulFile("-loop.webm"), new Blob(chunks, { type: "video/webm" }), "video/webm"); toast("Loop saved."); };
+    rec.start(); toast("Recording a 4-second loop…"); setTimeout(function () { rec.stop(); }, 4000);
   });
 
   renders.profile = function () {

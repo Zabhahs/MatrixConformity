@@ -1428,25 +1428,98 @@
     1.2
    ],
    "default": 0.55,
-   "meaning": "Gain of the soul's buffers against the HDR world: 0.55 by day, rising to 1.0 at night (the soul becomes the brightest thing in the dark)."
+   "meaning": "Gain of the soul's buffers against the HDR world at this stage by day: the stage row's figure_exposure_day. The hour's gain is style.time_of_day.<day|golden|night>.figure_exposure (0.6, 0.75, 1.0), blended by the renderer from the real Sun: at night the soul is the brightest thing in the dark."
   },
   {
-   "name": "style.atmo_time",
-   "type": "enum",
-   "range": [
-    "night",
-    "golden",
-    "day"
-   ],
-   "default": "golden",
-   "meaning": "Time of day from the key light's elevation: asin(sky.light.key.dir.y) < -2 deg night, -2..15 deg golden, > 15 deg day; plus the clear-sky push of an exalted lord (rules)."
+   "name": "style.time_of_day",
+   "type": "{day, golden, night} of {sky_zenith, sky_horizon, fog_near, fog_mid, fog_far, ambient_sky, ambient_ground, key_colour (hex); key_intensity, bloom_strength, rays_strength, exposure (stops), figure_exposure, star_visibility (float)}",
+   "range": null,
+   "default": {
+    "day": {
+     "sky_zenith": "#2f6fb0",
+     "sky_horizon": "#9cc3dc",
+     "fog_near": "#6f93a6",
+     "fog_mid": "#86a9bd",
+     "fog_far": "#b7d0de",
+     "ambient_sky": "#8fb4d0",
+     "ambient_ground": "#2a2c22",
+     "key_colour": "#fff4e0",
+     "key_intensity": 2.2,
+     "bloom_strength": 0.35,
+     "rays_strength": 0.5,
+     "exposure": -0.35,
+     "figure_exposure": 0.6,
+     "star_visibility": 0
+    },
+    "golden": {
+     "sky_zenith": "#2a3f6a",
+     "sky_horizon": "#e0a070",
+     "fog_near": "#4d6b6b",
+     "fog_mid": "#738f99",
+     "fog_far": "#e6b37a",
+     "ambient_sky": "#59808c",
+     "ambient_ground": "#1f211a",
+     "key_colour": "#ffb070",
+     "key_intensity": 2.0,
+     "bloom_strength": 0.45,
+     "rays_strength": 0.9,
+     "exposure": -0.25,
+     "figure_exposure": 0.75,
+     "star_visibility": 0.25
+    },
+    "night": {
+     "sky_zenith": "#03060c",
+     "sky_horizon": "#0b1a22",
+     "fog_near": "#08151a",
+     "fog_mid": "#0f2229",
+     "fog_far": "#142c35",
+     "ambient_sky": "#1a2a36",
+     "ambient_ground": "#07090a",
+     "key_colour": "#8fa8c8",
+     "key_intensity": 0.35,
+     "bloom_strength": 0.65,
+     "rays_strength": 0.8,
+     "exposure": 0.0,
+     "figure_exposure": 1.0,
+     "star_visibility": 1
+    }
+   },
+   "meaning": "The three palettes of the hour. The renderer blends them continuously from the real Sun's altitude a (degrees) for the viewer's place (sky.observer, or the device's when the app has it) and the current clock (NOAA solar position, recomputed every 30 s): night = 1 - smoothstep(-8, -2, a); day = smoothstep(8, 18, a); golden = 1 - night - day (clamped >= 0). By day the key light is the Sun at its real direction; at night it is the Moon (sky.light.accent.dir), scaled by sky.moon.illumination. The dasha layers (halos, sky.saturn.veil as weather_overcast and weather_mist, sky.light.key.flicker, the mid fog's lean toward the mahadasha colour, the horizon glow) apply on top of the blended palette. The renderer carries the same defaults."
+  },
+  {
+   "name": "style.armillary",
+   "type": "{colour_day, colour_night (hex); emissive_day, emissive_night (HDR multiplier); distance, radius (world units); centre_elevation_deg; spin ('sidereal'); breath_hz, breath_depth; tube_sides (int); tube_major, tube_minor, graha_orb (fractions of radius); fog_cap_day, fog_cap_night (0-1); azimuth_offset_deg (bearing of the centre from the camera's forward axis, negative = left); fog_top_share (0-1); halo_day, halo_night (glow shed into the fog)}",
+   "range": null,
+   "default": {
+    "colour_day": "#b3261e",
+    "colour_night": "#e8b44a",
+    "emissive_day": 1.2,
+    "emissive_night": 3.0,
+    "distance": 320,
+    "radius": 140,
+    "centre_elevation_deg": 8,
+    "spin": "sidereal",
+    "breath_hz": 0.08,
+    "breath_depth": 0.12,
+    "tube_sides": 5,
+    "tube_major": 0.012,
+    "tube_minor": 0.005,
+    "graha_orb": 0.03,
+    "fog_cap_day": 0.7,
+    "fog_cap_night": 0.55,
+    "azimuth_offset_deg": -18,
+    "fog_top_share": 0.55,
+    "halo_day": 0.06,
+    "halo_night": 0.7
+   },
+   "meaning": "The armillary landmark: the subject's own chart sphere (scene.armillary, Astrolog's -XX -X3 wireframe; when null the renderer builds horizon, meridian, equator and ecliptic rings from sky.frame and sky.band) drawn as a distant, enormous 3D object behind the soul (world -z) at `distance`, `radius` large so it rises far above the hills, its centre `centre_elevation_deg` above the horizon so the lower part sinks into fog and hills. Red against the blue day sky (colour_day, emissive_day), gold in the night sky (colour_night, emissive_night, blooming hard), blended by the same Sun weights as style.time_of_day. It turns about scene.armillary.celestial_pole at the real sidereal rate from the real clock (spin), breathes gently (breath_hz, breath_depth), is built from low-poly tubes (tube_sides; tube_major for horizon, meridian, prime vertical, zodiac and equator; tube_minor for houses, spokes and degree ticks) with low-poly orbs at objects[].pos (graha_orb), and fog may hide at most fog_cap_day of it by day and fog_cap_night at night, so it always shows through the gloam. Its centre stands azimuth_offset_deg off the camera's forward axis so the soul stands before its flank, not under its rim; the haze over it thins from the full cap at its foot to fog_top_share of the cap at its top (atmospheric perspective), and it sheds halo_day / halo_night of its glow into the fog as a light in the gloam."
   },
   {
    "name": "style.atmo_sun_colour",
    "type": "hex (HDR x intensity)",
    "range": null,
    "default": "#ffc98c",
-   "meaning": "Sun colour: sky.light.key.colour mixed toward #ffb070 by golden weight (0.6) or toward #fff4e0 by day; at night the moon (sky.light.accent.colour x sky.moon.illumination) toward #b8c8e0."
+   "meaning": "Sun colour at golden hour (the default; sky.light.key.colour is the dasha light). The hour's key colour is style.time_of_day.<t>.key_colour, blended by the renderer from the real Sun's altitude; at night the key is the Moon (sky.light.accent.colour, scaled by sky.moon.illumination)."
   },
   {
    "name": "style.atmo_sun_intensity",
@@ -1456,21 +1529,21 @@
     3
    ],
    "default": 2.2,
-   "meaning": "Sun radiance on the world: sky.light.key.intensity x 2.75, x (1 - 0.7 x weather_overcast); night 0.35 x sky.moon.illumination."
+   "meaning": "Sun radiance on the world: 2.2, x (1 - 0.7 x weather_overcast). The hour's base is style.time_of_day.<t>.key_intensity, blended by the renderer from the real Sun; the overcast factor applies on top of it. At night the key is the Moon, x sky.moon.illumination."
   },
   {
    "name": "style.atmo_ambient_sky",
    "type": "hex (HDR)",
    "range": null,
    "default": "#59808c",
-   "meaning": "Sky-dome ambient from above (hemisphere top): sky.background.zenith_colour lifted to day level, mixed toward the fog mid colour by weather_overcast."
+   "meaning": "Sky-dome ambient from above (hemisphere top) at golden hour; the hour's value is style.time_of_day.<t>.ambient_sky, mixed toward the fog mid colour by weather_overcast."
   },
   {
    "name": "style.atmo_ambient_ground",
    "type": "hex (HDR)",
    "range": null,
    "default": "#1f211a",
-   "meaning": "Ambient from below (ground bounce): terrain albedo x 0.15 x sun intensity."
+   "meaning": "Ambient from below (ground bounce) at golden hour; the hour's value is style.time_of_day.<t>.ambient_ground."
   },
   {
    "name": "style.atmo_fog_density",
@@ -1507,21 +1580,21 @@
    "type": "hex",
    "range": null,
    "default": "#4d6b6b",
-   "meaning": "Fog colour close in: blue-green."
+   "meaning": "Fog colour close in at golden hour: blue-green. The hour's value is style.time_of_day.<t>.fog_near."
   },
   {
    "name": "style.atmo_fog_mid_colour",
    "type": "hex",
    "range": null,
    "default": "#738f99",
-   "meaning": "Fog colour at atmo_fog_mid_dist: cooler blue-green, shifted 15% toward the mahadasha halo colour (sky.dasha.md_halo)."
+   "meaning": "Fog colour at atmo_fog_mid_dist: the golden-hour #738f99 shifted 15% toward the mahadasha halo colour (sky.dasha.md_halo). The renderer applies the same 15% lean to the blended style.time_of_day.<t>.fog_mid."
   },
   {
    "name": "style.atmo_fog_far_colour",
    "type": "hex",
    "range": null,
    "default": "#e6b37a",
-   "meaning": "Fog colour at the horizon: amber at golden hour, pale #c8d6d8 by day, #10202a at night."
+   "meaning": "Fog colour at the horizon at golden hour: amber. The hour's value is style.time_of_day.<t>.fog_far (pale blue by day, deep teal at night)."
   },
   {
    "name": "style.atmo_fog_mid_dist",
@@ -1668,7 +1741,7 @@
     400
    ],
    "default": 160,
-   "meaning": "Dust motes in the light (2x2 px additive sprites): 160 by day and golden hour, 60 at night; they catch the god rays."
+   "meaning": "Dust motes in the light (2x2 px additive sprites); they catch the god rays."
   },
   {
    "name": "style.weather_ember_count",
@@ -1791,7 +1864,7 @@
     2
    ],
    "default": -0.35,
-   "meaning": "Exposure before the tone curve."
+   "meaning": "Exposure before the tone curve, at golden hour; the hour's value is style.time_of_day.<t>.exposure, blended by the renderer from the real Sun."
   },
   {
    "name": "style.post_bloom_threshold",
@@ -1821,7 +1894,7 @@
     1.5
    ],
    "default": 0.35,
-   "meaning": "Bloom added before the tone curve; + 0.2 x weather_mist."
+   "meaning": "Bloom added before the tone curve; + 0.2 x weather_mist. The hour's base is style.time_of_day.<t>.bloom_strength, blended by the renderer from the real Sun."
   },
   {
    "name": "style.post_bloom_levels",
@@ -1851,7 +1924,7 @@
     2
    ],
    "default": 0.6,
-   "meaning": "God-ray exposure: x (1 - 0.7 x weather_overcast) x (1 + 0.5 x golden weight)."
+   "meaning": "God-ray exposure: x (1 - 0.7 x weather_overcast) x (1 + 0.5 x clear), clear being an exalted mahadasha lord (rule 33). The hour's base is style.time_of_day.<t>.rays_strength, blended by the renderer; these factors apply on top of it."
   },
   {
    "name": "style.post_rays_density",
@@ -2256,24 +2329,27 @@
   {
    "when": "always",
    "set": {
-    "elev": "asin(sky.light.key.dir.y) in degrees",
-    "golden": "1 - smoothstep(10, 25, elev) for elev >= -2, else 0",
-    "night": "1 - smoothstep(-8, -2, elev)",
-    "style.atmo_time": "night if night > 0.5, golden if golden > 0.5, else day"
+    "style.time_of_day": "the day, golden and night palettes (the parameter's default)",
+    "style.armillary": "the armillary landmark's look (the parameter's default)",
+    "renderer: a": "the real Sun's altitude for sky.observer (or the device's place) and the current clock, NOAA algorithm, every 30 s",
+    "renderer: night": "1 - smoothstep(-8, -2, a)",
+    "renderer: day": "smoothstep(8, 18, a)",
+    "renderer: golden": "max(0, 1 - night - day)",
+    "renderer: key light": "the Sun at its real direction by day; the Moon (sky.light.accent.dir) at night, x sky.moon.illumination",
+    "renderer: armillary": "colour and emissive mixed from colour_day / emissive_day to colour_night / emissive_night by the night weight (golden halfway)"
    },
-   "status": "proposed",
-   "basis": "skybox.md 7: the key light comes from the mahadasha lord's natal place on the dome; its height above the horizon is read as the hour of the day."
+   "status": "sourced",
+   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life; the renderer computes the real Sun's altitude for the viewer's place and the current clock and blends day, golden hour and night continuously. The armillary is red against the blue day sky and gold in the night sky, a distant enormous landmark towering over the horizon behind the soul and glowing through the fog. The resolver no longer chooses the hour."
   },
   {
    "when": "always",
    "set": {
     "clear": "smoothstep(1.0, 1.5, sky.graha.<jyotish.mahadasha>.brightness)",
-    "golden": "max(golden, 0.8 x clear)",
     "style.weather_overcast": "- 0.5 x clear",
     "style.post_rays_strength": "x (1 + 0.5 x clear)"
    },
    "status": "proposed",
-   "basis": "skybox.md 5: grahas are bright where Jyotish calls them strong; a strong (exalted) period lord gives a clear golden hour."
+   "basis": "skybox.md 5: grahas are bright where Jyotish calls them strong; a strong (exalted) period lord clears the sky and lengthens the shafts, at whatever hour it is."
   },
   {
    "when": "always",
@@ -2314,16 +2390,12 @@
    "basis": "skybox.md 1: the lagna rises directly behind the soul; its dawn glow sits in the fog behind the figure, rim-lighting it."
   },
   {
-   "when": "atmo_time == night",
+   "when": "always",
    "set": {
-    "style.atmo_sun_colour": "sky.light.accent.colour x sky.moon.illumination toward #b8c8e0",
-    "style.atmo_sun_intensity": "0.35 x sky.moon.illumination",
-    "style.atmo_fog_far_colour": "#10202a",
-    "style.figure_exposure": "1.0",
-    "style.weather_mote_count": "60"
+    "renderer: night": "the night palette of style.time_of_day; the key light is the Moon from sky.light.accent.dir, sky.light.accent.colour, x sky.moon.illumination"
    },
-   "status": "proposed",
-   "basis": "skybox.md 7: the accent light is the natal Moon; at night the soul is the brightest thing in the world."
+   "status": "sourced",
+   "basis": "Owner, 2026-12-10: the hour is the real one; skybox.md 7: the accent light is the natal Moon, which lights the world at night. Moved from the resolver to the renderer with the real Sun."
   },
   {
    "when": "always",
@@ -2337,11 +2409,11 @@
   {
    "when": "always",
    "set": {
-    "style.figure_exposure": "mix(tables.stages[stage].figure_exposure_day, 1.0, night)",
+    "style.figure_exposure": "tables.stages[stage].figure_exposure_day",
     "style.post_rays_trail_catch": "0.6 x trail_gain"
    },
    "status": "proposed",
-   "basis": "Coordinator: the avatar stays the strange translucent thing in a grounded world; fog and god rays catch its trails."
+   "basis": "Coordinator: the avatar stays the strange translucent thing in a grounded world; fog and god rays catch its trails. The hour's gain is style.time_of_day.<t>.figure_exposure, blended in the renderer."
   },
   {
    "when": "familiar present",
@@ -3240,34 +3312,10 @@
    "native-resolution sheen layer (sheen_only) over the upscaled frame",
    "blitFramebuffer NEAREST at integer scale, letterbox void_colour"
   ],
-  "time_of_day": {
-   "night": {
-    "sun": "moon via sky.light.accent",
-    "fog_far": "#10202a",
-    "fog_near": "#0e1a1c",
-    "ambient_sky": "#1a2630",
-    "rays": "silver, x0.4",
-    "figure_exposure": 1.0
-   },
-   "golden": {
-    "sun": "toward #ffb070",
-    "fog_far": "#e6b37a",
-    "fog_near": "#4d6b6b",
-    "ambient_sky": "#59808c",
-    "rays": "amber, x1.5"
-   },
-   "day": {
-    "sun": "toward #fff4e0",
-    "fog_far": "#c8d6d8",
-    "fog_near": "#5f7f7a",
-    "ambient_sky": "#7fa3b3",
-    "rays": "white, x0.8"
-   }
-  },
   "weather_moods": {
    "sade_sati_peak": "veil ~1: overcast 0.9, mist 0.95, fog density x2.9 and climbing, soft grey shadows, rays faint and wide, mist cards 23, grade desaturated",
    "dhaiya": "veil partial: light mist, high thin overcast",
-   "exalted_lord": "clear golden hour: overcast 0, long amber rays through the trails, crisp shadows",
+   "exalted_lord": "clear sky: overcast 0, long rays through the trails, crisp shadows, at the real hour",
    "mars_period": "gusting wind, embers, the key light flickers",
    "rahu_or_ketu_lord": "smoky in-scatter: inscatter colour toward the metal.smoke film hue (metal.* reads Rahu smoke)"
   }

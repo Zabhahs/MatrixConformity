@@ -1,5 +1,6 @@
 """End to end over HTTP: dev login -> birth data -> one full exam -> profile -> insights -> write-up.
 Run from server/: python -m unittest discover -s tests -t . -v"""
+import gzip
 import json
 import os
 import re
@@ -136,13 +137,14 @@ class EndToEnd(unittest.TestCase):
 class RawClient(Client):
     """Also reads headers and non-JSON bodies, and does not follow redirects."""
 
-    def raw(self, method, path, body=None):
+    def raw(self, method, path, body=None, headers=None):
         class NoRedirect(urllib.request.HTTPRedirectHandler):
             def redirect_request(self, *a, **k):
                 return None
         op = urllib.request.build_opener(NoRedirect)
         data = json.dumps(body).encode() if body is not None else None
-        req = urllib.request.Request(self.base + path, data=data, method=method, headers={"Content-Type": "application/json"})
+        req = urllib.request.Request(self.base + path, data=data, method=method,
+                                     headers={"Content-Type": "application/json", **(headers or {})})
         if self.token:
             req.add_header("Authorization", "Bearer " + self.token)
         try:
@@ -205,6 +207,9 @@ class LiveUI(unittest.TestCase):
         st, h, _ = c.raw("GET", "/modules/visualizer/shaders/ps1_vertex.glsl")
         self.assertEqual(st, 200)
         self.assertTrue(h["Content-Type"].startswith("text/plain"))
+        st, h, body = c.raw("GET", "/modules/visualizer/renderer/renderer.js", headers={"Accept-Encoding": "gzip"})
+        self.assertEqual((st, h.get("Content-Encoding")), (200, "gzip"))
+        self.assertIn(b"createRenderer", gzip.decompress(body))
         st, _, _ = c.raw("GET", "/ui/prototype/index.html")  # the demo still loads
         self.assertEqual(st, 200)
         for bad in ("/ui/prototype/%2e%2e/%2e%2e/server/examrunner/app.py", "/ui/prototype/..%2f..%2fREADME.md",
@@ -292,6 +297,15 @@ class LiveUI(unittest.TestCase):
             self.assertIn(k, sc)
         self.assertNotIn("explain", sc)
         self.assertNotIn("unresolved", sc)
+        # the real sky: the viewer's place is the birth place; the armillary is the subject's own chart
+        # sphere when the headless Astrolog is built (H.ASTROLOG), else null (the renderer's fallback rings)
+        self.assertEqual(sc["sky"]["observer"], {"lat": 47.6, "lon": -122.3, "tz": "America/Los_Angeles"})
+        self.assertIn("armillary", sc)
+        if H.ASTROLOG:
+            self.assertEqual(len(sc["armillary"]["objects"]), 11)
+        else:
+            self.assertIsNone(sc["armillary"])
+        self.assertEqual(set(sc["style"]["time_of_day"]), {"day", "golden", "night"})
         st, prof = c("GET", "/api/me/profile")
         self.assertTrue({"qcae", "soir", "subject", "consistency"} <= set(prof["modules"]))
         st, exp = c("GET", "/api/me/export")
@@ -316,7 +330,7 @@ class LiveUI(unittest.TestCase):
         stages = {r["stage"] for r in recs}
         for s in ("server.request", "pipeline.run", "pipeline.consistency", "consistency.check", "qcae.score",
                   "soir.score", "profile.ingest", "descent.gather", "insights.run", "writeup.build",
-                  "resolver.resolve", "resolver.sky", "pipeline.birth", "server.auth.owner"):
+                  "resolver.resolve", "resolver.sky", "pipeline.birth", "server.auth.owner", "astrofait.sphere"):
             self.assertIn(s, stages)
         for r in recs:
             self.assertIn("run_id", r)

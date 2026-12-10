@@ -41,6 +41,10 @@ crossfades and the Saturn ghost need the dates.
 
 From another namespace: the clarity namespace's 0-1 resolution value (star count, section 9).
 
+From the subject's own record: `subject.birth.lat`, `.lon` and `.tz`, the birth place, for
+`sky.observer` (section 6.1); without them the place the engine ran for (`jyotish.extra.lat`,
+`jyotish.extra.lon`, and the zone in `jyotish.extra.birth_local`).
+
 ## 3. Coordinate frame
 
 **Camera and compass.** The camera looks at the soul and past it to the **east** (`-z`). Up is
@@ -223,6 +227,26 @@ re-read the running lords from the engine lists for that date and crossfade at b
 engine's lists cover the scrub; past its end the engine is re-run with `--asof` at the new date
 (it lists Antardashas only for the running Mahadasha).
 
+### 6.1 The sky now: the real hour and the armillary
+
+The natal dome above is the birth sky. Around it the world keeps the **real hour**: the renderer
+computes the real Sun's altitude for the viewer's place and the current clock and blends day,
+golden hour and night continuously (style.md 7.2, `style.time_of_day`). The place is
+`sky.observer = {lat, lon, tz}`, the birth place (maps/skybox.json rule 43); the app may pass the
+device's location instead when the person has already allowed it. By day the world's key light is
+the Sun at its real direction; at night it is the Moon from the natal accent direction
+(`sky.light.accent.dir`), scaled by `sky.moon.illumination`. The dasha lights, halos and Saturn's
+veil keep their meaning on top of that hour: they colour and veil the real sky, they no longer set
+its time.
+
+On the horizon behind the soul stands the **armillary** (`scene.armillary`): the subject's own
+chart sphere from AstroFAIT, Astrolog's `-XX -X3` wireframe computed on the server from their
+birth data (astrofait-render.md section 5), in this document's frame (section 3: +y up, east −z,
+the lagna at the east point). It is a distant, enormous landmark, red against the blue day sky and
+gold in the night sky, turning about its `celestial_pole` at the real sidereal rate
+(`style.armillary`). When no sphere can be computed it is null and the renderer draws horizon,
+meridian, equator and ecliptic rings from `sky.frame` and `sky.band` instead.
+
 ## 7. Dasha lighting, and how the sky relates to the soul's own colour
 
 OBJECTIVE section 4 gives **base colour** to the mahadasha lord, Moon nakshatra and lagna, and
@@ -380,6 +404,7 @@ Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMea
 | `jyotish.extra.saturn_transits` | `sky.saturn.phase_progress`, `sky.saturn.ghost.lon` | linear within the segment's sign | proposed | |
 | clarity namespace | `sky.stars.count`, `sky.stars.seed` | `600 + 5400 clarity`; hash(birth_utc) | proposed | |
 | scrubber | `sky.asof` and the as-of layer | natal layer fixed; lights and Saturn re-read | proposed | section 6 |
+| `subject.birth.lat`, `.lon`, `.tz` (else `jyotish.extra.lat`, `.lon`, `.birth_local`) | `sky.observer` | `{lat, lon, tz}`; null when no place is known | proposed | owner, 2026-12-10: the time of day matches real life (section 6.1) |
 
 ## 12. What the engine does not output that this design uses or would use
 

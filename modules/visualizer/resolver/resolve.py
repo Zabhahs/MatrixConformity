@@ -66,10 +66,29 @@ def symbols_out(active, lexicon_index):
     return out
 
 
+def _observer(obs):
+    """{lat, lon, tz?} given by the caller, checked."""
+    if obs is None:
+        return None
+    try:
+        lat, lon = float(obs["lat"]), float(obs["lon"])
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("observer: {lat, lon, tz?} with numeric lat and lon")
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise ValueError("observer: lat or lon out of range")
+    tz = obs.get("tz")
+    return {"lat": lat, "lon": lon, "tz": str(tz) if tz else None}
+
+
 @mclog.traced("resolver.resolve")
 def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, lexicon=None, tree=None,
-            validate=False):
-    """-> scene dict. `snapshot`: a profile.schema.json document (uprofile Store.snapshot)."""
+            validate=False, armillary=None, observer=None):
+    """-> scene dict. `snapshot`: a profile.schema.json document (uprofile Store.snapshot).
+
+    armillary: the subject's chart sphere (visualizer/astrofait/sphere.py), which the resolver does not
+    compute: it needs Astrolog, which the server runs (GET /api/me/scene); null when not given.
+    observer: {lat, lon, tz} for sky.observer, in place of the profile's birth place."""
+    observer = _observer(observer)
     if maps is None:
         maps, hashes = load_maps()
     else:
@@ -97,6 +116,7 @@ def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, 
     ctx.scene["clarity"] = copy.deepcopy(pre.scene["clarity"])
     ctx.explain.update(pre.explain)
     ctx.unresolved.extend(pre.unresolved)
+    ctx.observer = observer
     mclog.call("resolver.sky", sky.run, ctx, _after=lambda: ctx.scene.get("sky"))
     mclog.call("resolver.metal", metal.run, ctx, _after=lambda: ctx.scene.get("metal"))
     mclog.call("resolver.form", form.run, ctx, _after=lambda: ctx.scene.get("form"))
@@ -112,6 +132,7 @@ def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, 
     scene["maps"] = hashes
     for ns in ("sky", "metal", "form", "motion", "style", "clarity", "familiar"):
         scene[ns] = ctx.scene[ns]
+    scene["armillary"] = armillary
     scene["explain"] = ctx.explain
     scene["symbols"] = symbols_out(active, lex_index)
     unres = list(bind_unresolved) + list(ctx.unresolved)
@@ -133,4 +154,11 @@ def validate_scene(scene, schema_path=SCHEMA):
 
 
 def dumps(scene):
-    return json.dumps(scene, indent=1, sort_keys=True, ensure_ascii=False)
+    """Indented, sorted JSON; the armillary's line set (thousands of vertices) stays on one line."""
+    arm = scene.get("armillary") if isinstance(scene, dict) else None
+    if not arm:
+        return json.dumps(scene, indent=1, sort_keys=True, ensure_ascii=False)
+    mark = "\u0001armillary-%s\u0001" % hashlib.sha256(json.dumps(arm, sort_keys=True).encode()).hexdigest()[:16]
+    text = json.dumps(dict(scene, armillary=mark), indent=1, sort_keys=True, ensure_ascii=False)
+    return text.replace(json.dumps(mark, ensure_ascii=False),
+                        json.dumps(arm, sort_keys=True, ensure_ascii=False, separators=(",", ":")), 1)
