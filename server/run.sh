@@ -14,4 +14,13 @@ if [ "${1:-}" = "--offline" ]; then
   export MC_GEONAMES_DB="${MC_GEONAMES_DB:-$MC_DATA_DIR/geonames-fixture.sqlite}"
   [ -f "$MC_GEONAMES_DB" ] || python3 -m examrunner.geonames_import build --src tests/fixtures/geonames --db "$MC_GEONAMES_DB"
 fi
+# Jyotish: build the driver from the copy kept in this repo (vendor/astrofait) if it is missing.
+REPO="$(cd .. && pwd)"
+if [ ! -x "$REPO/modules/jyotish/build/drv" ] && command -v g++ >/dev/null; then
+  bash "$REPO/modules/jyotish/build.sh" >/dev/null || echo "Jyotish driver build failed; charts are off" >&2
+fi
+if [ -x "$REPO/modules/jyotish/build/drv" ]; then
+  export MC_JYOTISH_DRV="${MC_JYOTISH_DRV:-$REPO/modules/jyotish/build/drv}"
+  export MC_JYOTISH_EPHE="${MC_JYOTISH_EPHE:-$REPO/vendor/astrofait}"
+fi
 exec python3 -m examrunner serve

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stand-in for build/drv when no AstroFAIT checkout is at hand (CI, tests).
+"""Stand-in for build/drv when build/drv has not been built (tests on a machine without g++).
 
 Same command line and output format as drv.cpp:
   drv_stub.py EPHEPATH pos JDUT LAT LON     replays the recorded pos output of a chart in fixtures.json

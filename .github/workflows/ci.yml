@@ -69,7 +69,7 @@ jobs:
         run: |
           python -m unittest discover -s borderline/tests -t . -v
           python -m borderline score --answers borderline/tests/fixtures/answers_full.json --profile visualizer/samples/sample_full.json --validate > /dev/null
-      - name: Jyotish engine tests (stub driver, no AstroFAIT)
+      - name: Jyotish engine tests (stub driver)
         working-directory: modules
         run: python -m unittest discover -s jyotish/tests -t . -v
       - name: Exam definitions
@@ -171,6 +171,6 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/cs-data"
           cp ~/.cache/geonames/geonames.sqlite "$RUNNER_TEMP/cs-data/"
-          MC_DATA_DIR="$RUNNER_TEMP/cs-data" ASTROFAIT_DIR="$RUNNER_TEMP/astrofait" bash .devcontainer/post-create.sh
+          MC_DATA_DIR="$RUNNER_TEMP/cs-data" bash .devcontainer/post-create.sh
           bash -n .devcontainer/start.sh
-          cd modules && ASTROFAIT="$RUNNER_TEMP/astrofait" python -m unittest discover -s jyotish/tests -t . -v
+          cd modules && python -m unittest discover -s jyotish/tests -t . -v

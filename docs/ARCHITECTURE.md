@@ -20,7 +20,7 @@ locally as of 2026-12-10.
 | Chat and journal intake | Hod | `modules/intake/` | Code, tested: 83 tests in CI. `stats --journal` gives the `journal.*` keys, which the profile store ingests. |
 | Consistency checker | Da'at | `modules/consistency/` | Code, tested: 70 tests in CI. Registries are data; the overlap and decisions councils' rulings are applied. |
 | Fidelity metric | Da'at | `modules/visualizer/resolver/fidelity.py`, `maps/clarity.json` | Code, tested: computed by the resolver (resolver tests in CI). Formula proposed. |
-| Jyotish engine | Chokhmah | `modules/jyotish/` | Code, tested: 12 tests in CI on the stub driver (recorded output of a real build). A real build needs the AstroFAIT source and ephemeris, which the repo neither includes nor fetches. |
+| Jyotish engine | Chokhmah | `modules/jyotish/` | Code, tested: 12 tests in CI on the stub driver (recorded output of a real build). A real build uses the AstroFAIT source and ephemeris vendored in `vendor/astrofait/`. |
 | PAS scorer (Wechsler, PASQ, PASQ supplements) | Binah | `modules/pas/` | Code, tested: 48 tests in CI. PASQ key probed against PASF. |
 | QCAE scorer | Chesed | `modules/qcae/` | Code, tested: 24 tests in CI. |
 | RAADS-R scorer | Gevurah | `modules/raadsr/` | Code, tested: 35 tests in CI. |
@@ -191,7 +191,7 @@ flowchart TD
   class AT todo
 ```
 
-The Jyotish engine is tested in CI on its stub driver; a real build is checked by hand. The
+The Jyotish engine is tested in CI on its stub driver and, in the Codespaces setup step, against a real build from `vendor/astrofait/`. The
 renderer, the armillary and the UI prototype are checked by hand. The only stage not built is the
 Hod analyser.
 
@@ -326,8 +326,8 @@ latitudes. Details: [`modules/jyotish.md`](modules/jyotish.md),
 (modules and dates, no values), the insights and write-up screens (words only) and the JSON
 export (with the scores). Details: [`modules/server.md`](modules/server.md).
 
-**AstroFAIT armillary.** `render.sh` builds a headless Astrolog from an external AstroFAIT
-checkout; `dw2json.py` converts the chart sphere to JSON; `armillary.html` draws it. Details:
+**AstroFAIT armillary.** `render.sh` builds a headless Astrolog from the vendored AstroFAIT
+(`vendor/astrofait/`); `dw2json.py` converts the chart sphere to JSON; `armillary.html` draws it. Details:
 [`visualizer/astrofait-render.md`](visualizer/astrofait-render.md).
 
 **UI prototype.** Every screen of the Frutiger Aero design as a static page, with content

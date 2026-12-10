@@ -1,8 +1,8 @@
 # Visualizer: AstroFAIT's chart graphics (evaluation and prototype)
 
 The Jyotish engine (`modules/jyotish/`) uses only the Swiss Ephemeris sources inside AstroFAIT, an
-unmodified copy of Astrolog 7.80 by Walter D. Pullen (github.com/zabhahs/astrofait, commit
-`b28a3ab`). Astrolog also draws charts: wheels, a 3D chart sphere, local horizon maps, orbits,
+copy of Astrolog 7.80 by Walter D. Pullen, originally unmodified (github.com/zabhahs/astrofait, commit
+`b28a3ab`), now vendored in `vendor/astrofait/` and maintained here. Astrolog also draws charts: wheels, a 3D chart sphere, local horizon maps, orbits,
 globes, sky maps. This document catalogues those charts, records real headless renders of the
 engine's documented example, assesses three ways of bringing them into the visualizer, and
 prototypes the chart sphere as a "global container" (an armillary around the soul).
@@ -11,7 +11,7 @@ Files: [`modules/visualizer/astrofait/`](../../modules/visualizer/astrofait/)
 
 | File | What it is |
 |---|---|
-| `render.sh` | builds a headless Astrolog from an external AstroFAIT checkout into a work directory and renders every chart below; converts BMP to PNG and the sphere wireframe to JSON |
+| `render.sh` | builds a headless Astrolog from `vendor/astrofait` (or a path given as the first argument) into a work directory and renders every chart below; converts BMP to PNG and the sphere wireframe to JSON |
 | `dw2json.py` | converts a `-XX -X3` Daedalus wireframe of the chart sphere into a JSON line set in the visualizer's frame |
 | `sphere.sample.json` | its output for the example chart (336 KB) |
 | `armillary.html` | standalone WebGL2 page: the sphere as a line armillary around a placeholder soul |

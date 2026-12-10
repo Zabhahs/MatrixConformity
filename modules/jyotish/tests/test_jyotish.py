@@ -1,9 +1,10 @@
-"""Tests for the Jyotish engine that run without an AstroFAIT checkout: stub/drv_stub.py replays
+"""Tests for the Jyotish engine that run without a built driver: stub/drv_stub.py replays
 driver output recorded from a real build (AstroFAIT b28a3ab). Reference values marked "Astrolog"
 are Astrolog 7.80's own listings (-v, -Z) for the same charts.
 
 Run from modules/:  python -m unittest discover -s jyotish/tests -t . -v
-With a real build (./build.sh <astrofait>), ASTROFAIT=<astrofait> also checks the fixtures against it.
+With a real build (./build.sh), the fixtures are also checked against it (ephemeris from vendor/astrofait,
+or ASTROFAIT=<dir>).
 """
 import contextlib, io, json, os, subprocess, sys, tempfile, unittest
 from math import acos, cos, degrees, radians, sin
@@ -130,13 +131,16 @@ class Unchanged(unittest.TestCase):
             self.assertIn("rebuild", str(e.exception))
 
 
-@unittest.skipUnless(os.environ.get("ASTROFAIT"), "set ASTROFAIT to an AstroFAIT checkout and run build.sh first")
+REAL_DRV = os.path.join(JY, "build", "drv")
+EPHE = os.environ.get("ASTROFAIT") or os.path.join(os.path.dirname(JY), "..", "vendor", "astrofait")
+
+
+@unittest.skipUnless(os.path.exists(REAL_DRV), "modules/jyotish/build/drv not built: run modules/jyotish/build.sh (uses vendor/astrofait)")
 class RealDriver(unittest.TestCase):
     """With a real build: the recorded fixtures still match what build/drv prints."""
     def test_fixtures_match_the_build(self):
-        drv = os.path.join(JY, "build", "drv")
         for c in load(os.path.join(JY, "stub", "fixtures.json"))["pos"]:
-            out = subprocess.run([drv, os.environ["ASTROFAIT"], "pos", c["jd"], str(c["lat"]), str(c["lon"])],
+            out = subprocess.run([REAL_DRV, EPHE, "pos", c["jd"], str(c["lat"]), str(c["lon"])],
                                  capture_output=True, text=True, check=True).stdout
             self.assertEqual(out.splitlines(), c["lines"], msg=c["chart"])
 

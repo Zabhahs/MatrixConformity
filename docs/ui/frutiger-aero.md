@@ -356,7 +356,7 @@ updating as the precision and sources change.
 
 **States.** Empty; partial (date only: the familiar falls back as `familiar.md` section 5
 describes, and the chart panel says what is still needed); computing; computed; engine
-unavailable (the AstroFAIT source and ephemeris are not bundled, `docs/ARCHITECTURE.md`): the
+unavailable (the driver is not built, `docs/ARCHITECTURE.md`): the
 form saves and the chart panel says the chart will be computed when the engine is present.
 
 ### 4.3 Chats and writing (`#/uploads`)

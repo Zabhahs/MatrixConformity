@@ -83,8 +83,8 @@ schema and write-up generator.
   - **Sade Sati:** Saturn's transit through the 12th, 1st and 2nd signs from the natal Moon
     (rising, peak and setting phases), giving past, current and next windows. Optionally
     includes the Dhaiya / Kantaka Shani periods.
-- **Engine reference:** **AstroFAIT** (`zabhahs/astrofait`, Astrolog 7.80 with Swiss
-  Ephemeris) is the reference for a visual, professional-grade calculator: ephemeris accuracy,
+- **Engine reference:** **AstroFAIT** (Astrolog 7.80 with Swiss
+  Ephemeris; vendored in `vendor/astrofait/`, copied from `zabhahs/astrofait`) is the reference for a visual, professional-grade calculator: ephemeris accuracy,
   chart wheels and dasha display. MatrixConformity either calls into it or ports the Swiss
   Ephemeris paths it uses.
 
@@ -328,4 +328,4 @@ contributing weights, and the changes since the last snapshot.
 - Chow, P. & Jeffery, M. (2018). *The Reliability and Validity of the Anima-Animus Continuum Scale*. Education. https://eric.ed.gov/?id=EJ1171602
 - Singer-Loomis Type Deployment Inventory (Buros listing): https://marketplace.unl.edu/buros/singer-loomis-type-deployment-inventory.html
 - QCAE, Reniers et al. (2011), via EMERGE: https://emerge.ucsd.edu/r_3punmrvubfwa4xc/
-- AstroFAIT: `zabhahs/astrofait` (Astrolog 7.80 + Swiss Ephemeris)
+- AstroFAIT: `zabhahs/astrofait` (Astrolog 7.80 + Swiss Ephemeris), origin of the copy vendored at `vendor/astrofait/`

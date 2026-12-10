@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# Build a headless Astrolog 7.80 (AstroFAIT) from an external checkout and render the engine's
+# Build a headless Astrolog 7.80 (AstroFAIT) from the copy kept in this repo (vendor/astrofait) and render the engine's
 # documented example chart (1990-01-01 12:00 PST, 47.6 N 122.3 W, sidereal Lahiri, whole signs)
 # as bitmaps, PostScript and a Daedalus wireframe; convert the bitmaps to PNG and the sphere
 # wireframe to JSON. See docs/visualizer/astrofait-render.md.
 #
-#   ./render.sh <astrofait-checkout> <work-dir> [<out-dir>]
+#   ./render.sh [<astrofait-dir>|-] <work-dir> [<out-dir>]    (- or empty: vendor/astrofait)
 #
 # The checkout is copied to <work-dir>/build and compiled there; nothing is written into it.
 set -euo pipefail
-SRC=$(cd "$1" && pwd); WORK=$(mkdir -p "$2" && cd "$2" && pwd)
+HERE0=$(cd "$(dirname "$0")" && pwd); A1="${1:--}"; [ "$A1" = "-" ] && A1="$HERE0/../../../vendor/astrofait"
+SRC=$(cd "$A1" && pwd); WORK=$(mkdir -p "$2" && cd "$2" && pwd)
 OUT=$(mkdir -p "${3:-$WORK/out}" && cd "${3:-$WORK/out}" && pwd)
 HERE=$(cd "$(dirname "$0")" && pwd)
 B="$WORK/build"

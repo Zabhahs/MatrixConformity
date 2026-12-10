@@ -41,8 +41,8 @@ Code without a CI step:
 | --- | --- | --- |
 | WebGL renderer | `modules/visualizer/renderer/` | `headless_check.cjs` in headless Chromium (Playwright), by hand |
 | UI prototype | `ui/prototype/` | static; opens from disk |
-| AstroFAIT armillary | `modules/visualizer/astrofait/` | needs a local Astrolog build |
-| Jyotish engine on a real build | `modules/jyotish/build.sh` | the tests compare against a build when `ASTROFAIT` is set |
+| AstroFAIT armillary | `modules/visualizer/astrofait/` | needs a local Astrolog build (`render.sh`, from `vendor/astrofait`) |
+| Jyotish engine on a real build | `modules/jyotish/build.sh` | the tests compare against `build/drv` when it is built (ephemeris from `vendor/astrofait`, or `ASTROFAIT`) |
 | PASF knowledgebase builder | `tools/pasf_kb.py` | synthetic mirror only |
 
 ## 2. Owner decisions recorded as done
@@ -116,7 +116,7 @@ Code without a CI step:
   GitHub Actions). `.github/workflows/pages.yml` publishes the UI prototype and the renderer demo,
   and runs on `workflow_dispatch` only, so it is started by hand from the Actions tab.
 - [ ] The renderer's headless check is not a CI step (it needs Playwright and Chromium on the runner).
-- [ ] The Jyotish engine runs in CI on the stub driver only; a real build needs the AstroFAIT source and ephemeris on the runner.
+- [x] The Jyotish engine is also checked against a real build in CI (Codespaces setup step), from the vendored `vendor/astrofait`.
 - [ ] `python -m exams build --check` (exam definitions up to date with their sources) is not a CI step.
 - Logging and a live deployment are being handled by other agents.
 
