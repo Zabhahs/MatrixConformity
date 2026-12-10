@@ -1,0 +1,50 @@
+{
+  "participants": [
+    {
+      "name": "Sam River"
+    },
+    {
+      "name": "Alex Doe"
+    }
+  ],
+  "messages": [
+    {
+      "sender_name": "Alex Doe",
+      "timestamp_ms": 1699275600000,
+      "content": "never mind",
+      "is_unsent": true
+    },
+    {
+      "sender_name": "Sam River",
+      "timestamp_ms": 1699146990000,
+      "content": "Caf\u00c3\u00a9 at 9? \u00f0\u009f\u0098\u0080",
+      "reactions": [
+        {
+          "reaction": "\u00e2\u009d\u00a4",
+          "actor": "Alex Doe"
+        }
+      ],
+      "is_geoblocked_for_viewer": false
+    },
+    {
+      "sender_name": "Alex Doe",
+      "timestamp_ms": 1699146600000,
+      "photos": [
+        {
+          "uri": "messages/inbox/samriver_123/photos/p1.jpg",
+          "creation_timestamp": 1
+        }
+      ],
+      "is_geoblocked_for_viewer": false
+    },
+    {
+      "sender_name": "Alex Doe",
+      "timestamp_ms": 1699146540000,
+      "content": "Zo\u00c3\u00ab says hi \u00e2\u0080\u0093 see you",
+      "is_geoblocked_for_viewer": false
+    }
+  ],
+  "title": "Sam River",
+  "is_still_participant": true,
+  "thread_path": "inbox/samriver_123"
+}

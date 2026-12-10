@@ -1,0 +1,9 @@
+# synthetic actor map for the tests
+actors:
+  alex:
+    identities:
+      - "imsg:Me"        # the exporting account of the iMessage export
+      - sms:Me
+      - Alex Doe
+  sam:
+    identities: ["+15550100", "Sam River"]
