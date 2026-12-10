@@ -1,0 +1,5157 @@
+[
+  {
+    "id": "prima_materia",
+    "name": "Prima materia",
+    "aliases": [
+      "materia prima",
+      "first matter",
+      "chaos"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "The first matter: the undifferentiated, formless stuff from which the opus starts and which the stone is made of. The texts call it by countless names (chaos, water, the dragon, the orphan, the vile thing found on dunghills) and say it is everywhere and despised. Classically it is a material starting point; Jung reads it as the unconscious psyche in its undifferentiated state, which the alchemist projected into matter. It contains the opposites in a confused, unseparated condition.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III, \"Religious Ideas in Alchemy\": the prima materia",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 1, \"Introduction\"",
+        "access": "recall"
+      },
+      {
+        "work": "Turba Philosophorum",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "precedes",
+        "target": "nigredo"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "massa_confusa"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "mixtum_compositum",
+        "note": "the owner's alignment: von Franz's and Gullì's undifferentiated mixed figure stands to the anima and animus as the prima materia stands to the separated opposites"
+      },
+      {
+        "type": "contains",
+        "target": "sol"
+      },
+      {
+        "type": "contains",
+        "target": "luna"
+      },
+      {
+        "type": "transforms_into",
+        "target": "philosophers_stone"
+      },
+      {
+        "type": "echoes",
+        "target": "mercurius",
+        "note": "Mercurius is often named as the prima materia itself"
+      }
+    ],
+    "values": {
+      "colour": "#3b3530",
+      "colour_name": "murky, undifferentiated dark",
+      "texture": "formless, mixed, viscous",
+      "rhythm": "arrhythmic",
+      "sound": "undifferentiated noise",
+      "clarity": "very low"
+    },
+    "bindings": [
+      {
+        "dimension": "pas.ei.primitive",
+        "condition": "any",
+        "status": "proposed",
+        "basis": "The PAS Primitive level is the inherent pattern present from birth, the raw material on which the acquired layers are built, as the prima materia is the raw material of the opus."
+      },
+      {
+        "dimension": "pas.rf.primitive",
+        "condition": "any",
+        "status": "proposed",
+        "basis": "As for pas.ei.primitive: the native endowment is the first matter that compensation and modification work on."
+      },
+      {
+        "dimension": "pas.au.primitive",
+        "condition": "any",
+        "status": "proposed",
+        "basis": "As for pas.ei.primitive: the native endowment is the first matter that compensation and modification work on."
+      }
+    ]
+  },
+  {
+    "id": "massa_confusa",
+    "name": "Massa confusa",
+    "aliases": [
+      "chaos",
+      "confused mass"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "The confused mass: the prima materia described as chaos, a lump in which the elements and opposites lie mixed and at war. The opus begins by separating it. In Jung it is the state of unconscious identity in which nothing is yet distinguished from anything else.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "prima_materia"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "mixtum_compositum",
+        "note": "both name an undifferentiated mixture awaiting separation"
+      },
+      {
+        "type": "precedes",
+        "target": "separatio"
+      },
+      {
+        "type": "contains",
+        "target": "element_earth"
+      },
+      {
+        "type": "contains",
+        "target": "element_water"
+      },
+      {
+        "type": "contains",
+        "target": "element_air"
+      },
+      {
+        "type": "contains",
+        "target": "element_fire"
+      }
+    ],
+    "values": {
+      "colour": "#2e2a26",
+      "colour_name": "turbid dark brown",
+      "texture": "lumpy, churning, opaque",
+      "rhythm": "turbulent, without pulse",
+      "sound": "clashing noise",
+      "clarity": "very low"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.bollas.*",
+        "condition": "Turbulence as primary object: high",
+        "status": "proposed",
+        "basis": "Bollas's turbulence sought as the shape of the object is read as a chosen return to the unseparated, warring mass before differentiation."
+      },
+      {
+        "dimension": "borderline.features.*",
+        "condition": "4 Intense moods: high",
+        "status": "proposed",
+        "basis": "Intense, mixed and unseparated affect is the psychological face of the confused mass."
+      }
+    ]
+  },
+  {
+    "id": "mixtum_compositum",
+    "name": "Mixtum compositum",
+    "aliases": [
+      "mixed compound",
+      "composite creature"
+    ],
+    "tradition": "alchemy.jungian",
+    "kind": "figure",
+    "definition": "A mixed, composite creature. As von Franz uses the term (quoted by Gullì, 2014, p. 3), bizarre composite dream creatures carry a psychic meaning with no corresponding drive and appear when consciousness is too far from the content, or not structured enough, to integrate it. Gullì made it the key of an FtM case: an undifferentiated androgynous image (in the analyst's own dream, two beings melted together with three eyes; in the analysand's, a mermaid without genitals) that over the treatment differentiated into anima and animus figures, and closed with an image read as their integration and as a mandala (pp. 3-5, 9-11). This is a Jungian clinical term, not a classical alchemical synonym; the project's equation of it with the massa confusa and prima materia is the owner's reading. In scholastic natural philosophy a mixtum is a compound body made from the elements.",
+    "sources": [
+      {
+        "work": "Gullì, \"Mixtum compositum: oniric image in the analytical treatment of a transsexual FtM\", Mediterranean Journal of Clinical Psychology 2(3) (2014)",
+        "locator": "pp. 3-5, 9-11",
+        "access": "full text"
+      },
+      {
+        "work": "von Franz, L'individuazione nella fiaba (1977), quoted in Gullì (2014)",
+        "locator": "p. 103",
+        "access": "quotation"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "prima_materia",
+        "note": "owner's alignment of the undifferentiated psychic image with the first matter"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "massa_confusa"
+      },
+      {
+        "type": "transforms_into",
+        "target": "anima_figure",
+        "note": "Gullì: from undifferentiated to differentiated, the anima comes to light"
+      },
+      {
+        "type": "transforms_into",
+        "target": "animus_figure",
+        "note": "Gullì: from undifferentiated to differentiated, the animus comes to light"
+      },
+      {
+        "type": "precedes",
+        "target": "syzygy"
+      },
+      {
+        "type": "echoes",
+        "target": "rebis",
+        "note": "the undifferentiated two-in-one at the start answers the differentiated two-in-one at the end"
+      },
+      {
+        "type": "precedes",
+        "target": "self_mandala",
+        "note": "Gullì's closing dream is read as a mandala"
+      }
+    ],
+    "values": {
+      "colour": "#5a4b5e",
+      "colour_name": "blended violet-grey",
+      "texture": "fused, hybrid, seamless where it should part",
+      "rhythm": "two pulses overlapping out of phase",
+      "sound": "two voices in unison that have not yet separated",
+      "clarity": "low"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.figure.operative",
+        "condition": "both",
+        "status": "proposed",
+        "basis": "When the module cannot route to one figure, the undifferentiated two-in-one is the image the project gives that state."
+      },
+      {
+        "dimension": "anima_animus.input.presentation",
+        "condition": "4 (neither masculine nor feminine)",
+        "status": "proposed",
+        "basis": "A presentation that is neither masculine nor feminine holds masculine and feminine unseparated, as the mixtum compositum does."
+      },
+      {
+        "dimension": "anima_animus.anima.stage.1",
+        "condition": "both stage spreads flat or low, figure not yet differentiated",
+        "status": "sourced",
+        "basis": "Gullì (2014, pp. 3, 11) reads the mixtum compositum as the undifferentiated image from which anima and animus figures later come to light."
+      },
+      {
+        "dimension": "anima_animus.animus.stage.1",
+        "condition": "both stage spreads flat or low, figure not yet differentiated",
+        "status": "sourced",
+        "basis": "Gullì (2014, pp. 5, 11) stages the animus that differentiates out of the mixtum compositum at von Franz's first level, mere physical power."
+      }
+    ]
+  },
+  {
+    "id": "opus_magnum",
+    "name": "Opus magnum",
+    "aliases": [
+      "Great Work",
+      "the opus"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "event",
+    "definition": "The Great Work: the whole alchemical process from the prima materia to the philosophers' stone. It is told as a sequence of colour stages (classically black, white, yellow, red, later often reduced to black, white, red) and of operations repeated many times. Jung reads the opus as a projected image of individuation, in which the adept works on himself while working on matter.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 1",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "contains",
+        "target": "nigredo"
+      },
+      {
+        "type": "contains",
+        "target": "albedo"
+      },
+      {
+        "type": "contains",
+        "target": "citrinitas"
+      },
+      {
+        "type": "contains",
+        "target": "rubedo"
+      },
+      {
+        "type": "contains",
+        "target": "solve_et_coagula"
+      },
+      {
+        "type": "echoes",
+        "target": "individuation",
+        "note": "Jung's central thesis: the opus is individuation projected into matter"
+      },
+      {
+        "type": "transforms_into",
+        "target": "philosophers_stone"
+      }
+    ],
+    "values": {
+      "texture": "layered, cumulative",
+      "rhythm": "long cycle of repeated operations",
+      "sound": "slow progression through four keys"
+    }
+  },
+  {
+    "id": "nigredo",
+    "name": "Nigredo",
+    "aliases": [
+      "blackening",
+      "melanosis"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "stage",
+    "definition": "The blackening, first colour stage of the opus. The matter is dissolved, killed and rots until it turns black; the texts speak of the raven, the black sun, the crow's head, the grave. Ruled by Saturn and lead. Jung reads it as the encounter with the shadow and the disorientation and depression that accompany the breakdown of the conscious attitude.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 6, \"Mortificatio\"",
+        "access": "recall"
+      },
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "pictures 6 \"Death\" and 7",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "prima_materia"
+      },
+      {
+        "type": "precedes",
+        "target": "albedo"
+      },
+      {
+        "type": "contains",
+        "target": "putrefactio"
+      },
+      {
+        "type": "contains",
+        "target": "mortificatio"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "caput_corvi"
+      },
+      {
+        "type": "echoes",
+        "target": "shadow",
+        "note": "Jung equates the nigredo with the confrontation with the shadow"
+      },
+      {
+        "type": "echoes",
+        "target": "metal_lead",
+        "note": "Saturn and lead rule the blackening"
+      },
+      {
+        "type": "contains",
+        "target": "sol_niger"
+      }
+    ],
+    "values": {
+      "colour": "#0b0b0b",
+      "colour_name": "black",
+      "texture": "dense, granular, putrid, opaque",
+      "rhythm": "slow, irregular, heavy",
+      "sound": "low drone",
+      "clarity": "very low"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.sade_sati_phase",
+        "condition": "peak (1st)",
+        "status": "proposed",
+        "basis": "Saturn is the planet of lead and of the nigredo, and the peak of Sade Sati is Saturn's transit over the natal Moon sign."
+      },
+      {
+        "dimension": "jyotish.sade_sati_phase",
+        "condition": "rising (12th)",
+        "status": "proposed",
+        "basis": "Saturn's approach to the Moon sign is read as the descent into the blackening."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Saturn",
+        "status": "proposed",
+        "basis": "The Saturn period is read as a time under the rule of lead and the blackening."
+      },
+      {
+        "dimension": "borderline.states.*",
+        "condition": "depressive: high",
+        "status": "proposed",
+        "basis": "Jung and Edinger read the nigredo as depression and the dark night of the soul."
+      },
+      {
+        "dimension": "borderline.bollas.*",
+        "condition": "The vertiginous self: high",
+        "status": "proposed",
+        "basis": "\"The catastrophic feels enlivening\": the subject lives near the black stage and is drawn back into it."
+      }
+    ]
+  },
+  {
+    "id": "albedo",
+    "name": "Albedo",
+    "aliases": [
+      "whitening",
+      "leukosis",
+      "dealbatio"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "stage",
+    "definition": "The whitening, second colour stage: the black matter is washed (ablutio) until it turns white, likened to the moon, silver, the white queen, ashes, snow and the dove. For many authors the albedo is the first goal, the white stone that turns metals to silver. Jung reads it as the first light of consciousness after the nigredo, a lunar, reflective state that still lacks the warmth of life.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "picture 8 \"Purification\" (ablutio)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "nigredo"
+      },
+      {
+        "type": "precedes",
+        "target": "citrinitas"
+      },
+      {
+        "type": "echoes",
+        "target": "luna"
+      },
+      {
+        "type": "echoes",
+        "target": "white_queen"
+      },
+      {
+        "type": "echoes",
+        "target": "metal_silver"
+      },
+      {
+        "type": "follows",
+        "target": "cauda_pavonis",
+        "note": "the peacock's colours announce the white"
+      }
+    ],
+    "values": {
+      "colour": "#f4f4f0",
+      "colour_name": "white",
+      "texture": "washed, smooth, cool",
+      "rhythm": "slow and even",
+      "sound": "clear high sustained tone",
+      "clarity": "high, cold"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.sade_sati_phase",
+        "condition": "setting (2nd)",
+        "status": "proposed",
+        "basis": "Saturn leaving the Moon sign is read as the washing that follows the blackening."
+      }
+    ]
+  },
+  {
+    "id": "citrinitas",
+    "name": "Citrinitas",
+    "aliases": [
+      "yellowing",
+      "xanthosis"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "stage",
+    "definition": "The yellowing, the stage between white and red. Greek alchemy (Zosimos and after) had four colours, melanosis, leukosis, xanthosis and iosis; from about the fifteenth and sixteenth centuries the yellowing was often dropped and the scheme reduced to black, white and red. Jung reads the yellowing as the dawn of solar consciousness, the lunar white warmed toward the sun.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III (the four and three colour schemes)",
+        "access": "recall"
+      },
+      {
+        "work": "Zosimos of Panopolis, as discussed by Jung in \"The Visions of Zosimos\" (CW 13)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "albedo"
+      },
+      {
+        "type": "precedes",
+        "target": "rubedo"
+      },
+      {
+        "type": "echoes",
+        "target": "sol"
+      }
+    ],
+    "values": {
+      "colour": "#e4b92b",
+      "colour_name": "yellow (citrine)",
+      "texture": "warming, translucent",
+      "rhythm": "quickening",
+      "sound": "rising tone",
+      "clarity": "growing"
+    }
+  },
+  {
+    "id": "rubedo",
+    "name": "Rubedo",
+    "aliases": [
+      "reddening",
+      "iosis"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "stage",
+    "definition": "The reddening, final colour stage: the white matter is heated until it turns red, the red stone, the red king, the sun, gold, the blood of the lion. The red stone tinctures metals to gold. Jung reads it as the return of feeling and life to the whitened consciousness and as the union of the opposites in a living whole.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "picture 10",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "citrinitas"
+      },
+      {
+        "type": "precedes",
+        "target": "philosophers_stone"
+      },
+      {
+        "type": "echoes",
+        "target": "red_king"
+      },
+      {
+        "type": "echoes",
+        "target": "sol"
+      },
+      {
+        "type": "echoes",
+        "target": "metal_gold"
+      },
+      {
+        "type": "echoes",
+        "target": "coniunctio"
+      }
+    ],
+    "values": {
+      "colour": "#9b111e",
+      "colour_name": "red",
+      "texture": "glowing, fused, warm",
+      "rhythm": "strong steady pulse",
+      "sound": "full resonant chord",
+      "clarity": "high, warm"
+    }
+  },
+  {
+    "id": "cauda_pavonis",
+    "name": "Cauda pavonis",
+    "aliases": [
+      "peacock's tail",
+      "omnes colores"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "stage",
+    "definition": "The peacock's tail: the play of all colours that appears in the vessel after the blackening and announces the white. In Splendor Solis the peacock fills the flask under Venus. Jung reads it as the many colours of the emotions breaking up the black, the totality appearing before it is unified.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the Venus flask, fifth of the seven planetary flasks (plate number varies by edition)",
+        "access": "search result"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "nigredo"
+      },
+      {
+        "type": "precedes",
+        "target": "albedo"
+      },
+      {
+        "type": "echoes",
+        "target": "planet_venus",
+        "note": "the peacock flask is under Venus in Splendor Solis"
+      }
+    ],
+    "values": {
+      "colour": "#126e82",
+      "colour_name": "iridescent peacock blue-green, all colours",
+      "texture": "shimmering, iridescent",
+      "rhythm": "rapid flickering",
+      "sound": "many overtones at once",
+      "clarity": "dazzling but unresolved"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.antardasha",
+        "condition": "Venus",
+        "status": "proposed",
+        "basis": "Splendor Solis places the peacock under Venus; a Venus sub-period is read as a time of the many colours."
+      }
+    ]
+  },
+  {
+    "id": "viriditas",
+    "name": "Viriditas",
+    "aliases": [
+      "greening",
+      "benedicta viriditas"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "stage",
+    "definition": "The greening: green as the colour of growth and of the life hidden in the matter, sometimes placed between the black and the white. The green lion and the verdigris of copper carry it. Jung, following the texts, reads the benedicta viriditas as the hope of new life in the dark.",
+    "sources": [
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "nigredo"
+      },
+      {
+        "type": "precedes",
+        "target": "albedo"
+      },
+      {
+        "type": "echoes",
+        "target": "green_lion"
+      },
+      {
+        "type": "echoes",
+        "target": "metal_copper"
+      }
+    ],
+    "values": {
+      "colour": "#4a7c3a",
+      "colour_name": "green",
+      "texture": "sprouting, moist",
+      "rhythm": "slow growth",
+      "sound": "soft rising hum",
+      "clarity": "medium"
+    }
+  },
+  {
+    "id": "putrefactio",
+    "name": "Putrefactio",
+    "aliases": [
+      "putrefaction"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Putrefaction: the matter is sealed and left to rot in moist warmth until it blackens; the texts say there is no generation without corruption. It is the fifth of Ripley's twelve gates. Edinger treats it under mortificatio as the rotting of what has died, the precondition of new growth.",
+    "sources": [
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 6, \"Mortificatio\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "part_of",
+        "target": "nigredo"
+      },
+      {
+        "type": "part_of",
+        "target": "mortificatio"
+      },
+      {
+        "type": "follows",
+        "target": "coniunctio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "precedes",
+        "target": "coagulatio",
+        "note": "Ripley's order of the gates"
+      }
+    ],
+    "values": {
+      "colour": "#1c1a14",
+      "colour_name": "black-brown",
+      "texture": "rotting, slimy, soft",
+      "rhythm": "very slow, fermenting",
+      "sound": "muffled, wet low tones",
+      "clarity": "very low"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.sade_sati_phase",
+        "condition": "peak (1st)",
+        "status": "proposed",
+        "basis": "The rotting under Saturn's heat is read into the peak of the Saturn transit."
+      }
+    ]
+  },
+  {
+    "id": "mortificatio",
+    "name": "Mortificatio",
+    "aliases": [
+      "killing",
+      "mortification"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Killing: the death of the matter, pictured as the slaying of the king, the dragon or the lion, dismemberment, burial. One of Edinger's seven operations; he reads it as the death of an old attitude or ego position, experienced as defeat, depression and the shadow, and as the most negative and the most necessary operation. In the Rosarium the united pair lies dead in the sixth picture.",
+    "sources": [
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 6, \"Mortificatio\"",
+        "access": "recall"
+      },
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "picture 6 \"Death\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "part_of",
+        "target": "nigredo"
+      },
+      {
+        "type": "contains",
+        "target": "putrefactio"
+      },
+      {
+        "type": "echoes",
+        "target": "shadow"
+      },
+      {
+        "type": "echoes",
+        "target": "metal_lead"
+      }
+    ],
+    "values": {
+      "colour": "#0d0d0d",
+      "colour_name": "black",
+      "texture": "dry, cold, cracked",
+      "rhythm": "halting, stopping",
+      "sound": "tolling low bell",
+      "clarity": "low"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.sade_sati_phase",
+        "condition": "peak (1st)",
+        "status": "proposed",
+        "basis": "Saturn as the killer and the grave is read into the peak of Sade Sati."
+      },
+      {
+        "dimension": "borderline.bollas.*",
+        "condition": "Catastrophe affinity: high",
+        "status": "proposed",
+        "basis": "The pull toward disaster and the \"devoted victim\" is read as an unconscious seeking of the killing operation."
+      },
+      {
+        "dimension": "borderline.dsm.5",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Self-harm is read as a concretised, unconscious mortificatio, carried out on the body instead of on the attitude."
+      }
+    ]
+  },
+  {
+    "id": "calcinatio",
+    "name": "Calcinatio",
+    "aliases": [
+      "calcination"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Calcination: heating a solid in the fire until it is dried and reduced to a white ash or powder. First of Ripley's twelve gates and of Edinger's seven operations. Edinger reads it as the fire of frustrated desire and affect that burns out instinctual identifications and leaves the indestructible ash.",
+    "sources": [
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 2, \"Calcinatio\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "precedes",
+        "target": "solutio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "echoes",
+        "target": "element_fire"
+      }
+    ],
+    "values": {
+      "colour": "#c2c0b8",
+      "colour_name": "ash white",
+      "texture": "dry, powdery, burnt",
+      "rhythm": "fierce then dying",
+      "sound": "crackle, then hush",
+      "clarity": "medium"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.dsm.8",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Edinger's calcinatio is the fire of frustrated desire and rage; intense anger is read as that fire."
+      },
+      {
+        "dimension": "borderline.ampd.*",
+        "condition": "Antagonism: high",
+        "status": "proposed",
+        "basis": "The hostile trait domain is read as fire turned outward, before it is contained in the vessel."
+      }
+    ]
+  },
+  {
+    "id": "solutio",
+    "name": "Solutio",
+    "aliases": [
+      "dissolution",
+      "solution"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Dissolution: a solid is dissolved in a liquid, the hard made soft, the fixed made volatile. Second of Ripley's gates; in Edinger, the return to the womb-water, regression, being flooded, and also rejuvenation and the melting of rigid attitudes. The texts say: do nothing until all is made water.",
+    "sources": [
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 3, \"Solutio\"",
+        "access": "recall"
+      },
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "picture 4 \"Immersion in the Bath\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "calcinatio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "precedes",
+        "target": "separatio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "opposes",
+        "target": "coagulatio"
+      },
+      {
+        "type": "part_of",
+        "target": "solve_et_coagula"
+      },
+      {
+        "type": "echoes",
+        "target": "element_water"
+      }
+    ],
+    "values": {
+      "colour": "#2f5d7c",
+      "colour_name": "deep water blue",
+      "texture": "liquid, flowing, dissolving",
+      "rhythm": "wave-like, rising and falling",
+      "sound": "rushing water, sustained wash",
+      "clarity": "blurred"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.feeds.pas.regression.value",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Edinger's solutio is regression, the return of the dissolved state; the PAS return of the Primitive under stress is read as it."
+      },
+      {
+        "dimension": "borderline.bollas.*",
+        "condition": "Widening gyre: high",
+        "status": "proposed",
+        "basis": "Bollas's flooding of the self and the listener is read as a solutio that is not contained."
+      },
+      {
+        "dimension": "qcae.emotion_contagion",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Being dissolved into another's feeling is read as the water operation."
+      }
+    ]
+  },
+  {
+    "id": "separatio",
+    "name": "Separatio",
+    "aliases": [
+      "separation",
+      "discrimination"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Separation: dividing the confused mass into its parts, the subtle from the gross, the elements from each other, the opposites into sun and moon, king and queen. Third of Ripley's gates; in Edinger, the work of discrimination that creates consciousness out of unconscious identity, pictured with swords, scales and the creation myths.",
+    "sources": [
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 7, \"Separatio\"",
+        "access": "recall"
+      },
+      {
+        "work": "Tabula Smaragdina (Emerald Tablet), Latin vulgate",
+        "locator": "\"separate the earth from the fire, the subtle from the gross\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "solutio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "precedes",
+        "target": "coniunctio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "follows",
+        "target": "massa_confusa"
+      },
+      {
+        "type": "opposes",
+        "target": "coniunctio"
+      }
+    ],
+    "values": {
+      "texture": "cleanly divided, layered",
+      "rhythm": "sharp, cutting",
+      "sound": "a blade's edge, intervals opening",
+      "clarity": "sharpening"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.dsm.2",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Alternation between idealisation and devaluation is read as a separatio stuck in its first cut, light and dark held apart without the later union."
+      },
+      {
+        "dimension": "anima_animus.figure.divergent",
+        "condition": "true",
+        "status": "proposed",
+        "basis": "When compensatory and eros figures diverge, the opposites have separated and are carried by two different figures."
+      }
+    ]
+  },
+  {
+    "id": "coniunctio",
+    "name": "Coniunctio",
+    "aliases": [
+      "conjunction",
+      "union of opposites"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Conjunction: the union of opposites, pictured as the marriage and intercourse of king and queen, sun and moon, sulphur and mercury. The texts distinguish lesser unions, which end in death and the nigredo, from the final union that makes the stone. Jung, after Dorn, describes three degrees: the unio mentalis, the reunion of that spirit with the body, and the union with the unus mundus. In Jung it is the goal of individuation and the image of the transference.",
+    "sources": [
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "locator": "ch. VI, \"The Conjunction\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 8, \"Coniunctio\"",
+        "access": "recall"
+      },
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "picture 5 \"The Conjunction\"",
+        "access": "recall"
+      },
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "separatio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "precedes",
+        "target": "putrefactio",
+        "note": "Ripley: the conjunction is followed by putrefaction"
+      },
+      {
+        "type": "follows",
+        "target": "red_king"
+      },
+      {
+        "type": "follows",
+        "target": "white_queen"
+      },
+      {
+        "type": "precedes",
+        "target": "rebis"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "chymical_wedding"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "hieros_gamos"
+      },
+      {
+        "type": "contains",
+        "target": "unio_mentalis"
+      },
+      {
+        "type": "echoes",
+        "target": "syzygy"
+      }
+    ],
+    "values": {
+      "colour": "#a83a6a",
+      "colour_name": "rose (red and white joined)",
+      "texture": "fusing, interpenetrating",
+      "rhythm": "two pulses locking into phase",
+      "sound": "consonance resolving from dissonance",
+      "clarity": "rising"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.polarity.gap",
+        "condition": "small",
+        "status": "proposed",
+        "basis": "A small gap between self and observer polarity is read as a figure owned and joined rather than projected onto the other."
+      },
+      {
+        "dimension": "borderline.bollas.*",
+        "condition": "Merger through affliction: high",
+        "status": "proposed",
+        "basis": "Bollas's \"communion of turbulence\" is read as a lesser, unconscious coniunctio, the union that ends in the nigredo."
+      }
+    ]
+  },
+  {
+    "id": "coagulatio",
+    "name": "Coagulatio",
+    "aliases": [
+      "coagulation",
+      "congelation",
+      "fixatio"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Coagulation (Ripley's congelation): the volatile and liquid is made solid, fixed and embodied. In Edinger it is the making-concrete of psychic contents: becoming earth, entering the body and the world, and also the fixing of the ego in its desires. Paired with solutio in the formula solve et coagula.",
+    "sources": [
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "locator": "the gate of congelation",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 4, \"Coagulatio\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "putrefactio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "precedes",
+        "target": "sublimatio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "opposes",
+        "target": "solutio"
+      },
+      {
+        "type": "part_of",
+        "target": "solve_et_coagula"
+      },
+      {
+        "type": "echoes",
+        "target": "element_earth"
+      },
+      {
+        "type": "echoes",
+        "target": "salt"
+      }
+    ],
+    "values": {
+      "colour": "#6b5a43",
+      "colour_name": "earth brown",
+      "texture": "thickening, setting, crystalline",
+      "rhythm": "slowing to steady",
+      "sound": "a held tone settling",
+      "clarity": "solid, defined"
+    },
+    "bindings": [
+      {
+        "dimension": "pas.ei.compensation",
+        "condition": "u+, u, c or c+",
+        "status": "proposed",
+        "basis": "The PAS Compensation is an acquired, fixed adjustment set in childhood on the Primitive, read as a first coagulation of the native matter."
+      },
+      {
+        "dimension": "pas.rf.compensation",
+        "condition": "u+, u, c or c+",
+        "status": "proposed",
+        "basis": "As for pas.ei.compensation."
+      },
+      {
+        "dimension": "pas.au.compensation",
+        "condition": "u+, u, c or c+",
+        "status": "proposed",
+        "basis": "As for pas.ei.compensation."
+      },
+      {
+        "dimension": "pas.ei.modification",
+        "condition": "u+, u, c or c+",
+        "status": "proposed",
+        "basis": "The PAS Modification is the adult surface laid over the Basic level, a second, less stable coagulation."
+      },
+      {
+        "dimension": "pas.rf.modification",
+        "condition": "u+, u, c or c+",
+        "status": "proposed",
+        "basis": "As for pas.ei.modification."
+      },
+      {
+        "dimension": "pas.au.modification",
+        "condition": "u+, u, c or c+",
+        "status": "proposed",
+        "basis": "As for pas.ei.modification."
+      },
+      {
+        "dimension": "borderline.dsm.3",
+        "condition": "low",
+        "status": "proposed",
+        "basis": "A stable self-image is read as a coagulated identity."
+      }
+    ]
+  },
+  {
+    "id": "sublimatio",
+    "name": "Sublimatio",
+    "aliases": [
+      "sublimation"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Sublimation: a solid is heated until it vaporises and rises, then condenses higher in the vessel; the low is made high, the earthly spiritual. In Edinger it is the gain in perspective that comes from rising above a situation, with the danger of losing contact with the body and the earth.",
+    "sources": [
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 5, \"Sublimatio\"",
+        "access": "recall"
+      },
+      {
+        "work": "Tabula Smaragdina (Emerald Tablet), Latin vulgate",
+        "locator": "\"it ascends from earth to heaven and descends again\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "coagulatio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "precedes",
+        "target": "fermentatio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "contains",
+        "target": "distillatio"
+      },
+      {
+        "type": "echoes",
+        "target": "element_air"
+      },
+      {
+        "type": "echoes",
+        "target": "ascensio_animae"
+      }
+    ],
+    "values": {
+      "colour": "#d9e3ea",
+      "colour_name": "pale vapour",
+      "texture": "rising, vaporous, fine",
+      "rhythm": "upward drift",
+      "sound": "ascending glissando, airy",
+      "clarity": "distant but wide"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.dsm.9",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Edinger warns that sublimatio carried too far loses the body; dissociation is read as that extreme."
+      }
+    ]
+  },
+  {
+    "id": "fermentatio",
+    "name": "Fermentatio",
+    "aliases": [
+      "fermentation"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Fermentation: a ferment, usually gold, is added to the whitened matter to give it soul and life, as leaven raises bread. Ninth of Ripley's gates. Jung reads it as the re-animation of the purified matter, the return of the soul in the Rosarium's ninth picture.",
+    "sources": [
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "access": "recall"
+      },
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "picture 9 \"Return of the Soul\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "sublimatio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "precedes",
+        "target": "multiplicatio",
+        "note": "Ripley's order of the gates"
+      },
+      {
+        "type": "part_of",
+        "target": "rubedo"
+      }
+    ],
+    "values": {
+      "texture": "bubbling, rising, leavened",
+      "rhythm": "slow swelling",
+      "sound": "warm low hum gaining overtones"
+    }
+  },
+  {
+    "id": "multiplicatio",
+    "name": "Multiplicatio",
+    "aliases": [
+      "multiplication"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Multiplication: the finished stone is dissolved and recoagulated to increase its quantity and tincturing power without limit. Eleventh of Ripley's gates.",
+    "sources": [
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "fermentatio",
+        "note": "Ripley's order (exaltation stands between)"
+      },
+      {
+        "type": "precedes",
+        "target": "projectio"
+      }
+    ],
+    "values": {
+      "rhythm": "repeating, expanding",
+      "sound": "a motif doubling and redoubling"
+    }
+  },
+  {
+    "id": "projectio",
+    "name": "Projectio",
+    "aliases": [
+      "projection (operation)"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Projection: the last operation, casting a small amount of the stone onto molten base metal so that it is transmuted into silver or gold. Twelfth of Ripley's gates. Not to be confused with Jung's psychological projection (projection_alchemical).",
+    "sources": [
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "multiplicatio"
+      },
+      {
+        "type": "follows",
+        "target": "philosophers_stone"
+      },
+      {
+        "type": "part_of",
+        "target": "transmutation"
+      }
+    ],
+    "values": {
+      "texture": "sudden change of surface",
+      "rhythm": "single decisive stroke",
+      "sound": "a struck note that changes key"
+    }
+  },
+  {
+    "id": "distillatio",
+    "name": "Distillatio",
+    "aliases": [
+      "distillation"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Distillation: the volatile part is vaporised and recondensed, often many times over, to separate the subtle from the gross and obtain a purer water or spirit. It is a form of sublimatio and of circulatio.",
+    "sources": [
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 5, \"Sublimatio\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "part_of",
+        "target": "sublimatio"
+      },
+      {
+        "type": "part_of",
+        "target": "circulatio"
+      },
+      {
+        "type": "echoes",
+        "target": "aqua_permanens"
+      }
+    ],
+    "values": {
+      "texture": "droplets, condensing",
+      "rhythm": "slow drip, repeated",
+      "sound": "steady drip",
+      "clarity": "increasing with each pass"
+    }
+  },
+  {
+    "id": "circulatio",
+    "name": "Circulatio",
+    "aliases": [
+      "circulation",
+      "rotatio elementorum"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "operation",
+    "definition": "Circulation: repeated distillation in a closed vessel (the pelican) so the matter rises and falls continuously, and the rotation of the elements earth to water to air to fire and back. Jung reads it as the circumambulation of the centre, the repeated return to the same contents at new levels.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part II",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "access": "recall"
+      },
+      {
+        "work": "Tabula Smaragdina (Emerald Tablet), Latin vulgate",
+        "locator": "\"it ascends from earth to heaven and descends again\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "contains",
+        "target": "distillatio"
+      },
+      {
+        "type": "echoes",
+        "target": "ouroboros"
+      },
+      {
+        "type": "echoes",
+        "target": "pelican"
+      },
+      {
+        "type": "echoes",
+        "target": "self_mandala",
+        "note": "Jung's circumambulation of the centre"
+      }
+    ],
+    "values": {
+      "texture": "circling, looping",
+      "rhythm": "cyclic, rotating",
+      "sound": "repeating ostinato",
+      "clarity": "slowly increasing"
+    }
+  },
+  {
+    "id": "solve_et_coagula",
+    "name": "Solve et coagula",
+    "aliases": [
+      "dissolve and coagulate"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "Dissolve and coagulate: the twofold rhythm of the whole opus, in which the fixed is made volatile and the volatile fixed, again and again. The formula is late and is best known from the motto on Eliphas Lévi's Baphomet (1856), but it states a principle the texts give in many forms (to make the body spirit and the spirit body).",
+    "sources": [
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "chs. 3-4",
+        "access": "recall"
+      },
+      {
+        "work": "Lévi, Dogme et rituel de la haute magie (1854-1856)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "contains",
+        "target": "solutio"
+      },
+      {
+        "type": "contains",
+        "target": "coagulatio"
+      },
+      {
+        "type": "part_of",
+        "target": "opus_magnum"
+      }
+    ],
+    "values": {
+      "rhythm": "alternating open and close, breath-like",
+      "sound": "swell and release",
+      "texture": "alternately liquid and solid"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.bollas.*",
+        "condition": "Retreat and return: high",
+        "status": "proposed",
+        "basis": "Withdrawal to recover and return to the object is read as a dissolving and recoagulating rhythm."
+      },
+      {
+        "dimension": "borderline.features.*",
+        "condition": "1 Sudden mood shifts: high",
+        "status": "proposed",
+        "basis": "Rapid alternation of states is read as solve et coagula without the vessel that makes it cumulative."
+      }
+    ]
+  },
+  {
+    "id": "unio_mentalis",
+    "name": "Unio mentalis",
+    "aliases": [
+      "mental union"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "event",
+    "definition": "The mental union: in Gerhard Dorn, the first degree of the conjunction, in which the soul is separated from the body and united with the spirit, so that the mind overcomes the body's passions. Jung reads it as self-knowledge, the inner union of the ego with the knowledge of the self; it precedes the reunion with the body and the union with the unus mundus.",
+    "sources": [
+      {
+        "work": "Dorn, Gerhard, Philosophia meditativa (Theatrum Chemicum I, 1602), as read by Jung in CW 14",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "locator": "ch. VI, \"The Conjunction\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "part_of",
+        "target": "coniunctio"
+      },
+      {
+        "type": "precedes",
+        "target": "unus_mundus"
+      }
+    ],
+    "values": {
+      "clarity": "high",
+      "texture": "inward, still",
+      "sound": "quiet interior tone"
+    }
+  },
+  {
+    "id": "chymical_wedding",
+    "name": "Chymical wedding",
+    "aliases": [
+      "alchemical marriage",
+      "nuptiae chymicae"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "event",
+    "definition": "The alchemical marriage: the conjunction pictured as the wedding of king and queen, bride and bridegroom, sun and moon. The title of the Rosicrucian Chymische Hochzeit Christiani Rosencreutz (1616), whose entries carry the cw_ prefix; here the general motif.",
+    "sources": [
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "pictures 2-5",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "coniunctio"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "hieros_gamos"
+      },
+      {
+        "type": "follows",
+        "target": "red_king"
+      },
+      {
+        "type": "follows",
+        "target": "white_queen"
+      }
+    ],
+    "values": {
+      "colour": "#b23a48",
+      "colour_name": "red and white",
+      "texture": "embracing, interwoven",
+      "rhythm": "processional",
+      "sound": "two voices in counterpoint, then unison"
+    }
+  },
+  {
+    "id": "hieros_gamos",
+    "name": "Hieros gamos",
+    "aliases": [
+      "sacred marriage",
+      "hierosgamos"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "event",
+    "definition": "Sacred marriage: the Greek religious term for the ritual or mythic union of a god and goddess (Zeus and Hera) or of king and goddess. Alchemy took the motif over as the coniunctio; Jung uses hierosgamos for the archetypal union of opposites in the transference. The term is religious, not alchemical, in origin.",
+    "sources": [
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "coniunctio"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "chymical_wedding"
+      }
+    ],
+    "values": {
+      "texture": "luminous, ceremonial",
+      "rhythm": "ritual, measured",
+      "sound": "chant"
+    }
+  },
+  {
+    "id": "red_king",
+    "name": "Red king",
+    "aliases": [
+      "rex",
+      "rex rubeus",
+      "the king"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "figure",
+    "definition": "Rex rubeus: the king, sun, sulphur and gold, the masculine and active pole of the opus, clothed in red. He meets the white queen, dies with her in the conjunction and rises renewed; in Splendor Solis a red king rises from the waters. Jung reads the king as the dominant of consciousness, which must die and be renewed through union with the unconscious.",
+    "sources": [
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "pictures 2-5",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "locator": "ch. IV, \"Rex and Regina\"",
+        "access": "recall"
+      },
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "white_queen"
+      },
+      {
+        "type": "precedes",
+        "target": "coniunctio"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "sol"
+      },
+      {
+        "type": "echoes",
+        "target": "sulphur"
+      },
+      {
+        "type": "echoes",
+        "target": "rubedo"
+      },
+      {
+        "type": "echoes",
+        "target": "animus_figure",
+        "note": "Jung reads the king and queen in the Rosarium as the meeting of the conscious and the contrasexual figure"
+      }
+    ],
+    "values": {
+      "colour": "#b0141e",
+      "colour_name": "red",
+      "texture": "rich, heavy, regal",
+      "rhythm": "strong, deliberate",
+      "sound": "brass, low",
+      "clarity": "high"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.figure.operative",
+        "condition": "animus",
+        "status": "proposed",
+        "basis": "Jung reads the Rosarium pair as adept and soror; the king is the masculine figure the module calls the animus when it is the operative one."
+      }
+    ]
+  },
+  {
+    "id": "white_queen",
+    "name": "White queen",
+    "aliases": [
+      "regina",
+      "regina alba",
+      "the queen"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "figure",
+    "definition": "Regina: the queen, moon, mercury and silver, the feminine and receptive pole of the opus, clothed in white. Bride of the red king in the chymical wedding; the Rosarium shows them standing on sun and moon before their bath and union. Jung reads her as the anima in the man's work and as the unconscious that the king must unite with.",
+    "sources": [
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "pictures 2-5",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "locator": "ch. IV, \"Rex and Regina\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "red_king"
+      },
+      {
+        "type": "precedes",
+        "target": "coniunctio"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "luna"
+      },
+      {
+        "type": "echoes",
+        "target": "albedo"
+      },
+      {
+        "type": "echoes",
+        "target": "anima_figure",
+        "note": "Jung reads the queen as the anima"
+      }
+    ],
+    "values": {
+      "colour": "#f2f2ee",
+      "colour_name": "white",
+      "texture": "smooth, cool, pearl",
+      "rhythm": "flowing, gentle",
+      "sound": "strings, high",
+      "clarity": "high, soft"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.figure.operative",
+        "condition": "anima",
+        "status": "proposed",
+        "basis": "Jung reads the queen of the Rosarium as the anima; she stands for the figure when the module routes to the anima."
+      }
+    ]
+  },
+  {
+    "id": "rebis",
+    "name": "Rebis",
+    "aliases": [
+      "res bina",
+      "divine hermaphrodite",
+      "hermaphroditus"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "figure",
+    "definition": "The double thing (res bina): the hermaphrodite with two heads, male and female, on one body, born of the conjunction of king and queen. Maier's Atalanta Fugiens, emblem 38: \"Rebis, like a hermaphrodite, is born of two mountains, Mercury and Venus\"; the Rosarium's tenth picture shows it crowned and winged as the new birth. It stands for the opposites united but still two; Jung reads it as the image of the self that joins conscious and unconscious, masculine and feminine.",
+    "sources": [
+      {
+        "work": "Maier, Atalanta Fugiens (Oppenheim, 1617/1618)",
+        "locator": "emblem 38",
+        "access": "search result"
+      },
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "picture 10 \"The New Birth\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "coniunctio"
+      },
+      {
+        "type": "precedes",
+        "target": "philosophers_stone"
+      },
+      {
+        "type": "transforms_into",
+        "target": "philosophers_stone"
+      },
+      {
+        "type": "echoes",
+        "target": "mixtum_compositum",
+        "note": "the differentiated two-in-one at the end answers the undifferentiated one at the start"
+      },
+      {
+        "type": "echoes",
+        "target": "syzygy"
+      },
+      {
+        "type": "echoes",
+        "target": "self_mandala"
+      }
+    ],
+    "values": {
+      "colour": "#7d2a56",
+      "colour_name": "red and white in one (crimson-violet)",
+      "texture": "joined, symmetrical, two-sided",
+      "rhythm": "two pulses in phase",
+      "sound": "two voices in harmony, a fifth apart",
+      "clarity": "high"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.figure.operative",
+        "condition": "both, with both stage spreads weighted at stages 3-4",
+        "status": "proposed",
+        "basis": "Both figures developed and held together is the differentiated two-in-one the Rebis pictures, unlike the unseparated mixtum compositum."
+      },
+      {
+        "dimension": "anima_animus.input.presentation",
+        "condition": "4 (neither masculine nor feminine)",
+        "status": "proposed",
+        "basis": "A presentation that is neither masculine nor feminine is read as the double thing when the figures are differentiated."
+      },
+      {
+        "dimension": "anima_animus.anima.stage.4",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Sophia, the anima's fourth stage, joined with a developed animus is read as the Rebis."
+      },
+      {
+        "dimension": "anima_animus.animus.stage.4",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "The man of meaning, the animus's fourth stage, joined with a developed anima is read as the Rebis."
+      }
+    ]
+  },
+  {
+    "id": "philosophers_stone",
+    "name": "Philosophers' stone",
+    "aliases": [
+      "lapis philosophorum",
+      "lapis",
+      "the stone"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "Lapis philosophorum: the goal of the opus, a substance that transmutes base metals to gold, heals and prolongs life. It is called a stone that is not a stone, cheap and precious, found everywhere and nowhere. Jung reads it as the symbol of the self, the realised wholeness that comes from the union of opposites, and he drew the lapis-Christ parallel in CW 12.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III, \"The Lapis-Christ Parallel\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "Turba Philosophorum",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "rubedo"
+      },
+      {
+        "type": "follows",
+        "target": "rebis"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "filius_philosophorum"
+      },
+      {
+        "type": "transforms_into",
+        "target": "elixir_of_life"
+      },
+      {
+        "type": "echoes",
+        "target": "self_mandala"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "quintessence",
+        "note": "in many texts the stone is the quintessence"
+      }
+    ],
+    "values": {
+      "colour": "#a3121c",
+      "colour_name": "red (the red stone)",
+      "texture": "dense, crystalline, radiant",
+      "rhythm": "still, centred",
+      "sound": "pure sustained fundamental with all overtones",
+      "clarity": "very high"
+    }
+  },
+  {
+    "id": "elixir_of_life",
+    "name": "Elixir of life",
+    "aliases": [
+      "elixir",
+      "aurum potabile",
+      "panacea"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "The elixir: the stone in liquid or potable form, a universal medicine that cures disease and prolongs life. The word comes through Arabic al-iksir; Chinese and Arabic alchemy stressed it, and Paracelsus turned alchemy toward medicine.",
+    "sources": [
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "locator": "\"Paracelsus the Physician\" and \"Paracelsus as a Spiritual Phenomenon\"",
+        "access": "recall"
+      },
+      {
+        "work": "von Franz, Alchemy: An Introduction to the Symbolism and the Psychology (1980)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "philosophers_stone"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "aqua_permanens",
+        "note": "both are called the water of life in some texts"
+      }
+    ],
+    "values": {
+      "colour": "#c8102e",
+      "colour_name": "ruby red",
+      "texture": "liquid, warm, glowing",
+      "rhythm": "slow, restorative",
+      "sound": "warm consonance"
+    }
+  },
+  {
+    "id": "filius_philosophorum",
+    "name": "Filius philosophorum",
+    "aliases": [
+      "son of the philosophers",
+      "filius macrocosmi"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "figure",
+    "definition": "The son of the philosophers: the stone pictured as a child born of the union of king and queen, sun and moon, the redeemer of matter. Jung reads him as the self, a symbol of wholeness parallel to Christ but born from nature and the unconscious, and links him to Mercurius.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "locator": "\"The Spirit Mercurius\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "philosophers_stone"
+      },
+      {
+        "type": "follows",
+        "target": "coniunctio"
+      },
+      {
+        "type": "echoes",
+        "target": "puer"
+      },
+      {
+        "type": "echoes",
+        "target": "homunculus"
+      },
+      {
+        "type": "echoes",
+        "target": "self_mandala"
+      }
+    ],
+    "values": {
+      "colour": "#e0b13a",
+      "colour_name": "golden",
+      "texture": "luminous, new",
+      "rhythm": "light, quick",
+      "sound": "high clear voice"
+    }
+  },
+  {
+    "id": "mercurius",
+    "name": "Mercurius",
+    "aliases": [
+      "Mercurius philosophorum",
+      "Mercurius duplex",
+      "philosophical mercury"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "The philosophical mercury: the spirit and agent of the opus, at once the prima materia, the process and the goal; volatile, fluid, dual (Mercurius duplex), poison and medicine, the servus fugitivus that escapes. In the sulphur-mercury theory he is the cold, moist, feminine principle; in Paracelsus' tria prima he is spirit. Jung's essay reads him as the unconscious itself, a trickster and the spirit hidden in matter, with both a light and a dark face.",
+    "sources": [
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "locator": "\"The Spirit Mercurius\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      },
+      {
+        "work": "Paracelsus, Opus Paramirum (1531)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "sulphur"
+      },
+      {
+        "type": "part_of",
+        "target": "tria_prima"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "prima_materia",
+        "note": "Mercurius is named as the prima materia itself"
+      },
+      {
+        "type": "echoes",
+        "target": "ouroboros"
+      },
+      {
+        "type": "echoes",
+        "target": "planet_mercury"
+      },
+      {
+        "type": "echoes",
+        "target": "aqua_permanens"
+      }
+    ],
+    "values": {
+      "colour": "#b8c2cc",
+      "colour_name": "quicksilver",
+      "texture": "liquid metal, mirror, shifting",
+      "rhythm": "darting, unpredictable",
+      "sound": "glittering, trickster motif",
+      "clarity": "reflective, elusive"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.features.*",
+        "condition": "1 Sudden mood shifts: high",
+        "status": "proposed",
+        "basis": "Mercurius is the volatile, shape-changing spirit that will not stay fixed."
+      },
+      {
+        "dimension": "jyotish.positions.Mercury",
+        "condition": "the graha's position",
+        "status": "proposed",
+        "basis": "Mercurius takes his name and character from the planet; the philosophical principle is not the same as the metal, so this link is the project's."
+      }
+    ]
+  },
+  {
+    "id": "sulphur",
+    "name": "Sulphur",
+    "aliases": [
+      "sulfur",
+      "sulphur philosophorum"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "The philosophical sulphur: in the Arabic sulphur-mercury theory the hot, dry, combustible and masculine principle of metals, with mercury as its partner. In Paracelsus' tria prima it is the soul, what burns. Jung (CW 14) reads it as the active substance of the sun and the motive factor in consciousness, will and desire, and also as compulsion.",
+    "sources": [
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "locator": "ch. III, \"The Personification of the Opposites\": Sulphur",
+        "access": "recall"
+      },
+      {
+        "work": "Paracelsus, Opus Paramirum (1531)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "mercurius"
+      },
+      {
+        "type": "part_of",
+        "target": "tria_prima"
+      },
+      {
+        "type": "echoes",
+        "target": "sol"
+      },
+      {
+        "type": "echoes",
+        "target": "red_king"
+      },
+      {
+        "type": "echoes",
+        "target": "element_fire"
+      }
+    ],
+    "values": {
+      "colour": "#d9b310",
+      "colour_name": "sulphur yellow",
+      "texture": "combustible, oily",
+      "rhythm": "flaring",
+      "sound": "crackling, hissing"
+    },
+    "bindings": [
+      {
+        "dimension": "soir.desire",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Jung reads alchemical sulphur as desire and compulsion; sociosexual desire is read as its heat."
+      },
+      {
+        "dimension": "borderline.dsm.4",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Impulsivity is read as sulphur's compulsive burning before it is bound."
+      }
+    ]
+  },
+  {
+    "id": "salt",
+    "name": "Salt",
+    "aliases": [
+      "sal",
+      "sal sapientiae"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "The philosophical salt: Paracelsus' third principle, the body, what remains fixed and incombustible, which binds spirit and soul. Jung (CW 14) reads it as both bitterness and wisdom, the salt of tears and of the sea, and as the Eros principle that relates.",
+    "sources": [
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "locator": "ch. III, \"The Personification of the Opposites\": Salt",
+        "access": "recall"
+      },
+      {
+        "work": "Paracelsus, Opus Paramirum (1531)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "part_of",
+        "target": "tria_prima"
+      },
+      {
+        "type": "echoes",
+        "target": "coagulatio"
+      },
+      {
+        "type": "echoes",
+        "target": "element_earth"
+      },
+      {
+        "type": "echoes",
+        "target": "caput_mortuum"
+      }
+    ],
+    "values": {
+      "colour": "#eeeeea",
+      "colour_name": "white",
+      "texture": "crystalline, dry, granular",
+      "rhythm": "fixed, still",
+      "sound": "dry, brittle",
+      "clarity": "clear-edged"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.bollas.*",
+        "condition": "Screen objects and the contractual false self: high",
+        "status": "proposed",
+        "basis": "The affectless fixed body that keeps the soul outside is read as salt without its bitterness and wisdom."
+      }
+    ]
+  },
+  {
+    "id": "tria_prima",
+    "name": "Tria prima",
+    "aliases": [
+      "three principles",
+      "tria principia"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "The three principles: Paracelsus added salt to the sulphur-mercury pair, so that every body consists of sulphur (soul, what burns), mercury (spirit, what fumes) and salt (body, what remains as ash).",
+    "sources": [
+      {
+        "work": "Paracelsus, Opus Paramirum (1531)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "locator": "\"Paracelsus as a Spiritual Phenomenon\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "contains",
+        "target": "sulphur"
+      },
+      {
+        "type": "contains",
+        "target": "mercurius"
+      },
+      {
+        "type": "contains",
+        "target": "salt"
+      },
+      {
+        "type": "echoes",
+        "target": "axiom_of_maria",
+        "note": "the three that seek a fourth"
+      }
+    ],
+    "values": {
+      "rhythm": "triple time",
+      "sound": "triad"
+    }
+  },
+  {
+    "id": "sol",
+    "name": "Sol",
+    "aliases": [
+      "the sun"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "body",
+    "definition": "The sun: gold, the king, sulphur, the masculine and active, the light of day. Paired and opposed with Luna. Jung (CW 14) reads Sol as consciousness and its dominant, with a dark side (the sol niger) that must also be known.",
+    "sources": [
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "locator": "ch. III, \"The Personification of the Opposites\": Sol",
+        "access": "recall"
+      },
+      {
+        "work": "Planet-metal correspondence of the alchemical canon (Saturn lead, Jupiter tin, Mars iron, Sun gold, Venus copper, Mercury quicksilver, Moon silver), followed by the seven planetary flasks of Splendor Solis",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "luna"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "metal_gold"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "red_king"
+      },
+      {
+        "type": "follows",
+        "target": "metal_iron",
+        "note": "Planet-metal correspondence of the alchemical canon (Saturn lead, Jupiter tin, Mars iron, Sun gold, Venus copper, Mercury quicksilver, Moon silver), followed by the seven planetary flasks of Splendor Solis"
+      },
+      {
+        "type": "precedes",
+        "target": "metal_copper",
+        "note": "Planet-metal correspondence of the alchemical canon (Saturn lead, Jupiter tin, Mars iron, Sun gold, Venus copper, Mercury quicksilver, Moon silver), followed by the seven planetary flasks of Splendor Solis"
+      },
+      {
+        "type": "echoes",
+        "target": "rubedo"
+      }
+    ],
+    "values": {
+      "colour": "#f2b705",
+      "colour_name": "gold",
+      "texture": "radiant, hot, dry",
+      "rhythm": "steady, daily",
+      "sound": "bright major tone",
+      "clarity": "very high"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Sun",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The alchemical canon gives the Sun as the planet of gold and of Sol (Splendor Solis, Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Sun",
+        "status": "sourced",
+        "basis": "The Sun period is the period of the planet of gold in the planet-metal correspondence (Splendor Solis, Jung CW 14)."
+      }
+    ]
+  },
+  {
+    "id": "luna",
+    "name": "Luna",
+    "aliases": [
+      "the moon"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "body",
+    "definition": "The moon: silver, the queen, mercury and salt, the feminine and receptive, night and the changing. Paired and opposed with Sol. Jung (CW 14) reads Luna as the unconscious and as the anima in a man's psychology, the moist and dark mother of the stone.",
+    "sources": [
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "locator": "ch. III, \"The Personification of the Opposites\": Luna",
+        "access": "recall"
+      },
+      {
+        "work": "Planet-metal correspondence of the alchemical canon (Saturn lead, Jupiter tin, Mars iron, Sun gold, Venus copper, Mercury quicksilver, Moon silver), followed by the seven planetary flasks of Splendor Solis",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "sol"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "metal_silver"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "white_queen"
+      },
+      {
+        "type": "follows",
+        "target": "metal_quicksilver",
+        "note": "Planet-metal correspondence of the alchemical canon (Saturn lead, Jupiter tin, Mars iron, Sun gold, Venus copper, Mercury quicksilver, Moon silver), followed by the seven planetary flasks of Splendor Solis"
+      },
+      {
+        "type": "echoes",
+        "target": "albedo"
+      },
+      {
+        "type": "echoes",
+        "target": "anima_figure"
+      }
+    ],
+    "values": {
+      "colour": "#d8dce3",
+      "colour_name": "silver-white",
+      "texture": "cool, moist, soft-edged",
+      "rhythm": "waxing and waning",
+      "sound": "soft minor tone",
+      "clarity": "dim, reflected"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Moon",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The alchemical canon gives the Moon as the planet of silver and of Luna (Splendor Solis, Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Moon",
+        "status": "sourced",
+        "basis": "The Moon period is the period of the planet of silver in the planet-metal correspondence (Splendor Solis, Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.moon_sign",
+        "condition": "any",
+        "status": "proposed",
+        "basis": "The natal Moon sign is read as Luna's place in the chart."
+      }
+    ]
+  },
+  {
+    "id": "sol_niger",
+    "name": "Sol niger",
+    "aliases": [
+      "black sun"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "emblem",
+    "definition": "The black sun: the sun in its dark state, the nigredo seen as a sun that has gone black; an image in Splendor Solis and the texts. Jung reads it as the dark side of consciousness and the unconscious aspect of the masculine principle.",
+    "sources": [
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "locator": "ch. III: Sol",
+        "access": "recall"
+      },
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "part_of",
+        "target": "nigredo"
+      },
+      {
+        "type": "echoes",
+        "target": "sol"
+      },
+      {
+        "type": "echoes",
+        "target": "shadow"
+      }
+    ],
+    "values": {
+      "colour": "#121212",
+      "colour_name": "black",
+      "texture": "dense, light-absorbing",
+      "rhythm": "suspended",
+      "sound": "dark drone with a bright overtone",
+      "clarity": "very low"
+    }
+  },
+  {
+    "id": "caput_corvi",
+    "name": "Caput corvi",
+    "aliases": [
+      "raven's head",
+      "crow's head",
+      "corvus"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "emblem",
+    "definition": "The raven's head: the black matter of the nigredo, named after the crow or raven, the bird of the blackening.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "nigredo"
+      }
+    ],
+    "values": {
+      "colour": "#0e0e10",
+      "colour_name": "black",
+      "texture": "glossy black, feathered",
+      "sound": "harsh croak"
+    }
+  },
+  {
+    "id": "ouroboros",
+    "name": "Ouroboros",
+    "aliases": [
+      "uroboros",
+      "serpent devouring its tail"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "emblem",
+    "definition": "The serpent or dragon that devours its own tail, found from Greek alchemy (the Chrysopoeia of Cleopatra, with the words \"one is the all\") to Maier's Atalanta Fugiens, emblem 14, \"This is the dragon that devours its own tail\". It stands for the cycle of the opus, the matter that kills, feeds on and renews itself, and the unity of all things. Jung reads it as the self-contained, self-generating cycle of psychic life and the integration of opposites, the shadow included.",
+    "sources": [
+      {
+        "work": "Maier, Atalanta Fugiens (Oppenheim, 1617/1618)",
+        "locator": "emblem 14",
+        "access": "search result"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "mercurius"
+      },
+      {
+        "type": "echoes",
+        "target": "circulatio"
+      },
+      {
+        "type": "echoes",
+        "target": "solve_et_coagula"
+      }
+    ],
+    "values": {
+      "colour": "#3c6e47",
+      "colour_name": "serpent green",
+      "texture": "scaled, looping",
+      "rhythm": "cyclic, endless",
+      "sound": "endless canon",
+      "clarity": "medium"
+    }
+  },
+  {
+    "id": "green_lion",
+    "name": "Green lion",
+    "aliases": [
+      "leo viridis"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "emblem",
+    "definition": "The green lion devouring the sun: an image (best known from the Rosarium) of a raw, corrosive solvent, often read as vitriol or aqua regia dissolving gold, and of raw nature and desire. Green means it is immature and still full of life.",
+    "sources": [
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "the green lion devouring the sun",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 3, \"Solutio\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "part_of",
+        "target": "solutio"
+      },
+      {
+        "type": "echoes",
+        "target": "viriditas"
+      },
+      {
+        "type": "echoes",
+        "target": "alkahest"
+      }
+    ],
+    "values": {
+      "colour": "#3f7d20",
+      "colour_name": "green",
+      "texture": "raw, corrosive",
+      "rhythm": "ravenous",
+      "sound": "roar",
+      "clarity": "low"
+    },
+    "bindings": [
+      {
+        "dimension": "soir.behavior",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "The green lion is raw instinctual appetite; sociosexual behaviour is read as its devouring."
+      },
+      {
+        "dimension": "borderline.dsm.4",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Raw devouring appetite is read into impulsivity."
+      }
+    ]
+  },
+  {
+    "id": "pelican",
+    "name": "Pelican",
+    "tradition": "alchemy.classical",
+    "kind": "vessel",
+    "definition": "A circulatory vessel whose return arms curve back into its belly, named after the bird believed to feed its young with its own blood. It stands for continuous circulation and, through the bird, for self-sacrifice and the red tincture.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "locator": "ch. 8",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "part_of",
+        "target": "circulatio"
+      },
+      {
+        "type": "echoes",
+        "target": "rubedo"
+      }
+    ],
+    "values": {
+      "colour": "#8a1c1c",
+      "colour_name": "blood red",
+      "texture": "closed loop",
+      "rhythm": "returning",
+      "sound": "cycling motif"
+    }
+  },
+  {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "tradition": "alchemy.classical",
+    "kind": "emblem",
+    "definition": "The bird that burns and rises from its own ashes, placed at the end of the opus as the image of the red stone and of renewal through fire.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "calcinatio"
+      },
+      {
+        "type": "echoes",
+        "target": "rubedo"
+      },
+      {
+        "type": "echoes",
+        "target": "philosophers_stone"
+      }
+    ],
+    "values": {
+      "colour": "#d1440c",
+      "colour_name": "fire red-gold",
+      "texture": "flaming, feathered",
+      "rhythm": "burning then rising",
+      "sound": "crescendo"
+    }
+  },
+  {
+    "id": "mercurial_fountain",
+    "name": "Mercurial fountain",
+    "aliases": [
+      "fons mercurialis"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "emblem",
+    "definition": "The first picture of the Rosarium Philosophorum: a fountain with three pipes in a walled basin, under the sun, moon, star and a two-headed serpent, from which the mercurial water flows. Jung (CW 16) reads it as the unconscious as the source of the opus and of the transference.",
+    "sources": [
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "picture 1",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "precedes",
+        "target": "red_king"
+      },
+      {
+        "type": "precedes",
+        "target": "white_queen"
+      },
+      {
+        "type": "echoes",
+        "target": "aqua_permanens"
+      },
+      {
+        "type": "echoes",
+        "target": "mercurius"
+      }
+    ],
+    "values": {
+      "colour": "#7fa6b8",
+      "colour_name": "water blue",
+      "texture": "flowing, splashing",
+      "rhythm": "continuous flow",
+      "sound": "fountain"
+    }
+  },
+  {
+    "id": "ascensio_animae",
+    "name": "Ascent of the soul",
+    "aliases": [
+      "extractio animae",
+      "the extraction of the soul"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "event",
+    "definition": "The seventh picture of the Rosarium: the soul leaves the dead united body in the coffin and rises to heaven, while the body lies in the nigredo. Jung (CW 16) reads it as the loss of soul and disorientation after the union.",
+    "sources": [
+      {
+        "work": "Rosarium Philosophorum (Frankfurt, 1550)",
+        "locator": "picture 7",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "mortificatio"
+      },
+      {
+        "type": "precedes",
+        "target": "albedo"
+      },
+      {
+        "type": "echoes",
+        "target": "sublimatio"
+      }
+    ],
+    "values": {
+      "colour": "#9aa3ad",
+      "colour_name": "grey",
+      "texture": "thin, departing",
+      "rhythm": "rising and fading",
+      "sound": "upward fading tone",
+      "clarity": "low"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.dsm.7",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "The body left without its soul is read as chronic emptiness."
+      }
+    ]
+  },
+  {
+    "id": "homunculus",
+    "name": "Homunculus",
+    "aliases": [
+      "little man"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "figure",
+    "definition": "The little man made in the vessel, in Paracelsian tradition (De natura rerum, attributed to Paracelsus) grown from human seed in the warmth of horse dung. Jung reads the homunculus and the Zosimos visions as images of the inner man coming to birth in the transformative process.",
+    "sources": [
+      {
+        "work": "Paracelsus (attrib.), De natura rerum (1537)",
+        "access": "recall"
+      },
+      {
+        "work": "Zosimos of Panopolis, as discussed by Jung in \"The Visions of Zosimos\" (CW 13)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "filius_philosophorum"
+      },
+      {
+        "type": "part_of",
+        "target": "vas_hermeticum"
+      }
+    ],
+    "values": {
+      "texture": "small, embryonic, translucent",
+      "rhythm": "faint, rapid",
+      "sound": "small high voice"
+    }
+  },
+  {
+    "id": "athanor",
+    "name": "Athanor",
+    "aliases": [
+      "furnace",
+      "piger Henricus"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "vessel",
+    "definition": "The alchemical furnace that keeps a gentle, constant heat for the long digestions of the opus; the name comes through Arabic al-tannur. Jung and Edinger read it, with the vessel, as the containing setting in which affect is held at the right heat.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "contains",
+        "target": "vas_hermeticum"
+      },
+      {
+        "type": "echoes",
+        "target": "element_fire"
+      }
+    ],
+    "values": {
+      "colour": "#8c3b1e",
+      "colour_name": "brick red",
+      "texture": "rough brick, radiating heat",
+      "rhythm": "steady, constant",
+      "sound": "low continuous roar"
+    }
+  },
+  {
+    "id": "vas_hermeticum",
+    "name": "Vas hermeticum",
+    "aliases": [
+      "hermetic vessel",
+      "vas",
+      "the egg"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "vessel",
+    "definition": "The hermetically sealed vessel in which the transformation takes place; it must be closed so nothing escapes. Maria Prophetissa is credited with apparatus and Jung quotes the dictum that the vessel is one. Jung reads the vas as the containment of the analytic relationship and of the psyche, a womb and a mandala.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      },
+      {
+        "work": "Edinger, Anatomy of the Psyche: Alchemical Symbolism in Psychotherapy (1985)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "part_of",
+        "target": "athanor"
+      },
+      {
+        "type": "contains",
+        "target": "prima_materia"
+      },
+      {
+        "type": "echoes",
+        "target": "self_mandala"
+      }
+    ],
+    "values": {
+      "colour": "#cfe6e2",
+      "colour_name": "clear glass",
+      "texture": "smooth, sealed, round",
+      "rhythm": "enclosed",
+      "sound": "resonant chamber",
+      "clarity": "transparent"
+    }
+  },
+  {
+    "id": "aqua_permanens",
+    "name": "Aqua permanens",
+    "aliases": [
+      "divine water",
+      "aqua divina",
+      "water of life"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "The permanent or divine water: the mercurial water that dissolves and also coagulates, the universal solvent of the philosophers, identical with Mercurius and with the prima materia in many texts. Jung reads it as the living psychic energy of the unconscious.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "locator": "\"The Spirit Mercurius\"",
+        "access": "recall"
+      },
+      {
+        "work": "Turba Philosophorum",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "mercurius"
+      },
+      {
+        "type": "echoes",
+        "target": "solutio"
+      },
+      {
+        "type": "echoes",
+        "target": "alkahest"
+      }
+    ],
+    "values": {
+      "colour": "#a9d3e0",
+      "colour_name": "clear silver-blue",
+      "texture": "liquid, clear",
+      "rhythm": "flowing",
+      "sound": "clear running water",
+      "clarity": "high"
+    }
+  },
+  {
+    "id": "alkahest",
+    "name": "Alkahest",
+    "aliases": [
+      "alcahest",
+      "universal solvent"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "The universal solvent able to dissolve every substance, named by Paracelsus and sought by van Helmont and his followers. A late, Paracelsian term, distinct from the older mercurial water though close to it in function.",
+    "sources": [
+      {
+        "work": "Paracelsus (attrib.)",
+        "access": "recall"
+      },
+      {
+        "work": "van Helmont, Ortus medicinae (1648)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "aqua_permanens"
+      },
+      {
+        "type": "part_of",
+        "target": "solutio"
+      }
+    ],
+    "values": {
+      "texture": "corrosive, clear",
+      "sound": "hiss",
+      "clarity": "high"
+    }
+  },
+  {
+    "id": "caput_mortuum",
+    "name": "Caput mortuum",
+    "aliases": [
+      "dead head",
+      "terra damnata"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "The dead head: the worthless residue left in the vessel after distillation or sublimation, when the volatile part has gone. Also the name of a purple-brown iron oxide pigment. Psychologically, the dead remainder emptied of spirit.",
+    "sources": [
+      {
+        "work": "von Franz, Alchemy: An Introduction to the Symbolism and the Psychology (1980)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "sublimatio"
+      },
+      {
+        "type": "follows",
+        "target": "distillatio"
+      },
+      {
+        "type": "echoes",
+        "target": "salt"
+      }
+    ],
+    "values": {
+      "colour": "#592720",
+      "colour_name": "caput mortuum (purple-brown)",
+      "texture": "dry, crumbly, inert",
+      "rhythm": "none",
+      "sound": "silence",
+      "clarity": "dull"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.dsm.7",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Chronic emptiness is read as the spent residue left after the spirit has gone."
+      },
+      {
+        "dimension": "borderline.bollas.*",
+        "condition": "Fullness and emptiness: high",
+        "status": "proposed",
+        "basis": "Bollas's emptiness after the storm is read as the dead head left in the vessel."
+      }
+    ]
+  },
+  {
+    "id": "quintessence",
+    "name": "Quintessence",
+    "aliases": [
+      "quinta essentia",
+      "aether",
+      "fifth essence"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "The fifth essence: Aristotle's aether beyond the four elements, which in alchemy (John of Rupescissa, then Paracelsus) became the purest extract of a thing, drawn out by repeated distillation, and the incorruptible principle of the stone. Jung reads it as the unifying fifth that joins the four.",
+    "sources": [
+      {
+        "work": "John of Rupescissa, De consideratione quintae essentiae (c. 1350)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "contains",
+        "target": "element_earth"
+      },
+      {
+        "type": "contains",
+        "target": "element_water"
+      },
+      {
+        "type": "contains",
+        "target": "element_air"
+      },
+      {
+        "type": "contains",
+        "target": "element_fire"
+      },
+      {
+        "type": "equivalent_to",
+        "target": "philosophers_stone"
+      }
+    ],
+    "values": {
+      "colour": "#e8f1f8",
+      "colour_name": "clear luminous white",
+      "texture": "pure, weightless",
+      "rhythm": "still",
+      "sound": "pure tone without attack",
+      "clarity": "very high"
+    }
+  },
+  {
+    "id": "element_earth",
+    "name": "Earth",
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "One of the four elements of Empedocles and Aristotle, cold and dry; it heaviest, sinks. Alchemy inherited the scheme: every body is a mixture of the four, they turn into one another through a shared quality, and the opus separates and recombines them in the rotation of the elements. Jung links the four elements to the four functions and to the quaternity; the operation most associated with earth is coagulatio.",
+    "sources": [
+      {
+        "work": "Aristotle, On Generation and Corruption",
+        "locator": "Book II",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "element_air",
+        "note": "contrary qualities"
+      },
+      {
+        "type": "part_of",
+        "target": "massa_confusa"
+      },
+      {
+        "type": "part_of",
+        "target": "quintessence"
+      },
+      {
+        "type": "echoes",
+        "target": "coagulatio"
+      },
+      {
+        "type": "transforms_into",
+        "target": "element_water",
+        "note": "the rotation of the elements (Aristotle, On Generation and Corruption II)"
+      }
+    ],
+    "values": {
+      "texture": "dense, solid, granular",
+      "rhythm": "slow, grounded",
+      "sound": "low, dull"
+    }
+  },
+  {
+    "id": "element_water",
+    "name": "Water",
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "One of the four elements of Empedocles and Aristotle, cold and moist; it flows and dissolves. Alchemy inherited the scheme: every body is a mixture of the four, they turn into one another through a shared quality, and the opus separates and recombines them in the rotation of the elements. Jung links the four elements to the four functions and to the quaternity; the operation most associated with water is solutio.",
+    "sources": [
+      {
+        "work": "Aristotle, On Generation and Corruption",
+        "locator": "Book II",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "element_fire",
+        "note": "contrary qualities"
+      },
+      {
+        "type": "part_of",
+        "target": "massa_confusa"
+      },
+      {
+        "type": "part_of",
+        "target": "quintessence"
+      },
+      {
+        "type": "echoes",
+        "target": "solutio"
+      },
+      {
+        "type": "transforms_into",
+        "target": "element_air",
+        "note": "the rotation of the elements (Aristotle, On Generation and Corruption II)"
+      }
+    ],
+    "values": {
+      "texture": "liquid, flowing",
+      "rhythm": "wave-like",
+      "sound": "washing, rolling"
+    }
+  },
+  {
+    "id": "element_air",
+    "name": "Air",
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "One of the four elements of Empedocles and Aristotle, hot and moist; it rises and spreads. Alchemy inherited the scheme: every body is a mixture of the four, they turn into one another through a shared quality, and the opus separates and recombines them in the rotation of the elements. Jung links the four elements to the four functions and to the quaternity; the operation most associated with air is sublimatio.",
+    "sources": [
+      {
+        "work": "Aristotle, On Generation and Corruption",
+        "locator": "Book II",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "element_earth",
+        "note": "contrary qualities"
+      },
+      {
+        "type": "part_of",
+        "target": "massa_confusa"
+      },
+      {
+        "type": "part_of",
+        "target": "quintessence"
+      },
+      {
+        "type": "echoes",
+        "target": "sublimatio"
+      },
+      {
+        "type": "transforms_into",
+        "target": "element_fire",
+        "note": "the rotation of the elements (Aristotle, On Generation and Corruption II)"
+      }
+    ],
+    "values": {
+      "texture": "thin, diffuse",
+      "rhythm": "light, drifting",
+      "sound": "breathy, high"
+    }
+  },
+  {
+    "id": "element_fire",
+    "name": "Fire",
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "One of the four elements of Empedocles and Aristotle, hot and dry; it lightest, rises highest. Alchemy inherited the scheme: every body is a mixture of the four, they turn into one another through a shared quality, and the opus separates and recombines them in the rotation of the elements. Jung links the four elements to the four functions and to the quaternity; the operation most associated with fire is calcinatio.",
+    "sources": [
+      {
+        "work": "Aristotle, On Generation and Corruption",
+        "locator": "Book II",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "element_water",
+        "note": "contrary qualities"
+      },
+      {
+        "type": "part_of",
+        "target": "massa_confusa"
+      },
+      {
+        "type": "part_of",
+        "target": "quintessence"
+      },
+      {
+        "type": "echoes",
+        "target": "calcinatio"
+      },
+      {
+        "type": "precedes",
+        "target": "quintessence",
+        "note": "beyond the four lies the fifth"
+      }
+    ],
+    "values": {
+      "texture": "flickering, consuming",
+      "rhythm": "fast, flaring",
+      "sound": "crackle, bright"
+    }
+  },
+  {
+    "id": "metal_lead",
+    "name": "Lead",
+    "aliases": [
+      "plumbum"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "Lead, the metal of Saturn in the sevenfold planet-metal correspondence of alchemy. The basest metal and the starting point of transmutation; Saturn rules the nigredo, melancholy and the old king. Indian tradition gives Saturn iron rather than lead, so the Jyotish graha and the alchemical metal follow different correspondences. In Splendor Solis the seven planetary flasks run Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "von Franz, Alchemy: An Introduction to the Symbolism and the Psychology (1980)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "planet_saturn",
+        "note": "lead is the metal of Saturn"
+      },
+      {
+        "type": "precedes",
+        "target": "metal_tin",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      },
+      {
+        "type": "echoes",
+        "target": "nigredo"
+      },
+      {
+        "type": "echoes",
+        "target": "senex"
+      },
+      {
+        "type": "transforms_into",
+        "target": "metal_gold",
+        "note": "the classic transmutation of the basest into the noblest metal"
+      }
+    ],
+    "values": {
+      "colour": "#5b5e66",
+      "colour_name": "lead grey",
+      "texture": "heavy, dull, soft",
+      "rhythm": "slow, ponderous",
+      "sound": "low dull thud"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Saturn",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The alchemical canon assigns lead to Saturn (Splendor Solis, planetary flasks; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Saturn",
+        "status": "sourced",
+        "basis": "The Saturn Mahadasha is ruled by the planet that the planet-metal correspondence assigns to lead (Splendor Solis; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.antardasha",
+        "condition": "Saturn",
+        "status": "sourced",
+        "basis": "As for the Mahadasha: the sub-period lord is the planet of lead in the planet-metal correspondence."
+      },
+      {
+        "dimension": "jyotish.sade_sati_phase",
+        "condition": "rising (12th), peak (1st) or setting (2nd)",
+        "status": "proposed",
+        "basis": "Sade Sati is Saturn's transit around the natal Moon, read as a time under lead."
+      },
+      {
+        "dimension": "jyotish.dhaiya",
+        "condition": "dhaiya (4th) or dhaiya (8th)",
+        "status": "proposed",
+        "basis": "The small Saturn transit is read as a lighter weight of lead."
+      }
+    ]
+  },
+  {
+    "id": "metal_tin",
+    "name": "Tin",
+    "aliases": [
+      "stannum"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "Tin, the metal of Jupiter in the sevenfold planet-metal correspondence of alchemy. Jupiter's metal, the second step of the ladder of the planets. In Splendor Solis the seven planetary flasks run Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "von Franz, Alchemy: An Introduction to the Symbolism and the Psychology (1980)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "planet_jupiter",
+        "note": "tin is the metal of Jupiter"
+      },
+      {
+        "type": "follows",
+        "target": "metal_lead",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      },
+      {
+        "type": "precedes",
+        "target": "metal_iron",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      }
+    ],
+    "values": {
+      "colour": "#c9cbc6",
+      "colour_name": "tin white-grey",
+      "texture": "bright, soft, crackling",
+      "rhythm": "measured, broad",
+      "sound": "the tin cry (a dry crackle)"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Jupiter",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The alchemical canon assigns tin to Jupiter (Splendor Solis, planetary flasks; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Jupiter",
+        "status": "sourced",
+        "basis": "The Jupiter Mahadasha is ruled by the planet that the planet-metal correspondence assigns to tin (Splendor Solis; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.antardasha",
+        "condition": "Jupiter",
+        "status": "sourced",
+        "basis": "As for the Mahadasha: the sub-period lord is the planet of tin in the planet-metal correspondence."
+      }
+    ]
+  },
+  {
+    "id": "metal_iron",
+    "name": "Iron",
+    "aliases": [
+      "ferrum"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "Iron, the metal of Mars in the sevenfold planet-metal correspondence of alchemy. Mars' metal, hard, martial and red with rust. In Splendor Solis the seven planetary flasks run Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "von Franz, Alchemy: An Introduction to the Symbolism and the Psychology (1980)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "planet_mars",
+        "note": "iron is the metal of Mars"
+      },
+      {
+        "type": "follows",
+        "target": "metal_tin",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      },
+      {
+        "type": "precedes",
+        "target": "metal_gold",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      }
+    ],
+    "values": {
+      "colour": "#5a5c60",
+      "colour_name": "iron grey",
+      "texture": "hard, rough, rusting",
+      "rhythm": "driving, martial",
+      "sound": "hammer on anvil"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Mars",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The alchemical canon assigns iron to Mars (Splendor Solis, planetary flasks; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Mars",
+        "status": "sourced",
+        "basis": "The Mars Mahadasha is ruled by the planet that the planet-metal correspondence assigns to iron (Splendor Solis; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.antardasha",
+        "condition": "Mars",
+        "status": "sourced",
+        "basis": "As for the Mahadasha: the sub-period lord is the planet of iron in the planet-metal correspondence."
+      }
+    ]
+  },
+  {
+    "id": "metal_gold",
+    "name": "Gold",
+    "aliases": [
+      "aurum"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "Gold, the metal of Sun in the sevenfold planet-metal correspondence of alchemy. The perfect metal that does not tarnish, the goal of transmutation, identified with the sun and the red stone. In Splendor Solis the seven planetary flasks run Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "von Franz, Alchemy: An Introduction to the Symbolism and the Psychology (1980)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "sol",
+        "note": "gold is the metal of Sun"
+      },
+      {
+        "type": "follows",
+        "target": "metal_iron",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      },
+      {
+        "type": "precedes",
+        "target": "metal_copper",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      },
+      {
+        "type": "echoes",
+        "target": "rubedo"
+      },
+      {
+        "type": "echoes",
+        "target": "philosophers_stone"
+      }
+    ],
+    "values": {
+      "colour": "#d4af37",
+      "colour_name": "gold",
+      "texture": "lustrous, untarnishing, heavy",
+      "rhythm": "steady, regal",
+      "sound": "bright sustained tone"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Sun",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The alchemical canon assigns gold to Sun (Splendor Solis, planetary flasks; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Sun",
+        "status": "sourced",
+        "basis": "The Sun Mahadasha is ruled by the planet that the planet-metal correspondence assigns to gold (Splendor Solis; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.antardasha",
+        "condition": "Sun",
+        "status": "sourced",
+        "basis": "As for the Mahadasha: the sub-period lord is the planet of gold in the planet-metal correspondence."
+      }
+    ]
+  },
+  {
+    "id": "metal_copper",
+    "name": "Copper",
+    "aliases": [
+      "cuprum",
+      "aes"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "Copper, the metal of Venus in the sevenfold planet-metal correspondence of alchemy. Venus' metal (from Cyprus, the island of Venus); its green verdigris links it to the greening and, in Splendor Solis, the peacock flask is under Venus. In Splendor Solis the seven planetary flasks run Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "von Franz, Alchemy: An Introduction to the Symbolism and the Psychology (1980)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "planet_venus",
+        "note": "copper is the metal of Venus"
+      },
+      {
+        "type": "follows",
+        "target": "metal_gold",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      },
+      {
+        "type": "precedes",
+        "target": "metal_quicksilver",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      },
+      {
+        "type": "echoes",
+        "target": "viriditas"
+      },
+      {
+        "type": "echoes",
+        "target": "cauda_pavonis"
+      }
+    ],
+    "values": {
+      "colour": "#b87333",
+      "colour_name": "copper (green when it weathers)",
+      "texture": "warm, malleable, verdigris",
+      "rhythm": "soft, swaying",
+      "sound": "warm bell"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Venus",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The alchemical canon assigns copper to Venus (Splendor Solis, planetary flasks; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Venus",
+        "status": "sourced",
+        "basis": "The Venus Mahadasha is ruled by the planet that the planet-metal correspondence assigns to copper (Splendor Solis; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.antardasha",
+        "condition": "Venus",
+        "status": "sourced",
+        "basis": "As for the Mahadasha: the sub-period lord is the planet of copper in the planet-metal correspondence."
+      }
+    ]
+  },
+  {
+    "id": "metal_quicksilver",
+    "name": "Quicksilver",
+    "aliases": [
+      "mercury (metal)",
+      "argentum vivum",
+      "hydrargyrum"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "Quicksilver, the metal of Mercury in the sevenfold planet-metal correspondence of alchemy. Mercury's metal, liquid at room temperature; common quicksilver is the body of the philosophical Mercurius but not the same thing. In Splendor Solis the seven planetary flasks run Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "von Franz, Alchemy: An Introduction to the Symbolism and the Psychology (1980)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "planet_mercury",
+        "note": "quicksilver is the metal of Mercury"
+      },
+      {
+        "type": "follows",
+        "target": "metal_copper",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      },
+      {
+        "type": "precedes",
+        "target": "metal_silver",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      },
+      {
+        "type": "instance_of",
+        "target": "mercurius",
+        "note": "the common body, not the philosophical Mercurius"
+      }
+    ],
+    "values": {
+      "colour": "#c0c6cc",
+      "colour_name": "quicksilver",
+      "texture": "liquid, beading, mirror-bright",
+      "rhythm": "darting, restless",
+      "sound": "glittering high notes"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Mercury",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The alchemical canon assigns quicksilver to Mercury (Splendor Solis, planetary flasks; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Mercury",
+        "status": "sourced",
+        "basis": "The Mercury Mahadasha is ruled by the planet that the planet-metal correspondence assigns to quicksilver (Splendor Solis; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.antardasha",
+        "condition": "Mercury",
+        "status": "sourced",
+        "basis": "As for the Mahadasha: the sub-period lord is the planet of quicksilver in the planet-metal correspondence."
+      }
+    ]
+  },
+  {
+    "id": "metal_silver",
+    "name": "Silver",
+    "aliases": [
+      "argentum"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "substance",
+    "definition": "Silver, the metal of Moon in the sevenfold planet-metal correspondence of alchemy. The moon's metal and the goal of the white work; the white stone turns metals to silver. In Splendor Solis the seven planetary flasks run Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "von Franz, Alchemy: An Introduction to the Symbolism and the Psychology (1980)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "luna",
+        "note": "silver is the metal of Moon"
+      },
+      {
+        "type": "follows",
+        "target": "metal_quicksilver",
+        "note": "order of the seven planetary flasks in Splendor Solis (the Chaldean order)"
+      },
+      {
+        "type": "echoes",
+        "target": "albedo"
+      }
+    ],
+    "values": {
+      "colour": "#c0c0c0",
+      "colour_name": "silver",
+      "texture": "cool, bright, reflective",
+      "rhythm": "waxing and waning",
+      "sound": "clear soft chime"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Moon",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The alchemical canon assigns silver to Moon (Splendor Solis, planetary flasks; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Moon",
+        "status": "sourced",
+        "basis": "The Moon Mahadasha is ruled by the planet that the planet-metal correspondence assigns to silver (Splendor Solis; Jung CW 14)."
+      },
+      {
+        "dimension": "jyotish.antardasha",
+        "condition": "Moon",
+        "status": "sourced",
+        "basis": "As for the Mahadasha: the sub-period lord is the planet of silver in the planet-metal correspondence."
+      }
+    ]
+  },
+  {
+    "id": "planet_saturn",
+    "name": "Saturn",
+    "tradition": "alchemy.classical",
+    "kind": "body",
+    "definition": "Saturn as an alchemical planet: the old, cold, slow outermost planet: melancholy, limitation, death and the nigredo; the senex. Its metal is lead. The seven planets rule the seven metals, and the planetary flasks of Splendor Solis carry the opus through them.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "metal_lead"
+      },
+      {
+        "type": "echoes",
+        "target": "senex"
+      },
+      {
+        "type": "echoes",
+        "target": "nigredo"
+      }
+    ],
+    "values": {
+      "colour": "#1e1e22",
+      "colour_name": "black (lead-dark)",
+      "rhythm": "very slow, heavy",
+      "sound": "low drone"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Saturn",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The same planet: Jyotish's graha Saturn and the alchemical planet Saturn are one body, whose metal the alchemical canon gives as lead (Splendor Solis)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Saturn",
+        "status": "sourced",
+        "basis": "The Saturn period is ruled by the planet the alchemical canon pairs with lead (Splendor Solis)."
+      },
+      {
+        "dimension": "jyotish.sade_sati_phase",
+        "condition": "rising (12th), peak (1st) or setting (2nd)",
+        "status": "proposed",
+        "basis": "Sade Sati is Saturn's own transit, read as a time under the alchemical Saturn."
+      }
+    ]
+  },
+  {
+    "id": "planet_jupiter",
+    "name": "Jupiter",
+    "tradition": "alchemy.classical",
+    "kind": "body",
+    "definition": "Jupiter as an alchemical planet: the benevolent, expansive, regal planet. Its metal is tin. The seven planets rule the seven metals, and the planetary flasks of Splendor Solis carry the opus through them.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "metal_tin"
+      }
+    ],
+    "values": {
+      "colour": "#5a6fa8",
+      "colour_name": "tin blue-grey",
+      "rhythm": "broad, stately",
+      "sound": "full, open tone"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Jupiter",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The same planet: Jyotish's graha Jupiter and the alchemical planet Jupiter are one body, whose metal the alchemical canon gives as tin (Splendor Solis)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Jupiter",
+        "status": "sourced",
+        "basis": "The Jupiter period is ruled by the planet the alchemical canon pairs with tin (Splendor Solis)."
+      }
+    ]
+  },
+  {
+    "id": "planet_mars",
+    "name": "Mars",
+    "tradition": "alchemy.classical",
+    "kind": "body",
+    "definition": "Mars as an alchemical planet: the hot, dry, warlike planet: strife, force, cutting. Its metal is iron. The seven planets rule the seven metals, and the planetary flasks of Splendor Solis carry the opus through them.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "metal_iron"
+      }
+    ],
+    "values": {
+      "colour": "#b22222",
+      "colour_name": "red",
+      "rhythm": "fast, driving",
+      "sound": "percussive"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Mars",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The same planet: Jyotish's graha Mars and the alchemical planet Mars are one body, whose metal the alchemical canon gives as iron (Splendor Solis)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Mars",
+        "status": "sourced",
+        "basis": "The Mars period is ruled by the planet the alchemical canon pairs with iron (Splendor Solis)."
+      }
+    ]
+  },
+  {
+    "id": "planet_venus",
+    "name": "Venus",
+    "tradition": "alchemy.classical",
+    "kind": "body",
+    "definition": "Venus as an alchemical planet: the planet of love, beauty and union; the peacock's flask in Splendor Solis. Its metal is copper. The seven planets rule the seven metals, and the planetary flasks of Splendor Solis carry the opus through them.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "metal_copper"
+      },
+      {
+        "type": "echoes",
+        "target": "cauda_pavonis"
+      }
+    ],
+    "values": {
+      "colour": "#3fa37a",
+      "colour_name": "verdigris green",
+      "rhythm": "swaying, lyrical",
+      "sound": "warm melodic line"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Venus",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The same planet: Jyotish's graha Venus and the alchemical planet Venus are one body, whose metal the alchemical canon gives as copper (Splendor Solis)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Venus",
+        "status": "sourced",
+        "basis": "The Venus period is ruled by the planet the alchemical canon pairs with copper (Splendor Solis)."
+      }
+    ]
+  },
+  {
+    "id": "planet_mercury",
+    "name": "Mercury",
+    "tradition": "alchemy.classical",
+    "kind": "body",
+    "definition": "Mercury as an alchemical planet: the quick, changeable messenger planet, namesake of Mercurius. Its metal is quicksilver. The seven planets rule the seven metals, and the planetary flasks of Splendor Solis carry the opus through them.",
+    "sources": [
+      {
+        "work": "Splendor Solis (attrib. Salomon Trismosin; London MS, 1582)",
+        "locator": "the seven planetary flasks",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "equivalent_to",
+        "target": "metal_quicksilver"
+      },
+      {
+        "type": "echoes",
+        "target": "mercurius"
+      },
+      {
+        "type": "echoes",
+        "target": "puer"
+      }
+    ],
+    "values": {
+      "colour": "#a7b4c0",
+      "colour_name": "quicksilver grey",
+      "rhythm": "quick, shifting",
+      "sound": "rapid figures"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.Mercury",
+        "condition": "the graha's position",
+        "status": "sourced",
+        "basis": "The same planet: Jyotish's graha Mercury and the alchemical planet Mercury are one body, whose metal the alchemical canon gives as quicksilver (Splendor Solis)."
+      },
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Mercury",
+        "status": "sourced",
+        "basis": "The Mercury period is ruled by the planet the alchemical canon pairs with quicksilver (Splendor Solis)."
+      }
+    ]
+  },
+  {
+    "id": "emerald_tablet",
+    "name": "Emerald Tablet",
+    "aliases": [
+      "Tabula Smaragdina",
+      "Smaragdine Table"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "emblem",
+    "definition": "The Tabula Smaragdina, a short text attributed to Hermes Trismegistus, known first in Arabic (in the Kitab sirr al-khaliqa ascribed to Balinas, c. 8th-9th century) and in Latin from the twelfth century. It states the correspondence of above and below, names the sun as father and the moon as mother of the one thing, says \"the wind carried it in its belly\" and the earth is its nurse, and tells how to separate the subtle from the gross. Maier made its lines the first emblems of Atalanta Fugiens.",
+    "sources": [
+      {
+        "work": "Tabula Smaragdina (Emerald Tablet), Latin vulgate",
+        "access": "recall"
+      },
+      {
+        "work": "Maier, Atalanta Fugiens (Oppenheim, 1617/1618)",
+        "locator": "emblem 1 (\"the wind carried it in its belly\")",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "contains",
+        "target": "as_above_so_below"
+      },
+      {
+        "type": "contains",
+        "target": "separatio"
+      },
+      {
+        "type": "contains",
+        "target": "sol"
+      },
+      {
+        "type": "contains",
+        "target": "luna"
+      }
+    ],
+    "values": {
+      "colour": "#2e8b57",
+      "colour_name": "emerald green",
+      "texture": "carved, gem-like",
+      "rhythm": "terse, incantatory",
+      "sound": "spoken litany",
+      "clarity": "high"
+    }
+  },
+  {
+    "id": "as_above_so_below",
+    "name": "As above, so below",
+    "aliases": [
+      "quod est inferius est sicut quod est superius"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "The Emerald Tablet's opening correspondence: what is below is like what is above, and what is above like what is below, to accomplish the miracles of the one thing. It grounds the correspondences of planets and metals, macrocosm and microcosm, on which the opus relies.",
+    "sources": [
+      {
+        "work": "Tabula Smaragdina (Emerald Tablet), Latin vulgate",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "part_of",
+        "target": "emerald_tablet"
+      },
+      {
+        "type": "echoes",
+        "target": "unus_mundus",
+        "note": "one world under the correspondence"
+      }
+    ],
+    "values": {
+      "rhythm": "mirrored, symmetrical",
+      "sound": "a phrase and its inversion",
+      "texture": "mirror-symmetric"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.positions.*",
+        "condition": "any",
+        "status": "proposed",
+        "basis": "Reading the natal planets as images of the person is the macrocosm-microcosm correspondence the Tablet states."
+      }
+    ]
+  },
+  {
+    "id": "axiom_of_maria",
+    "name": "Axiom of Maria",
+    "aliases": [
+      "axiom of Maria Prophetissa"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "number",
+    "definition": "A precept attributed to Maria Prophetissa (Maria the Jewess, Alexandrian alchemy): \"One becomes two, two becomes three, and out of the third comes the one as the fourth.\" Jung uses it throughout as the formula of the opus and of individuation: unity splits into opposites, a third mediates, and wholeness returns as a fourth, the problem of three and four.",
+    "sources": [
+      {
+        "work": "Wikipedia, \"Axiom of Maria\" (wording and attribution)",
+        "access": "search result"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "tria_prima",
+        "note": "the three that need a fourth"
+      },
+      {
+        "type": "echoes",
+        "target": "quintessence"
+      },
+      {
+        "type": "echoes",
+        "target": "individuation"
+      },
+      {
+        "type": "echoes",
+        "target": "self_mandala"
+      }
+    ],
+    "values": {
+      "rhythm": "1, 2, 3, 4 (accelerating then resolving)",
+      "sound": "unison, interval, triad, four-part resolution"
+    }
+  },
+  {
+    "id": "anima_mundi",
+    "name": "Anima mundi",
+    "aliases": [
+      "world soul"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "The world soul: the Platonic idea (Timaeus) that the cosmos is a living being with a soul, taken over by the alchemists as the spirit bound in matter which the opus sets free; often identified with Mercurius. Jung reads it as the collective unconscious projected into nature.",
+    "sources": [
+      {
+        "work": "Plato, Timaeus",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "locator": "\"The Spirit Mercurius\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "mercurius"
+      },
+      {
+        "type": "echoes",
+        "target": "lumen_naturae"
+      },
+      {
+        "type": "echoes",
+        "target": "unus_mundus"
+      }
+    ],
+    "values": {
+      "texture": "diffuse, pervasive",
+      "rhythm": "slow breathing",
+      "sound": "ambient wash",
+      "clarity": "soft"
+    }
+  },
+  {
+    "id": "lumen_naturae",
+    "name": "Lumen naturae",
+    "aliases": [
+      "light of nature",
+      "scintillae"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "principle",
+    "definition": "The light of nature: Paracelsus' natural light by which the physician knows nature, distinct from and alongside the light of revelation. Jung (CW 8 and CW 13) reads it as the light of the unconscious itself, its scattered sparks (scintillae) of consciousness.",
+    "sources": [
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "locator": "\"Paracelsus as a Spiritual Phenomenon\"",
+        "access": "recall"
+      },
+      {
+        "work": "Paracelsus, Opus Paramirum (1531)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "anima_mundi"
+      },
+      {
+        "type": "echoes",
+        "target": "quintessence"
+      }
+    ],
+    "values": {
+      "colour": "#fff3c4",
+      "colour_name": "pale gold light",
+      "texture": "scattered sparks",
+      "rhythm": "twinkling",
+      "sound": "soft glittering",
+      "clarity": "increasing"
+    }
+  },
+  {
+    "id": "unus_mundus",
+    "name": "Unus mundus",
+    "aliases": [
+      "one world"
+    ],
+    "tradition": "alchemy.jungian",
+    "kind": "principle",
+    "definition": "The one world: Dorn's term, developed by Jung in CW 14 as the third and highest degree of the conjunction, the union of the whole person with the potential world of the first day of creation. Jung uses it for a unitary reality underlying psyche and matter, which he linked to synchronicity. The term is Dorn's; the psychophysical reading is Jung's.",
+    "sources": [
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "locator": "ch. VI, \"The Conjunction\"",
+        "access": "recall"
+      },
+      {
+        "work": "Dorn, Gerhard, Philosophia meditativa (Theatrum Chemicum I, 1602), as read by Jung in CW 14",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "follows",
+        "target": "unio_mentalis"
+      },
+      {
+        "type": "part_of",
+        "target": "coniunctio"
+      },
+      {
+        "type": "echoes",
+        "target": "anima_mundi"
+      },
+      {
+        "type": "echoes",
+        "target": "self_mandala"
+      }
+    ],
+    "values": {
+      "texture": "seamless, unified",
+      "rhythm": "single slow breath",
+      "sound": "one tone containing all others",
+      "clarity": "total"
+    }
+  },
+  {
+    "id": "transmutation",
+    "name": "Transmutation",
+    "aliases": [
+      "transmutatio"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "event",
+    "definition": "The change of one substance into another, above all of a base metal into silver or gold by projecting the stone. For Jung the outer goal stands for the inner transformation of personality.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "access": "recall"
+      },
+      {
+        "work": "Ripley, The Compound of Alchymy (1471)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "contains",
+        "target": "projectio"
+      },
+      {
+        "type": "echoes",
+        "target": "individuation"
+      },
+      {
+        "type": "echoes",
+        "target": "opus_magnum"
+      }
+    ],
+    "values": {
+      "texture": "changing grain",
+      "rhythm": "a crossing from one tempo to another",
+      "sound": "modulation to a new key"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.anima.stage.1",
+        "condition": "spread moving between observations",
+        "status": "proposed",
+        "basis": "Movement of the stage spread across retakes is read as transmutation in progress."
+      },
+      {
+        "dimension": "anima_animus.animus.stage.1",
+        "condition": "spread moving between observations",
+        "status": "proposed",
+        "basis": "As for the anima spread."
+      }
+    ]
+  },
+  {
+    "id": "anima_figure",
+    "name": "Anima",
+    "aliases": [
+      "anima"
+    ],
+    "tradition": "alchemy.jungian",
+    "kind": "figure",
+    "definition": "In Jung, the contrasexual figure in a man: the personification of the feminine tendencies of his psyche, compensating the conscious attitude and mediating the unconscious; at first projected onto women. Jung and von Franz give four stages, Eve, Helen, Mary and Sophia (instinctual, romantic, devotional, wisdom). In the alchemy Jung reads her in Luna, the queen and the soror mystica. Hillman and later writers do not confine her to men, and the project scores her spread for every subject.",
+    "sources": [
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Aion (CW 9ii)",
+        "locator": "ch. III, \"The Syzygy: Anima and Animus\"",
+        "access": "recall"
+      },
+      {
+        "work": "von Franz, \"The Process of Individuation\", in Jung (ed.), Man and His Symbols (1964)",
+        "access": "recall"
+      },
+      {
+        "work": "Gullì, \"Mixtum compositum: oniric image in the analytical treatment of a transsexual FtM\", Mediterranean Journal of Clinical Psychology 2(3) (2014)",
+        "locator": "pp. 2, 4-5",
+        "access": "full text"
+      },
+      {
+        "work": "MatrixConformity, docs/modules/anima-animus.md",
+        "access": "full text"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "animus_figure"
+      },
+      {
+        "type": "part_of",
+        "target": "syzygy"
+      },
+      {
+        "type": "echoes",
+        "target": "luna"
+      },
+      {
+        "type": "echoes",
+        "target": "white_queen"
+      },
+      {
+        "type": "follows",
+        "target": "mixtum_compositum",
+        "note": "Gullì: the anima comes to light out of the undifferentiated image"
+      }
+    ],
+    "values": {
+      "colour": "#c8d3e6",
+      "colour_name": "moon blue-silver",
+      "texture": "veiled, fluid, soft",
+      "rhythm": "flowing, lilting",
+      "sound": "solo voice, feminine register",
+      "clarity": "elusive"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.figure.operative",
+        "condition": "anima",
+        "status": "sourced",
+        "basis": "The module's anima is Jung's and von Franz's anima (von Franz 1964, quoted in Gullì 2014, p. 2)."
+      },
+      {
+        "dimension": "anima_animus.figure.operative",
+        "condition": "both",
+        "status": "sourced",
+        "basis": "Gullì (2014, pp. 4-5) holds that every person has both figures and finds the anima beside the animus in one analysand."
+      },
+      {
+        "dimension": "anima_animus.anima.stage.1",
+        "condition": "Eve",
+        "status": "sourced",
+        "basis": "von Franz (1964) gives Eve as the anima's first stage."
+      },
+      {
+        "dimension": "anima_animus.anima.stage.2",
+        "condition": "Helen",
+        "status": "sourced",
+        "basis": "von Franz (1964) gives Helen as the second stage."
+      },
+      {
+        "dimension": "anima_animus.anima.stage.3",
+        "condition": "Mary",
+        "status": "sourced",
+        "basis": "von Franz (1964) gives Mary as the third stage."
+      },
+      {
+        "dimension": "anima_animus.anima.stage.4",
+        "condition": "Sophia",
+        "status": "sourced",
+        "basis": "von Franz (1964) gives Sophia as the fourth stage."
+      },
+      {
+        "dimension": "anima_animus.anima.face",
+        "condition": "positive or negative",
+        "status": "proposed",
+        "basis": "The face read by the module colours the figure: the negative anima darkens it, the positive one clears it."
+      },
+      {
+        "dimension": "anima_animus.figure.divergent",
+        "condition": "true",
+        "status": "proposed",
+        "basis": "When the routes diverge the anima is held by one determination and the animus by another, both active."
+      }
+    ]
+  },
+  {
+    "id": "animus_figure",
+    "name": "Animus",
+    "aliases": [
+      "animus"
+    ],
+    "tradition": "alchemy.jungian",
+    "kind": "figure",
+    "definition": "In Jung, the contrasexual figure in a woman: the personification of masculine tendencies, of spirit, logos and opinion, compensating the conscious attitude. Emma Jung gives four stages, power, deed, word and meaning, which von Franz illustrates with Tarzan, Hemingway, Lloyd George and Gandhi; the negative animus brings brutality, empty talk and obstinate ideas. Jung reads him in Sol and the king when the adept is a woman. Gullì (2014) stages the animus figures of an FtM analysand on this spread.",
+    "sources": [
+      {
+        "work": "Emma Jung, Animus and Anima (1957)",
+        "access": "recall"
+      },
+      {
+        "work": "von Franz, \"The Process of Individuation\", in Jung (ed.), Man and His Symbols (1964)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Aion (CW 9ii)",
+        "locator": "ch. III, \"The Syzygy: Anima and Animus\"",
+        "access": "recall"
+      },
+      {
+        "work": "Gullì, \"Mixtum compositum: oniric image in the analytical treatment of a transsexual FtM\", Mediterranean Journal of Clinical Psychology 2(3) (2014)",
+        "locator": "pp. 5-6",
+        "access": "full text"
+      },
+      {
+        "work": "MatrixConformity, docs/modules/anima-animus.md",
+        "access": "full text"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "anima_figure"
+      },
+      {
+        "type": "part_of",
+        "target": "syzygy"
+      },
+      {
+        "type": "echoes",
+        "target": "sol"
+      },
+      {
+        "type": "echoes",
+        "target": "red_king"
+      },
+      {
+        "type": "follows",
+        "target": "mixtum_compositum",
+        "note": "Gullì: the animus comes to light out of the undifferentiated image"
+      }
+    ],
+    "values": {
+      "colour": "#c0582b",
+      "colour_name": "burnt orange",
+      "texture": "firm, defined, articulated",
+      "rhythm": "marked, directed",
+      "sound": "solo voice, masculine register",
+      "clarity": "sharp"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.figure.operative",
+        "condition": "animus",
+        "status": "sourced",
+        "basis": "The module's animus is Emma Jung's and von Franz's animus (Emma Jung 1957; von Franz 1964)."
+      },
+      {
+        "dimension": "anima_animus.figure.operative",
+        "condition": "both",
+        "status": "sourced",
+        "basis": "Gullì (2014, pp. 4-6) holds that every person has both figures and stages the animus in an analysand who also showed anima figures."
+      },
+      {
+        "dimension": "anima_animus.animus.stage.1",
+        "condition": "Man of physical power",
+        "status": "sourced",
+        "basis": "Emma Jung's power and von Franz's Tarzan; Gullì (2014, p. 5) applies this stage to an FtM analysand's dream figure."
+      },
+      {
+        "dimension": "anima_animus.animus.stage.2",
+        "condition": "Man of action",
+        "status": "sourced",
+        "basis": "Emma Jung's deed; von Franz's Hemingway."
+      },
+      {
+        "dimension": "anima_animus.animus.stage.3",
+        "condition": "Man of the word",
+        "status": "sourced",
+        "basis": "Emma Jung's word; von Franz's Lloyd George."
+      },
+      {
+        "dimension": "anima_animus.animus.stage.4",
+        "condition": "Man of meaning",
+        "status": "sourced",
+        "basis": "Emma Jung's meaning; von Franz's Gandhi."
+      },
+      {
+        "dimension": "anima_animus.animus.face",
+        "condition": "negative",
+        "status": "sourced",
+        "basis": "von Franz and Emma Jung describe the negative animus (quoted in Gullì 2014, p. 5)."
+      },
+      {
+        "dimension": "anima_animus.figure.divergent",
+        "condition": "true",
+        "status": "proposed",
+        "basis": "When the routes diverge the animus is held by one determination and the anima by another, both active."
+      }
+    ]
+  },
+  {
+    "id": "syzygy",
+    "name": "Syzygy",
+    "aliases": [
+      "the pair",
+      "anima-animus pair"
+    ],
+    "tradition": "alchemy.jungian",
+    "kind": "figure",
+    "definition": "A yoked pair of opposites: in Jung, the anima-animus pair, and the divine pairs of myth and Gnosticism (Aion, ch. III). Jung reads the king and queen of the Rosarium as a syzygy of conscious and contrasexual figures in the transference. Schwartz-Salant argued for attending to the field of the syzygy rather than to the allocation of its parts.",
+    "sources": [
+      {
+        "work": "Jung, Aion (CW 9ii)",
+        "locator": "ch. III, \"The Syzygy: Anima and Animus\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      },
+      {
+        "work": "Schwartz-Salant, \"Anima and animus in Jung's alchemical mirror\" (1992), quoted in McKenzie (2016)",
+        "access": "quotation"
+      }
+    ],
+    "relations": [
+      {
+        "type": "contains",
+        "target": "anima_figure"
+      },
+      {
+        "type": "contains",
+        "target": "animus_figure"
+      },
+      {
+        "type": "follows",
+        "target": "mixtum_compositum"
+      },
+      {
+        "type": "precedes",
+        "target": "rebis"
+      },
+      {
+        "type": "echoes",
+        "target": "coniunctio"
+      }
+    ],
+    "values": {
+      "colour": "#8f5a8a",
+      "colour_name": "paired red and blue (violet)",
+      "texture": "paired, interlocking",
+      "rhythm": "call and response",
+      "sound": "two voices in counterpoint",
+      "clarity": "medium"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.figure.operative",
+        "condition": "both",
+        "status": "proposed",
+        "basis": "When both figures are operative they are held as a pair, the syzygy."
+      },
+      {
+        "dimension": "anima_animus.figure.divergent",
+        "condition": "true",
+        "status": "proposed",
+        "basis": "Divergent compensatory and eros figures are read as the two members of the syzygy carried by different routes."
+      },
+      {
+        "dimension": "anima_animus.input.orientation",
+        "condition": "bisexual",
+        "status": "proposed",
+        "basis": "Attraction to more than one gender is read as desire in the field of the syzygy, after Schwartz-Salant."
+      },
+      {
+        "dimension": "anima_animus.input.presentation",
+        "condition": "4 (neither masculine nor feminine)",
+        "status": "proposed",
+        "basis": "A presentation that is neither masculine nor feminine compensates toward both members of the pair."
+      }
+    ]
+  },
+  {
+    "id": "shadow",
+    "name": "Shadow",
+    "tradition": "alchemy.jungian",
+    "kind": "figure",
+    "definition": "In Jung, the unknown and disowned side of the personality, usually of the same sex as the ego, met first in projection and in dreams. Jung equates its confrontation with the nigredo. Gullì (2014, p. 5) reads an FtM analysand's early feminine dream figures as \"a Shadow of a feminine\", the feminine disowned.",
+    "sources": [
+      {
+        "work": "Jung, Aion (CW 9ii)",
+        "locator": "ch. II, \"The Shadow\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "Gullì, \"Mixtum compositum: oniric image in the analytical treatment of a transsexual FtM\", Mediterranean Journal of Clinical Psychology 2(3) (2014)",
+        "locator": "p. 5",
+        "access": "full text"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "nigredo"
+      },
+      {
+        "type": "echoes",
+        "target": "sol_niger"
+      },
+      {
+        "type": "precedes",
+        "target": "anima_figure",
+        "note": "in Jung's sequence the shadow is met before the anima/animus"
+      },
+      {
+        "type": "precedes",
+        "target": "animus_figure",
+        "note": "in Jung's sequence the shadow is met before the anima/animus"
+      }
+    ],
+    "values": {
+      "colour": "#26262b",
+      "colour_name": "dark grey",
+      "texture": "obscured, smudged",
+      "rhythm": "trailing, offbeat",
+      "sound": "low muted echo",
+      "clarity": "low"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.anima.face",
+        "condition": "negative",
+        "status": "proposed",
+        "basis": "The figure's negative face is read as still mixed with the shadow."
+      },
+      {
+        "dimension": "anima_animus.animus.face",
+        "condition": "negative",
+        "status": "proposed",
+        "basis": "As for the anima's negative face."
+      },
+      {
+        "dimension": "anima_animus.polarity.gap",
+        "condition": "large",
+        "status": "proposed",
+        "basis": "A large self-observer gap shows what others see and the subject does not own."
+      }
+    ]
+  },
+  {
+    "id": "self_mandala",
+    "name": "Self (mandala)",
+    "aliases": [
+      "the self",
+      "mandala"
+    ],
+    "tradition": "alchemy.jungian",
+    "kind": "figure",
+    "definition": "In Jung, the self is the archetype of wholeness and the centre of the total psyche, and the mandala (a circle or square ordered around a centre, often fourfold) is its spontaneous image. Jung reads the philosophers' stone, the rebis and the filius philosophorum as symbols of the self. Gullì (2014, pp. 9-11) reads his analysand's final dream image, a breast with an Egyptian eye in place of the nipple, as a mandala and an integration of masculine and feminine.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part II, \"Individual Dream Symbolism in Relation to Alchemy\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Aion (CW 9ii)",
+        "access": "recall"
+      },
+      {
+        "work": "Gullì, \"Mixtum compositum: oniric image in the analytical treatment of a transsexual FtM\", Mediterranean Journal of Clinical Psychology 2(3) (2014)",
+        "locator": "pp. 9-11",
+        "access": "full text"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "philosophers_stone"
+      },
+      {
+        "type": "echoes",
+        "target": "rebis"
+      },
+      {
+        "type": "echoes",
+        "target": "unus_mundus"
+      },
+      {
+        "type": "follows",
+        "target": "mixtum_compositum",
+        "note": "Gullì: the closing mandala follows the undifferentiated opening image"
+      }
+    ],
+    "values": {
+      "colour": "#d4af37",
+      "colour_name": "gold",
+      "texture": "symmetric, radial, centred",
+      "rhythm": "circling a still centre",
+      "sound": "drone with a stable tonic",
+      "clarity": "very high"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.figure.operative",
+        "condition": "both, with both stage spreads at the higher stages",
+        "status": "proposed",
+        "basis": "Integration of both figures is read, after Gullì's closing mandala, as an image of the self."
+      }
+    ]
+  },
+  {
+    "id": "individuation",
+    "name": "Individuation",
+    "aliases": [
+      "individuatio"
+    ],
+    "tradition": "alchemy.jungian",
+    "kind": "event",
+    "definition": "In Jung, the process by which a person becomes a psychological individual, a separate indivisible whole, through the integration of unconscious contents: shadow, anima/animus, self. Jung's thesis in CW 12 and CW 14 is that the alchemical opus is an unconscious projection of this process.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Introduction and Part II",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Aion (CW 9ii)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "opus_magnum"
+      },
+      {
+        "type": "echoes",
+        "target": "transmutation"
+      },
+      {
+        "type": "contains",
+        "target": "shadow"
+      },
+      {
+        "type": "contains",
+        "target": "syzygy"
+      },
+      {
+        "type": "contains",
+        "target": "self_mandala"
+      }
+    ],
+    "values": {
+      "rhythm": "slow developmental arc",
+      "sound": "a theme developed through variations",
+      "clarity": "increasing over time"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.anima.stage.1",
+        "condition": "spread moving toward higher stages across observations",
+        "status": "proposed",
+        "basis": "Movement up the stage spread across retakes is read as individuation in progress."
+      },
+      {
+        "dimension": "anima_animus.animus.stage.1",
+        "condition": "spread moving toward higher stages across observations",
+        "status": "proposed",
+        "basis": "As for the anima spread."
+      }
+    ]
+  },
+  {
+    "id": "projection_alchemical",
+    "name": "Projection (Jungian, in alchemy)",
+    "aliases": [
+      "projection"
+    ],
+    "tradition": "alchemy.jungian",
+    "kind": "principle",
+    "definition": "Jung's thesis that the alchemists projected unconscious contents into the unknown matter they worked on, so that the descriptions of chemical processes are records of psychic ones. Distinct from projectio, the final operation of casting the stone on base metal. In the anima/animus literature projection also names the casting of the figure onto partners.",
+    "sources": [
+      {
+        "work": "Jung, Psychology and Alchemy (CW 12)",
+        "locator": "Part III, \"Religious Ideas in Alchemy\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, \"The Psychology of the Transference\" (CW 16)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "projectio",
+        "note": "same word, different sense"
+      },
+      {
+        "type": "echoes",
+        "target": "prima_materia"
+      },
+      {
+        "type": "echoes",
+        "target": "anima_mundi"
+      }
+    ],
+    "values": {
+      "texture": "cast, overlaid, doubled image",
+      "rhythm": "echoing",
+      "sound": "sound returned from outside as echo",
+      "clarity": "misleadingly sharp"
+    },
+    "bindings": [
+      {
+        "dimension": "anima_animus.polarity.gap",
+        "condition": "large",
+        "status": "proposed",
+        "basis": "The anima/animus module reads the self-observer polarity gap as projection, the concept Jung found in alchemy."
+      },
+      {
+        "dimension": "borderline.feeds.anima_animus.projection.value",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "The borderline feed of projection onto partners (idealisation and devaluation) is read as the projection Jung found in alchemy."
+      },
+      {
+        "dimension": "borderline.dsm.2",
+        "condition": "high",
+        "status": "proposed",
+        "basis": "Idealisation and devaluation are read as the contrasexual figure projected onto the partner and withdrawn."
+      }
+    ]
+  },
+  {
+    "id": "senex",
+    "name": "Senex",
+    "aliases": [
+      "old king",
+      "Saturnus senex"
+    ],
+    "tradition": "alchemy.jungian",
+    "kind": "figure",
+    "definition": "The old man archetype: order, limit, time, melancholy, wisdom and rigidity, linked to Saturn and lead. In alchemy Saturn is the old king and the lead of the beginning; Jung reads Mercurius as both senex and puer, and Hillman's essay sets senex and puer as poles of one archetype.",
+    "sources": [
+      {
+        "work": "Hillman, \"Senex and Puer\" (1967), in Senex & Puer (Uniform Edition 3, 2005)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "locator": "\"The Spirit Mercurius\"",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Mysterium Coniunctionis (CW 14)",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "puer"
+      },
+      {
+        "type": "echoes",
+        "target": "planet_saturn"
+      },
+      {
+        "type": "echoes",
+        "target": "metal_lead"
+      }
+    ],
+    "values": {
+      "colour": "#4a4a50",
+      "colour_name": "slate grey",
+      "texture": "dry, cracked, weathered",
+      "rhythm": "slow, measured",
+      "sound": "low bass, sparse",
+      "clarity": "hard-edged"
+    },
+    "bindings": [
+      {
+        "dimension": "jyotish.mahadasha",
+        "condition": "Saturn",
+        "status": "proposed",
+        "basis": "Saturn is the senex's planet; the Saturn period is read as a time of the old man."
+      },
+      {
+        "dimension": "jyotish.sade_sati_phase",
+        "condition": "rising (12th), peak (1st) or setting (2nd)",
+        "status": "proposed",
+        "basis": "Saturn's transit over the Moon is read as the senex weighing on feeling."
+      }
+    ]
+  },
+  {
+    "id": "puer",
+    "name": "Puer",
+    "aliases": [
+      "puer aeternus",
+      "eternal youth"
+    ],
+    "tradition": "alchemy.jungian",
+    "kind": "figure",
+    "definition": "The eternal youth (puer aeternus): spirit, flight, beginnings, inspiration and the refusal of limit, linked to Mercurius and the filius. von Franz wrote the classic study; Hillman pairs puer with senex as two faces of one archetype.",
+    "sources": [
+      {
+        "work": "von Franz, The Problem of the Puer Aeternus (1970)",
+        "access": "recall"
+      },
+      {
+        "work": "Hillman, \"Senex and Puer\" (1967), in Senex & Puer (Uniform Edition 3, 2005)",
+        "access": "recall"
+      },
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "locator": "\"The Spirit Mercurius\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "opposes",
+        "target": "senex"
+      },
+      {
+        "type": "echoes",
+        "target": "filius_philosophorum"
+      },
+      {
+        "type": "echoes",
+        "target": "planet_mercury"
+      },
+      {
+        "type": "echoes",
+        "target": "sublimatio"
+      }
+    ],
+    "values": {
+      "colour": "#9fd3f0",
+      "colour_name": "sky blue",
+      "texture": "light, winged",
+      "rhythm": "quick, buoyant",
+      "sound": "high flute-like line",
+      "clarity": "bright"
+    },
+    "bindings": [
+      {
+        "dimension": "borderline.bollas.*",
+        "condition": "The vertiginous self: high",
+        "status": "proposed",
+        "basis": "Living at the edge, enlivened by risk, is read as the puer's flight from limit."
+      },
+      {
+        "dimension": "borderline.features.*",
+        "condition": "23 Reckless person: high",
+        "status": "proposed",
+        "basis": "Recklessness is read as the puer refusing the senex."
+      }
+    ]
+  },
+  {
+    "id": "arbor_philosophica",
+    "name": "Philosophical tree",
+    "aliases": [
+      "arbor philosophica"
+    ],
+    "tradition": "alchemy.classical",
+    "kind": "emblem",
+    "definition": "The tree that grows in the vessel or from the body of Adam, bearing metals, planets or the sun and moon as its fruit; an image of the stone's growth. Jung's essay reads it as the growth of the self over time.",
+    "sources": [
+      {
+        "work": "Jung, Alchemical Studies (CW 13)",
+        "locator": "\"The Philosophical Tree\"",
+        "access": "recall"
+      }
+    ],
+    "relations": [
+      {
+        "type": "echoes",
+        "target": "individuation"
+      },
+      {
+        "type": "echoes",
+        "target": "viriditas"
+      }
+    ],
+    "values": {
+      "colour": "#5b7f3a",
+      "colour_name": "green with gold fruit",
+      "texture": "branching, organic",
+      "rhythm": "slow growth",
+      "sound": "layered rising drone"
+    }
+  }
+]

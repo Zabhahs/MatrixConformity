@@ -1,0 +1,193 @@
+# Anima / Animus
+
+**Sources of record:**
+
+- Jung, C. G. *The Psychology of the Transference* (CW 16): the four stages of the anima.
+- von Franz, M.-L. "The Process of Individuation", in Jung (ed.), *Man and His Symbols*
+  (1964): the four stages of the anima and of the animus.
+- Chow, P., & Jeffery, M. (2018). The Reliability and Validity of the Anima-Animus Continuum
+  Scale. *Education*. https://eric.ed.gov/?id=EJ1171602
+- Singer, J., & Loomis, M. *Singer-Loomis Type Deployment Inventory* (Moving Boundaries,
+  1984–1997). Arnau, Rosen & Thompson (2000) on its reliability and validity.
+- Beebe, J. The eight-function model, which places the anima/animus on the inferior function.
+
+- Routing research: [../research/anima-animus-routing.md](../research/anima-animus-routing.md)
+  (Jung CW 6, 9i, 9ii, 13; Emma Jung; Hillman; Young-Eisendrath; Colman; Walker; Hopcke;
+  Kulkarni; McKenzie; Marsman; Gullì; Taxidis; Goss; Dietze, Schredl & Gisch 2024). Full texts
+  read: Gullì 2014, McKenzie 2016, Taxidis 2024, Goss 2012 (commentary text).
+
+In Jung's model the anima is the contrasexual figure in a man and the animus is the
+contrasexual figure in a woman, and the figure exists to compensate the conscious attitude
+(CW 9ii; CW 6, where the figure's sex follows the conscious attitude). Which figure a subject
+is read on is decided by the routing below, from sex at birth, sex now, gender identity,
+orientation, presentation and the presentation preferred in a partner. Both spreads are scored
+for every subject.
+
+## Inputs
+
+| Input | Values |
+|---|---|
+| `sex_at_birth` | male, female, intersex, unknown |
+| `sex_now` | male, female, intersex, unknown |
+| `gender_identity` | man, woman, non-binary, unknown |
+| `orientation` | heterosexual, homosexual, bisexual, asexual, other, unknown |
+| `presentation` | How the subject presents now: 1 very masculine … 4 neither … 7 very feminine, or unknown |
+| `partner_presentation` | Asked when `orientation` is homosexual or bisexual: the presentation the subject honestly prefers in a partner, on the same 1–7 scale (4 = no preference), or unknown |
+
+## Routing
+
+Each rule below gives a figure from one input. The module evaluates them in order and the
+**operative figure** is the first one that gives an answer. The order runs from the most
+specific evidence of the figure (what the subject seeks in a partner, and how the subject
+carries gender now) to the least specific (sex at birth).
+
+| Step | Rule | Gives | Basis |
+|---|---|---|---|
+| 1 | `partner_presentation` 1–3 → animus; 5–7 → anima; 4 or unknown → no answer | Eros by partner presentation | Walker's Double; Hopcke |
+| 2 | `presentation` 1–3 → anima; 5–7 → animus; 4 or unknown → no answer | Compensatory by presentation | Jung CW 6, CW 9ii |
+| 3 | `orientation` heterosexual or homosexual with `gender_identity` man or woman: desired partners are men → animus, women → anima; otherwise no answer | Eros by partner gender | Walker; Hopcke |
+| 4 | `gender_identity` man → anima; woman → animus; otherwise no answer | Compensatory by identity | Young-Eisendrath; Colman |
+| 5 | `sex_now` male → anima; female → animus; otherwise no answer | By present sex | — |
+| 6 | `sex_at_birth` male → anima; female → animus; otherwise no answer | Classical | Jung; Emma Jung; von Franz; Goss; Gullì |
+| 7 | No step answered | both | — |
+
+Every step's answer is stored, not only the first. If any later step gives the other figure,
+`divergent` is set and the figures that disagree are listed. Both stage spreads are scored for
+every subject; the operative figure decides which spread is primary in the write-up.
+
+| Case | Step that decides | Operative | Divergent from |
+|---|---|---|---|
+| Straight man, masculine | 2 | anima | — |
+| Straight woman, feminine | 2 | animus | — |
+| Straight man, feminine | 2 | animus | 3, 4, 6 (anima) |
+| Gay man, masculine, prefers masculine partner | 1 | animus | 2, 4, 6 (anima) |
+| Gay man, masculine, prefers feminine partner | 1 | anima | 3 (animus) |
+| Gay man, feminine, prefers masculine partner | 1 | animus | 4, 6 (anima) |
+| Lesbian, feminine, prefers masculine partner | 1 | animus | 3 (anima) |
+| Lesbian, masculine, prefers feminine partner | 1 | anima | 4, 6 (animus) |
+| Bisexual, no partner-presentation preference | 2 | by own presentation | — |
+| Straight trans woman, feminine | 2 | animus | 5 if male, 6 (anima) |
+| Lesbian trans woman, prefers feminine partner | 1 | anima | 2, 4 (animus) |
+| Straight trans man, masculine | 2 | anima | 5 if female, 6 (animus) |
+| Non-binary, presentation 4, no partner preference | 5 or 6 | by sex | — |
+| Asexual | 2, else 4 | by presentation, else identity | — |
+| All inputs unknown | 7 | both | — |
+
+The full case table with sources, and the cases for each unknown input, are in the research
+document.
+
+## The module produces three reads
+
+1. **Stage:** where the subject sits on the four-stage spread of each figure. The operative
+   figure's spread is the primary one in the write-up.
+2. **Polarity:** where they sit on the masculine ↔ feminine continuum.
+3. **Jungian type:** their deployment of the eight type modes, which names the function that
+   carries the anima/animus.
+
+## 1. Stage spreads
+
+### Anima
+
+| Stage | Figure | Character |
+|---|---|---|
+| 1 | **Eve** | Purely instinctual and biological relatedness. |
+| 2 | **Helen** (Faust's Helen, Helen of Troy) | The romantic and aesthetic level, still carrying sexual elements. |
+| 3 | **Mary** (the Virgin Mary) | Love raised to spiritual devotion. |
+| 4 | **Sophia** (Sapientia) | Wisdom that goes beyond even the most holy and pure. |
+
+### Animus
+
+The animus stages follow Emma Jung's sequence power, deed, word, meaning (*Animus and Anima*,
+1957), which von Franz illustrates.
+
+| Stage | Figure | Character | von Franz's examples |
+|---|---|---|---|
+| 1 | **Man of physical power** | The personification of mere physical power: the athletic champion or "muscle man". | Tarzan |
+| 2 | **Man of action** (also the romantic man) | Initiative and the capacity for planned action. | Hemingway as the man of action; Shelley as the romantic man |
+| 3 | **Man of the word** | The animus becomes the "word": the professor, the clergyman, the orator. | Lloyd George |
+| 4 | **Man of meaning** | The incarnation of meaning. A mediator of spiritual experience through which life takes on new meaning. | Gandhi |
+
+In both spreads the figure moves from the physical, through the active or romantic and the
+spoken or devotional, to wisdom and meaning. The stage read is stored as a spread across all
+four stages, so movement between stages is visible. Both spreads are stored for every
+subject.
+
+von Franz also describes a negative animus: brutality, recklessness, empty talk, and silent,
+obstinate, evil ideas. The module records, for each figure, whether the positive or the
+negative face is showing.
+
+## 2. Polarity read
+
+**Instrument:** the Anima-Animus Continuum Scale (Chow & Jeffery, 2018).
+
+- 6 items on an 11-point scale.
+- Unidimensional: one factor accounts for 86% of the variance.
+- Internal consistency: .964.
+- In the validation study, 245 participants rated someone they were close to. It is an
+  observer rating of where a person sits between the masculine and feminine poles.
+
+The polarity read is taken twice: once rated by the subject and once by an observer. The gap
+between the two is stored as its own value. Routing uses the `presentation` input, not the
+polarity read.
+
+The six item wordings are in the published paper and are not yet in hand.
+
+## 3. Jungian type read
+
+**Instrument:** the Singer-Loomis Type Deployment Inventory (SL-TDI).
+
+- It scores the eight type modes independently, with no forced choice between opposites:
+
+| | Introverted | Extraverted |
+|---|---|---|
+| Sensation | IS | ES |
+| Intuition | IN | EN |
+| Thinking | IT | ET |
+| Feeling | IF | EF |
+
+- Each mode gets its own continuous score, so two modes that the MBTI treats as opposites can
+  both be high.
+- Arnau, Rosen & Thompson (2000) report strong support for the reliability and validity of
+  its scores.
+
+The type read gives the full ranking of the eight modes: the dominant, the auxiliary, and the
+least-deployed. In Beebe's model the least-deployed (inferior) function is the one that
+carries the anima/animus. Its mode names the carrier of the operative figure, and its score
+shows how developed the carrier is.
+
+The SL-TDI item set is proprietary to its publisher and is not yet in hand.
+
+## How the three reads combine
+
+- **Stage** says how far the figure has developed.
+- **Polarity** says how the subject balances the two poles, and the self-observer gap shows
+  projection.
+- **Type** says through which function the figure speaks.
+
+The integration framework proposed under the name "Archetypal Integration & Individuation
+Assessment" (projection → integration, read alongside attachment, emotional intelligence and
+ego development) is used as the organizing frame for the stage read. No published instrument
+was found under that name.
+
+## Profile dimensions
+
+- Inputs: `anima_animus.input.sex_at_birth`, `.sex_now`, `.gender_identity`, `.orientation`,
+  `.presentation`, `.partner_presentation`
+- `anima_animus.figure.step.1` … `.step.6` (anima, animus or null: each routing step's answer)
+- `anima_animus.figure.operative` (anima, animus, both) and `anima_animus.figure.basis` (the
+  step that decided)
+- `anima_animus.figure.divergent` (true if any step gave the other figure) and
+  `anima_animus.figure.divergent_steps`
+- `anima_animus.anima.stage.1` … `.stage.4` and `anima_animus.anima.face` (positive or
+  negative)
+- `anima_animus.animus.stage.1` … `.stage.4` and `anima_animus.animus.face`
+- `anima_animus.polarity.self`, `anima_animus.polarity.observer`, `anima_animus.polarity.gap`
+- `anima_animus.type.IS`, `.ES`, `.IN`, `.EN`, `.IT`, `.ET`, `.IF`, `.EF`
+- `anima_animus.type.dominant`, `.auxiliary`, `.inferior`
+
+## Symbols
+
+The figures, stages and unions this module scores are held as entries in the
+[Symbol Lexicon](symbols.md): `anima_figure`, `animus_figure`, `syzygy`, `coniunctio`, `rebis`,
+`mixtum_compositum` and the stage sequences. Bindings from `anima_animus.*` dimensions to those
+entries are listed by `python3 symbols.py bound anima_animus` (run from `modules/symbols/`).

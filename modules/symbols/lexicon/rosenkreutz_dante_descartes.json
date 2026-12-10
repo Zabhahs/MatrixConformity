@@ -1,0 +1,3642 @@
+[
+ {
+  "id": "cw_seven_days",
+  "name": "The seven days",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "stage",
+  "definition": "The Chymical Wedding is told as seven days, from the invitation on the eve of Easter to the knighting and the return. Day 1 brings the summons, Day 2 the journey and arrival, Day 3 the weighing of the guests, Day 4 the play and the beheading of the royal persons, Day 5 the voyage to the Tower of Olympus, Day 6 the work in the tower and the restoration of the King and Queen, Day 7 the Order of the Golden Stone. Read alchemically, the days form one opus from summons through death to revival.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Days 1-7",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "opus_magnum",
+    "note": "The seven days run as one ordered work from the call to the restored royal pair, as the Great Work runs from the first matter to the stone."
+   },
+   {
+    "type": "echoes",
+    "target": "chymical_wedding",
+    "note": "The book gives the alchemical wedding of king and queen its best-known narrative form and its name."
+   }
+  ],
+  "values": {
+   "rhythm": "seven steps, one per day, quickening in the tower",
+   "clarity": "rising from dream to daylight"
+  }
+ },
+ {
+  "id": "cw_christian_rosenkreutz",
+  "name": "Christian Rosenkreutz",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "figure",
+  "definition": "The narrator and guest, an old hermit who receives the invitation while preparing for Easter and tells the story in the first person. He doubts his worthiness throughout, passes the weighing, sees what is forbidden, and ends condemned to keep the door. In the Rosicrucian manifestos the same name belongs to the legendary founder of the Fraternity.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Days 1-7",
+    "access": "recall"
+   },
+   {
+    "work": "Fama Fraternitatis (1614)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "senex",
+    "note": "An old man who is admitted to a work of renewal and is himself bound by it at the end."
+   }
+  ],
+  "values": {
+   "colour": "#f2efe6",
+   "colour_name": "white linen",
+   "texture": "plain linen, a red cross-ribbon",
+   "clarity": "humble, watchful"
+  }
+ },
+ {
+  "id": "cw_invitation",
+  "name": "The invitation",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "event",
+  "definition": "On the eve of Easter a storm rises and a winged virgin in a sky-blue robe spangled with golden stars, holding a trumpet, hands Christian a letter. The letter, in verse, summons him to the royal wedding and warns that he should weigh himself before he comes. It is the call that sets the opus in motion.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 1",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "precedes",
+    "target": "cw_dungeon_dream"
+   },
+   {
+    "type": "contains",
+    "target": "cw_seal"
+   }
+  ],
+  "values": {
+   "colour": "#6a9fd8",
+   "colour_name": "sky blue with gold stars",
+   "texture": "wind, a sudden gust",
+   "sound": "a trumpet blast in a storm",
+   "clarity": "sudden, bright"
+  }
+ },
+ {
+  "id": "cw_seal",
+  "name": "The seal of the invitation",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "emblem",
+  "definition": "The letter is closed with a small seal bearing a cross and the words “In hoc signo vinces” (in this sign you will conquer). Seeing the sign comforts Christian, who takes it as a mark that the summons is genuine and holy. The seal binds the wedding to the cross from the first page.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 1",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "cw_invitation"
+   }
+  ],
+  "values": {
+   "colour": "#b0141e",
+   "colour_name": "seal red",
+   "texture": "pressed wax",
+   "clarity": "sharp, small"
+  }
+ },
+ {
+  "id": "cw_dungeon_dream",
+  "name": "The dream of the dungeon and the rope",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "event",
+  "definition": "After the invitation Christian dreams that he lies chained with a multitude in a dark tower. A rope is let down seven times and those who catch it are drawn up into the light; he is among the last and is wounded in the drawing up. He wakes taking the dream as a sign that he may go.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 1",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_invitation"
+   },
+   {
+    "type": "precedes",
+    "target": "cw_four_roses"
+   },
+   {
+    "type": "echoes",
+    "target": "nigredo",
+    "note": "Captivity in the dark followed by rescue into light is the nigredo's movement in small."
+   }
+  ],
+  "values": {
+   "colour": "#141414",
+   "colour_name": "dungeon dark",
+   "texture": "chains, press of bodies",
+   "rhythm": "seven pulls",
+   "sound": "clamour of prisoners",
+   "clarity": "low, then a shaft of light"
+  }
+ },
+ {
+  "id": "cw_four_roses",
+  "name": "The four roses and the hat",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "emblem",
+  "definition": "Christian dresses for the journey in a white linen coat with a blood-red ribbon bound crosswise over his shoulders, and sticks four red roses in his hat. The roses and the cross of ribbon make him the bearer of the rose cross; on the way the roses help others recognise him. The four is the number of the elements the work must join.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 1",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "element_earth",
+    "note": "Four roses for the four elements is a common reading, not stated in the text."
+   },
+   {
+    "type": "echoes",
+    "target": "rubedo",
+    "note": "Red roses on white linen carry the red-on-white of the work's last stages."
+   }
+  ],
+  "values": {
+   "colour": "#c0182a",
+   "colour_name": "rose red on white",
+   "texture": "petals, linen",
+   "clarity": "clear"
+  }
+ },
+ {
+  "id": "cw_bread_salt_water",
+  "name": "Bread, salt and water",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "substance",
+  "definition": "Christian sets out with bread, salt and water as his provisions. Some of the provisions are given away on the journey; bread goes to the dove before the four ways. Salt in particular belongs to the alchemical triad.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Days 1-2",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "salt",
+    "note": "Salt carried as provision and given at the threshold; the text names it without glossing it."
+   }
+  ],
+  "values": {
+   "colour": "#ece8dc",
+   "colour_name": "salt white",
+   "texture": "crumb, crystal, water"
+  }
+ },
+ {
+  "id": "cw_four_ways",
+  "name": "The choice of four ways",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "place",
+  "definition": "In the forest Christian finds a tablet on a tree naming four ways to the King's palace: a short and dangerous one, a long and roundabout one, a pleasant one that few may take, and a royal one. The tablet warns that once a way is chosen there is no turning back. Before he can decide, he is drawn off after a fight between a dove and a raven and finds himself on a way not chosen by deliberation.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 2",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "descartes_corpus_poetarum",
+    "note": "Both pose the choice of a path of life; Descartes' dream asks “Quod vitae sectabor iter?”"
+   },
+   {
+    "type": "echoes",
+    "target": "dante_dark_wood",
+    "note": "Both open with a traveller who has to find the right way and does not find it by his own judgment."
+   }
+  ],
+  "values": {
+   "texture": "forest, cedar bark, a carved tablet",
+   "rhythm": "a pause, then a run",
+   "sound": "birds fighting",
+   "clarity": "forked, uncertain"
+  }
+ },
+ {
+  "id": "cw_dove_and_raven",
+  "name": "The dove and the raven",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "emblem",
+  "definition": "While Christian hesitates before the four ways, a white dove to which he has given bread is attacked by a black raven. He runs after them, and by following the quarrel he unknowingly commits himself to a way. Black bird and white bird together are the colours of the work.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 2",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "nigredo",
+    "note": "The raven is the standing emblem of the blackening."
+   },
+   {
+    "type": "echoes",
+    "target": "albedo",
+    "note": "The dove is a standing emblem of the whitening."
+   }
+  ],
+  "values": {
+   "colour": "#101010",
+   "colour_name": "black and white",
+   "texture": "feathers",
+   "rhythm": "beating wings, a chase",
+   "sound": "cawing and cooing"
+  }
+ },
+ {
+  "id": "cw_virgo_lucifera",
+  "name": "The Virgin (Virgo Lucifera)",
+  "aliases": [
+   "Virgin Lucifera",
+   "Alchimia"
+  ],
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "figure",
+  "definition": "The virgin who presides over the wedding guests, first seen with a light at the gate and called the Virgin Lucifera, the light-bearer. She conducts the weighing, orders the guests, and leads the company through the work in the tower. Her name is given in the text as a riddle that commentators solve as Alchimia, so she is often read as alchemy herself in person.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Days 2-7",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "anima_figure",
+    "note": "A female guide who leads the hero into and through the work; the anima reading is a Jungian interpretation, not the text's."
+   },
+   {
+    "type": "echoes",
+    "target": "lumen_naturae",
+    "note": "Her name, light-bearer, makes her a bearer of light into the work."
+   }
+  ],
+  "values": {
+   "colour": "#fff4d6",
+   "colour_name": "taper light",
+   "texture": "candle glow",
+   "sound": "measured commands",
+   "clarity": "high"
+  },
+  "bindings": [
+   {
+    "dimension": "anima_animus.anima.stage.4",
+    "status": "proposed",
+    "basis": "As the guide and mistress of the work who knows its order, she stands at the wisdom end of the anima spread."
+   }
+  ]
+ },
+ {
+  "id": "cw_scales",
+  "name": "The weighing of the guests",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "event",
+  "definition": "On the third day every guest is weighed on a great golden scale against weights hung on the other side. Emperors, kings, lords and learned men who boasted the day before are found too light; only a few, Christian among them, outweigh all the weights. Those found wanting are punished in proportion to their failure or sent away.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 3",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "cw_seven_weights"
+   },
+   {
+    "type": "echoes",
+    "target": "separatio",
+    "note": "The scale divides the guests into worthy and unworthy, as separatio divides pure from impure."
+   },
+   {
+    "type": "echoes",
+    "target": "fmab_equivalent_exchange",
+    "note": "The guest is measured against fixed weights, and punishment is apportioned to what he lacks."
+   }
+  ],
+  "values": {
+   "colour": "#d4af37",
+   "colour_name": "gold of the scale",
+   "texture": "metal, balance beam",
+   "rhythm": "one weight added at a time",
+   "sound": "creak of the beam",
+   "clarity": "exact"
+  }
+ },
+ {
+  "id": "cw_seven_weights",
+  "name": "The seven weights",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "number",
+  "definition": "Seven weights are laid on the scale one after another, each heavier than the last. A guest passes only if he outweighs every one; Christian is among the few who withstand all seven. The text does not name what each weight stands for, and readings that match them to virtues or planets are interpretations.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 3",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "cw_scales"
+   }
+  ],
+  "values": {
+   "rhythm": "seven, ascending",
+   "sound": "seven dull strokes"
+  }
+ },
+ {
+  "id": "cw_draught_of_oblivion",
+  "name": "The draught of forgetfulness",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "substance",
+  "definition": "Some of the guests who fail the weighing are not punished bodily but given a draught that makes them forget, and are sent away. Forgetting is their release from a wedding they were not fit for.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 3",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_scales"
+   },
+   {
+    "type": "echoes",
+    "target": "dante_lethe",
+    "note": "Both are waters of forgetting; in Dante forgetting is grace for the purified, here it is dismissal for the unfit."
+   }
+  ],
+  "values": {
+   "texture": "liquid, dulling",
+   "clarity": "fading"
+  }
+ },
+ {
+  "id": "cw_golden_fleece",
+  "name": "The Golden Fleece",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "emblem",
+  "definition": "Those who pass the weighing are honoured with the Golden Fleece, an order that the text joins with a flying lion. It marks the elect guests for the rest of the wedding.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 3",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "cw_flying_lion"
+   },
+   {
+    "type": "follows",
+    "target": "cw_scales"
+   },
+   {
+    "type": "echoes",
+    "target": "philosophers_stone",
+    "note": "The fleece of the Argonauts was read by alchemists as a figure of the gold of the work."
+   }
+  ],
+  "values": {
+   "colour": "#d4af37",
+   "colour_name": "gold",
+   "texture": "fleece, wool, worked gold",
+   "clarity": "bright"
+  }
+ },
+ {
+  "id": "cw_flying_lion",
+  "name": "The Flying Lion",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "emblem",
+  "definition": "The flying lion goes with the Golden Fleece given to the guests who passed the weighing. In alchemical emblems a winged lion is the volatile, fixed matter made to rise.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 3",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "cw_golden_fleece"
+   },
+   {
+    "type": "echoes",
+    "target": "green_lion",
+    "note": "Both are lions of the work; the winged lion is the fixed made volatile, the green lion the devouring solvent. The text itself does not gloss its lion."
+   }
+  ],
+  "values": {
+   "colour": "#d4af37",
+   "colour_name": "gold",
+   "texture": "wings on a heavy body",
+   "rhythm": "a heavy beat lifting"
+  }
+ },
+ {
+  "id": "cw_fountain_lion",
+  "name": "The fountain and the lion",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "emblem",
+  "definition": "In the castle garden stands a fountain on which a lion holds a drawn sword and a tablet. The inscription makes Hermes the speaker: after harm done to mankind, by God's counsel and the help of art, he flows here as a healing medicine. The fountain is where the guests wash and the day's work begins.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 4",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "aqua_permanens",
+    "note": "A water of Hermes that heals is the permanent water of the alchemists."
+   },
+   {
+    "type": "echoes",
+    "target": "mercurius",
+    "note": "Hermes speaking from the water is Mercurius as the fluid healer."
+   }
+  ],
+  "values": {
+   "colour": "#8fb8c8",
+   "colour_name": "fountain water",
+   "texture": "stone, running water",
+   "rhythm": "steady flow",
+   "sound": "splashing",
+   "clarity": "clear"
+  }
+ },
+ {
+  "id": "cw_royal_persons",
+  "name": "The six royal persons",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "figure",
+  "definition": "The King and Queen of the wedding sit with two further royal couples, six royal persons in all, whom the guests meet in the hall. Later the same day all six are beheaded, and in the tower they are dissolved and brought back as one young King and Queen. They are the matter that must die to be married.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 4",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "red_king",
+    "note": "The royal bridegroom of the opus."
+   },
+   {
+    "type": "echoes",
+    "target": "white_queen",
+    "note": "The royal bride of the opus."
+   },
+   {
+    "type": "transforms_into",
+    "target": "cw_homunculi"
+   }
+  ],
+  "values": {
+   "colour": "#7a1020",
+   "colour_name": "royal crimson",
+   "texture": "velvet, crowns",
+   "clarity": "solemn"
+  }
+ },
+ {
+  "id": "cw_sun_house_play",
+  "name": "The play in the House of the Sun",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "event",
+  "definition": "On the fourth day the guests watch a play in the House of the Sun. It tells of a royal maiden found as an infant, promised in marriage, taken by a Moor and freed, and ends in her wedding: the story of the wedding acted out in advance. The festive play is followed directly by the executions.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 4",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "precedes",
+    "target": "cw_beheading"
+   },
+   {
+    "type": "echoes",
+    "target": "sol",
+    "note": "Staged in the House of the Sun, it shows the royal marriage before it is worked in matter."
+   }
+  ],
+  "values": {
+   "colour": "#f2c14e",
+   "colour_name": "sun gold",
+   "texture": "painted stage",
+   "rhythm": "acts and interludes",
+   "sound": "music and song",
+   "clarity": "bright, theatrical"
+  }
+ },
+ {
+  "id": "cw_beheading",
+  "name": "The beheading of the royal persons",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "event",
+  "definition": "After the play the six royal persons, now in black, are beheaded one by one with an axe. Their blood is caught in a golden goblet and their bodies are laid in coffins. It is the mortification of the royal matter, which the virgin assures the guests is for the sake of new life.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 4",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_sun_house_play"
+   },
+   {
+    "type": "precedes",
+    "target": "cw_seven_ships"
+   },
+   {
+    "type": "echoes",
+    "target": "mortificatio",
+    "note": "The killing of the royal pair is the mortificatio before revival."
+   },
+   {
+    "type": "echoes",
+    "target": "nigredo",
+    "note": "Black dress, death, coffins: the work's darkest point."
+   }
+  ],
+  "values": {
+   "colour": "#0b0b0b",
+   "colour_name": "black, with blood red",
+   "texture": "axe, block, cloth",
+   "rhythm": "six strokes, then a seventh",
+   "sound": "silence broken by the axe",
+   "clarity": "stark"
+  }
+ },
+ {
+  "id": "cw_moor_executioner",
+  "name": "The Moor executioner",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "figure",
+  "definition": "The executioner of the six royal persons is a black man, a Moor, who is himself beheaded after he has done his work. The Moor of the play who carried off the maiden returns here as the agent of death.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 4",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "cw_beheading"
+   },
+   {
+    "type": "echoes",
+    "target": "nigredo",
+    "note": "The black executioner is commonly read as the personified blackening, itself put to death."
+   },
+   {
+    "type": "echoes",
+    "target": "shadow",
+    "note": "A dark figure who does the necessary destruction and is then removed; a Jungian reading."
+   }
+  ],
+  "values": {
+   "colour": "#1a1410",
+   "colour_name": "black",
+   "texture": "heavy, blunt",
+   "sound": "the stroke of the axe"
+  }
+ },
+ {
+  "id": "cw_seven_ships",
+  "name": "The seven ships",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "event",
+  "definition": "In the night after the beheading Christian sees from his window seven ships with flames hovering over them cross the lake. They carry the coffins of the royal persons away toward the island of the work. The flames are commonly read as the departed spirits accompanying the bodies.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 4",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_beheading"
+   },
+   {
+    "type": "precedes",
+    "target": "cw_tower_of_olympus"
+   }
+  ],
+  "values": {
+   "colour": "#1b2b4a",
+   "colour_name": "night water with flame",
+   "texture": "dark water, small fires",
+   "rhythm": "slow gliding",
+   "sound": "near silence",
+   "clarity": "dim points of light"
+  }
+ },
+ {
+  "id": "cw_sleeping_venus",
+  "name": "The sleeping Venus",
+  "aliases": [
+   "Lady Venus"
+  ],
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "figure",
+  "definition": "Led by a page into a vault beneath the castle, Christian finds the tomb of Lady Venus and, lifting the coverlet, sees her lying naked and asleep. Inscriptions in the vault speak of her and of her waking. The sight is beautiful and forbidden.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "precedes",
+    "target": "cw_transgression"
+   },
+   {
+    "type": "echoes",
+    "target": "anima_figure",
+    "note": "The hidden, sleeping goddess of love seen by the hero is a standing image of the anima in Jungian reading."
+   }
+  ],
+  "values": {
+   "colour": "#e8b4b8",
+   "colour_name": "flesh rose",
+   "texture": "silk coverlet, cool vault stone",
+   "rhythm": "breath of sleep",
+   "sound": "hush",
+   "clarity": "candle-lit, half-seen"
+  },
+  "bindings": [
+   {
+    "dimension": "anima_animus.anima.stage.2",
+    "status": "proposed",
+    "basis": "Beauty seen with desire and forbidden is the romantic, aesthetic level that still carries sexual elements."
+   },
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Venus",
+    "status": "proposed",
+    "basis": "The figure is the goddess whose planet is the dasha lord Venus (Shukra), significator of love and beauty."
+   }
+  ]
+ },
+ {
+  "id": "cw_transgression",
+  "name": "The transgression",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "event",
+  "definition": "Christian's looking upon the sleeping Venus is a fault he keeps to himself through the work. Cupid, who guards her, later wounds him lightly with an arrow, and on the last day he confesses that he has seen Venus. The confession costs him his freedom: he must become doorkeeper of the castle.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Days 5 and 7",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_sleeping_venus"
+   },
+   {
+    "type": "precedes",
+    "target": "cw_doorkeeper"
+   }
+  ],
+  "values": {
+   "colour": "#a01c2c",
+   "colour_name": "arrow-wound red",
+   "texture": "a prick, a sting",
+   "clarity": "hidden, then confessed"
+  }
+ },
+ {
+  "id": "cw_tower_of_olympus",
+  "name": "The Tower of Olympus",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "place",
+  "definition": "The square tower on an island to which the guests sail on the fifth day, where the royal bodies are worked. It has seven floors, and the company climb from one to the next as each stage of the work is completed. It is the furnace and laboratory of the book.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Days 5-6",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "cw_seven_floors"
+   },
+   {
+    "type": "echoes",
+    "target": "athanor",
+    "note": "A tower in which the work is carried out stage by stage, as the athanor is the tower-furnace of the alchemists."
+   }
+  ],
+  "values": {
+   "colour": "#8a7f72",
+   "colour_name": "tower stone",
+   "texture": "stone, heat, ladders",
+   "rhythm": "ascent floor by floor",
+   "sound": "waves round the island",
+   "clarity": "enclosed"
+  }
+ },
+ {
+  "id": "cw_seven_floors",
+  "name": "The seven floors",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "number",
+  "definition": "The Tower of Olympus is built in seven floors, and each operation on the royal bodies is done on its own floor, the company rising as the matter rises. Some of the company are set to a lesser, illusory work while the chosen four go higher. The ascent maps the sequence of the opus onto a building.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 6",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "cw_tower_of_olympus"
+   },
+   {
+    "type": "echoes",
+    "target": "sublimatio",
+    "note": "Each step of the work moves the matter, and the workers, one floor higher."
+   }
+  ],
+  "values": {
+   "rhythm": "seven rising steps",
+   "clarity": "increasing with height"
+  }
+ },
+ {
+  "id": "cw_golden_globe",
+  "name": "The golden globe",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "vessel",
+  "definition": "The dissolved matter of the royal bodies is gathered into a golden globe and heated by sunlight concentrated upon it. When the globe is opened it holds an egg. It is the sealed vessel in which the dead matter is incubated.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 6",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "precedes",
+    "target": "cw_egg"
+   },
+   {
+    "type": "echoes",
+    "target": "vas_hermeticum",
+    "note": "The sealed, heated vessel of the work."
+   }
+  ],
+  "values": {
+   "colour": "#d4af37",
+   "colour_name": "gold",
+   "texture": "smooth, warm metal",
+   "clarity": "concentrated light"
+  }
+ },
+ {
+  "id": "cw_egg",
+  "name": "The egg",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "substance",
+  "definition": "The egg taken from the golden globe is kept warm until the bird inside hatches. It is the philosophical egg of the alchemists: dead matter made into a seed of new life.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 6",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_golden_globe"
+   },
+   {
+    "type": "transforms_into",
+    "target": "cw_bird"
+   },
+   {
+    "type": "echoes",
+    "target": "vas_hermeticum",
+    "note": "The vessel of the work was called the philosophical egg."
+   }
+  ],
+  "values": {
+   "colour": "#f4efe2",
+   "colour_name": "eggshell",
+   "texture": "smooth shell",
+   "rhythm": "slow warmth",
+   "clarity": "closed"
+  }
+ },
+ {
+  "id": "cw_bird",
+  "name": "The bird and its colours",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "body",
+  "definition": "The bird hatched from the egg is fed with the blood of the beheaded royal persons and grows fast. Its feathers turn first black, then white, and then many-coloured, and it grows tame. The three colourings follow the stages of the work in their classical order.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 6",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_egg"
+   },
+   {
+    "type": "precedes",
+    "target": "cw_bird_sacrifice"
+   },
+   {
+    "type": "echoes",
+    "target": "nigredo",
+    "note": "The first, black plumage."
+   },
+   {
+    "type": "echoes",
+    "target": "albedo",
+    "note": "The second, white plumage."
+   },
+   {
+    "type": "echoes",
+    "target": "cauda_pavonis",
+    "note": "The many-coloured plumage is the peacock's tail of the work."
+   }
+  ],
+  "values": {
+   "colour": "#101010",
+   "colour_name": "black, then white, then many-coloured",
+   "texture": "down, then feathers",
+   "rhythm": "fast growth",
+   "sound": "a young bird's cries",
+   "clarity": "rising"
+  }
+ },
+ {
+  "id": "cw_bird_sacrifice",
+  "name": "The sacrifice of the bird",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "event",
+  "definition": "When the bird has passed through its colours it is beheaded and burned to ash. The ash is moistened into a paste and cast in moulds, from which the small figures of the King and Queen are formed. The bird's death is the second death of the royal matter.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 6",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_bird"
+   },
+   {
+    "type": "precedes",
+    "target": "cw_homunculi"
+   },
+   {
+    "type": "echoes",
+    "target": "calcinatio",
+    "note": "Burning to ash before re-forming."
+   },
+   {
+    "type": "echoes",
+    "target": "solve_et_coagula",
+    "note": "Reduced to ash, moistened, then cast into new form."
+   }
+  ],
+  "values": {
+   "colour": "#8c8c88",
+   "colour_name": "ash grey",
+   "texture": "ash, then paste",
+   "sound": "crackle of fire",
+   "clarity": "dissolving"
+  }
+ },
+ {
+  "id": "cw_homunculi",
+  "name": "The homunculi of the young King and Queen",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "body",
+  "definition": "From the moulds come two small, beautiful figures, a boy and a girl, which are fed and grow to full size, but lie lifeless. They are the old royal persons made new in one young King and Queen, waiting for their souls.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 6",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_bird_sacrifice"
+   },
+   {
+    "type": "precedes",
+    "target": "cw_fire_from_above"
+   },
+   {
+    "type": "echoes",
+    "target": "homunculus",
+    "note": "Small bodies made by art in the laboratory."
+   },
+   {
+    "type": "echoes",
+    "target": "rebis",
+    "note": "The many royal persons reduced to one pair, the united product of the work."
+   }
+  ],
+  "values": {
+   "colour": "#f1d7c4",
+   "colour_name": "new flesh",
+   "texture": "fine, translucent",
+   "rhythm": "still",
+   "clarity": "perfect form, no life"
+  }
+ },
+ {
+  "id": "cw_fire_from_above",
+  "name": "The fire from above",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "event",
+  "definition": "The figures are brought to life when fire descends through an opening in the roof of the tower and enters them through trumpets set at their mouths. The young King and Queen wake, and are taken back across the water to the castle. Life comes from above, not from the work of the hands.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 6",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_homunculi"
+   },
+   {
+    "type": "echoes",
+    "target": "rubedo",
+    "note": "The reddening, the soul returned to the purified body."
+   },
+   {
+    "type": "echoes",
+    "target": "element_fire",
+    "note": "The quickening agent is fire that falls from above."
+   }
+  ],
+  "values": {
+   "colour": "#e2401c",
+   "colour_name": "descending fire",
+   "texture": "a beam, a breath",
+   "rhythm": "a single descent",
+   "sound": "trumpet sound",
+   "clarity": "sudden brightness"
+  }
+ },
+ {
+  "id": "cw_knights_golden_stone",
+  "name": "The Knights of the Golden Stone",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "emblem",
+  "definition": "On the seventh day the King makes the guests who helped the work Knights of the Golden Stone. They are bound by five articles and their names are written down. The order is the earthly reward of the finished work.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 7",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "cw_five_articles"
+   },
+   {
+    "type": "echoes",
+    "target": "philosophers_stone",
+    "note": "A golden stone gives the order its name."
+   }
+  ],
+  "values": {
+   "colour": "#d4af37",
+   "colour_name": "gold",
+   "texture": "stone and gold",
+   "clarity": "clear"
+  }
+ },
+ {
+  "id": "cw_five_articles",
+  "name": "The five articles",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "principle",
+  "definition": "The knights swear to five articles: to ascribe their order only to God and his handmaid Nature; to abhor uncleanness; to help the worthy and needy with their gifts; not to use the honour for worldly pomp; and not to wish to live longer than God wills. They make the gift of the stone a duty.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 7",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "cw_knights_golden_stone"
+   }
+  ],
+  "values": {
+   "rhythm": "five measured clauses",
+   "clarity": "plain"
+  }
+ },
+ {
+  "id": "cw_doorkeeper",
+  "name": "Christian Rosenkreutz as doorkeeper",
+  "tradition": "rosicrucian.chymical_wedding",
+  "kind": "event",
+  "definition": "Because he confessed to having seen Venus, Christian must take the place of the old doorkeeper, who had committed the same fault, and keep the gate until another does as he did. The text then breaks off with a note that leaves are missing, and ends with his return home. The one who saw the most stays at the threshold.",
+  "sources": [
+   {
+    "work": "Johann Valentin Andreae, Chymische Hochzeit Christiani Rosencreutz anno 1459 (Strasbourg, 1616)",
+    "locator": "Day 7",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "cw_transgression"
+   }
+  ],
+  "values": {
+   "texture": "gate, key",
+   "rhythm": "waiting",
+   "clarity": "unfinished, broken off"
+  }
+ },
+ {
+  "id": "dante_dark_wood",
+  "name": "The dark wood",
+  "aliases": [
+   "selva oscura"
+  ],
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The poem opens with Dante, midway in the journey of life, lost in a dark wood because the straight way was lost. He cannot say how he entered it. It is the state of confusion and sin from which the journey begins.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Inferno 1",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "precedes",
+    "target": "dante_three_beasts"
+   },
+   {
+    "type": "echoes",
+    "target": "nigredo",
+    "note": "Both are the dark beginning: disorientation and the loss of the way before any ascent."
+   },
+   {
+    "type": "echoes",
+    "target": "massa_confusa",
+    "note": "The tangled wood is the confused first state."
+   }
+  ],
+  "values": {
+   "colour": "#0f1a12",
+   "colour_name": "forest black-green",
+   "texture": "dense, tangled, thorny",
+   "rhythm": "stumbling",
+   "sound": "low wind in branches",
+   "clarity": "very low"
+  }
+ },
+ {
+  "id": "dante_three_beasts",
+  "name": "The three beasts",
+  "tradition": "dante.commedia",
+  "kind": "figure",
+  "definition": "On the slope of the sunlit hill Dante is turned back by a leopard (lonza), a lion and a she-wolf. They are commonly read as three kinds of sin (often incontinence or lust, violence or pride, and avarice or fraud), though the poem does not fix the reading. The she-wolf drives him back down toward the dark.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Inferno 1",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "dante_dark_wood"
+   },
+   {
+    "type": "precedes",
+    "target": "dante_virgil"
+   }
+  ],
+  "values": {
+   "colour": "#7a5a2a",
+   "colour_name": "spotted tawny",
+   "texture": "pelt, claw",
+   "rhythm": "advancing, pressing",
+   "sound": "growl",
+   "clarity": "threatening"
+  }
+ },
+ {
+  "id": "dante_virgil",
+  "name": "Virgil",
+  "tradition": "dante.commedia",
+  "kind": "figure",
+  "definition": "The Roman poet sent to Dante at Beatrice's request, who guides him through Hell and up the mountain of Purgatory. He stands for human reason and poetry without revelation, and he cannot enter Paradise; he leaves Dante at the top of Purgatory. He is the first of the three guides.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Inferno 1-2; Purgatorio 27-30",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "precedes",
+    "target": "dante_beatrice"
+   },
+   {
+    "type": "echoes",
+    "target": "lumen_naturae",
+    "note": "Virgil is reason by natural light, which reaches as far as the Earthly Paradise but not beyond."
+   }
+  ],
+  "values": {
+   "colour": "#9a8c6e",
+   "colour_name": "shade grey",
+   "texture": "worn, steady",
+   "rhythm": "even stride",
+   "sound": "measured speech",
+   "clarity": "clear within limits"
+  },
+  "bindings": [
+   {
+    "dimension": "anima_animus.animus.stage.3",
+    "status": "proposed",
+    "basis": "A guide who leads by speech, teaching and reason fits the man of the word."
+   }
+  ]
+ },
+ {
+  "id": "dante_beatrice",
+  "name": "Beatrice",
+  "tradition": "dante.commedia",
+  "kind": "figure",
+  "definition": "The Florentine woman Dante loved, who sends Virgil to rescue him and herself guides him from the Earthly Paradise through the heavens. In the poem she is a blessed soul who reproves, teaches and leads him toward God, and her beauty grows as they rise. Jungian readers take her as an anima figure at the Mary/Sophia end of the anima series, a guide to the divine feminine; that is their reading, not Dante's terms.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Inferno 2; Purgatorio 30-33; Paradiso 1-31",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "dante_virgil"
+   },
+   {
+    "type": "precedes",
+    "target": "dante_bernard"
+   },
+   {
+    "type": "echoes",
+    "target": "anima_figure",
+    "note": "Jungian reading: the soul-image that leads the man toward wisdom and the divine."
+   }
+  ],
+  "values": {
+   "colour": "#c8202a",
+   "colour_name": "living flame",
+   "texture": "white veil, green mantle, flame-red gown",
+   "rhythm": "rising with each heaven",
+   "sound": "clear voice",
+   "clarity": "increasing to blinding"
+  },
+  "bindings": [
+   {
+    "dimension": "anima_animus.anima.stage.3",
+    "status": "proposed",
+    "basis": "In the Jungian reading she is love raised to spiritual devotion, the Mary stage."
+   },
+   {
+    "dimension": "anima_animus.anima.stage.4",
+    "status": "proposed",
+    "basis": "As the teacher who explains the order of the heavens she shades into Sophia, wisdom."
+   }
+  ]
+ },
+ {
+  "id": "dante_bernard",
+  "name": "Bernard of Clairvaux",
+  "aliases": [
+   "San Bernardo"
+  ],
+  "tradition": "dante.commedia",
+  "kind": "figure",
+  "definition": "The last guide, who takes Beatrice's place in the Empyrean when she returns to her seat in the rose. A contemplative devoted to the Virgin Mary, he prays to her on Dante's behalf so that Dante may see God. He stands for contemplation and mystical devotion.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 31-33",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "dante_beatrice"
+   },
+   {
+    "type": "precedes",
+    "target": "dante_three_circles"
+   }
+  ],
+  "values": {
+   "colour": "#f4f1ea",
+   "colour_name": "white",
+   "texture": "still",
+   "sound": "a prayer",
+   "clarity": "very high"
+  },
+  "bindings": [
+   {
+    "dimension": "anima_animus.animus.stage.4",
+    "status": "proposed",
+    "basis": "A mediator of spiritual experience who opens the final meaning fits the man of meaning."
+   }
+  ]
+ },
+ {
+  "id": "dante_inferno",
+  "name": "Inferno",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The first realm: a funnel cut into the earth beneath Jerusalem, descending in nine circles to Lucifer at the centre. The damned are punished by contrapasso. Dante passes through it with Virgil from evening to the end of Holy Saturday.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Inferno 1-34",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "dante_nine_circles"
+   },
+   {
+    "type": "precedes",
+    "target": "dante_purgatorio"
+   },
+   {
+    "type": "echoes",
+    "target": "nigredo",
+    "note": "The descent into darkness that precedes purification."
+   }
+  ],
+  "values": {
+   "colour": "#2a0c0a",
+   "colour_name": "dark ember",
+   "texture": "rock, smoke, mire, ice",
+   "rhythm": "descending spiral",
+   "sound": "cries and lament",
+   "clarity": "low"
+  }
+ },
+ {
+  "id": "dante_purgatorio",
+  "name": "Purgatorio",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The second realm: a mountain rising from the sea at the antipodes of Jerusalem, where souls are purged on seven terraces. At its summit lies the Earthly Paradise. Time, the sun and hope return here.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Purgatorio 1-33",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "dante_inferno"
+   },
+   {
+    "type": "precedes",
+    "target": "dante_paradiso"
+   },
+   {
+    "type": "contains",
+    "target": "dante_seven_terraces"
+   },
+   {
+    "type": "echoes",
+    "target": "albedo",
+    "note": "Washing, purging and whitening on the way up."
+   }
+  ],
+  "values": {
+   "colour": "#a9c3d6",
+   "colour_name": "dawn blue",
+   "texture": "rock steps, open air",
+   "rhythm": "climbing, with rests at night",
+   "sound": "hymns and psalms",
+   "clarity": "medium, growing"
+  }
+ },
+ {
+  "id": "dante_paradiso",
+  "name": "Paradiso",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The third realm: the nine heavens of the Ptolemaic cosmos and the Empyrean beyond them, through which Beatrice and then Bernard lead Dante to the vision of God. The blessed show themselves in the spheres according to their kind of blessedness, though all dwell in the Empyrean.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 1-33",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "dante_purgatorio"
+   },
+   {
+    "type": "contains",
+    "target": "dante_empyrean"
+   },
+   {
+    "type": "echoes",
+    "target": "rubedo",
+    "note": "The completion of the ascent in light and love."
+   }
+  ],
+  "values": {
+   "colour": "#fff6d8",
+   "colour_name": "light",
+   "texture": "luminous, weightless",
+   "rhythm": "spinning spheres",
+   "sound": "song and harmony of the spheres",
+   "clarity": "very high"
+  }
+ },
+ {
+  "id": "dante_contrapasso",
+  "name": "Contrapasso",
+  "tradition": "dante.commedia",
+  "kind": "principle",
+  "definition": "The rule by which each punishment fits and mirrors its sin, either by resemblance or by contrast: the lustful blown by a storm, the sowers of discord cut apart. The word is spoken by Bertran de Born, who carries his severed head because he divided father from son. It makes the punishment the sin made visible.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Inferno 28",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_inferno"
+   },
+   {
+    "type": "echoes",
+    "target": "fmab_equivalent_exchange",
+    "note": "Both are laws of exact correspondence between what is done and what is returned. Contrapasso is divine justice measured to the sin; equivalent exchange is a law of transmutation."
+   }
+  ],
+  "values": {
+   "texture": "mirrored, symmetrical",
+   "rhythm": "repetition without end",
+   "clarity": "exact"
+  }
+ },
+ {
+  "id": "dante_nine_circles",
+  "name": "The nine circles of Hell",
+  "tradition": "dante.commedia",
+  "kind": "number",
+  "definition": "Hell descends in nine circles: Limbo, the lustful, the gluttonous, the avaricious and prodigal, the wrathful and sullen, the heretics, the violent, the fraudulent in the ten ditches of Malebolge, and the traitors in Cocytus. The sins grow graver with depth, from incontinence through violence to fraud.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Inferno 3-34; Inferno 11",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_inferno"
+   },
+   {
+    "type": "contains",
+    "target": "dante_cocytus"
+   },
+   {
+    "type": "opposes",
+    "target": "dante_nine_heavens",
+    "note": "Nine circles down mirror nine heavens up."
+   }
+  ],
+  "values": {
+   "rhythm": "nine steps down, narrowing",
+   "clarity": "darkening with depth"
+  }
+ },
+ {
+  "id": "dante_gate_steps",
+  "name": "The three steps of Purgatory's gate",
+  "tradition": "dante.commedia",
+  "kind": "colour",
+  "definition": "Before the gate of Purgatory proper are three steps: the first of white marble polished like a mirror, the second dark and rough, cracked across, the third of porphyry red as blood from a vein. They are commonly read as the stages of penance: self-recognition, contrition, and satisfaction offered in love. On the threshold sits the angel with the keys.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Purgatorio 9",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_purgatorio"
+   },
+   {
+    "type": "precedes",
+    "target": "dante_seven_ps"
+   },
+   {
+    "type": "echoes",
+    "target": "albedo",
+    "note": "The white, mirroring step."
+   },
+   {
+    "type": "echoes",
+    "target": "nigredo",
+    "note": "The dark, cracked step."
+   },
+   {
+    "type": "echoes",
+    "target": "rubedo",
+    "note": "The blood-red step. The three colours are those of the opus, though in Dante's order white, dark, red, not black, white, red."
+   }
+  ],
+  "values": {
+   "colour": "#f4f2ec",
+   "colour_name": "white, dark perse, blood red",
+   "texture": "polished marble, burnt cracked stone, porphyry",
+   "rhythm": "three steps up",
+   "clarity": "mirror, opaque, glowing"
+  }
+ },
+ {
+  "id": "dante_seven_ps",
+  "name": "The seven P's",
+  "tradition": "dante.commedia",
+  "kind": "emblem",
+  "definition": "At the gate the angel cuts seven P's (for peccatum, sin) on Dante's forehead with the point of his sword. One is erased by an angel's wing as he leaves each terrace, and he feels lighter as each goes. They are the seven capital sins he must be cleansed of.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Purgatorio 9-27",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "dante_gate_steps"
+   },
+   {
+    "type": "part_of",
+    "target": "dante_seven_terraces"
+   },
+   {
+    "type": "echoes",
+    "target": "fmab_seven_homunculi",
+    "note": "Both are the seven deadly sins given bodily form: in Dante as marks on the brow to be erased, in the media work as persons."
+   }
+  ],
+  "values": {
+   "colour": "#7a1c1c",
+   "colour_name": "cut red",
+   "texture": "incised",
+   "rhythm": "seven, then fewer",
+   "clarity": "fading as each is erased"
+  }
+ },
+ {
+  "id": "dante_seven_terraces",
+  "name": "The seven terraces of Purgatory",
+  "tradition": "dante.commedia",
+  "kind": "number",
+  "definition": "The mountain is ringed by seven terraces on which the seven capital vices are purged in order: pride, envy, wrath, sloth, avarice and prodigality, gluttony, lust. On each terrace the souls suffer a discipline opposite to their fault and meditate on examples of the vice and its contrary virtue.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Purgatorio 10-27",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_purgatorio"
+   },
+   {
+    "type": "contains",
+    "target": "dante_seven_ps"
+   },
+   {
+    "type": "echoes",
+    "target": "fmab_seven_homunculi",
+    "note": "The seven deadly sins arranged as a sequence to be overcome."
+   }
+  ],
+  "values": {
+   "rhythm": "seven ascending stages",
+   "clarity": "increasing"
+  }
+ },
+ {
+  "id": "dante_wall_of_fire",
+  "name": "The wall of fire",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "On the terrace of the lustful a wall of flame bars the way to the Earthly Paradise. Dante fears it until Virgil tells him that Beatrice lies beyond it; he passes through and is not burned. It is the last purgation before innocence is restored.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Purgatorio 27",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_purgatorio"
+   },
+   {
+    "type": "precedes",
+    "target": "dante_earthly_paradise"
+   },
+   {
+    "type": "echoes",
+    "target": "calcinatio",
+    "note": "A purging fire that cleanses without consuming."
+   },
+   {
+    "type": "echoes",
+    "target": "element_fire"
+   }
+  ],
+  "values": {
+   "colour": "#ff6a13",
+   "colour_name": "flame",
+   "texture": "heat, shimmering",
+   "rhythm": "one crossing",
+   "sound": "roar of fire, a voice singing beyond it",
+   "clarity": "blinding"
+  }
+ },
+ {
+  "id": "dante_earthly_paradise",
+  "name": "The Earthly Paradise",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The garden of Eden at the top of Purgatory, a forest of birdsong and gentle wind, where Matelda meets Dante and the procession of the Church appears. Here Virgil departs and Beatrice arrives, and Dante is washed in Lethe and Eunoe. It is human nature restored to its first innocence.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Purgatorio 28-33",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "dante_wall_of_fire"
+   },
+   {
+    "type": "contains",
+    "target": "dante_griffin"
+   },
+   {
+    "type": "opposes",
+    "target": "dante_dark_wood",
+    "note": "The divine forest at the end answers the dark wood at the beginning."
+   },
+   {
+    "type": "echoes",
+    "target": "albedo",
+    "note": "Innocence restored, the whitened state ready for the ascent."
+   }
+  ],
+  "values": {
+   "colour": "#5e9a4a",
+   "colour_name": "spring green",
+   "texture": "soft grass, flowers, flowing water",
+   "rhythm": "gentle wind",
+   "sound": "birdsong in leaves",
+   "clarity": "high"
+  }
+ },
+ {
+  "id": "dante_griffin",
+  "name": "The griffin",
+  "tradition": "dante.commedia",
+  "kind": "figure",
+  "definition": "In the procession of the Earthly Paradise a griffin, eagle in front and lion behind, draws the chariot of the Church; its bird parts are gold and the rest white mingled with red. It is read as Christ, two natures, divine and human, in one person, and Dante sees its double nature mirrored in Beatrice's eyes.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Purgatorio 29-32",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_earthly_paradise"
+   },
+   {
+    "type": "echoes",
+    "target": "rebis",
+    "note": "Two natures in one body. The limit: the rebis is the product of a union of opposites made in the work, whereas the griffin's two natures are united without mixture and not made by any work."
+   }
+  ],
+  "values": {
+   "colour": "#d4af37",
+   "colour_name": "gold, white and red",
+   "texture": "feather and fur",
+   "rhythm": "steady draught",
+   "clarity": "doubled, as in a mirror"
+  }
+ },
+ {
+  "id": "dante_lethe",
+  "name": "Lethe",
+  "tradition": "dante.commedia",
+  "kind": "substance",
+  "definition": "The river of the Earthly Paradise whose water takes away the memory of sin. After his confession to Beatrice, Matelda draws Dante through it. Forgetting is here a gift, not a loss.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Purgatorio 28; Purgatorio 31",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_earthly_paradise"
+   },
+   {
+    "type": "precedes",
+    "target": "dante_eunoe"
+   },
+   {
+    "type": "echoes",
+    "target": "solutio",
+    "note": "Immersion that dissolves the old state."
+   },
+   {
+    "type": "echoes",
+    "target": "cw_draught_of_oblivion",
+    "note": "Both are waters of forgetting; here the forgetting purifies the elect."
+   }
+  ],
+  "values": {
+   "colour": "#b8d4dc",
+   "colour_name": "clear water",
+   "texture": "cool, flowing",
+   "rhythm": "immersion",
+   "sound": "running water",
+   "clarity": "very clear"
+  }
+ },
+ {
+  "id": "dante_eunoe",
+  "name": "Eunoe",
+  "tradition": "dante.commedia",
+  "kind": "substance",
+  "definition": "The second river of the Earthly Paradise, flowing from the same source as Lethe, whose water restores the memory of good deeds. Dante drinks it and comes back remade, pure and ready to rise to the stars, the word with which the Purgatorio ends.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Purgatorio 28; Purgatorio 33",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "dante_lethe"
+   },
+   {
+    "type": "echoes",
+    "target": "aqua_permanens",
+    "note": "A water that renews."
+   }
+  ],
+  "values": {
+   "colour": "#c8e4d8",
+   "colour_name": "clear water",
+   "texture": "sweet, cool",
+   "rhythm": "a drink",
+   "clarity": "very clear"
+  }
+ },
+ {
+  "id": "dante_theological_virtues",
+  "name": "The colours of the three theological virtues",
+  "tradition": "dante.commedia",
+  "kind": "colour",
+  "definition": "In the procession of the Earthly Paradise three ladies dance by the right wheel of the chariot: one red as fire, one green as emerald, one white as fresh snow. They are Charity, Hope and Faith. Beatrice appears clothed in the same three colours: white veil, green mantle, gown the colour of living flame.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Purgatorio 29; Purgatorio 30",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_earthly_paradise"
+   }
+  ],
+  "values": {
+   "colour": "#c8202a",
+   "colour_name": "red, green, white",
+   "texture": "dancing, interwoven",
+   "rhythm": "a ring dance",
+   "clarity": "high"
+  }
+ },
+ {
+  "id": "dante_nine_heavens",
+  "name": "The nine heavens",
+  "tradition": "dante.commedia",
+  "kind": "number",
+  "definition": "Paradise is ordered as nine moving heavens around the earth: the seven planets in the order Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn, then the fixed stars and the Primum Mobile. Beyond them is the motionless Empyrean. Each heaven is moved by one of the nine orders of angels.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 1-30; Paradiso 28",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_paradiso"
+   },
+   {
+    "type": "opposes",
+    "target": "dante_nine_circles",
+    "note": "Nine heavens up mirror nine circles down."
+   },
+   {
+    "type": "echoes",
+    "target": "as_above_so_below",
+    "note": "A cosmos ordered in correspondences between heaven and soul."
+   }
+  ],
+  "values": {
+   "rhythm": "nine concentric rotations, faster toward the outside",
+   "sound": "harmony of the spheres",
+   "clarity": "increasing outward"
+  }
+ },
+ {
+  "id": "dante_heaven_moon",
+  "name": "Heaven of Moon",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The first heaven of Paradise. Here appear the souls who broke their vows under constraint, such as Piccarda Donati, whose blessedness is the least. Beatrice explains the moon's spots here.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 2-5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_nine_heavens"
+   },
+   {
+    "type": "echoes",
+    "target": "metal_silver",
+    "note": "In the alchemical correspondence of planets and metals Moon rules this metal; the link is alchemy's, not Dante's."
+   },
+   {
+    "type": "echoes",
+    "target": "luna",
+    "note": "The lunar sphere."
+   }
+  ],
+  "values": {
+   "colour": "#e6e8ec",
+   "colour_name": "pearl",
+   "texture": "pearl, like a face seen in water",
+   "clarity": "faint, as through water"
+  },
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Moon",
+    "status": "proposed",
+    "basis": "Dante's heaven of Moon and the graha Chandra are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping."
+   },
+   {
+    "dimension": "jyotish.antardasha",
+    "condition": "Moon",
+    "status": "proposed",
+    "basis": "The same planetary identity, at the sub-period level."
+   }
+  ]
+ },
+ {
+  "id": "dante_heaven_mercury",
+  "name": "Heaven of Mercury",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The second heaven of Paradise. Here appear souls who did good for the sake of honour and fame; the emperor Justinian tells the history of the Roman eagle.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 5-7",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_nine_heavens"
+   },
+   {
+    "type": "echoes",
+    "target": "metal_quicksilver",
+    "note": "In the alchemical correspondence of planets and metals Mercury rules this metal; the link is alchemy's, not Dante's."
+   },
+   {
+    "type": "echoes",
+    "target": "mercurius",
+    "note": "The heaven of the planet whose metal and god are Mercurius."
+   }
+  ],
+  "values": {
+   "colour": "#c9d1d6",
+   "colour_name": "quicksilver",
+   "rhythm": "quick",
+   "sound": "a long discourse"
+  },
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Mercury",
+    "status": "proposed",
+    "basis": "Dante's heaven of Mercury and the graha Budha are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping."
+   },
+   {
+    "dimension": "jyotish.antardasha",
+    "condition": "Mercury",
+    "status": "proposed",
+    "basis": "The same planetary identity, at the sub-period level."
+   }
+  ]
+ },
+ {
+  "id": "dante_heaven_venus",
+  "name": "Heaven of Venus",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The third heaven of Paradise. Here appear souls whose lives were marked by love, among them Cunizza da Romano and Folco of Marseille; the planet is the last touched by the earth's shadow.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 8-9",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_nine_heavens"
+   },
+   {
+    "type": "echoes",
+    "target": "metal_copper",
+    "note": "In the alchemical correspondence of planets and metals Venus rules this metal; the link is alchemy's, not Dante's."
+   }
+  ],
+  "values": {
+   "colour": "#e8a0a8",
+   "colour_name": "rose",
+   "rhythm": "circling dance",
+   "sound": "Hosanna sung"
+  },
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Venus",
+    "status": "proposed",
+    "basis": "Dante's heaven of Venus and the graha Shukra are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping."
+   },
+   {
+    "dimension": "jyotish.antardasha",
+    "condition": "Venus",
+    "status": "proposed",
+    "basis": "The same planetary identity, at the sub-period level."
+   }
+  ]
+ },
+ {
+  "id": "dante_heaven_sun",
+  "name": "Heaven of Sun",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The fourth heaven of Paradise. Here appear the wise, the doctors of the Church, in garlands of light around Dante and Beatrice; Thomas Aquinas praises Francis and Bonaventure praises Dominic.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 10-14",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_nine_heavens"
+   },
+   {
+    "type": "echoes",
+    "target": "metal_gold",
+    "note": "In the alchemical correspondence of planets and metals Sun rules this metal; the link is alchemy's, not Dante's."
+   },
+   {
+    "type": "echoes",
+    "target": "sol",
+    "note": "The solar sphere."
+   }
+  ],
+  "values": {
+   "colour": "#f7c948",
+   "colour_name": "sun gold",
+   "rhythm": "two ring-dances of light",
+   "sound": "polyphony like a clock's chime",
+   "clarity": "brighter than the sun"
+  },
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Sun",
+    "status": "proposed",
+    "basis": "Dante's heaven of Sun and the graha Surya are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping."
+   },
+   {
+    "dimension": "jyotish.antardasha",
+    "condition": "Sun",
+    "status": "proposed",
+    "basis": "The same planetary identity, at the sub-period level."
+   }
+  ]
+ },
+ {
+  "id": "dante_heaven_mars",
+  "name": "Heaven of Mars",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The fifth heaven of Paradise. Here the warriors of the faith form a cross of light in which Christ flashes; Dante's ancestor Cacciaguida foretells his exile. The planet glows red.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 14-18",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_nine_heavens"
+   },
+   {
+    "type": "echoes",
+    "target": "metal_iron",
+    "note": "In the alchemical correspondence of planets and metals Mars rules this metal; the link is alchemy's, not Dante's."
+   }
+  ],
+  "values": {
+   "colour": "#c0301c",
+   "colour_name": "red glow",
+   "texture": "lights moving along a cross",
+   "sound": "a melody whose words are only half caught"
+  },
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Mars",
+    "status": "proposed",
+    "basis": "Dante's heaven of Mars and the graha Mangala are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping."
+   },
+   {
+    "dimension": "jyotish.antardasha",
+    "condition": "Mars",
+    "status": "proposed",
+    "basis": "The same planetary identity, at the sub-period level."
+   }
+  ]
+ },
+ {
+  "id": "dante_heaven_jupiter",
+  "name": "Heaven of Jupiter",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The sixth heaven of Paradise. Here the souls of just rulers spell out a sentence on justice in lights and then form an eagle that speaks with one voice; the light turns from the red of Mars to a temperate white.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 18-20",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_nine_heavens"
+   },
+   {
+    "type": "echoes",
+    "target": "metal_tin",
+    "note": "In the alchemical correspondence of planets and metals Jupiter rules this metal; the link is alchemy's, not Dante's."
+   }
+  ],
+  "values": {
+   "colour": "#f0f0ea",
+   "colour_name": "temperate white",
+   "texture": "lights forming letters",
+   "sound": "one voice from many",
+   "clarity": "high"
+  },
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Jupiter",
+    "status": "proposed",
+    "basis": "Dante's heaven of Jupiter and the graha Guru are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping."
+   },
+   {
+    "dimension": "jyotish.antardasha",
+    "condition": "Jupiter",
+    "status": "proposed",
+    "basis": "The same planetary identity, at the sub-period level."
+   }
+  ]
+ },
+ {
+  "id": "dante_heaven_saturn",
+  "name": "Heaven of Saturn",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The seventh heaven of Paradise. Here the contemplatives ascend and descend a golden ladder rising beyond sight, and there is no song, because Dante could not yet bear it; Peter Damian and Benedict speak.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 21-22",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_nine_heavens"
+   },
+   {
+    "type": "echoes",
+    "target": "metal_lead",
+    "note": "In the alchemical correspondence of planets and metals Saturn rules this metal; the link is alchemy's, not Dante's."
+   },
+   {
+    "type": "echoes",
+    "target": "senex",
+    "note": "The sphere of Saturn and of contemplative age."
+   }
+  ],
+  "values": {
+   "colour": "#c9a227",
+   "colour_name": "gold of the ladder",
+   "texture": "a ladder of gold",
+   "rhythm": "rising and falling",
+   "sound": "silence, then a cry like thunder",
+   "clarity": "high"
+  },
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Saturn",
+    "status": "proposed",
+    "basis": "Dante's heaven of Saturn and the graha Shani are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping."
+   },
+   {
+    "dimension": "jyotish.antardasha",
+    "condition": "Saturn",
+    "status": "proposed",
+    "basis": "The same planetary identity, at the sub-period level."
+   }
+  ]
+ },
+ {
+  "id": "dante_heaven_fixed_stars",
+  "name": "Heaven of the Fixed Stars",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The eighth heaven, entered through the constellation Gemini, Dante's birth sign. Here he sees the triumph of Christ and Mary and is examined on faith, hope and love by Peter, James and John, and he looks back at the small earth below.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 22-27",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_nine_heavens"
+   }
+  ],
+  "values": {
+   "colour": "#dfe6f4",
+   "colour_name": "star white",
+   "texture": "a field of lights",
+   "sound": "Gloria sung by all Paradise",
+   "clarity": "very high"
+  }
+ },
+ {
+  "id": "dante_primum_mobile",
+  "name": "Primum Mobile",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The ninth and outermost moving heaven, swiftest of all, which gives motion and time to the spheres below. Here Dante sees God as a point of intense light with nine circles of angels wheeling around it, and Beatrice explains the angelic orders.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 27-29",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_nine_heavens"
+   },
+   {
+    "type": "precedes",
+    "target": "dante_empyrean"
+   },
+   {
+    "type": "echoes",
+    "target": "quintessence",
+    "note": "The outermost sphere of the Aristotelian cosmos, made of the fifth element that moves in circles."
+   }
+  ],
+  "values": {
+   "colour": "#fdfcf6",
+   "colour_name": "crystalline",
+   "texture": "transparent",
+   "rhythm": "fastest rotation",
+   "clarity": "a single point of light"
+  }
+ },
+ {
+  "id": "dante_empyrean",
+  "name": "The Empyrean",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The heaven beyond space and motion, made of pure light, intellectual and full of love, where God, the angels and the blessed dwell. Dante sees first a river of light, then the rose of the blessed, and finally God.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 30-33",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "dante_primum_mobile"
+   },
+   {
+    "type": "contains",
+    "target": "dante_celestial_rose"
+   },
+   {
+    "type": "echoes",
+    "target": "unus_mundus",
+    "note": "The one reality in which all the separated spheres are contained."
+   }
+  ],
+  "values": {
+   "colour": "#ffffff",
+   "colour_name": "pure light",
+   "texture": "none, pure radiance",
+   "rhythm": "stillness",
+   "clarity": "total"
+  }
+ },
+ {
+  "id": "dante_celestial_rose",
+  "name": "The celestial rose",
+  "aliases": [
+   "candida rosa"
+  ],
+  "tradition": "dante.commedia",
+  "kind": "emblem",
+  "definition": "The blessed are seated in tiers of a vast white rose in the Empyrean, as in an amphitheatre, the angels flying between them and God like bees. Mary sits highest, and Beatrice takes her place in the third tier.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 30-32",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_empyrean"
+   },
+   {
+    "type": "echoes",
+    "target": "self_mandala",
+    "note": "A centred, concentric figure of wholeness; the mandala reading is Jungian, not Dante's."
+   }
+  ],
+  "values": {
+   "colour": "#fbf8f0",
+   "colour_name": "white rose",
+   "texture": "petal tiers",
+   "rhythm": "concentric",
+   "sound": "humming of angelic bees",
+   "clarity": "very high"
+  }
+ },
+ {
+  "id": "dante_three_circles",
+  "name": "The three circles of light",
+  "aliases": [
+   "final vision"
+  ],
+  "tradition": "dante.commedia",
+  "kind": "emblem",
+  "definition": "In the final vision Dante sees in the deep light three circles of three colours and one size, one reflected from another like rainbow from rainbow, the third like fire breathed equally from both. In the second he sees the human image; he cannot grasp how, until a flash fulfils his desire and his will is turned by the love that moves the sun and the other stars.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Paradiso 33",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_empyrean"
+   },
+   {
+    "type": "echoes",
+    "target": "self_mandala",
+    "note": "Concentric circles bearing a human image: Jungian readers take it as an image of the Self."
+   },
+   {
+    "type": "echoes",
+    "target": "coniunctio",
+    "note": "The human and the divine seen as one."
+   }
+  ],
+  "values": {
+   "colour": "#fff8e1",
+   "colour_name": "triple light",
+   "texture": "concentric radiance",
+   "rhythm": "a final flash",
+   "clarity": "total"
+  }
+ },
+ {
+  "id": "dante_number_three",
+  "name": "The number three",
+  "tradition": "dante.commedia",
+  "kind": "number",
+  "definition": "The poem is built on three: three canticles, three guides, three beasts, the threefold rhyme, and the Trinity it ends in. Lucifer has three faces as a parody of the Trinity.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "dante_terza_rima"
+   }
+  ],
+  "values": {
+   "rhythm": "triple metre",
+   "clarity": "structural"
+  }
+ },
+ {
+  "id": "dante_number_nine",
+  "name": "The number nine",
+  "tradition": "dante.commedia",
+  "kind": "number",
+  "definition": "Nine is three times three: nine circles of Hell, nine heavens, nine orders of angels. In the Vita Nuova Dante calls Beatrice a nine, a miracle whose root is the Trinity.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "access": "recall"
+   },
+   {
+    "work": "Dante Alighieri, Vita Nuova",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "dante_nine_circles"
+   },
+   {
+    "type": "contains",
+    "target": "dante_nine_heavens"
+   }
+  ],
+  "values": {
+   "rhythm": "nine beats",
+   "clarity": "structural"
+  }
+ },
+ {
+  "id": "dante_numbers_33_100",
+  "name": "The numbers 33 and 100",
+  "tradition": "dante.commedia",
+  "kind": "number",
+  "definition": "Each canticle has 33 cantos, and with the introductory first canto of the Inferno the poem has 100, the square of the perfect ten. Thirty-three is also traditionally the years of Christ's life.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_number_three"
+   }
+  ],
+  "values": {
+   "rhythm": "33, 33, 33, plus one",
+   "clarity": "structural"
+  }
+ },
+ {
+  "id": "dante_terza_rima",
+  "name": "Terza rima",
+  "tradition": "dante.commedia",
+  "kind": "principle",
+  "definition": "The interlocking rhyme Dante invented for the poem: tercets rhymed ABA BCB CDC, each new tercet taking its outer rhyme from the middle line of the one before. It makes the verse move forward without pause, like a chain or a journey of steps.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_number_three"
+   }
+  ],
+  "values": {
+   "rhythm": "ABA BCB CDC, interlocking, forward-rolling",
+   "sound": "chiming rhyme in threes"
+  }
+ },
+ {
+  "id": "dante_cocytus",
+  "name": "Cocytus",
+  "tradition": "dante.commedia",
+  "kind": "place",
+  "definition": "The frozen lake at the bottom of Hell, the ninth circle, where traitors are locked in ice in four zones: Caina, Antenora, Ptolomea and Judecca. At its centre Lucifer, with three faces (red, yellowish-white and black), beats his six wings and the wind freezes the lake; he chews Judas, Brutus and Cassius.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Inferno 32-34",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_nine_circles"
+   },
+   {
+    "type": "echoes",
+    "target": "caput_mortuum",
+    "note": "The dead bottom of the world, where there is no fire and no motion left."
+   },
+   {
+    "type": "echoes",
+    "target": "coagulatio",
+    "note": "Hell's last state is fixity: tears freeze in the eyes."
+   }
+  ],
+  "values": {
+   "colour": "#d6e6ee",
+   "colour_name": "glass ice",
+   "texture": "hard, glassy, frozen",
+   "rhythm": "the beat of wings",
+   "sound": "chattering teeth, wind",
+   "clarity": "clear ice, dark depth"
+  }
+ },
+ {
+  "id": "dante_geryon",
+  "name": "Geryon",
+  "tradition": "dante.commedia",
+  "kind": "figure",
+  "definition": "The monster of fraud who carries Dante and Virgil down on his back from the circle of violence to Malebolge. He has the face of a just man, paws hairy to the armpits, a body painted with knots and circles, and a scorpion's tail. Virgil summons him by throwing Dante's cord into the abyss.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Inferno 16-17",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "dante_inferno"
+   }
+  ],
+  "values": {
+   "colour": "#6e5a3c",
+   "colour_name": "painted hide",
+   "texture": "patterned, knotted, scaled",
+   "rhythm": "slow, wheeling descent",
+   "sound": "rushing air",
+   "clarity": "deceptive"
+  }
+ },
+ {
+  "id": "dante_old_man_of_crete",
+  "name": "The Old Man of Crete",
+  "aliases": [
+   "Gran Veglio"
+  ],
+  "tradition": "dante.commedia",
+  "kind": "figure",
+  "definition": "A huge statue inside Mount Ida in Crete, standing with his back to Damietta and looking toward Rome. His head is of gold, his arms and breast of silver, then brass down to the fork, iron below, but his right foot is terracotta, and he rests more on that foot. Every part but the gold is cracked, and his tears form the rivers of Hell: Acheron, Styx, Phlegethon and Cocytus.",
+  "sources": [
+   {
+    "work": "Dante Alighieri, Commedia",
+    "locator": "Inferno 14",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "metal_gold",
+    "note": "His head; the descending metals follow the ages of man (Ovid) and Nebuchadnezzar's statue (Daniel 2), not alchemy."
+   },
+   {
+    "type": "echoes",
+    "target": "metal_silver",
+    "note": "His arms and breast."
+   },
+   {
+    "type": "echoes",
+    "target": "metal_copper",
+    "note": "His brass belly."
+   },
+   {
+    "type": "echoes",
+    "target": "metal_iron",
+    "note": "His legs."
+   },
+   {
+    "type": "echoes",
+    "target": "senex",
+    "note": "The old man of history, decaying downward from gold."
+   }
+  ],
+  "values": {
+   "colour": "#d4af37",
+   "colour_name": "gold, silver, brass, iron, clay",
+   "texture": "metal fading downward into cracked clay",
+   "rhythm": "slow dripping tears",
+   "sound": "dripping water",
+   "clarity": "cracked"
+  }
+ },
+ {
+  "id": "descartes_secret_notebook",
+  "name": "The secret notebook (De solidorum elementis)",
+  "aliases": [
+   "De solidorum elementis"
+  ],
+  "tradition": "descartes.aczel_2005",
+  "kind": "emblem",
+  "definition": "A short Latin treatise by Descartes on the elements of solids, kept among his papers and never published by him. The original is lost; it survives only in the copy Leibniz made in Paris in 1676, rediscovered among Leibniz's papers in Hanover in the nineteenth century. Aczel builds his book on it and argues that Descartes hid it deliberately; that motive is Aczel's interpretation, the treatise and its history are documented.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "descartes_regular_solids"
+   },
+   {
+    "type": "contains",
+    "target": "descartes_cryptic_sequences"
+   },
+   {
+    "type": "precedes",
+    "target": "descartes_leibniz_copy"
+   }
+  ],
+  "values": {
+   "colour": "#5a4632",
+   "colour_name": "old vellum brown",
+   "texture": "close, cramped manuscript",
+   "rhythm": "terse",
+   "clarity": "low, encoded"
+  }
+ },
+ {
+  "id": "descartes_papers_in_seine",
+  "name": "The papers in the Seine",
+  "tradition": "descartes.aczel_2005",
+  "kind": "event",
+  "definition": "After Descartes' death his papers were shipped from Stockholm to Paris for Claude Clerselier; near Paris the chest fell into the Seine and the papers were laid out to dry for days. The story comes from Baillet's biography. It is part of why the notebook reached Leibniz incomplete and in disorder.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_death_stockholm"
+   },
+   {
+    "type": "precedes",
+    "target": "descartes_leibniz_copy"
+   },
+   {
+    "type": "echoes",
+    "target": "solutio",
+    "note": "The papers pass through water before they can be read."
+   }
+  ],
+  "values": {
+   "colour": "#5c6b70",
+   "colour_name": "river grey",
+   "texture": "soaked, wrinkled paper",
+   "rhythm": "a fall, then days of drying",
+   "sound": "a splash",
+   "clarity": "blurred"
+  }
+ },
+ {
+  "id": "descartes_leibniz_copy",
+  "name": "Leibniz's copy (Paris, 1676)",
+  "tradition": "descartes.aczel_2005",
+  "kind": "event",
+  "definition": "In 1676 Gottfried Wilhelm Leibniz, in Paris, was allowed by Clerselier to see Descartes' unpublished papers and copied parts of them, including De solidorum elementis. His copy is the only surviving witness to the notebook. Aczel presents Leibniz's copying as the act that preserved Descartes' secret.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_papers_in_seine"
+   },
+   {
+    "type": "contains",
+    "target": "descartes_cryptic_sequences"
+   }
+  ],
+  "values": {
+   "colour": "#3b3a5c",
+   "colour_name": "ink",
+   "texture": "quick hand, abbreviations",
+   "rhythm": "hurried copying",
+   "clarity": "partial"
+  }
+ },
+ {
+  "id": "descartes_cryptic_sequences",
+  "name": "The cryptic sequences",
+  "tradition": "descartes.aczel_2005",
+  "kind": "number",
+  "definition": "The notebook is written in a terse, partly symbolic notation, including number sequences of figurate (polyhedral) numbers, that Leibniz had to work out as he copied. Aczel treats the notation as a deliberate code; that it was meant to conceal rather than simply private shorthand is his reading.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "descartes_secret_notebook"
+   }
+  ],
+  "values": {
+   "texture": "symbols, numbers in rows",
+   "rhythm": "stepped sequences",
+   "clarity": "low, then decoded"
+  }
+ },
+ {
+  "id": "descartes_regular_solids",
+  "name": "The five regular solids",
+  "aliases": [
+   "Platonic solids"
+  ],
+  "tradition": "descartes.aczel_2005",
+  "kind": "emblem",
+  "definition": "The tetrahedron, cube, octahedron, dodecahedron and icosahedron, the only convex solids with identical regular faces and identical vertices. Plato's Timaeus gives four of them to the elements and the fifth to the cosmos, and Kepler nested them between the planetary spheres. Descartes' notebook studies them and their numbers.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Plato, Timaeus",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "descartes_secret_notebook"
+   },
+   {
+    "type": "precedes",
+    "target": "descartes_polyhedron_formula"
+   },
+   {
+    "type": "echoes",
+    "target": "element_fire",
+    "note": "Tetrahedron to fire in the Timaeus."
+   },
+   {
+    "type": "echoes",
+    "target": "element_earth",
+    "note": "Cube to earth."
+   },
+   {
+    "type": "echoes",
+    "target": "element_air",
+    "note": "Octahedron to air."
+   },
+   {
+    "type": "echoes",
+    "target": "element_water",
+    "note": "Icosahedron to water."
+   },
+   {
+    "type": "echoes",
+    "target": "quintessence",
+    "note": "The dodecahedron given to the whole heaven, later read as the fifth element."
+   }
+  ],
+  "values": {
+   "texture": "faceted, crystalline",
+   "rhythm": "symmetric",
+   "clarity": "very high"
+  }
+ },
+ {
+  "id": "descartes_polyhedron_formula",
+  "name": "The polyhedron formula (V − E + F = 2)",
+  "aliases": [
+   "Euler's polyhedron formula",
+   "Descartes' theorem on total angular defect"
+  ],
+  "tradition": "descartes.aczel_2005",
+  "kind": "principle",
+  "definition": "For any convex polyhedron the vertices minus the edges plus the faces equal two, a relation published by Euler in the 1750s and named after him. Descartes' notebook contains the theorem that the angular defects of a convex polyhedron sum to eight right angles, from which the formula follows. Aczel argues that Descartes had the formula itself about a century before Euler; whether Descartes stated it explicitly is debated among historians.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_regular_solids"
+   },
+   {
+    "type": "part_of",
+    "target": "descartes_secret_notebook"
+   }
+  ],
+  "values": {
+   "rhythm": "a balanced count",
+   "clarity": "exact"
+  }
+ },
+ {
+  "id": "descartes_stove_heated_room",
+  "name": "The stove-heated room",
+  "aliases": [
+   "poele"
+  ],
+  "tradition": "descartes.aczel_2005",
+  "kind": "place",
+  "definition": "In the winter of 1619, while serving in the army of the Duke of Bavaria, Descartes shut himself up alone all day in a room heated by a stove (poele) in Germany, traditionally placed at Neuburg on the Danube near Ulm, and there conceived his method. He says so himself in the Discourse on Method. The night of the three dreams followed in this retreat.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Descartes, Discours de la méthode (1637)",
+    "locator": "Part II",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "descartes_three_dreams"
+   },
+   {
+    "type": "echoes",
+    "target": "athanor",
+    "note": "A closed, heated place in which a new thing is incubated."
+   }
+  ],
+  "values": {
+   "colour": "#b5542c",
+   "colour_name": "stove glow",
+   "texture": "warm, enclosed",
+   "rhythm": "long still days",
+   "sound": "fire ticking in the stove",
+   "clarity": "inward"
+  }
+ },
+ {
+  "id": "descartes_three_dreams",
+  "name": "The three dreams of 10 November 1619",
+  "tradition": "descartes.aczel_2005",
+  "kind": "event",
+  "definition": "On the night of 10 to 11 November 1619 Descartes had three dreams in succession, which he wrote up in the lost Olympica and which survive in Baillet's paraphrase. He interpreted them himself as a call from the Spirit of Truth to found a single science. The dates and contents are documented through Baillet; their meaning beyond Descartes' own reading is interpretation, Aczel's included.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "descartes_stove_heated_room"
+   },
+   {
+    "type": "contains",
+    "target": "descartes_first_dream"
+   },
+   {
+    "type": "contains",
+    "target": "descartes_second_dream"
+   },
+   {
+    "type": "contains",
+    "target": "descartes_third_dream"
+   },
+   {
+    "type": "part_of",
+    "target": "descartes_olympica"
+   }
+  ],
+  "values": {
+   "rhythm": "three movements: storm, thunder, quiet",
+   "clarity": "dream-dim, then interpreted"
+  }
+ },
+ {
+  "id": "descartes_first_dream",
+  "name": "The first dream: the whirlwind",
+  "tradition": "descartes.aczel_2005",
+  "kind": "event",
+  "definition": "Descartes, frightened by phantoms, is spun round on his left foot by a whirlwind and struggles toward a college chapel, weak on his right side. Someone tells him that a Monsieur N. has something to give him; Descartes takes it to be a melon from a foreign land. He woke in pain and took the whirlwind as an evil spirit driving him where he did not want to go.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "descartes_three_dreams"
+   },
+   {
+    "type": "precedes",
+    "target": "descartes_second_dream"
+   },
+   {
+    "type": "contains",
+    "target": "descartes_melon"
+   }
+  ],
+  "values": {
+   "colour": "#3a3f4a",
+   "colour_name": "storm grey",
+   "texture": "buffeting wind",
+   "rhythm": "spinning, unbalanced",
+   "sound": "wind",
+   "clarity": "low"
+  }
+ },
+ {
+  "id": "descartes_melon",
+  "name": "The melon",
+  "tradition": "descartes.aczel_2005",
+  "kind": "emblem",
+  "definition": "The melon from a foreign land offered in the first dream. Baillet reports that Descartes read it as the charms of solitude, offered by purely human solicitations. Other meanings proposed by later readers are interpretations.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "descartes_first_dream"
+   }
+  ],
+  "values": {
+   "colour": "#9cc06a",
+   "colour_name": "melon green",
+   "texture": "rind, ripe flesh",
+   "clarity": "puzzling"
+  }
+ },
+ {
+  "id": "descartes_second_dream",
+  "name": "The second dream: the thunderclap",
+  "tradition": "descartes.aczel_2005",
+  "kind": "event",
+  "definition": "Descartes is woken by a sharp noise like a thunderclap and sees many sparks of fire scattered about the room. He took it as the Spirit of Truth descending to take possession of him.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_first_dream"
+   },
+   {
+    "type": "precedes",
+    "target": "descartes_third_dream"
+   },
+   {
+    "type": "echoes",
+    "target": "cw_fire_from_above",
+    "note": "In both, fire from above marks the entry of spirit; the comparison is this lexicon's."
+   }
+  ],
+  "values": {
+   "colour": "#ffb020",
+   "colour_name": "spark",
+   "texture": "scattered sparks",
+   "rhythm": "one crack",
+   "sound": "thunderclap",
+   "clarity": "flash"
+  }
+ },
+ {
+  "id": "descartes_third_dream",
+  "name": "The third dream: the dictionary and the book of poets",
+  "tradition": "descartes.aczel_2005",
+  "kind": "event",
+  "definition": "Descartes finds a dictionary on his table, then an anthology of poets, the Corpus Poetarum, and opens it at the verse “Quod vitae sectabor iter?”. A stranger offers him a poem beginning “Est et non”, and the books shift and vanish as they talk. Still dreaming, Descartes began to interpret: the dictionary as the sciences gathered together, the poets as philosophy and wisdom joined.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_second_dream"
+   },
+   {
+    "type": "contains",
+    "target": "descartes_corpus_poetarum"
+   },
+   {
+    "type": "contains",
+    "target": "descartes_est_et_non"
+   }
+  ],
+  "values": {
+   "colour": "#e8dcc0",
+   "colour_name": "page",
+   "texture": "paper, bindings",
+   "rhythm": "quiet, searching",
+   "sound": "pages turning",
+   "clarity": "rising, lucid within the dream"
+  }
+ },
+ {
+  "id": "descartes_corpus_poetarum",
+  "name": "Quod vitae sectabor iter?",
+  "tradition": "descartes.aczel_2005",
+  "kind": "emblem",
+  "definition": "“What path of life shall I follow?”, the opening of a poem of Ausonius which Descartes finds in the Corpus Poetarum in his third dream. He took it as the good counsel of a wise person, or of moral theology, about the choice of a life.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "descartes_third_dream"
+   },
+   {
+    "type": "echoes",
+    "target": "cw_four_ways",
+    "note": "Both ask which way of life to take."
+   },
+   {
+    "type": "echoes",
+    "target": "dante_dark_wood",
+    "note": "Both begin from the question of the right way."
+   }
+  ],
+  "values": {
+   "texture": "printed verse",
+   "rhythm": "a question",
+   "clarity": "open"
+  }
+ },
+ {
+  "id": "descartes_est_et_non",
+  "name": "Est et non",
+  "tradition": "descartes.aczel_2005",
+  "kind": "principle",
+  "definition": "“It is and is not”, the opening of the Pythagorean poem of Ausonius which a stranger offers Descartes in the third dream. Descartes read it as truth and falsehood in human knowledge and the secular sciences.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "descartes_third_dream"
+   },
+   {
+    "type": "echoes",
+    "target": "syzygy",
+    "note": "A paired yes and no; the comparison is this lexicon's."
+   }
+  ],
+  "values": {
+   "rhythm": "two beats, yes and no",
+   "sound": "a binary pulse",
+   "clarity": "divided"
+  }
+ },
+ {
+  "id": "descartes_olympica",
+  "name": "The Olympica",
+  "tradition": "descartes.aczel_2005",
+  "kind": "emblem",
+  "definition": "A lost early notebook of Descartes, known from Baillet and from Leibniz's notes, in which he recorded the dreams and the day he began to understand a wonderful science. It belonged with the early private writings that also contain “larvatus prodeo” and the Polybius project.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "descartes_three_dreams"
+   }
+  ],
+  "values": {
+   "texture": "private pages",
+   "clarity": "lost, known at second hand"
+  }
+ },
+ {
+  "id": "descartes_larvatus_prodeo",
+  "name": "Larvatus prodeo",
+  "aliases": [
+   "I advance masked"
+  ],
+  "tradition": "descartes.aczel_2005",
+  "kind": "principle",
+  "definition": "“I advance masked”: in his early private notes Descartes writes that as actors put on masks so as not to show their blushes, he will step on to the stage of the world masked. Aczel takes the motto as a key to a life of caution and concealment; that it refers to hidden Rosicrucian or Copernican views is interpretation.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Descartes, Cogitationes privatae",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "shadow",
+    "note": "The face shown and the face withheld; a Jungian comparison, not Descartes'."
+   }
+  ],
+  "values": {
+   "colour": "#2a2a2a",
+   "colour_name": "mask black",
+   "texture": "masked, layered",
+   "rhythm": "a measured step forward",
+   "clarity": "deliberately low"
+  }
+ },
+ {
+  "id": "descartes_polybius_cosmopolitanus",
+  "name": "Polybius Cosmopolitanus",
+  "tradition": "descartes.aczel_2005",
+  "kind": "figure",
+  "definition": "The pen-name under which young Descartes planned a mathematical treasury, dedicated to the learned of the whole world and especially to the Brothers of the Rose Cross in Germany. The plan is documented in his early notes; the work was never published.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Descartes, Cogitationes privatae",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "descartes_rosicrucian_link"
+   }
+  ],
+  "values": {
+   "texture": "a mask of a name",
+   "clarity": "announced, never delivered"
+  }
+ },
+ {
+  "id": "descartes_rosicrucian_link",
+  "name": "Descartes and the Brothers of the Rose Cross",
+  "tradition": "descartes.aczel_2005",
+  "kind": "principle",
+  "definition": "Documented: Descartes addressed the planned Polybius treatise to the Rosicrucians; Baillet reports that he sought them in Germany without finding them and that on his return to Paris in 1623 rumours made him one, which he answered by showing himself in public, since the Brothers were said to be invisible. Aczel argues for a much stronger tie, that Descartes was drawn into Rosicrucian circles through Faulhaber and shaped his secret work by it. That stronger link is Aczel's conjecture.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "cw_christian_rosenkreutz",
+    "note": "The Fraternity Descartes addressed took its founder's name from the figure of the Chymical Wedding's narrator."
+   }
+  ],
+  "values": {
+   "colour": "#b0141e",
+   "colour_name": "rose red",
+   "texture": "veiled",
+   "clarity": "contested"
+  }
+ },
+ {
+  "id": "descartes_faulhaber",
+  "name": "Johann Faulhaber",
+  "tradition": "descartes.aczel_2005",
+  "kind": "figure",
+  "definition": "Mathematician of Ulm, known for work on sums of powers and for Rosicrucian sympathies and apocalyptic number speculation. Descartes' early biographer Lipstorp reports that the two met around 1619-1620; Aczel makes Faulhaber the link between Descartes, the Rosicrucian mathematicians and the polyhedra. The extent of his influence is Aczel's reconstruction.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Daniel Lipstorp, Specimina philosophiae Cartesianae (1653)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "descartes_rosicrucian_link"
+   }
+  ],
+  "values": {
+   "texture": "columns of numbers",
+   "rhythm": "counting",
+   "clarity": "medium"
+  }
+ },
+ {
+  "id": "descartes_kepler_mysterium",
+  "name": "Kepler's Mysterium Cosmographicum",
+  "tradition": "descartes.aczel_2005",
+  "kind": "emblem",
+  "definition": "Kepler's book of 1596 explains the spacing of the six Copernican planets by nesting the five regular solids between their spheres. It joined the Platonic solids to a heliocentric cosmos. Aczel argues that Descartes' study of the solids was bound up with this Keplerian, Copernican cosmography and was hidden partly for that reason; the motive is his conjecture.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Johannes Kepler, Mysterium Cosmographicum (1596)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "descartes_regular_solids"
+   },
+   {
+    "type": "echoes",
+    "target": "as_above_so_below",
+    "note": "Geometry on earth as the plan of the heavens."
+   }
+  ],
+  "values": {
+   "colour": "#c9a227",
+   "colour_name": "brass of an orrery",
+   "texture": "nested shells",
+   "rhythm": "concentric",
+   "clarity": "high"
+  }
+ },
+ {
+  "id": "descartes_copernican_danger",
+  "name": "The danger of Copernican cosmography",
+  "tradition": "descartes.aczel_2005",
+  "kind": "event",
+  "definition": "In 1633 Galileo was condemned by the Roman Inquisition for teaching that the earth moves. After this a Copernican system of the world, and anything that assumed it, could bring the same charge on a Catholic author. Aczel reads Descartes' secrecy about the cosmos and the solids in this light.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "precedes",
+    "target": "descartes_le_monde"
+   }
+  ],
+  "values": {
+   "colour": "#5a1414",
+   "colour_name": "tribunal red",
+   "texture": "pressure",
+   "rhythm": "a sudden stop",
+   "clarity": "threatening"
+  }
+ },
+ {
+  "id": "descartes_le_monde",
+  "name": "Le Monde withheld",
+  "aliases": [
+   "The World",
+   "Traité du monde"
+  ],
+  "tradition": "descartes.aczel_2005",
+  "kind": "event",
+  "definition": "Descartes' treatise on the world and on light, which held that the earth moves, was ready in 1633; when he heard of Galileo's condemnation he withheld it. It was published only after his death, in 1664. This is documented in his own letters.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_copernican_danger"
+   },
+   {
+    "type": "echoes",
+    "target": "descartes_larvatus_prodeo"
+   }
+  ],
+  "values": {
+   "texture": "a closed folio",
+   "rhythm": "halted",
+   "clarity": "withheld"
+  }
+ },
+ {
+  "id": "descartes_compass",
+  "name": "Descartes' compass",
+  "aliases": [
+   "mesolabe"
+  ],
+  "tradition": "descartes.aczel_2005",
+  "kind": "vessel",
+  "definition": "Descartes designed a linked, sliding compass of several arms (a mesolabe) that traces curves for finding mean proportionals between two lines. With it problems beyond the reach of the classical compass and straightedge, such as finding two mean proportionals, could be solved. It appears in his early notes and in the Geometry of 1637.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Descartes, La Géométrie (1637)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "precedes",
+    "target": "descartes_doubling_cube"
+   }
+  ],
+  "values": {
+   "texture": "hinged brass arms",
+   "rhythm": "sliding, opening",
+   "clarity": "precise"
+  }
+ },
+ {
+  "id": "descartes_doubling_cube",
+  "name": "The doubling of the cube",
+  "aliases": [
+   "Delian problem"
+  ],
+  "tradition": "descartes.aczel_2005",
+  "kind": "principle",
+  "definition": "The Delian problem: to construct a cube of twice the volume of a given one, which requires two mean proportionals. It cannot be solved with compass and straightedge alone, as Pierre Wantzel proved in 1837; Descartes solved it with curves and his compass. Aczel tells the problem's oracle story and its place in Descartes' work.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_compass"
+   }
+  ],
+  "values": {
+   "texture": "a cube and its double",
+   "rhythm": "doubling",
+   "clarity": "exact"
+  }
+ },
+ {
+  "id": "descartes_method",
+  "name": "The method",
+  "tradition": "descartes.aczel_2005",
+  "kind": "principle",
+  "definition": "The four rules of the Discourse on Method: accept nothing as true that is not clearly and distinctly known; divide each difficulty into parts; proceed in order from the simplest; and make enumerations so complete that nothing is left out. Descartes dates its conception to the stove-heated room.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Descartes, Discours de la méthode (1637)",
+    "locator": "Part II",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_stove_heated_room"
+   },
+   {
+    "type": "precedes",
+    "target": "descartes_cogito"
+   },
+   {
+    "type": "echoes",
+    "target": "separatio",
+    "note": "Dividing difficulties into parts and ordering them."
+   }
+  ],
+  "values": {
+   "texture": "orderly, gridded",
+   "rhythm": "four steps",
+   "clarity": "high"
+  }
+ },
+ {
+  "id": "descartes_cogito",
+  "name": "Cogito ergo sum",
+  "tradition": "descartes.aczel_2005",
+  "kind": "principle",
+  "definition": "“Je pense, donc je suis”, I think, therefore I am: the one certainty that survives Descartes' universal doubt and the first principle of his philosophy. It appears in the Discourse (1637), in another form in the second Meditation (1641) and in Latin in the Principles (1644).",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Descartes, Discours de la méthode (1637)",
+    "locator": "Part IV",
+    "access": "recall"
+   },
+   {
+    "work": "Descartes, Meditationes (1641)",
+    "locator": "Meditation II",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_method"
+   }
+  ],
+  "values": {
+   "colour": "#f4f4f4",
+   "colour_name": "clear white",
+   "texture": "bare",
+   "rhythm": "a single beat",
+   "clarity": "total"
+  }
+ },
+ {
+  "id": "descartes_queen_christina",
+  "name": "Queen Christina",
+  "tradition": "descartes.aczel_2005",
+  "kind": "figure",
+  "definition": "Christina of Sweden invited Descartes to Stockholm in 1649 and had him teach her philosophy in the early morning, at five o'clock, in the northern winter. He arrived in the autumn of 1649.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "precedes",
+    "target": "descartes_death_stockholm"
+   }
+  ],
+  "values": {
+   "colour": "#cfd8e0",
+   "colour_name": "northern winter",
+   "texture": "cold, formal court",
+   "rhythm": "early hours",
+   "clarity": "cold light"
+  }
+ },
+ {
+  "id": "descartes_death_stockholm",
+  "name": "The death in Stockholm",
+  "tradition": "descartes.aczel_2005",
+  "kind": "event",
+  "definition": "Descartes died in Stockholm on 11 February 1650, of what was diagnosed as pneumonia, a few months after arriving at Christina's court. He was buried in Stockholm, and his body was later taken to France.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_queen_christina"
+   },
+   {
+    "type": "precedes",
+    "target": "descartes_papers_in_seine"
+   },
+   {
+    "type": "echoes",
+    "target": "mortificatio",
+    "note": "The death after which the papers and the remains begin their own journeys."
+   }
+  ],
+  "values": {
+   "colour": "#dfe6ea",
+   "colour_name": "frost",
+   "texture": "cold",
+   "rhythm": "a stopping",
+   "sound": "silence",
+   "clarity": "fading"
+  }
+ },
+ {
+  "id": "descartes_skull",
+  "name": "The skull",
+  "tradition": "descartes.aczel_2005",
+  "kind": "body",
+  "definition": "When Descartes' remains were moved to France the skull became separated from the rest of the body. A skull held to be his, inscribed with the names of its owners, is kept in Paris at the Musée de l'Homme. The philosopher of the mind separate from the body has his own head separated from his body.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_death_stockholm"
+   },
+   {
+    "type": "echoes",
+    "target": "caput_mortuum",
+    "note": "The dead head left over after the spirit has departed."
+   }
+  ],
+  "values": {
+   "colour": "#d9cfb8",
+   "colour_name": "bone",
+   "texture": "bone, ink inscriptions",
+   "rhythm": "still",
+   "clarity": "stark"
+  }
+ },
+ {
+  "id": "descartes_loreto_vow",
+  "name": "The vow to Loreto",
+  "tradition": "descartes.aczel_2005",
+  "kind": "event",
+  "definition": "After the dreams Descartes vowed a pilgrimage to the shrine of Our Lady of Loreto, which Baillet reports he made some years later. He commended his undertaking to the Virgin.",
+  "sources": [
+   {
+    "work": "Amir D. Aczel, Descartes' Secret Notebook: A True Tale of Mathematics, Mysticism, and the Quest to Understand the Universe (2005)",
+    "access": "recall"
+   },
+   {
+    "work": "Adrien Baillet, La Vie de Monsieur Des-Cartes (1691)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "descartes_three_dreams"
+   }
+  ],
+  "values": {
+   "rhythm": "a journey",
+   "clarity": "devout"
+  }
+ }
+]

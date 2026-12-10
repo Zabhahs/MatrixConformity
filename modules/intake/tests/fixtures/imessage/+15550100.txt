@@ -1,0 +1,52 @@
+Nov 04, 2023  9:15:22 PM (Read by them after 2 seconds)
+Me
+Hey, are we still on for tomorrow?
+
+Nov 04, 2023  9:16:01 PM
++15550100
+Yes! Looking forward to it.
+Tapbacks:
+Loved by Me
+
+Nov 04, 2023  9:17:30 PM
+Me
+Great. Bring the map.
+    Nov 04, 2023  9:20:00 PM
+    +15550100
+    Which map?
+    
+Nov 04, 2023  9:18:00 PM
++15550100
+Line one of a long note
+
+line three after a blank line
+/Users/example/Library/Messages/Attachments/ab/12/IMG_0001.jpeg
+
+Nov 04, 2023  9:20:00 PM
++15550100
+Which map?
+This message responded to an earlier message.
+Tapbacks:
+Laughed by Me
+
+Nov 05, 2023  1:30:00 AM
+Me
+first one-thirty, before the clocks go back
+
+Nov 05, 2023  1:10:00 AM
++15550100
+one-ten, after the clocks went back
+
+Nov 05, 2023  1:40:00 AM
+Me
+Sticker from Me: /Users/example/Library/Messages/StickerCache/s1.heic
+
+Nov 05, 2023  9:00:00 AM
+Me
+This message was unsent.
+
+Nov 05, 2023  9:05:00 AM
++15550100
+Edited text final
+Edited 1 minute later: Edited text final
+

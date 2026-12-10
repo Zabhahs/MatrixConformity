@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<!--File Created By SMS Backup & Restore v10.18.000-->
+<smses count="5" backup_set="00000000-0000-0000-0000-000000000000" backup_date="1700000000000" type="full">
+  <sms protocol="0" address="+15550100" date="1698843600000" type="1" subject="null" body="Earlier SMS only" toa="null" sc_toa="null" service_center="null" read="1" status="-1" locked="0" date_sent="0" sub_id="1" readable_date="Nov 1, 2023 9:00:00 AM" contact_name="Sam" />
+  <sms protocol="0" address="+15550100" date="1699146922000" type="2" subject="null" body="Hey, are we still on for tomorrow?" toa="null" sc_toa="null" service_center="null" read="1" status="-1" locked="0" date_sent="0" sub_id="1" readable_date="" contact_name="Sam" />
+  <sms protocol="0" address="+15550100" date="1699146962000" type="1" subject="null" body="Yes! Looking forward to it." toa="null" sc_toa="null" service_center="null" read="1" status="-1" locked="0" date_sent="0" sub_id="1" readable_date="" contact_name="Sam" />
+  <sms protocol="0" address="+15550100" date="1699243200000" type="1" subject="null" body="Good night &#55357;&#56832; &amp; sleep well" toa="null" sc_toa="null" service_center="null" read="1" status="-1" locked="0" date_sent="0" sub_id="1" readable_date="" contact_name="Sam" />
+  <mms date="1699243260000" ct_t="application/vnd.wap.multipart.related" msg_box="1" address="+15550100" contact_name="Sam" read="1" sub_id="1">
+    <parts>
+      <part seq="-1" ct="application/smil" name="null" chset="null" cd="null" fn="null" cid="&lt;smil&gt;" cl="smil.xml" text="&lt;smil&gt;&lt;/smil&gt;" />
+      <part seq="0" ct="image/jpeg" name="IMG_0002.jpg" chset="null" cd="null" fn="null" cid="&lt;0&gt;" cl="IMG_0002.jpg" />
+      <part seq="0" ct="text/plain" name="null" chset="106" cd="null" fn="null" cid="&lt;1&gt;" cl="text_0.txt" text="photo from the trip" />
+    </parts>
+    <addrs>
+      <addr address="+15550100" type="137" charset="106" />
+      <addr address="+15550111" type="151" charset="106" />
+    </addrs>
+  </mms>
+</smses>

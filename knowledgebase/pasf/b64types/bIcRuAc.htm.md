@@ -1,0 +1,23 @@
+# Basic e*ru* (IcRuAc)
+
+Source: https://www.pasf.org/b64types/bIcRuAc.htm
+
+---
+
+Basic e\*ru\* (IcRuAc)
+
+**Basic e\*ru\* (IcRuAc)**
+
+     
+
+[Back to Table of Contents](https://www.pasf.org/b64types/b64contents.htm)
+[Preface to the 64 Basic Types](https://www.pasf.org/b64types/preface.htm) *  What this page is a part of.*
+[Interpretative Notes to the 64 Basic Types](https://www.pasf.org/b64types/basicclusters.htm)   *Read these before reading any of the types!*
+
+The e\*ru\* has not only repressed his internalized or ideational tendencies, but has also denied or reacted against social-interpersonal relationships. The independence and self-reliance of the [e\*ra \[IcRuAu\]](https://www.pasf.org/b64types/bIcRuAu.htm) is also characteristic of the e\*ru\*, but the role playing skill and interpersonal exploitation are not present. As a result, the e\*ru\* is an active athletic person, but is much more seclusive and socially withdrawn than the [e\*ra. \[IcRuAu\]](https://www.pasf.org/b64types/bIcRuAu.htm) Fundamentally, he is a seductive and interesting person in the same way as the [e\*ra, \[IcRuAu\]](https://www.pasf.org/b64types/bIcRuAu.htm) since both adjustments stem from the primitive IRA orientation. Negativism, rejection, and hostility are more apparent in the e\*ru\* than in the [e\*ra, \[IcRuAu\]](https://www.pasf.org/b64types/bIcRuAu.htm) since he must defend himself against the involving attempts of others. The [eru\* \[EuRuAc\]](https://www.pasf.org/b64types/bEuRuAc.htm) and the [i\*ru\* \[EcRuAc\]](https://www.pasf.org/b64types/bEcRuAc.htm) have the dual problem of defending themselves against the involving attempts of others and controlling or repressing their own needs for involving themselves. This need is not present in the e\*ru\*, so his negativism and defensiveness are not as sharp and punishing. The [eru\* \[EuRuAc\]](https://www.pasf.org/b64types/bEuRuAc.htm) is most likely to be negativistic toward those who are the most attractive; in this sense, there is some selectivity in his hostile behavior. The e\*ru\* does not have the same ability to be selective, since his own involvement needs are not as well established. He tends, thus, to be generally rejecting. Since he does not know what to protect against, he defends against everyone. He is as a sullen, defensive person who appears always to have a chip on his shoulder. He usually commits himself to very intensive physical pursuits or, in some cases, to intense mental activities, as a means of avoiding social-interpersonal responsibilities.
+
+The e\*ru\* has the same self-oriented motivation as the e\*ra; rarely, if ever, does he become dedicated to a cause or a principle unless it is frankly self-fulfilling. He can develop marked skill in well-defined motor-manipulative tasks and highly structured mental operations with external application. Some highly effective engineers are found in this cluster, but in most cases, they are highly independent, self-sufficient, and demanding of their own prerogatives. Pilots, particularly those who have no interest or desire to be responsible for others, are common here, also. All manner of men willing to take personal risks for high stakes come from this group.
+
+The primary problem of the e\*ru\* is that he tends to misperceive and misinterpret his external environment. In the extreme, this can result in psychotic paranoid delusions that are bizarre and unrealistic. In the better adapted e\*ru\*, this may take the form of profound self-confidence coupled with a distinct suspicion of the ability and competence of others. The [e\*ru \[IcRuUu\]](https://www.pasf.org/b64types/bIcRuUu.htm) \* may undertake and successfully complete tasks and activities that other more perceptive individuals will either deem impossible or unrealistic.
+
+The e\*ru\* is a brusque, impatient person who has limited compassion and psychological understanding. He is rarely deliberately cruel, but he is unfeeling and insulated toward the needs and demands of others He is a good supervisor and leader in the sense that he will not tolerate incompetence or lack of confidence. When he sees what he interprets as weakness, he is ruthless and unfeeling in eliminating the offender. The e\*ru\* is almost universally feared and respected, but he rarely engenders the bitter hatred characteristically directed against the [ira\* \[IuRuUc\]](https://www.pasf.org/b64types/bIuRuUc.htm) and the [era\*. \[EuRuUc\]](https://www.pasf.org/b64types/bEuRuUc.htm) The [i\*ra \[EcRuAu\]](https://www.pasf.org/b64types/bEcRuAu.htm) and the [e\*ra \[IcRuAu\]](https://www.pasf.org/b64types/bIcRuAu.htm) are also apt to be more hated than loved.

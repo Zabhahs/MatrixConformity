@@ -1,0 +1,4 @@
+AuthorID,Author,Date,Content,Attachments,Reactions
+111,alex_d,2023-10-02T09:15:22.123-04:00,"hey, csv",,
+222,sam_r,2023-10-02T09:16:00.000-04:00,"line one
+line two",https://cdn.example/att/pic.png,❤️ (1)
