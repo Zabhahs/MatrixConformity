@@ -119,22 +119,24 @@ class BabylonianBirth(unittest.TestCase):
 
     def test_date_only_after_full_adds_a_babylonian_take(self):
         """A date-only birth after a full one: the Babylonian take at the date level is the latest (the
-        main observation); the Jyotish reading is unchanged."""
+        main observation); the Jyotish chart of the earlier birth data no longer holds and is cleared
+        (as test_review_fixes)."""
         st, b = self.call("PUT", "/api/me/birth", SEATTLE_FULL)
         self.assertEqual(b["charts"], ["jyotish", "babylonian"], b)
         jy_before = self.export()["profile"]["modules"]["jyotish"]
         st, b = self.call("PUT", "/api/me/birth", {"date": "1990-01-01", "place": None})
         self.assertEqual((st, b["chart"], b["chart_level"], b["charts"]), (200, "babylonian", "date", ["babylonian"]), b)
         ex = self.export()
-        self.assertEqual(ex["profile"]["modules"]["jyotish"], jy_before)
+        self.assertNotEqual(ex["profile"]["modules"]["jyotish"], jy_before)
+        self.assertFalse(ex["profile"]["modules"]["jyotish"].get("values"))
         bab = ex["profile"]["modules"]["babylonian"]
         self.assertEqual(bab["values"]["babylonian.input_level"], "date")
         g = outputs.gathered(ex["profile_loose"])
         self.assertEqual(g.get("babylonian.input_level"), "date")
-        self.assertIn("jyotish.lagna", g.keys)
+        self.assertNotIn("jyotish.lagna", g.keys)
         fired = {a["id"] for grp in ex["insights"]["groups"].values() for a in grp}
         self.assertIn("BAB-SKY", fired)
-        self.assertNotIn("NEXT-BABYLONIAN-TO-JYOTISH", fired)  # Jyotish is there
+        self.assertIn("NEXT-BABYLONIAN-TO-JYOTISH", fired)  # no Jyotish reading for this birth data
 
     def test_time_without_place(self):
         """A time with no place and no zone is stored; the reading is the date level."""

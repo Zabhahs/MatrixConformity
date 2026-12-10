@@ -75,6 +75,14 @@ class ProfileStore:
                 return None
             return s.snapshot(subject, as_of, strict=strict)
 
+    def stored(self, subject, module, oid):
+        """Whether an observation of `module` with id `oid` or `oid-<suffix>` is stored for subject."""
+        with self.open() as s:
+            return s.conn.execute(
+                "SELECT 1 FROM observation o JOIN subject s ON s.id = o.subject_id WHERE s.uid = ? AND o.module = ? "
+                "AND (o.uid = ? OR substr(o.uid, 1, ?) = ?) LIMIT 1",
+                (subject, module, oid, len(oid) + 1, oid + "-")).fetchone() is not None
+
     def has_subject(self, subject):
         with self.open() as s:
             return s.conn.execute("SELECT 1 FROM subject WHERE uid = ?", (subject,)).fetchone() is not None
@@ -90,11 +98,17 @@ def _finish(entry, module, sid, observed_at):
 
 
 # ---- adapters: runner answers -> each scorer's input -------------------------------------------
-def score_qcae(ans, filled, at):
+def _ptarousal(ans):
+    return {i.split(".", 1)[1]: a["answer"] for i, a in (ans.get("borderline_pas") or {}).items() if i.startswith("ptarousal.")}
+
+
+def score_qcae(ans, filled, at, earlier=None):
+    """earlier: answers from the account's earlier sessions ({exam: {item: {answer}}}); their
+    ptarousal answers are read when this session has none (the block is scored with QCAE)."""
     from qcae import scoring
     block = dict(filled.get("qcae") or {}, _at=at)
     resp = {"qcae": block}
-    pta = {i.split(".", 1)[1]: a["answer"] for i, a in (ans.get("borderline_pas") or {}).items() if i.startswith("ptarousal.")}
+    pta = _ptarousal(ans) or _ptarousal(earlier or {})
     if pta:
         resp["ptarousal"] = pta
     return scoring.score(resp, observed_at=at, source="in_app")
@@ -170,7 +184,7 @@ def score_pas(ans, filled, at, prior=None):
         if out[0] is None:
             return []
         out[0]["_keys_only"] = True
-    return out
+    return [e for e in out if e is not None]  # observe.score gives None for an input with nothing to score
 
 
 def score_anima_animus(ans, at):
@@ -219,27 +233,34 @@ class Pipeline:
     def consistency(self, responses, at):
         return ccheck.run(self.registry(), responses, at)
 
-    def run(self, subject, sid, ans, responses, at=None):
-        """ans: {exam: {item: {answer, ...}}} (runner ids); responses: consistency format.
-        -> {"consistency": result or None, "scored": [modules], "errors": {module: message}}"""
+    def run(self, subject, sid, ans, responses, at=None, earlier=None):
+        """ans: {exam: {item: {answer, ...}}} (runner ids); responses: consistency format; earlier:
+        answers from the account's earlier sessions that a scorer reads when this session lacks them.
+        -> {"consistency": result or None, "scored": [modules], "errors": {module: message}}
+        Idempotent per session for a given `at`: a stage whose observations are already stored (a
+        finish that was interrupted and is retried) is not scored again."""
         with mclog.run(sid), mclog.stage("pipeline.run", inp=ans, subject=subject) as st:
-            res = self._run(subject, sid, ans, responses, at)
+            res = self._run(subject, sid, ans, responses, at, earlier)
             st.set(out={"scored": res["scored"], "not_scored": sorted(res["errors"])})
             for m, e in sorted(res["errors"].items()):
                 st.warn("%s: %s" % (m, e))
             return res
 
-    def _run(self, subject, sid, ans, responses, at=None):
+    def _run(self, subject, sid, ans, responses, at=None, earlier=None):
         at = at or now_iso()
         scored, errors, check = [], {}, None
         if responses:
             check = mclog.call("pipeline.consistency", self.consistency, responses, at)
             check["observation"]["observation_id"] = "consistency-%s" % sid
-            self.store.append(subject, "consistency", _finish(json.loads(json.dumps(check)), "consistency", sid, at))
+            try:
+                if not self.store.stored(subject, "consistency", "consistency-%s" % sid):
+                    self.store.append(subject, "consistency", _finish(json.loads(json.dumps(check)), "consistency", sid, at))
+            except Exception as e:
+                errors["consistency"] = "%s: %s" % (type(e).__name__, e)
         filled = (check or {}).get("extra", {}).get("filled_responses", {})
         jobs = []
         if filled.get("qcae"):
-            jobs.append(("qcae", lambda: [score_qcae(ans, filled, at)]))
+            jobs.append(("qcae", lambda: [score_qcae(ans, filled, at, earlier)]))
         if filled.get("raadsr") and any(k.isdigit() for k in filled["raadsr"]):
             jobs.append(("raadsr", lambda: [score_raadsr(check, at)]))
         if filled.get("soir"):
@@ -249,8 +270,11 @@ class Pipeline:
         if "anima_animus" in ans or "type_modes" in ans:
             jobs.append(("anima_animus", lambda: [score_anima_animus(ans, at)]))
         for module, job in jobs:
+            if self.store.stored(subject, module, "%s-%s" % (module, sid)):
+                scored.append(module)  # stored by an earlier, interrupted finish of this session
+                continue
             try:
-                entries = mclog.call("pipeline.score." + module, job)
+                entries = [e for e in mclog.call("pipeline.score." + module, job) if e is not None]
             except Exception as e:  # one scorer's refusal does not lose the others
                 errors[module] = "%s: %s" % (type(e).__name__, e)
                 continue
@@ -267,7 +291,9 @@ class Pipeline:
             if entries:
                 scored.append(module)
         bl_taken = "borderline_pas" in ans
-        if bl_taken or (self.cfg.borderline_auto and scored and self._has(subject, "borderline")):
+        if self.store.stored(subject, "borderline", "borderline-%s" % sid):
+            scored.append("borderline")
+        elif bl_taken or (self.cfg.borderline_auto and scored and self._has(subject, "borderline")):
             try:
                 snap = self.store.snapshot(subject, None, strict=False) or {"as_of": at[:10], "modules": {}}
                 mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at)
@@ -300,7 +326,9 @@ class Pipeline:
         res = ccheck.explain(check, div_id, text)
         doc = json.loads(json.dumps(res))
         doc["observation"]["observed_at"] = now_iso()
-        self.store.append(subject, "consistency", _finish(doc, "consistency", "%s-x%d" % (sid, n), doc["observation"]["observed_at"]))
+        # a random tag: a divergence explained again is a new observation, not the n-th one again
+        xid = "%s-x%d-%s" % (sid, n, uuid.uuid4().hex[:8])
+        self.store.append(subject, "consistency", _finish(doc, "consistency", xid, doc["observation"]["observed_at"]))
         return res
 
     # ---- birth data -> subject.*, then the Babylonian reading and, with time and place, Jyotish ---
@@ -308,7 +336,7 @@ class Pipeline:
                   inp=lambda a, k: {"time_known": bool(a[2].get("time")), "place_known": a[2].get("lat") is not None}
                   if len(a) > 2 else None,
                   out=lambda r: {"chart": r["chart"].split(":", 1)[0], "chart_level": r["chart_level"]})
-    def birth(self, subject, b):
+    def birth(self, subject, b, engine_tz=None):
         """Stores the subject.birth.* take, then computes the readings: the Babylonian reading from
         whatever is given (date; date and zone; date and place; date, time and place), and Jyotish as
         well when the time and the place are known. The two complement each other (implementation_plan.md
@@ -318,7 +346,10 @@ class Pipeline:
                  "charts": the readings computed, leading first (e.g. ["jyotish", "babylonian"]),
                  "jyotish": "computed" | "not run: ...", "babylonian": "computed" | "not run: ..." | "failed: ..."}
         A Jyotish failure raises (the caller reports it; the Babylonian take is stored before it); a
-        Babylonian failure is returned in `babylonian`."""
+        Babylonian failure is returned in `babylonian`. b: the birth record (app.py put_birth); the
+        subject take carries every subject.birth.* key the record has, so it replaces earlier birth
+        data. engine_tz: the --tz for the engines when it differs from the IANA zone
+        (birthtime.engine_tz)."""
         at = now_iso()
         vals = {"subject.birth.date": b["date"]}
         for key, f in (("place", "place_name"), ("lat", "lat"), ("lon", "lon"), ("tz", "tz")):
@@ -326,17 +357,18 @@ class Pipeline:
                 vals["subject.birth." + key] = b[f]
         if b.get("time"):
             vals["subject.birth.time"] = b["time"]
-        if b.get("time_uncertainty_min") is not None:
-            vals["subject.birth.time_uncertainty_min"] = b["time_uncertainty_min"]
+        for k in ("time_uncertainty_min", "geonameid", "utc", "utc_offset", "offset_source", "time_check"):
+            if b.get(k) is not None:
+                vals["subject.birth." + k] = b[k]
         self.store.append(subject, "subject", {"observation": {"observation_id": "subject-birth-%s-%s" % (at, uuid.uuid4().hex[:8]), "observed_at": at,
                                                                "rater": "self", "source": "in_app", "instrument": "birth data"},
                                                "values": vals})
         place = b.get("lat") is not None and b.get("lon") is not None
-        bab, level = self._babylonian(subject, b, at)
+        bab, level = self._babylonian(subject, b, at, engine_tz)
         bab_ok = bab == "babylonian"
         bab_status = "computed" if bab_ok else bab
         if b.get("time") and place:
-            jy = self._jyotish(subject, b, at)
+            jy = self._jyotish(subject, b, at, engine_tz)
             ok = jy == "computed"
             charts = (["jyotish"] if ok else []) + (["babylonian"] if bab_ok else [])
             chart = charts[0] if charts else jy
@@ -348,14 +380,14 @@ class Pipeline:
         return {"chart": bab, "chart_level": level, "charts": ["babylonian"] if bab_ok else [], "jyotish": jy,
                 "babylonian": bab_status}
 
-    def _jyotish(self, subject, b, at):
+    def _jyotish(self, subject, b, at, engine_tz=None):
         if not (self.cfg.jyotish_drv and self.cfg.jyotish_ephe):
             return "not run: MC_JYOTISH_DRV and MC_JYOTISH_EPHE are not set"
         from jyotish.jyotish import main as jmain
         with tempfile.TemporaryDirectory() as d:
             out = os.path.join(d, "jyotish.json")
             args = ["--ephe", self.cfg.jyotish_ephe, "--drv", self.cfg.jyotish_drv, "--name", subject,
-                    "--local", "%s %s" % (b["date"], b["time"]), "--tz", b["tz"], "--lat", str(b["lat"]),
+                    "--local", "%s %s" % (b["date"], b["time"]), "--tz", engine_tz or b["tz"], "--lat", str(b["lat"]),
                     "--lon", str(b["lon"]), "--asof", at[:10], "--out", out]
             with contextlib.redirect_stdout(io.StringIO()):
                 jmain(args)
@@ -367,7 +399,7 @@ class Pipeline:
         self.store.ingest(doc, kind="jyotish", subject_id=subject, **opts)
         return "computed"
 
-    def _babylonian(self, subject, b, at):
+    def _babylonian(self, subject, b, at, engine_tz=None):
         """The Babylonian engine (docs/modules/babylonian.md) on what is given: --date, --tz when a zone
         is known, --lat/--lon with a place, --time with a zone or a place (with a place the full level;
         with a zone and no place the date level read at that instant). Ingested as kind "babylonian".
@@ -382,12 +414,12 @@ class Pipeline:
                 args = ["chart", "--name", subject, "--date", b["date"], "--drv", self.cfg.babylonian_drv, "--out", out]
                 if self.cfg.babylonian_ephe:
                     args += ["--ephe", self.cfg.babylonian_ephe]
-                if b.get("tz"):
-                    args += ["--tz", b["tz"]]
+                if engine_tz or b.get("tz"):
+                    args += ["--tz", engine_tz or b["tz"]]
                 place = b.get("lat") is not None and b.get("lon") is not None
                 if place:
                     args += ["--lat", str(b["lat"]), "--lon", str(b["lon"])]
-                if b.get("time") and (place or b.get("tz")):
+                if b.get("time") and (place or engine_tz or b.get("tz")):
                     args += ["--time", b["time"]]
                 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
                     bmain(args)
@@ -400,3 +432,21 @@ class Pipeline:
             lines = err.getvalue().strip().splitlines()
             return "failed: %s" % (lines[-1] if lines else e), None
         return "babylonian", doc.get("input_level")
+
+    def clear_chart(self, subject, module, reason):
+        """Birth data entered without a chart of `module` (jyotish or babylonian) computed for it (input
+        missing, engine not set up or failed): a take with no values becomes the current take, so the
+        reading of the earlier birth data is not shown as this one's. Nothing when there is none."""
+        cur = self._block(subject, module)
+        if not (cur and cur.get("values")):
+            return False
+        at = now_iso()
+        self.store.append(subject, module, {
+            "observation": {"observation_id": "%s-cleared-%s-%s" % (module, at, uuid.uuid4().hex[:8]), "observed_at": at,
+                            "rater": "computed", "source": "in_app", "instrument": "birth data",
+                            "%s_status" % module: reason[:200]},
+            "values": {}})
+        return True
+
+    def clear_jyotish(self, subject, reason):
+        return self.clear_chart(subject, "jyotish", reason)

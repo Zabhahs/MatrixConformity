@@ -313,8 +313,11 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
 - The Borderline composite is re-scored after any session once a profile has one.
 - `subject.birth.*` key names (`date`, `time`, `place`, `lat`, `lon`, `tz`,
   `time_uncertainty_min`, and `geonameid`, `utc`, `utc_offset`, `offset_source`, `time_check`).
-  The registry admits them through `subject.*`. The pipeline's birth take carries the first
-  group; the server adds the second (and the IANA `tz`) as key observations after it.
+  The registry admits them through `subject.*`. The pipeline's birth take carries every key the
+  entry has (a missing one is absent), so a new entry replaces the old one; a key that an earlier
+  version stored as a key observation gets a null key observation when the new entry lacks it. An
+  entry without a computed chart (time unknown, engine not set up or failed) stores a Jyotish take
+  with no values over an earlier chart.
 - The geocoder's first hit is used for a bare query; the UI should offer the candidates and send
   `{geonameid}`.
 - A non-existent local time is read with the offset before the change.
