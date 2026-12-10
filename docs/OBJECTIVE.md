@@ -149,8 +149,9 @@ schema and write-up generator.
     - about 50% of women with BPD also meet CPTSD;
     - about 8% of people with CPTSD also meet BPD;
     - about 60% of people with BPD have PTSD.
-- **Dimensional measurement literature:** DOI 10.1177/2167702618769560 (*Clinical
-  Psychological Science*). Not yet ingested: the publisher's site blocks automated access.
+- **Dimensional network model:** Southward & Cheavens (2018), *Clinical Psychological
+  Science*. Three core deficits (emotion dysregulation, interpersonal problems, self-identity
+  disturbance) and the centrality of 24 BPD features. See the module document.
 - **Method:** this module does not run its own test. It **synthesizes all other modules**
   (PAS levels, SOI-R, RAADS-R, QCAE empathy split, anima/animus stage, optional supplementary screeners) into:
   - a **continuous borderline-status coordinate** rather than a yes/no label, and
@@ -273,7 +274,7 @@ contributing weights, and the changes since the last snapshot.
 - PAS Foundation, "PAS Overview – Description of Model" (Gittinger): https://www.pasf.org/model1.php
 - Bollas, C. (1996). *Borderline Desire*. Int. Forum Psychoanal., 5:5-9: https://porquebollasenglish.wordpress.com/2025/09/25/borderline-desire/
 - BPD Foundation Australia, *Diagnostic Criteria* (DSM-5-TR, ICD-11, CPTSD): https://www.bpdfoundation.org.au/diagnostic-criteria.php
-- BPD dimensional measurement: https://doi.org/10.1177/2167702618769560 (pending full text)
+- Southward & Cheavens (2018), BPD feature network: https://doi.org/10.1177/2167702618769560 (free copy: PMC6402351)
 - Chow, P. & Jeffery, M. (2018). *The Reliability and Validity of the Anima-Animus Continuum Scale*. Education. https://eric.ed.gov/?id=EJ1171602
 - Singer-Loomis Type Deployment Inventory (Buros listing): https://marketplace.unl.edu/buros/singer-loomis-type-deployment-inventory.html
 - QCAE, Reniers et al. (2011), via EMERGE: https://emerge.ucsd.edu/r_3punmrvubfwa4xc/

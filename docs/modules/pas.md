@@ -44,8 +44,7 @@ Digit Symbol is read separately, as the overall quality of functioning.
 
 Only weighted Wechsler subtest scores are used. Every reading is the difference between a
 subtest score and the subject's **Normal Level (NL)**, a theoretical baseline thought to
-reflect innate capacity, "based on a theory-determined weighting system which is applied to
-certain of the subject's Wechsler subtest scores".
+reflect innate capacity. Its calculation is given under Normal Level below.
 
 ## Scoring rules
 
@@ -161,12 +160,61 @@ Modification only. Their outcomes differ by dimension.
   - "reading about behavior and reading speeches (or seeing) from the person. This method was
     used by Gittinger and his associates in intelligence work."
 
+## Normal Level
+
+Source: the earlier edition of the Wechsler page, https://www.pasf.org/wechsler.htm, section
+"Determining Normal Level".
+
+1. Omit the Vocabulary score if there is one.
+2. Rank the remaining ten weighted subtest scores from highest to lowest. Ties keep their
+   scores: 11, 11, 9, 9, 9, 8, 8, 7, 6, 5 stays as that list.
+3. Add together:
+
+| Term | Weight |
+|---|---|
+| 3rd ranked score | × 1 |
+| 4th ranked score | × 6 |
+| 5th ranked score | × 5 |
+| Similarities score | × 1 |
+| Information score | × 1 |
+
+4. Subtract the Digit Symbol score.
+5. Subtract 2.
+6. Divide by 13.
+
+**NL = (R3 + 6·R4 + 5·R5 + Similarities + Information − Digit Symbol − 2) ÷ 13**
+
+Subtract NL from each weighted subtest score to get the PAS deviation (ipsative) scores that
+the scoring rules above are applied to.
+
+The page lists steps 1–5 and then says "The result is the subject's Normal Level". It does
+not print step 6. The division by 13 (the sum of the weights) is confirmed by the worked
+cases on the site's own Case Studies page:
+
+| Case | Scores (DS, A, I, BD, S, C, PA, PC, OA, DSy) | Sum after step 5 | ÷ 13 | Published NL |
+|---|---|---|---|---|
+| 1 (WAIS) | 11, 15, 15, 11, 16, 17, 15, 12, 9, 13 | 196 | 15.08 | 15 |
+| 2 (WAIS) | 11, 3, 10, 7, 8, 9, 9, 9, 11, 9 | 116 | 8.92 | 8.9 |
+| 3 (WAIS-R) | 9, 9, 11, 14, 9, 12, 11, 12, 16, 9 | 148 | 11.38 | 11.5 |
+
+Cases 1 and 2 match exactly. Case 3 is 0.1 off.
+
+Background from the site:
+
+- Gittinger set Normal Level by judgment. "Saunders (Krauskopf & Saunders, 1994) has been
+  able to generate a formula to predict what Gittinger would say is the NL of a profile which
+  correlates +.89 with Gittinger's judgment."
+- "The book 'Personality and Ability' has a method of computing the Normal Level along with
+  the PAS formula. A modified method was developed shortly after the book was published. It
+  is described in the formula calculator in the members area." The site's change log calls
+  the later method NL2001.
+- Older examples in the PAS Foundation journal carry Gittinger's own NL values, which the
+  formula does not always reproduce (one example gives 10.6 where the formula gives 10.3).
+
 ## Not yet in hand
 
-- **The Normal Level formula.** The public pages describe it but do not give the weights.
-- **The PAS profile atlas** (`/pascalc/atlas/`) and the members' area on pasf.org. Both are
-  password-protected.
-- *Interaction of the PAS Dimensions* and the remaining public pages are still being mirrored.
+- **The NL2001 method** and the **PAS profile atlas** (`/pascalc/`), and the rest of the
+  members' area on pasf.org. All are password-protected.
 
 ## Profile dimensions
 
