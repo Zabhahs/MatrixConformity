@@ -1,0 +1,17 @@
+# rosecn.pdf
+
+Source: https://www.pasf.org/pubvideo/rosecn.pdf (OCR of a scanned document)
+
+---
+
+S>A A=S+/-1 A>S
+
+SUPPORTIVE | CONSERVATOR/ JTECHNOCRAT
+IDEALIST INTELLECTUAL
+
+LEADER/AIDE
+ORGANIZER/ OPERATOR
+__MANAGER
+
+FOLLOWER | CONTROLLER/
+RULE MAKER ENFORCER
