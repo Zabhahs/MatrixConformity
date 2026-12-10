@@ -15,6 +15,17 @@ scale and lists the related states, using the results of every other module.
   of Borderline Personality Disorder features: A network analysis. *Clinical Psychological
   Science, 6*(5), 685–703. https://doi.org/10.1177/2167702618769560. Free author manuscript:
   PMC6402351.
+- Zanarini, M. C., Parachini, E. A., Frankenburg, F. R., Holman, J. B., Hennen, J., Reich,
+  D. B., & Silk, K. R. (2003). Sexual relationship difficulties among borderline patients and
+  axis II comparison subjects. *Journal of Nervous and Mental Disease, 191*(7), 479–482.
+- Karan, E., Niesten, I. J., Frankenburg, F. R., Fitzmaurice, G. M., & Zanarini, M. C. (2016).
+  Prevalence and course of sexual relationship difficulties in recovered and non-recovered
+  patients with borderline personality disorder over 16 years of prospective follow-up.
+  *Personality and Mental Health, 10*(3), 232–243. Avoidance of sex is one of the two sexual
+  relationship difficulties studied; it is more common, and recurs more often, in
+  non-recovered patients.
+- Sansone, R. A., & Wiederman, M. W. (2009). Borderline personality symptomatology, casual
+  sexual relationships, and promiscuity. *Psychiatry (Edgmont), 6*(3), 36–40. PMC2719454.
 
 ## 1. Bollas: borderline desire
 
@@ -166,7 +177,7 @@ coordinate and vectors with and without it.
 | `pas.digit_symbol` | PAS: `pas.digit_symbol` | The "episodic" reading (the extreme scores) for mood swings. |
 | `pas.regression` | PAS: `pas.ei`, `pas.rf`, `pas.au` primitive against modification | Regression toward the Primitive pattern under stress. |
 | `soir.behavior` | SOI-R: `soir.behavior` | The sex area of DSM criterion 4 (impulsivity). |
-| `soir.desire_behavior_gap` | SOI-R: `soir.behavior` minus `soir.desire` | DSM criterion 4, sex area: hypersexuality and sociosexual behaviour that runs ahead of, or conflicts with, the subject's own sexual desire and needs. A positive gap (behaviour above desire) raises the criterion. |
+| `soir.desire_behavior_gap` | SOI-R: `soir.behavior` minus `soir.desire` | Both directions are borderline signs. **Behaviour above desire:** DSM criterion 4, sex area: hypersexuality and casual or promiscuous sex that runs ahead of the subject's own desire and needs (Sansone & Wiederman 2009). **Behaviour below desire:** avoidance of sex, a borderline sexual relationship difficulty (Zanarini et al. 2003; Karan et al. 2016), counted under the interpersonal-problems core deficit and stored as `borderline.sexual_avoidance`. |
 | `raadsr.social_relatedness` | RAADS-R: `raadsr.social_relatedness` | Autistic overlap and differential: social relatedness that can look like relational instability. |
 | `raadsr.sensory_motor` | RAADS-R: `raadsr.sensory_motor` | Autistic overlap and differential: sensory reactivity that can look like relational instability. |
 | `qcae.contagion_vs_perspective` | QCAE: `qcae.emotion_contagion` against `qcae.perspective_taking` | The empathy and intimacy axes. |
@@ -196,4 +207,4 @@ the value used (the source module's value, the fixed value, or none), under
 
 `borderline.coordinate`, `borderline.dsm.1` … `borderline.dsm.9`, `borderline.dsm.count`,
 `borderline.ampd.*`, `borderline.icd11.*`, `borderline.cptsd.*`, `borderline.bollas.*`, `borderline.features.*`,
-`borderline.states.*`, `borderline.feeds.<feed ID>.state`, `borderline.feeds.<feed ID>.value`
+`borderline.states.*`, `borderline.sexual_avoidance`, `borderline.feeds.<feed ID>.state`, `borderline.feeds.<feed ID>.value`
