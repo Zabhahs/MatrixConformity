@@ -51,6 +51,15 @@ def parse_offset(s):
     return z.utcoffset(None)
 
 
+def check_zone(tz):
+    """An IANA zone or a UTC offset (UTC+05:30), as the engines take it; BirthTimeError otherwise."""
+    try:
+        parse_tz(str(tz))
+    except Exception:
+        raise BirthTimeError("tz: an IANA time zone such as Europe/Paris, or a UTC offset such as UTC+05:30 (got %r)" % tz)
+    return tz
+
+
 def _iso(utc):
     return utc.strftime("%Y-%m-%dT%H:%MZ")
 

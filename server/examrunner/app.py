@@ -274,13 +274,24 @@ class App:
         fold = b.get("fold")
         if fold is not None and fold not in (0, 1):
             raise HTTPError(400, "fold: 0 (the earlier of a repeated hour) or 1 (the later)")
-        try:
-            pl = self._birth_place(b.get("place") or {})
-        except geo_mod.GeoError as e:
-            raise HTTPError(502, str(e))
-        tz = pl["tz"]
+        place = b.get("place")
+        if place in (None, {}):  # no place (D6): the date alone, or with a zone
+            pl, tz = None, b.get("tz") or None
+            if tz is not None:
+                try:
+                    birthtime.check_zone(tz)
+                except birthtime.BirthTimeError as e:
+                    raise HTTPError(400, str(e))
+        else:
+            if not isinstance(place, dict):
+                raise HTTPError(400, "place: {geonameid}, {query} or {name, lat, lon}, or null when unknown")
+            try:
+                pl = self._birth_place(place)
+            except geo_mod.GeoError as e:
+                raise HTTPError(502, str(e))
+            tz = pl["tz"]
         conv = {}
-        if t is not None:
+        if t is not None and (tz or b.get("utc_offset") not in (None, "")):
             try:
                 conv = birthtime.to_utc(b["date"], t, tz, utc_offset=b.get("utc_offset"), fold=fold)
             except birthtime.AmbiguousTime as e:
@@ -289,8 +300,9 @@ class App:
             except (birthtime.BirthTimeError, ValueError) as e:
                 raise HTTPError(400, str(e))
         unc = b.get("time_uncertainty_min")
-        rec = {"date": b["date"], "time": t, "time_uncertainty_min": unc, "place_name": pl["name"], "lat": pl["lat"],
-               "lon": pl["lon"], "tz": tz, "geocoder": pl.get("source"), "country_code": pl.get("country_code"),
+        pl = pl or {}
+        rec = {"date": b["date"], "time": t, "time_uncertainty_min": unc, "place_name": pl.get("name"), "lat": pl.get("lat"),
+               "lon": pl.get("lon"), "tz": tz, "geocoder": pl.get("source"), "country_code": pl.get("country_code"),
                "geonameid": pl.get("geonameid"), "utc": conv.get("utc"), "utc_offset": conv.get("utc_offset"),
                "offset_source": conv.get("offset_source"), "time_check": conv.get("time_check")}
         cols = ("date", "time", "time_uncertainty_min", "place_name", "lat", "lon", "tz", "geocoder", "country_code",
@@ -301,16 +313,17 @@ class App:
                    rec["geocoder"], rec["country_code"], now_iso(), rec["geonameid"], rec["utc"], rec["utc_offset"],
                    rec["offset_source"], rec["time_check"]))
         subject = req.account["subject_uid"]
-        # the engine gets the IANA zone for a plain reading, else the fixed offset that was applied
+        # the engines get the IANA zone for a plain reading, else the fixed offset that was applied
         run = dict(rec, tz=birthtime.engine_tz(tz, conv)) if conv else rec
         try:
-            jy = self.pipeline.birth(subject, run)
+            res = self.pipeline.birth(subject, run)
         except Exception as e:
-            jy = "failed: %s: %s" % (type(e).__name__, e)
+            res = {"chart": "failed: %s: %s" % (type(e).__name__, e), "chart_level": None}
         except SystemExit as e:  # the engine's argument checks exit
-            jy = "failed: %s" % e
+            res = {"chart": "failed: %s" % e, "chart_level": None}
+        res.setdefault("jyotish", res["chart"])
         self._birth_keys(subject, rec)
-        out = dict(rec, jyotish=jy)
+        out = dict(rec, chart=res["chart"], chart_level=res["chart_level"], jyotish=res["jyotish"])
         for k in ("shifted_time", "shifted_date", "candidates", "tzdata"):
             if k in conv:
                 out[k] = conv[k]
@@ -324,10 +337,12 @@ class App:
         def meta(key=""):
             return {"observation_id": "subject-birth%s-%s-%s" % (key, at, tag), "observed_at": at, "rater": "self",
                     "source": "in_app", "instrument": "birth data"}
-        vals = {"subject.birth.tz": rec["tz"]}
-        for k in ("geonameid", "utc", "utc_offset", "offset_source", "time_check"):
+        vals = {}
+        for k in ("tz", "geonameid", "utc", "utc_offset", "offset_source", "time_check"):
             if rec.get(k) is not None:
                 vals["subject.birth." + k] = rec[k]
+        if not vals:
+            return
         if hasattr(self.store, "append_keys"):
             self.store.append_keys(subject, "subject", [(k, v, meta("-" + k.rsplit(".", 1)[1])) for k, v in vals.items()])
         else:

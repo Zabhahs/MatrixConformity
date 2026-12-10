@@ -98,9 +98,16 @@
   });
 
   // ---- birth data --------------------------------------------------------------------------------
+  var CHART_LEVEL = { date: "date only", date_place: "date and place", full: "date, time and place" };
+  function chartLabel(b) {  // the PUT response: chart "jyotish" | "babylonian" | "not run: …" | "failed: …"
+    if (b.chart === "jyotish") return "Jyotish";
+    if (b.chart === "babylonian") return "Babylonian (" + (CHART_LEVEL[b.chart_level] || b.chart_level) + ")";
+    return b.chart || b.jyotish;
+  }
   function birthKv(b) {
-    var rows = [["Date", b.date], ["Time", b.time || "unknown"], ["Place", b.place_name], ["Time zone", b.tz],
-      ["UTC", b.utc], ["Clock check", b.time_check], ["Chart", b.jyotish]];
+    var rows = [["Date", b.date], ["Time", b.time || "unknown"], ["Place", b.place_name || (b.date ? "unknown" : null)], ["Time zone", b.tz],
+      ["UTC", b.utc], ["Clock check", b.time_check], ["Chart", chartLabel(b)]];
+    if (b.chart && b.chart !== "jyotish") rows.push(["Jyotish", b.jyotish]);
     if (b.shifted_time) rows.push(["Read as", b.shifted_time]);
     $("#birthKv").innerHTML = rows.filter(function (r) { return r[1] != null && r[1] !== ""; })
       .map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
@@ -113,7 +120,7 @@
       var b = r.data; birthKv(b);
       $("#bDate").value = b.date || ""; $("#bTime").value = b.time || ""; $("#bNoTime").checked = !b.time;
       if (b.time_uncertainty_min != null) $("#bUnc").value = String(b.time_uncertainty_min);
-      $("#bPlace").value = b.place_name || "";
+      $("#bPlace").value = b.place_name || ""; $("#bNoPlace").checked = b.lat == null && !b.place_name;
       placePick = b.geonameid ? { geonameid: b.geonameid } : (b.lat != null ? { lat: b.lat, lon: b.lon, name: b.place_name } : null);
     });
   };
@@ -142,9 +149,10 @@
     }, 250);
   });
   $("#birthForm").addEventListener("submit", function () {
-    var noTime = $("#bNoTime").checked, body = {
+    var noTime = $("#bNoTime").checked, placeText = $("#bPlace").value.trim(), body = {
       date: $("#bDate").value, time: noTime || !$("#bTime").value ? null : $("#bTime").value,
-      place: placePick || { query: $("#bPlace").value.trim() }
+      // the place is optional: without it (or without the time) the server computes the Babylonian reading
+      place: $("#bNoPlace").checked ? null : (placePick || (placeText ? { query: placeText } : null))
     };
     if (body.time) body.time_uncertainty_min = +$("#bUnc").value;
     if (foldPick != null) body.fold = foldPick;
@@ -159,7 +167,7 @@
       }
       if (!r.ok) { $("#birthErr").textContent = errText(r); return; }
       foldPick = null; birthKv(r.data); if (me) me.birth_data = true;
-      toast("Birth data saved.");
+      toast("Birth data saved. Chart: " + chartLabel(r.data) + ".");
     });
   });
 

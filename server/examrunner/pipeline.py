@@ -303,12 +303,22 @@ class Pipeline:
         self.store.append(subject, "consistency", _finish(doc, "consistency", "%s-x%d" % (sid, n), doc["observation"]["observed_at"]))
         return res
 
-    # ---- birth data -> subject.* and Jyotish -------------------------------------------------------
-    @mclog.traced("pipeline.birth", arg=None, inp=lambda a, k: {"time_known": bool(a[2].get("time")) if len(a) > 2 else None})
+    # ---- birth data -> subject.*, then Jyotish or the Babylonian reading --------------------------
+    @mclog.traced("pipeline.birth", arg=None,
+                  inp=lambda a, k: {"time_known": bool(a[2].get("time")), "place_known": a[2].get("lat") is not None}
+                  if len(a) > 2 else None,
+                  out=lambda r: {"chart": r["chart"].split(":", 1)[0], "chart_level": r["chart_level"]})
     def birth(self, subject, b):
+        """Stores the subject.birth.* take, then computes a chart: Jyotish when the time and the place
+        are known, else the Babylonian reading from what is given (date; date and zone; date and place).
+        -> {"chart": "jyotish" | "babylonian" | "not run: ..." | "failed: ...",
+            "chart_level": "full" | "date" | "date_place" | None, "jyotish": "computed" | "not run: ..."}
+        A Jyotish failure raises (the caller reports it); a Babylonian failure is returned in `chart`."""
         at = now_iso()
-        vals = {"subject.birth.date": b["date"], "subject.birth.place": b["place_name"],
-                "subject.birth.lat": b["lat"], "subject.birth.lon": b["lon"], "subject.birth.tz": b["tz"]}
+        vals = {"subject.birth.date": b["date"]}
+        for key, f in (("place", "place_name"), ("lat", "lat"), ("lon", "lon"), ("tz", "tz")):
+            if b.get(f) is not None:
+                vals["subject.birth." + key] = b[f]
         if b.get("time"):
             vals["subject.birth.time"] = b["time"]
         if b.get("time_uncertainty_min") is not None:
@@ -316,8 +326,18 @@ class Pipeline:
         self.store.append(subject, "subject", {"observation": {"observation_id": "subject-birth-%s-%s" % (at, uuid.uuid4().hex[:8]), "observed_at": at,
                                                                "rater": "self", "source": "in_app", "instrument": "birth data"},
                                                "values": vals})
-        if not b.get("time"):
-            return "not run: birth time unknown"
+        place = b.get("lat") is not None and b.get("lon") is not None
+        if b.get("time") and place:
+            jy = self._jyotish(subject, b, at)
+            ok = jy == "computed"
+            return {"chart": "jyotish" if ok else jy, "chart_level": "full" if ok else None, "jyotish": jy}
+        why = ("birth time and place unknown" if not (b.get("time") or place)
+               else "birth time unknown" if not b.get("time") else "birth place unknown")
+        chart, level = self._babylonian(subject, b, at)
+        jy = "not run: %s" % why + ("; Babylonian reading computed" if chart == "babylonian" else "")
+        return {"chart": chart, "chart_level": level, "jyotish": jy}
+
+    def _jyotish(self, subject, b, at):
         if not (self.cfg.jyotish_drv and self.cfg.jyotish_ephe):
             return "not run: MC_JYOTISH_DRV and MC_JYOTISH_EPHE are not set"
         from jyotish.jyotish import main as jmain
@@ -335,3 +355,35 @@ class Pipeline:
             opts["uncertainty_min"] = b["time_uncertainty_min"]
         self.store.ingest(doc, kind="jyotish", subject_id=subject, **opts)
         return "computed"
+
+    def _babylonian(self, subject, b, at):
+        """The Babylonian engine (docs/modules/babylonian.md) on what is given: --date, --tz when a zone
+        is known, --lat/--lon with a place, --time with a zone and no place (the date level read at that
+        instant). Ingested as kind "babylonian". -> (chart status, input level or None)."""
+        if not self.cfg.babylonian_drv:
+            return "not run: MC_BABYLONIAN_DRV is not set", None
+        from babylonian.cli import main as bmain
+        err = io.StringIO()
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                out = os.path.join(d, "babylonian.json")
+                args = ["chart", "--name", subject, "--date", b["date"], "--drv", self.cfg.babylonian_drv, "--out", out]
+                if self.cfg.babylonian_ephe:
+                    args += ["--ephe", self.cfg.babylonian_ephe]
+                if b.get("tz"):
+                    args += ["--tz", b["tz"]]
+                if b.get("lat") is not None and b.get("lon") is not None:
+                    args += ["--lat", str(b["lat"]), "--lon", str(b["lon"])]
+                elif b.get("time") and b.get("tz"):
+                    args += ["--time", b["time"]]
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                    bmain(args)
+                with open(out, encoding="utf-8") as f:
+                    doc = json.load(f)
+            self.store.ingest(doc, kind="babylonian", subject_id=subject, observed_at=at)
+        except Exception as e:
+            return "failed: %s: %s" % (type(e).__name__, e), None
+        except SystemExit as e:  # the engine's argument checks exit (argparse writes the reason to stderr)
+            lines = err.getvalue().strip().splitlines()
+            return "failed: %s" % (lines[-1] if lines else e), None
+        return "babylonian", doc.get("input_level")

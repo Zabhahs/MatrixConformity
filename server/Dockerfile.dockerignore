@@ -4,4 +4,5 @@
 .git
 modules/intake/tests
 modules/jyotish/build
+modules/babylonian/build
 server/data

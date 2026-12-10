@@ -23,4 +23,12 @@ if [ -x "$REPO/modules/jyotish/build/drv" ]; then
   export MC_JYOTISH_DRV="${MC_JYOTISH_DRV:-$REPO/modules/jyotish/build/drv}"
   export MC_JYOTISH_EPHE="${MC_JYOTISH_EPHE:-$REPO/modules/astrofait}"
 fi
+# Babylonian reading (births without a time or a place): its driver from the same sources.
+if [ ! -x "$REPO/modules/babylonian/build/drv_bab" ] && command -v g++ >/dev/null; then
+  bash "$REPO/modules/babylonian/build.sh" >/dev/null || echo "Babylonian driver build failed; date-only readings are off" >&2
+fi
+if [ -x "$REPO/modules/babylonian/build/drv_bab" ]; then
+  export MC_BABYLONIAN_DRV="${MC_BABYLONIAN_DRV:-$REPO/modules/babylonian/build/drv_bab}"
+  export MC_BABYLONIAN_EPHE="${MC_BABYLONIAN_EPHE:-${MC_JYOTISH_EPHE:-$REPO/modules/astrofait}}"
+fi
 exec python3 -m examrunner serve
