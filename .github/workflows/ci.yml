@@ -100,6 +100,7 @@ jobs:
         run: |
           bash visualizer/astrofait/build.sh
           python -m unittest discover -s visualizer/astrofait/tests -t . -v
+          python -m visualizer.astrofait.glyphs --check
       - name: Exam runner backend (end to end, dev login, offline geocoder, Jyotish stub, real chart sphere)
         working-directory: server
         run: |

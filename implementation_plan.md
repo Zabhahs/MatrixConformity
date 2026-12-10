@@ -213,3 +213,44 @@ above the land, `moon` / `earth` on those discs (the app maps both to the Sky ch
 | A. Renderer | `modules/visualizer/renderer/{renderer.js,geometry.js,gl.js,embed.js,index.html,headless_check.cjs,screens/}`, `modules/visualizer/shaders/*` |
 | B. Glyphs, data, docs | `modules/visualizer/astrofait/*`, `modules/visualizer/{resolver,maps,schema}/*`, `modules/visualizer/renderer/scenes/*`, `server/*`, `docs/visualizer/*`, `docs/ARCHITECTURE.md` |
 | C. App | `ui/prototype/*`, `docs/ui/*` |
+
+## Phase 2 amendment: the Eye-moon and the palette (owner, 2026-12-10)
+
+The owner supplied four film frames as colour and aesthetic direction (kept out of the repository; described
+here in words). Everything is drawn originally; no frame is traced or copied.
+
+- **The Eye-moon replaces the Earth (the Mystic Moon).** A vast pale moon, about 16° across, hanging low in the
+  sky. It is washed into the daylight blue like the daytime Moon: powder blue-white, very low contrast, and it
+  dissolves into the haze at its lower edge. Its face is engraved, as if cut into stone: great sweeping bands
+  like armillary rings crossing it, fine filigree, and one large almond-shaped eye. The engraving is a shade
+  lighter and a shade darker than the face, readable only up close. At night it glows faintly silver-blue
+  against the stars. Lit by the real Sun; the real Moon stays small at its true place.
+- **Day palette: cobalt.** Saturated ultramarine at the zenith fading to a pale cyan-white haze at the
+  horizon, with soft white cloud banks low down.
+- **Golden hour: a red sun in an amber sky.** The Sun becomes a huge red disc. The sky is orange and amber, with
+  dark clouds rimmed in gold, a green-yellow glow near the horizon and the land in dark silhouette.
+- **Night: slate teal.** The gloam is slate blue-teal rather than black, the stone is slate with dusky
+  rose-brown accents, and the dome glows gold over it.
+
+| key | day | golden | night |
+|---|---|---|---|
+| sky_zenith | #1d4fb4 | #6a2a1e | #050a14 |
+| sky_horizon | #a8c8e4 | #f0a040 | #2a4452 |
+| fog_near | #6d8fb0 | #5a3a2a | #1a2c34 |
+| fog_mid | #8fb0d0 | #a8603a | #2e4a56 |
+| fog_far | #c4d8ea | #f2b060 | #3d5b6e |
+| ambient_sky | #7fa6d6 | #c87848 | #2a4250 |
+| ambient_ground | #2a2c26 | #2a1610 | #0c1012 |
+| key_colour | #fff4e6 | #ff6a2a | #a8c0d8 |
+| key_intensity | 2.2 | 2.0 | 0.35 |
+| bloom_strength | 0.35 | 0.55 | 0.65 |
+| rays_strength | 0.4 | 1.0 | 0.8 |
+| exposure | -0.3 | -0.2 | 0.0 |
+| figure_exposure | 0.6 | 0.75 | 1.0 |
+| star_visibility | 0 | 0.15 | 1 |
+| sun_disc_colour | #fff8e8 | #d8301e | (below the horizon) |
+| sun_diameter_deg | 1.5 | 8 | |
+
+`style.sky_bodies` becomes: `moon_diameter_deg` 3.0, `eye_moon_diameter_deg` 16, `eye_moon_offset_deg`
+[-14, 6] (from the real Moon, +x right, +y up), `eye_moon_colour` #a8c4e6, `eye_moon_engraving` 0.12 (contrast
+of the engraving), `day_fade` 0.6. The `earth_*` keys go. `regionAt` returns `eye_moon` in place of `earth`.
