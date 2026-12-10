@@ -9,6 +9,9 @@ Used by:
 
 - `modules/jyotish/build.sh`: compiles the ephemeris driver from `swe*.cpp` / `swe*.h`.
 - `modules/jyotish/jyotish.py`: reads the `.se1` files from here by default (`--ephe`).
+- `modules/babylonian/build.sh`: compiles the Babylonian driver (`drv_bab`) from the same `swe*.cpp` /
+  `swe*.h`, and copies `sefstars.txt` beside it with one star added; `python -m babylonian` reads the
+  `.se1` files from here by default.
 - `modules/visualizer/astrofait/render.sh`: builds headless Astrolog for the armillary render.
 - `.devcontainer/post-create.sh`, `server/run.sh`, CI.
 

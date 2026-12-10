@@ -1,0 +1,40 @@
+{
+ "_about": "The four lands of the Enūma Anu Enlil eclipse omens and the month scheme that assigns an eclipse to a land. Source: docs/research/babylonian-sky/alexander.md 4 (Koch-Westenholz 1995; Brown 2000; Jastrow; from search extracts, tagged [S] there). The other schemes (quadrant of the disk, shadow direction, day, watch) are recorded there and not used by the engine.",
+ "lands": [
+  {
+   "key": "Akkad",
+   "gloss": "Babylonia",
+   "months": [
+    1,
+    5,
+    9
+   ]
+  },
+  {
+   "key": "Elam",
+   "months": [
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "key": "Amurru",
+   "gloss": "the West(land)",
+   "months": [
+    3,
+    7,
+    11
+   ]
+  },
+  {
+   "key": "Subartu",
+   "months": [
+    4,
+    8,
+    12
+   ]
+  }
+ ],
+ "status": "sourced"
+}

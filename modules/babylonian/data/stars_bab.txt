@@ -1,0 +1,14 @@
+# stars_bab.txt: the Normal Star missing from AstroFAIT's sefstars.txt, in the same record format
+# (see the header of modules/astrofait/sefstars.txt). build.sh appends it to a copy of sefstars.txt
+# beside the driver (build/sefstars.txt), which the driver reads before the AstroFAIT directory.
+#
+# theta Cancri (HIP 41822, HR 3357, BD +18 1963), Normal Star no. 14 of Sachs-Hunger, Diaries I 17-19:
+# "Crab's front star to the south" (docs/research/babylonian-sky/horoscopes.md 5.1).
+# Values from https://en.wikipedia.org/wiki/Theta_Cancri (starbox, fetched 2026-12-10):
+#   RA 08h31m35.730s, Dec +18 05' 39.91" (J2000.0 / ICRS, given there from Gaia DR3)
+#   proper motion RA -59.639 mas/yr, Dec -56.615 mas/yr (Gaia DR3)
+#   radial velocity +44.47 km/s (de Bruijne & Eilers 2012)
+#   parallax 7.5577 mas (Gaia DR3)
+#   V magnitude 5.323 (1966 photometry cited there)
+# The traditional-name field is empty, as for eta Cancri in sefstars.txt; search with ",thCnc".
+             ,thCnc,ICRS,08,31,35.730,+18,05,39.91,-59.639,-56.615,44.47,7.5577,5.323, 18, 1963

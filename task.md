@@ -1,7 +1,7 @@
 # Babylonian sky backup — checklist (see implementation_plan.md)
 
 - [x] Phase 0 research reports and plan (`docs/research/babylonian-sky/`)
-- [/] Phase 1 engine and driver (`modules/babylonian/`, swehel.cpp, stub, tests, CI)
+- [x] Phase 1 (heliacal: arcus-visionis rule; swehel.cpp blocked, see D2) engine and driver (`modules/babylonian/`, swehel.cpp, stub, tests, CI)
 - [x] Phase 2 profile, structure, descent (schema, axes, ingest, export, tree, gather, fidelity, samples)
 - [ ] Phase 3 server and UI (pipeline, put_birth date-only, tests, live.js)
 - [ ] Phase 4 visualizer (jy.py, sky, familiar, renderer)

@@ -72,6 +72,12 @@ jobs:
       - name: Jyotish engine tests (stub driver)
         working-directory: modules
         run: python -m unittest discover -s jyotish/tests -t . -v
+      - name: Babylonian engine tests (stub driver)
+        working-directory: modules
+        run: python -m unittest discover -s babylonian/tests -t . -v
+      - name: Armillary sphere generator tests
+        working-directory: modules/visualizer/astrofait
+        run: python -m unittest test_sphere -v
       - name: Exam definitions
         working-directory: modules
         run: |
@@ -139,7 +145,7 @@ jobs:
           MC_LOG_LEVEL: DEBUG
           MC_LOG_FILE: ${{ runner.temp }}/mc-log.jsonl
         run: |
-          (cd modules && for s in consistency qcae soir raadsr anima_animus pas borderline descent insights writeup visualizer/resolver; do python -m unittest discover -s $s/tests -t . || exit 1; done)
+          (cd modules && for s in consistency qcae soir raadsr anima_animus pas borderline descent insights writeup visualizer/resolver babylonian; do python -m unittest discover -s $s/tests -t . || exit 1; done)
           (cd modules/profile && python -m unittest discover -s uprofile/tests -t .)
           (cd server && python -m unittest discover -s tests -t .)
           python -c "import json,sys; n=sum(1 for l in open(sys.argv[1]) if json.loads(l)['stage']); print(n, 'log records')" "$RUNNER_TEMP/mc-log.jsonl"
@@ -167,10 +173,12 @@ jobs:
           pip install "psycopg[binary]" -r server/requirements.txt
           (cd modules/profile && python -m unittest uprofile.tests.test_durable -v)
           (cd server && python -m unittest tests.test_storage -v)
-      - name: Codespaces setup (.devcontainer/post-create.sh) and the real Jyotish driver
+      - name: Codespaces setup (.devcontainer/post-create.sh) and the real Jyotish and Babylonian drivers
         run: |
           mkdir -p "$RUNNER_TEMP/cs-data"
           cp ~/.cache/geonames/geonames.sqlite "$RUNNER_TEMP/cs-data/"
           MC_DATA_DIR="$RUNNER_TEMP/cs-data" bash .devcontainer/post-create.sh
           bash -n .devcontainer/start.sh
+          bash modules/babylonian/build.sh
           cd modules && python -m unittest discover -s jyotish/tests -t . -v
+          python -m unittest discover -s babylonian/tests -t . -v
