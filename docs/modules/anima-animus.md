@@ -13,7 +13,8 @@
 
 - Routing research: [../research/anima-animus-routing.md](../research/anima-animus-routing.md)
   (Jung CW 6, 9i, 9ii, 13; Emma Jung; Hillman; Young-Eisendrath; Colman; Walker; Hopcke;
-  Kulkarni; McKenzie; Marsman; Gullì; Dietze, Schredl & Gisch 2024).
+  Kulkarni; McKenzie; Marsman; Gullì; Taxidis; Goss; Dietze, Schredl & Gisch 2024). Full texts
+  read: Gullì 2014, McKenzie 2016, Taxidis 2024, Goss 2012 (commentary text).
 
 In Jung's model the anima is the contrasexual figure in a man and the animus is the
 contrasexual figure in a woman, and the figure exists to compensate the conscious attitude
@@ -36,7 +37,7 @@ The module computes three figure determinations, stores each, and derives the op
 
 | Determination | Rule |
 |---|---|
-| **Classical** | Opposite of `sex_at_birth`: male → anima, female → animus, intersex or unknown → undetermined. (Jung; Emma Jung; von Franz.) |
+| **Classical** | Opposite of `sex_at_birth`: male → anima, female → animus, intersex or unknown → undetermined. (Jung; Emma Jung; von Franz; Goss; Gullì.) |
 | **Compensatory** | Opposite of the conscious gender position: masculine → anima, feminine → animus, no single position → both. (Jung CW 6 and CW 9ii; Young-Eisendrath; Colman.) |
 | **Eros** | Gender of the desired partner: men → animus, women → anima, both → both (weighted by the two attraction values), none → none. (Walker's Double; Hopcke.) |
 
@@ -58,7 +59,8 @@ polarity and gender identity are missing, `sex_at_birth` is used and the basis i
 The compensatory figure follows the conscious attitude when compliance crosses the neutral
 band, so a non-conforming subject's compensatory figure flips. *(Proposed, pending owner
 ratification: the identity-anchored school, Young-Eisendrath and Colman, keeps it opposite to
-gender identity and lets compliance change only degree.)*
+gender identity and lets compliance change only degree; Goss and the Ulanovs, quoted in
+Taxidis, likewise read a male subject's conscious femininity as anima.)*
 
 | Case | Classical | Compensatory | Eros | Operative |
 |---|---|---|---|---|
