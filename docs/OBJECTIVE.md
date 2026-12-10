@@ -108,6 +108,36 @@ schema and write-up generator.
   - **The "vertiginous self":** living on the edge, with catastrophe experienced as enlivening.
 - **PAS bridge:** Bollas's turbulence and fragmentation map naturally onto PAS stress
   dynamics, where the Contact layer collapses and repressed Compensation breaks through.
+- **Clinical criteria as dimensions** (source: BPD Foundation, *Diagnostic Criteria*,
+  https://www.bpdfoundation.org.au/diagnostic-criteria.php). Each criterion becomes its own
+  continuous severity axis. The DSM yes/no rule of "5 or more" is still reported, but only as
+  one reading of the vector.
+  - **DSM-5-TR, the nine BPD criteria:**
+    1. frantic avoidance of real or imagined abandonment;
+    2. unstable, intense relationships that swing between idealization and devaluation;
+    3. identity disturbance;
+    4. self-damaging impulsivity in two or more areas;
+    5. recurrent suicidal or self-harm behaviour;
+    6. affective instability from marked mood reactivity;
+    7. chronic emptiness;
+    8. inappropriate, intense anger;
+    9. transient stress-related paranoia or dissociation.
+  - **DSM-5 Alternative Model (Section III):**
+    - **Criterion A:** functioning in identity, self-direction, empathy and intimacy.
+    - **Criterion B:** maladaptive traits in Negative Affectivity, Antagonism and
+      Disinhibition.
+  - **ICD-11:** a personality-disorder severity scale built from self-functioning (identity,
+    self-worth, accuracy of self-view, self-direction) and interpersonal functioning. The
+    **Borderline pattern** is a trait qualifier on top of that severity.
+  - **ICD-11 Complex PTSD:** the PTSD core plus three disturbance axes: affect
+    dysregulation, negative self-concept (shame, worthlessness) and relational difficulty.
+    These axes overlap with BPD and are kept as separate dimensions.
+  - **Comorbidity priors for the state vector:**
+    - about 50% of women with BPD also meet CPTSD;
+    - about 8% of people with CPTSD also meet BPD;
+    - about 60% of people with BPD have PTSD.
+- **Dimensional measurement literature:** DOI 10.1177/2167702618769560 (*Clinical
+  Psychological Science*). Not yet ingested: the publisher's site blocks automated access.
 - **Method:** this module does not run its own test. It **synthesizes all other modules**
   (PAS levels, SOI-R, RAADS-R, anima/animus stage, optional supplementary screeners) into:
   - a **continuous borderline-status coordinate** rather than a yes/no label, and
@@ -186,4 +216,6 @@ contributing weights, and the changes since the last snapshot.
   International, 1986. CIA-RDP96-00789R002200010001-6.
 - PAS Foundation, "PAS Overview – Description of Model" (Gittinger): https://www.pasf.org/model1.php
 - Bollas, C. (1996). *Borderline Desire*. Int. Forum Psychoanal., 5:5-9: https://porquebollasenglish.wordpress.com/2025/09/25/borderline-desire/
+- BPD Foundation Australia, *Diagnostic Criteria* (DSM-5-TR, ICD-11, CPTSD): https://www.bpdfoundation.org.au/diagnostic-criteria.php
+- BPD dimensional measurement: https://doi.org/10.1177/2167702618769560 (pending full text)
 - AstroFAIT: `zabhahs/astrofait` (Astrolog 7.80 + Swiss Ephemeris)
