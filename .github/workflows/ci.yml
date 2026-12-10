@@ -100,3 +100,37 @@ jobs:
         run: |
           pip install -r requirements.txt
           python -m unittest discover -s tests -t . -v
+      - name: Visualizer resolver (scene.json from a profile)
+        working-directory: modules
+        run: |
+          python -m unittest discover -s visualizer/resolver/tests -t . -v
+          python -m visualizer.resolver resolve --profile visualizer/samples/sample_full.json --validate > /dev/null
+          python -m visualizer.resolver resolve --profile visualizer/samples/sample_jyotish_only.json --validate > /dev/null
+      - name: GeoNames cache key (monthly)
+        id: geonames-key
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - name: GeoNames place database (cache)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/geonames
+          key: geonames-cities1000-${{ steps.geonames-key.outputs.month }}-${{ hashFiles('server/examrunner/geonames_import.py') }}
+      - name: GeoNames place database (full cities1000 build, smoke search)
+        working-directory: server
+        run: |
+          pip install -r requirements.txt
+          mkdir -p ~/.cache/geonames
+          test -f ~/.cache/geonames/geonames.sqlite || python -m examrunner.geonames_import build --db ~/.cache/geonames/geonames.sqlite
+          ls -l ~/.cache/geonames/geonames.sqlite
+          python - <<'PY'
+          import os
+          import examrunner
+          from examrunner.geo import GeoNamesLocal
+          g = GeoNamesLocal(os.path.expanduser("~/.cache/geonames/geonames.sqlite"))
+          top = lambda q: g.search(q, limit=1)[0]
+          assert top("Paris")["geonameid"] == 2988507, top("Paris")
+          assert top("Paris, Texas")["tz"] == "America/Chicago", top("Paris, Texas")
+          assert top("Bombay")["tz"] == "Asia/Kolkata", top("Bombay")
+          assert top("zurich")["country_code"] == "CH", top("zurich")
+          for q in ("Springfield, MA", "London, Ontario", "Köln", "sao paulo"):
+              print(q, "->", top(q)["name"])
+          PY

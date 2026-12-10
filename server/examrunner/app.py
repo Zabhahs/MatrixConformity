@@ -10,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import writeup
 
+from . import birthtime
 from . import geo as geo_mod
 from . import outputs
 from .config import Config
@@ -22,9 +23,9 @@ MAX_BODY = 256 * 1024
 
 
 class HTTPError(Exception):
-    def __init__(self, status, message):
+    def __init__(self, status, message, **extra):
         super().__init__(message)
-        self.status, self.message = status, message
+        self.status, self.message, self.extra = status, message, extra
 
 
 def _hash(token):
@@ -168,7 +169,11 @@ class App:
         if not q:
             raise HTTPError(400, "q is required")
         try:
-            return 200, {"results": self.geo.search(q)}
+            limit = max(1, min(20, int(req.query.get("limit") or 8)))
+        except ValueError:
+            raise HTTPError(400, "limit: a number from 1 to 20")
+        try:
+            return 200, {"results": self.geo.search(q, limit=limit)}
         except geo_mod.GeoError as e:
             raise HTTPError(502, str(e))
 
@@ -177,6 +182,34 @@ class App:
         if row is None:
             raise HTTPError(404, "no birth data yet")
         return 200, {k: row[k] for k in row.keys() if k != "account_id"}
+
+    def _birth_place(self, place):
+        """{geonameid} | {query} | {lat, lon, name?} -> a place with its IANA zone."""
+        if place.get("geonameid") is not None:
+            if not hasattr(self.geo, "get"):
+                raise HTTPError(400, "place.geonameid needs the geonames geocoder")
+            pl = self.geo.get(place["geonameid"])
+            if pl is None:
+                raise HTTPError(422, "no place with geonameid %r" % place["geonameid"])
+        elif place.get("lat") is not None and place.get("lon") is not None:
+            try:
+                lat, lon = float(place["lat"]), float(place["lon"])
+            except (TypeError, ValueError):
+                raise HTTPError(400, "place.lat and place.lon must be numbers")
+            if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                raise HTTPError(400, "place.lat / place.lon out of range")
+            pl = {"name": place.get("name") or "%.4f, %.4f" % (lat, lon), "lat": lat, "lon": lon,
+                  "country_code": place.get("country_code"), "tz": None, "source": "given"}
+        elif place.get("query"):
+            hits = self.geo.search(place["query"], limit=1)
+            if not hits:
+                raise HTTPError(422, "no place found for %r" % place["query"])
+            pl = hits[0]
+        else:
+            raise HTTPError(400, "place: {geonameid}, {query} or {name, lat, lon}")
+        if not pl.get("tz"):  # coordinates entered directly or by map pin, or a vendor geocoder's hit
+            pl = dict(pl, tz=self.tz.zone(pl))
+        return pl
 
     def put_birth(self, req):
         b = req.body
@@ -187,33 +220,66 @@ class App:
         t = b.get("time")
         if t is not None and not re.match(r"^\d{2}:\d{2}$", str(t)):
             raise HTTPError(400, "time: HH:MM (local clock at the birth place), or null when unknown")
-        place = b.get("place") or {}
+        fold = b.get("fold")
+        if fold is not None and fold not in (0, 1):
+            raise HTTPError(400, "fold: 0 (the earlier of a repeated hour) or 1 (the later)")
         try:
-            if place.get("lat") is not None and place.get("lon") is not None:
-                pl = {"name": place.get("name"), "lat": float(place["lat"]), "lon": float(place["lon"]),
-                      "country_code": place.get("country_code"), "tz": None, "source": "given"}
-            elif place.get("query"):
-                hits = self.geo.search(place["query"], limit=1)
-                if not hits:
-                    raise HTTPError(422, "no place found for %r" % place["query"])
-                pl = hits[0]
-            else:
-                raise HTTPError(400, "place: {query} or {name, lat, lon}")
-            tz = pl.get("tz") if pl.get("source") == "static" and pl.get("tz") else self.tz.zone(pl)
+            pl = self._birth_place(b.get("place") or {})
         except geo_mod.GeoError as e:
             raise HTTPError(502, str(e))
+        tz = pl["tz"]
+        conv = {}
+        if t is not None:
+            try:
+                conv = birthtime.to_utc(b["date"], t, tz, utc_offset=b.get("utc_offset"), fold=fold)
+            except birthtime.AmbiguousTime as e:
+                raise HTTPError(409, str(e), reason="ambiguous_local_time", tz=tz, candidates=e.candidates,
+                                place=pl)
+            except (birthtime.BirthTimeError, ValueError) as e:
+                raise HTTPError(400, str(e))
         unc = b.get("time_uncertainty_min")
         rec = {"date": b["date"], "time": t, "time_uncertainty_min": unc, "place_name": pl["name"], "lat": pl["lat"],
-               "lon": pl["lon"], "tz": tz, "geocoder": pl.get("source"), "country_code": pl.get("country_code")}
+               "lon": pl["lon"], "tz": tz, "geocoder": pl.get("source"), "country_code": pl.get("country_code"),
+               "geonameid": pl.get("geonameid"), "utc": conv.get("utc"), "utc_offset": conv.get("utc_offset"),
+               "offset_source": conv.get("offset_source"), "time_check": conv.get("time_check")}
         self.db.x("INSERT OR REPLACE INTO birth(account_id, date, time, time_uncertainty_min, place_name, lat, lon, tz, "
-                  "geocoder, country_code, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                  "geocoder, country_code, updated_at, geonameid, utc, utc_offset, offset_source, time_check) "
+                  "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                   (req.account["id"], rec["date"], t, unc, rec["place_name"], rec["lat"], rec["lon"], tz,
-                   rec["geocoder"], rec["country_code"], now_iso()))
+                   rec["geocoder"], rec["country_code"], now_iso(), rec["geonameid"], rec["utc"], rec["utc_offset"],
+                   rec["offset_source"], rec["time_check"]))
+        subject = req.account["subject_uid"]
+        # the engine gets the IANA zone for a plain reading, else the fixed offset that was applied
+        run = dict(rec, tz=birthtime.engine_tz(tz, conv)) if conv else rec
         try:
-            jy = self.pipeline.birth(req.account["subject_uid"], rec)
+            jy = self.pipeline.birth(subject, run)
         except Exception as e:
             jy = "failed: %s: %s" % (type(e).__name__, e)
-        return 200, dict(rec, jyotish=jy)
+        except SystemExit as e:  # the engine's argument checks exit
+            jy = "failed: %s" % e
+        self._birth_keys(subject, rec)
+        out = dict(rec, jyotish=jy)
+        for k in ("shifted_time", "shifted_date", "candidates", "tzdata"):
+            if k in conv:
+                out[k] = conv[k]
+        return 200, out
+
+    def _birth_keys(self, subject, rec):
+        """subject.birth.* keys the pipeline's birth take does not carry (and tz, which it carries as
+        the engine's zone when a fixed offset was applied), as key observations after that take."""
+        at, tag = now_iso(), secrets.token_hex(3)
+
+        def meta(key=""):
+            return {"observation_id": "subject-birth%s-%s-%s" % (key, at, tag), "observed_at": at, "rater": "self",
+                    "source": "in_app", "instrument": "birth data"}
+        vals = {"subject.birth.tz": rec["tz"]}
+        for k in ("geonameid", "utc", "utc_offset", "offset_source", "time_check"):
+            if rec.get(k) is not None:
+                vals["subject.birth." + k] = rec[k]
+        if hasattr(self.store, "append_keys"):
+            self.store.append_keys(subject, "subject", [(k, v, meta("-" + k.rsplit(".", 1)[1])) for k, v in vals.items()])
+        else:
+            self.store.append(subject, "subject", {"observation": meta("-keys"), "values": vals})
 
     # ---- exams -------------------------------------------------------------------------------
     def exams(self, req):
@@ -335,7 +401,7 @@ class App:
                 req.account = self.authenticate(headers)
             return fn(req, *mt.groups())
         except HTTPError as e:
-            return e.status, {"error": e.message}
+            return e.status, dict(e.extra, error=e.message)
         except RunnerError as e:
             return e.status, {"error": str(e)}
         except Exception as e:  # keep the server up; the detail goes to stderr

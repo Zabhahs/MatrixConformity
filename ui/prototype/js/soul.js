@@ -368,5 +368,15 @@
     };
   }
 
-  window.Soul = { create: create, derive: derive, STAGES: STAGES };
+  // Hook for the WebGL soul renderer (modules/visualizer/renderer). Loads it on demand and plays a
+  // scene.json on the given canvas; resolves to its controller (setEmergence, setScene, play, pause,
+  // dispose). opts.rendererBase is the renderer folder relative to this page.
+  function embedRenderer(canvas, sceneOrUrl, opts) {
+    opts = opts || {};
+    var base = opts.rendererBase || "../../modules/visualizer/renderer/";
+    var url = new URL(base + "embed.js", document.baseURI).href;
+    return import(url).then(function (m) { return m.mountSoul(canvas, sceneOrUrl, opts); });
+  }
+
+  window.Soul = { create: create, derive: derive, STAGES: STAGES, embedRenderer: embedRenderer };
 })();

@@ -140,5 +140,10 @@
   "2": "only weakly",
   "3": "clearly",
   "4": "strongly"
+ },
+ "pas_comp_state_word": {
+  "none": "",
+  "suppressed": ", held as a suppressed compensation: the original pull is still known to you",
+  "repressed": ", held as a repressed compensation: the original pull is out of your awareness and the strain of holding it remains"
  }
 }

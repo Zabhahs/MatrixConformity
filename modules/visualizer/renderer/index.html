@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul renderer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #07060c; color: #d8d4c8; font: 14px/1.4 Georgia, "Times New Roman", serif; }
+  #wrap { position: fixed; inset: 0; display: flex; flex-direction: column; }
+  canvas { flex: 1; width: 100%; min-height: 0; display: block; image-rendering: pixelated; }
+  #bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 10px 16px; background: #0d0c14; border-top: 1px solid #23202e; }
+  #bar label { display: flex; gap: 8px; align-items: center; }
+  select, button { background: #17151f; color: #d8d4c8; border: 1px solid #34303f; border-radius: 3px; padding: 4px 10px; font: inherit; cursor: pointer; }
+  button:hover, select:hover { border-color: #6b6280; }
+  #scrub { width: min(420px, 50vw); accent-color: #c9a227; }
+  #stage { min-width: 7em; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px; color: #e0c36c; }
+  #ticks { display: flex; justify-content: space-between; width: min(420px, 50vw); font-size: 10px; color: #7a7488; letter-spacing: 0.05em; }
+  .col { display: flex; flex-direction: column; gap: 2px; }
+  #when { margin-left: auto; color: #9a94a8; font-size: 13px; }
+  #err { color: #e2531f; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="soul"></canvas>
+  <div id="bar">
+    <label>Scene
+      <select id="sample">
+        <option value="scenes/sample_full.scene.json">sample_full</option>
+        <option value="scenes/sample_jyotish_only.scene.json">sample_jyotish_only</option>
+      </select>
+    </label>
+    <div class="col">
+      <input id="scrub" type="range" min="0" max="5.99" step="0.01" aria-label="Emergence">
+      <div id="ticks"><span>membrane</span><span>struggle</span><span>melt</span><span>shake off</span><span>figure</span><span>manifest</span></div>
+    </div>
+    <span id="stage"></span>
+    <button id="own" title="Return to this scene's own point">own stage</button>
+    <button id="journey" title="Rise from the membrane to this scene's own point">journey</button>
+    <button id="play">pause</button>
+    <span id="when"></span>
+    <span id="err"></span>
+  </div>
+</div>
+<script type="module">
+import { mountSoul, stageName } from "./embed.js";
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const canvas = $("soul");
+let soul = null, journey = null;
+
+function label(scene) {
+  const d = (scene.sky && scene.sky.dasha) || {};
+  const parts = [];
+  if (scene.as_of) parts.push("as of " + scene.as_of);
+  if (d.md_halo && d.md_halo.lord) parts.push("mahadasha " + d.md_halo.lord);
+  if (d.ad_halo && d.ad_halo.lord) parts.push("antardasha " + d.ad_halo.lord);
+  if (d.pd_halo && d.pd_halo.lord && d.pd_halo.visible) parts.push("pratyantardasha " + d.pd_halo.lord);
+  $("when").textContent = parts.join(" · ");
+}
+
+function syncStage() {
+  const e = soul.emergence();
+  $("scrub").value = e;
+  $("stage").textContent = stageName(e).replace("_", " ");
+}
+
+async function load(url) {
+  const r = await fetch(url);
+  const scene = await r.json();
+  if (!soul) {
+    soul = await mountSoul(canvas, scene, {
+      paused: params.has("paused"),
+      onFrame: (dt) => {
+        if (journey) {
+          journey.e = Math.min(journey.to, journey.e + dt * 0.35);
+          soul.setEmergence(journey.e);
+          if (journey.e >= journey.to) { journey = null; soul.setEmergence(null); }
+          syncStage();
+        }
+      },
+    });
+    window.__soul = soul;
+  } else {
+    soul.setScene(scene);
+    soul.setEmergence(null);
+  }
+  if (params.has("e")) soul.setEmergence(parseFloat(params.get("e")));
+  if (params.has("t")) soul.time = parseFloat(params.get("t"));
+  label(scene);
+  syncStage();
+}
+
+$("sample").addEventListener("change", (ev) => load(ev.target.value).catch(fail));
+$("scrub").addEventListener("input", (ev) => { journey = null; soul.setEmergence(parseFloat(ev.target.value)); syncStage(); });
+$("own").addEventListener("click", () => { journey = null; soul.setEmergence(null); syncStage(); });
+$("journey").addEventListener("click", () => {
+  const to = soul.scene().clarity ? soul.scene().clarity.emergence : 5;
+  journey = { e: 0, to };
+});
+$("play").addEventListener("click", () => {
+  if (soul.playing) { soul.pause(); $("play").textContent = "play"; } else { soul.play(); $("play").textContent = "pause"; }
+});
+
+function fail(e) { $("err").textContent = String(e && e.message || e); console.error(e); }
+
+const pick = params.get("scene");
+if (pick) {
+  const opt = [...$("sample").options].find((o) => o.textContent === pick || o.value === pick);
+  if (opt) $("sample").value = opt.value;
+}
+load($("sample").value).then(() => { window.__soulReady = true; }).catch(fail);
+</script>
+</body>
+</html>

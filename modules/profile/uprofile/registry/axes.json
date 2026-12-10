@@ -567,7 +567,7 @@
     "c+"
    ],
    "unit": "u+ u o c c+",
-   "aggregation": "chart reading of the modification subtest's deviation from NL",
+   "aggregation": "chart reading of the modification subtest's deviation from NL; or, PASQ-derived at lower confidence, the pasqc Contact-level block (modules/pas/supplement.py, proposed)",
    "retest": "ladder",
    "status": "sourced",
    "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
@@ -615,7 +615,7 @@
     "c+"
    ],
    "unit": "u+ u o c c+",
-   "aggregation": "chart reading of the modification subtest's deviation from NL",
+   "aggregation": "chart reading of the modification subtest's deviation from NL; or, PASQ-derived at lower confidence, the pasqc Contact-level block (modules/pas/supplement.py, proposed)",
    "retest": "ladder",
    "status": "sourced",
    "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
@@ -663,7 +663,7 @@
     "c+"
    ],
    "unit": "u+ u o c c+",
-   "aggregation": "chart reading of the modification subtest's deviation from NL",
+   "aggregation": "chart reading of the modification subtest's deviation from NL; or, PASQ-derived at lower confidence, the pasqc Contact-level block (modules/pas/supplement.py, proposed)",
    "retest": "ladder",
    "status": "sourced",
    "source": "docs/modules/pas.md, Profile dimensions; scoring chart Table 2 / Table 1"
@@ -711,7 +711,7 @@
     "repressed"
    ],
    "unit": "none / suppressed / repressed",
-   "aggregation": "PASQ-BS: none when compensation is u or u+; repressed if awareness < 0.5 and tension >= 0.5; else suppressed",
+   "aggregation": "pasqbs (modules/pas/supplement.py, proposed): none when the current compensation is u or u+; repressed if awareness < 0.5 and defended tension >= 0.5; else suppressed. Item wording filled from the profile's primitive pole",
    "retest": "equal",
    "status": "proposed",
    "source": "modules/instruments/borderline_pas.json (draft instrument)"
@@ -725,7 +725,7 @@
     "repressed"
    ],
    "unit": "none / suppressed / repressed",
-   "aggregation": "PASQ-BS: none when compensation is u or u+; repressed if awareness < 0.5 and tension >= 0.5; else suppressed",
+   "aggregation": "pasqbs (modules/pas/supplement.py, proposed): none when the current compensation is u or u+; repressed if awareness < 0.5 and defended tension >= 0.5; else suppressed. Item wording filled from the profile's primitive pole",
    "retest": "equal",
    "status": "proposed",
    "source": "modules/instruments/borderline_pas.json (draft instrument)"
@@ -739,7 +739,7 @@
     "repressed"
    ],
    "unit": "none / suppressed / repressed",
-   "aggregation": "PASQ-BS: none when compensation is u or u+; repressed if awareness < 0.5 and tension >= 0.5; else suppressed",
+   "aggregation": "pasqbs (modules/pas/supplement.py, proposed): none when the current compensation is u or u+; repressed if awareness < 0.5 and defended tension >= 0.5; else suppressed. Item wording filled from the profile's primitive pole",
    "retest": "equal",
    "status": "proposed",
    "source": "modules/instruments/borderline_pas.json (draft instrument)"
@@ -750,7 +750,7 @@
    "min": 0,
    "max": 1,
    "unit": "0-1",
-   "aggregation": "1 - (mean of pasqc.13-15 after reversal - 1) / 4",
+   "aggregation": "pasqc (modules/pas/supplement.py, proposed): 1 - (mean of pasqc.13-15 after reversal - 1) / 4; needs 2 of the 3 items",
    "retest": "numeric",
    "status": "proposed",
    "source": "modules/instruments/borderline_pas.json (draft instrument)"

@@ -1,0 +1,71 @@
+name: pages
+
+# Publishes the UI prototype (ui/prototype) and the soul renderer demo
+# (modules/visualizer/renderer) as a static site. Repo-relative paths are kept, so the prototype's
+# hook (window.Soul.embedRenderer) finds the renderer at ../../modules/visualizer/renderer/.
+# Runs on demand only. GitHub Pages must be switched on in the repository settings
+# (Pages -> Source: GitHub Actions) before the deploy job can succeed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - name: Resolve the sample scenes
+        working-directory: modules
+        run: |
+          for s in sample_full sample_jyotish_only; do
+            python -m visualizer.resolver resolve --profile visualizer/samples/$s.json \
+              -o visualizer/renderer/scenes/$s.scene.json --validate
+          done
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/ui _site/modules/visualizer
+          cp -r ui/prototype _site/ui/prototype
+          rm -rf _site/ui/prototype/screens
+          cp -r modules/visualizer/renderer _site/modules/visualizer/renderer
+          rm -rf _site/modules/visualizer/renderer/screens _site/modules/visualizer/renderer/headless_check.cjs
+          cp -r modules/visualizer/shaders _site/modules/visualizer/shaders
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en"><head><meta charset="utf-8"><title>MatrixConformity</title>
+          <style>body{background:#07060c;color:#d8d4c8;font:16px/1.6 Georgia,serif;max-width:36em;margin:4em auto;padding:0 1em}a{color:#e0c36c}</style>
+          </head><body>
+          <h1>MatrixConformity</h1>
+          <ul>
+          <li><a href="ui/prototype/index.html">UI prototype</a></li>
+          <li><a href="modules/visualizer/renderer/index.html">Soul renderer demo</a></li>
+          </ul>
+          </body></html>
+          EOF
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

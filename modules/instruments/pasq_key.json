@@ -4,7 +4,7 @@
  "doc": "docs/instruments/pasq-key.md",
  "date": "2026-12-10",
  "status": "probed",
- "status_note": "Measured by submitting 76 labelled synthetic answer sets (68 answered; 8 lost to proxy connection resets) to PASF's live scorers iairesult.php and iairesultb.php (Scoring Algorithm Version 2.0, February 2026) on 2026-12-10, on the owner's instruction. Every item's dimension, direction and weight and the cut-offs below are fitted to the server's output; the fitted rules reproduce all 68 responses exactly. Demographics were held fixed (Male, 35-50, BA), so any dependence of the rules on demographics is untested. Method and confidence: docs/instruments/pasq-key.md section 6.",
+ "status_note": "Measured by submitting labelled synthetic answer sets to PASF's live scorers iairesult.php and iairesultb.php (Scoring Algorithm Version 2.0, February 2026) on 2026-12-10, on the owner's instruction. Round 1 (p001-p076, 68 answered) fitted every item's dimension, direction and weight and the cut-offs below; the fitted rules reproduce all 68 responses exactly. Round 2 (p077-p125) catalogued the result-page descriptions, re-sent three round-1 sets (byte-identical answers) and one new threshold set, then stopped when PASF returned HTTP 429. Demographic dependence, malformed-input handling and the five untested Basic pole combinations remain unmeasured. Method: docs/instruments/pasq-key.md sections 6-7.",
  "sources_fetched": {
   "https://www.pasf.org/pasq/pasq.js": "sha256 c1da8d0e7f4f2a56cd370b3b3adf4c9f18328c764041a06594ce33836a25d47f",
   "https://www.pasf.org/pasq/pasqbques.js": "sha256 a07dd1ed4f45573f335ee4736e50cf96e3ab3a60fad6892e01d7cd2bb8779a03",
@@ -59,7 +59,10 @@
     "p013",
     "p035",
     "p036",
-    "p075"
+    "p075",
+    "p121",
+    "p122",
+    "p124"
    ],
    "EI_RF_AU": {
     "n_first_pole": "number of (a) answers (E, R or A pole) out of the dimension's 20 items; every item weighs the same",
@@ -71,7 +74,7 @@
     "plus": "not reported: the result page shows only the pole and |s|, no '+' symbol, so no '+' threshold exists to measure"
    },
    "HL": {
-    "finding": "The page always reports 'Medium Activity Level'. Six slot-0 patterns (none, all, two halves, first five, last five) and all-(a)/all-(b) gave Medium every time (p001-p003, p011, p012, p037, p038). The H/L items do not move it, and it does not respond to any other answers tried. It may depend on demographics, which were held fixed.",
+    "finding": "The page always reports 'Medium Activity Level'. Six slot-0 patterns (none, all, two halves, first five, last five) and all-(a)/all-(b) gave Medium every time (p001-p003, p011, p012, p037, p038). The H/L items do not move it, and it does not respond to any other answers tried. It may depend on demographics, which were held fixed. Round 2: still Medium (p121, p122, p124); demographic variation was not reached before PASF's rate limit.",
     "bands": "none measurable: constant 'Medium' under the probes"
    }
   },
@@ -2384,7 +2387,8 @@
     "p072",
     "p073",
     "p074",
-    "p076"
+    "p076",
+    "p123"
    ],
    "score": "b = number of (b) answers out of the dimension's 12 positions; every position weighs the same, for every pole variant",
    "bands": {
@@ -4725,8 +4729,8 @@
    "https://www.pasf.org/pasq/iairesult.php",
    "https://www.pasf.org/pasq/iairesultb.php"
   ],
-  "sent": 76,
-  "answered": 68,
+  "sent": 125,
+  "answered": 110,
   "lost": [
    "p004",
    "p020",
@@ -4735,11 +4739,122 @@
    "p033",
    "p044",
    "p049",
-   "p069"
+   "p069",
+   "p094",
+   "p099"
   ],
-  "lost_reason": "connection reset in the session's egress proxy tunnel (agent-proxy: ws_closed_mid_exchange); no HTTP error, rate limiting or CAPTCHA from PASF",
+  "lost_reason": "connection reset in the session's egress proxy tunnel; each retried under a new id",
   "submission_marking": "name 'SYNTHETIC PROBE n', nationality 'Synthetic', field and comments state the record is a synthetic automated probe to discard; fixed gender Male, age 35-50, education BA; known-profile fields Unknown",
   "spacing": "at least 10 s between requests (robots.txt Crawl-delay)",
-  "log": "scratchpad pasf_mine/probes/ (raw request/response per probe id; results.json parsed)"
+  "log": "scratchpad pasf_mine/probes/ (raw request/response per probe id; results.json parsed)",
+  "round_1": {
+   "ids": "p001-p076",
+   "sent": 76,
+   "answered": 68
+  },
+  "round_2": {
+   "date": "2026-12-10",
+   "ids": "p077-p125",
+   "sent": 49,
+   "answered": {
+    "200": 42,
+    "404": 3,
+    "429": 2
+   },
+   "lost": [
+    "p094",
+    "p099"
+   ],
+   "lost_reason": "connection reset in the session's egress proxy; each retried under a new id (p095, p100)",
+   "stopped": {
+    "at": "p120",
+    "status": 429,
+    "retry_after_s": 300,
+    "response_header": "copper-block-reason: OverClassSpam(0.40625)",
+    "note": "p120 was a GET of pasq/desc/RF.htm. The queued submission run then sent p121-p124 (all answered) before its own stop check fired on a second 429 at p125. No probe was sent after p125."
+   },
+   "total_sent_both_rounds": 125,
+   "log": "scratchpad pasf_mine/probes/ (pNNN.req.json, pNNN.resp.html, pNNN.status, pNNN.headers.json; results_round2.json; summary.tsv)"
+  },
+  "rate_limited": [
+   "p120",
+   "p125"
+  ]
+ },
+ "system_behaviour": {
+  "status": "probed (partial: stopped by PASF rate limiting at p120)",
+  "determinism": {
+   "evidence": [
+    "p001",
+    "p121",
+    "p075",
+    "p122",
+    "p071",
+    "p123"
+   ],
+   "finding": "Re-sending the answers of p001 (all-A Primitive), p075 (Primitive tie set) and p071 (Basic ERA, b=5/6/7) about two hours later returned byte-identical result pages. No randomness and no drift between the two rounds. No version string, build id or score-related header appears in any result page or its HTTP headers (Server: Apache only)."
+  },
+  "threshold_recheck": {
+   "evidence": [
+    "p124"
+   ],
+   "finding": "A new set with every dimension on a cut-off edge (E-I n=8, R-F n=7, A-U n=9, H items all (a); Male, 35-50, BA) returned EFA with E 0, F 2, A 2, Medium, as the round-1 rule predicts."
+  },
+  "rate_limiting": {
+   "evidence": [
+    "p120",
+    "p125"
+   ],
+   "finding": "After 43 requests at 11-second spacing in round 2 (119 in the session), at the 120th, the server answered HTTP 429 with Retry-After: 300 and a 'copper-block-reason: OverClassSpam(0.40625)' header. The limit applies across GETs of static description pages and POSTs to the scorer alike."
+  },
+  "demographics": {
+   "status": "open",
+   "finding": "Not measured: the demographic probes were queued after the rate limit and not sent. All 70 answered scorer probes used Male, 35-50, BA."
+  },
+  "HL": {
+   "status": "open",
+   "finding": "Still 'Medium Activity Level' in every answered Primitive probe (p121, p122, p124 included). desc/HL.htm describes the activity level as 'a less reliable measure than the other personality dimensions' and names only low and high; it gives no scoring rule."
+  },
+  "malformed_input": {
+   "status": "open",
+   "finding": "Not measured: queued after the rate limit and not sent."
+  },
+  "description_catalogue": {
+   "evidence": [
+    "p077-p093",
+    "p095-p111",
+    "p114",
+    "p118",
+    "p119"
+   ],
+   "texts": "scratchpad pasf_mine/desc_catalogue/ (not in the repo)",
+   "primitive_result_links": {
+    "profile": "desc/ppt/<EFA...>.htm: one page per primitive type, all 8 fetched (p086-p093), 760-1830 words each",
+    "per_dimension": "resei.php?p1=, resrf.php?p2=, resau.php?p3= are link pages, not descriptions. Each lists 4 links: desc/<DIM>.htm (the dimension), desc/fd<DIM>.htm (its early development), desc/fd<DIM><pole>.htm (the pole) and desc/fd<DIM><pole>1.htm (the pole's early development). Any p1 value other than E, or none, gives the I page (p083, p084); a strength parameter changes nothing (p085). resau.php is titled 'Intellectual Dimension' though it serves the Social links (p081, p082)",
+    "activity": "desc/HL.htm, the same page for every result (p095)",
+    "basic_pointer": "../pasfj/b64.pdf, 'The Sixty-four Basic Adjustments' (p117, 3.0 MB)",
+    "strength_dependent_text": "none: the Primitive page varies only in the pole letters, names, links and the strength number"
+   },
+   "basic_result_links": {
+    "per_dimension": "desc/fd<DIM>B.htm (introduction to the dimension's basic level) and desc/fd<DIM>B<pole><u|c>.htm (12 pages, all fetched p096-p111). 'o' links to the c page; there is no o page (desc/fdEIBEo.htm 404, p113)",
+    "profile": "../b64types/b<E|I><u|c><R|F><u|c><A|U><u|c>.htm, the 64-type paper (o read as c); already mirrored in knowledgebase/pasf/b64types/",
+    "commented_out": "desc/ppt/<EuRoAc>.htm sits in a commented-out link and does not exist (404, p112)"
+   },
+   "directory_listing": {
+    "evidence": [
+     "p114"
+    ],
+    "finding": "pasq/desc/ has an open Apache index: 40 files and a ppt/ subdirectory (dated 2016-01-14). Most are dated 2026-04-02; fdAUBAc, fdAUBUu, fdAUU1 and fdEIBIu were changed on 2026-10-20. Also listed but linked from no result page seen: fdEIBC/fdEIBU, fdRFBC/fdRFBU, fdAUBC/fdAUBU (300-470 bytes each, not fetched)."
+   },
+   "not_fetched": "desc/RF.htm (429), fdEI/fdRF/fdAU, the 12 fd<DIM><pole>[1] pages, the six fd<DIM>B<C|U> pages, desc/ppt/ and pasq/ directory listings"
+  },
+  "other_endpoints": {
+   "evidence": [
+    "p115",
+    "p116",
+    "p117"
+   ],
+   "finding": "iairesultc.php does not exist (404); the Contact level is still 'Not yet developed' on pasq/index.htm, which is unchanged since round 1 and still says 'Scoring Algorithm Version 2.0. February 2026'. No other scoring endpoint is referenced by the result pages."
+  }
  }
 }

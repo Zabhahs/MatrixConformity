@@ -1,0 +1,82 @@
+{
+ "_source": "docs/index/jyotish-and-tools.md A3 step 3 (chart A: 1990-01-01 12:00 America/Los_Angeles, 47.6 N 122.3 W), the engine's full positions block; the profile block and the uprofile store keep only Sun, Moon, Asc and KetuMean.",
+ "positions": {
+  "Sun": {
+   "lon": 257.4334,
+   "sign_pos": "Dhanu 17°26'",
+   "nakshatra": "PurvaAshadha",
+   "pada": 2,
+   "retro": false
+  },
+  "Moon": {
+   "lon": 314.0481,
+   "sign_pos": "Kumbha 14°02'",
+   "nakshatra": "Shatabhisha",
+   "pada": 3,
+   "retro": false
+  },
+  "Mars": {
+   "lon": 226.514,
+   "sign_pos": "Vrischika 16°30'",
+   "nakshatra": "Anuradha",
+   "pada": 4,
+   "retro": false
+  },
+  "Mercury": {
+   "lon": 271.8429,
+   "sign_pos": "Makara 01°50'",
+   "nakshatra": "UttaraAshadha",
+   "pada": 2,
+   "retro": true
+  },
+  "Jupiter": {
+   "lon": 71.3833,
+   "sign_pos": "Mithuna 11°22'",
+   "nakshatra": "Ardra",
+   "pada": 2,
+   "retro": true
+  },
+  "Venus": {
+   "lon": 282.4555,
+   "sign_pos": "Makara 12°27'",
+   "nakshatra": "Shravana",
+   "pada": 1,
+   "retro": true
+  },
+  "Saturn": {
+   "lon": 261.9762,
+   "sign_pos": "Dhanu 21°58'",
+   "nakshatra": "PurvaAshadha",
+   "pada": 3,
+   "retro": false
+  },
+  "RahuMean": {
+   "lon": 294.6966,
+   "sign_pos": "Makara 24°41'",
+   "nakshatra": "Dhanishta",
+   "pada": 1,
+   "retro": false
+  },
+  "RahuTrue": {
+   "lon": 293.1579,
+   "sign_pos": "Makara 23°09'",
+   "nakshatra": "Shravana",
+   "pada": 4,
+   "retro": false
+  },
+  "Asc": {
+   "lon": 354.4883,
+   "sign_pos": "Meena 24°29'",
+   "nakshatra": "Revati",
+   "pada": 3,
+   "retro": false
+  },
+  "KetuMean": {
+   "lon": 114.6966,
+   "sign_pos": "Karka 24°41'",
+   "nakshatra": "Ashlesha",
+   "pada": 3,
+   "retro": false
+  }
+ }
+}

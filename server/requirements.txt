@@ -3,3 +3,4 @@ PyJWT==2.15.0          # ID token signature and claim checks (Google, Apple), Ap
 cryptography==50.0.1   # RS256 / ES256 keys for PyJWT
 jsonschema==4.26.0     # the Universal Profile store validates its exports
 timezonefinder==8.2.5  # offline IANA time zone from latitude and longitude (MC_TIMEZONE=timezonefinder)
+tzdata==2026.6         # IANA tz database for zoneinfo (birth time -> UTC, historic offsets); preferred over the system copy

@@ -1,0 +1,87 @@
+AR.07	Buenos Aires F.D.	Buenos Aires F.D.	3433955
+AR.05	Cordoba	Cordoba	3860255
+AT.09	Vienna	Vienna	2761367
+AU.08	Western Australia	Western Australia	2058645
+AU.05	South Australia	South Australia	2061327
+AU.07	Victoria	Victoria	2145234
+AU.02	New South Wales	New South Wales	2155400
+BD.81	Dhaka Division	Dhaka Division	1337179
+BE.BRU	Brussels Capital	Brussels Capital	2800867
+BR.27	São Paulo	Sao Paulo	3448433
+BR.21	Rio de Janeiro	Rio de Janeiro	3451189
+CA.02	British Columbia	British Columbia	5909050
+CA.07	Nova Scotia	Nova Scotia	6091530
+CA.08	Ontario	Ontario	6093943
+CA.10	Quebec	Quebec	6115047
+CA.05	Newfoundland and Labrador	Newfoundland and Labrador	6354959
+CH.ZH	Zurich	Zurich	2657895
+CH.GE	Geneva	Geneva	2660645
+CH.BE	Bern	Bern	2661551
+CL.12	Santiago Metropolitan	Santiago Metropolitan	3873544
+CN.23	Shanghai	Shanghai	1796231
+CN.22	Beijing	Beijing	2038349
+CZ.52	Prague	Prague	3067695
+DE.07	North Rhine-Westphalia	North Rhine-Westphalia	2861876
+DE.05	Hesse	Hesse	2905330
+DE.11	Brandenburg	Brandenburg	2945356
+DE.16	State of Berlin	State of Berlin	2950157
+DE.02	Bavaria	Bavaria	2951839
+EG.11	Cairo	Cairo	360631
+ES.51	Andalusia	Andalusia	2593109
+ES.60	Valencia	Valencia	2593113
+ES.29	Madrid	Madrid	3117732
+FI.01	Uusimaa	Uusimaa	830709
+FR.11	Île-de-France	Ile-de-France	3012874
+GB.SCT	Scotland	Scotland	2638360
+GB.ENG	England	England	6269131
+GR.ESYE31	Attica	Attica	6692632
+HU.05	Budapest	Budapest	3054638
+ID.04	Jakarta	Jakarta	1642907
+IE.L	Leinster	Leinster	7521314
+IN.28	West Bengal	West Bengal	1252881
+IN.40	Telangana	Telangana	1254788
+IN.25	Tamil Nadu	Tamil Nadu	1255053
+IN.16	Maharashtra	Maharashtra	1264418
+IN.19	Karnataka	Karnataka	1267701
+IN.07	Delhi	Delhi	1273293
+IR.26	Tehran	Tehran	110791
+IS.39	Capital Region	Capital Region	3426182
+IT.07	Lazio	Lazio	3174976
+JP.40	Tokyo	Tokyo	1850144
+KE.05	Nairobi County	Nairobi County	184742
+KR.11	Seoul	Seoul	1835847
+MX.09	Mexico City	Mexico City	3527646
+NG.05	Lagos	Lagos	2332453
+NL.07	North Holland	North Holland	2749879
+NO.12	Oslo	Oslo	3143242
+NP.3	Bagmati Province	Bagmati Province	12095449
+NZ.E7	Auckland	Auckland	2193734
+PH.NCR	National Capital Region	National Capital Region	7521311
+PK.05	Sindh	Sindh	1164807
+PK.04	Punjab	Punjab	1167710
+PL.77	Lesser Poland	Lesser Poland	858786
+PL.78	Mazovia	Mazovia	858787
+PT.14	Lisbon	Lisbon	2267056
+RU.48	Moscow	Moscow	524894
+RU.66	St. Petersburg	St. Petersburg	536203
+SE.26	Stockholm	Stockholm	2673722
+TH.40	Bangkok	Bangkok	1609348
+TR.34	Istanbul	Istanbul	745042
+US.FL	Florida	Florida	4155751
+US.GA	Georgia	Georgia	4197000
+US.MO	Missouri	Missouri	4398678
+US.TN	Tennessee	Tennessee	4662168
+US.TX	Texas	Texas	4736286
+US.AL	Alabama	Alabama	4829764
+US.IL	Illinois	Illinois	4896861
+US.ME	Maine	Maine	4971068
+US.NY	New York	New York	5128638
+US.CA	California	California	5332921
+US.ID	Idaho	Idaho	5596512
+US.OR	Oregon	Oregon	5744337
+US.WA	Washington	Washington	5815135
+US.HI	Hawaii	Hawaii	5855797
+US.AK	Alaska	Alaska	5879092
+US.MA	Massachusetts	Massachusetts	6254926
+VE.07	Carabobo	Carabobo	3646751
+ZA.06	Gauteng	Gauteng	1085594

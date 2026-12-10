@@ -23,9 +23,9 @@
     "pas.ei.compensation"
    ],
    "when": "true",
-   "says": "E-I: {=lookup('pas_comp_word', pas.ei.compensation)} at the Basic level{=if(has(pas.ei.modification), cat(', ', lookup('pas_mod_word', pas.ei.modification), ' at Contact'), '')}.",
+   "says": "E-I: {=lookup('pas_comp_word', pas.ei.compensation)} at the Basic level{=if(has(pas.ei.compensation_state), lookup('pas_comp_state_word', pas.ei.compensation_state), '')}{=if(has(pas.ei.modification), cat(', ', lookup('pas_mod_word', pas.ei.modification), ' at Contact'), '')}.",
    "status": "sourced",
-   "basis": "docs/modules/pas.md, Basic and Contact levels"
+   "basis": "docs/modules/pas.md, Basic and Contact levels; compensation state from the pasqbs supplement (draft, proposed; docs/modules/pas-scorer.md)"
   },
   {
    "id": "PAS-RF",
@@ -34,9 +34,9 @@
     "pas.rf.compensation"
    ],
    "when": "true",
-   "says": "R-F: {=lookup('pas_comp_word', pas.rf.compensation)} at the Basic level{=if(has(pas.rf.modification), cat(', ', lookup('pas_mod_word', pas.rf.modification), ' at Contact'), '')}.",
+   "says": "R-F: {=lookup('pas_comp_word', pas.rf.compensation)} at the Basic level{=if(has(pas.rf.compensation_state), lookup('pas_comp_state_word', pas.rf.compensation_state), '')}{=if(has(pas.rf.modification), cat(', ', lookup('pas_mod_word', pas.rf.modification), ' at Contact'), '')}.",
    "status": "sourced",
-   "basis": "docs/modules/pas.md, Basic and Contact levels"
+   "basis": "docs/modules/pas.md, Basic and Contact levels; compensation state from the pasqbs supplement (draft, proposed; docs/modules/pas-scorer.md)"
   },
   {
    "id": "PAS-AU",
@@ -45,9 +45,20 @@
     "pas.au.compensation"
    ],
    "when": "true",
-   "says": "A-U: {=lookup('pas_comp_word', pas.au.compensation)} at the Basic level{=if(has(pas.au.modification), cat(', ', lookup('pas_mod_word', pas.au.modification), ' at Contact'), '')}.",
+   "says": "A-U: {=lookup('pas_comp_word', pas.au.compensation)} at the Basic level{=if(has(pas.au.compensation_state), lookup('pas_comp_state_word', pas.au.compensation_state), '')}{=if(has(pas.au.modification), cat(', ', lookup('pas_mod_word', pas.au.modification), ' at Contact'), '')}.",
    "status": "sourced",
-   "basis": "docs/modules/pas.md, Basic and Contact levels"
+   "basis": "docs/modules/pas.md, Basic and Contact levels; compensation state from the pasqbs supplement (draft, proposed; docs/modules/pas-scorer.md)"
+  },
+  {
+   "id": "PAS-CONTACT-STABILITY",
+   "kind": "p",
+   "requires": [
+    "pas.contact_stability"
+   ],
+   "when": "pas.contact_stability <= T.pas_contact_stability_low or pas.contact_stability >= T.pas_contact_stability_high",
+   "says": "{=if(pas.contact_stability <= T.pas_contact_stability_low, 'Under stress your Contact level, the surface people meet first, tends to give way, and an older way of being comes through.', 'Under stress your Contact level, the surface people meet first, tends to hold.')}",
+   "status": "proposed",
+   "basis": "docs/modules/pas.md (the Contact level is the first to break down under stress); pasqc items 13-15 (draft), docs/modules/pas-scorer.md"
   },
   {
    "id": "PAS-PRIM-TEXT",

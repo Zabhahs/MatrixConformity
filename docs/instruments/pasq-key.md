@@ -3,7 +3,9 @@
 Key file: `modules/instruments/pasq_key.json`. Status: **probed**. On 2026-12-10, on the
 owner's instruction, 76 labelled synthetic answer sets were sent to PASF's live scorers. The
 item keys, weights, cut-offs and bands below are fitted to what the scorers returned, and the
-fitted rules reproduce all 68 answered probes exactly. The method is in section 6.
+fitted rules reproduce all 68 answered probes exactly. The method is in section 6. A second
+round (49 requests, p077-p125) catalogued the result-page descriptions and checked
+determinism, then stopped when PASF returned HTTP 429; see section 7.
 
 ## 1. What PASF publishes
 
@@ -124,14 +126,18 @@ Both were flagged as possibly reverse-keyed. They are scored as listed: (a) = E,
 | H/L | always "Medium" | open |
 | Basic dimension per position, (a) = u, (b) = c, equal weights | probed, every variant singly | high |
 | Basic bands: u 0-5, o 6, c 7-12 | probed, every b from 0 to 12 | high |
-| Dependence on gender, age or education | not tested (held fixed) | open |
+| Determinism / drift between rounds | probed (3 repeats byte-identical, section 7.1) | high |
+| Dependence on gender, age or education | not tested (held fixed; round 2 was rate-limited first) | open |
+| Server validation of malformed input | not tested (rate-limited first) | open |
 
 **What is still open:**
 
 1. H/L bands.
-2. Whether the cut-offs change with demographics. This would take further probes that vary
-   gender, age or education.
-3. The members-area Heyman-Gittinger inventory and key, which may explain H/L.
+2. Whether the cut-offs or H/L change with demographics. The probes are written and queued
+   (section 7.6) but were not sent.
+3. How the scorers validate malformed input, and the five Basic pole combinations not yet
+   probed (ERU, EFA, EFU, IRU, IFA).
+4. The members-area Heyman-Gittinger inventory and key, which may explain H/L.
 
 ## 5. SL-TDI scoring (published literature)
 
@@ -196,3 +202,88 @@ were the same as the site's own forms.
   `basic.scoring_rule.bands`. `modules/pas/tests/test_pasq.py`
   (`test_repo_key_reproduces_pasf_probes`) replays probes p001, p002, p035, p036 and p075 and the
   Basic bands.
+
+## 7. System behaviour (round 2, 2026-12-10)
+
+Round 2 sent 49 requests (p077-p125), 11 seconds apart, marked as in round 1. Both rounds
+together sent **125** requests. Logs are in the same scratchpad folder; each round-2 probe also
+has `pNNN.headers.json`, and `results_round2.json` lists them.
+
+### 7.1 Determinism and versioning
+
+- **Repeats.** The answers of p001 (all-(a) Primitive), p075 (Primitive tie set) and p071
+  (Basic ERA, b = 5/6/7) were re-sent about two hours after round 1 (p121, p122, p123). All
+  three result pages were byte-identical to the originals. The scorer shows no randomness and
+  no drift between the rounds, so the "updated based on collected data" reweighting is not
+  live or per-submission.
+- **Threshold recheck.** A new set with every dimension on a cut-off edge (E-I n = 8, R-F
+  n = 7, A-U n = 9) gave EFA, E 0, F 2, A 2 (p124), as section 2.4 predicts.
+- **Version marks.** No result page or HTTP header carries a version or build id (`Server:
+  Apache` only). `pasq/index.htm` is unchanged and still says "Scoring Algorithm Version 2.0.
+  February 2026" (p116).
+- **File dates.** `pasq/desc/` has an open directory index (p114): 40 description files and a
+  `ppt/` folder. Most are dated 2026-04-02; `fdAUBAc`, `fdAUBUu`, `fdAUU1` and `fdEIBIu` were
+  changed on 2026-10-20. The scorer scripts' own dates are not visible.
+
+### 7.2 Rate limiting (why round 2 stopped)
+
+At p120 (a GET of `desc/RF.htm`, the 120th request of the session and the 44th of round 2)
+PASF answered **HTTP 429** with `Retry-After: 300` and the header
+`copper-block-reason: OverClassSpam(0.40625)`. Static pages and the scorers share the limit.
+The submission run was queued behind the GET run in the same shell chain, so it still sent
+p121-p124 (all answered) before its own stop check caught a second 429 at p125. Nothing was
+sent after p125. The stop rule was applied: the round was not resumed after the Retry-After.
+
+### 7.3 H/L
+
+Still "Medium Activity Level" in every answered Primitive probe (p121, p122, p124 included).
+The linked page `desc/HL.htm` (p095) calls the activity level "a less reliable measure than
+the other personality dimensions", describes only low (moodiness, musing) and high (action;
+holding the contact level under stress), and gives no scoring rule. Whether demographics,
+known-profile fields or hidden fields move it is **open**.
+
+### 7.4 Description catalogue
+
+Texts are saved in the scratchpad only, at
+`/tmp/claude-0/s/067666732709/scratchpad/pasf_mine/desc_catalogue/` (one `.txt` per page plus
+`index.json`). What exists:
+
+| Result | Link | Page | Fetched |
+|---|---|---|---|
+| Primitive profile | `desc/ppt/<type>.htm` | One per primitive type (ERA ... IFU), 760-1830 words | all 8 (p086-p093) |
+| Primitive dimension | `resei.php?p1=`, `resrf.php?p2=`, `resau.php?p3=` | Link pages, not text. Each gives 4 links: `desc/<DIM>.htm` (the dimension), `desc/fd<DIM>.htm` (its early development), `desc/fd<DIM><pole>.htm` (the pole), `desc/fd<DIM><pole>1.htm` (the pole's early development) | all 6 (p077-p082); EI.htm, AU.htm (p118, p119) |
+| Activity | `desc/HL.htm` | One page for every result | p095 |
+| Primitive pointer | `../pasfj/b64.pdf` | "The Sixty-four Basic Adjustments" | p117 |
+| Basic dimension | `desc/fd<DIM>B.htm` | Introduction to the dimension's basic level | all 3 |
+| Basic symbol | `desc/fd<DIM>B<pole><u/c>.htm` | 12 pages (Eu Ec Iu Ic, Ru Rc Fu Fc, Au Ac Uu Uc); o links to the c page | all 12 (p096-p111) |
+| Basic profile | `../b64types/b<..>.htm` | The 64-type pages (o read as c) | already in `knowledgebase/pasf/b64types/` |
+
+- **No strength- or band-dependent text.** The Primitive page varies only in the pole letters
+  and names, the links and the strength number. The Basic page varies in the symbols, the
+  links and the strength number; u and c share one page per pole whatever the strength, and
+  o has no page of its own (`desc/fdEIBEo.htm` is 404, p113).
+- **Link-page quirks.** `resei.php` gives the I page for any `p1` other than `E`, including
+  none or `X` (p083, p084); an extra strength parameter changes nothing (p085). `resau.php` is
+  titled "Intellectual Dimension" though it serves the Social links. The Basic page's
+  commented-out profile link `desc/ppt/EuRoAc.htm` does not exist (p112).
+- **Listed but not linked.** `fdEIBC/U`, `fdRFBC/U` and `fdAUBC/U` (300-470 bytes each) are in
+  the directory and linked from no result page seen.
+- **Not fetched** (rate limit): `desc/RF.htm`, `fdEI/fdRF/fdAU`, the 12 `fd<DIM><pole>[1]`
+  pages, the six `fd<DIM>B<C/U>` pages, and the `desc/ppt/` and `pasq/` directory indexes.
+
+### 7.5 Other endpoints
+
+`iairesultc.php` does not exist (404, p115); the Contact level is still "Not yet developed".
+The result pages reference no other scoring endpoint. `pasqbgo.php` and the other names from
+round 1 remain 404.
+
+### 7.6 Queued and not sent
+
+`pasf_probe_tools/plan_a.json` in the scratchpad holds the remaining 96 submissions, ready to
+run with `probe2.py`: every gender, age band and education level against the threshold set
+with H items all (a) and all (b), nationality and known-profile variants, hidden-field
+guesses, malformed input (empty POST, GET, missing/short/long/lowercase/blank/C/numeric
+THEANS, duplicate and array fields), the five unprobed Basic pole combinations and the eight
+combinations on one answer set, invalid and swapped `primd`, `totques` variants, and end
+repeats. PASF's limiter tripped after about 43 requests in nine minutes; a later run would need
+a wider spacing than the 10-second crawl delay.

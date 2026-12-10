@@ -199,12 +199,12 @@ class Sources(StoreCase):
 
     def test_key_outside_schema_moves_to_extra(self):
         self.ingest({"observation": {"instrument": "x", "observed_at": "2026-12-01", "confidence": 0.8, "retake_count": 0},
-                     "values": {"pas.contact_stability": 0.4, "pas.normal_level": 15.1}}, subject="P")
+                     "values": {"pas.unlisted_probe": 0.4, "pas.normal_level": 15.1}}, subject="P")
         snap, report = export.export(self.conn, "P", "2026-12-10")
         self.assertEqual(report["schema_errors"], [])
         p = snap["modules"]["pas"]
         self.assertEqual(p["values"], {"pas.normal_level": 15.1})
-        self.assertEqual(p["extra"]["values_outside_schema"], {"pas.contact_stability": 0.4})
+        self.assertEqual(p["extra"]["values_outside_schema"], {"pas.unlisted_probe": 0.4})
 
     def test_namespace_mismatch_refused(self):
         with self.assertRaises(IngestError):

@@ -84,14 +84,24 @@ class Context:
                 "station": g.station}
 
     def inputs(self, names):
-        out = []
+        """Each name read: a gathered key with its route, or an earlier scene parameter. Keys the
+        gather does not hold were not read and are left out; duplicates are dropped."""
+        out, seen = [], set()
         for n in names:
-            if not n or n.split(".")[0] in ("tables", "previous") or n.split(".")[0] in SCENE_NS:
-                if n and n.split(".")[0] in SCENE_NS:
-                    out.append({"key": n})
+            if not n or n in seen:
+                continue
+            seen.add(n)
+            p0 = n.split(".")[0]
+            if p0 in ("tables", "previous"):
+                continue
+            if p0 in SCENE_NS:
+                out.append({"key": n})
                 continue
             k = self.gkey(n.split("."))
-            out.append(self.route(k or n))
+            if k is None or k in seen and k != n:
+                continue
+            seen.add(k)
+            out.append(self.route(k))
         return out
 
     def gkey(self, parts):
@@ -131,6 +141,10 @@ def _json_safe(v):
         return [_json_safe(x) for x in v]
     if isinstance(v, dict):
         return {str(k): _json_safe(x) for k, x in v.items()}
+    if hasattr(v, "isoformat"):
+        return v.isoformat()
+    if isinstance(v, set):
+        return sorted(_json_safe(x) for x in v)
     return v
 
 

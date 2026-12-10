@@ -11,6 +11,7 @@ import json
 import os
 import tempfile
 import threading
+import uuid
 
 from consistency import check as ccheck
 from consistency.registry import Registry
@@ -20,6 +21,7 @@ from .runner import load_decisions, now_iso
 
 WECHSLER_FORMS = {"WAIS": "WAIS", "WAIS-R": "WAIS-R", "WB": "Wechsler-Bellevue", "WB/G": "WB/G"}
 BORDERLINE_BLOCKS = ("dcs", "icd11bp", "bollas")
+PAS_SUPPLEMENT_BLOCKS = ("pasqbs", "pasqc")  # scored by modules/pas (supplement.py)
 
 
 def _plain(block):
@@ -49,6 +51,22 @@ class ProfileStore:
     def ingest(self, doc, **kw):
         with self.open() as s:
             return s.ingest(doc, **kw)
+
+    def append_keys(self, subject, module, items):
+        """Store [(key, value, observation meta)] as key observations only, with no new take, so the
+        module's current take keeps its values (profile export: the latest key observation of a key
+        gives its value unless a later take reads the key)."""
+        from uprofile.ingest import Ingestor
+        with self.open() as s:
+            ing = Ingestor(s.conn, s.reg, "examrunner.pipeline")
+            try:
+                for k, v, meta in items:
+                    ing.store(subject, module, meta, {k: v}, role="key")
+            except Exception:
+                s.conn.rollback()
+                raise
+            s.conn.commit()
+            return list(ing.observation_ids)
 
     def snapshot(self, subject, as_of=None, strict=False):
         """strict=False keeps keys the schema does not yet admit (the Borderline flags) in `values`,
@@ -94,14 +112,28 @@ def score_soir(filled, at):
                           "observed_at": at, "source": "in_app"})
 
 
-def score_pas(ans, filled, at):
+def pas_supplement_answers(ans):
+    """pasqbs / pasqc answers from the borderline_pas exam: {block: {item id: answer}}."""
+    out = {}
+    for i, a in (ans.get("borderline_pas") or {}).items():
+        b = i.split(".", 1)[0]
+        if b in PAS_SUPPLEMENT_BLOCKS:
+            out.setdefault(b, {})[i] = a["answer"]
+    return out
+
+
+def score_pas(ans, filled, at, prior=None):
+    """-> list of modules.pas entries. prior: the profile's current modules.pas block. pasqbs and pasqc
+    (docs/modules/pas-scorer.md, PASQ supplements) are folded into the last entry, which becomes the
+    current take; with no PAS take in the session they come back as one entry marked `_keys_only`,
+    to be stored as key observations so the current take keeps its values."""
     from pas import observe
-    out = []
+    sup = pas_supplement_answers(ans)
+    inps = []
     if "pas_wechsler" in ans:
         w = _plain(ans["pas_wechsler"])
         form = WECHSLER_FORMS.get(w.pop("form", "WAIS"), "WAIS")
-        out.append(observe.score({"kind": "wechsler", "test_form": form, "scores": w, "source": "in_app",
-                                  "observed_at": at}))
+        inps.append({"kind": "wechsler", "test_form": form, "scores": w, "source": "in_app", "observed_at": at})
     inp = {"kind": "pasq", "source": "in_app", "observed_at": at}
     if filled.get("pasq"):
         inp["primitive"] = {"answers": {i: (a["answer"] if isinstance(a, dict) else a) for i, a in filled["pasq"].items()}}
@@ -114,7 +146,28 @@ def score_pas(ans, filled, at):
         inp["basic"] = {"answers": {str(order[i]): v for i, v in b.items() if not i.startswith("primd")},
                         "primitive_poles": poles}
     if "primitive" in inp or "basic" in inp:
-        out.append(observe.score(inp))
+        inps.append(inp)
+    keys_only = not inps
+    if keys_only:
+        if not sup:
+            return []
+        inps.append({"kind": "pasq", "source": "in_app", "observed_at": at})
+    last = inps[-1]
+    if prior:
+        last["prior"] = prior
+    if "pasqc" in sup:
+        last["pasqc"] = {"answers": sup["pasqc"]}
+    if "pasqbs" in sup:
+        # the items were worded from the profile's primitive poles when they were shown (runner `fills`)
+        pv = (prior or {}).get("values") or {}
+        last["pasqbs"] = {"answers": sup["pasqbs"],
+                          "primitive_poles": {d: pv["pas.%s.primitive" % d] for d in ("ei", "rf", "au")
+                                              if pv.get("pas.%s.primitive" % d)}}
+    out = [observe.score(i) for i in inps]
+    if keys_only:
+        if out[0] is None:
+            return []
+        out[0]["_keys_only"] = True
     return out
 
 
@@ -134,8 +187,8 @@ def score_anima_animus(ans, at):
 
 def score_borderline(ans, snapshot, at):
     from borderline import scorer
-    # The scorer reads the dcs, icd11bp and bollas blocks; ptarousal goes to QCAE. pasqbs and pasqc
-    # have no scorer yet (docs/modules/server.md, Not scored): they stay in the runner's answers.
+    # The scorer reads the dcs, icd11bp and bollas blocks; ptarousal goes to QCAE; pasqbs and pasqc go
+    # to the PAS scorer (score_pas), which runs first, so the feeds see their keys.
     items = {i: a["answer"] for i, a in (ans.get("borderline_pas") or {}).items()
              if i.split(".", 1)[0] in BORDERLINE_BLOCKS}
     mod = scorer.score({"items": items, "observed_at": at} if items else {}, snapshot, observed_at=at)
@@ -181,8 +234,8 @@ class Pipeline:
             jobs.append(("raadsr", lambda: [score_raadsr(check, at)]))
         if filled.get("soir"):
             jobs.append(("soir", lambda: [score_soir(filled, at)]))
-        if filled.get("pasq") or "pasqb" in ans or "pas_wechsler" in ans:
-            jobs.append(("pas", lambda: score_pas(ans, filled, at)))
+        if filled.get("pasq") or "pasqb" in ans or "pas_wechsler" in ans or pas_supplement_answers(ans):
+            jobs.append(("pas", lambda: score_pas(ans, filled, at, self._block(subject, "pas"))))
         if "anima_animus" in ans or "type_modes" in ans:
             jobs.append(("anima_animus", lambda: [score_anima_animus(ans, at)]))
         for module, job in jobs:
@@ -191,9 +244,17 @@ class Pipeline:
             except Exception as e:  # one scorer's refusal does not lose the others
                 errors[module] = "%s: %s" % (type(e).__name__, e)
                 continue
-            for n, entry in enumerate(entries):
-                self.store.append(subject, module, _finish(entry, module, sid + ("" if n == 0 else "-%d" % n), at))
-            scored.append(module)
+            try:
+                for n, entry in enumerate(entries):
+                    if entry.pop("_keys_only", False):
+                        self._append_keys(subject, module, sid, entry, at)
+                    else:
+                        self.store.append(subject, module, _finish(entry, module, sid + ("" if n == 0 else "-%d" % n), at))
+            except Exception as e:
+                errors[module] = "%s: %s" % (type(e).__name__, e)
+                continue
+            if entries:
+                scored.append(module)
         bl_taken = "borderline_pas" in ans
         if bl_taken or (self.cfg.borderline_auto and scored and self._has(subject, "borderline")):
             try:
@@ -204,6 +265,20 @@ class Pipeline:
             except Exception as e:
                 errors["borderline"] = "%s: %s" % (type(e).__name__, e)
         return {"consistency": check, "scored": scored, "errors": errors}
+
+    def _block(self, subject, module):
+        snap = self.store.snapshot(subject, None, strict=False)
+        return ((snap or {}).get("modules") or {}).get(module)
+
+    def _append_keys(self, subject, module, sid, entry, at):
+        from pas.supplement import key_observations
+        items = []
+        for k, v, meta in key_observations(entry):
+            meta = dict(meta, observation_id="%s-%s-%s" % (module, sid, k))
+            meta.pop("retake_count", None)
+            meta.setdefault("observed_at", at)
+            items.append((k, v, meta))
+        return self.store.append_keys(subject, module, items)
 
     def _has(self, subject, module):
         snap = self.store.snapshot(subject, None, strict=False)
@@ -225,7 +300,7 @@ class Pipeline:
             vals["subject.birth.time"] = b["time"]
         if b.get("time_uncertainty_min") is not None:
             vals["subject.birth.time_uncertainty_min"] = b["time_uncertainty_min"]
-        self.store.append(subject, "subject", {"observation": {"observation_id": "subject-birth-%s" % at, "observed_at": at,
+        self.store.append(subject, "subject", {"observation": {"observation_id": "subject-birth-%s-%s" % (at, uuid.uuid4().hex[:8]), "observed_at": at,
                                                                "rater": "self", "source": "in_app", "instrument": "birth data"},
                                                "values": vals})
         if not b.get("time"):

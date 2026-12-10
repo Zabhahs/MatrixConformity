@@ -268,5 +268,17 @@
   "defined_by": "Borderline Status: criterion severities have no range or scoring",
   "ref": "docs/index/dimensions.md section 6 items 16-17",
   "basis": "docs/modules/borderline.md, sections 2 and 8; lexicon coagulatio binding (borderline.dsm.3 low)"
+ },
+ "pas_contact_stability_low": {
+  "value": 0.25,
+  "kind": "anchor",
+  "meaning": "Contact stability at or below the 'Agree' anchor: the pasqc stress items (13-15, after reversal) average 'Agree' or more",
+  "basis": "modules/instruments/borderline_pas.json agree5 anchors; pas.contact_stability = 1 - (mean - 1) / 4, so mean 4 (Agree) gives 0.25. Proposed (docs/modules/pas-scorer.md, PASQ supplements)"
+ },
+ "pas_contact_stability_high": {
+  "value": 0.75,
+  "kind": "anchor",
+  "meaning": "Contact stability at or above the 'Disagree' anchor: the pasqc stress items average 'Disagree' or less",
+  "basis": "modules/instruments/borderline_pas.json agree5 anchors; mean 2 (Disagree) gives 0.75. Proposed (docs/modules/pas-scorer.md, PASQ supplements)"
  }
 }

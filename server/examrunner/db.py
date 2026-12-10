@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS login_state (
 CREATE TABLE IF NOT EXISTS birth (
   account_id INTEGER PRIMARY KEY REFERENCES account(id), date TEXT NOT NULL, time TEXT,
   time_uncertainty_min REAL, place_name TEXT, lat REAL, lon REAL, tz TEXT, geocoder TEXT,
-  country_code TEXT, updated_at TEXT NOT NULL);
+  country_code TEXT, updated_at TEXT NOT NULL, geonameid INTEGER, utc TEXT, utc_offset TEXT,
+  offset_source TEXT, time_check TEXT);
 CREATE TABLE IF NOT EXISTS exam_session (
   id TEXT PRIMARY KEY, account_id INTEGER NOT NULL REFERENCES account(id), exams TEXT NOT NULL,
   sequence TEXT NOT NULL, plan TEXT, status TEXT NOT NULL, created_at TEXT NOT NULL,
@@ -31,6 +32,8 @@ CREATE TABLE IF NOT EXISTS answer (
   answer TEXT, before_16 TEXT, skipped INTEGER NOT NULL DEFAULT 0, via TEXT, answered_at TEXT NOT NULL,
   PRIMARY KEY (session_id, exam, item));
 """
+BIRTH_ADDED = (("geonameid", "INTEGER"), ("utc", "TEXT"), ("utc_offset", "TEXT"), ("offset_source", "TEXT"),
+               ("time_check", "TEXT"))
 
 
 class DB:
@@ -41,6 +44,10 @@ class DB:
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
         self.conn.executescript(SCHEMA)
+        have = {r[1] for r in self.conn.execute("PRAGMA table_info(birth)")}
+        for col, typ in BIRTH_ADDED:
+            if col not in have:  # a store made before these columns existed
+                self.conn.execute("ALTER TABLE birth ADD COLUMN %s %s" % (col, typ))
         self.conn.commit()
 
     def q(self, sql, args=()):

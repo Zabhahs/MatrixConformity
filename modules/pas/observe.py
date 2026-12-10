@@ -181,11 +181,17 @@ def from_pasq(inp, key_path=None):
 
 def score(inp, key_path=None):
     kind = inp.get("kind") or ("wechsler" if "scores" in inp else "pasq")
-    if kind == "wechsler":
-        return from_wechsler(inp)
-    if kind == "pasq":
-        return from_pasq(inp, key_path)
-    raise ValueError(f"kind must be 'wechsler' or 'pasq', got {kind!r}")
+    if kind not in ("wechsler", "pasq"):
+        raise ValueError(f"kind must be 'wechsler' or 'pasq', got {kind!r}")
+    from . import supplement  # pasqbs / pasqc (docs/modules/pas-scorer.md, PASQ supplements)
+    if kind == "pasq" and inp.get("primitive") is None and inp.get("basic") is None \
+            and any(inp.get(b) is not None for b in supplement.BLOCKS):
+        entry = None
+    else:
+        entry = from_wechsler(inp) if kind == "wechsler" else from_pasq(inp, key_path)
+    if supplement.wanted(inp):
+        entry = supplement.apply(entry, inp, inp.get("prior"))
+    return entry
 
 
 def snapshot(entry, subject_id=None, snapshot_id=None, synthetic=None):

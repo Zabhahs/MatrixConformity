@@ -50,7 +50,10 @@ class Config:
     dev_login: bool = False
     session_days: int = 30
     providers: dict = field(default_factory=dict)
-    geocoder: str = "nominatim"
+    geocoder: str = "geonames"
+    geonames_db: str = "geonames.sqlite"
+    geonames_build: bool = True
+    geonames_url: str = "https://download.geonames.org/export/dump/"
     nominatim_url: str = "https://nominatim.openstreetmap.org"
     nominatim_user_agent: str = None
     google_maps_key: str = None
@@ -72,7 +75,10 @@ class Config:
             cors_origins=tuple(o.strip() for o in os.environ.get("MC_CORS_ORIGINS", "").split(",") if o.strip()),
             dev_login=_flag("MC_DEV_LOGIN"),
             session_days=int(os.environ.get("MC_SESSION_DAYS", "30")),
-            geocoder=os.environ.get("MC_GEOCODER", "nominatim"),
+            geocoder=os.environ.get("MC_GEOCODER", "geonames"),
+            geonames_db=os.environ.get("MC_GEONAMES_DB", "geonames.sqlite"),
+            geonames_build=_flag("MC_GEONAMES_BUILD", True),
+            geonames_url=os.environ.get("MC_GEONAMES_URL", "https://download.geonames.org/export/dump/"),
             nominatim_url=os.environ.get("NOMINATIM_URL", "https://nominatim.openstreetmap.org"),
             nominatim_user_agent=os.environ.get("NOMINATIM_USER_AGENT") or None,
             google_maps_key=os.environ.get("GOOGLE_MAPS_API_KEY") or None,

@@ -354,6 +354,24 @@
                 "pas.formula": {
                   "type": "string",
                   "description": "The full PAS formula string, e.g. 15(EccFucAcc). Key name proposed here; the module document names the value but not the key."
+                },
+                "pas.ei.compensation_state": {
+                  "enum": ["none", "suppressed", "repressed"],
+                  "description": "How the E-I compensation is held, from the pasqbs supplement (draft; key and scoring proposed, docs/modules/pas-scorer.md)."
+                },
+                "pas.rf.compensation_state": {
+                  "enum": ["none", "suppressed", "repressed"],
+                  "description": "How the R-F compensation is held, from the pasqbs supplement (draft; key and scoring proposed)."
+                },
+                "pas.au.compensation_state": {
+                  "enum": ["none", "suppressed", "repressed"],
+                  "description": "How the A-U compensation is held, from the pasqbs supplement (draft; key and scoring proposed)."
+                },
+                "pas.contact_stability": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Stability of the Contact level under stress, 0-1, from pasqc items 13-15 (draft; key and scoring proposed, docs/modules/pas-scorer.md)."
                 }
               },
               "additionalProperties": false

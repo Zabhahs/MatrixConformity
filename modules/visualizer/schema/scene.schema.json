@@ -71,6 +71,11 @@
       "$comment": "Contents defined by modules/visualizer/maps/style.json (design: docs/visualizer/style.md). Keys are that map's parameter names without the 'style.' prefix, split on dots into nested objects.",
       "description": "Render style: PS1 low-poly, hologram, afterimage."
     },
+    "familiar": {
+      "type": "object",
+      "$comment": "Contents defined by modules/visualizer/maps/familiar.json (design: docs/visualizer/familiar.md). Keys are that map's parameter names without the 'familiar.' prefix, split on dots into nested objects.",
+      "description": "The familiar: a creature near the soul, from Jyotish (yoni, rashi or vahana) or the western zodiac."
+    },
     "clarity": {
       "type": "object",
       "$comment": "Defined by modules/visualizer/maps/clarity.json (design: docs/visualizer/clarity-and-scene.md).",
@@ -996,10 +1001,50 @@
           "inputs": {
             "type": "array",
             "items": {
-              "type": "string"
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "key"
+                  ],
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "route": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "letters": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "station": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              ],
+              "description": "A gathered key with the route and letters it came down (clarity-and-scene.md section 6.3), or the name of an earlier scene parameter."
             }
           },
-          "value": {}
+          "value": {},
+          "note": {
+            "type": "string"
+          }
         }
       }
     },

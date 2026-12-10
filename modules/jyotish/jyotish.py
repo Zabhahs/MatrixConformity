@@ -10,7 +10,7 @@ Example:
 Without an AstroFAIT build, --drv stub/drv_stub.py replays recorded driver output for the
 charts in stub/fixtures.json (used by the tests).
 """
-import argparse, json, os, subprocess
+import argparse, json, os, re, subprocess
 from datetime import datetime, timedelta, timezone
 from math import asin, atan2, cos, degrees, radians, sin, tan
 from zoneinfo import ZoneInfo
@@ -123,13 +123,42 @@ def chart(name, utc, lat, lon, local, run, now):
         "jyotish.sade_sati_phase": st if st in ("rising (12th)", "peak (1st)", "setting (2nd)") else "none",
         "jyotish.dhaiya": st if "dhaiya" in st else "none"}
     return out
+UTC = ZoneInfo("UTC")
+def parse_tz(name):
+    """An IANA zone name, or a fixed UTC offset written UTC+05:30, UTC-8 or +05:30."""
+    m = re.fullmatch(r"(?:UTC|GMT)?\s*([+-])(\d{1,2})(?::?(\d{2}))?", name.strip())
+    if m:
+        sign = -1 if m.group(1) == "-" else 1; h, mi = int(m.group(2)), int(m.group(3) or 0)
+        if h > 14 or mi > 59:
+            raise ValueError(f"UTC offset out of range: {name!r}")
+        off = sign * timedelta(hours=h, minutes=mi)
+        return timezone(off, "UTC" + ("+" if sign > 0 else "-") + f"{h:02d}:{mi:02d}")
+    return ZoneInfo(name)
+def resolve_local(naive, tz):
+    """A local wall-clock time (naive datetime) at zone tz -> its UTC reading(s), from the tz database.
+    status "ok": one candidate. "ambiguous": the clocks were moved back and the time occurred twice;
+    two candidates, earlier (fold 0) first. "nonexistent": the clocks were moved forward over it;
+    shifted_local is the wall time it is usually taken to mean (moved on by the gap) and the
+    candidates are the readings under the offset before (fold 0) and after (fold 1) the change.
+    Each candidate: {fold, utc (naive UTC datetime), offset (timedelta)}."""
+    def cand(fold):
+        loc = naive.replace(tzinfo=tz, fold=fold)
+        return {"fold": fold, "utc": loc.astimezone(UTC).replace(tzinfo=None), "offset": loc.utcoffset()}
+    a, b = cand(0), cand(1)
+    if a["offset"] == b["offset"]:
+        return {"status": "ok", "candidates": [a]}
+    back = naive.replace(tzinfo=tz).astimezone(UTC).astimezone(tz).replace(tzinfo=None)
+    if back != naive:
+        return {"status": "nonexistent", "candidates": [a, b], "shifted_local": back}
+    return {"status": "ambiguous", "candidates": sorted([a, b], key=lambda c: c["utc"])}
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ephe", required=True, help="directory holding the Swiss Ephemeris .se1 files (an AstroFAIT checkout)")
     ap.add_argument("--drv", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "drv"))
     ap.add_argument("--name", default="native")
     ap.add_argument("--local", required=True, help='birth date and time, local clock: "YYYY-MM-DD HH:MM"')
-    ap.add_argument("--tz", required=True, help="IANA time zone of the birth place, e.g. America/Los_Angeles")
+    ap.add_argument("--tz", required=True, help="IANA time zone of the birth place, e.g. America/Los_Angeles, "
+                    "or the fixed UTC offset in force, e.g. UTC+05:30")
     ap.add_argument("--lat", type=float, required=True)
     ap.add_argument("--lon", type=float, required=True, help="east positive")
     ap.add_argument("--asof", default=None, help="date the running periods are read for, YYYY-MM-DD (default today)")
@@ -143,23 +172,24 @@ def main(argv=None):
         NOW = NOW.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
     def run(*a): return subprocess.run([A.drv, A.ephe, *map(str, a)], capture_output=True, text=True, check=True).stdout
     try:
-        naive = datetime.strptime(A.local, "%Y-%m-%d %H:%M"); TZ = ZoneInfo(A.tz)
+        naive = datetime.strptime(A.local, "%Y-%m-%d %H:%M")
     except ValueError:
         ap.error(f'--local {A.local!r} must be "YYYY-MM-DD HH:MM"')
+    try:
+        TZ = parse_tz(A.tz)
     except Exception:
-        ap.error(f"--tz {A.tz!r} is not an IANA time zone")
-    hm = lambda t: "UTC" + t.strftime("%z")
-    loc, loc1 = naive.replace(tzinfo=TZ), naive.replace(tzinfo=TZ, fold=1)
-    if loc.utcoffset() != loc1.utcoffset():
-        back = loc.astimezone(ZoneInfo("UTC")).astimezone(TZ).replace(tzinfo=None)
-        off = int(loc.utcoffset().total_seconds())
-        fix = "Etc/GMT{:+d}".format(-off // 3600) if off % 3600 == 0 else "a fixed-offset zone"
-        if back != naive:
-            ap.error(f"--local {A.local} does not exist in {A.tz} (clocks were moved forward); "
-                     f"check the birth time, or give --tz as a fixed offset such as {fix}")
+        ap.error(f"--tz {A.tz!r} is neither an IANA time zone nor a UTC offset such as UTC+05:30")
+    hm = lambda off: "UTC{}{:02d}:{:02d}".format("-" if off < timedelta(0) else "+", *divmod(abs(int(off.total_seconds())) // 60, 60))
+    res = resolve_local(naive, TZ)
+    if res["status"] == "nonexistent":
+        ap.error(f"--local {A.local} does not exist in {A.tz} (clocks were moved forward; read as "
+                 f"{res['shifted_local']:%H:%M}); check the birth time, or give --tz as the UTC offset in force, "
+                 f"e.g. {hm(res['candidates'][0]['offset'])}")
+    if res["status"] == "ambiguous":
+        c0, c1 = res["candidates"]
         ap.error(f"--local {A.local} occurs twice in {A.tz} (clocks were moved back; UTC offsets "
-                 f"{hm(loc)} and {hm(loc1)}); give --tz as the fixed offset that was in force, e.g. {fix}")
-    utc = loc.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
+                 f"{hm(c0['offset'])} and {hm(c1['offset'])}); give --tz as the UTC offset that was in force")
+    utc = res["candidates"][0]["utc"]
     r = chart(A.name, utc, A.lat, A.lon, f"{A.local} {A.tz}", run, NOW)
     if A.out:
         with open(A.out, "w", encoding="utf-8") as f:
