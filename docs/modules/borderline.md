@@ -149,18 +149,41 @@ The full PAI-BOR item wordings belong to the PAI's publisher and are not in the 
 
 This mapping is the project's own first pass and is meant to be tuned.
 
-| Module | Feeds |
-|---|---|
-| PAS | Stability of the Contact level; repressed versus suppressed Compensation; the Digit Symbol "episodic" reading (u+ or c+) for mood swings; regression toward the Primitive pattern under stress. |
-| SOI-R | The sex area of criterion 4 (impulsivity); the gap between Desire and Behavior. |
-| RAADS-R | Autistic overlap and differential: social relatedness and sensory reactivity that can look like relational instability. |
-| QCAE | The empathy and intimacy axes: emotion contagion against perspective taking. |
-| Anima / Animus | Projection onto partners (idealisation and devaluation); the stage of the contrasexual figure. |
-| Jyotish | Timing: the running Mahadasha, Antardasha and Pratyantardasha, and Sade Sati phase, as the window a state is read in. |
+Every cross-module feed is a declared factor with its own ID. Each feed can be set, per
+scoring run, to one of three states:
+
+- `on`: the feed's current value from its source module is used (the default);
+- `fixed`: the feed is held at a stated value, whatever the source module now returns;
+- `off`: the feed is not applied, and its target is scored without it.
+
+A benchmark can therefore hold any feed fixed or switch it off and re-score, and compare the
+coordinate and vectors with and without it.
+
+| Feed ID | Source module and dimension | Informs |
+|---|---|---|
+| `pas.contact` | PAS: `pas.ei`, `pas.rf`, `pas.au` modification | Stability of the Contact level. |
+| `pas.compensation` | PAS: `pas.ei`, `pas.rf`, `pas.au` compensation | Repressed versus suppressed Compensation. |
+| `pas.digit_symbol` | PAS: `pas.digit_symbol` | The "episodic" reading (the extreme scores) for mood swings. |
+| `pas.regression` | PAS: `pas.ei`, `pas.rf`, `pas.au` primitive against modification | Regression toward the Primitive pattern under stress. |
+| `soir.behavior` | SOI-R: `soir.behavior` | The sex area of DSM criterion 4 (impulsivity). |
+| `soir.desire_behavior_gap` | SOI-R: `soir.desire` against `soir.behavior` | The gap between Desire and Behavior (the first-pass mapping does not name its target). |
+| `raadsr.social_relatedness` | RAADS-R: `raadsr.social_relatedness` | Autistic overlap and differential: social relatedness that can look like relational instability. |
+| `raadsr.sensory_motor` | RAADS-R: `raadsr.sensory_motor` | Autistic overlap and differential: sensory reactivity that can look like relational instability. |
+| `qcae.contagion_vs_perspective` | QCAE: `qcae.emotion_contagion` against `qcae.perspective_taking` | The empathy and intimacy axes. |
+| `anima_animus.projection` | Anima / Animus: `anima_animus.figure.*`, `.anima.face`, `.animus.face` | Projection onto partners (idealisation and devaluation). |
+| `anima_animus.stage` | Anima / Animus: `anima_animus.anima.stage.*`, `.animus.stage.*` | The stage of the contrasexual figure. |
+| `jyotish.dasha` | Jyotish: `jyotish.mahadasha`, `jyotish.antardasha`, `jyotish.pratyantardasha` | Timing: the window a state is read in. |
+| `jyotish.sade_sati` | Jyotish: `jyotish.sade_sati_phase` | Timing: the window a state is read in. |
+
+Each observation records, for every feed in the table, its state (`on`, `fixed` or `off`) and
+the value used (the source module's value, the fixed value, or none), under
+`borderline.feeds.<feed ID>.state` and `borderline.feeds.<feed ID>.value`.
 
 ## 8. Output
 
 - **Borderline coordinate:** one continuous value.
+- **Feeds applied:** the state and value of every feed in section 7, as recorded for the
+  observation.
 - **Criterion vector:** the nine DSM-5-TR criteria, the Section III axes, and the ICD-11
   severity and Borderline pattern.
 - **Bollas vector:** the nine constructs in section 1.
@@ -173,4 +196,4 @@ This mapping is the project's own first pass and is meant to be tuned.
 
 `borderline.coordinate`, `borderline.dsm.1` … `borderline.dsm.9`, `borderline.dsm.count`,
 `borderline.ampd.*`, `borderline.icd11.*`, `borderline.cptsd.*`, `borderline.bollas.*`, `borderline.features.*`,
-`borderline.states.*`
+`borderline.states.*`, `borderline.feeds.<feed ID>.state`, `borderline.feeds.<feed ID>.value`

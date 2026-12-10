@@ -48,9 +48,103 @@ reflect innate capacity. Its calculation is given under Normal Level below.
 
 ## Scoring rules
 
+**Source of the scoring table:** C. J. Krauskopf, "How to Make a WAIS-R Look More Like a
+WAIS", *The Best of Personality Assessment System Journals*, Vol. VIII (1999), pp. 174–179
+(https://www.pasf.org/pasfj/waisr.pdf). Its p. 179 prints two threshold charts headed
+"PAS Personality Factors": Table 1 for the WAIS-R, and Table 2, "Wine's threshold chart for
+comparison", for the WAIS. The text says: "To use it compute NL29 in the usual manner (Wine,
+1966), then use this chart to determine the PAS formula." The Wechsler page's own instruction
+is the same ("With the deviation scores obtained above, enter Table 2"), but the page does not
+reproduce its Table 2.
+
+Procedure:
+
+1. Compute NL29 and round it to a whole number (see Normal Level below).
+2. Deviation = weighted subtest score − rounded NL. Every deviation is a whole number.
+3. Read the symbol from the chart for the test form: Table 2 for the WAIS (and the Wechsler
+   forms scored on WAIS norms), Table 1 for a WAIS-R scored on WAIS-R norms. Krauskopf:
+   "Normal Level should be computed on WAIS norms when the test was modified, and the WAIS
+   thresholds used. When working with an existing WAIS-R the chart (Table 1) assumes WAIS-R
+   norms."
+
+The charts print columns −6 to +3 only. Every extreme symbol in the Wechsler page's prose is
+open-ended ("five or more", "two or more"), and the tables below read the −6 column as
+"−6 or lower" and the +3 column as "+3 or higher" on that basis; the charts themselves do
+not say so.
+
+### Table 2: WAIS (Winne)
+
+| Subtest | ≤ −6 | −5 | −4 | −3 | −2 | −1 | 0 | +1 | +2 | ≥ +3 | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Digit Span | E+ | E | E | E | I | I | I | I+ | I+ | I+ | a |
+| Arithmetic | u+ | u | u | u | c | c | c | c+ | c+ | c+ | b |
+| Information | u+ | u+ | u+ | u | u | u | c | c | c | c+ | |
+| Block Design | F+ | F+ | F+ | F | F | F | R | R | R | R+ | |
+| Similarities, R subject | u+ | u+ | u+ | u | u | u | c | c | c | c+ | c |
+| Similarities, F subject | c+ | c+ | c+ | c | c | c | u | u | u | u+ | c |
+| Comprehension | u+ | u+ | u+ | u | u | u | c | c | c | c+ | |
+| Picture Arrangement | U+ | U | U | U | A | A | A | A+ | A+ | A+ | |
+| Picture Completion, A subject | c+ | c | c | c | u | u | u | u+ | u+ | u+ | d, e |
+| Picture Completion, U subject | u+ | u | u | u | c | c | c | c+ | c+ | c+ | d, e |
+| Object Assembly | c+ | c+ | c | c | c | u | u | u | u+ | u+ | |
+| Digit Symbol | l+ | l+ | l | l | m | m | m | h | h | h+ | |
+
+### Table 1: WAIS-R (Krauskopf)
+
+Identical to Table 2 except in four rows. Krauskopf: "Differences are in the thresholds for
+S, I, C and OA."
+
+| Subtest | ≤ −6 | −5 | −4 | −3 | −2 | −1 | 0 | +1 | +2 | ≥ +3 | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Information | u+ | u+ | u+ | u | u | c | c | c | c | c+ | |
+| Similarities, R subject | u+ | u+ | u+ | u | c | c | c | c | c | c+ | c |
+| Similarities, F subject | c+ | c+ | c+ | c | u | u | u | u | u | u+ | c |
+| Comprehension | u+ | u+ | u+ | u | u | c | c | c | c | c+ | |
+| Object Assembly | c+ | c+ | c | c | c | c | u | u | u+ | u+ | |
+
+### Chart notes (as printed)
+
+- **a.** "If D is 3 points below NL and A is 3 or more points below D, the formulation is Iu
+  (or Iu+, if Arithmetic is u+)."
+- **b.** "Regardless of NL, a weighted score on A ≥ 12 is never u." (Table 2, WAIS.) Table 1
+  (WAIS-R) reads "A ≥ 11". The note does not say which symbol applies instead.
+- **c.** "Use Row R if BD is R; use Row F if BD is F."
+- **d.** "Use Row A if PA is A; use Row U if PA is U."
+- **e.** Referred to in the Picture Completion row of both charts; no note e is printed.
+
+On Digit Symbol the charts use l, m and h (low, medium, high) where the Wechsler page's prose
+uses u and c.
+
+### Check against the worked cases
+
+The three cases on the site's Case Studies page (https://www.pasf.org/cases.php) reproduce
+under this procedure. NL29 is computed as in the Normal Level section, rounded, and the
+deviations read from the chart. The published formulas in parentheses carry no plus marks,
+so the comparison is on letters only.
+
+| Case | Form | NL29 | Printed NL | Rounded | Deviations D, A, I, BD, S, C, PA, PC, OA | Chart reading | Published |
+|---|---|---|---|---|---|---|---|
+| 1 | WAIS | 15.1 | 15 | 15 | −4, 0, 0, −4, +1, +2, 0, −3, −6 | E c c F+ u c A c c+ | 15(EccFucAcc) |
+| 2 | WAIS | 8.9 | 8.9 | 9 | +2, −6, +1, −2, −1, 0, 0, 0, +2 | I+ u+ c F c c A u u+ | 8.9(IucFccAuu) |
+| 3 | WAIS-R | 11.5 | 11.5 | 12 | −3, −3, −1, +2, −3, 0, −1, 0, +4 | E u c R u c A u u+ | 11.5(EucRucAuu) |
+
+Two other readings of the fractional NL fail these cases: dropping the fraction of each
+deviation (case 2, Similarities −0.9 would read u, published c) and rounding NL 11.5 down
+(case 3, Digit Span −2 would read I, published E). Keeping NL unrounded and rounding each
+deviation down fails case 1 (Information −0.1 would read u, published c).
+
+### The Wechsler page's prose bands
+
+The Wechsler page (https://www.pasf.org/wechsler.htm and wechsler.php) also states bands in
+prose. They are given here as published. They differ from the charts above (for example
+E+ at "five or more" below against the charts' −6; Arithmetic c+ at "two points or more above"
+against the charts' +1), some overlap or leave gaps, and in case 2 the prose would read
+Similarities −1 in an F subject as u where the published formula has c. The charts above are
+the scoring table; this prose is kept for reference.
+
 All values are weighted score points relative to NL.
 
-### E-I
+#### E-I
 
 | Reading | Subtest | Rule | Symbol |
 |---|---|---|---|
@@ -67,7 +161,7 @@ All values are weighted score points relative to NL.
 | | | NL, or 1 above or below | c |
 | | | 2 or more above | c+ |
 
-### R-F
+#### R-F
 
 | Reading | Subtest | Rule | Symbol |
 |---|---|---|---|
@@ -88,7 +182,7 @@ All values are weighted score points relative to NL.
 | | | NL, or within 1 either way | c |
 | | | 2 or more above | c+ |
 
-### A-U
+#### A-U
 
 | Reading | Subtest | Rule | Symbol |
 |---|---|---|---|
@@ -109,11 +203,7 @@ All values are weighted score points relative to NL.
 | | | 3 or 4 below | c |
 | | | 5 or more below | c+ |
 
-Where the source's ranges overlap or leave a gap (for example the R and R+ rules for Block
-Design, or a Rigid subject's Similarities score 2 or 3 above NL), the table gives the source's
-wording as published.
-
-### Digit Symbol
+#### Digit Symbol
 
 | Rule | Symbol | Reading |
 |---|---|---|
@@ -121,6 +211,8 @@ wording as published.
 | 3 or 4 below | u | moderately low |
 | 2 below to 1 above | c | retained, moderately high |
 | 2 or more above | c+ | very high |
+
+### Reading Digit Symbol
 
 Here u and c do not mean compensated or modified states.
 
@@ -162,42 +254,48 @@ Modification only. Their outcomes differ by dimension.
 
 ## Normal Level
 
-Source: the earlier edition of the Wechsler page, https://www.pasf.org/wechsler.htm, section
-"Determining Normal Level".
+The formula used is NL29. Sources:
 
-1. Omit the Vocabulary score if there is one.
-2. Rank the remaining ten weighted subtest scores from highest to lowest. Ties keep their
-   scores: 11, 11, 9, 9, 9, 8, 8, 7, 6, 5 stays as that list.
-3. Add together:
+- A. R. Couchon, "Approaches to the Normal Level", PAS Foundation Journal
+  (https://www.pasf.org/pasfj/approach.pdf), section "Normal Level Twenty-Nine": "Historically,
+  probably the most extensively used computation is that which formally appears in Winne's
+  summary of the System (Winne, 1966)."
+- The earlier edition of the Wechsler page, https://www.pasf.org/wechsler.htm, section
+  "Determining Normal Level".
 
-| Term | Weight |
-|---|---|
-| 3rd ranked score | × 1 |
-| 4th ranked score | × 6 |
-| 5th ranked score | × 5 |
-| Similarities score | × 1 |
-| Information score | × 1 |
+Steps (Couchon):
 
-4. Subtract the Digit Symbol score.
-5. Subtract 2.
-6. Divide by 13.
+1. Omit the Vocabulary score if there is one. Rank the remaining ten weighted subtest scores
+   from highest to lowest. Ties keep their scores: 11, 11, 9, 9, 9, 8, 8, 7, 6, 5 stays as that
+   list (the Wechsler page's example).
+2. "Multiply the 3rd highest test by 1, the 4th highest test by 6, and the 5th highest test
+   by 2."
+3. Add the Information and Similarities scores.
+4. Subtract the Digit Symbol score and a constant of 2.
+5. Divide by 10 and round to a whole number. Couchon: "Divide the result of Step Five by 10
+   and round up or down conventionally."
 
-**NL = (R3 + 6·R4 + 5·R5 + Similarities + Information − Digit Symbol − 2) ÷ 13**
+**NL29 = round((R3 + 6·R4 + 2·R5 + Information + Similarities − Digit Symbol − 2) ÷ 10)**
 
-Subtract NL from each weighted subtest score to get the PAS deviation (ipsative) scores that
-the scoring rules above are applied to.
+Rounding is half up: the worked cases need 11.5 to become 12 (see Check against the worked
+cases above).
 
-The page lists steps 1–5 and then says "The result is the subject's Normal Level". It does
-not print step 6. The division by 13 (the sum of the weights) is confirmed by the worked
-cases on the site's own Case Studies page:
+Subtract the rounded NL from each weighted subtest score to get the PAS deviation (ipsative)
+scores that the scoring chart is read with.
 
-| Case | Scores (DS, A, I, BD, S, C, PA, PC, OA, DSy) | Sum after step 5 | ÷ 13 | Published NL |
-|---|---|---|---|---|
-| 1 (WAIS) | 11, 15, 15, 11, 16, 17, 15, 12, 9, 13 | 196 | 15.08 | 15 |
-| 2 (WAIS) | 11, 3, 10, 7, 8, 9, 9, 9, 11, 9 | 116 | 8.92 | 8.9 |
-| 3 (WAIS-R) | 9, 9, 11, 14, 9, 12, 11, 12, 16, 9 | 148 | 11.38 | 11.5 |
+The Wechsler page differs from Couchon in two places: it multiplies the 5th ranked score by
+5, not 2, and it stops after subtracting 2 ("The result is the subject's Normal Level"), with
+no division. The site's worked cases (https://www.pasf.org/cases.php) reproduce Couchon's
+version exactly and not the Wechsler page's:
 
-Cases 1 and 2 match exactly. Case 3 is 0.1 off.
+| Case | Scores (DS, A, I, BD, S, C, PA, PC, OA, DSy) | R3, R4, R5 | Sum after step 4 | ÷ 10 | Published NL |
+|---|---|---|---|---|---|
+| 1 (WAIS) | 11, 15, 15, 11, 16, 17, 15, 12, 9, 13 | 15, 15, 15 | 151 | 15.1 | 15 |
+| 2 (WAIS) | 11, 3, 10, 7, 8, 9, 9, 9, 11, 9 | 10, 9, 9 | 89 | 8.9 | 8.9 |
+| 3 (WAIS-R) | 9, 9, 11, 14, 9, 12, 11, 12, 16, 9 | 12, 12, 11 | 115 | 11.5 | 11.5 |
+
+The Case Studies page prints the NL of cases 2 and 3 before rounding; their formulas match
+the chart read against the rounded values (9 and 12).
 
 Background from the site:
 
@@ -208,8 +306,12 @@ Background from the site:
   the PAS formula. A modified method was developed shortly after the book was published. It
   is described in the formula calculator in the members area." The site's change log calls
   the later method NL2001.
-- Older examples in the PAS Foundation journal carry Gittinger's own NL values, which the
-  formula does not always reproduce (one example gives 10.6 where the formula gives 10.3).
+- Older examples in the PAS Foundation journal carry NL values the formula does not always
+  reproduce. Example (A), NPI3020, in Gittinger, "Description & Interpretation of the XYZ Variables"
+  (PASF Journal Vol. II, 1983; https://www.pasf.org/pasfj/xyz.pdf)
+  prints NL 10.6 where NL29 gives 10.4; its formula is headed 11, the rounded value.
+- Couchon on NL29: it "is best used when studying larger groups or samples of data. It is less
+  effective for individual profile analysis."
 
 ## Not yet in hand
 
