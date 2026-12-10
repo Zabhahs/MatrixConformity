@@ -172,20 +172,7 @@ For each module and for the whole profile, the app produces a narrative report. 
 dimension's reading, the current dasha and Sade Sati context, the borderline composite with its
 contributing weights, and the changes since the last snapshot.
 
-## 6. Guardrails
-
-- **Self-assessment only.** Profiles are created by, and for, the consenting person being
-  assessed. The app must not profile third parties from their messages, chats or other indirect
-  data.
-- **Not a diagnosis.** RAADS-R, the Borderline composite and the related states are
-  screening and self-reflection outputs, not clinical diagnoses. Results above threshold point
-  the user to a qualified professional.
-- **Privacy.** Profile data is sensitive (psychological, sexual and birth data). It is stored
-  encrypted, can be exported by the user, and can be deleted.
-- **Licensing.** Check the reproduction terms of every instrument's items before they are
-  embedded in the app.
-
-## 7. Development Phases
+## 6. Development Phases
 
 1. **Foundations:** Universal Profile schema, observation store, module plugin interface.
 2. **Deterministic modules:** SOI-R, RAADS-R, Jyotish (dashas and Sade Sati via the AstroFAIT /
@@ -197,7 +184,7 @@ contributing weights, and the changes since the last snapshot.
 6. **Visualizer v1:** color, texture and rhythm. **v2:** sound and the evolution timeline.
 7. **Write-up engine** and exports.
 
-## 8. Source Materials
+## 7. Source Materials
 
 - *Screening and Selection of Personnel: The Personality Assessment System (PAS)*, SRI
   International, 1986. CIA-RDP96-00789R002200010001-6.
