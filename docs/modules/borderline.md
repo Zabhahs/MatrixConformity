@@ -11,8 +11,10 @@ scale and lists the related states, using the results of every other module.
   criteria, the ICD-11 personality disorder criteria with the Borderline pattern, and ICD-11
   Complex PTSD, as set out by BPD Foundation Australia:
   https://www.bpdfoundation.org.au/diagnostic-criteria.php
-- BPD dimensionality paper, https://doi.org/10.1177/2167702618769560 (*Clinical Psychological
-  Science*). Not yet in hand: the publisher's site refuses automated access.
+- Southward, M. W., & Cheavens, J. S. (2018). Identifying core deficits in a dimensional model
+  of Borderline Personality Disorder features: A network analysis. *Clinical Psychological
+  Science, 6*(5), 685–703. https://doi.org/10.1177/2167702618769560. Free author manuscript:
+  PMC6402351.
 
 ## 1. Bollas: borderline desire
 
@@ -106,7 +108,44 @@ Overlap figures from the same source:
 - BPD co-exists with about 8% of those diagnosed with CPTSD.
 - 60% of people with BPD can have PTSD.
 
-## 6. What the other modules feed in
+## 6. Dimensional network model (Southward & Cheavens, 2018)
+
+Three core deficits have been proposed for BPD: **emotion dysregulation**, **interpersonal
+problems** and **self-identity disturbance**. The paper treats BPD features as a network of
+directly interacting features and measures how central each one is.
+
+- **Measure:** the PAI-BOR (Morey, 1991), 24 self-report items on a four-point scale, with a
+  total score and four subscales: Affective Instability, Identity Disturbance, Negative
+  Relationships and Self-Harm.
+- **Sample:** 4,386 participants with a range of BPD features.
+- **Groups:** High BPD is a PAI-BOR total of 38 or more (n = 1,023); Low BPD is below 38
+  (n = 3,363). Against a structured diagnostic interview (n = 229), the threshold of 38 had
+  sensitivity 88.0%, specificity 88.4% and AUC .95.
+
+**Most central features (node strength):**
+
+| Group | Features |
+|---|---|
+| High BPD | Loneliness ("rarely lonely", reversed), reckless person, too impulsive, intense moods |
+| Low BPD and full sample | Chronic emptiness, intense moods, sudden mood shifts, and (Low BPD) happy person, reversed |
+
+Intense moods is the one feature that is central in both groups. The networks did not differ
+between men and women.
+
+**The 24 features (the paper's labels; RS = reverse-scored):**
+
+| | | | |
+|---|---|---|---|
+| 1 Sudden mood shifts | 7 Steady mood (RS) | 13 Do things impulsively | 19 Don't get bored (RS) |
+| 2 Attitude about self changes | 8 Worry about people leaving | 14 Happy person (RS) | 20 Stay friends with people (RS) |
+| 3 Stormy relationships | 9 People let me down | 15 Can't handle separation | 21 Too impulsive |
+| 4 Intense moods | 10 Little control over anger | 16 Mistakes in picking friends | 22 Spend money easily |
+| 5 Chronic emptiness | 11 Wonder about life | 17 Hurt self when upset | 23 Reckless person |
+| 6 Let people know they've hurt me | 12 Rarely lonely (RS) | 18 Can't express all of anger | 24 Careful about money (RS) |
+
+The full PAI-BOR item wordings belong to the PAI's publisher and are not in the paper.
+
+## 7. What the other modules feed in
 
 This mapping is the project's own first pass and is meant to be tuned.
 
@@ -119,17 +158,19 @@ This mapping is the project's own first pass and is meant to be tuned.
 | Anima / Animus | Projection onto partners (idealisation and devaluation); the stage of the contrasexual figure. |
 | Jyotish | Timing: the running Mahadasha, Antardasha and Pratyantardasha, and Sade Sati phase, as the window a state is read in. |
 
-## 7. Output
+## 8. Output
 
 - **Borderline coordinate:** one continuous value.
 - **Criterion vector:** the nine DSM-5-TR criteria, the Section III axes, and the ICD-11
   severity and Borderline pattern.
 - **Bollas vector:** the nine constructs in section 1.
+- **Feature network:** the 24 features of section 6, grouped under the three core deficits,
+  with the central features carrying the most weight in the coordinate.
 - **Related states:** each with a weight. For example anxiety, narcissistic, PTSD and Complex
   PTSD, depressive, dissociative, autistic overlap.
 
 ## Profile dimensions
 
 `borderline.coordinate`, `borderline.dsm.1` … `borderline.dsm.9`, `borderline.dsm.count`,
-`borderline.ampd.*`, `borderline.icd11.*`, `borderline.cptsd.*`, `borderline.bollas.*`,
+`borderline.ampd.*`, `borderline.icd11.*`, `borderline.cptsd.*`, `borderline.bollas.*`, `borderline.features.*`,
 `borderline.states.*`

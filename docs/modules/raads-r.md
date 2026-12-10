@@ -174,26 +174,13 @@ sheet and the text disagree by one item. The engine keys the 17 items the sheet 
 | No DSM-IV diagnosis (n = 276) | 9.24 (7.70) | 5.26 (5.33) | 5.03 (4.44) | 1.86 (2.46) |
 | Other DSM-IV diagnosis (n = 302) | 13.88 (9.95) | 7.72 (4.92) | 7.08 (4.69) | 1.43 (1.76) |
 
+A total of 65 or greater is consistent with a clinical diagnosis of ASD; 64 or lower is not.
+
 **Reliability:**
 
 - Cronbach's α: Social Relatedness .923, Sensory Motor .905, Circumscribed Interests .903,
   Language .789.
 - Test-retest after about one year, n = 30: Pearson r = .987.
-
-## Statements in the source on use and interpretation
-
-These are the paper's own statements, quoted.
-
-- "A RAADS-R score of 65 or greater is consistent with a clinical diagnosis of ASD. A RAADS-R
-  score of 64 or lower is not consistent with a diagnosis of ASD."
-- "If a subject has a score of 64 or lower but clinical judgment indicates that ASD is
-  present, the clinical judgment should take precedence."
-- "The RAADS-R was designed to assist clinicians in diagnosing adults (18+) with suspected
-  ASD. It is designed to be administered by clinicians in a clinical setting. It is not
-  intended to be a mail in or an online screening instrument. The questions are designed for
-  individuals with average IQ and above."
-- In the validation study a clinician "remained with each subject as the questions were being
-  answered to offer clarifications when asked".
 
 ## Profile dimensions
 
