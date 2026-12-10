@@ -136,8 +136,80 @@ does in Valheim. A toggle zooms out to a full view of the whole sphere.
 | App | An "Armillary" toggle in the Soul view's HUD (index and live) calling `setView`. |
 | Docs/tests | style.md, skybox.md, astrofait-render.md; glyph parser tests against Astrolog's strings; headless shots for dome day, dome night and full view. |
 
-## Open question
+## Decisions (owner, 2026-12-10)
 
-Colour: (a) Astrolog's palette (white horizon, green house circles, blue zodiac, planet colours) tinted by the
-hour; (b) one red-by-day, gold-by-night glow for the whole dome; or (c) structure in red/gold with the glyphs and
-planets in Astrolog's colours.
+- **Colour (c):** rings, ticks and house circles red by day, gold by night; zodiac sign glyphs and graha glyphs and
+  orbs in Astrolog's colours (`objects[].astrolog_colour`, sign colours from the render's palette).
+- **It belongs to both skies.** By day it looks the way the Moon looks in daylight: pale, washed into the blue by
+  the air, low contrast, impossibly distant and giant. At night it glows over the stars.
+- **The Mystic Moon.** The Earth hangs in the sky beside the Moon, as Gaea's sky shows it: an original low-poly,
+  pixel-textured Earth, lit by the real Sun, with its phase and its daylight fade matching the Moon's.
+- **Later, not now:** a 3D scaffold for the world-tree look.
+
+## Contract, phase 2
+
+### `scene.armillary.glyphs` (stream B attaches it; stream A draws it)
+
+```
+"glyphs": {
+  "units": "turtle strokes normalised: glyph height 1, centred on (0,0), +x right, +y up",
+  "signs":   { "1": [[[x,y],[x,y],...], ...], ..., "12": [...] },   // Aries..Pisces, Astrolog's
+                                                                    // szDrawSign2 where present, else szDrawSign
+  "objects": { "<objects[].name>": [[[x,y],...], ...], ... },      // szDrawObject*, keyed by sphere object name
+  "sign_colours": { "1": "#rrggbb", ... }                            // Astrolog's sign colours (element)
+}
+```
+
+Sign labels in `labels` (kind "sign", index 0-11) map to `signs[index + 1]`.
+
+### `style.armillary` (replaces the phase 1 keys)
+
+| key | value | meaning |
+|---|---|---|
+| view | "dome" | default view in the soul scene; "full" zooms out to the whole globe |
+| dome_radius | 3000 | centred on the soul; far beyond the ridges (800) |
+| colour_day | #b3261e | rings and ticks by day |
+| colour_night | #e8b44a | rings and ticks at night |
+| emissive_day | 1.0 | |
+| emissive_night | 3.0 | |
+| opacity_day | 0.32 | daylight-Moon fade |
+| opacity_night | 0.6 | half-faded firmament |
+| sky_scatter_day | 0.65 | by day the dome's colour is mixed this far toward the sky behind it |
+| horizon_fade_deg | 25 | fades from full at this altitude to 0 at the horizon |
+| glyph_size_deg | 4 | sign glyph height, in degrees of sky |
+| graha_glyph_size_deg | 2.5 | |
+| spin | "sidereal" | |
+| breath_hz | 0.08 | |
+| breath_depth | 0.12 | |
+| tube_sides | 4 | |
+| line_width_deg | 0.12 | major rings |
+| minor_width_deg | 0.05 | houses, ticks, glyph strokes |
+| halo_day | 0.04 | |
+| halo_night | 0.6 | |
+| full_view_distance | 2.6 | camera distance in radii for the full view |
+| full_view_seconds | 2.5 | eased transition |
+
+### `style.sky_bodies`
+
+| key | value | meaning |
+|---|---|---|
+| moon_diameter_deg | 3.0 | the real Moon at its real place, enlarged |
+| earth_diameter_deg | 6.0 | the Mystic Moon |
+| earth_offset_deg | [-9, 4] | from the Moon, along the sky (left, up) |
+| day_fade | 0.55 | both bodies washed into the daylight sky |
+
+The real Moon's place comes from the observer and clock (a low-precision lunar ephemeris in the renderer);
+its phase from the real Sun. The Earth is lit by the same Sun.
+
+### Renderer API
+
+`setView("dome" | "full")`, `view()`; `regionAt` returns `armillary` on rings and glyphs, `sky` elsewhere
+above the land, `moon` / `earth` on those discs (the app maps both to the Sky channel).
+
+## Work streams, phase 2
+
+| Stream | Owns |
+|---|---|
+| A. Renderer | `modules/visualizer/renderer/{renderer.js,geometry.js,gl.js,embed.js,index.html,headless_check.cjs,screens/}`, `modules/visualizer/shaders/*` |
+| B. Glyphs, data, docs | `modules/visualizer/astrofait/*`, `modules/visualizer/{resolver,maps,schema}/*`, `modules/visualizer/renderer/scenes/*`, `server/*`, `docs/visualizer/*`, `docs/ARCHITECTURE.md` |
+| C. App | `ui/prototype/*`, `docs/ui/*` |
