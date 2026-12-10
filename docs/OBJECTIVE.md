@@ -24,15 +24,38 @@ schema and write-up generator.
   in personnel screening is documented in *Screening and Selection of Personnel: The Personality
   Assessment System (PAS)*, SRI Project 1291, December 1986 (CIA-RDP96-00789R002200010001-6),
   which the user supplied as a source document.
-- **Output:** placement on the three PAS levels:
-  - **Primitive level:** the most basic orientation (externalizer ↔ internalizer).
-  - **Basic level:** regulation of adaptation (regulated ↔ flexible).
-  - **Contact level:** mode of engagement with the social world (role-uniform ↔ role-adaptive).
-  - The combined type code, plus a narrative interpretation.
+- **Model (John W. Gittinger, per pasf.org/model1.php):** a 9-dimensional,
+  interaction-driven model, built from three major dimensions across three developmental
+  levels.
+  - **Dimensions** are ratio scales, roughly normally distributed, and should not be treated
+    as either/or labels:
+    - **E-I: Externalizer ↔ Internalizer.** Perceptual and environment-dependent ("out
+      there") versus ideational and self-sufficient ("in here").
+    - **R-F: Rigid ↔ Flexible.** Narrow, focused, insulated reactivity versus broad,
+      sensitive, easily distracted reactivity.
+    - **A-U: Acceptable ↔ Unacceptable.** Inherent role-playing adaptability, which governs
+      social first impressions.
+  - **Levels** are layers laid down over time:
+    - **Primitive:** the inherent pattern a person is born with.
+    - **Basic:** Primitive plus **Compensation**. These are stable adjustments acquired in
+      childhood, up to about age 13–17, toward the opposite pole. They are driven by parental
+      and social reward or punishment, are guilt-linked, and carry tension. They are held as
+      **suppressed** (partly conscious) or **repressed** (out of awareness).
+    - **Contact:** Basic plus **Modification**. This is the later, less stable adult surface,
+      and the first layer to break down under stress. A return to the Primitive layer is
+      profound regression.
+  - **Four trajectories per dimension:** neither Compensation nor Modification; both; only
+    Compensation; only Modification. What each outcome means differs by dimension.
+- **Output:** for each dimension, the Primitive pole and strength, the Compensation state
+  (none, suppressed or repressed), the Modification state, the resulting Contact presentation,
+  a PAS shorthand notation string, and a narrative that explains the interactions between
+  dimensions. For example, a "relaxed" extravert is an uncompensated E, while a "driven,
+  Type-A" extravert is a compensated I.
 - **Input:** WAIS-style subtest scaled scores, entered from an existing assessment or gathered
   through in-app performance tasks (a later phase).
-- **Knowledgebase:** scrape and index https://www.pasf.org/model1.php and related PASF
-  literature into a local reference corpus for the interpretation engine.
+- **Knowledgebase:** scrape and index https://www.pasf.org/model1.php and its sibling pages
+  (Deriving a PAS profile, Wechsler Scores and the PAS, Interaction of the PAS Dimensions, PAS
+  symbol system) into a local reference corpus for the interpretation engine.
 
 ### 2.2 Jyotish Reading (Vedic Astrology)
 
@@ -65,9 +88,26 @@ schema and write-up generator.
 ### 2.5 Borderline Status (Composite, Dimensional)
 
 - **Literature input:** scrape and index the essay *Borderline Desire*
-  (https://porquebollasenglish.wordpress.com/2025/09/25/borderline-desire/) as a conceptual
+  (Christopher Bollas, 1996, *Int. Forum Psychoanal.* 5:5-9, republished at
+  https://porquebollasenglish.wordpress.com/2025/09/25/borderline-desire/) as the conceptual
   frame, alongside established dimensional models such as Kernberg's levels of personality
   organization (neurotic / borderline / psychotic).
+- **Bollas constructs to operationalize as sub-dimensions:**
+  - **Turbulence as primary object:** emotional turmoil itself is the sought-after object.
+    The tendency to escalate ordinary feeling into storm.
+  - **Borderline objects:** stimuli on the border of outside and inside, such as a partner, a
+    cause, a grievance, an injustice. They can be called up on demand to set off
+    self-afflicting turbulence.
+  - **"Widening gyre":** rumination and talk that keep circling without a center and flood
+    both the self and the listener.
+  - **Merger through affliction:** a sense of closeness that is reached by provoking distress
+    in the other person.
+  - **Fullness ↔ emptiness:** cycling between engulfing turmoil and hollow isolation.
+  - **Screen / tertiary objects and the contractual false self:** an affectless defense that
+    works through rules, agreements and assurances.
+  - **The "vertiginous self":** living on the edge, with catastrophe experienced as enlivening.
+- **PAS bridge:** Bollas's turbulence and fragmentation map naturally onto PAS stress
+  dynamics, where the Contact layer collapses and repressed Compensation breaks through.
 - **Method:** this module does not run its own test. It **synthesizes all other modules**
   (PAS levels, SOI-R, RAADS-R, anima/animus stage, optional supplementary screeners) into:
   - a **continuous borderline-status coordinate** rather than a yes/no label, and
@@ -161,6 +201,6 @@ contributing weights, and the changes since the last snapshot.
 
 - *Screening and Selection of Personnel: The Personality Assessment System (PAS)*, SRI
   International, 1986. CIA-RDP96-00789R002200010001-6.
-- PAS Foundation model page: https://www.pasf.org/model1.php
-- *Borderline Desire*: https://porquebollasenglish.wordpress.com/2025/09/25/borderline-desire/
+- PAS Foundation, "PAS Overview – Description of Model" (Gittinger): https://www.pasf.org/model1.php
+- Bollas, C. (1996). *Borderline Desire*. Int. Forum Psychoanal., 5:5-9: https://porquebollasenglish.wordpress.com/2025/09/25/borderline-desire/
 - AstroFAIT: `zabhahs/astrofait` (Astrolog 7.80 + Swiss Ephemeris)
