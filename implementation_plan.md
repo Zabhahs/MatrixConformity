@@ -1,46 +1,107 @@
-# Plan: Valheim-style night with the armillary in the gloam
+# Plan: real-time sky with the armillary as a grand distant landmark
 
-## Why the soul does not look right (findings)
+Approved by the owner on 2026-12-10:
 
-1. **The app's Soul screen never runs the 3D renderer.** `ui/prototype/js/app.js:713` (Soul view)
-   and `:186` (welcome hero) call `Soul.create`, the Canvas-2D placeholder in
-   `ui/prototype/js/soul.js` (its header says "It is not the visualizer"). It draws a smooth
-   gradient silhouette on a flat gradient sky: no polygons, no Gouraud lighting, no fog, no
-   ground, no bloom. Only `live.html` mounts the WebGL renderer (`live.js:359`).
-2. **The WebGL renderer is lit as daytime.** `resolver/style.py:246-290` reads the hour from the
-   key light's elevation. The sample chart puts it at 30°, so `style.atmo_time = "day"`: sun
-   `#ffc98c` ×1.92, far fog `#c8d6d8` (near white), sky ambient `#7fa3b3`. That is the pale band
-   on the horizon in `renderer/screens/sample_full-own.png`. Night only happens below −2°.
-3. **There is no landmark in the sky.** The sky shader (`renderer.js:45-136`) has a gradient,
-   stars, the ecliptic band, dasha halos and graha discs. The armillary exists only as a separate
-   AstroFAIT page (`modules/visualizer/astrofait/armillary.html`) and is never put in the world.
-4. **The world has none of the night cues.** Fog layers are day teal/amber, the terrain is
-   nearly flat under the fog, the key light is a sun, and bloom (0.35) and rays aim at a sun, not
-   at a glowing object on the horizon.
+1. **Time of day matches real life.** The renderer computes the real Sun's altitude for the
+   viewer's place and the current clock, and blends day, golden hour and night continuously.
+   The armillary is **red against the blue day sky** and **gold in the night sky**. It is a
+   distant 3D object, enormous, towering over the horizon behind the soul and glowing through
+   the fog, the way the world tree stands over the land in Valheim.
+2. **The armillary is built from AstroFAIT's chart sphere** (Astrolog `-XX -X3` wireframe,
+   converted by `dw2json.py`), generated per subject from their own birth data on the server.
+3. **The app's Soul view runs the WebGL renderer** on real data; the 2D canvas is only a fallback
+   when WebGL2 is missing. Production quality, nothing demo-only.
 
-How Valheim's night reads, as techniques: near-black blue-teal dome with dense stars; thick
-blue-green height fog that swallows the land within ~40 m; dark low-poly ridges as silhouettes; a
-huge emissive object far off, drawn *inside* the fog so only its glow and outline get through,
-with heavy bloom; cold moonlight as the key light; the character lit by a warm local light.
+## Why it did not look right (findings)
 
-## Changes
+1. The app's Soul view and welcome hero used the 2D placeholder in `ui/prototype/js/soul.js`;
+   only `live.html` mounted the WebGL renderer.
+2. The resolver set the hour from the dasha key light's elevation (`resolver/style.py:246-290`),
+   so the sample chart rendered as daytime with a near-white horizon.
+3. The sky shader had no landmark; the armillary lived only in `astrofait/armillary.html`.
+4. Fog, terrain and post were tuned for a daylight sun.
 
-| File | Action | Change |
+## Contract (all three work streams build to this)
+
+### `scene.armillary` (server and resolver produce, renderer consumes)
+
+The `dw2json.py` sphere object for the subject's own chart, the same shape as
+`modules/visualizer/astrofait/sphere.sample.json`: `frame` (+y up, east −z, south +x, west +z;
+unit sphere; horizon y = 0), `vertices`, `groups` (horizon, prime_vertical, meridian_houses,
+zodiac, spokes, aspects), `objects` (grahas with `pos`), `ecliptic` (`pole`, `lon0`, `lon90`),
+`celestial_pole`, `labels`. Coordinates rounded to 4 decimals. `null` only when the chart cannot
+be computed; the renderer then builds horizon, meridian, equator and ecliptic rings from
+`sky.frame` and `sky.band` so the landmark is never missing.
+
+### `scene.sky.observer` (resolver produces)
+
+`{ "lat": deg, "lon": deg (east +), "tz": "IANA" }` from `subject.birth.*`. The UI may pass a
+better place in `opts.observer` (device location, only when permission is already granted; the
+app never prompts for it).
+
+### Renderer options (`mountSoul(canvas, scene, opts)`)
+
+- `opts.observer` `{lat, lon}` overrides `scene.sky.observer`.
+- `opts.clock` a function returning a `Date` (default `() => new Date()`); used by tests and
+  screenshots to pin an hour. Sun position (NOAA algorithm) is recomputed every 30 s; palettes
+  blend continuously.
+- Controller adds `setObserver({lat, lon})`, `timeOfDay()` → `{sunAltitude, day, golden, night}`,
+  and `regionAt(clientX, clientY)` → one of `form`, `metal`, `familiar`, `sky`, `armillary`,
+  `base`, or `null`, so the app's "tap any part" keeps working.
+
+### `style.time_of_day` (maps/style.json → resolver → scene; renderer has the same defaults)
+
+| key | day | golden | night |
+|---|---|---|---|
+| sky_zenith | #2f6fb0 | #2a3f6a | #03060c |
+| sky_horizon | #9cc3dc | #e0a070 | #0b1a22 |
+| fog_near | #6f93a6 | #4d6b6b | #08151a |
+| fog_mid | #86a9bd | #738f99 | #0f2229 |
+| fog_far | #b7d0de | #e6b37a | #142c35 |
+| ambient_sky | #8fb4d0 | #59808c | #1a2a36 |
+| ambient_ground | #2a2c22 | #1f211a | #07090a |
+| key_colour | #fff4e0 | #ffb070 | #8fa8c8 |
+| key_intensity | 2.2 | 2.0 | 0.35 |
+| bloom_strength | 0.35 | 0.45 | 0.65 |
+| rays_strength | 0.5 | 0.9 | 0.8 |
+| exposure | -0.35 | -0.25 | 0.0 |
+| figure_exposure | 0.6 | 0.75 | 1.0 |
+| star_visibility | 0 | 0.25 | 1 |
+
+Weights from the real Sun's altitude `a` (degrees): `night = 1 − smoothstep(−8, −2, a)`;
+`day = smoothstep(8, 18, a)`; `golden = 1 − night − day` (clamped ≥ 0). By day the key light is
+the Sun at its real direction; at night it is the Moon (`sky.light.accent.dir`), scaled by
+`sky.moon.illumination`. The dasha layers keep their meaning: halos, `sky.saturn.veil` (overcast,
+mist), `sky.light.key.flicker` and the mid-fog lean toward the mahadasha colour still apply on
+top of the blended palette. `style.atmo_time` is no longer chosen by the resolver.
+
+### `style.armillary`
+
+| key | value | meaning |
 |---|---|---|
-| `modules/visualizer/maps/style.json` | MODIFY | Night palette in `time_of_day.night`: zenith `#04070d`, horizon `#0c1820`, fog near `#0a171c`, mid `#11232b`, far `#16303a`, sky ambient `#1a2a36`, moon key `#8fa8c8` 0.35, bloom 0.6, rays 0.8. New `armillary` table (radius, distance, glow colour, pulse). |
-| `modules/visualizer/resolver/style.py` | MODIFY | World always at night ("gloam"); key elevation still sets moon direction. Emit `style.armillary.*` (ring axes from `sky.frame.N` and the ecliptic band, so it is the person's own sphere). Fog glow direction points at the armillary. |
-| `modules/visualizer/renderer/geometry.js` | MODIFY | `armillaryMesh()`: low-poly rings (equator, ecliptic, two colures, meridian, horizon ring, small central globe), ~600 tris. Raise far hills into dark ridgelines. |
-| `modules/visualizer/renderer/renderer.js` | MODIFY | Draw the armillary emissive in `PASS_WORLD` at ~55 units behind the soul, half sunk below the horizon, so `PASS_FOG` dims it to a glow; slow rotation and a gentle 0.08 Hz brightness breath. `PASS_RAYS` and bloom take it as the light source. |
-| `modules/visualizer/schema/scene.schema.json` | MODIFY | Add `style.armillary`. |
-| `modules/visualizer/renderer/scenes/*.scene.json` | MODIFY | Re-resolve both sample scenes. |
-| `ui/prototype/js/app.js` | MODIFY | Soul view and hero mount `Soul.embedRenderer` with the sample scene; fall back to the 2D placeholder only without WebGL2. Channel list keeps working; image taps map to the renderer if it exposes regions, else to the list only. |
-| `ui/prototype/js/soul.js` | MODIFY | Fallback sky repainted in the same night palette with a 2D armillary glow on the horizon. |
-| `docs/visualizer/style.md`, `docs/visualizer/skybox.md` | MODIFY | Section 7.1/7.2 night palette and the armillary landmark. |
-| `renderer/screens/*.png`, `ui/prototype/screens/*-09-soul.png` | MODIFY | New screenshots via `headless_check.cjs` and Playwright. |
+| colour_day | #b3261e | red against the blue sky |
+| colour_night | #e8b44a | gold in the night sky |
+| emissive_day | 1.2 | HDR multiplier |
+| emissive_night | 3.0 | blooms hard at night |
+| distance | 320 | units from the soul, behind it (world −z) |
+| radius | 140 | so it rises far above the hills |
+| centre_elevation_deg | 8 | centre just above the horizon; the lower part sinks into fog and hills |
+| spin | "sidereal" | rotates about `celestial_pole` at the real sidereal rate from the real clock |
+| breath_hz | 0.08 | gentle glow breathing |
+| breath_depth | 0.12 | |
+| tube_sides | 5 | low-poly tubes |
+| tube_major | 0.012 | tube radius as a fraction of `radius` (horizon, meridian, prime vertical, zodiac, equator) |
+| tube_minor | 0.005 | houses, spokes, degree ticks |
+| graha_orb | 0.03 | low-poly orbs at `objects[].pos` |
+| fog_cap_day | 0.7 | fog may hide at most this share of it by day |
+| fog_cap_night | 0.55 | and at night: it always shows through the gloam |
 
-## Open questions for the owner
+## Work streams
 
-1. Always night, or keep the chart's hour and only make night the default?
-2. Armillary from the chart frame (self-contained), or from AstroFAIT's `sphere.sample.json`
-   (needs a local Astrolog build for other charts)?
-3. Switch the app's Soul screen to the WebGL renderer (2D only as fallback)?
+| Stream | Owns (only these files) |
+|---|---|
+| A. Renderer | `modules/visualizer/renderer/{renderer.js,geometry.js,gl.js,embed.js,index.html,headless_check.cjs,screens/}`, `modules/visualizer/shaders/*` |
+| B. Resolver, server, AstroFAIT | `modules/visualizer/resolver/*`, `modules/visualizer/maps/*`, `modules/visualizer/schema/*`, `modules/visualizer/renderer/scenes/*`, `modules/visualizer/astrofait/*`, `server/*`, `.devcontainer/*`, CI workflows, `docs/visualizer/*`, `docs/ARCHITECTURE.md`, `docs/modules/*` |
+| C. App | `ui/prototype/*`, `docs/ui/*` |
+
+Integration, screenshots of day, golden and night, commit and push: lead session.
