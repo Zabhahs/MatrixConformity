@@ -233,27 +233,40 @@ only strange thing in it.
 
 The hour is the real one (7.2): the renderer blends three palettes, `style.time_of_day.day`,
 `.golden` and `.night`, from the real Sun's altitude. Values below are given as day / golden /
-night where the palette sets them; the dasha layers (7.2) apply on top of the blend.
+night where the palette sets them; the dasha layers (7.2) apply on top of the blend. The palette is
+the owner's phase 2 amendment (2026-12-10), taken as colour and aesthetic direction from film frames
+the owner described in words and drawn originally: a **cobalt day** (saturated ultramarine at the
+zenith fading to a pale cyan-white haze at the horizon, soft white cloud banks low down), a **red sun
+in an amber sky** at golden hour (the Sun a huge red disc, the sky orange and amber, dark clouds
+rimmed in gold, a green-yellow glow near the horizon, the land in dark silhouette) and a **slate-teal
+night** (the gloam slate blue-teal rather than black, the stone slate with dusky rose-brown accents,
+the dome glowing gold over it).
 
 | Layer | Parameters | Implementation |
 |---|---|---|
-| Sky dome | `sky_zenith` #2f6fb0 / #2a3f6a / #03060c, `sky_horizon` #9cc3dc / #e0a070 / #0b1a22; stars `star_visibility` 0 / 0.25 / 1 | The skybox's dome (skybox.md) under the blended colours: a blue day sky, a warm horizon at golden hour, a near-black night with the stars out |
-| Key light | by day the Sun at its real direction, `key_colour` #fff4e0 / #ffb070, `key_intensity` 2.2 / 2.0; at night the Moon from `sky.light.accent.dir`, `key_colour` #8fa8c8, `key_intensity` 0.35 × `sky.moon.illumination`; × (1 − 0.7·overcast) (`style.atmo_sun_intensity`) | Per-fragment Lambert on the world (`PASS_WORLD`), per-vertex on the avatar; the shadow map and the god rays follow it |
-| Sky-dome ambient | `ambient_sky` #8fb4d0 / #59808c / #1a2a36, `ambient_ground` #2a2c22 / #1f211a / #07090a | Hemisphere ambient by normal.y |
+| Sky dome | `sky_zenith` #1d4fb4 / #6a2a1e / #050a14, `sky_horizon` #a8c8e4 / #f0a040 / #2a4452; stars `star_visibility` 0 / 0.15 / 1 | The skybox's dome (skybox.md) under the blended colours: a cobalt day sky with a pale cyan-white horizon haze, an orange and amber sky at golden hour, a slate-teal night with the stars out |
+| Sun disc | `sun_disc_colour` #fff8e8 / #d8301e, `sun_diameter_deg` 1.5 / 8 (day / golden; none at night, the Sun is below the horizon) | The Sun's disc at its real place: small and white by day, a huge red disc at golden hour |
+| Key light | by day the Sun at its real direction, `key_colour` #fff4e6 / #ff6a2a, `key_intensity` 2.2 / 2.0; at night the Moon from `sky.light.accent.dir`, `key_colour` #a8c0d8, `key_intensity` 0.35 × `sky.moon.illumination`; × (1 − 0.7·overcast) (`style.atmo_sun_intensity`) | Per-fragment Lambert on the world (`PASS_WORLD`), per-vertex on the avatar; the shadow map and the god rays follow it |
+| Sky-dome ambient | `ambient_sky` #7fa6d6 / #c87848 / #2a4250, `ambient_ground` #2a2c26 / #2a1610 / #0c1012 | Hemisphere ambient by normal.y |
 | Soft shadows | `style.shadow_res` 128 → 1024 by stage, `style.shadow_softness` 2.5 texels PCF 5×5, `style.shadow_bias` 0.003, `style.shadow_strength` 1 − 0.7·overcast | A crude orthographic shadow map (12-unit half extent) made soft by wide PCF. The soul casts a partial shadow: in the shadow pass it is stippled to `style.avatar_shadow` 0.25 coverage, and PCF turns the stipple into a faint grey. |
 | Height fog | `style.atmo_fog_density` 0.03 per unit at `style.atmo_fog_base_y` −1.6, `style.atmo_fog_height_falloff` 0.35 | Analytic optical depth of exponential height fog along each view ray (`PASS_FOG`) |
-| Layered depth haze | `fog_near` #6f93a6 / #4d6b6b / #08151a; `fog_mid` #86a9bd / #738f99 / #0f2229 at 12 units; `fog_far` #b7d0de / #e6b37a / #142c35 at 45 units | Colour by distance; the mid colour leans 15% toward the mahadasha halo colour (`style.atmo_fog_mid_colour` is that lean on the golden colour) |
+| Layered depth haze | `fog_near` #6d8fb0 / #5a3a2a / #1a2c34; `fog_mid` #8fb0d0 / #a8603a / #2e4a56 at 12 units; `fog_far` #c4d8ea / #f2b060 / #3d5b6e at 45 units | Colour by distance; the mid colour leans 15% toward the mahadasha halo colour (`style.atmo_fog_mid_colour` is that lean on the golden colour, mix(#a8603a, lord colour, 0.15)) |
 | Sun in-scatter | `style.atmo_inscatter_colour` = 0.55·key, `style.atmo_inscatter_power` 8 (4 in mist, 16 clear) | Fog brightens looking toward the light |
 | Eastern glow | `sky.horizon_glow.colour × intensity`, toward the east point | Sits in the fog directly behind the soul, which therefore reads as a rim-lit silhouette against a bright horizon |
-| The armillary | `style.armillary`: `colour_day` #b3261e (red), `colour_night` #e8b44a (gold), `emissive_day` 1.2, `emissive_night` 3.0; `distance` 320, `radius` 140, `centre_elevation_deg` 8; `spin` sidereal; `breath_hz` 0.08, `breath_depth` 0.12; `tube_sides` 5, `tube_major` 0.012, `tube_minor` 0.005, `graha_orb` 0.03; `fog_cap_day` 0.7, `fog_cap_night` 0.55 | The landmark: the subject's own chart sphere (`scene.armillary`, 7.2) as low-poly tubes and orbs, far behind the soul (world −z) and enormous, its centre just above the horizon so its lower part sinks into fog and hills. Red against the blue day sky, gold in the night sky, blooming at night; it turns about the celestial pole at the real sidereal rate and breathes gently. Fog hides at most `fog_cap_*` of it, so it always shows through the gloam. |
-| God rays | `rays_strength` 0.5 / 0.9 / 0.8 × (1 − 0.7·overcast) × (1 + 0.5·clear), `style.post_rays_threshold` 0.9, `style.post_rays_density` 0.85, `style.post_rays_decay` 0.965, 32 samples, half resolution | Screen-space radial march toward the key light's screen position, fading as the light moves behind the camera |
-| Bloom | `bloom_strength` 0.35 / 0.45 / 0.65 (+0.2·mist), `style.post_bloom_threshold` 1.1, `style.post_bloom_knee` 0.4, `style.post_bloom_levels` 2 → 4 | HDR, half resolution, separable 9-tap Gaussian with LINEAR filtering: the bloom is the one smooth thing over a pixelated frame |
-| Tone curve and exposure | `exposure` −0.35 / −0.25 / 0.0 stops; soul `figure_exposure` 0.6 / 0.75 / 1.0; fitted filmic curve | `PASS_GRADE` |
+| The armillary: the dome of the firmament | `style.armillary`: `view` dome (or full), `dome_radius` 3000; `colour_day` #b3261e (red), `colour_night` #e8b44a (gold), `emissive_day` 1.0, `emissive_night` 3.0; `opacity_day` 0.32, `opacity_night` 0.6, `sky_scatter_day` 0.65; `horizon_fade_deg` 25; `glyph_size_deg` 4, `graha_glyph_size_deg` 2.5; `spin` sidereal; `breath_hz` 0.08, `breath_depth` 0.12; `tube_sides` 4, `line_width_deg` 0.12, `minor_width_deg` 0.05; `halo_day` 0.04, `halo_night` 0.6; `full_view_distance` 2.6, `full_view_seconds` 2.5 | The subject's own chart sphere (`scene.armillary`, 7.2) seen from inside, centred on the soul at 3000 units against ridges at 800: its upper hemisphere is the sky, and the ridgelines overlap its foot. Rings, degree ticks and house circles are red by day and gold by night; the 12 sign glyphs ride the ecliptic 4° tall in Astrolog's sign colours, and the graha glyphs and orbs stand at their chart places in Astrolog's object colours, all Astrolog's own turtle strokes (`scene.armillary.glyphs`) as thin lit tubes. By day it is pale and washed into the blue like the daylight Moon; at night it glows over the stars, half-faded, and its glow scatters into the fog. It fades to nothing at the horizon, turns about the celestial pole at the real sidereal rate and breathes gently. `view` full eases the camera out to show the whole globe. |
+| The Moon and the Eye-moon | `style.sky_bodies`: `moon_diameter_deg` 3.0, `eye_moon_diameter_deg` 16, `eye_moon_offset_deg` [−14, 6], `eye_moon_colour` #a8c4e6, `eye_moon_engraving` 0.12, `day_fade` 0.6 | The real Moon stays small at its true place for the viewer and the clock, its phase from the real Sun. The Eye-moon, an original engraved moon that replaces the Earth, hangs low in the sky beside it, about 16° across: powder blue-white, its face cut as if into stone with great sweeping bands like armillary rings, fine filigree and one large almond-shaped eye, the engraving a shade lighter and darker than the face. By day it is washed into the blue like the daytime Moon and dissolves into the haze at its lower edge; at night it glows faintly silver-blue against the stars. Lit by the real Sun. |
+| God rays | `rays_strength` 0.4 / 1.0 / 0.8 × (1 − 0.7·overcast) × (1 + 0.5·clear), `style.post_rays_threshold` 0.9, `style.post_rays_density` 0.85, `style.post_rays_decay` 0.965, 32 samples, half resolution | Screen-space radial march toward the key light's screen position, fading as the light moves behind the camera |
+| Bloom | `bloom_strength` 0.35 / 0.55 / 0.65 (+0.2·mist), `style.post_bloom_threshold` 1.1, `style.post_bloom_knee` 0.4, `style.post_bloom_levels` 2 → 4 | HDR, half resolution, separable 9-tap Gaussian with LINEAR filtering: the bloom is the one smooth thing over a pixelated frame |
+| Tone curve and exposure | `exposure` −0.3 / −0.2 / 0.0 stops; soul `figure_exposure` 0.6 / 0.75 / 1.0; fitted filmic curve | `PASS_GRADE` |
 | Painterly grade (the LUT, as a function) | shadows × (0.88, 1.0, 1.04) toward teal, highlights × (1.08, 1.0, 0.86) toward amber, crossing at luminance 0.45; S-curve contrast 1.12 about mid grey; midtone saturation 1.15 (calm extremes, rich middles); vignette 0.3; then `style.grade_*`; final 15-bit dither 0.8 | Procedural in `PASS_GRADE`. A 32³ LUT strip can be baked from the same function for engines that want a texture. |
 
-The flat `style.atmo_*`, `style.post_exposure`, `style.post_bloom_strength` and
-`style.post_rays_strength` keep their golden-hour defaults with the dasha factors applied; the
-renderer reads the hour's values from `style.time_of_day` and carries the same defaults.
+The flat defaults are the golden-hour palette (the red-sun amber one since the phase 2
+amendment): `atmo_fog_near_colour` #5a3a2a, `atmo_fog_mid_colour` #a8603a (before the mahadasha
+lean), `atmo_fog_far_colour` #f2b060, `atmo_ambient_sky` #c87848, `atmo_ambient_ground` #2a1610,
+`atmo_sun_colour` #ff6a2a, `atmo_sun_intensity` 2.0, `post_exposure` −0.2, `post_bloom_strength`
+0.55, `post_rays_strength` 1.0. The dasha factors apply on top of them as above (sun ×(1 − 0.7·overcast),
+rays ×(1 + 0.5·clear), the mid fog's lean); the renderer reads the hour's values from
+`style.time_of_day` and carries the same defaults.
 
 ### 7.2 Time of day from the real Sun; weather from the sky
 
@@ -273,13 +286,41 @@ only when permission is already granted; the app never prompts for it). By day t
 Sun at its real direction; at night it is the Moon (`sky.light.accent.dir`), scaled by
 `sky.moon.illumination`. The resolver no longer chooses an hour: there is no `style.atmo_time`.
 
-**The armillary landmark.** `scene.armillary` is the subject's own chart sphere: Astrolog's chart
-sphere (`-XX -X3`, sidereal Lahiri, whole signs, the grahas, mean nodes, Ascendant and MC),
-computed on the server from their birth data and cached per birth (astrofait-render.md section 5).
-It stands over the land behind the soul the way the world tree stands over Valheim: red against
-the blue day sky, gold in the night sky, glowing through the fog, turning with the real sky. When
-it is null (no birth time, no Astrolog) the renderer builds horizon, meridian, equator and
-ecliptic rings from `sky.frame` and `sky.band`, so the landmark is never missing.
+**The armillary: the dome of the firmament** (owner, 2026-12-10, phase 2). `scene.armillary` is the
+subject's own chart sphere: Astrolog's chart sphere (`-XX -X3`, sidereal Lahiri, whole signs, the
+grahas, mean nodes, Ascendant and MC), computed on the server from their birth data and cached per
+birth (astrofait-render.md section 5), with Astrolog's own sign and object glyphs as polylines
+(`scene.armillary.glyphs`, astrofait-render.md section 6). The soul scene shows it the way
+Astrolog draws the chart sphere seen from inside (`renders/sphere.png`): its zodiac with the sign
+glyphs and degree ticks, the graha glyphs, the horizon, meridian and house circles, as a glowing,
+half-faded hemisphere vaulting over the whole sky. It gives the skybox titanic scale, the way the
+world tree does in Valheim: the sphere is centred on the soul and far larger than the land
+(`dome_radius` 3000 against ridges at 800), so thousands of evenly spaced degree ticks and house
+lines converge toward the horizon, where the ridgelines overlap its foot. Haze grades it: clear
+and glowing near the zenith, fading into the gloam toward the horizon (`horizon_fade_deg`).
+
+- **Colour (c).** Rings, ticks and house circles are red by day and gold by night; the zodiac's
+  sign glyphs take Astrolog's sign colours (`glyphs.sign_colours`, the element colours), the graha
+  glyphs and orbs Astrolog's object colours (`objects[].astrolog_colour`).
+- **It belongs to both skies.** By day it looks the way the Moon looks in daylight: pale, washed
+  into the blue by the air (`opacity_day`, `sky_scatter_day`), low contrast, impossibly distant
+  and giant. At night it glows over the stars (`opacity_night`, `halo_night`).
+- **The full view.** `view` is the soul scene's default; the renderer's `setView("full")` eases the
+  camera out to `full_view_distance` radii over `full_view_seconds` to show the whole globe, as in
+  `armillary.png`, and back.
+- **The Eye-moon** (`style.sky_bodies`, phase 2 amendment; it replaces the Earth, the Mystic Moon).
+  A vast pale moon, original to this design, `eye_moon_diameter_deg` 16 across, hanging low in the
+  sky `eye_moon_offset_deg` from the real Moon. Its face (`eye_moon_colour`, powder blue-white) is
+  engraved as if cut into stone: great sweeping bands like armillary rings crossing it, fine
+  filigree, and one large almond-shaped eye, a shade lighter and a shade darker than the face
+  (`eye_moon_engraving`), readable only up close. By day it is washed into the daylight blue like
+  the daytime Moon, very low contrast, dissolving into the haze at its lower edge; at night it glows
+  faintly silver-blue against the stars. It is lit by the real Sun. The real Moon stays small at
+  its true place for the observer and clock (a low-precision lunar ephemeris in the renderer),
+  enlarged to `moon_diameter_deg`.
+
+When `scene.armillary` is null (no birth time, no Astrolog) the renderer builds horizon, meridian,
+equator and ecliptic rings from `sky.frame` and `sky.band`, so the dome is never missing.
 
 **Weather and the dasha layers** keep their meaning and apply on top of the blended palette:
 
@@ -331,9 +372,9 @@ ecliptic rings from `sky.frame` and `sky.band`, so the landmark is never missing
 
 1. Shadow map from the key light (the real Sun by day, the Moon at night): plinth, near terrain,
    the soul stippled.
-2. Sky (sky layer, under the blended `style.time_of_day` palette), the armillary landmark and the
-   world (`PASS_WORLD`: terrain, plinth, grass, mist cards, motes, embers) into an HDR RGBA16F
-   scene buffer with depth; the plinth reflection.
+2. Sky (sky layer, under the blended `style.time_of_day` palette), the Sun's disc, the Moon and the
+   Eye-moon, the armillary dome and the world (`PASS_WORLD`: terrain, plinth, grass, mist cards, motes,
+   embers) into an HDR RGBA16F scene buffer with depth; the plinth reflection.
 3. `PASS_FOG` over the scene.
 4. The soul (membrane, inner figure, ghost poses, secondary geometry, nimbus) into the figure
    buffer. Hidden traits and the melt-linger pose go into the hidden buffer, and the familiar into
@@ -424,9 +465,9 @@ place from its sky.
 - **Modern low-poly survival-game lighting (the owner's reference, as techniques):** low-poly
   terrain and nearest-filtered pixel textures under HDR lighting; exponential height fog in
   layered blue-greens and ambers; screen-space god rays; strong soft bloom; soft filtered
-  shadows; hemisphere sky ambient; a real-time day, golden-hour and night sky with a giant
-  landmark on the horizon (the armillary); mist, motes, embers and wind; a
-  painterly teal-and-amber split-tone grade with rich midtones.
+  shadows; hemisphere sky ambient; a real-time day, golden-hour and night sky under a giant
+  structure vaulting over it (the armillary, the dome of the firmament); mist, motes, embers and
+  wind; a painterly teal-and-amber split-tone grade with rich midtones.
 
 ## 11. Mapping table
 
@@ -462,7 +503,8 @@ Input → `style.*` parameter → rule → status → basis. "Stage row" means t
 | (metal sheen) | `sheen_res_mix`, `sheen_dither` | sheen per fragment; native layer from figure stage | proposed | metals.md 5 |
 | (the real Sun for `sky.observer` and the clock, in the renderer) | `time_of_day` blend weights; key light direction, colour and intensity; shadow direction, god-ray source | night = 1 − smoothstep(−8, −2, a), day = smoothstep(8, 18, a), golden = the rest | sourced | owner, 2026-12-10: the time of day matches real life |
 | `subject.birth.lat`, `.lon`, `.tz` (else `jyotish.extra.lat`, `.lon`, `.birth_local`) | `sky.observer`, the place of that Sun | as given | proposed | owner, 2026-12-10; skybox.json rule 43 |
-| `scene.armillary` (the subject's chart sphere, server) | the armillary landmark, `armillary` | red by day, gold by night, sidereal turn about the celestial pole | sourced | owner, 2026-12-10: the armillary built from AstroFAIT's chart sphere, a distant landmark over the horizon |
+| `scene.armillary` (the subject's chart sphere with Astrolog's glyphs, server) | the dome of the firmament, `armillary` | rings, ticks and house circles red by day, gold by night; sign glyphs in Astrolog's sign colours, graha glyphs and orbs in Astrolog's object colours; daylight-Moon fade by day; sidereal turn about the celestial pole | sourced | owner, 2026-12-10: the armillary built from AstroFAIT's chart sphere; phase 2: the dome of the firmament, colour (c), it belongs to both skies |
+| (the real Moon for `sky.observer` and the clock, in the renderer) | `sky_bodies`: the Moon and the Eye-moon | the real Moon small at its true place and phase; the Eye-moon beside it, engraved, lit by the real Sun; both washed `day_fade` into the day sky | sourced | owner, 2026-12-10: the Eye-moon replaces the Earth (phase 2 amendment) |
 | `sky.light.key.colour`, `.intensity` | `atmo_sun_colour`, `atmo_sun_intensity` (golden-hour base with the overcast factor) | as given | proposed | skybox.md 7 (key light at the mahadasha lord's place) |
 | `sky.graha.<lord>.brightness` | `weather_overcast`, `post_rays_strength` | clear = smoothstep(1.0, 1.5, b) | proposed | skybox.md 5 |
 | `sky.saturn.veil` | `weather_overcast`, `weather_mist`, fog falloff, `shadow_*`, `atmo_inscatter_power`, `grade_saturation`, `grade_lift` | see 7.2 | proposed | skybox.md 8 |

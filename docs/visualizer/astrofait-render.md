@@ -6,7 +6,8 @@ copy of Astrolog 7.80 by Walter D. Pullen, originally unmodified (github.com/zab
 globes, sky maps. This document catalogues those charts, records real headless renders of the
 engine's documented example, assesses three ways of bringing them into the visualizer, and
 describes the one in production: each subject's own chart sphere, computed on the server and drawn
-by the renderer as the armillary, a distant landmark over the horizon (section 5; style.md 7).
+by the renderer as the armillary, the dome of the firmament vaulting over the whole sky, with
+Astrolog's own sign and graha glyphs (sections 5 and 6; style.md 7).
 
 Files: [`modules/visualizer/astrofait/`](../../modules/visualizer/astrofait/)
 
@@ -15,9 +16,12 @@ Files: [`modules/visualizer/astrofait/`](../../modules/visualizer/astrofait/)
 | `build.sh` | builds the headless Astrolog from `modules/astrofait` (or a path given as the first argument) into `build/astrolog` (or a directory given as the second); used by the server's setups and by `render.sh` |
 | `sphere.py` | the per-subject chart sphere: runs that Astrolog for one birth and converts the wireframe; cached per birth; what the server puts in `scene.armillary` (section 5) |
 | `render.sh` | builds a headless Astrolog into a work directory and renders every chart below; converts BMP to PNG, and the sphere to JSON with `sphere.py` |
+| `glyphs.py` | reads Astrolog's turtle glyphs (`szDrawSign*`, `szDrawObjectDef*` in `modules/astrofait/xdata.cpp`) with `DrawTurtle`'s rules into polylines, and the sign colours; writes `glyphs.json` (section 6) |
+| `glyphs.json` | the 12 sign glyphs, the 11 sphere objects' glyphs and the sign colours, committed; `sphere.py` attaches it to every sphere as `glyphs` |
 | `dw2json.py` | converts a `-XX -X3` Daedalus wireframe of the chart sphere into a JSON line set in the visualizer's frame (library for `sphere.py`, and a command) |
-| `sphere.sample.json` | `sphere.py`'s output for the example chart (341 KB); attached as the armillary of the sample scene `renderer/scenes/sample_full.scene.json` |
+| `sphere.sample.json` | `sphere.py`'s output for the example chart (350 KB, 8 KB of it the glyphs); attached as the armillary of the sample scene `renderer/scenes/sample_full.scene.json` |
 | `tests/test_sphere.py` | time conversion, arguments, cache and failure handling; with the build, real Astrolog runs (the example chart must equal `sphere.sample.json`) |
+| `tests/test_glyphs.py` | `DrawTurtle`'s rules, the table reader, glyphs traced by hand from Astrolog's strings, the sign colours, `glyphs.json` up to date, the command |
 | `armillary.html` | standalone WebGL2 page: the sphere as a line armillary around a placeholder soul (the first prototype) |
 | `armillary.png` | headless Chromium screenshot of that page |
 | `renders/*.png` | the Astrolog renders listed in section 3 |
@@ -290,9 +294,12 @@ that owns the widget.
 ## 5. The chart sphere per subject: `scene.armillary`
 
 The owner's decision (2026-12-10, `implementation_plan.md`): the armillary is built from AstroFAIT's
-chart sphere, generated per subject from their own birth data on the server, and drawn as a
-distant, enormous landmark over the horizon behind the soul, red against the blue day sky and gold
-in the night sky (style.md 7.1-7.2).
+chart sphere, generated per subject from their own birth data on the server. In phase 2 (the same
+day) it became the dome of the firmament: the chart sphere seen from inside, as `renders/sphere.png`
+shows it, centred on the soul and far larger than the land, a glowing, half-faded hemisphere
+vaulting over the whole sky with Astrolog's own sign and graha glyphs (section 6); rings, ticks and
+house circles red by day and gold by night, the glyphs in Astrolog's colours; by day pale like the
+daylight Moon, at night glowing over the stars (style.md 7.1-7.2).
 
 **Pipeline.** `GET /api/me/scene` (server/examrunner/app.py) reads the account's birth record and
 calls `sphere.for_birth()`, then hands the result to the resolver (`resolve(..., armillary=...)`),
@@ -310,8 +317,9 @@ which puts it in the scene as `scene.armillary`. `sphere.py`:
    is given in UTC with daylight 0 and zone 0, so Astrolog's own zone and daylight defaults never
    enter;
 4. converts the wireframe with `dw2json.convert()` (objects named Sun … Ketu, Asc, MC; the
-   ecliptic fitted from the Asc and the Sun; the celestial pole from the latitude) and writes the
-   cache file atomically.
+   ecliptic fitted from the Asc and the Sun; the celestial pole from the latitude), attaches
+   `glyphs.json` as `glyphs` (section 6), and writes the cache file atomically. The format version
+   in the cache key is 2 since the glyphs: spheres cached before them are computed again.
 
 A computation takes about 0.1 s (two Astrolog runs of about 5-10 ms each, the rest the conversion); a
 cached sphere is one file read.
@@ -335,8 +343,8 @@ python -m visualizer.astrofait.sphere --date 1990-01-01 --time 12:00 --tz Americ
 ```
 
 **The first prototype page** (`armillary.html`, below) draws the same JSON as a line armillary
-around a placeholder soul; the renderer's landmark (low-poly tubes, red by day and gold by night)
-replaced it in the app.
+around a placeholder soul; the renderer's armillary (first a distant landmark of low-poly tubes,
+now the dome of the firmament) replaced it in the app.
 
 ![armillary](../../modules/visualizer/astrofait/armillary.png)
 
@@ -370,7 +378,9 @@ ecliptic     {pole, lon0, lon90, fitted_from}  point(lon, b) = cos b (cos lon lo
 longitude_check [{name, given, from_wireframe, error_deg, beta_deg}]   given: Astrolog's text chart
 celestial_pole [x, y, z]                       north celestial pole, for the diurnal turn
 labels       [{kind: sign|house|direction, text, pos, colour}]
-glyph_strokes (with --keep-glyphs) Astrolog's stroke glyphs as line runs
+glyphs       {source, units, signs: {"1".."12": [polyline, ...]}, objects: {<objects[].name>: [...]},
+              sign_colours: {"1".."12": "#rrggbb"}}      Astrolog's glyphs (section 6)
+glyph_strokes (dw2json.py --keep-glyphs only) the glyph strokes as they lie in the wireframe
 ```
 
 **Page (`armillary.html`).** WebGL2, no libraries, 246 lines. Serve the folder over http
@@ -394,6 +404,82 @@ horizon in a 60° arc from Mars (Vrischika) through Surya, Shani, Budha, Shukra 
 Kumbha, because the ecliptic is only 19.5° high at noon in a Seattle winter; Guru and Ketu are
 below the northern horizon. The Meena lagna glows behind the soul at the east point.
 
+## 6. Astrolog's glyphs: `scene.armillary.glyphs`
+
+The dome carries Astrolog's own glyphs, not a font: the 12 sign glyphs ride the ecliptic and the
+graha glyphs sit at their chart places, drawn by the renderer as thin lit tubes
+(`style.armillary.glyph_size_deg` 4, `graha_glyph_size_deg` 2.5). `glyphs.py` reads them from
+Astrolog's source and `glyphs.json` keeps the result; `sphere.py` attaches it to every sphere.
+
+**Source.** Astrolog draws every glyph with a turtle string (`modules/astrofait/xdata.cpp`):
+`szDrawSign` and the hi-res `szDrawSign2` for the signs, `szDrawObjectDef` and the hi-res
+`szDrawObjectDef2` for the objects. `DrawSign` and `DrawObject` (`xgeneral.cpp`) use the hi-res
+string at even scales, drawn at half the turtle scale, and fall back to the plain one where the
+hi-res entry is empty. `glyphs.py` takes the hi-res string where there is one: the signs Libra and
+Sagittarius and the objects Mercury, Venus and Saturn have none and use the plain glyph. Capricorn
+is Astrolog's default first glyph (`gs.nGlyphCap` 1); the Ascendant and Midheaven are their own
+glyphs, not the house-cusp numerals (`us.fHouseAngle` off). The sphere's objects map to Astrolog's
+object table as Sun … Saturn 1-7, Rahu the North Node (16), Ketu the South Node (17), Asc the
+Ascendant (22) and MC the Midheaven (31); the tests check each index against the table's own
+comments.
+
+**Rules** (`DrawTurtle` and `NFromPch`, `xgeneral.cpp`):
+
+| Command | Meaning |
+|---|---|
+| `U` `D` `L` `R` | up, down, left, right (turtle y grows downward) |
+| `E` `F` `G` `H` | up-right, down-right, down-left, up-left |
+| digits after the letter | the length in turtle units; no digits is 1, `0` is 0 |
+| `B` prefix | move without drawing |
+| `N` prefix | draw, then put the cursor back where the stroke began (after `B` the cursor moves all the same, since `B` is tested first) |
+
+Letters are taken in either case; any other command is an error (Astrolog prints "Bad draw turtle
+action character"; `glyphs.py` refuses the string).
+
+**Format.**
+
+```
+"glyphs": {
+  "source": "Astrolog 7.80 (AstroFAIT) turtle glyphs, ...",
+  "units":   "turtle strokes normalised: glyph height 1, centred on (0,0), +x right, +y up",
+  "signs":   { "1": [[[x,y],[x,y],...], ...], ..., "12": [...] },   Aries..Pisces
+  "objects": { "Sun": [...], "Moon": [...], ..., "Asc": [...], "MC": [...] },   keyed by objects[].name
+  "sign_colours": { "1": "#ff0000", "2": "#ffff00", "3": "#00ff00", "4": "#0000ff", ... }
+}
+```
+
+- A glyph is a list of polylines; a polyline is a list of `[x, y]` points. Each drawn stroke that
+  starts where the last one ended extends the same polyline (an `N` stroke too); after a blank move
+  or an `N` stroke the next stroke starts a new polyline.
+- **Units.** Astrolog centres every glyph on the turtle's start point in a cell 8 turtle units high
+  (16 in the hi-res tables). Coordinates are divided by that cell height and y is flipped, so a
+  glyph is height 1 centred on (0, 0) and the glyphs keep Astrolog's sizes relative to each other:
+  every glyph lies within −0.5 to 0.5 on both axes, and all but Cancer and Libra span the full
+  height (Libra, y −0.375 to 0.25, is flatter, as Astrolog draws it). Rounded to 4 decimals.
+- **Dots.** A polyline of two equal points is a dot: the Sun's centre (`U0`). Draw it as a small
+  orb or a short stub; it has no direction.
+- **Sign labels.** `labels[]` of kind `sign` carry `index` 0-11; their glyph is
+  `signs[index + 1]`. Objects use `objects[name]`.
+- **Sign colours.** Astrolog's sign colour table, `kSignA(s) = kObjA[cuspLo − 1 + s]`, which
+  `InitColors` sets to the element colour of the sign (`kElemA`, or the settings file's `-YkC`): fire
+  red, earth yellow, air green, water blue, in the default palette for black backgrounds
+  (`rgbbmpDef`, which the renders use). Aries, Leo, Sagittarius #ff0000; Taurus, Virgo, Capricorn
+  #ffff00; Gemini, Libra, Aquarius #00ff00; Cancer, Scorpio, Pisces #0000ff. The graha glyphs take
+  `objects[].astrolog_colour`.
+- Size: 536 points, about 8 KB as JSON.
+
+**Command** (from `modules/`):
+
+```
+python -m visualizer.astrofait.glyphs                  # rewrite glyphs.json from modules/astrofait
+python -m visualizer.astrofait.glyphs --check          # exit 1 if glyphs.json is out of date
+python -m visualizer.astrofait.glyphs --svg sheet.svg  # also a contact sheet of every glyph
+```
+
+`--src` reads another Astrolog source directory; `-o -` writes to stdout. After `glyphs.json`
+changes, regenerate `sphere.sample.json` (`render.sh`, or `sphere.py` for the example chart) and the
+sample scenes.
+
 ## 7. Assessment: does a global container add something the skybox does not?
 
 What it adds:
@@ -415,10 +501,11 @@ Western furniture (3D house wedges, aspect chords, prime vertical) that the Jyot
 skybox (whole signs, nakshatras, dasha light) does not use; the prototype dims it and hides the
 aspects.
 
-**Decided (owner, 2026-12-10):** the armillary is a permanent landmark, not a view state: the
-subject's own chart sphere stands far behind the soul over the horizon, enormous, red by day and
-gold by night (section 5; style.md 7). The assessment that led there, as written before the
-decision:
+**Decided (owner, 2026-12-10):** the armillary is permanent, not a view state: first a landmark
+far behind the soul over the horizon, then (phase 2, the same day) the dome of the firmament, the
+subject's own chart sphere seen from inside and vaulting over the whole sky, red by day and gold by
+night, with a toggle that zooms out to the whole globe (sections 5 and 6; style.md 7). The
+assessment that led there, as written before the decision:
 
 My view: the container is not a gimmick, but it is a **view state rather than a permanent layer**:
 the camera pulling out of the skybox until the sky becomes the armillary around the soul (and back

@@ -1432,50 +1432,54 @@
   },
   {
    "name": "style.time_of_day",
-   "type": "{day, golden, night} of {sky_zenith, sky_horizon, fog_near, fog_mid, fog_far, ambient_sky, ambient_ground, key_colour (hex); key_intensity, bloom_strength, rays_strength, exposure (stops), figure_exposure, star_visibility (float)}",
+   "type": "{day, golden, night} of {sky_zenith, sky_horizon, fog_near, fog_mid, fog_far, ambient_sky, ambient_ground, key_colour (hex); key_intensity, bloom_strength, rays_strength, exposure (stops), figure_exposure, star_visibility (float); day and golden also sun_disc_colour (hex) and sun_diameter_deg (degrees of sky); night has no Sun disc (the Sun is below the horizon)}",
    "range": null,
    "default": {
     "day": {
-     "sky_zenith": "#2f6fb0",
-     "sky_horizon": "#9cc3dc",
-     "fog_near": "#6f93a6",
-     "fog_mid": "#86a9bd",
-     "fog_far": "#b7d0de",
-     "ambient_sky": "#8fb4d0",
-     "ambient_ground": "#2a2c22",
-     "key_colour": "#fff4e0",
+     "sky_zenith": "#1d4fb4",
+     "sky_horizon": "#a8c8e4",
+     "fog_near": "#6d8fb0",
+     "fog_mid": "#8fb0d0",
+     "fog_far": "#c4d8ea",
+     "ambient_sky": "#7fa6d6",
+     "ambient_ground": "#2a2c26",
+     "key_colour": "#fff4e6",
      "key_intensity": 2.2,
      "bloom_strength": 0.35,
-     "rays_strength": 0.5,
-     "exposure": -0.35,
+     "rays_strength": 0.4,
+     "exposure": -0.3,
      "figure_exposure": 0.6,
-     "star_visibility": 0
+     "star_visibility": 0,
+     "sun_disc_colour": "#fff8e8",
+     "sun_diameter_deg": 1.5
     },
     "golden": {
-     "sky_zenith": "#2a3f6a",
-     "sky_horizon": "#e0a070",
-     "fog_near": "#4d6b6b",
-     "fog_mid": "#738f99",
-     "fog_far": "#e6b37a",
-     "ambient_sky": "#59808c",
-     "ambient_ground": "#1f211a",
-     "key_colour": "#ffb070",
+     "sky_zenith": "#6a2a1e",
+     "sky_horizon": "#f0a040",
+     "fog_near": "#5a3a2a",
+     "fog_mid": "#a8603a",
+     "fog_far": "#f2b060",
+     "ambient_sky": "#c87848",
+     "ambient_ground": "#2a1610",
+     "key_colour": "#ff6a2a",
      "key_intensity": 2.0,
-     "bloom_strength": 0.45,
-     "rays_strength": 0.9,
-     "exposure": -0.25,
+     "bloom_strength": 0.55,
+     "rays_strength": 1.0,
+     "exposure": -0.2,
      "figure_exposure": 0.75,
-     "star_visibility": 0.25
+     "star_visibility": 0.15,
+     "sun_disc_colour": "#d8301e",
+     "sun_diameter_deg": 8
     },
     "night": {
-     "sky_zenith": "#03060c",
-     "sky_horizon": "#0b1a22",
-     "fog_near": "#08151a",
-     "fog_mid": "#0f2229",
-     "fog_far": "#142c35",
-     "ambient_sky": "#1a2a36",
-     "ambient_ground": "#07090a",
-     "key_colour": "#8fa8c8",
+     "sky_zenith": "#050a14",
+     "sky_horizon": "#2a4452",
+     "fog_near": "#1a2c34",
+     "fog_mid": "#2e4a56",
+     "fog_far": "#3d5b6e",
+     "ambient_sky": "#2a4250",
+     "ambient_ground": "#0c1012",
+     "key_colour": "#a8c0d8",
      "key_intensity": 0.35,
      "bloom_strength": 0.65,
      "rays_strength": 0.8,
@@ -1484,41 +1488,60 @@
      "star_visibility": 1
     }
    },
-   "meaning": "The three palettes of the hour. The renderer blends them continuously from the real Sun's altitude a (degrees) for the viewer's place (sky.observer, or the device's when the app has it) and the current clock (NOAA solar position, recomputed every 30 s): night = 1 - smoothstep(-8, -2, a); day = smoothstep(8, 18, a); golden = 1 - night - day (clamped >= 0). By day the key light is the Sun at its real direction; at night it is the Moon (sky.light.accent.dir), scaled by sky.moon.illumination. The dasha layers (halos, sky.saturn.veil as weather_overcast and weather_mist, sky.light.key.flicker, the mid fog's lean toward the mahadasha colour, the horizon glow) apply on top of the blended palette. The renderer carries the same defaults."
+   "meaning": "The three palettes of the hour (owner, 2026-12-10, phase 2 amendment). Day is cobalt: saturated ultramarine at the zenith fading to a pale cyan-white haze at the horizon, with soft white cloud banks low down, under a small white Sun. Golden hour is a red sun in an amber sky: the Sun a huge red disc (sun_diameter_deg 8), the sky orange and amber with dark clouds rimmed in gold, a green-yellow glow near the horizon and the land in dark silhouette. Night is slate teal: the gloam slate blue-teal rather than black, the stone slate with dusky rose-brown accents, the dome glowing gold over it. The renderer blends them continuously from the real Sun's altitude a (degrees) for the viewer's place (sky.observer, or the device's when the app has it) and the current clock (NOAA solar position, recomputed every 30 s): night = 1 - smoothstep(-8, -2, a); day = smoothstep(8, 18, a); golden = 1 - night - day (clamped >= 0). By day the key light is the Sun at its real direction; at night it is the Moon (sky.light.accent.dir), scaled by sky.moon.illumination. The dasha layers (halos, sky.saturn.veil as weather_overcast and weather_mist, sky.light.key.flicker, the mid fog's lean toward the mahadasha colour, the horizon glow) apply on top of the blended palette. The renderer carries the same defaults. sun_disc_colour and sun_diameter_deg are the Sun's disc in the sky by day and at golden hour, blended by the day and golden weights."
   },
   {
    "name": "style.armillary",
-   "type": "{colour_day, colour_night (hex); emissive_day, emissive_night (HDR multiplier); distance, radius (world units); centre_elevation_deg; spin ('sidereal'); breath_hz, breath_depth; tube_sides (int); tube_major, tube_minor, graha_orb (fractions of radius); fog_cap_day, fog_cap_night (0-1); azimuth_offset_deg (bearing of the centre from the camera's forward axis, negative = left); fog_top_share (0-1); halo_day, halo_night (glow shed into the fog)}",
+   "type": "{view ('dome' | 'full'); dome_radius (world units); colour_day, colour_night (hex); emissive_day, emissive_night (HDR multiplier); opacity_day, opacity_night (0-1); sky_scatter_day (0-1); horizon_fade_deg; glyph_size_deg, graha_glyph_size_deg (degrees of sky); spin ('sidereal'); breath_hz, breath_depth; tube_sides (int); line_width_deg, minor_width_deg (degrees of sky); halo_day, halo_night (glow shed into the fog); full_view_distance (radii); full_view_seconds}",
    "range": null,
    "default": {
+    "view": "dome",
+    "dome_radius": 3000,
     "colour_day": "#b3261e",
     "colour_night": "#e8b44a",
-    "emissive_day": 1.2,
+    "emissive_day": 1.0,
     "emissive_night": 3.0,
-    "distance": 320,
-    "radius": 140,
-    "centre_elevation_deg": 8,
+    "opacity_day": 0.32,
+    "opacity_night": 0.6,
+    "sky_scatter_day": 0.65,
+    "horizon_fade_deg": 25,
+    "glyph_size_deg": 4,
+    "graha_glyph_size_deg": 2.5,
     "spin": "sidereal",
     "breath_hz": 0.08,
     "breath_depth": 0.12,
-    "tube_sides": 5,
-    "tube_major": 0.012,
-    "tube_minor": 0.005,
-    "graha_orb": 0.03,
-    "fog_cap_day": 0.7,
-    "fog_cap_night": 0.55,
-    "azimuth_offset_deg": -18,
-    "fog_top_share": 0.55,
-    "halo_day": 0.06,
-    "halo_night": 0.7
+    "tube_sides": 4,
+    "line_width_deg": 0.12,
+    "minor_width_deg": 0.05,
+    "halo_day": 0.04,
+    "halo_night": 0.6,
+    "full_view_distance": 2.6,
+    "full_view_seconds": 2.5
    },
-   "meaning": "The armillary landmark: the subject's own chart sphere (scene.armillary, Astrolog's -XX -X3 wireframe; when null the renderer builds horizon, meridian, equator and ecliptic rings from sky.frame and sky.band) drawn as a distant, enormous 3D object behind the soul (world -z) at `distance`, `radius` large so it rises far above the hills, its centre `centre_elevation_deg` above the horizon so the lower part sinks into fog and hills. Red against the blue day sky (colour_day, emissive_day), gold in the night sky (colour_night, emissive_night, blooming hard), blended by the same Sun weights as style.time_of_day. It turns about scene.armillary.celestial_pole at the real sidereal rate from the real clock (spin), breathes gently (breath_hz, breath_depth), is built from low-poly tubes (tube_sides; tube_major for horizon, meridian, prime vertical, zodiac and equator; tube_minor for houses, spokes and degree ticks) with low-poly orbs at objects[].pos (graha_orb), and fog may hide at most fog_cap_day of it by day and fog_cap_night at night, so it always shows through the gloam. Its centre stands azimuth_offset_deg off the camera's forward axis so the soul stands before its flank, not under its rim; the haze over it thins from the full cap at its foot to fog_top_share of the cap at its top (atmospheric perspective), and it sheds halo_day / halo_night of its glow into the fog as a light in the gloam."
+   "meaning": "The dome of the firmament: the subject's own chart sphere (scene.armillary, Astrolog's -XX -X3 wireframe; when null the renderer builds horizon, meridian, equator and ecliptic rings from sky.frame and sky.band), seen from inside as Astrolog draws it (renders/sphere.png): its zodiac with the sign glyphs and degree ticks, the graha glyphs at their chart places, the horizon, meridian and house circles. It is centred on the soul at dome_radius, far beyond the ridges (800), so its upper hemisphere is the sky and the ridgelines overlap its foot; oriented by the chart frame, it turns about scene.armillary.celestial_pole at the real sidereal rate from the real clock (spin) and breathes gently (breath_hz, breath_depth). Colour (c): rings, ticks and house circles are colour_day by day and colour_night at night (emissive_day, emissive_night), mixed by the same Sun weights as style.time_of_day; the sign glyphs take Astrolog's sign colours (scene.armillary.glyphs.sign_colours) and the graha glyphs and orbs Astrolog's object colours (objects[].astrolog_colour). It belongs to both skies: by day it looks the way the Moon looks in daylight, pale, washed into the blue by the air (opacity_day; its colour mixed sky_scatter_day toward the sky behind it), low contrast, impossibly distant and giant; at night it glows over the stars, half-faded (opacity_night), and sheds halo_night of its glow into the fog (halo_day by day). It fades from full at horizon_fade_deg of altitude to nothing at the horizon. The 12 sign glyphs ride the ecliptic glyph_size_deg tall and the graha glyphs stand graha_glyph_size_deg tall, all Astrolog's own turtle strokes (glyphs) drawn as thin lit tubes of tube_sides sides; major rings are line_width_deg wide and houses, ticks and glyph strokes minor_width_deg, in degrees of sky. view is the soul scene's default view: 'dome' from inside, or 'full', the camera eased out over full_view_seconds to full_view_distance radii to show the whole globe (as renders/armillary.png)."
+  },
+  {
+   "name": "style.sky_bodies",
+   "type": "{moon_diameter_deg, eye_moon_diameter_deg (degrees of sky); eye_moon_offset_deg ([x, y] degrees from the real Moon along the sky, +x right, +y up: [-14, 6] is left and up); eye_moon_colour (hex); eye_moon_engraving (0-1, contrast of the engraving); day_fade (0-1)}",
+   "range": null,
+   "default": {
+    "moon_diameter_deg": 3.0,
+    "eye_moon_diameter_deg": 16,
+    "eye_moon_offset_deg": [
+     -14,
+     6
+    ],
+    "eye_moon_colour": "#a8c4e6",
+    "eye_moon_engraving": 0.12,
+    "day_fade": 0.6
+   },
+   "meaning": "The Moon and the Eye-moon in the sky. The real Moon stays small at its true place for the viewer (sky.observer) and the clock (a low-precision lunar ephemeris in the renderer), enlarged to moon_diameter_deg, its phase from the real Sun. The Eye-moon replaces the Earth (the Mystic Moon): an original, vast pale moon, eye_moon_diameter_deg across, hanging low in the sky eye_moon_offset_deg from the real Moon. Its face (eye_moon_colour, powder blue-white) is engraved as if cut into stone: great sweeping bands like armillary rings crossing it, fine filigree, and one large almond-shaped eye, the engraving a shade lighter and a shade darker than the face (eye_moon_engraving), readable only up close. By day it is washed into the daylight blue like the daytime Moon, very low contrast, dissolving into the haze at its lower edge; at night it glows faintly silver-blue against the stars. It is lit by the real Sun. By day both bodies are washed day_fade into the daylight sky."
   },
   {
    "name": "style.atmo_sun_colour",
    "type": "hex (HDR x intensity)",
    "range": null,
-   "default": "#ffc98c",
+   "default": "#ff6a2a",
    "meaning": "Sun colour at golden hour (the default; sky.light.key.colour is the dasha light). The hour's key colour is style.time_of_day.<t>.key_colour, blended by the renderer from the real Sun's altitude; at night the key is the Moon (sky.light.accent.colour, scaled by sky.moon.illumination)."
   },
   {
@@ -1528,21 +1551,21 @@
     0.1,
     3
    ],
-   "default": 2.2,
-   "meaning": "Sun radiance on the world: 2.2, x (1 - 0.7 x weather_overcast). The hour's base is style.time_of_day.<t>.key_intensity, blended by the renderer from the real Sun; the overcast factor applies on top of it. At night the key is the Moon, x sky.moon.illumination."
+   "default": 2.0,
+   "meaning": "Sun radiance on the world at golden hour: 2.0, x (1 - 0.7 x weather_overcast). The hour's base is style.time_of_day.<t>.key_intensity, blended by the renderer from the real Sun; the overcast factor applies on top of it. At night the key is the Moon, x sky.moon.illumination."
   },
   {
    "name": "style.atmo_ambient_sky",
    "type": "hex (HDR)",
    "range": null,
-   "default": "#59808c",
+   "default": "#c87848",
    "meaning": "Sky-dome ambient from above (hemisphere top) at golden hour; the hour's value is style.time_of_day.<t>.ambient_sky, mixed toward the fog mid colour by weather_overcast."
   },
   {
    "name": "style.atmo_ambient_ground",
    "type": "hex (HDR)",
    "range": null,
-   "default": "#1f211a",
+   "default": "#2a1610",
    "meaning": "Ambient from below (ground bounce) at golden hour; the hour's value is style.time_of_day.<t>.ambient_ground."
   },
   {
@@ -1579,22 +1602,22 @@
    "name": "style.atmo_fog_near_colour",
    "type": "hex",
    "range": null,
-   "default": "#4d6b6b",
-   "meaning": "Fog colour close in at golden hour: blue-green. The hour's value is style.time_of_day.<t>.fog_near."
+   "default": "#5a3a2a",
+   "meaning": "Fog colour close in at golden hour: dark umber. The hour's value is style.time_of_day.<t>.fog_near."
   },
   {
    "name": "style.atmo_fog_mid_colour",
    "type": "hex",
    "range": null,
-   "default": "#738f99",
-   "meaning": "Fog colour at atmo_fog_mid_dist: the golden-hour #738f99 shifted 15% toward the mahadasha halo colour (sky.dasha.md_halo). The renderer applies the same 15% lean to the blended style.time_of_day.<t>.fog_mid."
+   "default": "#a8603a",
+   "meaning": "Fog colour at atmo_fog_mid_dist: the golden-hour #a8603a shifted 15% toward the mahadasha halo colour (sky.dasha.md_halo). The renderer applies the same 15% lean to the blended style.time_of_day.<t>.fog_mid."
   },
   {
    "name": "style.atmo_fog_far_colour",
    "type": "hex",
    "range": null,
-   "default": "#e6b37a",
-   "meaning": "Fog colour at the horizon at golden hour: amber. The hour's value is style.time_of_day.<t>.fog_far (pale blue by day, deep teal at night)."
+   "default": "#f2b060",
+   "meaning": "Fog colour at the horizon at golden hour: amber. The hour's value is style.time_of_day.<t>.fog_far (pale cyan-white by day, slate teal at night)."
   },
   {
    "name": "style.atmo_fog_mid_dist",
@@ -1863,7 +1886,7 @@
     -2,
     2
    ],
-   "default": -0.35,
+   "default": -0.2,
    "meaning": "Exposure before the tone curve, at golden hour; the hour's value is style.time_of_day.<t>.exposure, blended by the renderer from the real Sun."
   },
   {
@@ -1893,8 +1916,8 @@
     0,
     1.5
    ],
-   "default": 0.35,
-   "meaning": "Bloom added before the tone curve; + 0.2 x weather_mist. The hour's base is style.time_of_day.<t>.bloom_strength, blended by the renderer from the real Sun."
+   "default": 0.55,
+   "meaning": "Bloom added before the tone curve, at golden hour; + 0.2 x weather_mist. The hour's base is style.time_of_day.<t>.bloom_strength, blended by the renderer from the real Sun."
   },
   {
    "name": "style.post_bloom_levels",
@@ -1923,8 +1946,8 @@
     0,
     2
    ],
-   "default": 0.6,
-   "meaning": "God-ray exposure: x (1 - 0.7 x weather_overcast) x (1 + 0.5 x clear), clear being an exalted mahadasha lord (rule 33). The hour's base is style.time_of_day.<t>.rays_strength, blended by the renderer; these factors apply on top of it."
+   "default": 1.0,
+   "meaning": "God-ray exposure at golden hour: x (1 - 0.7 x weather_overcast) x (1 + 0.5 x clear), clear being an exalted mahadasha lord (rule 33). The hour's base is style.time_of_day.<t>.rays_strength, blended by the renderer; these factors apply on top of it."
   },
   {
    "name": "style.post_rays_density",
@@ -2330,16 +2353,19 @@
    "when": "always",
    "set": {
     "style.time_of_day": "the day, golden and night palettes (the parameter's default)",
-    "style.armillary": "the armillary landmark's look (the parameter's default)",
+    "style.armillary": "the dome of the firmament's look (the parameter's default)",
+    "style.sky_bodies": "the Moon and the Eye-moon (the parameter's default)",
     "renderer: a": "the real Sun's altitude for sky.observer (or the device's place) and the current clock, NOAA algorithm, every 30 s",
     "renderer: night": "1 - smoothstep(-8, -2, a)",
     "renderer: day": "smoothstep(8, 18, a)",
     "renderer: golden": "max(0, 1 - night - day)",
     "renderer: key light": "the Sun at its real direction by day; the Moon (sky.light.accent.dir) at night, x sky.moon.illumination",
-    "renderer: armillary": "colour and emissive mixed from colour_day / emissive_day to colour_night / emissive_night by the night weight (golden halfway)"
+    "renderer: armillary": "rings, ticks and house circles mixed from colour_day / emissive_day / opacity_day / halo_day to colour_night / emissive_night / opacity_night / halo_night by the night weight (golden halfway); by day the colour is mixed sky_scatter_day toward the sky behind it; sign glyphs in glyphs.sign_colours, graha glyphs and orbs in objects[].astrolog_colour; fading from full at horizon_fade_deg of altitude to 0 at the horizon",
+    "renderer: sky bodies": "the real Moon small at its real place and phase; the Eye-moon beside it at eye_moon_offset_deg, engraved, lit by the real Sun; both washed day_fade into the daylight sky by the day weight",
+    "renderer: sun disc": "sun_disc_colour and sun_diameter_deg blended by the day and golden weights; no disc at night"
    },
    "status": "sourced",
-   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life; the renderer computes the real Sun's altitude for the viewer's place and the current clock and blends day, golden hour and night continuously. The armillary is red against the blue day sky and gold in the night sky, a distant enormous landmark towering over the horizon behind the soul and glowing through the fog. The resolver no longer chooses the hour."
+   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life; the renderer computes the real Sun's altitude for the viewer's place and the current clock and blends day, golden hour and night continuously. The resolver no longer chooses the hour. Phase 2 (owner, 2026-12-10): the armillary is the dome of the firmament, Astrolog's chart sphere seen from inside, a glowing, half-faded hemisphere vaulting over the whole sky that gives the skybox titanic scale, with Astrolog's own sign and graha glyphs; a toggle zooms out to the whole sphere. Colour (c): rings, ticks and house circles red by day and gold by night, sign and graha glyphs and orbs in Astrolog's colours. It belongs to both skies: by day it looks the way the Moon looks in daylight, pale, washed into the blue, low contrast, impossibly distant and giant; at night it glows over the stars. Phase 2 amendment (owner, 2026-12-10), from four film frames given as colour and aesthetic direction and described in words only; everything is drawn originally: the Eye-moon replaces the Earth, a vast pale engraved moon about 16 degrees across hanging low in the sky, washed into the daylight blue like the daytime Moon and glowing faintly silver-blue at night, lit by the real Sun while the real Moon stays small at its true place; the day is cobalt, the golden hour a red sun in an amber sky, the night slate teal."
   },
   {
    "when": "always",
@@ -2376,7 +2402,7 @@
   {
    "when": "always",
    "set": {
-    "style.atmo_fog_mid_colour": "mix(#738f99, sky.dasha.md_halo colour, 0.15), crossfading with sky.dasha.ad_blend"
+    "style.atmo_fog_mid_colour": "mix(#a8603a, sky.dasha.md_halo colour, 0.15), crossfading with sky.dasha.ad_blend"
    },
    "status": "proposed",
    "basis": "skybox.md 7: dasha colour shift happens on the same frame in sky and scene."

@@ -85,7 +85,7 @@
       "description": "Render style: PS1 low-poly, hologram, afterimage.",
       "properties": {
         "time_of_day": {
-          "description": "Day, golden-hour and night palettes; the renderer blends them from the real Sun's altitude (night = 1 - smoothstep(-8, -2, a), day = smoothstep(8, 18, a), golden = the rest). maps/style.json rule 32.",
+          "description": "Day, golden-hour and night palettes; the renderer blends them from the real Sun's altitude (night = 1 - smoothstep(-8, -2, a), day = smoothstep(8, 18, a), golden = the rest). maps/style.json rule 32. Day cobalt, golden hour a red sun in an amber sky, night slate teal; day and golden carry the Sun's disc.",
           "type": "object",
           "required": [
             "day",
@@ -94,19 +94,64 @@
           ],
           "properties": {
             "day": {
-              "$ref": "#/$defs/palette"
+              "allOf": [
+                {
+                  "$ref": "#/$defs/palette"
+                },
+                {
+                  "required": [
+                    "sun_disc_colour",
+                    "sun_diameter_deg"
+                  ]
+                }
+              ]
             },
             "golden": {
-              "$ref": "#/$defs/palette"
+              "allOf": [
+                {
+                  "$ref": "#/$defs/palette"
+                },
+                {
+                  "required": [
+                    "sun_disc_colour",
+                    "sun_diameter_deg"
+                  ]
+                }
+              ]
             },
             "night": {
-              "$ref": "#/$defs/palette"
+              "allOf": [
+                {
+                  "$ref": "#/$defs/palette"
+                },
+                {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "sun_disc_colour"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "sun_diameter_deg"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "description": "No Sun disc: the Sun is below the horizon."
             }
           }
         },
         "armillary": {
-          "description": "The armillary landmark's look: red by day, gold by night, distant and enormous behind the soul. maps/style.json.",
+          "description": "The dome of the firmament: the chart sphere seen from inside, vaulting over the whole sky; rings red by day and gold by night, glyphs in Astrolog's colours. maps/style.json.",
           "$ref": "#/$defs/armillary_style"
+        },
+        "sky_bodies": {
+          "description": "The Moon and the Eye-moon (an original engraved moon that replaces the Earth). maps/style.json.",
+          "$ref": "#/$defs/sky_bodies"
         }
       }
     },
@@ -116,7 +161,7 @@
       "description": "The familiar: a creature near the soul, from Jyotish (yoni, rashi or vahana) or the western zodiac."
     },
     "armillary": {
-      "description": "The subject's own chart sphere for the armillary landmark (scene.armillary), from their birth data on the server (GET /api/me/scene; modules/visualizer/astrofait/sphere.py). Null only when the chart cannot be computed (no birth time, no Astrolog); the renderer then builds horizon, meridian, equator and ecliptic rings from sky.frame and sky.band.",
+      "description": "The subject's own chart sphere for the armillary, the dome of the firmament (scene.armillary), with Astrolog's glyphs, from their birth data on the server (GET /api/me/scene; modules/visualizer/astrofait/sphere.py). Null only when the chart cannot be computed (no birth time, no Astrolog); the renderer then builds horizon, meridian, equator and ecliptic rings from sky.frame and sky.band.",
       "oneOf": [
         {
           "$ref": "#/$defs/sphere"
@@ -1227,6 +1272,15 @@
         },
         "star_visibility": {
           "type": "number"
+        },
+        "sun_disc_colour": {
+          "$ref": "#/$defs/hex",
+          "description": "The Sun's disc in the sky (day and golden only)."
+        },
+        "sun_diameter_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The Sun's disc diameter in degrees of sky (day and golden only)."
         }
       }
     },
@@ -1240,7 +1294,8 @@
         "objects",
         "ecliptic",
         "celestial_pole",
-        "labels"
+        "labels",
+        "glyphs"
       ],
       "properties": {
         "source": {
@@ -1429,6 +1484,53 @@
           "items": {
             "type": "string"
           }
+        },
+        "glyphs": {
+          "type": "object",
+          "description": "Astrolog's own glyphs as polylines (modules/visualizer/astrofait/glyphs.py from the turtle strings in modules/astrofait/xdata.cpp): glyph height 1 (Astrolog's glyph cell), centred on (0,0), +x right, +y up. Sign labels (kind 'sign', index 0-11) map to signs[index + 1].",
+          "required": [
+            "units",
+            "signs",
+            "objects",
+            "sign_colours"
+          ],
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "units": {
+              "type": "string"
+            },
+            "signs": {
+              "type": "object",
+              "description": "'1'..'12', Aries..Pisces: szDrawSign2 where present, else szDrawSign.",
+              "propertyNames": {
+                "pattern": "^(?:[1-9]|1[0-2])$"
+              },
+              "minProperties": 12,
+              "maxProperties": 12,
+              "additionalProperties": {
+                "$ref": "#/$defs/glyph"
+              }
+            },
+            "objects": {
+              "type": "object",
+              "description": "Keyed by objects[].name: szDrawObjectDef2 where present, else szDrawObjectDef.",
+              "additionalProperties": {
+                "$ref": "#/$defs/glyph"
+              }
+            },
+            "sign_colours": {
+              "type": "object",
+              "description": "'1'..'12': Astrolog's sign colours (the element colours, kSignA in rgbbmpDef).",
+              "propertyNames": {
+                "pattern": "^(?:[1-9]|1[0-2])$"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/hex"
+              }
+            }
+          }
         }
       }
     },
@@ -1461,93 +1563,215 @@
     },
     "armillary_style": {
       "type": "object",
+      "description": "The dome of the firmament (maps/style.json style.armillary, rule 32): the chart sphere centred on the soul at dome_radius, seen from inside.",
       "required": [
+        "view",
+        "dome_radius",
         "colour_day",
         "colour_night",
         "emissive_day",
         "emissive_night",
-        "distance",
-        "radius",
-        "centre_elevation_deg",
+        "opacity_day",
+        "opacity_night",
+        "sky_scatter_day",
+        "horizon_fade_deg",
+        "glyph_size_deg",
+        "graha_glyph_size_deg",
         "spin",
         "breath_hz",
         "breath_depth",
         "tube_sides",
-        "tube_major",
-        "tube_minor",
-        "graha_orb",
-        "fog_cap_day",
-        "fog_cap_night"
+        "line_width_deg",
+        "minor_width_deg",
+        "halo_day",
+        "halo_night",
+        "full_view_distance",
+        "full_view_seconds"
       ],
+      "additionalProperties": false,
       "properties": {
+        "view": {
+          "enum": [
+            "dome",
+            "full"
+          ],
+          "description": "Default view in the soul scene: 'dome' from inside; 'full' zooms out to the whole globe."
+        },
+        "dome_radius": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "World units, centred on the soul; far beyond the ridges (800)."
+        },
         "colour_day": {
-          "$ref": "#/$defs/hex"
+          "$ref": "#/$defs/hex",
+          "description": "Rings, ticks and house circles by day."
         },
         "colour_night": {
-          "$ref": "#/$defs/hex"
+          "$ref": "#/$defs/hex",
+          "description": "Rings, ticks and house circles at night."
         },
         "emissive_day": {
-          "type": "number"
+          "type": "number",
+          "description": "HDR multiplier by day."
         },
         "emissive_night": {
-          "type": "number"
+          "type": "number",
+          "description": "HDR multiplier at night."
         },
-        "distance": {
-          "type": "number"
+        "opacity_day": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The daylight-Moon fade."
         },
-        "radius": {
-          "type": "number"
+        "opacity_night": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The half-faded firmament."
         },
-        "centre_elevation_deg": {
-          "type": "number"
+        "sky_scatter_day": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "By day the dome's colour is mixed this far toward the sky behind it."
+        },
+        "horizon_fade_deg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 90,
+          "description": "Fades from full at this altitude to 0 at the horizon."
+        },
+        "glyph_size_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Sign glyph height, in degrees of sky."
+        },
+        "graha_glyph_size_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Graha glyph height, in degrees of sky."
         },
         "spin": {
           "enum": [
             "sidereal"
-          ]
+          ],
+          "description": "Turns about scene.armillary.celestial_pole at the real sidereal rate."
         },
         "breath_hz": {
-          "type": "number"
+          "type": "number",
+          "minimum": 0
         },
         "breath_depth": {
-          "type": "number"
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         },
         "tube_sides": {
           "type": "integer",
           "minimum": 3
         },
-        "tube_major": {
-          "type": "number"
-        },
-        "tube_minor": {
-          "type": "number"
-        },
-        "graha_orb": {
-          "type": "number"
-        },
-        "fog_cap_day": {
+        "line_width_deg": {
           "type": "number",
-          "minimum": 0,
-          "maximum": 1
+          "exclusiveMinimum": 0,
+          "description": "Major rings, in degrees of sky."
         },
-        "fog_cap_night": {
+        "minor_width_deg": {
           "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "azimuth_offset_deg": {
-          "type": "number"
-        },
-        "fog_top_share": {
-          "type": "number"
+          "exclusiveMinimum": 0,
+          "description": "Houses, ticks and glyph strokes, in degrees of sky."
         },
         "halo_day": {
-          "type": "number"
+          "type": "number",
+          "minimum": 0,
+          "description": "Glow shed into the fog by day."
         },
         "halo_night": {
-          "type": "number"
+          "type": "number",
+          "minimum": 0,
+          "description": "Glow shed into the fog at night."
+        },
+        "full_view_distance": {
+          "type": "number",
+          "exclusiveMinimum": 1,
+          "description": "Camera distance in radii for the full view."
+        },
+        "full_view_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The eased transition between the views."
         }
       }
+    },
+    "sky_bodies": {
+      "type": "object",
+      "description": "The Moon and the Eye-moon (maps/style.json style.sky_bodies, rule 32).",
+      "required": [
+        "moon_diameter_deg",
+        "eye_moon_diameter_deg",
+        "eye_moon_offset_deg",
+        "eye_moon_colour",
+        "eye_moon_engraving",
+        "day_fade"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "moon_diameter_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The real Moon, small at its true place, enlarged."
+        },
+        "eye_moon_diameter_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The Eye-moon, a vast pale engraved moon hanging low in the sky."
+        },
+        "eye_moon_offset_deg": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "From the real Moon, along the sky: [x, y] degrees, +x right and +y up (the default [-14, 6] is left and up)."
+        },
+        "eye_moon_colour": {
+          "$ref": "#/$defs/hex",
+          "description": "The Eye-moon's face: powder blue-white."
+        },
+        "eye_moon_engraving": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Contrast of the engraving (bands, filigree, the eye) against the face."
+        },
+        "day_fade": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Both bodies washed into the daylight sky."
+        }
+      }
+    },
+    "glyph_polyline": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "number"
+        }
+      },
+      "description": "A polyline of [x, y] points; two equal points are a dot."
+    },
+    "glyph": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/glyph_polyline"
+      },
+      "description": "One glyph: its polylines."
     }
   }
 }

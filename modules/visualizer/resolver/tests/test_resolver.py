@@ -222,26 +222,30 @@ class Metals(unittest.TestCase):
         self.assertEqual(g["Venus"]["retro_trail_deg"], 6)
 
 
-# The approved contract (implementation_plan.md): style.time_of_day and style.armillary.
-TIME_OF_DAY = {
-    "day": {"sky_zenith": "#2f6fb0", "sky_horizon": "#9cc3dc", "fog_near": "#6f93a6", "fog_mid": "#86a9bd",
-            "fog_far": "#b7d0de", "ambient_sky": "#8fb4d0", "ambient_ground": "#2a2c22", "key_colour": "#fff4e0",
-            "key_intensity": 2.2, "bloom_strength": 0.35, "rays_strength": 0.5, "exposure": -0.35,
-            "figure_exposure": 0.6, "star_visibility": 0},
-    "golden": {"sky_zenith": "#2a3f6a", "sky_horizon": "#e0a070", "fog_near": "#4d6b6b", "fog_mid": "#738f99",
-               "fog_far": "#e6b37a", "ambient_sky": "#59808c", "ambient_ground": "#1f211a", "key_colour": "#ffb070",
-               "key_intensity": 2.0, "bloom_strength": 0.45, "rays_strength": 0.9, "exposure": -0.25,
-               "figure_exposure": 0.75, "star_visibility": 0.25},
-    "night": {"sky_zenith": "#03060c", "sky_horizon": "#0b1a22", "fog_near": "#08151a", "fog_mid": "#0f2229",
-              "fog_far": "#142c35", "ambient_sky": "#1a2a36", "ambient_ground": "#07090a", "key_colour": "#8fa8c8",
+# The approved contract (implementation_plan.md): style.time_of_day (phase 2 amendment) and style.armillary.
+TIME_OF_DAY = {  # phase 2 amendment: cobalt day, red-sun amber golden hour, slate-teal night
+    "day": {"sky_zenith": "#1d4fb4", "sky_horizon": "#a8c8e4", "fog_near": "#6d8fb0", "fog_mid": "#8fb0d0",
+            "fog_far": "#c4d8ea", "ambient_sky": "#7fa6d6", "ambient_ground": "#2a2c26", "key_colour": "#fff4e6",
+            "key_intensity": 2.2, "bloom_strength": 0.35, "rays_strength": 0.4, "exposure": -0.3,
+            "figure_exposure": 0.6, "star_visibility": 0, "sun_disc_colour": "#fff8e8", "sun_diameter_deg": 1.5},
+    "golden": {"sky_zenith": "#6a2a1e", "sky_horizon": "#f0a040", "fog_near": "#5a3a2a", "fog_mid": "#a8603a",
+               "fog_far": "#f2b060", "ambient_sky": "#c87848", "ambient_ground": "#2a1610", "key_colour": "#ff6a2a",
+               "key_intensity": 2.0, "bloom_strength": 0.55, "rays_strength": 1.0, "exposure": -0.2,
+               "figure_exposure": 0.75, "star_visibility": 0.15, "sun_disc_colour": "#d8301e", "sun_diameter_deg": 8},
+    "night": {"sky_zenith": "#050a14", "sky_horizon": "#2a4452", "fog_near": "#1a2c34", "fog_mid": "#2e4a56",
+              "fog_far": "#3d5b6e", "ambient_sky": "#2a4250", "ambient_ground": "#0c1012", "key_colour": "#a8c0d8",
               "key_intensity": 0.35, "bloom_strength": 0.65, "rays_strength": 0.8, "exposure": 0.0,
               "figure_exposure": 1.0, "star_visibility": 1},
 }
-ARMILLARY_STYLE = {"colour_day": "#b3261e", "colour_night": "#e8b44a", "emissive_day": 1.2, "emissive_night": 3.0,
-                   "distance": 320, "radius": 140, "centre_elevation_deg": 8, "spin": "sidereal", "breath_hz": 0.08,
-                   "breath_depth": 0.12, "tube_sides": 5, "tube_major": 0.012, "tube_minor": 0.005, "graha_orb": 0.03,
-                   "fog_cap_day": 0.7, "fog_cap_night": 0.55,
-                   "azimuth_offset_deg": -18, "fog_top_share": 0.55, "halo_day": 0.06, "halo_night": 0.7}
+# Phase 2 (implementation_plan.md, "Contract, phase 2"): the dome of the firmament and the sky bodies.
+ARMILLARY_STYLE = {"view": "dome", "dome_radius": 3000, "colour_day": "#b3261e", "colour_night": "#e8b44a",
+                   "emissive_day": 1.0, "emissive_night": 3.0, "opacity_day": 0.32, "opacity_night": 0.6,
+                   "sky_scatter_day": 0.65, "horizon_fade_deg": 25, "glyph_size_deg": 4, "graha_glyph_size_deg": 2.5,
+                   "spin": "sidereal", "breath_hz": 0.08, "breath_depth": 0.12, "tube_sides": 4, "line_width_deg": 0.12,
+                   "minor_width_deg": 0.05, "halo_day": 0.04, "halo_night": 0.6, "full_view_distance": 2.6,
+                   "full_view_seconds": 2.5}
+SKY_BODIES = {"moon_diameter_deg": 3.0, "eye_moon_diameter_deg": 16, "eye_moon_offset_deg": [-14, 6],
+              "eye_moon_colour": "#a8c4e6", "eye_moon_engraving": 0.12, "day_fade": 0.6}
 SPHERE = os.path.join(MODULES, "visualizer", "astrofait", "sphere.sample.json")
 SEATTLE = {"lat": 47.6, "lon": -122.3, "tz": "America/Los_Angeles"}
 
@@ -256,7 +260,7 @@ def with_birth(snapshot, lat, lon, tz):
 
 
 class RealSkyAndArmillary(unittest.TestCase):
-    """The hour comes from the real Sun in the renderer; the resolver gives the palettes, the landmark's
+    """The hour comes from the real Sun in the renderer; the resolver gives the palettes, the dome's
     look, the viewer's place and the subject's chart sphere."""
 
     @classmethod
@@ -268,7 +272,40 @@ class RealSkyAndArmillary(unittest.TestCase):
         for sc in (self.full, resolve(sample("sample_jyotish_only.json"))):
             self.assertEqual(sc["style"]["time_of_day"], TIME_OF_DAY)
             self.assertEqual(sc["style"]["armillary"], ARMILLARY_STYLE)
-            self.assertEqual(sc["explain"]["style.time_of_day"]["rule"], 32)
+            self.assertEqual(sc["style"]["sky_bodies"], SKY_BODIES)
+            for k in ("style.time_of_day", "style.armillary", "style.sky_bodies"):
+                self.assertEqual(sc["explain"][k]["rule"], 32)
+
+    def test_armillary_style_is_checked(self):
+        import jsonschema
+        for bad in (dict(ARMILLARY_STYLE, view="orbit"), dict(ARMILLARY_STYLE, distance=320),
+                    {k: v for k, v in ARMILLARY_STYLE.items() if k != "dome_radius"}):
+            sc = copy.deepcopy(self.full)
+            sc["style"]["armillary"] = bad
+            with self.assertRaises(jsonschema.ValidationError):
+                validate_scene(sc)
+        for bad in (dict(SKY_BODIES, eye_moon_offset_deg=[-14]), dict(SKY_BODIES, earth_offset_deg=[-9, 4]),
+                    dict(SKY_BODIES, eye_moon_colour="pale")):
+            sc = copy.deepcopy(self.full)
+            sc["style"]["sky_bodies"] = bad
+            with self.assertRaises(jsonschema.ValidationError):
+                validate_scene(sc)
+        # the Sun's disc: day and golden carry it, night has none
+        for t, change in (("day", lambda p: p.pop("sun_disc_colour")), ("golden", lambda p: p.pop("sun_diameter_deg")),
+                          ("night", lambda p: p.update(sun_diameter_deg=1.5))):
+            sc = copy.deepcopy(self.full)
+            change(sc["style"]["time_of_day"][t])
+            with self.assertRaises(jsonschema.ValidationError, msg=t):
+                validate_scene(sc)
+
+    def test_sphere_glyphs_are_checked(self):
+        import jsonschema
+        for change in (lambda g: g.pop("signs"), lambda g: g["signs"].pop("12"),
+                       lambda g: g["objects"]["Sun"].append([[0.0, 0.0]])):
+            bad = copy.deepcopy(self.sphere)
+            change(bad["glyphs"])
+            with self.assertRaises(jsonschema.ValidationError):
+                resolve(sample("sample_full.json"), armillary=bad, validate=True)
 
     def test_no_chosen_hour(self):
         st = self.full["style"]
@@ -276,7 +313,20 @@ class RealSkyAndArmillary(unittest.TestCase):
             self.assertNotIn(k, st)
             self.assertNotIn("style." + k, self.full["explain"])
         # the colours of an hour are not chosen either: the golden defaults stay as the map gives them
-        self.assertEqual(st["atmo_fog_far_colour"], "#e6b37a")
+        self.assertEqual(st["atmo_fog_far_colour"], "#f2b060")
+        # the flat atmo defaults are the golden-hour palette (phase 2 amendment)
+        gold = TIME_OF_DAY["golden"]
+        self.assertEqual({k: st["atmo_" + k] for k in ("fog_near_colour", "ambient_sky", "ambient_ground", "sun_colour")},
+                         {"fog_near_colour": gold["fog_near"], "ambient_sky": gold["ambient_sky"],
+                          "ambient_ground": gold["ambient_ground"], "sun_colour": gold["key_colour"]})
+        # and the flat post and sun-intensity bases are the golden values, under the dasha factors
+        maps = {p["name"]: p["default"] for p in load(os.path.join(MODULES, "visualizer", "maps", "style.json"))["parameters"]}
+        self.assertEqual([maps["style." + k] for k in ("post_exposure", "post_bloom_strength", "post_rays_strength",
+                                                      "atmo_sun_intensity")],
+                         [gold["exposure"], gold["bloom_strength"], gold["rays_strength"], gold["key_intensity"]])
+        self.assertEqual(st["post_exposure"], gold["exposure"])
+        self.assertAlmostEqual(st["atmo_sun_intensity"], round(2.0 * (1 - 0.7 * st["weather_overcast"]), 4))
+        self.assertTrue(1.0 <= st["post_rays_strength"] <= 1.5)  # x (1 + 0.5 clear)
         self.assertNotIn("style.atmo_fog_far_colour", self.full["explain"])
 
     def test_dasha_layers_still_apply(self):
@@ -287,7 +337,9 @@ class RealSkyAndArmillary(unittest.TestCase):
         self.assertIn("style.flicker", self.full["explain"])
         md = sky["dasha"]["md_halo"]["colour"]
         self.assertEqual(self.full["explain"]["style.atmo_fog_mid_colour"]["rule"], 36)
-        self.assertNotEqual(st["atmo_fog_mid_colour"], "#738f99", md)
+        self.assertNotEqual(st["atmo_fog_mid_colour"], "#a8603a", md)
+        from visualizer.resolver.style import _mix
+        self.assertEqual(st["atmo_fog_mid_colour"], _mix("#a8603a", md, 0.15))  # the new golden fog_mid, 15% to the lord
         self.assertEqual(st["fog_glow"]["colour"], sky["horizon_glow"]["colour"])
 
     def test_figure_exposure_is_the_stage_value(self):
@@ -353,7 +405,15 @@ class RealSkyAndArmillary(unittest.TestCase):
         for sc in (full, jy):
             self.assertEqual(sc["style"]["time_of_day"], TIME_OF_DAY)
             self.assertEqual(sc["style"]["armillary"], ARMILLARY_STYLE)
+            self.assertEqual(sc["style"]["sky_bodies"], SKY_BODIES)
             self.assertNotIn("atmo_time", sc["style"])
+        # the sphere carries Astrolog's glyphs: a sign glyph for every sign label, a glyph for every object
+        g = full["armillary"]["glyphs"]
+        for lb in full["armillary"]["labels"]:
+            if lb["kind"] == "sign":
+                self.assertIn(str(lb["index"] + 1), g["signs"])
+        self.assertEqual(sorted(o["name"] for o in full["armillary"]["objects"]), sorted(g["objects"]))
+        self.assertEqual(len(g["sign_colours"]), 12)
 
 
 def _store():

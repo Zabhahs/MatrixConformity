@@ -13,7 +13,7 @@ import stat
 import tempfile
 import unittest
 
-from visualizer.astrofait import dw2json, sphere
+from visualizer.astrofait import dw2json, glyphs, sphere
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SAMPLE = os.path.join(os.path.dirname(HERE), "sphere.sample.json")
@@ -180,6 +180,18 @@ class Failures(unittest.TestCase):
         self.assertEqual(out, load(SAMPLE))
         self.assertEqual(recs[-1].mc["status"], "cached")
 
+    def test_cached_sphere_without_glyphs_is_not_answered(self):
+        cache = os.path.join(self.tmp.name, "spheres")
+        utc = sphere.birth_utc(EXAMPLE["date"], EXAMPLE["time"], EXAMPLE["tz"])
+        os.makedirs(cache)
+        old = load(SAMPLE)
+        del old["glyphs"]
+        with open(os.path.join(cache, sphere.cache_key(utc, 47.6, -122.3) + ".json"), "w") as f:
+            json.dump(old, f)
+        out, recs = self.compute(astrolog="", cache_dir=cache)
+        self.assertIsNone(out)
+        self.assertNotEqual(recs[-1].mc["status"], "cached")
+
     def test_converter_rejects_other_input(self):
         with self.assertRaises(ValueError):
             dw2json.parse_text("not a wireframe")
@@ -235,6 +247,13 @@ class RealAstrolog(unittest.TestCase):
             self.assertAlmostEqual(out["celestial_pole"][1], math.sin(math.radians(birth["lat"])), places=4)
             for c in out["longitude_check"]:
                 self.assertLess(abs(c["error_deg"]), 0.05, c)
+            # Astrolog's glyphs: a sign glyph for every sign label, an object glyph for every object
+            self.assertEqual(out["glyphs"], glyphs.load())
+            for lb in out["labels"]:
+                if lb["kind"] == "sign":
+                    self.assertIn(str(lb["index"] + 1), out["glyphs"]["signs"])
+            for o in out["objects"]:
+                self.assertIn(o["name"], out["glyphs"]["objects"])
 
 
 if __name__ == "__main__":

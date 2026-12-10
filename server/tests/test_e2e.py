@@ -303,6 +303,7 @@ class LiveUI(unittest.TestCase):
         self.assertIn("armillary", sc)
         if H.ASTROLOG:
             self.assertEqual(len(sc["armillary"]["objects"]), 11)
+            self.assertEqual(len(sc["armillary"]["glyphs"]["objects"]), 11)
         else:
             self.assertIsNone(sc["armillary"])
         self.assertEqual(set(sc["style"]["time_of_day"]), {"day", "golden", "night"})

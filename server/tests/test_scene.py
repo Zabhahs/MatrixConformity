@@ -70,6 +70,12 @@ class Attached(SceneServer):
         self.assertEqual(kw["cache_dir"], self.cfg.sphere_cache)
         self.assertEqual(sc["style"]["armillary"]["colour_day"], "#b3261e")
         self.assertEqual(sc["style"]["armillary"]["colour_night"], "#e8b44a")
+        self.assertEqual(sc["style"]["armillary"]["view"], "dome")
+        self.assertEqual(sc["style"]["armillary"]["dome_radius"], 3000)
+        self.assertEqual(sc["style"]["sky_bodies"]["eye_moon_offset_deg"], [-14, 6])
+        self.assertNotIn("earth_offset_deg", sc["style"]["sky_bodies"])
+        self.assertEqual(sc["style"]["time_of_day"]["golden"]["sun_disc_colour"], "#d8301e")
+        self.assertNotIn("sun_disc_colour", sc["style"]["time_of_day"]["night"])
         self.assertEqual(set(sc["style"]["time_of_day"]), {"day", "golden", "night"})
         self.assertNotIn("atmo_time", sc["style"])
         from visualizer.resolver import validate_scene
@@ -124,6 +130,9 @@ class RealAstrolog(SceneServer):
         self.birth()
         sc = self.scene()
         self.assertEqual(sc["armillary"], load(H.SPHERE_SAMPLE))  # the example chart is this birth
+        g = sc["armillary"]["glyphs"]  # Astrolog's own glyphs ride with the sphere
+        self.assertEqual(sorted(g["signs"], key=int), [str(k) for k in range(1, 13)])
+        self.assertEqual(sorted(g["objects"]), sorted(o["name"] for o in sc["armillary"]["objects"]))
         files = os.listdir(self.cfg.sphere_cache)
         self.assertEqual(len(files), 1)
         self.assertRegex(files[0], r"^[0-9a-f]{64}\.json$")  # the birth data hash, no birth data in the name

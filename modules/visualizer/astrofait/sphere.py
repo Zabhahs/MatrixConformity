@@ -1,4 +1,4 @@
-"""The subject's own chart sphere for the armillary landmark (scene.armillary).
+"""The subject's own chart sphere for the armillary, the dome of the firmament (scene.armillary).
 
 Runs a headless Astrolog built from modules/astrofait (build.sh) for one birth, the same way
 render.sh draws the engine's example chart: the chart sphere as a Daedalus wireframe (`-XX -X3`),
@@ -7,7 +7,9 @@ sidereal Lahiri (`-s Lahiri`), whole-sign houses (`-c 14`), the seven grahas and
 markers that the converter aligns and checks with. A second, text run of the same chart gives
 Astrolog's own sidereal longitudes (`-sd =b0`, to 1e-7 degree) for the ecliptic fit. The wireframe
 is converted by dw2json.convert() into the sphere object: the shape of sphere.sample.json, in the
-visualizer's frame (+y up, east -z, south +x; unit sphere), coordinates to 4 decimals.
+visualizer's frame (+y up, east -z, south +x; unit sphere), coordinates to 4 decimals. Every sphere
+carries `glyphs`: Astrolog's own sign and object glyphs as polylines (glyphs.json, made by glyphs.py
+from the turtle strings in modules/astrofait/xdata.cpp), keyed by sign number and by objects[].name.
 
 The birth moment is given to Astrolog in UTC (`-qb M D Y HH:MM:SS 0 0`, standard time, zone 0), so
 the time zone rules are applied once, here (or by the caller, who passes `utc`), and Astrolog's
@@ -30,6 +32,7 @@ Environment: MC_ASTROLOG (the binary; unset: no sphere), MC_ASTROLOG_EPHE (defau
 docs/visualizer/astrofait-render.md, section 5.
 """
 import argparse
+import copy
 import datetime as dt
 import hashlib
 import json
@@ -45,9 +48,10 @@ import time as _time
 import mclog
 
 try:
-    from . import dw2json
+    from . import dw2json, glyphs
 except ImportError:  # run as a plain script
     import dw2json
+    import glyphs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -59,7 +63,7 @@ STAGE = "astrofait.sphere"
 CHART_FLAGS = ["-s", "Lahiri", "-c", "14"]
 OBJECTS = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Node", "South", "Ascendant", "Midheaven"]
 NAMES = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Rahu", "Ketu", "Asc", "MC"]
-FORMAT = 1  # part of the cache key: raise it when the converter's output changes
+FORMAT = 2  # part of the cache key: raise it when the converter's output changes (2: glyphs)
 _OFFSET = re.compile(r"^(?:UTC|GMT)?\s*([+-])(\d{1,2}):?(\d{2})$")
 _TEXT_ROW = re.compile(r"^\s*([A-Za-z][A-Za-z ]{0,3}):\s+(-?\d+\.\d+)\s+(?:R\s+)?([+-]\d+\.\d+)")
 
@@ -169,6 +173,10 @@ def run_astrolog(utc, lat, lon, astrolog, ephe=None, timeout=30):
         raise SphereError("wireframe conversion failed: %s" % e)
     if not out.get("ecliptic"):
         raise SphereError("the ecliptic could not be fitted")
+    try:
+        out["glyphs"] = copy.deepcopy(glyphs.load())
+    except (OSError, ValueError) as e:
+        raise SphereError("glyphs.json could not be read: %s" % e)
     return out
 
 
@@ -224,7 +232,7 @@ def compute(date=None, time=None, tz=None, lat=None, lon=None, utc=None, astrolo
         path = os.path.join(cache_dir, key + ".json") if cache_dir else None
         if path:
             hit = _read_cache(path)
-            if isinstance(hit, dict) and hit.get("vertices"):
+            if isinstance(hit, dict) and hit.get("vertices") and hit.get("glyphs"):
                 log(logging.INFO, status="cached")
                 return hit
         if astrolog is None:
@@ -244,7 +252,7 @@ def compute(date=None, time=None, tz=None, lat=None, lon=None, utc=None, astrolo
     except SphereError as e:
         log(logging.WARNING, status="failed", error="SphereError: %s" % mclog.scrub(e))
         return None
-    except Exception as e:  # never let the scene fail on the landmark
+    except Exception as e:  # never let the scene fail on the armillary
         log(logging.WARNING, status="failed", error="%s: %s" % (type(e).__name__, mclog.scrub(e)))
         return None
 

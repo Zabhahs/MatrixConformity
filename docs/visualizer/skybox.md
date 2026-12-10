@@ -227,7 +227,7 @@ re-read the running lords from the engine lists for that date and crossfade at b
 engine's lists cover the scrub; past its end the engine is re-run with `--asof` at the new date
 (it lists Antardashas only for the running Mahadasha).
 
-### 6.1 The sky now: the real hour and the armillary
+### 6.1 The sky now: the real hour, the armillary dome and the Eye-moon
 
 The natal dome above is the birth sky. Around it the world keeps the **real hour**: the renderer
 computes the real Sun's altitude for the viewer's place and the current clock and blends day,
@@ -239,13 +239,36 @@ the Sun at its real direction; at night it is the Moon from the natal accent dir
 veil keep their meaning on top of that hour: they colour and veil the real sky, they no longer set
 its time.
 
-On the horizon behind the soul stands the **armillary** (`scene.armillary`): the subject's own
-chart sphere from AstroFAIT, Astrolog's `-XX -X3` wireframe computed on the server from their
-birth data (astrofait-render.md section 5), in this document's frame (section 3: +y up, east −z,
-the lagna at the east point). It is a distant, enormous landmark, red against the blue day sky and
-gold in the night sky, turning about its `celestial_pole` at the real sidereal rate
-(`style.armillary`). When no sphere can be computed it is null and the renderer draws horizon,
+Over the whole sky vaults the **armillary**, the dome of the firmament (`scene.armillary`): the
+subject's own chart sphere from AstroFAIT, Astrolog's `-XX -X3` wireframe computed on the server
+from their birth data (astrofait-render.md section 5), in this document's frame (section 3: +y up,
+east −z, the lagna at the east point), with Astrolog's own sign and graha glyphs
+(`scene.armillary.glyphs`, astrofait-render.md section 6). It is the chart sphere seen from inside,
+as Astrolog draws it (`renders/sphere.png`), centred on the soul and far larger than the land
+(`style.armillary.dome_radius` 3000 against ridges at 800), so its upper hemisphere is the sky and
+the ridgelines overlap its foot. Its zodiac carries the 12 sign glyphs about 4° tall and its degree
+ticks; the graha glyphs sit at their chart places; the horizon, meridian and house circles converge
+toward the horizon, where it fades into the gloam. Rings, ticks and house circles are red by day
+and gold by night; the sign glyphs keep Astrolog's sign colours and the grahas Astrolog's object
+colours. It belongs to both skies: by day it looks the way the Moon looks in daylight, pale,
+washed into the blue, low contrast, impossibly distant and giant; at night it glows over the stars.
+It turns about its `celestial_pole` at the real sidereal rate. A toggle (`setView("full")`) zooms
+out to the whole globe. When no sphere can be computed it is null and the renderer draws horizon,
 meridian, equator and ecliptic rings from `sky.frame` and `sky.band` instead.
+
+Beside the Moon hangs the **Eye-moon** (`style.sky_bodies`; owner, 2026-12-10, phase 2 amendment,
+replacing the Earth that hung there before): an original, vast pale moon about 16° across, hanging
+low in the sky 14° to the left of the real Moon and 6° up. It is washed into the daylight blue like
+the daytime Moon, powder blue-white and very low contrast, dissolving into the haze at its lower
+edge. Its face is engraved as if cut into stone: great sweeping bands like armillary rings crossing
+it, fine filigree, and one large almond-shaped eye, the engraving a shade lighter and a shade darker
+than the face, readable only up close. At night it glows faintly silver-blue against the stars. It
+is lit by the real Sun. The real Moon stays small at its true place for the viewer and the clock (a
+low-precision lunar ephemeris in the renderer), enlarged to 3°, its phase from the real Sun.
+
+Under them the hour keeps the amended palette (style.md 7.1): a cobalt day with a pale cyan-white
+horizon haze and a small white Sun; at golden hour a red sun, a huge red disc, in an orange and
+amber sky with gold-rimmed dark clouds and the land in silhouette; a slate-teal night.
 
 ## 7. Dasha lighting, and how the sky relates to the soul's own colour
 

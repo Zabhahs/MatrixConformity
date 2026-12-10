@@ -246,7 +246,9 @@ def run(ctx):
     # 32-40 atmosphere. The hour is the real one: the renderer blends style.time_of_day from the real
     # Sun's altitude for sky.observer and the clock (rule 32); the dasha layers below apply on top.
     s("style.time_of_day", copy.deepcopy(st["time_of_day"]), rule=32, inputs=[])
+    # The dome of the firmament (the chart sphere's look) and the sky bodies (the Moon, the Eye-moon).
     s("style.armillary", copy.deepcopy(st["armillary"]), rule=32, inputs=[])
+    s("style.sky_bodies", copy.deepcopy(st["sky_bodies"]), rule=32, inputs=[])
     md = ctx.gv("jyotish.mahadasha")
     br = (((sky.get("graha") or {}).get(md) or {}).get("brightness")) if md else None
     clear = smoothstep(1.0, 1.5, br) if br is not None else 0.0
@@ -264,7 +266,7 @@ def run(ctx):
       rule=35, inputs=["style.weather_mist", "clarity.sky_detail"])
     mdh = (sky.get("dasha") or {}).get("md_halo") or {}
     if mdh.get("colour"):
-        s("style.atmo_fog_mid_colour", _mix("#738f99", mdh["colour"], 0.15), rule=36, inputs=["sky.dasha.md_halo"])
+        s("style.atmo_fog_mid_colour", _mix("#a8603a", mdh["colour"], 0.15), rule=36, inputs=["sky.dasha.md_halo"])
     hg = sky.get("horizon_glow") or {}
     if hg.get("colour"):
         s("style.fog_glow", {"colour": hg["colour"], "intensity": hg.get("intensity", 0), "dir": [0, 0, -1]}, rule=37,
