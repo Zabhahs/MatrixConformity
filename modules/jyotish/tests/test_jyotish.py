@@ -3,7 +3,7 @@ driver output recorded from a real build (AstroFAIT b28a3ab). Reference values m
 are Astrolog 7.80's own listings (-v, -Z) for the same charts.
 
 Run from modules/:  python -m unittest discover -s jyotish/tests -t . -v
-With a real build (./build.sh), the fixtures are also checked against it (ephemeris from vendor/astrofait,
+With a real build (./build.sh), the fixtures are also checked against it (ephemeris from modules/astrofait,
 or ASTROFAIT=<dir>).
 """
 import contextlib, io, json, os, subprocess, sys, tempfile, unittest
@@ -132,10 +132,10 @@ class Unchanged(unittest.TestCase):
 
 
 REAL_DRV = os.path.join(JY, "build", "drv")
-EPHE = os.environ.get("ASTROFAIT") or os.path.join(os.path.dirname(JY), "..", "vendor", "astrofait")
+EPHE = os.environ.get("ASTROFAIT") or os.path.join(os.path.dirname(JY), "astrofait")
 
 
-@unittest.skipUnless(os.path.exists(REAL_DRV), "modules/jyotish/build/drv not built: run modules/jyotish/build.sh (uses vendor/astrofait)")
+@unittest.skipUnless(os.path.exists(REAL_DRV), "modules/jyotish/build/drv not built: run modules/jyotish/build.sh (uses modules/astrofait)")
 class RealDriver(unittest.TestCase):
     """With a real build: the recorded fixtures still match what build/drv prints."""
     def test_fixtures_match_the_build(self):

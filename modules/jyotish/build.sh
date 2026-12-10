@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Builds the ephemeris driver from the Swiss Ephemeris sources in AstroFAIT (vendor/astrofait, kept and tuned in this repo).
-# Usage: ./build.sh [/path/to/astrofait]   (default: the copy kept in this repo, vendor/astrofait)
+# Builds the ephemeris driver from the Swiss Ephemeris sources in AstroFAIT (modules/astrofait, kept and tuned in this repo).
+# Usage: ./build.sh [/path/to/astrofait]   (default: the copy kept in this repo, modules/astrofait)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-ASTROFAIT="${1:-$HERE/../../vendor/astrofait}"
+ASTROFAIT="${1:-$HERE/../../modules/astrofait}"
 BUILD="$HERE/build"
 mkdir -p "$BUILD"
 cp "$ASTROFAIT"/swe*.cpp "$ASTROFAIT"/swe*.h "$BUILD"/

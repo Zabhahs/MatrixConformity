@@ -4,7 +4,7 @@
 and the traditional Saturn transit doctrine of Sade Sati.
 
 **Engine:** `modules/jyotish/`. Planet positions come from the Swiss Ephemeris sources and
-data files in AstroFAIT (Astrolog 7.80), vendored at `vendor/astrofait/` (originally `zabhahs/astrofait`).
+data files in AstroFAIT (Astrolog 7.80), kept as a system module at `modules/astrofait/` (originally `zabhahs/astrofait`).
 
 ## Inputs
 
@@ -117,8 +117,8 @@ python3 jyotish.py --ephe /path/to/astrofait --name A --local "1990-01-01 12:00"
     --tz America/Los_Angeles --lat 47.6 --lon -122.3 --out a.json
 ```
 
-The AstroFAIT source lives in this repo at `vendor/astrofait/` (copied from `zabhahs/astrofait`
-commit `b28a3ab`, now maintained and tuned here; see `vendor/README.md`). `build.sh` and `--ephe`
+The AstroFAIT source lives in this repo at `modules/astrofait/` (copied from `zabhahs/astrofait`
+commit `b28a3ab`, now maintained and tuned here; see `modules/astrofait/MODULE.md`). `build.sh` and `--ephe`
 default to it. `.devcontainer/post-create.sh` runs `build.sh` and checks a chart;
 `.devcontainer/start.sh` points the server at it
 (`MC_JYOTISH_DRV`, `MC_JYOTISH_EPHE`). See `docs/ALPHA-QA.md`.

@@ -10,7 +10,7 @@ export MC_PORT="${MC_PORT:-8750}"
 export MC_DEV_LOGIN=0
 export MC_GEONAMES_DB="${MC_GEONAMES_DB:-$MC_DATA_DIR/geonames.sqlite}"
 export MC_JYOTISH_DRV="${MC_JYOTISH_DRV:-$REPO/modules/jyotish/build/drv}"
-export MC_JYOTISH_EPHE="${MC_JYOTISH_EPHE:-${ASTROFAIT_DIR:-$REPO/vendor/astrofait}}"
+export MC_JYOTISH_EPHE="${MC_JYOTISH_EPHE:-${ASTROFAIT_DIR:-$REPO/modules/astrofait}}"
 export MC_LOG_LEVEL="${MC_LOG_LEVEL:-INFO}"
 export MC_LOG_FILE="${MC_LOG_FILE:-$MC_DATA_DIR/mc-log.jsonl}"
 if [ -n "${CODESPACE_NAME:-}" ] && [ -n "${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-}" ]; then

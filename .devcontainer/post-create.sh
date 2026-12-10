@@ -3,13 +3,13 @@
 #   1. Python packages (server/requirements.txt)
 #   2. the GeoNames place database (download.geonames.org, cities1000, about 165,000 places)
 #   3. the Jyotish driver, compiled from the Swiss Ephemeris sources in AstroFAIT (Astrolog 7.80),
-#      kept in this repository (vendor/astrofait), with its .se1 ephemeris files beside it
-# Paths can be overridden: MC_DATA_DIR (default server/data), ASTROFAIT_DIR (default vendor/astrofait).
+#      kept in this repository (modules/astrofait), with its .se1 ephemeris files beside it
+# Paths can be overridden: MC_DATA_DIR (default server/data), ASTROFAIT_DIR (default modules/astrofait).
 # docs/ALPHA-QA.md
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DATA="${MC_DATA_DIR:-$REPO/server/data}"
-ASTROFAIT_DIR="${ASTROFAIT_DIR:-$REPO/vendor/astrofait}"
+ASTROFAIT_DIR="${ASTROFAIT_DIR:-$REPO/modules/astrofait}"
 PY="${PYTHON:-python3}"
 step() { printf '\n== %s\n' "$*"; }
 

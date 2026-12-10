@@ -41,7 +41,7 @@ the codespace either way.
    as a recommended secret).
 3. The first start takes a few minutes. The creation log shows three steps: Python packages, the
    GeoNames place database (about 172,000 places from download.geonames.org) and the Jyotish
-   driver (built from the AstroFAIT source kept in `vendor/astrofait`, then checked on a test
+   driver (built from the AstroFAIT source kept in `modules/astrofait`, then checked on a test
    chart).
 4. When it is ready, a terminal runs `.devcontainer/start.sh`, which starts the server and prints
    `examrunner listening on …`. The **Ports** tab lists **MatrixConformity app** on port 8750; the

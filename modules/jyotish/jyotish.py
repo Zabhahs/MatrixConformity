@@ -160,8 +160,8 @@ def resolve_local(naive, tz):
     return {"status": "ambiguous", "candidates": sorted([a, b], key=lambda c: c["utc"])}
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ephe", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "vendor", "astrofait"),
-                    help="directory holding the Swiss Ephemeris .se1 files (default: vendor/astrofait in this repo)")
+    ap.add_argument("--ephe", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "astrofait"),
+                    help="directory holding the Swiss Ephemeris .se1 files (default: modules/astrofait in this repo)")
     ap.add_argument("--drv", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "drv"))
     ap.add_argument("--name", default="native")
     ap.add_argument("--local", required=True, help='birth date and time, local clock: "YYYY-MM-DD HH:MM"')

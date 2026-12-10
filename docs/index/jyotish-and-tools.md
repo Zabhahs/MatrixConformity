@@ -22,15 +22,15 @@ mean Ketu and the ascendant, each with sign, degree, nakshatra and pada. From th
 it builds the Vimshottari Mahadasha list and the Antardashas and Pratyantardashas running on an
 "as-of" date. It scans Saturn's sidereal longitude day by day to report Sade Sati phases, Dhaiya,
 merged Sade Sati cycles and the Saturn status on the as-of date. Planet positions come from a small
-C++ driver (`modules/jyotish/drv.cpp`) compiled against the Swiss Ephemeris sources in the vendored
-AstroFAIT (`vendor/astrofait/`). The result is printed as a summary and optionally written as JSON, including a
+C++ driver (`modules/jyotish/drv.cpp`) compiled against the Swiss Ephemeris sources in the kept as a system module
+AstroFAIT (`modules/astrofait/`). The result is printed as a summary and optionally written as JSON, including a
 flat `profile` block of `jyotish.*` dimensions.
 
 ## A2. Build and runtime dependencies
 
 | Item | What it is | Where |
 |---|---|---|
-| AstroFAIT (`vendor/astrofait/`) | Vendored in this repo, copied from `zabhahs/astrofait` commit `b28a3ab` and maintained here (Astrolog 7.80, which bundles the Swiss Ephemeris C sources as `swe*.cpp`/`swe*.h` and the `.se1` data files). `build.sh` and `--ephe` default to it; `.devcontainer/post-create.sh` builds from it (`docs/ALPHA-QA.md`). A path can still be passed to override. | `modules/jyotish/build.sh:3,5`; `modules/jyotish/jyotish.py:3,15`; `docs/modules/jyotish.md:6-7` |
+| AstroFAIT (`modules/astrofait/`) | Kept as a system module in this repo, copied from `zabhahs/astrofait` commit `b28a3ab` and maintained here (Astrolog 7.80, which bundles the Swiss Ephemeris C sources as `swe*.cpp`/`swe*.h` and the `.se1` data files). `build.sh` and `--ephe` default to it; `.devcontainer/post-create.sh` builds from it (`docs/ALPHA-QA.md`). A path can still be passed to override. | `modules/jyotish/build.sh:3,5`; `modules/jyotish/jyotish.py:3,15`; `docs/modules/jyotish.md:6-7` |
 | `build.sh` | Creates `modules/jyotish/build/`, copies `$ASTROFAIT/swe*.cpp` and `swe*.h` into it, copies `stub/astrolog.h` and `drv.cpp`, then `g++ -O -w -fpermissive -o drv drv.cpp swecl.cpp swedate.cpp swehouse.cpp swejpl.cpp swemmoon.cpp swemplan.cpp sweph.cpp swephlib.cpp -lm -ldl`. | `modules/jyotish/build.sh:4-14` |
 | `stub/astrolog.h` | Replacement for Astrolog's own `astrolog.h`: AstroFAIT's Swiss Ephemeris files `#include "astrolog.h"` and compile only under `#ifdef SWISS` (e.g. `swecl.cpp:61-62`, `swehouse.cpp:60-61` in AstroFAIT). The stub includes `stdio.h`, `stdlib.h`, `math.h` and defines `SWISS`, so the ephemeris builds without the rest of Astrolog. | `modules/jyotish/stub/astrolog.h:1-7` |
 | `drv.cpp` | Native driver ("drv"). Two commands: `drv EPHEPATH pos JDUT LAT LON` prints one line per point, `NAME LON LAT SPEED RETFLAG` (sidereal longitude, ecliptic latitude, longitude speed, return flag), then the angles as `NAME VALUE 0 0 0`: `Asc`, `MC`, `RAMC`, `Obliquity`, `Ayanamsa`; `drv EPHEPATH sat JD0 JD1 STEP` prints `jd lon` for Saturn at each step. `jyotish.py` refuses a driver that prints the old 4-column format (`name lon speed retflag`) and asks for a rebuild. | `modules/jyotish/drv.cpp:1-5,28-53` |
@@ -38,7 +38,7 @@ flat `profile` block of `jyotish.*` dimensions.
 | Python | Standard library only: `argparse`, `json`, `os`, `subprocess`, `datetime`, `zoneinfo` (needs the system tz database or the `tzdata` package). | `modules/jyotish/jyotish.py:10-12` |
 | Python to native call | `run(*a)` executes `[--drv, --ephe, *args]` with `subprocess.run(..., capture_output=True, text=True, check=True)` and parses stdout. No library binding; one process per call (one `pos` call, one `sat` call per chart). | `modules/jyotish/jyotish.py:42,47,82` |
 
-Ephemeris data coverage [run]: the vendored AstroFAIT holds `sepl_18.se1`, `semo_18.se1`,
+Ephemeris data coverage [run]: the kept as a system module AstroFAIT holds `sepl_18.se1`, `semo_18.se1`,
 `seas_18.se1` (the 1800-2399 file set) plus a few asteroid files. A birth in 1790 failed with
 `AssertionError: not using Swiss ephemeris files` (`modules/jyotish/jyotish.py:49`); a `sat` scan
 starting before 1800 failed in the driver with `ERR not using Swiss ephemeris files ... 'sepl_12.se1'
@@ -48,7 +48,7 @@ not found` (`modules/jyotish/drv.cpp:51`).
 
 Done in `/tmp/claude-0/s/067666732709/scratchpad/` (module copied there; nothing built in the repo).
 
-1. At the time of this run AstroFAIT was cloned from github.com/zabhahs/astrofait (now vendored; same commit).
+1. At the time of this run AstroFAIT was cloned from github.com/zabhahs/astrofait (now kept as a system module; same commit).
    Checked-out commit `b28a3ab9fbac34fd68c851e61da79cf430d92f58` (2025-06-20). Its README states it is
    an unmodified copy of Astrolog 7.80 `ast78src.zip`.
 2. `./build.sh <astrofait>` succeeded in about 4 s with the system `g++`; produced `build/drv`
@@ -86,7 +86,7 @@ All inputs are command-line flags (`modules/jyotish/jyotish.py:14-24`).
 
 | Flag | Required | Type / format | Default | Meaning | Line |
 |---|---|---|---|---|---|
-| `--ephe` | yes | path | none | Directory with the Swiss Ephemeris `.se1` files (default `vendor/astrofait`). Passed to the driver as `EPHEPATH` and to `swe_set_ephe_path`. | `jyotish.py:15`, `drv.cpp:25` |
+| `--ephe` | yes | path | none | Directory with the Swiss Ephemeris `.se1` files (default `modules/astrofait`). Passed to the driver as `EPHEPATH` and to `swe_set_ephe_path`. | `jyotish.py:15`, `drv.cpp:25` |
 | `--drv` | no | path | `<dir of jyotish.py>/build/drv` | Driver binary. | `jyotish.py:16` |
 | `--name` | no | string | `"native"` | Label copied into the output. | `jyotish.py:17` |
 | `--local` | yes | `"YYYY-MM-DD HH:MM"` | none | Birth date and local clock time (minute resolution, no seconds). | `jyotish.py:18,110` |
