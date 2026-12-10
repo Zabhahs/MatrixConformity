@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MatrixConformity system map</title>
-<meta name="claude:search" content="A flow chart and reference for the MatrixConformity project. It shows how chat exports, test answers and birth data move through each stage to the Universal Profile, the soul-image and the write-up, and lists the tuning points for each stage with file references. A top-to-bottom diagram with three lanes followed by tables. Also an architecture map or pipeline index.">
+<meta name="claude:search" content="A flow chart and reference for the MatrixConformity project. It shows how chat exports, journal and blog posts, exam answers and birth data move through intake, the consistency check, the measurement modules and the Jyotish engine to the Universal Profile, through the Tiferet relay and Yesod gather of the ratified Tree of Life, to the soul-image, insights, write-up and UI prototype. Each part is marked as tested code, data or specification, or not yet built, and tables list tuning points with file references. Also an architecture map or pipeline index.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -26,32 +26,36 @@
 }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 var(--body); }
-main { max-width:1240px; margin:0 auto; padding:40px 20px 80px; display:flex; flex-direction:column; gap:40px; }
+main { max-width:1440px; margin:0 auto; padding:40px 20px 80px; display:flex; flex-direction:column; gap:40px; }
 h1 { font:700 2.3rem/1.1 var(--display); margin:0 0 12px; text-wrap:balance; }
 h2 { font:600 1.45rem/1.2 var(--display); margin:0 0 12px; text-wrap:balance; }
 h3 { font:600 1rem/1.3 var(--body); margin:24px 0 8px; }
 p { margin:0 0 12px; max-width:68ch; }
-.lede { color:var(--muted); font-size:1.05rem; }
+.lede { color:var(--muted); font-size:1.05rem; max-width:80ch; }
 .legend { display:flex; flex-wrap:wrap; gap:8px 20px; font-size:.875rem; color:var(--muted); margin-top:16px; }
 .legend span { display:inline-flex; align-items:center; gap:8px; }
 .sw { width:26px; height:14px; border-radius:4px; display:inline-block; }
 .sw.b1 { background:var(--built); border:1.5px solid var(--built-edge); }
+.sw.b1n { background:var(--built); border:1.5px dashed var(--built-edge); }
 .sw.b2 { border:1.5px dashed var(--muted); }
+.sw.b4 { border:1.75px dotted var(--accent); }
 .sw.b3 { background:var(--io); border:1.5px solid var(--line); border-radius:7px; }
 figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
 .scroll { overflow-x:auto; }
-svg { display:block; width:100%; min-width:980px; height:auto; color:var(--muted); font-family:var(--body); }
-figcaption { color:var(--muted); font-size:.875rem; margin-top:12px; max-width:80ch; }
+svg { display:block; width:100%; min-width:1100px; height:auto; color:var(--muted); font-family:var(--body); }
+figcaption { color:var(--muted); font-size:.875rem; margin-top:12px; max-width:90ch; }
 .b { stroke-width:1.5; }
 .b.built { fill:var(--built); stroke:var(--built-edge); }
 .b.out { fill:var(--built); stroke:var(--built-edge); stroke-width:2.5; }
-.b.spec { fill:none; stroke:var(--muted); stroke-dasharray:6 4; }
+.b.nt { stroke-dasharray:7 3; }
+.b.spec { fill:var(--panel); stroke:var(--muted); stroke-dasharray:6 4; }
+.b.todo { fill:none; stroke:var(--accent); stroke-width:1.75; stroke-dasharray:2 4; }
 .b.io { fill:var(--io); stroke:var(--line); }
 .grp { fill:none; stroke:var(--line); }
-.chip { fill:var(--io); stroke:var(--line); }
 .t { fill:var(--ink); font-size:14px; font-weight:600; }
 .s { fill:var(--muted); font-size:11.5px; }
 .g { fill:var(--accent); font:500 11px var(--mono); }
+.stl { fill:var(--muted); font:500 10.5px var(--mono); }
 .h { fill:var(--ink); font:700 13px var(--display); letter-spacing:.08em; }
 .hs { fill:var(--muted); font-size:11.5px; }
 .l { fill:var(--muted); font-size:11.5px; font-style:italic; }
@@ -64,11 +68,14 @@ th,td { text-align:left; vertical-align:top; padding:8px 12px; border-bottom:1px
 th { font-weight:600; color:var(--muted); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; }
 code { font:400 .8rem var(--mono); overflow-wrap:anywhere; }
 .tag { font:500 .8rem var(--mono); color:var(--accent); }
+.st-code { color:var(--built-edge); font-weight:600; }
+.st-spec { color:var(--muted); font-weight:600; }
+.st-todo { color:var(--accent); font-weight:600; }
 .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
 .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; }
 .card h3 { margin-top:0; }
 .card ul, section ul { margin:0; padding-left:20px; }
-li { margin-bottom:6px; max-width:72ch; }
+li { margin-bottom:6px; max-width:80ch; }
 pre { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; font:400 .8rem/1.5 var(--mono); margin:0; }
 </style>
 </head>
@@ -76,202 +83,437 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <main>
 <header>
 <h1>MatrixConformity system map</h1>
-<p class="lede">How input enters, what each stage produces, and where each stage can be tuned. Two parts run today: chat intake and the Jyotish engine. The six measurement modules, the Universal Profile, the soul-image and the write-up are written specifications with no code yet.</p>
+<p class="lede">How input enters, what each stage produces, and where each stage can be tuned. Code that runs and is tested today: chat and journal intake, the consistency checker and the insights engine. The Jyotish engine, the AstroFAIT armillary and the UI prototype are code without tests in CI. The measurement modules, maps, schemas, shaders and draft instruments are data or specification. The module scorers, the profile assembler, the Tiferet relay and Yesod gather, the visualizer resolver, the renderer and the write-up are not yet built. Stations follow the ratified Lurianic (Ari) tree.</p>
 <div class="legend">
-<span><i class="sw b3"></i>input</span>
-<span><i class="sw b1"></i>implemented in code</span>
-<span><i class="sw b2"></i>specified in docs only</span>
-<span><span class="tag">I4</span> stage tag used in the tables below</span>
+<span><i class="sw b3"></i>input (Keter)</span>
+<span><i class="sw b1"></i>code, tested in CI</span>
+<span><i class="sw b1n"></i>code, not tested in CI</span>
+<span><i class="sw b2"></i>data / spec</span>
+<span><i class="sw b4"></i>not yet built</span>
+<span><span class="tag">I4</span> stage tag used in the tables below; grey words beside a tag name the station</span>
 </div>
 </header>
 
 <figure>
-<div class="scroll"><svg viewBox="0 0 1200 1150" role="img" aria-label="Three input lanes, chat intake, measurement modules and the Jyotish engine, converge on a Universal Profile that drives the soul-image and the write-up. Intake and Jyotish exist as code; everything else is specification.">
+<div class="scroll"><svg viewBox="0 0 1400 1570" role="img" aria-label="Four input lanes under Keter, text intake at Hod, the consistency check at Da'at, the measurement modules and the Jyotish engine at Chokhmah, write one namespace each into the Universal Profile. The upper stations pass through the Tiferet relay; everything reaches the outputs at Malkhut only through the Yesod gather: the soul-image resolver, the insights engine, the write-up and the UI prototype.">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
-<text class="h" x="40" y="30">CHAT INTAKE</text>
-<text class="hs" x="340" y="30" text-anchor="end">code, 48 tests pass</text>
-<text class="h" x="450" y="30">MEASUREMENT MODULES</text>
-<text class="hs" x="750" y="30" text-anchor="end">specification only</text>
-<text class="h" x="860" y="30">JYOTISH ENGINE</text>
-<text class="hs" x="1160" y="30" text-anchor="end">code, builds and runs</text>
-<rect class="b io" x="40" y="56" width="300" height="56" rx="28"/>
-<text class="t" x="56" y="80">Chat exports</text>
-<text class="s" x="56" y="98">WhatsApp, iMessage, Meta, Telegram, Discord, SMS</text>
-<rect class="b built" x="40" y="140" width="300" height="56" rx="8"/>
-<text class="t" x="56" y="164">Find files, detect format</text>
-<text class="s" x="56" y="182">extension first, then content sniffers</text>
-<text class="g" x="328" y="162" text-anchor="end">I1</text>
-<polyline class="a" points="190,112 190,137" marker-end="url(#ah)"/>
-<rect class="b built" x="40" y="224" width="300" height="56" rx="8"/>
-<text class="t" x="56" y="248">Parse with one of 7 adapters</text>
-<text class="s" x="56" y="266">streamed; 200k messages in 5 MB of memory</text>
-<text class="g" x="328" y="246" text-anchor="end">I2</text>
-<polyline class="a" points="190,196 190,221" marker-end="url(#ah)"/>
-<rect class="b built" x="40" y="308" width="300" height="56" rx="8"/>
-<text class="t" x="56" y="332">Normalise time, build record</text>
-<text class="s" x="56" y="350">UTC + local ISO; 17-field record</text>
-<text class="g" x="328" y="330" text-anchor="end">I3</text>
-<polyline class="a" points="190,280 190,305" marker-end="url(#ah)"/>
-<rect class="b built" x="40" y="392" width="300" height="56" rx="8"/>
-<text class="t" x="56" y="416">Store and index</text>
-<text class="s" x="56" y="434">index.sqlite + per-speaker .jsonl / .txt</text>
-<text class="g" x="328" y="414" text-anchor="end">I4</text>
-<polyline class="a" points="190,364 190,389" marker-end="url(#ah)"/>
-<rect class="b built" x="40" y="476" width="300" height="56" rx="8"/>
-<text class="t" x="56" y="500">Resolve and apply actors</text>
-<text class="s" x="56" y="518">proposes who is the same person; you confirm</text>
-<text class="g" x="328" y="498" text-anchor="end">I5</text>
-<polyline class="a" points="190,448 190,473" marker-end="url(#ah)"/>
-<rect class="b built" x="40" y="560" width="300" height="56" rx="8"/>
-<text class="t" x="56" y="584">Flag and pull context</text>
-<text class="s" x="56" y="602">operator marks messages; no automatic flags</text>
-<text class="g" x="328" y="582" text-anchor="end">I6</text>
-<polyline class="a" points="190,532 190,557" marker-end="url(#ah)"/>
-<rect class="b built" x="40" y="644" width="300" height="56" rx="8"/>
-<text class="t" x="56" y="668">Synthesize one sequence</text>
-<text class="s" x="56" y="686">merge sources, drop duplicate copies</text>
-<text class="g" x="328" y="666" text-anchor="end">I7</text>
-<polyline class="a" points="190,616 190,641" marker-end="url(#ah)"/>
-<rect class="b built" x="40" y="728" width="300" height="56" rx="8"/>
-<text class="t" x="56" y="752">Export for analysis</text>
-<text class="s" x="56" y="770">chunk_NNN.txt + manifest.json</text>
-<text class="g" x="328" y="750" text-anchor="end">I8</text>
-<polyline class="a" points="190,700 190,725" marker-end="url(#ah)"/>
-<rect class="b spec" x="40" y="812" width="300" height="56" rx="8"/>
-<text class="t" x="56" y="836">Analysis tool</text>
-<text class="s" x="56" y="854">named in docs, not specified anywhere</text>
-<polyline class="a d" points="190,784 190,809" marker-end="url(#ah)"/>
-<text class="l" x="200" y="388">records</text>
-<text class="l" x="200" y="724">sequence.jsonl</text>
-<rect class="b io" x="860" y="56" width="300" height="56" rx="28"/>
-<text class="t" x="876" y="80">Birth data</text>
-<text class="s" x="876" y="98">local time, time zone, lat/lon, as-of date</text>
-<rect class="b built" x="860" y="140" width="300" height="56" rx="8"/>
-<text class="t" x="876" y="164">Local time to UTC to Julian Day</text>
-<text class="s" x="876" y="182">rejects DST gaps and overlaps</text>
-<text class="g" x="1148" y="162" text-anchor="end">J1</text>
-<polyline class="a" points="1010,112 1010,137" marker-end="url(#ah)"/>
-<rect class="b built" x="860" y="224" width="300" height="56" rx="8"/>
-<text class="t" x="876" y="248">Ephemeris driver (C++)</text>
-<text class="s" x="876" y="266">Lahiri sidereal; 7 grahas, nodes, ascendant</text>
-<text class="g" x="1148" y="246" text-anchor="end">J2</text>
-<polyline class="a" points="1010,196 1010,221" marker-end="url(#ah)"/>
-<rect class="b built" x="860" y="308" width="300" height="56" rx="8"/>
-<text class="t" x="876" y="332">Point table</text>
-<text class="s" x="876" y="350">sign, nakshatra, pada, retrograde</text>
-<text class="g" x="1148" y="330" text-anchor="end">J3</text>
-<polyline class="a" points="1010,280 1010,305" marker-end="url(#ah)"/>
-<rect class="b built" x="860" y="392" width="300" height="56" rx="8"/>
-<text class="t" x="876" y="416">Vimshottari dasha</text>
-<text class="s" x="876" y="434">maha / antar / pratyantar periods</text>
-<text class="g" x="1148" y="414" text-anchor="end">J4</text>
-<polyline class="a" points="1010,364 1010,389" marker-end="url(#ah)"/>
-<rect class="b built" x="860" y="476" width="300" height="56" rx="8"/>
-<text class="t" x="876" y="500">Saturn scan</text>
-<text class="s" x="876" y="518">Sade Sati and Dhaiya cycles, status now</text>
-<text class="g" x="1148" y="498" text-anchor="end">J5</text>
-<polyline class="a" points="1010,448 1010,473" marker-end="url(#ah)"/>
-<rect class="b out" x="860" y="560" width="300" height="56" rx="8"/>
-<text class="t" x="876" y="584">jyotish.* profile</text>
-<text class="s" x="876" y="602">19 keys, JSON file + printed summary</text>
-<text class="g" x="1148" y="582" text-anchor="end">J6</text>
-<polyline class="a" points="1010,532 1010,557" marker-end="url(#ah)"/>
-<rect class="b io" x="450" y="56" width="300" height="56" rx="28"/>
-<text class="t" x="466" y="80">Answers and test scores</text>
-<text class="s" x="466" y="98">self-report items, Wechsler subtests, routing</text>
-<rect class="grp" x="440" y="130" width="320" height="412" rx="12"/>
-<rect class="b spec" x="450" y="140" width="300" height="56" rx="8"/>
-<text class="t" x="466" y="164">PAS</text>
-<text class="s" x="466" y="182">10 subtest scores to a formula string</text>
-<text class="g" x="738" y="162" text-anchor="end">M1</text>
-<rect class="b spec" x="450" y="224" width="300" height="56" rx="8"/>
-<text class="t" x="466" y="248">QCAE</text>
-<text class="s" x="466" y="266">31 items: cognitive vs affective empathy</text>
-<text class="g" x="738" y="246" text-anchor="end">M2</text>
-<rect class="b spec" x="450" y="308" width="300" height="56" rx="8"/>
-<text class="t" x="466" y="332">RAADS-R</text>
-<text class="s" x="466" y="350">80 items: 4 subscales, total 0-240</text>
-<text class="g" x="738" y="330" text-anchor="end">M3</text>
-<rect class="b spec" x="450" y="392" width="300" height="56" rx="8"/>
-<text class="t" x="466" y="416">SOI-R</text>
-<text class="s" x="466" y="434">9 items: behavior, attitude, desire</text>
-<text class="g" x="738" y="414" text-anchor="end">M4</text>
-<rect class="b spec" x="450" y="476" width="300" height="56" rx="8"/>
-<text class="t" x="466" y="500">Anima / Animus</text>
-<text class="s" x="466" y="518">routing, stage, polarity, type</text>
-<text class="g" x="738" y="498" text-anchor="end">M5</text>
-<polyline class="a" points="600,112 600,127" marker-end="url(#ah)"/>
-<rect class="b spec" x="450" y="644" width="300" height="56" rx="8"/>
-<text class="t" x="466" y="668">Borderline composite</text>
-<text class="s" x="466" y="686">coordinate, DSM 1-9, AMPD, ICD-11, CPTSD</text>
-<text class="g" x="738" y="666" text-anchor="end">M6</text>
-<polyline class="a d" points="600,542 600,641" marker-end="url(#ah)"/>
-<text class="l" x="610" y="596" text-anchor="start">13 declared feeds</text>
-<polyline class="a d" points="1010,616 1010,907" marker-end="url(#ah)"/>
-<text class="l" x="1020" y="800" text-anchor="start">jyotish.*</text>
-<polyline class="a d" points="1010,672 753,672" marker-end="url(#ah)"/>
-<text class="l" x="880" y="664" text-anchor="middle">dasha, Sade Sati phase</text>
-<polyline class="a d" points="600,700 600,907" marker-end="url(#ah)"/>
-<text class="l" x="610" y="800" text-anchor="start">one namespace per module</text>
-<polyline class="a d" points="190,868 190,907" marker-end="url(#ah)"/>
-<text class="l" x="200" y="892">no consumer or intake.* namespace defined</text>
-<rect class="b spec" x="40" y="910" width="1120" height="56" rx="8"/>
-<text class="t" x="56" y="934">Universal Profile</text>
-<text class="s" x="56" y="952">immutable, timestamped observations per module: raw responses, scores, confidence; never merged into one score</text>
-<text class="g" x="1148" y="932" text-anchor="end">P</text>
-<polyline class="a d" points="400,966 400,1007" marker-end="url(#ah)"/>
-<polyline class="a d" points="980,966 980,1007" marker-end="url(#ah)"/>
-<rect class="b spec" x="40" y="1010" width="720" height="116" rx="8"/>
-<text class="t" x="56" y="1034">Soul-image: the visual shape and rhythm</text>
-<text class="g" x="748" y="1032" text-anchor="end">O1</text>
-<rect class="chip" x="54" y="1048" width="108" height="64" rx="6"/>
-<text class="ct" x="64" y="1074">Texture</text>
-<text class="cs" x="64" y="1094">PAS, RAADS-R</text>
-<rect class="chip" x="170" y="1048" width="108" height="64" rx="6"/>
-<text class="ct" x="180" y="1074">Base colour</text>
-<text class="cs" x="180" y="1094">mahadasha lord</text>
-<rect class="chip" x="286" y="1048" width="108" height="64" rx="6"/>
-<text class="ct" x="296" y="1074">Colour shift</text>
-<text class="cs" x="296" y="1094">antardasha</text>
-<rect class="chip" x="402" y="1048" width="108" height="64" rx="6"/>
-<text class="ct" x="412" y="1074">Rhythm</text>
-<text class="cs" x="412" y="1094">SOI-R, borderline</text>
-<rect class="chip" x="518" y="1048" width="108" height="64" rx="6"/>
-<text class="ct" x="528" y="1074">Sound</text>
-<text class="cs" x="528" y="1094">anima stage</text>
-<rect class="chip" x="634" y="1048" width="108" height="64" rx="6"/>
-<text class="ct" x="644" y="1074">Clarity</text>
-<text class="cs" x="644" y="1094">fidelity metric</text>
-<rect class="b spec" x="800" y="1010" width="360" height="116" rx="8"/>
-<text class="t" x="816" y="1034">Write-up</text>
-<text class="g" x="1148" y="1032" text-anchor="end">O2</text>
-<text class="s" x="816" y="1056">a reading per module and for the whole profile</text>
-<text class="s" x="816" y="1074">dasha and Sade Sati context</text>
-<text class="s" x="816" y="1092">borderline composite with its weights</text>
-<text class="s" x="816" y="1110">what changed since the last snapshot</text>
+<text class="h" x="40" y="28">TEXT INTAKE</text>
+<text class="hs" x="40" y="46">Hod · code, 83 tests in CI</text>
+<text class="h" x="380" y="28">CONSISTENCY</text>
+<text class="hs" x="380" y="46">Da’at · code, 68 tests in CI</text>
+<text class="h" x="720" y="28">MEASUREMENT MODULES</text>
+<text class="hs" x="720" y="46">specification; scorers not built</text>
+<text class="h" x="1060" y="28">JYOTISH ENGINE</text>
+<text class="hs" x="1060" y="46">Chokhmah · code, no tests in CI</text>
+<g class="node">
+<rect class="b io" x="40" y="76" width="300" height="56" rx="28"/>
+<text class="t" x="56" y="100">Chat exports, journals, blogs</text>
+<text class="s" x="56" y="118">7 chat formats and 7 entry formats</text>
+<text class="g" x="328" y="98" text-anchor="end"><tspan class="stl">Keter</tspan></text>
+</g>
+<g class="node">
+<rect class="b built" x="40" y="160" width="300" height="56" rx="8"/>
+<text class="t" x="56" y="184">Find files, detect format</text>
+<text class="s" x="56" y="202">extension, sniffers, entry date signals</text>
+<text class="g" x="328" y="182" text-anchor="end">I1</text>
+</g>
+<g class="node">
+<rect class="b built" x="40" y="244" width="145" height="56" rx="8"/>
+<text class="t" x="56" y="268">Chats</text>
+<text class="s" x="56" y="286">7 streamed adapters</text>
+<text class="g" x="173" y="266" text-anchor="end">I2</text>
+</g>
+<g class="node">
+<rect class="b built" x="195" y="244" width="145" height="56" rx="8"/>
+<text class="t" x="211" y="268">Entries</text>
+<text class="s" x="211" y="286">md, HTML, XML feeds</text>
+<text class="g" x="328" y="266" text-anchor="end">E1</text>
+</g>
+<g class="node">
+<rect class="b built" x="40" y="328" width="300" height="56" rx="8"/>
+<text class="t" x="56" y="352">Normalise time, build record</text>
+<text class="s" x="56" y="370">UTC + local ISO; one 17-field record</text>
+<text class="g" x="328" y="350" text-anchor="end">I3</text>
+</g>
+<g class="node">
+<rect class="b built" x="40" y="412" width="300" height="56" rx="8"/>
+<text class="t" x="56" y="436">Store and index</text>
+<text class="s" x="56" y="454">index.sqlite + per-speaker .jsonl / .txt</text>
+<text class="g" x="328" y="434" text-anchor="end">I4</text>
+</g>
+<g class="node">
+<rect class="b built" x="40" y="496" width="300" height="56" rx="8"/>
+<text class="t" x="56" y="520">Resolve and apply actors</text>
+<text class="s" x="56" y="538">proposes who is the same person; you confirm</text>
+<text class="g" x="328" y="518" text-anchor="end">I5</text>
+</g>
+<g class="node">
+<rect class="b built" x="40" y="580" width="300" height="56" rx="8"/>
+<text class="t" x="56" y="604">Flag and pull context</text>
+<text class="s" x="56" y="622">operator marks messages and entries</text>
+<text class="g" x="328" y="602" text-anchor="end">I6</text>
+</g>
+<g class="node">
+<rect class="b built" x="40" y="664" width="300" height="56" rx="8"/>
+<text class="t" x="56" y="688">Synthesize one sequence</text>
+<text class="s" x="56" y="706">chats and entries merged, copies dropped</text>
+<text class="g" x="328" y="686" text-anchor="end">I7</text>
+</g>
+<g class="node">
+<rect class="b built" x="40" y="748" width="145" height="56" rx="8"/>
+<text class="t" x="56" y="772">Export</text>
+<text class="s" x="56" y="790">chunks + manifest</text>
+<text class="g" x="173" y="770" text-anchor="end">I8</text>
+</g>
+<g class="node">
+<rect class="b out" x="195" y="748" width="145" height="56" rx="8"/>
+<text class="t" x="211" y="772">journal.*</text>
+<text class="s" x="211" y="790">stats --journal</text>
+<text class="g" x="328" y="770" text-anchor="end">E2</text>
+</g>
+<g class="node">
+<rect class="b todo" x="40" y="832" width="145" height="56" rx="8"/>
+<text class="t" x="56" y="856">Analysis tool</text>
+<text class="s" x="56" y="874">named, not specified</text>
+</g>
+<polyline class="a" points="190,132 190,157" marker-end="url(#ah)"/>
+<polyline class="a" points="112,216 112,241" marker-end="url(#ah)"/>
+<polyline class="a" points="267,216 267,241" marker-end="url(#ah)"/>
+<polyline class="a" points="112,300 112,325" marker-end="url(#ah)"/>
+<polyline class="a" points="267,300 267,325" marker-end="url(#ah)"/>
+<polyline class="a" points="190,384 190,409" marker-end="url(#ah)"/>
+<polyline class="a" points="190,468 190,493" marker-end="url(#ah)"/>
+<polyline class="a" points="190,552 190,577" marker-end="url(#ah)"/>
+<polyline class="a" points="190,636 190,661" marker-end="url(#ah)"/>
+<polyline class="a" points="112,720 112,745" marker-end="url(#ah)"/>
+<polyline class="a" points="340,440 358,440 358,776 343,776" marker-end="url(#ah)"/>
+<polyline class="a d" points="112,804 112,829" marker-end="url(#ah)"/>
+<text class="l" x="200" y="404" text-anchor="start">records (message or entry)</text>
+<text class="l" x="122" y="740" text-anchor="start">sequence.jsonl</text>
+<g class="node">
+<rect class="b spec" x="380" y="76" width="300" height="56" rx="8"/>
+<text class="t" x="396" y="100">Item and overlap registries</text>
+<text class="s" x="396" y="118">243 items, 98 groups, council rulings</text>
+<text class="g" x="668" y="98" text-anchor="end"><tspan class="stl">Da’at</tspan></text>
+</g>
+<g class="node">
+<rect class="b built" x="380" y="160" width="300" height="56" rx="8"/>
+<text class="t" x="396" y="184">Plan question order</text>
+<text class="s" x="396" y="202">ask_once removes 2; 92 groups compared</text>
+<text class="g" x="668" y="182" text-anchor="end">C1</text>
+</g>
+<g class="node">
+<rect class="b built" x="380" y="328" width="300" height="56" rx="8"/>
+<text class="t" x="396" y="352">Check divergences</text>
+<text class="s" x="396" y="370">0–1 footing; flagged at 0.5 or 0.67</text>
+<text class="g" x="668" y="350" text-anchor="end">C2</text>
+</g>
+<g class="node">
+<rect class="b built" x="380" y="412" width="300" height="56" rx="8"/>
+<text class="t" x="396" y="436">Follow-up prompt, explain</text>
+<text class="s" x="396" y="454">short text box; explanation stored</text>
+<text class="g" x="668" y="434" text-anchor="end">C3</text>
+</g>
+<g class="node">
+<rect class="b out" x="380" y="496" width="300" height="56" rx="8"/>
+<text class="t" x="396" y="520">consistency.* observation</text>
+<text class="s" x="396" y="538">divergences, severity, per-exam scores</text>
+<text class="g" x="668" y="518" text-anchor="end">C4</text>
+</g>
+<g class="node">
+<rect class="b spec" x="380" y="580" width="300" height="56" rx="8"/>
+<text class="t" x="396" y="604">Fidelity metric F_m</text>
+<text class="s" x="396" y="622">C·(0.30R + 0.30K + 0.40Q), proposed</text>
+<text class="g" x="668" y="602" text-anchor="end">C5</text>
+</g>
+<polyline class="a" points="530,132 530,157" marker-end="url(#ah)"/>
+<polyline class="a d" points="680,188 700,188 700,272 717,272" marker-end="url(#ah)"/>
+<polyline class="a d" points="720,290 530,290 530,325" marker-end="url(#ah)"/>
+<text class="l" x="540" y="318" text-anchor="start">answers</text>
+<polyline class="a" points="530,384 530,409" marker-end="url(#ah)"/>
+<polyline class="a" points="530,468 530,493" marker-end="url(#ah)"/>
+<polyline class="a d" points="530,552 530,577" marker-end="url(#ah)"/>
+<g class="node">
+<rect class="b io" x="720" y="76" width="300" height="56" rx="28"/>
+<text class="t" x="736" y="100">Answers and test scores</text>
+<text class="s" x="736" y="118">self-report items, Wechsler subtests</text>
+<text class="g" x="1008" y="98" text-anchor="end"><tspan class="stl">Keter</tspan></text>
+</g>
+<g class="node">
+<rect class="b spec" x="720" y="160" width="300" height="56" rx="8"/>
+<text class="t" x="736" y="184">Draft instruments</text>
+<text class="s" x="736" y="202">68 Jungian + 73 Borderline / PAS items</text>
+<text class="g" x="1008" y="182" text-anchor="end">DI</text>
+</g>
+<g class="node">
+<rect class="b todo" x="720" y="244" width="300" height="56" rx="8"/>
+<text class="t" x="736" y="268">Exam runner backend</text>
+<text class="s" x="736" y="286">storage, ask-once, divergence text boxes</text>
+<text class="g" x="1008" y="266" text-anchor="end">XR</text>
+</g>
+<polyline class="a d" points="1020,104 1040,104 1040,272 1023,272" marker-end="url(#ah)"/>
+<polyline class="a d" points="870,216 870,241" marker-end="url(#ah)"/>
+<rect class="grp" x="710" y="318" width="320" height="412" rx="12"/>
+<g class="node">
+<rect class="b spec" x="720" y="328" width="300" height="56" rx="8"/>
+<text class="t" x="736" y="352">PAS</text>
+<text class="s" x="736" y="370">10 subtest scores to a formula string</text>
+<text class="g" x="1008" y="350" text-anchor="end"><tspan class="stl">Binah</tspan> M1</text>
+</g>
+<g class="node">
+<rect class="b spec" x="720" y="412" width="300" height="56" rx="8"/>
+<text class="t" x="736" y="436">QCAE</text>
+<text class="s" x="736" y="454">31 items: cognitive vs affective empathy</text>
+<text class="g" x="1008" y="434" text-anchor="end"><tspan class="stl">Chesed</tspan> M2</text>
+</g>
+<g class="node">
+<rect class="b spec" x="720" y="496" width="300" height="56" rx="8"/>
+<text class="t" x="736" y="520">RAADS-R</text>
+<text class="s" x="736" y="538">80 items: 4 subscales, total 0-240</text>
+<text class="g" x="1008" y="518" text-anchor="end"><tspan class="stl">Gevurah</tspan> M3</text>
+</g>
+<g class="node">
+<rect class="b spec" x="720" y="580" width="300" height="56" rx="8"/>
+<text class="t" x="736" y="604">SOI-R</text>
+<text class="s" x="736" y="622">9 items: behavior, attitude, desire</text>
+<text class="g" x="1008" y="602" text-anchor="end"><tspan class="stl">Netzach</tspan> M4</text>
+</g>
+<g class="node">
+<rect class="b spec" x="720" y="664" width="300" height="56" rx="8"/>
+<text class="t" x="736" y="688">Anima / Animus</text>
+<text class="s" x="736" y="706">routing, stage, polarity, type</text>
+<text class="g" x="1008" y="686" text-anchor="end"><tspan class="stl">Yesod</tspan> M5</text>
+</g>
+<polyline class="a d" points="870,300 870,315" marker-end="url(#ah)"/>
+<g class="node">
+<rect class="b spec" x="720" y="832" width="300" height="56" rx="8"/>
+<text class="t" x="736" y="856">Borderline composite</text>
+<text class="s" x="736" y="874">coordinate, DSM 1-9, AMPD, ICD-11, CPTSD</text>
+<text class="g" x="1008" y="854" text-anchor="end"><tspan class="stl">Tiferet</tspan> M6</text>
+</g>
+<polyline class="a d" points="870,730 870,829" marker-end="url(#ah)"/>
+<text class="l" x="880" y="778" text-anchor="start">13 declared feeds</text>
+<g class="node">
+<rect class="b io" x="1060" y="76" width="300" height="56" rx="28"/>
+<text class="t" x="1076" y="100">Birth data</text>
+<text class="s" x="1076" y="118">local time, time zone, lat/lon, as-of date</text>
+<text class="g" x="1348" y="98" text-anchor="end"><tspan class="stl">Keter</tspan></text>
+</g>
+<g class="node">
+<rect class="b built nt" x="1060" y="160" width="300" height="56" rx="8"/>
+<text class="t" x="1076" y="184">Local time to UTC to Julian Day</text>
+<text class="s" x="1076" y="202">rejects DST gaps and overlaps</text>
+<text class="g" x="1348" y="182" text-anchor="end">J1</text>
+</g>
+<polyline class="a" points="1210,132 1210,157" marker-end="url(#ah)"/>
+<g class="node">
+<rect class="b built nt" x="1060" y="244" width="300" height="56" rx="8"/>
+<text class="t" x="1076" y="268">Ephemeris driver (C++)</text>
+<text class="s" x="1076" y="286">Lahiri sidereal; 7 grahas, nodes, ascendant</text>
+<text class="g" x="1348" y="266" text-anchor="end">J2</text>
+</g>
+<polyline class="a" points="1210,216 1210,241" marker-end="url(#ah)"/>
+<g class="node">
+<rect class="b built nt" x="1060" y="328" width="300" height="56" rx="8"/>
+<text class="t" x="1076" y="352">Point table</text>
+<text class="s" x="1076" y="370">sign, nakshatra, pada, retrograde</text>
+<text class="g" x="1348" y="350" text-anchor="end">J3</text>
+</g>
+<polyline class="a" points="1210,300 1210,325" marker-end="url(#ah)"/>
+<g class="node">
+<rect class="b built nt" x="1060" y="412" width="300" height="56" rx="8"/>
+<text class="t" x="1076" y="436">Vimshottari dasha</text>
+<text class="s" x="1076" y="454">maha / antar / pratyantar periods</text>
+<text class="g" x="1348" y="434" text-anchor="end">J4</text>
+</g>
+<polyline class="a" points="1210,384 1210,409" marker-end="url(#ah)"/>
+<g class="node">
+<rect class="b built nt" x="1060" y="496" width="300" height="56" rx="8"/>
+<text class="t" x="1076" y="520">Saturn scan</text>
+<text class="s" x="1076" y="538">Sade Sati and Dhaiya cycles, status now</text>
+<text class="g" x="1348" y="518" text-anchor="end">J5</text>
+</g>
+<polyline class="a" points="1210,468 1210,493" marker-end="url(#ah)"/>
+<g class="node">
+<rect class="b out nt" x="1060" y="580" width="300" height="56" rx="8"/>
+<text class="t" x="1076" y="604">jyotish.* profile</text>
+<text class="s" x="1076" y="622">19 keys, JSON file + printed summary</text>
+<text class="g" x="1348" y="602" text-anchor="end">J6</text>
+</g>
+<polyline class="a" points="1210,552 1210,577" marker-end="url(#ah)"/>
+<polyline class="a d" points="1060,620 1040,620 1040,860 1023,860" marker-end="url(#ah)"/>
+<text class="l" x="1048" y="778" text-anchor="start">dasha, Sade Sati phase</text>
+<g class="node">
+<rect class="b todo" x="40" y="940" width="1320" height="56" rx="8"/>
+<text class="t" x="56" y="964">Universal Profile: the vessels</text>
+<text class="s" x="56" y="982">one namespace per station, timestamped, never merged; schema is data, the assembler is not built</text>
+<text class="g" x="1348" y="962" text-anchor="end"><tspan class="stl">vessels</tspan> P</text>
+</g>
+<polyline class="a d" points="112,888 112,937" marker-end="url(#ah)"/>
+<text class="l" x="122" y="920" text-anchor="start">no intake.* namespace</text>
+<polyline class="a d" points="267,804 267,937" marker-end="url(#ah)"/>
+<text class="l" x="277" y="920" text-anchor="start">no reader yet</text>
+<polyline class="a d" points="530,636 530,937" marker-end="url(#ah)"/>
+<text class="l" x="540" y="778" text-anchor="start">consistency.*, clarity.*</text>
+<polyline class="a d" points="870,888 870,937" marker-end="url(#ah)"/>
+<text class="l" x="880" y="920" text-anchor="start">one namespace per module</text>
+<polyline class="a d" points="1210,636 1210,937" marker-end="url(#ah)"/>
+<text class="l" x="1220" y="778" text-anchor="start">jyotish.*</text>
+<g class="node">
+<rect class="b spec" x="40" y="1040" width="300" height="56" rx="8"/>
+<text class="t" x="56" y="1064">Symbol lexicon</text>
+<text class="s" x="56" y="1082">the letters on the paths</text>
+<text class="g" x="328" y="1062" text-anchor="end"><tspan class="stl">letters</tspan> L</text>
+</g>
+<g class="node">
+<rect class="b todo" x="380" y="1040" width="640" height="56" rx="8"/>
+<text class="t" x="396" y="1064">Tiferet relay</text>
+<text class="s" x="396" y="1082">forwards every upper namespace intact, beside borderline.*</text>
+<text class="g" x="1008" y="1062" text-anchor="end"><tspan class="stl">Tiferet</tspan> R</text>
+</g>
+<polyline class="a d" points="700,996 700,1037" marker-end="url(#ah)"/>
+<text class="l" x="710" y="1026" text-anchor="start">Keter, Da’at, Chokhmah, Binah, Chesed, Gevurah</text>
+<g class="node">
+<rect class="b todo" x="40" y="1124" width="1320" height="56" rx="8"/>
+<text class="t" x="56" y="1148">Yesod gather: Malkhut’s only inlet</text>
+<text class="s" x="56" y="1166">applies the as-of date and module gates, records each key’s route; 51 reads into Malkhut bypass it today</text>
+<text class="g" x="1348" y="1146" text-anchor="end"><tspan class="stl">Yesod</tspan> G</text>
+</g>
+<polyline class="a d" points="190,1096 190,1121" marker-end="url(#ah)"/>
+<text class="l" x="200" y="1114" text-anchor="start">active symbols</text>
+<polyline class="a d" points="700,1096 700,1121" marker-end="url(#ah)"/>
+<text class="l" x="710" y="1114" text-anchor="start">Resh</text>
+<polyline class="a d" points="1110,996 1110,1121" marker-end="url(#ah)"/>
+<text class="l" x="1120" y="1070" text-anchor="start">Hod: Qof</text>
+<polyline class="a d" points="1250,996 1250,1121" marker-end="url(#ah)"/>
+<text class="l" x="1260" y="1070" text-anchor="start">Netzach: Tzadi</text>
+<text class="h" x="40" y="1234">MALKHUT · OUTPUTS</text>
+<polyline class="a d" points="470,1180 470,1249" marker-end="url(#ah)"/>
+<text class="l" x="480" y="1230" text-anchor="start">Tav</text>
+<polyline class="a d" points="1140,1180 1140,1249" marker-end="url(#ah)"/>
+<text class="l" x="1150" y="1230" text-anchor="start">Tav</text>
+<g class="node">
+<rect class="b todo" x="40" y="1252" width="860" height="206" rx="8"/>
+<text class="t" x="56" y="1276">Soul-image: resolver to scene.json</text>
+<text class="s" x="56" y="1294">resolver not built; it applies the maps in this order</text>
+<text class="g" x="888" y="1274" text-anchor="end"><tspan class="stl">Malkhut</tspan> O1</text>
+</g>
+<g class="node"><rect class="b spec" x="54" y="1308" width="98" height="56" rx="6"/><text class="ct" x="64" y="1332">Clarity</text><text class="cs" x="64" y="1350">clarity.json</text></g>
+<g class="node"><rect class="b spec" x="158" y="1308" width="98" height="56" rx="6"/><text class="ct" x="168" y="1332">Sky</text><text class="cs" x="168" y="1350">skybox.json</text></g>
+<g class="node"><rect class="b spec" x="262" y="1308" width="98" height="56" rx="6"/><text class="ct" x="272" y="1332">Metal</text><text class="cs" x="272" y="1350">metals.json</text></g>
+<g class="node"><rect class="b spec" x="366" y="1308" width="98" height="56" rx="6"/><text class="ct" x="376" y="1332">Form</text><text class="cs" x="376" y="1350">forms.json</text></g>
+<g class="node"><rect class="b spec" x="470" y="1308" width="98" height="56" rx="6"/><text class="ct" x="480" y="1332">Motion</text><text class="cs" x="480" y="1350">motion.json</text></g>
+<g class="node"><rect class="b spec" x="574" y="1308" width="98" height="56" rx="6"/><text class="ct" x="584" y="1332">Familiar</text><text class="cs" x="584" y="1350">familiar.json</text></g>
+<g class="node"><rect class="b spec" x="678" y="1308" width="98" height="56" rx="6"/><text class="ct" x="688" y="1332">Compose</text><text class="cs" x="688" y="1350">clarity, phase 2</text></g>
+<g class="node"><rect class="b spec" x="782" y="1308" width="98" height="56" rx="6"/><text class="ct" x="792" y="1332">Style</text><text class="cs" x="792" y="1350">style.json</text></g>
+<g class="node">
+<rect class="b todo" x="54" y="1388" width="268" height="56" rx="8"/>
+<text class="t" x="70" y="1412">Renderer</text>
+<text class="s" x="70" y="1430">WebGL; PS1 / Valheim style</text>
+</g>
+<g class="node">
+<rect class="b spec" x="336" y="1388" width="268" height="56" rx="8"/>
+<text class="t" x="352" y="1412">Shaders and schemas</text>
+<text class="s" x="352" y="1430">5 GLSL files; profile, scene</text>
+</g>
+<g class="node">
+<rect class="b built nt" x="618" y="1388" width="268" height="56" rx="8"/>
+<text class="t" x="634" y="1412">AstroFAIT armillary</text>
+<text class="s" x="634" y="1430">prototype surround; local build</text>
+<text class="g" x="874" y="1410" text-anchor="end">A1</text>
+</g>
+<polyline class="a d" points="188,1364 188,1385" marker-end="url(#ah)"/>
+<text class="l" x="198" y="1383" text-anchor="start">scene.json</text>
+<polyline class="a d" points="336,1416 325,1416" marker-end="url(#ah)"/>
+<g class="node">
+<rect class="b built" x="920" y="1252" width="440" height="120" rx="8"/>
+<text class="t" x="936" y="1276">Insights engine</text>
+<text class="s" x="936" y="1294">174 rules: 76 sourced, 98 proposed; 39 blocked</text>
+<text class="s" x="936" y="1312">groups: now, pattern, relationship, timing, next step</text>
+<text class="s" x="936" y="1330">the subject’s text shows no scores; timing is exact</text>
+<text class="s" x="936" y="1348">writes insights.*; 64 tests and a rule check</text>
+<text class="g" x="1348" y="1274" text-anchor="end"><tspan class="stl">Malkhut</tspan> O3</text>
+</g>
+<g class="node">
+<rect class="b todo" x="920" y="1392" width="400" height="56" rx="8"/>
+<text class="t" x="936" y="1416">Write-up engine</text>
+<text class="s" x="936" y="1434">no templates yet; reads the insights Markdown</text>
+<text class="g" x="1308" y="1414" text-anchor="end">O2</text>
+</g>
+<polyline class="a d" points="1120,1372 1120,1389" marker-end="url(#ah)"/>
+<g class="node">
+<rect class="b built nt" x="40" y="1486" width="1320" height="56" rx="8"/>
+<text class="t" x="56" y="1510">Frutiger Aero UI prototype</text>
+<text class="s" x="56" y="1528">static, opens from disk; 13 screens, desktop and phone; data.js built from the repository by build_data.py</text>
+<text class="g" x="1348" y="1508" text-anchor="end">U</text>
+</g>
+<polyline class="a d" points="470,1458 470,1483" marker-end="url(#ah)"/>
+<text class="l" x="480" y="1472" text-anchor="start">soul viewport is a placeholder</text>
+<polyline class="a d" points="1120,1448 1120,1483" marker-end="url(#ah)"/>
+<polyline class="a" points="1345,1372 1345,1483" marker-end="url(#ah)"/>
+<text class="l" x="1335" y="1472" text-anchor="end">build_data.py</text>
 </svg></div>
-<figcaption>Solid arrows are data that moves in code today. Dashed arrows are connections the documents declare. Chat intake ends at chunk files for an analysis tool that no document specifies, so nothing yet carries chat evidence into the profile.</figcaption>
+<figcaption>Solid arrows are data that moves in code today. Dashed arrows are connections the documents declare. Under the tree ruling, a module writes only its own namespace in the profile; the upper stations descend through the Tiferet relay and Resh, Netzach through Tzadi and Hod through Qof, and every output reads them only from the Yesod gather on Tav, except for provenance. Insights and the UI prototype read profile snapshots directly today, because the gather is not built.</figcaption>
 </figure>
+
+<section>
+<h2>Status at a glance</h2>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Station</th><th>Location</th><th>Status</th></tr></thead><tbody><tr><td>Chat intake</td><td>Hod</td><td><code>modules/intake/</code></td><td><span class="st-code">Code, tested.</span> 48 tests in CI.</td></tr>
+<tr><td>Journal and blog intake</td><td>Hod</td><td><code>modules/intake/adapters/{entries,journal,feeds}.py</code></td><td><span class="st-code">Code, tested.</span> 35 tests in CI. Seven entry adapters share the chat store, actors, flags, synthesis and export; <code>stats --journal</code> gives the <code>journal.*</code> keys, which nothing reads yet.</td></tr>
+<tr><td>Consistency checker</td><td>Da’at</td><td><code>modules/consistency/</code></td><td><span class="st-code">Code, tested.</span> 68 tests in CI. Item and overlap registries are data; the overlap council’s rulings are applied: 2 merged, 92 kept, 4 dropped.</td></tr>
+<tr><td>Fidelity metric</td><td>Da’at</td><td><code>docs/visualizer/clarity-and-scene.md §2</code></td><td><span class="st-spec">Data / spec.</span> Proposed formula in <code>maps/clarity.json</code>; computed by the resolver, which is not built.</td></tr>
+<tr><td>Jyotish engine</td><td>Chokhmah</td><td><code>modules/jyotish/</code></td><td><span class="st-code">Code, not tested in CI.</span> Builds and runs once the AstroFAIT source and ephemeris files are supplied; the repo neither includes nor fetches them.</td></tr>
+<tr><td>PASF knowledgebase builder</td><td>Binah</td><td><code>tools/pasf_kb.py</code></td><td><span class="st-code">Code, not tested in CI.</span> Run here only on a synthetic mirror.</td></tr>
+<tr><td>PAS, QCAE, RAADS-R, SOI-R, Anima / Animus, Borderline</td><td>Binah, Chesed, Gevurah, Netzach, Yesod, Tiferet</td><td><code>docs/modules/*.md</code></td><td><span class="st-spec">Data / spec.</span> <span class="st-todo">Not yet built.</span> Specifications; the scorers are not built.</td></tr>
+<tr><td>Draft instruments</td><td>feeds Binah, Tiferet, Yesod</td><td><code>modules/instruments/, docs/instruments/*.md</code></td><td><span class="st-spec">Data / spec.</span> 68 Jungian items (62 drafted, 6 adopted) and 73 Borderline / PAS items; drafts without validation.</td></tr>
+<tr><td>Exam runner backend</td><td></td><td><code>ui/prototype exam screens</code></td><td><span class="st-todo">Not yet built.</span> Storage, ask-once and divergence text boxes wired to the consistency module.</td></tr>
+<tr><td>Universal Profile</td><td>the vessels</td><td><code>modules/visualizer/schema/profile.schema.json</code></td><td><span class="st-spec">Data / spec.</span> <span class="st-todo">Not yet built.</span> The snapshot schema is data; the assembler that gathers every <code>module.*</code> key is not built.</td></tr>
+<tr><td>Tree of Life structure</td><td>all stations</td><td><code>modules/structure/tree.json, audit.py</code></td><td><span class="st-spec">Data / spec.</span> <span class="st-code">Code, run in CI.</span> Ari tree ratified. <code>tree.json</code> is data; <code>audit.py</code> checks it in CI (no unit tests).</td></tr>
+<tr><td>Tiferet relay, Yesod gather</td><td>Tiferet, Yesod</td><td><code>docs/audit/council/resolution.md §4.4</code></td><td><span class="st-todo">Not yet built.</span> Every value reaches the outputs only through the Yesod gather; the upper stations reach it through the relay.</td></tr>
+<tr><td>Symbol lexicon</td><td>the letters</td><td><code>modules/symbols/</code></td><td><span class="st-spec">Data / spec.</span> Lexicon entries with their bindings to profile dimensions.</td></tr>
+<tr><td>Visualizer maps, schemas, samples</td><td>Malkhut</td><td><code>modules/visualizer/{maps,schema,samples}/</code></td><td><span class="st-spec">Data / spec.</span> Seven maps; CI validates the samples against the profile schema.</td></tr>
+<tr><td>Shaders</td><td>Malkhut</td><td><code>modules/visualizer/shaders/</code></td><td><span class="st-spec">Data / spec.</span> Five GLSL files; compiled and linked in headless Chromium by hand, not in CI.</td></tr>
+<tr><td>Visualizer resolver, renderer</td><td>Malkhut</td><td><code>docs/visualizer/clarity-and-scene.md §6, style.md</code></td><td><span class="st-todo">Not yet built.</span> </td></tr>
+<tr><td>AstroFAIT armillary render</td><td>Malkhut (surround)</td><td><code>modules/visualizer/astrofait/</code></td><td><span class="st-code">Code, not tested in CI.</span> Prototype; needs a local Astrolog build.</td></tr>
+<tr><td>Insights engine</td><td>Malkhut</td><td><code>modules/insights/</code></td><td><span class="st-code">Code, tested.</span> 64 tests and <code>insights check</code> in CI. 174 rules; the subject’s text shows no scores, timing is exact.</td></tr>
+<tr><td>Write-up engine</td><td>Malkhut</td><td><code></code></td><td><span class="st-todo">Not yet built.</span> No templates yet.</td></tr>
+<tr><td>Frutiger Aero UI prototype</td><td></td><td><code>ui/prototype/</code></td><td><span class="st-code">Code, not tested in CI.</span> Static, opens from disk.</td></tr>
+<tr><td>CI</td><td></td><td><code>.github/workflows/ci.yml</code></td><td><span class="st-code">Code, tested.</span> On push, pull request and manual run: the three test suites, the insights rule check, the tree audit, the samples against the schema, every JSON file parses.</td></tr>
+<tr><td>Open work</td><td></td><td><code>TODO.md</code></td><td> Collected from every report and module document.</td></tr></tbody></table></div>
+</section>
 
 <section>
 <h2>What the output is</h2>
 <div class="cards">
-<div class="card"><h3>Chat intake, today</h3>
+<div class="card"><h3>Chat and journal intake, today</h3>
 <ul>
-<li><code>chunk_NNN.txt</code>: day headers, then <code>HH:MM A: text</code> lines. Speakers are letters; names never appear.</li>
-<li><code>manifest.json</code>: options, coverage, per-chunk date ranges and the only letter-to-actor key.</li>
-<li><code>synth/&lt;name&gt;/sequence.jsonl</code> and <code>report.json</code>: the merged record stream with provenance, gaps and overlaps.</li>
-<li><code>index.sqlite</code> and per-speaker logs under <code>sources/</code>.</li>
+<li><code>chunk_NNN.txt</code>: day headers, then <code>HH:MM A: text</code> lines; entries as titled paragraphs. Speakers are letters; names never appear.</li>
+<li><code>manifest.json</code>: options, coverage, per-chunk date ranges, entry counts and the only letter-to-actor key.</li>
+<li><code>synth/&lt;name&gt;/sequence.jsonl</code> and <code>report.json</code>: messages and entries merged with provenance, gaps and overlaps.</li>
+<li><code>stats --journal</code>: 19 <code>journal.*</code> keys per writer (entries, words, quoted words, span, active days, gaps).</li>
 </ul></div>
-<div class="card"><h3>Jyotish engine, today</h3>
+<div class="card"><h3>Consistency, today</h3>
+<ul>
+<li><code>plan</code>: the question order for a list of exams, with <code>ask_once</code> duplicates removed.</li>
+<li><code>check</code>: <code>consistency.*</code> divergences with a follow-up prompt each, severity, total and per-exam scores in 0–1.</li>
+<li><code>explain</code>: stores the subject’s short answer with its divergence.</li>
+</ul></div>
+<div class="card"><h3>Insights, today</h3>
+<ul>
+<li>JSON for the UI and Markdown for the write-up, in five groups: now, pattern, relationship, timing, next step.</li>
+<li>The subject’s text shows no scores; a threshold is named only where crossing it matters. Dates, periods and dasha lords are exact.</li>
+<li>Writes <code>insights.*</code> back to the profile; lists which exam would unlock most rules.</li>
+</ul></div>
+<div class="card"><h3>Jyotish engine and armillary, today</h3>
 <ul>
 <li>A JSON result with 19 <code>jyotish.*</code> profile keys: ayanamsa, lagna, Moon sign, janma nakshatra, running maha / antar / pratyantar dasha, Sade Sati cycles and Saturn status now.</li>
-<li>A printed summary of the same.</li>
+<li>The armillary: Astrolog’s chart sphere converted to JSON and drawn as a WebGL2 line armillary around a placeholder soul.</li>
 </ul></div>
 <div class="card"><h3>The finished system, as specified</h3>
 <ul>
-<li>Soul-image: a live canvas with six channels (texture, base colour, colour shift, rhythm, sound, clarity), a still or loop export, a timeline scrubber and an "explain this colour or sound" view.</li>
+<li>Soul-image: <code>scene.json</code> from the maps in resolver order, drawn by a WebGL renderer in the PS1 / Valheim style with a familiar and a Jyotish skybox, emerging through six clarity stages.</li>
 <li>Write-up: a narrative per module and for the whole profile.</li>
+<li>UI: the Frutiger Aero prototype’s screens on real storage.</li>
 </ul></div>
 </div>
 <h3>Chunk file from a run on the test fixtures, trimmed</h3>
@@ -286,37 +528,62 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 
 <section>
 <h2>Tuning points: chat intake</h2>
-<p>Options with a flag can be changed per run. The rest are constants in the named file.</p>
-<div class="scroll"><table><thead><tr><th>Stage</th><th>What to tune</th><th>Where</th><th>Now</th><th>What it changes</th></tr></thead><tbody><tr><td><span class="tag">I1</span></td><td>Detection order</td><td><code>adapters/__init__.py:41-70</code></td><td>extension, then sniffers; JSON tried as Facebook, Discord, Telegram</td><td>Which adapter claims an ambiguous file. A plain log shaped like &quot;ISO - Name:&quot; is taken as WhatsApp.</td></tr>
+<p>Options with a flag can be changed per run. The rest are constants in the named file. Paths are under <code>modules/intake/</code>.</p>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>What to tune</th><th>Where</th><th>Now</th><th>What it changes</th></tr></thead><tbody><tr><td><span class="tag">I1</span></td><td>Detection order</td><td><code>adapters/__init__.py:67-124</code></td><td>extension, then sniffers; JSON tried as Facebook, Discord, Telegram, then Day One and journal JSON</td><td>Which adapter claims an ambiguous file. A plain log shaped like &quot;ISO - Name:&quot; is taken as WhatsApp.</td></tr>
 <tr><td><span class="tag">I1</span></td><td>Forced adapter</td><td><code>cli.py:31 --adapter</code></td><td>auto</td><td>Bypasses detection when a file is misread.</td></tr>
 <tr><td><span class="tag">I1</span></td><td>JSON sniff window</td><td><code>jsonstream.py:135</code></td><td>65,536 bytes</td><td>How far into a JSON file the format markers may sit.</td></tr>
 <tr><td><span class="tag">I2</span></td><td>WhatsApp date order</td><td><code>whatsapp.py:45-62, cli.py:34 --date-order</code></td><td>inferred from the file</td><td>Day-first vs month-first. A wrong guess shifts every message with day 12 or lower.</td></tr>
 <tr><td><span class="tag">I2</span></td><td>Sender and system-line patterns</td><td><code>whatsapp.py:20, imessage.py:19-25</code></td><td>English wording, am/pm markers</td><td>System lines with a colon become messages from an invented speaker; non-English media placeholders stay as text.</td></tr>
-<tr><td><span class="tag">I2</span></td><td>Generic column guesses</td><td><code>generic.py:20-29, cli.py:37-40 --col-*</code></td><td>header-name lists</td><td>Which CSV/TSV/JSONL columns are read as time, speaker and text.</td></tr>
+<tr><td><span class="tag">I2</span></td><td>Generic column guesses</td><td><code>generic.py:20-29, cli.py:39 --col-*</code></td><td>header-name lists</td><td>Which CSV/TSV/JSONL columns are read as time, speaker and text.</td></tr>
 <tr><td><span class="tag">I2</span></td><td>Mojibake repair</td><td><code>core.py:215, meta.py:28</code></td><td>on for Meta exports</td><td>Restores accented text and emoji in Facebook/Instagram JSON.</td></tr>
 <tr><td><span class="tag">I3</span></td><td>Source time zone</td><td><code>cli.py:32 --tz, core.py:73-76</code></td><td>one zone per source</td><td>Every naive timestamp. Re-ingesting with a different zone changes message ids and orphans existing flags.</td></tr>
 <tr><td><span class="tag">I3</span></td><td>Epoch unit thresholds</td><td><code>core.py:143-146, meta.py:38</code></td><td>1e11 splits seconds from ms</td><td>Whether a number is read as seconds, milliseconds or microseconds.</td></tr>
 <tr><td><span class="tag">I3</span></td><td>Loose date formats</td><td><code>core.py:161-165</code></td><td>slash dates month-first</td><td>13/10/2023 raises an error in the generic adapters unless --time-format is given.</td></tr>
-<tr><td><span class="tag">I4</span></td><td>Message id inputs</td><td><code>store.py:115-116</code></td><td>hash of source, conversation, UTC time, identity, kind, text, reaction</td><td>What counts as the same message on re-ingest.</td></tr>
-<tr><td><span class="tag">I5</span></td><td>Co-occurrence window</td><td><code>cli.py:51 --window</code></td><td>180 s</td><td>How close two copies of a message must be to count as evidence that two speakers are one actor.</td></tr>
-<tr><td><span class="tag">I5</span></td><td>Minimum shared messages</td><td><code>cli.py:52 --min-shared</code></td><td>2</td><td>Evidence needed before a merge is proposed. Lower finds more, with more false pairs.</td></tr>
-<tr><td><span class="tag">I5</span></td><td>Minimum text length</td><td><code>actors.py:193, 238</code></td><td>8 raw characters</td><td>Stops &quot;ok&quot; and &quot;lol&quot; from linking strangers. Docs say normalised length; code checks raw.</td></tr>
+<tr><td><span class="tag">I4</span></td><td>Message id inputs</td><td><code>store.py:117-118</code></td><td>hash of source, conversation, UTC time, identity, kind, text, reaction</td><td>What counts as the same message or entry on re-ingest.</td></tr>
+<tr><td><span class="tag">I5</span></td><td>Co-occurrence window</td><td><code>cli.py:64 --window</code></td><td>180 s</td><td>How close two copies of a message must be to count as evidence that two speakers are one actor.</td></tr>
+<tr><td><span class="tag">I5</span></td><td>Minimum shared messages</td><td><code>cli.py:65 --min-shared</code></td><td>2</td><td>Evidence needed before a merge is proposed. Lower finds more, with more false pairs.</td></tr>
+<tr><td><span class="tag">I5</span></td><td>Minimum text length</td><td><code>actors.py:193, 238</code></td><td>8 raw characters</td><td>Stops &quot;ok&quot; and &quot;lol&quot; from linking strangers. Docs say normalised length; code checks raw. Entries give no evidence.</td></tr>
 <tr><td><span class="tag">I5</span></td><td>Identity normalisation</td><td><code>core.py:200-203</code></td><td>phone and handle regexes</td><td>Whether +1 555 0100 and 5550100 are one identity.</td></tr>
-<tr><td><span class="tag">I6</span></td><td>Context width</td><td><code>cli.py:91-93 -n, --minutes, --scope</code></td><td>10 messages, same conversation</td><td>How much surrounding talk comes back with each flag.</td></tr>
-<tr><td><span class="tag">I7</span></td><td>Dedup window</td><td><code>synth.py:103 --dedup-window</code></td><td>120 s</td><td>Same text from the same actor inside the window is one message. Too wide swallows real repeats.</td></tr>
-<tr><td><span class="tag">I7</span></td><td>Preferred source</td><td><code>synth.py:113 --prefer</code></td><td>none</td><td>Which copy survives. With it set, the sequence can come out slightly out of time order.</td></tr>
+<tr><td><span class="tag">I6</span></td><td>Context width</td><td><code>cli.py:107-109 -n, --minutes, --scope</code></td><td>10 messages, same conversation</td><td>How much surrounding talk comes back with each flag.</td></tr>
+<tr><td><span class="tag">I7</span></td><td>Dedup window</td><td><code>cli.py:71 --dedup-window</code></td><td>120 s</td><td>Same text from the same actor inside the window is one message. Too wide swallows real repeats.</td></tr>
+<tr><td><span class="tag">I7</span></td><td>Preferred source</td><td><code>cli.py:75 --prefer</code></td><td>none</td><td>Which copy survives. With it set, the sequence can come out slightly out of time order.</td></tr>
 <tr><td><span class="tag">I7</span></td><td>Text hash normalisation</td><td><code>core.py:191-194</code></td><td>Unicode form, case, curly quotes, spacing</td><td>How different two copies may look and still match.</td></tr>
-<tr><td><span class="tag">I8</span></td><td>Chunk budget</td><td><code>cli.py:102 --budget</code></td><td>235,000 characters</td><td>Size of each chunk handed to the reader.</td></tr>
-<tr><td><span class="tag">I8</span></td><td>Day boundary</td><td><code>export.py:144 --day-offset</code></td><td>5 h</td><td>Late-night messages stay with the previous day.</td></tr>
-<tr><td><span class="tag">I8</span></td><td>Speaker letters</td><td><code>export.py:166 --seed</code></td><td>seeded shuffle</td><td>Which letter stands for which actor. CLI passes a string, the library an int, so the two give different labels.</td></tr>
-</tbody></table></div>
+<tr><td><span class="tag">I8</span></td><td>Chunk budget</td><td><code>cli.py:118 --budget</code></td><td>235,000 characters</td><td>Size of each chunk handed to the reader.</td></tr>
+<tr><td><span class="tag">I8</span></td><td>Day boundary</td><td><code>cli.py:119 --day-offset, export.py:202</code></td><td>5 h</td><td>Late-night messages stay with the previous day.</td></tr>
+<tr><td><span class="tag">I8</span></td><td>Speaker letters</td><td><code>cli.py:120 --seed, export.py:233</code></td><td>seeded shuffle</td><td>Which letter stands for which actor. CLI passes a string, the library an int, so the two give different labels.</td></tr></tbody></table></div>
 </section>
 
 <section>
-<h2>Tuning points: Jyotish engine</h2>
+<h2>Tuning points: journal and blog intake</h2>
+<p>Full table: <code>docs/index/intake-journal.md</code> §5.</p>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>What to tune</th><th>Where</th><th>Now</th><th>What it changes</th></tr></thead><tbody><tr><td><span class="tag">E1</span></td><td>Entry split</td><td><code>cli.py:52-54 --entry-split, journal.py:117-160</code></td><td>auto</td><td>file: one entry per file; date: split at every date line after a blank line.</td></tr>
+<tr><td><span class="tag">E1</span></td><td>Date-only hour</td><td><code>adapters/entries.py:24 DATE_ONLY_HOUR</code></td><td>12</td><td>Local hour of date-only entries; must stay above --day-offset or they render under the previous day.</td></tr>
+<tr><td><span class="tag">E1</span></td><td>Default identity</td><td><code>adapters/entries.py:28 DEFAULT_IDENTITY</code></td><td>Me</td><td>Writer when neither --author nor the source names one; links to chat exports&#x27; Me under resolve.</td></tr>
+<tr><td><span class="tag">E1</span></td><td>Written date language and order</td><td><code>adapters/entries.py:30-38, :111-114</code></td><td>English month names; &gt;12 rule, / month-first, . day-first</td><td>Other languages&#x27; dates are not recognised; 04/11/2023 is 11 April under auto.</td></tr>
+<tr><td><span class="tag">E1</span></td><td>Directory-walk signals</td><td><code>journal.py:53-64, :304-305</code></td><td>date signal for text/Markdown; 7 article signals for HTML</td><td>Which files a walk takes as entries. Files named on the command line are always taken.</td></tr>
+<tr><td><span class="tag">E1</span></td><td>HTML scope and exclusions</td><td><code>entries.py:407-417, :609-615</code></td><td>article, then main, then body; nav, header, footer, aside, comments dropped</td><td>Where article text comes from and what is left out.</td></tr>
+<tr><td><span class="tag">E1</span></td><td>Drafts, authors, post types</td><td><code>--include-drafts, --only-author, --author, --post-types</code></td><td>published only; post</td><td>Which entries are kept; skipped ones are counted by reason.</td></tr>
+<tr><td><span class="tag">E1</span></td><td>XML read chunk</td><td><code>feeds.py:27 READ_CHUNK</code></td><td>64 KiB</td><td>Peak memory on WordPress and feed files (0.45-1.3 MB measured).</td></tr>
+<tr><td><span class="tag">I7</span></td><td>Entries in the sequence</td><td><code>cli.py:77-79 --entries, synth.py:43-49</code></td><td>include</td><td>only or exclude entries from the synthesized sequence.</td></tr>
+<tr><td><span class="tag">I8</span></td><td>Line breaks and headers</td><td><code>cli.py:122-123 --entry-breaks, export.py:41-47</code></td><td>space; chat / entries / mixed headers</td><td>How a break inside a paragraph is written and how chunk headers read.</td></tr>
+<tr><td><span class="tag">E2</span></td><td>Word rule</td><td><code>adapters/entries.py:322 WORD_RE</code></td><td>\w+ with internal apostrophes and hyphens</td><td>journal.words and journal.quoted_words.</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2>Tuning points: consistency and fidelity</h2>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>What to tune</th><th>Where</th><th>Now</th><th>What it changes</th></tr></thead><tbody><tr><td><span class="tag">C2</span></td><td>Flag thresholds</td><td><code>modules/consistency/config.py:6-10</code></td><td>0.5; same construct 0.67</td><td>Magnitude at which a group&#x27;s divergence prompts a text box.</td></tr>
+<tr><td><span class="tag">C2</span></td><td>Relation weights</td><td><code>config.py:13-17</code></td><td>1.0; same construct and scale 0.5</td><td>Weight in consistency.score.* and severity.</td></tr>
+<tr><td><span class="tag">C2</span></td><td>Scale minimum answered</td><td><code>config.py:20</code></td><td>0.8</td><td>Share of a scale side&#x27;s items needed before it is compared.</td></tr>
+<tr><td><span class="tag">C2</span></td><td>RAADS-R footings</td><td><code>config.py:25-36</code></td><td>now, young, both, lifetime, scored</td><td>0-1 value of each RAADS-R option per period, and which period is compared.</td></tr>
+<tr><td><span class="tag">C3</span></td><td>Long interval</td><td><code>config.py:40 LONG_INTERVAL_DAYS</code></td><td>90</td><td>Marks a divergence across a retake (no effect on flagging).</td></tr>
+<tr><td><span class="tag">C1</span></td><td>Overlap groups and decisions</td><td><code>modules/consistency/registry/overlaps.json</code></td><td>98 groups: 2 ask_once, 92 ask_both, 4 dropped</td><td>Which questions are removed, which are compared, and in which direction.</td></tr>
+<tr><td><span class="tag">C5</span></td><td>Fidelity formula and weights</td><td><code>docs/visualizer/clarity-and-scene.md §2, maps/clarity.json tables</code></td><td>F_m = C·(0.30R + 0.30K + 0.40Q); W_m PAS 0.18 … journal 0.08</td><td>Clarity of every module and the emergence stage of the soul-image. Awaiting ratification.</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2>Tuning points: Jyotish engine and armillary</h2>
 <div class="scroll"><table><thead><tr><th>Stage</th><th>What to tune</th><th>Where</th><th>Now</th><th>What it changes</th></tr></thead><tbody><tr><td><span class="tag">J1</span></td><td>Time zone and DST handling</td><td><code>jyotish.py:116-126</code></td><td>IANA zone; gaps and overlaps rejected</td><td>Birth UTC. Before standard time the zone database gives local mean time.</td></tr>
 <tr><td><span class="tag">J1</span></td><td>Time resolution</td><td><code>jyotish.py:110</code></td><td>minutes</td><td>Ascendant moves about 1 degree per 4 minutes.</td></tr>
-<tr><td><span class="tag">J1</span></td><td>Latitude / longitude</td><td><code>jyotish.py (no range check)</code></td><td>any number accepted</td><td>Latitude 400 runs without error.</td></tr>
 <tr><td><span class="tag">J2</span></td><td>Ayanamsa</td><td><code>drv.cpp:22</code></td><td>Lahiri</td><td>Every sidereal longitude, so nakshatra and dasha start.</td></tr>
 <tr><td><span class="tag">J2</span></td><td>House system</td><td><code>drv.cpp:34</code></td><td>whole sign; only the ascendant is used</td><td>Lagna sign.</td></tr>
 <tr><td><span class="tag">J2</span></td><td>Ephemeris files</td><td><code>--ephe</code></td><td>AstroFAIT .se1, years 1800-2399</td><td>Births before 1800 fail. The source is not vendored or fetched by build.sh.</td></tr>
@@ -326,40 +593,46 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <tr><td><span class="tag">J5</span></td><td>Scan length and step</td><td><code>jyotish.py:81-82</code></td><td>to birth + 90 y or as-of + 5 y; 1 day</td><td>Precision of transit dates; whether late cycles are found.</td></tr>
 <tr><td><span class="tag">J5</span></td><td>Phase map and merge gap</td><td><code>jyotish.py:83, 94</code></td><td>houses 12/1/2, 4, 8; 400 days</td><td>What counts as Sade Sati or Dhaiya and when retrograde re-entries are one cycle.</td></tr>
 <tr><td><span class="tag">J6</span></td><td>Rounding</td><td><code>jyotish.py:51-52</code></td><td>4 decimals</td><td>Stored precision.</td></tr>
-</tbody></table></div>
+<tr><td><span class="tag">A1</span></td><td>Chart and view</td><td><code>modules/visualizer/astrofait/render.sh, armillary.html</code></td><td>example chart; keys d, a, h, x</td><td>Which chart the armillary draws and how; ?src= loads another sphere JSON.</td></tr></tbody></table></div>
 </section>
 
 <section>
-<h2>Tuning points: measurement modules and output</h2>
+<h2>Tuning points: measurement modules and instruments</h2>
 <p>These are choices in the documents. Several are still open, and a UI cannot show a range or a threshold for them until they are set.</p>
 <div class="scroll"><table><thead><tr><th>Stage</th><th>What to tune</th><th>Where</th><th>Now</th><th>What it changes</th></tr></thead><tbody><tr><td><span class="tag">M1</span></td><td>Normal Level formula</td><td><code>docs/modules/pas.md</code></td><td>NL29 = round((R3 + 6 R4 + 2 R5 + I + S - DSy - 2) / 10)</td><td>The baseline every subtest deviation is read against.</td></tr>
 <tr><td><span class="tag">M1</span></td><td>Threshold charts</td><td><code>docs/modules/pas.md</code></td><td>deviation -6 to +3</td><td>Which symbol (E+/E/I/I+, u/c ...) a subtest gets.</td></tr>
-<tr><td><span class="tag">M2</span></td><td>Reverse-scored items</td><td><code>docs/modules/qcae.md</code></td><td>17, 24, 25, 27</td><td>All subscale sums. Item key not yet checked against the original paper.</td></tr>
-<tr><td><span class="tag">M2</span></td><td>Cognitive / affective split</td><td><code>docs/modules/qcae.md vs OBJECTIVE.md</code></td><td>two definitions</td><td>qcae.split sign and scale.</td></tr>
+<tr><td><span class="tag">M2</span></td><td>Reverse-scored items</td><td><code>docs/modules/qcae.md</code></td><td>17, 24, 25, 27</td><td>All subscale sums.</td></tr>
+<tr><td><span class="tag">M2</span></td><td>Cognitive / affective split</td><td><code>docs/modules/qcae.md vs OBJECTIVE.md</code></td><td>two definitions; sign open</td><td>qcae.split sign and scale.</td></tr>
 <tr><td><span class="tag">M3</span></td><td>Cut points</td><td><code>docs/modules/raads-r.md</code></td><td>total 65; subscales 31 / 15 / 4 / 16</td><td>Threshold crossings.</td></tr>
-<tr><td><span class="tag">M3</span></td><td>Normative item list</td><td><code>docs/modules/raads-r.md</code></td><td>17 on the sheet, 16 in the paper text</td><td>Which items score in reverse.</td></tr>
 <tr><td><span class="tag">M4</span></td><td>Sum or average; 9- or 5-point</td><td><code>docs/modules/soi-r.md</code></td><td>not chosen</td><td>Output range of every facet.</td></tr>
-<tr><td><span class="tag">M5</span></td><td>Routing rules</td><td><code>docs/modules/anima-animus.md, docs/research/anima-animus-routing.md</code></td><td>C1 and C2 awaiting your ratification</td><td>Which figure is classical, compensatory, eros, operative.</td></tr>
-<tr><td><span class="tag">M5</span></td><td>Polarity neutral band; attraction threshold</td><td><code>docs/modules/anima-animus.md</code></td><td>not set</td><td>When polarity reads neutral; when 0-1 attraction becomes men / women / both / none.</td></tr>
+<tr><td><span class="tag">M5</span></td><td>Routing rules</td><td><code>docs/modules/anima-animus.md, docs/research/anima-animus-routing.md</code></td><td>C1 and C2 awaiting ratification</td><td>Which figure is classical, compensatory, eros, operative.</td></tr>
+<tr><td><span class="tag">M5</span></td><td>Polarity scale, stage bank, type modes</td><td><code>docs/instruments/jungian.md, modules/instruments/jungian.json</code></td><td>drafted items; TMF 11-point to 7-point open</td><td>What the module can measure once piloted.</td></tr>
 <tr><td><span class="tag">M6</span></td><td>Feed switches</td><td><code>docs/modules/borderline.md:164-176</code></td><td>13 feeds, each on / fixed / off</td><td>Which modules move the composite.</td></tr>
 <tr><td><span class="tag">M6</span></td><td>Coordinate formula and weights</td><td><code>docs/modules/borderline.md</code></td><td>not defined</td><td>Everything about the coordinate.</td></tr>
-<tr><td><span class="tag">P</span></td><td>Fidelity metric</td><td><code>docs/OBJECTIVE.md:241-261</code></td><td>inputs named, no formula</td><td>Clarity channel.</td></tr>
-<tr><td><span class="tag">O1</span></td><td>Channel mapping</td><td><code>docs/OBJECTIVE.md:249-261</code></td><td>&quot;initial mapping, to be tuned&quot;</td><td>How each value becomes texture, colour, pulse, sound.</td></tr>
-</tbody></table></div>
+<tr><td><span class="tag">DI</span></td><td>Item banks</td><td><code>modules/instruments/*.json</code></td><td>drafts without validation; pilot sizes in the documents</td><td>Which items the exams can ask.</td></tr></tbody></table></div>
 </section>
 
 <section>
-<h2>What a UI will hit first</h2>
-<ul>
-<li>Chat intake has no consumer. No module reads the chunks, and the profile has no <code>intake.*</code> namespace.</li>
-<li>The borderline coordinate has no formula, weights or range.</li>
-<li>The fidelity metric and every value-to-channel mapping for the soul-image are undefined.</li>
-<li>SOI-R has no chosen scoring (sum or average), so its ranges are unknown.</li>
-<li>Anima/Animus has no stage item bank, and two routing rules await your ratification.</li>
-<li>OBJECTIVE.md and the module documents disagree in places: the anima three axes, the QCAE split, a RAADS-R "structure" subscale that does not exist, and 7 vs 9 Bollas constructs.</li>
-<li>The Jyotish build needs the AstroFAIT source and ephemeris files, which the repo neither includes nor fetches.</li>
-</ul>
-<p style="margin-top:16px">Full detail, with a file and line for every claim, is in the repository under <code>docs/ARCHITECTURE.md</code> and <code>docs/index/</code>.</p>
+<h2>Tuning points: relay, gather and outputs</h2>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>What to tune</th><th>Where</th><th>Now</th><th>What it changes</th></tr></thead><tbody><tr><td><span class="tag">R</span></td><td>Routes per station</td><td><code>modules/structure/tree.json ruling.routes</code></td><td>Bet, Chet, Yod, Lamed, Nun to the relay; Resh, Tzadi, Qof to Yesod</td><td>Which path each namespace descends; the gather records it.</td></tr>
+<tr><td><span class="tag">G</span></td><td>Gates and as-of date</td><td><code>docs/audit/council/resolution.md §4.4</code></td><td>applied once in the gather</td><td>A closed vessel contributes no key to any output.</td></tr>
+<tr><td><span class="tag">O1</span></td><td>Resolver order</td><td><code>docs/visualizer/clarity-and-scene.md §6.1</code></td><td>clarity, sky, metal, form, motion, familiar, compose, style</td><td>Which namespace each map may read; a later one is a load error.</td></tr>
+<tr><td><span class="tag">O1</span></td><td>Map parameters and tables</td><td><code>modules/visualizer/maps/*.json</code></td><td>every number proposed</td><td>Each map&#x27;s tables hold its numbers, so tuning is an edit to one JSON file.</td></tr>
+<tr><td><span class="tag">O1</span></td><td>Emergence bands</td><td><code>maps/clarity.json, docs/visualizer/clarity-and-scene.md §3.2</code></td><td>membrane 0, struggle 0.10, melt 0.25, shake off 0.45, figure 0.65, manifest 0.85</td><td>How defined the figure looks at a given total clarity.</td></tr>
+<tr><td><span class="tag">O3</span></td><td>Ranking</td><td><code>modules/insights/engine.py:19-22</code></td><td>confidence 0.7 when unrecorded; retake 0.8 + 0.1 per take; proposed 0.85</td><td>Order of insights inside a group.</td></tr>
+<tr><td><span class="tag">O3</span></td><td>Named thresholds</td><td><code>modules/insights/rules/thresholds.json</code></td><td>documented cuts; engine windows 30 / 730 days; null where undefined</td><td>When a rule fires; null blocks the rule until a module defines the value.</td></tr>
+<tr><td><span class="tag">O3</span></td><td>Disclosure</td><td><code>rule field threshold_disclosure</code></td><td>21 rules may name a threshold</td><td>Which thresholds the subject&#x27;s text may name. Scores themselves are never shown.</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2>Open points</h2>
+<p>From <code>TODO.md</code>, where each line points to its detail.</p>
+<h3>Licensing and access</h3><ul><li>Swiss Ephemeris licence: AGPL or the paid professional licence. Astrolog is GPL v2+. The repo has no LICENSE file.</li><li>PASQ scoring keys and item-text permission from PASF; PAI-BOR licence or the free alternatives drafted; SL-TDI licence or replacement.</li></ul>
+<h3>Structure (Tree of Life)</h3><ul><li>Ratify the Ari station table, the derived path letters and the four worlds as pipeline stages.</li><li>Route the inputs below Keter via Bet to Tiferet, or leave them off-path; adopt or reject feeds for the 12 empty paths.</li><li>Rahu / Ketu as the Teli; the proposed Sefer Yetzirah lexicon tradition; Partzufim mapping; amend OBJECTIVE.md §4–5.</li></ul>
+<h3>Exams and overlaps</h3><ul><li>Overlap decisions left open: three split-response merges, four psychometric-only merges, five contested keeps, one drop, five relation corrections, PASQ 57’s time frame.</li><li>TMF 11-point to 7-point; AACS wordings, norms and sign convention; anima routing rules C1 and C2; self- or observer-rated polarity.</li><li>SOI-R sum or average; the borderline coordinate formula, weights and range; the fidelity formula; the response to positive self-harm answers.</li><li>Key names: the proposed keys, and journal keys that disagree (journal.word_count vs journal.words).</li></ul>
+<h3>Display and product</h3><ul><li>Whether profile JSON exports follow the no-scores rule; the prototype’s word and pearl bands.</li><li>Consent and retention terms, accounts, the observer flow; a geocoding service for birth place.</li><li>The chat intake consumer (the analysis tool) and an intake.* namespace.</li></ul>
+<h3>Modules to code</h3><ul><li>Module scorers: PAS, QCAE, RAADS-R, SOI-R, Anima / Animus, Borderline.</li><li>Universal Profile assembler, the Tiferet relay and the Yesod gather (51 reads into Malkhut bypass Yesod today).</li><li>Visualizer resolver and renderer; write-up engine; exam runner backend.</li><li>Jyotish driver outputs (RAMC/MC, planetary latitudes); the AstroFAIT widget; instrument item banks into exams.</li><li>39 insight rules wait on module values that do not exist yet.</li></ul>
+<p style="margin-top:16px">Full detail, with a file and line for every claim, is in the repository under <code>docs/ARCHITECTURE.md</code>, <code>docs/index/</code>, the module documents and <code>TODO.md</code>.</p>
 </section>
 </main>
 </body>

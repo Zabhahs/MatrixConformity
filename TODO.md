@@ -98,5 +98,6 @@ Specified but not code (no scorer, nothing to test on GitHub):
 - [ ] 39 insight rules wait on module values that don't exist yet (`docs/modules/insights.md`).
 
 ## 4. Housekeeping
-- [ ] Update `docs/system-map.html` and `docs/ARCHITECTURE.md` with the new modules, then republish the artifact.
+- [x] Update `docs/system-map.html` and `docs/ARCHITECTURE.md` with the new modules, then republish the artifact.
 - [ ] PASQ client files (`pasq*.js`, `pasq*.htm`) are kept outside the repo: PASF copyright, no reuse licence.
+- [ ] `modules/consistency/registry/items.json` records doc line numbers, so any edit to a module doc fails CI until `python3 -m consistency build` is rerun (from `modules/`).
