@@ -12,8 +12,9 @@
 //   seas   JD0 JD1 LAT LON         solstices and equinoxes in [JD0, JD1], with sunset at LAT LON
 //   ecl    JD0 JD1 [LAT LON]       lunar and solar eclipses in [JD0, JD1]: type, magnitude,
 //                                  visibility and Jupiter's presence at Babylon, visibility at LAT LON
-//   hel    JD LAT LON              first and last visibility of the five planets within +-40 days,
-//                                  and whether each is visible on the day of JD
+//   hel    JD LAT LON              first and last visibility of the five planets (swe_heliacal_ut)
+//                                  within 40 days of the day of JD, and whether each is visible in
+//                                  the night before or after that day
 // JD arguments are Julian days (UT); LAT north positive, LON east positive. A trailing "moshier"
 // computes with the Moshier ephemeris (no files; used for ancient dates); otherwise the .se1 files
 // in EPHEPATH are used and each command reports "eph":"swiss" only if they were.
@@ -35,12 +36,16 @@ static const char *BNM[] = {"Moon", "Sun", "Jupiter", "Venus", "Mercury", "Satur
 static const char *NS[] = {"etPsc","beAri","alAri","etTau","alTau","beTau","zeTau","etGem","muGem","gaGem",
   "alGem","beGem","etCnc","thCnc","gaCnc","deCnc","epLeo","alLeo","rhLeo","thLeo","beVir","gaVir","alVir",
   "al-2Lib","beLib","deSco","be-1Sco","alSco","thOph","beCap","gaCap","deCap"};
-// Arcus visionis (degrees): Sun's depression when the planet is on the horizon.
-// Venus: Meeus, De Meis, Schoch (Wikipedia, Maya astronomy); the others: the values attributed to
-// Ptolemy, Almagest XIII.7. Venus: [morning first, morning last, evening first, evening last].
+// Heliacal events: swe_heliacal_ut (Swiss Ephemeris swehel, modules/astrofait/swehel.cpp), Schaefer's
+// visibility-limit model as implemented by Reijs and Koch, naked eye, with the upstream defaults for the
+// atmosphere (pressure 1013.25 hPa at eye height 0 m, 15 C, relative humidity 40%, extinction from these)
+// and the observer (age 36, Snellen ratio 1). Event types per planet: Mercury and Venus have a morning
+// apparition (morning first .. morning last) and an evening one (evening first .. evening last); the
+// outer planets one apparition, morning first .. evening last.
 static const int PID[] = {SE_JUPITER, SE_VENUS, SE_MERCURY, SE_SATURN, SE_MARS};
 static const char *PNM[] = {"Jupiter", "Venus", "Mercury", "Saturn", "Mars"};
-static const double AV[5][4] = {{10, 10, 10, 10}, {5.7, 6.0, 6.0, 5.2}, {10, 10, 10, 10}, {11, 11, 11, 11}, {11.5, 11.5, 11.5, 11.5}};
+static const int HTY[4] = {SE_MORNING_FIRST, SE_MORNING_LAST, SE_EVENING_FIRST, SE_EVENING_LAST};
+static const char *HNM[4] = {"morning_first", "morning_last", "evening_first", "evening_last"};
 static int32 EPH = SEFLG_SWIEPH;
 static char serr[AS_MAXCH];
 
@@ -292,46 +297,59 @@ static void cmd_ecl(double j0, double j1, int place, double *geo) {
   printf("]}\n");
 }
 
-// one night (local noon of day d to local noon of d+1): is the planet above the horizon while the
-// Sun's centre is at least av below it?
-static int visible_night(double d0, int ipl, double av, double *geo) {
-  for (int i = 0; i < 144; i++) {
-    double t = d0 + 0.5 + i / 144.0;
-    if (alt(t, SE_SUN, geo) <= -av && alt(t, ipl, geo) > 0) return 1;
+// events of one type of one planet from t0 on, up to and including the first one after t1;
+// returns the count (an event type the planet does not show within 5 synodic periods gives none)
+static int hel_events(int p, int type, double t0, double t1, double *geo, double *out, int max) {
+  int n = 0;
+  for (double t = t0; n < max; ) {
+    double datm[4] = {0, 0, 0, 0}, dobs[6] = {0, 0, 0, 0, 0, 0}, dret[50], g[3] = {geo[0], geo[1], geo[2]};
+    char name[AS_MAXCH]; strcpy(name, PNM[p]);
+    if (swe_heliacal_ut(t, g, datm, dobs, name, HTY[type], EPH, dret, serr) != OK) break;
+    out[n++] = dret[0];
+    if (dret[0] > t1) break;
+    t = dret[0] + 1;
+  }
+  return n;
+}
+// visible at some moment of [a, b): within an apparition (first .. last) of either stream
+static int visible_between(double a, double b, double ev[4][16], int *nev, int inner) {
+  const int streams[2][2] = {{0, inner ? 1 : 3}, {2, 3}};  // {first, last} types
+  for (int s = 0; s < (inner ? 2 : 1); s++) {
+    double next = 1e99; int last = 0;
+    for (int k = 0; k < 2; k++) {
+      int ty = streams[s][k];
+      for (int i = 0; i < nev[ty]; i++)
+        if (ev[ty][i] >= a && ev[ty][i] < next) { next = ev[ty][i]; last = k; }
+    }
+    if (next < 1e99 && (last || next < b)) return 1;
   }
   return 0;
 }
 
 static void cmd_hel(double jd, double *geo) {
-  // nights k = -41..40 around the day of jd (0h local mean time); a run of fewer than RUN nights
-  // between two runs of the other state is taken as noise (low horizon, flicker) and joined to them
-  enum { K0 = -41, K1 = 40, NK = K1 - K0 + 1, RUN = 2 };
-  double day0 = lmt0(jd, geo[0]);
-  printf("{\"lat\":%.4f,\"lon\":%.4f,\"planets\":{", geo[1], geo[0]);
+  // events from 40 days before to 41 days after the day of jd (0h local mean time); the night before
+  // that day runs from local noon to local noon, [day0 - 0.5, day0 + 0.5), the night after follows it
+  double day0 = lmt0(jd, geo[0]), t0 = day0 - 40, t1 = day0 + 41;
+  printf("{\"lat\":%.4f,\"lon\":%.4f,\"method\":\"swe_heliacal_ut\",\"planets\":{", geo[1], geo[0]);
   for (int p = 0; p < 5; p++) {
-    int v[NK]; double el[NK];
-    for (int i = 0; i < NK; i++) {
-      double d0 = day0 + K0 + i, noon = d0 + 0.5;
-      double e = sdiff(tlon(noon, PID[p]), tlon(noon, SE_SUN)), e2 = sdiff(tlon(noon + 1, PID[p]), tlon(noon + 1, SE_SUN));
-      int growing = fabs(e2) > fabs(e), evening = e > 0;
-      v[i] = visible_night(d0, PID[p], AV[p][evening ? (growing ? 2 : 3) : (growing ? 0 : 1)], geo); el[i] = e;
-    }
-    for (int i = 1; i < NK - 1; ) {  // join short runs
-      int j = i; while (j < NK && v[j] == v[i]) j++;
-      if (v[i] != v[i - 1] && j < NK && j - i < RUN) { for (int k = i; k < j; k++) v[k] = v[i - 1]; }
-      i = j;
-    }
-    printf("%s\"%s\":{\"events\":[", p ? "," : "", PNM[p]); int first = 1;
-    for (int i = 1; i < NK; i++) {
-      if (v[i] == v[i - 1]) continue;
-      double d0 = day0 + K0 + i;
-      const char *ev = v[i] ? (el[i] > 0 ? "evening_first" : "morning_first") : (el[i - 1] > 0 ? "evening_last" : "morning_last");
-      // the event night: the first night visible, or the last night visible; at dusk or at dawn
-      double tn = v[i] ? d0 : d0 - 1;
-      printf("%s{\"event\":\"%s\",\"jd\":%.6f}", first ? "" : ",", ev, tn + (strstr(ev, "evening") ? 0.75 : 1.25));
-      first = 0;
-    }
-    printf("],\"visible_night_before\":%s,\"visible_night_after\":%s}", v[-1 - K0] ? "true" : "false", v[-K0] ? "true" : "false");
+    int inner = PID[p] == SE_VENUS || PID[p] == SE_MERCURY, nev[4] = {0, 0, 0, 0};
+    double ev[4][16];
+    for (int ty = 0; ty < 4; ty++)
+      if (inner || ty == 0 || ty == 3) nev[ty] = hel_events(p, ty, t0, t1, geo, ev[ty], 16);
+    // the events in [t0, t1), in time order
+    int idx[64], ityp[64], n = 0;
+    for (int ty = 0; ty < 4; ty++)
+      for (int i = 0; i < nev[ty]; i++)
+        if (ev[ty][i] >= t0 && ev[ty][i] < t1) { idx[n] = i; ityp[n] = ty; n++; }
+    for (int i = 1; i < n; i++)
+      for (int j = i; j > 0 && ev[ityp[j]][idx[j]] < ev[ityp[j - 1]][idx[j - 1]]; j--) {
+        int a = idx[j]; idx[j] = idx[j - 1]; idx[j - 1] = a; a = ityp[j]; ityp[j] = ityp[j - 1]; ityp[j - 1] = a;
+      }
+    printf("%s\"%s\":{\"events\":[", p ? "," : "", PNM[p]);
+    for (int i = 0; i < n; i++) printf("%s{\"event\":\"%s\",\"jd\":%.6f}", i ? "," : "", HNM[ityp[i]], ev[ityp[i]][idx[i]]);
+    printf("],\"visible_night_before\":%s,\"visible_night_after\":%s}",
+           visible_between(day0 - 0.5, day0 + 0.5, ev, nev, inner) ? "true" : "false",
+           visible_between(day0 + 0.5, day0 + 1.5, ev, nev, inner) ? "true" : "false");
   }
   printf("}}\n");
 }

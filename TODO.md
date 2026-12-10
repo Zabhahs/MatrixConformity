@@ -158,10 +158,10 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
   replace it; where only one reading can be shown, the one with the higher fidelity leads. Research:
   `docs/research/babylonian-sky/`; plan and decisions D1-D7: `implementation_plan.md`; module doc:
   `docs/modules/babylonian.md`. Still open:
-  - [ ] Heliacal events use an arcus-visionis rule; the Swiss Ephemeris `swehel` module could not
-    be fetched (astro.com no longer serves sources; GitHub is outside this session's scope). The
-    Ptolemaic arcus visionis values for Jupiter, Mercury, Saturn and Mars are not yet checked
-    against the *Almagest*.
+  - [x] Heliacal events come from the Swiss Ephemeris `swehel` module (`swe_heliacal_ut`, SE
+    2.10.03, `modules/astrofait/swehel.cpp`; D2), in place of the earlier arcus-visionis rule, so
+    the Ptolemaic arcus visionis values no longer need checking against the *Almagest*. The Moon's
+    crescent stays on Yallop's criterion (docs/modules/babylonian.md, Visibility).
   - [ ] SAA 8 / SAA 10 omen wording (incl. the EAE 20 Jupiter-in-eclipse line) is from search
     extracts until ORACC can be fetched (its server omits an intermediate TLS certificate).
   - [ ] Owner review of the `proposed` choices: sign colours, the familiar creatures for seven

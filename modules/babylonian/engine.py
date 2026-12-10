@@ -27,6 +27,7 @@ SPAN_DAYS = 200        # lunations and seasons computed this far either side of 
 ECLIPSE_DAYS = 6 * babcal.SYNODIC  # eclipses listed within six lunations either side
 EVENT_DAYS = 15        # a first or last visibility this close to the reading is reported
 COME_FORTH_DAYS = 15   # "has come forth": a first visibility in the 15 days up to the reading
+HEL_MAX_LAT = 60       # swe_heliacal_ut works between 60S and 60N (Swiss Ephemeris manual, 7.17)
 
 J2000 = datetime(2000, 1, 1, 12)
 jd = lambda d: 2451545.0 + (d - J2000).total_seconds() / 86400
@@ -69,7 +70,6 @@ def chart(b, run):
     """b: the birth as prepared by cli.prepare (level, name, date, time, tz, lat, lon, reading, window,
     day0, utc); run: the driver. Returns the engine JSON (docs/modules/babylonian.md, Output)."""
     lvl = b["level"]; place = lvl != "date"; J = jd(b["reading"])
-    geo = (b["lat"], b["lon"]) if place else babcal.BABYLON
     pos = call(run, "pos", fj(J), SID_MODE, *([b["lat"], b["lon"]] if place else []))
     if pos["eph"] != "swiss":
         raise SystemExit("error: the driver did not use the Swiss Ephemeris files (.se1); check --ephe")
@@ -133,8 +133,9 @@ def chart(b, run):
     for e in eclipses:
         e.pop("_m")
     out["eclipses"] = eclipses
-    # visibility (at the place, else at Babylon)
-    hel = call(run, "hel", fj(J), *geo)["planets"]
+    # visibility (at the place, else at Babylon; also at Babylon for a place beyond 60 degrees N or S)
+    hel_place = place and abs(b["lat"]) <= HEL_MAX_LAT
+    hel = call(run, "hel", fj(J), *((b["lat"], b["lon"]) if hel_place else babcal.BABYLON))["planets"]
     vis, events = {}, {}
     for n in PLANETS:
         h = hel[n]; near = [e for e in h["events"] if abs(e["jd"] - J) <= EVENT_DAYS]
@@ -143,6 +144,7 @@ def chart(b, run):
                   "event": ev["event"] if ev else None, "event_utc": iso(ev["jd"]) if ev else None}
         events[n] = h["events"]
     out["visibility"] = vis
+    out["visibility_computed_at"] = "birthplace" if hel_place else "Babylon"
     # Normal Stars
     stars = call(run, "stars", fj(J), SID_MODE)["stars"]
     out["normal_stars"] = [{"id": s["id"], "name": STARS[s["id"]]["name"], "gloss": STARS[s["id"]]["gloss"],

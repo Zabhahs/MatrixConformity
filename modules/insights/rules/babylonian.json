@@ -62,7 +62,7 @@
   ],
   "symbols": [],
   "status": "proposed",
-  "basis": "The wording is the horoscopes' own ('Mercury, which had set, was not visible', Rochberg 1998, p. 46; horoscopes.md 1 and 5, Texts 1 and 'Year 88'). Whether a planet was visible is the engine's arcus-visionis rule (docs/modules/babylonian.md, Method: Visibility; Ptolemy's values, horoscopes.md 9), plan D2's alternative to the Swiss Ephemeris heliacal module: proposed"
+  "basis": "The wording is the horoscopes' own ('Mercury, which had set, was not visible', Rochberg 1998, p. 46; horoscopes.md 1 and 5, Texts 1 and 'Year 88'). Whether a planet was visible is the engine's Swiss Ephemeris heliacal computation (swe_heliacal_ut, plan D2; docs/modules/babylonian.md, Method: Visibility): proposed"
  },
  {
   "id": "BAB-ECLIPSE",

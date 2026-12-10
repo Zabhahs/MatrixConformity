@@ -20,9 +20,9 @@
 The research behind this page, with every quotation tagged verified or extract-only:
 `docs/research/babylonian-sky/{horoscopes,alexander,armillary,integration}.md`.
 
-**Engine:** `modules/babylonian/`. Positions, rise and set times, eclipses and the star positions come
-from the Swiss Ephemeris sources and `.se1` files kept in `modules/astrofait`, compiled into a second
-driver, `drv_bab` (the Jyotish driver is unchanged).
+**Engine:** `modules/babylonian/`. Positions, rise and set times, eclipses, heliacal events and the star
+positions come from the Swiss Ephemeris sources and `.se1` files kept in `modules/astrofait`, compiled
+into a second driver, `drv_bab` (the Jyotish driver is unchanged).
 
 ## Inputs
 
@@ -114,21 +114,42 @@ number is computed separately from sunset.
 
 ### Visibility
 
-- For each planet, on every night 41 days before to 40 days after the reading, at the place (Babylon
-  for a date only): visible when it is above the horizon while the Sun's centre is at least its
-  arcus visionis below it (sampled every 10 minutes). The arcus visionis is the Sun's depression at the
-  planet's geometric rising or setting (Wikipedia, Maya astronomy). Values: Venus 5.7° morning
-  first, 6.0° morning last, 6.0° evening first, 5.2° evening last (Meeus, De Meis, Schoch, ibid.);
-  Jupiter 10°, Mercury 10°, Saturn 11°, Mars 11.5° (the values attributed to Ptolemy, *Almagest*
-  XIII.7; horoscopes.md §9).
-- A change of state is an event: `morning_first`, `morning_last`, `evening_first`, `evening_last`,
-  by the planet's side of the Sun. A single night that differs from the nights on both sides is
-  joined to them.
-- `status` is `visible` when the planet is visible in the night before or the night after the
-  reading's date; `event` is the event nearest the reading within 15 days, else `null`.
-- `swehel.cpp` (Swiss Ephemeris heliacal module, D2) is not in `modules/astrofait`: astro.com no
-  longer serves the source archive (its FTP area points to GitHub). The arcus-visionis rule above is
-  plan D2's alternative.
+- First and last visibility of each planet come from the Swiss Ephemeris heliacal module
+  (`swe_heliacal_ut`; `modules/astrofait/swehel.cpp`, Swiss Ephemeris 2.10.03; decision D2): Victor
+  Reijs's visibility-limit model after Schaefer, translated to C by Dieter Koch. On each morning and
+  evening it compares the planet's magnitude, dimmed by extinction along its line of sight, with the
+  faintest magnitude the eye can see against the twilight and moonlit sky; the event is the first or
+  last morning or evening on which the planet clears that limit.
+- Place: the birthplace, Babylon for a date only. `swe_heliacal_ut` works between 60° S and 60° N
+  (Swiss Ephemeris manual §7.17), so a birthplace beyond that is read at Babylon as well.
+  `visibility_computed_at` says which: `birthplace` or `Babylon`.
+- Conditions: the upstream defaults. Eye height 0 m (the input has no elevation; the other commands
+  use 0 m too), pressure 1013.25 hPa, 15 °C, relative humidity 40 %, the extinction coefficient
+  computed from these; an observer of 36 years with Snellen ratio 1 (upstream: "experienced sky
+  observer in ancient times"), naked eye; the Moon's light counts.
+- Events: Mercury and Venus have a morning apparition (`morning_first` to `morning_last`) and an
+  evening one (`evening_first` to `evening_last`); Jupiter, Saturn and Mars one apparition,
+  `morning_first` to `evening_last` (swehel has no evening first or morning last for them). The
+  driver lists the events within 40 days either side of the reading's date, each at the moment the
+  planet's visibility begins on that morning or evening (`dret[0]`), and searches each event type
+  one event past that span, so the state at the reading is known.
+- `status` is `visible` when the planet is visible at some moment of the night before or the night
+  after the reading's date (local noon to local noon), that is, inside one of its apparitions, from a
+  first visibility to the matching last one. Venus near inferior conjunction can be in both: her
+  morning first can come before her evening last. An apparition the model never shows (often
+  Mercury's at higher latitudes) has no events, and the planet stays invisible through it. `event`
+  is the event nearest the reading within 15 days, else `null`.
+- The Moon's first and last crescent stay on Yallop's criterion (Calendar, above), with which the
+  calendar is checked against Parker & Dubberstein. swehel's lunar mode (`swe_heliacal_ut`, evening
+  first) gives the same evening at Babylon for 59 of 62 lunations of 2000–2004; its evening is a
+  day earlier once and a day later twice.
+- Until D2 was carried out the engine used an arcus-visionis rule (the Sun's depression when the
+  planet is on the horizon: Venus 5.2°–6.0°, Jupiter 10°, Mercury 10°, Saturn 11°, Mars 11.5°).
+  The model is stricter for Mercury (dates UTC): on 1990-01-01 at Seattle (47.6° N) it shows no Mercury
+  apparition from November 1989 to February 1990 where the old rule had an evening one until
+  1 January, and at Babylon on 2001-03-21 it ends Mercury's morning apparition on 14 March, not 27
+  March. Venus's evening last of January 1990 at Seattle falls on the 14th (old rule: the 17th),
+  and Saturn's at Babylon in December 1989 on the 17th (old rule: the 21st).
 
 ### Normal Stars and the Moon
 
@@ -181,7 +202,8 @@ the story; nothing is computed from them (decision D5).
 `python -m babylonian chart … --out f.json` writes the engine JSON (implementation_plan.md §4.2):
 `tradition`, `name`, `input_level`, `birth`, `zodiac`, `reading_utc`, `window`, `positions` (with
 `lat`, `speed`, `signs`, `lon_range`), `moon`, `calendar`, `lunar_three`, `solstice_equinox`,
-`eclipses` (also `day`, `intercalary`, `visible_babylon`), `visibility`, `normal_stars`, `moon_star`,
+`eclipses` (also `day`, `intercalary`, `visible_babylon`), `visibility`, `visibility_computed_at`
+(`birthplace` or `Babylon`), `normal_stars`, `moon_star`,
 `watch`, `rise_set` (Sun and Moon on the civil day at the place, or `null`), `frame`, `omens`,
 `observation` and `profile`.
 
@@ -225,7 +247,7 @@ reading is unchanged.
 | `months JD0 JD1 LAT LON` | lunations: conjunction, full moon, first crescent evening, na morning, last crescent morning |
 | `seas JD0 JD1 LAT LON` | solstices and equinoxes, with the sunset of that day at LAT LON |
 | `ecl JD0 JD1 [LAT LON]` | eclipses with Babylon visibility, Jupiter's presence and visibility at LAT LON |
-| `hel JD LAT LON` | the planets' first and last visibility within ±40 days and their state either side of JD |
+| `hel JD LAT LON` | the planets' first and last visibility (`swe_heliacal_ut`) within 40 days of the day of JD, and whether each is visible in the night before and the night after that day |
 
 A trailing `moshier` uses the Moshier ephemeris (ancient dates; the historical tests).
 
@@ -242,7 +264,8 @@ Without a build, `--drv babylonian/stub/drv_stub.py` replays driver output recor
 for Seattle 1990-01-01, Sydney 1985-07-13 and Mumbai 2001-03-21 at all three levels, and for the
 historical checks (AB 251, −409 Apr 29; MLC 2190, −234 Jun 3, Moshier). The tests check the
 positions against Astrolog, the date-only Moon range, the eclipses of 1989-08-17 and 1990-02-09
-(Abu → Akkad, Šabāṭu → Amurru), the calendar, the profile against `profile.schema.json`, and, with
+(Abu → Akkad, Šabāṭu → Amurru), the calendar, the visibility (and, with a build, the reading at
+Babylon for a place beyond 60°), the profile against `profile.schema.json`, and, with
 a build, every recorded call against it.
 
 ## Profile dimensions

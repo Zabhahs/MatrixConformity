@@ -238,6 +238,38 @@ class Profile(unittest.TestCase):
         self.assertAlmostEqual(th["lon"], 101.1, delta=0.1)
 
 
+class Visibility(unittest.TestCase):
+    """First and last visibility from swe_heliacal_ut (swehel, plan D2)."""
+    def test_place(self):
+        self.assertEqual(run("seattle", "date_place")["visibility_computed_at"], "birthplace")
+        self.assertEqual(run("seattle", "date")["visibility_computed_at"], "Babylon")
+
+    def test_seattle(self):
+        v = run("seattle", "date_place")["visibility"]
+        self.assertEqual({n: x["status"] for n, x in v.items()},
+                         {"Jupiter": "visible", "Venus": "visible", "Mercury": "invisible", "Saturn": "invisible", "Mars": "visible"})
+        self.assertEqual((v["Venus"]["event"], v["Venus"]["event_utc"][:10]), ("evening_last", "1990-01-14"))
+        self.assertIsNone(v["Mercury"]["event"])  # no Mercury apparition at 47.6 N from late November to February
+
+    def test_babylon(self):
+        v = run("mumbai", "date")["visibility"]  # 2001-03-21 at Babylon: Mercury's morning apparition is over
+        self.assertEqual((v["Mercury"]["status"], v["Mercury"]["event"], v["Mercury"]["event_utc"][:10]),
+                         ("invisible", "morning_last", "2001-03-14"))
+
+    def test_events(self):
+        for name, lat, lon in (("seattle", "47.6", "-122.3"), ("sydney", "-33.87", "151.21"), ("mumbai", "19.08", "72.88"),
+                               ("babylon", "32.54", "44.42")):
+            j = {c["args"][1] for c in load(os.path.join(BAB, "stub", "fixtures.json"))["calls"] if c["args"][0] == "hel" and c["args"][2] == lat}
+            for jd in j:
+                h = driver("hel", jd, lat, lon)["planets"]
+                for p, x in h.items():
+                    kinds = {e["event"] for e in x["events"]}
+                    allowed = {"morning_first", "evening_last"} | ({"morning_last", "evening_first"} if p in ("Venus", "Mercury") else set())
+                    self.assertLessEqual(kinds, allowed, (name, p))
+                    self.assertEqual([e["jd"] for e in x["events"]], sorted(e["jd"] for e in x["events"]))
+                    self.assertTrue(all(abs(e["jd"] - float(jd)) <= 41.5 for e in x["events"]))
+
+
 class Omens(unittest.TestCase):
     def test_verbatim_records(self):
         om = load(os.path.join(BAB, "data", "omens.json"))["omens"]
@@ -337,6 +369,21 @@ class RealDriver(unittest.TestCase):
         for n in BIRTHS:
             for lvl in LEVELS:
                 self.assertTrue(same(run(n, lvl, REAL_DRV), run(n, lvl)), msg=(n, lvl))
+
+    def test_visibility_beyond_60_degrees(self):
+        # swe_heliacal_ut works between 60 S and 60 N: a birthplace beyond is read at Babylon
+        calls = []
+        def drv(*a):
+            calls.append(a)
+            return subprocess.run([REAL_DRV, EPHE, *a], capture_output=True, text=True, check=True).stdout
+        from argparse import ArgumentParser, Namespace
+        from babylonian import cli, engine
+        b = cli.prepare(Namespace(name="x", date="1990-01-01", time=None, tz="Europe/Oslo", lat=69.65, lon=18.96), ArgumentParser())
+        with contextlib.redirect_stdout(io.StringIO()):
+            r = engine.chart(b, drv)
+        self.assertEqual(r["visibility_computed_at"], "Babylon")
+        self.assertEqual([c[2:] for c in calls if c[0] == "hel"], [("32.54", "44.42")])
+        self.assertEqual(r["calendar"]["computed_at"], "birthplace")
 
 
 if __name__ == "__main__":

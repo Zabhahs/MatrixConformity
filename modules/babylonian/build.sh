@@ -11,7 +11,7 @@ mkdir -p "$BUILD"
 cp "$ASTROFAIT"/swe*.cpp "$ASTROFAIT"/swe*.h "$BUILD"/
 cp "$HERE/../jyotish/stub/astrolog.h" "$HERE/drv_bab.cpp" "$BUILD"/
 cat "$ASTROFAIT/sefstars.txt" "$HERE/data/stars_bab.txt" > "$BUILD/sefstars.txt"
-SRC="swecl.cpp swedate.cpp swehouse.cpp swejpl.cpp swemmoon.cpp swemplan.cpp sweph.cpp swephlib.cpp"
+SRC="swecl.cpp swedate.cpp swehel.cpp swehouse.cpp swejpl.cpp swemmoon.cpp swemplan.cpp sweph.cpp swephlib.cpp"
 cd "$BUILD"
 g++ -O -w -fpermissive -o drv_bab drv_bab.cpp $SRC -lm -ldl
 echo "built $BUILD/drv_bab"

@@ -200,7 +200,10 @@ files) once phase 2 has fixed the key contract.
   The alternative is Huber 1958 (mode 12), 0.12° away. Kugler 1 and 3 and Lahiri are avoided.
 - **D2 Heliacal events.** Copy upstream `swehel.c` (Swiss Ephemeris 2.10.03, the same licence as
   the SE sources already in `modules/astrofait`) into `modules/astrofait/swehel.cpp`. The
-  alternative is a simple arcus-visionis rule of our own.
+  alternative is a simple arcus-visionis rule of our own. Done: `swehel.c` at tag `v2.10.03` of
+  github.com/aloistr/swisseph is vendored as `swehel.cpp` and compiled into `drv_bab`; the `hel`
+  command uses `swe_heliacal_ut` (the arcus-visionis rule, used until then, is gone). The Moon's
+  crescent stays on Yallop's criterion. Details: docs/modules/babylonian.md, Visibility.
 - **D3 Confidence** (proposed values): date only 0.35, date + place 0.45, full 0.55. Jyotish
   stays 0.925.
 - **D4 Familiar.** The Babylonian tier replaces the tropical `western` fallback when there is no
@@ -211,8 +214,8 @@ files) once phase 2 has fixed the key contract.
   case; today `put_birth` refuses it with a 400.
 - **D7 Complement, not replacement** (owner's ruling, 2026-12-10: "It should not override but
   complement; higher fidelity."). The Babylonian reading runs on every birth and stays beside
-  Jyotish: both namespaces are gathered, both count in Da'at (sharing the birth-chart weight in
-  proportion to their fidelity, so a profile with both is not over-weighted), and both appear in
+  Jyotish: both namespaces are gathered, both count in Da'at (the birth chart's fidelity is
+  `1 − (1 − F_j)(1 − F_b)`, so a profile with both is clearer than with either alone), and both appear in
   the insights, the write-up and the armillary page. Where only one reading can be shown (the
   skybox, the familiar), the one with the higher fidelity leads, Jyotish on a tie; with full data
   that is Jyotish.
@@ -245,6 +248,7 @@ lunar_three {prev_month_days, na_day, kur_day}
 solstice_equinox {kind, utc, month, day}
 eclipses [{kind "lunar"|"solar", type, utc, month, land, jupiter_present, visible_at_place|null, magnitude}]
 visibility {Jupiter|Venus|Mercury|Saturn|Mars: {status "visible"|"invisible", event|null, event_utc|null}}
+visibility_computed_at "birthplace"|"Babylon"   # Babylon for a date only or a place beyond 60° N/S
 normal_stars [{id, name, gloss, lon, lat, mag}]   # the reference stars in this zodiac
 moon_star {star, name, cubits, direction} | null  # full only
 watch {part "day"|"night", watch "first"|"middle"|"last"} | null   # full only

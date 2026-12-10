@@ -47,7 +47,7 @@
    "when": "len(bab_hidden()) > 0",
    "says": "{=and_list(bab_hidden())}, which had set, {=if(len(bab_hidden()) == 1, 'was', 'were')} invisible.",
    "status": "proposed",
-   "basis": "the horoscopes' wording (Rochberg 1998, p. 46); visibility by the engine's arcus-visionis rule, docs/modules/babylonian.md (Method: Visibility); as insights rule BAB-VISIBILITY"
+   "basis": "the horoscopes' wording (Rochberg 1998, p. 46); visibility by the engine's Swiss Ephemeris heliacal computation (swe_heliacal_ut), docs/modules/babylonian.md (Method: Visibility); as insights rule BAB-VISIBILITY"
   },
   {
    "id": "BAB-WU-ECLIPSE",
