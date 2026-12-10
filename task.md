@@ -5,6 +5,6 @@
 - [x] Phase 2 profile, structure, descent (schema, axes, ingest, export, tree, gather, fidelity, samples)
 - [ ] Phase 3 server and UI (pipeline, put_birth date-only, tests, live.js)
 - [ ] Phase 4 visualizer (jy.py, sky, familiar, renderer)
-- [/] Phase 5 armillary (sphere.py, armillary.html tradition mode, dw2json.py, render.sh)
+- [x] Phase 5 armillary (sphere.py, armillary.html tradition mode, dw2json.py, render.sh)
 - [ ] Phase 6 insights and write-up
 - [ ] Phase 7 docs and TODO
