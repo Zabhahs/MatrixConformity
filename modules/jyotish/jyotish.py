@@ -8,7 +8,7 @@ Example:
       --tz America/Los_Angeles --lat 47.6 --lon -122.3
 """
 import argparse, json, os, subprocess
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -23,7 +23,12 @@ ap.add_argument("--asof", default=None, help="date the running periods are read 
 ap.add_argument("--out", default=None, help="write the full result as JSON to this path")
 A = ap.parse_args()
 EPHE = A.ephe
-NOW = datetime.fromisoformat(A.asof) if A.asof else datetime.utcnow()
+try:
+    NOW = datetime.fromisoformat(A.asof) if A.asof else datetime.now(timezone.utc)
+except ValueError:
+    ap.error(f"--asof {A.asof!r} is not an ISO date, e.g. 2026-12-10 or 2026-12-10T08:00+05:30")
+if NOW.tzinfo is not None:  # a given UTC offset: compare in UTC like the birth time
+    NOW = NOW.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
 J2000 = datetime(2000, 1, 1, 12)
 jd = lambda dt: 2451545.0 + (dt - J2000).total_seconds() / 86400
 dt = lambda j: J2000 + timedelta(days=j - 2451545.0)
@@ -36,6 +41,7 @@ YR = 365.25
 def fmt(lon): s = int(lon // 30); d = lon % 30; return f"{SIGNS[s]} {int(d):02d}°{int((d%1)*60):02d}'"
 def run(*a): return subprocess.run([A.drv, EPHE, *map(str, a)], capture_output=True, text=True, check=True).stdout
 def chart(name, utc, lat, lon, local):
+    d = lambda x: x.strftime("%Y-%m-%d")
     out = {"name": name, "birth_local": local, "birth_utc": utc.isoformat(), "lat": lat, "lon": lon, "ayanamsa": "Lahiri"}
     pos = {}; 
     for ln in run("pos", f"{jd(utc):.6f}", lat, lon).splitlines():
@@ -51,15 +57,17 @@ def chart(name, utc, lat, lon, local):
     out["janma_nakshatra"] = NAKS[nk]; i0 = nk % 9
     start = utc - timedelta(days=f * SEQ[i0][1] * YR)
     out["dasha_balance_at_birth"] = f"{SEQ[i0][0]} {(1-f)*SEQ[i0][1]:.3f}y"
-    mds = []; t = start
-    for k in range(9):
-        lord, y = SEQ[(i0 + k) % 9]; e = t + timedelta(days=y * YR); mds.append((lord, y, t, e, (i0 + k) % 9)); t = e
+    if NOW < utc:
+        raise SystemExit(f"error: as-of date {d(NOW)} is before the birth ({utc.isoformat()} UTC)")
+    # the 120-year cycle repeats: list the nine of the first cycle, and more until the as-of date is covered
+    mds = []; t = start; k = 0
+    while k < 9 or t <= NOW:
+        lord, y = SEQ[(i0 + k) % 9]; e = t + timedelta(days=y * YR); mds.append((lord, y, t, e, (i0 + k) % 9)); t = e; k += 1
     def subs(pi, s, total_days):
         r = []; t = s
         for k in range(9):
             lord, y = SEQ[(pi + k) % 9]; e = t + timedelta(days=total_days * y / 120); r.append((lord, t, e, (pi + k) % 9)); t = e
         return r
-    d = lambda x: x.strftime("%Y-%m-%d")
     out["mahadashas"] = [{"lord": l, "start": d(max(s, utc)), "end": d(e)} for l, y, s, e, _ in mds]
     md = next(m for m in mds if m[2] <= NOW < m[3]); ads = subs(md[4], md[2], md[1] * YR)
     ad = next(a for a in ads if a[1] <= NOW < a[2]); pds = subs(ad[3], ad[1], (ad[2] - ad[1]).total_seconds() / 86400)
@@ -69,7 +77,9 @@ def chart(name, utc, lat, lon, local):
     out["antardashas_in_current_md"] = [{"lord": a[0], "start": d(a[1]), "end": d(a[2])} for a in ads]
     out["pratyantardashas_in_current_ad"] = [{"lord": p[0], "start": d(p[1]), "end": d(p[2])} for p in pds]
     # Sade Sati: Saturn in 12th / 1st / 2nd sign from natal Moon
-    m = int(moon // 30); j0 = jd(utc); rows = run("sat", f"{j0:.2f}", f"{j0 + 90*YR:.2f}", 1).splitlines()
+    # scan 90 years from birth, and at least 5 years past the as-of date so the stay holding it is closed
+    m = int(moon // 30); j0 = jd(utc); j1 = max(j0 + 90*YR, jd(NOW) + 5*YR)
+    rows = run("sat", f"{j0:.2f}", f"{j1:.2f}", 1).splitlines()
     ph = {(m - 1) % 12: "rising (12th)", m: "peak (1st)", (m + 1) % 12: "setting (2nd)", (m + 3) % 12: "dhaiya (4th)", (m + 7) % 12: "dhaiya (8th)"}
     segs = []; cur = None
     for ln in rows:
@@ -84,10 +94,35 @@ def chart(name, utc, lat, lon, local):
         if cyc and (datetime.fromisoformat(s["start"]) - datetime.fromisoformat(cyc[-1]["end"])).days < 400: cyc[-1]["end"] = s["end"]
         else: cyc.append({"start": s["start"], "end": s["end"]})
     out["sade_sati_cycles"] = cyc
-    act = [s for s in segs if s["start"] <= d(NOW) < (s["end"] or "9999")]
+    act = [s for s in segs if s["end"] and s["start"] <= d(NOW) < s["end"]]
     out["saturn_status_now"] = act[0]["phase"] if act else "none"
+    st = out["saturn_status_now"]
+    out["profile"] = {  # profile dimensions (docs/modules/jyotish.md) -> values from the keys above
+        "jyotish.lagna": out["lagna"], "jyotish.moon_sign": out["moon_sign"],
+        "jyotish.janma_nakshatra": out["janma_nakshatra"],
+        **{f"jyotish.positions.{n}": v for n, v in out["positions"].items()},
+        "jyotish.mahadasha": out["current"]["mahadasha"], "jyotish.antardasha": out["current"]["antardasha"],
+        "jyotish.pratyantardasha": out["current"]["pratyantardasha"],
+        "jyotish.sade_sati_phase": st if st in ("rising (12th)", "peak (1st)", "setting (2nd)") else "none",
+        "jyotish.dhaiya": st if "dhaiya" in st else "none"}
     return out
-loc = datetime.strptime(A.local, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo(A.tz))
+try:
+    naive = datetime.strptime(A.local, "%Y-%m-%d %H:%M"); TZ = ZoneInfo(A.tz)
+except ValueError:
+    ap.error(f'--local {A.local!r} must be "YYYY-MM-DD HH:MM"')
+except Exception:
+    ap.error(f"--tz {A.tz!r} is not an IANA time zone")
+hm = lambda t: "UTC" + t.strftime("%z")
+loc, loc1 = naive.replace(tzinfo=TZ), naive.replace(tzinfo=TZ, fold=1)
+if loc.utcoffset() != loc1.utcoffset():
+    back = loc.astimezone(ZoneInfo("UTC")).astimezone(TZ).replace(tzinfo=None)
+    off = int(loc.utcoffset().total_seconds())
+    fix = "Etc/GMT{:+d}".format(-off // 3600) if off % 3600 == 0 else "a fixed-offset zone"
+    if back != naive:
+        ap.error(f"--local {A.local} does not exist in {A.tz} (clocks were moved forward); "
+                 f"check the birth time, or give --tz as a fixed offset such as {fix}")
+    ap.error(f"--local {A.local} occurs twice in {A.tz} (clocks were moved back; UTC offsets "
+             f"{hm(loc)} and {hm(loc1)}); give --tz as the fixed offset that was in force, e.g. {fix}")
 utc = loc.astimezone(ZoneInfo("UTC")).replace(tzinfo=None)
 r = chart(A.name, utc, A.lat, A.lon, f"{A.local} {A.tz}")
 if A.out:
