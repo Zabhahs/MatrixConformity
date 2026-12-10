@@ -114,8 +114,6 @@ schema and write-up generator.
   - a **vector of adjacent borderline states**, each weighted by how much it contributes, for
     example anxiety, narcissistic, PTSD / complex-trauma, depressive, dissociative and
     neurodivergent overlap.
-- The weighting must be explicit and inspectable, so the user can see why they landed where
-  they did.
 
 ### 2.6 Anima / Animus Stage
 
@@ -127,7 +125,7 @@ schema and write-up generator.
     spiritual meaning and guidance.
 - **Task:** research and scrape the existing questionnaires for this. No widely validated
   instrument is known, so the likely outcome is a custom item bank (forced-choice and
-  image-association items) built from the literature and labeled *exploratory*.
+  image-association items) built from the literature.
 - **Output:** a stage distribution, not just a single stage, so the profile can show
   transitions between stages.
 
@@ -140,8 +138,6 @@ schema and write-up generator.
   supports evolution over time.
 - **Fidelity metric:** profile resolution grows with module coverage, the number of retakes,
   how consistent the results are with each other, and the confidence of each instrument.
-- Dimensions are linked only through explicit derived views (such as the Borderline composite),
-  never by mixing raw data.
 
 ## 4. Visualizer: "Texture of the Soul"
 
