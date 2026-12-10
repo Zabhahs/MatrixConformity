@@ -6,6 +6,10 @@ Assessment, 93*(1), 84–95. https://doi.org/10.1080/00223891.2010.528484
 
 Items and scoring as listed by EMERGE: https://emerge.ucsd.edu/r_3punmrvubfwa4xc/
 
+The item numbers, the item-to-subscale key and the reverse-scored items (17, 24, 25, 27) below
+are all EMERGE's, which lists the items grouped by subscale; they have not yet been checked
+against the item order and key printed in Reniers et al. (2011).
+
 ## Construct
 
 A 31-item measure of empathy. Its items come from the Interpersonal Reactivity Index, the
