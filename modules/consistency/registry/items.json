@@ -9255,7 +9255,7 @@
    "text": null,
    "label": "Sudden mood shifts",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:139",
+   "source": "docs/modules/borderline.md:150",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9281,7 +9281,7 @@
    "text": null,
    "label": "Attitude about self changes",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:140",
+   "source": "docs/modules/borderline.md:151",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9305,7 +9305,7 @@
    "text": null,
    "label": "Stormy relationships",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:141",
+   "source": "docs/modules/borderline.md:152",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9329,7 +9329,7 @@
    "text": null,
    "label": "Intense moods",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:142",
+   "source": "docs/modules/borderline.md:153",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9353,7 +9353,7 @@
    "text": null,
    "label": "Chronic emptiness",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:143",
+   "source": "docs/modules/borderline.md:154",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9377,7 +9377,7 @@
    "text": null,
    "label": "Let people know they've hurt me",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:144",
+   "source": "docs/modules/borderline.md:155",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9401,7 +9401,7 @@
    "text": null,
    "label": "Steady mood",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:139",
+   "source": "docs/modules/borderline.md:150",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9427,7 +9427,7 @@
    "text": null,
    "label": "Worry about people leaving",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:140",
+   "source": "docs/modules/borderline.md:151",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9451,7 +9451,7 @@
    "text": null,
    "label": "People let me down",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:141",
+   "source": "docs/modules/borderline.md:152",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9475,7 +9475,7 @@
    "text": null,
    "label": "Little control over anger",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:142",
+   "source": "docs/modules/borderline.md:153",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9501,7 +9501,7 @@
    "text": null,
    "label": "Wonder about life",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:143",
+   "source": "docs/modules/borderline.md:154",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9525,7 +9525,7 @@
    "text": null,
    "label": "Rarely lonely",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:144",
+   "source": "docs/modules/borderline.md:155",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9549,7 +9549,7 @@
    "text": null,
    "label": "Do things impulsively",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:139",
+   "source": "docs/modules/borderline.md:150",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9575,7 +9575,7 @@
    "text": null,
    "label": "Happy person",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:140",
+   "source": "docs/modules/borderline.md:151",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9599,7 +9599,7 @@
    "text": null,
    "label": "Can't handle separation",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:141",
+   "source": "docs/modules/borderline.md:152",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9623,7 +9623,7 @@
    "text": null,
    "label": "Mistakes in picking friends",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:142",
+   "source": "docs/modules/borderline.md:153",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9647,7 +9647,7 @@
    "text": null,
    "label": "Hurt self when upset",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:143",
+   "source": "docs/modules/borderline.md:154",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9671,7 +9671,7 @@
    "text": null,
    "label": "Can't express all of anger",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:144",
+   "source": "docs/modules/borderline.md:155",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9695,7 +9695,7 @@
    "text": null,
    "label": "Don't get bored",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:139",
+   "source": "docs/modules/borderline.md:150",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9719,7 +9719,7 @@
    "text": null,
    "label": "Stay friends with people",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:140",
+   "source": "docs/modules/borderline.md:151",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9743,7 +9743,7 @@
    "text": null,
    "label": "Too impulsive",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:141",
+   "source": "docs/modules/borderline.md:152",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9769,7 +9769,7 @@
    "text": null,
    "label": "Spend money easily",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:142",
+   "source": "docs/modules/borderline.md:153",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9795,7 +9795,7 @@
    "text": null,
    "label": "Reckless person",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:143",
+   "source": "docs/modules/borderline.md:154",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
@@ -9819,7 +9819,7 @@
    "text": null,
    "label": "Careful about money",
    "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:144",
+   "source": "docs/modules/borderline.md:155",
    "response_scale": {
     "id": "paibor4",
     "points": 4,
