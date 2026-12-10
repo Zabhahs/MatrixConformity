@@ -13,72 +13,65 @@
 
 - Routing research: [../research/anima-animus-routing.md](../research/anima-animus-routing.md)
   (Jung CW 6, 9i, 9ii, 13; Emma Jung; Hillman; Young-Eisendrath; Colman; Walker; Hopcke;
-  Kulkarni; McKenzie; Marsman; Gullì; Dietze, Schredl & Gisch 2024).
+  Kulkarni; McKenzie; Marsman; Gullì; Taxidis; Goss; Dietze, Schredl & Gisch 2024). Full texts
+  read: Gullì 2014, McKenzie 2016, Taxidis 2024, Goss 2012 (commentary text).
 
 In Jung's model the anima is the contrasexual figure in a man and the animus is the
 contrasexual figure in a woman, and the figure exists to compensate the conscious attitude
 (CW 9ii; CW 6, where the figure's sex follows the conscious attitude). Which figure a subject
-is read on is decided by the routing below, from sex at birth, gender identity, partner
-preference and gender-role compliance. Both spreads are scored for every subject.
+is read on is decided by the routing below, from sex at birth, sex now, gender identity,
+orientation, presentation and the presentation preferred in a partner. Both spreads are scored
+for every subject.
 
 ## Inputs
 
 | Input | Values |
 |---|---|
 | `sex_at_birth` | male, female, intersex, unknown |
+| `sex_now` | male, female, intersex, unknown |
 | `gender_identity` | man, woman, non-binary, unknown |
-| Partner preference | attraction to men (0–1), attraction to women (0–1), or unknown. Sexual attraction; romantic attraction is used when sexual attraction is absent (asexual subjects). |
-| Gender-role compliance | Derived from the polarity self-read (section 2): the signed position of the self-rated polarity toward the pole of the gender identity. Positive = conforming, negative = non-conforming. |
+| `orientation` | heterosexual, homosexual, bisexual, asexual, other, unknown |
+| `presentation` | How the subject presents now: 1 very masculine … 4 neither … 7 very feminine, or unknown |
+| `partner_presentation` | Asked when `orientation` is homosexual or bisexual: the presentation the subject honestly prefers in a partner, on the same 1–7 scale (4 = no preference), or unknown |
 
 ## Routing
 
-The module computes three figure determinations, stores each, and derives the operative figure.
+Each rule below gives a figure from one input. The module evaluates them in order and the
+**operative figure** is the first one that gives an answer. The order runs from the most
+specific evidence of the figure (what the subject seeks in a partner, and how the subject
+carries gender now) to the least specific (sex at birth).
 
-| Determination | Rule |
-|---|---|
-| **Classical** | Opposite of `sex_at_birth`: male → anima, female → animus, intersex or unknown → undetermined. (Jung; Emma Jung; von Franz.) |
-| **Compensatory** | Opposite of the conscious gender position: masculine → anima, feminine → animus, no single position → both. (Jung CW 6 and CW 9ii; Young-Eisendrath; Colman.) |
-| **Eros** | Gender of the desired partner: men → animus, women → anima, both → both (weighted by the two attraction values), none → none. (Walker's Double; Hopcke.) |
+| Step | Rule | Gives | Basis |
+|---|---|---|---|
+| 1 | `partner_presentation` 1–3 → animus; 5–7 → anima; 4 or unknown → no answer | Eros by partner presentation | Walker's Double; Hopcke |
+| 2 | `presentation` 1–3 → anima; 5–7 → animus; 4 or unknown → no answer | Compensatory by presentation | Jung CW 6, CW 9ii |
+| 3 | `orientation` heterosexual or homosexual with `gender_identity` man or woman: desired partners are men → animus, women → anima; otherwise no answer | Eros by partner gender | Walker; Hopcke |
+| 4 | `gender_identity` man → anima; woman → animus; otherwise no answer | Compensatory by identity | Young-Eisendrath; Colman |
+| 5 | `sex_now` male → anima; female → animus; otherwise no answer | By present sex | — |
+| 6 | `sex_at_birth` male → anima; female → animus; otherwise no answer | Classical | Jung; Emma Jung; von Franz; Goss; Gullì |
+| 7 | No step answered | both | — |
 
-**Conscious gender position.** If the self-rated polarity lies outside the neutral band, the
-position is the side it lies on. If it lies inside the band or is missing, the position is the
-gender identity (man → masculine, woman → feminine; non-binary → no single position). If both
-polarity and gender identity are missing, `sex_at_birth` is used and the basis is recorded as
-`sex_at_birth`. The band width is set when the AACS items and norms are in hand.
+Every step's answer is stored, not only the first. If any later step gives the other figure,
+`divergent` is set and the figures that disagree are listed. Both stage spreads are scored for
+every subject; the operative figure decides which spread is primary in the write-up.
 
-**Operative figure.**
-1. Compensatory and eros figures agree → that figure.
-2. Compensatory figure is "both" or undetermined → the eros figure if there is one, otherwise
-   both.
-3. Compensatory and eros figures diverge → the compensatory figure, with the eros figure stored
-   and `divergent` set. *(Proposed, pending owner ratification: the eros-first school, Walker
-   and Hopcke, makes the eros figure operative here; the plural school gives both equal
-   standing.)*
-
-The compensatory figure follows the conscious attitude when compliance crosses the neutral
-band, so a non-conforming subject's compensatory figure flips. *(Proposed, pending owner
-ratification: the identity-anchored school, Young-Eisendrath and Colman, keeps it opposite to
-gender identity and lets compliance change only degree.)*
-
-| Case | Classical | Compensatory | Eros | Operative |
-|---|---|---|---|---|
-| Cis straight man | anima | anima | anima | anima |
-| Cis straight woman | animus | animus | animus | animus |
-| Gay man, conforming | anima | anima | animus | anima (divergent) |
-| Gay man, non-conforming | anima | animus | animus | animus |
-| Lesbian, conforming | animus | animus | anima | animus (divergent) |
-| Lesbian, non-conforming | animus | anima | anima | anima |
-| Bisexual man / woman, conforming | anima / animus | anima / animus | both | anima / animus |
-| Straight trans woman | anima | animus | animus | animus |
-| Lesbian trans woman | anima | animus | anima | animus (divergent) |
-| Straight trans man | animus | anima | anima | anima |
-| Gay trans man | animus | anima | animus | anima (divergent) |
-| Non-binary, polarity in band | by sex at birth | both | by preference | eros figure, or both |
-| Non-binary, polarity outside band | by sex at birth | opposite of polarity side | by preference | compensatory |
-| Intersex | undetermined | by identity / attitude | by preference | compensatory |
-| Asexual and aromantic | by sex at birth | by identity / attitude | none | compensatory |
-| Partner preference unknown | — | — | unknown | compensatory |
-| All inputs unknown | undetermined | undetermined | unknown | both |
+| Case | Step that decides | Operative | Divergent from |
+|---|---|---|---|
+| Straight man, masculine | 2 | anima | — |
+| Straight woman, feminine | 2 | animus | — |
+| Straight man, feminine | 2 | animus | 3, 4, 6 (anima) |
+| Gay man, masculine, prefers masculine partner | 1 | animus | 2, 4, 6 (anima) |
+| Gay man, masculine, prefers feminine partner | 1 | anima | 3 (animus) |
+| Gay man, feminine, prefers masculine partner | 1 | animus | 4, 6 (anima) |
+| Lesbian, feminine, prefers masculine partner | 1 | animus | 3 (anima) |
+| Lesbian, masculine, prefers feminine partner | 1 | anima | 4, 6 (animus) |
+| Bisexual, no partner-presentation preference | 2 | by own presentation | — |
+| Straight trans woman, feminine | 2 | animus | 5 if male, 6 (anima) |
+| Lesbian trans woman, prefers feminine partner | 1 | anima | 2, 4 (animus) |
+| Straight trans man, masculine | 2 | anima | 5 if female, 6 (animus) |
+| Non-binary, presentation 4, no partner preference | 5 or 6 | by sex | — |
+| Asexual | 2, else 4 | by presentation, else identity | — |
+| All inputs unknown | 7 | both | — |
 
 The full case table with sources, and the cases for each unknown input, are in the research
 document.
@@ -134,8 +127,8 @@ negative face is showing.
   observer rating of where a person sits between the masculine and feminine poles.
 
 The polarity read is taken twice: once rated by the subject and once by an observer. The gap
-between the two is stored as its own value. The self-rated polarity, read against the gender
-identity, gives gender-role compliance and the conscious gender position used by the routing.
+between the two is stored as its own value. Routing uses the `presentation` input, not the
+polarity read.
 
 The six item wordings are in the published paper and are not yet in hand.
 
@@ -178,20 +171,23 @@ was found under that name.
 
 ## Profile dimensions
 
-- Inputs: `anima_animus.input.sex_at_birth`, `.gender_identity`, `.attraction.men`,
-  `.attraction.women`
-- `anima_animus.compliance` (signed gender-role compliance; null if polarity or gender identity
-  is missing)
-- `anima_animus.figure.classical` (anima, animus, undetermined)
-- `anima_animus.figure.compensatory` (anima, animus, both, undetermined) and
-  `anima_animus.figure.compensatory_basis` (polarity, gender_identity, sex_at_birth)
-- `anima_animus.figure.eros` (anima, animus, both, none, unknown)
-- `anima_animus.figure.operative` (anima, animus, both)
-- `anima_animus.figure.divergent` (compensatory ≠ eros; null if either is undetermined or
-  unknown)
+- Inputs: `anima_animus.input.sex_at_birth`, `.sex_now`, `.gender_identity`, `.orientation`,
+  `.presentation`, `.partner_presentation`
+- `anima_animus.figure.step.1` … `.step.6` (anima, animus or null: each routing step's answer)
+- `anima_animus.figure.operative` (anima, animus, both) and `anima_animus.figure.basis` (the
+  step that decided)
+- `anima_animus.figure.divergent` (true if any step gave the other figure) and
+  `anima_animus.figure.divergent_steps`
 - `anima_animus.anima.stage.1` … `.stage.4` and `anima_animus.anima.face` (positive or
   negative)
 - `anima_animus.animus.stage.1` … `.stage.4` and `anima_animus.animus.face`
 - `anima_animus.polarity.self`, `anima_animus.polarity.observer`, `anima_animus.polarity.gap`
 - `anima_animus.type.IS`, `.ES`, `.IN`, `.EN`, `.IT`, `.ET`, `.IF`, `.EF`
 - `anima_animus.type.dominant`, `.auxiliary`, `.inferior`
+
+## Symbols
+
+The figures, stages and unions this module scores are held as entries in the
+[Symbol Lexicon](symbols.md): `anima_figure`, `animus_figure`, `syzygy`, `coniunctio`, `rebis`,
+`mixtum_compositum` and the stage sequences. Bindings from `anima_animus.*` dimensions to those
+entries are listed by `python3 symbols.py bound anima_animus` (run from `modules/symbols/`).

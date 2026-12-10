@@ -6,9 +6,21 @@ Assessment, 93*(1), 84–95. https://doi.org/10.1080/00223891.2010.528484
 
 Items and scoring as listed by EMERGE: https://emerge.ucsd.edu/r_3punmrvubfwa4xc/
 
-The item numbers, the item-to-subscale key and the reverse-scored items (17, 24, 25, 27) below
-are all EMERGE's, which lists the items grouped by subscale; they have not yet been checked
-against the item order and key printed in Reniers et al. (2011).
+The item numbers below are EMERGE's, which lists the items grouped by subscale and numbers them
+1–31 in that order. The published form uses a different item order. What independent sources
+establish about the published form:
+
+- Reverse-scored items: one Online Simulation item and three of the four Peripheral
+  Responsivity items (McDonald, UNSW outcome-measure sheet for the QCAE; Queirós et al., 2018,
+  *PLoS ONE* 13(6): e0197755). This matches the key below (17; 24, 25, 27).
+- Published numbering by source scale: items 1–6 come from the Interpersonal Reactivity Index,
+  7–14 from the Empathy subscale of the Impulsiveness-Venturesomeness-Empathy Inventory, 15–29
+  from the Empathy Quotient, 30–31 from the Hogan Empathy Scale (UNSW sheet).
+- In the published numbering Peripheral Responsivity is items 2, 11, 17 and 29, and item 17 is
+  "It is hard for me to see why some things upset people so much" (Queirós et al., 2018). That
+  item is number 27 below.
+
+The full published item order is printed in Reniers et al. (2011), which is not in hand.
 
 ## Construct
 
