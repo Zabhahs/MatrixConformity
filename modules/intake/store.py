@@ -8,6 +8,7 @@ Layout of a store directory:
                                                     (records of kind message, reaction, system, entry)
     synth/<name>/sequence.jsonl, report.json        synthesized sequences (synth.py)
 """
+import mclog
 import json
 import os
 import sqlite3
@@ -81,6 +82,7 @@ class Store:
 
 
 # ------------------------------------------------------------------ ingest
+@mclog.traced("intake.parse", arg=1)
 def ingest(store, paths, source=None, adapter="auto", tz="UTC", opts=None, progress=None):
     db = store.db
     if not source:

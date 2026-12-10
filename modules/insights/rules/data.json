@@ -127,7 +127,7 @@
   ],
   "requires": [],
   "when": "min_confidence() <= T.confidence_low",
-  "when_text": "an observation's confidence low (no formula or range defined)",
+  "when_text": "lowest recorded observation confidence below T.confidence_low (0.5; proposed)",
   "strength": "0.6",
   "says": "Your {=join(names([min_confidence_module()]))} reading carries the lowest confidence in the profile.",
   "do": [

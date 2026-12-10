@@ -63,12 +63,23 @@ class Config:
     jyotish_ephe: str = None
     consistency_decisions: str = None
     borderline_auto: bool = True
+    data_dir: str = None
+    serve_static: bool = True
+    owner_pass_hash: str = None
+    owner_rate: tuple = (5, 900)       # owner access: attempts per window (seconds), per client and x4 overall
+    trust_proxy: bool = False          # read the client address from X-Forwarded-For (behind a proxy)
 
     @classmethod
     def from_env(cls):
+        data = os.environ.get("MC_DATA_DIR") or None  # one directory for every store (a persistent volume)
+        if data:
+            os.makedirs(data, exist_ok=True)
+
+        def path(env, name):
+            return os.environ.get(env) or (os.path.join(data, name) if data else name)
         c = cls(
-            db_path=os.environ.get("MC_DB", "examrunner.sqlite"),
-            profile_db_path=os.environ.get("MC_PROFILE_DB", "profile.sqlite"),
+            db_path=path("MC_DB", "examrunner.sqlite"),
+            profile_db_path=path("MC_PROFILE_DB", "profile.sqlite"),
             host=os.environ.get("MC_HOST", "127.0.0.1"),
             port=int(os.environ.get("MC_PORT", "8750")),
             ui_url=os.environ.get("MC_UI_URL") or None,
@@ -76,7 +87,7 @@ class Config:
             dev_login=_flag("MC_DEV_LOGIN"),
             session_days=int(os.environ.get("MC_SESSION_DAYS", "30")),
             geocoder=os.environ.get("MC_GEOCODER", "geonames"),
-            geonames_db=os.environ.get("MC_GEONAMES_DB", "geonames.sqlite"),
+            geonames_db=path("MC_GEONAMES_DB", "geonames.sqlite"),
             geonames_build=_flag("MC_GEONAMES_BUILD", True),
             geonames_url=os.environ.get("MC_GEONAMES_URL", "https://download.geonames.org/export/dump/"),
             nominatim_url=os.environ.get("NOMINATIM_URL", "https://nominatim.openstreetmap.org"),
@@ -88,8 +99,15 @@ class Config:
             jyotish_ephe=os.environ.get("MC_JYOTISH_EPHE") or None,
             consistency_decisions=os.environ.get("MC_CONSISTENCY_DECISIONS") or None,
             borderline_auto=_flag("MC_BORDERLINE_AUTO", True),
+            data_dir=data,
+            serve_static=_flag("MC_SERVE_UI", True),
+            owner_pass_hash=os.environ.get("MC_OWNER_PASS_HASH") or None,
+            owner_rate=(int(os.environ.get("MC_OWNER_RATE", "5")), int(os.environ.get("MC_OWNER_RATE_WINDOW", "900"))),
+            trust_proxy=_flag("MC_TRUST_PROXY"),
         )
         c.public_url = os.environ.get("MC_PUBLIC_URL", "http://%s:%d" % (c.host, c.port)).rstrip("/")
+        if c.serve_static and not c.ui_url:  # the UI is served here: redirect sign-ins back to it
+            c.ui_url = c.public_url + "/ui/prototype/live.html"
         if os.environ.get("GOOGLE_CLIENT_ID"):
             c.providers["google"] = Provider(
                 id="google", name="Google", client_id=os.environ["GOOGLE_CLIENT_ID"],

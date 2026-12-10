@@ -166,10 +166,12 @@ Two facts the sphere shows that the skybox design does not use:
   directions.
 - **The ecliptic's real tilt.** At this birth the ecliptic stands only 19.5° above the southern
   horizon at its highest (the MC is at altitude 19.2°); skybox.md's frame uses the mean
-  culmination `clamp(90 - |lat|, 20, 80)` = 42.4° for this latitude. The difference is the MC/RAMC
-  that the engine's driver discards (skybox.md section 12, "MC, RAMC or local sidereal time").
-  Astrolog computes it, and the sphere wireframe carries it. Planet latitudes (Moon +1.9°, Venus
-  +2.0°) are also in the wireframe; the skybox draws every graha at latitude 0.
+  culmination `clamp(90 - |lat|, 20, 80)` = 42.4° for this latitude. The difference is the MC/RAMC.
+  The engine now outputs it: the driver prints `MC`, `RAMC` and `Obliquity`, and `jyotish.py`
+  writes them to `jyotish.extra.frame` (`mc_lon`, `ramc_deg`, the MC altitude and the ecliptic
+  tilt; docs/modules/jyotish.md, Frame outputs), checked against Astrolog to the arcminute. Planet
+  latitudes (Moon +1.9°, Venus +2.0°) are in the wireframe and now also in the engine's
+  `ecliptic_lat`; the skybox as specified still draws every graha at latitude 0.
 
 ## 4. Integration routes
 
@@ -248,18 +250,15 @@ Use Astrolog's code as the reference for the geometry, draw in the visualizer's 
 
 - **Chart sphere:** the projection is about 40 lines (`WireSphereLocal`, `WireSphereZodiac`,
   `WireSpherePrime`, `WireSphereMeridian`, xdevice.cpp:2239-2285) plus loops for the great circles
-  and sign wedges (:2327-2466). Inputs: sidereal longitudes (engine), latitude, and the RAMC or
-  local sidereal time, which the engine does not output today (its driver prints only `ascmc[0]`).
-  1-2 days once the RAMC is available; until then the frame can be fitted from the Asc and one
-  other point, as `dw2json.py` does.
+  and sign wedges (:2327-2466). Inputs: sidereal longitudes, latitude and the RAMC, all of which
+  the engine now outputs (`positions`, `ecliptic_lat`, `frame.ramc_deg`). 1-2 days.
 - **South or North Indian chart for the explain view:** a fixed 4x4 grid (South) or diamond
   (North) with grahas listed per sign; well under a day in SVG, fully interactive (hover a graha to
   show its `scene.explain` entry), drawn in the skybox colours.
 - **Fidelity:** whatever is built; no Astrolog look unless imitated. Resolution-free, re-stylable,
   animatable with the scrubber at frame rate.
-- **Constraints:** needs the RAMC (or MC) and graha latitudes for full sphere accuracy; both are
-  available from the Swiss Ephemeris calls the driver already makes (skybox.md section 12 lists
-  them).
+- **Constraints:** needs the RAMC (or MC) and graha latitudes for full sphere accuracy; the
+  driver prints both and the engine writes them to `frame` and `ecliptic_lat`.
 
 ### 4.4 Phone widgets
 
@@ -351,8 +350,8 @@ What it adds:
 - **The real frame.** The sphere is the true celestial sphere at birth: horizon, meridian, prime
   vertical, the ecliptic at its real tilt, grahas at their real latitudes. The skybox, as
   specified, approximates the frame (mean culmination 42.4° here against a true 19.5°; all grahas
-  at latitude 0; lagna forced due east). That accuracy is better fed into the skybox itself (print
-  RAMC and latitudes from the driver) than drawn a second time.
+  at latitude 0; lagna forced due east). That accuracy is better fed into the skybox itself (the
+  driver now prints the RAMC and latitudes and the engine outputs them) than drawn a second time.
 - **A view from outside.** Inside the skybox the person sees the sky; pulled back, the armillary
   shows the whole chart as one object with the soul at its centre, which no dome can (half of a
   dome is always behind the camera or below the horizon). It reads as an instrument, a "soul in

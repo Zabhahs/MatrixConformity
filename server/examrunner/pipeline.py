@@ -13,6 +13,7 @@ import tempfile
 import threading
 import uuid
 
+import mclog
 from consistency import check as ccheck
 from consistency.registry import Registry
 from uprofile.store import Store
@@ -130,10 +131,6 @@ def score_pas(ans, filled, at, prior=None):
     from pas import observe
     sup = pas_supplement_answers(ans)
     inps = []
-    if "pas_wechsler" in ans:
-        w = _plain(ans["pas_wechsler"])
-        form = WECHSLER_FORMS.get(w.pop("form", "WAIS"), "WAIS")
-        inps.append({"kind": "wechsler", "test_form": form, "scores": w, "source": "in_app", "observed_at": at})
     inp = {"kind": "pasq", "source": "in_app", "observed_at": at}
     if filled.get("pasq"):
         inp["primitive"] = {"answers": {i: (a["answer"] if isinstance(a, dict) else a) for i, a in filled["pasq"].items()}}
@@ -147,6 +144,13 @@ def score_pas(ans, filled, at, prior=None):
                         "primitive_poles": poles}
     if "primitive" in inp or "basic" in inp:
         inps.append(inp)
+    # A Wechsler take in the same session is stored last, so it is the current take: it carries
+    # pas.digit_symbol, pas.normal_level and the test form, and outranks a PASQ reading
+    # (docs/modules/pas-scorer.md, "PASQ-derived, below a Wechsler reading").
+    if "pas_wechsler" in ans:
+        w = _plain(ans["pas_wechsler"])
+        form = WECHSLER_FORMS.get(w.pop("form", "WAIS"), "WAIS")
+        inps.append({"kind": "wechsler", "test_form": form, "scores": w, "source": "in_app", "observed_at": at})
     keys_only = not inps
     if keys_only:
         if not sup:
@@ -220,10 +224,18 @@ class Pipeline:
     def run(self, subject, sid, ans, responses, at=None):
         """ans: {exam: {item: {answer, ...}}} (runner ids); responses: consistency format.
         -> {"consistency": result or None, "scored": [modules], "errors": {module: message}}"""
+        with mclog.run(sid), mclog.stage("pipeline.run", inp=ans, subject=subject) as st:
+            res = self._run(subject, sid, ans, responses, at)
+            st.set(out={"scored": res["scored"], "not_scored": sorted(res["errors"])})
+            for m, e in sorted(res["errors"].items()):
+                st.warn("%s: %s" % (m, e))
+            return res
+
+    def _run(self, subject, sid, ans, responses, at=None):
         at = at or now_iso()
         scored, errors, check = [], {}, None
         if responses:
-            check = self.consistency(responses, at)
+            check = mclog.call("pipeline.consistency", self.consistency, responses, at)
             check["observation"]["observation_id"] = "consistency-%s" % sid
             self.store.append(subject, "consistency", _finish(json.loads(json.dumps(check)), "consistency", sid, at))
         filled = (check or {}).get("extra", {}).get("filled_responses", {})
@@ -240,7 +252,7 @@ class Pipeline:
             jobs.append(("anima_animus", lambda: [score_anima_animus(ans, at)]))
         for module, job in jobs:
             try:
-                entries = job()
+                entries = mclog.call("pipeline.score." + module, job)
             except Exception as e:  # one scorer's refusal does not lose the others
                 errors[module] = "%s: %s" % (type(e).__name__, e)
                 continue
@@ -259,7 +271,7 @@ class Pipeline:
         if bl_taken or (self.cfg.borderline_auto and scored and self._has(subject, "borderline")):
             try:
                 snap = self.store.snapshot(subject, None, strict=False) or {"as_of": at[:10], "modules": {}}
-                mod = score_borderline(ans, snap, at)
+                mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at)
                 self.store.append(subject, "borderline", _finish(mod, "borderline", sid, at))
                 scored.append("borderline")
             except Exception as e:
@@ -284,6 +296,7 @@ class Pipeline:
         snap = self.store.snapshot(subject, None, strict=False)
         return bool(snap and module in snap.get("modules", {}))
 
+    @mclog.traced("pipeline.explain", arg=None, inp=lambda a, k: {"divergence": a[4] if len(a) > 4 else None})
     def explain(self, subject, sid, check, div_id, text, n):
         res = ccheck.explain(check, div_id, text)
         doc = json.loads(json.dumps(res))
@@ -292,6 +305,7 @@ class Pipeline:
         return res
 
     # ---- birth data -> subject.* and Jyotish -------------------------------------------------------
+    @mclog.traced("pipeline.birth", arg=None, inp=lambda a, k: {"time_known": bool(a[2].get("time")) if len(a) > 2 else None})
     def birth(self, subject, b):
         at = now_iso()
         vals = {"subject.birth.date": b["date"], "subject.birth.place": b["place_name"],

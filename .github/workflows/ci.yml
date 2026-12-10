@@ -134,3 +134,14 @@ jobs:
           for q in ("Springfield, MA", "London, Ontario", "Köln", "sao paulo"):
               print(q, "->", top(q)["name"])
           PY
+      - name: Logging on (every stage summarised; outputs unchanged)
+        env:
+          MC_LOG_LEVEL: DEBUG
+          MC_LOG_FILE: ${{ runner.temp }}/mc-log.jsonl
+        run: |
+          (cd modules && for s in consistency qcae soir raadsr anima_animus pas borderline descent insights writeup visualizer/resolver; do python -m unittest discover -s $s/tests -t . || exit 1; done)
+          (cd modules/profile && python -m unittest discover -s uprofile/tests -t .)
+          (cd server && python -m unittest discover -s tests -t .)
+          python -c "import json,sys; n=sum(1 for l in open(sys.argv[1]) if json.loads(l)['stage']); print(n, 'log records')" "$RUNNER_TEMP/mc-log.jsonl"
+      - name: Docker image builds (server/Dockerfile, without the GeoNames download)
+        run: docker build -f server/Dockerfile --build-arg GEONAMES=0 -t matrixconformity:ci .

@@ -1,5 +1,6 @@
 """Build the `modules.soir` block of a profile snapshot
 (modules/visualizer/schema/profile.schema.json): observation, values, extra."""
+import mclog
 import json
 import os
 from datetime import datetime, timezone
@@ -33,6 +34,7 @@ def _now():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+@mclog.traced("soir.score")
 def build(inp, aggregation=None, form=None, rulings_path=config.RULINGS_PATH, schema_path=SCHEMA_PATH):
     """Score one input document (format: docs/modules/soir-scorer.md) into a module block."""
     if not isinstance(inp, dict) or not isinstance(inp.get("responses"), dict):

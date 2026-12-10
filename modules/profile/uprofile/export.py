@@ -9,6 +9,12 @@ The export is the store side of the descent (docs/audit/architecture-council/res
 the Tiferet relay and the Yesod gather are pure functions over this snapshot and are not built
 here. Malkhut namespaces (insights) are never exported as sources.
 """
+try:
+    import mclog
+except ImportError:  # run from outside modules/ (mclog.py lives there)
+    import os as _os, sys as _sys
+    _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", ".."))
+    import mclog
 import json
 import re
 from datetime import datetime, timezone
@@ -226,6 +232,7 @@ def _obs(conn, r, reg, report, key=None):
     return d
 
 
+@mclog.traced("profile.export", arg=None)
 def export(conn, subject=None, as_of=None, snapshot=None, strict=True, save=False, validate_output=True,
            pre_ruling_names=False):
     """build() plus optional save and schema validation. -> (snapshot, report)."""

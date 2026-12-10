@@ -655,7 +655,7 @@ Saturn–Mars–Saturn, Sade Sati setting.
 (synthetic): a straight man, presentation 3; steps 2-6 anima, step 1 null; operative anima,
 decided at step 2 (compensatory); not divergent; anima spread [0.15, 0.45, 0.30, 0.10], positive
 face; polarity self 22/60, observer 19/60, gap 3/60; inferior IF scored 41/100. Clarity from
-`clarity-and-scene.md` 2.9 case 3: anima_animus 0.772, jyotish 0.847, curve 0.962.
+`clarity-and-scene.md` 2.9 case 3: anima_animus 0.772, jyotish 0.847, curve 0.961.
 
 **Determinations:**
 
@@ -715,7 +715,7 @@ down at its feet.
 | `familiar.behaviour` | facing |
 | `familiar.attention` | 0.725 |
 | `familiar.gaze` | soul |
-| `familiar.clarity` | 0.871 |
+| `familiar.clarity` | 0.870 |
 | `familiar.resolution` | 0.89 |
 | `familiar.visibility` | 0.909 |
 | `familiar.triangle_budget` | 352 |

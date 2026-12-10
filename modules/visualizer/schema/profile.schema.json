@@ -356,15 +356,27 @@
                   "description": "The full PAS formula string, e.g. 15(EccFucAcc). Key name proposed here; the module document names the value but not the key."
                 },
                 "pas.ei.compensation_state": {
-                  "enum": ["none", "suppressed", "repressed"],
+                  "enum": [
+                    "none",
+                    "suppressed",
+                    "repressed"
+                  ],
                   "description": "How the E-I compensation is held, from the pasqbs supplement (draft; key and scoring proposed, docs/modules/pas-scorer.md)."
                 },
                 "pas.rf.compensation_state": {
-                  "enum": ["none", "suppressed", "repressed"],
+                  "enum": [
+                    "none",
+                    "suppressed",
+                    "repressed"
+                  ],
                   "description": "How the R-F compensation is held, from the pasqbs supplement (draft; key and scoring proposed)."
                 },
                 "pas.au.compensation_state": {
-                  "enum": ["none", "suppressed", "repressed"],
+                  "enum": [
+                    "none",
+                    "suppressed",
+                    "repressed"
+                  ],
                   "description": "How the A-U compensation is held, from the pasqbs supplement (draft; key and scoring proposed)."
                 },
                 "pas.contact_stability": {
@@ -1087,7 +1099,85 @@
         },
         "subject": {
           "type": "object",
-          "description": "Open. Keter: the subject's own inputs (subject.*, e.g. subject.birth.date), relayed by Bet, Resh and Tav (modules/structure/tree.json ruling.routes; docs/audit/architecture-council/resolution.md section 2). Proposed."
+          "description": "Keter: the subject's own inputs (subject.*), relayed by Bet, Resh and Tav (modules/structure/tree.json ruling.routes; docs/audit/architecture-council/resolution.md section 2). The subject.birth.* keys the exam runner writes are typed below; other subject.* keys stay open. Proposed.",
+          "properties": {
+            "values": {
+              "type": "object",
+              "properties": {
+                "subject.birth.date": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Birth date, YYYY-MM-DD, as entered. server/examrunner (birth data: PUT /api/me/birth; docs/modules/server.md)"
+                },
+                "subject.birth.time": {
+                  "type": "string",
+                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$",
+                  "description": "Local clock time of birth, HH:MM. Absent when unknown. server/examrunner (birth data: PUT /api/me/birth; docs/modules/server.md)"
+                },
+                "subject.birth.time_uncertainty_min": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "The subject's stated uncertainty of the birth time, in minutes."
+                },
+                "subject.birth.place": {
+                  "type": "string",
+                  "description": "Birth place name as the geocoder returned it."
+                },
+                "subject.birth.lat": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90,
+                  "description": "Birth latitude, degrees north."
+                },
+                "subject.birth.lon": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180,
+                  "description": "Birth longitude, degrees east."
+                },
+                "subject.birth.tz": {
+                  "type": "string",
+                  "description": "IANA time zone of the birth place (or the fixed offset applied, UTC±HH:MM)."
+                },
+                "subject.birth.geonameid": {
+                  "type": "integer",
+                  "description": "GeoNames id of the birth place (local GeoNames cities1000 geocoder)."
+                },
+                "subject.birth.utc": {
+                  "type": "string",
+                  "description": "Birth moment in UTC, YYYY-MM-DDTHH:MMZ, from the local time and the zone (server/examrunner/birthtime.py)."
+                },
+                "subject.birth.utc_offset": {
+                  "type": "string",
+                  "pattern": "^(UTC)?[+-][0-9]{2}:[0-9]{2}$",
+                  "description": "UTC offset applied at birth, ±HH:MM."
+                },
+                "subject.birth.offset_source": {
+                  "enum": [
+                    "tzdb",
+                    "tzdb_fold",
+                    "manual"
+                  ],
+                  "description": "Where the offset came from: the tz database, the tz database with a chosen fold for an ambiguous time, or entered by the subject."
+                },
+                "subject.birth.time_check": {
+                  "enum": [
+                    "ok",
+                    "ambiguous",
+                    "nonexistent",
+                    "manual"
+                  ],
+                  "description": "The tz database's reading of the local time: ok, ambiguous (repeated hour), nonexistent (skipped hour), or manual offset."
+                }
+              }
+            },
+            "key_meta": {
+              "type": "object",
+              "propertyNames": {
+                "pattern": "^subject\\."
+              }
+            }
+          }
         },
         "journal": {
           "type": "object",

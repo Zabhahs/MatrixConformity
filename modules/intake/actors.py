@@ -15,6 +15,7 @@ Matching: a qualified "<source>:<identity>" entry wins; otherwise a bare entry m
 normalized key (phone digits, lower-cased email, case-folded name) equals the identity's or its
 display name's key. resolve proposes a map for the operator to confirm.
 """
+import mclog
 import json
 import re
 
@@ -114,6 +115,7 @@ def load_map(path):
     return normalize_map(data)
 
 
+@mclog.traced("intake.normalize", inp=lambda a, k: {"n": len(a[0]) if a and hasattr(a[0], "__len__") else 0}, out=lambda r: {"actors": len(r.get("actors") or {})})
 def normalize_map(data):
     actors = data.get("actors", data) if isinstance(data, dict) else {}
     out = {}
@@ -153,6 +155,7 @@ def _resolver(amap, sources):
     return resolve
 
 
+@mclog.traced("intake.normalize.apply", inp=lambda a, k: {"actors": len((a[1] or {}).get("actors") or {}) if len(a) > 1 else 0})
 def apply_map(store, amap):
     store.kv_set("actor_map", amap)
     apply_stored(store)
@@ -190,6 +193,7 @@ def _digits(s):
     return re.sub(r"\D", "", s or "")
 
 
+@mclog.traced("intake.normalize.resolve", arg=None, out=lambda r: {"actors": len(r.get("actors") or {}), "evidence": len(r.get("evidence") or [])})
 def resolve(store, window=180, min_shared=2, min_len=8):
     """Propose actor groups. Returns {"actors": {...}, "evidence": [...]} for the operator to confirm."""
     db = store.db

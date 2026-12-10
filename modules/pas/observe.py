@@ -1,4 +1,5 @@
 """Build observations in the shape of modules/visualizer/schema/profile.schema.json (modules.pas)."""
+import mclog
 import datetime
 import json
 import os
@@ -179,6 +180,7 @@ def from_pasq(inp, key_path=None):
     return out
 
 
+@mclog.traced("pas.score")
 def score(inp, key_path=None):
     kind = inp.get("kind") or ("wechsler" if "scores" in inp else "pasq")
     if kind not in ("wechsler", "pasq"):

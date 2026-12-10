@@ -117,6 +117,27 @@ python3 jyotish.py --ephe /path/to/astrofait --name A --local "1990-01-01 12:00"
     --tz America/Los_Angeles --lat 47.6 --lon -122.3 --out a.json
 ```
 
+`--local` is the birth date and time on the local clock, `"YYYY-MM-DD HH:MM"`. `--tz` is either an
+IANA zone name (`America/Los_Angeles`) or the fixed UTC offset in force at the birth, written
+`UTC±HH:MM` (`UTC+05:30`, `UTC-08:00`; `UTC-8`, `+05:30` and a `GMT` prefix are also read;
+`parse_tz`). An offset is applied as given, with no tz database lookup: use it for a birth before
+the zone's recorded history, or to settle a time the tz database cannot place. `--asof` (default
+today) takes a date or an ISO date-time with an offset, which is compared in UTC.
+
+`resolve_local(naive, tz)` turns the local clock time into UTC through the tz database and
+returns `{"status", "candidates"}`, each candidate `{fold, utc, offset}`:
+
+| status | When | Candidates | The command line |
+|---|---|---|---|
+| `ok` | the time occurred once | one | uses it |
+| `ambiguous` | the clocks were moved back and the time occurred twice | two, earlier (fold 0) first | refuses, naming both UTC offsets; give `--tz` as the offset that was in force |
+| `nonexistent` | the clocks were moved forward over it | the readings under the offset before (fold 0) and after (fold 1) the change, and `shifted_local`, the wall time it is usually taken to mean | refuses, naming `shifted_local`; check the birth time or give `--tz` as the offset |
+
+The exam runner (`server/examrunner/birthtime.py`) uses the same reading to store
+`subject.birth.utc`, `utc_offset`, `offset_source` (`tzdb`, `tzdb_fold`, `manual`) and
+`time_check` (`ok`, `ambiguous`, `nonexistent`, `manual`), and passes the engine the offset the
+subject chose when the time is ambiguous.
+
 Without an AstroFAIT build, `--drv stub/drv_stub.py` replays driver output recorded from a real
 build for the three charts in `stub/fixtures.json` (Saturn interpolated from 10-day samples, so
 transit dates can differ from a real run by a few days). The tests use it:

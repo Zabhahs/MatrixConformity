@@ -207,7 +207,9 @@ the value used (the source module's value, the fixed value, or none), under
 
 `borderline.coordinate`, `borderline.dsm.1` … `borderline.dsm.9`, `borderline.dsm.count`,
 `borderline.ampd.*`, `borderline.icd11.*`, `borderline.cptsd.*`, `borderline.bollas.*`, `borderline.features.*`,
-`borderline.states.*`, `borderline.sexual_avoidance`, `borderline.feeds.<feed ID>.state`, `borderline.feeds.<feed ID>.value`
+`borderline.states.*`, `borderline.sexual_avoidance`, `borderline.feeds.<feed ID>.state`, `borderline.feeds.<feed ID>.value`,
+`borderline.flags.self_harm_positive` (true when `dcs.5a` or `dcs.5b` is answered at or above the
+threshold; raised in the analysis phase, owner decision 2026-12-10; docs/modules/borderline-scorer.md section 7)
 
 ## Decisions council rulings (proposed)
 

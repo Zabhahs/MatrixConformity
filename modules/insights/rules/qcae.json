@@ -351,7 +351,7 @@
    "qcae.perspective_taking"
   ],
   "when": "item_mean(qcae.emotion_contagion) >= T.qcae_item_high and abs(delta(qcae.perspective_taking)) >= T.qcae_pt_instability",
-  "when_text": "Emotion Contagion items average 3 or more and Perspective Taking varies between takes by the (undefined) instability amount",
+  "when_text": "Emotion Contagion items average 3 or more and Perspective Taking moved by at least T.qcae_pt_instability (3 points) since the previous take (proposed)",
   "strength": "frac(qcae.emotion_contagion)",
   "says": "You catch others' feelings strongly, and your perspective taking shifts from one take to the next: OBJECTIVE's borderline signature, high contagion with unstable perspective taking.",
   "do": [

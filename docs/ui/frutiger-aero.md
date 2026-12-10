@@ -608,12 +608,12 @@ would read as settled.
   QCAE 7 / RAADS-R 68 as `ask_once` and the rest as `ask_both` to show both behaviours.
 - **Missing instruments**: AACS wordings and sign convention, SL-TDI, the anima/animus stage item
   bank, PAI-BOR wordings, PASQ basic and contact levels, and the PASQ scoring key.
-- **Snapshot history**: only the latest total (0.757) and the Jyotish-only total (0.089) are
+- **Snapshot history**: only the latest total (0.755) and the Jyotish-only total (0.089) are
   worked in the documents; the totals at earlier snapshots on the scrubber (and so the stage
   shown for each, and the "up from shake off" change) are placeholders.
 - **Write-up templates**: topics are listed in OBJECTIVE section 5; no wording or template exists.
   The prototype's sentences are built from the sample's values.
-- **Insights**: 39 rules are blocked until a module defines a value (the engine's `blocked` list),
+- **Insights**: 7 rules are blocked until a module defines a value (the engine's `blocked` list; docs/modules/insights.md 11.4),
   so some readings cannot appear yet.
 - **The real renderer**: the viewport is a 2D stand-in; the visualizer's scene contract, maps and
   shaders (`docs/visualizer/*.md`, `modules/visualizer/`) are not implemented. Loop export with

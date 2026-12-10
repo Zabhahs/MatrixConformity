@@ -32,9 +32,12 @@ def sample(name):
 
 
 def chart_a(snapshot):
-    """The sample's Jyotish block with the engine's full positions (chart A of docs/index/jyotish-and-tools.md)."""
+    """The sample's Jyotish block with the engine's full positions (chart A of docs/index/jyotish-and-tools.md),
+    as profile values (jyotish.positions.<point>), the form the profile store writes."""
     s = copy.deepcopy(snapshot)
-    s["modules"]["jyotish"].setdefault("extra", {})["positions"] = load(os.path.join(FIX, "chart_a_positions.json"))["positions"]
+    vals = s["modules"]["jyotish"]["values"]
+    for point, p in load(os.path.join(FIX, "chart_a_positions.json"))["positions"].items():
+        vals["jyotish.positions." + point] = p
     return s
 
 
@@ -78,9 +81,11 @@ class Samples(unittest.TestCase):
         self.assertGreater(jy["right_leg"], jy["belly"])
 
     def test_clarity_case_3(self):
+        """docs/visualizer/clarity-and-scene.md 2.9 case 3, amended values (cross-checks counted once)."""
         c = self.full["clarity"]
-        for m, v in (("jyotish", 0.847), ("pas", 0.761), ("soir", 0.813), ("anima_animus", 0.772),
-                     ("journal", 0.662), ("borderline", 0.553)):
+        self.assertAlmostEqual(c["total"], 0.755, delta=0.0015)
+        for m, v in (("jyotish", 0.847), ("pas", 0.761), ("qcae", 0.795), ("raadsr", 0.840), ("soir", 0.813),
+                     ("anima_animus", 0.772), ("journal", 0.662), ("borderline", 0.553)):
             self.assertAlmostEqual(c[m], v, delta=0.0015, msg=m)
         self.assertEqual(c["emergence_name"], "figure")
         for z in ZONES:
@@ -125,8 +130,8 @@ class Samples(unittest.TestCase):
         self.assertEqual({k: f["unit"][k] for k in ("kind", "nakshatra", "pada", "sign")},
                          {"kind": "seventh", "nakshatra": "Chitra", "pada": 1, "sign": "Kanya"})
         self.assertAlmostEqual(f["unit"]["lon"], 174.4883, places=3)
-        # clarity, resolution, visibility: the doc's 0.871 / 0.89 / 0.909 predate the cross-check amendment
-        self.assertAlmostEqual(f["clarity"], 0.871, delta=0.002)
+        # clarity, resolution, visibility as in docs/visualizer/familiar.md (amended values, cross-checks counted once)
+        self.assertAlmostEqual(f["clarity"], 0.870, delta=0.001)
         self.assertAlmostEqual(f["visibility"], 0.909, delta=0.002)
 
     def test_familiar_jyotish_only(self):

@@ -2,9 +2,12 @@
 
 An HTTP API that the UI prototype (`ui/prototype`) can drive: sign-in, birth data, exams with
 ask-once and split responses, scoring into the Universal Profile, and the outputs (insights,
-write-up, JSON export). Status: proposed.
+write-up, JSON export). It also serves the prototype's live mode and the soul renderer from the
+same origin, so one process is the whole app (§11). Status: proposed.
 
 ```sh
+./server/run.sh                                     # the whole app: http://127.0.0.1:8750/ (§11)
+./server/run.sh --offline                           # the same on the ~100-place GeoNames fixture, no download
 cd server
 pip install -r requirements.txt
 MC_DEV_LOGIN=1 python3 -m examrunner serve          # http://127.0.0.1:8750; first start builds geonames.sqlite (§4.1)
@@ -38,9 +41,15 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 |---|---|---|
 | `MC_HOST`, `MC_PORT` | `127.0.0.1`, `8750` | listen address |
 | `MC_PUBLIC_URL` | `http://host:port` | base of the default redirect URIs |
+| `MC_DATA_DIR` | unset | one directory for every store; the three file defaults below are put in it (a persistent volume in deployment) |
 | `MC_DB` | `examrunner.sqlite` | the runner's store: accounts, sign-in sessions, birth data, exam sessions, answers |
 | `MC_PROFILE_DB` | `profile.sqlite` | the Universal Profile store (`modules/profile`) |
-| `MC_UI_URL` | unset | after a redirect sign-in, send the browser to `MC_UI_URL#token=…`; unset: the callback answers JSON |
+| `MC_UI_URL` | the live UI when `MC_SERVE_UI` is on | after a redirect sign-in, send the browser to `MC_UI_URL#token=…`; unset and no UI served: the callback answers JSON |
+| `MC_SERVE_UI` | on | serve `ui/prototype` and the renderer from this origin (§11) |
+| `MC_OWNER_PASS_HASH` | unset | enables owner access (§3.1): the value `python -m examrunner owner-hash` prints |
+| `MC_OWNER_RATE`, `MC_OWNER_RATE_WINDOW` | `5`, `900` | owner access attempts allowed per client address per window (seconds); four times that overall |
+| `MC_TRUST_PROXY` | off | `1`: take the client address from `X-Forwarded-For` (behind a reverse proxy) |
+| `MC_LOG_LEVEL`, `MC_LOG_FILE`, `MC_LOG_DEBUG` | `INFO` for `serve`, `stderr`, off | structured logs (docs/modules/logging.md) |
 | `MC_CORS_ORIGINS` | none | comma-separated origins allowed to call the API from a browser (`*` for any) |
 | `MC_SESSION_DAYS` | 30 | sign-in session lifetime |
 | `MC_DEV_LOGIN` | off | `1` enables `POST /api/auth/dev` (no provider; for local work and CI) |
@@ -79,6 +88,24 @@ Google OAuth and Sign in with Apple, both OpenID Connect (owner decision).
 - `POST /api/auth/dev {subject}` exists only with `MC_DEV_LOGIN=1`; otherwise 404, and it is not
   listed in `/api/auth/providers`.
 - Sessions: a random bearer token, stored as its SHA-256.
+
+### 3.1 Owner access (early testing)
+
+A passphrase sign-in for the owner before Google and Apple credentials exist. Separate from
+`MC_DEV_LOGIN`.
+
+- Enabled only when `MC_OWNER_PASS_HASH` is set; otherwise `POST /api/auth/owner` is 404 and it is
+  not listed in `/api/auth/providers`. A malformed value stops the server at start.
+- `python -m examrunner owner-hash` reads the passphrase (twice, hidden; or one line on stdin) and
+  prints `pbkdf2_sha256$600000$<salt>$<hash>` (PBKDF2-HMAC-SHA256, 16-byte random salt). The
+  passphrase is not stored anywhere.
+- `POST /api/auth/owner {passphrase}` → `{token, account}` as the other sign-ins; the account is
+  keyed by `(owner, owner)`. The derived key is compared with `hmac.compare_digest`.
+- Rate limit (in memory, `examrunner/owner.py`): `MC_OWNER_RATE` attempts per client address per
+  `MC_OWNER_RATE_WINDOW` seconds, and four times that across all clients; every attempt counts.
+  Over the limit: `429 {error, retry_after}` with a `Retry-After` header, before the hash is computed.
+- Each attempt is logged as `server.auth.owner` with `outcome` (`ok`, `refused`, `rate_limited`),
+  never the passphrase.
 
 ## 4. Birth data
 
@@ -193,6 +220,8 @@ Screens get words. The JSON export may carry scores (owner decision).
 | `GET /api/me/insights` | the insights engine on the gathered profile: title, group, text, actions, timing, symbols, unlock counts. No strength, rank, fidelity, inputs or basis |
 | `GET /api/me/writeup[?format=md\|html]` | the write-up (`modules/writeup`) as JSON blocks, Markdown or HTML |
 | `GET /api/me/export` | everything: the profile snapshot (schema-valid) and the loose one, the full insights result, the write-up, birth data and every answer |
+| `GET /api/me/scene` | the soul viewport's scene: `visualizer.resolver.resolve` on the schema-valid snapshot, without its `explain` and `unresolved` lists. Render parameters for the renderer, not text for the screen |
+| `GET /healthz` | `{ok, db, profile_db}`: both stores answer; 503 when one does not. No sign-in |
 
 `?as_of=YYYY-MM-DD` reads the profile as of that date. Outputs read the profile through the Yesod
 gather (`descent.descend()` via `writeup.source.gather`). The gather input is the store's loose
@@ -212,6 +241,14 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   manual offset to the engine, the stored `subject.birth.*` keys).
 - `test_e2e.py`: over a real socket: dev login → birth data (static geocoder, Jyotish stub) →
   the full QCAE → profile → insights → write-up (JSON, Markdown, HTML) → export.
+- `test_e2e.py` `LiveUI`: the calls `ui/prototype/js/live.js` makes, in its order: the UI, the
+  renderer and the shaders served from the same origin with JavaScript MIME types, path traversal
+  refused, `/healthz`; owner access (dev login off) → `/api/me` → place search and a chosen
+  candidate → birth data → exam list → QCAE and SOI-R in one session with a skip → finish →
+  divergence follow-ups (no percentages) and an explanation → insights, write-up (JSON, Markdown),
+  scene (no `explain`), profile, export → logout. Then the owner rate limit (429 even with the
+  right passphrase, `Retry-After`) and the log file (stages present, run ids, no personal data).
+- `test_logging.py`: the logging helper (docs/modules/logging.md).
 - `test_pipeline.py`: all nine exams scored into the store, ask-once, divergence follow-up and
   explanation, the self-harm items, answer checks, retakes, account isolation.
 
@@ -236,3 +273,52 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
 2. `pasqbs` and `pasqc` are scored by `modules/pas/supplement.py` (proposed scoring; decisions in
    `docs/modules/pas-scorer.md`, PASQ supplements).
 3. Default geocoder: local GeoNames (owner decision); Nominatim and Google remain as fallbacks.
+
+## 11. The whole app: live UI and deployment
+
+**One command, locally:** `./server/run.sh` (from the repository root), then open
+http://127.0.0.1:8750/. It installs `requirements.txt` when a package is missing, keeps every store
+in `server/data/` (`MC_DATA_DIR`), enables the development login (`MC_DEV_LOGIN=1`; set it to `0`
+and set `MC_OWNER_PASS_HASH` to use owner access instead), and on first start downloads and builds
+the GeoNames database (`--offline` uses the test fixture instead). Any variable already set wins.
+Without `MC_JYOTISH_DRV` and `MC_JYOTISH_EPHE` birth data is stored but no chart is computed; the
+real driver needs the Swiss Ephemeris files (`docs/modules/jyotish.md`).
+
+**Same origin.** With `MC_SERVE_UI` on, `GET /` redirects to `/ui/prototype/live.html`; the server
+serves `ui/prototype/` and `modules/visualizer/{renderer,shaders}/` under the same URL paths as in
+the repository, so the prototype's relative path to the renderer holds. Nothing else is served;
+`..` and anything outside those folders is 404. No CORS setting is needed.
+
+**Live mode** (`ui/prototype/live.html`, `js/live.js`; the demo `index.html` is unchanged and links
+to it): sign-in (Google and Apple when configured, owner access, the development login when on),
+birth data with the GeoNames place search (candidates as you type; a GeoNames candidate is sent as
+`{geonameid}`, a vendor geocoder's as `{query: name}`; the repeated-hour question when the server
+answers 409), the exam list, the runner (one question at a time, option buttons or a typed answer,
+"I don't know" where allowed, the split part B, skip; questions answered once are not asked again),
+the divergence text boxes after finish, then insights, the write-up (Markdown and HTML downloads),
+the soul viewport (`/api/me/scene` through `window.Soul.embedRenderer`, `ui/prototype/js/soul.js`)
+and profile and export (the JSON download). No score is shown; the export file carries them.
+The bearer token is kept in `localStorage`; a redirect sign-in returns it as `#token=…`.
+
+**Deployment.** `server/Dockerfile`, built from the repository root:
+
+```sh
+docker build -f server/Dockerfile -t matrixconformity .
+docker run -p 8750:8750 -v mc-data:/data -e MC_PUBLIC_URL=https://app.example \
+  -e MC_OWNER_PASS_HASH='pbkdf2_sha256$600000$…' matrixconformity
+```
+
+The image listens on `0.0.0.0:8750`, keeps both stores in `/data` (`MC_DATA_DIR`; mount a
+persistent volume), has the GeoNames cities1000 database built in (`--build-arg GEONAMES=0` skips
+it), logs JSON lines at INFO to stderr, runs as an unprivileged user and checks `/healthz`. Set
+`MC_PUBLIC_URL` to the public origin (the OAuth redirect URIs and the post-sign-in redirect are
+built from it), `MC_TRUST_PROXY=1` behind a reverse proxy that sets `X-Forwarded-For`, and the
+Google and Apple variables (§2) once those credentials exist. TLS is the proxy's or the platform's.
+
+**Storage: SQLite on a persistent volume (decision, proposed).** A PostgreSQL option is not cheap
+today: the profile store's migrations render to PostgreSQL DDL (`python3 -m uprofile schema
+--dialect postgres`), but both stores run on the `sqlite3` API (`?` placeholders, `executescript`,
+`INSERT OR REPLACE`, `PRAGMA`, `sqlite3.Row`) and the place search on SQLite FTS5. Moving needs a
+small connection layer in `uprofile/db.py` and `examrunner/db.py` and a PostgreSQL driver. Until
+then: one instance (the stores are files with in-process locks), `/data` on a volume, backups by
+copying the files (`sqlite3 … ".backup"`).

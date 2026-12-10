@@ -143,13 +143,14 @@ here prints it to one decimal, as the decisions council ruled.
   **proposed**). With fewer than 12 answered, s = 12 × compensated / answered and the bands
   are read at the half-points (**proposed**).
 
-### Symbols the schema does not list yet
+### Symbols and the schema
 
-The profile schema's enums have no `o` for compensation and no `X`/`Y`/`Z` for primitives.
-The scorer reads the enums from the schema at run time: a symbol the schema lists goes into
-`values`; one it does not is held in `extra.pending_symbols` (for example
-`{"pas.ei.compensation": "o"}`) so the observation stays valid. The formula string always
-carries it. Once the schema lists `o`, it moves into `values` with no change here.
+The profile schema lists `o` in the compensation enums and `X` / `Y` / `Z` in the primitive
+enums, so both go into `values`. The scorer reads the enums from the schema at run time: a
+symbol a future schema does not list is held in `extra.pending_symbols` (for example
+`{"pas.ei.compensation": "o"}`) so the observation stays valid; the formula string always
+carries it. With the instruments key no `X` / `Y` / `Z` arises (PASF's tie goes to the first
+pole); the provisional key can still give them.
 
 ### PASQ formula
 
@@ -172,7 +173,11 @@ Two layouts are read:
   `dimension` `EI`/`RF`/`AU`/`HL`, Primitive `poles`, Basic `position`, `primitive_pole`,
   `options_read` (`u`/`c`), and `basic.scoring_rule.bands` as count ranges. It is in the
   repository and is the key in use. It reads every item the same way as the provisional key
-  (a test checks this). Its status is `proposed`.
+  (a test checks this). Its status is `probed`: the option poles, dimensions, the Primitive
+  cut-off (n ≥ 8 of 20) and the Basic bands (u 0-5, o 6, c 7-12) were measured against PASF's
+  live scorer (125 requests, 2026-12-10, `docs/instruments/pasq-key.md` §2-3 and §7). H/L
+  bands and any dependence on demographics stay open: probing has ended (owner decision
+  2026-12-10), so they will not be measured that way.
 - **The scorer's own layout** (`data/pasq_key_provisional.json`): `primitive.items` keyed by
   item number `{dimension, a, b}`, `plus_at`, `tie_symbol`; `basic.items` keyed by position
   `{dimension, compensated}` or `{dimension, by_pole: {E: "b", I: "b"}}`, `bands` as
@@ -216,8 +221,6 @@ fallback reason), `primitive` and `basic` counts, `basic_primitive_poles`,
 
 ## Open for the owner
 
-- Add `o` to the compensation enum (and `X`/`Y`/`Z` to the primitive enums) in the profile
-  schema. Until then they wait in `extra.pending_symbols` (TODO.md §2 asks the same).
 - Note b's replacement symbol (`c` here) and note a's "3 points below" read as exactly −3.
 - PASQ `+` threshold (0.75; PASF shows none), partial-answer band scaling, the `?` formula convention, and the
   PASQ confidence base (0.3).

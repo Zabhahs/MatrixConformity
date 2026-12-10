@@ -2935,6 +2935,130 @@
    "retest": "none",
    "status": "sourced",
    "source": "docs/modules/symbols.md 4"
+  },
+  {
+   "key": "subject.birth.date",
+   "type": "text",
+   "unit": "date YYYY-MM-DD",
+   "aggregation": "as entered",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.time",
+   "type": "text",
+   "unit": "local clock time HH:MM",
+   "aggregation": "as entered; absent when unknown",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.time_uncertainty_min",
+   "type": "number",
+   "min": 0,
+   "unit": "minutes",
+   "aggregation": "as entered",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.place",
+   "type": "text",
+   "unit": "place name",
+   "aggregation": "geocoder result",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.lat",
+   "type": "number",
+   "min": -90,
+   "max": 90,
+   "unit": "degrees north",
+   "aggregation": "geocoder result",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.lon",
+   "type": "number",
+   "min": -180,
+   "max": 180,
+   "unit": "degrees east",
+   "aggregation": "geocoder result",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.tz",
+   "type": "text",
+   "unit": "IANA zone or UTC±HH:MM",
+   "aggregation": "geocoder / time zone provider",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.geonameid",
+   "type": "integer",
+   "unit": "GeoNames id",
+   "aggregation": "local GeoNames geocoder",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.utc",
+   "type": "text",
+   "unit": "UTC instant YYYY-MM-DDTHH:MMZ",
+   "aggregation": "birthtime.py: local time and zone",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.utc_offset",
+   "type": "text",
+   "unit": "±HH:MM",
+   "aggregation": "birthtime.py",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.offset_source",
+   "type": "categorical",
+   "levels": [
+    "tzdb",
+    "tzdb_fold",
+    "manual"
+   ],
+   "unit": "source of the offset",
+   "aggregation": "birthtime.py",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.birth.time_check",
+   "type": "categorical",
+   "levels": [
+    "ok",
+    "ambiguous",
+    "nonexistent",
+    "manual"
+   ],
+   "unit": "tz database reading of the local time",
+   "aggregation": "birthtime.py",
+   "retest": "none",
+   "status": "proposed",
+   "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
   }
  ],
  "families": [

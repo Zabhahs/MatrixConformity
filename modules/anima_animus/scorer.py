@@ -1,5 +1,6 @@
 """Scores one administration into the `modules.anima_animus` block of a profile snapshot
 (modules/visualizer/schema/profile.schema.json)."""
+import mclog
 import datetime as dt
 
 from . import routing, scoring
@@ -72,6 +73,7 @@ def as_document(raw):
     return doc
 
 
+@mclog.traced("anima_animus.score")
 def score(data, cfg=None, bank=None, previous=None):
     """data: the input document (docs/modules/anima-animus-scorer.md, section 3).
     previous: an earlier output block or profile snapshot, carried into `history`."""

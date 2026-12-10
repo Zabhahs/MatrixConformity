@@ -3,6 +3,7 @@
 Item numbers are EMERGE's (items grouped by subscale, numbered 1-31 in that order), not the
 published form's order.
 """
+import mclog
 from datetime import datetime, timezone
 
 INSTRUMENT = "QCAE"
@@ -157,6 +158,7 @@ def _now():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+@mclog.traced("qcae.score")
 def score(responses, previous=None, observed_at=None, source=None, observation_id=None):
     """Score a responses object and return a module entry in the format of
     modules/visualizer/schema/profile.schema.json (modules.qcae).

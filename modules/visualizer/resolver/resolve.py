@@ -6,6 +6,7 @@
 Every profile value the passes read comes from the gather returned by modules/descent descend();
 the Da'at step reads the as-of view (the vessel metadata it measures) and nothing else.
 """
+import mclog
 import copy
 import hashlib
 import json
@@ -65,6 +66,7 @@ def symbols_out(active, lexicon_index):
     return out
 
 
+@mclog.traced("resolver.resolve")
 def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, lexicon=None, tree=None,
             validate=False):
     """-> scene dict. `snapshot`: a profile.schema.json document (uprofile Store.snapshot)."""
@@ -79,29 +81,29 @@ def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, 
     view = as_of_view(snapshot, as_of)
 
     # 1. letters: symbol binding (borderline.flags.* is never read)
-    active, bind_unresolved = bind(view, lexicon, ct["key_ranges"], ct["bands"])
+    active, bind_unresolved = mclog.call("resolver.bind", bind, view, lexicon, ct["key_ranges"], ct["bands"])
 
     # 2. Da'at: the clarity main phase
     daat = Daat(view, maps["clarity"], lex_index, active)
     pre = engine.Context(_NoGather(), maps, previous=previous_scene or {}, daat=daat, lexicon=lexicon)
-    clarity.run_main(pre, daat)
+    mclog.call("resolver.clarity_main", clarity.run_main, pre, daat, _after=lambda: pre.scene.get("clarity"))
     flat = clarity.daat_keys(pre.scene["clarity"])
 
     # 3. relay and gather
-    g = descend(snapshot, tree=tree, lexicon=lexicon, as_of=as_of, daat=flat, bind=lambda v, l: active)
+    g = mclog.call("resolver.descend", descend, snapshot, tree=tree, lexicon=lexicon, as_of=as_of, daat=flat, bind=lambda v, l: active)
 
     # 4. the passes
     ctx = engine.Context(g, maps, previous=previous_scene or {}, daat=daat, lexicon=lexicon)
     ctx.scene["clarity"] = copy.deepcopy(pre.scene["clarity"])
     ctx.explain.update(pre.explain)
     ctx.unresolved.extend(pre.unresolved)
-    sky.run(ctx)
-    metal.run(ctx)
-    form.run(ctx)
-    motion.run(ctx, emotion=emotion)
-    familiar.run(ctx)
-    clarity.run_compose(ctx)
-    style.run(ctx)
+    mclog.call("resolver.sky", sky.run, ctx, _after=lambda: ctx.scene.get("sky"))
+    mclog.call("resolver.metal", metal.run, ctx, _after=lambda: ctx.scene.get("metal"))
+    mclog.call("resolver.form", form.run, ctx, _after=lambda: ctx.scene.get("form"))
+    mclog.call("resolver.motion", motion.run, ctx, emotion=emotion, _after=lambda: ctx.scene.get("motion"))
+    mclog.call("resolver.familiar", familiar.run, ctx, _after=lambda: ctx.scene.get("familiar"))
+    mclog.call("resolver.clarity_compose", clarity.run_compose, ctx, _after=lambda: ctx.scene.get("clarity"))
+    mclog.call("resolver.style", style.run, ctx, _after=lambda: ctx.scene.get("style"))
 
     scene = {"schema_version": "1", "snapshot_id": g.snapshot_id or "unknown", "as_of": g.as_of}
     prev_id = (previous_scene or {}).get("snapshot_id")

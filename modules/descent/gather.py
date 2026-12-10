@@ -6,6 +6,7 @@
 profile snapshot in the modules/visualizer/schema/profile.schema.json format, as the Universal
 Profile store's `snapshot(subject, as_of)` exports it. Status: proposed.
 """
+import mclog
 import copy
 import json
 import os
@@ -266,6 +267,7 @@ def _is_surround(key, modules):
 
 
 # ---- the Tiferet relay ------------------------------------------------------------------------
+@mclog.traced("descent.relay")
 def tiferet_relay(snapshot, daat, tree=None):
     """Forward every namespace of Keter, Da'at, Chokhmah, Binah, Chesed, Gevurah and Tiferet intact,
     each key tagged with its station and route. The Jyotish engine block becomes jyotish.extra.*.
@@ -298,6 +300,7 @@ def tiferet_relay(snapshot, daat, tree=None):
 
 
 # ---- the Yesod gather -------------------------------------------------------------------------
+@mclog.traced("descent.gather")
 def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
     """Gates, the lower stations, route stamps, measure, refusals (resolution section 2.3)."""
     tree = tree or load_tree()
@@ -378,6 +381,7 @@ def stored_symbols(snapshot):
     return None if b is None else b["values"].get("symbol.active")
 
 
+@mclog.traced("descent.descend")
 def descend(snapshot, tree=None, lexicon=None, as_of=None, daat=None, bind=None):
     """What every output calls: snapshot -> letters -> Da'at -> relay -> gather.
 

@@ -133,8 +133,8 @@ Both were flagged as possibly reverse-keyed. They are scored as listed: (a) = E,
 **What is still open:**
 
 1. H/L bands.
-2. Whether the cut-offs or H/L change with demographics. The probes are written and queued
-   (section 7.6) but were not sent.
+2. Whether the cut-offs or H/L change with demographics. The probes were written (section
+   7.6) and will not be sent: probing has ended.
 3. How the scorers validate malformed input, and the five Basic pole combinations not yet
    probed (ERU, EFA, EFU, IRU, IFA).
 4. The members-area Heyman-Gittinger inventory and key, which may explain H/L.
@@ -277,10 +277,11 @@ Texts are saved in the scratchpad only, at
 The result pages reference no other scoring endpoint. `pasqbgo.php` and the other names from
 round 1 remain 404.
 
-### 7.6 Queued and not sent
+### 7.6 Prepared and not sent
 
-`pasf_probe_tools/plan_a.json` in the scratchpad holds the remaining 96 submissions, ready to
-run with `probe2.py`: every gender, age band and education level against the threshold set
+**Probing has ended** (owner decision, 2026-12-10): 125 requests were sent, the last ones
+rate-limited, and the 96 prepared submissions below will not be sent. They were held in
+`pasf_probe_tools/plan_a.json` in the session scratchpad, for `probe2.py`: every gender, age band and education level against the threshold set
 with H items all (a) and all (b), nationality and known-profile variants, hidden-field
 guesses, malformed input (empty POST, GET, missing/short/long/lowercase/blank/C/numeric
 THEANS, duplicate and array fields), the five unprobed Basic pole combinations and the eight

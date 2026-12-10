@@ -1,93 +1,164 @@
 # TODO
 
-The next round of work, collected from every agent report and module document as of
-2026-12-10. Each line points to where the detail lives.
+The state of the project as of 2026-12-10, after the build wave and its integration pass. Each
+line points to where the detail lives.
 
-The owner wants to work with this project **through GitHub**: everything should be live and
-testable from the repository (Actions, Pages, issues and PRs). A module that can't yet be run
-or tested there is listed under "Modules to code".
+The owner works with this project **through GitHub**: everything should be runnable and testable
+from the repository. `.github/workflows/ci.yml` runs every test suite below on push, pull request
+and manual run.
 
 ---
 
-## 1. Live and testable on GitHub
+## 1. Built and tested
 
-| Part | Runnable here | On GitHub today | To do |
+Every part below is code with a test suite that CI runs (step names as in `ci.yml`).
+
+| Part | Station | Location | Tests in CI |
 | --- | --- | --- | --- |
-| Chat + journal intake | yes, 83 tests | CI runs the tests | A workflow that takes an uploaded export and returns chunks (workflow_dispatch + artifact) |
-| Consistency checker | yes, tests + CLI | CI | A workflow that checks a responses file |
-| Insights engine | yes, 64 tests + `check` | CI | A workflow that renders insights from a profile JSON |
-| Tree audit (`modules/structure/audit.py`) | yes | CI | none |
-| Visualizer maps and schemas | validation only | CI validates samples | Needs the resolver and renderer (see §3) |
-| Shaders | compile in headless Chromium | no | Shader compile check in CI (Playwright) |
-| UI prototype (`ui/prototype/`) | static, opens from disk | no | **Owner:** turn on GitHub Pages (Pages on a private repo needs a paid plan) |
-| AstroFAIT armillary | `render.sh` with a local build | no | Needs the Astrolog source and ephemeris in CI |
-| Jyotish engine | builds with AstroFAIT supplied | no | Astrolog source and ephemeris in CI; then a workflow that takes birth data and returns `jyotish.*` |
-| PASF knowledgebase builder | synthetic mirror only | no | Decide whether a CI run against pasf.org is wanted |
+| Chat and journal intake | Hod | `modules/intake/` | 83 tests |
+| Consistency checker | Da'at | `modules/consistency/` | 70 tests |
+| Insights engine | Malkhut | `modules/insights/` | 70 tests, `insights check` (175 rules, 7 blocked; `docs/modules/insights.md` 11.4) |
+| Tree audit | all | `modules/structure/` | `audit.py` and 17 tests |
+| QCAE scorer | Chesed | `modules/qcae/` | 24 tests |
+| SOI-R scorer | Netzach | `modules/soir/` | 30 tests |
+| RAADS-R scorer | Gevurah | `modules/raadsr/` | 35 tests |
+| Anima / Animus scorer | Yesod | `modules/anima_animus/` | 57 tests, plus a scored fixture validated against the schema |
+| PAS scorer (Wechsler, PASQ, PASQ supplements) | Binah | `modules/pas/` | 48 tests |
+| Borderline composite | Tiferet | `modules/borderline/` | 33 tests, plus a scored fixture validated against the schema |
+| Jyotish engine | Chokhmah | `modules/jyotish/` | 12 tests on the stub driver (recorded output of a real build) |
+| Exam definitions | | `modules/exams/` | `exams validate` and 23 tests |
+| Universal Profile store | the vessels | `modules/profile/` | 37 tests, plus ingest, export and insights on the export |
+| Descent: Tiferet relay, Yesod gather, provenance | Tiferet, Yesod | `modules/descent/` | 19 tests, plus a gather of the full sample |
+| Write-up engine | Malkhut | `modules/writeup/` | `writeup check`, 12 tests, an HTML run |
+| Exam runner backend (Google / Apple sign-in, dev login, geocoder, exams, pipeline, outputs) | | `server/` | 72 tests, end to end over HTTP, including the insights review |
+| Visualizer resolver (profile to `scene.json`) | Malkhut | `modules/visualizer/resolver/` | 21 tests, plus both samples resolved and validated |
+| GeoNames place database | | `server/examrunner/geonames_import.py` | full cities1000 build (cached monthly) and a search smoke test |
+| Samples and JSON | | `modules/visualizer/samples/`, `modules/**/*.json` | samples against the profile schema; every JSON file parses |
 
-## 2. Open decisions for the owner
+Code without a CI step:
 
-### Structure (Tree of Life), from `docs/audit/council/resolution.md`
-- [ ] Ratify the Ari-tree station table (all three council members agree on every station).
-- [ ] Accept the derived Ari path letters, or supply a traditional source such as Kaplan's Ari diagram.
-- [ ] Ratify the four worlds as pipeline stages, each one a whole tree.
-- [ ] Route the inputs below Keter (QCAE, RAADS-R, SOI-R, Anima/Animus, intake) via Bet to Tiferet, or leave them off-path.
-- [ ] Adopt or reject the proposed feeds for the 12 empty paths.
-- [ ] Rahu / Ketu as the Teli (keeps the planets at seven)?
-- [ ] Add the proposed `kabbalah.sefer_yetzirah` lexicon tradition (62 entries)? If yes, its 22 path entries must first be regenerated on the Ari table.
-- [ ] Keep the Netzach/Hod shares in the face and feet zones on the new basis, or move them to Yesod.
-- [ ] Partzufim mapped to emergence stages (coordinator's version) or as groups of stations (reconciler's narrowed version).
-- [ ] Amend `OBJECTIVE.md` §4–5 and `docs/modules/symbols.md` to match the ruling?
+| Part | Location | How it is checked |
+| --- | --- | --- |
+| WebGL renderer | `modules/visualizer/renderer/` | `headless_check.cjs` in headless Chromium (Playwright), by hand |
+| UI prototype | `ui/prototype/` | static; opens from disk |
+| AstroFAIT armillary | `modules/visualizer/astrofait/` | needs a local Astrolog build |
+| Jyotish engine on a real build | `modules/jyotish/build.sh` | the tests compare against a build when `ASTROFAIT` is set |
+| PASF knowledgebase builder | `tools/pasf_kb.py` | synthetic mirror only |
 
-### Exams and overlaps
-- [ ] Overlap rulings applied: 2 merged (gender, date of birth), 92 kept, 4 dropped. Still open (`docs/audit/overlap-council/resolution.md`):
-  - A. Split-response merges `qcae7-raadsr68`, `qcae8-raadsr44`, `qcae19-raadsr6` (kept, because the construct member showed a shared answer breaks the QCAE/RAADS-R cross-check)
-  - B. Merges only the psychometric member proposed: `qcae24-25`, `qcae21-23`, `pasq22-29-57`, `pasq30-52`
-  - C. Kept groups where one member voted to drop: `qcae3-raadsr3`, `raadsr62-4`, `pasq52-raadsr69`, `pasq62-raadsr21`, `pasq33-qcae29`
-  - D. `paibor10-pasq47` dropped against one vote to keep it
-  - E. Keep the five "opposite pole" to "same construct" relation corrections?
-  - F. PASQ 57 is tagged "now" but asks about school
-- [ ] TMF: accept the 11-point to 7-point change and set the neutral band. (`docs/instruments/jungian.md`)
-- [ ] AACS item wordings, norms and sign convention; or agency/communion coordinates (McKenzie 2016). (`docs/research/anima-animus-routing.md` §4)
-- [ ] Self-rated or observer-rated polarity as the conscious gender position.
-- [ ] Anima routing rules C1 and C2 await ratification.
-- [ ] SOI-R scoring: sum or average, 9- or 5-point.
-- [ ] Borderline coordinate: formula, weights and range.
-- [ ] Fidelity formula: ratify F_m = C·(0.30R + 0.30K + 0.40Q) or replace it. (`docs/visualizer/clarity-and-scene.md`)
-- [ ] How the app responds to positive answers on self-harm items `dcs.5a`, `dcs.5b`.
-- [ ] PASQ Basic score 6 of 12 maps to PASF's "o" (not quite compensated), which is not in `pas.md`'s four symbols; add it?
-- [ ] `pas.normal_level`: rounded or unrounded. `pas.digit_symbol`: l/m/h or u/c.
-- [ ] `qcae.split` sign direction.
-- [ ] Settle where `OBJECTIVE.md` and the module documents disagree: anima axes, QCAE split, a RAADS-R "structure" subscale, Bollas constructs (7 vs 9).
-- [ ] Rename or accept the proposed keys: `pas.formula`, `borderline.ampd.*`, `.icd11.*`, `.cptsd.*`, `.bollas.*`, `.features.*`, `.states.*`, `journal.*`, `consistency.*`. (`docs/visualizer/clarity-and-scene.md` §4.3)
-- [ ] Journal key names disagree: `journal.word_count` against `journal.words` / `entries_count`.
+## 2. Owner decisions recorded as done
 
-### Display and product
-- [x] Profile JSON export may carry the scores (owner, 2026-12-10).
-- [ ] Accounts: Google OAuth and Apple OAuth (owner, 2026-12-10). Birth place via a geocoding service.
-- [ ] Words and pearl counts for magnitudes are the prototype's own bands; ratify. (`docs/ui/frutiger-aero.md`)
-- [ ] Chat intake consumer (the analysis tool) and an `intake.*` profile namespace.
-- [ ] `docs/modules/intake.md` against the code: resolve minimum length, Facebook reaction time, bracketed timestamps.
+- [x] **No unordained rules; no legal content.** (`CLAUDE.md`)
+- [x] **Scores are never shown to the subject on screen**; dates, periods and dashas are exact; a
+  threshold is named only where crossing it is the point. (`docs/modules/insights.md` 10.1)
+- [x] **JSON export carries the scores.** (`server/`, `GET /api/me/export`)
+- [x] **Self-harm is handled in the analysis only.** No support card, no hotline text, no
+  disclaimer: once the subject marks `dcs.5a` or `dcs.5b`, `borderline.flags.self_harm_positive`
+  is raised in the analysis (insight BL-SELF-HARM-MARKED; write-up BL-SELFHARM, WHOLE-SELFHARM).
+- [x] **Accounts: Google OAuth and Apple OAuth.** (`server/examrunner/oidc.py`, `docs/modules/server.md`)
+- [x] **Birth place: local GeoNames cities1000** geocoder; Nominatim and Google remain as fallbacks.
+- [x] **RAADS-R gender** is the gender the subject identifies with (the merged Anima / Animus field).
+- [x] **AstroFAIT widget dropped.**
+- [x] **Tree of Life: the Lurianic (Ari) tree.** Decisions 1-3 (station table, derived path
+  letters, the four worlds as pipeline stages) ruled by the second council
+  (`docs/audit/tree-council-2/resolution.md`).
+- [x] **Netzach and Hod keep their shares** in Malkhut's `face` and `feet` zones (Pardes 8:23).
+- [x] **PASF probing has ended.** 125 requests were sent, the last ones rate-limited; the 96
+  prepared probes will not be sent. (`docs/instruments/pasq-key.md` 7.6)
 
-## 3. Modules to code
+## 3. Owner decisions still open
 
-Specified but not code (no scorer, nothing to test on GitHub):
+### Tree of Life (`docs/audit/tree-decisions-explained.md`, decisions 4-9)
+- [ ] 4. Inputs below Keter (`subject.*` into QCAE, RAADS-R, SOI-R, Anima / Animus, intake): via Bet to Tiferet, or off-path.
+- [ ] 5. Feeds for the 12 empty paths: adopt all, some, or none.
+- [ ] 6. Rahu and Ketu as the Teli.
+- [ ] 7. The `kabbalah.sefer_yetzirah` lexicon tradition (its 22 path entries regenerated on the Ari table first).
+- [ ] 8. Partzufim: the emergence stages, or station groups.
+- [ ] 9. Amend `OBJECTIVE.md` §4-5 and `docs/modules/symbols.md` to the read / write rule.
 
-- [ ] **PAS scorer**: Wechsler subtests to NL29, the threshold charts and the formula string (`docs/modules/pas.md`). A provisional PASQ key from item wording, marked as provisional, until PASF's key or an empirical key exists.
-- [ ] **QCAE scorer** (`docs/modules/qcae.md`)
-- [ ] **RAADS-R scorer**: cut points 31/15/4/16, total 65 (`docs/modules/raads-r.md`)
-- [ ] **SOI-R scorer**: blocked on the sum/average decision (`docs/modules/soi-r.md`)
-- [ ] **Anima / Animus**: routing plus polarity, type and stage reads (`docs/modules/anima-animus.md`, `docs/instruments/jungian.md`)
-- [ ] **Borderline composite**: blocked on the formula (`docs/modules/borderline.md`, `docs/instruments/borderline-and-pas.md`)
-- [ ] **Universal Profile assembler**: gathers every `module.*` key; the Yesod gather step the tree audit requires (no direct reads into Malkhut).
-- [ ] **Visualizer resolver**: profile to `scene.json` through clarity, sky, metal, form, motion, clarity compose and style (`docs/visualizer/*.md`, `modules/visualizer/schema/scene.schema.json`)
-- [ ] **Tiferet relay and Yesod gather steps** (tree ruling): every value reaches the outputs only through Yesod; outputs read a module directly only for provenance. 51 reads into Malkhut bypass Yesod today. The changes, file by file, are in `docs/audit/council/resolution.md`: the resolver in `clarity-and-scene.md` §6, `route` in explain and `insights.*` inputs, gates applied once in the gather, `skybox`/`metals`/`forms`/`motion`/`familiar`/`style`/`clarity` maps reading gathered keys, `extra.*` renamed to `jyotish.extra.*`, the intake manifest becoming Hod's `intake.*` namespace, and `insights check` verifying each required key has a route.
-- [ ] **Renderer**: WebGL scene using the shaders and the PS1 / Valheim style; emergence stages; familiar; skybox.
-- [ ] **Write-up engine**: no templates yet.
-- [ ] **Exam runner backend**: the prototype's exam screens with real storage, ask-once and divergence text boxes wired to `modules/consistency`.
-- [ ] **Jyotish driver outputs**: RAMC/MC and planetary latitudes, so the skybox stops approximating ecliptic tilt and lagna azimuth (`docs/visualizer/astrofait-render.md`).
-- [ ] **Instrument item banks into exams**: `modules/instruments/jungian.json` (68 items), `borderline_pas.json` (73 items). All are drafts without validation; pilot sizes are in the documents.
-- [ ] **Review once all agents are done:** 39 insight rules wait on module values that don't exist yet (`docs/modules/insights.md`); list which module values are still missing afterwards.
+### Architecture (`docs/audit/architecture-council/resolution.md` §6)
+- [ ] Inputs below Keter recorded on Bet as a label (same question as tree decision 4).
+- [ ] The `hod` row replacing `journal` in the fidelity tables and zone matrix.
+- [ ] The Hod analyser's extractor model, and whether a cheaper one is tried on the benchmark.
+- [ ] Whether text divergences are shown to the subject as prompts.
 
-## 4. Housekeeping
-- [x] Update `docs/system-map.html` and `docs/ARCHITECTURE.md` with the new modules, then republish the artifact.
-- [ ] `modules/consistency/registry/items.json` records doc line numbers, so any edit to a module doc fails CI until `python3 -m consistency build` is rerun (from `modules/`).
+### Decisions council rulings to ratify (`docs/audit/decisions-council/resolution.md`; all proposed)
+- [ ] Overlap leftovers A-F as applied (§2), above all the four C drops.
+- [ ] Polarity: TMF 7-point, feminine high, the neutral band 3.5-4.5, self-rated as the conscious position (§3).
+- [ ] SOI-R average, 9-point (§4).
+- [ ] Borderline coordinate: structure and weights (§4); the council expects a revisit once the scorer runs.
+- [ ] Fidelity `F_m = C·(0.30R + 0.30K + 0.40Q)` and the cross-check amendment (§4).
+- [ ] Key names and the `OBJECTIVE.md` edits (§6).
+
+### Thresholds set in the insights review (`docs/modules/insights.md` 11.4; all proposed)
+- [ ] Anima / Animus: stage flat 0.3, polarity gap large two TMF points and small one point, inferior mode low 0.25.
+- [ ] Borderline: coordinate high 0.5, criterion high 0.75 and low 0.25, Bollas high 0.75, feature high 2/3, state high 0.5, axis high 0.5.
+- [ ] QCAE perspective-taking instability: 3 points between takes. Observation confidence low: 0.5.
+
+### Scorers and store
+- [ ] Anima / Animus: the integration axis (keep in `extra`, give it a key, or drop it); type-ranking ties; per-observation confidence. (`docs/modules/anima-animus-scorer.md` 8)
+- [ ] Borderline: 0-1 readings for `anima_animus.projection` and `.stage` as coordinate feeds; the signal rules, feature-to-deficit grouping, QCAE blend weight and SOI-R weight; check the LPFS-BF, PID-5-BF and ITQ groupings, written from recall, against the scoring sheets. (`docs/modules/borderline-scorer.md` 9)
+- [ ] PAS: note b's replacement symbol, note a's "3 points below"; PASQ `+` threshold, partial-answer scaling, the `?` formula mark, confidence base; the 10 self-rated-intelligence items; the `pasqbs` / `pasqc` scoring. (`docs/modules/pas-scorer.md`)
+- [ ] RAADS-R: `extra.cover` copies the cover fields (name, address, phone) into the profile; keep or drop them. (`docs/modules/raadsr-scorer.md` 2.2)
+- [ ] QCAE and RAADS-R do not prorate unanswered items; confirm.
+- [ ] `qcae.perspective_taking_stability` (from the `ptarousal` block): add it to the profile schema, or keep it in `extra.proposed`.
+- [ ] `jyotish.extra.frame` and `ecliptic_lat`: make them profile keys, or keep them in `extra`.
+- [ ] Profile store: narrow typed rows; a population index; several observers for one polarity rating (latest or mean); `--pre-ruling-names`; a `clarity` module in the schema. (`docs/modules/profile.md` 9)
+- [ ] Exams and write-up assumptions marked proposed (`docs/modules/exams.md`, `docs/modules/writeup.md` 6).
+
+### Product
+- [ ] The observer polarity form: build an invite (a link with its own token)? Without it, `anima_animus.polarity.observer` and `.gap` never reach the profile through the server. (`docs/modules/server.md` 10)
+- [ ] The words and pearl counts the UI prototype uses for magnitudes. (`docs/ui/frutiger-aero.md`)
+- [ ] `docs/modules/intake.md` against the code: minimum length, Facebook reaction time, bracketed timestamps.
+
+## 4. Not yet live on GitHub
+
+- [ ] **GitHub Pages is off.** The owner turns it on in the repository settings (Pages → Source:
+  GitHub Actions). `.github/workflows/pages.yml` publishes the UI prototype and the renderer demo,
+  and runs on `workflow_dispatch` only, so it is started by hand from the Actions tab.
+- [ ] The renderer's headless check is not a CI step (it needs Playwright and Chromium on the runner).
+- [ ] The Jyotish engine runs in CI on the stub driver only; a real build needs the AstroFAIT source and ephemeris on the runner.
+- [ ] `python -m exams build --check` (exam definitions up to date with their sources) is not a CI step.
+- Logging and a live deployment are being handled by other agents.
+
+## 5. Module values still missing
+
+From the insights review (`docs/modules/insights.md` 11.4): profiles built end to end through the
+exam runner, the scorers, the profile store and the Yesod gather. 134 of 175 rules fire on at
+least one test profile; 7 are blocked.
+
+| Missing value | Rules | Why |
+| --- | --- | --- |
+| `T.soir_norm` | SOIR-BEHAVIOR-NORM, -ATTITUDE-NORM, -DESIRE-NORM, -GLOBAL-NORM | undefined threshold: the SOI-R norm tables are not in the repository |
+| `pas.indirect.*` | PAS-INDIRECT | no scorer emits it (indirect assessment has no scoring) |
+| `journal.content.*` | JOURNAL-CONTENT | no scorer emits it (nothing reads the content of the writing) |
+| `intake.content.*` | INTAKE-CONTENT | no scorer emits it (the Hod analyser is not built) |
+
+Defined, but not produced by the in-app battery (the rules run when the values come from
+scorer input files or CLI ingest):
+
+- [ ] `anima_animus.polarity.observer`, `.gap`: the observer form is not offered (§3, Product).
+- [ ] `borderline.ampd.*` beyond empathy and intimacy: LPFS-BF 2.0 and PID-5-BF are not runner exams.
+- [ ] `borderline.cptsd.*`: ITQ is not a runner exam.
+- [ ] `borderline.features.*` beyond 1, 4, 5, 10: PAI-BOR wordings are not in the repository.
+- [ ] `borderline.states.*` beyond `autistic_overlap`: GAD-7, PHQ-9, DES-B and B-PNI are not runner exams.
+- [ ] `journal.*`, `intake.*`: the server has no upload for them.
+
+No key-name mismatches were found. The review fixed one pipeline fault (a PASQ take stored after a
+Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds (§3).
+
+## 6. Still to build
+
+- [ ] **The Hod analyser** (`intake.*` and `intake.content.*`, architecture council §5).
+- [ ] **Instrument item banks** without wordings in the repository: AACS, PAI-BOR.
+
+## 7. Future
+
+- [ ] **A helper daemon.** A small language model trained as a helpdesk character: a little
+  homunculus in a glass flask in the bottom-right corner of the UI that explains the interface.
+  Later, the person's own profile data is distilled into its weights, so they can "speak to their
+  soul". To do only; nothing is built yet.
+
+## 8. Housekeeping
+
+- [ ] `modules/consistency/registry/items.json` records doc line numbers, so an edit to a module
+  doc can fail CI until `python3 -m consistency build` is rerun from `modules/`.

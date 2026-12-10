@@ -63,7 +63,7 @@ class TestEvaluate(unittest.TestCase):
 
     def test_null_threshold_raises_undefined(self):
         with self.assertRaises(expr.Undefined):
-            ev("borderline.coordinate >= T.bl_coordinate_high", snap({"borderline.coordinate": 0.5}))
+            ev("soir.global >= T.soir_norm", snap({"soir.global": 5}))
 
     def test_short_circuit_skips_missing(self):
         s = snap({"qcae.total": 50})

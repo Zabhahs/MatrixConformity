@@ -27,6 +27,7 @@ of an over-long message). A paragraph longer than a chunk is cut at word boundar
 The chunk header reads "# Entries, complete for ... Writers: A ..." when only entries are
 exported, and "# Conversation and entries, complete for ... Speakers: ..." when both are.
 """
+import mclog
 import glob
 import itertools
 import json
@@ -118,6 +119,7 @@ def _att(a):
     return os.path.basename(a.rstrip("/")) or a
 
 
+@mclog.traced("intake.export", arg=None)
 def export_analysis(path, out_dir, budget=235000, day_offset=5.0, seed=0, only_actor=None,
                     log_actor=None, sample=0, source_name=None, entry_breaks="space"):
     is_log = log_actor is not None

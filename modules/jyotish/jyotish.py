@@ -10,6 +10,12 @@ Example:
 Without an AstroFAIT build, --drv stub/drv_stub.py replays recorded driver output for the
 charts in stub/fixtures.json (used by the tests).
 """
+try:
+    import mclog
+except ImportError:  # run from outside modules/ (mclog.py lives there)
+    import os as _os, sys as _sys
+    _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), ".."))
+    import mclog
 import argparse, json, os, re, subprocess
 from datetime import datetime, timedelta, timezone
 from math import asin, atan2, cos, degrees, radians, sin, tan
@@ -50,6 +56,7 @@ def frame(asc, mc, ramc, obliquity, ayanamsa, lat):
             "asc_azimuth_deg": round(asc_az, 4),
             "mc_altitude_deg": round(mc_alt, 4), "mc_azimuth_deg": round(mc_az, 4),
             "ecliptic_tilt_deg": round(tilt, 4), "nonagesimal_lon": round((asc - 90) % 360, 4)}
+@mclog.traced("jyotish.chart", arg=None)
 def chart(name, utc, lat, lon, local, run, now):
     NOW = now
     d = lambda x: x.strftime("%Y-%m-%d")

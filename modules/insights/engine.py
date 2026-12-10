@@ -2,6 +2,7 @@
 
 Authoritative description: docs/modules/insights.md.
 """
+import mclog
 import glob
 import json
 import math
@@ -782,6 +783,7 @@ def unlock_map(rules, snap, thresholds):
     return out
 
 
+@mclog.traced("insights.run", arg=None, out=lambda r: dict(r["summary"], groups={g: len(v) for g, v in r["groups"].items()}, unlock=len(r["unlock"])))
 def run(snap, rules=None, tables=None, thresholds=None, lexicon=None, top=None):
     if rules is None:
         rules, tables, thresholds = load_rules()

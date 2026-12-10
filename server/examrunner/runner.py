@@ -243,7 +243,7 @@ class Runner:
             pb = (q.get("merged") or {}).get("part_b")
             if pb:
                 b16 = body.get(pb.get("key", "before_16"))
-                okv = [o["value"] for o in pb.get("options", [])] or ["yes", "no"]
+                okv = [o["value"] if isinstance(o, dict) else o for o in pb.get("options", [])] or ["yes", "no"]
                 if b16 is not None and b16 not in okv:
                     raise RunnerError("%s must be one of %s" % (pb.get("key"), okv))
         rows = [(sid, exam, item, dumps(val), dumps(b16), skipped, None, at)]

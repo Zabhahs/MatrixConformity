@@ -238,14 +238,17 @@ fidelity 0.662, confidence 0.70): `F_borderline = 0.385 · 0.662 · 0.70 = 0.178
 |---|---|---|---|---|---|
 | Jyotish | 1.0 | 0.632 (2 sources) | 0.857 | 1.000 (u = 0) | 0.847 |
 | PAS | 1.0 | 0.632 (2) | 0.875 | 0.773 | 0.761 |
-| QCAE | 1.0 | 0.777 (3) | 0.843 | 0.790 | 0.802 |
-| RAADS-R | 1.0 | 0.777 (3) | 0.871 | 0.877 | 0.845 |
+| QCAE | 1.0 | 0.777 (3) | 0.819 | 0.790 | 0.795 |
+| RAADS-R | 1.0 | 0.777 (3) | 0.853 | 0.877 | 0.840 |
 | SOI-R | 1.0 | 0.777 (3) | 0.844 | 0.817 | 0.813 |
 | Anima / Animus | 1.0 | 0.632 (2) | 0.891 | 0.788 | 0.772 |
 | Journal | 0.909 | 1.000 | 0.500 | 0.694 | 0.662 |
-| Borderline | 1.0 | – | – | 0.693 | 0.554 (source mean 0.800) |
+| Borderline | 1.0 | – | – | 0.692 | 0.553 (source mean 0.799) |
 
-`F_total = 0.757`. Stage 4, **figure** (position 4.53). Reaching **manifest** (0.85) takes a
+`F_total = 0.755`. Stage 4, **figure** (position 4.52). The QCAE / RAADS-R cross-check is counted
+once (§2.4 amendment): `sample_full.json` carries `consistency.score.qcae` and `.raadsr`, so the
+pair enters only through `A_div`, which lowers K for QCAE (0.843 before) and RAADS-R (0.871 before)
+and the total from 0.757. Values as `python3 -m visualizer.resolver` computes them. Reaching **manifest** (0.85) takes a
 further retake of the slow instruments (PAS, Anima / Animus), the Borderline composite retaken,
 or more writing.
 
@@ -890,7 +893,7 @@ Schema: `modules/visualizer/schema/scene.schema.json`.
   "snapshot_id": "...", "previous_snapshot_id": "...", "as_of": "YYYY-MM-DD",
   "resolved_at": "...", "maps": { "clarity.json": "<hash>", "...": "..." },
   "sky": { }, "metal": { }, "form": { }, "motion": { }, "style": { },
-  "clarity": { "total": 0.757, "curve": 0.962, "emergence": 4.53, "emergence_stage": 4, "emergence_name": "figure", "gate": { }, "...": "..." },
+  "clarity": { "total": 0.755, "curve": 0.961, "emergence": 4.52, "emergence_stage": 4, "emergence_name": "figure", "gate": { }, "...": "..." },
   "explain": { "<ns>.<param>": { "map": "...", "rule": 3, "status": "proposed", "basis": "...", "inputs": [ { "key": "...", "route": [17, 9, 10], "letters": ["Lamed", "Resh", "Tav"], "station": "chesed" } ], "value": 0 } },
   "symbols": [ { "id": "...", "via": { }, "status": "...", "values": { } } ],
   "unresolved": [ { "where": "...", "expression": "...", "reason": "..." } ]

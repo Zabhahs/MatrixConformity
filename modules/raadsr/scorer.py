@@ -8,6 +8,7 @@ Answers the consistency module derives under `ask_once` (including a split respo
 Output is one module entry of modules/visualizer/schema/profile.schema.json:
 `{"observation", "values", "extra"}`. Design: docs/modules/raadsr-scorer.md.
 """
+import mclog
 import datetime as dt
 import json
 import os
@@ -120,6 +121,7 @@ def _pending_part_b(filled, registry):
     return out
 
 
+@mclog.traced("raadsr.score")
 def score(data, registry=None, derive=True, now=None, retake_count=0, source="in_app"):
     """Score a responses object (or consistency result). Returns the profile module entry."""
     registry = registry or Registry()

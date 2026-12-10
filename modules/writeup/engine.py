@@ -5,6 +5,7 @@ Authoritative description: docs/modules/writeup.md. Templates: templates/*.json.
 insights condition language (modules/insights/expr.py) and the insights evaluation context, so a
 template slot obeys the same words-not-numbers check (insights.keys.disclosure_problems).
 """
+import mclog
 import glob
 import json
 import os
@@ -56,6 +57,7 @@ def _lexicon_names(active, lexicon):
     return out
 
 
+@mclog.traced("writeup.build", arg=None)
 def build(snapshot=None, as_of=None, gathered=None, templates=None, insights_result=None, top=INSIGHTS_TOP):
     """The write-up document.
 

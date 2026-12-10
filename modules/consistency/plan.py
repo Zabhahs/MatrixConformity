@@ -1,7 +1,9 @@
 """Planner: question order for a list of exams, with ask_once duplicates removed."""
+import mclog
 from .registry import SPLIT_PART_B, is_split
 
 
+@mclog.traced("consistency.plan", arg=1)
 def plan(registry, exams, preview_relations=(), preview_cross_exam_only=False):
     """exams: exam ids in administration order. preview_relations: relations whose
     `undecided` groups are treated as ask_once for this plan only (a preview for the owner)."""

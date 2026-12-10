@@ -9,6 +9,7 @@ Item keys (keyed direction, subscale) are read from modules/instruments/borderli
 formula, band, minimum and confidence below is proposed (docs/modules/pas-scorer.md, "PASQ
 supplements"). `apply` folds the readings into a modules.pas entry; `observe.score` calls it.
 """
+import mclog
 import json
 import os
 from fractions import Fraction
@@ -203,6 +204,7 @@ def _key_meta(inp, block, answered, total):
             "scoring_status": "proposed"}
 
 
+@mclog.traced("pas.supplement", arg=1)
 def apply(entry, inp, prior=None):
     """Fold inp['pasqc'] / inp['pasqbs'] into entry (the modules.pas entry that will be the current take)
     or, entry None, build a supplement-only entry. prior: the profile's current modules.pas block.

@@ -5,6 +5,7 @@ score(answers, snapshot, feed_overrides) -> the `borderline` module object of a 
 modules/visualizer/schema/profile.schema.json. Every value is 0-1 unless the coordinate ruling
 sets another range (then observation.value_range says which).
 """
+import mclog
 import copy
 import datetime as _dt
 import json
@@ -322,6 +323,7 @@ def _schema_matchers(path=SCHEMA_PATH):
 
 # ---- main --------------------------------------------------------------------------------------
 
+@mclog.traced("borderline.score")
 def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None, rulings_path=None,
           params=None, schema_path=SCHEMA_PATH, observed_at=None, retake_count=0):
     answers = answers or {}

@@ -90,108 +90,96 @@
   "basis": "docs/modules/borderline.md, section 2"
  },
  "bl_coordinate_high": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a high borderline coordinate",
-  "defined_by": "Borderline Status: no formula, weights or range for borderline.coordinate",
-  "ref": "docs/index/dimensions.md section 6 item 16; docs/modules/borderline.md section 8",
-  "basis": "docs/modules/borderline.md, Output"
+  "value": 0.5,
+  "kind": "proposed",
+  "meaning": "the coordinate at or above the middle of its 0-1 range",
+  "basis": "docs/modules/borderline-scorer.md section 5: weighted mean of the components, range 0-1 (observation value_range); set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "bl_criterion_high": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a high severity on one DSM-5-TR criterion",
-  "defined_by": "Borderline Status: criterion severities have no range or scoring",
-  "ref": "docs/index/dimensions.md section 6 items 16-17",
-  "basis": "docs/modules/borderline.md, sections 2 and 8"
+  "value": 0.75,
+  "kind": "proposed",
+  "meaning": "a criterion severity at or above 0.75 of the 0-1 range; a criterion counts as met at 0.5 (borderline.dsm.count), so high is half way from met to the maximum",
+  "basis": "docs/modules/borderline-scorer.md section 4: dsm.k on 0-1, counted at 0.5; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "bl_bollas_high": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a high value on one Bollas construct",
-  "defined_by": "Borderline Status: Bollas vector has no range, scoring or sub-key names",
-  "ref": "docs/index/dimensions.md section 6 items 16-17",
-  "basis": "docs/modules/borderline.md, sections 1 and 8"
+  "value": 0.75,
+  "kind": "proposed",
+  "meaning": "a Bollas construct at or above 0.75: a mean answer of 4 ('agree') or more on the 1-5 items",
+  "basis": "docs/modules/borderline-scorer.md section 4: (mean of the two items - 1) / 4; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "bl_feature_high": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a high value on one Southward & Cheavens feature",
-  "defined_by": "Borderline Status: feature values have no range; PAI-BOR items are not in hand",
-  "ref": "docs/index/dimensions.md section 6 item 17",
-  "basis": "docs/modules/borderline.md, section 6"
+  "value": 0.6667,
+  "kind": "proposed",
+  "meaning": "a feature at or above 2/3: PAI-BOR 'mainly true' (2 of 0-3) or more",
+  "basis": "docs/modules/borderline-scorer.md section 4: features = PAI-BOR score / 3; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "bl_state_high": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a high weight on one related state",
-  "defined_by": "Borderline Status: state weights have no range",
-  "ref": "docs/index/dimensions.md section 6 item 16",
-  "basis": "docs/modules/borderline.md, section 8"
+  "value": 0.5,
+  "kind": "proposed",
+  "meaning": "a related state at or above the middle of its 0-1 range (each screener total over its maximum)",
+  "basis": "docs/modules/borderline-scorer.md section 4: states = GAD-7 / 21, PHQ-9 / 27, DES-B / 4, B-PNI / 5, ITQ / 48; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "bl_axis_high": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a high value on an AMPD, ICD-11 or CPTSD axis",
-  "defined_by": "Borderline Status: AMPD, ICD-11 and CPTSD values have no range or sub-key names",
-  "ref": "docs/index/dimensions.md section 6 item 16",
-  "basis": "docs/modules/borderline.md, sections 3-5"
+  "value": 0.5,
+  "kind": "proposed",
+  "meaning": "an AMPD, ICD-11 or CPTSD axis at or above 0.5; for the ITQ pairs, the item level the ITQ diagnostic reading counts as endorsed (2 of 0-4)",
+  "basis": "docs/modules/borderline-scorer.md section 4: AMPD means rescaled to 0-1; ITQ (C1 + C2) / 8; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "aa_stage_flat": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a stage spread that is flat or low (figure not yet differentiated)",
-  "defined_by": "Anima / Animus: no stage item bank, scoring rule or range",
-  "ref": "docs/index/dimensions.md section 6 item 29",
-  "basis": "docs/modules/anima-animus.md section 1; lexicon mixtum_compositum binding"
+  "value": 0.3,
+  "kind": "proposed",
+  "meaning": "each figure's highest stage share is at most 0.3 of its spread (stage.1-4 sum to 1, so an even spread is 0.25): no stage stands out",
+  "basis": "docs/modules/anima-animus-scorer.md section 5: stage.k = d_k / sum d; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "aa_polarity_gap_large": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a large self-observer polarity gap (projection signal)",
-  "defined_by": "Anima / Animus: AACS items, norms, range and sign convention not in hand",
-  "ref": "docs/index/dimensions.md section 6 item 30",
-  "basis": "docs/modules/anima-animus.md section 2; lexicon shadow and projection_alchemical bindings"
+  "value": 0.3333,
+  "kind": "proposed",
+  "meaning": "|self - observer| of at least two points on the 7-point TMF scale (2/6 of the 0-1 range)",
+  "basis": "docs/modules/anima-animus-scorer.md sections 2 and 5: polarity 0-1 = (mean - 1) / 6, gap -1 to 1; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "aa_polarity_gap_small": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a small self-observer polarity gap",
-  "defined_by": "Anima / Animus: AACS range and norms not in hand",
-  "ref": "docs/index/dimensions.md section 6 item 30",
-  "basis": "lexicon coniunctio binding (anima_animus.polarity.gap: small)"
+  "value": 0.1667,
+  "kind": "proposed",
+  "meaning": "|self - observer| of at most one point on the 7-point TMF scale (1/6 of the 0-1 range), the width of the neutral band",
+  "basis": "docs/modules/anima-animus-scorer.md sections 2 and 5: neutral band raw 3.5-4.5 = 0.4167-0.5833; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "aa_type_low": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a low score on the inferior SL-TDI mode (carrier little developed)",
-  "defined_by": "Anima / Animus: SL-TDI item set and score range not in hand",
-  "ref": "docs/modules/anima-animus.md section 3",
-  "basis": "docs/modules/anima-animus.md section 3: its score shows how developed the carrier is"
+  "value": 0.25,
+  "kind": "proposed",
+  "meaning": "the inferior mode's score at or below 0.25: a mean item answer of 2 or less on the 1-5 scale",
+  "basis": "docs/modules/anima-animus-scorer.md section 5: type = (mean - 1) / 4, range 0-1; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "soir_norm": {
   "value": null,
   "kind": "undefined",
   "meaning": "an SOI-R facet compared with the published norms",
-  "defined_by": "SOI-R: norms are PDFs on the author's page, not reproduced; sum vs average not chosen",
+  "defined_by": "SOI-R: the published norms (Penke's norm tables, PDFs on the author's page) are not reproduced in the repository; aggregation is ruled (average, 9-point)",
   "ref": "docs/index/dimensions.md section 6 item 27",
   "basis": "docs/modules/soi-r.md, Interpretation"
  },
  "qcae_pt_instability": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "unstable perspective taking",
-  "defined_by": "QCAE: 'unstable perspective taking' has no measurement defined",
-  "ref": "docs/index/dimensions.md section 6 item 22",
-  "basis": "docs/OBJECTIVE.md 2.7"
+  "value": 3,
+  "kind": "proposed",
+  "meaning": "perspective taking moved by at least 3 points between two takes (a tenth of the 10-40 range, as change_min_frac): the item-free reading of instability, the spread of qcae.perspective_taking across retakes",
+  "basis": "modules/instruments/borderline_pas.json (QCAE perspective-taking stability block, scoring); docs/modules/qcae.md; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "confidence_low": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a low per-observation confidence",
-  "defined_by": "System: per-observation confidence and the fidelity metric have no formula or range",
-  "ref": "docs/index/dimensions.md section 6 item 1",
-  "basis": "docs/OBJECTIVE.md section 3"
+  "value": 0.5,
+  "kind": "proposed",
+  "meaning": "an observation whose recorded confidence is below 0.5 (every scorer now writes a 0-1 confidence; PASQ readings 0.25 x completeness, Wechsler 0.8)",
+  "basis": "docs/modules/pas-scorer.md; docs/modules/anima-animus-scorer.md section 6; docs/modules/profile.md; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "pas_indirect": {
   "value": null,
@@ -262,12 +250,11 @@
   "basis": "insights engine parameter (docs/modules/insights.md, Tuning)"
  },
  "bl_criterion_low": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "a low severity on one DSM-5-TR criterion",
-  "defined_by": "Borderline Status: criterion severities have no range or scoring",
-  "ref": "docs/index/dimensions.md section 6 items 16-17",
-  "basis": "docs/modules/borderline.md, sections 2 and 8; lexicon coagulatio binding (borderline.dsm.3 low)"
+  "value": 0.25,
+  "kind": "proposed",
+  "meaning": "a criterion severity at or below 0.25 of the 0-1 range, half way from absent to met",
+  "basis": "docs/modules/borderline-scorer.md section 4: dsm.k on 0-1, counted at 0.5; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
+  "status": "proposed"
  },
  "pas_contact_stability_low": {
   "value": 0.25,

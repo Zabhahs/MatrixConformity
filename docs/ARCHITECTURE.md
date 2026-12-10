@@ -12,37 +12,44 @@ Stations are those of the ratified Lurianic (Ari) Tree of Life
 ## Status at a glance
 
 Three statuses: **code** (with or without tests in CI), **data / spec** (JSON, schemas, shaders,
-documents), **not yet built**.
+documents), **not yet built**. Every CI step is in `.github/workflows/ci.yml`; all of them pass
+locally as of 2026-12-10.
 
 | Part | Station | Location | Status |
 | --- | --- | --- | --- |
-| Chat intake | Hod | `modules/intake/` | Code, tested: 48 tests in CI. |
-| Journal and blog intake | Hod | `modules/intake/adapters/{entries,journal,feeds}.py` | Code, tested: 35 tests in CI. The `journal.*` keys from `stats --journal` have no reader yet. |
-| Consistency checker | Da'at | `modules/consistency/` | Code, tested: 68 tests in CI. Registries are data; the overlap council's rulings are applied. |
-| Fidelity metric | Da'at | `docs/visualizer/clarity-and-scene.md` §2, `maps/clarity.json` | Data / spec: proposed formula; computed by the resolver, which is not built. |
-| Jyotish engine | Chokhmah | `modules/jyotish/` | Code, not tested in CI. Builds and runs once the AstroFAIT source and ephemeris files are supplied; the repo neither includes nor fetches them. |
-| PASF knowledgebase builder | Binah | `tools/pasf_kb.py` | Code, not tested in CI. Run here only on a synthetic mirror. |
-| PAS, QCAE, RAADS-R, SOI-R, Anima/Animus, Borderline | Binah, Chesed, Gevurah, Netzach, Yesod, Tiferet | `docs/modules/*.md` | Spec. Scorers not yet built. |
-| Draft instruments | feed Binah, Tiferet, Yesod | `modules/instruments/`, `docs/instruments/*.md` | Data: 68 Jungian and 73 Borderline / PAS items, drafts without validation. |
-| Exam runner backend | | prototype exam screens | Not yet built. |
-| Universal Profile | the vessels | `modules/visualizer/schema/profile.schema.json` | Schema is data; the assembler is not yet built. |
-| Tree of Life structure | all | `modules/structure/tree.json`, `audit.py` | `tree.json` is data; `audit.py` is code, run in CI (no unit tests). |
-| Tiferet relay, Yesod gather | Tiferet, Yesod | `docs/audit/council/resolution.md` §4.4 | Not yet built. |
+| Chat and journal intake | Hod | `modules/intake/` | Code, tested: 83 tests in CI. `stats --journal` gives the `journal.*` keys, which the profile store ingests. |
+| Consistency checker | Da'at | `modules/consistency/` | Code, tested: 70 tests in CI. Registries are data; the overlap and decisions councils' rulings are applied. |
+| Fidelity metric | Da'at | `modules/visualizer/resolver/fidelity.py`, `maps/clarity.json` | Code, tested: computed by the resolver (resolver tests in CI). Formula proposed. |
+| Jyotish engine | Chokhmah | `modules/jyotish/` | Code, tested: 12 tests in CI on the stub driver (recorded output of a real build). A real build needs the AstroFAIT source and ephemeris, which the repo neither includes nor fetches. |
+| PAS scorer (Wechsler, PASQ, PASQ supplements) | Binah | `modules/pas/` | Code, tested: 48 tests in CI. PASQ key probed against PASF. |
+| QCAE scorer | Chesed | `modules/qcae/` | Code, tested: 24 tests in CI. |
+| RAADS-R scorer | Gevurah | `modules/raadsr/` | Code, tested: 35 tests in CI. |
+| SOI-R scorer | Netzach | `modules/soir/` | Code, tested: 30 tests in CI. |
+| Anima / Animus scorer | Yesod | `modules/anima_animus/` | Code, tested: 57 tests in CI, plus a scored fixture validated against the schema. |
+| Borderline composite | Tiferet | `modules/borderline/` | Code, tested: 33 tests in CI, plus a scored fixture validated against the schema. |
+| Draft instruments | feed Binah, Tiferet, Yesod | `modules/instruments/`, `docs/instruments/*.md` | Data: drafts without validation. |
+| Exam definitions | | `modules/exams/` | Code and data, tested: `exams validate` and 23 tests in CI. |
+| Universal Profile store | the vessels | `modules/profile/` | Code, tested: 37 tests in CI, plus ingest, export and insights on the export. |
+| Tiferet relay, Yesod gather, provenance | Tiferet, Yesod | `modules/descent/` | Code, tested: 19 tests in CI, plus a gather of the full sample. |
+| Tree of Life structure | all | `modules/structure/tree.json`, `audit.py` | `tree.json` is data; `audit.py` is code, run in CI with 17 tests. |
 | Symbol lexicon | the letters | `modules/symbols/` | Data. |
-| Visualizer maps, schemas, samples | Malkhut | `modules/visualizer/{maps,schema,samples}/` | Data / spec. CI validates the samples against the profile schema. |
-| Shaders | Malkhut | `modules/visualizer/shaders/` | Data (GLSL). Compiled in headless Chromium by hand, not in CI. |
-| Visualizer resolver, renderer | Malkhut | `docs/visualizer/clarity-and-scene.md` §6, `docs/visualizer/style.md` | Not yet built. |
+| Visualizer resolver | Malkhut | `modules/visualizer/resolver/` | Code, tested: 21 tests in CI, plus both samples resolved to a valid `scene.json`. |
+| WebGL renderer | Malkhut | `modules/visualizer/renderer/` | Code, not tested in CI: `headless_check.cjs` renders both sample scenes in headless Chromium by hand. |
+| Visualizer maps, schemas, samples, shaders | Malkhut | `modules/visualizer/{maps,schema,samples,shaders}/` | Data / spec. CI validates the samples against the profile schema; the renderer compiles the shaders. |
 | AstroFAIT armillary render | Malkhut (surround) | `modules/visualizer/astrofait/` | Code, not tested in CI. Prototype; needs a local Astrolog build. |
-| Insights engine | Malkhut | `modules/insights/` | Code, tested: 64 tests and `insights check` in CI. |
-| Write-up engine | Malkhut | | Not yet built. |
-| Frutiger Aero UI prototype | | `ui/prototype/` | Code, not tested in CI. Static, opens from disk. |
-| CI | | `.github/workflows/ci.yml` | On push, pull request and manual run: intake, consistency and insights tests; insights rule check; tree audit; samples against the profile schema; every JSON file parses. |
+| Insights engine | Malkhut | `modules/insights/` | Code, tested: 70 tests and `insights check` in CI. 175 rules, 7 blocked. |
+| Write-up engine | Malkhut | `modules/writeup/` | Code, tested: `writeup check`, 12 tests and an HTML run in CI. |
+| Exam runner backend | all (runs the pipeline) | `server/` | Code, tested in CI end to end over HTTP: Google and Apple sign-in, dev login, birth data and the local GeoNames geocoder, every exam, the scorers, the store, insights, write-up, export. |
+| GeoNames place database | | `server/examrunner/geonames_import.py` | Code, run in CI: the full cities1000 build (cached monthly) and a search smoke test. |
+| Frutiger Aero UI prototype | | `ui/prototype/` | Code, not tested in CI. Static; `pages.yml` publishes it with the renderer demo once Pages is switched on. |
+| PASF knowledgebase builder | Binah | `tools/pasf_kb.py` | Code, not tested in CI. |
+| Open work | | `TODO.md` | Collected from every report and module document. |
 
 ## Flow
 
 Solid arrows are data that moves in code today. Dashed arrows are connections the documents
-declare. Green boxes are code (a dashed green border: not tested in CI), grey dashed boxes are
-data or specification, orange dotted boxes are not yet built.
+declare. Green boxes are code tested in CI (a dashed green border: code not tested in CI), grey
+dashed boxes are data or specification, orange dotted boxes are not yet built.
 
 ```mermaid
 flowchart TD
@@ -66,7 +73,7 @@ flowchart TD
     I7["I7 Synthesize one sequence: chats and entries"]
     I8["I8 Export: chunk_NNN.txt + manifest.json"]
     E2["E2 stats --journal: journal.* keys"]
-    AT["Analysis tool: named, not specified"]
+    AT["Hod analyser: intake.content.*, specified, not built"]
     I1 --> I2
     I1 --> E1
     I2 --> I3
@@ -76,91 +83,101 @@ flowchart TD
     I8 -.-> AT
   end
 
+  subgraph RUN["Exam runner backend (server/, code, tested end to end)"]
+    direction TB
+    XA["XA Google / Apple sign-in"]
+    XG["XG Birth data: local GeoNames, time zone, local time to UTC"]
+    XR["XR Exams: ask-once, divergence text boxes"]
+    XP["XP Pipeline: consistency, scorers, profile store"]
+    XA --> XR --> XP
+    XA --> XG
+  end
+
   subgraph DAAT["Da'at: consistency and fidelity"]
     direction TB
-    REG[("Item and overlap registries: 243 items, 98 groups")]
+    REG[("Item and overlap registries")]
     C1["C1 Plan question order, ask_once"]
     C2["C2 Check divergences"]
     C3["C3 Follow-up prompt, explain"]
     C4["C4 consistency.* observation"]
-    C5["C5 Fidelity F_m, proposed formula"]
     REG --> C1
     C2 --> C3 --> C4
-    C4 -.-> C5
   end
 
-  subgraph MODS["Measurement modules (spec; scorers not built)"]
+  subgraph MODS["Scorers (code, tested)"]
     direction TB
-    DI["DI Draft instruments: 68 Jungian, 73 Borderline / PAS items"]
-    XR["XR Exam runner backend"]
+    DI["DI Exam definitions and draft instruments"]
     M1["M1 PAS · Binah"]
     M2["M2 QCAE · Chesed"]
     M3["M3 RAADS-R · Gevurah"]
     M4["M4 SOI-R · Netzach"]
     M5["M5 Anima / Animus · Yesod"]
     M6["M6 Borderline composite · Tiferet"]
-    DI -.-> XR
-    XR -.-> M1 & M2 & M3 & M4 & M5
-    M1 & M2 & M3 & M4 & M5 -.-> M6
+    M1 & M2 & M3 & M4 & M5 --> M6
   end
 
-  subgraph JY["Chokhmah: Jyotish engine (code, no tests in CI)"]
+  subgraph JY["Chokhmah: Jyotish engine (code, tested on the stub driver)"]
     direction TB
-    J1["J1 Local time to UTC to Julian Day"]
-    J2["J2 Ephemeris driver, Lahiri sidereal"]
-    J3["J3 Point table"]
+    J1["J1 Local time to UTC (tz database or UTC±HH:MM) to Julian Day"]
+    J2["J2 Ephemeris driver: positions, latitudes, Asc, MC, RAMC"]
+    J3["J3 Point table and frame"]
     J4["J4 Vimshottari dasha"]
     J5["J5 Saturn scan: Sade Sati, Dhaiya"]
-    J6["J6 jyotish.* profile, 19 keys"]
+    J6["J6 jyotish.* profile"]
     J1 --> J2 --> J3 --> J4 --> J5 --> J6
   end
 
   X0 --> I1
   X1 --> I1
-  A0 -.-> XR
-  B0 --> J1
-  C1 -.-> XR
-  XR -.->|"answers"| C2
-  J6 -.->|"dasha, Sade Sati phase"| M6
+  A0 --> XR
+  B0 --> XG
+  DI --> XR
+  C1 --> XR
+  XP -->|"answers"| C2
+  XP --> M1 & M2 & M3 & M4 & M5
+  XG --> J1
+  J6 --> M6
 
-  P[("P Universal Profile: the vessels, one namespace per station")]
-  E2 -.->|"no reader yet"| P
-  AT -.->|"no intake.* namespace"| P
-  C5 -.-> P
-  M6 -.-> P
-  J6 -.-> P
+  P[("P Universal Profile store: the vessels, one namespace per station")]
+  E2 -->|"CLI ingest"| P
+  AT -.->|"intake.*"| P
+  C4 --> P
+  M1 & M2 & M3 & M4 & M5 & M6 --> P
+  J6 --> P
 
   LX["L Symbol lexicon: the letters"]
   R["R Tiferet relay"]
   G["G Yesod gather: Malkhut's only inlet"]
-  P -.->|"Keter, Da'at, Chokhmah, Binah, Chesed, Gevurah"| R
-  R -.->|"Resh"| G
-  P -.->|"Hod: Qof"| G
-  P -.->|"Netzach: Tzadi"| G
-  LX -.->|"active symbols"| G
+  P -->|"Keter, Da'at, Chokhmah, Binah, Chesed, Gevurah"| R
+  R -->|"Resh"| G
+  P -->|"Hod: Qof"| G
+  P -->|"Netzach: Tzadi"| G
+  LX --> G
 
   subgraph MALKHUT["Malkhut: outputs"]
     direction TB
-    subgraph VIS["O1 Soul-image: resolver to scene.json"]
+    subgraph VIS["O1 Soul-image: resolver to scene.json (code, tested)"]
       direction LR
-      V1["clarity"] -.-> V2["sky"] -.-> V3["metal"] -.-> V4["form"] -.-> V5["motion"] -.-> V6["familiar"] -.-> V7["clarity compose"] -.-> V8["style"]
+      V1["clarity"] --> V2["sky"] --> V3["metal"] --> V4["form"] --> V5["motion"] --> V6["familiar"] --> V7["clarity compose"] --> V8["style"]
     end
     RN["Renderer: WebGL, PS1 / Valheim style"]
-    SH["Shaders and schemas"]
+    SH["Shaders, maps and schemas"]
     A1["A1 AstroFAIT armillary prototype"]
-    O3["O3 Insights engine: 174 rules (code, 64 tests)"]
+    O3["O3 Insights engine: 175 rules"]
     O2["O2 Write-up engine"]
-    V8 -.->|"scene.json"| RN
-    SH -.-> RN
-    O3 -.->|"Markdown"| O2
+    V8 -->|"scene.json"| RN
+    SH --> RN
+    O3 --> O2
   end
 
-  G -.->|"Tav"| V1
-  G -.->|"Tav"| O3
+  G -->|"Tav"| V1
+  G -->|"Tav"| O3
+  G -->|"Tav"| O2
   U["U Frutiger Aero UI prototype"]
-  O3 -->|"build_data.py"| U
-  RN -.-> U
-  O2 -.-> U
+  O3 --> U
+  RN --> U
+  O2 --> U
+  XP -->|"screens: insights, write-up; export with scores"| U
 
   classDef io fill:#e8e6f7,stroke:#c9cde0
   classDef code fill:#dff0ea,stroke:#1f7a63
@@ -168,15 +185,15 @@ flowchart TD
   classDef spec fill:#ffffff,stroke:#5d6282,stroke-dasharray:6 4
   classDef todo fill:#ffffff,stroke:#b4530f,stroke-dasharray:2 4
   class X0,X1,A0,B0 io
-  class I1,I2,E1,I3,I4,I5,I6,I7,I8,E2,C1,C2,C3,C4,O3 code
-  class J1,J2,J3,J4,J5,J6,A1,U codent
-  class REG,C5,DI,M1,M2,M3,M4,M5,M6,LX,V1,V2,V3,V4,V5,V6,V7,V8,SH spec
-  class AT,XR,P,R,G,RN,O2 todo
+  class I1,I2,E1,I3,I4,I5,I6,I7,I8,E2,C1,C2,C3,C4,XA,XG,XR,XP,M1,M2,M3,M4,M5,M6,J1,J2,J3,J4,J5,J6,P,R,G,V1,V2,V3,V4,V5,V6,V7,V8,O3,O2 code
+  class RN,A1,U codent
+  class REG,DI,LX,SH spec
+  class AT todo
 ```
 
-The resolver is not built, so the eight map steps are drawn dashed; the maps themselves
-(`modules/visualizer/maps/*.json`) are data. Insights and the UI prototype read profile snapshots
-directly today, because the gather is not built.
+The Jyotish engine is tested in CI on its stub driver; a real build is checked by hand. The
+renderer, the armillary and the UI prototype are checked by hand. The only stage not built is the
+Hod analyser.
 
 ## How intake works
 
@@ -245,58 +262,77 @@ with Anima/Animus and the active symbols, applies the as-of date and the module 
 each key's route. It is Malkhut's only inlet (Tav): every scene namespace, the write-up and
 insights read module values only from it. An output may read a vessel directly only for
 provenance (station, route, `observed_at`, confidence and the like). Clarity, gates and the sky
-pass as surrounding light and set no figure-shaping parameter. The tree audit counts 51 reads into
-Malkhut that bypass Yesod today.
+pass as surrounding light and set no figure-shaping parameter. `modules/descent` implements the
+relay and the gather (`descend()`); the insights engine, the write-up and the resolver read values
+only through it.
 
 Details: [`audit/council/resolution.md`](audit/council/resolution.md) §4.4 and §5;
 `python3 modules/structure/audit.py`.
 
 ## What the output is
 
-**Chat and journal intake, today**
+**Chat and journal intake.**
 
 | Artefact | Contents |
 | --- | --- |
 | `chunk_NNN.txt` | Header line, `## YYYY-MM-DD Ddd` day headers, then `HH:MM A: text / [reaction by B]` lines; entries as titled paragraphs. Actor names never appear. |
-| `manifest.json` | Options, seed, coverage, reaction and entry counts, per-chunk days and UTC range, and the only letter-to-actor mapping. |
+| `manifest.json` | Options, seed, coverage, reaction and entry counts, per-chunk days and UTC range, and the only letter-to-actor mapping. The profile store ingests it as the `intake.*` observation. |
 | `synth/<name>/sequence.jsonl` | Merged, de-duplicated stream of messages and entries with provenance. |
 | `synth/<name>/report.json` | Per-source counts, duplicates, gaps and overlaps. |
 | `sources/<src>/speakers/<speaker>.jsonl`, `.txt` | One speaker's records per source. |
 | `index.sqlite` | Messages, entries, speakers, conversations, flags, actor map. |
-| `stats --journal` | 19 `journal.*` keys per writer. |
+| `stats --journal` | 19 `journal.*` keys per writer; the profile store ingests them. |
 
-Nothing outside `modules/intake/` reads these. The documents say the sequence is "fed into the
-analysis tool", which is not specified, and the profile has no `intake.*` namespace.
+The Hod analyser that would read the content of the sequence (`intake.content.*`) is specified
+(architecture council §5) and not built.
 
-**Consistency, today.** The `consistency.*` observation above, plus the question plan.
+**Consistency.** The `consistency.*` observation (divergences with a follow-up prompt each,
+severity, total and per-exam scores in 0-1) and the question plan.
 
-**Insights, today.** JSON for the UI and Markdown for the write-up: 174 rules (76 sourced,
-98 proposed) in five groups (now, pattern, relationship, timing, next step), each fired insight
-with its inputs, strength, fidelity and rank. The subject's text shows no scores; a threshold is
-named only where crossing it matters; dates, periods and dasha lords are exact. 39 rules wait on
-module values that do not exist yet. It writes `insights.*` back to the profile. Details:
-[`modules/insights.md`](modules/insights.md).
+**Scorers.** One `modules.<module>` entry each in the profile format
+(`modules/visualizer/schema/profile.schema.json`): `observation`, `values`, `key_meta`,
+`history`, `extra`. Details: `docs/modules/*-scorer.md`.
 
-**Jyotish engine, today.** A JSON result and printed summary carrying 19 `jyotish.*` profile
-keys: ayanamsa, lagna, Moon sign, janma nakshatra, the running maha / antar / pratyantar dasha,
-Sade Sati cycles and Saturn's status now. Details:
+**Universal Profile store.** SQLite (Postgres DDL available): every observation kept, never
+merged; `export --as-of` gives a snapshot in the profile format. Details:
+[`modules/profile.md`](modules/profile.md).
+
+**Descent.** `descend(snapshot)` gives the gathered view every output reads: values after the
+as-of step and the gates, each with its station and route, the `measure` scale fields, earlier
+takes and provenance. Details: [`audit/architecture-council/resolution.md`](audit/architecture-council/resolution.md) §2.
+
+**Insights.** JSON for the UI and Markdown for the write-up: 175 rules (77 sourced, 98 proposed)
+in five groups (now, pattern, relationship, timing, next step), each fired insight with its
+inputs, routes, strength, fidelity and rank. The subject's text shows no scores; a threshold is
+named only where crossing it matters; dates, periods and dasha lords are exact. A marked
+self-harm item is raised in the analysis, with no card. 7 rules wait on values no module
+produces (`modules/insights.md` 11.4). It writes `insights.*` back to the profile.
+
+**Write-up.** A narrative per module and for the whole profile, in JSON, Markdown and HTML, with
+no scores. Details: [`modules/writeup.md`](modules/writeup.md).
+
+**Soul-image.** The resolver turns a gathered snapshot into `scene.json` by applying the maps in
+order (clarity, sky, metal, form, motion, familiar, clarity compose, style); the WebGL renderer
+draws it in the PS1 / Valheim style, the figure emerging through six clarity stages from membrane
+to manifest. Details: [`visualizer/resolver.md`](visualizer/resolver.md), [`visualizer/`](visualizer/).
+
+**Jyotish engine.** A JSON result with the `jyotish.*` profile keys (lagna, Moon sign, janma
+nakshatra, every position, the running maha / antar / pratyantar dasha, Sade Sati phase, Dhaiya),
+the dated period lists, the birth sky's frame (MC, RAMC, ecliptic tilt) and the ecliptic
+latitudes. Details: [`modules/jyotish.md`](modules/jyotish.md),
 [`index/jyotish-and-tools.md`](index/jyotish-and-tools.md).
 
-**AstroFAIT armillary, today.** `render.sh` builds a headless Astrolog from an external AstroFAIT
-checkout and renders its charts; `dw2json.py` converts the chart sphere to JSON;
-`armillary.html` draws it as a WebGL2 line armillary around a placeholder soul. Details:
+**Exam runner backend.** HTTP JSON API: sign-in, birth data, exam sessions, the profile screen
+(modules and dates, no values), the insights and write-up screens (words only) and the JSON
+export (with the scores). Details: [`modules/server.md`](modules/server.md).
+
+**AstroFAIT armillary.** `render.sh` builds a headless Astrolog from an external AstroFAIT
+checkout; `dw2json.py` converts the chart sphere to JSON; `armillary.html` draws it. Details:
 [`visualizer/astrofait-render.md`](visualizer/astrofait-render.md).
 
-**UI prototype, today.** Every screen of the Frutiger Aero design as a static page, with content
-generated from the repository by `ui/prototype/build_data.py` (exam items, overlaps, the sample
-profiles, the insights engine's output). Details: [`ui/frutiger-aero.md`](ui/frutiger-aero.md).
-
-**The finished system, as specified.** The resolver turns a profile snapshot into `scene.json`
-by applying the maps in order (clarity, sky, metal, form, motion, familiar, clarity compose,
-style); a WebGL renderer draws it in the PS1 / Valheim style with the shaders, the familiar and
-the Jyotish skybox, the figure emerging through six clarity stages from membrane to manifest. A
-write-up gives a narrative per module and for the whole profile. Details:
-[`visualizer/`](visualizer/), [`index/dimensions.md`](index/dimensions.md).
+**UI prototype.** Every screen of the Frutiger Aero design as a static page, with content
+generated from the repository by `ui/prototype/build_data.py`. Details:
+[`ui/frutiger-aero.md`](ui/frutiger-aero.md).
 
 ## Where to tune each stage
 
@@ -324,68 +360,45 @@ The highest-effect points per stage. The full tables are in the index and module
 | C2 | Flag thresholds; relation weights | `modules/consistency/config.py:6-17` | 0.5, same construct 0.67; weights 1.0 / 0.5 |
 | C2 | RAADS-R footings | `config.py:25-36` | now, young, both, lifetime, scored |
 | C1 | Overlap groups and decisions | `modules/consistency/registry/overlaps.json` | 98 groups: 2 ask_once, 92 ask_both, 4 dropped |
-| C5 | Fidelity formula; importance weights | `docs/visualizer/clarity-and-scene.md` §2; `maps/clarity.json` tables | F_m = C·(0.30R + 0.30K + 0.40Q); PAS 0.18 … journal 0.08 |
-| J1 | Zone and DST handling; time resolution | `modules/jyotish/jyotish.py:110-126` | minutes; gaps and overlaps rejected |
-| J2 | Ayanamsa; house system; ephemeris range | `drv.cpp:22`, `drv.cpp:34`, `--ephe` | Lahiri; whole sign; 1800-2399 |
+| C5 | Fidelity formula; importance weights | `docs/visualizer/clarity-and-scene.md` §2; `maps/clarity.json` tables | F_m = C·(0.30R + 0.30K + 0.40Q); PAS 0.18 … journal 0.08; cross-checks counted once |
+| J1 | Zone and DST handling; time resolution | `modules/jyotish/jyotish.py` `parse_tz`, `resolve_local` | IANA zone or UTC±HH:MM; gaps and overlaps refused unless an offset is given; minutes |
+| J2 | Ayanamsa; house system; ephemeris range | `drv.cpp:26`, `drv.cpp:38`, `--ephe` | Lahiri; whole sign; 1800-2399 |
 | J3 | Node choice | `jyotish.py:50` | Ketu = mean node + 180 |
 | J4 | Year length; dasha sequence | `jyotish.py:39-40` | 365.25 days; Vimshottari 120 |
 | J5 | Scan length and step; phase map; merge gap | `jyotish.py:81-94` | birth + 90 y; 1 day; 400 days |
 | A1 | Chart and view | `modules/visualizer/astrofait/render.sh`, `armillary.html` | example chart; `?src=` loads another |
-| M1 | Normal Level formula; threshold charts | `docs/modules/pas.md` | NL29; deviations -6 to +3 |
+| M1 | Normal Level formula; threshold charts; PASQ key | `docs/modules/pas.md`, `modules/pas/`, `modules/instruments/pasq_key.json` | NL29; deviations -6 to +3; PASQ cut n ≥ 8 of 20, Basic u 0-5 / o 6 / c 7-12 (probed) |
 | M2 | Reverse-scored items; split definition | `docs/modules/qcae.md` | 17, 24, 25, 27; two definitions |
 | M3 | Cut points; normative item list | `docs/modules/raads-r.md` | total 65; 31 / 15 / 4 / 16 |
-| M4 | Sum or average; 9- or 5-point version | `docs/modules/soi-r.md` | not chosen |
-| M5 | Routing rules; neutral band; attraction threshold | `docs/modules/anima-animus.md` | C1, C2 pending; band and threshold unset |
-| M6 | Feed switches; coordinate formula and weights | `docs/modules/borderline.md:164-176` | 13 feeds; formula not defined |
+| M4 | Sum or average; 9- or 5-point version | `modules/soir/config.py`, `rulings.json` | average, 9-point (council, proposed) |
+| M5 | Routing order; polarity scale and neutral band | `modules/anima_animus/config.py`, `rulings.json` | C1 attitude, C2 eros first; TMF 7-point, band 3.5-4.5 (council, proposed) |
+| M6 | Feed switches; coordinate formula and weights | `modules/borderline/data/`, `rulings.json` | 13 feeds on / fixed / off; weighted mean 0-1 (council, proposed) |
 | DI | Item banks | `modules/instruments/*.json` | drafts without validation |
 | R, G | Routes per station; gates and as-of date | `modules/structure/tree.json` `ruling.routes`; `audit/council/resolution.md` §4.4 | relay via Bet, Chet, Yod, Lamed, Nun, then Resh; Tzadi; Qof |
 | O1 | Resolver order | `docs/visualizer/clarity-and-scene.md` §6.1 | clarity, sky, metal, form, motion, familiar, compose, style |
 | O1 | Map parameters and tables; emergence bands | `modules/visualizer/maps/*.json`; `maps/clarity.json` | every number proposed; stages from 0, 0.10, 0.25, 0.45, 0.65, 0.85 |
-| O3 | Ranking | `modules/insights/engine.py:19-22` | confidence 0.7 when unrecorded; retakes 0.8 + 0.1 each; proposed 0.85 |
-| O3 | Named thresholds; disclosure | `modules/insights/rules/thresholds.json`; `threshold_disclosure` | documented cuts; windows 30 / 730 days; 21 rules may name a threshold |
+| O3 | Ranking | `modules/insights/engine.py:20-23` | confidence 0.7 when unrecorded; retakes 0.8 + 0.1 each; proposed 0.85 |
+| O3 | Named thresholds; disclosure | `modules/insights/rules/thresholds.json`; `threshold_disclosure` | documented cuts; 13 proposed cuts (insights.md 11.4); windows 30 / 730 days; 21 rules may name a threshold |
+| P | Axes, retest intervals, default confidence per module | `modules/profile/uprofile/registry/axes.json` | 258 axes; narrow typed rows |
+| X | Geocoder; time zone provider | `server/examrunner/config.py`, `MC_GEOCODER`, `MC_TIMEZONE` | local GeoNames cities1000; Nominatim and Google as fallbacks |
 
 ## Open points
 
 From [`TODO.md`](../TODO.md), where each line points to its detail.
 
-**Structure (Tree of Life)**
-
-- Ratify the Ari station table, the derived path letters and the four worlds as pipeline stages.
-- Route the inputs below Keter via Bet to Tiferet, or leave them off-path; adopt or reject feeds
-  for the 12 empty paths.
-- Rahu / Ketu as the Teli; the proposed Sefer Yetzirah lexicon tradition; Partzufim mapping;
-  amend `OBJECTIVE.md` §4–5 and `docs/modules/symbols.md`.
-
-**Exams and overlaps**
-
-- Overlap decisions left open: three split-response merges, four merges only the psychometric
-  member proposed, five contested keeps, one drop, five relation corrections, PASQ 57's time frame.
-- TMF 11-point to 7-point; AACS wordings, norms and sign convention; anima routing rules C1 and
-  C2; self- or observer-rated polarity.
-- SOI-R sum or average; the borderline coordinate formula, weights and range; the fidelity
-  formula; how the app responds to positive answers on self-harm items.
-- `OBJECTIVE.md` and the module documents disagree on the anima axes, the QCAE split, a RAADS-R
-  "structure" subscale and the number of Bollas constructs (7 vs 9).
-- Key names: the proposed keys, and journal keys that disagree (`journal.word_count` against
-  `journal.words` / `entries_count`).
-
-**Display and product**
-
-- Whether profile JSON exports follow the no-scores rule; the prototype's word and pearl bands.
-- Accounts, the observer flow; a geocoding service for birth place.
-- The chat intake consumer (the analysis tool) and an `intake.*` namespace.
-- `docs/modules/intake.md` against the code: minimum length, Facebook reaction time, bracketed
-  timestamps.
-
-**Modules to code**
-
-- Module scorers: PAS, QCAE, RAADS-R, SOI-R, Anima / Animus, Borderline.
-- Universal Profile assembler; the Tiferet relay and Yesod gather (51 reads into Malkhut bypass
-  Yesod today).
-- Visualizer resolver and renderer; write-up engine; exam runner backend.
-- Jyotish driver outputs (RAMC/MC, planetary latitudes); the AstroFAIT widget; instrument item
-  banks into exams.
-- 39 insight rules wait on module values that do not exist yet.
+- **Tree of Life:** decisions 4-9 (inputs below Keter, the 12 empty paths, Rahu / Ketu as the
+  Teli, the Sefer Yetzirah lexicon tradition, partzufim, amending `OBJECTIVE.md` §4-5).
+- **Rulings to ratify:** the decisions council's (overlaps, polarity, SOI-R, the Borderline
+  coordinate weights, the fidelity formula, key names) and the 13 insight thresholds set in the
+  review, all proposed.
+- **Scorers and store:** the points each scorer document lists for the owner; the observer
+  polarity invite; RAADS-R cover fields in `extra`; `qcae.perspective_taking_stability` and the
+  Jyotish frame as profile keys.
+- **Module values still missing:** SOI-R norms, PAS indirect assessment, journal and chat content
+  analysis (the Hod analyser); instruments the runner does not administer (LPFS-BF, PID-5-BF, ITQ,
+  PAI-BOR, the state screeners).
+- **GitHub:** Pages is off until switched on in the repository settings; `pages.yml` runs on
+  `workflow_dispatch`. The renderer's headless check is not a CI step.
 
 ## Index documents
 
@@ -397,7 +410,15 @@ From [`TODO.md`](../TODO.md), where each line points to its detail.
 | [`index/jyotish-and-tools.md`](index/jyotish-and-tools.md) | Jyotish build, inputs, computation, output keys; `tools/pasf_kb.py` |
 | [`index/dimensions.md`](index/dimensions.md) | Objective, module catalogue, scoring per module, cross-module feeds, open questions |
 | [`modules/consistency.md`](modules/consistency.md) | Registries, footing, divergence, prompts, `consistency.*`, council rulings |
-| [`modules/insights.md`](modules/insights.md) | Rule format, condition language, ranking, `insights.*`, disclosure, rule catalogue |
+| [`modules/insights.md`](modules/insights.md) | Rule format, condition language, ranking, `insights.*`, disclosure, rule catalogue, module values still missing |
+| [`modules/profile.md`](modules/profile.md) | The Universal Profile store: registry, ingest, export, CLI |
+| [`modules/server.md`](modules/server.md) | The exam runner backend: accounts, birth data and geocoding, exams, pipeline, outputs |
+| [`modules/writeup.md`](modules/writeup.md) | The write-up engine and its templates |
+| [`modules/exams.md`](modules/exams.md) | Exam definitions built from the registries and instruments |
+| [`modules/*-scorer.md`](modules/) | One page per scorer: PAS, QCAE, RAADS-R, SOI-R, Anima / Animus, Borderline |
+| [`visualizer/resolver.md`](visualizer/resolver.md) | The resolver and the WebGL renderer |
+| [`audit/architecture-council/resolution.md`](audit/architecture-council/resolution.md) | The relay and the gather as software; the Hod analyser |
+| [`audit/decisions-council/resolution.md`](audit/decisions-council/resolution.md) | Formulas, polarity, key names; all proposed |
 | [`audit/council/resolution.md`](audit/council/resolution.md) | Tree of Life stations, the 22 Ari paths, the read / write rule for outputs |
 | [`audit/overlap-council/resolution.md`](audit/overlap-council/resolution.md) | Overlap council reconciliation and open overlap decisions |
 | [`visualizer/`](visualizer/) | Clarity and the scene contract; skybox, metals, forms, motion, familiar, style; AstroFAIT render |

@@ -1,0 +1,7 @@
+**/__pycache__
+**/*.sqlite
+**/*.sqlite-*
+.git
+modules/intake/tests
+modules/jyotish/build
+server/data

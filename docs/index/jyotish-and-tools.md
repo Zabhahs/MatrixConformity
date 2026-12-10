@@ -33,7 +33,7 @@ flat `profile` block of `jyotish.*` dimensions.
 | AstroFAIT checkout | External repository `zabhahs/astrofait` (Astrolog 7.80, which bundles the Swiss Ephemeris C sources as `swe*.cpp`/`swe*.h` and the `.se1` data files). **Not vendored** in this repo and **not fetched** by any script: its path is passed by hand to `build.sh` and `--ephe`. | `modules/jyotish/build.sh:3,5`; `modules/jyotish/jyotish.py:3,15`; `docs/modules/jyotish.md:6-7` |
 | `build.sh` | Creates `modules/jyotish/build/`, copies `$ASTROFAIT/swe*.cpp` and `swe*.h` into it, copies `stub/astrolog.h` and `drv.cpp`, then `g++ -O -w -fpermissive -o drv drv.cpp swecl.cpp swedate.cpp swehouse.cpp swejpl.cpp swemmoon.cpp swemplan.cpp sweph.cpp swephlib.cpp -lm -ldl`. | `modules/jyotish/build.sh:4-14` |
 | `stub/astrolog.h` | Replacement for Astrolog's own `astrolog.h`: AstroFAIT's Swiss Ephemeris files `#include "astrolog.h"` and compile only under `#ifdef SWISS` (e.g. `swecl.cpp:61-62`, `swehouse.cpp:60-61` in AstroFAIT). The stub includes `stdio.h`, `stdlib.h`, `math.h` and defines `SWISS`, so the ephemeris builds without the rest of Astrolog. | `modules/jyotish/stub/astrolog.h:1-7` |
-| `drv.cpp` | Native driver ("drv"). Two commands: `drv EPHEPATH pos JDUT LAT LON` prints one line per point (`name lon speed retflag`) plus `Asc` and `Ayanamsa`; `drv EPHEPATH sat JD0 JD1 STEP` prints `jd lon` for Saturn at each step. | `modules/jyotish/drv.cpp:6-9,14-48` |
+| `drv.cpp` | Native driver ("drv"). Two commands: `drv EPHEPATH pos JDUT LAT LON` prints one line per point, `NAME LON LAT SPEED RETFLAG` (sidereal longitude, ecliptic latitude, longitude speed, return flag), then the angles as `NAME VALUE 0 0 0`: `Asc`, `MC`, `RAMC`, `Obliquity`, `Ayanamsa`; `drv EPHEPATH sat JD0 JD1 STEP` prints `jd lon` for Saturn at each step. `jyotish.py` refuses a driver that prints the old 4-column format (`name lon speed retflag`) and asks for a rebuild. | `modules/jyotish/drv.cpp:1-5,28-53` |
 | `.gitignore` | `build/` (the build directory with copied sources and the binary is not committed). | `modules/jyotish/.gitignore:1` |
 | Python | Standard library only: `argparse`, `json`, `os`, `subprocess`, `datetime`, `zoneinfo` (needs the system tz database or the `tzdata` package). | `modules/jyotish/jyotish.py:10-12` |
 | Python to native call | `run(*a)` executes `[--drv, --ephe, *args]` with `subprocess.run(..., capture_output=True, text=True, check=True)` and parses stdout. No library binding; one process per call (one `pos` call, one `sat` call per chart). | `modules/jyotish/jyotish.py:42,47,82` |
@@ -42,7 +42,7 @@ Ephemeris data coverage [run]: the AstroFAIT checkout holds `sepl_18.se1`, `semo
 `seas_18.se1` (the 1800-2399 file set) plus a few asteroid files. A birth in 1790 failed with
 `AssertionError: not using Swiss ephemeris files` (`modules/jyotish/jyotish.py:49`); a `sat` scan
 starting before 1800 failed in the driver with `ERR not using Swiss ephemeris files ... 'sepl_12.se1'
-not found` (`modules/jyotish/drv.cpp:43`).
+not found` (`modules/jyotish/drv.cpp:51`).
 
 ### Build and run results [run]
 
@@ -74,9 +74,11 @@ A 1990-01-01 12:00 America/Los_Angeles | Lahiri ayanamsa 23.7174
  sade sati cycles: [('1990-03-21', '1998-04-17'), ('2020-01-24', '2028-02-23'), ('2049-03-06', '2057-04-07'), ('2079-01-14', None)] | saturn now: setting (2nd)
 ```
 
-Raw driver output for the same instant (`drv <ephe> pos 2447893.333333 47.6 -122.3`): each planet line
-carries return flag `65858` (Swiss ephemeris bit 2 set, sidereal bit 65536 set), e.g.
-`Moon 314.048053 13.536763 65858`, `Asc 354.488273 0 0`, `Ayanamsa 23.717438 0 0`.
+Raw driver output for the same instant (`drv <ephe> pos 2447893.333333 47.6 -122.3`; recorded in
+`modules/jyotish/stub/fixtures.json`): each planet line carries return flag `65858` (Swiss
+ephemeris bit 2 set, sidereal bit 65536 set), e.g. `Moon 314.048053 1.858208 13.536763 65858`,
+then `Asc 354.488273 0 0 0`, `MC 254.462314 0 0 0`, `RAMC 278.907895 0 0 0`,
+`Obliquity 23.442370 0 0 0`, `Ayanamsa 23.717438 0 0 0`.
 
 ## A3. Inputs
 
@@ -84,7 +86,7 @@ All inputs are command-line flags (`modules/jyotish/jyotish.py:14-24`).
 
 | Flag | Required | Type / format | Default | Meaning | Line |
 |---|---|---|---|---|---|
-| `--ephe` | yes | path | none | Directory with the Swiss Ephemeris `.se1` files (the AstroFAIT checkout). Passed to the driver as `EPHEPATH` and to `swe_set_ephe_path`. | `jyotish.py:15`, `drv.cpp:21` |
+| `--ephe` | yes | path | none | Directory with the Swiss Ephemeris `.se1` files (the AstroFAIT checkout). Passed to the driver as `EPHEPATH` and to `swe_set_ephe_path`. | `jyotish.py:15`, `drv.cpp:25` |
 | `--drv` | no | path | `<dir of jyotish.py>/build/drv` | Driver binary. | `jyotish.py:16` |
 | `--name` | no | string | `"native"` | Label copied into the output. | `jyotish.py:17` |
 | `--local` | yes | `"YYYY-MM-DD HH:MM"` | none | Birth date and local clock time (minute resolution, no seconds). | `jyotish.py:18,110` |
@@ -111,12 +113,12 @@ timezone)".
 | Local time inside a DST overlap | Error "occurs twice ... give --tz as the fixed offset that was in force", listing both offsets. | `jyotish.py:124-125` |
 | As-of before birth | `SystemExit` "as-of date ... is before the birth". | `jyotish.py:60-61` |
 | Driver used Moshier fallback instead of `.se1` files (for the Moon) | `AssertionError: not using Swiss ephemeris files`. | `jyotish.py:49` |
-| Driver: argument count / command word | usage message, exit 2. | `drv.cpp:17` |
-| Driver: non-numeric JD/lat/lon/step | "ERR non-numeric argument", exit 2. | `drv.cpp:10-13,18-20` |
-| Driver: `swe_calc_ut` error | "ERR ..." exit 1 (Python raises `CalledProcessError` via `check=True`). | `drv.cpp:30,42`, `jyotish.py:42` |
-| Driver: house calc failure | "ERR houses failed", exit 1. | `drv.cpp:34` |
-| Driver `sat`: step must be positive | "ERR STEP must be positive", exit 2. | `drv.cpp:39` |
-| Driver `sat`: each sample must come from `.se1` files | "ERR not using Swiss ephemeris files at JD ...", exit 1. | `drv.cpp:43` |
+| Driver: argument count / command word | usage message, exit 2. | `drv.cpp:21` |
+| Driver: non-numeric JD/lat/lon/step | "ERR non-numeric argument", exit 2. | `drv.cpp:14-17,22-24` |
+| Driver: `swe_calc_ut` error | "ERR ..." exit 1 (Python raises `CalledProcessError` via `check=True`). | `drv.cpp:34,50`, `jyotish.py:42` |
+| Driver: house calc failure | "ERR houses failed", exit 1. | `drv.cpp:38` |
+| Driver `sat`: step must be positive | "ERR STEP must be positive", exit 2. | `drv.cpp:47` |
+| Driver `sat`: each sample must come from `.se1` files | "ERR not using Swiss ephemeris files at JD ...", exit 1. | `drv.cpp:51` |
 
 Not validated: latitude/longitude ranges (`--lat 400 --lon 999` ran to completion [run]), polar
 latitudes (`--lat 89.9` returned an ascendant [run]).
@@ -136,18 +138,22 @@ All in `modules/jyotish/jyotish.py` unless noted.
 3. **Julian Day** (`jyotish.py:32-34`). `jd(dt) = 2451545.0 + (dt - 2000-01-01 12:00) / 86400 s`; this
    is a UT Julian Day passed to `swe_calc_ut`, which applies ΔT internally. `dt(j)` is the inverse.
    JD is formatted to 6 decimals for `pos` (`:47`) and 2 decimals for `sat` (`:82`).
-4. **Ephemeris call `pos`** (`jyotish.py:47-48`; `drv.cpp:21-36`).
-   - Ephemeris path: `swe_set_ephe_path(argv[1])` (`drv.cpp:21`).
-   - **Ayanamsa:** `swe_set_sid_mode(SE_SIDM_LAHIRI, 0, 0)` (`drv.cpp:22`). Hard-coded; no flag.
-   - Flags `SEFLG_SWIEPH | SEFLG_SIDEREAL | SEFLG_SPEED` (`drv.cpp:23`). Geocentric, apparent,
-     sidereal ecliptic longitude.
+4. **Ephemeris call `pos`** (`drv.cpp:28-44`).
+   - Ephemeris path: `swe_set_ephe_path(argv[1])` (`drv.cpp:25`).
+   - **Ayanamsa:** `swe_set_sid_mode(SE_SIDM_LAHIRI, 0, 0)` (`drv.cpp:26`). Hard-coded; no flag.
+   - Flags `SEFLG_SWIEPH | SEFLG_SIDEREAL | SEFLG_SPEED` (`drv.cpp:27`). Geocentric, apparent,
+     sidereal ecliptic longitude and ecliptic latitude.
    - Bodies: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, `SE_MEAN_NODE` (RahuMean),
-     `SE_TRUE_NODE` (RahuTrue) (`drv.cpp:26-27`), printed as `name lon speed retflag` (`drv.cpp:31`).
-   - **Ascendant / house system:** `swe_houses_ex(jd, SEFLG_SIDEREAL, lat, lon, 'W', cusps, ascmc)`
-     (`drv.cpp:33-35`). `'W'` = whole-sign houses. Only `ascmc[0]` (the sidereal ascendant) is
-     printed; the cusps array is discarded. The ascendant value does not depend on the house system
-     letter.
-   - `swe_get_ayanamsa_ut(jd)` printed as `Ayanamsa` (`drv.cpp:36`).
+     `SE_TRUE_NODE` (RahuTrue) (`drv.cpp:30-31`), printed as `NAME LON LAT SPEED RETFLAG` (`drv.cpp:35`).
+   - **Angles / house system:** `swe_houses_ex(jd, SEFLG_SIDEREAL, lat, lon, 'W', cusps, ascmc)`
+     (`drv.cpp:38`). `'W'` = whole-sign houses. `ascmc[0]` (sidereal ascendant), `ascmc[1]` (sidereal
+     MC) and `ascmc[2]` (RAMC) are printed as `Asc`, `MC`, `RAMC` (`drv.cpp:39-41`); the cusps array
+     is discarded. None of the three depends on the house system letter.
+   - True obliquity from `swe_calc_ut(jd, SE_ECL_NUT, ...)` printed as `Obliquity` (`drv.cpp:42-43`);
+     `swe_get_ayanamsa_ut(jd)` printed as `Ayanamsa` (`drv.cpp:44`). Every angle line has the form
+     `NAME VALUE 0 0 0`.
+   - `jyotish.py` reads the five columns, pops the angles, and writes MC, RAMC and the obliquity into
+     `frame` and the latitudes into `ecliptic_lat` (docs/modules/jyotish.md, Frame outputs).
 5. **Ephemeris check** (`jyotish.py:49`): bit 2 (`SEFLG_SWIEPH`) of the Moon's return flag must be set.
 6. **Ketu** (`jyotish.py:50`): `KetuMean = (RahuMean + 180) % 360`, speed 0. No true Ketu.
 7. **Ayanamsa value** (`jyotish.py:51`): popped from positions, rounded to 4 decimals.
@@ -176,11 +182,11 @@ All in `modules/jyotish/jyotish.py` unless noted.
       `md_years * YR` days (`:72`); running Antardasha (`:73`); its Pratyantardashas from the
       Antardasha's actual length in days (`:73`); running Pratyantardasha (`:74`).
     - `current` block and the two sub-lists (`:75-78`).
-12. **Saturn transit scan (Sade Sati and Dhaiya)** (`jyotish.py:79-98`; `drv.cpp:38-46`).
+12. **Saturn transit scan (Sade Sati and Dhaiya)** (`jyotish.py:79-98`; `drv.cpp:45-53`).
     - Natal Moon sign index `m`; scan from `jd(birth)` to `max(jd(birth) + 90*YR, jd(NOW) + 5*YR)`
       (`:81`).
     - Driver `sat` with step `1` day (`:82`), printing `jd` (2 decimals) and Saturn sidereal
-      longitude (5 decimals) (`drv.cpp:40-44`).
+      longitude (5 decimals) (`drv.cpp:48-52`).
     - Phase map by Saturn's sign relative to `m` (`:83`): 12th = `rising (12th)`, 1st = `peak (1st)`,
       2nd = `setting (2nd)`, 4th = `dhaiya (4th)`, 8th = `dhaiya (8th)`.
     - Segmentation (`:84-91`): a new segment each time the phase changes; end date = first sample
@@ -281,15 +287,15 @@ named consumer in the documents.
 
 | Name | File:line | Current value | Effect of changing it | Failure mode it guards against |
 |---|---|---|---|---|
-| Ayanamsa mode | `drv.cpp:22` | `SE_SIDM_LAHIRI` (Swiss constant 1), `t0=0, ayan_t0=0` | Shifts every sidereal longitude by the ayanamsa difference (Raman, KP, True Chitra etc. differ by minutes to over a degree), which moves signs, nakshatras, padas, the dasha balance and every dasha date, and Saturn ingress dates. | Using a tropical or other-school zodiac. |
-| Ayanamsa label | `jyotish.py:45,130` | `"Lahiri"` (string literal) | Must be changed together with `drv.cpp:22`; it is not derived from the driver. | Mislabelled output. |
-| Ephemeris flags | `drv.cpp:23` | `SEFLG_SWIEPH \| SEFLG_SIDEREAL \| SEFLG_SPEED` | Adding e.g. `SEFLG_TRUEPOS`/`SEFLG_TOPOCTR` would change apparent/topocentric positions (Moon by up to about 1° topocentric). Speed is needed for `retro`. | Moshier fallback is caught separately (`jyotish.py:49`, `drv.cpp:43`). |
-| Ephemeris path / data files | `jyotish.py:15`, `drv.cpp:21` | AstroFAIT dir; `sepl_18`, `semo_18`, `seas_18` (1800-2399) [run] | Adding other `.se1` ranges extends the usable date range. | Silent use of the lower-precision Moshier ephemeris. |
+| Ayanamsa mode | `drv.cpp:26` | `SE_SIDM_LAHIRI` (Swiss constant 1), `t0=0, ayan_t0=0` | Shifts every sidereal longitude by the ayanamsa difference (Raman, KP, True Chitra etc. differ by minutes to over a degree), which moves signs, nakshatras, padas, the dasha balance and every dasha date, and Saturn ingress dates. | Using a tropical or other-school zodiac. |
+| Ayanamsa label | `jyotish.py:45,130` | `"Lahiri"` (string literal) | Must be changed together with `drv.cpp:26`; it is not derived from the driver. | Mislabelled output. |
+| Ephemeris flags | `drv.cpp:27` | `SEFLG_SWIEPH \| SEFLG_SIDEREAL \| SEFLG_SPEED` | Adding e.g. `SEFLG_TRUEPOS`/`SEFLG_TOPOCTR` would change apparent/topocentric positions (Moon by up to about 1° topocentric). Speed is needed for `retro`. | Moshier fallback is caught separately (`jyotish.py:49`, `drv.cpp:51`). |
+| Ephemeris path / data files | `jyotish.py:15`, `drv.cpp:25` | AstroFAIT dir; `sepl_18`, `semo_18`, `seas_18` (1800-2399) [run] | Adding other `.se1` ranges extends the usable date range. | Silent use of the lower-precision Moshier ephemeris. |
 | Swiss Ephemeris check | `jyotish.py:49` | Moon flag bit 2 | Only the Moon is checked in `pos`. | Moshier positions accepted silently. |
-| Bodies list | `drv.cpp:26-27` | 7 grahas + mean node + true node | Adding bodies extends `positions` and `profile`. | — |
+| Bodies list | `drv.cpp:30-31` | 7 grahas + mean node + true node | Adding bodies extends `positions` and `profile`. | — |
 | Node for Ketu | `jyotish.py:50` | Ketu from `RahuMean` + 180°, speed 0 | Using the true node would move Ketu by up to about 1.5°. Dashas do not use node positions. | — |
-| House system letter | `drv.cpp:34` | `'W'` whole sign | Only `ascmc[0]` is used, so changing the letter does not change any output. | Houses failure at extreme latitudes for quadrant systems (not reached with `'W'`). |
-| Ascendant frame | `drv.cpp:34` | `SEFLG_SIDEREAL` | Removing it gives a tropical ascendant. | — |
+| House system letter | `drv.cpp:38` | `'W'` whole sign | `ascmc[0..2]` (Asc, MC, RAMC) are used, none of which depends on the letter, so changing the letter does not change any output. | Houses failure at extreme latitudes for quadrant systems (not reached with `'W'`). |
+| Ascendant frame | `drv.cpp:38` | `SEFLG_SIDEREAL` | Removing it gives a tropical ascendant. | — |
 | J2000 epoch and JD formula | `jyotish.py:32-34` | `datetime(2000,1,1,12)` = JD 2451545.0 | Changing it breaks every JD. Python datetimes ignore leap seconds; input is UT. | — |
 | JD precision passed to `pos` | `jyotish.py:47` | `%.6f` (about 0.09 s) | Lower precision moves the Moon by about 0.5″/s. | — |
 | JD precision passed to `sat` | `jyotish.py:82` | `%.2f` (about 14 min) | Negligible for Saturn. | — |
@@ -321,17 +327,17 @@ named consumer in the documents.
 
 ## A7. Known gaps and edge cases
 
-- **Ayanamsa not configurable.** Hard-coded Lahiri (`drv.cpp:22`, `jyotish.py:45`). [docs only]
+- **Ayanamsa not configurable.** Hard-coded Lahiri (`drv.cpp:26`, `jyotish.py:45`). [docs only]
   `docs/OBJECTIVE.md:78` specifies "Lahiri ayanamsa by default, configurable".
 - **No geocoding.** Lat/lon/tz must be supplied (`jyotish.py:19-21`). [docs only] `docs/OBJECTIVE.md:76`.
-- **Houses not output.** Whole-sign cusps are computed and discarded (`drv.cpp:33-35`); `docs/modules/jyotish.md:18`
+- **Houses not output.** Whole-sign cusps are computed and discarded (`drv.cpp:37-38`); `docs/modules/jyotish.md:18`
   says "Lagna (ascendant), with whole-sign houses", which the code realises only as `lagna = sign of Asc`
   (`jyotish.py:56`). No graha-in-house placement is output.
 - **"Mean node is used for the dashas"** (`docs/modules/jyotish.md:16-17`): the dasha computation uses only
   the Moon (`jyotish.py:55-58`); the node choice affects only the reported Rahu/Ketu positions and Ketu
   (`jyotish.py:50`).
 - **Date range limited by data files.** Births before 1800 fail (`jyotish.py:49`) [run]. A scan that runs past
-  2399 (birth after about 2309, or an as-of after about 2394) would hit `drv.cpp:43` and raise
+  2399 (birth after about 2309, or an as-of after about 2394) would hit `drv.cpp:51` and raise
   `CalledProcessError` [inferred].
 - **Only the Moon's flag is checked in `pos`** (`jyotish.py:49`); other bodies are not individually checked
   [inferred: in practice they use the same file set].

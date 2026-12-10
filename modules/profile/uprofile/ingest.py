@@ -13,6 +13,12 @@ Accepted documents (detected, or named with kind=):
 - responses    item answers in the consistency format: exam -> item -> answer | {"answer", "at", ...}.
 - a JSON list of any of these.
 """
+try:
+    import mclog
+except ImportError:  # run from outside modules/ (mclog.py lives there)
+    import os as _os, sys as _sys
+    _sys.path.append(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", ".."))
+    import mclog
 import hashlib
 import json
 from datetime import date, datetime, timezone
@@ -32,6 +38,7 @@ WINDOW_LISTS = {
     "sade_sati_cycles": ("sade_sati_cycle", None),
 }
 JYOTISH_VALUE_FIELDS = ("profile", "positions", "lagna", "moon_sign", "janma_nakshatra", "name")
+POSITION_FIELDS = ("lon", "sign_pos", "nakshatra", "pada", "retro")
 # Item answers that scorers put in extra as flat {item: answer} maps: module -> extra fields.
 # The first field's items are filed under the instrument, the others under "<instrument>:<field>".
 RESPONSE_MAPS = {"qcae": ("responses", "ptarousal_responses"), "soir": ("item_codes",)}
@@ -284,7 +291,14 @@ class Ingestor:
             obs["ayanamsa"] = doc["ayanamsa"]
         obs = {k: v for k, v in obs.items() if v is not None}
         extra = {k: v for k, v in doc.items() if k not in JYOTISH_VALUE_FIELDS}
-        return [self.store(subject_uid, "jyotish", obs, doc["profile"], extra=extra)]
+        values = dict(doc["profile"])
+        # Every engine position is a profile value (jyotish.positions.<point>, schema $defs/position),
+        # also when an engine's profile block names only some of them: the visualizer's metals and
+        # sky read Mars through Saturn and the nodes through the gather.
+        for point, p in (doc.get("positions") or {}).items():
+            if isinstance(p, dict) and "jyotish.positions." + point not in values:
+                values["jyotish.positions." + point] = {f: p[f] for f in POSITION_FIELDS if f in p}
+        return [self.store(subject_uid, "jyotish", obs, values, extra=extra)]
 
     def journal(self, doc, subject_uid=None, writer=None, observed_at=None):
         profiles = doc.get("profiles") or []
@@ -430,6 +444,7 @@ def save_snapshot(conn, uid, subject_uid, as_of, previous_uid, meta, observation
     return snap
 
 
+@mclog.traced("profile.ingest", arg=2, inp=lambda a, k: {"kind": k.get("kind", a[3] if len(a) > 3 else "auto"), "doc": mclog.summarise(a[2] if len(a) > 2 else k.get("doc"))})
 def ingest(conn, reg, doc, kind="auto", subject=None, origin=None, **opts):
     """Ingest one parsed document. Returns the Ingestor (its log and observation_ids). Commits on success."""
     ing = Ingestor(conn, reg, origin)

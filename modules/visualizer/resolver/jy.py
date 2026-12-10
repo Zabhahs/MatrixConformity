@@ -21,19 +21,11 @@ def to_date(s):
 
 
 def position(ctx, name):
-    """jyotish.positions.<name> (profile block) or jyotish.extra.positions.<name> (engine extra)."""
+    """jyotish.positions.<name>, the profile value read through the gather."""
     p = ctx.gv("jyotish.positions." + name)
     if isinstance(p, dict) and p.get("lon") is not None:
         return p, "jyotish.positions." + name
-    lon = ctx.gv("jyotish.extra.positions.%s.lon" % name)
-    if lon is None:
-        return None, None
-    out = {"lon": lon}
-    for f in ("retro", "nakshatra", "pada", "sign_pos"):
-        v = ctx.gv("jyotish.extra.positions.%s.%s" % (name, f))
-        if v is not None:
-            out[f] = v
-    return out, "jyotish.extra.positions.%s.lon" % name
+    return None, None
 
 
 def positions(ctx):

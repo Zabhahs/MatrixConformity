@@ -29,6 +29,27 @@
   ]
  },
  {
+  "id": "BL-SELF-HARM-MARKED",
+  "title": "You marked self-harm or thoughts of ending your life",
+  "group": "now",
+  "requires": [
+   "borderline.flags.self_harm_positive"
+  ],
+  "when": "borderline.flags.self_harm_positive == true",
+  "when_text": "borderline.flags.self_harm_positive is true (dcs.5a or dcs.5b answered at or above the flag's threshold)",
+  "strength": "0.9",
+  "says": "You marked that in the past two years you hurt yourself on purpose when upset, or thought about, threatened or attempted ending your life. This reading takes that answer as part of the pattern: it is the fifth DSM-5-TR criterion, recurrent suicidal behaviour or self-harm, and it is counted in your composite with the other eight.",
+  "do": [
+   "Read this answer beside the criterion that weighs most and the related states in your Borderline reading: together they show what the self-harm or the thoughts go with."
+  ],
+  "status": "sourced",
+  "basis": "owner decision 2026-12-10: no support card; once marked, raised in the analysis phase (docs/audit/decisions-council/rulings.json safety); docs/modules/borderline-scorer.md section 7; docs/modules/borderline.md section 2 (criterion 5)",
+  "symbols": [],
+  "modules": [
+   "borderline"
+  ]
+ },
+ {
   "id": "BL-DSM-BELOW",
   "title": "Some borderline criteria, under the diagnostic line",
   "group": "pattern",
@@ -94,7 +115,7 @@
    "borderline.coordinate"
   ],
   "when": "borderline.coordinate >= T.bl_coordinate_high",
-  "when_text": "borderline coordinate high (no formula or range defined)",
+  "when_text": "borderline coordinate at or above T.bl_coordinate_high (0.5 of its 0-1 range; proposed)",
   "strength": "frac(borderline.coordinate)",
   "says": "Your borderline coordinate sits in the high part of its range: the composite places you near the borderline organisation.",
   "do": [
@@ -137,7 +158,7 @@
    "borderline.dsm.1"
   ],
   "when": "borderline.dsm.1 >= T.bl_criterion_high",
-  "when_text": "DSM criterion 1 severity high (no range or scoring defined)",
+  "when_text": "DSM criterion 1 severity at or above T.bl_criterion_high (0.75 of 0-1; proposed)",
   "strength": "frac(borderline.dsm.1)",
   "says": "One DSM-5-TR criterion stands out strongly in your composite: {=lookup('bl_dsm_text', '1')}.",
   "do": [
@@ -158,7 +179,7 @@
    "borderline.dsm.2"
   ],
   "when": "borderline.dsm.2 >= T.bl_criterion_high",
-  "when_text": "DSM criterion 2 severity high (no range or scoring defined)",
+  "when_text": "DSM criterion 2 severity at or above T.bl_criterion_high (0.75 of 0-1; proposed)",
   "strength": "frac(borderline.dsm.2)",
   "says": "One DSM-5-TR criterion stands out strongly in your composite: {=lookup('bl_dsm_text', '2')}.",
   "do": [
@@ -182,7 +203,7 @@
    "borderline.dsm.3"
   ],
   "when": "borderline.dsm.3 >= T.bl_criterion_high",
-  "when_text": "DSM criterion 3 severity high (no range or scoring defined)",
+  "when_text": "DSM criterion 3 severity at or above T.bl_criterion_high (0.75 of 0-1; proposed)",
   "strength": "frac(borderline.dsm.3)",
   "says": "One DSM-5-TR criterion stands out strongly in your composite: {=lookup('bl_dsm_text', '3')}.",
   "do": [
@@ -203,7 +224,7 @@
    "borderline.dsm.4"
   ],
   "when": "borderline.dsm.4 >= T.bl_criterion_high",
-  "when_text": "DSM criterion 4 severity high (no range or scoring defined)",
+  "when_text": "DSM criterion 4 severity at or above T.bl_criterion_high (0.75 of 0-1; proposed)",
   "strength": "frac(borderline.dsm.4)",
   "says": "One DSM-5-TR criterion stands out strongly in your composite: {=lookup('bl_dsm_text', '4')}.",
   "do": [
@@ -227,7 +248,7 @@
    "borderline.dsm.5"
   ],
   "when": "borderline.dsm.5 >= T.bl_criterion_high",
-  "when_text": "DSM criterion 5 severity high (no range or scoring defined)",
+  "when_text": "DSM criterion 5 severity at or above T.bl_criterion_high (0.75 of 0-1; proposed)",
   "strength": "frac(borderline.dsm.5)",
   "says": "One DSM-5-TR criterion stands out strongly in your composite: {=lookup('bl_dsm_text', '5')}.",
   "do": [
@@ -250,7 +271,7 @@
    "borderline.dsm.6"
   ],
   "when": "borderline.dsm.6 >= T.bl_criterion_high",
-  "when_text": "DSM criterion 6 severity high (no range or scoring defined)",
+  "when_text": "DSM criterion 6 severity at or above T.bl_criterion_high (0.75 of 0-1; proposed)",
   "strength": "frac(borderline.dsm.6)",
   "says": "One DSM-5-TR criterion stands out strongly in your composite: {=lookup('bl_dsm_text', '6')}.",
   "do": [
@@ -271,7 +292,7 @@
    "borderline.dsm.7"
   ],
   "when": "borderline.dsm.7 >= T.bl_criterion_high",
-  "when_text": "DSM criterion 7 severity high (no range or scoring defined)",
+  "when_text": "DSM criterion 7 severity at or above T.bl_criterion_high (0.75 of 0-1; proposed)",
   "strength": "frac(borderline.dsm.7)",
   "says": "One DSM-5-TR criterion stands out strongly in your composite: {=lookup('bl_dsm_text', '7')}.",
   "do": [
@@ -295,7 +316,7 @@
    "borderline.dsm.8"
   ],
   "when": "borderline.dsm.8 >= T.bl_criterion_high",
-  "when_text": "DSM criterion 8 severity high (no range or scoring defined)",
+  "when_text": "DSM criterion 8 severity at or above T.bl_criterion_high (0.75 of 0-1; proposed)",
   "strength": "frac(borderline.dsm.8)",
   "says": "One DSM-5-TR criterion stands out strongly in your composite: {=lookup('bl_dsm_text', '8')}.",
   "do": [
@@ -318,7 +339,7 @@
    "borderline.dsm.9"
   ],
   "when": "borderline.dsm.9 >= T.bl_criterion_high",
-  "when_text": "DSM criterion 9 severity high (no range or scoring defined)",
+  "when_text": "DSM criterion 9 severity at or above T.bl_criterion_high (0.75 of 0-1; proposed)",
   "strength": "frac(borderline.dsm.9)",
   "says": "One DSM-5-TR criterion stands out strongly in your composite: {=lookup('bl_dsm_text', '9')}.",
   "do": [
@@ -341,7 +362,7 @@
    "borderline.dsm.3"
   ],
   "when": "borderline.dsm.3 <= T.bl_criterion_low",
-  "when_text": "DSM criterion 3 (identity disturbance) low (no range or scoring defined)",
+  "when_text": "DSM criterion 3 (identity disturbance) at or below T.bl_criterion_low (0.25 of 0-1; proposed)",
   "strength": "1 - frac(borderline.dsm.3)",
   "says": "Identity disturbance is low in your composite: your sense of who you are holds across situations. The lexicon reads this as coagulatio, the matter setting into a stable form.",
   "do": [
@@ -364,7 +385,7 @@
    "borderline.bollas.turbulence_as_primary_object"
   ],
   "when": "borderline.bollas.turbulence_as_primary_object >= T.bl_bollas_high",
-  "when_text": "Bollas construct 'Turbulence as primary object' high (no range, scoring or sub-key names defined)",
+  "when_text": "Bollas construct 'Turbulence as primary object' at or above T.bl_bollas_high (0.75, mean answer 4 of 1-5; proposed)",
   "strength": "frac(borderline.bollas.turbulence_as_primary_object)",
   "says": "Turbulence as primary object stands out strongly in your composite: you seek out or create turbulence; calm feels like absence.",
   "do": [
@@ -387,7 +408,7 @@
    "borderline.bollas.widening_gyre"
   ],
   "when": "borderline.bollas.widening_gyre >= T.bl_bollas_high",
-  "when_text": "Bollas construct 'Widening gyre' high (no range, scoring or sub-key names defined)",
+  "when_text": "Bollas construct 'Widening gyre' at or above T.bl_bollas_high (0.75, mean answer 4 of 1-5; proposed)",
   "strength": "frac(borderline.bollas.widening_gyre)",
   "says": "Widening gyre stands out strongly in your composite: emotional crises spiral wider with each turn.",
   "do": [
@@ -410,7 +431,7 @@
    "borderline.bollas.merger_through_affliction"
   ],
   "when": "borderline.bollas.merger_through_affliction >= T.bl_bollas_high",
-  "when_text": "Bollas construct 'Merger through affliction' high (no range, scoring or sub-key names defined)",
+  "when_text": "Bollas construct 'Merger through affliction' at or above T.bl_bollas_high (0.75, mean answer 4 of 1-5; proposed)",
   "strength": "frac(borderline.bollas.merger_through_affliction)",
   "says": "Merger through affliction stands out strongly in your composite: closeness comes through shared suffering.",
   "do": [
@@ -433,7 +454,7 @@
    "borderline.bollas.fullness_and_emptiness"
   ],
   "when": "borderline.bollas.fullness_and_emptiness >= T.bl_bollas_high",
-  "when_text": "Bollas construct 'Fullness and emptiness' high (no range, scoring or sub-key names defined)",
+  "when_text": "Bollas construct 'Fullness and emptiness' at or above T.bl_bollas_high (0.75, mean answer 4 of 1-5; proposed)",
   "strength": "frac(borderline.bollas.fullness_and_emptiness)",
   "says": "Fullness and emptiness stands out strongly in your composite: you swing between being overfull and empty.",
   "do": [
@@ -456,7 +477,7 @@
    "borderline.bollas.screen_objects_and_the_contractual_false_self"
   ],
   "when": "borderline.bollas.screen_objects_and_the_contractual_false_self >= T.bl_bollas_high",
-  "when_text": "Bollas construct 'Screen objects and the contractual false self' high (no range, scoring or sub-key names defined)",
+  "when_text": "Bollas construct 'Screen objects and the contractual false self' at or above T.bl_bollas_high (0.75, mean answer 4 of 1-5; proposed)",
   "strength": "frac(borderline.bollas.screen_objects_and_the_contractual_false_self)",
   "says": "Screen objects and the contractual false self stands out strongly in your composite: you present a compliant, contracted self that screens the real one.",
   "do": [
@@ -479,7 +500,7 @@
    "borderline.bollas.vertiginous_self"
   ],
   "when": "borderline.bollas.vertiginous_self >= T.bl_bollas_high",
-  "when_text": "Bollas construct 'The vertiginous self' high (no range, scoring or sub-key names defined)",
+  "when_text": "Bollas construct 'The vertiginous self' at or above T.bl_bollas_high (0.75, mean answer 4 of 1-5; proposed)",
   "strength": "frac(borderline.bollas.vertiginous_self)",
   "says": "The vertiginous self stands out strongly in your composite: living on the edge; the catastrophic feels enlivening.",
   "do": [
@@ -503,7 +524,7 @@
    "borderline.bollas.catastrophe_affinity"
   ],
   "when": "borderline.bollas.catastrophe_affinity >= T.bl_bollas_high",
-  "when_text": "Bollas construct 'Catastrophe affinity' high (no range, scoring or sub-key names defined)",
+  "when_text": "Bollas construct 'Catastrophe affinity' at or above T.bl_bollas_high (0.75, mean answer 4 of 1-5; proposed)",
   "strength": "frac(borderline.bollas.catastrophe_affinity)",
   "says": "Catastrophe affinity stands out strongly in your composite: you are drawn to disaster and to the victim's place.",
   "do": [
@@ -526,7 +547,7 @@
    "borderline.bollas.retreat_and_return"
   ],
   "when": "borderline.bollas.retreat_and_return >= T.bl_bollas_high",
-  "when_text": "Bollas construct 'Retreat and return' high (no range, scoring or sub-key names defined)",
+  "when_text": "Bollas construct 'Retreat and return' at or above T.bl_bollas_high (0.75, mean answer 4 of 1-5; proposed)",
   "strength": "frac(borderline.bollas.retreat_and_return)",
   "says": "Retreat and return stands out strongly in your composite: you withdraw to recover and come back to the object of desire.",
   "do": [
@@ -549,7 +570,7 @@
    "borderline.features.4"
   ],
   "when": "borderline.features.4 >= T.bl_feature_high",
-  "when_text": "PAI-BOR feature 4 (Intense moods) high (no range defined)",
+  "when_text": "PAI-BOR feature 4 (Intense moods) at or above T.bl_feature_high (2/3, PAI-BOR 'mainly true'; proposed)",
   "strength": "frac(borderline.features.4)",
   "says": "Intense moods stand out strongly in your composite. In Southward and Cheavens' network this is the one feature central in both the high and low BPD groups.",
   "do": [
@@ -572,7 +593,7 @@
    "borderline.features.1"
   ],
   "when": "borderline.features.1 >= T.bl_feature_high",
-  "when_text": "PAI-BOR feature 1 (Sudden mood shifts) high (no range defined)",
+  "when_text": "PAI-BOR feature 1 (Sudden mood shifts) at or above T.bl_feature_high (2/3, PAI-BOR 'mainly true'; proposed)",
   "strength": "frac(borderline.features.1)",
   "says": "Sudden mood shifts stand out strongly in your composite. In Southward and Cheavens' network they are central in the low-BPD group and the full sample.",
   "do": [
@@ -596,7 +617,7 @@
    "borderline.features.5"
   ],
   "when": "borderline.features.5 >= T.bl_feature_high",
-  "when_text": "PAI-BOR feature 5 (Chronic emptiness) high (no range defined)",
+  "when_text": "PAI-BOR feature 5 (Chronic emptiness) at or above T.bl_feature_high (2/3, PAI-BOR 'mainly true'; proposed)",
   "strength": "frac(borderline.features.5)",
   "says": "Chronic emptiness stands out strongly in your composite. In Southward and Cheavens' network it is central in the low-BPD group and the full sample.",
   "do": [
@@ -617,7 +638,7 @@
    "borderline.features.23"
   ],
   "when": "borderline.features.23 >= T.bl_feature_high",
-  "when_text": "PAI-BOR feature 23 (Reckless person) high (no range defined)",
+  "when_text": "PAI-BOR feature 23 (Reckless person) at or above T.bl_feature_high (2/3, PAI-BOR 'mainly true'; proposed)",
   "strength": "frac(borderline.features.23)",
   "says": "Recklessness stands out strongly in your composite. In Southward and Cheavens' network it is central in the high-BPD group.",
   "do": [
@@ -640,7 +661,7 @@
    "borderline.states.depressive"
   ],
   "when": "borderline.states.depressive >= T.bl_state_high",
-  "when_text": "depressive state weight high (no range defined)",
+  "when_text": "depressive state weight at or above T.bl_state_high (0.5 of 0-1; proposed)",
   "strength": "frac(borderline.states.depressive)",
   "says": "The depressive state weighs heavily in your composite. The lexicon reads it as the nigredo, the blackening the work starts from.",
   "do": [
@@ -684,7 +705,7 @@
    "borderline.ampd.antagonism"
   ],
   "when": "borderline.ampd.antagonism >= T.bl_axis_high",
-  "when_text": "Section III Antagonism high (no range or sub-key names defined)",
+  "when_text": "Section III Antagonism at or above T.bl_axis_high (0.5 of 0-1; proposed)",
   "strength": "frac(borderline.ampd.antagonism)",
   "says": "Antagonism, one of the Section III trait domains, is high in your composite: hostility and opposition carry part of the borderline picture. The lexicon reads it as calcinatio, burning by fire.",
   "do": [
@@ -709,7 +730,7 @@
    "borderline.cptsd.disturbed_relationships"
   ],
   "when": "borderline.cptsd.affect_dysregulation >= T.bl_axis_high and borderline.cptsd.negative_self_concept >= T.bl_axis_high and borderline.cptsd.disturbed_relationships >= T.bl_axis_high",
-  "when_text": "all three CPTSD disturbances high (no range or sub-key names defined)",
+  "when_text": "all three CPTSD disturbances at or above T.bl_axis_high (0.5 of 0-1; proposed)",
   "strength": "mean(frac(borderline.cptsd.affect_dysregulation), frac(borderline.cptsd.negative_self_concept), frac(borderline.cptsd.disturbed_relationships))",
   "says": "All three disturbances of self-organisation that Complex PTSD adds to PTSD are high: affect regulation, a diminished self-concept and difficulty in relationships. About half of women diagnosed with BPD also meet CPTSD.",
   "do": [

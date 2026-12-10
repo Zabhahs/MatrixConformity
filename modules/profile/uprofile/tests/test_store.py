@@ -134,6 +134,20 @@ class Sources(StoreCase):
         self.assertEqual(jy["observation"]["confidence"], 0.925)
         self.assertEqual(jy["observation"]["as_of"], "2026-12-10")
 
+    def test_jyotish_positions_kept_as_values(self):
+        """Points of the engine's positions table that its profile block lacks are kept as profile values."""
+        doc = fixture("jyotish_engine_synthetic.json")
+        doc["positions"]["Mars"] = {"lon": 226.514, "sign_pos": "Vrischika 16\u00b030'", "nakshatra": "Anuradha",
+                                    "pada": 4, "retro": False}
+        doc["profile"].pop("jyotish.positions.Moon")
+        self.ingest(doc, subject="J", observed_at="2026-12-10T00:00:00Z")
+        snap, report = export.export(self.conn, "J", "2026-12-10")
+        self.assertEqual(report["schema_errors"], [])
+        vals = snap["modules"]["jyotish"]["values"]
+        self.assertEqual(vals["jyotish.positions.Mars"], doc["positions"]["Mars"])
+        self.assertEqual(vals["jyotish.positions.Moon"], doc["positions"]["Moon"])
+        self.assertNotIn("positions", snap["modules"]["jyotish"]["extra"])
+
     def test_journal_stats_mapped_to_profile(self):
         self.ingest(fixture("journal_stats.json"), subject="W")
         snap, report = export.export(self.conn, "W", "2026-12-10")

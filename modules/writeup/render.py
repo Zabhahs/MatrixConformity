@@ -1,4 +1,5 @@
 """Markdown and HTML renderings of a write-up document (engine.build)."""
+import mclog
 import html
 
 from insights.engine import date_words
@@ -8,6 +9,7 @@ def _title(doc):
     return "Write-up, %s" % date_words(doc["as_of"])
 
 
+@mclog.traced("writeup.render.md")
 def markdown(doc, show_basis=False):
     out = ["# " + _title(doc), ""]
     for s in doc["sections"]:
@@ -63,6 +65,7 @@ def html_fragment(doc, show_basis=False):
     return "\n".join(parts)
 
 
+@mclog.traced("writeup.render.html")
 def html_document(doc, show_basis=False):
     t = html.escape(_title(doc))
     return ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"

@@ -1,6 +1,7 @@
 """End to end over HTTP: dev login -> birth data -> one full exam -> profile -> insights -> write-up.
 Run from server/: python -m unittest discover -s tests -t . -v"""
 import json
+import os
 import re
 import threading
 import unittest
@@ -129,6 +130,203 @@ class EndToEnd(unittest.TestCase):
         self.assertIn("qcae.total", ex["profile"]["modules"]["qcae"]["values"])
         self.assertIn("jyotish.mahadasha", ex["profile"]["modules"]["jyotish"]["values"])
         self.assertEqual(len(ex["exam_sessions"][0]["answers"]), 31)
+
+
+
+class RawClient(Client):
+    """Also reads headers and non-JSON bodies, and does not follow redirects."""
+
+    def raw(self, method, path, body=None):
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, *a, **k):
+                return None
+        op = urllib.request.build_opener(NoRedirect)
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(self.base + path, data=data, method=method, headers={"Content-Type": "application/json"})
+        if self.token:
+            req.add_header("Authorization", "Bearer " + self.token)
+        try:
+            with op.open(req) as r:
+                return r.status, dict(r.headers), r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, dict(e.headers), e.read()
+
+
+class LiveUI(unittest.TestCase):
+    """The calls ui/prototype/js/live.js makes, in its order, over a real socket: the UI and the
+    renderer from the same origin, owner access, birth data from a chosen place candidate, two exams
+    with ask-once, divergence explanations, and every results screen. Logging on, to a file."""
+    PASS = "owner passphrase for the test"
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        import mclog
+        from examrunner import owner
+        cls.tmp = tempfile.TemporaryDirectory()
+        cfg = H.config(cls.tmp.name)
+        cfg.dev_login = False
+        cfg.owner_pass_hash = owner.make_hash(cls.PASS, iterations=1000)
+        cfg.owner_rate = (3, 60)
+        cls.log = os.path.join(cls.tmp.name, "mc.log")
+        cls.env = {k: os.environ.pop(k, None) for k in ("MC_LOG_LEVEL", "MC_LOG_FILE", "MC_LOG_DEBUG")}
+        mclog.configure(level="INFO", dest=cls.log, force=True)
+        cls.app = App(cfg, http=H.FakeHTTP())
+        cls.app.quiet = True
+        cls.srv = serve(cls.app, "127.0.0.1", 0)
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+        cls.c = RawClient("http://127.0.0.1:%d" % cls.srv.server_address[1])
+
+    @classmethod
+    def tearDownClass(cls):
+        import mclog
+        cls.srv.shutdown()
+        cls.srv.server_close()
+        cls.app.db.close()
+        for k, v in cls.env.items():
+            if v is not None:
+                os.environ[k] = v
+        mclog.configure(force=True)
+        cls.tmp.cleanup()
+
+    def test_1_static_same_origin(self):
+        c = self.c
+        st, h, _ = c.raw("GET", "/")
+        self.assertEqual((st, h["Location"]), (302, "/ui/prototype/live.html"))
+        st, h, body = c.raw("GET", "/ui/prototype/live.html")
+        self.assertEqual(st, 200)
+        self.assertTrue(h["Content-Type"].startswith("text/html"))
+        self.assertIn(b"js/live.js", body)
+        for path in ("/ui/prototype/js/live.js", "/ui/prototype/js/soul.js", "/modules/visualizer/renderer/embed.js",
+                     "/modules/visualizer/renderer/renderer.js"):
+            st, h, _ = c.raw("GET", path)
+            self.assertEqual(st, 200, path)
+            self.assertTrue(h["Content-Type"].startswith("text/javascript"), (path, h["Content-Type"]))
+        st, h, _ = c.raw("GET", "/modules/visualizer/shaders/ps1_vertex.glsl")
+        self.assertEqual(st, 200)
+        self.assertTrue(h["Content-Type"].startswith("text/plain"))
+        st, _, _ = c.raw("GET", "/ui/prototype/index.html")  # the demo still loads
+        self.assertEqual(st, 200)
+        for bad in ("/ui/prototype/%2e%2e/%2e%2e/server/examrunner/app.py", "/ui/prototype/..%2f..%2fREADME.md",
+                    "/modules/visualizer/maps/forms.json", "/server/examrunner/app.py"):
+            st, _, _ = c.raw("GET", bad)
+            self.assertEqual(st, 404, bad)
+        st, h, body = c.raw("GET", "/healthz")
+        self.assertEqual((st, json.loads(body)), (200, {"ok": True, "db": "ok", "profile_db": "ok"}))
+
+    def test_2_flow(self):
+        c = self.c
+        # sign-in screen: providers, then owner access (dev login is off here)
+        st, prov = c("GET", "/api/auth/providers")
+        ids = [p["id"] for p in prov["providers"]]
+        self.assertIn("owner", ids)
+        self.assertNotIn("dev", ids)
+        st, out = c("POST", "/api/auth/dev", {"subject": "x"})
+        self.assertEqual(st, 404)
+        st, out = c("POST", "/api/auth/owner", {"passphrase": self.PASS})
+        self.assertEqual(st, 200, out)
+        c.token = out["token"]
+        st, me = c("GET", "/api/me")
+        self.assertEqual((st, me["providers"], me["birth_data"]), (200, ["owner"], False))
+
+        # birth screen: search, choose a candidate, save
+        st, g = c("GET", "/api/geocode?limit=8&q=Seat")
+        cand = g["results"][0]
+        place = {"geonameid": cand["geonameid"]} if cand.get("geonameid") is not None else {"query": cand["name"]}
+        st, b = c("PUT", "/api/me/birth", {"date": "1990-01-01", "time": "12:00", "time_uncertainty_min": 15, "place": place})
+        self.assertEqual(st, 200, b)
+        self.assertEqual(b["tz"], "America/Los_Angeles")
+        st, b2 = c("GET", "/api/me/birth")
+        self.assertEqual(b2["place_name"], cand["name"])
+
+        # exams screen, then the runner: QCAE and SOI-R in one session
+        st, ex = c("GET", "/api/exams")
+        self.assertTrue({"qcae", "soir"} <= {x["id"] for x in ex["exams"]})
+        st, xs = c("POST", "/api/exam-sessions", {"exams": ["qcae", "soir"]})
+        sid = xs["session_id"]
+        st, state = c("GET", "/api/exam-sessions/" + sid)
+        self.assertEqual(state["status"], "open")
+        st, nxt = c("GET", "/api/exam-sessions/%s/next" % sid)
+        n = 0
+        while not nxt["done"]:
+            q = nxt["question"]
+            for k in ("exam", "item", "text", "response", "exam_title"):
+                self.assertIn(k, q)
+            body = {"exam": q["exam"], "item": q["item"]}
+            if n == 5:
+                body["skip"] = True
+            else:
+                body["answer"] = pick(q, n)
+            st, nxt = c("POST", "/api/exam-sessions/%s/answers" % sid, body)
+            self.assertEqual(st, 200, nxt)
+            n += 1
+        self.assertEqual(n, 40)
+        st, fin = c("POST", "/api/exam-sessions/%s/finish" % sid)
+        self.assertEqual(st, 200, fin)
+        self.assertEqual(sorted(fin["scored_modules"]), ["qcae", "soir"])
+        self.assertTrue(fin["follow_ups"], "the alternating answers diverge")
+        for f in fin["follow_ups"]:
+            self.assertEqual(re.findall(r"\d+%", f["text"]), [])
+        st, after = c("POST", "/api/exam-sessions/%s/explanations" % sid,
+                      {"id": fin["follow_ups"][0]["id"], "text": "Both are true in different settings."})
+        self.assertEqual(st, 200, after)
+        self.assertEqual(after["follow_ups"][0]["explanation"], "Both are true in different settings.")
+
+        # results screens: words only
+        st, ins = c("GET", "/api/me/insights")
+        self.assertEqual(st, 200)
+        for a in (a for g in ins["groups"].values() for a in g):
+            for k in ("strength", "rank", "fidelity", "inputs", "routes", "basis"):
+                self.assertNotIn(k, a)
+        st, wu = c("GET", "/api/me/writeup")
+        self.assertIn("soir", [s["id"] for s in wu["sections"]])
+        for s in wu["sections"]:
+            if s["id"] in ("qcae", "soir"):
+                for b in s["blocks"]:
+                    self.assertEqual(DIGIT.findall(b["text"]), [], b["text"])
+        st, md = c("GET", "/api/me/writeup?format=md", raw=True)
+        self.assertTrue(md.startswith("# Write-up, "))
+        st, sc = c("GET", "/api/me/scene")
+        self.assertEqual(st, 200, sc)
+        for k in ("sky", "form", "motion", "style", "clarity"):
+            self.assertIn(k, sc)
+        self.assertNotIn("explain", sc)
+        self.assertNotIn("unresolved", sc)
+        st, prof = c("GET", "/api/me/profile")
+        self.assertTrue({"qcae", "soir", "subject", "consistency"} <= set(prof["modules"]))
+        st, exp = c("GET", "/api/me/export")
+        self.assertIn("soir.global", exp["profile"]["modules"]["soir"]["values"])
+        st, _ = c("POST", "/api/auth/logout")
+        st, _ = c("GET", "/api/me")
+        self.assertEqual(st, 401)
+
+    def test_3_owner_rate_limit(self):
+        c = RawClient(self.c.base)
+        codes = [c.raw("POST", "/api/auth/owner", {"passphrase": "not it"})[0] for _ in range(5)]
+        self.assertEqual(codes[-1], 429, codes)
+        st, h, body = c.raw("POST", "/api/auth/owner", {"passphrase": self.PASS})
+        self.assertEqual(st, 429)  # limited even with the right passphrase until the window passes
+        self.assertTrue(int(h["Retry-After"]) > 0)
+
+    def test_4_logs(self):
+        """JSON lines with run id, stage, keys and counts, duration; no answers or personal data."""
+        with open(self.log, encoding="utf-8") as f:
+            text = f.read()
+        recs = [json.loads(l) for l in text.splitlines() if l.strip()]
+        stages = {r["stage"] for r in recs}
+        for s in ("server.request", "pipeline.run", "pipeline.consistency", "consistency.check", "qcae.score",
+                  "soir.score", "profile.ingest", "descent.gather", "insights.run", "writeup.build",
+                  "resolver.resolve", "resolver.sky", "pipeline.birth", "server.auth.owner"):
+            self.assertIn(s, stages)
+        for r in recs:
+            self.assertIn("run_id", r)
+            if r["stage"] != "server.auth.owner":
+                self.assertIn("duration_ms", r, r)
+        run = next(r for r in recs if r["stage"] == "pipeline.run")
+        self.assertTrue(run["run_id"].startswith("xs-"))
+        self.assertTrue(run["parent_id"].startswith("req-"))
+        for secret in ("Seattle", "1990-01-01", "Both are true", self.PASS, "not it", "Strongly"):
+            self.assertNotIn(secret, text)
 
 
 if __name__ == "__main__":

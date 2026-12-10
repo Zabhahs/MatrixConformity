@@ -2,17 +2,22 @@
 import datetime as dt
 import hashlib
 import json
+import mimetypes
+import os
 import re
 import secrets
+import time
 import traceback
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import mclog
 import writeup
 
 from . import birthtime
 from . import geo as geo_mod
 from . import outputs
+from . import owner
 from .config import Config
 from .db import DB, dumps, loads
 from .oidc import OIDC, AuthError
@@ -20,6 +25,16 @@ from .pipeline import Pipeline, ProfileStore
 from .runner import NotFound, Runner, RunnerError, catalogue, now_iso
 
 MAX_BODY = 256 * 1024
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Served from the same origin as the API (MC_SERVE_UI): the prototype UI and the soul renderer. The
+# URL paths mirror the repository, so the prototype's relative path to the renderer holds.
+STATIC_ROOTS = {"/ui/prototype/": os.path.join(REPO, "ui", "prototype"),
+                "/modules/visualizer/renderer/": os.path.join(REPO, "modules", "visualizer", "renderer"),
+                "/modules/visualizer/shaders/": os.path.join(REPO, "modules", "visualizer", "shaders")}
+HOME = "/ui/prototype/live.html"
+TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html",
+         ".json": "application/json", ".glsl": "text/plain", ".woff2": "font/woff2", ".png": "image/png",
+         ".svg": "image/svg+xml", ".txt": "text/plain"}
 
 
 class HTTPError(Exception):
@@ -44,8 +59,13 @@ class App:
             g, t = geo_mod.make(self.cfg, http)
             geo, tz = geo or g, tz or t
         self.geo, self.tz = geo, tz
+        if self.cfg.owner_pass_hash:
+            owner.parse(self.cfg.owner_pass_hash)  # refuse to start on a malformed hash
+        self.owner_limit = owner.RateLimiter(*self.cfg.owner_rate)
         self.routes = [
+            ("GET", r"/healthz", self.healthz, False),
             ("GET", r"/api/health", self.health, False),
+            ("POST", r"/api/auth/owner", self.owner_login, False),
             ("GET", r"/api/auth/providers", self.providers, False),
             ("POST", r"/api/auth/dev", self.dev_login, False),
             ("POST", r"/api/auth/(google|apple)/start", self.auth_start, False),
@@ -68,6 +88,7 @@ class App:
             ("GET", r"/api/me/insights", self.insights, True),
             ("GET", r"/api/me/writeup", self.writeup, True),
             ("GET", r"/api/me/export", self.export, True),
+            ("GET", r"/api/me/scene", self.scene, True),
         ]
 
     # ---- accounts ----------------------------------------------------------------------------
@@ -116,11 +137,42 @@ class App:
     def health(self, req):
         return 200, {"ok": True}
 
+    def healthz(self, req):
+        """Liveness and readiness: both stores answer a query."""
+        out = {"ok": True}
+        try:
+            self.db.one("SELECT 1")
+            out["db"] = "ok"
+        except Exception as e:
+            out["ok"], out["db"] = False, type(e).__name__
+        try:
+            self.store.has_subject("-")
+            out["profile_db"] = "ok"
+        except Exception as e:
+            out["ok"], out["profile_db"] = False, type(e).__name__
+        return (200 if out["ok"] else 503), out
+
     def providers(self, req):
         out = [{"id": p.id, "name": p.name} for p in self.cfg.providers.values()]
         if self.cfg.dev_login:
             out.append({"id": "dev", "name": "Development login"})
+        if self.cfg.owner_pass_hash:
+            out.append({"id": "owner", "name": "Owner access"})
         return 200, {"providers": out}
+
+    def owner_login(self, req):
+        """POST /api/auth/owner {passphrase}: only with MC_OWNER_PASS_HASH set; rate-limited."""
+        if not self.cfg.owner_pass_hash:
+            raise HTTPError(404, "not found")
+        wait = self.owner_limit.check(req.client or "-")
+        if wait:
+            mclog.emit("server.auth.owner", mclog.WARNING, outcome="rate_limited", retry_after=wait)
+            raise HTTPError(429, "too many attempts; try again later", retry_after=wait)
+        ok = owner.verify(str(req.body.get("passphrase") or ""), self.cfg.owner_pass_hash)
+        mclog.emit("server.auth.owner", mclog.INFO if ok else mclog.WARNING, outcome="ok" if ok else "refused")
+        if not ok:
+            raise HTTPError(401, "passphrase not accepted")
+        return 200, self._signed_in("owner", {"sub": "owner"})
 
     def dev_login(self, req):
         if not self.cfg.dev_login:
@@ -375,17 +427,64 @@ class App:
                      "profile_loose": loose, "insights": ins, "writeup": outputs.writeup_doc(g, ins),
                      "exam_sessions": sessions}
 
+    def scene(self, req):
+        """The soul viewport's scene: the visualizer resolver on the schema-valid snapshot. Render
+        parameters only: the resolver's explain and unresolved lists (inputs and values) stay out."""
+        from visualizer.resolver.resolve import resolve
+        snap = self._snapshot(req, strict=True)
+        scene = resolve(snap, as_of=req.query.get("as_of"))
+        return 200, {k: v for k, v in scene.items() if k not in ("explain", "unresolved")}
+
+    # ---- static files (the UI and the renderer, same origin) -------------------------------------
+    def static(self, path):
+        """-> (status, bytes, content type) or None when the path is not a static one."""
+        if path in ("/", "/index.html"):
+            return 302, HOME, None
+        for prefix, root in STATIC_ROOTS.items():
+            if path.startswith(prefix):
+                rel = urllib.parse.unquote(path[len(prefix):]) or "index.html"
+                full = os.path.realpath(os.path.join(root, rel))
+                if not full.startswith(os.path.realpath(root) + os.sep) or not os.path.isfile(full):
+                    return 404, b"not found", "text/plain; charset=utf-8"
+                ext = os.path.splitext(full)[1].lower()
+                ctype = TYPES.get(ext) or mimetypes.guess_type(full)[0] or "application/octet-stream"
+                if ctype.startswith("text/") or ctype == "application/json":
+                    ctype += "; charset=utf-8"
+                with open(full, "rb") as f:
+                    return 200, f.read(), ctype
+        return None
+
     # ---- dispatch ----------------------------------------------------------------------------
-    def dispatch(self, method, path, query, headers, body_bytes, content_type):
+    def dispatch(self, method, path, query, headers, body_bytes, content_type, client=None):
+        rid = mclog.new_id("req")
+        with mclog.run(rid):
+            t0 = time.perf_counter()
+            status, body, route, req = self._dispatch(method, path, query, headers, body_bytes, content_type, client)
+            if mclog.enabled():
+                acc = req.account if req is not None else None
+                rec = {"method": method, "route": route or "unmatched", "status": status,
+                       "query_keys": sorted(query) if query else None,
+                       "in": mclog.summarise(req.body) if req is not None and req.body else None,
+                       "out": mclog.summarise(body) if isinstance(body, dict) and "_text" not in body else
+                       ({"type": "text", "len": len(body["_text"])} if isinstance(body, dict) else None),
+                       "subject": acc["subject_uid"] if acc else None,
+                       "duration_ms": round((time.perf_counter() - t0) * 1000, 2)}
+                if status >= 400 and isinstance(body, dict):
+                    rec["error"] = mclog.scrub(body.get("error"))
+                mclog.emit("server.request", mclog.WARNING if status >= 500 else mclog.INFO, **rec)
+            return status, body
+
+    def _dispatch(self, method, path, query, headers, body_bytes, content_type, client):
         req = Request(method, path, query, headers)
+        req.client = client
         for m, pat, fn, auth in self.routes:
             mt = re.fullmatch(pat, path)
             if mt and m == method:
                 break
         else:
             if any(re.fullmatch(pat, path) for _, pat, _, _ in self.routes):
-                return 405, {"error": "method not allowed"}
-            return 404, {"error": "not found"}
+                return 405, {"error": "method not allowed"}, None, None
+            return 404, {"error": "not found"}, None, None
         try:
             if body_bytes:
                 if "application/x-www-form-urlencoded" in (content_type or ""):
@@ -399,21 +498,22 @@ class App:
                         raise HTTPError(400, "body must be a JSON object")
             if auth:
                 req.account = self.authenticate(headers)
-            return fn(req, *mt.groups())
+            st, out = fn(req, *mt.groups())
+            return st, out, pat, req
         except HTTPError as e:
-            return e.status, dict(e.extra, error=e.message)
+            return e.status, dict(e.extra, error=e.message), pat, req
         except RunnerError as e:
-            return e.status, {"error": str(e)}
+            return e.status, {"error": str(e)}, pat, req
         except Exception as e:  # keep the server up; the detail goes to stderr
             traceback.print_exc()
-            return 500, {"error": "internal error: %s" % type(e).__name__}
+            return 500, {"error": "internal error: %s" % type(e).__name__}, pat, req
 
 
 
 class Request:
     def __init__(self, method, path, query, headers):
         self.method, self.path, self.query, self.headers = method, path, query, headers
-        self.body, self.form, self.account = {}, None, None
+        self.body, self.form, self.account, self.client = {}, None, None, None
 
 
 def make_handler(app):
@@ -433,15 +533,44 @@ def make_handler(app):
             self._cors()
             self.end_headers()
 
+        def _client(self):
+            if app.cfg.trust_proxy and self.headers.get("X-Forwarded-For"):
+                return self.headers["X-Forwarded-For"].split(",")[0].strip()
+            return self.client_address[0]
+
+        def _static(self, u):
+            if not app.cfg.serve_static or self.command not in ("GET", "HEAD") or u.path.startswith("/api/"):
+                return False
+            hit = app.static(u.path)
+            if hit is None:
+                return False
+            status, data, ctype = hit
+            self.send_response(status)
+            if status == 302:
+                self.send_header("Location", data)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return True
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            if self.command == "GET":
+                self.wfile.write(data)
+            return True
+
         def _go(self):
             u = urllib.parse.urlsplit(self.path)
+            if self._static(u):
+                return
             n = int(self.headers.get("Content-Length") or 0)
             if n > MAX_BODY:
                 status, body = 413, {"error": "body too large"}
             else:
                 raw = self.rfile.read(n) if n else b""
                 status, body = app.dispatch(self.command, u.path, dict(urllib.parse.parse_qsl(u.query)), self.headers,
-                                            raw, self.headers.get("Content-Type"))
+                                            raw, self.headers.get("Content-Type"), client=self._client())
             if "_redirect" in body:
                 self.send_response(status)
                 self.send_header("Location", body["_redirect"])
@@ -453,6 +582,8 @@ def make_handler(app):
             else:
                 data, ctype = json.dumps(body, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8"
             self.send_response(status)
+            if status == 429 and body.get("retry_after"):
+                self.send_header("Retry-After", str(body["retry_after"]))
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(data)))
             self.send_header("Cache-Control", "no-store")
@@ -460,10 +591,11 @@ def make_handler(app):
             self.end_headers()
             self.wfile.write(data)
 
-        do_GET = do_POST = do_PUT = _go
+        do_GET = do_POST = do_PUT = do_HEAD = _go
 
         def log_message(self, fmt, *args):
-            if not getattr(app, "quiet", False):
+            # with JSON logging on, server.request records replace the plain access log
+            if not getattr(app, "quiet", False) and not mclog.enabled():
                 super().log_message(fmt, *args)
 
     return Handler

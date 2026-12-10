@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MatrixConformity · live</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="css/aero.css">
+<style>
+  /* live mode: a few additions to aero.css */
+  .live-hidden { display: none !important; }
+  .cand { width: 100%; text-align: left; }
+  .cand small { display: block; opacity: .75; }
+  .live-tank { position: relative; aspect-ratio: 4 / 3; min-height: 280px; border-radius: var(--r-xl); overflow: hidden; background: #07060c; }
+  .live-tank canvas { width: 100%; height: 100%; display: block; }
+  .live-tank .hud { position: absolute; left: 12px; bottom: 12px; }
+  .ins-card h3 { margin: 0 0 6px; }
+  .ins-card .timing { margin-top: 6px; }
+  .wu-section { margin-bottom: 28px; }
+  .exam-pick { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .exam-pick:last-child { border-bottom: 0; }
+  .err { color: var(--warn); }
+</style>
+</head>
+<body>
+<a class="skip btn pearl small" href="#main">Skip to content</a>
+<div class="app">
+  <header class="topbar glass" role="banner">
+    <a class="brand" href="#/home" aria-label="MatrixConformity, home"><span>Matrix<b>Conformity</b></span></a>
+    <span class="chip info"><span class="dot"></span>Live</span>
+    <div class="spacer"></div>
+    <span class="small dim" id="who"></span>
+    <a class="btn ghost small" href="index.html">Demo</a>
+    <button class="btn pearl small live-hidden" id="btnSignOut" type="button">Sign out</button>
+  </header>
+
+  <aside class="rail glass" aria-label="Sections">
+    <nav>
+      <div class="caption group">Begin</div>
+      <a class="navlink" href="#/signin">Sign in</a>
+      <a class="navlink" href="#/birth">Birth data</a>
+      <div class="caption group">Measure</div>
+      <a class="navlink" href="#/exams">Exams</a>
+      <a class="navlink" href="#/run">Exam runner</a>
+      <div class="caption group">See</div>
+      <a class="navlink" href="#/insights">Insights</a>
+      <a class="navlink" href="#/writeup">Write-up</a>
+      <a class="navlink" href="#/soul">Soul</a>
+      <div class="caption group">Keep</div>
+      <a class="navlink" href="#/profile">Profile &amp; export</a>
+    </nav>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <section class="screen" data-route="signin" aria-labelledby="h-signin">
+      <div class="screen-head"><div><p class="caption">Begin</p><h1 id="h-signin">Sign in</h1>
+        <p>Your answers, birth data and profile are kept under your account.</p></div></div>
+      <div class="glass pad" style="max-width:560px">
+        <div class="stack" id="providerList"></div>
+        <form class="live-hidden" id="ownerForm" onsubmit="return false" style="margin-top:18px">
+          <div class="field"><label for="ownerPass">Owner access passphrase</label>
+            <input class="input" id="ownerPass" type="password" autocomplete="current-password"></div>
+          <button class="btn leaf" type="submit" id="ownerGo">Sign in with owner access</button>
+        </form>
+        <form class="live-hidden" id="devForm" onsubmit="return false" style="margin-top:18px">
+          <div class="field"><label for="devSubject">Development login: a name for this test account</label>
+            <input class="input" id="devSubject" value="tester" autocomplete="off"></div>
+          <button class="btn pearl" type="submit">Development login</button>
+        </form>
+        <p class="small err" id="signinErr" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="screen" data-route="birth" aria-labelledby="h-birth">
+      <div class="screen-head"><div><p class="caption">Begin</p><h1 id="h-birth">Birth data</h1>
+        <p>The Jyotish engine computes your sidereal chart and dasha timeline from these.</p></div></div>
+      <div class="grid c2">
+        <form class="glass pad" id="birthForm" onsubmit="return false">
+          <div class="grid c2" style="gap:0 16px">
+            <div class="field"><label for="bDate">Birth date</label><input class="input" id="bDate" type="date" required></div>
+            <div class="field"><label for="bTime">Local clock time</label><input class="input" id="bTime" type="time"></div>
+          </div>
+          <div class="field"><label><input type="checkbox" id="bNoTime"> I don't know the time</label></div>
+          <div class="field"><label for="bUnc">How exact is the time?</label>
+            <select class="input" id="bUnc"><option value="0">Documented</option><option value="5">± 5 min</option>
+              <option value="15" selected>± 15 min</option><option value="30">± 30 min</option><option value="120">± 2 hours</option></select></div>
+          <div class="field"><label for="bPlace">Birth place</label>
+            <input class="input input-pill" id="bPlace" autocomplete="off" placeholder="City, region or country">
+            <span class="hint" id="bPlaceHint">Type a few letters, then choose the place.</span></div>
+          <div class="stack" id="bCands" role="listbox" aria-label="Places"></div>
+          <div class="stack" id="bFold"></div>
+          <div class="row" style="margin-top:12px"><button class="btn leaf" type="submit" id="bSave">Save</button>
+            <a class="btn ghost" href="#/exams">Skip for now</a></div>
+          <p class="small err" id="birthErr" role="alert"></p>
+        </form>
+        <div class="glass pad"><h2 style="margin-top:0">Stored</h2><dl class="kv" id="birthKv"><dt>Nothing yet</dt><dd></dd></dl></div>
+      </div>
+    </section>
+
+    <section class="screen" data-route="exams" aria-labelledby="h-exams">
+      <div class="screen-head"><div><p class="caption">Measure</p><h1 id="h-exams">Exams</h1>
+        <p>Choose one or more. Questions that several exams share are asked once.</p></div></div>
+      <div class="glass pad">
+        <div id="examList"></div>
+        <div class="row" style="margin-top:16px"><button class="btn aqua" type="button" id="examStart">Start</button>
+          <button class="btn ghost live-hidden" type="button" id="examResume">Resume the open session</button></div>
+        <p class="small err" id="examErr" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="screen" data-route="run" aria-labelledby="h-run">
+      <div id="runner"><div class="glass pad"><h1 id="h-run">No exam open</h1><p><a href="#/exams">Choose exams</a> to begin.</p></div></div>
+    </section>
+
+    <section class="screen" data-route="insights" aria-labelledby="h-ins">
+      <div class="screen-head"><div><p class="caption">See</p><h1 id="h-ins">Insights</h1>
+        <p>Things you can act on, drawn from your profile.</p></div></div>
+      <div id="insightList"></div>
+    </section>
+
+    <section class="screen" data-route="writeup" aria-labelledby="h-wu">
+      <div class="screen-head"><div><p class="caption">See</p><h1 id="h-wu">Write-up</h1></div>
+        <div class="row"><button class="btn pearl small" type="button" id="wuMd">Markdown</button>
+          <button class="btn pearl small" type="button" id="wuHtml">HTML</button></div></div>
+      <article class="glass pad doc" id="writeup"></article>
+    </section>
+
+    <section class="screen" data-route="soul" aria-labelledby="h-soul">
+      <div class="screen-head"><div><p class="caption">See</p><h1 id="h-soul">Soul</h1>
+        <p>Your profile as a living image.</p></div>
+        <div class="row"><button class="btn pearl small" type="button" id="soulPause">Pause</button></div></div>
+      <div class="glass pad">
+        <div class="live-tank"><canvas id="liveSoul" role="img" aria-label="Soul-image"></canvas>
+          <div class="hud"><span class="void-chip" id="soulStage"></span></div></div>
+        <p class="small muted" id="soulMsg"></p>
+      </div>
+    </section>
+
+    <section class="screen" data-route="profile" aria-labelledby="h-prof">
+      <div class="screen-head"><div><p class="caption">Keep</p><h1 id="h-prof">Profile &amp; export</h1>
+        <p>Which parts of your profile hold something, and since when.</p></div>
+        <div class="row"><button class="btn leaf small" type="button" id="btnExport">Export everything (JSON)</button></div></div>
+      <div class="glass pad"><ul class="list" id="profileList"></ul></div>
+    </section>
+  </main>
+</div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+<script src="js/soul.js"></script>
+<script src="js/live.js"></script>
+</body>
+</html>

@@ -252,7 +252,7 @@
    "anima_animus.animus.stage.4"
   ],
   "when": "stage_share('anima') <= T.aa_stage_flat and stage_share('animus') <= T.aa_stage_flat",
-  "when_text": "both stage spreads flat or low (no range or flatness measure defined)",
+  "when_text": "both figures' highest stage share at or below T.aa_stage_flat (0.3; an even spread is 0.25; proposed)",
   "strength": "0.6",
   "says": "Both stage spreads are flat: neither the anima nor the animus has taken a definite form yet.",
   "do": [
@@ -302,7 +302,7 @@
    "anima_animus.polarity.gap"
   ],
   "when": "abs(anima_animus.polarity.gap) >= T.aa_polarity_gap_large",
-  "when_text": "abs(polarity.gap) at or above the (undefined) large-gap value",
+  "when_text": "abs(polarity.gap) at or above T.aa_polarity_gap_large (two TMF points, 2/6; proposed)",
   "strength": "0.8",
   "says": "Your self-rated and observer-rated polarity are far apart: a strong projection signal.",
   "do": [
@@ -327,7 +327,7 @@
    "anima_animus.polarity.gap"
   ],
   "when": "abs(anima_animus.polarity.gap) <= T.aa_polarity_gap_small",
-  "when_text": "abs(polarity.gap) at or below the (undefined) small-gap value",
+  "when_text": "abs(polarity.gap) at or below T.aa_polarity_gap_small (one TMF point, 1/6; proposed)",
   "strength": "0.5",
   "says": "Your self-rated and observer-rated polarity agree closely: little projection on this axis.",
   "do": [
@@ -386,7 +386,7 @@
    "anima_animus.type.EF"
   ],
   "when": "type_frac(anima_animus.type.inferior) <= T.aa_type_low",
-  "when_text": "score of the inferior mode at or below the (undefined) low value",
+  "when_text": "score of the inferior mode at or below T.aa_type_low (0.25, mean item 2 of 1-5; proposed)",
   "strength": "0.6",
   "says": "Your inferior mode, {=lookup('sltdi_mode', anima_animus.type.inferior)}, is little developed: the function that carries your figure has had little practice.",
   "do": [

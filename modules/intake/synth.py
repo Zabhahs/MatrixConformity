@@ -13,6 +13,7 @@ Journal entries and blog posts (kind "entry") of the chosen actors are included 
 "exclude" leaves them out. The same entry carried by two sources (a WordPress export and the blog's
 feed) is kept once, like a message.
 """
+import mclog
 import json
 import os
 from collections import deque
@@ -24,6 +25,7 @@ ENTRY_KEYS = ("title", "url", "date_from", "date_only", "status", "post_type", "
               "paragraphs", "quoted_paragraphs", "content_from", "file")
 
 
+@mclog.traced("intake.synth", arg=1)
 def synthesize(store, actors, name=None, window=120.0, gap_days=7.0, conversations="shared",
                prefer=None, sources=None, out_dir=None, entries="include"):
     db = store.db

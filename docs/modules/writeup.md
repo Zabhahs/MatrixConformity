@@ -109,5 +109,5 @@ block's id, status and basis.
 
 - `insights` `agree()` and `raads()` take key names but are not in `Context.RAW`, so they receive
   values and fail (`item count of 30 is not documented`). On `sample_full.json`, `QCAE-PT-HIGH` and `QCAE-PROX-HIGH`
-  are blocked at run time for this reason. The write-up uses `item_mean()` and explicit thresholds instead. Fix: add
-  both to `RAW` in `modules/insights/engine.py`.
+  are blocked at run time for this reason. The write-up uses `item_mean()` and explicit thresholds instead. Fixed:
+  both are now in `RAW` in `modules/insights/engine.py`.

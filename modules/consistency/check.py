@@ -1,5 +1,6 @@
 """Checker: derive ask_once answers, compare ask_both groups, build follow-up prompts,
 capture explanations and write consistency.* observations."""
+import mclog
 import copy
 import datetime as dt
 
@@ -153,6 +154,7 @@ class Checker:
         return str(answer)
 
     # ------------------------------------------------------------ ask_once
+    @mclog.traced("consistency.derive", level=mclog.DEBUG, inp=lambda a, k: {"overlap": a[1].get("id")}, out=lambda r: {"n": len(r or [])})
     def derive(self, o, effects):
         members = self.reg.resolved(o)
         order = [o.get("canonical", 0)] + [i for i in range(len(members)) if i != o.get("canonical", 0)]
@@ -229,6 +231,7 @@ class Checker:
         return sc.from_norm(v, m.get("footing"))
 
     # ------------------------------------------------------------ compare
+    @mclog.traced("consistency.compare", level=mclog.DEBUG, inp=lambda a, k: {"overlap": a[1].get("id")}, out=lambda r: {"flagged": bool(r.get("flagged")), "skipped": "skipped" in r})
     def compare(self, o):
         """-> comparison dict (with magnitude) or a skip dict."""
         why = self.reg.not_comparable_reason(o)
@@ -398,6 +401,7 @@ def age_on(birth, ref):
 
 
 # ---------------------------------------------------------------- run
+@mclog.traced("consistency.check", arg=1, out=lambda r: {"derived": len(r["values"]["consistency.asked_once"]), "compared": r["values"]["consistency.compared"], "flagged": r["values"]["consistency.count"], "skipped": len(r["extra"]["skipped"])})
 def run(registry, raw_responses, now=None):
     answers, meta = load_responses(raw_responses)
     ck = Checker(registry, answers, meta, now)
@@ -454,6 +458,7 @@ def scores(comparisons, registry):
     return v
 
 
+@mclog.traced("consistency.explain", arg=None, inp=lambda a, k: {"overlap": a[1] if len(a) > 1 else k.get("overlap_id")})
 def explain(result, overlap_id, text, at=None):
     result = copy.deepcopy(result)
     divs = result["values"]["consistency.divergences"]

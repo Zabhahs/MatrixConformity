@@ -6,6 +6,7 @@ context returns the surrounding conversation from ALL speakers around a flag or 
         N messages or T minutes either side, in global sequence order.
 mine    emits the context windows of every flag of a given name as one file.
 """
+import mclog
 import json
 
 from .core import Clock, epoch_seconds, parse_iso
@@ -28,6 +29,7 @@ def _when(s, tz):
     return epoch_seconds(dt)
 
 
+@mclog.traced("intake.flag", arg=None)
 def add_flag(store, name, note="", mid=None, from_id=None, to_id=None, source=None, speaker=None,
              from_time=None, to_time=None, tz="UTC"):
     db = store.db
@@ -157,6 +159,7 @@ def render_context(rows):
     return "\n".join(out) + ("\n" if out else "")
 
 
+@mclog.traced("intake.flag.mine", arg=None)
 def mine(store, name, out_path, n=10, minutes=None, scope="conversation", fmt="text"):
     flags = list_flags(store, name)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
