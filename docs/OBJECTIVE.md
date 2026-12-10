@@ -26,6 +26,7 @@ documentation:
 | Borderline Status | [modules/borderline.md](modules/borderline.md) |
 | Anima / Animus | [modules/anima-animus.md](modules/anima-animus.md) |
 | Empathy (QCAE) | [modules/qcae.md](modules/qcae.md) |
+| Chat Intake | [modules/intake.md](modules/intake.md) |
 
 Each module is an independent engine with its own input form, scoring logic, versioned output
 schema and write-up generator.

@@ -1,0 +1,5 @@
+timestamp,sender,message,thread
+2023-10-02 09:15:00,Alex,"hello, from csv",t1
+2023-10-02 09:16:00,Sam,"two
+lines",t1
+1696252620,Alex,epoch seconds row,t1

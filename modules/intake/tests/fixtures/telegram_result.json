@@ -1,0 +1,74 @@
+{
+ "name": "Sam",
+ "type": "personal_chat",
+ "id": 4242,
+ "messages": [
+  {
+   "id": 1,
+   "type": "message",
+   "date": "2023-10-02T09:15:22",
+   "date_unixtime": "1696230922",
+   "from": "Alex",
+   "from_id": "user1001",
+   "text": "Hi there",
+   "text_entities": []
+  },
+  {
+   "id": 2,
+   "type": "message",
+   "date": "2023-10-02T09:16:00",
+   "date_unixtime": "1696230960",
+   "from": "Sam",
+   "from_id": "user1002",
+   "reply_to_message_id": 1,
+   "text": [
+    "Hello ",
+    {
+     "type": "bold",
+     "text": "Alex"
+    },
+    "!"
+   ],
+   "text_entities": [],
+   "reactions": [
+    {
+     "type": "emoji",
+     "count": 1,
+     "emoji": "👍",
+     "recent": [
+      {
+       "from": "Alex",
+       "from_id": "user1001",
+       "date": "2023-10-02T09:17:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "message",
+   "date": "2023-10-02T09:18:00",
+   "date_unixtime": "1696231080",
+   "from": "Sam",
+   "from_id": "user1002",
+   "photo": "photos/photo_1.jpg",
+   "width": 10,
+   "height": 10,
+   "text": "",
+   "edited": "2023-10-02T09:19:00",
+   "edited_unixtime": "1"
+  },
+  {
+   "id": 4,
+   "type": "service",
+   "date": "2023-10-02T09:20:00",
+   "date_unixtime": "1696231200",
+   "actor": "Alex",
+   "actor_id": "user1001",
+   "action": "pin_message",
+   "message_id": 2,
+   "text": ""
+  }
+ ]
+}
