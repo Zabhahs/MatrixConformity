@@ -142,7 +142,7 @@
           "maximum": 1
         },
         "babylonian": {
-          "description": "Fidelity of the Babylonian reading. It complements Jyotish; the two share the birth-chart weight in proportion to their fidelity.",
+          "description": "Fidelity of the Babylonian reading. It complements Jyotish: the birth chart's fidelity is 1 - (1 - f_j)(1 - f_b).",
           "type": "number",
           "minimum": 0,
           "maximum": 1

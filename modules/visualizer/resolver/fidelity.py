@@ -13,7 +13,7 @@ from .norm import normalise
 
 MODULES = ("jyotish", "babylonian", "pas", "qcae", "raadsr", "soir", "anima_animus", "journal", "borderline")
 # The two birth-chart readings (Chokhmah). They complement each other (implementation_plan.md D7):
-# both count, sharing one importance weight in proportion to their fidelity (tables.shared_weight),
+# both count and complement each other: the chart's fidelity is 1 - prod(1 - F) (tables.shared_weight),
 # and where only one can be shown the one with the higher fidelity leads (chart_lead), Jyotish on a tie.
 CHART_READINGS = ("jyotish", "babylonian")
 
@@ -348,24 +348,28 @@ class Daat:
         return self.coverage(m) > 0
 
     def weight(self, m):
-        """The module's importance weight. The modules of tables.shared_weight share one weight in
-        proportion to their fidelity (a single reading keeps all of it), so two readings of one birth
-        never count twice."""
+        """The module's importance weight. The readings of tables.shared_weight (Jyotish and Babylonian)
+        split the birth-chart weight in proportion to their fidelity (Da'at's consistency sum); a single
+        reading keeps the whole weight. total() counts them together through chart_fidelity()."""
         sw = self.t.get("shared_weight") or {}
         group = sw.get("modules") or []
         if m not in group:
             return self.t["importance_weights"][m]
+        W = self.t["importance_weights"][sw["weight_of"]]
         f = {x: self.fidelity(x) for x in group}
         tot = sum(f.values())
-        return self.t["importance_weights"][sw["weight_of"]] * (f[m] / tot if tot > 0 else 1.0 / len(group))
+        return W * (f[m] / tot if tot > 0 else 1.0 / len(group))
 
     def chart_fidelity(self):
-        """The fidelity the shared birth-chart weight multiplies: sum of share x fidelity over the readings,
-        the fidelity-weighted mean of the readings present (no reading: 0)."""
+        """The fidelity of the birth chart as a whole: the readings complement each other, so it is the
+        complementary combination 1 - prod(1 - F_m) over the readings present. It equals the single
+        reading's fidelity when only one is present and is higher than either when both are (no
+        reading: 0)."""
         sw = self.t.get("shared_weight") or {}
-        group = sw.get("modules") or []
-        W = self.t["importance_weights"][sw["weight_of"]] if group else 0
-        return sum(self.weight(m) * self.fidelity(m) for m in group) / W if W else 0.0
+        miss = 1.0
+        for m in sw.get("modules") or []:
+            miss *= 1.0 - self.fidelity(m)
+        return 1.0 - miss
 
     def chart_lead(self):
         """The birth-chart reading with the higher fidelity (Jyotish on a tie); None when neither has data."""
@@ -377,7 +381,14 @@ class Daat:
         return best
 
     def total(self):
-        return sum(self.weight(m) * self.fidelity(m) for m in MODULES)
+        """Importance-weighted sum of the module fidelities; the birth-chart readings complement each
+        other, so together they count as the birth-chart weight times chart_fidelity()."""
+        sw = self.t.get("shared_weight") or {}
+        group = sw.get("modules") or []
+        t = sum(self.weight(m) * self.fidelity(m) for m in MODULES if m not in group)
+        if group:
+            t += self.t["importance_weights"][sw["weight_of"]] * self.chart_fidelity()
+        return t
 
     # ---- 3.1 helpers ----------------------------------------------------------------------------
     def curve(self):

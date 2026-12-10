@@ -363,17 +363,16 @@ class Babylonian(unittest.TestCase):
         self.assertEqual(sc["familiar"]["tier"], "yoni")
         self.assertEqual(sc["familiar"]["tradition"], "jyotish")
 
-    def test_complement_shares_the_chart_weight(self):
-        """The two readings share the birth-chart weight in proportion to their fidelity (tables.shared_weight):
-        the profile with both is not counted twice."""
+    def test_complement_raises_the_chart_fidelity(self):
+        """The two readings complement each other (tables.shared_weight): the birth chart's fidelity is
+        1 - (1 - f_j)(1 - f_b), so adding the Babylonian reading raises the total."""
         jo = resolve(sample("sample_full.json"))["clarity"]
         both = resolve(with_babylonian(sample("sample_full.json"), babylonian_full()))["clarity"]
         fj, fb = both["jyotish"], both["babylonian"]
         self.assertAlmostEqual(jo["jyotish"], fj, places=6)
-        shared = (fj * fj + fb * fb) / (fj + fb)
-        self.assertAlmostEqual(both["total"] - jo["total"], 0.14 * (shared - fj), places=5)
-        self.assertLessEqual(both["total"], jo["total"] + 1e-9)
-        self.assertGreaterEqual(both["total"], jo["total"] - 0.14 * (fj - fb) - 1e-9)
+        chart = 1 - (1 - fj) * (1 - fb)
+        self.assertAlmostEqual(both["total"] - jo["total"], 0.14 * (chart - fj), places=5)
+        self.assertGreater(both["total"], jo["total"])
 
     def test_higher_fidelity_leads(self):
         """A Jyotish reading of lower fidelity than the Babylonian one: the Babylonian reading draws the sky."""

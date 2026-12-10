@@ -77,11 +77,11 @@ F_total = Σ_m W_m · F_m        (sum over all modules; absent modules have F_m 
 ```
 
 The two birth-chart readings, Jyotish and Babylonian, complement each other (implementation_plan.md
-D7) and share one weight, `W_jyotish` (section 2.8), in proportion to their fidelity: each reading's
-weight is `W_jyotish · F_m / (F_jyotish + F_babylonian)`, so their joint term is
-`W_jyotish · (F_jyotish² + F_babylonian²) / (F_jyotish + F_babylonian)`, the fidelity-weighted mean
-(`chart_fidelity()`; `tables.shared_weight`, proposed). It never exceeds the higher reading's
-fidelity, so a profile with both is not counted twice; a single reading keeps the whole weight.
+D7: "complement; higher fidelity"). Their joint term is `W_jyotish · chart_fidelity()` (section 2.8),
+with `chart_fidelity() = 1 − (1 − F_jyotish)(1 − F_babylonian)` (`tables.shared_weight`, proposed):
+a single reading counts with its own fidelity, and two readings give a higher birth-chart fidelity
+than either alone. For Da'at's consistency sum the two split `W_jyotish` in proportion to their
+fidelity, `W_jyotish · F_m / (F_jyotish + F_babylonian)`.
 
 ### 2.2 Coverage `C_m`
 
@@ -1052,7 +1052,7 @@ call    := name "(" ( expr ( "," expr )* )? ")"
 | `symbol_clarity()` | the `clarity.symbol` object (section 3.5) |
 | `local('m')`, `local_saturation('m')` | section 3.1 |
 | `daat()` | F_daat (section 3.7.2) |
-| `chart_fidelity()` | the shared birth-chart term of section 2.1: Σ share_m · F_m over Jyotish and Babylonian |
+| `chart_fidelity()` | the birth-chart term of section 2.1: 1 − (1 − F_jyotish)(1 − F_babylonian) |
 | `chart_lead()` | the birth-chart reading with the higher fidelity, `'jyotish'` on a tie, `null` with neither |
 | `zone_matrix()` | the static matrix with the kalapurusha boost, columns renormalised (3.7.4) |
 | `zone_fidelity('z')` | Σ_row W[row][z] · F_row (3.7.4) |

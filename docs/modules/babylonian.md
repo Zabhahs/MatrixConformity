@@ -200,9 +200,9 @@ Jyotish as well when the time and the place are known. Both namespaces are gathe
   puts the Jyotish cards first on a full profile. `NEXT-BABYLONIAN-TO-JYOTISH` and the write-up's
   closing paragraph appear only while there is no Jyotish reading, and say that Jyotish will stand
   beside this reading. The write-up's Babylonian section follows the timing section.
-- **Da'at.** Both readings have their own fidelity and gate. They share the birth-chart weight of
-  `clarity.total` in proportion to their fidelity (`maps/clarity.json`, `tables.shared_weight`), so a
-  profile with both is not counted twice.
+- **Da'at.** Both readings have their own fidelity and gate. Together they carry the birth-chart weight of
+  `clarity.total` times `1 − (1 − F_jyotish)(1 − F_babylonian)` (`maps/clarity.json`,
+  `tables.shared_weight`), so a profile with both readings is clearer than with either alone.
 - **Where only one can be shown** (the skybox, the familiar), the reading with the higher fidelity
   leads, Jyotish on a tie: with full data that is Jyotish. The scene records the choice as
   `sky.tradition` and `familiar.tradition`. The armillary page shows both spheres of one birth

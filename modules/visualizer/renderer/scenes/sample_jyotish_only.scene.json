@@ -2293,7 +2293,7 @@
    }
   },
   "clarity.total": {
-   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Jyotish and Babylonian readings complement each other and share the birth-chart weight (0.14) in proportion to their fidelity (tables.shared_weight): chart_fidelity() is the fidelity-weighted mean of the readings present, so a profile with both is not counted twice and a single reading keeps the whole weight.",
+   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Jyotish and Babylonian readings complement each other (tables.shared_weight): the birth-chart weight (0.14) multiplies chart_fidelity() = 1 - (1 - f_j)(1 - f_b), so a profile with both readings has a higher birth-chart fidelity than either alone, and a single reading keeps its own.",
    "inputs": [
     {
      "key": "clarity.pas"
@@ -10160,7 +10160,7 @@
   "vessel": null
  },
  "maps": {
-  "modules/visualizer/maps/clarity.json": "87bac78d7e91ce825adb44c521ef679781e1bbdaea70a9eed4a82cdc821fad97",
+  "modules/visualizer/maps/clarity.json": "4cd00c01878b941ca85e736aa360734cc32a0a319b120cc13b0dcecf4d776cfa",
   "modules/visualizer/maps/familiar.json": "54e1119ed02cd4bc8c82f55729ec777cc5c50cb56c973e31754c12ee4ffb780a",
   "modules/visualizer/maps/forms.json": "2afc71b0f930661d24cf0cd21677f3f374498abbfaf0778979e7ac5529f414de",
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",

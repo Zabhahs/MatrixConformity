@@ -108,7 +108,7 @@ files) once phase 2 has fixed the key contract.
   `jyotish.lagna` was gathered, which D7 reverses).
 - [MODIFY] `modules/visualizer/resolver/fidelity.py` and `maps/clarity.json`: the module in
   `MODULES`, weights, rows and coverage (date, place, time = items 1–3 of 3). Jyotish and Babylonian
-  share the birth-chart weight in proportion to their fidelity (`tables.shared_weight`, D7).
+  complement each other: the birth-chart weight times `1 − (1 − F_j)(1 − F_b)` (`tables.shared_weight`, D7).
 - [NEW] `modules/visualizer/samples/sample_babylonian_only.json` (date-only) and
   `sample_babylonian_place.json`.
 
