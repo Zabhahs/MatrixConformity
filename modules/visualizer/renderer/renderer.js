@@ -60,6 +60,9 @@ uniform float u_bandHalf;
 uniform float u_bandOpacity;
 uniform float u_bandOn;
 uniform sampler2D u_naks;
+uniform float u_segs;
+uniform vec4 u_arc;
+uniform vec3 u_arcCol;
 uniform vec4 u_gDir[9];
 uniform vec4 u_gDisc[9];
 uniform vec4 u_gGlow[9];
@@ -98,17 +101,24 @@ void main() {
         c += vec3(0.9, 0.92, 1.0) * smoothstep(0.32, 0.0, dd) * (0.4 + 1.6 * h / max(u_starP, 1e-4)) * tw * u_detail;
     }
 
-    // the ecliptic band and its 27 nakshatra segments
+    // the ecliptic band and its segments: 27 nakshatras (chart) or 12 Babylonian signs (babylonian)
+    float eLat = asin(clamp(dot(d, u_bandN), -1.0, 1.0));
+    float eLon = mod(u_lon0 + degrees(atan(dot(d, u_bandW), dot(d, u_bandU))), 360.0);
     if (u_bandOn > 0.5) {
-        float lat = asin(clamp(dot(d, u_bandN), -1.0, 1.0));
-        float inBand = smoothstep(u_bandHalf, u_bandHalf * 0.7, abs(lat));
-        float lon = u_lon0 + degrees(atan(dot(d, u_bandW), dot(d, u_bandU)));
-        lon = mod(lon, 360.0);
-        float seg = lon / (360.0 / 27.0);
-        vec3 nc = texture(u_naks, vec2((floor(seg) + 0.5) / 27.0, 0.5)).rgb;
+        float inBand = smoothstep(u_bandHalf, u_bandHalf * 0.7, abs(eLat));
+        float seg = eLon / (360.0 / u_segs);
+        vec3 nc = texture(u_naks, vec2((floor(seg) + 0.5) / u_segs, 0.5)).rgb;
         float edge = smoothstep(0.47, 0.5, abs(fract(seg) - 0.5));
         c += nc * inBand * u_bandOpacity * 0.25;
         c += nc * edge * inBand * u_bandOpacity * 1.5;
+    }
+    // a body whose sign is uncertain (the Moon on a date-only Babylonian reading): a soft smear
+    // along the ecliptic over the arc it can occupy
+    if (u_arc.w > 0.0) {
+        float dl = mod(eLon - u_arc.x, 360.0);
+        float along = smoothstep(0.0, 1.5, dl) * smoothstep(u_arc.y, u_arc.y - 1.5, dl);
+        float across = exp(-pow((eLat - u_arc.z) / 0.035, 2.0));
+        c += u_arcCol * along * across * u_arc.w;
     }
 
     // dasha halos
@@ -246,15 +256,21 @@ export class SoulRenderer {
     // textures
     this._soulTexture(Math.round(get(st, "texture_res", 64)) || 16);
     this._worldTextures();
-    const nak = get(scene, "sky.band.nakshatra_colour", []);
-    const data = new Uint8Array(27 * 4);
-    for (let i = 0; i < 27; i++) {
-      const hx = nak[i] || "#404040";
+    // band segments: the 27 nakshatras, or in the Babylonian sky the 12 signs, each brightened by its
+    // sign opacity (the Sun's and the Moon's signs)
+    const bab = get(scene, "sky.mode", "") === "babylonian";
+    const segCols = bab ? get(scene, "sky.band.sign_colour", []) || [] : get(scene, "sky.band.nakshatra_colour", []) || [];
+    const segOp = bab ? get(scene, "sky.band.sign_opacity", []) || [] : [];
+    this.bandSegs = bab ? 12 : 27;
+    const data = new Uint8Array(this.bandSegs * 4);
+    for (let i = 0; i < this.bandSegs; i++) {
+      const hx = segCols[i] || "#404040";
       const n = parseInt(hx.slice(1), 16);
-      data.set([(n >> 16) & 255, (n >> 8) & 255, n & 255, 255], i * 4);
+      const k = bab ? clamp(0.6 + 3 * (isNum(segOp[i]) ? segOp[i] : 0.08), 0.6, 1.6) : 1;
+      data.set([Math.min(255, ((n >> 16) & 255) * k), Math.min(255, ((n >> 8) & 255) * k), Math.min(255, (n & 255) * k), 255], i * 4);
     }
     if (this.naksTex) gl.deleteTexture(this.naksTex);
-    this.naksTex = texture(gl, 27, 1, { data });
+    this.naksTex = texture(gl, this.bandSegs, 1, { data });
 
     // world
     const pl = get(st, "world_plinth", {});
@@ -310,6 +326,8 @@ export class SoulRenderer {
     const sky = sc.sky || {};
     const gU = { u_gDir: [], u_gDisc: [], u_gGlow: [] };
     const known = [];
+    let arc = [0, 0, 0, 0], arcCol = [0, 0, 0];
+    // the chart's 9 grahas or the Babylonian sky's 7 bodies (the same names, no nodes); padded to 9
     for (const g of GRAHAS) {
       const e = get(sky, "graha." + g, null);
       if (!e || !Array.isArray(e.position)) continue;
@@ -318,8 +336,13 @@ export class SoulRenderer {
       const size = ((e.size_deg || 2) * Math.PI) / 180;
       const disc = hexToLinear(e.disc_colour || "#ffffff", 1.4 * (e.brightness ?? 0.5) + 0.2);
       const glow = hexToLinear(e.glow_colour || e.disc_colour || "#ffffff", e.brightness ?? 0.5);
+      const ua = e.uncertain && e.uncertain_arc;
+      if (ua && isNum(ua.start_lon) && isNum(ua.end_lon)) {
+        arc = [ua.start_lon, (((ua.end_lon - ua.start_lon) % 360) + 360) % 360, ((e.beta || 0) * Math.PI) / 180, 0.35];
+        arcCol = hexToLinear(e.glow_colour || e.disc_colour || "#ffffff", e.brightness ?? 0.5);
+      }
       gU.u_gDir.push(d[0], d[1], d[2], size * 0.5);
-      gU.u_gDisc.push(disc[0], disc[1], disc[2], e.node_style === "occulting_ring" ? 0.6 : 1);
+      gU.u_gDisc.push(disc[0], disc[1], disc[2], e.node_style === "occulting_ring" ? 0.6 : e.uncertain ? 0.55 : 1);
       gU.u_gGlow.push(glow[0], glow[1], glow[2], ((e.glow_radius_deg || 3) * Math.PI) / 180);
     }
     const count = gU.u_gDir.length / 4;
@@ -365,6 +388,7 @@ export class SoulRenderer {
       u_bandN: N, u_bandU: U, u_bandW: W, u_lon0: lon0,
       u_bandHalf: ((get(sky, "band.halfwidth_deg", 8) || 8) * Math.PI) / 180,
       u_bandOpacity: get(sky, "band.boundary_opacity", 0.15), u_bandOn: neutral ? 0 : 1,
+      u_segs: this.bandSegs || 27, u_arc: arc, u_arcCol: arcCol,
       u_halo: halos, u_haloCol: haloCol,
       u_glowDir: Array.isArray(get(this.scene, "style.fog_glow.dir", null)) ? this.scene.style.fog_glow.dir : [0, 0, -1],
       u_glowCol: hexToLinear(hg.colour || "#8fb9b5", hg.intensity ?? 0.5),

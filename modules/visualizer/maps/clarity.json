@@ -67,6 +67,16 @@
       "meaning": "Fidelity of the Jyotish module."
     },
     {
+      "name": "clarity.babylonian",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the Babylonian reading; 0 once a Jyotish reading with a lagna supersedes it."
+    },
+    {
       "name": "clarity.pas",
       "type": "number",
       "range": [
@@ -332,7 +342,7 @@
       "type": "boolean",
       "range": null,
       "default": false,
-      "meaning": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing."
+      "meaning": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing."
     },
     {
       "name": "clarity.components.<module>.coverage",
@@ -536,7 +546,7 @@
         1
       ],
       "default": 0,
-      "meaning": "Detail of the Jyotish skybox: 0.8 x clarity.jyotish + 0.2 x curve."
+      "meaning": "Detail of the skybox: 0.8 x clarity.jyotish + 0.2 x curve; with no Jyotish chart and a Babylonian reading, 0.8 x clarity.babylonian + 0.2 x curve."
     },
     {
       "name": "clarity.star_count",
@@ -1282,11 +1292,34 @@
       },
       "status": "proposed",
       "basis": "Owner: a personable avatar; the way this person struggles out follows their profile (impatient and forceful vs hesitant, frantic vs methodical, a jolt vs a slow gathering). Demeanour shapes the manner; fidelity alone sets the odds of holding, melting and recovering."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.components.babylonian.coverage": "coverage('babylonian')",
+        "clarity.components.babylonian.retakes": "retakes('babylonian')",
+        "clarity.components.babylonian.consistency": "consistency('babylonian')",
+        "clarity.components.babylonian.confidence": "confidence('babylonian')",
+        "clarity.babylonian": "fidelity('babylonian')",
+        "clarity.gate.babylonian": "coverage('babylonian') > 0"
+      },
+      "status": "proposed",
+      "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). Superseded (coverage 0, gate closed) once jyotish.lagna exists, as the gather drops babylonian.*; rule 8 already counts fidelity('babylonian') in the total."
+    },
+    {
+      "when": "clarity.gate.babylonian and not clarity.gate.jyotish",
+      "set": {
+        "clarity.sky_detail": "0.8*clarity.babylonian + 0.2*clarity.curve",
+        "clarity.star_count": "round(300 + 9700*pow(clarity.sky_detail, 2))"
+      },
+      "status": "proposed",
+      "basis": "With no Jyotish chart the Babylonian reading draws the sky (skybox.md, 'The Babylonian sky'), so its fidelity sets the sky's detail as Jyotish does in rule 16."
     }
   ],
   "tables": {
     "module_order": [
       "jyotish",
+      "babylonian",
       "pas",
       "qcae",
       "raadsr",

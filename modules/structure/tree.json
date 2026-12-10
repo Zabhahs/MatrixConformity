@@ -2224,7 +2224,7 @@
         "from": "input",
         "to": "vis.familiar",
         "value": "birth.date (Western fallback, proposed key)",
-        "declared_at": "modules/visualizer/maps/familiar.json rules 0, 5, 6; docs/visualizer/familiar.md §5.3",
+        "declared_at": "modules/visualizer/maps/familiar.json rules 0, 5, 7; docs/visualizer/familiar.md §5.3",
         "untracked": true,
         "added": "resolution 2026-12-10",
         "path": "off-path"

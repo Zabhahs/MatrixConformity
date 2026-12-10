@@ -12,6 +12,7 @@ from . import jy
 from .norm import normalise
 
 NS = "familiar"
+CHART_MODES = ("chart", "babylonian")  # sky modes with a frame (skybox.md 3 and "The Babylonian sky")
 KIND_POINT = {"seventh": "seventh", "lagna": "Asc", "moon": "Moon", "chandra_seventh": "Moon",
               "karaka_venus": "Venus", "karaka_jupiter": "Jupiter", "sun_tropical": "sun_tropical"}
 
@@ -116,6 +117,41 @@ def functions(ctx):
                 return n
         return None
 
+    def babylonian_unit(moon=None, sun=None, moon_uncertain=None):
+        """The Babylonian Moon when its sign is certain, else the Sun (rule 6). The arguments are
+        babylonian.positions.Moon, .Sun and babylonian.moon_sign_uncertain as the rule reads them."""
+        for body, kind, p in (("Moon", "babylonian_moon", moon), ("Sun", "babylonian_sun", sun)):
+            if body == "Moon" and (moon_uncertain or ctx.gv("babylonian.extra.positions.Moon.sign_uncertain")):
+                continue
+            if not (isinstance(p, dict) and p.get("lon") is not None):
+                continue
+            lon = p["lon"] % 360
+            u = {"kind": kind, "lon": round(lon, 4), "sign": jy.sign_of(lon, jy.BABYLONIAN), "sign_deg": round(lon % 30, 4)}
+            rng = ctx.gv("babylonian.extra.positions.%s.lon_range" % body)
+            if isinstance(rng, list) and len(rng) == 2:
+                u["lon_range"] = [rng[0], rng[1]]
+            return u
+        return None
+
+    def babylonian_candidates(u):
+        if not u:
+            return []
+        rng = u.get("lon_range")
+        if not rng:
+            return [{"name": u["sign"], "weight": 1.0}]
+        lo_ = rng[0]
+        hi_ = lo_ + (rng[1] - rng[0]) % 360
+        if hi_ <= lo_:
+            return [{"name": u["sign"], "weight": 1.0}]
+        out = []
+        k = math.floor(lo_ / 30.0)
+        while k * 30.0 < hi_:
+            a, b = max(lo_, k * 30.0), min(hi_, (k + 1) * 30.0)
+            if b > a:
+                out.append({"name": jy.BAB_SIGNS[int(k) % 12], "weight": round((b - a) / (hi_ - lo_), 4)})
+            k += 1
+        return out
+
     def fantastic_of(species, tradition, sex):
         c = t["creatures"].get(species) or {}
         f = (c.get("fantastic_form") or {}).get(tradition)
@@ -196,12 +232,13 @@ def functions(ctx):
     return {
         "spread": spread, "unit": unit, "candidates": candidates, "sign_candidates": sign_candidates,
         "sun_tropical": sun_tropical, "tropical_sign": tropical_sign, "fantastic_of": fantastic_of,
+        "babylonian_unit": babylonian_unit, "babylonian_candidates": babylonian_candidates,
         "creature_for": creature_for, "count_answering_steps": count_answering_steps, "opposite": opposite,
         "habitat": habitat, "horizontal": horizontal, "mesh_triangles": mesh_triangles, "has_wings": has_wings,
         "birth_time_uncertainty": btu, "local": lambda m: daat.local(m) if daat else 0.0, "norm": norm,
         "table": table,
-        "sky.frame.theta": lambda lon: None if lon is None or ctx.param("sky.mode") != "chart" else round(frame().theta(lon), 4),
-        "sky.frame.position": lambda lon, beta=0: None if lon is None or ctx.param("sky.mode") != "chart" else frame().position(lon, beta),
+        "sky.frame.theta": lambda lon: None if lon is None or ctx.param("sky.mode") not in CHART_MODES else round(frame().theta(lon), 4),
+        "sky.frame.position": lambda lon, beta=0: None if lon is None or ctx.param("sky.mode") not in CHART_MODES else frame().position(lon, beta),
     }
 
 
@@ -221,6 +258,6 @@ def run(ctx):
         cr = t["creatures"].get(f.get("symbol") or f.get("species")) or t["creatures"].get(f.get("species")) or {}
         ctx.set("familiar.body", {"features": cr.get("features") or {}, "size_class": cr.get("size_class"),
                                   "silhouette": cr.get("silhouette"), "gait": cr.get("gait"), "kind": cr.get("kind")},
-                rule=35, inputs=["familiar.symbol"], basis="tables.creatures[familiar.symbol]: the parts the renderer builds.")
-    ctx.set("familiar.frame_rules", [x["rule"] for x in frame], rule=36,
+                rule=36, inputs=["familiar.symbol"], basis="tables.creatures[familiar.symbol]: the parts the renderer builds.")
+    ctx.set("familiar.frame_rules", [x["rule"] for x in frame], rule=37,
             basis="Per-frame rules (when starts with 'frame:') run in the renderer.")

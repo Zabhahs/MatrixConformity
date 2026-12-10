@@ -9,7 +9,7 @@ and its behaviour from the soul's motion. Every scene parameter here is named `f
 
 | File | Content |
 |---|---|
-| `modules/visualizer/maps/familiar.json` | The map: inputs, parameters, rules, and every table below (`yoni`, `vahana`, `rashi`, `western`, `creatures`, `parts`, `units`, `stage_constructions`, `carriers`, `coats`, `lexicon_sequence`, `functions`, `worked_example`) |
+| `modules/visualizer/maps/familiar.json` | The map: inputs, parameters, rules, and every table below (`yoni`, `vahana`, `rashi`, `babylonian`, `western`, `creatures`, `parts`, `units`, `stage_constructions`, `carriers`, `coats`, `lexicon_sequence`, `functions`, `worked_example`) |
 | `docs/visualizer/familiar.md` | This document |
 
 Each mapping row is marked `sourced` when the link is stated in a traditional source, a module
@@ -250,12 +250,13 @@ turns toward the lord's place on the dome at dasha boundaries.
    routing the janma lord's vahana, unsexed.
 3. The stage-4 share brings in the fantastic form; a point in Makara adds the makara's tail; the
    soul's colour stage is the coat.
-4. Without a reliable nakshatra the sign figure, without Jyotish the tropical Sun sign, without a
-   birth date the lexicon's beast for the figure's stage.
+4. Without a reliable nakshatra the sign figure; without Jyotish the Babylonian sign figure of the
+   Moon (or the Sun) when a Babylonian reading exists, else the tropical Sun sign; without a birth
+   date the lexicon's beast for the figure's stage.
 
 ---
 
-## 5. Partial birth data and the Western fallback
+## 5. Partial birth data, the Western fallback and the Babylonian tier
 
 ### 5.1 What each level of birth data allows
 
@@ -280,7 +281,8 @@ otherwise the Western fallback.
 
 ### 5.3 Western fallback: the tropical Sun sign
 
-Without Jyotish, the Sun's tropical longitude from the birth date (low-precision formula in
+Without Jyotish and without a Babylonian reading (a birth date ingested without the engine), the
+Sun's tropical longitude from the birth date (low-precision formula in
 `tables.functions.sun_tropical`) gives the sign. The Sun moves about one degree a day, so only the
 ingress day has two candidates. Seven signs have animal figures; for the twins, the maiden, the
 scales and the water-bearer the creature comes from the myth or the alchemy attached to the sign.
@@ -316,6 +318,42 @@ The stage is the dominant stage of the figure's spread. The lexicon holds the ra
 ouroboros (Shesha's ring), the pelican, the three beasts and the Golden Fleece. It holds no entries
 for the white swan, the red lion, the eagle as such, the unicorn or the toad; the creatures table
 carries the swan, the eagle and the unicorn, and the red lion is the lion in the rubedo coat.
+
+### 5.5 Babylonian tier: the Babylonian sign figures
+
+With the figure (`clarity.gate.anima_animus`), no Jyotish chart (`clarity.gate.jyotish` closed) and a
+Babylonian reading (`clarity.gate.babylonian`), rule 6 takes the creature from the Babylonian sign
+(implementation_plan.md D4). It replaces the Western fallback; the Western tier stays for a birth
+date with neither reading. Once a Jyotish reading with a lagna exists the gather drops
+`babylonian.*` and the Jyotish tiers apply.
+
+- **Unit.** The Moon's Babylonian sign (`babylonian.positions.Moon`, kind `babylonian_moon`) when
+  `babylonian.moon_sign_uncertain` is false; otherwise the Sun's (`babylonian_sun`). The horoscopes
+  always give the Moon's sign (Rochberg 1998 p. 39); on a date-only reading it changes within the
+  day on about 44% of days (docs/research/babylonian-sky/horoscopes.md 6 (a)).
+- **Candidates.** The Babylonian signs overlapped by the body's `lon_range`
+  (`babylonian.extra.positions.<Body>.lon_range`), weighted by share.
+- **Fantastic form.** `tables.creatures.<species>.fantastic_form.babylonian`; null where the
+  tradition gives none, and the creature then stays itself at stage 4.
+- **Not used.** Yoni sex (concord is 1), the dasha-lord bond (rules 26-27), the rashi habitat.
+- **Clarity.** `0.5 × (local(anima_animus) + local(babylonian))`.
+
+| Sign | From | Constellation | Figure | Creature | Fantastic form | Basis | Status |
+|---|---|---|---|---|---|---|---|
+| HiredMan | 0 | LÚ.ḪUN.GÁ | the Hired Man, a farm labourer | `ram` | none | The Babylonian figure is a man, the hired labourer (ḪUN 'The Hireling'); no animal of his is attested. The ram is the later Greek figure on the same stars, kept so the familiar is a creature. | proposed |
+| Stars | 30 | MUL.MUL / GU4.AN.NA | the Stars (the Pleiades); the Bull of Heaven | `cow` | `winged_bull` | The sign is written GU4.AN 'Bull of Heaven' as well as MUL.MUL 'The Stars'; a nativity omen reads 'born in Taurus, the Bull of Heaven (is) Great Anu of heaven' (BM 32224). The bull of tables.creatures.cow. | sourced |
+| Twins | 60 | MAŠ.TAB.BA.GAL.GAL | the Great Twins | `lion` | none | The Great Twins are a pair of gods, Lugal-irra and Meslamta-ea, both names of Nergal, whose emblem is the lion-headed standard; no animal of the Twins themselves is attested. | proposed |
+| Crab | 90 | AL.LUL | the Crab | `crab` | none | ALLA 'The Crab'. | sourced |
+| Lion | 120 | UR.GU.LA | the Lion | `lion` | none | UR.A 'The Lion'. | sourced |
+| Furrow | 150 | AB.SÍN | the Furrow: the barley ear held by the goddess Šala | `crow` | none | The figure is a goddess (Šala) holding an ear of barley; she has no animal of her own. The Raven (UGA.MUŠEN), the star of Adad, Šala's consort, stands beside the Furrow in MUL.APIN. | proposed |
+| Scales | 180 | ZI.BA.AN.NA | the Scales | `scorpion` | none | The Scales are an object, not a creature. The same stars are called the Pincer of the Scorpion in Text 1 (Rochberg 1998 p. 57), so the scorpion stands for them. | proposed |
+| Scorpion | 210 | GÍR.TAB | the Scorpion | `scorpion` | none | GÍR.TAB 'The Scorpion'. The scorpion-man (girtablullû) is not in tables.creatures, so the scorpion has no Babylonian fantastic form here. | sourced |
+| Pabilsag | 240 | PA.BIL.SAG | Pabilsag, the archer | `horse` | `centaur` | Pabilsag is drawn as a winged centaur archer; the horse is its animal half and the centaur its fantastic form. | proposed |
+| GoatFish | 270 | SUḪUR.MÁŠ | the Goat-fish (suḫurmāšu) | `goat` | `sea_goat` | MÁŠ 'The Goat-fish': the goat whose fantastic form is the sea-goat. | sourced |
+| GreatOne | 300 | GU.LA | the Great One: Gula with her dog | `dog` | none | GU 'The Great One' is read as the goddess Gula, whose animal is the dog; the reading of the constellation as Gula is the scholarly identification. | proposed |
+| Tails | 330 | KUN.MEŠ | the Tails: the cords of the Swallow and Anunītu | `fish` | none | The Tails join the Swallow (SIM.MAḪ; 'the Swallow's Ribbon' among the Normal Stars) and the goddess Anunītu. The swallow is not in tables.creatures, so the fish of the later figure stands for the sign. | proposed |
+
+Sources per row: `tables.babylonian.<sign>.sources` (horoscopes.md 3.1, Rochberg 1998 p. 29; MUL.APIN).
 
 ---
 
@@ -584,7 +622,7 @@ creature fits in 44-340 triangles, a few hundred with its fantastic form.
 | Parameter | Type | Range | Default | Meaning |
 |---|---|---|---|---|
 | `familiar.present` | bool | [false, true] | false | Whether a familiar is drawn at all. |
-| `familiar.tier` | enum | ["yoni", "rashi", "vahana", "western", "lexicon", "none"] | "none" | Which table chose the creature: the nakshatra yoni, the sign figure, a graha's vahana (no routing), the tropical sign (no Jyotish), the lexicon sequence (no birth date). |
+| `familiar.tier` | enum | ["yoni", "rashi", "vahana", "babylonian", "western", "lexicon", "none"] | "none" | Which table chose the creature: the nakshatra yoni, the sign figure, a graha's vahana (no routing), the Babylonian sign figure (no Jyotish, a Babylonian reading), the tropical sign (no Jyotish, no Babylonian reading), the lexicon sequence (no birth date). |
 | `familiar.mode` | enum | ["single", "shifting", "pair", "none"] | "none" | One creature; one creature shifting between the operative and the divergent figure's creature; two creatures (figure 'both'). |
 | `familiar.figure` | enum | ["anima", "animus", "both", "none"] | "none" | The figure the familiar embodies: anima_animus.figure.operative. |
 | `familiar.route` | enum | ["eros", "compensatory", "present_body", "classical", "default", "none"] | "none" | The determination that decided the operative figure (from anima_animus.figure.basis), which names the chart unit read. |

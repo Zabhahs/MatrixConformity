@@ -81,6 +81,7 @@ F_total = Σ_m W_m · F_m        (sum over all eight modules; absent modules hav
 | Module | Coverage |
 |---|---|
 | Jyotish | inputs present / 5 (date, clock time, time zone, latitude, longitude) |
+| Babylonian | items answered / 3 (date, place, time); 0 once `jyotish.lagna` exists (superseded) |
 | PAS | weighted subtest scores present / 10 (Vocabulary is omitted, `docs/modules/pas.md`) |
 | QCAE | items answered / 31 |
 | RAADS-R | items answered / 80 |
@@ -272,7 +273,7 @@ All are set by `modules/visualizer/maps/clarity.json`. `curve = smoothstep(0.05,
 | Parameter | Formula | Meaning |
 |---|---|---|
 | `clarity.total` | Σ W_m · clarity.m | Total fidelity |
-| `clarity.<module>` | F_m | One per module: jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline |
+| `clarity.<module>` | F_m | One per module: jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline |
 | `clarity.symbol` | per active symbol: evidence, stored, value, trend | Section 3.5 |
 | `clarity.gate.<module>` | coverage > 0 | Whether the module contributes at all |
 | `clarity.components.<module>.{coverage,retakes,consistency,confidence}` | section 2 | For the explain view |
@@ -298,7 +299,7 @@ All are set by `modules/visualizer/maps/clarity.json`. `curve = smoothstep(0.05,
 | `clarity.hold` | 0.15 + 0.75 · curve | Share of a cycle a form holds |
 | `clarity.sheen_sharpness` | 0.1 + 0.9 · smoothstep(0.1, 0.9, total) | Metal sheen sharpness |
 | `clarity.metal_identity` | clarity.jyotish | Certainty of which metal shows |
-| `clarity.sky_detail` | 0.8 · clarity.jyotish + 0.2 · curve (0.2 · curve without Jyotish) | Skybox detail |
+| `clarity.sky_detail` | 0.8 · clarity.jyotish + 0.2 · curve; 0.8 · clarity.babylonian + 0.2 · curve with a Babylonian reading and no Jyotish; 0.2 · curve with neither | Skybox detail |
 | `clarity.star_count` | round(300 + 9700 · sky_detail²) | Stars in the skybox |
 | `clarity.sky_jitter_deg.asc` | 0.2507 · u | Ascendant uncertainty in degrees |
 | `clarity.sky_jitter_deg.moon` | 0.00915 · u | Moon uncertainty in degrees |

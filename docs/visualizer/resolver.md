@@ -46,7 +46,11 @@ From Python: `from visualizer.resolver import resolve, dumps, validate_scene`, t
   body plan and the push targets.
 - **sky.** The frame (lagna east, culmination, mirror), each graha's longitude, theta and
   position, dig bala, combustion, the dasha halos, the Saturn fields, the band, the lights and the
-  stars. If there is no chart the sky is neutral: `sky.mode = "neutral"` and the band is hidden.
+  stars. With no Jyotish chart and a Babylonian reading, `sky.mode = "babylonian"`: the seven
+  bodies with their gods, the frame from `babylonian.extra.frame` (true for `full`, conventional
+  for `place` and `date`, `sky.frame.conventional`), the band in the 12 Babylonian signs, the
+  Moon's uncertain arc, no nodes, lagna, nakshatras, halos or Saturn layer (skybox.md section
+  13). With neither the sky is neutral: `sky.mode = "neutral"` and the band is hidden.
 - **metal.** Planetary strength S(p), the weights, tarnish, anisotropy angle, smoke (Rahu) and
   fleck (Ketu). Also the material tables the shader takes: f0, F82 tint, roughness pair, tarnish
   films, and the order.
@@ -67,7 +71,9 @@ From Python: `from visualizer.resolver import resolve, dumps, validate_scene`, t
 - **familiar.**
   - From Jyotish: the yoni of the seventh or of the Moon, the vahana, the fantastic form, the
     tier and the sureness.
-  - Without a chart, the western zodiac is the fallback: the tropical Sun sign from the birth date
+  - Without a Jyotish chart and with a Babylonian reading, the Babylonian tier: the sign figure
+    of the Moon's Babylonian sign, or the Sun's when the Moon's is uncertain (familiar.md 5.5).
+  - With neither, the western zodiac is the fallback: the tropical Sun sign from the birth date
     at local mean noon.
   - `familiar.body` gives the renderer the creature's parts (features, size class, silhouette,
     gait, kind) from the map's creature table.
@@ -94,7 +100,7 @@ keys are sorted, and `resolved_at` is left out.
 | `gl.js` | WebGL2 helpers |
 | `embed.js` | `mountSoul(canvas, sceneOrUrl, opts)` |
 | `index.html` | The demo |
-| `scenes/` | Both samples, resolved |
+| `scenes/` | The four samples, resolved (`python -m visualizer.resolver resolve --profile visualizer/samples/<s>.json -o visualizer/renderer/scenes/<s>.scene.json --validate`) |
 | `headless_check.cjs` | The headless check |
 | `screens/` | Its screenshots |
 
@@ -136,7 +142,11 @@ The scene buffers are RGBA16F when `EXT_color_buffer_float` is present, and RGBA
 - **Halo.** Halo rings, from `style.halo_*`.
 - **Familiar.** Built from `familiar.body.features` and set beside the soul.
 - **Sky.** Graha discs and glows from `sky.graha.*.position`, the 27 nakshatra boundaries on the
-  ecliptic band, the dasha halos, the eastern glow and the stars.
+  ecliptic band, the dasha halos, the eastern glow and the stars. In `sky.mode = "babylonian"`:
+  the seven bodies (the same uniform array, padded to 9), the band in 12 segments from
+  `sky.band.sign_colour`, each brightened by its `sign_opacity`, no halos, and for a body with
+  `uncertain_arc` (the Moon on a date-only reading) a soft smear along the ecliptic over the arc,
+  its disc at reduced opacity.
 - **World.** Terrain with hills beyond the clearing, the plinth, mist cards and height fog.
 
 **Emergence scrubber.** The demo shows any point `e` of the emergence scale. The style values are

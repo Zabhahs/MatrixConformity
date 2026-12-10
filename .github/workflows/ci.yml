@@ -112,6 +112,8 @@ jobs:
           python -m unittest discover -s visualizer/resolver/tests -t . -v
           python -m visualizer.resolver resolve --profile visualizer/samples/sample_full.json --validate > /dev/null
           python -m visualizer.resolver resolve --profile visualizer/samples/sample_jyotish_only.json --validate > /dev/null
+          python -m visualizer.resolver resolve --profile visualizer/samples/sample_babylonian_only.json --validate > /dev/null
+          python -m visualizer.resolver resolve --profile visualizer/samples/sample_babylonian_place.json --validate > /dev/null
       - name: GeoNames cache key (monthly)
         id: geonames-key
         run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"

@@ -35,6 +35,23 @@
   "jyotish.extra.frame.asc_azimuth_deg",
   "jyotish.extra.frame.mc_lon",
   "jyotish.extra.ecliptic_lat.<point>",
+  "babylonian.positions.<Body>",
+  "babylonian.sun_sign",
+  "babylonian.moon_sign",
+  "babylonian.moon_sign_uncertain",
+  "babylonian.visibility.<Planet>",
+  "babylonian.extra.positions.<Body>.lat",
+  "babylonian.extra.positions.<Body>.sign_uncertain",
+  "babylonian.extra.positions.<Body>.signs",
+  "babylonian.extra.positions.<Body>.lon_range",
+  "babylonian.extra.frame.frame_known",
+  "babylonian.extra.frame.ramc_deg",
+  "babylonian.extra.frame.obliquity_deg",
+  "babylonian.extra.frame.lat",
+  "babylonian.extra.zodiac.ayanamsa_deg",
+  "babylonian.extra.moon.illuminated",
+  "babylonian.extra.moon.waxing",
+  "babylonian.extra.reading_utc",
   "clarity:<resolution value, 0..1, owned by the clarity namespace>"
  ],
  "parameters": [
@@ -43,10 +60,11 @@
    "type": "enum",
    "range": [
     "chart",
-    "neutral"
+    "neutral",
+    "babylonian"
    ],
    "default": "neutral",
-   "meaning": "chart: the sky is built from the Jyotish chart; neutral: no Jyotish input, plain night dome."
+   "meaning": "chart: the sky is built from the Jyotish chart; babylonian: no Jyotish chart, the sky is built from the Babylonian reading (babylonian.*); neutral: neither, plain night dome."
   },
   {
    "name": "sky.asof",
@@ -94,6 +112,27 @@
    ],
    "default": 90,
    "meaning": "True compass azimuth (0 north, 90 east) of the lagna the camera looks toward. The sky is turned so the lagna stays behind the soul at -z; anything placed by compass direction is turned by (asc_azimuth - 90) about +y to match."
+  },
+  {
+   "name": "sky.frame.frame_known",
+   "type": "enum",
+   "range": [
+    "full",
+    "place",
+    "date"
+   ],
+   "default": null,
+   "meaning": "Babylonian mode: what the frame rests on (babylonian.extra.frame.frame_known): full = the birth instant's horizon; place = the horizon at a conventional local noon; date = no horizon, the Sun set at the east point. Null in chart and neutral mode."
+  },
+  {
+   "name": "sky.frame.conventional",
+   "type": "bool",
+   "range": [
+    false,
+    true
+   ],
+   "default": false,
+   "meaning": "True when the frame is a convention rather than the birth instant's horizon (Babylonian place and date frames)."
   },
   {
    "name": "sky.frame.theta",
@@ -555,6 +594,111 @@
     "Saturn",
     "Rahu",
     "Ketu"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.god",
+   "type": "text",
+   "range": null,
+   "default": null,
+   "meaning": "Babylonian mode: the god of body G (tables.babylonian_bodies[G].god).",
+   "for": [
+    "Moon",
+    "Sun",
+    "Jupiter",
+    "Venus",
+    "Mercury",
+    "Saturn",
+    "Mars"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.name",
+   "type": "text",
+   "range": null,
+   "default": null,
+   "meaning": "Babylonian mode: the horoscopes' writing of body G (tables.babylonian_bodies[G].writing).",
+   "for": [
+    "Moon",
+    "Sun",
+    "Jupiter",
+    "Venus",
+    "Mercury",
+    "Saturn",
+    "Mars"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.visible",
+   "type": "bool",
+   "range": [
+    false,
+    true
+   ],
+   "default": null,
+   "meaning": "Babylonian mode: false when babylonian.visibility.<G> is 'invisible' (the planet had set and was not seen); null for the Sun and Moon.",
+   "for": [
+    "Moon",
+    "Sun",
+    "Jupiter",
+    "Venus",
+    "Mercury",
+    "Saturn",
+    "Mars"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.uncertain",
+   "type": "bool",
+   "range": [
+    false,
+    true
+   ],
+   "default": false,
+   "meaning": "Babylonian mode: the body's sign is uncertain over the window the birth can fall in (babylonian.extra.positions.<G>.sign_uncertain; the Moon on a date-only reading).",
+   "for": [
+    "Moon",
+    "Sun",
+    "Jupiter",
+    "Venus",
+    "Mercury",
+    "Saturn",
+    "Mars"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.uncertain_arc",
+   "type": "object",
+   "range": null,
+   "default": null,
+   "meaning": "{start_lon, end_lon, signs}: the arc of the ecliptic the body can occupy over that window (babylonian.extra.positions.<G>.lon_range); drawn as a soft smear along the ecliptic.",
+   "for": [
+    "Moon",
+    "Sun",
+    "Jupiter",
+    "Venus",
+    "Mercury",
+    "Saturn",
+    "Mars"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.uncertain_arc_deg",
+   "type": "degrees",
+   "range": [
+    0,
+    30
+   ],
+   "default": 0,
+   "meaning": "Length of that arc (end_lon - start_lon); 0 when the sign is certain.",
+   "for": [
+    "Moon",
+    "Sun",
+    "Jupiter",
+    "Venus",
+    "Mercury",
+    "Saturn",
+    "Mars"
    ]
   },
   {
@@ -1247,6 +1391,148 @@
    },
    "status": "proposed",
    "basis": "The birth sky is fixed; time moves the lights and Saturn's shadow across it."
+  },
+  {
+   "when": "no Jyotish chart (no jyotish.positions.Asc) and babylonian.positions.<Body> present",
+   "set": {
+    "sky.mode": "babylonian",
+    "sky.light.key.*": "tables.neutral",
+    "sky.light.rim.intensity": "0",
+    "sky.light.accent.intensity": "0",
+    "sky.saturn.veil": "0",
+    "sky.dasha.*": "map defaults (no halo)",
+    "sky.band.nakshatra_colour": "null",
+    "sky.band.nakshatra_opacity[i]": "0",
+    "sky.stars.seed": "hash(babylonian.extra.reading_utc)"
+   },
+   "status": "proposed",
+   "basis": "implementation_plan.md D4 and section 2 Phase 4: without a Jyotish chart the Babylonian reading draws the sky. The horoscopes have no ascendant, no houses and no lunar mansions (docs/research/babylonian-sky/horoscopes.md 1.2, 'Ascendant'; Rochberg 1998 pp. 2, 50), so there is no lagna glow and no nakshatra band; they have no dasha periods, so there are no dasha halos, no dasha key light and no Sade Sati layer.",
+   "ref": "babylonian.mode"
+  },
+  {
+   "when": "sky.mode == babylonian and babylonian.extra.frame.frame_known == 'full'",
+   "set": {
+    "sky.frame.asc_lon": "the ecliptic point rising at RAMC frame.ramc_deg, obliquity frame.obliquity_deg, latitude frame.lat, less zodiac.ayanamsa_deg",
+    "sky.frame.culmination_alt": "the nonagesimal's altitude for that sky (as jyotish.extra.frame.ecliptic_tilt_deg)",
+    "sky.frame.asc_azimuth": "that point's compass azimuth",
+    "sky.frame.mirror_x": "false",
+    "sky.frame.frame_known": "full",
+    "sky.frame.conventional": "false",
+    "sky.below_horizon_dim": "0.35"
+   },
+   "status": "sourced",
+   "basis": "Ecliptic/horizon geometry of the birth instant from the RAMC, obliquity and latitude (astronomy; the same frame as rule 3, computed by resolver/jy.py horizon_frame, which matches modules/jyotish/jyotish.py frame()). The point at the east horizon is a frame reference, not an ascendant: the Babylonian reading names none.",
+   "ref": "babylonian.frame.full"
+  },
+  {
+   "when": "sky.mode == babylonian and babylonian.extra.frame.frame_known == 'place'",
+   "set": {
+    "sky.frame.*": "as rule 44 with RAMC = frame.ramc_deg (the engine's conventional local noon), or the Sun's right ascension when ramc_deg is null (the Sun on the meridian)",
+    "sky.frame.frame_known": "place",
+    "sky.frame.conventional": "true",
+    "sky.below_horizon_dim": "0.35"
+   },
+   "status": "proposed",
+   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention.",
+   "ref": "babylonian.frame.place"
+  },
+  {
+   "when": "sky.mode == babylonian and babylonian.extra.frame.frame_known == 'date' (or no frame)",
+   "set": {
+    "sky.frame.asc_lon": "positions.Sun.lon (the Sun at the east point)",
+    "sky.frame.culmination_alt": "clamp(90 - 32.54, 20, 80) = 57.46 (the mean frame of rule 2 at Babylon's latitude)",
+    "sky.frame.mirror_x": "false",
+    "sky.frame.frame_known": "date",
+    "sky.frame.conventional": "true",
+    "sky.below_horizon_dim": "1.0 (no horizon)"
+   },
+   "status": "proposed",
+   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (babylonian.extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon.",
+   "ref": "babylonian.frame.date"
+  },
+  {
+   "when": "sky.mode == babylonian and babylonian.positions.<G> present",
+   "set": {
+    "sky.graha.<G>.lon": "positions.<G>.lon",
+    "sky.graha.<G>.theta": "theta(lon)",
+    "sky.graha.<G>.beta": "babylonian.extra.positions.<G>.lat (0 when absent)",
+    "sky.graha.<G>.position": "position(lon, beta)",
+    "sky.graha.<G>.disc_colour": "tables.babylonian_bodies[G].disc",
+    "sky.graha.<G>.glow_colour": "tables.babylonian_bodies[G].light",
+    "sky.graha.<G>.size_deg": "tables.graha[G].size_deg",
+    "sky.graha.<G>.brightness": "1.0",
+    "sky.graha.<G>.glow_radius_deg": "2.5 * size_deg",
+    "sky.graha.<G>.variegation": "0",
+    "sky.graha.<G>.node_style": "disc",
+    "sky.graha.<G>.god": "tables.babylonian_bodies[G].god",
+    "sky.graha.<G>.name": "tables.babylonian_bodies[G].writing"
+   },
+   "status": "proposed",
+   "basis": "The seven bodies of the horoscopes (Moon, Sun, Jupiter, Venus, Mercury, Saturn, Mars; no nodes) with their gods and writings (docs/research/babylonian-sky/horoscopes.md 4; Rochberg 1998 p. 28; Kasak and Veede). Colours: tables.babylonian_bodies, Mars red and Jupiter white from their names, the others the graha colours of the same planet. Sizes reuse rule 17. Uniform brightness: the Jyotish strengths (dig bala, uchcha bala, cheshta bala, combustion) have no Babylonian counterpart.",
+   "ref": "babylonian.bodies"
+  },
+  {
+   "when": "sky.mode == babylonian and babylonian.visibility.<G> == 'invisible'",
+   "set": {
+    "sky.graha.<G>.visible": "false",
+    "sky.graha.<G>.brightness": "0.35",
+    "sky.graha.<G>.glow_radius_deg": "size_deg"
+   },
+   "status": "proposed",
+   "basis": "The horoscopes record first and last visibility: 'Mercury, which had set, was not visible' (docs/research/babylonian-sky/horoscopes.md 1.2 item 4 and 1.3 Text 1; Rochberg 1998 p. 46). A planet that is not visible is drawn faint at its place; the 0.35 factor is proposed.",
+   "ref": "babylonian.visibility"
+  },
+  {
+   "when": "sky.mode == babylonian and babylonian.extra.positions.<G>.sign_uncertain",
+   "set": {
+    "sky.graha.<G>.uncertain": "true",
+    "sky.graha.<G>.uncertain_arc": "{start_lon: lon_range[0], end_lon: lon_range[1], signs: signs}",
+    "sky.graha.<G>.uncertain_arc_deg": "(lon_range[1] - lon_range[0]) mod 360"
+   },
+   "status": "proposed",
+   "basis": "The Moon moves 11.8-15.4 deg a day, so on a date-only reading its sign changes within the window on about 44% of days; the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
+   "ref": "babylonian.uncertain"
+  },
+  {
+   "when": "sky.mode == babylonian",
+   "set": {
+    "sky.band.sign_colour[i]": "tables.babylonian_signs[i].colour",
+    "sky.band.sign_variegation[i]": "0",
+    "sky.band.sign_opacity[i]": "0.08; babylonian.sun_sign 0.22; each of babylonian.extra.positions.Moon.signs 0.18 (0.13 when the Moon's sign is uncertain)"
+   },
+   "status": "proposed",
+   "basis": "Twelve equal 30-degree signs from 0 deg of the Babylonian sidereal zodiac (implementation_plan.md 4.1, docs/research/babylonian-sky/horoscopes.md 3.1). The Sun's sign is the 'region' of LBAT 1593 as Monroe reads it (docs/research/babylonian-sky/horoscopes.md 2.2, an interpretation); the Moon's sign is always given in the horoscopes (Rochberg 1998 p. 39). No colours of the signs are attested; tables.babylonian_signs gives each a distinct hue.",
+   "ref": "babylonian.band"
+  },
+  {
+   "when": "sky.mode == babylonian and babylonian.extra.moon present",
+   "set": {
+    "sky.moon.illumination": "babylonian.extra.moon.illuminated",
+    "sky.moon.waxing": "babylonian.extra.moon.waxing",
+    "sky.graha.Moon.brightness": "brightness * (0.5 + 0.5 * illumination)"
+   },
+   "status": "sourced",
+   "basis": "The lit fraction and the waxing half come from the Moon-Sun elongation (astronomy; the engine's moon block); the Lunar Three of the horoscopes are measured on the same phases (docs/research/babylonian-sky/horoscopes.md 7). The 0.5 floor is rule 23's.",
+   "ref": "babylonian.moon"
+  },
+  {
+   "when": "sky.mode == babylonian and babylonian.extra.zodiac.ayanamsa_deg present",
+   "set": {
+    "sky.equinox_marker.lon": "(360 - ayanamsa_deg) mod 360"
+   },
+   "status": "proposed",
+   "basis": "The tropical zero point against the Babylonian sidereal zodiac (Britton 2010, SE mode 38); the Chaldean system placed the solstices and equinoxes within the signs (Geminus, docs/research/babylonian-sky/horoscopes.md 3.1).",
+   "ref": "babylonian.equinox"
+  },
+  {
+   "when": "sky.mode == babylonian and babylonian.extra.frame.frame_known == 'full' and babylonian.positions.Sun present",
+   "set": {
+    "sky.day_birth": "0 < theta(Sun.lon) < 180",
+    "sky.background.*": "as rule 6"
+   },
+   "status": "proposed",
+   "basis": "As rule 6, only when the hour is known: with a conventional frame (place, date) day or night is not known and the night dome is kept. The horoscopes record the watch of the day or night when known (babylonian.extra.watch).",
+   "ref": "babylonian.day"
   }
  ],
  "tables": {
@@ -1814,6 +2100,185 @@
     -0.7
    ],
    "key_light_intensity": 0.8
+  },
+  "babylonian_bodies": {
+   "status": "proposed",
+   "basis": "docs/research/babylonian-sky/horoscopes.md 4 (Rochberg 1998 p. 28; Kasak and Veede, Folklore 16): Mars is the 'red star' (MUL Makru, MUL SI.PA), drawn in the graha table's rakta red; Jupiter is MUL.BABBAR 'the White Star', drawn white. No other colour is attested, so the Sun, Moon, Venus, Mercury and Saturn reuse the graha colours of the same planet (tables.graha).",
+   "Moon": {
+    "god": "Sîn",
+    "writing": "30",
+    "akkadian": "Sîn",
+    "disc": "#f2f2ee",
+    "light": "#eef1f6",
+    "colour_basis": "graha Moon"
+   },
+   "Sun": {
+    "god": "Šamaš",
+    "writing": "20",
+    "akkadian": "Šamaš",
+    "disc": "#c46a3a",
+    "light": "#d7263d",
+    "colour_basis": "graha Sun"
+   },
+   "Jupiter": {
+    "god": "Marduk",
+    "writing": "MUL.BABBAR",
+    "akkadian": "",
+    "disc": "#f6f4ec",
+    "light": "#fbfaf4",
+    "colour_basis": "MUL.BABBAR, 'the White Star'"
+   },
+   "Venus": {
+    "god": "Ištar",
+    "writing": "Dele-bat",
+    "akkadian": "Delebat",
+    "disc": "#f4f0ff",
+    "light": "#f7f7f2",
+    "colour_basis": "graha Venus"
+   },
+   "Mercury": {
+    "god": "Nabû",
+    "writing": "GU4.UD",
+    "akkadian": "Šiḫṭu",
+    "disc": "#3f9e4d",
+    "light": "#3c6e5c",
+    "colour_basis": "graha Mercury"
+   },
+   "Saturn": {
+    "god": "Ninurta",
+    "writing": "GENNA",
+    "akkadian": "Kayyamānu",
+    "disc": "#15151c",
+    "light": "#2e3a7a",
+    "colour_basis": "graha Saturn"
+   },
+   "Mars": {
+    "god": "Nergal",
+    "writing": "AN",
+    "akkadian": "Ṣalbatānu",
+    "disc": "#c2261c",
+    "light": "#d0402a",
+    "colour_basis": "MUL Makrû / MUL ŠI.PA, 'red star'"
+   }
+  },
+  "babylonian_signs": {
+   "status": "proposed",
+   "basis": "Sign keys, horoscope writings and translations: docs/research/babylonian-sky/horoscopes.md 3.1 (Rochberg 1998 p. 29) and implementation_plan.md 4.1; constellation names as in MUL.APIN (same section). No colours of the signs are attested in the cuneiform sources; each sign gets an even step round the hue circle (30 deg apart, from 15 deg) so the twelve segments stay distinct.",
+   "rows": [
+    {
+     "index": 0,
+     "key": "HiredMan",
+     "start_lon": 0,
+     "akkadian": "ḪUN",
+     "constellation": "LÚ.ḪUN.GÁ",
+     "gloss": "The Hired Man",
+     "colour": "#a6593f"
+    },
+    {
+     "index": 1,
+     "key": "Stars",
+     "start_lon": 30,
+     "akkadian": "MUL.MUL",
+     "constellation": "MUL.MUL / GU4.AN.NA",
+     "gloss": "The Stars (the Pleiades); the Bull of Heaven",
+     "colour": "#a68d3f"
+    },
+    {
+     "index": 2,
+     "key": "Twins",
+     "start_lon": 60,
+     "akkadian": "MAŠ.MAŠ",
+     "constellation": "MAŠ.TAB.BA.GAL.GAL",
+     "gloss": "The Great Twins",
+     "colour": "#8da63f"
+    },
+    {
+     "index": 3,
+     "key": "Crab",
+     "start_lon": 90,
+     "akkadian": "ALLA",
+     "constellation": "AL.LUL",
+     "gloss": "The Crab",
+     "colour": "#59a63f"
+    },
+    {
+     "index": 4,
+     "key": "Lion",
+     "start_lon": 120,
+     "akkadian": "A",
+     "constellation": "UR.GU.LA",
+     "gloss": "The Lion",
+     "colour": "#3fa659"
+    },
+    {
+     "index": 5,
+     "key": "Furrow",
+     "start_lon": 150,
+     "akkadian": "ABSIN",
+     "constellation": "AB.SÍN",
+     "gloss": "The Furrow",
+     "colour": "#3fa68d"
+    },
+    {
+     "index": 6,
+     "key": "Scales",
+     "start_lon": 180,
+     "akkadian": "RÍN",
+     "constellation": "ZI.BA.AN.NA",
+     "gloss": "The Scales",
+     "colour": "#3f8da6"
+    },
+    {
+     "index": 7,
+     "key": "Scorpion",
+     "start_lon": 210,
+     "akkadian": "GÍR.TAB",
+     "constellation": "GÍR.TAB",
+     "gloss": "The Scorpion",
+     "colour": "#3f59a6"
+    },
+    {
+     "index": 8,
+     "key": "Pabilsag",
+     "start_lon": 240,
+     "akkadian": "PA",
+     "constellation": "PA.BIL.SAG",
+     "gloss": "Pabilsag",
+     "colour": "#593fa6"
+    },
+    {
+     "index": 9,
+     "key": "GoatFish",
+     "start_lon": 270,
+     "akkadian": "MÁŠ",
+     "constellation": "SUḪUR.MÁŠ",
+     "gloss": "The Goat-fish",
+     "colour": "#8d3fa6"
+    },
+    {
+     "index": 10,
+     "key": "GreatOne",
+     "start_lon": 300,
+     "akkadian": "GU",
+     "constellation": "GU.LA",
+     "gloss": "The Great One",
+     "colour": "#a63f8d"
+    },
+    {
+     "index": 11,
+     "key": "Tails",
+     "start_lon": 330,
+     "akkadian": "ZIB.ME",
+     "constellation": "KUN.MEŠ",
+     "gloss": "The Tails",
+     "colour": "#a63f59"
+    }
+   ]
+  },
+  "babylonian_frame": {
+   "date_lat": 32.54,
+   "status": "proposed",
+   "basis": "Babylon's latitude (32.54 N), where the engine computes the calendar; the date-only frame's mean culmination is taken there (rule 46)."
   }
  }
 }

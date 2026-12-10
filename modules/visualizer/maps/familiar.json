@@ -76,7 +76,14 @@
   "motion.pulse_phase",
   "motion.breath_period_s",
   "motion.track_direction",
-  "motion.period_boundary"
+  "motion.period_boundary",
+  "babylonian.moon_sign",
+  "babylonian.sun_sign",
+  "babylonian.moon_sign_uncertain",
+  "babylonian.positions.Moon",
+  "babylonian.positions.Sun",
+  "babylonian.extra.positions.Moon.lon_range",
+  "babylonian.extra.positions.Sun.lon_range"
  ],
  "parameters": [
   {
@@ -96,12 +103,13 @@
     "yoni",
     "rashi",
     "vahana",
+    "babylonian",
     "western",
     "lexicon",
     "none"
    ],
    "default": "none",
-   "meaning": "Which table chose the creature: the nakshatra yoni, the sign figure, a graha's vahana (no routing), the tropical sign (no Jyotish), the lexicon sequence (no birth date)."
+   "meaning": "Which table chose the creature: the nakshatra yoni, the sign figure, a graha's vahana (no routing), the Babylonian sign figure (no Jyotish, a Babylonian reading), the tropical sign (no Jyotish, no Babylonian reading), the lexicon sequence (no birth date)."
   },
   {
    "name": "familiar.mode",
@@ -146,7 +154,7 @@
    "type": "{kind, lon, nakshatra, pada, sign}",
    "range": null,
    "default": null,
-   "meaning": "The chart point the creature is read from: kind karaka_venus | karaka_jupiter | seventh | lagna | moon | chandra_seventh | sun_tropical."
+   "meaning": "The chart point the creature is read from: kind karaka_venus | karaka_jupiter | seventh | lagna | moon | chandra_seventh | sun_tropical | babylonian_moon | babylonian_sun. The Babylonian kinds carry {kind, lon, sign, sign_deg, lon_range}, sign a Babylonian sign key."
   },
   {
    "name": "familiar.candidates",
@@ -763,7 +771,7 @@
    "ref": "select.rashi_fail"
   },
   {
-   "when": "clarity.gate.anima_animus and (not clarity.gate.jyotish or familiar.tier == 'western') and present('subject.birth.date')",
+   "when": "clarity.gate.anima_animus and ((not clarity.gate.jyotish and not clarity.gate.babylonian) or familiar.tier == 'western') and present('subject.birth.date')",
    "set": {
     "familiar.tier": "western",
     "familiar.unit": "{kind: 'sun_tropical', lon: sun_tropical(subject.birth.date)}",
@@ -773,11 +781,25 @@
     "familiar.yoni_sex": null
    },
    "status": "proposed",
-   "basis": "Without Jyotish the tropical Sun sign from the birth date gives the creature (tables.western); the Sun moves about 1 degree a day, so only the day of ingress has two candidates.",
+   "basis": "Without Jyotish the tropical Sun sign from the birth date gives the creature (tables.western); the Sun moves about 1 degree a day, so only the day of ingress has two candidates. With a Babylonian reading and no Jyotish the Babylonian tier is used instead (rule 6; implementation_plan.md D4).",
    "ref": "select.western"
   },
   {
-   "when": "clarity.gate.anima_animus and not clarity.gate.jyotish and not present('subject.birth.date')",
+   "when": "clarity.gate.anima_animus and not clarity.gate.jyotish and clarity.gate.babylonian",
+   "set": {
+    "familiar.tier": "babylonian",
+    "familiar.unit": "babylonian_unit(babylonian.positions.Moon, babylonian.positions.Sun, babylonian.moon_sign_uncertain)",
+    "familiar.species": "tables.babylonian[familiar.unit.sign].creature",
+    "familiar.fantastic_form": "fantastic_of(familiar.species, 'babylonian', familiar.sex)",
+    "familiar.candidates": "babylonian_candidates(familiar.unit)",
+    "familiar.yoni_sex": null
+   },
+   "status": "proposed",
+   "basis": "Without a Jyotish chart the Babylonian reading gives the creature, replacing the tropical Sun sign (implementation_plan.md D4): the figure of the Babylonian sign of the Moon, whose sign the horoscopes always give (Rochberg 1998 p. 39), or of the Sun when the Moon's sign is uncertain over the day (babylonian.moon_sign_uncertain; docs/research/babylonian-sky/horoscopes.md 6 (a)). The sign figures and their creatures are tables.babylonian; the Babylonian fantastic forms are tables.creatures.*.fantastic_form.babylonian. There are no dasha lords, so rules 26-27 do not bond.",
+   "ref": "select.babylonian"
+  },
+  {
+   "when": "clarity.gate.anima_animus and not clarity.gate.jyotish and not clarity.gate.babylonian and not present('subject.birth.date')",
    "set": {
     "familiar.tier": "lexicon",
     "familiar.species": "tables.lexicon_sequence[familiar.figure][argmax(familiar.stage_spread)].creature",
@@ -1064,24 +1086,24 @@
   {
    "when": "familiar.present",
    "set": {
-    "familiar.clarity": "clarity.gate.anima_animus ? 0.5 * (local('anima_animus') + local('jyotish')) : 0.25 * local('jyotish')",
+    "familiar.clarity": "clarity.gate.anima_animus ? 0.5 * (local('anima_animus') + (familiar.tier == 'babylonian' ? local('babylonian') : local('jyotish'))) : 0.25 * local('jyotish')",
     "familiar.resolution": "0.15 + 0.85 * familiar.clarity",
     "familiar.visibility": "clarity.gate.anima_animus ? 0.3 + 0.7 * familiar.clarity : 0.25 * local('jyotish')",
     "familiar.triangle_budget": "round(mesh_triangles(familiar) * tables.lod_factor[clarity.geometry_lod - 1])"
    },
    "status": "proposed",
-   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses).",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian.",
    "ref": "clarity"
   },
   {
    "when": "familiar.present",
    "set": {
-    "familiar.colour": "familiar.coat != null ? tables.coats[familiar.coat].colour : (familiar.fantastic >= 0.5 ? tables.creatures[familiar.fantastic_form].colour : tables.creatures[familiar.species].colour)",
-    "familiar.symbol": "familiar.fantastic >= 0.5 ? familiar.fantastic_form : familiar.species",
+    "familiar.colour": "familiar.coat != null ? tables.coats[familiar.coat].colour : (familiar.fantastic >= 0.5 and familiar.fantastic_form != null ? tables.creatures[familiar.fantastic_form].colour : tables.creatures[familiar.species].colour)",
+    "familiar.symbol": "familiar.fantastic >= 0.5 and familiar.fantastic_form != null ? familiar.fantastic_form : familiar.species",
     "familiar.lexicon_id": "tables.creatures[familiar.symbol].lexicon"
    },
    "status": "proposed",
-   "basis": "Colour and id handed to style.",
+   "basis": "Colour and id handed to style. A creature with no fantastic form in its tradition (fantastic_form null) stays itself.",
    "ref": "colour"
   },
   {
@@ -2775,7 +2797,8 @@
     "enemy_yoni": "buffalo",
     "fantastic_form": {
      "jyotish": "uchchaihshravas",
-     "western": "centaur"
+     "western": "centaur",
+     "babylonian": "centaur"
     },
     "lexicon": null,
     "sources": [
@@ -2794,7 +2817,10 @@
       "locator": "book X: 16 (Kaliya), 36 (Arishta the bull), 37 (Keshi the horse), 43 (Kuvalayapida the elephant)",
       "access": "recall"
      }
-    ]
+    ],
+    "fantastic_basis": {
+     "babylonian": "Pabilsag as the winged centaur archer of the kudurru stones (recall; proposed)."
+    }
    },
    "elephant": {
     "name": "elephant (gaja)",
@@ -2875,7 +2901,8 @@
     "enemy_yoni": "monkey",
     "fantastic_form": {
      "jyotish": "agni_ram",
-     "western": "golden_ram"
+     "western": "golden_ram",
+     "babylonian": null
     },
     "lexicon": null,
     "sources": [
@@ -2971,7 +2998,8 @@
     "enemy_yoni": "deer",
     "fantastic_form": {
      "jyotish": "yama_dog",
-     "western": "yama_dog"
+     "western": "yama_dog",
+     "babylonian": null
     },
     "lexicon": null,
     "sources": [
@@ -3108,7 +3136,8 @@
       "male": "nandi",
       "female": "kamadhenu"
      },
-     "western": "winged_bull"
+     "western": "winged_bull",
+     "babylonian": "winged_bull"
     },
     "lexicon": null,
     "sources": [
@@ -3132,7 +3161,10 @@
       "locator": "book X: 16 (Kaliya), 36 (Arishta the bull), 37 (Keshi the horse), 43 (Kuvalayapida the elephant)",
       "access": "recall"
      }
-    ]
+    ],
+    "fantastic_basis": {
+     "babylonian": "The Bull of Heaven (GU4.AN.NA), Anu's bull; drawn winged as the bulls of the Assyrian palace gates (proposed)."
+    }
    },
    "buffalo": {
     "name": "buffalo (mahisha)",
@@ -3395,7 +3427,8 @@
     "enemy_yoni": "elephant",
     "fantastic_form": {
      "jyotish": "simha_yali",
-     "western": "flying_lion"
+     "western": "flying_lion",
+     "babylonian": null
     },
     "lexicon": "green_lion",
     "sources": [
@@ -3444,7 +3477,8 @@
     "enemy_yoni": null,
     "fantastic_form": {
      "jyotish": "kakabhushundi",
-     "western": "kakabhushundi"
+     "western": "kakabhushundi",
+     "babylonian": null
     },
     "lexicon": "caput_corvi",
     "sources": [
@@ -3630,7 +3664,8 @@
     "enemy_yoni": null,
     "fantastic_form": {
      "jyotish": "lunar_crab",
-     "western": "lunar_crab"
+     "western": "lunar_crab",
+     "babylonian": null
     },
     "lexicon": null,
     "sources": [
@@ -3673,7 +3708,8 @@
     "enemy_yoni": null,
     "fantastic_form": {
      "jyotish": "phoenix",
-     "western": "phoenix"
+     "western": "phoenix",
+     "babylonian": null
     },
     "lexicon": null,
     "sources": [
@@ -3714,7 +3750,8 @@
     "enemy_yoni": null,
     "fantastic_form": {
      "jyotish": "aion_fishes",
-     "western": "aion_fishes"
+     "western": "aion_fishes",
+     "babylonian": null
     },
     "lexicon": null,
     "sources": [
@@ -3841,7 +3878,8 @@
     "enemy_yoni": null,
     "fantastic_form": {
      "jyotish": "sea_goat",
-     "western": "sea_goat"
+     "western": "sea_goat",
+     "babylonian": "sea_goat"
     },
     "lexicon": null,
     "sources": [
@@ -3855,7 +3893,10 @@
       "locator": "the goat-fish (suhurmashu), forerunner of Capricornus",
       "access": "recall"
      }
-    ]
+    ],
+    "fantastic_basis": {
+     "babylonian": "The goat-fish suḫurmāšu (MUL.APIN; sourced)."
+    }
    },
    "peacock": {
     "name": "peacock (mayura)",
@@ -5496,14 +5537,16 @@
    "sign_candidates(unit, u)": "as candidates, over the twelve 30-degree signs.",
    "sun_tropical(date)": "the Sun's apparent tropical longitude at local noon (Astronomical Almanac low-precision formula: L = 280.460 + 0.9856474 n, g = 357.528 + 0.9856003 n, lambda = L + 1.915 sin g + 0.020 sin 2g, n days from J2000.0).",
    "tropical_sign(lon)": "tables.western key whose start_lon_tropical <= lon < start + 30.",
-   "fantastic_of(species, tradition, sex)": "tables.creatures[species].fantastic_form[tradition], resolved by sex where it is an object (the cow: Nandi male, Kamadhenu female).",
+   "fantastic_of(species, tradition, sex)": "tables.creatures[species].fantastic_form[tradition], resolved by sex where it is an object (the cow: Nandi male, Kamadhenu female). Tradition jyotish, western or babylonian; null when the tradition gives the creature no fantastic form.",
    "creature_for(figure, route)": "the familiar this map would produce for that figure read through that route's unit: {species, fantastic_form, sex, figure, route, unit, stage_spread, face}.",
    "count_answering_steps()": "number of anima_animus.figure.step.1..6 that are not null.",
    "opposite(x)": "anima <-> animus; female <-> male.",
    "habitat(sign, deg)": "tables.rashi[sign].habitat; for Dhanu and Makara the first entry below 15 degrees, the second from 15.",
    "horizontal(v)": "v with its vertical component removed, normalised.",
    "mesh_triangles(f)": "tables.creatures[species].triangle_budget if 1 - fantastic >= 0.1, plus tables.creatures[fantastic_form].triangle_budget if fantastic >= 0.1, plus 8 for a makara hybrid (tail fan) and 8 for the element mark; for pair and shifting modes the second creature's mesh is added.",
-   "has_wings(id)": "the creature's features include 'wing'."
+   "has_wings(id)": "the creature's features include 'wing'.",
+   "babylonian_candidates(unit)": "The Babylonian signs overlapped by unit.lon_range, each weighted by its share of it; one entry when the range lies in one sign or is absent.",
+   "babylonian_unit(moon, sun, moon_uncertain)": "The Babylonian Moon {kind babylonian_moon, lon, sign, sign_deg, lon_range} from moon (babylonian.positions.Moon) when moon_uncertain (babylonian.moon_sign_uncertain) is false; else sun (kind babylonian_sun). lon_range is babylonian.extra.positions.<Body>.lon_range, the span over the window the birth can fall in."
   },
   "worked_example": {
    "chart": "docs/index/jyotish-and-tools.md A5: 1990-01-01 12:00 America/Los_Angeles, 47.6 N 122.3 W; Asc 354.4883 (Meena, Revati 3), Moon 314.0481 (Kumbha, Shatabhisha 3), Venus Makara 12 27 (Shravana 1, R), Jupiter Mithuna 11 22 (Ardra 2, R); as of 2026-12-10 Saturn-Mars-Saturn, Sade Sati setting.",
@@ -5655,6 +5698,227 @@
      "yoni_sex": "female"
     },
     "result": "A male dog (Jupiter in Ardra, a female yoni: concord 0, so a faint residue of the bitch's lighter frame) that shifts into the tigress of the 7th point for a third of each cycle (shift_share = clamp(0.5 x 4/6, 0.15, 0.45) = 0.333). Ardra lies in Mithuna (biped), so the dog stands upright when its stage 3-4 weight is high. In a motion split both creatures stand at once."
+   }
+  },
+  "babylonian": {
+   "status": "proposed",
+   "basis": "The twelve Babylonian signs (implementation_plan.md 4.1; docs/research/babylonian-sky/horoscopes.md 3.1) and the creature each gives the familiar. Rows whose animal is not attested for the figure are proposed, with the reason.",
+   "HiredMan": {
+    "index": 0,
+    "start_lon": 0,
+    "constellation": "LÚ.ḪUN.GÁ",
+    "figure": "the Hired Man, a farm labourer",
+    "creature": "ram",
+    "status": "proposed",
+    "basis": "The Babylonian figure is a man, the hired labourer (ḪUN 'The Hireling'); no animal of his is attested. The ram is the later Greek figure on the same stars, kept so the familiar is a creature.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29)",
+      "access": "full text"
+     }
+    ]
+   },
+   "Stars": {
+    "index": 1,
+    "start_lon": 30,
+    "constellation": "MUL.MUL / GU4.AN.NA",
+    "figure": "the Stars (the Pleiades); the Bull of Heaven",
+    "creature": "cow",
+    "status": "sourced",
+    "basis": "The sign is written GU4.AN 'Bull of Heaven' as well as MUL.MUL 'The Stars'; a nativity omen reads 'born in Taurus, the Bull of Heaven (is) Great Anu of heaven' (BM 32224). The bull of tables.creatures.cow.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29); 2.3 (BM 32224 ii 13'-15')",
+      "access": "full text"
+     }
+    ]
+   },
+   "Twins": {
+    "index": 2,
+    "start_lon": 60,
+    "constellation": "MAŠ.TAB.BA.GAL.GAL",
+    "figure": "the Great Twins",
+    "creature": "lion",
+    "status": "proposed",
+    "basis": "The Great Twins are a pair of gods, Lugal-irra and Meslamta-ea, both names of Nergal, whose emblem is the lion-headed standard; no animal of the Twins themselves is attested.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29)",
+      "access": "full text"
+     },
+     {
+      "work": "Babylonian star lore (MUL.APIN)",
+      "access": "recall",
+      "locator": "the Great Twins, Lugal-irra and Meslamta-ea"
+     }
+    ]
+   },
+   "Crab": {
+    "index": 3,
+    "start_lon": 90,
+    "constellation": "AL.LUL",
+    "figure": "the Crab",
+    "creature": "crab",
+    "status": "sourced",
+    "basis": "ALLA 'The Crab'.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29)",
+      "access": "full text"
+     }
+    ]
+   },
+   "Lion": {
+    "index": 4,
+    "start_lon": 120,
+    "constellation": "UR.GU.LA",
+    "figure": "the Lion",
+    "creature": "lion",
+    "status": "sourced",
+    "basis": "UR.A 'The Lion'.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29)",
+      "access": "full text"
+     }
+    ]
+   },
+   "Furrow": {
+    "index": 5,
+    "start_lon": 150,
+    "constellation": "AB.SÍN",
+    "figure": "the Furrow: the barley ear held by the goddess Šala",
+    "creature": "crow",
+    "status": "proposed",
+    "basis": "The figure is a goddess (Šala) holding an ear of barley; she has no animal of her own. The Raven (UGA.MUŠEN), the star of Adad, Šala's consort, stands beside the Furrow in MUL.APIN.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29)",
+      "access": "full text"
+     },
+     {
+      "work": "Babylonian star lore (MUL.APIN)",
+      "access": "recall",
+      "locator": "the Furrow (Šala's ear of barley); the Raven, star of Adad"
+     }
+    ]
+   },
+   "Scales": {
+    "index": 6,
+    "start_lon": 180,
+    "constellation": "ZI.BA.AN.NA",
+    "figure": "the Scales",
+    "creature": "scorpion",
+    "status": "proposed",
+    "basis": "The Scales are an object, not a creature. The same stars are called the Pincer of the Scorpion in Text 1 (Rochberg 1998 p. 57), so the scorpion stands for them.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "1.3 Text 1 and 3.1 (Rochberg 1998 pp. 29, 57)",
+      "access": "full text"
+     }
+    ]
+   },
+   "Scorpion": {
+    "index": 7,
+    "start_lon": 210,
+    "constellation": "GÍR.TAB",
+    "figure": "the Scorpion",
+    "creature": "scorpion",
+    "status": "sourced",
+    "basis": "GÍR.TAB 'The Scorpion'. The scorpion-man (girtablullû) is not in tables.creatures, so the scorpion has no Babylonian fantastic form here.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29)",
+      "access": "full text"
+     }
+    ]
+   },
+   "Pabilsag": {
+    "index": 8,
+    "start_lon": 240,
+    "constellation": "PA.BIL.SAG",
+    "figure": "Pabilsag, the archer",
+    "creature": "horse",
+    "status": "proposed",
+    "basis": "Pabilsag is drawn as a winged centaur archer; the horse is its animal half and the centaur its fantastic form.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29)",
+      "access": "full text"
+     },
+     {
+      "work": "Babylonian star lore (MUL.APIN)",
+      "access": "recall",
+      "locator": "Pabilsag, the archer"
+     }
+    ]
+   },
+   "GoatFish": {
+    "index": 9,
+    "start_lon": 270,
+    "constellation": "SUḪUR.MÁŠ",
+    "figure": "the Goat-fish (suḫurmāšu)",
+    "creature": "goat",
+    "status": "sourced",
+    "basis": "MÁŠ 'The Goat-fish': the goat whose fantastic form is the sea-goat.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29)",
+      "access": "full text"
+     },
+     {
+      "work": "Babylonian star lore (MUL.APIN)",
+      "access": "recall",
+      "locator": "the goat-fish (suhurmashu), forerunner of Capricornus"
+     }
+    ]
+   },
+   "GreatOne": {
+    "index": 10,
+    "start_lon": 300,
+    "constellation": "GU.LA",
+    "figure": "the Great One: Gula with her dog",
+    "creature": "dog",
+    "status": "proposed",
+    "basis": "GU 'The Great One' is read as the goddess Gula, whose animal is the dog; the reading of the constellation as Gula is the scholarly identification.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29)",
+      "access": "full text"
+     },
+     {
+      "work": "Babylonian star lore (MUL.APIN)",
+      "access": "recall",
+      "locator": "the Great One (Gula) and her dog"
+     }
+    ]
+   },
+   "Tails": {
+    "index": 11,
+    "start_lon": 330,
+    "constellation": "KUN.MEŠ",
+    "figure": "the Tails: the cords of the Swallow and Anunītu",
+    "creature": "fish",
+    "status": "proposed",
+    "basis": "The Tails join the Swallow (SIM.MAḪ; 'the Swallow's Ribbon' among the Normal Stars) and the goddess Anunītu. The swallow is not in tables.creatures, so the fish of the later figure stands for the sign.",
+    "sources": [
+     {
+      "work": "docs/research/babylonian-sky/horoscopes.md",
+      "locator": "3.1 (Rochberg 1998 p. 29); 5.1 no. 38",
+      "access": "full text"
+     }
+    ]
    }
   }
  }
