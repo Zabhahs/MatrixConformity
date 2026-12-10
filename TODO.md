@@ -33,15 +33,26 @@ or tested there is listed under "Modules to code".
 - [ ] **SL-TDI**: proprietary; find a licence or a replacement (24-item type-mode set drafted). (`docs/instruments/jungian.md`)
 - [ ] Licence statements from memory need checking; publisher sites were blocked from this session. (`docs/instruments/borderline-and-pas.md`)
 
-### Structure (Tree of Life)
-- [ ] Ratify the Ari-tree station table. All three council members agree; the reconciler's version is in `docs/audit/council/resolution.md`.
-- [ ] Ari path letters are derived from the Sefer Yetzirah classes, not taken from a traditional source; accept or replace.
-- [ ] Add the proposed `kabbalah.sefer_yetzirah` lexicon tradition (62 entries)? (`modules/structure/proposed_lexicon_kabbalah.json`)
+### Structure (Tree of Life), from `docs/audit/council/resolution.md`
+- [ ] Ratify the Ari-tree station table (all three council members agree on every station).
+- [ ] Accept the derived Ari path letters, or supply a traditional source such as Kaplan's Ari diagram.
+- [ ] Ratify the four worlds as pipeline stages, each one a whole tree.
+- [ ] Route the inputs below Keter (QCAE, RAADS-R, SOI-R, Anima/Animus, intake) via Bet to Tiferet, or leave them off-path.
+- [ ] Adopt or reject the proposed feeds for the 12 empty paths.
 - [ ] Rahu / Ketu as the Teli (keeps the planets at seven)?
-- [ ] Four-worlds scheme: YHVH or triad.
+- [ ] Add the proposed `kabbalah.sefer_yetzirah` lexicon tradition (62 entries)? If yes, its 22 path entries must first be regenerated on the Ari table.
+- [ ] Keep the Netzach/Hod shares in the face and feet zones on the new basis, or move them to Yesod.
+- [ ] Partzufim mapped to emergence stages (coordinator's version) or as groups of stations (reconciler's narrowed version).
+- [ ] Amend `OBJECTIVE.md` §4–5 and `docs/modules/symbols.md` to match the ruling?
 
 ### Exams and overlaps
-- [ ] Remaining overlap groups not ruled on by the council (`docs/audit/overlap-council/resolution.md`, `modules/consistency/overlaps.json`).
+- [ ] Overlap rulings applied: 2 merged (gender, date of birth), 92 kept, 4 dropped. Still open (`docs/audit/overlap-council/resolution.md`):
+  - A. Split-response merges `qcae7-raadsr68`, `qcae8-raadsr44`, `qcae19-raadsr6` (kept, because the construct member showed a shared answer breaks the QCAE/RAADS-R cross-check)
+  - B. Merges only the psychometric member proposed: `qcae24-25`, `qcae21-23`, `pasq22-29-57`, `pasq30-52`
+  - C. Kept groups where one member voted to drop: `qcae3-raadsr3`, `raadsr62-4`, `pasq52-raadsr69`, `pasq62-raadsr21`, `pasq33-qcae29`
+  - D. `paibor10-pasq47` dropped against one vote to keep it
+  - E. Keep the five "opposite pole" to "same construct" relation corrections?
+  - F. PASQ 57 is tagged "now" but asks about school
 - [ ] TMF: accept the 11-point to 7-point change and set the neutral band. (`docs/instruments/jungian.md`)
 - [ ] AACS item wordings, norms and sign convention; or agency/communion coordinates (McKenzie 2016). (`docs/research/anima-animus-routing.md` §4)
 - [ ] Self-rated or observer-rated polarity as the conscious gender position.
@@ -77,7 +88,7 @@ Specified but not code (no scorer, nothing to test on GitHub):
 - [ ] **Borderline composite**: blocked on the formula (`docs/modules/borderline.md`, `docs/instruments/borderline-and-pas.md`)
 - [ ] **Universal Profile assembler**: gathers every `module.*` key; the Yesod gather step the tree audit requires (no direct reads into Malkhut).
 - [ ] **Visualizer resolver**: profile to `scene.json` through clarity, sky, metal, form, motion, clarity compose and style (`docs/visualizer/*.md`, `modules/visualizer/schema/scene.schema.json`)
-- [ ] **Visualizer maps read through Yesod**, not from the modules directly (tree resolution).
+- [ ] **Tiferet relay and Yesod gather steps** (tree ruling): every value reaches the outputs only through Yesod; outputs read a module directly only for provenance. 51 reads into Malkhut bypass Yesod today. The changes, file by file, are in `docs/audit/council/resolution.md`: the resolver in `clarity-and-scene.md` §6, `route` in explain and `insights.*` inputs, gates applied once in the gather, `skybox`/`metals`/`forms`/`motion`/`familiar`/`style`/`clarity` maps reading gathered keys, `extra.*` renamed to `jyotish.extra.*`, the intake manifest becoming Hod's `intake.*` namespace, and `insights check` verifying each required key has a route.
 - [ ] **Renderer**: WebGL scene using the shaders and the PS1 / Valheim style; emergence stages; familiar; skybox.
 - [ ] **Write-up engine**: no templates yet.
 - [ ] **Exam runner backend**: the prototype's exam screens with real storage, ask-once and divergence text boxes wired to `modules/consistency`.

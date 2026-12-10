@@ -329,23 +329,25 @@ Tests: `python3 -m unittest discover -s consistency/tests -t .` (from `modules/`
 | `DECIMALS` | `modules/consistency/config.py:43` | 4 | Rounding of magnitudes and scores |
 | PASQ period keywords | `modules/consistency/extract.py:187` | See `PASQ_TIME` | Period read from each PASQ stem; drives the RAADS-R footing and the period note |
 | Overlap membership, relation, flips, poles | `modules/consistency/registry/overlaps.json` | 98 groups | Which answers are compared and in which direction |
-| `decision`, `canonical` per group | `modules/consistency/registry/overlaps.json` | all `undecided`, canonical 0 (1 for the two field groups) | Which questions are removed and which one is asked |
+| `decision`, `canonical`, `status` per group | `modules/consistency/registry/overlaps.json` | Council rulings: 2 `ask_once` (the two field groups, canonical 1), 96 `ask_both`, 4 of them `dropped` | Which questions are removed, which one is asked, which groups are compared |
+| `ask_once` per group | `modules/consistency/registry/overlaps.json` | 9 groups (2 applied, 7 fallbacks) | Wording, response format and mapping of the merged question |
 
 ## 9. Overlaps found
 
 98 groups: 39 across exams, 59 within one exam. 92 wording-level, 5 construct-level, 1
-scale-level. 1 sourced (the QCAE–RAADS-R cross-check, `docs/OBJECTIVE.md:229-230`), 97
-proposed. 93 can be compared now; 5 cannot (AACS: wording, anchors and sign convention not in
-the repository; PAI-BOR: not administered and wording not in the repository).
+scale-level. 1 sourced (the QCAE–RAADS-R cross-check, `docs/OBJECTIVE.md:229-230`), 93
+proposed, 4 dropped by the overlap council. 90 can be compared now; 8 cannot (4 dropped; AACS:
+wording, anchors and sign convention not in the repository; PAI-BOR: not administered and
+wording not in the repository).
 
-**By relation**
+**By relation** (after the council's five relation corrections, section 12.4)
 
 | Relation | Across exams: wording | Across exams: construct / scale | Within an exam: wording | Within an exam: construct | Total |
 |---|---|---|---|---|---|
 | identical | 1 | 0 | 0 | 0 | 1 |
 | near-identical | 5 | 0 | 14 | 1 | 20 |
-| opposite pole | 4 | 0 | 5 | 2 | 11 |
-| same construct | 26 | 2 construct + 1 scale | 37 | 0 | 66 |
+| opposite pole | 1 | 0 | 3 | 2 | 6 |
+| same construct | 29 | 2 construct + 1 scale | 39 | 0 | 71 |
 | **Total** | **36** | **3** | **56** | **3** | **98** |
 
 **By exam pair**
@@ -366,21 +368,13 @@ the repository; PAI-BOR: not administered and wording not in the repository).
 | soir (within) | 4 | 0 | 0 | 4 |
 | paibor (within) | 0 | 3 | 0 | 3 |
 
-**Questions saved, if undecided groups were set to `ask_once`** (`plan qcae raadsr soir pasq
-anima_animus jyotish`, 213 questions; preview only, nothing is decided):
-
-| Relations treated as `ask_once` | Across exams only | All groups |
-|---|---|---|
-| identical | 1 | 1 |
-| + near-identical | 6 | 26 |
-| + opposite pole | 8 | 31 |
-| + same construct | 27 | 77 |
+**Questions saved** under the council's rulings: 2 (section 12.2).
 
 **Routing and demographic fields against questionnaire items**
 
 - `raadsr_cover_gender-anima_gender_identity`: the RAADS-R cover page's "gender" against
-  `gender_identity`. The sheet's options are not in the repository, and whether its "gender"
-  means sex or gender identity is not stated.
+  `gender_identity`. Owner decision: the cover-page "gender" means the gender the subject
+  identifies with, so it is the same field; it is asked once, as the Anima / Animus field.
 - `raadsr_cover_age-jyotish_birth_date`: age is fully determined by the birth date and the
   cover date.
 - `anima_orientation-soir_desire`: `orientation` = asexual against SOI-R Desire items 7–9;
@@ -399,9 +393,9 @@ fraction of its range; `docs/OBJECTIVE.md:229-230`).
 | `qcae7-raadsr68` | near-identical | wording | qcae.7, raadsr.68 | detecting_said_vs_meant |
 | `qcae8-raadsr44` | opposite pole | wording | qcae.8, raadsr.44 (flipped) | detecting_interest_or_boredom |
 | `qcae19-raadsr6` | near-identical | wording | qcae.19, raadsr.6 | putting_self_in_others_shoes |
-| `qcae17-raadsr6` | opposite pole | wording | qcae.17, raadsr.6 (flipped) | putting_self_in_others_shoes |
+| `qcae17-raadsr6` | same construct (was opposite pole) | wording | qcae.17, raadsr.6 (flipped) | putting_self_in_others_shoes |
 | `qcae19-raadsr15` | same construct | wording | qcae.19, raadsr.15 (flipped) | putting_self_in_others_shoes |
-| `qcae26-raadsr38` | opposite pole | wording | qcae.26, raadsr.38 (flipped) | involvement_with_film_characters |
+| `qcae26-raadsr38` | same construct (was opposite pole) | wording | qcae.26, raadsr.38 (flipped) | involvement_with_film_characters |
 | `qcae24-raadsr38` | same construct | wording | qcae.24, raadsr.38 | involvement_with_film_characters |
 | `qcae4-raadsr25` | same construct | wording | qcae.4, raadsr.25 (flipped) | understanding_others_feelings |
 | `qcae27-raadsr25` | same construct | wording | qcae.27, raadsr.25 | understanding_others_feelings |
@@ -421,7 +415,7 @@ fraction of its range; `docs/OBJECTIVE.md:229-230`).
 | `raadsr19-29` | same construct | wording | raadsr.19, raadsr.29 | tactile_sensitivity |
 | `raadsr34-46-71` | near-identical | wording | raadsr.34, raadsr.46, raadsr.71 | fluctuating_sensory_intensity |
 | `raadsr23-47` | same construct | wording | raadsr.23, raadsr.47 | ease_meeting_people |
-| `raadsr26-21` | opposite pole | wording | raadsr.26, raadsr.21 (flipped) | group_conversation |
+| `raadsr26-21` | same construct (was opposite pole) | wording | raadsr.26, raadsr.21 (flipped) | group_conversation |
 | `raadsr26-72` | same construct | wording | raadsr.26, raadsr.72 | enjoying_shared_conversation |
 | `raadsr43-72` | same construct | wording | raadsr.43, raadsr.72 | enjoying_shared_conversation |
 | `raadsr11-77` | same construct | wording | raadsr.11, raadsr.77 | valuing_close_relationships |
@@ -439,7 +433,7 @@ fraction of its range; `docs/OBJECTIVE.md:229-230`).
 | `raadsr20-22-54` | same construct | wording | raadsr.20, raadsr.22, raadsr.54 | social_camouflaging |
 | `raadsr18-48` | same construct | wording | raadsr.18, raadsr.48 | responding_to_others_problems |
 | `raadsr73-67` | same construct | wording | raadsr.73, raadsr.67 | sensory_overload |
-| `qcae17-19` | opposite pole | wording | qcae.19, qcae.17 (flipped) | putting_self_in_others_shoes |
+| `qcae17-19` | same construct (was opposite pole) | wording | qcae.19, qcae.17 (flipped) | putting_self_in_others_shoes |
 | `qcae13-19` | same construct | wording | qcae.19, qcae.13 | putting_self_in_others_shoes |
 | `qcae15-19` | same construct | wording | qcae.19, qcae.15 | putting_self_in_others_shoes |
 | `qcae24-26` | opposite pole | wording | qcae.26, qcae.24 (flipped) | involvement_with_film_characters |
@@ -469,7 +463,7 @@ fraction of its range; `docs/OBJECTIVE.md:229-230`).
 | `pasq47-68` | same construct | wording | pasq.47(a), pasq.68(a) | anger_arousal |
 | `pasq26-39` | same construct | wording | pasq.26(a), pasq.39(a) | technical_vs_humanities_interest |
 | `pasq34-raadsr76` | near-identical | wording | pasq.34(b), raadsr.76 | reading_social_expectations |
-| `pasq35-raadsr76` | opposite pole | wording | pasq.35(a), raadsr.76 (flipped) | reading_social_expectations |
+| `pasq35-raadsr76` | same construct (was opposite pole) | wording | pasq.35(a), raadsr.76 (flipped) | reading_social_expectations |
 | `pasq13-raadsr23` | same construct | wording | pasq.13(a), raadsr.23 | ease_meeting_people |
 | `pasq6-raadsr23` | same construct | wording | pasq.6(a), raadsr.23 | ease_meeting_people |
 | `pasq52-raadsr69` | same construct | wording | pasq.52(b), raadsr.69 | preference_for_solitude |
@@ -481,19 +475,19 @@ fraction of its range; `docs/OBJECTIVE.md:229-230`).
 | `pasq62-raadsr21` | same construct | wording | pasq.62(b), raadsr.21 | speaking_to_groups |
 | `pasq42-raadsr47` | same construct | wording | pasq.42(a), raadsr.47 | ease_meeting_people |
 | `pasq48-raadsr22` | same construct | wording | pasq.48(a), raadsr.22 | social_camouflaging |
-| `pasq33-raadsr9` | same construct | wording | pasq.33(a), raadsr.9 | attention_to_detail |
+| `pasq33-raadsr9` | same construct | wording | pasq.33(a), raadsr.9 | attention_to_detail (dropped) |
 | `pasq33-raadsr37` | near-identical | wording | pasq.33(b), raadsr.37 | being_understanding |
 | `pasq33-qcae29` | same construct | wording | pasq.33(b), qcae.29 | being_understanding |
-| `pasq35-qcae3` | same construct | wording | pasq.35(a), qcae.3 | reading_social_expectations |
+| `pasq35-qcae3` | same construct | wording | pasq.35(a), qcae.3 | reading_social_expectations (dropped) |
 | `raadsr_cover_gender-anima_gender_identity` | near-identical | wording | raadsr.cover.gender, anima_animus.gender_identity | gender |
 | `raadsr_cover_age-jyotish_birth_date` | identical | wording | raadsr.cover.age, jyotish.birth_date | age |
-| `anima_orientation-soir_desire` | same construct | wording | anima_animus.orientation, soir.[7..9] | sexual_desire_presence |
+| `anima_orientation-soir_desire` | same construct | wording | anima_animus.orientation, soir.[7..9] | sexual_desire_presence (dropped) |
 | `anima_presentation-aacs_self` | same construct | construct | anima_animus.presentation, aacs.[1..6] | masculine_feminine_polarity |
 | `qcae_cognitive-raadsr_social_relatedness` | same construct | scale | qcae.[1..19], raadsr.[1..80] (flipped) | cognitive_empathy_vs_autistic_social_traits |
 | `paibor1-7` | opposite pole | construct | paibor.1, paibor.7 (flipped) | mood_instability |
 | `paibor13-21` | near-identical | construct | paibor.13, paibor.21 | impulsivity |
 | `paibor22-24` | opposite pole | construct | paibor.22, paibor.24 (flipped) | spending_control |
-| `paibor10-pasq47` | same construct | construct | paibor.10, pasq.47(b) | anger_arousal |
+| `paibor10-pasq47` | same construct | construct | paibor.10, pasq.47(b) | anger_arousal (dropped) |
 
 ## 10. Instruments whose item text is not in the repository
 
@@ -516,17 +510,263 @@ construct-level overlaps can be re-checked against the wording.
 
 Observations, for the owner:
 
-1. Every group's `decision` is `undecided`; nothing is removed from any exam until the owner
-   sets `ask_once`.
-2. All item-level overlaps are `proposed` (found here from the wording); only the QCAE–RAADS-R
-   cross-check is named in a project document.
+1. Every group's `decision` is set from the overlap council's rulings (section 12); the
+   decisions left to the owner are listed in 12.5.
+2. All item-level overlaps are `proposed` (found here from the wording) or `dropped`; only the
+   QCAE–RAADS-R cross-check is named in a project document.
 3. `canonical` is the first member except in the two field groups (where the routing field
    and the birth date are canonical).
-4. The RAADS-R cover page's "gender" field has no stated options or meaning (sex or gender
-   identity).
-5. The QCAE item numbers are EMERGE's, not the published order (`docs/modules/qcae.md:9-23`).
-6. `docs/index/dimensions.md` §3.6 still describes the earlier anima/animus routing inputs
+4. The RAADS-R cover page's "gender" field: owner decision, it means the gender the subject
+   identifies with. Its options on the sheet are still not in the repository; it is filled
+   from the Anima / Animus answer.
+5. PASQ 57 ("As far as my intelligence is concerned, I have had ... A's and B's in school
+   subjects") is tagged `now (none stated)` by the period reader; its content is about school
+   (construct member, `pasq22-29-57`).
+6. The QCAE item numbers are EMERGE's, not the published order (`docs/modules/qcae.md:9-23`).
+7. `docs/index/dimensions.md` §3.6 still describes the earlier anima/animus routing inputs
    (attraction values, polarity band); this module uses the current inputs in
    `docs/modules/anima-animus.md:28-35`.
-7. The fidelity metric has no formula yet (`docs/OBJECTIVE.md:257-258`); `consistency.score.*`
+8. The fidelity metric has no formula yet (`docs/OBJECTIVE.md:257-258`); `consistency.score.*`
    and `consistency.severity` are the values it can read.
+
+## 12. Overlap council rulings
+
+The owner asked to "determine which of the 98 can be merged without losing definition or
+clarity on the outcome; rank lexical and semantic gaps between redundancies to best word the
+replacement single-fit question." Three members reviewed all 98 groups independently from
+different disciplines: psychometric, linguistic and construct. Their opinions are in
+`docs/audit/overlap-council/{psychometric,linguistic,construct}.md` and
+`modules/consistency/council/*.json`. The reconciliation record is
+`docs/audit/overlap-council/resolution.md`. The rulings are applied in
+`registry/overlaps.json` (`decision`, `status`, `ask_once`, `council`).
+
+How the rulings were reached:
+
+- a unanimous verdict stands;
+- with two of three, the majority stands, unless the dissent names a concrete downstream loss
+  that the majority did not address. Then both items are kept (`ask_both`), and the ruling says
+  so;
+- where all three differ, both items are kept (no group fell here).
+
+Gaps are the mean of the members' gaps. The construct member gave no lexical gap for the
+PAI-BOR groups, which have labels only, and no member gave one for the AACS and scale-level
+groups. The combined rank orders the groups by the mean of the three members' ranks (each
+member ranked by how safely a group merges), with ties broken by the mean of the two gaps.
+1 is the safest merge.
+
+### 12.1 Counts
+
+| | merge | merge-with-split-response | keep-both | drop-overlap |
+|---|---|---|---|---|
+| psychometric | 6 | 3 | 84 | 5 |
+| linguistic | 2 | 3 | 87 | 6 |
+| construct | 2 | 0 | 91 | 5 |
+| **Ruling** | **2** | **0** | **92** | **4** |
+
+85 groups were unanimous. In 10 the majority stood. In 3 (`qcae7-raadsr68`,
+`qcae8-raadsr44`, `qcae19-raadsr6`) two members voted for a split-response merge, and the
+groups were kept because the construct member's dissent names a loss the majority did not
+address. One shared answer would sit in both QCAE Cognitive and RAADS-R Social Relatedness. The
+sourced cross-check (`qcae_cognitive-raadsr_social_relatedness`), the clarity pair
+`qcae.cognitive` / `raadsr.social_relatedness` (`modules/visualizer/maps/clarity.json:1498-1500`)
+and the insights cross rules (`modules/insights/rules/cross.json`) read those two scores as
+independent instruments.
+
+Merged (`ask_once`): `raadsr_cover_gender-anima_gender_identity` and
+`raadsr_cover_age-jyotish_birth_date`. Dropped (`status: dropped`, not compared):
+`pasq33-raadsr9`, `pasq35-qcae3`, `anima_orientation-soir_desire`, `paibor10-pasq47`. All other
+groups: `ask_both`.
+
+| Group | Question asked | Response format | Mapping rule |
+|---|---|---|---|
+| `raadsr_cover_gender-anima_gender_identity` | What gender do you identify with? (asked as `anima_animus.gender_identity`) | Single choice: Man / Woman / Non-binary / Not sure or prefer not to say (stored as man, woman, non-binary, unknown). | anima_animus.gender_identity = the answer; raadsr.cover.gender = the same value through value_map; unknown leaves the cover field blank. |
+| `raadsr_cover_age-jyotish_birth_date` | What is your date of birth? (asked as `jyotish.birth_date`) | Date (day, month, year). | jyotish.birth_date = the answer; raadsr.cover.age = whole years from the birth date to raadsr.cover.date, else to the time the birth date was answered. A birth date is never derived from an age. |
+
+### 12.2 Questions saved
+
+`python3 -m consistency plan qcae raadsr soir pasq anima_animus jyotish aacs paibor`:
+
+| Exam | Under the rulings | If the owner adopts every open merge in 12.5 |
+|---|---|---|
+| RAADS-R | 2 (cover `gender`, cover `age`) | 5 (also items 68, 44, 6) |
+| QCAE | 0 | 2 (items 25, 23) |
+| PASQ | 0 | 3 (items 29, 57, 52) |
+| SOI-R, Anima / Animus, Jyotish, AACS, PAI-BOR | 0 | 0 |
+| **Total** | **2** (243 → 241; the six administered exams 213 → 211) | **10** |
+
+Under the rulings the planner compares 92 groups across the full list, 88 across the six
+administered exams.
+
+### 12.3 What the merges change in the published instruments' administered wording
+
+- `raadsr_cover_gender-anima_gender_identity`: The RAADS-R cover page's 'gender' line is not asked; it is filled from the Anima / Animus answer. The cover page has no scoring use (docs/modules/raads-r.md:26-29), so no RAADS-R item wording, norm or cut point changes. The Anima / Animus field is asked in this wording with its documented values.
+- `raadsr_cover_age-jyotish_birth_date`: The RAADS-R cover page's 'age' line is not asked; it is computed from the birth date. The cover page has no scoring use, so no RAADS-R item wording, norm or cut point changes. The derived age is exact.
+
+No scored item of QCAE, RAADS-R, SOI-R or PASQ changes wording or response format under the
+rulings.
+
+### 12.4 Relation corrections
+
+The registry defines `opposite pole` as the same statement worded in the opposite direction. In
+five groups, at least two members judged that the two statements can both be true, so the pair
+is not a negation. Their relation is now `same construct`. The flip is kept, because the members
+still point in opposite directions. The threshold moves from 0.5 to 0.67 and the weight from 1.0
+to 0.5.
+
+| Group | From | To | Why |
+|---|---|---|---|
+| `qcae17-raadsr6` | opposite pole | same construct | All three: 'sometimes find it difficult' does not negate 'can put myself in other people's shoes' (linguistic: 'the relation is same construct, not opposite pole'). |
+| `raadsr26-21` | opposite pole | same construct | All three: liking group conversation and finding it intimidating can both be true; the items are not complements. |
+| `pasq35-raadsr76` | opposite pole | same construct | All three: the implication runs one way only; PASQ 35(b) 'don't change between groups' does not imply RAADS-R 76. |
+| `qcae17-19` | opposite pole | same construct | Psychometric and linguistic: 'sometimes difficult' is compatible with 'easy', so the opposite-pole flip overstates the conflict. |
+| `qcae26-raadsr38` | opposite pole | same construct | Psychometric and linguistic: disagreeing with 'often deeply involved' does not entail 'do not connect and cannot feel'. |
+
+### 12.5 Decisions left open for the owner
+
+To adopt a merge, set the group's `decision` to `ask_once`. The `ask_once` field already holds
+the wording, format and mapping, and the code applies them, including the split response. To
+drop a group, set `status` to `dropped`.
+
+**A. Split-response merges, two of three members for.** These are kept under the ruling
+(12.1). If adopted, one answer feeds both QCAE Cognitive and RAADS-R Social Relatedness: the
+cross-check, the clarity pair and the insights cross rules then read one shared answer per
+merged item. Response format: Part A: Strongly disagree / Slightly disagree / Slightly agree / Strongly agree (QCAE 1-4). Part B: 'Was this true of you before you were 16?' Yes / No.
+
+| Group | Fallback wording | Mapping rule | Change to administered wording |
+|---|---|---|---|
+| `qcae7-raadsr68` | I can tell when someone says one thing but means something else. | QCAE 7 = A (1-4, forward). RAADS-R 68 (normative 0/1/2/3): now = A >= 3, young = B Yes; now and young -> now_and_young (0), now only -> only_now (1), young only -> only_young (2), neither -> never (3). | QCAE 7 is administered in RAADS-R 68's wording ('pick up quickly if ... means another' becomes 'tell when ... means something else') with Part B added. RAADS-R 68 is answered as a 4-point agreement plus Yes/No instead of its four time-framed options. QCAE norms and reliabilities (Reniers et al., 2011) and RAADS-R cut points, sensitivity/specificity and alphas (Ritvo et al., 2011) were obtained on the original wordings and formats. |
+| `qcae8-raadsr44` | I can tell whether someone is interested in, or bored by, what I am saying. | QCAE 8 = A (1-4, forward). RAADS-R 44 (symptom 3/2/1/0, stated in the negative): now = A <= 2, young = B No; now and young -> now_and_young (3), now only -> only_now (2), young only -> only_young (1), neither -> never (0). | QCAE 8 loses 'easily' and 'else'. RAADS-R 44's negative wording ('I cannot tell') is replaced by a positive stem and scored by reversal, and its four time-framed options by the two parts. Both instruments' published norms, cut points and reliabilities were obtained on the original wordings and formats. |
+| `qcae19-raadsr6` | I can "put myself in other people's shoes" (imagine how things look from their point of view). | QCAE 19 = A (1-4, forward). RAADS-R 6 (normative 0/1/2/3): now = A >= 3, young = B Yes; options as for qcae7-raadsr68. | QCAE 19 ('I find it easy to put myself in somebody else's shoes') is administered in RAADS-R 6's wording with a gloss added; RAADS-R 6 gains the gloss and is answered in the two parts. Published norms, cut points and reliabilities were obtained on the original wordings and formats. |
+
+**B. Merges proposed by the psychometric member only** (linguistic and construct: keep both).
+
+| Group | Fallback wording | Response format | Mapping rule | Change to administered wording |
+|---|---|---|---|---|
+| `qcae24-25` | When I watch a film or play, I usually stay emotionally detached and don't get caught up in it. | QCAE 4-point agreement (1-4). | QCAE 24 = QCAE 25 = the rating; both are reverse-scored by the QCAE key (5 - rating). | QCAE 24 and 25 are replaced by one statement. Peripheral Responsivity then rests on 3 independent answers, one counted twice; the published alphas and factor structure were obtained on 4 separately answered items. |
+| `qcae21-23` | I get worried or nervous when the people around me seem worried, nervous or panicky. | QCAE 4-point agreement (1-4). | QCAE 21 = QCAE 23 = the rating (both forward). | QCAE 21 and 23 are replaced by one statement. Emotion Contagion then rests on 3 independent answers, one counted twice; the published alphas and factor structure were obtained on 4. |
+| `pasq22-29-57` | In school, my grades and test scores were usually (a) above average, mostly A's and B's. (b) about average, mostly C's. | PASQ forced choice (a) / (b). | PASQ 22 = PASQ 29 = PASQ 57 = the chosen option ((a) above average; (b) average). | Three posted PASQ stems and their options become one. The PASQ has no published norms or cut points; its scoring key is not in the repository. |
+| `pasq30-52` | After an active day with people, or when I am tired, I usually (a) feel better staying involved with the people and things around me. (b) withdraw and want to be left alone. | PASQ forced choice (a) / (b). | PASQ 30 = PASQ 52 = the chosen option. | Two posted PASQ stems become one, and 30(b)'s 'enjoy reading' is dropped. The PASQ has no published norms; its scoring key is not in the repository. |
+
+**C. Kept groups where one member voted to drop.**
+
+- `qcae3-raadsr3` (psychometric): sensing intrusion is not being surprised at feedback about
+  rudeness.
+- `raadsr62-4` (linguistic): "usually normal tone" and "sometimes too loud or soft, not aware of
+  it" are compatible, so with the flip a consistent pair is flagged.
+- `pasq52-raadsr69` (linguistic): withdrawing when tired is near-universal.
+- `pasq62-raadsr21` (linguistic): public-speaking nerves are normative, and the situations
+  differ.
+- `pasq33-qcae29` (construct): no pole of PASQ 33 denies QCAE 29, so a flag reads a coherent
+  profile as inconsistent.
+
+**D. Dropped group with one member for keeping it.** `paibor10-pasq47` (linguistic: keep).
+PAI-BOR is not administered, so the group has no effect at present.
+
+**E. The five relation corrections in 12.4**, which the owner may revert.
+
+### 12.6 Ruling table
+
+Votes: P psychometric, L linguistic, C construct. K keep-both, M merge, S
+merge-with-split-response, D drop-overlap. The gaps are the members' means (– where no member
+gave one). The full per-member record is in `docs/audit/overlap-council/resolution.md`.
+
+| # | ID | Items | Lexical gap | Semantic gap | Votes (P / L / C) | Ruling | Final wording (merged groups) | Rank |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `qcae7-raadsr68` | qcae.7, raadsr.68 | 0.18 | 0.38 | S / S / K | keep-both (2 of 3 split; dissent's loss unaddressed) |  | 4 |
+| 2 | `qcae8-raadsr44` | qcae.8, raadsr.44 (flipped) | 0.32 | 0.45 | S / S / K | keep-both (2 of 3 split; dissent's loss unaddressed) |  | 6 |
+| 3 | `qcae19-raadsr6` | qcae.19, raadsr.6 | 0.20 | 0.37 | S / S / K | keep-both (2 of 3 split; dissent's loss unaddressed) |  | 5 |
+| 4 | `qcae17-raadsr6` | qcae.17, raadsr.6 (flipped) | 0.55 | 0.52 | K / K / K | keep-both |  | 54 |
+| 5 | `qcae19-raadsr15` | qcae.19, raadsr.15 (flipped) | 0.62 | 0.60 | K / K / K | keep-both |  | 82 |
+| 6 | `qcae26-raadsr38` | qcae.26, raadsr.38 (flipped) | 0.55 | 0.50 | K / K / K | keep-both |  | 59 |
+| 7 | `qcae24-raadsr38` | qcae.24, raadsr.38 | 0.55 | 0.52 | K / K / K | keep-both |  | 57 |
+| 8 | `qcae4-raadsr25` | qcae.4, raadsr.25 (flipped) | 0.63 | 0.52 | K / K / K | keep-both |  | 65 |
+| 9 | `qcae27-raadsr25` | qcae.27, raadsr.25 | 0.60 | 0.62 | K / K / K | keep-both |  | 76 |
+| 10 | `qcae6-raadsr28` | qcae.6, raadsr.28 (flipped) | 0.63 | 0.50 | K / K / K | keep-both |  | 63 |
+| 11 | `qcae2-raadsr45` | qcae.2, raadsr.45 (flipped) | 0.72 | 0.55 | K / K / K | keep-both |  | 79 |
+| 12 | `qcae9-raadsr60` | qcae.9, raadsr.60 (flipped) | 0.67 | 0.52 | K / K / K | keep-both |  | 71 |
+| 13 | `qcae3-raadsr3` | qcae.3, raadsr.3 (flipped) | 0.78 | 0.63 | D / K / K | keep-both |  | 92 |
+| 14 | `qcae10-raadsr37` | qcae.10, raadsr.37 | 0.65 | 0.52 | K / K / K | keep-both |  | 68 |
+| 15 | `qcae29-raadsr37` | qcae.29, raadsr.37 | 0.65 | 0.57 | K / K / K | keep-both |  | 80 |
+| 16 | `qcae29-raadsr48` | qcae.29, raadsr.48 | 0.68 | 0.58 | K / K / K | keep-both |  | 84 |
+| 17 | `raadsr1-37-53` | raadsr.1, raadsr.37, raadsr.53 | 0.45 | 0.32 | K / K / K | keep-both |  | 14 |
+| 18 | `raadsr6-15` | raadsr.6, raadsr.15 (flipped) | 0.60 | 0.55 | K / K / K | keep-both |  | 91 |
+| 19 | `raadsr33-62` | raadsr.33, raadsr.62 | 0.38 | 0.33 | K / K / K | keep-both |  | 12 |
+| 20 | `raadsr62-49` | raadsr.62, raadsr.49 (flipped) | 0.68 | 0.45 | K / K / K | keep-both |  | 73 |
+| 21 | `raadsr62-4` | raadsr.62, raadsr.4 (flipped) | 0.67 | 0.47 | K / D / K | keep-both |  | 77 |
+| 22 | `raadsr36-57` | raadsr.36, raadsr.57 | 0.52 | 0.30 | K / K / K | keep-both |  | 25 |
+| 23 | `raadsr19-29` | raadsr.19, raadsr.29 | 0.58 | 0.32 | K / K / K | keep-both |  | 33 |
+| 24 | `raadsr34-46-71` | raadsr.34, raadsr.46, raadsr.71 | 0.43 | 0.23 | K / K / K | keep-both |  | 9 |
+| 25 | `raadsr23-47` | raadsr.23, raadsr.47 | 0.62 | 0.40 | K / K / K | keep-both |  | 48 |
+| 26 | `raadsr26-21` | raadsr.26, raadsr.21 (flipped) | 0.58 | 0.42 | K / K / K | keep-both |  | 47 |
+| 27 | `raadsr26-72` | raadsr.26, raadsr.72 | 0.58 | 0.42 | K / K / K | keep-both |  | 45 |
+| 28 | `raadsr43-72` | raadsr.43, raadsr.72 | 0.57 | 0.37 | K / K / K | keep-both |  | 38 |
+| 29 | `raadsr11-77` | raadsr.11, raadsr.77 | 0.63 | 0.37 | K / K / K | keep-both |  | 41 |
+| 30 | `raadsr61-69` | raadsr.61, raadsr.69 | 0.63 | 0.38 | K / K / K | keep-both |  | 44 |
+| 31 | `raadsr30-63` | raadsr.30, raadsr.63 | 0.48 | 0.25 | K / K / K | keep-both |  | 13 |
+| 32 | `raadsr24-56` | raadsr.24, raadsr.56 | 0.57 | 0.33 | K / K / K | keep-both |  | 36 |
+| 33 | `raadsr32-50` | raadsr.32, raadsr.50 | 0.63 | 0.38 | K / K / K | keep-both |  | 51 |
+| 34 | `raadsr7-66` | raadsr.7, raadsr.66 | 0.45 | 0.18 | K / K / K | keep-both |  | 26 |
+| 35 | `raadsr27-7` | raadsr.27, raadsr.7 | 0.62 | 0.32 | K / K / K | keep-both |  | 60 |
+| 36 | `raadsr68-27` | raadsr.68, raadsr.27 (flipped) | 0.63 | 0.48 | K / K / K | keep-both |  | 89 |
+| 37 | `raadsr44-45` | raadsr.44, raadsr.45 | 0.65 | 0.37 | K / K / K | keep-both |  | 52 |
+| 38 | `raadsr25-28` | raadsr.25, raadsr.28 | 0.48 | 0.32 | K / K / K | keep-both |  | 21 |
+| 39 | `raadsr58-23` | raadsr.58, raadsr.23 | 0.63 | 0.45 | K / K / K | keep-both |  | 83 |
+| 40 | `raadsr5-64` | raadsr.5, raadsr.64 | 0.60 | 0.32 | K / K / K | keep-both |  | 34 |
+| 41 | `raadsr20-22-54` | raadsr.20, raadsr.22, raadsr.54 | 0.57 | 0.33 | K / K / K | keep-both |  | 37 |
+| 42 | `raadsr18-48` | raadsr.18, raadsr.48 | 0.63 | 0.38 | K / K / K | keep-both |  | 49 |
+| 43 | `raadsr73-67` | raadsr.73, raadsr.67 | 0.60 | 0.37 | K / K / K | keep-both |  | 43 |
+| 44 | `qcae17-19` | qcae.19, qcae.17 (flipped) | 0.52 | 0.32 | K / K / K | keep-both |  | 23 |
+| 45 | `qcae13-19` | qcae.19, qcae.13 | 0.50 | 0.35 | K / K / K | keep-both |  | 24 |
+| 46 | `qcae15-19` | qcae.19, qcae.15 | 0.62 | 0.33 | K / K / K | keep-both |  | 35 |
+| 47 | `qcae24-26` | qcae.26, qcae.24 (flipped) | 0.52 | 0.30 | K / K / K | keep-both |  | 27 |
+| 48 | `qcae25-26` | qcae.26, qcae.25 (flipped) | 0.55 | 0.30 | K / K / K | keep-both |  | 32 |
+| 49 | `qcae24-25` | qcae.24, qcae.25 | 0.35 | 0.15 | M / K / K | keep-both |  | 3 |
+| 50 | `qcae21-23` | qcae.21, qcae.23 | 0.50 | 0.18 | M / K / K | keep-both |  | 15 |
+| 51 | `qcae30-31` | qcae.30, qcae.31 | 0.58 | 0.27 | K / K / K | keep-both |  | 28 |
+| 52 | `qcae11-16` | qcae.11, qcae.16 | 0.57 | 0.28 | K / K / K | keep-both |  | 16 |
+| 53 | `qcae14-18` | qcae.14, qcae.18 | 0.42 | 0.25 | K / K / K | keep-both |  | 7 |
+| 54 | `soir4-5` | soir.4, soir.5 | 0.72 | 0.28 | K / K / K | keep-both |  | 50 |
+| 55 | `soir5-6` | soir.5, soir.6 (flipped) | 0.72 | 0.35 | K / K / K | keep-both |  | 62 |
+| 56 | `soir7-9` | soir.7, soir.9 | 0.43 | 0.22 | K / K / K | keep-both |  | 18 |
+| 57 | `soir2-3` | soir.2, soir.3 | 0.45 | 0.30 | K / K / K | keep-both |  | 29 |
+| 58 | `pasq1-8-15-50` | pasq.1(a), pasq.8(a), pasq.15(a), pasq.50(a) | 0.45 | 0.33 | K / K / K | keep-both |  | 11 |
+| 59 | `pasq22-29-57` | pasq.22(a), pasq.29(a), pasq.57(a) | 0.48 | 0.28 | M / K / K | keep-both |  | 10 |
+| 60 | `pasq13-27-41` | pasq.13(a), pasq.27(a), pasq.41(a) | 0.63 | 0.43 | K / K / K | keep-both |  | 46 |
+| 61 | `pasq49-55-56` | pasq.49(a), pasq.55(a), pasq.56(a) | 0.72 | 0.47 | K / K / K | keep-both |  | 64 |
+| 62 | `pasq18-19-40` | pasq.18(a), pasq.19(a), pasq.40(a) | 0.43 | 0.35 | K / K / K | keep-both |  | 20 |
+| 63 | `pasq46-53-54` | pasq.46(a), pasq.53(a), pasq.54(a) | 0.72 | 0.45 | K / K / K | keep-both |  | 61 |
+| 64 | `pasq16-45-51` | pasq.16(a), pasq.45(a), pasq.51(a) | 0.50 | 0.33 | K / K / K | keep-both |  | 19 |
+| 65 | `pasq30-52` | pasq.30(a), pasq.52(a) | 0.48 | 0.23 | M / K / K | keep-both |  | 8 |
+| 66 | `pasq37-44` | pasq.37(a), pasq.44(a) | 0.60 | 0.42 | K / K / K | keep-both |  | 39 |
+| 67 | `pasq6-7-14-42` | pasq.6(a), pasq.7(a), pasq.14(a), pasq.42(a) | 0.63 | 0.42 | K / K / K | keep-both |  | 42 |
+| 68 | `pasq21-28` | pasq.21(a), pasq.28(a) | 0.52 | 0.33 | K / K / K | keep-both |  | 17 |
+| 69 | `pasq35-69-70` | pasq.35(a), pasq.69(a), pasq.70(a) | 0.67 | 0.45 | K / K / K | keep-both |  | 55 |
+| 70 | `pasq61-67` | pasq.61(a), pasq.67(a) | 0.53 | 0.32 | K / K / K | keep-both |  | 22 |
+| 71 | `pasq47-68` | pasq.47(a), pasq.68(a) | 0.63 | 0.48 | K / K / K | keep-both |  | 58 |
+| 72 | `pasq26-39` | pasq.26(a), pasq.39(a) | 0.77 | 0.45 | K / K / K | keep-both |  | 67 |
+| 73 | `pasq34-raadsr76` | pasq.34(b), raadsr.76 | 0.32 | 0.50 | K / K / K | keep-both |  | 31 |
+| 74 | `pasq35-raadsr76` | pasq.35(a), raadsr.76 (flipped) | 0.55 | 0.53 | K / K / K | keep-both |  | 66 |
+| 75 | `pasq13-raadsr23` | pasq.13(a), raadsr.23 | 0.58 | 0.45 | K / K / K | keep-both |  | 56 |
+| 76 | `pasq6-raadsr23` | pasq.6(a), raadsr.23 | 0.65 | 0.47 | K / K / K | keep-both |  | 69 |
+| 77 | `pasq52-raadsr69` | pasq.52(b), raadsr.69 | 0.65 | 0.53 | K / D / K | keep-both |  | 86 |
+| 78 | `pasq58-raadsr69` | pasq.58(b), raadsr.69 | 0.65 | 0.47 | K / K / K | keep-both |  | 70 |
+| 79 | `pasq37-raadsr77` | pasq.37(a), raadsr.77 | 0.65 | 0.47 | K / K / K | keep-both |  | 72 |
+| 80 | `pasq44-raadsr43` | pasq.44(a), raadsr.43 | 0.57 | 0.45 | K / K / K | keep-both |  | 53 |
+| 81 | `pasq41-raadsr5` | pasq.41(b), raadsr.5 | 0.67 | 0.48 | K / K / K | keep-both |  | 75 |
+| 82 | `pasq32-raadsr63` | pasq.32(a), raadsr.63 | 0.67 | 0.50 | K / K / K | keep-both |  | 81 |
+| 83 | `pasq62-raadsr21` | pasq.62(b), raadsr.21 | 0.62 | 0.52 | K / D / K | keep-both |  | 78 |
+| 84 | `pasq42-raadsr47` | pasq.42(a), raadsr.47 | 0.65 | 0.48 | K / K / K | keep-both |  | 74 |
+| 85 | `pasq48-raadsr22` | pasq.48(a), raadsr.22 | 0.68 | 0.53 | K / K / K | keep-both |  | 87 |
+| 86 | `pasq33-raadsr9` | pasq.33(a), raadsr.9 | 0.72 | 0.65 | D / D / D | drop-overlap |  | 97 |
+| 87 | `pasq33-raadsr37` | pasq.33(b), raadsr.37 | 0.32 | 0.52 | K / K / K | keep-both |  | 30 |
+| 88 | `pasq33-qcae29` | pasq.33(b), qcae.29 | 0.68 | 0.58 | K / K / D | keep-both |  | 90 |
+| 89 | `pasq35-qcae3` | pasq.35(a), qcae.3 | 0.73 | 0.62 | D / D / D | drop-overlap |  | 96 |
+| 90 | `raadsr_cover_gender-anima_gender_identity` | raadsr.cover.gender, anima_animus.gender_identity | 0.27 | 0.05 | M / M / M | merge | What gender do you identify with? | 1 |
+| 91 | `raadsr_cover_age-jyotish_birth_date` | raadsr.cover.age, jyotish.birth_date | 0.35 | 0.02 | M / M / M | merge | What is your date of birth? | 2 |
+| 92 | `anima_orientation-soir_desire` | anima_animus.orientation, soir.[7..9] | 0.88 | 0.72 | D / D / D | drop-overlap |  | 98 |
+| 93 | `anima_presentation-aacs_self` | anima_animus.presentation, aacs.[1..6] | – | 0.47 | K / K / K | keep-both |  | 93 |
+| 94 | `qcae_cognitive-raadsr_social_relatedness` | qcae.[1..19], raadsr.[1..80] (flipped) | – | 0.53 | K / K / K | keep-both |  | 94 |
+| 95 | `paibor1-7` | paibor.1, paibor.7 (flipped) | 0.60 | 0.28 | K / K / K | keep-both |  | 85 |
+| 96 | `paibor13-21` | paibor.13, paibor.21 | 0.35 | 0.18 | K / K / K | keep-both |  | 40 |
+| 97 | `paibor22-24` | paibor.22, paibor.24 (flipped) | 0.62 | 0.28 | K / K / K | keep-both |  | 88 |
+| 98 | `paibor10-pasq47` | paibor.10, pasq.47(b) | 0.70 | 0.57 | D / K / D | drop-overlap |  | 95 |

@@ -175,12 +175,12 @@ class Checker:
             self.answers[(m["exam"], m["item"])] = {
                 "answer": ans, "at": srec["at"], "derived": True,
                 "derived_from": {"exam": s["exam"], "item": s["item"]}, "overlap": o["id"]}
-            src = {"exam": s["exam"], "item": s["item"], "answer": srec["answer"]}
+            src_info = {"exam": s["exam"], "item": s["item"], "answer": srec["answer"]}
             if SPLIT_PART_B["key"] in srec:
-                src[SPLIT_PART_B["key"]] = srec[SPLIT_PART_B["key"]]
+                src_info[SPLIT_PART_B["key"]] = srec[SPLIT_PART_B["key"]]
             out.append({"exam": m["exam"], "item": m["item"], "answer": ans,
                         "answer_label": self.answer_label(m["exam"], m["item"], ans),
-                        "derived_from": src, "overlap": o["id"]})
+                        "derived_from": src_info, "overlap": o["id"]})
         return out
 
     def _derivable_pair(self, o, s, m):
@@ -286,6 +286,11 @@ class Checker:
         ref = self.answers.get(("raadsr", "cover.date"))
         ref = ref["answer"] if ref else (age["at"] or self.now)
         derived = age_on(bd["answer"], ref)
+        try:
+            if float(age["answer"]) != int(age["answer"]):
+                raise ValueError
+        except (TypeError, ValueError):
+            return {"id": o["id"], "skipped": "age not a whole number"}
         mag = 0.0 if int(age["answer"]) == derived else 1.0
         sides = [({"exam": "raadsr", "item": "cover.age"}, float(age["answer"]),
                   [{"exam": "raadsr", "item": "cover.age", "answer": age["answer"], "answer_label": str(age["answer"]),

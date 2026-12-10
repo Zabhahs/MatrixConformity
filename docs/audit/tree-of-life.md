@@ -1,5 +1,28 @@
 # Audit: the module structure against the Tree of Life and Sefer Yetzirah
 
+## Ratified decisions
+
+The owner has decided:
+
+1. **The tree is the Lurianic (Ari) tree.** Kircher's tree, chosen first, has been replaced.
+   Where this audit uses the Kircher / Golden Dawn paths, the Ari tree now governs.
+2. **The seven double letters take the planets of the Short / Long recension** of Sefer
+   Yetzirah: Bet Saturn, Gimel Jupiter, Dalet Mars, Kaf Sun, Peh Venus, Resh Mercury, Tav Moon.
+3. **The RAADS-R cover-page gender field means the gender the subject identifies with.**
+
+The council's three opinions are reconciled in
+[`council/resolution.md`](council/resolution.md). It gives:
+
+- the station placements;
+- the Ari path table, with letters derived from the Sefer Yetzirah classes and order;
+- the ruling on how the light reaches the outputs: through Yesod only, with direct reads of a
+  vessel limited to provenance;
+- its consequences for the visualizer and insights designs;
+- the decisions still open.
+
+`modules/structure/tree.json` and `audit.py` have been updated to match. The text below is the
+audit as written.
+
 The owner asked "to check the way the modules interact with each other and perform an audit that
 ensures the data structure complies with the 'tree of life' sephiroth and the sefer yetzirah."
 This document does three things. It states the two reference structures and where they come from.

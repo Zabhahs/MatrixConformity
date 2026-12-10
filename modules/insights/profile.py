@@ -187,7 +187,8 @@ class Snapshot:
             self.values["jyotish.sade_sati_phase"] = ph if ph in SADE_SATI else "none"
             self.values["jyotish.dhaiya"] = ph if ph in DHAIYA else "none"
             self.notes.append("Saturn status read for %s from saturn_transits: %s" % (self.asof, ph))
-        elif self.values.get("jyotish.sade_sati_phase") not in (None, "none") and not self.window("sade_sati_cycle"):
+        elif (self.values.get("jyotish.sade_sati_phase") not in (None, "none")
+              and self._jx().get("sade_sati_cycles") and not self.window("sade_sati_cycle")):
             self.values["jyotish.sade_sati_phase"] = "none"
             self.notes.append("jyotish.sade_sati_phase set to none for %s: no Sade Sati cycle holds that date" % self.asof)
 

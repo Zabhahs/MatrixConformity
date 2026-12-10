@@ -143,6 +143,8 @@ class Context:
                     raise expr.ParseError("%s() takes profile key names" % name)
                 keys.append(a[1])
             return fn(*keys)
+        if name == "if" and len(args) == 3:  # evaluate only the branch taken
+            return expr.evaluate(args[1] if expr.evaluate(args[0], self) else args[2], self)
         return fn(*[expr.evaluate(a, self) for a in args])
 
     # -- key functions
@@ -802,6 +804,10 @@ def run(snap, rules=None, tables=None, thresholds=None, lexicon=None, top=None):
             continue
         except Undefined as e:
             blocked.append({"id": r["id"], "kind": "runtime", "by": None, "what": e.what, "ref": None})
+            continue
+        except (KeyError, TypeError, ValueError) as e:
+            blocked.append({"id": r["id"], "kind": "runtime", "by": None,
+                            "what": "unexpected profile value: %s: %s" % (type(e).__name__, e), "ref": None})
             continue
         if strength <= 0:
             continue
