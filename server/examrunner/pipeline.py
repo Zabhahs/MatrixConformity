@@ -75,6 +75,14 @@ class ProfileStore:
                 return None
             return s.snapshot(subject, as_of, strict=strict)
 
+    def stored(self, subject, module, oid):
+        """Whether an observation of `module` with id `oid` or `oid-<suffix>` is stored for subject."""
+        with self.open() as s:
+            return s.conn.execute(
+                "SELECT 1 FROM observation o JOIN subject s ON s.id = o.subject_id WHERE s.uid = ? AND o.module = ? "
+                "AND (o.uid = ? OR substr(o.uid, 1, ?) = ?) LIMIT 1",
+                (subject, module, oid, len(oid) + 1, oid + "-")).fetchone() is not None
+
     def has_subject(self, subject):
         with self.open() as s:
             return s.conn.execute("SELECT 1 FROM subject WHERE uid = ?", (subject,)).fetchone() is not None
@@ -90,11 +98,17 @@ def _finish(entry, module, sid, observed_at):
 
 
 # ---- adapters: runner answers -> each scorer's input -------------------------------------------
-def score_qcae(ans, filled, at):
+def _ptarousal(ans):
+    return {i.split(".", 1)[1]: a["answer"] for i, a in (ans.get("borderline_pas") or {}).items() if i.startswith("ptarousal.")}
+
+
+def score_qcae(ans, filled, at, earlier=None):
+    """earlier: answers from the account's earlier sessions ({exam: {item: {answer}}}); their
+    ptarousal answers are read when this session has none (the block is scored with QCAE)."""
     from qcae import scoring
     block = dict(filled.get("qcae") or {}, _at=at)
     resp = {"qcae": block}
-    pta = {i.split(".", 1)[1]: a["answer"] for i, a in (ans.get("borderline_pas") or {}).items() if i.startswith("ptarousal.")}
+    pta = _ptarousal(ans) or _ptarousal(earlier or {})
     if pta:
         resp["ptarousal"] = pta
     return scoring.score(resp, observed_at=at, source="in_app")
@@ -170,7 +184,7 @@ def score_pas(ans, filled, at, prior=None):
         if out[0] is None:
             return []
         out[0]["_keys_only"] = True
-    return out
+    return [e for e in out if e is not None]  # observe.score gives None for an input with nothing to score
 
 
 def score_anima_animus(ans, at):
@@ -219,27 +233,34 @@ class Pipeline:
     def consistency(self, responses, at):
         return ccheck.run(self.registry(), responses, at)
 
-    def run(self, subject, sid, ans, responses, at=None):
-        """ans: {exam: {item: {answer, ...}}} (runner ids); responses: consistency format.
-        -> {"consistency": result or None, "scored": [modules], "errors": {module: message}}"""
+    def run(self, subject, sid, ans, responses, at=None, earlier=None):
+        """ans: {exam: {item: {answer, ...}}} (runner ids); responses: consistency format; earlier:
+        answers from the account's earlier sessions that a scorer reads when this session lacks them.
+        -> {"consistency": result or None, "scored": [modules], "errors": {module: message}}
+        Idempotent per session for a given `at`: a stage whose observations are already stored (a
+        finish that was interrupted and is retried) is not scored again."""
         with mclog.run(sid), mclog.stage("pipeline.run", inp=ans, subject=subject) as st:
-            res = self._run(subject, sid, ans, responses, at)
+            res = self._run(subject, sid, ans, responses, at, earlier)
             st.set(out={"scored": res["scored"], "not_scored": sorted(res["errors"])})
             for m, e in sorted(res["errors"].items()):
                 st.warn("%s: %s" % (m, e))
             return res
 
-    def _run(self, subject, sid, ans, responses, at=None):
+    def _run(self, subject, sid, ans, responses, at=None, earlier=None):
         at = at or now_iso()
         scored, errors, check = [], {}, None
         if responses:
             check = mclog.call("pipeline.consistency", self.consistency, responses, at)
             check["observation"]["observation_id"] = "consistency-%s" % sid
-            self.store.append(subject, "consistency", _finish(json.loads(json.dumps(check)), "consistency", sid, at))
+            try:
+                if not self.store.stored(subject, "consistency", "consistency-%s" % sid):
+                    self.store.append(subject, "consistency", _finish(json.loads(json.dumps(check)), "consistency", sid, at))
+            except Exception as e:
+                errors["consistency"] = "%s: %s" % (type(e).__name__, e)
         filled = (check or {}).get("extra", {}).get("filled_responses", {})
         jobs = []
         if filled.get("qcae"):
-            jobs.append(("qcae", lambda: [score_qcae(ans, filled, at)]))
+            jobs.append(("qcae", lambda: [score_qcae(ans, filled, at, earlier)]))
         if filled.get("raadsr") and any(k.isdigit() for k in filled["raadsr"]):
             jobs.append(("raadsr", lambda: [score_raadsr(check, at)]))
         if filled.get("soir"):
@@ -249,8 +270,11 @@ class Pipeline:
         if "anima_animus" in ans or "type_modes" in ans:
             jobs.append(("anima_animus", lambda: [score_anima_animus(ans, at)]))
         for module, job in jobs:
+            if self.store.stored(subject, module, "%s-%s" % (module, sid)):
+                scored.append(module)  # stored by an earlier, interrupted finish of this session
+                continue
             try:
-                entries = mclog.call("pipeline.score." + module, job)
+                entries = [e for e in mclog.call("pipeline.score." + module, job) if e is not None]
             except Exception as e:  # one scorer's refusal does not lose the others
                 errors[module] = "%s: %s" % (type(e).__name__, e)
                 continue
@@ -267,7 +291,9 @@ class Pipeline:
             if entries:
                 scored.append(module)
         bl_taken = "borderline_pas" in ans
-        if bl_taken or (self.cfg.borderline_auto and scored and self._has(subject, "borderline")):
+        if self.store.stored(subject, "borderline", "borderline-%s" % sid):
+            scored.append("borderline")
+        elif bl_taken or (self.cfg.borderline_auto and scored and self._has(subject, "borderline")):
             try:
                 snap = self.store.snapshot(subject, None, strict=False) or {"as_of": at[:10], "modules": {}}
                 mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at)
@@ -300,19 +326,26 @@ class Pipeline:
         res = ccheck.explain(check, div_id, text)
         doc = json.loads(json.dumps(res))
         doc["observation"]["observed_at"] = now_iso()
-        self.store.append(subject, "consistency", _finish(doc, "consistency", "%s-x%d" % (sid, n), doc["observation"]["observed_at"]))
+        # a random tag: a divergence explained again is a new observation, not the n-th one again
+        xid = "%s-x%d-%s" % (sid, n, uuid.uuid4().hex[:8])
+        self.store.append(subject, "consistency", _finish(doc, "consistency", xid, doc["observation"]["observed_at"]))
         return res
 
     # ---- birth data -> subject.* and Jyotish -------------------------------------------------------
     @mclog.traced("pipeline.birth", arg=None, inp=lambda a, k: {"time_known": bool(a[2].get("time")) if len(a) > 2 else None})
-    def birth(self, subject, b):
+    def birth(self, subject, b, engine_tz=None):
+        """b: the birth record (server/examrunner/app.py put_birth). One subject take with every
+        subject.birth.* key the record has (a key the record lacks is absent, so the take replaces
+        earlier birth data), then the Jyotish chart when the time is known. engine_tz: the --tz for
+        the engine when it differs from the IANA zone (birthtime.engine_tz)."""
         at = now_iso()
         vals = {"subject.birth.date": b["date"], "subject.birth.place": b["place_name"],
                 "subject.birth.lat": b["lat"], "subject.birth.lon": b["lon"], "subject.birth.tz": b["tz"]}
         if b.get("time"):
             vals["subject.birth.time"] = b["time"]
-        if b.get("time_uncertainty_min") is not None:
-            vals["subject.birth.time_uncertainty_min"] = b["time_uncertainty_min"]
+        for k in ("time_uncertainty_min", "geonameid", "utc", "utc_offset", "offset_source", "time_check"):
+            if b.get(k) is not None:
+                vals["subject.birth." + k] = b[k]
         self.store.append(subject, "subject", {"observation": {"observation_id": "subject-birth-%s-%s" % (at, uuid.uuid4().hex[:8]), "observed_at": at,
                                                                "rater": "self", "source": "in_app", "instrument": "birth data"},
                                                "values": vals})
@@ -324,7 +357,7 @@ class Pipeline:
         with tempfile.TemporaryDirectory() as d:
             out = os.path.join(d, "jyotish.json")
             args = ["--ephe", self.cfg.jyotish_ephe, "--drv", self.cfg.jyotish_drv, "--name", subject,
-                    "--local", "%s %s" % (b["date"], b["time"]), "--tz", b["tz"], "--lat", str(b["lat"]),
+                    "--local", "%s %s" % (b["date"], b["time"]), "--tz", engine_tz or b["tz"], "--lat", str(b["lat"]),
                     "--lon", str(b["lon"]), "--asof", at[:10], "--out", out]
             with contextlib.redirect_stdout(io.StringIO()):
                 jmain(args)
@@ -335,3 +368,18 @@ class Pipeline:
             opts["uncertainty_min"] = b["time_uncertainty_min"]
         self.store.ingest(doc, kind="jyotish", subject_id=subject, **opts)
         return "computed"
+
+    def clear_jyotish(self, subject, reason):
+        """Birth data entered without a chart computed for it (time unknown, engine not set up or
+        failed): a Jyotish take with no values becomes the current take, so the chart of the earlier
+        birth data is not shown as this one's. Nothing when there is no chart to replace."""
+        cur = self._block(subject, "jyotish")
+        if not (cur and cur.get("values")):
+            return False
+        at = now_iso()
+        self.store.append(subject, "jyotish", {
+            "observation": {"observation_id": "jyotish-cleared-%s-%s" % (at, uuid.uuid4().hex[:8]), "observed_at": at,
+                            "rater": "computed", "source": "in_app", "instrument": "birth data",
+                            "jyotish_status": reason[:200]},
+            "values": {}})
+        return True

@@ -265,6 +265,87 @@ class StoreExport(unittest.TestCase):
         self.assertEqual(g.route("pas.formula"), (16, 9, 10))
         self.assertEqual(g.unresolved, [])
 
+    def _store(self):
+        try:
+            import sys
+            sys.path.insert(0, os.path.join(MODULES, "profile"))
+            from uprofile import db, export, ingest
+            from uprofile.registry import Registry
+        except Exception as e:
+            self.skipTest("profile store not importable: %s" % e)
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d))
+        conn = db.open_store(os.path.join(d, "p.sqlite"))
+        self.addCleanup(conn.close)
+        return conn, Registry(conn), export, ingest
+
+    @staticmethod
+    def _obs(oid, day, instrument="PAS", rater="self"):
+        return {"observation_id": oid, "instrument": instrument, "observed_at": "2026-01-%02dT00:00:00Z" % day,
+                "confidence": 0.8, "retake_count": 0, "rater": rater, "source": "in_app"}
+
+    def _take(self, conn, reg, ingest, oid, day, values):
+        ingest.ingest(conn, reg, {"observation": self._obs(oid, day), "values": values}, "observation", "K",
+                      module="pas")
+
+    def _key(self, conn, reg, ingest, oid, day, key, value):
+        ing = ingest.Ingestor(conn, reg)
+        ing.store("K", "pas", self._obs(oid, day, "pasqbs"), {key: value}, role="key")
+        conn.commit()
+
+    def _export(self, export, conn, as_of="2026-01-31"):
+        """The store's export, undated so the gather may read it at an earlier as-of (as it reads a
+        snapshot whose observations postdate its as_of)."""
+        snap, report = export.export(conn, "K", as_of)
+        self.assertEqual(report["schema_errors"], [])
+        del snap["as_of"]
+        return snap
+
+    def test_key_observation_after_as_of_restores_the_take_value(self):
+        """Finding 5: a PAS take on day 1, a pasqbs key observation on day 5; descend at day 3."""
+        conn, reg, export, ingest = self._store()
+        self._take(conn, reg, ingest, "obs-pas-d1", 1, {"pas.ei.primitive": "E", "pas.normal_level": 15})
+        self._key(conn, reg, ingest, "obs-pasqbs-d5", 5, "pas.ei.primitive", "I")
+        snap = self._export(export, conn)
+        self.assertEqual(descend(snap).get("pas.ei.primitive"), "I")
+        g = descend(snap, as_of="2026-01-03")
+        self.assertEqual(g.get("pas.ei.primitive"), "E")
+        self.assertEqual(g.keys["pas.ei.primitive"].observation_id, "obs-pas-d1")
+        self.assertEqual(g.get("pas.normal_level"), 15)
+        self.assertNotIn("pas.ei.primitive", g.provenance_data["pas"]["key_meta"])
+
+    def test_earlier_key_observation_restored(self):
+        conn, reg, export, ingest = self._store()
+        self._take(conn, reg, ingest, "obs-pas-d1", 1, {"pas.ei.primitive": "E"})
+        self._key(conn, reg, ingest, "obs-pasqbs-d3", 3, "pas.ei.primitive", "I")
+        self._key(conn, reg, ingest, "obs-pasqbs-d5", 5, "pas.ei.primitive", "X")
+        snap = self._export(export, conn)
+        for day, want, oid in ((2, "E", "obs-pas-d1"), (4, "I", "obs-pasqbs-d3"), (6, "X", "obs-pasqbs-d5")):
+            g = descend(snap, as_of="2026-01-%02d" % day)
+            self.assertEqual(g.get("pas.ei.primitive"), want, day)
+            self.assertEqual(g.keys["pas.ei.primitive"].observation_id, oid, day)
+
+    def test_key_observation_between_takes(self):
+        """A key observation the latest take overrides still stands between the two takes."""
+        conn, reg, export, ingest = self._store()
+        self._take(conn, reg, ingest, "obs-pas-d1", 1, {"pas.ei.primitive": "E"})
+        self._key(conn, reg, ingest, "obs-pasqbs-d3", 3, "pas.ei.primitive", "I")
+        self._take(conn, reg, ingest, "obs-pas-d5", 5, {"pas.ei.primitive": "X"})
+        snap = self._export(export, conn)
+        for day, want in ((2, "E"), (4, "I"), (6, "X")):
+            self.assertEqual(descend(snap, as_of="2026-01-%02d" % day).get("pas.ei.primitive"), want, day)
+
+    def test_history_take_after_key_observation_wins(self):
+        """A key observation older than the take that is main at the as-of does not override it."""
+        conn, reg, export, ingest = self._store()
+        self._key(conn, reg, ingest, "obs-pasqbs-d1", 1, "pas.ei.primitive", "I")
+        self._take(conn, reg, ingest, "obs-pas-d3", 3, {"pas.ei.primitive": "E"})
+        self._take(conn, reg, ingest, "obs-pas-d5", 5, {"pas.normal_level": 15})
+        snap = self._export(export, conn)
+        self.assertEqual(descend(snap).get("pas.ei.primitive"), "I")
+        self.assertEqual(descend(snap, as_of="2026-01-04").get("pas.ei.primitive"), "E")
+        self.assertEqual(descend(snap, as_of="2026-01-02").get("pas.ei.primitive"), "I")
+
 
 def write_golden():
     out = {"sample_full": summary(descend(load(FULL))), "sample_jyotish_only": summary(descend(load(JYOTISH_ONLY)))}

@@ -2,7 +2,8 @@
 
 As of a date: per module, the latest take observed on or before that date is the module's
 `observation` and `values`; earlier takes are `history`, oldest first; the latest key observation
-of a key (an observer rating) gives that key's value and its `key_meta`. A pinned snapshot
+of a key (an observer rating) gives that key's value and its `key_meta`; the dated values it overrides
+stay in the main observation's `superseded_values` (SUPERSEDED below). A pinned snapshot
 (`--snapshot UID`) is rebuilt from exactly the observations it was saved with.
 
 The export is the store side of the descent (docs/audit/architecture-council/resolution.md 2):
@@ -20,12 +21,16 @@ import re
 from datetime import datetime, timezone
 
 from .db import SCHEMA
-from .ingest import join_responses, join_windows, save_snapshot
+from .ingest import SUPERSEDED, join_responses, join_windows, save_snapshot
 from .registry import Registry
 
 OBS_ORDER = ("observation_id", "instrument", "instrument_version", "observed_at", "confidence", "retake_count",
              "rater", "source", "items_answered", "items_total")
 CONFIDENCE_BASIS = "module default, docs/visualizer/clarity-and-scene.md 2.5"
+# SUPERSEDED (ingest.py), a field of a block's main observation: the dated values of a key that the merged
+# `values` override: the main take's own value when a key observation replaces it ("take", dated by the
+# block's observation), and every other key observation of the key ("key"). With them the descent restores
+# a key's value at any earlier as-of, and a re-ingest stores them as the observations they came from.
 
 
 class ExportError(Exception):
@@ -130,14 +135,29 @@ def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, re
         main = mt[-1] if mt else max((o for lst in kobs.values() for o in lst), key=lambda o: (o["observed_at"], o["id"]))
         block = {"observation": _obs(conn, main, reg, report)}
         vals = dict(values.get(main["id"], {})) if mt else {}
-        key_meta = {}
+        key_meta, superseded = {}, {}
         for k, lst in kobs.items():
             ko = lst[-1]
             if k in vals and mt and main["observed_at"] > ko["observed_at"]:
+                ko = None  # the take is later: its own value stands
+            sup = []
+            if ko is not None and k in vals and mt:
+                sup.append({"role": "take", "value": vals[k]})  # the take's own value, dated by observation
+            sup += [{"role": "key", "observation": _obs(conn, o, reg, report, key=k), "value": values[o["id"]][k]}
+                    for o in lst if o is not ko and o["id"] != main["id"]]
+            if sup:
+                superseded[k] = sup
+            if ko is None:
                 continue
             vals[k] = values[ko["id"]][k]
             if ko["id"] != main["id"]:
                 key_meta[k] = _obs(conn, ko, reg, report, key=k)
+        if superseded:
+            block["observation"][SUPERSEDED] = superseded
+        if module == "subject":  # subject.* keys are absent when unknown: a stored null clears the key
+            for k in [k for k, v in vals.items() if v is None]:
+                del vals[k]
+                key_meta.pop(k, None)
         block["values"] = vals
         if key_meta:
             block["key_meta"] = key_meta
@@ -151,7 +171,8 @@ def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, re
         blocks[module] = block
     if pre_ruling_names and reg.pre_ruling:
         for block in blocks.values():
-            for part in [block["values"], block.get("key_meta") or {}] + [t["values"] for t in block.get("history") or []]:
+            for part in ([block["values"], block.get("key_meta") or {}, block["observation"].get(SUPERSEDED) or {}]
+                         + [t["values"] for t in block.get("history") or []]):
                 for k in [k for k in part if k in reg.pre_ruling]:
                     part[reg.pre_ruling[k]] = part.pop(k)
     if strict:
@@ -167,6 +188,13 @@ def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, re
                 report["outside_schema"][module] = sorted(out)
                 block["values"] = {k: v for k, v in block["values"].items() if ok[k]}
                 block.setdefault("extra", {})["values_outside_schema"] = out
+                sup = block["observation"].get(SUPERSEDED)
+                if sup:
+                    sup = {k: v for k, v in sup.items() if k not in out}
+                    if sup:
+                        block["observation"][SUPERSEDED] = sup
+                    else:
+                        del block["observation"][SUPERSEDED]
     meta = json.loads(pinned["meta"]) if pinned and pinned["meta"] else {}
     for module, note in (meta.get("module_notes") or {}).items():
         if module in blocks:

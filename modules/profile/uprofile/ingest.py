@@ -27,6 +27,10 @@ from .adapter import begin_write
 from .db import now_iso
 from .registry import RegistryError
 
+# A main observation's record of the dated values its block's merged `values` override (export.py writes
+# it): {key: [{"role": "take", "value"} | {"role": "key", "observation", "value"}]}.
+SUPERSEDED = "superseded_values"
+
 OBS_COLUMNS = ("observation_id", "instrument", "instrument_version", "observed_at", "confidence", "retake_count",
                "rater", "source", "items_answered", "items_total")
 
@@ -236,9 +240,23 @@ class Ingestor:
         values = dict(block.get("values") or {})
         key_meta = block.get("key_meta") or {}
         own = {k: v for k, v in values.items() if k not in key_meta}
-        ids.append(self.store(subject_uid, module, _with_time(block.get("observation"), default_time), own,
+        obs = block.get("observation")
+        superseded = {}
+        if isinstance(obs, dict) and SUPERSEDED in obs:  # an export's overridden values: back to their observations
+            obs = {k: v for k, v in obs.items() if k != SUPERSEDED}
+            superseded = block["observation"][SUPERSEDED] or {}
+            for k, entries in superseded.items():
+                for e in entries:
+                    if e.get("role") == "take":
+                        own[k] = e.get("value")
+        ids.append(self.store(subject_uid, module, _with_time(obs, default_time), own,
                               extra=block.get("extra"), responses=block.get("responses") or block.get("items"),
                               synthetic=synthetic))
+        for k, entries in superseded.items():
+            for e in entries:
+                if e.get("role") == "key":
+                    ids.append(self.store(subject_uid, module, e.get("observation") or {}, {k: e.get("value")},
+                                          role="key", synthetic=synthetic))
         for k, meta in key_meta.items():
             if k in values:
                 ids.append(self.store(subject_uid, module, meta, {k: values[k]}, role="key", synthetic=synthetic))
