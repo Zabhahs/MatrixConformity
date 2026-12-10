@@ -1,0 +1,4260 @@
+{
+  "namespace": "motion",
+  "version": "0.2.0",
+  "document": "docs/visualizer/motion.md",
+  "reads_from_other_layers": {
+    "form.attempts": "[{id, weight}] summing to 1",
+    "form.primary": "form id",
+    "form.hidden.<source>": "optional form id per hidden source; fallback: form mapped to the lexicon symbol (shadow, anima_figure, animus_figure, prima_materia), else least-weighted attempt",
+    "form.track": "ordered track of form ids",
+    "form.track.position": "position on the track; moved by motion.track_direction",
+    "clarity.*": "the clarity layer's 0-1 fidelity value: ceiling def_cap on motion.definition"
+  },
+  "read_by_other_layers": {
+    "style.* afterimage and trails": [
+      "motion.velocity",
+      "motion.definition",
+      "motion.seam",
+      "motion.affect_intensity",
+      "motion.ghosts",
+      "motion.detach"
+    ],
+    "style.* vertex jitter and snapping": [
+      "motion.tremor_amp",
+      "motion.tremor_hz",
+      "motion.flicker_hz",
+      "motion.jitter",
+      "motion.fracture",
+      "motion.emo.smooth",
+      "motion.definition"
+    ],
+    "style.* hologram scan and flicker": [
+      "motion.pulse_phase",
+      "motion.definition",
+      "motion.seam_glow"
+    ],
+    "metal.*": [
+      "motion.heat",
+      "motion.sheen_stability"
+    ],
+    "sky.*": [
+      "motion.gravity",
+      "motion.pulse_phase"
+    ],
+    "clarity.*": [
+      "motion.ghosts"
+    ]
+  },
+  "inputs": [
+    "anima_animus.anima.face",
+    "anima_animus.anima.stage.1",
+    "anima_animus.anima.stage.2",
+    "anima_animus.anima.stage.3",
+    "anima_animus.anima.stage.4",
+    "anima_animus.animus.face",
+    "anima_animus.animus.stage.1",
+    "anima_animus.animus.stage.2",
+    "anima_animus.animus.stage.3",
+    "anima_animus.animus.stage.4",
+    "anima_animus.figure.divergent",
+    "anima_animus.figure.operative",
+    "anima_animus.polarity.gap",
+    "anima_animus.polarity.observer",
+    "anima_animus.polarity.self",
+    "anima_animus.type.<mode>",
+    "anima_animus.type.dominant",
+    "anima_animus.type.inferior",
+    "borderline.ampd.antagonism",
+    "borderline.ampd.negative_affectivity",
+    "borderline.bollas.catastrophe_affinity",
+    "borderline.bollas.fullness_emptiness",
+    "borderline.bollas.merger_through_affliction",
+    "borderline.bollas.retreat_and_return",
+    "borderline.bollas.screen_objects",
+    "borderline.bollas.turbulence",
+    "borderline.bollas.vertiginous_self",
+    "borderline.bollas.widening_gyre",
+    "borderline.coordinate",
+    "borderline.cptsd.affect_dysregulation",
+    "borderline.cptsd.negative_self_concept",
+    "borderline.dsm.1",
+    "borderline.dsm.2",
+    "borderline.dsm.3",
+    "borderline.dsm.4",
+    "borderline.dsm.5",
+    "borderline.dsm.6",
+    "borderline.dsm.7",
+    "borderline.dsm.8",
+    "borderline.dsm.9",
+    "borderline.dsm.count",
+    "borderline.features.1",
+    "borderline.features.10",
+    "borderline.features.12",
+    "borderline.features.15",
+    "borderline.features.18",
+    "borderline.features.2",
+    "borderline.features.4",
+    "borderline.features.5",
+    "borderline.features.7",
+    "borderline.features.8",
+    "borderline.feeds.pas.regression.value",
+    "borderline.states.anxiety",
+    "borderline.states.depressive",
+    "borderline.states.dissociative",
+    "borderline.states.narcissistic",
+    "borderline.states.ptsd",
+    "clarity.* (fidelity value)",
+    "form.attempts",
+    "form.hidden.<source>",
+    "form.primary",
+    "form.tracks",
+    "jyotish engine: mahadashas, antardashas_in_current_md, pratyantardashas_in_current_ad, saturn_transits",
+    "jyotish.antardasha",
+    "jyotish.dhaiya",
+    "jyotish.mahadasha",
+    "jyotish.pratyantardasha",
+    "jyotish.sade_sati_phase",
+    "motion.emotion (UI / timeline input)",
+    "observation timestamps (successive snapshots)",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.au.primitive",
+    "pas.digit_symbol",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.ei.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.rf.primitive",
+    "qcae.affective",
+    "qcae.cognitive",
+    "qcae.emotion_contagion",
+    "qcae.perspective_taking",
+    "qcae.proximal_responsivity",
+    "raadsr.circumscribed_interests",
+    "raadsr.language",
+    "raadsr.sensory_motor",
+    "raadsr.social_relatedness",
+    "soir.attitude",
+    "soir.behavior",
+    "soir.desire",
+    "soir.global"
+  ],
+  "parameters": [
+    {
+      "name": "motion.instability",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "I: how readily the soul leaves a form and how fast it moves"
+    },
+    {
+      "name": "motion.pain",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "P: snapshot pain of fluctuating among forms"
+    },
+    {
+      "name": "motion.pain_inst",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "P_inst(t): pain this frame, peaking at the seam and on failures"
+    },
+    {
+      "name": "motion.tension",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "T: held internal pressure source"
+    },
+    {
+      "name": "motion.anger",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "A: outward discharge"
+    },
+    {
+      "name": "motion.security",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 1.0,
+      "meaning": "S: snapshot security"
+    },
+    {
+      "name": "motion.security_eff",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 1.0,
+      "meaning": "S_eff(t): security this frame after flares and timeline stress"
+    },
+    {
+      "name": "motion.settle",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 1.0,
+      "meaning": "smoothstep(0.55,0.80,S_eff): degree of secure rest"
+    },
+    {
+      "name": "motion.stress",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "stress(t)"
+    },
+    {
+      "name": "motion.regress",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "regress(t): Contact layer giving way to the Primitive"
+    },
+    {
+      "name": "motion.phase",
+      "type": "enum",
+      "range": [
+        "dwell",
+        "depart",
+        "transit",
+        "split",
+        "snapback",
+        "collapse",
+        "arrive",
+        "settled"
+      ],
+      "default": "dwell",
+      "meaning": "current morph phase"
+    },
+    {
+      "name": "motion.current_form",
+      "type": "form id",
+      "range": null,
+      "default": "form.primary",
+      "meaning": "form being held or left"
+    },
+    {
+      "name": "motion.target_form",
+      "type": "form id",
+      "range": null,
+      "default": "form.primary",
+      "meaning": "form being attempted"
+    },
+    {
+      "name": "motion.second_form",
+      "type": "form id or null",
+      "range": null,
+      "default": null,
+      "meaning": "second partial form during split"
+    },
+    {
+      "name": "motion.blend",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "morph progress from current_form to target_form"
+    },
+    {
+      "name": "motion.reach",
+      "type": "float",
+      "range": [
+        0.2,
+        1
+      ],
+      "default": 1.0,
+      "meaning": "how far the attempt gets toward the target"
+    },
+    {
+      "name": "motion.seam",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "how divided the image is between two partial forms"
+    },
+    {
+      "name": "motion.style",
+      "type": "operation id",
+      "range": null,
+      "default": "coagulatio",
+      "meaning": "alchemical operation of the current transition; row in tables.transitions"
+    },
+    {
+      "name": "motion.dwell_s",
+      "type": "seconds",
+      "range": [
+        0.8,
+        180
+      ],
+      "default": 6.0,
+      "meaning": "expected hold on the current form"
+    },
+    {
+      "name": "motion.transition_s",
+      "type": "seconds",
+      "range": [
+        0.4,
+        12
+      ],
+      "default": 2.0,
+      "meaning": "tau: duration of the current transition"
+    },
+    {
+      "name": "motion.p_fail",
+      "type": "float",
+      "range": [
+        0,
+        0.85
+      ],
+      "default": 0.0,
+      "meaning": "probability an attempt snaps back"
+    },
+    {
+      "name": "motion.p_split",
+      "type": "float",
+      "range": [
+        0,
+        0.8
+      ],
+      "default": 0.0,
+      "meaning": "probability a departure splits into two partial forms"
+    },
+    {
+      "name": "motion.split_offset",
+      "type": "fraction of radius",
+      "range": [
+        0.15,
+        0.45
+      ],
+      "default": 0.15,
+      "meaning": "distance between the two partial forms"
+    },
+    {
+      "name": "motion.focus_gamma",
+      "type": "float",
+      "range": [
+        1,
+        5
+      ],
+      "default": 1.0,
+      "meaning": "exponent on attempt weights when drawing the next form"
+    },
+    {
+      "name": "motion.track_direction",
+      "type": "int",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "+1 forward along tracks (nigredo to rubedo), -1 backward, 0 either"
+    },
+    {
+      "name": "motion.seam_strain",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "stretch and brightness of the band between partial forms"
+    },
+    {
+      "name": "motion.fracture",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "surface crack density"
+    },
+    {
+      "name": "motion.tremor_amp",
+      "type": "fraction of radius",
+      "range": [
+        0,
+        0.032
+      ],
+      "default": 0.002,
+      "meaning": "vertex tremor amplitude"
+    },
+    {
+      "name": "motion.tremor_hz",
+      "type": "Hz",
+      "range": [
+        3,
+        16
+      ],
+      "default": 3.0,
+      "meaning": "tremor frequency"
+    },
+    {
+      "name": "motion.flicker_hz",
+      "type": "Hz",
+      "range": [
+        12,
+        30
+      ],
+      "default": 12.0,
+      "meaning": "fine sensory flicker frequency (amplitude 0.004*sm)"
+    },
+    {
+      "name": "motion.collapse_depth",
+      "type": "float",
+      "range": [
+        0,
+        0.6
+      ],
+      "default": 0.0,
+      "meaning": "volume lost while collapsed"
+    },
+    {
+      "name": "motion.breath_amp",
+      "type": "fraction of radius",
+      "range": [
+        0,
+        0.015
+      ],
+      "default": 0.0075,
+      "meaning": "breathing amplitude"
+    },
+    {
+      "name": "motion.breath_period_s",
+      "type": "seconds",
+      "range": [
+        2.2,
+        5.5
+      ],
+      "default": 4.0,
+      "meaning": "breathing period"
+    },
+    {
+      "name": "motion.vessel_closure",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 1.0,
+      "meaning": "1 sealed round envelope, 0 open seams"
+    },
+    {
+      "name": "motion.sheen_stability",
+      "type": "float",
+      "range": [
+        0.3,
+        1
+      ],
+      "default": 1.0,
+      "meaning": "stillness of surface reflections (metal.* reads)"
+    },
+    {
+      "name": "motion.pressure",
+      "type": "float",
+      "range": [
+        0,
+        1.5
+      ],
+      "default": 0.0,
+      "meaning": "internal pressure accumulator"
+    },
+    {
+      "name": "motion.flare_threshold",
+      "type": "float",
+      "range": [
+        0.3,
+        0.75
+      ],
+      "default": 0.75,
+      "meaning": "pressure at which a flare fires"
+    },
+    {
+      "name": "motion.flare_env",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "flare envelope, decays with tau 0.8 s"
+    },
+    {
+      "name": "motion.flare_kind",
+      "type": "enum",
+      "range": [
+        "outward",
+        "inward"
+      ],
+      "default": "inward",
+      "meaning": "outward spikes (calcinatio) or implosion"
+    },
+    {
+      "name": "motion.contraction",
+      "type": "fraction of scale",
+      "range": [
+        0,
+        0.19
+      ],
+      "default": 0.0,
+      "meaning": "inward draw of the form"
+    },
+    {
+      "name": "motion.spike_amp",
+      "type": "fraction of radius",
+      "range": [
+        0,
+        0.3
+      ],
+      "default": 0.0,
+      "meaning": "spike length"
+    },
+    {
+      "name": "motion.spike_count",
+      "type": "int",
+      "range": [
+        6,
+        24
+      ],
+      "default": 6,
+      "meaning": "number of spike sites"
+    },
+    {
+      "name": "motion.heat",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "heat; metal.* and sky.* may read for glow"
+    },
+    {
+      "name": "motion.emergence",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "max visibility over hidden sources"
+    },
+    {
+      "name": "motion.emergence_drive",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "E_drive(t)"
+    },
+    {
+      "name": "motion.ghosts",
+      "type": "list",
+      "range": null,
+      "default": [],
+      "meaning": "[{source, form, visibility, depth, place}] for visibility > 0.05"
+    },
+    {
+      "name": "motion.pulse_bpm",
+      "type": "bpm",
+      "range": [
+        44,
+        108
+      ],
+      "default": 60,
+      "meaning": "pulse rate"
+    },
+    {
+      "name": "motion.syncopation",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "share of beats displaced by a half step"
+    },
+    {
+      "name": "motion.jitter",
+      "type": "fraction of beat",
+      "range": [
+        0,
+        0.45
+      ],
+      "default": 0.03,
+      "meaning": "inter-beat interval variation"
+    },
+    {
+      "name": "motion.accent",
+      "type": "float",
+      "range": [
+        0.25,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "downbeat strength (scale kick 0.01*accent)"
+    },
+    {
+      "name": "motion.pulse_phase",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "pulse sawtooth read by pulsing layers"
+    },
+    {
+      "name": "motion.timeline_emerge",
+      "type": "float",
+      "range": [
+        0,
+        0.35
+      ],
+      "default": 0.0,
+      "meaning": "emergence drive added by the date"
+    },
+    {
+      "name": "motion.period_boundary",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.0,
+      "meaning": "1 at an antardasha / pratyantardasha boundary, falling to 0 at the window edge"
+    },
+    {
+      "name": "motion.lord_dwell",
+      "type": "float",
+      "range": [
+        1,
+        1.3
+      ],
+      "default": 1.0,
+      "meaning": "mahadasha lord multiplier on dwell"
+    },
+    {
+      "name": "motion.gaze",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 1: attention outward (+) toward the viewer or inward (-)"
+    },
+    {
+      "name": "motion.drive",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 2: restless urgency"
+    },
+    {
+      "name": "motion.display",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 3: gesture amplitude when facing the viewer"
+    },
+    {
+      "name": "motion.path_curvature",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 4: straight narrow paths (0) to wide wandering arcs (1)"
+    },
+    {
+      "name": "motion.stiffness",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 5: held joints"
+    },
+    {
+      "name": "motion.damping",
+      "type": "float",
+      "range": [
+        0.3,
+        0.9
+      ],
+      "default": 0.6,
+      "meaning": "axis 6: recovery speed after perturbations"
+    },
+    {
+      "name": "motion.role_range",
+      "type": "float",
+      "range": [
+        0.2,
+        1
+      ],
+      "default": 0.6,
+      "meaning": "axis 7: share of form.attempts it will enter"
+    },
+    {
+      "name": "motion.mask",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 8: persona shell over the form"
+    },
+    {
+      "name": "motion.poise",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 9: smoothness of entrances and first approach"
+    },
+    {
+      "name": "motion.vigour",
+      "type": "float",
+      "range": [
+        0.1,
+        0.95
+      ],
+      "default": 0.5,
+      "meaning": "axis 10: activity level from Digit Symbol"
+    },
+    {
+      "name": "motion.advance",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 11: rate of crossings toward the viewer"
+    },
+    {
+      "name": "motion.openness",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 12: open vs folded posture"
+    },
+    {
+      "name": "motion.undulation",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 13: sinuous sway amplitude"
+    },
+    {
+      "name": "motion.tracking",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 15: precision of following the viewer"
+    },
+    {
+      "name": "motion.contagion",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 16: uptake of the viewer's motion energy"
+    },
+    {
+      "name": "motion.distance",
+      "type": "float",
+      "range": [
+        0.2,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 17: preferred distance from viewer, averted facing"
+    },
+    {
+      "name": "motion.repetition",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 18: return to same forms and transitions"
+    },
+    {
+      "name": "motion.idiom",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 19: off-phrase gesture timing, literal echo"
+    },
+    {
+      "name": "motion.startle",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 20: reaction sharpness to sudden events"
+    },
+    {
+      "name": "motion.figure_gait",
+      "type": "enum",
+      "range": [
+        "flowing",
+        "directed",
+        "call_and_response"
+      ],
+      "default": "call_and_response",
+      "meaning": "axis 21: carriage of in-between forms"
+    },
+    {
+      "name": "motion.doubling",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 22: second partial form is the other figure"
+    },
+    {
+      "name": "motion.face_valence",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 23: offering (+) vs brutal/obstinate (-) gesture"
+    },
+    {
+      "name": "motion.elevation",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 24: grounded (0) to lifted (1)"
+    },
+    {
+      "name": "motion.line",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "axis 25: angular (0) to curvilinear (1)"
+    },
+    {
+      "name": "motion.back_divergence",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 26: back shows observer-rated polarity"
+    },
+    {
+      "name": "motion.inferior_channel",
+      "type": "enum",
+      "range": [
+        "IS",
+        "ES",
+        "IN",
+        "EN",
+        "IT",
+        "ET",
+        "IF",
+        "EF",
+        null
+      ],
+      "default": null,
+      "meaning": "axis 27: mode of clumsy breakthrough"
+    },
+    {
+      "name": "motion.inferior_lurch",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 27: lurch strength, rate 0.1*lurch per s"
+    },
+    {
+      "name": "motion.swing",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 30: approach/recoil flip rate"
+    },
+    {
+      "name": "motion.lunge_rate",
+      "type": "per second",
+      "range": [
+        0.05,
+        0.55
+      ],
+      "default": 0.05,
+      "meaning": "axis 32: sudden lunges"
+    },
+    {
+      "name": "motion.self_turn",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 33: share of spikes turned inward"
+    },
+    {
+      "name": "motion.hollow",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 35: interior transparency"
+    },
+    {
+      "name": "motion.detach",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 37: outer layer offset"
+    },
+    {
+      "name": "motion.storm_seek",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 38: favour distant forms"
+    },
+    {
+      "name": "motion.teeter",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 39: hold at mid-blend, overshoot"
+    },
+    {
+      "name": "motion.orbit",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 40: circling an empty centre"
+    },
+    {
+      "name": "motion.retreat",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 41: periodic withdrawal and return"
+    },
+    {
+      "name": "motion.screen",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 42: amplitude cap, still plane before the viewer"
+    },
+    {
+      "name": "motion.fall_pull",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 43: pull toward collapse"
+    },
+    {
+      "name": "motion.fill_cycle",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "axis 44: swell and empty cycle depth"
+    },
+    {
+      "name": "motion.era_gait",
+      "type": "object",
+      "range": null,
+      "default": {
+        "tempo": 1,
+        "amp": 1,
+        "lord_dwell": 1
+      },
+      "meaning": "axis 45: mahadasha lord gait"
+    },
+    {
+      "name": "motion.gravity",
+      "type": "float",
+      "range": [
+        0,
+        0.2
+      ],
+      "default": 0,
+      "meaning": "axis 47: heaviness from Saturn transit (replaces timeline_stress)"
+    },
+    {
+      "name": "motion.affect",
+      "type": "list",
+      "range": null,
+      "default": [
+        {
+          "id": "calm",
+          "weight": 1
+        }
+      ],
+      "meaning": "profile presets as weighted list (5.4)"
+    },
+    {
+      "name": "motion.affect_intensity",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "(|v|+a)/2 * (0.35 + 0.65*seam) + spike"
+    },
+    {
+      "name": "motion.seam_glow",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "pleasant seam look"
+    },
+    {
+      "name": "motion.seam_flinch",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "fearful seam look"
+    },
+    {
+      "name": "motion.tempo_mult",
+      "type": "float",
+      "range": [
+        0.3,
+        2.5
+      ],
+      "default": 1,
+      "meaning": "emo.tempo * demeanour_tempo * era_tempo"
+    },
+    {
+      "name": "motion.amp_mult",
+      "type": "float",
+      "range": [
+        0.1,
+        2.5
+      ],
+      "default": 1,
+      "meaning": "emo.amp * demeanour_amp * era_amp"
+    },
+    {
+      "name": "motion.approach",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "0.6*emo.approach + 0.4*demeanour_approach"
+    },
+    {
+      "name": "motion.heading",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "emo.heading - 0.5*gravity around elevation"
+    },
+    {
+      "name": "motion.posture",
+      "type": "object",
+      "range": null,
+      "default": {
+        "expansion": 0,
+        "heading": 0
+      },
+      "meaning": "expansion and heading shaped by top demeanour"
+    },
+    {
+      "name": "motion.demeanour",
+      "type": "list",
+      "range": null,
+      "default": [
+        {
+          "id": "unformed",
+          "weight": 1
+        }
+      ],
+      "meaning": "weighted list of demeanours (section 6), top three"
+    },
+    {
+      "name": "motion.emotion",
+      "type": "input",
+      "range": null,
+      "default": "resting",
+      "meaning": "named emotion, weighted list, or raw coordinates, with source and envelope (5.7)"
+    },
+    {
+      "name": "motion.definition",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "on-screen emergence from haze to form; ceiling from clarity.*"
+    },
+    {
+      "name": "motion.velocity",
+      "type": "float",
+      "range": [
+        0,
+        5
+      ],
+      "default": 0,
+      "meaning": "centroid speed in radii per second"
+    },
+    {
+      "name": "motion.emotion.valence",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "= motion.emo.v (summary for other layers)"
+    },
+    {
+      "name": "motion.emotion.arousal",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.25,
+      "meaning": "= motion.emo.a"
+    },
+    {
+      "name": "motion.emotion.dominance",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "= motion.emo.d"
+    },
+    {
+      "name": "motion.emotion.blend",
+      "type": "list",
+      "range": null,
+      "default": [],
+      "meaning": "resolved input [{name, weight}]; raw coordinates -> nearest names by inverse distance"
+    },
+    {
+      "name": "motion.demeanour.force",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "clamp(0.4*A + 0.3*max(0, approach) + 0.3*(amp_mult - 0.5)/1.5)"
+    },
+    {
+      "name": "motion.demeanour.urgency",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "clamp(0.6*(tempo_mult - 0.5)/1.5 + 0.4*drive)"
+    },
+    {
+      "name": "motion.demeanour.regularity",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "clamp(0.5*(1 - syncopation) + 0.3*repetition + 0.2*(1 - teeter))"
+    },
+    {
+      "name": "motion.demeanour.recovery",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "clamp(0.6*(damping - 0.3)/0.6 + 0.4*(1 - (emo.tau_down - 1)/7.2))"
+    },
+    {
+      "name": "motion.emo.v",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "expressed valence"
+    },
+    {
+      "name": "motion.emo.a",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.25,
+      "meaning": "expressed arousal"
+    },
+    {
+      "name": "motion.emo.d",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "expressed dominance"
+    },
+    {
+      "name": "motion.emo.approach",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "approach vs avoid"
+    },
+    {
+      "name": "motion.emo.focus",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "self vs other directed"
+    },
+    {
+      "name": "motion.emo.expansion",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "expand vs contract"
+    },
+    {
+      "name": "motion.emo.heading",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "lifted vs sinking"
+    },
+    {
+      "name": "motion.emo.gaze",
+      "type": "float",
+      "range": [
+        -1,
+        1
+      ],
+      "default": 0,
+      "meaning": "toward vs away from viewer"
+    },
+    {
+      "name": "motion.emo.tremor",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "generated tremor"
+    },
+    {
+      "name": "motion.emo.tempo",
+      "type": "float",
+      "range": [
+        0.5,
+        1.6
+      ],
+      "default": 0.8,
+      "meaning": "0.5 + 1.1*a"
+    },
+    {
+      "name": "motion.emo.amp",
+      "type": "float",
+      "range": [
+        0.2,
+        1.5
+      ],
+      "default": 0.6,
+      "meaning": "0.4 + 0.9*a + 0.2*expansion, times display factor"
+    },
+    {
+      "name": "motion.emo.smooth",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 1,
+      "meaning": "legato (1) to staccato (0)"
+    },
+    {
+      "name": "motion.emo.spread",
+      "type": "float",
+      "range": [
+        0,
+        2
+      ],
+      "default": 0,
+      "meaning": "cloud spread sigma"
+    },
+    {
+      "name": "motion.emo.mode",
+      "type": "enum",
+      "range": [
+        "blend",
+        "oscillate"
+      ],
+      "default": "blend",
+      "meaning": "cloud handling"
+    },
+    {
+      "name": "motion.emo.gate",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 1,
+      "meaning": "product of person gates"
+    },
+    {
+      "name": "motion.emo.leak",
+      "type": "float",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "unexpressed share"
+    },
+    {
+      "name": "motion.emo.display",
+      "type": "enum",
+      "range": [
+        "overt",
+        "masked",
+        "suppressed"
+      ],
+      "default": "overt",
+      "meaning": "person display style"
+    },
+    {
+      "name": "motion.emo.nearest",
+      "type": "list",
+      "range": null,
+      "default": [],
+      "meaning": "three nearest named emotions"
+    },
+    {
+      "name": "motion.emo.k",
+      "type": "float",
+      "range": [
+        0.2,
+        2.25
+      ],
+      "default": 0.7,
+      "meaning": "person reactivity gain"
+    },
+    {
+      "name": "motion.emo.tau_up",
+      "type": "seconds",
+      "range": [
+        0.3,
+        2.3
+      ],
+      "default": 1,
+      "meaning": "rise time"
+    },
+    {
+      "name": "motion.emo.tau_down",
+      "type": "seconds",
+      "range": [
+        1,
+        8.2
+      ],
+      "default": 2,
+      "meaning": "return time"
+    },
+    {
+      "name": "motion.emo.a_max",
+      "type": "float",
+      "range": [
+        0.7,
+        1
+      ],
+      "default": 1,
+      "meaning": "person arousal ceiling"
+    },
+    {
+      "name": "motion.emo.e0",
+      "type": "object",
+      "range": null,
+      "default": {
+        "v": 0,
+        "a": 0.25,
+        "d": 0
+      },
+      "meaning": "resting point"
+    }
+  ],
+  "rules": [
+    {
+      "when": "always (axis flag 1: pas.ei.primitive)",
+      "set": {
+        "motion.gaze": "motion.gaze = −ei_pole (−1 inward … +1 outward)"
+      },
+      "quality": "Where attention points",
+      "look": "E: front and head turned out toward the viewer, scanning the space; I: turned in, eyes lowered, attention on its own interior",
+      "status": "sourced",
+      "basis": "pas.md:21 \"out there\" vs \"in here\""
+    },
+    {
+      "when": "always (axis flag 2: pas.ei.compensation)",
+      "set": {
+        "motion.drive": "motion.drive = comp_ei"
+      },
+      "quality": "Drive",
+      "look": "Restless urgency: pauses shortened by `1 − 0.6·drive`, constant forward lean",
+      "status": "sourced",
+      "basis": "pas.md:238-239 compensated I = \"driven, Type-A\""
+    },
+    {
+      "when": "always (axis flag 3: pas.ei.modification)",
+      "set": {
+        "motion.display": "motion.display = mod_ei"
+      },
+      "quality": "Display",
+      "look": "Gesture amplitude when facing the viewer: the adult surface performing outward",
+      "status": "proposed",
+      "basis": "pas.md:29 Contact is the adult surface"
+    },
+    {
+      "when": "always (axis flag 4: pas.rf.primitive)",
+      "set": {
+        "motion.path_curvature": "motion.path_curvature = (rf_pole + 1) / 2"
+      },
+      "quality": "Path shape",
+      "look": "R: straight, narrow, insulated paths; F: wide arcs, heading changes on any stimulus",
+      "status": "sourced",
+      "basis": "pas.md:22"
+    },
+    {
+      "when": "always (axis flag 5: pas.rf.compensation)",
+      "set": {
+        "motion.stiffness": "motion.stiffness = comp_rf"
+      },
+      "quality": "Stiffness",
+      "look": "Held joints, limited bend, motion in blocks",
+      "status": "proposed",
+      "basis": "pas.md:238 tension of compensation"
+    },
+    {
+      "when": "always (axis flag 6: pas.rf.modification)",
+      "set": {
+        "motion.damping": "motion.damping = 0.3 + 0.6·mod_rf"
+      },
+      "quality": "Recovery",
+      "look": "How quickly a flinch, flare or lunge settles (critical damping at 0.9)",
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "always (axis flag 7: pas.au.primitive)",
+      "set": {
+        "motion.role_range": "motion.role_range = 0.2 + 0.8·(au_pole + 1) / 2"
+      },
+      "quality": "Role range",
+      "look": "Share of `form.attempts` the soul will move into: A moves fluently through many forms, U keeps to a few",
+      "status": "sourced",
+      "basis": "pas.md:23 socially versatile vs limited to a few roles"
+    },
+    {
+      "when": "always (axis flag 8: pas.au.compensation)",
+      "set": {
+        "motion.mask": "motion.mask = comp_au"
+      },
+      "quality": "Mask",
+      "look": "A thin persona shell in the primary form's shape worn over whatever form is underneath; it lags transitions by `0.4·mask` s",
+      "status": "proposed",
+      "basis": "pas.md:23 role-playing adaptability"
+    },
+    {
+      "when": "always (axis flag 9: pas.au.modification)",
+      "set": {
+        "motion.poise": "motion.poise = mod_au"
+      },
+      "quality": "Poise",
+      "look": "Smoothness of entrances and first approach toward the viewer",
+      "status": "proposed",
+      "basis": "OBJECTIVE:51-52 A-U governs social first impressions"
+    },
+    {
+      "when": "always (axis flag 10: pas.digit_symbol)",
+      "set": {
+        "motion.vigour": "motion.vigour (2.3); extremes add episodic bursts"
+      },
+      "quality": "Vigour",
+      "look": "Activity level: transition speed, accent on the beat",
+      "status": "sourced",
+      "basis": "pas.md:221-225"
+    },
+    {
+      "when": "always (axis flag 11: soir.behavior)",
+      "set": {
+        "motion.advance": "motion.advance = beh"
+      },
+      "quality": "Advance",
+      "look": "Rate of crossings toward the viewer plane: `0.02 + 0.25·advance` per second",
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "always (axis flag 12: soir.attitude)",
+      "set": {
+        "motion.openness": "motion.openness = att"
+      },
+      "quality": "Openness",
+      "look": "Posture open and exposed vs folded and closed",
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "always (axis flag 13: soir.desire)",
+      "set": {
+        "motion.undulation": "motion.undulation = des"
+      },
+      "quality": "Undulation",
+      "look": "Sinuous sway through the body axis, amplitude `0.04·undulation` of height, period 2-4 beats",
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "always (axis flag 14: soir.global)",
+      "set": {
+        "motion.pulse_bpm": "motion.pulse_bpm = (44 + 52·glob) · tempo_mult"
+      },
+      "quality": "Tempo",
+      "look": "The pulse everything moves on",
+      "status": "sourced",
+      "basis": "OBJECTIVE:259 rhythm ← SOI-R facets"
+    },
+    {
+      "when": "always (axis flag 15: qcae.cognitive)",
+      "set": {
+        "motion.tracking": "motion.tracking = cog"
+      },
+      "quality": "Tracking",
+      "look": "How precisely its orientation follows the viewer (camera, cursor); lag `0.8·(1 − tracking)` s",
+      "status": "proposed",
+      "basis": "perspective taking: following the other's position"
+    },
+    {
+      "when": "always (axis flag 16: qcae.affective)",
+      "set": {
+        "motion.contagion": "motion.contagion = aff"
+      },
+      "quality": "Contagion",
+      "look": "How much of the viewer's motion energy it takes up: cursor speed × contagion adds to its own agitation",
+      "status": "proposed",
+      "basis": "emotion contagion"
+    },
+    {
+      "when": "always (axis flag 17: raadsr.social_relatedness)",
+      "set": {
+        "motion.distance": "motion.distance = 0.2 + 0.8·sr"
+      },
+      "quality": "Distance",
+      "look": "Preferred distance from the viewer plane, and frontal facing averted by `60°·sr`",
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "always (axis flag 18: raadsr.circumscribed_interests)",
+      "set": {
+        "motion.repetition": "motion.repetition = ci"
+      },
+      "quality": "Repetition",
+      "look": "Returns to the same form and repeats the same transition: `focus_gamma += 2·ci`, same style kept with probability `0.6·ci`",
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "always (axis flag 19: raadsr.language)",
+      "set": {
+        "motion.idiom": "motion.idiom = lang"
+      },
+      "quality": "Idiom",
+      "look": "Gestures land off the phrase points of the pulse, and the viewer's last gesture is echoed literally with probability `0.4·idiom`",
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "always (axis flag 20: raadsr.sensory_motor)",
+      "set": {
+        "motion.startle": "motion.startle = sm; motion.flicker_hz = 12 + 18·sm at amplitude 0.004·sm"
+      },
+      "quality": "Startle",
+      "look": "Sharp whole-body reaction to sudden events (flares, cursor jumps), fine high flicker",
+      "status": "proposed",
+      "basis": "borderline.md:171 sensory reactivity as differential"
+    },
+    {
+      "when": "always (axis flag 21: anima_animus.figure.operative)",
+      "set": {
+        "motion.figure_gait": "motion.figure_gait: anima flowing, lilting; animus marked, directed; both alternating call and response"
+      },
+      "quality": "Gait",
+      "look": "The carriage of the in-between forms",
+      "status": "sourced",
+      "basis": "lexicon `anima_figure` rhythm \"flowing, lilting\"; `animus_figure` \"marked, directed\"; `syzygy` \"call and response\""
+    },
+    {
+      "when": "always (axis flag 22: anima_animus.figure.divergent)",
+      "set": {
+        "motion.doubling": "motion.doubling = div"
+      },
+      "quality": "Doubling",
+      "look": "The second partial form in a split is the other figure",
+      "status": "sourced",
+      "basis": "lexicon `separatio`, `syzygy` ← divergent"
+    },
+    {
+      "when": "always (axis flag 23: anima_animus.<fig>.face)",
+      "set": {
+        "motion.face_valence": "motion.face_valence = 1 − 2·face_neg"
+      },
+      "quality": "Valence of gesture",
+      "look": "Positive: offering, giving, palms outward; negative: shoves, reckless swings, obstinate stillness",
+      "status": "sourced",
+      "basis": "anima-animus.md:115-117 (von Franz's negative animus: brutality, recklessness, obstinacy)"
+    },
+    {
+      "when": "always (axis flag 24: anima_animus.<fig>.stage.1-4)",
+      "set": {
+        "motion.elevation": "motion.elevation = stage_mean"
+      },
+      "quality": "Elevation",
+      "look": "Stage 1 grounded, low, bodily; stage 4 lifted, floating, still at the centre",
+      "status": "sourced",
+      "basis": "anima-animus.md:110-111 physical → wisdom and meaning"
+    },
+    {
+      "when": "always (axis flag 25: anima_animus.polarity.self)",
+      "set": {
+        "motion.line": "motion.line = polarity.self"
+      },
+      "quality": "Line",
+      "look": "0 angular, direct joints and straight strokes; 1 curvilinear, rounded strokes",
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "always (axis flag 26: anima_animus.polarity.gap)",
+      "set": {
+        "motion.back_divergence": "motion.back_divergence = gap"
+      },
+      "quality": "Back divergence",
+      "look": "The back of the form shows the observer-rated polarity, the front the self-rated",
+      "status": "sourced",
+      "basis": "anima-animus.md:129-131 gap = projection signal"
+    },
+    {
+      "when": "always (axis flag 27: anima_animus.type.inferior)",
+      "set": {
+        "motion.inferior_channel": "motion.inferior_channel = mode; motion.inferior_lurch = 1 − inf_dev"
+      },
+      "quality": "Inferior lurch",
+      "look": "Clumsy breakthrough, rate `0.1·lurch` per s: S bodily stumble; N jump-cut forward along a track; T snap into a rigid geometric pose; F sudden swell and heat. I modes toward the core, E modes toward the viewer",
+      "status": "proposed",
+      "basis": "anima-animus.md:153-156 (Beebe: inferior carries the figure)"
+    },
+    {
+      "when": "always (axis flag 28: borderline.coordinate)",
+      "set": {
+        "motion.syncopation": "motion.syncopation = b; motion.jitter = 0.03 + 0.30·b"
+      },
+      "quality": "Grid instability",
+      "look": "Beats displaced off the grid; inter-beat intervals vary",
+      "status": "sourced",
+      "basis": "OBJECTIVE:259 rhythm ← coordinate"
+    },
+    {
+      "when": "always (axis flag 29: borderline.dsm.1)",
+      "set": {
+        "motion.p_fail": "motion.p_fail base 0.7·dsm1"
+      },
+      "quality": "Snap-back",
+      "look": "Runs back to the form it was leaving",
+      "status": "proposed",
+      "basis": "borderline.md:45 frantic avoidance of abandonment"
+    },
+    {
+      "when": "always (axis flag 30: borderline.dsm.2)",
+      "set": {
+        "motion.p_split": "motion.p_split base 0.6·dsm2; motion.swing = dsm2"
+      },
+      "quality": "Splitting",
+      "look": "The image divides; its stance flips between approach and recoil at `0.2 + 0.4·swing` Hz",
+      "status": "sourced",
+      "basis": "borderline.md:46-47; lexicon `separatio` ← dsm.2"
+    },
+    {
+      "when": "always (axis flag 31: borderline.dsm.3)",
+      "set": {
+        "motion.reach": "motion.reach loses 0.75·dsm3"
+      },
+      "quality": "Shortfall",
+      "look": "Attempts fall short of the target form",
+      "status": "sourced",
+      "basis": "borderline.md:48 unstable self-image"
+    },
+    {
+      "when": "always (axis flag 32: borderline.dsm.4)",
+      "set": {
+        "motion.lunge_rate": "motion.lunge_rate = 0.05 + 0.5·dsm4 per s"
+      },
+      "quality": "Lunge",
+      "look": "Sudden unprompted lunges of 0.2-0.4 radius",
+      "status": "sourced",
+      "basis": "borderline.md:49-50 impulsivity"
+    },
+    {
+      "when": "always (axis flag 33: borderline.dsm.5)",
+      "set": {
+        "motion.self_turn": "motion.self_turn = dsm5"
+      },
+      "quality": "Self-turn",
+      "look": "Share of spikes and flares turned inward, scoring its own surface",
+      "status": "sourced",
+      "basis": "borderline.md:51; lexicon `mortificatio` ← dsm.5"
+    },
+    {
+      "when": "always (axis flag 34: borderline.dsm.6)",
+      "set": {
+        "motion.dwell_s": "motion.dwell_s shortened by 1 − 0.8·dsm6"
+      },
+      "quality": "Dwell",
+      "look": "Quick turnover of forms",
+      "status": "sourced",
+      "basis": "borderline.md:52-53 affective instability"
+    },
+    {
+      "when": "always (axis flag 35: borderline.dsm.7)",
+      "set": {
+        "motion.hollow": "motion.hollow = dsm7"
+      },
+      "quality": "Hollow",
+      "look": "Interior of the form turns transparent and empty, the core visible as absence",
+      "status": "sourced",
+      "basis": "borderline.md:54 chronic emptiness; lexicon `caput_mortuum` ← dsm.7"
+    },
+    {
+      "when": "always (axis flag 36: borderline.dsm.8)",
+      "set": {
+        "motion.spike_amp": "motion.spike_amp base dsm8"
+      },
+      "quality": "Spikes",
+      "look": "Spikes from the surface on flares",
+      "status": "sourced",
+      "basis": "borderline.md:55; lexicon `calcinatio` ← dsm.8"
+    },
+    {
+      "when": "always (axis flag 37: borderline.dsm.9)",
+      "set": {
+        "motion.detach": "motion.detach = dsm9"
+      },
+      "quality": "Detachment",
+      "look": "Outer layer floats off by `0.08·detach` radius, out of phase with the core",
+      "status": "sourced",
+      "basis": "borderline.md:56; lexicon `sublimatio` ← dsm.9"
+    },
+    {
+      "when": "always (axis flag 38: borderline.bollas.turbulence)",
+      "set": {
+        "motion.storm_seek": "motion.storm_seek = turb"
+      },
+      "quality": "Storm-seeking",
+      "look": "Next-form draw favours the most distant form: weight × `(1 + 2·storm_seek·track_distance)`",
+      "status": "sourced",
+      "basis": "borderline.md:29 storms sought"
+    },
+    {
+      "when": "always (axis flag 39: borderline.bollas.vertiginous_self)",
+      "set": {
+        "motion.teeter": "motion.teeter = vert"
+      },
+      "quality": "Teeter",
+      "look": "Holds at blend 0.4-0.6 before committing, overshoot `1 + 0.3·teeter`",
+      "status": "sourced",
+      "basis": "borderline.md:35 living on the edge"
+    },
+    {
+      "when": "always (axis flag 40: borderline.bollas.widening_gyre)",
+      "set": {
+        "motion.orbit": "motion.orbit = gyre"
+      },
+      "quality": "Orbit",
+      "look": "Circles an empty centre, radius `0.3·orbit`, never arriving at it",
+      "status": "sourced",
+      "basis": "borderline.md:31"
+    },
+    {
+      "when": "always (axis flag 41: borderline.bollas.retreat_and_return)",
+      "set": {
+        "motion.retreat": "motion.retreat = retreat"
+      },
+      "quality": "Retreat",
+      "look": "Every `20 − 12·retreat` s withdraws to the back of the stage, then returns",
+      "status": "sourced",
+      "basis": "borderline.md:37"
+    },
+    {
+      "when": "always (axis flag 42: borderline.bollas.screen_objects)",
+      "set": {
+        "motion.screen": "motion.screen = screen"
+      },
+      "quality": "Screen",
+      "look": "Amplitude capped at `1 − 0.6·screen`; a flat still plane held between it and the viewer",
+      "status": "sourced",
+      "basis": "borderline.md:34 affectless, contractual"
+    },
+    {
+      "when": "always (axis flag 43: borderline.bollas.catastrophe_affinity)",
+      "set": {
+        "motion.fall_pull": "motion.fall_pull = catas"
+      },
+      "quality": "Fall pull",
+      "look": "Drawn toward collapse: failed attempts collapse when `P ≥ 0.6 − 0.3·fall_pull`",
+      "status": "sourced",
+      "basis": "borderline.md:36"
+    },
+    {
+      "when": "always (axis flag 44: borderline.bollas.fullness_emptiness)",
+      "set": {
+        "motion.fill_cycle": "motion.fill_cycle = fullempty"
+      },
+      "quality": "Fill cycle",
+      "look": "Swells full then empties, period 12 s, depth `0.15·fill_cycle` of volume",
+      "status": "sourced",
+      "basis": "borderline.md:33"
+    },
+    {
+      "when": "always (axis flag 45: jyotish.mahadasha)",
+      "set": {
+        "motion.era_gait": "motion.era_gait from the lord table (section 11)"
+      },
+      "quality": "Era gait",
+      "look": "The character of a whole period: tempo and amplitude multipliers, `lord_dwell`",
+      "status": "proposed",
+      "basis": "traditional planetary significations (recall)"
+    },
+    {
+      "when": "always (axis flag 46: jyotish.antardasha, .pratyantardasha)",
+      "set": {
+        "motion.period_boundary": "motion.period_boundary"
+      },
+      "quality": "Period turn",
+      "look": "A forced `projectio` transition at every boundary",
+      "status": "proposed",
+      "basis": "OBJECTIVE:258"
+    },
+    {
+      "when": "always (axis flag 47: jyotish.sade_sati_phase, jyotish.dhaiya)",
+      "set": {
+        "motion.gravity": "motion.gravity (section 11)"
+      },
+      "quality": "Gravity",
+      "look": "Heaviness: sinks lower, rises slower, `elevation − 0.5·gravity`",
+      "status": "proposed",
+      "basis": "lexicon `nigredo`, `metal_lead`, `senex` ← Sade Sati"
+    },
+    {
+      "when": "always (derived)",
+      "set": {
+        "motion.instability": "clamp(0.25*b + 0.20*dsm6 + 0.15*dsm3 + 0.15*mood + 0.10*episodic + 0.10*reg + 0.05*retreat)"
+      },
+      "status": "proposed",
+      "basis": "weights proposed; drivers sourced: borderline.md:48,52-53 (dsm3, dsm6), :139-144 (features), pas.md:225 (episodic), :167 (regression)"
+    },
+    {
+      "when": "always (derived)",
+      "set": {
+        "motion.pain": "clamp(0.16*dsm3 + 0.14*dsm6 + 0.12*dsm7 + 0.10*b + 0.10*c_net + 0.08*comp_tension + 0.08*reg + 0.08*gap + 0.05*face_neg + 0.05*stage_entropy + 0.04*nsc)"
+      },
+      "status": "proposed",
+      "basis": "drivers: borderline.md:48,52-54,101-102,125-133; pas.md:238; anima-animus.md:111-117,129-131"
+    },
+    {
+      "when": "always (derived)",
+      "set": {
+        "motion.tension": "clamp(0.25*comp_tension + 0.20*rep_max + 0.15*negaff + 0.10*dsm1 + 0.10*f18 + 0.10*screen + 0.10*soir_gap)"
+      },
+      "status": "proposed",
+      "basis": "pas.md:238-241 compensation carries tension, repression; borderline.md:34,45,68,144,169"
+    },
+    {
+      "when": "always (derived)",
+      "set": {
+        "motion.anger": "clamp(0.45*dsm8 + 0.20*antag + 0.20*f10 + 0.15*cold)"
+      },
+      "status": "proposed",
+      "basis": "borderline.md:55,68,143; OBJECTIVE:231 cold signature"
+    },
+    {
+      "when": "always (derived)",
+      "set": {
+        "motion.security": "clamp((1 - R) * (0.5 + 0.5*G)); R = 0.5*max(b,P,T,A,I) + 0.5*mean(b,P,T,A,I); G = mean(1-comp_tension, 1-face_neg, stage_mean, 1-gap, 1-dsm3, 1-episodic)"
+      },
+      "status": "proposed",
+      "basis": "pas.md:236-237 uncompensated = relaxed"
+    },
+    {
+      "when": "every frame",
+      "set": {
+        "motion.stress": "clamp(0.4*T + 0.3*I + 0.3*P + motion.gravity + 0.3*motion.pressure)",
+        "motion.regress": "reg * smoothstep(0.4, 0.9, motion.stress)",
+        "motion.security_eff": "S * (1 - 0.5*motion.flare_env) * (1 - motion.gravity)",
+        "motion.settle": "smoothstep(0.55, 0.80, motion.security_eff)"
+      },
+      "status": "sourced",
+      "basis": "pas.md:29 Contact is first to break down under stress; return of Primitive is regression (numbers proposed)"
+    },
+    {
+      "when": "every frame",
+      "set": {
+        "motion.dwell_s": "max(0.8, 6*(1 - 0.8*dsm6)*sqrt(w_current/w_primary)*(1 + 4*settle)*lord_dwell/tempo_mult)",
+        "motion.focus_gamma": "1 + 3*settle + 2*repetition",
+        "motion.transition_s": "(3.8 - 2.4*vigour)*tables.transitions[style].duration_mult*(1 + 0.5*settle)/tempo_mult"
+      },
+      "status": "proposed",
+      "basis": "axis flags 34 (dsm6), 18 (repetition), 10 (vigour); form.attempts weights"
+    },
+    {
+      "when": "phase == depart",
+      "set": {
+        "motion.target_form": "draw f in top ceil(role_range*N) attempts, f != current, p ∝ w_f^focus_gamma * track_bonus(f) * (1 + 2*storm_seek*track_distance(f))",
+        "motion.reach": "clamp(0.85 + 0.15*w_rel - 0.75*dsm3 - 0.15*emptiness + 0.2*settle*(target == form.primary), 0.2, 1)",
+        "motion.p_fail": "clamp(0.7*dsm1 + 0.2*regress + 0.2*terror - 0.6*settle, 0, 0.85)",
+        "motion.p_split": "clamp((0.6*dsm2 + 0.4*doubling)*(1 - settle), 0, 0.8)",
+        "motion.split_offset": "0.15 + 0.30*max(dsm2, doubling)",
+        "motion.style": "softmax_draw(tables.transitions[*].score, temperature 0.12); kept from last transition with probability 0.6*repetition"
+      },
+      "status": "sourced",
+      "basis": "axis flags 29 (dsm1), 30 (dsm2), 31 (dsm3), 7 (role_range), 22 (doubling), 38 (storm_seek); lexicon separatio"
+    },
+    {
+      "when": "phase == transit",
+      "set": {
+        "motion.blend": "ease_style(elapsed / transition_s) * reach",
+        "motion.seam": "4*blend*(1 - blend)"
+      },
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "phase == split",
+      "set": {
+        "motion.seam": "1",
+        "motion.second_form": "divergent figure form if div else second-highest attempt"
+      },
+      "status": "proposed",
+      "basis": "lexicon separatio, syzygy"
+    },
+    {
+      "when": "phase == dwell and reach < 1",
+      "set": {
+        "motion.seam": "4*reach*(1 - reach)"
+      },
+      "status": "proposed",
+      "basis": "the attempt fell short: the seam stays open"
+    },
+    {
+      "when": "phase == dwell and blend == reach == 1",
+      "set": {
+        "motion.seam": "0"
+      },
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "every frame",
+      "set": {
+        "motion.seam_strain": "max(0,-emo.v)*(0.4 + 0.3*(1 - emo.d))*seam",
+        "motion.fracture": "smoothstep(0.45, 0.90, w_pain*P*(0.35 + 0.65*seam) + spike)",
+        "motion.tremor_amp": "(0.002 + 0.03*max(affect_intensity, emo.tremor))*(1 - 0.8*settle)",
+        "motion.tremor_hz": "3 + 9*affect_intensity + 4*A",
+        "motion.flicker_hz": "12 + 18*sm",
+        "motion.affect_intensity": "(abs(emo.v) + emo.a)/2*(0.35 + 0.65*seam) + spike",
+        "motion.seam_glow": "max(0,emo.v)*(0.4 + 0.6*emo.a)*seam",
+        "motion.seam_flinch": "emo.tremor*max(0,-emo.approach)*seam"
+      },
+      "status": "proposed",
+      "basis": "pain at the seams; sensory flicker kept apart from pain tremor (borderline.md:171 differential)"
+    },
+    {
+      "when": "phase == collapse",
+      "set": {
+        "motion.collapse_depth": "0.3 * (1 + P)"
+      },
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "every frame",
+      "set": {
+        "motion.breath_amp": "0.015 * (0.5 + 0.5*settle)",
+        "motion.breath_period_s": "4 * 60 / motion.pulse_bpm",
+        "motion.vessel_closure": "settle",
+        "motion.sheen_stability": "0.3 + 0.7*settle"
+      },
+      "status": "proposed",
+      "basis": "lexicon vas_hermeticum: sealed, round"
+    },
+    {
+      "when": "settle >= 0.5 and phase == dwell and current_form == form.primary",
+      "set": {
+        "motion.phase": "settled"
+      },
+      "status": "proposed",
+      "basis": "exit when settle < 0.35"
+    },
+    {
+      "when": "phase == settled and departure drawn",
+      "set": {
+        "motion.reach": "uniform(0.2, 0.35)",
+        "motion.style": "coagulatio on return"
+      },
+      "status": "proposed",
+      "basis": "excursions: other attempts seen faintly while secure"
+    },
+    {
+      "when": "every frame",
+      "set": {
+        "motion.pressure": "pressure += (0.25*T*(1 + gravity) - 0.08*pressure*(1 + 2*S)) * dt",
+        "motion.flare_threshold": "0.75 - 0.45*A",
+        "motion.contraction": "0.04*T + 0.10*min(pressure,1)*(1 - 0.5*A)",
+        "motion.spike_amp": "(0.5*dsm8 + 0.5*A)*(0.05 + 0.25*flare_env)",
+        "motion.spike_count": "round(6 + 18*A); share self_turn inward",
+        "motion.heat": "clamp(0.6*A + 0.3*pressure + 0.5*flare_env)",
+        "motion.flare_kind": "A >= 0.35 ? 'outward' : 'inward'"
+      },
+      "status": "proposed",
+      "basis": "tension sourced pas.md:238; anger drivers borderline.md:55,143; lexicon calcinatio <- dsm.8, antagonism"
+    },
+    {
+      "when": "pressure >= flare_threshold",
+      "set": {
+        "motion.pressure": "0.3 * pressure",
+        "motion.flare_env": "1 (decay tau 0.8 s)"
+      },
+      "status": "proposed",
+      "basis": "—"
+    },
+    {
+      "when": "every frame",
+      "set": {
+        "motion.emergence_drive": "clamp(0.35*stress + 0.25*regress + 0.20*seam + 0.20*timeline_emerge)",
+        "motion.ghosts": "for each source i in tables.hidden: v_i = clamp(h_i * smoothstep(theta_i, theta_i + 0.3, emergence_drive) + 0.4*h_i*seam); keep v_i > 0.05; includes source 'unexpressed' with h = emo.leak, theta 0.10, showing the ungated emotion signature at the back",
+        "motion.emergence": "max_i v_i"
+      },
+      "status": "proposed",
+      "basis": "sources and status per row of tables.hidden"
+    },
+    {
+      "when": "regress > 0.6 and a source is repressed",
+      "set": {
+        "motion.ghosts[repressed].place": "breakthrough: surface peels, primitive form stands 0.5-2 s"
+      },
+      "status": "sourced",
+      "basis": "pas.md:29, :240-241; OBJECTIVE:123-124 Contact collapses and repressed material breaks through"
+    },
+    {
+      "when": "every frame",
+      "set": {
+        "motion.pulse_bpm": "clamp((44 + 52*glob)*tempo_mult, 36, 140)",
+        "motion.syncopation": "b",
+        "motion.jitter": "0.03 + 0.30*b",
+        "motion.accent": "0.25 + 0.75*vigour",
+        "motion.pulse_phase": "fract(phase + pulse_bpm/60*dt) with syncopation and jitter"
+      },
+      "status": "sourced",
+      "basis": "OBJECTIVE:259 rhythm <- SOI-R facets and coordinate: global sets tempo (axis 14), coordinate sets grid instability (axis 28)"
+    },
+    {
+      "when": "timeline: jyotish.sade_sati_phase != none",
+      "set": {
+        "motion.gravity": "tables.timeline.sade_sati[phase].stress * sin(pi * progress_in_saturn_transit_segment)",
+        "motion.track_direction": "tables.timeline.sade_sati[phase].track_bias"
+      },
+      "status": "proposed",
+      "basis": "lexicon nigredo <- rising/peak, albedo <- setting, putrefactio/mortificatio <- peak"
+    },
+    {
+      "when": "timeline: jyotish.dhaiya != none",
+      "set": {
+        "motion.gravity": "0.08 * sin(pi * progress)"
+      },
+      "status": "proposed",
+      "basis": "lexicon metal_lead <- dhaiya"
+    },
+    {
+      "when": "timeline: within ±14 days of an antardasha boundary",
+      "set": {
+        "motion.period_boundary": "1 - abs(days_to_boundary)/14",
+        "transition hazard": "x 1.5",
+        "at boundary": "forced transition, style projectio"
+      },
+      "status": "proposed",
+      "basis": "OBJECTIVE:258 antardasha transitions"
+    },
+    {
+      "when": "timeline: within ±3 days of a pratyantardasha boundary",
+      "set": {
+        "motion.period_boundary": "1 - abs(days_to_boundary)/3",
+        "transition hazard": "x 1.2",
+        "at boundary": "forced projectio, reach 0.5"
+      },
+      "status": "proposed",
+      "basis": "OBJECTIVE:258"
+    },
+    {
+      "when": "timeline: jyotish.mahadasha",
+      "set": {
+        "motion.lord_dwell": "tables.timeline.mahadasha_lord[lord].lord_dwell",
+        "driver offsets": "tables.timeline.mahadasha_lord[lord]"
+      },
+      "status": "proposed",
+      "basis": "traditional planetary significations (recall)"
+    },
+    {
+      "when": "timeline: between successive observations",
+      "set": {
+        "profile values": "linear interpolation; categoricals switch at midpoint with a forced transition",
+        "motion.track_direction": "abs(d_stage_mean - d_P) > 0.05 ? sign(d_stage_mean - d_P) : 0"
+      },
+      "status": "proposed",
+      "basis": "lexicon individuation, transmutation <- spread moving across observations"
+    },
+    {
+      "when": "every frame",
+      "set": {
+        "snapshot drivers I,P,T,A,S": "exponential smoothing toward new values, tau 2 s"
+      },
+      "status": "proposed",
+      "basis": "no popping on snapshot change"
+    },
+    {
+      "when": "every frame (summaries for other layers, 1.3)",
+      "set": {
+        "motion.emotion.valence": "emo.v",
+        "motion.emotion.arousal": "emo.a",
+        "motion.emotion.dominance": "emo.d",
+        "motion.emotion.blend": "resolved input list",
+        "motion.pain_inst": "clamp(w_pain*P*(0.35 + 0.65*seam) + spike)",
+        "motion.demeanour.force": "clamp(0.4*A + 0.3*max(0, approach) + 0.3*(amp_mult - 0.5)/1.5)",
+        "motion.demeanour.urgency": "clamp(0.6*(tempo_mult - 0.5)/1.5 + 0.4*drive)",
+        "motion.demeanour.regularity": "clamp(0.5*(1 - syncopation) + 0.3*repetition + 0.2*(1 - teeter))",
+        "motion.demeanour.recovery": "clamp(0.6*(damping - 0.3)/0.6 + 0.4*(1 - (emo.tau_down - 1)/7.2))"
+      },
+      "status": "proposed",
+      "basis": "section 1.3; read by clarity.* and style.*"
+    },
+    {
+      "when": "motion.emotion resolved (5.2)",
+      "set": {
+        "p": "named: N + i*(p_named - N), N = (0,0.25,0); list: weighted mean of points and features; raw: as given",
+        "motion.emo.spread": "sqrt(sum w*|p_m - p_mean|^2)",
+        "motion.emo.mode": "oscillate if valence spread > 0.35 or approach range > 1.0, else blend"
+      },
+      "status": "proposed",
+      "basis": "section 5.2"
+    },
+    {
+      "when": "features generated from (v,a,d)",
+      "set": {
+        "motion.emo.approach": "clamp(0.4*v + 0.8*d)",
+        "motion.emo.expansion": "clamp(0.6*d + 0.4*v + 0.3*(a - 0.5))",
+        "motion.emo.heading": "clamp(0.5*v + 0.3*d)",
+        "motion.emo.focus": "0",
+        "motion.emo.gaze": "clamp(0.5*focus + 0.5*approach)",
+        "motion.emo.tremor": "clamp(1.2*a*(1 - d)/2 + 0.15*max(0,-v))*(1 - 0.5*max(0,v))",
+        "motion.emo.tempo": "0.5 + 1.1*a",
+        "motion.emo.amp": "0.4 + 0.9*a + 0.2*expansion",
+        "motion.emo.smooth": "clamp(1 - 0.8*a*(0.5 + 0.5*max(0,-v)))"
+      },
+      "status": "proposed",
+      "basis": "Mehrabian & Russell (1974) PAD; Russell (1980); approach motivation follows dominance (anger approaches, fear avoids); overrides per tables.emotions"
+    },
+    {
+      "when": "every frame (person expression, 5.5)",
+      "set": {
+        "motion.emo.e0": "resolve(profile presets weighted w_a) pulled 0.3*weight toward top demeanour centre",
+        "motion.emo.k": "clamp(0.5 + 0.4*I + 0.3*aff + 0.2*episodic - 0.3*screen, 0.2, 1.5)*(1 + 0.5*dsm6)*(1 - 0.6*max(dsm9, st_dis))",
+        "motion.emo.tau_up": "0.3 + 2.0*(1 - I)*(1 - 0.5*vigour)",
+        "motion.emo.tau_down": "(1.0 + 5*gyre + 2*(1 - damping)) * (v > 0 ? 1 - 0.6*dsm7 : 1)",
+        "motion.emo.a_max": "0.7 + 0.3*(rf_pole + 1)/2",
+        "motion.emo.gate": "product of tables.person_gates that apply",
+        "motion.emo.v/a/d": "e0 + k*gate*(p - e0); a clipped to a_max, excess*2 added to tremor",
+        "motion.emo.display": "overt = clamp(0.3 + 0.4*(au_pole+1)/2 + 0.3*mod_au - 0.5*screen - 0.3*comp_au): >= 0.6 overt, 0.3-0.6 masked, < 0.3 suppressed",
+        "motion.emo.leak": "1 - min(1, gate)*display_factor; feeds pressure (T + 0.3*leak), tremor (+0.2*leak), ghost 'unexpressed'"
+      },
+      "status": "proposed",
+      "basis": "section 5.5; per-gate status in tables.person_gates"
+    },
+    {
+      "when": "every frame (combine, 5.8)",
+      "set": {
+        "motion.tempo_mult": "emo.tempo*demeanour_tempo*era_tempo",
+        "motion.amp_mult": "emo.amp*demeanour_amp*era_amp",
+        "motion.approach": "clamp(0.6*emo.approach + 0.4*demeanour_approach, -1, 1)",
+        "motion.heading": "emo.heading - 0.5*gravity",
+        "gaze shown": "gaze + 0.7*emo.gaze"
+      },
+      "status": "proposed",
+      "basis": "section 5.8"
+    },
+    {
+      "when": "motion.emotion sources",
+      "set": {
+        "resting": "profile presets, weight 1 - active weights, at least 0.1",
+        "timeline": "Sade Sati rising dread 0.3*env; peak despair 0.3 + dread 0.3 (*env); setting relief 0.3*env; dasha boundary surprise hold 1 s; new snapshot fermentatio if dv > 0 else mortificatio",
+        "ui": "weight 1 while held"
+      },
+      "status": "proposed",
+      "basis": "section 5.7"
+    },
+    {
+      "when": "start, or new snapshot",
+      "set": {
+        "motion.definition": "rises 0 -> def_cap over 4 + 4*(1 - S) s, ease out; def_cap = clarity layer fidelity (1 if absent)",
+        "motion.phase": "materialise until definition >= 0.5*def_cap"
+      },
+      "status": "proposed",
+      "basis": "owner: avatars emerge from a less defined state to a more defined one"
+    },
+    {
+      "when": "every frame",
+      "set": {
+        "motion.definition": "transit: target def_cap*(1 - 0.5*seam*(1 - settle)); after arrival recovers with tau 0.5 + 2*(1 - S) s",
+        "qualities": "every axis, emotion and demeanour amplitude * smoothstep(0.3, 0.8, definition)",
+        "ghost definition": "def_cap*visibility^0.7",
+        "motion.velocity": "|d centroid/dt| / radius"
+      },
+      "status": "proposed",
+      "basis": "section 7"
+    },
+    {
+      "when": "hi(des)·hi(att)·[pas.ei.primitive ∈ {I, I+}]·[pas.au.primitive ∈ {A, A+}]·[pas.ei.compensation ∈ {u, u+}]·lo(dsm8)",
+      "set": {
+        "motion.demeanour[sultry]": "weight = product of terms; centre (v,a,d) = (0.5, 0.45, 0.3)"
+      },
+      "demeanour": "sultry",
+      "signature": "tempo 0.7, amp 1.1; undulation × 1.6; gaze half-turned toward the viewer; approach +0.4 slow with pauses; long curving paths; posture open, arched; teasing partial reach 0.7 held 1-2 s then completed; solutio",
+      "status": "proposed",
+      "basis": "Owner's example. High desire and attitude; inward, relaxed (uncompensated) E-I (pas.md:236-239); socially adaptive A (pas.md:23)"
+    },
+    {
+      "when": "hi(beh)·hi(des)·[pas.ei.primitive ∈ {E, E+}]·[pas.au.primitive ∈ {U, U+}]·[pas.rf.primitive ∈ {R, R+}]·(0.5 + 0.5·max(hi(dsm4), hi(antag)))",
+      "set": {
+        "motion.demeanour[overtly sexually aggressive]": "weight = product of terms; centre (v,a,d) = (0.2, 0.85, 0.8)"
+      },
+      "demeanour": "overtly sexually aggressive",
+      "signature": "tempo 1.4, amp 1.3; straight paths at the viewer; approach +0.9; lunges × 2; squared stance; spikes point forward; no pauses; calcinatio, projectio",
+      "status": "proposed",
+      "basis": "Owner's example. Behaviour and desire high; outward E, narrow R, few-role U (pas.md:21-23); impulsivity, antagonism"
+    },
+    {
+      "when": "[pas.ei.primitive ∈ {I, I+}]·hi(sr)·lo(beh)",
+      "set": {
+        "motion.demeanour[withdrawn]": "weight = product of terms; centre (v,a,d) = (-0.3, 0.15, -0.4)"
+      },
+      "demeanour": "withdrawn",
+      "signature": "tempo 0.6, amp 0.5; approach −0.6; gaze −0.8; back three-quarters turned; stays far; dwell × 1.5",
+      "status": "proposed",
+      "basis": "Inward E-I; social relatedness score; low sociosexual behaviour"
+    },
+    {
+      "when": "hi(S)·[face = positive]·hi(stage_mean)·[pas.digit_symbol ∈ {m, h}]",
+      "set": {
+        "motion.demeanour[radiant]": "weight = product of terms; centre (v,a,d) = (0.8, 0.5, 0.4)"
+      },
+      "demeanour": "radiant",
+      "signature": "tempo 0.8, amp 1.1; heading up; open; approach +0.2; glow pulses on the breath; coniunctio, coagulatio",
+      "status": "proposed",
+      "basis": "Security; positive face; developed figure; even functioning"
+    },
+    {
+      "when": "hi(cog)·lo(aff)·[pas.rf.primitive ∈ {R, R+}]·hi(antag)",
+      "set": {
+        "motion.demeanour[predatory]": "weight = product of terms; centre (v,a,d) = (0.1, 0.55, 0.8)"
+      },
+      "demeanour": "predatory",
+      "signature": "near-stillness with tracking × 1.5; slow orbit at mid distance; a lunge every 6-12 s; approach +0.6 in steps; amp 0.6 between strikes; separatio at duration × 0.5",
+      "status": "proposed",
+      "basis": "OBJECTIVE:231 cold signature; narrow focus R; antagonism"
+    },
+    {
+      "when": "hi(high_stage)·[face = positive]·lo(dsm8)",
+      "set": {
+        "motion.demeanour[devotional]": "weight = product of terms; centre (v,a,d) = (0.7, 0.35, -0.4)"
+      },
+      "demeanour": "devotional",
+      "signature": "tempo 0.5; elevation + 0.3; bowed then rising; gaze up; approach +0.2; sublimatio",
+      "status": "proposed",
+      "basis": "Stages 3-4 (Mary, Sophia; word, meaning)"
+    },
+    {
+      "when": "[rep_max ≥ 0.62]·[pas.rf.compensation ∈ {c, c+}]·hi(dsm3)",
+      "set": {
+        "motion.demeanour[brittle]": "weight = product of terms; centre (v,a,d) = (-0.4, 0.65, -0.5)"
+      },
+      "demeanour": "brittle",
+      "signature": "stiffness 1; amp 0.4; snaps rather than flows; fractures at any perturbation (fracture threshold − 0.2); tremor × 1.5; separatio, mortificatio",
+      "status": "proposed",
+      "basis": "Repression (pas.md:240-241); rigid compensation; identity disturbance"
+    },
+    {
+      "when": "[pas.digit_symbol ∈ {h, h+}]·[pas.au.primitive ∈ {A, A+}]·[pas.rf.primitive ∈ {F, F+}]·lo(b)",
+      "set": {
+        "motion.demeanour[playful]": "weight = product of terms; centre (v,a,d) = (0.8, 0.7, 0.3)"
+      },
+      "demeanour": "playful",
+      "signature": "tempo 1.3; bouncy; darting with quick reversals; approach oscillating ±0.5 at 0.5 Hz; solve_et_coagula, distillatio",
+      "status": "proposed",
+      "basis": "High activity (pas.md:221); versatile A; flexible F; low coordinate"
+    },
+    {
+      "when": "hi(max(dsm9, st_dis))",
+      "set": {
+        "motion.demeanour[dissociated]": "weight = product of terms; centre (v,a,d) = (-0.2, 0.05, -0.4)"
+      },
+      "demeanour": "dissociated",
+      "signature": "tempo 0.9 with lag; lateral drift; layers out of phase; tracking × 0.2; approach 0; sublimatio",
+      "status": "proposed",
+      "basis": "borderline.md:56, :192-193"
+    },
+    {
+      "when": "hi(st_narc)·[pas.ei.primitive ∈ {E, E+}]·[pas.rf.primitive ∈ {R, R+}]·hi(cog)",
+      "set": {
+        "motion.demeanour[imperious]": "weight = product of terms; centre (v,a,d) = (0.3, 0.4, 0.95)"
+      },
+      "demeanour": "imperious",
+      "signature": "still, squared to the viewer; elevation + 0.2; slow and deliberate; never approaches (approach −0.1); display × 1.5; projectio, coagulatio",
+      "status": "proposed",
+      "basis": "Narcissistic state; outward, rigid; high cognitive empathy"
+    },
+    {
+      "when": "hi(dsm1)·hi(f15)·hi(aff)",
+      "set": {
+        "motion.demeanour[clinging]": "weight = product of terms; centre (v,a,d) = (-0.3, 0.6, -0.5)"
+      },
+      "demeanour": "clinging",
+      "signature": "follows the viewer: distance × 0.5, tracking × 1.3; approach +0.7; snap-back × 1.3; tempo 1.1",
+      "status": "proposed",
+      "basis": "borderline.md:45, :141 can't handle separation"
+    },
+    {
+      "when": "hi(turb)·hi(dsm6)·[pas.digit_symbol ∈ {l+, h+}]",
+      "set": {
+        "motion.demeanour[tempestuous]": "weight = product of terms; centre (v,a,d) = (-0.2, 0.95, 0.1)"
+      },
+      "demeanour": "tempestuous",
+      "signature": "tempo 1.5, amp 1.6; transitions back to back (dwell × 0.5); storm-seeking × 1.5; fracture glows",
+      "status": "proposed",
+      "basis": "borderline.md:29, :52-53; pas.md:225 episodic"
+    },
+    {
+      "when": "lo(glob)·[pas.rf.primitive ∈ {R, R+}]·[pas.ei.primitive ∈ {I, I+}]·lo(b)",
+      "set": {
+        "motion.demeanour[austere]": "weight = product of terms; centre (v,a,d) = (0.1, 0.1, 0.4)"
+      },
+      "demeanour": "austere",
+      "signature": "minimal motion; vertical; symmetric; tempo 0.6; approach 0; mid-far distance",
+      "status": "proposed",
+      "basis": "Low sociosexuality; inward, rigid; low coordinate"
+    },
+    {
+      "when": "hi(max(st_ptsd, cp_ad))",
+      "set": {
+        "motion.demeanour[haunted]": "weight = product of terms; centre (v,a,d) = (-0.6, 0.6, -0.6)"
+      },
+      "demeanour": "haunted",
+      "signature": "glances back every 3-6 s; startle × 1.5; shadow trail strong (shadow h + 0.3); approach −0.5; irregular tempo",
+      "status": "proposed",
+      "basis": "borderline.md:96-103, :192-193"
+    },
+    {
+      "when": "[pas.rf.primitive ∈ {F, F+}]·[pas.au.primitive ∈ {A, A+}]·hi(f1)·hi(cog)",
+      "set": {
+        "motion.demeanour[mercurial]": "weight = product of terms; centre (v,a,d) = (0.4, 0.7, 0.2)"
+      },
+      "demeanour": "mercurial",
+      "signature": "rapid form changes; role range 1; tracking high; transitions short (× 0.6); solutio, projectio",
+      "status": "proposed",
+      "basis": "Flexible, versatile; sudden mood shifts; reads the viewer"
+    },
+    {
+      "when": "hi(vert)·hi(dsm4)",
+      "set": {
+        "motion.demeanour[daredevil]": "weight = product of terms; centre (v,a,d) = (0.4, 0.9, 0.0)"
+      },
+      "demeanour": "daredevil",
+      "signature": "runs at the viewer then veers off at the last moment; teeter × 1.5; overshoot 1.3",
+      "status": "proposed",
+      "basis": "borderline.md:35, :49-50"
+    },
+    {
+      "when": "hi(st_dep)·[pas.ei.primitive ∈ {I, I+}]·[pas.digit_symbol ∈ {l, l+}]",
+      "set": {
+        "motion.demeanour[melancholic]": "weight = product of terms; centre (v,a,d) = (-0.5, 0.15, -0.4)"
+      },
+      "demeanour": "melancholic",
+      "signature": "sinking; head bowed; tempo 0.5; sagging; putrefactio",
+      "status": "proposed",
+      "basis": "borderline.md:192-193; pas.md:222 low Digit Symbol"
+    },
+    {
+      "when": "hi(aff)·hi(prox)·lo(dsm8)·[face = positive]",
+      "set": {
+        "motion.demeanour[tender]": "weight = product of terms; centre (v,a,d) = (0.7, 0.25, 0.1)"
+      },
+      "demeanour": "tender",
+      "signature": "leans close; small, gentle gestures; approach +0.5 slow; mirrors the viewer softly (contagion × 1.3)",
+      "status": "proposed",
+      "basis": "QCAE affective and proximal responsivity"
+    },
+    {
+      "when": "[op_spread.stage.1 ≥ 0.5]·[face = negative]·hi(beh)",
+      "set": {
+        "motion.demeanour[feral]": "weight = product of terms; centre (v,a,d) = (-0.1, 0.85, 0.4)"
+      },
+      "demeanour": "feral",
+      "signature": "crouched low; elevation 0; quick, sudden; lunges × 1.5",
+      "status": "proposed",
+      "basis": "anima-animus.md:93, :105, :115-117 (Eve, physical power; negative face)"
+    },
+    {
+      "when": "[op_spread.stage.4 ≥ 0.4]·[anima_animus.type.dominant ∈ {IN, EN}]",
+      "set": {
+        "motion.demeanour[oracular]": "weight = product of terms; centre (v,a,d) = (0.4, 0.2, 0.3)"
+      },
+      "demeanour": "oracular",
+      "signature": "still, floating high; slow rotation; eyes on the viewer; rare, deliberate gestures; sublimatio",
+      "status": "proposed",
+      "basis": "anima-animus.md:96, :108 (Sophia, man of meaning); intuitive dominant"
+    },
+    {
+      "when": "hi(screen)·[pas.au.compensation ∈ {c, c+}]·lo(aff)",
+      "set": {
+        "motion.demeanour[masked]": "weight = product of terms; centre (v,a,d) = (0.0, 0.2, 0.3)"
+      },
+      "demeanour": "masked",
+      "signature": "flat affect; mask shell rigid; fixed polite distance; syncopation × 0.3 (metronomic)",
+      "status": "proposed",
+      "basis": "borderline.md:34 contractual false self; compensated A-U"
+    },
+    {
+      "when": "hi(merger)·hi(des)·hi(dsm2)",
+      "set": {
+        "motion.demeanour[wounded-seductive]": "weight = product of terms; centre (v,a,d) = (-0.1, 0.6, -0.2)"
+      },
+      "demeanour": "wounded-seductive",
+      "signature": "approaches showing its fractures; offers then recoils (swing × 1.5); seam strain and seam glow at once",
+      "status": "proposed",
+      "basis": "borderline.md:32 merger through affliction, :46-47"
+    }
+  ],
+  "tables": {
+    "transitions": {
+      "solutio": {
+        "score": "0.15 + 0.35*reg + 0.35*gyre + 0.30*ec",
+        "look": "surface liquefies and flows into the next form; edges blur; wave-like rise and fall",
+        "duration_mult": 1.3,
+        "easing": "sine in-out",
+        "seam": "soft, wide, low strain",
+        "pain_mult": 0.8,
+        "reach_mod": 0,
+        "lexicon_binding": "solutio <- borderline.feeds.pas.regression.value high, Widening gyre high, qcae.emotion_contagion high",
+        "status": "sourced"
+      },
+      "calcinatio": {
+        "score": "0.6*dsm8 + 0.4*antag",
+        "look": "old form flares hot, its surface dries to ash and flakes off, the new form stands beneath; fierce then dying",
+        "duration_mult": 0.6,
+        "easing": "expo out",
+        "seam": "burnt rim",
+        "pain_mult": 1.1,
+        "reach_mod": 0,
+        "lexicon_binding": "calcinatio <- borderline.dsm.8 high, borderline.ampd Antagonism high",
+        "status": "sourced"
+      },
+      "separatio": {
+        "score": "0.6*dsm2 + 0.4*div",
+        "look": "tearing: form cut along a plane, halves pull apart, one half becomes the new form; sharp",
+        "duration_mult": 0.5,
+        "easing": "step then linear",
+        "seam": "torn edge, max strain",
+        "pain_mult": 1.4,
+        "reach_mod": -0.1,
+        "lexicon_binding": "separatio <- borderline.dsm.2 high, anima_animus.figure.divergent true",
+        "status": "sourced"
+      },
+      "coniunctio": {
+        "score": "0.5*(1 - gap) + 0.5*merger",
+        "look": "two partial forms interpenetrate and fuse; their pulses lock into phase",
+        "duration_mult": 1.0,
+        "easing": "cubic in-out",
+        "seam": "closing, strain falls to 0",
+        "pain_mult": 0.7,
+        "reach_mod": 0.1,
+        "lexicon_binding": "coniunctio <- anima_animus.polarity.gap small, Merger through affliction high",
+        "status": "sourced"
+      },
+      "coagulatio": {
+        "score": "0.5*settle + 0.3*(1 - dsm3) + 0.2*comp_tension",
+        "look": "moving form thickens and sets into its target, crystalline at the end; slowing to steady",
+        "duration_mult": 1.2,
+        "easing": "quad out",
+        "seam": "sealing",
+        "pain_mult": 0.6,
+        "reach_mod": 0.1,
+        "lexicon_binding": "coagulatio <- pas.*.compensation / modification present, borderline.dsm.3 low",
+        "status": "sourced"
+      },
+      "mortificatio": {
+        "score": "0.5*dsm5 + 0.3*catas + 0.2*ss_peak",
+        "look": "form halts, goes dry, cracks and falls inert, then re-forms; halting",
+        "duration_mult": 1.0,
+        "easing": "halting steps",
+        "seam": "cracked",
+        "pain_mult": 1.3,
+        "reach_mod": -0.15,
+        "lexicon_binding": "mortificatio <- borderline.dsm.5 high, Catastrophe affinity high, jyotish.sade_sati_phase peak",
+        "status": "sourced"
+      },
+      "putrefactio": {
+        "score": "0.5*st_dep + 0.5*ss_peak",
+        "look": "form sags, softens and darkens through the passage; very slow",
+        "duration_mult": 1.8,
+        "easing": "slow quad in",
+        "seam": "soft, sagging",
+        "pain_mult": 1.0,
+        "reach_mod": -0.1,
+        "lexicon_binding": "putrefactio <- jyotish.sade_sati_phase peak; nigredo <- borderline.states depressive high",
+        "status": "proposed"
+      },
+      "sublimatio": {
+        "score": "0.6*dsm9 + 0.4*st_dis",
+        "look": "outer layer vaporises and rises, condensing above as the new form while the old one stays below, detached",
+        "duration_mult": 1.1,
+        "easing": "sine out, upward",
+        "seam": "vertical, thin",
+        "pain_mult": 0.9,
+        "reach_mod": 0,
+        "lexicon_binding": "sublimatio <- borderline.dsm.9 high",
+        "status": "sourced"
+      },
+      "solve_et_coagula": {
+        "score": "0.5*retreat + 0.5*f1",
+        "look": "form opens and closes two or three times before committing; breath-like",
+        "duration_mult": 1.4,
+        "easing": "oscillating (2-3 cycles) then settle",
+        "seam": "pulsing",
+        "pain_mult": 1.0,
+        "reach_mod": 0,
+        "lexicon_binding": "solve_et_coagula <- Retreat and return high, features.1 Sudden mood shifts high",
+        "status": "sourced"
+      },
+      "circulatio": {
+        "score": "0.6*gyre + 0.4*ci",
+        "look": "form rotates through several track steps and returns near where it began, rising and falling",
+        "duration_mult": 2.0,
+        "easing": "linear loop",
+        "seam": "rotating band",
+        "pain_mult": 0.9,
+        "reach_mod": -0.2,
+        "lexicon_binding": "none (proposed: Bollas's widening gyre, circumscribed interests)",
+        "status": "proposed"
+      },
+      "distillatio": {
+        "score": "0.8*(1 - I)*(1 - settle)",
+        "look": "repeated short approaches, each reaching further (+0.15 reach per pass, up to 3 passes)",
+        "duration_mult": 0.7,
+        "easing": "repeated quad out",
+        "seam": "drops, light",
+        "pain_mult": 0.7,
+        "reach_mod": 0.15,
+        "lexicon_binding": "none",
+        "status": "proposed"
+      },
+      "fermentatio": {
+        "score": "clamp(5*d_stage_mean) + 0.3*(1 - face_neg)*stage_mean",
+        "look": "swelling from inside, bubbling surface, the new form rises like leavened bread",
+        "duration_mult": 1.5,
+        "easing": "slow swell",
+        "seam": "bubbling",
+        "pain_mult": 0.6,
+        "reach_mod": 0.1,
+        "lexicon_binding": "individuation <- stage spread moving toward higher stages across observations",
+        "status": "proposed"
+      },
+      "projectio": {
+        "score": "forced at dasha boundary",
+        "look": "single decisive stroke: the surface changes in one beat",
+        "duration_mult": 0.25,
+        "easing": "step",
+        "seam": "none",
+        "pain_mult": 0.5,
+        "reach_mod": 0,
+        "lexicon_binding": "none",
+        "status": "proposed"
+      },
+      "fmab_human_transmutation": {
+        "score": "replaces snapback when the attempt fails and P >= 0.6",
+        "look": "failed attempt tears inward, dark hands pulling it apart, then stops; leads into collapse",
+        "duration_mult": 0.8,
+        "easing": "convulsive then stop",
+        "seam": "torn inward",
+        "pain_mult": 1.6,
+        "reach_mod": -0.3,
+        "lexicon_binding": "lexicon fmab_human_transmutation: tearing, sudden, convulsive, then stopped",
+        "status": "proposed"
+      }
+    },
+    "states": {
+      "dwell": {
+        "does": "holds one form or a partial form; breath and tremor run",
+        "enter": "arrive, or snapback/collapse finished",
+        "exit": "depart with hazard 1/dwell_s per second"
+      },
+      "depart": {
+        "does": "wind-up for 0.15*tau: swell (dissolve styles) or contraction (tearing styles)",
+        "enter": "departure drawn",
+        "exit": "split with p_split, else transit"
+      },
+      "transit": {
+        "does": "blend 0 -> reach over tau with the style easing",
+        "enter": "depart",
+        "exit": "snapback with p_fail (triggered at blend = reach*U(0.3,0.7)), else arrive"
+      },
+      "split": {
+        "does": "two partial forms offset by split_offset, held 1.5-4 s",
+        "enter": "depart",
+        "exit": "coniunctio fuse into target if score >= 0.5, else tear (one partial form torn off, pain spike 0.4) then arrive"
+      },
+      "snapback": {
+        "does": "reverse to origin over 0.25*tau, elastic overshoot 1.15, pain spike 0.3",
+        "enter": "transit failure",
+        "exit": "collapse if P >= 0.6, else dwell on origin"
+      },
+      "collapse": {
+        "does": "scale x0.7, cracks, sinks 0.1 radius, inert 0.5-1.5 s, re-forms origin by coagulatio; pain spike 0.5",
+        "enter": "snapback with P >= 0.6",
+        "exit": "dwell"
+      },
+      "arrive": {
+        "does": "lands at blend = reach; reach < 1 leaves a partial form with seam 4*reach*(1-reach)",
+        "enter": "transit or split",
+        "exit": "dwell"
+      },
+      "settled": {
+        "does": "rests on form.primary; breath_amp up, vessel closed, sheen still; excursions of reach 0.2-0.35",
+        "enter": "settle >= 0.5 while dwelling on primary",
+        "exit": "settle < 0.35"
+      },
+      "overlay.flare": {
+        "does": "outward spikes and heat (A >= 0.35) or implosion by 0.15 radius",
+        "enter": "pressure >= flare_threshold",
+        "exit": "flare_env decays, tau 0.8 s"
+      },
+      "overlay.breakthrough": {
+        "does": "Contact surface peels; repressed primitive form stands 0.5-2 s",
+        "enter": "regress > 0.6 and a dimension is repressed",
+        "exit": "regress < 0.5"
+      },
+      "materialise": {
+        "does": "definition rises from 0 toward def_cap; haze -> silhouette -> low-poly -> detail",
+        "enter": "start, new snapshot",
+        "exit": "dwell when definition >= 0.5*def_cap"
+      }
+    },
+    "hidden": {
+      "pas.<d>.suppressed": {
+        "h": "rep_d when 0.30 <= rep_d < 0.62",
+        "theta": 0.2,
+        "depth": 0.15,
+        "place": "presses from just inside the surface as a relief of the primitive-pole form",
+        "status": "proposed",
+        "basis": "OBJECTIVE:63-64 suppressed = partly conscious"
+      },
+      "pas.<d>.repressed": {
+        "h": "rep_d when rep_d >= 0.62",
+        "theta": 0.5,
+        "depth": 0.6,
+        "place": "dark core seen through fractures; breaks through when regress > 0.6",
+        "status": "sourced",
+        "basis": "pas.md:29, :240-241; OBJECTIVE:123-124"
+      },
+      "anima_animus.type.inferior": {
+        "h": "1 - inf_dev",
+        "theta": 0.3,
+        "depth": 0.3,
+        "place": "far side of the form, turns into view in rotating transitions",
+        "status": "proposed",
+        "basis": "anima-animus.md:153-156 (Beebe)"
+      },
+      "anima_animus.figure.operative": {
+        "h": "1 - stage_mean",
+        "theta": 0.25,
+        "depth": 0.2,
+        "place": "shapes the in-between partial forms during transit; visibility x seam",
+        "status": "proposed",
+        "basis": "anima-animus.md:19-21"
+      },
+      "anima_animus.figure.divergent": {
+        "h": "0.8 * div",
+        "theta": 0.25,
+        "depth": 0.1,
+        "place": "second partial form in split",
+        "status": "proposed",
+        "basis": "lexicon separatio, syzygy <- divergent"
+      },
+      "shadow": {
+        "h": "max(face_neg, gap)",
+        "theta": 0.35,
+        "depth": 0.0,
+        "place": "dark copy trailing the motion by 0.25-0.6 s, off the beat",
+        "status": "proposed",
+        "basis": "lexicon shadow <- face negative, polarity gap large; rhythm 'trailing, offbeat'"
+      },
+      "anima_animus.polarity.gap": {
+        "h": "gap",
+        "theta": 0.15,
+        "depth": 0.0,
+        "place": "back of the form shows the observer-rated polarity, front the self-rated",
+        "status": "proposed",
+        "basis": "anima-animus.md:129-131 gap = projection"
+      },
+      "dissociation": {
+        "h": "max(dsm9, st_dis)",
+        "theta": 0.4,
+        "depth": -0.08,
+        "place": "outer layer floats off by 0.08*h radius, out of phase with the core",
+        "status": "sourced",
+        "basis": "lexicon sublimatio <- dsm.9"
+      },
+      "unexpressed": {
+        "h": "motion.emo.leak",
+        "theta": 0.1,
+        "depth": 0.0,
+        "place": "back of the form plays the full ungated emotion signature",
+        "status": "proposed",
+        "basis": "section 5.5"
+      }
+    },
+    "timeline": {
+      "sade_sati": {
+        "rising (12th)": {
+          "gravity": 0.1,
+          "track_bias": -1
+        },
+        "peak (1st)": {
+          "gravity": 0.2,
+          "track_bias": -1,
+          "ss_peak": 1
+        },
+        "setting (2nd)": {
+          "gravity": 0.05,
+          "track_bias": 1,
+          "solutio_duration_mult": 1.3
+        },
+        "none": {
+          "gravity": 0.0,
+          "track_bias": 0
+        }
+      },
+      "dhaiya": {
+        "dhaiya (4th)": {
+          "gravity": 0.08
+        },
+        "dhaiya (8th)": {
+          "gravity": 0.08
+        },
+        "none": {
+          "gravity": 0.0
+        }
+      },
+      "envelope": "sin(pi * progress) over the saturn_transits segment containing t",
+      "antardasha_window_days": 14,
+      "antardasha_hazard_mult": 1.5,
+      "pratyantardasha_window_days": 3,
+      "pratyantardasha_hazard_mult": 1.2,
+      "mahadasha_lord": {
+        "Saturn": {
+          "tempo": 0.8,
+          "amp": 0.8,
+          "lord_dwell": 1.3
+        },
+        "Mars": {
+          "tempo": 1.2,
+          "amp": 1.2,
+          "lord_dwell": 0.9
+        },
+        "Moon": {
+          "tempo": 1.0,
+          "amp": 1.1,
+          "lord_dwell": 0.8
+        },
+        "Rahu": {
+          "tempo": 1.1,
+          "amp": 1.1,
+          "lord_dwell": 1.0,
+          "timeline_emerge": 0.15
+        },
+        "Ketu": {
+          "tempo": 0.9,
+          "amp": 0.8,
+          "lord_dwell": 1.0,
+          "detach": 0.15
+        },
+        "Sun": {
+          "tempo": 1.0,
+          "amp": 1.1,
+          "lord_dwell": 1.1
+        },
+        "Jupiter": {
+          "tempo": 0.9,
+          "amp": 1.2,
+          "lord_dwell": 1.1
+        },
+        "Venus": {
+          "tempo": 0.9,
+          "amp": 1.1,
+          "lord_dwell": 1.0,
+          "undulation": 0.15
+        },
+        "Mercury": {
+          "tempo": 1.2,
+          "amp": 0.9,
+          "lord_dwell": 0.9
+        }
+      },
+      "timeline_emerge": "0.5*gravity + Rahu offset",
+      "snapshot_interpolation": "linear between observations; categoricals switch at midpoint with forced transition"
+    },
+    "normalisation": {
+      "b,dsm1..dsm9,negaff,antag,nsc,gyre,merger,screen,catas,retreat,f1..f24,st_dep,st_dis": {
+        "formula": "value as given",
+        "status": "undefined in module docs; assumed 0-1"
+      },
+      "reg": {
+        "formula": "borderline.feeds.pas.regression.value, else mean_d(prim_s_d * max(comp_d, mod_d))",
+        "status": "feed declared, computation undefined (dimensions.md q18); fallback proposed"
+      },
+      "prim_s_d": {
+        "formula": "+ -> 1.0, plain -> 0.55",
+        "status": "symbols defined; strength undefined beyond + (q9)"
+      },
+      "comp_d, mod_d": {
+        "formula": "c+ 1.0, c 0.7, u 0.2, u+ 0.0",
+        "status": "symbols defined (pas.md:323-325); numbers proposed"
+      },
+      "comp_tension": {
+        "formula": "mean_d comp_d",
+        "status": "sourced relation"
+      },
+      "rep_d": {
+        "formula": "prim_s_d * comp_d; >= 0.62 repressed, 0.30-0.62 suppressed, < 0.30 none",
+        "status": "none/suppressed/repressed unmapped in module (q8); mapping proposed"
+      },
+      "rep_max": {
+        "formula": "max_d rep_d",
+        "status": "proposed"
+      },
+      "episodic": {
+        "formula": "Digit Symbol l+/h+ (prose u+/c+) 1.0; l/h 0.35; m (prose u/c) 0.0",
+        "status": "symbol set defined, which set is stored undefined (q11)"
+      },
+      "mood": {
+        "formula": "mean(f1, f4, f7)",
+        "status": "undefined in module docs; assumed 0-1"
+      },
+      "c_net": {
+        "formula": "mean(f4, f5, f1, f12)",
+        "status": "undefined in module docs; assumed 0-1 (central features sourced)"
+      },
+      "op_spread": {
+        "formula": "operative figure's stage.1-4; both -> mean of the two",
+        "status": "keys defined; spread values undefined (q29), assumed weights summing to 1"
+      },
+      "stage_mean": {
+        "formula": "(sum_k k*p_k - 1) / 3",
+        "status": "proposed on undefined spread"
+      },
+      "stage_entropy": {
+        "formula": "-sum p_k ln p_k / ln 4",
+        "status": "proposed on undefined spread"
+      },
+      "d_stage_mean": {
+        "formula": "stage_mean(now) - stage_mean(previous observation)",
+        "status": "proposed"
+      },
+      "face_neg": {
+        "formula": "negative 1, positive 0, unknown 0.5; both -> max",
+        "status": "defined categorical"
+      },
+      "div": {
+        "formula": "anima_animus.figure.divergent ? 1 : 0",
+        "status": "defined"
+      },
+      "gap": {
+        "formula": "anima_animus.polarity.gap, else abs(self - observer)",
+        "status": "key defined; range undefined (q30), assumed 0-1"
+      },
+      "inf_dev": {
+        "formula": "anima_animus.type.<inferior mode>",
+        "status": "key defined; range undefined, assumed 0-1"
+      },
+      "pt, ec, cog, aff": {
+        "formula": "(PT-10)/30, (EC-4)/12, (COG-19)/57, (AFF-12)/36",
+        "status": "defined ranges (qcae.md:282-293)"
+      },
+      "cold": {
+        "formula": "max(0, cog - aff)",
+        "status": "sourced reading (OBJECTIVE:231)"
+      },
+      "flood": {
+        "formula": "max(0, ec - pt)",
+        "status": "sourced reading (OBJECTIVE:235)"
+      },
+      "sm, ci": {
+        "formula": "SM/60, CI/42",
+        "status": "defined ranges (raads-r.md:150-154)"
+      },
+      "behavior, attitude, desire, global": {
+        "formula": "average: (x-1)/8 (9-point) or (x-1)/4 (5-point); sum: facets (x-3)/24, global (x-9)/72; missing -> 0.5",
+        "status": "aggregate range undefined (q27: sum vs average not chosen)"
+      },
+      "soir_gap": {
+        "formula": "max(0, behavior - desire)",
+        "status": "sourced (borderline.md:169)"
+      },
+      "ss_peak": {
+        "formula": "jyotish.sade_sati_phase == 'peak (1st)' ? 1 : 0",
+        "status": "defined"
+      },
+      "missing values": {
+        "formula": "term drops out; remaining weights of that formula rescaled to sum to 1",
+        "status": "proposed"
+      }
+    },
+    "emotions": {
+      "serenity": {
+        "v": 0.5,
+        "a": 0.2,
+        "d": 0.2,
+        "overrides": {},
+        "source": "P"
+      },
+      "joy": {
+        "v": 0.8,
+        "a": 0.55,
+        "d": 0.4,
+        "overrides": {},
+        "source": "P, CK"
+      },
+      "ecstasy": {
+        "v": 0.95,
+        "a": 0.95,
+        "d": 0.3,
+        "overrides": {
+          "expansion": 1.0,
+          "heading": 0.8
+        },
+        "source": "P, M"
+      },
+      "acceptance": {
+        "v": 0.4,
+        "a": 0.2,
+        "d": 0.0,
+        "overrides": {
+          "focus": 0.3
+        },
+        "source": "P"
+      },
+      "trust": {
+        "v": 0.6,
+        "a": 0.3,
+        "d": 0.1,
+        "overrides": {
+          "focus": 0.5
+        },
+        "source": "P"
+      },
+      "admiration": {
+        "v": 0.7,
+        "a": 0.5,
+        "d": -0.1,
+        "overrides": {
+          "focus": 0.8,
+          "gaze": 0.8,
+          "heading": 0.4
+        },
+        "source": "P, CK"
+      },
+      "apprehension": {
+        "v": -0.4,
+        "a": 0.5,
+        "d": -0.3,
+        "overrides": {},
+        "source": "P"
+      },
+      "fear": {
+        "v": -0.7,
+        "a": 0.8,
+        "d": -0.6,
+        "overrides": {},
+        "source": "P, CK"
+      },
+      "terror": {
+        "v": -0.9,
+        "a": 0.98,
+        "d": -0.9,
+        "overrides": {
+          "gaze": -0.8
+        },
+        "source": "P, M"
+      },
+      "distraction": {
+        "v": 0.0,
+        "a": 0.4,
+        "d": -0.1,
+        "overrides": {
+          "gaze": -0.3
+        },
+        "source": "P"
+      },
+      "surprise": {
+        "v": 0.1,
+        "a": 0.8,
+        "d": -0.2,
+        "overrides": {},
+        "source": "P, CK"
+      },
+      "amazement": {
+        "v": 0.4,
+        "a": 0.9,
+        "d": -0.2,
+        "overrides": {
+          "gaze": 0.8
+        },
+        "source": "P"
+      },
+      "pensiveness": {
+        "v": -0.3,
+        "a": 0.15,
+        "d": -0.2,
+        "overrides": {
+          "focus": -0.5
+        },
+        "source": "P"
+      },
+      "sadness": {
+        "v": -0.65,
+        "a": 0.25,
+        "d": -0.4,
+        "overrides": {
+          "focus": -0.3,
+          "heading": -0.6
+        },
+        "source": "P, CK"
+      },
+      "grief": {
+        "v": -0.9,
+        "a": 0.55,
+        "d": -0.7,
+        "overrides": {
+          "focus": -0.3,
+          "heading": -0.8
+        },
+        "source": "P"
+      },
+      "boredom": {
+        "v": -0.3,
+        "a": 0.05,
+        "d": 0.0,
+        "overrides": {
+          "gaze": -0.4
+        },
+        "source": "P, CK"
+      },
+      "disgust": {
+        "v": -0.7,
+        "a": 0.5,
+        "d": 0.3,
+        "overrides": {
+          "approach": -0.6
+        },
+        "source": "P, CK"
+      },
+      "loathing": {
+        "v": -0.9,
+        "a": 0.7,
+        "d": 0.4,
+        "overrides": {
+          "approach": -0.7,
+          "focus": 0.6
+        },
+        "source": "P"
+      },
+      "annoyance": {
+        "v": -0.4,
+        "a": 0.5,
+        "d": 0.3,
+        "overrides": {},
+        "source": "P"
+      },
+      "anger": {
+        "v": -0.65,
+        "a": 0.8,
+        "d": 0.6,
+        "overrides": {
+          "approach": 0.6,
+          "focus": 0.6
+        },
+        "source": "P, CK, M"
+      },
+      "rage": {
+        "v": -0.85,
+        "a": 0.98,
+        "d": 0.8,
+        "overrides": {
+          "approach": 0.9,
+          "focus": 0.7
+        },
+        "source": "P"
+      },
+      "interest": {
+        "v": 0.3,
+        "a": 0.45,
+        "d": 0.2,
+        "overrides": {
+          "approach": 0.4,
+          "gaze": 0.6
+        },
+        "source": "P, CK"
+      },
+      "anticipation": {
+        "v": 0.3,
+        "a": 0.6,
+        "d": 0.3,
+        "overrides": {
+          "heading": 0.3
+        },
+        "source": "P"
+      },
+      "vigilance": {
+        "v": 0.0,
+        "a": 0.75,
+        "d": 0.3,
+        "overrides": {
+          "gaze": 0.9,
+          "tremor": 0.1
+        },
+        "source": "P"
+      },
+      "love": {
+        "v": 0.85,
+        "a": 0.45,
+        "d": 0.2,
+        "overrides": {
+          "focus": 0.8,
+          "approach": 0.8
+        },
+        "source": "P1"
+      },
+      "submission": {
+        "v": -0.1,
+        "a": 0.35,
+        "d": -0.7,
+        "overrides": {
+          "heading": -0.4,
+          "focus": 0.4
+        },
+        "source": "P1"
+      },
+      "awe": {
+        "v": 0.4,
+        "a": 0.7,
+        "d": -0.5,
+        "overrides": {
+          "heading": 0.8,
+          "expansion": 0.5,
+          "gaze": 0.7,
+          "focus": 0.5
+        },
+        "source": "P1, CK"
+      },
+      "disapproval": {
+        "v": -0.4,
+        "a": 0.45,
+        "d": 0.1,
+        "overrides": {
+          "approach": -0.3,
+          "focus": 0.5
+        },
+        "source": "P1"
+      },
+      "remorse": {
+        "v": -0.7,
+        "a": 0.35,
+        "d": -0.5,
+        "overrides": {
+          "focus": -0.8,
+          "gaze": -0.5
+        },
+        "source": "P1"
+      },
+      "contempt": {
+        "v": -0.5,
+        "a": 0.4,
+        "d": 0.7,
+        "overrides": {
+          "approach": -0.2,
+          "gaze": -0.3,
+          "heading": 0.3,
+          "focus": 0.6
+        },
+        "source": "P1, SC"
+      },
+      "aggressiveness": {
+        "v": -0.3,
+        "a": 0.85,
+        "d": 0.7,
+        "overrides": {
+          "approach": 0.9,
+          "focus": 0.7
+        },
+        "source": "P1"
+      },
+      "optimism": {
+        "v": 0.6,
+        "a": 0.5,
+        "d": 0.4,
+        "overrides": {
+          "heading": 0.4
+        },
+        "source": "P1"
+      },
+      "guilt": {
+        "v": -0.6,
+        "a": 0.45,
+        "d": -0.5,
+        "overrides": {
+          "focus": -0.8,
+          "gaze": -0.6
+        },
+        "source": "P2, SC"
+      },
+      "curiosity": {
+        "v": 0.4,
+        "a": 0.6,
+        "d": 0.2,
+        "overrides": {
+          "approach": 0.6,
+          "gaze": 0.8
+        },
+        "source": "P2"
+      },
+      "despair": {
+        "v": -0.9,
+        "a": 0.35,
+        "d": -0.9,
+        "overrides": {
+          "heading": -0.9
+        },
+        "source": "P2"
+      },
+      "unbelief": {
+        "v": -0.2,
+        "a": 0.6,
+        "d": -0.1,
+        "overrides": {
+          "approach": -0.2
+        },
+        "source": "P2"
+      },
+      "envy": {
+        "v": -0.6,
+        "a": 0.55,
+        "d": -0.2,
+        "overrides": {
+          "focus": 0.7,
+          "gaze": 0.6,
+          "approach": 0.2
+        },
+        "source": "P2, SC"
+      },
+      "cynicism": {
+        "v": -0.4,
+        "a": 0.3,
+        "d": 0.4,
+        "overrides": {
+          "gaze": -0.2
+        },
+        "source": "P2"
+      },
+      "pride": {
+        "v": 0.7,
+        "a": 0.6,
+        "d": 0.8,
+        "overrides": {
+          "focus": -0.4,
+          "expansion": 0.9,
+          "heading": 0.6
+        },
+        "source": "P2, SC"
+      },
+      "hope": {
+        "v": 0.6,
+        "a": 0.45,
+        "d": 0.1,
+        "overrides": {
+          "heading": 0.5
+        },
+        "source": "P2"
+      },
+      "delight": {
+        "v": 0.85,
+        "a": 0.75,
+        "d": 0.3,
+        "overrides": {},
+        "source": "P3"
+      },
+      "sentimentality": {
+        "v": 0.2,
+        "a": 0.3,
+        "d": -0.2,
+        "overrides": {
+          "focus": -0.3
+        },
+        "source": "P3"
+      },
+      "shame": {
+        "v": -0.75,
+        "a": 0.5,
+        "d": -0.8,
+        "overrides": {
+          "focus": -0.9,
+          "gaze": -0.9,
+          "expansion": -0.9
+        },
+        "source": "P3, SC, M"
+      },
+      "outrage": {
+        "v": -0.75,
+        "a": 0.95,
+        "d": 0.6,
+        "overrides": {
+          "approach": 0.8,
+          "focus": 0.7
+        },
+        "source": "P3"
+      },
+      "pessimism": {
+        "v": -0.5,
+        "a": 0.3,
+        "d": -0.3,
+        "overrides": {
+          "heading": -0.4
+        },
+        "source": "P3"
+      },
+      "morbidness": {
+        "v": 0.1,
+        "a": 0.5,
+        "d": 0.2,
+        "overrides": {
+          "gaze": 0.4
+        },
+        "source": "P3"
+      },
+      "dominance": {
+        "v": 0.2,
+        "a": 0.6,
+        "d": 0.9,
+        "overrides": {
+          "expansion": 0.7,
+          "approach": 0.5
+        },
+        "source": "P3"
+      },
+      "anxiety": {
+        "v": -0.6,
+        "a": 0.75,
+        "d": -0.5,
+        "overrides": {
+          "tremor": 0.7
+        },
+        "source": "P3, CK"
+      },
+      "adoration": {
+        "v": 0.9,
+        "a": 0.5,
+        "d": 0.0,
+        "overrides": {
+          "focus": 0.9,
+          "approach": 0.8,
+          "gaze": 0.9
+        },
+        "source": "CK"
+      },
+      "aesthetic appreciation": {
+        "v": 0.7,
+        "a": 0.35,
+        "d": 0.1,
+        "overrides": {
+          "gaze": 0.5,
+          "heading": 0.3
+        },
+        "source": "CK"
+      },
+      "amusement": {
+        "v": 0.8,
+        "a": 0.65,
+        "d": 0.4,
+        "overrides": {},
+        "source": "CK"
+      },
+      "awkwardness": {
+        "v": -0.3,
+        "a": 0.55,
+        "d": -0.5,
+        "overrides": {
+          "focus": -0.5,
+          "gaze": -0.5
+        },
+        "source": "CK"
+      },
+      "calmness": {
+        "v": 0.5,
+        "a": 0.05,
+        "d": 0.3,
+        "overrides": {},
+        "source": "CK"
+      },
+      "confusion": {
+        "v": -0.2,
+        "a": 0.55,
+        "d": -0.4,
+        "overrides": {
+          "heading": 0.0
+        },
+        "source": "CK"
+      },
+      "craving": {
+        "v": 0.2,
+        "a": 0.75,
+        "d": -0.1,
+        "overrides": {
+          "approach": 0.9,
+          "focus": 0.6
+        },
+        "source": "CK"
+      },
+      "empathic pain": {
+        "v": -0.6,
+        "a": 0.55,
+        "d": -0.3,
+        "overrides": {
+          "focus": 0.8,
+          "approach": 0.3
+        },
+        "source": "CK"
+      },
+      "entrancement": {
+        "v": 0.5,
+        "a": 0.3,
+        "d": -0.4,
+        "overrides": {
+          "gaze": 0.9,
+          "tremor": 0.0
+        },
+        "source": "CK"
+      },
+      "excitement": {
+        "v": 0.75,
+        "a": 0.9,
+        "d": 0.4,
+        "overrides": {},
+        "source": "CK"
+      },
+      "horror": {
+        "v": -0.9,
+        "a": 0.9,
+        "d": -0.8,
+        "overrides": {
+          "approach": -1.0,
+          "gaze": 0.5
+        },
+        "source": "CK"
+      },
+      "nostalgia": {
+        "v": 0.2,
+        "a": 0.3,
+        "d": -0.1,
+        "overrides": {
+          "focus": -0.5,
+          "gaze": -0.4
+        },
+        "source": "CK, SC"
+      },
+      "relief": {
+        "v": 0.6,
+        "a": 0.25,
+        "d": 0.3,
+        "overrides": {
+          "expansion": 0.5
+        },
+        "source": "CK"
+      },
+      "romance": {
+        "v": 0.8,
+        "a": 0.5,
+        "d": 0.1,
+        "overrides": {
+          "focus": 0.8,
+          "approach": 0.7,
+          "gaze": 0.8
+        },
+        "source": "CK"
+      },
+      "satisfaction": {
+        "v": 0.7,
+        "a": 0.3,
+        "d": 0.5,
+        "overrides": {},
+        "source": "CK"
+      },
+      "sexual desire": {
+        "v": 0.6,
+        "a": 0.8,
+        "d": 0.3,
+        "overrides": {
+          "approach": 0.9,
+          "gaze": 0.9,
+          "expansion": 0.5,
+          "focus": 0.6
+        },
+        "source": "CK, M"
+      },
+      "embarrassment": {
+        "v": -0.4,
+        "a": 0.6,
+        "d": -0.5,
+        "overrides": {
+          "focus": -0.6,
+          "gaze": -0.7
+        },
+        "source": "SC"
+      },
+      "humiliation": {
+        "v": -0.85,
+        "a": 0.65,
+        "d": -0.9,
+        "overrides": {
+          "focus": -0.7,
+          "gaze": -0.9,
+          "expansion": -0.8
+        },
+        "source": "SC"
+      },
+      "jealousy": {
+        "v": -0.6,
+        "a": 0.75,
+        "d": 0.1,
+        "overrides": {
+          "focus": 0.8,
+          "approach": 0.4,
+          "gaze": 0.8,
+          "tremor": 0.5
+        },
+        "source": "SC"
+      },
+      "longing": {
+        "v": -0.1,
+        "a": 0.45,
+        "d": -0.3,
+        "overrides": {
+          "focus": 0.6,
+          "approach": 0.5,
+          "gaze": 0.6
+        },
+        "source": "SC, M"
+      },
+      "tenderness": {
+        "v": 0.7,
+        "a": 0.25,
+        "d": 0.1,
+        "overrides": {
+          "focus": 0.9,
+          "approach": 0.6,
+          "expansion": 0.3
+        },
+        "source": "SC"
+      },
+      "gratitude": {
+        "v": 0.75,
+        "a": 0.35,
+        "d": -0.1,
+        "overrides": {
+          "focus": 0.8,
+          "gaze": 0.7
+        },
+        "source": "SC"
+      },
+      "compassion": {
+        "v": 0.3,
+        "a": 0.4,
+        "d": 0.2,
+        "overrides": {
+          "focus": 0.9,
+          "approach": 0.6
+        },
+        "source": "SC"
+      },
+      "loneliness": {
+        "v": -0.6,
+        "a": 0.2,
+        "d": -0.5,
+        "overrides": {
+          "focus": 0.3,
+          "gaze": 0.2,
+          "approach": 0.1
+        },
+        "source": "SC"
+      },
+      "resentment": {
+        "v": -0.6,
+        "a": 0.5,
+        "d": 0.0,
+        "overrides": {
+          "focus": 0.6,
+          "approach": -0.2,
+          "gaze": 0.5
+        },
+        "source": "SC"
+      },
+      "schadenfreude": {
+        "v": 0.4,
+        "a": 0.5,
+        "d": 0.5,
+        "overrides": {
+          "focus": 0.6,
+          "approach": -0.1
+        },
+        "source": "SC"
+      },
+      "hubris": {
+        "v": 0.6,
+        "a": 0.7,
+        "d": 0.95,
+        "overrides": {
+          "expansion": 1.0,
+          "heading": 0.7,
+          "gaze": -0.2
+        },
+        "source": "SC"
+      },
+      "defiance": {
+        "v": -0.2,
+        "a": 0.7,
+        "d": 0.8,
+        "overrides": {
+          "approach": 0.4,
+          "gaze": 0.9,
+          "focus": 0.7
+        },
+        "source": "SC"
+      },
+      "devotion": {
+        "v": 0.7,
+        "a": 0.35,
+        "d": -0.4,
+        "overrides": {
+          "focus": 0.9,
+          "heading": 0.6,
+          "gaze": 0.6
+        },
+        "source": "SC"
+      },
+      "dread": {
+        "v": -0.7,
+        "a": 0.55,
+        "d": -0.7,
+        "overrides": {
+          "gaze": -0.4
+        },
+        "source": "SC"
+      },
+      "panic": {
+        "v": -0.85,
+        "a": 1.0,
+        "d": -0.9,
+        "overrides": {
+          "approach": -0.9
+        },
+        "source": "SC"
+      },
+      "melancholy": {
+        "v": -0.4,
+        "a": 0.15,
+        "d": -0.3,
+        "overrides": {
+          "focus": -0.4,
+          "heading": -0.4
+        },
+        "source": "SC"
+      },
+      "rapture": {
+        "v": 0.95,
+        "a": 0.85,
+        "d": -0.3,
+        "overrides": {
+          "heading": 0.9,
+          "expansion": 0.8
+        },
+        "source": "SC"
+      },
+      "thrill": {
+        "v": 0.3,
+        "a": 0.95,
+        "d": -0.3,
+        "overrides": {
+          "approach": 0.5
+        },
+        "source": "SC"
+      },
+      "pain (anguish)": {
+        "v": -0.85,
+        "a": 0.7,
+        "d": -0.6,
+        "overrides": {
+          "focus": -0.6
+        },
+        "source": "M"
+      },
+      "contentment": {
+        "v": 0.65,
+        "a": 0.15,
+        "d": 0.4,
+        "overrides": {},
+        "source": "M"
+      },
+      "tension": {
+        "v": -0.2,
+        "a": 0.6,
+        "d": 0.0,
+        "overrides": {
+          "expansion": -0.5,
+          "tremor": 0.3
+        },
+        "source": "M"
+      },
+      "emptiness": {
+        "v": -0.4,
+        "a": 0.05,
+        "d": -0.6,
+        "overrides": {
+          "expansion": -0.2,
+          "gaze": 0.0
+        },
+        "source": "M"
+      },
+      "reverence": {
+        "v": 0.5,
+        "a": 0.3,
+        "d": -0.5,
+        "overrides": {
+          "heading": 0.8,
+          "focus": 0.6
+        },
+        "source": "M"
+      },
+      "numbness": {
+        "v": -0.2,
+        "a": 0.02,
+        "d": -0.3,
+        "overrides": {
+          "tremor": 0.0,
+          "gaze": -0.2
+        },
+        "source": "M"
+      },
+      "calm": {
+        "v": 0.2,
+        "a": 0.15,
+        "d": 0.1,
+        "overrides": {},
+        "source": "M"
+      }
+    },
+    "mixed_states": {
+      "bittersweet": {
+        "joy": 0.5,
+        "sadness": 0.5
+      },
+      "ambivalence": {
+        "trust": 0.5,
+        "disgust": 0.5
+      },
+      "frozenness": {
+        "fear": 0.5,
+        "anger": 0.5
+      },
+      "love-hate": {
+        "love": 0.5,
+        "loathing": 0.5
+      },
+      "guilty pleasure": {
+        "delight": 0.6,
+        "guilt": 0.4
+      },
+      "saudade": {
+        "longing": 0.5,
+        "nostalgia": 0.3,
+        "sadness": 0.2
+      },
+      "vertigo": {
+        "thrill": 0.5,
+        "terror": 0.3,
+        "rapture": 0.2
+      },
+      "wistfulness": {
+        "nostalgia": 0.6,
+        "tenderness": 0.4
+      },
+      "triumph with shame": {
+        "pride": 0.6,
+        "shame": 0.4
+      },
+      "anxious desire": {
+        "sexual desire": 0.6,
+        "anxiety": 0.4
+      }
+    },
+    "presets": {
+      "pain (anguish)": {
+        "level": "P (section 4)",
+        "status": "proposed",
+        "basis": "identity disturbance, affective instability, emptiness, network centrality, compensation, regression, polarity gap, face, stage spread"
+      },
+      "ecstasy": {
+        "level": "0.30·turb + 0.25·vert + 0.20·des + 0.15·ec + 0.10·ds_high (ds_high h+ 1, h 0.5)",
+        "status": "proposed",
+        "basis": "borderline.md:29 storms \"feverishly embraced\"; :35 \"the catastrophic feels enlivening\"; pas.md:221"
+      },
+      "terror": {
+        "level": "0.25·dsm1 + 0.20·dsm9 + 0.20·st_anx + 0.15·st_ptsd + 0.10·f8 + 0.10·f15",
+        "status": "proposed",
+        "basis": "borderline.md:45, :56, :140-141, :192-193"
+      },
+      "contentment": {
+        "level": "settle",
+        "status": "proposed",
+        "basis": "section 4"
+      },
+      "tension": {
+        "level": "T",
+        "status": "sourced",
+        "basis": "pas.md:238"
+      },
+      "anger": {
+        "level": "A",
+        "status": "sourced",
+        "basis": "borderline.md:55, :68, :143"
+      },
+      "emptiness": {
+        "level": "0.5·dsm7 + 0.3·fullempty + 0.2·f5",
+        "status": "sourced",
+        "basis": "borderline.md:33, :54, :143"
+      },
+      "longing": {
+        "level": "0.40·dsm1 + 0.25·f15 + 0.20·soir_want + 0.15·f12",
+        "status": "proposed",
+        "basis": "borderline.md:45, :141-144"
+      },
+      "shame": {
+        "level": "0.6·nsc + 0.4·f2",
+        "status": "sourced",
+        "basis": "borderline.md:101-102, :140"
+      },
+      "reverence": {
+        "level": "high_stage · (1 − face_neg) · (1 − 0.5·A)",
+        "status": "proposed",
+        "basis": "anima-animus.md:95-96, :107-108"
+      },
+      "sexual desire": {
+        "level": "0.5·des + 0.3·att + 0.2·beh",
+        "status": "proposed",
+        "basis": "soi-r.md:11-13"
+      },
+      "numbness": {
+        "level": "0.7·max(dsm9, st_dis) + 0.3·screen",
+        "status": "sourced",
+        "basis": "borderline.md:34, :56"
+      },
+      "calm": {
+        "level": "0.05",
+        "status": "proposed",
+        "basis": "—"
+      }
+    },
+    "person_gates": {
+      "E-I compensation": {
+        "applies_to": "emotions on the primitive pole's side (E: focus > 0; I: focus < 0)",
+        "effect": "g × (1 − 0.5·rep_ei)",
+        "status_basis": "sourced relation: pas.md:28 compensation runs toward the opposite pole; :240 repression"
+      },
+      "R-F arousal ceiling": {
+        "applies_to": "every emotion",
+        "effect": "a ≤ a_max = 0.7 + 0.3·(rf_pole + 1)/2; excess × 2 added to tremor",
+        "status_basis": "sourced: pas.md:22 narrow, insulated vs broad, sensitive reactivity"
+      },
+      "A-U display style": {
+        "applies_to": "every emotion",
+        "effect": "overt = clamp(0.3 + 0.4·(au_pole + 1)/2 + 0.3·mod_au − 0.5·screen − 0.3·comp_au): ≥ 0.6 overt (full amplitude); 0.3-0.6 masked (amplitude × (0.5 + 0.5·overt), shown under the mask shell); < 0.3 suppressed (amplitude × 0.3)",
+        "status_basis": "proposed; pas.md:23 role-playing adaptability; borderline.md:34"
+      },
+      "QCAE warmth": {
+        "applies_to": "focus > 0.4 and v > 0 (love, tenderness, compassion, adoration, romance, desire)",
+        "effect": "g × (0.4 + 0.6·aff); the leak resolves as interest (approach and gaze kept, warmth lost)",
+        "status_basis": "sourced reading: OBJECTIVE:231"
+      },
+      "QCAE flooding": {
+        "applies_to": "focus > 0.4 and v < 0",
+        "effect": "k × (1 + 0.5·flood): the other's distress taken on as one's own",
+        "status_basis": "sourced reading: OBJECTIVE:235; borderline.md:172"
+      },
+      "Negative face": {
+        "applies_to": "focus > 0.4 and v > 0.3",
+        "effect": "d + 0.4·face_neg, approach + 0.3·face_neg, smooth − 0.3·face_neg: love grips, desire seizes",
+        "status_basis": "sourced: anima-animus.md:115-117"
+      },
+      "Splitting": {
+        "applies_to": "",
+        "effect": "v",
+        "status_basis": "> 0.5 and focus > 0.3"
+      },
+      "Emptiness": {
+        "applies_to": "v > 0",
+        "effect": "τ_down × (1 − 0.6·dsm7); hollow shows while it fades",
+        "status_basis": "sourced: borderline.md:54"
+      },
+      "Escalation": {
+        "applies_to": "v < −0.3, d > 0.2, a > 0.5",
+        "effect": "drifts toward rage at 0.1·dsm8 per s",
+        "status_basis": "sourced: borderline.md:55"
+      },
+      "Turbulence": {
+        "applies_to": "every emotion",
+        "effect": "a + 0.2·turb",
+        "status_basis": "sourced: borderline.md:29"
+      },
+      "Social relatedness": {
+        "applies_to": "every emotion",
+        "effect": "gaze × (1 − 0.7·sr): felt fully, not aimed at the viewer",
+        "status_basis": "proposed"
+      },
+      "Language": {
+        "applies_to": "every emotion",
+        "effect": "onset delayed 0.2-0.6·idiom s, off the phrase",
+        "status_basis": "proposed"
+      },
+      "Breakthrough": {
+        "applies_to": "regress(t) > 0.6",
+        "effect": "every gate set to 1 for the event",
+        "status_basis": "sourced: pas.md:29; OBJECTIVE:123-124"
+      }
+    },
+    "demeanour_regions": {
+      "sultry": {
+        "v": 0.5,
+        "a": 0.45,
+        "d": 0.3,
+        "nearest": "sexual desire, romance"
+      },
+      "overtly sexually aggressive": {
+        "v": 0.2,
+        "a": 0.85,
+        "d": 0.8,
+        "nearest": "sexual desire, aggressiveness, dominance"
+      },
+      "withdrawn": {
+        "v": -0.3,
+        "a": 0.15,
+        "d": -0.4,
+        "nearest": "melancholy, loneliness"
+      },
+      "radiant": {
+        "v": 0.8,
+        "a": 0.5,
+        "d": 0.4,
+        "nearest": "joy, optimism"
+      },
+      "predatory": {
+        "v": 0.1,
+        "a": 0.55,
+        "d": 0.8,
+        "nearest": "dominance, schadenfreude"
+      },
+      "devotional": {
+        "v": 0.7,
+        "a": 0.35,
+        "d": -0.4,
+        "nearest": "devotion, reverence"
+      },
+      "brittle": {
+        "v": -0.4,
+        "a": 0.65,
+        "d": -0.5,
+        "nearest": "anxiety, tension"
+      },
+      "playful": {
+        "v": 0.8,
+        "a": 0.7,
+        "d": 0.3,
+        "nearest": "amusement, delight"
+      },
+      "dissociated": {
+        "v": -0.2,
+        "a": 0.05,
+        "d": -0.4,
+        "nearest": "numbness, emptiness"
+      },
+      "imperious": {
+        "v": 0.3,
+        "a": 0.4,
+        "d": 0.95,
+        "nearest": "pride, hubris, contempt"
+      },
+      "clinging": {
+        "v": -0.3,
+        "a": 0.6,
+        "d": -0.5,
+        "nearest": "longing, anxiety"
+      },
+      "tempestuous": {
+        "v": -0.2,
+        "a": 0.95,
+        "d": 0.1,
+        "nearest": "thrill, outrage"
+      },
+      "austere": {
+        "v": 0.1,
+        "a": 0.1,
+        "d": 0.4,
+        "nearest": "calmness, serenity"
+      },
+      "haunted": {
+        "v": -0.6,
+        "a": 0.6,
+        "d": -0.6,
+        "nearest": "dread, fear"
+      },
+      "mercurial": {
+        "v": 0.4,
+        "a": 0.7,
+        "d": 0.2,
+        "nearest": "curiosity, surprise"
+      },
+      "daredevil": {
+        "v": 0.4,
+        "a": 0.9,
+        "d": 0.0,
+        "nearest": "thrill, excitement"
+      },
+      "melancholic": {
+        "v": -0.5,
+        "a": 0.15,
+        "d": -0.4,
+        "nearest": "melancholy, sadness"
+      },
+      "tender": {
+        "v": 0.7,
+        "a": 0.25,
+        "d": 0.1,
+        "nearest": "tenderness, compassion"
+      },
+      "feral": {
+        "v": -0.1,
+        "a": 0.85,
+        "d": 0.4,
+        "nearest": "aggressiveness, craving"
+      },
+      "oracular": {
+        "v": 0.4,
+        "a": 0.2,
+        "d": 0.3,
+        "nearest": "awe, serenity"
+      },
+      "masked": {
+        "v": 0.0,
+        "a": 0.2,
+        "d": 0.3,
+        "nearest": "calm, cynicism"
+      },
+      "wounded-seductive": {
+        "v": -0.1,
+        "a": 0.6,
+        "d": -0.2,
+        "nearest": "anxious desire, longing"
+      }
+    },
+    "membership": {
+      "hi(x)": "smoothstep(0.55, 0.80, x)",
+      "lo(x)": "1 - smoothstep(0.20, 0.45, x)",
+      "[key in set]": "1 if the symbol or categorical is in the set, else 0",
+      "missing input": "term = 0",
+      "normalise": "keep rules with weight > 0.05, normalise to sum 1, keep top 3; none -> unformed"
+    },
+    "definition_stages": {
+      "0.00-0.25": "point haze",
+      "0.25-0.50": "smeared silhouette (persistent afterimage)",
+      "0.50-0.80": "low-poly form, vertices snapping",
+      "0.80-1.00": "detail; qualities at full strength"
+    }
+  }
+}

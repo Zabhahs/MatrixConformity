@@ -1,0 +1,256 @@
+{
+  "schema_version": "1",
+  "snapshot_id": "snap-jyotish-only-2026-12-10",
+  "previous_snapshot_id": null,
+  "subject_id": "A",
+  "as_of": "2026-12-10",
+  "note": "Jyotish values are the real engine run abridged in docs/index/jyotish-and-tools.md A5 (positions cut to the four points printed there). Observation metadata is added for the visualizer; the engine does not emit it today.",
+  "modules": {
+    "jyotish": {
+      "observation": {
+        "observation_id": "obs-jy-1",
+        "instrument": "jyotish.py",
+        "instrument_version": "repo",
+        "observed_at": "2026-12-10T00:00:00Z",
+        "confidence": 0.925,
+        "retake_count": 0,
+        "rater": "computed",
+        "source": "engine",
+        "items_answered": 5,
+        "items_total": 5,
+        "birth_time_uncertainty_min": 15,
+        "birth_time_sources": 1,
+        "as_of": "2026-12-10",
+        "ayanamsa": "Lahiri"
+      },
+      "values": {
+        "jyotish.lagna": "Meena",
+        "jyotish.moon_sign": "Kumbha",
+        "jyotish.janma_nakshatra": "Shatabhisha",
+        "jyotish.positions.Sun": {
+          "lon": 257.4334,
+          "sign_pos": "Dhanu 17°26'",
+          "nakshatra": "PurvaAshadha",
+          "pada": 2,
+          "retro": false
+        },
+        "jyotish.positions.Moon": {
+          "lon": 314.0481,
+          "sign_pos": "Kumbha 14°02'",
+          "nakshatra": "Shatabhisha",
+          "pada": 3,
+          "retro": false
+        },
+        "jyotish.positions.Asc": {
+          "lon": 354.4883,
+          "sign_pos": "Meena 24°29'",
+          "nakshatra": "Revati",
+          "pada": 3,
+          "retro": false
+        },
+        "jyotish.positions.KetuMean": {
+          "lon": 114.6966,
+          "sign_pos": "Karka 24°41'",
+          "nakshatra": "Ashlesha",
+          "pada": 3,
+          "retro": false
+        },
+        "jyotish.mahadasha": "Saturn",
+        "jyotish.antardasha": "Mars",
+        "jyotish.pratyantardasha": "Saturn",
+        "jyotish.sade_sati_phase": "setting (2nd)",
+        "jyotish.dhaiya": "none"
+      },
+      "extra": {
+        "birth_local": "1990-01-01 12:00 America/Los_Angeles",
+        "birth_utc": "1990-01-01T20:00:00",
+        "lat": 47.6,
+        "lon": -122.3,
+        "ayanamsa": "Lahiri",
+        "ayanamsa_deg": 23.7174,
+        "dasha_balance_at_birth": "Rahu 8.035y",
+        "current": {
+          "as_of": "2026-12-10",
+          "mahadasha": "Saturn",
+          "antardasha": "Mars",
+          "pratyantardasha": "Saturn",
+          "label": "Saturn–Mars–Saturn",
+          "pratyantardasha_window": [
+            "2026-12-04",
+            "2027-02-06"
+          ]
+        },
+        "sade_sati_cycles": [
+          {
+            "start": "1990-03-21",
+            "end": "1998-04-17"
+          },
+          {
+            "start": "2020-01-24",
+            "end": "2028-02-23"
+          },
+          {
+            "start": "2049-03-06",
+            "end": "2057-04-07"
+          },
+          {
+            "start": "2079-01-14",
+            "end": null
+          }
+        ],
+        "saturn_status_now": "setting (2nd)"
+      }
+    },
+    "symbol": {
+      "observation": {
+        "observation_id": "obs-symbol-2026-12-10",
+        "instrument": "symbol bindings (resolver step 2)",
+        "observed_at": "2026-12-10T00:00:00Z",
+        "confidence": 1.0,
+        "retake_count": 0,
+        "rater": "computed",
+        "source": "computed"
+      },
+      "values": {
+        "symbol.active": [
+          {
+            "id": "nigredo",
+            "via": {
+              "dimension": "jyotish.mahadasha",
+              "condition": "Saturn"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "albedo",
+            "via": {
+              "dimension": "jyotish.sade_sati_phase",
+              "condition": "setting (2nd)"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "sol",
+            "via": {
+              "dimension": "jyotish.positions.Sun",
+              "condition": "the graha's position"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "luna",
+            "via": {
+              "dimension": "jyotish.positions.Moon",
+              "condition": "the graha's position"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "luna",
+            "via": {
+              "dimension": "jyotish.moon_sign",
+              "condition": "any"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "metal_lead",
+            "via": {
+              "dimension": "jyotish.mahadasha",
+              "condition": "Saturn"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "metal_lead",
+            "via": {
+              "dimension": "jyotish.sade_sati_phase",
+              "condition": "rising (12th), peak (1st) or setting (2nd)"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "metal_iron",
+            "via": {
+              "dimension": "jyotish.antardasha",
+              "condition": "Mars"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "metal_gold",
+            "via": {
+              "dimension": "jyotish.positions.Sun",
+              "condition": "the graha's position"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "metal_silver",
+            "via": {
+              "dimension": "jyotish.positions.Moon",
+              "condition": "the graha's position"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "planet_saturn",
+            "via": {
+              "dimension": "jyotish.mahadasha",
+              "condition": "Saturn"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "planet_saturn",
+            "via": {
+              "dimension": "jyotish.sade_sati_phase",
+              "condition": "rising (12th), peak (1st) or setting (2nd)"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "as_above_so_below",
+            "via": {
+              "dimension": "jyotish.positions.*",
+              "condition": "any"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "senex",
+            "via": {
+              "dimension": "jyotish.mahadasha",
+              "condition": "Saturn"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "senex",
+            "via": {
+              "dimension": "jyotish.sade_sati_phase",
+              "condition": "rising (12th), peak (1st) or setting (2nd)"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "dante_heaven_mars",
+            "via": {
+              "dimension": "jyotish.antardasha",
+              "condition": "Mars"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "dante_heaven_saturn",
+            "via": {
+              "dimension": "jyotish.mahadasha",
+              "condition": "Saturn"
+            },
+            "status": "proposed"
+          }
+        ]
+      }
+    }
+  }
+}

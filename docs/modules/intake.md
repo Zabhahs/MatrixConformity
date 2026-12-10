@@ -86,7 +86,7 @@ reactions without a user list).
 | `id` | stable message id, `m_` + 16 hex (SHA-1 of source, conversation, UTC time, identity, kind, text, reaction, target); identical records at the same instant get `-2`, `-3` … in file order |
 | `pos` | 1-based position in this log |
 | `conversation` | opaque conversation id `c_` + 10 hex (the raw label is in the index and `source.json`) |
-| `kind` | `message`, `reaction` or `system` |
+| `kind` | `message`, `reaction`, `system`, or `entry` (a journal entry or blog post, §9) |
 | `ts_utc` | UTC time, `2023-11-05T06:10:00Z` (milliseconds kept when the source has them) |
 | `local` | original local wall time with its offset, `2023-11-05T01:10:00-05:00` |
 | `tz` | IANA zone (`America/New_York`) or, when only an offset is known, `+02:00` |
@@ -251,16 +251,17 @@ Time cells in generic sources: epoch seconds / milliseconds / microseconds, ISO-
 
 | subcommand | purpose and options |
 |---|---|
-| `ingest PATH… [--source NAME] [--adapter A] [--tz ZONE] [--date-order auto\|dmy\|mdy\|ymd] [--fix-mojibake auto\|off] [--conversation NAME] [--col-* …] [--delimiter D] [--time-format F] [--sep RX] [--line-regex RX]` | stream files/directories into the index and per-speaker logs; prints the source summary |
+| `ingest PATH… [--source NAME] [--adapter A] [--tz ZONE] [--date-order auto\|dmy\|mdy\|ymd] [--fix-mojibake auto\|off] [--conversation NAME] [--col-* …] [--delimiter D] [--time-format F] [--sep RX] [--line-regex RX] [--author NAME] [--only-author NAME] [--include-drafts] [--post-types post,page] [--entry-split auto\|file\|date] [--col-title KEY]` | stream files/directories into the index and per-speaker logs; prints the source summary (with `skipped` counts when entries were left out). The last six options are for journal entries and blog posts (§9) |
 | `actors list` / `actors apply MAP` / `actors show` | list identities per source with counts and mapped actor; apply a map (stored and re-applied after later ingests); show the stored map |
 | `resolve [-o FILE] [--format yaml\|json] [--window S] [--min-shared N]` | propose an actor map with evidence |
-| `synthesize --actors a,b [--map MAP] [--name N] [--dedup-window S] [--gap-days D] [--conversations shared\|all] [--prefer src1,src2] [--sources s1,s2] [-o DIR]` | merged sequence + report. `shared` (default) takes conversations in which at least two of the chosen actors speak (any conversation of the actor when one actor is chosen); `all` takes every conversation of the chosen actors |
+| `synthesize --actors a,b [--map MAP] [--name N] [--dedup-window S] [--gap-days D] [--conversations shared\|all] [--prefer src1,src2] [--sources s1,s2] [--entries include\|exclude\|only] [-o DIR]` | merged sequence + report. `shared` (default) takes conversations in which at least two of the chosen actors speak (any conversation of the actor when one actor is chosen); `all` takes every conversation of the chosen actors |
 | `flag --name N [--note T] (--id ID \| --from-id ID --to-id ID \| --source S --speaker SP --from-time T --to-time T [--tz Z])` | attach a flag; an id range must lie in one speaker log; naive times use `--tz` |
 | `flag --list [--name N]` | list flags |
 | `context (--flag F \| --id ID) [-n N \| --minutes T] [--scope conversation\|source\|all] [--json]` | the surrounding exchange from all speakers, N messages (default 10) or T minutes either side of the flagged span, in `seq` order; flagged lines are marked `>>` |
 | `mine --name N -o FILE [-n N \| --minutes T] [--scope …] [--format text\|jsonl]` | every flag of a name with its context window, one file |
-| `export-analysis (--synth NAME\|PATH \| --log SPEAKER.jsonl [--actor-name A]) -o DIR [--only-actor A] [--budget 235000] [--day-offset 5] [--seed 0] [--sample N]` | analysis reader chunks + manifest |
+| `export-analysis (--synth NAME\|PATH \| --log SPEAKER.jsonl [--actor-name A]) -o DIR [--only-actor A] [--budget 235000] [--day-offset 5] [--seed 0] [--sample N] [--entry-breaks space\|slash\|pipe]` | analysis reader chunks + manifest |
 | `stats [--source S]` | records, kinds, conversations, speakers per source; flags; actors |
+| `stats --journal [--source S] [--actor A]` | the `journal.*` profile per writer (§9.7) |
 
 Examples:
 
@@ -297,7 +298,10 @@ offset handling, mojibake repair, surrogate-pair emoji, per-speaker separation, 
 id range / time range, context and mine, actor-map parsing and resolve, cross-source
 de-duplication with provenance and source preference, gap/overlap reports, the export format
 (budget, day offset, balanced labels, oversized messages, per-speaker export, sampling),
-byte-identical determinism and both entry points. `test_large.py` generates a 200,000-message
+byte-identical determinism and both entry points. `test_journal.py` covers the journal and blog
+adapters (§9): every format, the date fallbacks, quoted material and comments, long-entry
+splitting, combined chat + journal synthesis, `stats --journal` and bounded memory on a generated
+dated log and WordPress export. `test_large.py` generates a 200,000-message
 WhatsApp file (ingest throughput) and a 200,000-message Facebook JSON (streaming parse with
 bounded traced memory). Scratch output goes to `tests/tmp/` (git-ignored).
 
@@ -315,3 +319,159 @@ bounded traced memory). Scratch output goes to `tests/tmp/` (git-ignored).
 - "full coverage (default, no sampling)": every message is exported unless `--sample N` is given.
 - Reactions render on their target's line; reactions whose target is outside the export are
   counted in the manifest as `reactions_unrendered`.
+
+## 9. Journal entries and blog posts
+
+Long-form first-person writing by the subject (journal entries, blog posts) is ingested through the
+same `ingest` command and lands in the same store, logs, index and sequences as chats.
+Full reference with file:line: `docs/index/intake-journal.md`.
+
+### 9.1 Record model
+
+An entry is a normalized record of kind `entry`. The writer is the single speaker (`identity`),
+the journal or blog is the conversation, and the text keeps its paragraph structure (paragraphs
+separated by one blank line, line breaks inside a paragraph kept). Because it is an ordinary
+record, per-speaker logs, the index, flags, `context`, `mine`, the actor map, `synthesize` and
+`export-analysis` work on entries as they do on messages.
+
+| field | for an entry |
+|---|---|
+| `identity` | `--author` if given; else the source's own author field (front matter `author`, WordPress `dc:creator`, RSS `dc:creator`/`author`, Atom `author/name`, HTML `meta name=author`, JSON `author`); else `Me` |
+| `display` | WordPress: the author's display name from `wp:author` when it differs from the login |
+| `conversation` | the journal or blog: `--conversation`; else Markdown/text/HTML: the directory named on the command line (a named file: its own directory); WordPress/RSS: the channel title; Atom: the feed title; Day One and JSON: the file name |
+| `text` | the entry body; quoted material is kept, every quoted line prefixed `> ` per quote level |
+| `attachments` | image sources in HTML content; Day One moments (`dayone-moment:<id>`) and photos |
+| `native_id` | file path relative to the input directory (`log.txt#2` for the second entry of a dated log); WordPress post id; RSS guid; Atom id; Day One uuid; JSON id |
+| `time_inferred` | true when the source gives no time of day (date only) or the date is the file modification time |
+| `meta` | `title`, `url`, `date_from` (where the date came from: `front_matter`, `filename`, `filename+date_line`, `date_line`, `mtime`, `html`, `post_date_gmt`, `post_date`, `pubDate`, `dc:date`, `published`, `updated`, `creationDate`, or the JSON key), `date_only`, `date_line` (the raw date line), `source_author`, `status`, `post_type`, `tags`, `file`, `content_from` (feeds: `content:encoded`, `description`, `content`, `summary`), `paragraphs`, `quoted_paragraphs`, `html_scope`, `place`, `starred`, `uuid` |
+
+A date without a time of day is placed at 12:00 local time (so the export's day offset keeps it
+in its own day) with `meta.date_only` and `time_inferred`.
+
+### 9.2 Formats and detection
+
+| adapter | reads | detected when |
+|---|---|---|
+| `journal` | Markdown / plain text, one entry per file; a file that is a dated log (first content line is a date line, and at least one more date line follows after a blank line) gives one entry per date line (`--entry-split auto`; `file` = always one entry, `date` = split at every date line). Front matter (YAML `---` or TOML `+++`): `title`, `date`/`published`/`created`, `author`, `tags`/`categories`, `draft`, `published: false`, `status`, `url`/`permalink`. A leading `# Title` heading becomes the title. | `.md .markdown .mdown .mkd` named on the command line; in a walked directory, and for `.txt .text` and extension-less files (after the chat sniffers), only with a date signal: front matter, a date in the file name, or a date line among the first three non-blank lines |
+| `html` | a saved article page: the first `<article>`, else `<main>`, else `<body>`; title from `<h1>`, `og:title`, `<title>`; date from `<time datetime>`, `article:published_time`, date metas; URL from `rel=canonical`/`og:url` | `.html .htm .xhtml` named on the command line; in a walked directory only with an article signal (`<article`, `article:published_time`, `<time `, `h-entry`/`hentry`, `articleBody`, `og:type` article) |
+| `wordpress` | WordPress export (WXR): items of type `post` (`--post-types` widens) with status `publish` (`--include-drafts` takes every status); `content:encoded` (with or without `<p>` tags); time from `wp:post_date_gmt` with the offset of `wp:post_date`, else `wp:post_date` in `--tz` (drafts), else `pubDate`; categories → `meta.tags` | `.xml .rss .atom` containing `<rss` and the `wordpress.org/export` namespace |
+| `rss` | RSS 2.0 / 1.0 items: `content:encoded`, else `description`; `pubDate` or `dc:date` | `<rss` (or `<rdf:RDF` with the RSS namespace), not WordPress |
+| `atom` | Atom entries: `content` (`html`, `xhtml` or text), else `summary`; `published`, else `updated`; `app:draft` | `<feed` with the Atom namespace |
+| `dayone` | Day One JSON export `entries[]`: `creationDate` (UTC) rendered in the entry's `timeZone`; Markdown text with Day One's backslash escapes removed; a leading `# ` line is the title; `tags`, `starred`, `location.placeName` | `.json` containing `"entries"` and `"creationDate"` (after the chat JSON sniffers) |
+| `journal-json` | JSON (top-level array, or an array under `entries`/`posts`/`items`/`data`/`articles`) or JSONL of objects with a date, optional title and a text; keys guessed (`date_gmt`, `date`, `created`, `created_at`, `published`, `pubDate`, `timestamp` …; `title`/`subject`/`headline`; `text`/`content`/`body`/`entry`/`markdown`/`html`; `url`/`link`; `author`; `id`/`uuid`/`guid`/`slug`) or set with `--col-time --col-title --col-text --col-id --col-speaker`; WordPress REST objects (`{"rendered": …}`, `date_gmt`) read directly; HTML text converted; `status`/`draft` honoured | `.json` with a date key and a text key in the first 64 KiB (after the chat and Day One sniffers); `.jsonl`/`.ndjson` whose first object has a date key and a text key and either a `title` or no speaker key, when no chat column flags are given (else the chat `jsonl` reader) |
+
+Dates written in text (front matter, date lines, JSON values): ISO `2023-11-04[ 21:40[:00][±hh:mm]]`,
+`2023/11/04`, `2023.11.04`, `04/11/2023` and `04.11.2023` (`--date-order dmy|mdy`; `auto` = day
+first if the first field is above 12, month first if the second is, else month first for `/` and
+day first for `.`), `November 4, 2023`, `Nov 4th 2023`, `4 November 2023`, `4th of Nov, 2023`, with
+an optional weekday and time (`21:40`, `9:40 pm`, `at 9:40 PM`); RFC 822 (`Sun, 05 Nov 2023 15:00:00
++0000`). A date line may be a Markdown heading, emphasised, or `Date: …`; a heading `## <date> - <title>`
+also gives the title. File names: `2023-11-04-title.md`, `20231104.txt`, `2023_11_04 2140.md`.
+
+Date order for Markdown/text: front matter date, else the file name date (when the leading date
+line has the same date and a time, the time is taken from it), else a leading date line, else the
+file modification time (`meta.date_from = "mtime"`, `time_inferred`).
+
+### 9.3 Authorship: quoted material and comments
+
+- Comments are not read: WordPress `wp:comment` elements, HTML elements whose id or class names a
+  comment section (`comments`, `comment-list`, `respond`, `disqus_thread` …), RSS/Atom items whose
+  link has `#comment-`, and Atom entries with `thr:in-reply-to`. The ingest summary counts them
+  under `skipped`.
+- Quoted material stays readable in place and is marked: `<blockquote>`, reblog and embed
+  containers (class names with `reblog`, `twitter-tweet`, `instagram-media`, `embedded-post`,
+  `quoted-post`) and Markdown `>` lines become lines prefixed `> ` (one per quote level).
+  `meta.quoted_paragraphs` counts them; `journal.words` counts only the writer's own paragraphs and
+  `journal.quoted_words` the quoted ones.
+- HTML pages also drop scripts, styles, navigation, headers, footers, asides and forms.
+- `--only-author NAME` keeps the entries whose source author field equals NAME (multi-author
+  blogs); `--author NAME` sets the identity of every entry.
+
+### 9.4 Synthesis with chats
+
+Entries of the chosen actors are part of `synthesize` whatever `--conversations` says (a journal is
+one writer's, not an exchange). `--entries include` (default) merges them with the actors' chats
+into one chronological sequence; `--entries only` writes the entries alone; `--entries exclude`
+leaves them out (the sequence is then the chat-only one). In `sequence.jsonl` an entry carries an
+`entry` object (`title`, `url`, `date_from`, `date_only`, `status`, `post_type`, `tags`,
+`source_author`, `paragraphs`, `quoted_paragraphs`, `content_from`, `file`). The same post in two
+sources (a WordPress export and the blog's feed) is kept once, with both in its provenance, under
+the same rule as messages (same actor, same normalized text, within `--dedup-window`). `report.json`
+adds `entries` and `entries_mode` when entries are present.
+
+### 9.5 Export
+
+```
+# Conversation and entries, complete for 2023-11-01 to 2023-11-06. Speakers: A. Times are local.
+## 2023-11-04 Sat
+12:00 A: [entry] (time not given)
+12:00 A: I wrote this one by hand first and typed it up later.
+18:40 A: [entry] A walk in the rain
+18:40 A: The rain started just as I reached the river path. I kept going anyway, because turning back felt like giving up on the whole afternoon.
+18:40 A: > The best thing one can do when it is raining is to let it rain. (a line I copied from a calendar years ago)
+18:40 A: By the time I got home my shoes were soaked, and I was oddly happy about it.
+18:40 A: - dry socks
+18:40 A: - hot tea
+21:15 A: Hey, are we still on for tomorrow?
+```
+
+- An entry is a header line `[entry] <title>` (with ` (time not given)` for a date-only entry and
+  ` (date from file modification time)` for an mtime date), then one line per paragraph, all with
+  the entry's local time and label. Quoted paragraphs keep `> `; list paragraphs give one line per
+  item; a line break inside a paragraph is written as `--entry-breaks` (`space` default, `slash`
+  ` / `, `pipe` ` | `); attachments end the last line.
+- Chunk header: `# Entries, complete for … Writers: …` when only entries are exported,
+  `# Conversation and entries, complete for … Speakers: …` when both are (chat-only exports are
+  unchanged).
+- Budget: an entry is kept in one chunk when its day fits; otherwise its lines continue in the next
+  chunk under the same day header. A paragraph longer than a chunk is cut at the last space before
+  the limit (a hard cut only when no space lies in the second half of the piece), and continues on
+  further lines with the same time and label.
+- Manifest, when entries are present: `entries`, `entries_split_across_chunks`, `entry_breaks`, and
+  per chunk `entries` and `entries_by_actor`. `messages` keeps counting messages only.
+
+### 9.6 Logs, context, stats
+
+The per-speaker `.txt` log renders an entry as `… [c_…] (entry: <title>) <text>`. `context` rows of
+an entry carry `title` and `url`; the text rendering shows `<who>: [entry: <title>]` followed by
+the indented text. `stats` counts entries under `kinds.entry`.
+
+### 9.7 The `journal.*` profile namespace
+
+Proposed for downstream use; `stats --journal [--source S] [--actor A]` reports it, one profile per
+writer (the actor when mapped, else `<source>:<identity>`):
+
+| key | meaning |
+|---|---|
+| `journal.entries_count` | number of entries |
+| `journal.words` | words in the writer's own paragraphs (quoted paragraphs excluded) |
+| `journal.quoted_words` | words in quoted paragraphs |
+| `journal.mean_words`, `journal.median_words`, `journal.max_words` | own words per entry |
+| `journal.first`, `journal.last` | UTC time of the first and last entry |
+| `journal.first_local`, `journal.last_local` | the same in local time |
+| `journal.span_days` | days from first to last entry (2 decimals) |
+| `journal.active_days` | distinct local dates with an entry |
+| `journal.max_gap_days` | largest number of days between two consecutive active dates |
+| `journal.titled` | entries with a title |
+| `journal.time_inferred` | entries whose time of day (or date) is not from the source |
+| `journal.with_quotes` | entries containing quoted material |
+| `journal.by_year` | entries per local calendar year |
+| `journal.sources`, `journal.conversations` | sources and number of journals/blogs the entries come from |
+
+Words are runs of letters/digits (`\w+`, with internal apostrophes and hyphens), counted per line
+after the `> ` markers are removed.
+
+### 9.8 Examples
+
+```sh
+cd modules
+S=../work/store
+python3 -m intake --store $S ingest ~/writing/journal --source journal --tz America/New_York --author "Alex Doe"
+python3 -m intake --store $S ingest ~/exports/fieldnotes.WordPress.2023-11-30.xml --source blog --author "Alex Doe"
+python3 -m intake --store $S ingest ~/exports/Journal.json --source dayone --author "Alex Doe"
+python3 -m intake --store $S actors apply actors.yaml              # "Alex Doe" -> alex
+python3 -m intake --store $S synthesize --actors alex --name alex-all              # chats + entries
+python3 -m intake --store $S synthesize --actors alex --name alex-entries --entries only
+python3 -m intake --store $S export-analysis --synth alex-entries -o export-entries
+python3 -m intake --store $S stats --journal --actor alex
+```

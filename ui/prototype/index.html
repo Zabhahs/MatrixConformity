@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MatrixConformity · prototype</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="css/aero.css">
+</head>
+<body>
+<a class="skip btn pearl small" href="#main">Skip to content</a>
+
+<!-- Icon sprite: drawn for this project; simple 24px strokes, white on gloss orbs. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="g-mark" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9fe6ff"/><stop offset="1" stop-color="#1797d6"/></radialGradient>
+    <radialGradient id="g-mark-in" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2e3a7a"/><stop offset="1" stop-color="#0b1020"/></radialGradient>
+  </defs>
+  <symbol id="i-bubble" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="13" r="7"/><circle cx="18.5" cy="5.5" r="2.5"/><path d="M7 10.5a3.5 3.5 0 0 1 3-2"/></g></symbol>
+  <symbol id="i-birth" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11z"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></g></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="i-soul" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3.5c4.6 0 7.5 3.2 7.5 7.4 0 3.8-2.2 5.6-2.2 8.1 0 1.2-1.6 1.8-2.6.9-1-.9-1.8-.9-2.7-.2-1.1.8-2.6.8-3.5-.2-.8-.9-1.9-.8-2.9-.1C4.6 20 3.6 19 4 17.7c.6-1.9.5-3.3.5-5.3 0-5 3.1-8.9 7.5-8.9z"/><circle cx="10" cy="10" r="1" fill="currentColor"/><circle cx="14.5" cy="10" r="1" fill="currentColor"/></g></symbol>
+  <symbol id="i-insight" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M10.5 7.5v6M7.5 10.5h6"/></g></symbol>
+  <symbol id="i-writeup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></g></symbol>
+  <symbol id="i-profile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></g></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor"/><circle cx="15" cy="17" r="2.5" fill="currentColor"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2L19 19M5 19l1.8-1.8M17.2 6.8L19 5"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a6 6 0 0 1 6-6h8M15 3l3 3-3 3"/><path d="M20 12a6 6 0 0 1-6 6H6M9 21l-3-3 3-3"/></g></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H6M11 6.5L5.5 12l5.5 5.5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="3.5" r="2"/><circle cx="6" cy="7.5" r="2"/><circle cx="18" cy="7.5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="6" cy="16" r="2"/><circle cx="18" cy="16" r="2"/><circle cx="12" cy="20.5" r="2"/><path d="M12 5.5v4.5M12 14v4.5M7.6 8.7l2.8 2.1M16.4 8.7l-2.8 2.1M7.6 14.8l2.8-1.6M16.4 14.8l-2.8-1.6"/></g></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></g></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v10H10l-5 4v-4H4z"/></g></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></g></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19L14 10"/></g></symbol>
+</svg>
+
+<div class="ambient" aria-hidden="true">
+  <div class="flare"></div>
+  <svg class="leaf" viewBox="0 0 360 200"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9e57b"/><stop offset="1" stop-color="#3b8a1e"/></linearGradient></defs>
+    <path d="M0 200 C40 120 90 90 170 80 C130 120 90 160 60 200Z" fill="url(#lg)" opacity=".7"/>
+    <path d="M30 200 C80 140 160 120 250 130 C190 150 130 175 110 200Z" fill="url(#lg)" opacity=".5"/>
+    <path d="M0 200 C10 150 20 120 40 95 C38 130 36 165 40 200Z" fill="url(#lg)" opacity=".6"/>
+  </svg>
+</div>
+
+<div class="app">
+  <header class="topbar glass" role="banner">
+    <a class="brand" href="#/welcome" aria-label="MatrixConformity, home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="url(#g-mark)" stroke="#0b78b2" stroke-opacity=".5"/><path d="M20 10c5 0 8 3.5 8 8 0 4-2.4 6-2.4 8.7 0 1.2-1.6 1.9-2.7 1-1-.9-2-.9-2.9-.2-1.2.9-2.8.9-3.7-.1-.9-1-2-.9-3.1-.1-1.2.8-2.2-.2-1.8-1.6.6-2 .6-3.5.6-5.7C12 13.9 15.3 10 20 10z" fill="url(#g-mark-in)" opacity=".92"/><ellipse cx="16" cy="10" rx="9" ry="4.5" fill="#fff" opacity=".55"/></svg>
+      <span>Matrix<b>Conformity</b></span>
+    </a>
+    <div class="spacer"></div>
+    <a class="clarity-pill" href="#/profile" id="clarityPill" aria-label="Profile clarity">
+      <span class="orb s void" aria-hidden="true"><svg><use href="#i-soul"/></svg></span>
+      <span class="hide-s caption" style="color:inherit">Soul</span>
+      <span class="tube thin" aria-hidden="true"><i style="--v:75.7%"></i></span>
+      <strong id="clarityStage">figure</strong>
+    </a>
+    <button class="btn pearl small" id="themeBtn" type="button" aria-label="Switch to night theme" title="Day / night"><svg width="18" height="18" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <a class="btn pearl small hide-s" href="#/settings" aria-label="Settings and export"><svg width="18" height="18" aria-hidden="true"><use href="#i-settings"/></svg></a>
+  </header>
+
+  <aside class="rail glass" aria-label="Sections">
+    <nav>
+      <div class="caption group">Begin</div>
+      <a class="navlink" href="#/welcome"><span class="orb leaf"><svg><use href="#i-bubble"/></svg></span>Welcome</a>
+      <a class="navlink" href="#/birth"><span class="orb leaf"><svg><use href="#i-birth"/></svg></span>Birth data</a>
+      <a class="navlink" href="#/uploads"><span class="orb leaf"><svg><use href="#i-upload"/></svg></span>Chats &amp; writing</a>
+      <div class="caption group">Measure</div>
+      <a class="navlink" href="#/exams"><span class="orb aqua"><svg><use href="#i-exam"/></svg></span>Exams<span class="count" id="navExamCount"></span></a>
+      <div class="caption group">See</div>
+      <a class="navlink" href="#/soul"><span class="orb void"><svg><use href="#i-soul"/></svg></span>Soul</a>
+      <a class="navlink" href="#/insights"><span class="orb"><svg><use href="#i-insight"/></svg></span>Insights<span class="count" id="navInsightCount"></span></a>
+      <a class="navlink" href="#/writeup"><span class="orb"><svg><use href="#i-writeup"/></svg></span>Write-up</a>
+      <div class="caption group">Keep</div>
+      <a class="navlink" href="#/profile"><span class="orb pearl"><svg><use href="#i-profile"/></svg></span>Profile &amp; data</a>
+      <a class="navlink" href="#/settings"><span class="orb pearl"><svg><use href="#i-settings"/></svg></span>Settings &amp; export</a>
+    </nav>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+
+    <!-- ============================================================ WELCOME -->
+    <section class="screen" data-route="welcome" aria-labelledby="h-welcome">
+      <div class="hero glass">
+        <div>
+          <p class="caption">Personal dimensionality</p>
+          <h1 id="h-welcome">Many measurements.<br>One soul-image coming into focus.</h1>
+          <p class="lede">Take the exams, add your birth data, your chats and your own writing. Each result keeps its own axis in your Universal Profile, and the profile is rendered as a living image that sharpens as you add more, with a write-up and insights you can act on.</p>
+          <ol class="steps">
+            <li>Birth data for the Jyotish chart and the sky</li>
+            <li>Chat exports and your journal or blog</li>
+            <li>The exams, one item at a time</li>
+            <li>Watch the soul take shape, then read what it means</li>
+          </ol>
+          <div class="row">
+            <a class="btn leaf" href="#/welcome/data">Begin <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            <a class="btn pearl" href="#/soul">See a sample soul</a>
+          </div>
+        </div>
+        <div class="hero-art reflect" aria-hidden="true"><div class="porthole"><canvas id="heroCanvas" width="360" height="360"></canvas></div></div>
+      </div>
+
+      <div class="glass pad" style="margin-top:24px" id="dataUse">
+        <div class="row between">
+          <h2 style="margin:0">How your data is used</h2>
+          <span class="chip info"><span class="dot"></span>From the project documents</span>
+        </div>
+        <p class="muted" style="margin-top:8px">Every input feeds a named module. Each result is written to your Universal Profile as an immutable, timestamped observation; retakes append and never overwrite.</p>
+        <div class="flow" role="list" style="margin-top:16px">
+          <span role="listitem"><b>Birth date, time, place</b></span><span class="arrow" aria-hidden="true">→</span><span>Jyotish: sidereal chart, Vimshottari dasha, Sade Sati. Drives the sky, base colour, colour shift and the metal sheen.</span>
+          <span role="listitem"><b>Wechsler scores, PASQ</b></span><span class="arrow" aria-hidden="true">→</span><span>PAS: E-I, R-F, A-U at Primitive, Basic and Contact levels. Drives texture and form.</span>
+          <span role="listitem"><b>QCAE answers</b></span><span class="arrow" aria-hidden="true">→</span><span>Cognitive and affective empathy and their split. Feeds the Borderline composite and sound.</span>
+          <span role="listitem"><b>RAADS-R answers</b></span><span class="arrow" aria-hidden="true">→</span><span>Four subscales and the total, each compared with its published threshold. Drives texture.</span>
+          <span role="listitem"><b>SOI-R answers</b></span><span class="arrow" aria-hidden="true">→</span><span>Behavior, Attitude, Desire, Global. Drives rhythm.</span>
+          <span role="listitem"><b>Anima / Animus answers</b></span><span class="arrow" aria-hidden="true">→</span><span>Routing, stage, polarity and type. Gives the operative figure, the familiar and sound.</span>
+          <span role="listitem"><b>Chat exports</b></span><span class="arrow" aria-hidden="true">→</span><span>Chat intake: one log per speaker, an index, one synthesized sequence, analysis chunks.</span>
+          <span role="listitem"><b>Journal and blog</b></span><span class="arrow" aria-hidden="true">→</span><span>Entries of your own writing. Raise the clarity of the image.</span>
+          <span role="listitem"><b>All modules</b></span><span class="arrow" aria-hidden="true">→</span><span>Borderline composite, the soul-image, the write-up and the insights.</span>
+        </div>
+        <div class="row" style="margin-top:20px">
+          <a class="btn leaf" href="#/birth">Continue to birth data <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+          <a class="btn ghost" href="#/settings">Data and export settings</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ BIRTH DATA -->
+    <section class="screen" data-route="birth" aria-labelledby="h-birth">
+      <div class="screen-head">
+        <div><p class="caption">Begin · step 1 of 3</p><h1 id="h-birth">Birth data</h1>
+        <p>The Jyotish engine computes your sidereal chart, the dasha timeline and Sade Sati from these five values.</p></div>
+      </div>
+      <div class="grid c2">
+        <form class="glass pad" id="birthForm" onsubmit="return false">
+          <div class="grid c2" style="gap:0 16px">
+            <div class="field"><label for="bDate">Birth date</label><input class="input" id="bDate" type="date" value="1990-01-01"></div>
+            <div class="field"><label for="bTime">Local clock time</label><input class="input" id="bTime" type="time" value="12:00"></div>
+          </div>
+          <div class="field"><label for="bPlace">Birth place</label><input class="input input-pill" id="bPlace" value="Seattle, Washington, United States" autocomplete="off">
+            <span class="hint">Looked up to latitude, longitude and time zone. You can edit them below.</span></div>
+          <div class="grid c3" style="gap:0 12px">
+            <div class="field"><label for="bLat">Latitude</label><input class="input" id="bLat" inputmode="decimal" value="47.6"></div>
+            <div class="field"><label for="bLon">Longitude</label><input class="input" id="bLon" inputmode="decimal" value="-122.3"></div>
+            <div class="field"><label for="bTz">Time zone</label><input class="input" id="bTz" value="America/Los_Angeles"></div>
+          </div>
+          <div class="field"><span class="label" id="lblSure">How exact is the time?</span>
+            <div class="tabs" role="radiogroup" aria-labelledby="lblSure" id="bSure">
+              <button type="button" role="radio" aria-checked="true" aria-selected="true" data-u="0">Documented</button>
+              <button type="button" role="radio" aria-checked="false" data-u="5">± 5 min</button>
+              <button type="button" role="radio" aria-checked="false" data-u="15">± 15 min</button>
+              <button type="button" role="radio" aria-checked="false" data-u="30">± 30 min</button>
+              <button type="button" role="radio" aria-checked="false" data-u="120">Unknown</button>
+            </div>
+          </div>
+          <div class="field"><label for="bSources">Sources for the time</label>
+            <select class="input" id="bSources"><option value="1">One (for example a birth certificate)</option><option value="2" selected>Two that agree (certificate and family record)</option><option value="3">Three or more</option></select>
+            <span class="hint">Each independent source counts as a retake for the chart's clarity.</span></div>
+          <details><summary class="small" style="cursor:pointer;color:var(--ink-2);font-weight:600">Calculation settings</summary>
+            <div class="field" style="margin-top:12px"><label for="bAyan">Ayanamsa</label><select class="input" id="bAyan"><option>Lahiri (default)</option><option>Raman</option><option>Krishnamurti</option></select></div>
+          </details>
+          <div class="row" style="margin-top:12px"><a class="btn leaf" href="#/uploads">Save and continue <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow-r"/></svg></a><a class="btn ghost" href="#/exams">Skip for now</a></div>
+        </form>
+        <div class="stack">
+          <div class="glass pad">
+            <div class="row between"><h2 style="margin:0">Your chart</h2><span class="chip ok"><span class="dot"></span>Computed</span></div>
+            <dl class="kv" style="margin-top:14px" id="chartKv"></dl>
+          </div>
+          <div class="glass pad">
+            <h3>Precision in the sky</h3>
+            <p class="small muted" id="jitterText"></p>
+            <div class="row" style="gap:20px">
+              <div><div class="caption">Ascendant</div><div class="num" id="jAsc">0.00°</div></div>
+              <div><div class="caption">Moon</div><div class="num" id="jMoon">0.00°</div></div>
+              <div><div class="caption">Chart in the image</div><div class="num" id="jF" style="font-size:1.3rem">sharp</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ UPLOADS -->
+    <section class="screen" data-route="uploads" aria-labelledby="h-up">
+      <div class="screen-head">
+        <div><p class="caption">Begin · step 2 of 3</p><h1 id="h-up">Chats and your own writing</h1>
+        <p>Drop exports straight from your apps. Each speaker is first separated into their own timestamped log, then the same person across sources is merged into one sequence.</p></div>
+      </div>
+      <div class="grid c2">
+        <div class="glass pad stack">
+          <div class="row"><span class="orb aqua"><svg><use href="#i-chat"/></svg></span><div><h2 style="margin:0">Chat exports</h2><p class="small dim" style="margin:0">Auditing fictitious narratives against benchmark.</p></div></div>
+          <label class="drop" id="dropChat" tabindex="0">
+            <input type="file" multiple hidden id="fileChat">
+            <span class="orb l pearl" aria-hidden="true"><svg><use href="#i-upload"/></svg></span>
+            <strong>Drop chat exports or choose files</strong>
+            <span class="small dim">Folders work too; files are read as a stream.</span>
+          </label>
+          <div class="formats" aria-label="Accepted chat formats">
+            <span class="chip">WhatsApp .txt</span><span class="chip">iMessage</span><span class="chip">Facebook / Instagram JSON</span><span class="chip">Telegram JSON</span><span class="chip">Discord JSON</span><span class="chip">SMS XML</span><span class="chip">CSV / TSV / JSONL / text</span>
+          </div>
+          <div id="chatFiles"></div>
+        </div>
+        <div class="glass pad stack">
+          <div class="row"><span class="orb leaf"><svg><use href="#i-journal"/></svg></span><div><h2 style="margin:0">Journal and blog</h2><p class="small dim" style="margin:0">Your own writing, as entries with dates.</p></div></div>
+          <label class="drop" id="dropJournal" tabindex="0">
+            <input type="file" multiple hidden id="fileJournal">
+            <span class="orb l pearl" aria-hidden="true"><svg><use href="#i-upload"/></svg></span>
+            <strong>Drop journal files or a blog export</strong>
+            <span class="small dim">Dates come from front matter, the file name or a dated heading.</span>
+          </label>
+          <div class="formats" aria-label="Accepted journal and blog formats">
+            <span class="chip">Markdown / text</span><span class="chip">Saved HTML pages</span><span class="chip">Day One JSON</span><span class="chip">JSON / JSONL {date, title, text}</span><span class="chip">WordPress export (WXR)</span><span class="chip">RSS</span><span class="chip">Atom</span>
+          </div>
+          <div id="journalFiles"></div>
+        </div>
+      </div>
+      <div class="glass pad" style="margin-top:24px" id="foundPanel">
+        <div class="row between"><h2 style="margin:0">What was found</h2><span class="chip ok" id="foundChip"><span class="dot"></span>Ready</span></div>
+        <div class="found" style="margin-top:14px" id="foundStats"></div>
+        <hr class="divider">
+        <div class="grid c2">
+          <div><h3>Speakers</h3><ul class="list" id="speakerList"></ul></div>
+          <div><h3>Same person across sources?</h3>
+            <p class="small muted">Proposed from messages that appear in both exports within 180 seconds. Nothing changes until you confirm.</p>
+            <ul class="list" id="actorList"></ul>
+            <div class="row" style="margin-top:12px"><button class="btn aqua small" type="button" data-toast="Actor map applied. One sequence synthesized.">Confirm and synthesize</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:20px"><a class="btn leaf" href="#/exams">Continue to the exams <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow-r"/></svg></a></div>
+    </section>
+
+    <!-- ============================================================ EXAMS HUB -->
+    <section class="screen" data-route="exams" aria-labelledby="h-exams">
+      <div class="screen-head">
+        <div><p class="caption">Measure</p><h1 id="h-exams">Exams</h1>
+        <p>One item at a time. Questions that two exams share are asked once where the answers can be carried over, and a short note is asked for when two answers point different ways.</p></div>
+        <div class="glass thin pad-s" style="min-width:260px">
+          <div class="row between"><span class="caption">All exams</span><strong id="overallPct"></strong></div>
+          <div class="tube" style="margin-top:8px"><i id="overallTube"></i><span class="bubbles"></span></div>
+          <div class="small dim" style="margin-top:6px" id="overallText"></div>
+        </div>
+      </div>
+      <div class="grid c3" id="examGrid"></div>
+      <div class="glass pad" style="margin-top:24px">
+        <h2>Not yet available</h2>
+        <p class="muted small">These are named in the module documents; their items are not in the repository yet.</p>
+        <ul class="list" id="missingList"></ul>
+      </div>
+    </section>
+
+    <!-- ============================================================ EXAM RUNNER (one item) -->
+    <section class="screen" data-route="exam" aria-labelledby="h-run">
+      <div class="runner" id="runner"></div>
+    </section>
+
+    <!-- ============================================================ SOUL -->
+    <section class="screen" data-route="soul" aria-labelledby="h-soul">
+      <div class="screen-head">
+        <div><p class="caption">See</p><h1 id="h-soul">Soul</h1>
+        <p>Your profile as a living image. Tap any part to see which dimension made it.</p></div>
+        <div class="row">
+          <button class="btn pearl small" type="button" id="btnStill"><svg width="18" height="18" aria-hidden="true"><use href="#i-camera"/></svg>Still</button>
+          <button class="btn pearl small" type="button" id="btnLoop"><svg width="18" height="18" aria-hidden="true"><use href="#i-loop"/></svg>Loop</button>
+        </div>
+      </div>
+      <div class="soul-layout">
+        <div>
+          <div class="viewport glass">
+            <div class="tank" id="tank">
+              <canvas id="soulCanvas" aria-label="Soul-image. Use the channel list to explain each part." role="img"></canvas>
+              <div class="probe" id="probe"></div>
+              <div class="hud tl"><span class="void-chip" id="hudDate">2026-12-10</span><span class="void-chip opt-s" id="hudDasha">Saturn–Mars–Saturn</span></div>
+              <div class="hud tr">
+                <button class="void-chip" type="button" id="btnSound" aria-pressed="false"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-2px"><use href="#i-sound"/></svg> Sound</button>
+                <button class="void-chip" type="button" id="btnPause" aria-pressed="false"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-2px"><use href="#i-pause"/></svg> Pause</button>
+              </div>
+              <div class="hud bl"><span class="void-chip" id="hudStage">figure</span></div>
+              <div class="hud br"><span class="void-chip opt-s" id="hudFamiliar">Familiar: tigress</span></div>
+            </div>
+          </div>
+          <div class="glass pad emergence">
+            <div class="row between"><div><span class="caption">Emergence</span> <strong class="num" style="font-size:1.6rem" id="fidStage">figure</strong></div>
+              <span class="chip ok" id="fidDelta"></span></div>
+            <div class="stages" id="stages" aria-hidden="true"></div>
+            <p class="small muted" style="margin:14px 0 0" id="stageText"></p>
+          </div>
+          <div class="glass pad scrubber">
+            <div class="row between">
+              <h2 style="margin:0">Timeline</h2>
+              <div class="tabs" role="tablist" aria-label="Zoom" id="zoomTabs">
+                <button role="tab" aria-selected="false" data-zoom="life">Life</button>
+                <button role="tab" aria-selected="true" data-zoom="maha">Mahadasha</button>
+                <button role="tab" aria-selected="false" data-zoom="antar">Antardasha</button>
+              </div>
+            </div>
+            <div class="tracks" id="tracks" role="slider" tabindex="0" aria-label="Date on the timeline" aria-valuetext="2026-12-10"></div>
+            <div class="ticks" id="ticks"></div>
+            <div class="scrub-readout" id="scrubReadout"></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="glass pad explain" id="explain">
+            <h2 style="margin-bottom:6px">Explain this</h2>
+            <p class="small muted">Pick a channel, or tap the image.</p>
+            <div class="channel-list" id="channelList"></div>
+            <div id="explainBody" aria-live="polite"></div>
+          </div>
+          <div class="glass pad" id="familiarCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ INSIGHTS -->
+    <section class="screen" data-route="insights" aria-labelledby="h-ins">
+      <div class="screen-head">
+        <div><p class="caption">See</p><h1 id="h-ins">Insights</h1>
+        <p>Things you can act on, drawn from your profile as of the latest snapshot. Each shows the modules it reads.</p></div>
+        <div class="tabs" role="tablist" aria-label="Insight groups" id="insTabs"></div>
+      </div>
+      <div id="insightList"></div>
+    </section>
+
+    <!-- ============================================================ WRITE-UP -->
+    <section class="screen" data-route="writeup" aria-labelledby="h-wu">
+      <div class="screen-head">
+        <div><p class="caption">See</p><h1 id="h-wu">Write-up</h1>
+        <p>A narrative of the whole profile and of each module, with the current timing and what changed since the last snapshot.</p></div>
+        <div class="row"><button class="btn pearl small" type="button" onclick="window.print()">Print</button><button class="btn pearl small" type="button" id="btnMd">Markdown</button></div>
+      </div>
+      <div class="writeup-layout">
+        <nav class="glass thin pad-s toc" aria-label="Sections of the write-up" id="toc"></nav>
+        <article class="glass doc" id="writeup"></article>
+      </div>
+    </section>
+
+    <!-- ============================================================ PROFILE -->
+    <section class="screen" data-route="profile" aria-labelledby="h-prof">
+      <div class="screen-head">
+        <div><p class="caption">Keep</p><h1 id="h-prof">Profile and data</h1>
+        <p>Every module keeps its own axis. Clarity per module comes from coverage, retakes, consistency and confidence.</p></div>
+        <div class="tabs" role="tablist" aria-label="View" id="profTabs">
+          <button role="tab" aria-selected="true" data-view="cards"><svg width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><use href="#i-cards"/></svg> Modules</button>
+          <button role="tab" aria-selected="false" data-view="tree"><svg width="16" height="16" aria-hidden="true" style="vertical-align:-3px"><use href="#i-tree"/></svg> Tree</button>
+        </div>
+      </div>
+      <div class="grid c2" style="grid-template-columns: minmax(0,1.4fr) minmax(0,1fr)">
+        <div id="profMain"></div>
+        <div class="stack">
+          <div class="glass pad">
+            <h2>Raise the clarity</h2>
+            <p class="small muted" id="nextIntro"></p>
+            <div id="nextSteps"></div>
+          </div>
+          <div class="glass pad">
+            <h2>Consistency across exams</h2>
+            <div id="consistencyBox"></div>
+          </div>
+          <div class="glass pad">
+            <h2>Observations</h2>
+            <p class="small muted">Immutable and timestamped. Retakes append.</p>
+            <div style="overflow-x:auto"><table class="data" id="obsTable"></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ SETTINGS -->
+    <section class="screen" data-route="settings" aria-labelledby="h-set">
+      <div class="screen-head"><div><p class="caption">Keep</p><h1 id="h-set">Settings and export</h1></div></div>
+      <div class="grid c2">
+        <div class="glass pad">
+          <h2>Appearance</h2>
+          <label class="toggle"><span><b>Night theme</b><br><span class="small dim">Deep water instead of daylight.</span></span><input type="checkbox" id="setDark"><span class="track"></span></label>
+          <label class="toggle"><span><b>Reduce motion</b><br><span class="small dim">No drifting bubbles; the soul changes slowly and only on request.</span></span><input type="checkbox" id="setMotion"><span class="track"></span></label>
+          <label class="toggle"><span><b>Reduce transparency</b><br><span class="small dim">Solid panels instead of glass.</span></span><input type="checkbox" id="setTrans"><span class="track"></span></label>
+          <label class="toggle"><span><b>Sound on open</b><br><span class="small dim">Start the soul's sound when the Soul view opens.</span></span><input type="checkbox" id="setSound"><span class="track"></span></label>
+          <div class="field" style="margin-top:14px"><label for="setSize">Text size</label><input class="slider" type="range" id="setSize" min="87.5" max="125" step="12.5" value="100"><div class="slider-labels"><span>Smaller</span><span>Default</span><span>Larger</span></div></div>
+        </div>
+        <div class="glass pad">
+          <h2>Export</h2>
+          <ul class="list">
+            <li><span class="orb s"><svg><use href="#i-camera"/></svg></span><div><b>Still image</b><br><span class="small dim">PNG of the soul as it is now.</span></div><span class="spacer"></span><a class="btn pearl small" href="#/soul">Open Soul</a></li>
+            <li><span class="orb s aqua"><svg><use href="#i-loop"/></svg></span><div><b>Audiovisual loop</b><br><span class="small dim">A short loop of the soul.</span></div><span class="spacer"></span><a class="btn pearl small" href="#/soul">Open Soul</a></li>
+            <li><span class="orb s"><svg><use href="#i-writeup"/></svg></span><div><b>Write-up</b><br><span class="small dim">Markdown or print to PDF.</span></div><span class="spacer"></span><a class="btn pearl small" href="#/writeup">Open</a></li>
+            <li><span class="orb s leaf"><svg><use href="#i-profile"/></svg></span><div><b>Universal Profile</b><br><span class="small dim">Every observation as JSON.</span></div><span class="spacer"></span><button class="btn pearl small" type="button" id="btnProfileJson">Download</button></li>
+          </ul>
+        </div>
+        <div class="glass pad">
+          <h2>Calculation</h2>
+          <div class="field"><label for="setAyan">Ayanamsa</label><select class="input" id="setAyan"><option>Lahiri (default)</option><option>Raman</option><option>Krishnamurti</option></select></div>
+          <div class="field"><label for="setSoir">SOI-R form</label><select class="input" id="setSoir"><option>9-point</option><option>5-point</option></select></div>
+          <div class="field"><label for="setTable">PAS chart for your test form</label><select class="input" id="setTable"><option>Table 2 (WAIS)</option><option>Table 1 (WAIS-R on WAIS-R norms)</option></select></div>
+        </div>
+        <div class="glass pad">
+          <h2>Your data</h2>
+          <ul class="list">
+            <li><div><b>Sources</b><br><span class="small dim">2 chat sources, 1 journal, 1 birth record.</span></div><span class="spacer"></span><a class="btn pearl small" href="#/uploads">Manage</a></li>
+            <li><div><b>Observations</b><br><span class="small dim" id="obsCount"></span></div><span class="spacer"></span><a class="btn pearl small" href="#/profile">View</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="dock glass" aria-label="Sections">
+    <a href="#/welcome"><span class="orb leaf"><svg><use href="#i-bubble"/></svg></span>Begin</a>
+    <a href="#/exams"><span class="orb aqua"><svg><use href="#i-exam"/></svg></span>Exams</a>
+    <a href="#/soul"><span class="orb void"><svg><use href="#i-soul"/></svg></span>Soul</a>
+    <a href="#/insights"><span class="orb"><svg><use href="#i-insight"/></svg></span>Insights</a>
+    <a href="#/profile"><span class="orb pearl"><svg><use href="#i-profile"/></svg></span>Profile</a>
+  </nav>
+</div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/soul.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

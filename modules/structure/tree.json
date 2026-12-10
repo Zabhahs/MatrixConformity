@@ -1,0 +1,3834 @@
+{
+  "meta": {
+    "title": "Tree of Life / Sefer Yetzirah structure audit of MatrixConformity",
+    "date": "2026-12-10",
+    "arrangement_audited": "kircher_golden_dawn (audit of 2026-12-10); superseded by the ratified Ari tree, see paths_kircher_golden_dawn",
+    "alternatives": [
+      "kircher_golden_dawn: superseded; kept in paths_kircher_golden_dawn for the audit's references",
+      "gra: not reproduced path by path"
+    ],
+    "planetary_attribution_used": "short / long (SY 4:5-11, Warsaw 1884 on Sefaria, full text): Bet Saturn, Gimel Jupiter, Dalet Mars, Kaf Sun, Peh Venus, Resh Mercury, Tav Moon",
+    "world_scheme": "YHVH: Keter/Chokhmah Atzilut, Binah Beriah, Chesed-Yesod Yetzirah, Malkhut Assiah; world_alt_by_triad gives the triad scheme",
+    "access": "The audit's statements were access 'recall'. The resolution checked the council's load-bearing citations on Sefaria and the Kircher OCR on archive.org; paths[].sy_attribution and ruling.verified give the access per item.",
+    "doc": "docs/audit/tree-of-life.md",
+    "arrangement": "ari",
+    "resolution": "docs/audit/council/resolution.md",
+    "ratified_decisions": [
+      {
+        "n": 1,
+        "decision": "The tree is the Lurianic (Ari) tree. Kircher's Systema Sephirothicum was chosen first and has been replaced.",
+        "effect": "paths[] is the Ari arrangement: 22 channels per Pardes Rimonim 7:1 (editor's figure) and 7:3; no Netzach-Malkhut or Hod-Malkhut channel; Chokhmah-Gevurah and Binah-Chesed added; letter class follows the line (horizontal mother, vertical double, diagonal simple)."
+      },
+      {
+        "n": 2,
+        "decision": "The seven double letters take the planets of the Short / Long recension of Sefer Yetzirah.",
+        "effect": "Bet Saturn, Gimel Jupiter, Dalet Mars, Kaf Sun, Peh Venus, Resh Mercury, Tav Moon (SY 4:5-11, full text)."
+      },
+      {
+        "n": 3,
+        "decision": "The RAADS-R cover-page gender field means the gender the subject identifies with.",
+        "effect": "Recorded for the RAADS-R observation; no station or path changes."
+      }
+    ]
+  },
+  "sefirot": [
+    {
+      "id": "keter",
+      "name": "Keter",
+      "pillar": "middle",
+      "triad": "supernal",
+      "world": "atzilut",
+      "world_alt_by_triad": "atzilut",
+      "assigned": [
+        "input (birth data, Wechsler scores, questionnaire answers, chat exports)"
+      ],
+      "status": "as-found",
+      "basis": "Keter is the crown and source, will before any differentiation. The system's source is the subject's raw givens, which enter before any scoring. No module occupies it: the inputs are not a module and have no profile namespace.",
+      "proposed": {
+        "assigned": [
+          "subject.* input record (new): birth data, Wechsler scores, answer sheets, raw journal / blog texts, chat exports, consent"
+        ],
+        "status": "proposed",
+        "basis": "Name Keter's occupant: one input record per subject that every station draws from. With it the count is ten stations by name, not nine modules plus an unnamed source (SY 1:4, 'ten and not nine')."
+      },
+      "ratified": {
+        "assigned": [
+          "subject.* input record: birth data, Wechsler scores, answer sheets, chat exports, journal / blog texts, consent"
+        ],
+        "basis": "Will before differentiation (EC 1:2); the undivided record every station draws on. All three members.",
+        "by": "docs/audit/council/resolution.md"
+      }
+    },
+    {
+      "id": "chokhmah",
+      "name": "Chokhmah",
+      "pillar": "right",
+      "triad": "supernal",
+      "world": "atzilut",
+      "world_alt_by_triad": "atzilut",
+      "assigned": [
+        "jyotish",
+        "jyotish.lagna",
+        "jyotish.moon_sign",
+        "jyotish.janma_nakshatra",
+        "jyotish.positions.*",
+        "jyotish.mahadasha",
+        "jyotish.antardasha",
+        "jyotish.pratyantardasha",
+        "jyotish.sade_sati_phase",
+        "jyotish.dhaiya"
+      ],
+      "status": "as-found",
+      "basis": "Chokhmah is the first point and seed, the given pattern before structure (Abba). Its mundane sphere in the Golden Dawn tables is the zodiac (mazzalot). Jyotish reads the pattern fixed at the moment of birth against the zodiac.",
+      "proposed": {
+        "assigned": [
+          "jyotish"
+        ],
+        "status": "proposed",
+        "basis": "Unchanged."
+      },
+      "ratified": {
+        "assigned": [
+          "jyotish"
+        ],
+        "basis": "The first point, the seed fixed at birth (Zohar Bereshit 1:2; Tikkunei Zohar 17a 'mocha chokhmah'). All three members.",
+        "by": "docs/audit/council/resolution.md"
+      }
+    },
+    {
+      "id": "binah",
+      "name": "Binah",
+      "pillar": "left",
+      "triad": "supernal",
+      "world": "beriah",
+      "world_alt_by_triad": "atzilut",
+      "assigned": [
+        "pas",
+        "pas.ei.*",
+        "pas.rf.*",
+        "pas.au.*",
+        "pas.digit_symbol",
+        "pas.normal_level"
+      ],
+      "status": "as-found",
+      "basis": "Binah is understanding: the mother that gives form, and the palace where the seed is built out over time. Its planet in the Golden Dawn tables is Saturn, time and limit. PAS reads an inborn Primitive pattern that is shaped through time into Basic (Compensation) and Contact (Modification) layers.",
+      "proposed": {
+        "assigned": [
+          "pas",
+          "pasf_kb (reference corpus of the station, moved from Da'at)"
+        ],
+        "status": "proposed",
+        "basis": "Unchanged; the PAS knowledgebase is the station's own understanding, not a separate hidden station."
+      },
+      "ratified": {
+        "assigned": [
+          "pas",
+          "pasf_kb (reference corpus of PAS)"
+        ],
+        "basis": "Binah brings the hidden into act (Pardes 7:2); 'Binah libba' (Tikkunei Zohar 17a). All three members.",
+        "by": "docs/audit/council/resolution.md"
+      }
+    },
+    {
+      "id": "chesed",
+      "name": "Chesed",
+      "pillar": "right",
+      "triad": "ethical",
+      "world": "yetzirah",
+      "world_alt_by_triad": "beriah",
+      "assigned": [
+        "qcae",
+        "qcae.perspective_taking",
+        "qcae.online_simulation",
+        "qcae.cognitive",
+        "qcae.emotion_contagion",
+        "qcae.peripheral_responsivity",
+        "qcae.proximal_responsivity",
+        "qcae.affective",
+        "qcae.total",
+        "qcae.split"
+      ],
+      "status": "as-found",
+      "basis": "Chesed is loving-kindness, outflow towards the other, the right arm. QCAE measures empathy, cognitive and affective.",
+      "proposed": {
+        "assigned": [
+          "qcae"
+        ],
+        "status": "proposed",
+        "basis": "Unchanged."
+      },
+      "ratified": {
+        "assigned": [
+          "qcae"
+        ],
+        "basis": "Outflow to the other (Sha'arei Orah 7). All three members.",
+        "by": "docs/audit/council/resolution.md"
+      }
+    },
+    {
+      "id": "gevurah",
+      "name": "Gevurah",
+      "pillar": "left",
+      "triad": "ethical",
+      "world": "yetzirah",
+      "world_alt_by_triad": "beriah",
+      "assigned": [
+        "raadsr",
+        "raadsr.social_relatedness",
+        "raadsr.circumscribed_interests",
+        "raadsr.language",
+        "raadsr.sensory_motor",
+        "raadsr.total"
+      ],
+      "status": "as-found",
+      "basis": "Gevurah is restraint, boundary and judgement (din), the left arm. RAADS-R measures circumscription, sensory boundary and social restriction, and is the one instrument here with fixed diagnostic cut-points.",
+      "proposed": {
+        "assigned": [
+          "raadsr"
+        ],
+        "status": "proposed",
+        "basis": "Unchanged."
+      },
+      "ratified": {
+        "assigned": [
+          "raadsr"
+        ],
+        "basis": "Din, boundary, fixed cut points (Sha'arei Orah 6; Tikkunei Zohar 17b). All three members.",
+        "by": "docs/audit/council/resolution.md"
+      }
+    },
+    {
+      "id": "tiferet",
+      "name": "Tiferet",
+      "pillar": "middle",
+      "triad": "ethical",
+      "world": "yetzirah",
+      "world_alt_by_triad": "beriah",
+      "assigned": [
+        "borderline",
+        "borderline.coordinate",
+        "borderline.dsm.*",
+        "borderline.ampd.*",
+        "borderline.icd11.*",
+        "borderline.cptsd.*",
+        "borderline.bollas.*",
+        "borderline.features.*",
+        "borderline.states.*",
+        "borderline.feeds.*"
+      ],
+      "status": "as-found",
+      "basis": "Tiferet is the centre, the heart, the balance of Chesed and Gevurah. It has the most paths of any station (eight on the Kircher / Golden Dawn tree). The borderline composite takes no input of its own and balances every other module into one coordinate of how the self holds together.",
+      "proposed": {
+        "assigned": [
+          "borderline"
+        ],
+        "status": "proposed",
+        "basis": "Unchanged. Under the strict routing option it also relays each upper namespace intact to Yesod, without merging (OBJECTIVE.md:7-8)."
+      },
+      "ratified": {
+        "assigned": [
+          "borderline (composite)",
+          "tiferet relay: forwards every upper namespace intact to Yesod (resolution, question 3)"
+        ],
+        "basis": "The trunk all sefirot adhere to, bestowing from above to below (Sha'arei Orah 5:2, full text). All three members.",
+        "by": "docs/audit/council/resolution.md"
+      }
+    },
+    {
+      "id": "netzach",
+      "name": "Netzach",
+      "pillar": "right",
+      "triad": "astral",
+      "world": "yetzirah",
+      "world_alt_by_triad": "yetzirah",
+      "assigned": [
+        "soir",
+        "soir.behavior",
+        "soir.attitude",
+        "soir.desire",
+        "soir.global"
+      ],
+      "status": "as-found",
+      "basis": "Netzach is endurance and victory, appetite and feeling. Its planet in the Golden Dawn tables is Venus. SOI-R measures sociosexual behaviour, attitude and desire.",
+      "proposed": {
+        "assigned": [
+          "soir"
+        ],
+        "status": "proposed",
+        "basis": "Unchanged."
+      },
+      "ratified": {
+        "assigned": [
+          "soir"
+        ],
+        "basis": "Branch of Chesed, right thigh, appetite and endurance (Pardes 8:24). All three members.",
+        "by": "docs/audit/council/resolution.md"
+      }
+    },
+    {
+      "id": "hod",
+      "name": "Hod",
+      "pillar": "left",
+      "triad": "astral",
+      "world": "yetzirah",
+      "world_alt_by_triad": "yetzirah",
+      "assigned": [
+        "intake",
+        "intake sequence and chunks (no profile namespace)"
+      ],
+      "status": "as-found",
+      "basis": "Hod is splendour, articulation and form-in-words. Its planet in the Golden Dawn tables is Mercury, the messenger. Chat intake holds the subject's recorded speech.",
+      "proposed": {
+        "assigned": [
+          "intake.chat (existing chat intake)",
+          "intake.journal (new: journal / blog intake of the subject's own writing)",
+          "text analysis (the 'analysis tool', made explicit)",
+          "intake.* profile namespace (new)"
+        ],
+        "status": "proposed",
+        "basis": "Hod becomes the language station: the subject's own writing and their chats are read here, and the 'analysis tool' that has no specification is specified here."
+      },
+      "ratified": {
+        "assigned": [
+          "intake (chat)",
+          "journal (journal / blog intake)",
+          "analysis_tool (text analysis)",
+          "intake.* / journal.* namespaces"
+        ],
+        "basis": "Hoda'ah, articulated word (Sha'arei Orah 3-4; Kircher p. 306 'Deus eloquiorum'). All three members.",
+        "by": "docs/audit/council/resolution.md"
+      }
+    },
+    {
+      "id": "yesod",
+      "name": "Yesod",
+      "pillar": "middle",
+      "triad": "astral",
+      "world": "yetzirah",
+      "world_alt_by_triad": "yetzirah",
+      "assigned": [
+        "anima_animus",
+        "anima_animus.figure.*",
+        "anima_animus.anima.*",
+        "anima_animus.animus.*",
+        "anima_animus.polarity.*",
+        "anima_animus.type.*"
+      ],
+      "status": "as-found",
+      "basis": "Yesod is the foundation, the covenant of union of male and female, and the sphere of the Moon. It is the store of images that passes everything above into Malkhut. Anima / Animus measures the contrasexual image. The lexicon's own `luna` entry reads Luna as the anima, and Jung's term for the anima / animus is 'soul-image' (Psychological Types, CW 6, Definitions, recall), the name this project gives its output.",
+      "proposed": {
+        "assigned": [
+          "anima_animus",
+          "visualizer map layer (profile -> scene parameters: maps/*.json, symbol.active evaluation)"
+        ],
+        "status": "proposed",
+        "basis": "Yesod gathers what is above and passes it to Malkhut, and is the treasure-house of images. The contrasexual 'soul-image' and the layer that turns the profile into an image sit together."
+      },
+      "ratified": {
+        "assigned": [
+          "anima_animus",
+          "yesod gather: the map layer every output reads (resolution, question 3)"
+        ],
+        "basis": "Shoshvin that unites; receives all and bestows into Malkhut (Pardes 8:23, 8:26, full text); the light kept in Yesod's vessel for Malkhut (EC 8:4, full text). All three members.",
+        "by": "docs/audit/council/resolution.md"
+      }
+    },
+    {
+      "id": "malkhut",
+      "name": "Malkhut",
+      "pillar": "middle",
+      "triad": "malkhut",
+      "world": "assiah",
+      "world_alt_by_triad": "assiah",
+      "assigned": [
+        "profile (Universal Profile)",
+        "vis.texture",
+        "vis.base_colour",
+        "vis.colour_shift",
+        "vis.rhythm",
+        "vis.sound",
+        "vis.clarity",
+        "writeup",
+        "vis.sky",
+        "vis.metal",
+        "vis.motion",
+        "vis.form"
+      ],
+      "status": "as-found",
+      "basis": "Malkhut is the kingdom, the Shekhinah: it receives all and has no light of its own, and it is the mouth (Tikkunei Zohar, intro, 'Patach Eliyahu', recall). The profile collects every observation and computes nothing; the soul-image and the write-up make it manifest.",
+      "proposed": {
+        "assigned": [
+          "soul-image (rendered scene)",
+          "writeup",
+          "insights (new output)"
+        ],
+        "status": "proposed",
+        "basis": "Only manifest outputs. The Universal Profile is not a station but the vessels (kelim): one vessel per station, never merged, which is OBJECTIVE.md:7-8 in Lurianic terms."
+      },
+      "ratified": {
+        "assigned": [
+          "rendered soul-image (all scene namespaces)",
+          "writeup",
+          "insights"
+        ],
+        "basis": "No light of her own (Zohar Vayechi 81:829); receives only through Yesod (Pardes 7:3); her conduct in the world (Pardes 8:26). All three members.",
+        "by": "docs/audit/council/resolution.md"
+      }
+    }
+  ],
+  "daat": {
+    "id": "daat",
+    "name": "Da'at",
+    "counted": false,
+    "pillar": "middle",
+    "as_found": [
+      "analysis_tool (named in intake.md:13, not specified)",
+      "fidelity (OBJECTIVE.md:257-258, no formula)",
+      "pasf_kb (tools/pasf_kb.py, knowledgebase text)"
+    ],
+    "proposed": [
+      "cross-exam consistency check (new)",
+      "fidelity metric"
+    ],
+    "basis": "Da'at (knowledge) is the hidden union of Chokhmah and Binah, not counted among the ten (SY 1:4 'ten and not eleven'; Golden Dawn: the non-sefirah over the Abyss). As found, three things are knowledge-like, hidden or unspecified, and not modules. Proposed: the cross-exam consistency check, which reads every station and judges how they agree, with the fidelity metric it drives.",
+    "ratified": {
+      "assigned": [
+        "consistency (cross-exam consistency check)",
+        "fidelity metric (clarity main phase: the masach)"
+      ],
+      "basis": "Da'at is the first king, through which mayin nukvin rise (EC 9:1, full text); counted in Keter's place (SY 1:4). It sits on the Keter-Tiferet line (Bet). All three members.",
+      "by": "docs/audit/council/resolution.md"
+    }
+  },
+  "paths": [
+    {
+      "n": 1,
+      "letter": "ש",
+      "translit": "Shin",
+      "class": "mother",
+      "line": "horizontal (top)",
+      "joins": [
+        "chokhmah",
+        "binah"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "Derived, not a tradition. Mothers by SY 3:3 and 6:1 (fire above, water below, air deciding between): Shin top, Alef middle, Mem bottom horizontal. Doubles and simples in SY order onto their lines, lines ordered by upper end (Keter first), then lower end, then right before left. No text read gives the letter of each Ari line; the classical member could not read a traditional letter-by-letter source (Kaplan's Ari diagram unchecked).",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "fire",
+        "long": "fire",
+        "saadia": "fire",
+        "gra": "fire",
+        "golden_dawn": "fire (and spirit)",
+        "year": "hot",
+        "soul": "head",
+        "source": "SY 3:1-8, Sefaria (Warsaw 1884), full text"
+      },
+      "kircher_gd_same_pair": {
+        "n": 14,
+        "letter": "Dalet"
+      },
+      "feed": null,
+      "proposed_feed": "jyotish.dasha / sade_sati -> pas: timing tag on PAS observations (audit 7.2)"
+    },
+    {
+      "n": 2,
+      "letter": "א",
+      "translit": "Alef",
+      "class": "mother",
+      "line": "horizontal (middle)",
+      "joins": [
+        "chesed",
+        "gevurah"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "air",
+        "long": "air",
+        "saadia": "air",
+        "gra": "air",
+        "golden_dawn": "air",
+        "year": "temperate",
+        "soul": "chest (geviyah)",
+        "source": "SY 3:1-8, Sefaria (Warsaw 1884), full text"
+      },
+      "kircher_gd_same_pair": {
+        "n": 19,
+        "letter": "Tet"
+      },
+      "feed": [
+        "qcae -> raadsr: cross-check of the autistic signature (low cognitive / high affective) (docs/OBJECTIVE.md:229-230)"
+      ],
+      "proposed_feed": null
+    },
+    {
+      "n": 3,
+      "letter": "מ",
+      "translit": "Mem",
+      "class": "mother",
+      "line": "horizontal (bottom)",
+      "joins": [
+        "netzach",
+        "hod"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "water",
+        "long": "water",
+        "saadia": "water",
+        "gra": "water",
+        "golden_dawn": "water",
+        "year": "cold",
+        "soul": "belly",
+        "source": "SY 3:1-8, Sefaria (Warsaw 1884), full text"
+      },
+      "kircher_gd_same_pair": {
+        "n": 27,
+        "letter": "Peh"
+      },
+      "feed": null,
+      "proposed_feed": "intake chat timeline <-> soir.behavior (audit 7.2)"
+    },
+    {
+      "n": 4,
+      "letter": "ב",
+      "translit": "Bet",
+      "class": "double",
+      "line": "vertical",
+      "joins": [
+        "keter",
+        "tiferet"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Saturn",
+        "long": "Saturn",
+        "saadia": "Sun",
+        "gra": "Moon",
+        "golden_dawn": "Mercury",
+        "opposites_gra": "wisdom / folly",
+        "opposites_short": "life / death",
+        "day_in_text_order": "Sunday",
+        "confidence": {
+          "short": "full text",
+          "long": "full text (same order as short)",
+          "saadia": "low",
+          "gra": "full text",
+          "golden_dawn": "high"
+        },
+        "source": "SY 4:5-11, Sefaria 'Sefer Yetzirah, Warsaw 1884' with the Sefaria Community Translation (short / long order), full text; Gra: Sefaria 'Sefer Yetzirah Gra Version' 4:8-14 (Kaplan), full text; Saadia: recall, not checked; Golden Dawn: recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 13,
+        "letter": "Gimel"
+      },
+      "feed": null,
+      "proposed_feed": "subject.* -> borderline: the optional supplementary screeners (audit 7.2); Da'at sits on this line: consistency.* and clarity.* descend it to the Tiferet relay"
+    },
+    {
+      "n": 5,
+      "letter": "ג",
+      "translit": "Gimel",
+      "class": "double",
+      "line": "vertical",
+      "joins": [
+        "chokhmah",
+        "chesed"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Jupiter",
+        "long": "Jupiter",
+        "saadia": "Venus",
+        "gra": "Mars",
+        "golden_dawn": "Moon",
+        "opposites_gra": "wealth / poverty",
+        "opposites_short": "peace / war",
+        "day_in_text_order": "Monday",
+        "confidence": {
+          "short": "full text",
+          "long": "full text (same order as short)",
+          "saadia": "low",
+          "gra": "full text",
+          "golden_dawn": "high"
+        },
+        "source": "SY 4:5-11, Sefaria 'Sefer Yetzirah, Warsaw 1884' with the Sefaria Community Translation (short / long order), full text; Gra: Sefaria 'Sefer Yetzirah Gra Version' 4:8-14 (Kaplan), full text; Saadia: recall, not checked; Golden Dawn: recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 16,
+        "letter": "Vav"
+      },
+      "feed": null,
+      "proposed_feed": "jyotish.dasha -> qcae: timing tag on QCAE retakes (audit 7.2)"
+    },
+    {
+      "n": 6,
+      "letter": "ד",
+      "translit": "Dalet",
+      "class": "double",
+      "line": "vertical",
+      "joins": [
+        "binah",
+        "gevurah"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Mars",
+        "long": "Mars",
+        "saadia": "Mercury",
+        "gra": "Sun",
+        "golden_dawn": "Venus",
+        "opposites_gra": "seed / desolation",
+        "opposites_short": "wisdom / folly",
+        "day_in_text_order": "Tuesday",
+        "confidence": {
+          "short": "full text",
+          "long": "full text (same order as short)",
+          "saadia": "low",
+          "gra": "full text",
+          "golden_dawn": "high"
+        },
+        "source": "SY 4:5-11, Sefaria 'Sefer Yetzirah, Warsaw 1884' with the Sefaria Community Translation (short / long order), full text; Gra: Sefaria 'Sefer Yetzirah Gra Version' 4:8-14 (Kaplan), full text; Saadia: recall, not checked; Golden Dawn: recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 18,
+        "letter": "Chet"
+      },
+      "feed": null,
+      "proposed_feed": "pas.rf.primitive -> raadsr: rigidity against circumscribed interests (audit 7.2)"
+    },
+    {
+      "n": 7,
+      "letter": "כ",
+      "translit": "Kaf",
+      "class": "double",
+      "line": "vertical",
+      "joins": [
+        "chesed",
+        "netzach"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Sun",
+        "long": "Sun",
+        "saadia": "Moon",
+        "gra": "Venus",
+        "golden_dawn": "Jupiter",
+        "opposites_gra": "life / death",
+        "opposites_short": "wealth / poverty",
+        "day_in_text_order": "Wednesday",
+        "confidence": {
+          "short": "full text",
+          "long": "full text (same order as short)",
+          "saadia": "low",
+          "gra": "full text",
+          "golden_dawn": "high"
+        },
+        "source": "SY 4:5-11, Sefaria 'Sefer Yetzirah, Warsaw 1884' with the Sefaria Community Translation (short / long order), full text; Gra: Sefaria 'Sefer Yetzirah Gra Version' 4:8-14 (Kaplan), full text; Saadia: recall, not checked; Golden Dawn: recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 21,
+        "letter": "Kaf"
+      },
+      "feed": null,
+      "proposed_feed": "qcae.affective / cognitive -> soir: empathy context for attitude (audit 7.2)"
+    },
+    {
+      "n": 8,
+      "letter": "פ",
+      "translit": "Peh",
+      "class": "double",
+      "line": "vertical",
+      "joins": [
+        "gevurah",
+        "hod"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Venus",
+        "long": "Venus",
+        "saadia": "Saturn",
+        "gra": "Mercury",
+        "golden_dawn": "Mars",
+        "opposites_gra": "dominance / subjugation",
+        "opposites_short": "grace / ugliness",
+        "day_in_text_order": "Thursday",
+        "confidence": {
+          "short": "full text",
+          "long": "full text (same order as short)",
+          "saadia": "low",
+          "gra": "full text",
+          "golden_dawn": "high"
+        },
+        "source": "SY 4:5-11, Sefaria 'Sefer Yetzirah, Warsaw 1884' with the Sefaria Community Translation (short / long order), full text; Gra: Sefaria 'Sefer Yetzirah Gra Version' 4:8-14 (Kaplan), full text; Saadia: recall, not checked; Golden Dawn: recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 23,
+        "letter": "Mem"
+      },
+      "feed": null,
+      "proposed_feed": "intake.text.language <-> raadsr.language (audit 7.2)"
+    },
+    {
+      "n": 9,
+      "letter": "ר",
+      "translit": "Resh",
+      "class": "double",
+      "line": "vertical",
+      "joins": [
+        "tiferet",
+        "yesod"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Mercury",
+        "long": "Mercury",
+        "saadia": "Jupiter",
+        "gra": "Saturn",
+        "golden_dawn": "Sun",
+        "opposites_gra": "peace / war",
+        "opposites_short": "seed / desolation",
+        "day_in_text_order": "Friday",
+        "confidence": {
+          "short": "full text",
+          "long": "full text (same order as short)",
+          "saadia": "low",
+          "gra": "full text",
+          "golden_dawn": "high"
+        },
+        "source": "SY 4:5-11, Sefaria 'Sefer Yetzirah, Warsaw 1884' with the Sefaria Community Translation (short / long order), full text; Gra: Sefaria 'Sefer Yetzirah Gra Version' 4:8-14 (Kaplan), full text; Saadia: recall, not checked; Golden Dawn: recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 25,
+        "letter": "Samekh"
+      },
+      "feed": [
+        "anima_animus -> borderline: feed anima_animus.projection (docs/modules/borderline.md:173)",
+        "anima_animus -> borderline: feed anima_animus.stage (docs/modules/borderline.md:174)"
+      ],
+      "proposed_feed": "DESCENT: Tiferet relay -> Yesod gather: borderline.* and every upper namespace intact (jyotish, pas, qcae, raadsr, subject, consistency, clarity)"
+    },
+    {
+      "n": 10,
+      "letter": "ת",
+      "translit": "Tav",
+      "class": "double",
+      "line": "vertical",
+      "joins": [
+        "yesod",
+        "malkhut"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Moon",
+        "long": "Moon",
+        "saadia": "Mars",
+        "gra": "Jupiter",
+        "golden_dawn": "Saturn",
+        "opposites_gra": "grace / ugliness",
+        "opposites_short": "dominance / subjugation",
+        "day_in_text_order": "Sabbath",
+        "confidence": {
+          "short": "full text",
+          "long": "full text (same order as short)",
+          "saadia": "low",
+          "gra": "full text",
+          "golden_dawn": "high"
+        },
+        "source": "SY 4:5-11, Sefaria 'Sefer Yetzirah, Warsaw 1884' with the Sefaria Community Translation (short / long order), full text; Gra: Sefaria 'Sefer Yetzirah Gra Version' 4:8-14 (Kaplan), full text; Saadia: recall, not checked; Golden Dawn: recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 32,
+        "letter": "Tav"
+      },
+      "feed": [
+        "anima_animus -> vis.sound: anima / animus stage (docs/OBJECTIVE.md:271)",
+        "anima_animus -> writeup: operative figure's stage spread is primary (docs/modules/anima-animus.md:56, :82)",
+        "anima_animus -> vis.motion: anima_animus.* inputs normalised 0-1 (docs/visualizer/motion.md:44-86) [untracked]",
+        "anima_animus -> vis.form: 18 anima_animus.* keys (modules/visualizer/maps/forms.json inputs; docs/visualizer/forms.md §4.1, Appendix B) [untracked]",
+        "anima_animus -> vis.familiar: 32 anima_animus.* keys (figure steps, stages, face, polarity, type) (modules/visualizer/maps/familiar.json inputs; docs/visualizer/familiar.md §4-6) [untracked]",
+        "anima_animus -> vis.style: anima_animus.polarity.gap (trail entangle, braid) (modules/visualizer/maps/style.json rule 42; docs/visualizer/style.md:332, :452) [untracked]",
+        "anima_animus -> insights: anima_animus.* (modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11) [untracked]"
+      ],
+      "proposed_feed": "DESCENT: Yesod gather -> every output (sky, metal, form, motion, familiar, style, clarity compose, sound, rhythm, write-up, insights)"
+    },
+    {
+      "n": 11,
+      "letter": "ה",
+      "translit": "He",
+      "class": "simple",
+      "line": "diagonal",
+      "joins": [
+        "keter",
+        "chokhmah"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Aries (Taleh)",
+        "long": "Aries (Taleh)",
+        "saadia": "Aries (Taleh)",
+        "gra": "Aries (Taleh)",
+        "golden_dawn": "Aries (Taleh)",
+        "rashi": "Mesha",
+        "month": "Nisan",
+        "faculty_short": "sight",
+        "faculty_gra": "speech",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 11,
+        "letter": "Alef"
+      },
+      "feed": [
+        "input -> jyotish: birth date, local time, IANA zone, lat, lon (docs/ARCHITECTURE.md:53; docs/modules/jyotish.md:11)"
+      ],
+      "proposed_feed": null
+    },
+    {
+      "n": 12,
+      "letter": "ו",
+      "translit": "Vav",
+      "class": "simple",
+      "line": "diagonal",
+      "joins": [
+        "keter",
+        "binah"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Taurus (Shor)",
+        "long": "Taurus (Shor)",
+        "saadia": "Taurus (Shor)",
+        "gra": "Taurus (Shor)",
+        "golden_dawn": "Taurus (Shor)",
+        "rashi": "Vrishabha",
+        "month": "Iyar",
+        "faculty_short": "hearing",
+        "faculty_gra": "thought",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 12,
+        "letter": "Bet"
+      },
+      "feed": [
+        "input -> pas: weighted Wechsler subtest scores (docs/ARCHITECTURE.md:39; docs/modules/pas.md:45)"
+      ],
+      "proposed_feed": null
+    },
+    {
+      "n": 13,
+      "letter": "ז",
+      "translit": "Zayin",
+      "class": "simple",
+      "line": "diagonal (crossing)",
+      "joins": [
+        "chokhmah",
+        "gevurah"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Gemini (Teomim)",
+        "long": "Gemini (Teomim)",
+        "saadia": "Gemini (Teomim)",
+        "gra": "Gemini (Teomim)",
+        "golden_dawn": "Gemini (Teomim)",
+        "rashi": "Mithuna",
+        "month": "Sivan",
+        "faculty_short": "smell",
+        "faculty_gra": "motion",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": null,
+      "feed": null,
+      "proposed_feed": "jyotish timing -> raadsr retakes (classical opinion 2.5)"
+    },
+    {
+      "n": 14,
+      "letter": "ח",
+      "translit": "Chet",
+      "class": "simple",
+      "line": "diagonal",
+      "joins": [
+        "chokhmah",
+        "tiferet"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Cancer (Sartan)",
+        "long": "Cancer (Sartan)",
+        "saadia": "Cancer (Sartan)",
+        "gra": "Cancer (Sartan)",
+        "golden_dawn": "Cancer (Sartan)",
+        "rashi": "Karka",
+        "month": "Tammuz",
+        "faculty_short": "speech",
+        "faculty_gra": "sight",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 15,
+        "letter": "He"
+      },
+      "feed": [
+        "jyotish -> borderline: feed jyotish.dasha (docs/modules/borderline.md:175)",
+        "jyotish -> borderline: feed jyotish.sade_sati (docs/modules/borderline.md:176)"
+      ],
+      "proposed_feed": "DESCENT: jyotish.* relayed down to Tiferet"
+    },
+    {
+      "n": 15,
+      "letter": "ט",
+      "translit": "Tet",
+      "class": "simple",
+      "line": "diagonal (crossing)",
+      "joins": [
+        "binah",
+        "chesed"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Leo (Aryeh)",
+        "long": "Leo (Aryeh)",
+        "saadia": "Leo (Aryeh)",
+        "gra": "Leo (Aryeh)",
+        "golden_dawn": "Leo (Aryeh)",
+        "rashi": "Simha",
+        "month": "Av",
+        "faculty_short": "taste",
+        "faculty_gra": "hearing",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": null,
+      "feed": null,
+      "proposed_feed": "pas Primitive pattern -> qcae context (classical opinion 2.5)"
+    },
+    {
+      "n": 16,
+      "letter": "י",
+      "translit": "Yod",
+      "class": "simple",
+      "line": "diagonal",
+      "joins": [
+        "binah",
+        "tiferet"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Virgo (Betulah)",
+        "long": "Virgo (Betulah)",
+        "saadia": "Virgo (Betulah)",
+        "gra": "Virgo (Betulah)",
+        "golden_dawn": "Virgo (Betulah)",
+        "rashi": "Kanya",
+        "month": "Elul",
+        "faculty_short": "coition",
+        "faculty_gra": "action",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 17,
+        "letter": "Zayin"
+      },
+      "feed": [
+        "pas -> borderline: feed pas.contact (docs/modules/borderline.md:164)",
+        "pas -> borderline: feed pas.compensation (docs/modules/borderline.md:165)",
+        "pas -> borderline: feed pas.digit_symbol (docs/modules/borderline.md:166)",
+        "pas -> borderline: feed pas.regression (docs/modules/borderline.md:167)"
+      ],
+      "proposed_feed": "DESCENT: pas.* relayed down to Tiferet"
+    },
+    {
+      "n": 17,
+      "letter": "ל",
+      "translit": "Lamed",
+      "class": "simple",
+      "line": "diagonal",
+      "joins": [
+        "chesed",
+        "tiferet"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Libra (Moznayim)",
+        "long": "Libra (Moznayim)",
+        "saadia": "Libra (Moznayim)",
+        "gra": "Libra (Moznayim)",
+        "golden_dawn": "Libra (Moznayim)",
+        "rashi": "Tula",
+        "month": "Tishrei",
+        "faculty_short": "action",
+        "faculty_gra": "coition",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 20,
+        "letter": "Yod"
+      },
+      "feed": [
+        "qcae -> borderline: feed qcae.contagion_vs_perspective (docs/modules/borderline.md:172)"
+      ],
+      "proposed_feed": "DESCENT: qcae.* relayed down to Tiferet"
+    },
+    {
+      "n": 18,
+      "letter": "נ",
+      "translit": "Nun",
+      "class": "simple",
+      "line": "diagonal",
+      "joins": [
+        "gevurah",
+        "tiferet"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Scorpio (Akrav)",
+        "long": "Scorpio (Akrav)",
+        "saadia": "Scorpio (Akrav)",
+        "gra": "Scorpio (Akrav)",
+        "golden_dawn": "Scorpio (Akrav)",
+        "rashi": "Vrishchika",
+        "month": "Cheshvan",
+        "faculty_short": "motion",
+        "faculty_gra": "smell",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 22,
+        "letter": "Lamed"
+      },
+      "feed": [
+        "raadsr -> borderline: feed raadsr.social_relatedness (docs/modules/borderline.md:170)",
+        "raadsr -> borderline: feed raadsr.sensory_motor (docs/modules/borderline.md:171)"
+      ],
+      "proposed_feed": "DESCENT: raadsr.* relayed down to Tiferet"
+    },
+    {
+      "n": 19,
+      "letter": "ס",
+      "translit": "Samekh",
+      "class": "simple",
+      "line": "diagonal",
+      "joins": [
+        "tiferet",
+        "netzach"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Sagittarius (Keshet)",
+        "long": "Sagittarius (Keshet)",
+        "saadia": "Sagittarius (Keshet)",
+        "gra": "Sagittarius (Keshet)",
+        "golden_dawn": "Sagittarius (Keshet)",
+        "rashi": "Dhanu",
+        "month": "Kislev",
+        "faculty_short": "anger",
+        "faculty_gra": "sleep",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 24,
+        "letter": "Nun"
+      },
+      "feed": [
+        "soir -> borderline: feed soir.behavior (docs/modules/borderline.md:168)",
+        "soir -> borderline: feed soir.desire_behavior_gap (docs/modules/borderline.md:169)"
+      ],
+      "proposed_feed": null
+    },
+    {
+      "n": 20,
+      "letter": "ע",
+      "translit": "Ayin",
+      "class": "simple",
+      "line": "diagonal",
+      "joins": [
+        "tiferet",
+        "hod"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Capricorn (Gedi)",
+        "long": "Capricorn (Gedi)",
+        "saadia": "Capricorn (Gedi)",
+        "gra": "Capricorn (Gedi)",
+        "golden_dawn": "Capricorn (Gedi)",
+        "rashi": "Makara",
+        "month": "Tevet",
+        "faculty_short": "laughter",
+        "faculty_gra": "anger",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 26,
+        "letter": "Ayin"
+      },
+      "feed": null,
+      "proposed_feed": "intake / journal text -> borderline.bollas.widening_gyre, .merger_through_affliction, dsm.8 (audit 7.2)"
+    },
+    {
+      "n": 21,
+      "letter": "צ",
+      "translit": "Tzadi",
+      "class": "simple",
+      "line": "diagonal",
+      "joins": [
+        "netzach",
+        "yesod"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Aquarius (Deli)",
+        "long": "Aquarius (Deli)",
+        "saadia": "Aquarius (Deli)",
+        "gra": "Aquarius (Deli)",
+        "golden_dawn": "Aquarius (Deli)",
+        "rashi": "Kumbha",
+        "month": "Shevat",
+        "faculty_short": "thought",
+        "faculty_gra": "taste",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 28,
+        "letter": "Tzadi"
+      },
+      "feed": null,
+      "proposed_feed": "soir.desire -> anima_animus eros routing (audit 7.2); DESCENT: soir.* to the Yesod gather"
+    },
+    {
+      "n": 22,
+      "letter": "ק",
+      "translit": "Qof",
+      "class": "simple",
+      "line": "diagonal",
+      "joins": [
+        "hod",
+        "yesod"
+      ],
+      "arrangement": "ari",
+      "letter_derived": true,
+      "letter_rule": "derived by the rule given on path 1",
+      "geometry_source": "Pardes Rimonim 7:1 (list and editor's note: Cordovero's own figure in Or Ne'erav VI:2) and 7:3 (Malkhut receives only through Yesod); Sefaria, full text",
+      "sy_attribution": {
+        "short": "Pisces (Dagim)",
+        "long": "Pisces (Dagim)",
+        "saadia": "Pisces (Dagim)",
+        "gra": "Pisces (Dagim)",
+        "golden_dawn": "Pisces (Dagim)",
+        "rashi": "Meena",
+        "month": "Adar",
+        "faculty_short": "sleep",
+        "faculty_gra": "laughter",
+        "source": "SY 5:1-2, Sefaria (Warsaw 1884, Hebrew order He Vav Zayin Chet Tet Yod Lamed Nun Samekh Ayin Tzadi Qof), full text; months and faculties recall"
+      },
+      "kircher_gd_same_pair": {
+        "n": 30,
+        "letter": "Resh"
+      },
+      "feed": null,
+      "proposed_feed": "intake partner language -> anima_animus.polarity.observer, .face (audit 7.2); DESCENT: journal.* and intake.* to the Yesod gather"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "input",
+        "label": "subject.* input record: birth data, Wechsler scores, answers, chat and journal exports, consent",
+        "type": "input",
+        "station": "keter",
+        "station_as_found": "keter"
+      },
+      {
+        "id": "intake",
+        "label": "Chat intake",
+        "type": "module",
+        "station": "hod",
+        "station_as_found": "hod"
+      },
+      {
+        "id": "analysis_tool",
+        "label": "Analysis tool (named, not specified)",
+        "type": "unspecified",
+        "station": "hod",
+        "station_as_found": "daat"
+      },
+      {
+        "id": "pasf_kb",
+        "label": "PASF knowledgebase builder",
+        "type": "tool",
+        "station": "binah",
+        "station_as_found": "daat"
+      },
+      {
+        "id": "jyotish",
+        "label": "Jyotish engine",
+        "type": "module",
+        "station": "chokhmah",
+        "station_as_found": "chokhmah"
+      },
+      {
+        "id": "pas",
+        "label": "PAS",
+        "type": "module",
+        "station": "binah",
+        "station_as_found": "binah"
+      },
+      {
+        "id": "qcae",
+        "label": "QCAE",
+        "type": "module",
+        "station": "chesed",
+        "station_as_found": "chesed"
+      },
+      {
+        "id": "raadsr",
+        "label": "RAADS-R",
+        "type": "module",
+        "station": "gevurah",
+        "station_as_found": "gevurah"
+      },
+      {
+        "id": "soir",
+        "label": "SOI-R",
+        "type": "module",
+        "station": "netzach",
+        "station_as_found": "netzach"
+      },
+      {
+        "id": "anima_animus",
+        "label": "Anima / Animus",
+        "type": "module",
+        "station": "yesod",
+        "station_as_found": "yesod"
+      },
+      {
+        "id": "borderline",
+        "label": "Borderline Status (composite)",
+        "type": "module",
+        "station": "tiferet",
+        "station_as_found": "tiferet"
+      },
+      {
+        "id": "symbols",
+        "label": "Symbol lexicon",
+        "type": "module",
+        "station": "letters",
+        "station_as_found": "letters"
+      },
+      {
+        "id": "profile",
+        "label": "Universal Profile",
+        "type": "store",
+        "station": "vessels",
+        "station_as_found": "malkhut",
+        "note_ruling": "Not a station: the vessels (kelim) of every station, one namespace each, never merged (Pardes Rimonim 4:4)."
+      },
+      {
+        "id": "fidelity",
+        "label": "Fidelity metric",
+        "type": "metric",
+        "station": "daat",
+        "station_as_found": "daat"
+      },
+      {
+        "id": "vis.texture",
+        "label": "Visualizer: texture / form",
+        "type": "channel",
+        "station": "malkhut",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "vis.base_colour",
+        "label": "Visualizer: base colour",
+        "type": "channel",
+        "station": "malkhut",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "vis.colour_shift",
+        "label": "Visualizer: colour shifting",
+        "type": "channel",
+        "station": "malkhut",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "vis.rhythm",
+        "label": "Visualizer: rhythm",
+        "type": "channel",
+        "station": "malkhut",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "vis.sound",
+        "label": "Visualizer: sound",
+        "type": "channel",
+        "station": "malkhut",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "vis.clarity",
+        "label": "Visualizer: clarity",
+        "type": "channel",
+        "station": "malkhut",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "writeup",
+        "label": "Write-up",
+        "type": "output",
+        "station": "malkhut",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "vis.sky",
+        "label": "Visualizer layer: skybox (sky.*)",
+        "type": "layer",
+        "station": "malkhut",
+        "note": "untracked at audit time (git status '??'); read as found on 2026-12-10",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "vis.metal",
+        "label": "Visualizer layer: metal sheen (metal.*)",
+        "type": "layer",
+        "station": "malkhut",
+        "note": "untracked at audit time (git status '??'); read as found on 2026-12-10",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "vis.motion",
+        "label": "Visualizer layer: motion (motion.*)",
+        "type": "layer",
+        "station": "malkhut",
+        "note": "untracked at audit time (git status '??'); read as found on 2026-12-10",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "vis.form",
+        "label": "Visualizer layer: form (form.*), docs/visualizer/forms.md, maps/forms.json",
+        "type": "layer",
+        "station": "malkhut",
+        "note": "untracked at audit time (git status '??'); read as found on 2026-12-10",
+        "station_as_found": "malkhut"
+      },
+      {
+        "id": "journal",
+        "label": "Journal / blog intake of the subject's own writing (modules/intake/adapters/journal.py)",
+        "type": "module",
+        "station": "hod",
+        "station_as_found": null,
+        "note": "added by resolution 2026-12-10; file untracked in git at resolution time"
+      },
+      {
+        "id": "consistency",
+        "label": "Cross-exam consistency check (modules/consistency)",
+        "type": "module",
+        "station": "daat",
+        "station_as_found": null,
+        "note": "added by resolution 2026-12-10; file untracked in git at resolution time"
+      },
+      {
+        "id": "insights",
+        "label": "Insights output (modules/insights)",
+        "type": "output",
+        "station": "malkhut",
+        "station_as_found": null,
+        "note": "added by resolution 2026-12-10; file untracked in git at resolution time"
+      },
+      {
+        "id": "vis.familiar",
+        "label": "Visualizer layer: familiar (familiar.*)",
+        "type": "layer",
+        "station": "malkhut",
+        "station_as_found": null,
+        "note": "added by resolution 2026-12-10; file untracked in git at resolution time"
+      },
+      {
+        "id": "vis.style",
+        "label": "Visualizer layer: render style (style.*)",
+        "type": "layer",
+        "station": "malkhut",
+        "station_as_found": null,
+        "note": "added by resolution 2026-12-10; file untracked in git at resolution time"
+      }
+    ],
+    "edges": [
+      {
+        "from": "input",
+        "to": "jyotish",
+        "value": "birth date, local time, IANA zone, lat, lon",
+        "declared_at": "docs/ARCHITECTURE.md:53; docs/modules/jyotish.md:11",
+        "path": 11,
+        "gd_path": 11
+      },
+      {
+        "from": "input",
+        "to": "pas",
+        "value": "weighted Wechsler subtest scores",
+        "declared_at": "docs/ARCHITECTURE.md:39; docs/modules/pas.md:45",
+        "path": 12,
+        "gd_path": 12
+      },
+      {
+        "from": "input",
+        "to": "qcae",
+        "value": "31 answers",
+        "declared_at": "docs/ARCHITECTURE.md:40",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "input",
+        "to": "raadsr",
+        "value": "80 answers",
+        "declared_at": "docs/ARCHITECTURE.md:41",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "input",
+        "to": "soir",
+        "value": "9 answers",
+        "declared_at": "docs/ARCHITECTURE.md:42",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "input",
+        "to": "anima_animus",
+        "value": "routing inputs, polarity and type reads",
+        "declared_at": "docs/ARCHITECTURE.md:43; docs/modules/anima-animus.md:24-31",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "input",
+        "to": "intake",
+        "value": "chat exports",
+        "declared_at": "docs/ARCHITECTURE.md:27",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "intake",
+        "to": "analysis_tool",
+        "value": "chunk_NNN.txt + manifest.json",
+        "declared_at": "docs/modules/intake.md:13; docs/ARCHITECTURE.md:61",
+        "path": "internal (same station)",
+        "gd_path": "off-tree (Da'at is not on the 22 paths)"
+      },
+      {
+        "from": "pasf_kb",
+        "to": "pas",
+        "value": "PASF knowledgebase text (interpretation corpus)",
+        "declared_at": "docs/OBJECTIVE.md:71-73; tools/pasf_kb.py:1-5",
+        "path": "internal (same station)",
+        "gd_path": "off-tree (Da'at is not on the 22 paths)"
+      },
+      {
+        "from": "pas",
+        "to": "borderline",
+        "value": "feed pas.contact",
+        "declared_at": "docs/modules/borderline.md:164",
+        "feed_id": "pas.contact",
+        "path": 16,
+        "gd_path": 17
+      },
+      {
+        "from": "pas",
+        "to": "borderline",
+        "value": "feed pas.compensation",
+        "declared_at": "docs/modules/borderline.md:165",
+        "feed_id": "pas.compensation",
+        "path": 16,
+        "gd_path": 17
+      },
+      {
+        "from": "pas",
+        "to": "borderline",
+        "value": "feed pas.digit_symbol",
+        "declared_at": "docs/modules/borderline.md:166",
+        "feed_id": "pas.digit_symbol",
+        "path": 16,
+        "gd_path": 17
+      },
+      {
+        "from": "pas",
+        "to": "borderline",
+        "value": "feed pas.regression",
+        "declared_at": "docs/modules/borderline.md:167",
+        "feed_id": "pas.regression",
+        "path": 16,
+        "gd_path": 17
+      },
+      {
+        "from": "soir",
+        "to": "borderline",
+        "value": "feed soir.behavior",
+        "declared_at": "docs/modules/borderline.md:168",
+        "feed_id": "soir.behavior",
+        "path": 19,
+        "gd_path": 24
+      },
+      {
+        "from": "soir",
+        "to": "borderline",
+        "value": "feed soir.desire_behavior_gap",
+        "declared_at": "docs/modules/borderline.md:169",
+        "feed_id": "soir.desire_behavior_gap",
+        "path": 19,
+        "gd_path": 24
+      },
+      {
+        "from": "raadsr",
+        "to": "borderline",
+        "value": "feed raadsr.social_relatedness",
+        "declared_at": "docs/modules/borderline.md:170",
+        "feed_id": "raadsr.social_relatedness",
+        "path": 18,
+        "gd_path": 22
+      },
+      {
+        "from": "raadsr",
+        "to": "borderline",
+        "value": "feed raadsr.sensory_motor",
+        "declared_at": "docs/modules/borderline.md:171",
+        "feed_id": "raadsr.sensory_motor",
+        "path": 18,
+        "gd_path": 22
+      },
+      {
+        "from": "qcae",
+        "to": "borderline",
+        "value": "feed qcae.contagion_vs_perspective",
+        "declared_at": "docs/modules/borderline.md:172",
+        "feed_id": "qcae.contagion_vs_perspective",
+        "path": 17,
+        "gd_path": 20
+      },
+      {
+        "from": "anima_animus",
+        "to": "borderline",
+        "value": "feed anima_animus.projection",
+        "declared_at": "docs/modules/borderline.md:173",
+        "feed_id": "anima_animus.projection",
+        "path": 9,
+        "gd_path": 25
+      },
+      {
+        "from": "anima_animus",
+        "to": "borderline",
+        "value": "feed anima_animus.stage",
+        "declared_at": "docs/modules/borderline.md:174",
+        "feed_id": "anima_animus.stage",
+        "path": 9,
+        "gd_path": 25
+      },
+      {
+        "from": "jyotish",
+        "to": "borderline",
+        "value": "feed jyotish.dasha",
+        "declared_at": "docs/modules/borderline.md:175",
+        "feed_id": "jyotish.dasha",
+        "path": 14,
+        "gd_path": 15
+      },
+      {
+        "from": "jyotish",
+        "to": "borderline",
+        "value": "feed jyotish.sade_sati",
+        "declared_at": "docs/modules/borderline.md:176",
+        "feed_id": "jyotish.sade_sati",
+        "path": 14,
+        "gd_path": 15
+      },
+      {
+        "from": "qcae",
+        "to": "raadsr",
+        "value": "cross-check of the autistic signature (low cognitive / high affective)",
+        "declared_at": "docs/OBJECTIVE.md:229-230",
+        "path": 2,
+        "gd_path": 19
+      },
+      {
+        "from": "qcae",
+        "to": "vis.sound",
+        "value": "not specified",
+        "declared_at": "docs/OBJECTIVE.md:232-233",
+        "mismatch": "absent from the channel table, docs/OBJECTIVE.md:271",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "pas",
+        "to": "vis.texture",
+        "value": "PAS levels",
+        "declared_at": "docs/OBJECTIVE.md:267",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "raadsr",
+        "to": "vis.texture",
+        "value": "sensory and 'structure' subscales (no 'structure' subscale exists)",
+        "declared_at": "docs/OBJECTIVE.md:267",
+        "mismatch": "docs/modules/raads-r.md:185-188 has no structure subscale",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "jyotish",
+        "to": "vis.base_colour",
+        "value": "Mahadasha lord, Moon nakshatra, lagna",
+        "declared_at": "docs/OBJECTIVE.md:268",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "jyotish",
+        "to": "vis.colour_shift",
+        "value": "Antardasha, Pratyantardasha, Sade Sati phase",
+        "declared_at": "docs/OBJECTIVE.md:269",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "soir",
+        "to": "vis.rhythm",
+        "value": "SOI-R facets",
+        "declared_at": "docs/OBJECTIVE.md:270",
+        "path": "off-path",
+        "gd_path": 29
+      },
+      {
+        "from": "borderline",
+        "to": "vis.rhythm",
+        "value": "borderline coordinate",
+        "declared_at": "docs/OBJECTIVE.md:270",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "anima_animus",
+        "to": "vis.sound",
+        "value": "anima / animus stage",
+        "declared_at": "docs/OBJECTIVE.md:271",
+        "path": 10,
+        "gd_path": 32
+      },
+      {
+        "from": "borderline",
+        "to": "vis.sound",
+        "value": "borderline state vector",
+        "declared_at": "docs/OBJECTIVE.md:271",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "fidelity",
+        "to": "vis.clarity",
+        "value": "fidelity metric",
+        "declared_at": "docs/OBJECTIVE.md:272",
+        "path": "off-tree (Da'at is not one of the 22 channels; it sits on the Keter-Tiferet line)",
+        "gd_path": "off-tree (Da'at is not on the 22 paths)"
+      },
+      {
+        "from": "profile",
+        "to": "fidelity",
+        "value": "coverage, retakes, consistency, confidence",
+        "declared_at": "docs/OBJECTIVE.md:257-258",
+        "path": "vessel read",
+        "gd_path": "off-tree (Da'at is not on the 22 paths)"
+      },
+      {
+        "from": "pas",
+        "to": "profile",
+        "value": "namespace pas.*",
+        "declared_at": "docs/OBJECTIVE.md:252-253",
+        "kind": "write",
+        "path": "vessel write (own namespace)",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "jyotish",
+        "to": "profile",
+        "value": "namespace jyotish.*",
+        "declared_at": "docs/OBJECTIVE.md:252-253",
+        "kind": "write",
+        "path": "vessel write (own namespace)",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "soir",
+        "to": "profile",
+        "value": "namespace soir.*",
+        "declared_at": "docs/OBJECTIVE.md:252-253",
+        "kind": "write",
+        "path": "vessel write (own namespace)",
+        "gd_path": 29
+      },
+      {
+        "from": "raadsr",
+        "to": "profile",
+        "value": "namespace raadsr.*",
+        "declared_at": "docs/OBJECTIVE.md:252-253",
+        "kind": "write",
+        "path": "vessel write (own namespace)",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "borderline",
+        "to": "profile",
+        "value": "namespace borderline.*",
+        "declared_at": "docs/OBJECTIVE.md:252-253",
+        "kind": "write",
+        "path": "vessel write (own namespace)",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "anima_animus",
+        "to": "profile",
+        "value": "namespace anima_animus.*",
+        "declared_at": "docs/OBJECTIVE.md:252-253",
+        "kind": "write",
+        "path": "vessel write (own namespace)",
+        "gd_path": 32
+      },
+      {
+        "from": "qcae",
+        "to": "profile",
+        "value": "namespace qcae.*",
+        "declared_at": "docs/OBJECTIVE.md:252-253",
+        "kind": "write",
+        "path": "vessel write (own namespace)",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "symbols",
+        "to": "profile",
+        "value": "namespace symbol.*",
+        "declared_at": "docs/OBJECTIVE.md:252-253",
+        "kind": "write",
+        "path": "vessel write (own namespace)",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "anima_animus",
+        "to": "writeup",
+        "value": "operative figure's stage spread is primary",
+        "declared_at": "docs/modules/anima-animus.md:56, :82",
+        "path": 10,
+        "gd_path": 32
+      },
+      {
+        "from": "jyotish",
+        "to": "writeup",
+        "value": "current dasha and Sade Sati context",
+        "declared_at": "docs/OBJECTIVE.md:289-291",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "borderline",
+        "to": "writeup",
+        "value": "composite with its contributing weights",
+        "declared_at": "docs/OBJECTIVE.md:289-291",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "profile",
+        "to": "writeup",
+        "value": "each dimension's reading; changes since last snapshot",
+        "declared_at": "docs/OBJECTIVE.md:289-291",
+        "path": "vessel read",
+        "gd_path": "internal (same station)"
+      },
+      {
+        "from": "symbols",
+        "to": "vis.texture",
+        "value": "stored values of active symbols",
+        "declared_at": "docs/OBJECTIVE.md:248, :274-276",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "symbols",
+        "to": "vis.base_colour",
+        "value": "stored values of active symbols",
+        "declared_at": "docs/OBJECTIVE.md:248, :274-276",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "symbols",
+        "to": "vis.colour_shift",
+        "value": "stored values of active symbols",
+        "declared_at": "docs/OBJECTIVE.md:248, :274-276",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "symbols",
+        "to": "vis.rhythm",
+        "value": "stored values of active symbols",
+        "declared_at": "docs/OBJECTIVE.md:248, :274-276",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "symbols",
+        "to": "vis.sound",
+        "value": "stored values of active symbols",
+        "declared_at": "docs/OBJECTIVE.md:248, :274-276",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "symbols",
+        "to": "vis.clarity",
+        "value": "stored values of active symbols",
+        "declared_at": "docs/OBJECTIVE.md:248, :274-276",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "symbols",
+        "to": "writeup",
+        "value": "definitions, sources, correspondences",
+        "declared_at": "docs/OBJECTIVE.md:248; docs/modules/symbols.md:73-74",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "jyotish",
+        "to": "symbols",
+        "value": "65 bindings (jyotish.* -> symbol)",
+        "declared_at": "modules/symbols/lexicon/*.json bindings; docs/modules/symbols.md:45-48",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "anima_animus",
+        "to": "symbols",
+        "value": "49 bindings (anima_animus.* -> symbol)",
+        "declared_at": "modules/symbols/lexicon/*.json bindings; docs/modules/symbols.md:45-48; docs/modules/anima-animus.md:188-193",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "borderline",
+        "to": "symbols",
+        "value": "27 bindings (borderline.* -> symbol)",
+        "declared_at": "modules/symbols/lexicon/*.json bindings; docs/modules/symbols.md:45-48",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "pas",
+        "to": "symbols",
+        "value": "9 bindings (pas.* -> symbol)",
+        "declared_at": "modules/symbols/lexicon/*.json bindings; docs/modules/symbols.md:45-48",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "soir",
+        "to": "symbols",
+        "value": "2 bindings (soir.* -> symbol)",
+        "declared_at": "modules/symbols/lexicon/*.json bindings; docs/modules/symbols.md:45-48",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "qcae",
+        "to": "symbols",
+        "value": "1 bindings (qcae.* -> symbol)",
+        "declared_at": "modules/symbols/lexicon/*.json bindings; docs/modules/symbols.md:45-48",
+        "kind": "letter",
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "jyotish",
+        "to": "vis.sky",
+        "value": "19 jyotish.* keys and engine JSON",
+        "declared_at": "docs/visualizer/skybox.md:25-37",
+        "untracked": true,
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "vis.clarity",
+        "to": "vis.sky",
+        "value": "clarity 0-1 -> star count",
+        "declared_at": "docs/visualizer/skybox.md:39",
+        "untracked": true,
+        "path": "internal (same station)",
+        "gd_path": "internal (same station)"
+      },
+      {
+        "from": "jyotish",
+        "to": "vis.metal",
+        "value": "positions, dasha lords, Sade Sati, Dhaiya",
+        "declared_at": "docs/visualizer/metals.md:87-101",
+        "untracked": true,
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "symbols",
+        "to": "vis.metal",
+        "value": "symbol.active (nigredo, albedo, rubedo, viriditas, cauda_pavonis, sol_niger)",
+        "declared_at": "docs/visualizer/metals.md:9-11, :101",
+        "kind": "letter",
+        "untracked": true,
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "vis.clarity",
+        "to": "vis.metal",
+        "value": "clarity -> roughness",
+        "declared_at": "docs/visualizer/metals.md:309",
+        "untracked": true,
+        "path": "internal (same station)",
+        "gd_path": "internal (same station)"
+      },
+      {
+        "from": "vis.sky",
+        "to": "vis.metal",
+        "value": "horizon radiance -> envRim",
+        "declared_at": "docs/visualizer/metals.md:310",
+        "untracked": true,
+        "path": "internal (same station)",
+        "gd_path": "internal (same station)"
+      },
+      {
+        "from": "vis.motion",
+        "to": "vis.metal",
+        "value": "tempo scale -> drift",
+        "declared_at": "docs/visualizer/metals.md:311",
+        "untracked": true,
+        "path": "internal (same station)",
+        "gd_path": "internal (same station)"
+      },
+      {
+        "from": "vis.form",
+        "to": "vis.motion",
+        "value": "form.attempts, form.primary, form.tracks, form.hidden",
+        "declared_at": "docs/visualizer/motion.md:19-27",
+        "untracked": true,
+        "path": "internal (same station)",
+        "gd_path": "internal (same station)"
+      },
+      {
+        "from": "qcae",
+        "to": "vis.motion",
+        "value": "qcae.* inputs normalised 0-1",
+        "declared_at": "docs/visualizer/motion.md:44-86",
+        "untracked": true,
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "raadsr",
+        "to": "vis.motion",
+        "value": "raadsr.* inputs normalised 0-1",
+        "declared_at": "docs/visualizer/motion.md:44-86",
+        "untracked": true,
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "soir",
+        "to": "vis.motion",
+        "value": "soir.* inputs normalised 0-1",
+        "declared_at": "docs/visualizer/motion.md:44-86",
+        "untracked": true,
+        "path": "off-path",
+        "gd_path": 29
+      },
+      {
+        "from": "pas",
+        "to": "vis.motion",
+        "value": "pas.* inputs normalised 0-1",
+        "declared_at": "docs/visualizer/motion.md:44-86",
+        "untracked": true,
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "borderline",
+        "to": "vis.motion",
+        "value": "borderline.* inputs normalised 0-1",
+        "declared_at": "docs/visualizer/motion.md:44-86",
+        "untracked": true,
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "anima_animus",
+        "to": "vis.motion",
+        "value": "anima_animus.* inputs normalised 0-1",
+        "declared_at": "docs/visualizer/motion.md:44-86",
+        "untracked": true,
+        "path": 10,
+        "gd_path": 32
+      },
+      {
+        "from": "jyotish",
+        "to": "vis.motion",
+        "value": "jyotish.* inputs normalised 0-1",
+        "declared_at": "docs/visualizer/motion.md:44-86",
+        "untracked": true,
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "symbols",
+        "to": "vis.motion",
+        "value": "lexicon symbol for ghost forms",
+        "declared_at": "docs/visualizer/motion.md:29-31",
+        "kind": "letter",
+        "untracked": true,
+        "path": "letter layer",
+        "gd_path": "letter layer"
+      },
+      {
+        "from": "anima_animus",
+        "to": "vis.form",
+        "value": "18 anima_animus.* keys",
+        "declared_at": "modules/visualizer/maps/forms.json inputs; docs/visualizer/forms.md §4.1, Appendix B",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": 10
+      },
+      {
+        "from": "borderline",
+        "to": "vis.form",
+        "value": "21 borderline.* keys",
+        "declared_at": "modules/visualizer/maps/forms.json inputs; docs/visualizer/forms.md §4.1, Appendix B",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "jyotish",
+        "to": "vis.form",
+        "value": "14 jyotish.* keys",
+        "declared_at": "modules/visualizer/maps/forms.json inputs; docs/visualizer/forms.md §4.1, Appendix B",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "pas",
+        "to": "vis.form",
+        "value": "10 pas.* keys",
+        "declared_at": "modules/visualizer/maps/forms.json inputs; docs/visualizer/forms.md §4.1, Appendix B",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "qcae",
+        "to": "vis.form",
+        "value": "6 qcae.* keys",
+        "declared_at": "modules/visualizer/maps/forms.json inputs; docs/visualizer/forms.md §4.1, Appendix B",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "raadsr",
+        "to": "vis.form",
+        "value": "5 raadsr.* keys",
+        "declared_at": "modules/visualizer/maps/forms.json inputs; docs/visualizer/forms.md §4.1, Appendix B",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "soir",
+        "to": "vis.form",
+        "value": "4 soir.* keys",
+        "declared_at": "modules/visualizer/maps/forms.json inputs; docs/visualizer/forms.md §4.1, Appendix B",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "symbols",
+        "to": "vis.form",
+        "value": "symbol.active (candidate forms)",
+        "declared_at": "modules/visualizer/maps/forms.json inputs; docs/visualizer/forms.md §4.1, Appendix B",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "kind": "letter",
+        "path": "letter layer"
+      },
+      {
+        "from": "anima_animus",
+        "to": "vis.familiar",
+        "value": "32 anima_animus.* keys (figure steps, stages, face, polarity, type)",
+        "declared_at": "modules/visualizer/maps/familiar.json inputs; docs/visualizer/familiar.md §4-6",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": 10
+      },
+      {
+        "from": "jyotish",
+        "to": "vis.familiar",
+        "value": "11 jyotish.* keys and engine ayanamsa (yoni, rashi, vahana)",
+        "declared_at": "modules/visualizer/maps/familiar.json inputs; docs/visualizer/familiar.md §4-6",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "input",
+        "to": "vis.familiar",
+        "value": "birth.date (Western fallback, proposed key)",
+        "declared_at": "modules/visualizer/maps/familiar.json rules 0, 5, 6; docs/visualizer/familiar.md §5.3",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "symbols",
+        "to": "vis.familiar",
+        "value": "symbol.active (lexicon beasts)",
+        "declared_at": "modules/visualizer/maps/familiar.json inputs; docs/visualizer/familiar.md §4-6",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "kind": "letter",
+        "path": "letter layer"
+      },
+      {
+        "from": "jyotish",
+        "to": "vis.style",
+        "value": "jyotish.mahadasha (weather, god rays)",
+        "declared_at": "modules/visualizer/maps/style.json rule 33; docs/visualizer/style.md:240, :258",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "anima_animus",
+        "to": "vis.style",
+        "value": "anima_animus.polarity.gap (trail entangle, braid)",
+        "declared_at": "modules/visualizer/maps/style.json rule 42; docs/visualizer/style.md:332, :452",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": 10
+      },
+      {
+        "from": "symbols",
+        "to": "vis.style",
+        "value": "symbol.active colour and texture words (palette, CLUT)",
+        "declared_at": "modules/visualizer/maps/style.json rules 7-8; docs/visualizer/style.md:421-423",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "kind": "letter",
+        "path": "letter layer"
+      },
+      {
+        "from": "jyotish",
+        "to": "vis.clarity",
+        "value": "jyotish.positions.*, lagna, moon_sign (kalapurusha zone boost)",
+        "declared_at": "docs/visualizer/clarity-and-scene.md §3.7.4 (:641-646); maps/clarity.json tables.body.kalapurusha",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "journal",
+        "to": "fidelity",
+        "value": "journal.word_count, entry_count, span_days (journal fidelity)",
+        "declared_at": "docs/visualizer/clarity-and-scene.md §2.6, §4.1 (:811-813)",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-tree (Da'at is not one of the 22 channels; it sits on the Keter-Tiferet line)"
+      },
+      {
+        "from": "consistency",
+        "to": "fidelity",
+        "value": "consistency.divergences, checked_modules (K_m)",
+        "declared_at": "docs/visualizer/clarity-and-scene.md §2.4, §4.1 (:811-813)",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "internal (same station)"
+      },
+      {
+        "from": "input",
+        "to": "journal",
+        "value": "journal / blog texts",
+        "declared_at": "modules/intake/adapters/journal.py; docs/modules/insights.md §3",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "input",
+        "to": "consistency",
+        "value": "paired answers (ask_both)",
+        "declared_at": "docs/modules/consistency.md §1",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-tree (Da'at is not one of the 22 channels; it sits on the Keter-Tiferet line)"
+      },
+      {
+        "from": "pas",
+        "to": "insights",
+        "value": "pas.* (29 single + cross rules)",
+        "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "qcae",
+        "to": "insights",
+        "value": "qcae.*",
+        "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "raadsr",
+        "to": "insights",
+        "value": "raadsr.*",
+        "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "soir",
+        "to": "insights",
+        "value": "soir.*",
+        "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "anima_animus",
+        "to": "insights",
+        "value": "anima_animus.*",
+        "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": 10
+      },
+      {
+        "from": "borderline",
+        "to": "insights",
+        "value": "borderline.*",
+        "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "jyotish",
+        "to": "insights",
+        "value": "jyotish.* and engine extra (timing windows)",
+        "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "journal",
+        "to": "insights",
+        "value": "journal.word_count, entry_count, span_days",
+        "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "intake",
+        "to": "insights",
+        "value": "intake.* from the chat manifest",
+        "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-path"
+      },
+      {
+        "from": "consistency",
+        "to": "insights",
+        "value": "consistency.divergences",
+        "declared_at": "modules/insights/rules/*.json requires; docs/modules/insights.md §3, §11",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "off-tree (Da'at is not one of the 22 channels; it sits on the Keter-Tiferet line)"
+      },
+      {
+        "from": "insights",
+        "to": "writeup",
+        "value": "Markdown for the write-up",
+        "declared_at": "docs/modules/insights.md intro, §1",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "path": "internal (same station)"
+      },
+      {
+        "from": "insights",
+        "to": "profile",
+        "value": "insights.* observation (Malkhut's own record)",
+        "declared_at": "docs/modules/insights.md §8",
+        "untracked": true,
+        "added": "resolution 2026-12-10",
+        "kind": "write",
+        "path": "vessel write (own namespace)"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "item": "1. Ten stations occupied",
+      "verdict": "complies under a named arrangement",
+      "evidence": "Ten stations hold something only if the inputs are counted as Keter. The documented modules are nine (OBJECTIVE.md:20-30), with outputs and the profile together at Malkhut. Keter has no module and no namespace."
+    },
+    {
+      "item": "2. Double occupation",
+      "verdict": "complies under a named arrangement",
+      "evidence": "Every module has a station of its own. Malkhut holds the profile, six channels and the write-up as one stage that receives and manifests. Da'at has three candidates (analysis_tool, fidelity, pasf_kb)."
+    },
+    {
+      "item": "3. Da'at present and uncounted",
+      "verdict": "complies",
+      "evidence": "As found, the analysis tool (intake.md:13), the fidelity metric (OBJECTIVE.md:257-258) and the PASF knowledgebase are knowledge-like, hidden or unspecified, and none is a module or a namespace."
+    },
+    {
+      "item": "4. Pillars carry vertical flow",
+      "verdict": "deviates",
+      "evidence": "None of the four side-pillar paths (16, 18, 21, 23) has a feed. Modules on one pillar never feed each other."
+    },
+    {
+      "item": "5. Supernal triad",
+      "verdict": "deviates",
+      "evidence": "Paths 11 and 12 (inputs to Jyotish, inputs to PAS) are occupied. Path 14 (Jyotish - PAS) is not."
+    },
+    {
+      "item": "6. Ethical triad",
+      "verdict": "complies",
+      "evidence": "All three paths are occupied: 19 (QCAE -> RAADS-R cross-check, OBJECTIVE.md:229-230), 20 (QCAE -> borderline, borderline.md:172), 22 (RAADS-R -> borderline, borderline.md:170-171)."
+    },
+    {
+      "item": "7. Astral triad",
+      "verdict": "deviates",
+      "evidence": "Paths 27, 28 and 30 are all unoccupied. Hod (chat intake) has no feed to or from any module."
+    },
+    {
+      "item": "8. Malkhut's three incoming paths",
+      "verdict": "deviates",
+      "evidence": "29 (SOI-R -> rhythm) and 32 (anima / animus -> sound, write-up) are occupied. 31 (Hod -> Malkhut) is not: intake has no profile namespace (OBJECTIVE.md:252-253).",
+      "ruling_note": "Void on the ratified Ari tree: Malkhut has one incoming channel (Tav, Yesod-Malkhut), and it is occupied."
+    },
+    {
+      "item": "9. Tiferet as the centre",
+      "verdict": "complies",
+      "evidence": "Six of the eight Golden Dawn paths into Tiferet carry feeds (15, 17, 20, 22, 24, 25). Only 13 and 26 are empty. All 13 borderline feeds run along a path."
+    },
+    {
+      "item": "10. Feeds off the paths",
+      "verdict": "deviates",
+      "evidence": "26 station-to-station edges join sefirot with no path between them, on 10 pairs: binah - malkhut, chesed - keter, chesed - malkhut, chokhmah - malkhut, gevurah - keter, gevurah - malkhut, hod - keter, keter - netzach, keter - yesod, malkhut - tiferet. Of these, 19 are in tracked documents: 5 inputs that enter below Keter's three paths, 9 channel or write-up feeds from upper stations straight to Malkhut, and 5 namespace writes to the profile. The remaining 7 are in the untracked visualizer documents. Every feed that skips Yesod and reaches Malkhut directly is off-path."
+    },
+    {
+      "item": "11. Four worlds against the pipeline",
+      "verdict": "deviates",
+      "evidence": "Input matches Atzilut and the rendered output matches Assiah. Scoring and the composite are not separated by any world boundary: both fall in Yetzirah on the YHVH scheme, and on the triad scheme they are spread over Beriah and Yetzirah, with feeds running up from Yetzirah to Beriah's Tiferet.",
+      "ruling_note": "Resolved by reading each world as a whole tree (Lurianic): the four worlds are the four pipeline stages, see ruling.descent."
+    },
+    {
+      "item": "12. Ari tree as the arrangement",
+      "verdict": "complies under a named arrangement",
+      "evidence": "The Ari tree has no Netzach-Malkhut or Hod-Malkhut path, so SOI-R -> rhythm and SOI-R -> profile go off-path. Occupied paths fall from 11 to 10. Its letter classes follow the geometry: 3 horizontals, 7 verticals, 12 diagonals.",
+      "ruling_note": "Ratified (decision 1)."
+    },
+    {
+      "item": "13. Seven planets and seven metals in the lexicon against the seven doubles",
+      "verdict": "complies under a named arrangement",
+      "evidence": "There are 5 planet_* entries plus sol and luna, and 7 metal_* entries. The metal precedes-chain and metals.md's ladder run in Chaldean order, which matches the Short / Long recension on B-G-D-K-P-R-T (recall). This differs from the Golden Dawn and the Gra.",
+      "ruling_note": "Ratified (decision 2); Short / Long and Gra columns now full text on Sefaria."
+    },
+    {
+      "item": "14. Jyotish nine grahas against the seven doubles",
+      "verdict": "complies under a named arrangement",
+      "evidence": "There are nine grahas (jyotish.md:16-17) and the Vimshottari cycle has nine lords. The count is seven only if Rahu and Ketu are read as the Teli, the dragon / axis of SY 6:1-3 (recall), which later commentators identify with the nodes. metals.md:116 already sends node dashas to the dispositor and gives the nodes side channels (smoke, fleck)."
+    },
+    {
+      "item": "15. Twelve signs against the twelve simples",
+      "verdict": "complies under a named arrangement",
+      "evidence": "Jyotish has 12 sidereal rashis (Lahiri), Mesha..Meena in the same order as He..Qof = Aries..Pisces. The named choice is sidereal (closer to the constellations of SY's mazzalot) against the Golden Dawn's tropical zodiac. The lexicon has no sign entries."
+    },
+    {
+      "item": "16. Elements against the three mothers",
+      "verdict": "deviates",
+      "evidence": "The lexicon has four elements (element_earth/water/air/fire). SY has three, air, water and fire (Alef, Mem, Shin), and earth is formed from water (SY 1:11, recall). This complies under the Golden Dawn, which gives earth to Tav. tria_prima is three in number, but it is Paracelsian and no correspondence is declared."
+    },
+    {
+      "item": "17. Six visualizer channels against the six directions",
+      "verdict": "complies under a named arrangement",
+      "evidence": "OBJECTIVE.md:265-272 has six channels, but no pairing of opposites or orientation is defined. skybox.md:41-60 (untracked) builds a literal six-direction frame with the soul at the centre, matching SY 4:3's six sides plus the holy palace in the middle (recall)."
+    },
+    {
+      "item": "18. Axis totals against 10, 22, 32",
+      "verdict": "deviates",
+      "evidence": "No total of profile keys equals 10, 22 or 32. Instruments with a namespace: 7 (OBJECTIVE.md:253 less symbol.*). PAS: 3 x 3 + Digit Symbol = 10. QCAE 8 + split. RAADS-R 5. SOI-R 4. Jyotish 19 keys. Borderline 13 feeds."
+    },
+    {
+      "item": "19. Feeds declared in one document and missing in another",
+      "verdict": "deviates",
+      "evidence": "QCAE -> Sound (OBJECTIVE.md:232-233) is not in the channel table (:271). Jyotish -> borderline (borderline.md:175-176) is not in OBJECTIVE.md:157-158. OBJECTIVE.md:158 names a 'QCAE empathy split', but the feed uses contagion against perspective (borderline.md:172). QCAE -> RAADS-R (OBJECTIVE.md:229-230) is not in raads-r.md. The 'structure' subscale (OBJECTIVE.md:267) does not exist. No source module document declares its outgoing feeds; only borderline.md declares them, from the target side. dimensions.md line references are stale (e.g. it cites qcae.md:282-303 against a 116-line file), and it lists soir.desire_behavior_gap as having no target, but borderline.md:169 now names one."
+    },
+    {
+      "item": "20. Symbol lexicon as the letter layer",
+      "verdict": "deviates",
+      "evidence": "252 entries in 7 traditions. No Kabbalistic tradition, no sefirah, letter, path or sign entry, and no binding from raadsr.*. A proposal is in modules/structure/proposed_lexicon_kabbalah.json."
+    }
+  ],
+  "paths_kircher_golden_dawn": {
+    "status": "superseded by ratified decision 1",
+    "paths": [
+      {
+        "n": 11,
+        "letter": "א",
+        "translit": "Alef",
+        "class": "mother",
+        "sy_attribution": {
+          "short": "air",
+          "long": "air",
+          "saadia": "air",
+          "gra": "air",
+          "golden_dawn": "air",
+          "year": "temperate",
+          "soul": "chest (geviyah)",
+          "source": "SY 3:2-9 (Gra numbering), access recall; Golden Dawn: Crowley 777 col. 'elements', access recall"
+        },
+        "joins": [
+          "keter",
+          "chokhmah"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "simple (diagonal)"
+        },
+        "feed": [
+          "input -> jyotish: birth date, local time, IANA zone, lat, lon (docs/ARCHITECTURE.md:53; docs/modules/jyotish.md:11)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 11 joins keter and chokhmah. Present on the Ari tree as simple (diagonal). Occupied by an existing feed."
+      },
+      {
+        "n": 12,
+        "letter": "ב",
+        "translit": "Bet",
+        "class": "double",
+        "sy_attribution": {
+          "short": "Saturn",
+          "long": "Saturn",
+          "saadia": "Sun",
+          "gra": "Moon",
+          "golden_dawn": "Mercury",
+          "opposites_gra": "wisdom / folly",
+          "opposites_short": "life / death",
+          "day_in_text_order": "Sunday",
+          "confidence": {
+            "short": "medium",
+            "long": "medium",
+            "saadia": "low",
+            "gra": "medium-low",
+            "golden_dawn": "high"
+          },
+          "source": "SY 4:1-14 (Gra numbering); recension tables as given by Kaplan, Sefer Yetzirah (1990); Golden Dawn: Crowley 777. All access recall; not checked against a full text in this session."
+        },
+        "joins": [
+          "keter",
+          "binah"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "simple (diagonal)"
+        },
+        "feed": [
+          "input -> pas: weighted Wechsler subtest scores (docs/ARCHITECTURE.md:39; docs/modules/pas.md:45)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 12 joins keter and binah. Present on the Ari tree as simple (diagonal). Occupied by an existing feed."
+      },
+      {
+        "n": 13,
+        "letter": "ג",
+        "translit": "Gimel",
+        "class": "double",
+        "sy_attribution": {
+          "short": "Jupiter",
+          "long": "Jupiter",
+          "saadia": "Venus",
+          "gra": "Mars",
+          "golden_dawn": "Moon",
+          "opposites_gra": "wealth / poverty",
+          "opposites_short": "peace / war",
+          "day_in_text_order": "Monday",
+          "confidence": {
+            "short": "medium",
+            "long": "medium",
+            "saadia": "low",
+            "gra": "medium-low",
+            "golden_dawn": "high"
+          },
+          "source": "SY 4:1-14 (Gra numbering); recension tables as given by Kaplan, Sefer Yetzirah (1990); Golden Dawn: Crowley 777. All access recall; not checked against a full text in this session."
+        },
+        "joins": [
+          "keter",
+          "tiferet"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "double (vertical)"
+        },
+        "feed": null,
+        "proposed_feed": "subject.* -> borderline: the 'optional supplementary screeners' (OBJECTIVE.md:158), a direct self-report of borderline features, so the composite has one input of its own",
+        "basis": "Kircher / Golden Dawn tree: path 13 joins keter and tiferet. Present on the Ari tree as double (vertical). No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 14,
+        "letter": "ד",
+        "translit": "Dalet",
+        "class": "double",
+        "sy_attribution": {
+          "short": "Mars",
+          "long": "Mars",
+          "saadia": "Mercury",
+          "gra": "Sun",
+          "golden_dawn": "Venus",
+          "opposites_gra": "seed / desolation",
+          "opposites_short": "wisdom / folly",
+          "day_in_text_order": "Tuesday",
+          "confidence": {
+            "short": "medium",
+            "long": "medium",
+            "saadia": "low",
+            "gra": "medium-low",
+            "golden_dawn": "high"
+          },
+          "source": "SY 4:1-14 (Gra numbering); recension tables as given by Kaplan, Sefer Yetzirah (1990); Golden Dawn: Crowley 777. All access recall; not checked against a full text in this session."
+        },
+        "joins": [
+          "chokhmah",
+          "binah"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "mother (horizontal)"
+        },
+        "feed": null,
+        "proposed_feed": "jyotish.dasha, jyotish.sade_sati -> pas: timing tag on each PAS observation (Contact-level stress read against the running window)",
+        "basis": "Kircher / Golden Dawn tree: path 14 joins chokhmah and binah. Present on the Ari tree as mother (horizontal). No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 15,
+        "letter": "ה",
+        "translit": "He",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Aries (Taleh)",
+          "long": "Aries (Taleh)",
+          "saadia": "Aries (Taleh)",
+          "gra": "Aries (Taleh)",
+          "golden_dawn": "Aries (Taleh)",
+          "rashi": "Mesha",
+          "month": "Nisan",
+          "faculty_short": "sight",
+          "faculty_gra": "speech",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "chokhmah",
+          "tiferet"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "simple (diagonal)"
+        },
+        "feed": [
+          "jyotish -> borderline: feed jyotish.dasha (docs/modules/borderline.md:175)",
+          "jyotish -> borderline: feed jyotish.sade_sati (docs/modules/borderline.md:176)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 15 joins chokhmah and tiferet. Present on the Ari tree as simple (diagonal). Occupied by an existing feed."
+      },
+      {
+        "n": 16,
+        "letter": "ו",
+        "translit": "Vav",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Taurus (Shor)",
+          "long": "Taurus (Shor)",
+          "saadia": "Taurus (Shor)",
+          "gra": "Taurus (Shor)",
+          "golden_dawn": "Taurus (Shor)",
+          "rashi": "Vrishabha",
+          "month": "Iyar",
+          "faculty_short": "hearing",
+          "faculty_gra": "thought",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "chokhmah",
+          "chesed"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "double (vertical)"
+        },
+        "feed": null,
+        "proposed_feed": "jyotish.dasha -> qcae: timing tag on each QCAE observation and retake",
+        "basis": "Kircher / Golden Dawn tree: path 16 joins chokhmah and chesed. Present on the Ari tree as double (vertical). No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 17,
+        "letter": "ז",
+        "translit": "Zayin",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Gemini (Teomim)",
+          "long": "Gemini (Teomim)",
+          "saadia": "Gemini (Teomim)",
+          "gra": "Gemini (Teomim)",
+          "golden_dawn": "Gemini (Teomim)",
+          "rashi": "Mithuna",
+          "month": "Sivan",
+          "faculty_short": "smell",
+          "faculty_gra": "motion",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "binah",
+          "tiferet"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "simple (diagonal)"
+        },
+        "feed": [
+          "pas -> borderline: feed pas.contact (docs/modules/borderline.md:164)",
+          "pas -> borderline: feed pas.compensation (docs/modules/borderline.md:165)",
+          "pas -> borderline: feed pas.digit_symbol (docs/modules/borderline.md:166)",
+          "pas -> borderline: feed pas.regression (docs/modules/borderline.md:167)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 17 joins binah and tiferet. Present on the Ari tree as simple (diagonal). Occupied by an existing feed."
+      },
+      {
+        "n": 18,
+        "letter": "ח",
+        "translit": "Chet",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Cancer (Sartan)",
+          "long": "Cancer (Sartan)",
+          "saadia": "Cancer (Sartan)",
+          "gra": "Cancer (Sartan)",
+          "golden_dawn": "Cancer (Sartan)",
+          "rashi": "Karka",
+          "month": "Tammuz",
+          "faculty_short": "speech",
+          "faculty_gra": "sight",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "binah",
+          "gevurah"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "double (vertical)"
+        },
+        "feed": null,
+        "proposed_feed": "pas.rf.primitive -> raadsr: rigid (R) primitive against circumscribed interests, differential of rigidity from circumscription",
+        "basis": "Kircher / Golden Dawn tree: path 18 joins binah and gevurah. Present on the Ari tree as double (vertical). No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 19,
+        "letter": "ט",
+        "translit": "Tet",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Leo (Aryeh)",
+          "long": "Leo (Aryeh)",
+          "saadia": "Leo (Aryeh)",
+          "gra": "Leo (Aryeh)",
+          "golden_dawn": "Leo (Aryeh)",
+          "rashi": "Simha",
+          "month": "Av",
+          "faculty_short": "taste",
+          "faculty_gra": "hearing",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "chesed",
+          "gevurah"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "mother (horizontal)"
+        },
+        "feed": [
+          "qcae -> raadsr: cross-check of the autistic signature (low cognitive / high affective) (docs/OBJECTIVE.md:229-230)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 19 joins chesed and gevurah. Present on the Ari tree as mother (horizontal). Occupied by an existing feed."
+      },
+      {
+        "n": 20,
+        "letter": "י",
+        "translit": "Yod",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Virgo (Betulah)",
+          "long": "Virgo (Betulah)",
+          "saadia": "Virgo (Betulah)",
+          "gra": "Virgo (Betulah)",
+          "golden_dawn": "Virgo (Betulah)",
+          "rashi": "Kanya",
+          "month": "Elul",
+          "faculty_short": "coition",
+          "faculty_gra": "action",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "chesed",
+          "tiferet"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "simple (diagonal)"
+        },
+        "feed": [
+          "qcae -> borderline: feed qcae.contagion_vs_perspective (docs/modules/borderline.md:172)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 20 joins chesed and tiferet. Present on the Ari tree as simple (diagonal). Occupied by an existing feed."
+      },
+      {
+        "n": 21,
+        "letter": "כ",
+        "translit": "Kaf",
+        "class": "double",
+        "sy_attribution": {
+          "short": "Sun",
+          "long": "Sun",
+          "saadia": "Moon",
+          "gra": "Venus",
+          "golden_dawn": "Jupiter",
+          "opposites_gra": "life / death",
+          "opposites_short": "wealth / poverty",
+          "day_in_text_order": "Wednesday",
+          "confidence": {
+            "short": "medium",
+            "long": "medium",
+            "saadia": "low",
+            "gra": "medium-low",
+            "golden_dawn": "high"
+          },
+          "source": "SY 4:1-14 (Gra numbering); recension tables as given by Kaplan, Sefer Yetzirah (1990); Golden Dawn: Crowley 777. All access recall; not checked against a full text in this session."
+        },
+        "joins": [
+          "chesed",
+          "netzach"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "double (vertical)"
+        },
+        "feed": null,
+        "proposed_feed": "qcae.affective, qcae.cognitive -> soir: empathy context for sociosexual attitude (the high-cognitive / low-affective 'antagonistic signature', OBJECTIVE.md:228)",
+        "basis": "Kircher / Golden Dawn tree: path 21 joins chesed and netzach. Present on the Ari tree as double (vertical). No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 22,
+        "letter": "ל",
+        "translit": "Lamed",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Libra (Moznayim)",
+          "long": "Libra (Moznayim)",
+          "saadia": "Libra (Moznayim)",
+          "gra": "Libra (Moznayim)",
+          "golden_dawn": "Libra (Moznayim)",
+          "rashi": "Tula",
+          "month": "Tishrei",
+          "faculty_short": "action",
+          "faculty_gra": "coition",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "gevurah",
+          "tiferet"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "simple (diagonal)"
+        },
+        "feed": [
+          "raadsr -> borderline: feed raadsr.social_relatedness (docs/modules/borderline.md:170)",
+          "raadsr -> borderline: feed raadsr.sensory_motor (docs/modules/borderline.md:171)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 22 joins gevurah and tiferet. Present on the Ari tree as simple (diagonal). Occupied by an existing feed."
+      },
+      {
+        "n": 23,
+        "letter": "מ",
+        "translit": "Mem",
+        "class": "mother",
+        "sy_attribution": {
+          "short": "water",
+          "long": "water",
+          "saadia": "water",
+          "gra": "water",
+          "golden_dawn": "water",
+          "year": "cold",
+          "soul": "belly",
+          "source": "SY 3:2-9 (Gra numbering), access recall; Golden Dawn: Crowley 777 col. 'elements', access recall"
+        },
+        "joins": [
+          "gevurah",
+          "hod"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "double (vertical)"
+        },
+        "feed": null,
+        "proposed_feed": "intake.text.language -> raadsr.language: pragmatic-language markers in the subject's own writing against the Language subscale",
+        "basis": "Kircher / Golden Dawn tree: path 23 joins gevurah and hod. Present on the Ari tree as double (vertical). No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 24,
+        "letter": "נ",
+        "translit": "Nun",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Scorpio (Akrav)",
+          "long": "Scorpio (Akrav)",
+          "saadia": "Scorpio (Akrav)",
+          "gra": "Scorpio (Akrav)",
+          "golden_dawn": "Scorpio (Akrav)",
+          "rashi": "Vrishchika",
+          "month": "Cheshvan",
+          "faculty_short": "motion",
+          "faculty_gra": "smell",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "tiferet",
+          "netzach"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "simple (diagonal)"
+        },
+        "feed": [
+          "soir -> borderline: feed soir.behavior (docs/modules/borderline.md:168)",
+          "soir -> borderline: feed soir.desire_behavior_gap (docs/modules/borderline.md:169)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 24 joins tiferet and netzach. Present on the Ari tree as simple (diagonal). Occupied by an existing feed."
+      },
+      {
+        "n": 25,
+        "letter": "ס",
+        "translit": "Samekh",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Sagittarius (Keshet)",
+          "long": "Sagittarius (Keshet)",
+          "saadia": "Sagittarius (Keshet)",
+          "gra": "Sagittarius (Keshet)",
+          "golden_dawn": "Sagittarius (Keshet)",
+          "rashi": "Dhanu",
+          "month": "Kislev",
+          "faculty_short": "anger",
+          "faculty_gra": "sleep",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "tiferet",
+          "yesod"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "double (vertical)"
+        },
+        "feed": [
+          "anima_animus -> borderline: feed anima_animus.projection (docs/modules/borderline.md:173)",
+          "anima_animus -> borderline: feed anima_animus.stage (docs/modules/borderline.md:174)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 25 joins tiferet and yesod. Present on the Ari tree as double (vertical). Occupied by an existing feed."
+      },
+      {
+        "n": 26,
+        "letter": "ע",
+        "translit": "Ayin",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Capricorn (Gedi)",
+          "long": "Capricorn (Gedi)",
+          "saadia": "Capricorn (Gedi)",
+          "gra": "Capricorn (Gedi)",
+          "golden_dawn": "Capricorn (Gedi)",
+          "rashi": "Makara",
+          "month": "Tevet",
+          "faculty_short": "laughter",
+          "faculty_gra": "anger",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "tiferet",
+          "hod"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "simple (diagonal)"
+        },
+        "feed": null,
+        "proposed_feed": "intake.text.* -> borderline.bollas.widening_gyre, .merger_through_affliction, borderline.dsm.8: Bollas's circling talk and affliction read directly from the subject's text",
+        "basis": "Kircher / Golden Dawn tree: path 26 joins tiferet and hod. Present on the Ari tree as simple (diagonal). No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 27,
+        "letter": "פ",
+        "translit": "Peh",
+        "class": "double",
+        "sy_attribution": {
+          "short": "Venus",
+          "long": "Venus",
+          "saadia": "Saturn",
+          "gra": "Mercury",
+          "golden_dawn": "Mars",
+          "opposites_gra": "dominance / subjugation",
+          "opposites_short": "grace / ugliness",
+          "day_in_text_order": "Thursday",
+          "confidence": {
+            "short": "medium",
+            "long": "medium",
+            "saadia": "low",
+            "gra": "medium-low",
+            "golden_dawn": "high"
+          },
+          "source": "SY 4:1-14 (Gra numbering); recension tables as given by Kaplan, Sefer Yetzirah (1990); Golden Dawn: Crowley 777. All access recall; not checked against a full text in this session."
+        },
+        "joins": [
+          "netzach",
+          "hod"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "mother (horizontal)"
+        },
+        "feed": null,
+        "proposed_feed": "intake.chat.timeline -> soir.behavior: partner and contact timeline from chats, corroborating the behaviour facet and the desire / behaviour gap (Peh: the mouth)",
+        "basis": "Kircher / Golden Dawn tree: path 27 joins netzach and hod. Present on the Ari tree as mother (horizontal). No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 28,
+        "letter": "צ",
+        "translit": "Tzadi",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Aquarius (Deli)",
+          "long": "Aquarius (Deli)",
+          "saadia": "Aquarius (Deli)",
+          "gra": "Aquarius (Deli)",
+          "golden_dawn": "Aquarius (Deli)",
+          "rashi": "Kumbha",
+          "month": "Shevat",
+          "faculty_short": "thought",
+          "faculty_gra": "taste",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "netzach",
+          "yesod"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "simple (diagonal)"
+        },
+        "feed": null,
+        "proposed_feed": "soir.desire -> anima_animus.figure (eros step): desire strength weights the eros routing step",
+        "basis": "Kircher / Golden Dawn tree: path 28 joins netzach and yesod. Present on the Ari tree as simple (diagonal). No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 29,
+        "letter": "ק",
+        "translit": "Qof",
+        "class": "simple",
+        "sy_attribution": {
+          "short": "Pisces (Dagim)",
+          "long": "Pisces (Dagim)",
+          "saadia": "Pisces (Dagim)",
+          "gra": "Pisces (Dagim)",
+          "golden_dawn": "Pisces (Dagim)",
+          "rashi": "Meena",
+          "month": "Adar",
+          "faculty_short": "sleep",
+          "faculty_gra": "laughter",
+          "source": "SY 5:1-8 (Gra numbering), access recall; the sign order is the same in every recension and in the Golden Dawn"
+        },
+        "joins": [
+          "netzach",
+          "malkhut"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": false,
+          "class_by_geometry": null
+        },
+        "feed": [
+          "soir -> vis.rhythm: SOI-R facets (docs/OBJECTIVE.md:270)",
+          "soir -> profile: namespace soir.* (docs/OBJECTIVE.md:252-253)",
+          "soir -> vis.motion: soir.* inputs normalised 0-1 (docs/visualizer/motion.md:44-86)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 29 joins netzach and malkhut. Absent from the Ari tree. Occupied by an existing feed."
+      },
+      {
+        "n": 30,
+        "letter": "ר",
+        "translit": "Resh",
+        "class": "double",
+        "sy_attribution": {
+          "short": "Mercury",
+          "long": "Mercury",
+          "saadia": "Jupiter",
+          "gra": "Saturn",
+          "golden_dawn": "Sun",
+          "opposites_gra": "peace / war",
+          "opposites_short": "seed / desolation",
+          "day_in_text_order": "Friday",
+          "confidence": {
+            "short": "medium",
+            "long": "medium",
+            "saadia": "low",
+            "gra": "medium-low",
+            "golden_dawn": "high"
+          },
+          "source": "SY 4:1-14 (Gra numbering); recension tables as given by Kaplan, Sefer Yetzirah (1990); Golden Dawn: Crowley 777. All access recall; not checked against a full text in this session."
+        },
+        "joins": [
+          "hod",
+          "yesod"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "simple (diagonal)"
+        },
+        "feed": null,
+        "proposed_feed": "intake.text.partner_language -> anima_animus.polarity.observer, .face: idealisation / devaluation in how partners are written about",
+        "basis": "Kircher / Golden Dawn tree: path 30 joins hod and yesod. Present on the Ari tree as simple (diagonal). No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 31,
+        "letter": "ש",
+        "translit": "Shin",
+        "class": "mother",
+        "sy_attribution": {
+          "short": "fire",
+          "long": "fire",
+          "saadia": "fire",
+          "gra": "fire",
+          "golden_dawn": "fire (and spirit)",
+          "year": "hot",
+          "soul": "head",
+          "source": "SY 3:2-9 (Gra numbering), access recall; Golden Dawn: Crowley 777 col. 'elements', access recall"
+        },
+        "joins": [
+          "hod",
+          "malkhut"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": false,
+          "class_by_geometry": null
+        },
+        "feed": null,
+        "proposed_feed": "intake.* -> writeup, insights: the verbal outputs drawn from the language station (and the intake.* namespace into the vessels)",
+        "basis": "Kircher / Golden Dawn tree: path 31 joins hod and malkhut. Absent from the Ari tree. No existing feed between the stations assigned to its two ends."
+      },
+      {
+        "n": 32,
+        "letter": "ת",
+        "translit": "Tav",
+        "class": "double",
+        "sy_attribution": {
+          "short": "Moon",
+          "long": "Moon",
+          "saadia": "Mars",
+          "gra": "Jupiter",
+          "golden_dawn": "Saturn",
+          "opposites_gra": "grace / ugliness",
+          "opposites_short": "dominance / subjugation",
+          "day_in_text_order": "Sabbath",
+          "confidence": {
+            "short": "medium",
+            "long": "medium",
+            "saadia": "low",
+            "gra": "medium-low",
+            "golden_dawn": "high"
+          },
+          "source": "SY 4:1-14 (Gra numbering); recension tables as given by Kaplan, Sefer Yetzirah (1990); Golden Dawn: Crowley 777. All access recall; not checked against a full text in this session."
+        },
+        "joins": [
+          "yesod",
+          "malkhut"
+        ],
+        "arrangement": "kircher_golden_dawn",
+        "ari": {
+          "present": true,
+          "class_by_geometry": "double (vertical)"
+        },
+        "feed": [
+          "anima_animus -> vis.sound: anima / animus stage (docs/OBJECTIVE.md:271)",
+          "anima_animus -> profile: namespace anima_animus.* (docs/OBJECTIVE.md:252-253)",
+          "anima_animus -> writeup: operative figure's stage spread is primary (docs/modules/anima-animus.md:56, :82)",
+          "anima_animus -> vis.motion: anima_animus.* inputs normalised 0-1 (docs/visualizer/motion.md:44-86)"
+        ],
+        "proposed_feed": null,
+        "basis": "Kircher / Golden Dawn tree: path 32 joins yesod and malkhut. Present on the Ari tree as double (vertical). Occupied by an existing feed."
+      }
+    ]
+  },
+  "ruling": {
+    "doc": "docs/audit/council/resolution.md",
+    "placements": [
+      {
+        "station": "keter",
+        "occupant": "subject.* input record",
+        "kircher_hermetic": {
+          "verdict": "Keter",
+          "confidence": 0.85,
+          "best_source": "Kircher p. 292, 295 (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "Keter",
+          "confidence": "medium-high",
+          "best_source": "EC 1:2 (full text, confirmed)"
+        },
+        "jungian_alchemical": {
+          "verdict": "Keter",
+          "confidence": 0.7,
+          "best_source": "Aesch Mezareph (recall)"
+        },
+        "ruling": "Keter",
+        "status": "agreed"
+      },
+      {
+        "station": "chokhmah",
+        "occupant": "jyotish",
+        "kircher_hermetic": {
+          "verdict": "Chokhmah",
+          "confidence": 0.9,
+          "best_source": "Kircher p. 217, 292 (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "Chokhmah",
+          "confidence": "high",
+          "best_source": "Tikkunei Zohar 17a (confirmed)"
+        },
+        "jungian_alchemical": {
+          "verdict": "Chokhmah",
+          "confidence": 0.8,
+          "best_source": "Fludd (recall)"
+        },
+        "ruling": "Chokhmah",
+        "status": "agreed"
+      },
+      {
+        "station": "binah",
+        "occupant": "pas, pasf_kb",
+        "kircher_hermetic": {
+          "verdict": "Binah",
+          "confidence": 0.85,
+          "best_source": "Kircher p. 290, 295 (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "Binah",
+          "confidence": "high",
+          "best_source": "Pardes 7:2; Tikkunei Zohar 17a (confirmed)"
+        },
+        "jungian_alchemical": {
+          "verdict": "Binah",
+          "confidence": 0.85,
+          "best_source": "Aesch Mezareph (recall)"
+        },
+        "ruling": "Binah",
+        "status": "agreed"
+      },
+      {
+        "station": "daat",
+        "occupant": "consistency, fidelity metric",
+        "kircher_hermetic": {
+          "verdict": "Da'at on canal 3 (Keter-Tiferet)",
+          "confidence": 0.65,
+          "best_source": "Knorr, Loci communes s.v. Avir (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "Da'at",
+          "confidence": "high",
+          "best_source": "EC 9:1 (confirmed)"
+        },
+        "jungian_alchemical": {
+          "verdict": "Da'at",
+          "confidence": 0.65,
+          "best_source": "CW 8 (recall)"
+        },
+        "ruling": "Da'at, on the Keter-Tiferet line",
+        "status": "contested; agreed"
+      },
+      {
+        "station": "chesed",
+        "occupant": "qcae",
+        "kircher_hermetic": {
+          "verdict": "Chesed",
+          "confidence": 0.8,
+          "best_source": "Kircher pp. 294-295 (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "Chesed",
+          "confidence": "high",
+          "best_source": "Sha'arei Orah 7:2"
+        },
+        "jungian_alchemical": {
+          "verdict": "Chesed",
+          "confidence": 0.7,
+          "best_source": "Aesch Mezareph (recall)"
+        },
+        "ruling": "Chesed",
+        "status": "agreed"
+      },
+      {
+        "station": "gevurah",
+        "occupant": "raadsr",
+        "kircher_hermetic": {
+          "verdict": "Gevurah",
+          "confidence": 0.7,
+          "best_source": "Kircher pp. 294, 308 (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "Gevurah",
+          "confidence": "high",
+          "best_source": "Sha'arei Orah 6; Tikkunei Zohar 17b"
+        },
+        "jungian_alchemical": {
+          "verdict": "Gevurah",
+          "confidence": 0.75,
+          "best_source": "Aesch Mezareph (recall)"
+        },
+        "ruling": "Gevurah",
+        "status": "agreed"
+      },
+      {
+        "station": "tiferet",
+        "occupant": "borderline (+ relay)",
+        "kircher_hermetic": {
+          "verdict": "Tiferet",
+          "confidence": 0.75,
+          "best_source": "Kircher pp. 294, 300 (OCR; p. 300 confirmed)"
+        },
+        "classical_lurianic": {
+          "verdict": "Tiferet",
+          "confidence": "high",
+          "best_source": "Sha'arei Orah 5:2 (confirmed)"
+        },
+        "jungian_alchemical": {
+          "verdict": "Tiferet",
+          "confidence": 0.75,
+          "best_source": "Khunrath (recall)"
+        },
+        "ruling": "Tiferet",
+        "status": "agreed"
+      },
+      {
+        "station": "netzach",
+        "occupant": "soir",
+        "kircher_hermetic": {
+          "verdict": "Netzach",
+          "confidence": 0.75,
+          "best_source": "Kircher p. 295 faculty (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "Netzach",
+          "confidence": "medium",
+          "best_source": "Pardes 8:24 (confirmed)"
+        },
+        "jungian_alchemical": {
+          "verdict": "Netzach",
+          "confidence": 0.8,
+          "best_source": "Aesch Mezareph; lexicon bindings"
+        },
+        "ruling": "Netzach",
+        "status": "contested; agreed"
+      },
+      {
+        "station": "hod",
+        "occupant": "intake, journal, text analysis",
+        "kircher_hermetic": {
+          "verdict": "Hod",
+          "confidence": 0.8,
+          "best_source": "Kircher p. 306 'Deus eloquiorum' (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "Hod",
+          "confidence": "medium-high",
+          "best_source": "Sha'arei Orah 3-4 §§28-30"
+        },
+        "jungian_alchemical": {
+          "verdict": "Hod",
+          "confidence": 0.75,
+          "best_source": "Fludd (recall)"
+        },
+        "ruling": "Hod",
+        "status": "contested; agreed"
+      },
+      {
+        "station": "yesod",
+        "occupant": "anima_animus (+ gather / map layer)",
+        "kircher_hermetic": {
+          "verdict": "Yesod",
+          "confidence": 0.8,
+          "best_source": "Kircher p. 294 'genii' (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "Yesod",
+          "confidence": "high",
+          "best_source": "Pardes 8:23 (confirmed)"
+        },
+        "jungian_alchemical": {
+          "verdict": "Yesod",
+          "confidence": 0.8,
+          "best_source": "Aion ch. III (recall)"
+        },
+        "ruling": "Yesod",
+        "status": "contested; agreed"
+      },
+      {
+        "station": "malkhut",
+        "occupant": "rendered soul-image, writeup, insights",
+        "kircher_hermetic": {
+          "verdict": "Malkhut",
+          "confidence": "0.9 (insights 0.65)",
+          "best_source": "Kircher p. 295 (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "Malkhut",
+          "confidence": "high (insights medium)",
+          "best_source": "Pardes 8:26 (confirmed)"
+        },
+        "jungian_alchemical": {
+          "verdict": "Malkhut",
+          "confidence": "0.9 (insights 0.7)",
+          "best_source": "Tikkunei Zohar 17a, mouth (confirmed)"
+        },
+        "ruling": "Malkhut",
+        "status": "insights contested; agreed"
+      },
+      {
+        "station": "vessels",
+        "occupant": "Universal Profile",
+        "kircher_hermetic": {
+          "verdict": "vessels",
+          "confidence": 0.7,
+          "best_source": "Kircher pp. 303-304 glasses (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "vessels",
+          "confidence": "high",
+          "best_source": "Pardes 4:4 (confirmed)"
+        },
+        "jungian_alchemical": {
+          "verdict": "vessels",
+          "confidence": 0.7,
+          "best_source": "Scholem, Major Trends 7 (recall)"
+        },
+        "ruling": "the vessels of every station; not a station",
+        "status": "contested; agreed"
+      },
+      {
+        "station": "letters",
+        "occupant": "symbol lexicon",
+        "kircher_hermetic": {
+          "verdict": "letters of the 22 canals and the 32 paths",
+          "confidence": 0.75,
+          "best_source": "Kircher p. 307 (OCR)"
+        },
+        "classical_lurianic": {
+          "verdict": "letters",
+          "confidence": "medium-high",
+          "best_source": "SY 2:2 (confirmed)"
+        },
+        "jungian_alchemical": {
+          "verdict": "letters",
+          "confidence": 0.65,
+          "best_source": "CW 8 (recall)"
+        },
+        "ruling": "the letters on the paths",
+        "status": "contested; agreed"
+      }
+    ],
+    "malkhut_inlet": {
+      "station": "yesod",
+      "path": 10,
+      "letter": "Tav",
+      "source": "Pardes Rimonim 7:3 'Malkhut receives shefa only through Yesod' (Sefaria, full text, confirmed); 8:26 (confirmed); EC 8:4 (confirmed)"
+    },
+    "read_write_rule": [
+      "LINE. Every module value that sets any output parameter (figure or surroundings, image, sound, text) reaches the output only from the Yesod gather, after descending its station's route (ruling.routes). The Tiferet relay forwards every upper namespace intact (never merged); the gather applies as_of, gates and route, and records the route on each key.",
+      "SURROUND. The surrounding light (or makif) reaches every zone and the whole scene: each vessel's presence (gate) and its fidelity from the masach at Da'at, spread by the uniform shares and the 0.04 floor of the zone matrix; and the sky dome, ambient and key light and the armillary view as the environment around the figure. Surrounding parameters may not set any figure-shaping parameter, and the values they draw (chart positions, dasha lords) come from the gather like any other.",
+      "PROVENANCE. An output may read a vessel directly for its identity only: namespace, station, route, observed_at, confidence, retake_count, rater, source, instrument, and the key names and values it already received through the gather, so that every output can name each station's contribution (explain view, write-up attributions, insights inputs).",
+      "WRITES. A module writes only its own namespace (its vessel). Malkhut writes only its own record (insights.*, scene snapshots). Nothing written by Malkhut is read by a station as a source; it returns upward only as or chozer, through the subject (retakes, divergence explanations, journal)."
+    ],
+    "surrounding_light_keys": [
+      "clarity.gate.<module>",
+      "clarity.<module> (fidelity F_m)",
+      "clarity.daat",
+      "clarity.total",
+      "clarity.zone_matrix floor 0.04 and '*' shares",
+      "provenance fields of <module>.observation"
+    ],
+    "provenance_fields": [
+      "namespace",
+      "station",
+      "route",
+      "observed_at",
+      "confidence",
+      "retake_count",
+      "rater",
+      "source",
+      "instrument",
+      "instrument_version",
+      "items_answered",
+      "items_total"
+    ],
+    "routes": {
+      "keter": [
+        4,
+        9
+      ],
+      "daat": [
+        4,
+        9
+      ],
+      "chokhmah": [
+        14,
+        9
+      ],
+      "binah": [
+        16,
+        9
+      ],
+      "chesed": [
+        17,
+        9
+      ],
+      "gevurah": [
+        18,
+        9
+      ],
+      "tiferet": [
+        9
+      ],
+      "netzach": [
+        21
+      ],
+      "hod": [
+        22
+      ],
+      "yesod": [],
+      "letters": "with the station of the binding's key"
+    },
+    "coordinator_proposal": [
+      {
+        "element": "both modes at once (iggulim and yosher)",
+        "verdict": "kept",
+        "basis": "EC 1:2 seg. 6-7: 'two aspects... both are one'; each circle has inner and surrounding light (confirmed)"
+      },
+      {
+        "element": "iggulim let every module touch the output directly",
+        "verdict": "narrowed",
+        "basis": "EC 1:2 seg. 5: the circles too are fed through the line, and light drawn from all sides would be without measure (confirmed); Pardes 7:3. Direct reads narrowed to provenance; the surround keeps its place in the scene but takes its values from the gather."
+      },
+      {
+        "element": "yosher: shape descends Tiferet then Yesod into Malkhut",
+        "verdict": "kept and widened to every value",
+        "basis": "Pardes 7:3, 8:26; Sha'arei Orah 2:66 (confirmed)"
+      },
+      {
+        "element": "breaking of the vessels = the melt",
+        "verdict": "kept",
+        "basis": "EC 8:1, 9:8: kings emanated in circles alone, unclothed and not in lines, broke (confirmed)"
+      },
+      {
+        "element": "tikkun = the shake-off",
+        "verdict": "kept",
+        "basis": "EC 10:3, 10:5 clothing one within another (10:3 confirmed)"
+      },
+      {
+        "element": "partzufim = the emergence stages",
+        "verdict": "narrowed",
+        "basis": "EC 10:1 twelve partzufim are simultaneous faces (confirmed). Stages measure how far tikkun has gone; the partzufim are station groups (ruling.descent)."
+      },
+      {
+        "element": "or chozer = feedback",
+        "verdict": "kept, with Vital's sense",
+        "basis": "EC 4:3: returning light makes the vessels (confirmed); Pardes 7:1 arousal from below (confirmed). Feedback builds the vessels' measure (fidelity), it carries no light down."
+      },
+      {
+        "element": "masach = consistency check at Da'at",
+        "verdict": "kept",
+        "basis": "EC 9:1 Da'at the first king raising mayin nukvin; EC 8:2 masach and parsa (both confirmed)"
+      },
+      {
+        "element": "four worlds = pipeline stages",
+        "verdict": "kept, each world a whole tree",
+        "basis": "EC 1:2 seg. 7 trees within trees (confirmed); audit 1.1"
+      }
+    ],
+    "descent": [
+      {
+        "stage": "Ein Sof",
+        "system": "the person, before and beyond any measurement",
+        "source": "EC 1:2 seg. 2"
+      },
+      {
+        "stage": "ratzon, the will",
+        "system": "consent to be read",
+        "source": "EC 1:2 seg. 2"
+      },
+      {
+        "stage": "tzimtzum and reshimu",
+        "system": "the empty profile schema with its limits; the append-only store",
+        "source": "EC 1:2 seg. 2-3"
+      },
+      {
+        "stage": "kav, the thin line, spreading slowly",
+        "system": "one reading at a time entering the subject.* record; retakes append",
+        "source": "EC 1:2 seg. 4-5"
+      },
+      {
+        "stage": "iggulim (circles) and or makif",
+        "system": "the surround: presence and fidelity of every vessel, the zone floor, sky, ambient light, armillary view",
+        "source": "EC 1:2 seg. 5-7"
+      },
+      {
+        "stage": "yosher, the form of Adam in three lines",
+        "system": "the station plan (tree.json) and the body zones of the figure",
+        "source": "EC 1:2 seg. 6"
+      },
+      {
+        "stage": "Adam Kadmon and the lights of the head (ear, nose, mouth, eyes)",
+        "system": "the instruments: each a gate by which the subject's light is taken in a bounded form",
+        "source": "EC 1:2 seg. 8; EC 4:1"
+      },
+      {
+        "stage": "or yashar and or chozer make the vessels",
+        "system": "scoring: key and cut points bound a response into its namespace; feedback (retakes, explanations, journal) sharpens the measure",
+        "source": "EC 4:3"
+      },
+      {
+        "stage": "Nekudim: circles alone, each by itself",
+        "system": "each module scored alone, nothing composed or gathered",
+        "source": "EC 8:1, 9:8"
+      },
+      {
+        "stage": "shevirat ha-kelim",
+        "system": "the melt: parts whose vessels are thin (low zone fidelity) drop back into the blob",
+        "source": "EC 8:4, 9:8"
+      },
+      {
+        "stage": "the 288 sparks; the light kept in Yesod",
+        "system": "divergent answers and their explanations kept; the Yesod gather that gives Malkhut life",
+        "source": "EC 8:4 (confirmed); EC 9:7 (member)"
+      },
+      {
+        "stage": "Da'at, first king; masach and parsa",
+        "system": "the consistency check and the fidelity metric (clarity main phase): how much light each vessel may show",
+        "source": "EC 9:1, 8:2"
+      },
+      {
+        "stage": "tikkun: lines and clothing",
+        "system": "the feeds into Tiferet, the Tiferet relay, the Yesod gather; on screen the shake-off",
+        "source": "EC 9:8, 10:3"
+      },
+      {
+        "stage": "partzufim",
+        "system": "Atik = consent; Arikh Anpin = subject.* (Keter); Abba and Imma = Jyotish and PAS; Ze'ir Anpin = the six from QCAE to Anima / Animus around the composite; Nukva = the rendered soul-image and its texts",
+        "source": "EC 10:1"
+      },
+      {
+        "stage": "Atzilut, Beriah, Yetzirah, Assiah, each a whole tree",
+        "system": "Atzilut: subject.* and consent; Beriah: scoring into the vessels; Yetzirah: composition, letters, relay and gather; Assiah: resolver maps, render, write-up, insights",
+        "source": "EC 1:2 seg. 7; audit 1.1"
+      },
+      {
+        "stage": "Adam in Assiah",
+        "system": "the soul-image reaching 'manifest' as fidelity rises",
+        "source": "EC 1:2 seg. 6; EC 8:1"
+      }
+    ],
+    "design_edges": [
+      {
+        "from": "jyotish",
+        "to": "tiferet.relay",
+        "path": 14
+      },
+      {
+        "from": "pas",
+        "to": "tiferet.relay",
+        "path": 16
+      },
+      {
+        "from": "qcae",
+        "to": "tiferet.relay",
+        "path": 17
+      },
+      {
+        "from": "raadsr",
+        "to": "tiferet.relay",
+        "path": 18
+      },
+      {
+        "from": "input",
+        "to": "tiferet.relay",
+        "path": 4
+      },
+      {
+        "from": "fidelity",
+        "to": "tiferet.relay",
+        "path": 4
+      },
+      {
+        "from": "borderline",
+        "to": "tiferet.relay",
+        "path": "internal"
+      },
+      {
+        "from": "tiferet.relay",
+        "to": "yesod.gather",
+        "path": 9
+      },
+      {
+        "from": "soir",
+        "to": "yesod.gather",
+        "path": 21
+      },
+      {
+        "from": "intake",
+        "to": "yesod.gather",
+        "path": 22
+      },
+      {
+        "from": "journal",
+        "to": "yesod.gather",
+        "path": 22
+      },
+      {
+        "from": "anima_animus",
+        "to": "yesod.gather",
+        "path": "internal"
+      },
+      {
+        "from": "symbols",
+        "to": "yesod.gather",
+        "path": "letter layer, with the route of the binding's station"
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.sky",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.metal",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.form",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.motion",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.familiar",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.style",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.clarity",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.texture",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.base_colour",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.colour_shift",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.rhythm",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "vis.sound",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "writeup",
+        "path": 10
+      },
+      {
+        "from": "yesod.gather",
+        "to": "insights",
+        "path": 10
+      }
+    ],
+    "design_nodes": [
+      {
+        "id": "tiferet.relay",
+        "station": "tiferet",
+        "label": "resolver step: Tiferet relay"
+      },
+      {
+        "id": "yesod.gather",
+        "station": "yesod",
+        "label": "resolver step: Yesod gather (map layer)"
+      }
+    ]
+  }
+}

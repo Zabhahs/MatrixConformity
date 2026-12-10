@@ -1,0 +1,3274 @@
+{
+ "namespace": "style",
+ "version": "0.1.0",
+ "document": "docs/visualizer/style.md",
+ "shaders": [
+  "modules/visualizer/shaders/ps1_vertex.glsl",
+  "modules/visualizer/shaders/hologram_fragment.glsl",
+  "modules/visualizer/shaders/afterimage_pass.glsl",
+  "modules/visualizer/shaders/atmosphere_post.glsl"
+ ],
+ "inputs": [
+  "clarity.emergence",
+  "clarity.emergence_stage",
+  "clarity.emergence_name",
+  "clarity.curve",
+  "clarity.vertex_snap",
+  "clarity.translucency",
+  "clarity.afterimage_persistence",
+  "clarity.saturation",
+  "clarity.sheen_sharpness",
+  "clarity.lowpass_hz",
+  "clarity.symbol",
+  "clarity.anima_animus",
+  "clarity.jyotish",
+  "clarity.struggle.membrane",
+  "clarity.struggle.push_stretch",
+  "clarity.struggle.imprint_sharpness",
+  "clarity.struggle.rebound_damping",
+  "clarity.struggle.tear_threshold",
+  "clarity.struggle.tear_heal_s",
+  "clarity.struggle.melt_depth",
+  "clarity.struggle.melt_s",
+  "clarity.struggle.slump_s",
+  "clarity.struggle.form_s",
+  "clarity.struggle.waver_amplitude",
+  "clarity.struggle.push_rise_s",
+  "clarity.struggle.push_hold_s",
+  "clarity.struggle.push_sink_s",
+  "clarity.manner.shake_s",
+  "clarity.manner.shake_amplitude",
+  "clarity.struggle.state (per-frame state name from tables.struggle.states; name assumed)",
+  "clarity.struggle.state_progress (0-1 within the state; name assumed)",
+  "clarity.struggle.pushes (per-frame active pushes {dir, force, part}; name assumed)",
+  "motion.instability",
+  "motion.pain_inst",
+  "motion.tension",
+  "motion.anger",
+  "motion.settle",
+  "motion.flare_env",
+  "motion.fracture",
+  "motion.seam_strain",
+  "motion.jitter",
+  "motion.velocity",
+  "motion.definition",
+  "motion.seam",
+  "motion.affect_intensity",
+  "motion.detach",
+  "motion.flicker_hz",
+  "motion.emo.smooth",
+  "motion.seam_glow",
+  "motion.tremor_amp",
+  "motion.tremor_hz",
+  "motion.pulse_phase",
+  "motion.heat",
+  "motion.ghosts",
+  "motion.phase",
+  "motion.emotion.valence",
+  "motion.emotion.arousal",
+  "motion.emotion.dominance",
+  "motion.emotion.blend",
+  "motion.demeanour",
+  "motion.demeanour.force",
+  "motion.demeanour.recovery",
+  "motion.emo.leak",
+  "motion.emo.display",
+  "motion.gaze",
+  "form.facet",
+  "form.attributes",
+  "form.glyphs",
+  "form.vessel",
+  "form.union",
+  "form.primary",
+  "form.surface",
+  "form.grain",
+  "metal.weight.<m>",
+  "sky.light.key.dir",
+  "sky.light.key.colour",
+  "sky.light.key.intensity",
+  "sky.light.key.flicker",
+  "sky.light.rim.colour",
+  "sky.light.rim.intensity",
+  "sky.light.accent.dir",
+  "sky.light.accent.colour",
+  "sky.light.accent.intensity",
+  "sky.saturn.veil",
+  "sky.light.rim.colour",
+  "sky.horizon_glow.colour",
+  "sky.horizon_glow.intensity",
+  "sky.background.zenith_colour",
+  "sky.background.horizon_colour",
+  "sky.moon.illumination",
+  "sky.graha.<G>.brightness",
+  "sky.dasha.md_halo",
+  "sky.dasha.ad_blend",
+  "sky.dasha.pd_blend",
+  "clarity.sky_detail",
+  "jyotish.mahadasha",
+  "familiar.* (geometry, position, velocity, creature symbol id; names pending the familiar map)",
+  "symbol.active",
+  "anima_animus.polarity.gap"
+ ],
+ "parameters": [
+  {
+   "name": "style.internal_res",
+   "type": "[int w, int h]",
+   "range": [
+    [
+     256,
+     144
+    ],
+    [
+     640,
+     360
+    ]
+   ],
+   "default": [
+    480,
+    270
+   ],
+   "meaning": "Internal framebuffer resolution, 16:9 (the world register wants the wide frame). Upscaled to the canvas by the largest integer factor that fits, NEAREST, letterboxed in style.void_colour. At 480x270, camera 4.5 radii, fov 50: about 64 px per metre at the soul, so world texels (16 per metre) land at 3-4 screen pixels each. Per stage: tables.stages."
+  },
+  {
+   "name": "style.poly_budget",
+   "type": "int (triangles)",
+   "range": [
+    0,
+    2000
+   ],
+   "default": 600,
+   "meaning": "Triangle budget for polygonising the form layer's distance field (surface nets, then edge-collapse decimation to the budget). 0 = point haze. Per stage."
+  },
+  {
+   "name": "style.membrane_budget",
+   "type": "int (triangles)",
+   "range": [
+    0,
+    320
+   ],
+   "default": 160,
+   "meaning": "Triangle budget of the membrane shell (subdivided icosahedron) while clarity.struggle.membrane > 0.01."
+  },
+  {
+   "name": "style.point_count",
+   "type": "int",
+   "range": [
+    0,
+    1500
+   ],
+   "default": 0,
+   "meaning": "Points of the haze cloud, sampled on the primary form's surface and jittered inside it; 1 internal pixel each, 2 at the brightest 10%."
+  },
+  {
+   "name": "style.snap_px",
+   "type": "float (internal px)",
+   "range": [
+    1,
+    4
+   ],
+   "default": 1.25,
+   "meaning": "Screen-grid vertex snap cell: max(1, internal_res.w / clarity.vertex_snap). Multiplied during shake-off and by arousal."
+  },
+  {
+   "name": "style.obj_quant",
+   "type": "int (steps per soul radius)",
+   "range": [
+    64,
+    1024
+   ],
+   "default": 256,
+   "meaning": "Object-space fixed-point quantisation of vertex positions; 0 disables."
+  },
+  {
+   "name": "style.affine",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.85,
+   "meaning": "0 perspective-correct texture and colour interpolation, 1 fully affine (screen-linear) with its warping."
+  },
+  {
+   "name": "style.colour_bits",
+   "type": "int (bits per channel)",
+   "range": [
+    3,
+    5
+   ],
+   "default": 5,
+   "meaning": "Output colour depth per channel. 5 = 15-bit colour. Applied in the body fragment stage and again on the final composite."
+  },
+  {
+   "name": "style.dither",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.9,
+   "meaning": "Strength of the PS1 4x4 ordered dither added before truncation to colour_bits (1 = the hardware table at full amplitude)."
+  },
+  {
+   "name": "style.texture_res",
+   "type": "int (texels square)",
+   "range": [
+    0,
+    128
+   ],
+   "default": 64,
+   "meaning": "Texture size baked for the form's surface (form.surface, form.grain, symbol textures). NEAREST, no mipmaps, wrap REPEAT."
+  },
+  {
+   "name": "style.clut_size",
+   "type": "int (colours)",
+   "range": [
+    4,
+    256
+   ],
+   "default": 16,
+   "meaning": "Palette size of the baked texture (indexed colour). The palette comes from style.palette."
+  },
+  {
+   "name": "style.palette",
+   "type": "list of hex",
+   "range": null,
+   "default": [
+    "#cfe6ff"
+   ],
+   "meaning": "Up to 16 colours: active symbols' values.colour weighted by clarity.symbol[id].value, plus ramps toward style.void_colour and white. Feeds the CLUT and style.tint."
+  },
+  {
+   "name": "style.texture_mix",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.6,
+   "meaning": "How much the baked texture modulates the Gouraud colour."
+  },
+  {
+   "name": "style.light_steps",
+   "type": "int",
+   "range": [
+    0,
+    32
+   ],
+   "default": 16,
+   "meaning": "Quantisation levels of the per-vertex lit colour before interpolation (0 = continuous)."
+  },
+  {
+   "name": "style.facet",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Normal used for the sheen: 0 smooth, 1 flat face normal. max(form.facet, stage floor)."
+  },
+  {
+   "name": "style.fog_near",
+   "type": "float (soul radii from camera)",
+   "range": [
+    1,
+    6
+   ],
+   "default": 3.0,
+   "meaning": "Avatar per-vertex fog start: 0 in the world register; the avatar fades by its own linear fog toward the atmosphere colour, fog_far = 2.3 / (style.atmo_fog_density x height factor at the soul)."
+  },
+  {
+   "name": "style.fog_far",
+   "type": "float (soul radii from camera)",
+   "range": [
+    5,
+    12
+   ],
+   "default": 9.0,
+   "meaning": "Avatar per-vertex full-fog distance (see fog_near). World draw distance is style.world_draw_distance."
+  },
+  {
+   "name": "style.void_colour",
+   "type": "hex",
+   "range": null,
+   "default": "#07060c",
+   "meaning": "Letterbox colour, the colour of the blackout frame at a cut, and the floor of the night fog."
+  },
+  {
+   "name": "style.void_ambient",
+   "type": "float",
+   "range": [
+    0,
+    0.2
+   ],
+   "default": 0.06,
+   "meaning": "Ambient light the void gives the soul."
+  },
+  {
+   "name": "style.sky_veil",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.35,
+   "meaning": "How much of the height fog's extinction the sky receives (PASS_FOG: sky pixels take T = mix(1, T, sky_veil)). The sky is rendered into the same low-resolution HDR buffer."
+  },
+  {
+   "name": "style.floor_reflect",
+   "type": "float",
+   "range": [
+    0,
+    0.4
+   ],
+   "default": 0.15,
+   "meaning": "Opacity of the soul's reflection in the plinth top (wet stone at y = -1.25 radii): mirrored draw of the soul clipped to the plinth disc, affine, dithered, fading 1/(1 + 4 x depth below the plane)."
+  },
+  {
+   "name": "style.sheen_res_mix",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Share of the metal sheen drawn in a native-resolution layer (sharp in shape) instead of the low-resolution buffer: smoothstep(0.6, 0.95, clarity.sheen_sharpness)."
+  },
+  {
+   "name": "style.sheen_dither",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Dither strength on the native-resolution sheen layer (it is still quantised to colour_bits)."
+  },
+  {
+   "name": "style.tint",
+   "type": "hex",
+   "range": null,
+   "default": "#cfe6ff",
+   "meaning": "Hologram tint: mix of #cfe6ff (the angelic base) and the top-weighted palette colour, mixed by clarity.saturation."
+  },
+  {
+   "name": "style.rim_tint",
+   "type": "hex",
+   "range": null,
+   "default": "#3a2a66",
+   "meaning": "Colour added at grazing angles: 0.6 x sky.light.rim.colour + 0.4 x the complement of style.tint."
+  },
+  {
+   "name": "style.opacity_face",
+   "type": "float",
+   "range": [
+    0.02,
+    0.9
+   ],
+   "default": 0.3,
+   "meaning": "Opacity of faces turned to the viewer: 0.04 + 0.86 x (1 - clarity.translucency) / 0.85."
+  },
+  {
+   "name": "style.opacity_rim",
+   "type": "float",
+   "range": [
+    0.4,
+    1
+   ],
+   "default": 0.95,
+   "meaning": "Opacity at grazing angles."
+  },
+  {
+   "name": "style.fresnel_power",
+   "type": "float",
+   "range": [
+    1,
+    4
+   ],
+   "default": 2.5,
+   "meaning": "Exponent of (1 - N.V) in the opacity mix."
+  },
+  {
+   "name": "style.blend_additive",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.75,
+   "meaning": "1 pure additive (B + F), 0 ordinary translucency. Premultiplied output, blendFunc(ONE, ONE_MINUS_SRC_ALPHA)."
+  },
+  {
+   "name": "style.screen_door",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.1,
+   "meaning": "Share of opacity realised as an on/off 4x4 stipple instead of blending."
+  },
+  {
+   "name": "style.scan_density",
+   "type": "float (lines per frame height)",
+   "range": [
+    20,
+    140
+   ],
+   "default": 80,
+   "meaning": "Scanline count over the internal frame height."
+  },
+  {
+   "name": "style.scan_speed",
+   "type": "float (lines/s)",
+   "range": [
+    -20,
+    20
+   ],
+   "default": 6,
+   "meaning": "Scanline roll speed. Signed; the familiar rolls the other way."
+  },
+  {
+   "name": "style.scan_depth",
+   "type": "float",
+   "range": [
+    0,
+    0.8
+   ],
+   "default": 0.35,
+   "meaning": "Darkening at the scanline trough."
+  },
+  {
+   "name": "style.scan_phase",
+   "type": "float (lines)",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Scanline phase offset; soul 0."
+  },
+  {
+   "name": "style.band_amp",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.3,
+   "meaning": "Amplitude of the slow interference band."
+  },
+  {
+   "name": "style.band_speed",
+   "type": "float (frame heights/s)",
+   "range": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.08,
+   "meaning": "Travel speed of the interference band (up positive)."
+  },
+  {
+   "name": "style.band_width",
+   "type": "float (frame heights)",
+   "range": [
+    0.02,
+    0.3
+   ],
+   "default": 0.06,
+   "meaning": "Width (Gaussian sigma) of the interference band."
+  },
+  {
+   "name": "style.chroma_px",
+   "type": "float (internal px)",
+   "range": [
+    0,
+    4
+   ],
+   "default": 1.0,
+   "meaning": "Chromatic separation: R and B opacity fields sampled this far apart along chroma_angle."
+  },
+  {
+   "name": "style.chroma_angle",
+   "type": "float (radians)",
+   "range": [
+    -3.1416,
+    3.1416
+   ],
+   "default": 0.0,
+   "meaning": "Direction of the separation. Aggressive presets point it along the lunge."
+  },
+  {
+   "name": "style.chroma_red",
+   "type": "float",
+   "range": [
+    0,
+    2
+   ],
+   "default": 0.0,
+   "meaning": "Extra displacement of the red channel only."
+  },
+  {
+   "name": "style.flicker",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.2,
+   "meaning": "Depth of whole-figure flicker per flicker tick."
+  },
+  {
+   "name": "style.flicker_hz",
+   "type": "float",
+   "range": [
+    4,
+    30
+   ],
+   "default": 20,
+   "meaning": "Flicker tick rate."
+  },
+  {
+   "name": "style.dropout_rate",
+   "type": "float (events/s per row block)",
+   "range": [
+    0,
+    1.5
+   ],
+   "default": 0.15,
+   "meaning": "Rate of row-block dropouts (horizontal bands of the figure going dark)."
+  },
+  {
+   "name": "style.dropout_len_s",
+   "type": "float",
+   "range": [
+    0.03,
+    0.5
+   ],
+   "default": 0.12,
+   "meaning": "Duration of one dropout."
+  },
+  {
+   "name": "style.dropout_rows",
+   "type": "int (internal px)",
+   "range": [
+    1,
+    16
+   ],
+   "default": 4,
+   "meaning": "Height of a dropout row block."
+  },
+  {
+   "name": "style.pulse_kick",
+   "type": "float",
+   "range": [
+    0,
+    0.5
+   ],
+   "default": 0.1,
+   "meaning": "Brightness kick on motion.pulse_phase (exp(-8 x phase))."
+  },
+  {
+   "name": "style.selflight",
+   "type": "float",
+   "range": [
+    0,
+    2
+   ],
+   "default": 0.6,
+   "meaning": "Emission of the figure: a term in its own Gouraud lighting, the nimbus, a point light on the plinth and ground (style.world_figure_light_radius) and light scattered in the fog around it (style.atmo_figure_scatter)."
+  },
+  {
+   "name": "style.halo_colour",
+   "type": "hex",
+   "range": null,
+   "default": "#f4ecd8",
+   "meaning": "Colour of the nimbus and self-light: the gold-to-white ramp of the heaviest metal.weight.<m> (metals.json f0) mixed 50% with style.tint."
+  },
+  {
+   "name": "style.halo_intensity",
+   "type": "float",
+   "range": [
+    0,
+    2
+   ],
+   "default": 0.6,
+   "meaning": "Nimbus brightness. The nimbus is a camera-facing disc behind the soul, radius halo_radius, radial falloff (1 - r)^2, dithered, plus 3 concentric thin rings."
+  },
+  {
+   "name": "style.halo_radius",
+   "type": "float (soul radii)",
+   "range": [
+    1,
+    2.5
+   ],
+   "default": 1.5,
+   "meaning": "Outer radius of the nimbus."
+  },
+  {
+   "name": "style.halo_kind",
+   "type": "enum",
+   "range": [
+    "rings",
+    "rose",
+    "shells",
+    "glyph_disc",
+    "ouroboros",
+    "vanes",
+    "veil"
+   ],
+   "default": "rings",
+   "meaning": "Shape of the nimbus and of the secondary geometry when form.attributes carries no halo, wings or veil: tables.secondary from symbol.active."
+  },
+  {
+   "name": "style.secondary_opacity",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.6,
+   "meaning": "Opacity multiplier for secondary geometry (form.attributes halo, wings, veil, crown, wreath; form.glyphs placed orbit or crown; form.vessel)."
+  },
+  {
+   "name": "style.secondary_spin_hz",
+   "type": "float",
+   "range": [
+    0,
+    0.2
+   ],
+   "default": 0.03,
+   "meaning": "Rotation of ring-like secondary geometry about the soul's vertical axis."
+  },
+  {
+   "name": "style.secondary_register",
+   "type": "object",
+   "range": null,
+   "default": {
+    "scan_speed_mult": 1.6,
+    "additive": 1.0,
+    "opacity_face": 0.02,
+    "fresnel_power": 1.2
+   },
+   "meaning": "Overrides applied when drawing secondary geometry: thinner, faster-scanning, fully additive, edge-only."
+  },
+  {
+   "name": "style.trail_decay",
+   "type": "float (retention per 1/30 s)",
+   "range": [
+    0.2,
+    0.97
+   ],
+   "default": 0.6,
+   "meaning": "Feedback retention: clarity.afterimage_persistence, then emotion and motion terms (rules)."
+  },
+  {
+   "name": "style.trail_floor",
+   "type": "float",
+   "range": [
+    0,
+    0.02
+   ],
+   "default": 0.006,
+   "meaning": "Subtracted per frame so 8-bit trails clear completely (1.5/255)."
+  },
+  {
+   "name": "style.trail_drift",
+   "type": "vec2 (internal px per 1/30 s)",
+   "range": [
+    [
+     -6,
+     -6
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "default": [
+    0,
+    0.3
+   ],
+   "meaning": "Slide of the afterimage per frame: opposite the soul's screen velocity x 0.5, plus 0.3 px upward (afterimages rise)."
+  },
+  {
+   "name": "style.trail_zoom",
+   "type": "float (scale per 1/30 s)",
+   "range": [
+    0.97,
+    1.03
+   ],
+   "default": 1.003,
+   "meaning": "Afterimage scale about the figure centre per frame (>1 expands outward like a breath)."
+  },
+  {
+   "name": "style.trail_break",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Fragmentation of the trail: blocks erased or shifted per frame."
+  },
+  {
+   "name": "style.trail_break_block",
+   "type": "int (internal px)",
+   "range": [
+    2,
+    16
+   ],
+   "default": 8,
+   "meaning": "Block size of the fragmentation."
+  },
+  {
+   "name": "style.trail_complement",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.2,
+   "meaning": "Hue rotation of the trail toward the complement (a retinal negative afterimage)."
+  },
+  {
+   "name": "style.trail_gain",
+   "type": "float",
+   "range": [
+    0,
+    1.5
+   ],
+   "default": 0.6,
+   "meaning": "Brightness of the trail in the composite."
+  },
+  {
+   "name": "style.trail_feed",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.8,
+   "meaning": "How much of the present figure enters the history each frame."
+  },
+  {
+   "name": "style.trail_chroma_px",
+   "type": "float (internal px)",
+   "range": [
+    0,
+    4
+   ],
+   "default": 1.0,
+   "meaning": "R and B of the trail sampled this far apart."
+  },
+  {
+   "name": "style.ghost_count",
+   "type": "int",
+   "range": [
+    0,
+    8
+   ],
+   "default": 0,
+   "meaning": "Stored previous poses drawn as discrete ghosts (in addition to the feedback smear)."
+  },
+  {
+   "name": "style.ghost_interval_s",
+   "type": "float",
+   "range": [
+    0.04,
+    0.5
+   ],
+   "default": 0.12,
+   "meaning": "Time between stored poses."
+  },
+  {
+   "name": "style.ghost_gain",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.35,
+   "meaning": "Opacity of the oldest stored pose relative to the present; poses in between are linear."
+  },
+  {
+   "name": "style.present_gain",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 1.0,
+   "meaning": "Opacity of the present figure. At the afterimage stage the present is faint and the soul is seen mainly in its trail."
+  },
+  {
+   "name": "style.hidden_gain",
+   "type": "float",
+   "range": [
+    0,
+    1.5
+   ],
+   "default": 0.8,
+   "meaning": "Gain of hidden traits (motion.ghosts) fed into the afterimage only."
+  },
+  {
+   "name": "style.hidden_present_threshold",
+   "type": "float",
+   "range": [
+    0.3,
+    1
+   ],
+   "default": 0.6,
+   "meaning": "A hidden trait enters the present frame with opacity smoothstep(threshold, threshold + 0.3, visibility); below it, the trait exists only in the afterimage."
+  },
+  {
+   "name": "style.hidden_complement",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 1.0,
+   "meaning": "Hidden traits enter the afterimage in their complementary hue (the shadow as a negative)."
+  },
+  {
+   "name": "style.membrane_round",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Pull of the membrane mesh toward a sphere: 0.85 x clarity.struggle.membrane."
+  },
+  {
+   "name": "style.membrane_inflate",
+   "type": "float (soul radii)",
+   "range": [
+    0,
+    0.4
+   ],
+   "default": 0.25,
+   "meaning": "Offset of the membrane shell outside the inner figure."
+  },
+  {
+   "name": "style.membrane_gain",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Opacity of the membrane layer: clarity.struggle.membrane, rising to 1 during slump."
+  },
+  {
+   "name": "style.inner_gain",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 1.0,
+   "meaning": "Opacity of the figure inside the membrane: 0.35 + 0.65 x (1 - clarity.struggle.membrane)."
+  },
+  {
+   "name": "style.membrane_sss",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Subsurface glow through the membrane, strongest face-on and where stretched."
+  },
+  {
+   "name": "style.membrane_sss_colour",
+   "type": "hex",
+   "range": null,
+   "default": "#e6a0b4",
+   "meaning": "Colour of light that has crossed the membrane: style.tint warmed toward #ff9a9a by 40%."
+  },
+  {
+   "name": "style.membrane_film",
+   "type": "float",
+   "range": [
+    0,
+    8
+   ],
+   "default": 3.0,
+   "meaning": "Thin-film interference fringes across the membrane's stretch: 2 + 4 x clarity.struggle.push_stretch / 0.5."
+  },
+  {
+   "name": "style.membrane_thinning",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.6,
+   "meaning": "Opacity the membrane loses where stretched (the pressing part shows through)."
+  },
+  {
+   "name": "style.push_width",
+   "type": "float (radians)",
+   "range": [
+    0.2,
+    0.6
+   ],
+   "default": 0.45,
+   "meaning": "Angular radius of a push bulge: 0.55 - 0.25 x clarity.struggle.imprint_sharpness."
+  },
+  {
+   "name": "style.pushes",
+   "type": "list<{dir, w}> (max 4)",
+   "range": null,
+   "default": [],
+   "meaning": "Active push sites for the vertex stage: w = envelope x force x clarity.struggle.push_stretch, envelope from push_rise_s / push_hold_s / push_sink_s with rebound at clarity.struggle.rebound_damping."
+  },
+  {
+   "name": "style.tear_open",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Opening of a membrane tear (force > clarity.struggle.tear_threshold): rises in 0.1 s, closes over clarity.struggle.tear_heal_s. The part seen through it is drawn at present_gain 1, dither 0.5, scan_depth 0.15."
+  },
+  {
+   "name": "style.melt",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Melt envelope for the vertex and fragment stages (rules: melt, slump, forming)."
+  },
+  {
+   "name": "style.melt_sag",
+   "type": "float (soul radii)",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Downward travel at full melt: 0.6 x clarity.struggle.melt_depth."
+  },
+  {
+   "name": "style.melt_spread",
+   "type": "float",
+   "range": [
+    0,
+    0.6
+   ],
+   "default": 0.3,
+   "meaning": "Widening of the lower body at full melt."
+  },
+  {
+   "name": "style.drip_density",
+   "type": "float",
+   "range": [
+    0,
+    0.5
+   ],
+   "default": 0.2,
+   "meaning": "Share of downward-facing vertices that become drip strands."
+  },
+  {
+   "name": "style.drip_len",
+   "type": "float (soul radii)",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Extra drop of a drip strand at full melt."
+  },
+  {
+   "name": "style.melt_dissolve",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.55,
+   "meaning": "Share of the melted surface removed by the ordered stipple."
+  },
+  {
+   "name": "style.melt_linger",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.8,
+   "meaning": "Gain of the held shape (the pose at melt onset, drawn unmelted) fed into the afterimage for clarity.struggle.melt_s, fading linearly; trail_decay +0.06 for the same time."
+  },
+  {
+   "name": "style.shake_scatter",
+   "type": "float (soul radii)",
+   "range": [
+    0,
+    0.3
+   ],
+   "default": 0.0,
+   "meaning": "Fly-out of faces along their centroid direction at shake onset, regathering with an ease-out over clarity.manner.shake_s."
+  },
+  {
+   "name": "style.shake_jitter",
+   "type": "float (soul radii)",
+   "range": [
+    0,
+    0.1
+   ],
+   "default": 0.0,
+   "meaning": "Per-vertex random offset at 24 Hz during the shake."
+  },
+  {
+   "name": "style.waver",
+   "type": "float (soul radii)",
+   "range": [
+    0,
+    0.2
+   ],
+   "default": 0.0,
+   "meaning": "Lateral sway amplitude during a waver: 2 x clarity.struggle.waver_amplitude x envelope."
+  },
+  {
+   "name": "style.cam_mode",
+   "type": "enum",
+   "range": [
+    "drift",
+    "fixed"
+   ],
+   "default": "drift",
+   "meaning": "drift: slow orbit between cuts; fixed: hold one angle until the next cut."
+  },
+  {
+   "name": "style.cam_distance",
+   "type": "float (soul radii)",
+   "range": [
+    3.5,
+    7
+   ],
+   "default": 4.5,
+   "meaning": "Camera distance."
+  },
+  {
+   "name": "style.cam_fov_deg",
+   "type": "float",
+   "range": [
+    35,
+    70
+   ],
+   "default": 50,
+   "meaning": "Vertical field of view."
+  },
+  {
+   "name": "style.cam_drift_deg_s",
+   "type": "float",
+   "range": [
+    0,
+    4
+   ],
+   "default": 1.2,
+   "meaning": "Orbit speed in drift mode, with a 0.07 Hz vertical bob of 4 degrees."
+  },
+  {
+   "name": "style.cam_cut_interval_s",
+   "type": "float",
+   "range": [
+    0,
+    60
+   ],
+   "default": 24,
+   "meaning": "Mean interval between hard cuts to a fixed angle (exponential); 0 = no cuts."
+  },
+  {
+   "name": "style.cam_angles",
+   "type": "list",
+   "range": null,
+   "default": [
+    "regard",
+    "icon",
+    "witness",
+    "profile",
+    "over"
+   ],
+   "meaning": "Fixed angles a cut can land on: tables.camera_angles."
+  },
+  {
+   "name": "style.cut_blackout_frames",
+   "type": "int",
+   "range": [
+    0,
+    3
+   ],
+   "default": 1,
+   "meaning": "Frames of black at a cut (u_blackout)."
+  },
+  {
+   "name": "style.gaze_track",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "How far the soul's front turns to face the camera (yaw follows the camera bearing x gaze_track, lag gaze_lag_s); x (0.5 + 0.5 x motion.gaze) when motion gives it."
+  },
+  {
+   "name": "style.gaze_lag_s",
+   "type": "float",
+   "range": [
+    0.2,
+    6
+   ],
+   "default": 2.5,
+   "meaning": "Lag of the turn toward the viewer."
+  },
+  {
+   "name": "style.gaze_precut",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.35,
+   "meaning": "Probability that at a cut the soul is already facing the new camera."
+  },
+  {
+   "name": "style.grade_lift",
+   "type": "vec3",
+   "range": null,
+   "default": [
+    0.02,
+    0.015,
+    0.04
+   ],
+   "meaning": "Lift (shadows toward the void colour)."
+  },
+  {
+   "name": "style.grade_gamma",
+   "type": "vec3",
+   "range": null,
+   "default": [
+    1.0,
+    1.0,
+    1.05
+   ],
+   "meaning": "Per-channel gamma."
+  },
+  {
+   "name": "style.grade_gain",
+   "type": "vec3",
+   "range": null,
+   "default": [
+    1.0,
+    0.98,
+    1.04
+   ],
+   "meaning": "Per-channel gain; warmth shifts R up and B down by grade_warmth."
+  },
+  {
+   "name": "style.grade_warmth",
+   "type": "float",
+   "range": [
+    -0.3,
+    0.3
+   ],
+   "default": 0.0,
+   "meaning": "Warm (+) / cold (-) shift of grade_gain: R x (1 + w), B x (1 - w)."
+  },
+  {
+   "name": "style.grade_saturation",
+   "type": "float",
+   "range": [
+    0,
+    1.4
+   ],
+   "default": 0.6,
+   "meaning": "Final saturation: clarity.saturation x emotion terms."
+  },
+  {
+   "name": "style.bloom",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.25,
+   "meaning": "Extra bloom on the soul only: multiplies the soul's share in the bloom prefilter (the scene-wide bloom is style.post_bloom_*)."
+  },
+  {
+   "name": "style.audio_sample_rate",
+   "type": "int (Hz)",
+   "range": [
+    8000,
+    32000
+   ],
+   "default": 22050,
+   "meaning": "Sample rate the sound engine's output is resampled to (sample-and-hold), then played at the device rate."
+  },
+  {
+   "name": "style.audio_bits",
+   "type": "int",
+   "range": [
+    6,
+    16
+   ],
+   "default": 12,
+   "meaning": "Bit depth of the requantisation (no dither: the hiss is wanted)."
+  },
+  {
+   "name": "style.audio_interp",
+   "type": "enum",
+   "range": [
+    "zoh",
+    "gaussian4"
+   ],
+   "default": "gaussian4",
+   "meaning": "Resampling: zero-order hold (aliased, metallic) or 4-point Gaussian (soft, muffled)."
+  },
+  {
+   "name": "style.audio_lowpass_hz",
+   "type": "float",
+   "range": [
+    300,
+    12670
+   ],
+   "default": 12670,
+   "meaning": "min(clarity.lowpass_hz, 0.45 x audio_sample_rate)."
+  },
+  {
+   "name": "style.audio_reverb_mix",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.45,
+   "meaning": "Wet share of the reverb."
+  },
+  {
+   "name": "style.audio_reverb_decay_s",
+   "type": "float",
+   "range": [
+    0.5,
+    12
+   ],
+   "default": 4.5,
+   "meaning": "Reverb decay time (RT60) of a 4-comb, 2-allpass network with a feedback echo."
+  },
+  {
+   "name": "style.audio_echo_ms",
+   "type": "float",
+   "range": [
+    0,
+    600
+   ],
+   "default": 280,
+   "meaning": "Feedback echo delay inside the reverb (the 'space echo' register)."
+  },
+  {
+   "name": "style.audio_echo_feedback",
+   "type": "float",
+   "range": [
+    0,
+    0.85
+   ],
+   "default": 0.45,
+   "meaning": "Echo feedback."
+  },
+  {
+   "name": "style.audio_predelay_ms",
+   "type": "float",
+   "range": [
+    0,
+    120
+   ],
+   "default": 60,
+   "meaning": "Reverb predelay."
+  },
+  {
+   "name": "style.audio_wow_depth",
+   "type": "float (fraction of pitch)",
+   "range": [
+    0,
+    0.01
+   ],
+   "default": 0.003,
+   "meaning": "Pitch wobble depth (wow) at 0.6 Hz."
+  },
+  {
+   "name": "style.audio_dropout_link",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Share of visual dropouts and flicker troughs that also gate the master bus for their duration."
+  },
+  {
+   "name": "style.familiar_tint",
+   "type": "hex",
+   "range": null,
+   "default": "#ffbf73",
+   "meaning": "Familiar tint: the familiar creature's symbol colour when the familiar layer gives one, else style.tint rotated 150 degrees in hue."
+  },
+  {
+   "name": "style.familiar_scan_phase",
+   "type": "float (lines)",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Familiar scanline phase: 0.5 puts its lines between the soul's (same density), so the two never share a scanline."
+  },
+  {
+   "name": "style.familiar_scan_speed",
+   "type": "float (lines/s)",
+   "range": [
+    -20,
+    20
+   ],
+   "default": -6,
+   "meaning": "Familiar roll speed: - style.scan_speed."
+  },
+  {
+   "name": "style.familiar_band_speed",
+   "type": "float",
+   "range": [
+    -0.5,
+    0.5
+   ],
+   "default": -0.13,
+   "meaning": "Familiar interference band: opposite direction, 1.6x speed."
+  },
+  {
+   "name": "style.familiar_stage",
+   "type": "float [0,5]",
+   "range": [
+    0,
+    5
+   ],
+   "default": 0,
+   "meaning": "Emergence position used for the familiar's row of tables.stages: piecewise-linear over clarity's stage thresholds of 0.5 x (local(anima_animus) + local(jyotish))."
+  },
+  {
+   "name": "style.familiar_trail_decay",
+   "type": "float",
+   "range": [
+    0.2,
+    0.95
+   ],
+   "default": 0.55,
+   "meaning": "Familiar trail retention: trail_decay - 0.08; never broken (trail_break 0)."
+  },
+  {
+   "name": "style.familiar_trail_drift",
+   "type": "vec2",
+   "range": null,
+   "default": [
+    0,
+    -0.2
+   ],
+   "meaning": "Familiar trail slide: opposite its own velocity x 0.5, plus 0.2 px downward (it settles while the soul's afterimage rises)."
+  },
+  {
+   "name": "style.familiar_trail_gain",
+   "type": "float",
+   "range": [
+    0,
+    1.5
+   ],
+   "default": 0.5,
+   "meaning": "Brightness of the familiar's trail."
+  },
+  {
+   "name": "style.trail_entangle",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.4,
+   "meaning": "How much each afterimage takes in the other's: 0.2 + 0.5 x (1 - anima_animus.polarity.gap)."
+  },
+  {
+   "name": "style.trail_braid",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Interference fringes where both afterimages overlap: 0.2 + 0.6 x form.union."
+  },
+  {
+   "name": "style.trail_braid_px",
+   "type": "float (internal px)",
+   "range": [
+    3,
+    16
+   ],
+   "default": 6,
+   "meaning": "Fringe spacing of the braid."
+  },
+  {
+   "name": "style.figure_exposure",
+   "type": "float",
+   "range": [
+    0.3,
+    1.2
+   ],
+   "default": 0.55,
+   "meaning": "Gain of the soul's buffers against the HDR world: 0.55 by day, rising to 1.0 at night (the soul becomes the brightest thing in the dark)."
+  },
+  {
+   "name": "style.atmo_time",
+   "type": "enum",
+   "range": [
+    "night",
+    "golden",
+    "day"
+   ],
+   "default": "golden",
+   "meaning": "Time of day from the key light's elevation: asin(sky.light.key.dir.y) < -2 deg night, -2..15 deg golden, > 15 deg day; plus the clear-sky push of an exalted lord (rules)."
+  },
+  {
+   "name": "style.atmo_sun_colour",
+   "type": "hex (HDR x intensity)",
+   "range": null,
+   "default": "#ffc98c",
+   "meaning": "Sun colour: sky.light.key.colour mixed toward #ffb070 by golden weight (0.6) or toward #fff4e0 by day; at night the moon (sky.light.accent.colour x sky.moon.illumination) toward #b8c8e0."
+  },
+  {
+   "name": "style.atmo_sun_intensity",
+   "type": "float",
+   "range": [
+    0.1,
+    3
+   ],
+   "default": 2.2,
+   "meaning": "Sun radiance on the world: sky.light.key.intensity x 2.75, x (1 - 0.7 x weather_overcast); night 0.35 x sky.moon.illumination."
+  },
+  {
+   "name": "style.atmo_ambient_sky",
+   "type": "hex (HDR)",
+   "range": null,
+   "default": "#59808c",
+   "meaning": "Sky-dome ambient from above (hemisphere top): sky.background.zenith_colour lifted to day level, mixed toward the fog mid colour by weather_overcast."
+  },
+  {
+   "name": "style.atmo_ambient_ground",
+   "type": "hex (HDR)",
+   "range": null,
+   "default": "#1f211a",
+   "meaning": "Ambient from below (ground bounce): terrain albedo x 0.15 x sun intensity."
+  },
+  {
+   "name": "style.atmo_fog_density",
+   "type": "float (per world unit)",
+   "range": [
+    0.005,
+    0.2
+   ],
+   "default": 0.03,
+   "meaning": "Height-fog density at style.atmo_fog_base_y: x (1 + 2 x weather_mist) x (1 + 1.5 x (1 - clarity.sky_detail))."
+  },
+  {
+   "name": "style.atmo_fog_height_falloff",
+   "type": "float (per world unit)",
+   "range": [
+    0.05,
+    1.5
+   ],
+   "default": 0.35,
+   "meaning": "Exponential falloff of fog density with height; lower with mist (fog climbs)."
+  },
+  {
+   "name": "style.atmo_fog_base_y",
+   "type": "float",
+   "range": [
+    -3,
+    0
+   ],
+   "default": -1.6,
+   "meaning": "Height of full fog density: the ground at the clearing."
+  },
+  {
+   "name": "style.atmo_fog_near_colour",
+   "type": "hex",
+   "range": null,
+   "default": "#4d6b6b",
+   "meaning": "Fog colour close in: blue-green."
+  },
+  {
+   "name": "style.atmo_fog_mid_colour",
+   "type": "hex",
+   "range": null,
+   "default": "#738f99",
+   "meaning": "Fog colour at atmo_fog_mid_dist: cooler blue-green, shifted 15% toward the mahadasha halo colour (sky.dasha.md_halo)."
+  },
+  {
+   "name": "style.atmo_fog_far_colour",
+   "type": "hex",
+   "range": null,
+   "default": "#e6b37a",
+   "meaning": "Fog colour at the horizon: amber at golden hour, pale #c8d6d8 by day, #10202a at night."
+  },
+  {
+   "name": "style.atmo_fog_mid_dist",
+   "type": "float (world units)",
+   "range": [
+    4,
+    30
+   ],
+   "default": 12,
+   "meaning": "Distance of the mid fog layer."
+  },
+  {
+   "name": "style.atmo_fog_far_dist",
+   "type": "float (world units)",
+   "range": [
+    20,
+    80
+   ],
+   "default": 45,
+   "meaning": "Distance of the far fog layer."
+  },
+  {
+   "name": "style.atmo_inscatter_colour",
+   "type": "hex (HDR)",
+   "range": null,
+   "default": "#cc8a44",
+   "meaning": "Sun in-scatter added to fog looking toward the light: atmo_sun_colour x 0.55."
+  },
+  {
+   "name": "style.atmo_inscatter_power",
+   "type": "float",
+   "range": [
+    2,
+    32
+   ],
+   "default": 8,
+   "meaning": "Tightness of the in-scatter lobe; 4 in mist (wide glow), 16 in clear air."
+  },
+  {
+   "name": "style.atmo_figure_scatter",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.25,
+   "meaning": "The soul's own light scattered in the fog around it (PASS_FOG), x selflight."
+  },
+  {
+   "name": "style.atmo_figure_scatter_radius",
+   "type": "float (world units)",
+   "range": [
+    0.5,
+    4
+   ],
+   "default": 1.8,
+   "meaning": "Radius of that scattered glow."
+  },
+  {
+   "name": "style.shadow_res",
+   "type": "int",
+   "range": [
+    128,
+    1024
+   ],
+   "default": 256,
+   "meaning": "Key-light shadow map size (orthographic, 12-unit half extent around the soul). Per stage."
+  },
+  {
+   "name": "style.shadow_softness",
+   "type": "float (shadow texels)",
+   "range": [
+    0.5,
+    8
+   ],
+   "default": 2.5,
+   "meaning": "PCF 5x5 radius: soft shadows from a crude shadow map; x (1 + 3 x weather_overcast)."
+  },
+  {
+   "name": "style.shadow_bias",
+   "type": "float",
+   "range": [
+    0.0005,
+    0.01
+   ],
+   "default": 0.003,
+   "meaning": "Depth bias."
+  },
+  {
+   "name": "style.shadow_strength",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 1.0,
+   "meaning": "Sun shadow darkness: 1 - 0.7 x weather_overcast."
+  },
+  {
+   "name": "style.avatar_shadow",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.25,
+   "meaning": "Share of the soul that casts shadow: in the shadow pass the soul is stippled (discard where bayer4 > avatar_shadow), and PCF turns the stipple into a faint partial shadow. Tracks opacity_face."
+  },
+  {
+   "name": "style.weather_overcast",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Cloud cover: 0.9 x sky.saturn.veil, - 0.5 x clear-lord push; dims and diffuses the sun, lifts ambient, softens shadows."
+  },
+  {
+   "name": "style.weather_mist",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.15,
+   "meaning": "Ground mist: 0.15 + 0.8 x sky.saturn.veil; thickens fog, draws mist cards, widens rays."
+  },
+  {
+   "name": "style.weather_wind",
+   "type": "vec2 (world units/s)",
+   "range": null,
+   "default": [
+    0.2,
+    0.05
+   ],
+   "meaning": "Wind on grass, motes and mist: base 0.2, + 0.6 x motion.instability, gusts x (1 + 2 x sky.light.key.flicker) at 0.1 Hz."
+  },
+  {
+   "name": "style.weather_mote_count",
+   "type": "int",
+   "range": [
+    0,
+    400
+   ],
+   "default": 160,
+   "meaning": "Dust motes in the light (2x2 px additive sprites): 160 by day and golden hour, 60 at night; they catch the god rays."
+  },
+  {
+   "name": "style.weather_ember_count",
+   "type": "int",
+   "range": [
+    0,
+    200
+   ],
+   "default": 0,
+   "meaning": "Embers rising from the plinth: round(150 x max(motion.heat, 0.5 x sky.light.key.flicker))."
+  },
+  {
+   "name": "style.weather_mist_cards",
+   "type": "int",
+   "range": [
+    0,
+    24
+   ],
+   "default": 6,
+   "meaning": "Camera-facing mist quads near the ground (64x64 noise texture, scrolling with the wind): round(4 + 20 x weather_mist)."
+  },
+  {
+   "name": "style.world_draw_distance",
+   "type": "float (world units)",
+   "range": [
+    30,
+    120
+   ],
+   "default": 70,
+   "meaning": "Far plane for the world; the fog has closed long before it."
+  },
+  {
+   "name": "style.world_terrain_grid",
+   "type": "int",
+   "range": [
+    16,
+    64
+   ],
+   "default": 40,
+   "meaning": "Terrain grid cells per side over 80 world units (2 triangles per cell), flat-shaded normals, vertex-snapped like the avatar. Per stage."
+  },
+  {
+   "name": "style.world_clearing_radius",
+   "type": "float",
+   "range": [
+    2,
+    10
+   ],
+   "default": 4,
+   "meaning": "Flat clearing around the plinth."
+  },
+  {
+   "name": "style.world_hill_height",
+   "type": "float",
+   "range": [
+    0,
+    12
+   ],
+   "default": 6,
+   "meaning": "Hill amplitude rising from the clearing edge to the horizon ring (low-frequency sines, deterministic from the profile id)."
+  },
+  {
+   "name": "style.world_plinth",
+   "type": "object",
+   "range": null,
+   "default": {
+    "sides": 8,
+    "radius": 1.6,
+    "height": 0.35,
+    "top_y": -1.25,
+    "texture": "32x32 worn stone, 8 greys"
+   },
+   "meaning": "Stone drum under the soul; form.glyphs placed plinth are cut into its top as a 1-bit mask. If form.attributes carries plinth, the form layer's plinth replaces it."
+  },
+  {
+   "name": "style.world_grass_count",
+   "type": "int",
+   "range": [
+    0,
+    1500
+   ],
+   "default": 600,
+   "meaning": "Grass tufts (two crossed quads, 16x16 alpha-cut texture, NEAREST) scattered from the clearing edge to 14 units, swaying with weather_wind."
+  },
+  {
+   "name": "style.world_texel_density",
+   "type": "float (texels per world unit)",
+   "range": [
+    8,
+    32
+   ],
+   "default": 16,
+   "meaning": "Texel density of terrain and grass; plinth 32. All world textures NEAREST, no mipmaps, 16 colours each."
+  },
+  {
+   "name": "style.world_affine",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.7,
+   "meaning": "Affine share for world surfaces (they swim less than the avatar)."
+  },
+  {
+   "name": "style.world_figure_light_radius",
+   "type": "float",
+   "range": [
+    0.5,
+    6
+   ],
+   "default": 2.5,
+   "meaning": "Radius of the soul's light on the plinth and ground."
+  },
+  {
+   "name": "style.post_exposure",
+   "type": "float (stops)",
+   "range": [
+    -2,
+    2
+   ],
+   "default": -0.35,
+   "meaning": "Exposure before the tone curve."
+  },
+  {
+   "name": "style.post_bloom_threshold",
+   "type": "float (HDR)",
+   "range": [
+    0.5,
+    3
+   ],
+   "default": 1.1,
+   "meaning": "Bloom prefilter threshold."
+  },
+  {
+   "name": "style.post_bloom_knee",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.4,
+   "meaning": "Soft knee of the threshold."
+  },
+  {
+   "name": "style.post_bloom_strength",
+   "type": "float",
+   "range": [
+    0,
+    1.5
+   ],
+   "default": 0.35,
+   "meaning": "Bloom added before the tone curve; + 0.2 x weather_mist."
+  },
+  {
+   "name": "style.post_bloom_levels",
+   "type": "int",
+   "range": [
+    1,
+    5
+   ],
+   "default": 3,
+   "meaning": "Half-resolution bloom levels (each blurred H then V with LINEAR filtering: the bloom is smooth over a pixelated frame). Per stage."
+  },
+  {
+   "name": "style.post_rays_threshold",
+   "type": "float (HDR)",
+   "range": [
+    0.3,
+    2
+   ],
+   "default": 0.9,
+   "meaning": "Sky luminance that emits god rays."
+  },
+  {
+   "name": "style.post_rays_strength",
+   "type": "float",
+   "range": [
+    0,
+    2
+   ],
+   "default": 0.6,
+   "meaning": "God-ray exposure: x (1 - 0.7 x weather_overcast) x (1 + 0.5 x golden weight)."
+  },
+  {
+   "name": "style.post_rays_density",
+   "type": "float",
+   "range": [
+    0.3,
+    1
+   ],
+   "default": 0.85,
+   "meaning": "March length toward the light (share of the screen distance)."
+  },
+  {
+   "name": "style.post_rays_decay",
+   "type": "float",
+   "range": [
+    0.9,
+    0.995
+   ],
+   "default": 0.965,
+   "meaning": "Per-sample decay along the march."
+  },
+  {
+   "name": "style.post_rays_trail_catch",
+   "type": "float",
+   "range": [
+    0,
+    1.5
+   ],
+   "default": 0.6,
+   "meaning": "How strongly the afterimage trails emit into the god rays: the trails are lit shafts in the fog."
+  },
+  {
+   "name": "style.post_grade_shadows",
+   "type": "vec3 multiplier",
+   "range": null,
+   "default": [
+    0.88,
+    1.0,
+    1.04
+   ],
+   "meaning": "Painterly split tone, shadows toward teal."
+  },
+  {
+   "name": "style.post_grade_highlights",
+   "type": "vec3 multiplier",
+   "range": null,
+   "default": [
+    1.08,
+    1.0,
+    0.86
+   ],
+   "meaning": "Painterly split tone, highlights toward amber."
+  },
+  {
+   "name": "style.post_grade_balance",
+   "type": "float",
+   "range": [
+    0.2,
+    0.8
+   ],
+   "default": 0.45,
+   "meaning": "Luminance where the split tone crosses over."
+  },
+  {
+   "name": "style.post_grade_contrast",
+   "type": "float",
+   "range": [
+    0.8,
+    1.5
+   ],
+   "default": 1.12,
+   "meaning": "S-curve contrast about mid grey after the tone curve."
+  },
+  {
+   "name": "style.post_grade_mid_saturation",
+   "type": "float",
+   "range": [
+    0.8,
+    1.5
+   ],
+   "default": 1.15,
+   "meaning": "Midtone saturation boost (painterly richness in the middle values, calmer extremes)."
+  },
+  {
+   "name": "style.post_vignette",
+   "type": "float",
+   "range": [
+    0,
+    0.6
+   ],
+   "default": 0.3,
+   "meaning": "Vignette."
+  },
+  {
+   "name": "style.post_dither",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.8,
+   "meaning": "Final 15-bit dither strength (world gradients need it to avoid banding in fog and sky)."
+  },
+  {
+   "name": "style.emotion_response",
+   "type": "object",
+   "range": null,
+   "default": {},
+   "meaning": "Coefficients of the linear response to motion's valence, arousal and dominance: tables.emotion_response. Applied after the stage row and before presets."
+  }
+ ],
+ "rules": [
+  {
+   "when": "always",
+   "set": {
+    "style.<stage parameters>": "tables.stages row clarity.emergence_stage, cross-faded linearly to the next row by frac(clarity.emergence); integers rounded"
+   },
+   "status": "sourced",
+   "basis": "OBJECTIVE section 4: clarity / resolution is driven by the profile fidelity metric; clarity-and-scene.md 3.2: clarity.emergence lets the style map cross-fade stage looks."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.snap_px": "max(1, style.internal_res[0] / clarity.vertex_snap)"
+   },
+   "status": "sourced",
+   "basis": "clarity-and-scene.md 3.1: clarity.vertex_snap is the PS1 snapping grid across the viewport."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.opacity_face": "0.04 + 0.86 * (1 - clarity.translucency) / 0.85"
+   },
+   "status": "sourced",
+   "basis": "clarity-and-scene.md 3.1: clarity.translucency, 1 = only scanlines and edges, 0.15 = nearly opaque."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.trail_decay": "clarity.afterimage_persistence (before motion and emotion terms)"
+   },
+   "status": "sourced",
+   "basis": "clarity-and-scene.md 3.1: clarity.afterimage_persistence is the per-frame trail retention."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.grade_saturation": "clarity.saturation (before emotion terms)"
+   },
+   "status": "sourced",
+   "basis": "clarity-and-scene.md 3.1."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.sheen_res_mix": "smoothstep(0.6, 0.95, clarity.sheen_sharpness)"
+   },
+   "status": "proposed",
+   "basis": "Sheen leaves the low-resolution buffer as it sharpens; clarity.sheen_sharpness is clarity's (sourced), the resolution split is this design's."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.audio_lowpass_hz": "min(clarity.lowpass_hz, 0.45 * style.audio_sample_rate)"
+   },
+   "status": "sourced",
+   "basis": "clarity-and-scene.md 3.3 (sound focus); the Nyquist cap is arithmetic."
+  },
+  {
+   "when": "symbol.active non-empty",
+   "set": {
+    "style.palette": "values.colour of active symbols, weight clarity.symbol[id].value, top 12, plus 2 ramp steps toward style.void_colour and 2 toward #ffffff"
+   },
+   "status": "sourced",
+   "basis": "OBJECTIVE 2.8 and 4: symbols carry colour into the visualizer channels; docs/modules/symbols.md section 5."
+  },
+  {
+   "when": "symbol.active non-empty",
+   "set": {
+    "style.*": "tables.texture_words: keyword matches in values.texture of each active symbol add their deltas x clarity.symbol[id].value"
+   },
+   "status": "proposed",
+   "basis": "Symbols carry texture (modules/symbols/SCHEMA.md values.texture); the keyword-to-technique table is this design's."
+  },
+  {
+   "when": "form.attributes has none of halo, wings, veil",
+   "set": {
+    "style.halo_kind": "tables.secondary: first active symbol id (by clarity.symbol value) listed there; else rings"
+   },
+   "status": "proposed",
+   "basis": "Secondary geometry from the lexicon's emblems (dante_three_circles, dante_celestial_rose, descartes_kepler_mysterium, ouroboros, fmab_transmutation_circle, phoenix, puer) rather than literal wings."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.facet": "max(form.facet, tables.stages[stage].facet_floor)"
+   },
+   "status": "proposed",
+   "basis": "form.facet is the form layer's; low stages are always faceted."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.halo_colour": "mix(gold-white ramp of argmax metal.weight.<m>, style.tint, 0.5)"
+   },
+   "status": "proposed",
+   "basis": "The figure's own light is its metal's colour, not the sky's."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.rim_tint": "0.6 * sky.light.rim.colour * sky.light.rim.intensity + 0.4 * complement(style.tint)"
+   },
+   "status": "proposed",
+   "basis": "skybox.md 7: the lagna dawn lights the soul from behind."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.flicker": "+ 0.5 * sky.light.key.flicker"
+   },
+   "status": "proposed",
+   "basis": "skybox.md 7: Mars mahadasha gives the key light a lightning flicker; the hologram flickers with its light."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.grade_saturation": "* (1 - 0.4 * sky.saturn.veil)",
+    "style.grade_lift": "+ 0.01 * sky.saturn.veil"
+   },
+   "status": "proposed",
+   "basis": "skybox.md 8: Saturn's veil darkens and desaturates the dome; the soul is graded under the same veil."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.pulse_kick": "uses motion.pulse_phase",
+    "style.selflight": "* (1 + 0.3 * motion.heat)"
+   },
+   "status": "proposed",
+   "basis": "motion.json read_by_other_layers: pulse_phase for any pulsing layer, heat for glow."
+  },
+  {
+   "when": "always",
+   "set": {
+    "agitation": "clamp(0.45 * motion.instability + 0.25 * motion.anger + 0.2 * motion.pain_inst + 0.1 * motion.flare_env, 0, 1) * (1 - 0.8 * motion.settle)",
+    "style.trail_decay": "+ 0.25 * agitation",
+    "style.ghost_count": "+ round(5 * agitation)",
+    "style.trail_break": "max(trail_break, 0.6 * motion.fracture + 0.4 * motion.seam_strain)",
+    "style.ghost_interval_s": "* (1 + 2 * motion.jitter)"
+   },
+   "status": "proposed",
+   "basis": "Owner brief: faster, more agitated motion leaves longer or more broken trails; contentment (motion.settle) leaves almost none."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.trail_decay": "+ 0.06 x min(motion.velocity, 3) + 0.15 x (1 - motion.definition)",
+    "style.present_gain": "x (0.4 + 0.6 x motion.definition)",
+    "style.opacity_face": "x (0.5 + 0.5 x motion.definition)",
+    "style.snap_px": "x (1 + 0.5 x (1 - motion.emo.smooth))",
+    "style.flicker_hz": "motion.flicker_hz",
+    "style.band_amp": "+ 0.3 x motion.affect_intensity",
+    "style.pulse_kick": "+ 0.2 x motion.affect_intensity",
+    "style.selflight": "+ 0.4 x motion.seam_glow",
+    "detached layer": "when motion.detach > 0.05, the outer layer is drawn as a second hologram copy lagging 0.15 s, scan_phase + 0.25, layer gain 0.5 x motion.detach"
+   },
+   "status": "proposed",
+   "basis": "motion.md section 1 hand-off table: style reads velocity, definition, seam, affect_intensity, detach, flicker_hz, emo.smooth, seam_glow."
+  },
+  {
+   "when": "motion.settle >= 0.5",
+   "set": {
+    "style.trail_decay": "min(trail_decay, 0.35)",
+    "style.ghost_count": 0
+   },
+   "status": "proposed",
+   "basis": "Contentment leaves almost no afterimage."
+  },
+  {
+   "when": "for each g in motion.ghosts",
+   "set": {
+    "hidden layer": "draw g.form with u_layerGain = g.visibility * style.hidden_gain into the hidden buffer (afterimage only)",
+    "present": "draw g.form with u_layerGain = smoothstep(style.hidden_present_threshold, style.hidden_present_threshold + 0.3, g.visibility)",
+    "shadow source": "also in the present with blendEquation REVERSE_SUBTRACT (B - F) at 0.3 x present gain"
+   },
+   "status": "proposed",
+   "basis": "motion.md 8: hidden traits emerge with a visibility; this design shows them first in the afterimage only."
+  },
+  {
+   "when": "emotion coordinates present",
+   "set": {
+    "style.*": "+ tables.emotion_response coefficient x coordinate, for valence, arousal and dominance"
+   },
+   "status": "proposed",
+   "basis": "Coordinator: emotions are a continuous space (valence, arousal, dominance); style responds to coordinates."
+  },
+  {
+   "when": "motion.emotion.blend present",
+   "set": {
+    "style.*": "tables.demeanours.emotion_presets[name] deltas x weight for names in that table (the 13 motion presets), summed, applied after the coordinate response; names outside it (the rest of motion.json tables.emotions) use the coordinate response alone"
+   },
+   "status": "proposed",
+   "basis": "motion.json tables.presets names; named presets override the coordinate response."
+  },
+  {
+   "when": "motion.demeanour present",
+   "set": {
+    "style.*": "tables.demeanours.demeanour_presets[name] deltas x weight over the top three, applied after emotion presets"
+   },
+   "status": "proposed",
+   "basis": "motion.json tables.demeanour_regions (22 names)."
+  },
+  {
+   "when": "motion.emo.leak > 0 or motion.emo.display != overt",
+   "set": {
+    "afterimage": "tables.demeanours.leak"
+   },
+   "status": "proposed",
+   "basis": "motion.md 5.5: the unexpressed share; this design shows it in the afterimage only."
+  },
+  {
+   "when": "clarity.struggle.membrane > 0.01",
+   "set": {
+    "style.membrane_round": "0.85 * clarity.struggle.membrane",
+    "style.membrane_gain": "clarity.struggle.membrane",
+    "style.inner_gain": "0.35 + 0.65 * (1 - clarity.struggle.membrane)",
+    "style.push_width": "0.55 - 0.25 * clarity.struggle.imprint_sharpness",
+    "style.membrane_film": "2 + 8 * clarity.struggle.push_stretch"
+   },
+   "status": "proposed",
+   "basis": "Owner: at low clarity an amorphous membrane blob with a figure inside pushing against it; clarity.struggle.* defines the cycle."
+  },
+  {
+   "when": "each push in clarity.struggle.pushes",
+   "set": {
+    "style.pushes[i]": "{dir, w = env(t) * force * clarity.struggle.push_stretch}; env rises over push_rise_s (ease-out), holds push_hold_s * (0.5 + force), sinks over push_sink_s as a damped spring (ratio clarity.struggle.rebound_damping)"
+   },
+   "status": "proposed",
+   "basis": "Clarity owns timing and force; style turns them into vertex displacement."
+  },
+  {
+   "when": "force > clarity.struggle.tear_threshold",
+   "set": {
+    "style.tear_open": "1 over 0.1 s, closing linearly over clarity.struggle.tear_heal_s"
+   },
+   "status": "proposed",
+   "basis": "clarity.struggle.tear_* ."
+  },
+  {
+   "when": "clarity.struggle.state == forming",
+   "set": {
+    "style.melt": "0.6 * (1 - progress)",
+    "style.melt_sag": "0.2",
+    "style.membrane_round": "* (1 - progress)"
+   },
+   "status": "proposed",
+   "basis": "The figure stipples in from below as the membrane lets go."
+  },
+  {
+   "when": "clarity.struggle.state == melt",
+   "set": {
+    "style.melt": "progress * clarity.struggle.melt_depth",
+    "style.melt_sag": "0.6 * clarity.struggle.melt_depth",
+    "style.melt_linger": "0.8 for clarity.struggle.melt_s"
+   },
+   "status": "proposed",
+   "basis": "Owner: melts halfway (drip, sag) and the held shape lingers in the afterimage."
+  },
+  {
+   "when": "clarity.struggle.state == shake",
+   "set": {
+    "style.shake_scatter": "clarity.manner.shake_amplitude * (1 - progress)^2",
+    "style.shake_jitter": "0.3 * clarity.manner.shake_amplitude * (1 - progress)",
+    "style.melt": "melt at shake onset * (1 - progress)^3",
+    "style.snap_px": "* (1 + 2 * (1 - progress))",
+    "style.chroma_px": "+ 1.5 * (1 - progress)",
+    "style.obj_quant": "/ 2 for the first 2 frames"
+   },
+   "status": "proposed",
+   "basis": "Owner: snap, jitter burst, scattered fragments regathering."
+  },
+  {
+   "when": "clarity.struggle.state == slump",
+   "set": {
+    "style.melt": "1",
+    "style.membrane_gain": "progress",
+    "style.membrane_round": "0.85 * progress"
+   },
+   "status": "proposed",
+   "basis": "The melt falls back into the blob."
+  },
+  {
+   "when": "clarity.struggle.state == waver",
+   "set": {
+    "style.waver": "2 * clarity.struggle.waver_amplitude * sin(pi * progress)",
+    "style.chroma_px": "+ 0.5 * sin(pi * progress)"
+   },
+   "status": "proposed",
+   "basis": "Owner: at high clarity it holds, with occasional wavering."
+  },
+  {
+   "when": "always",
+   "set": {
+    "elev": "asin(sky.light.key.dir.y) in degrees",
+    "golden": "1 - smoothstep(10, 25, elev) for elev >= -2, else 0",
+    "night": "1 - smoothstep(-8, -2, elev)",
+    "style.atmo_time": "night if night > 0.5, golden if golden > 0.5, else day"
+   },
+   "status": "proposed",
+   "basis": "skybox.md 7: the key light comes from the mahadasha lord's natal place on the dome; its height above the horizon is read as the hour of the day."
+  },
+  {
+   "when": "always",
+   "set": {
+    "clear": "smoothstep(1.0, 1.5, sky.graha.<jyotish.mahadasha>.brightness)",
+    "golden": "max(golden, 0.8 x clear)",
+    "style.weather_overcast": "- 0.5 x clear",
+    "style.post_rays_strength": "x (1 + 0.5 x clear)"
+   },
+   "status": "proposed",
+   "basis": "skybox.md 5: grahas are bright where Jyotish calls them strong; a strong (exalted) period lord gives a clear golden hour."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.weather_overcast": "0.9 x sky.saturn.veil",
+    "style.weather_mist": "0.15 + 0.8 x sky.saturn.veil",
+    "style.atmo_fog_height_falloff": "x (1 - 0.6 x sky.saturn.veil)",
+    "style.atmo_sun_intensity": "x (1 - 0.7 x weather_overcast)",
+    "style.shadow_softness": "x (1 + 3 x weather_overcast)",
+    "style.shadow_strength": "1 - 0.7 x weather_overcast",
+    "style.atmo_inscatter_power": "mix(16, 4, weather_mist)"
+   },
+   "status": "proposed",
+   "basis": "skybox.md 8: sky.saturn.veil darkens and desaturates the dome under Sade Sati and Dhaiya (peak strongest); the world below takes it as overcast and mist."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.atmo_fog_density": "x (1 + 2 x weather_mist) x (1 + 1.5 x (1 - clarity.sky_detail))"
+   },
+   "status": "proposed",
+   "basis": "clarity-and-scene.md 3.3: sky detail follows Jyotish fidelity; a thin chart leaves the world in mist."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.atmo_fog_mid_colour": "mix(#738f99, sky.dasha.md_halo colour, 0.15), crossfading with sky.dasha.ad_blend"
+   },
+   "status": "proposed",
+   "basis": "skybox.md 7: dasha colour shift happens on the same frame in sky and scene."
+  },
+  {
+   "when": "always",
+   "set": {
+    "fog glow": "PASS_FOG u_glowColour = sky.horizon_glow.colour x sky.horizon_glow.intensity, u_glowDir = the east point"
+   },
+   "status": "proposed",
+   "basis": "skybox.md 1: the lagna rises directly behind the soul; its dawn glow sits in the fog behind the figure, rim-lighting it."
+  },
+  {
+   "when": "atmo_time == night",
+   "set": {
+    "style.atmo_sun_colour": "sky.light.accent.colour x sky.moon.illumination toward #b8c8e0",
+    "style.atmo_sun_intensity": "0.35 x sky.moon.illumination",
+    "style.atmo_fog_far_colour": "#10202a",
+    "style.figure_exposure": "1.0",
+    "style.weather_mote_count": "60"
+   },
+   "status": "proposed",
+   "basis": "skybox.md 7: the accent light is the natal Moon; at night the soul is the brightest thing in the world."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.weather_wind": "0.2 + 0.6 x motion.instability, gusting x (1 + 2 x sky.light.key.flicker)",
+    "style.weather_ember_count": "round(150 x max(motion.heat, 0.5 x sky.light.key.flicker))"
+   },
+   "status": "proposed",
+   "basis": "motion.json: heat for glow; skybox.md 7: Mars period flicker (lightning)."
+  },
+  {
+   "when": "always",
+   "set": {
+    "style.figure_exposure": "mix(tables.stages[stage].figure_exposure_day, 1.0, night)",
+    "style.post_rays_trail_catch": "0.6 x trail_gain"
+   },
+   "status": "proposed",
+   "basis": "Coordinator: the avatar stays the strange translucent thing in a grounded world; fog and god rays catch its trails."
+  },
+  {
+   "when": "familiar present",
+   "set": {
+    "style.familiar_*": "see parameters; the familiar is drawn with the same shaders and its own stage row (style.familiar_stage), never with a membrane"
+   },
+   "status": "proposed",
+   "basis": "Coordinator: same render style, distinct register."
+  },
+  {
+   "when": "familiar present",
+   "set": {
+    "style.trail_entangle": "0.2 + 0.5 * (1 - anima_animus.polarity.gap)",
+    "style.trail_braid": "0.2 + 0.6 * form.union"
+   },
+   "status": "proposed",
+   "basis": "anima-animus.md: the polarity gap reads as projection; a small gap lets the two afterimages mix. form.union is the form layer's union between paired bodies."
+  }
+ ],
+ "tables": {
+  "stages": {
+   "haze": {
+    "index": 0,
+    "look": "Dithered point haze in the shape of the primary form inside a membrane blob above the plinth, at 256x144 in thick mist; no polygons; the figure inside shows only as pressure on the membrane.",
+    "internal_res": [
+     256,
+     144
+    ],
+    "poly_budget": 0,
+    "membrane_budget": 80,
+    "point_count": 1200,
+    "obj_quant": 64,
+    "affine": 1.0,
+    "colour_bits": 3,
+    "dither": 1.0,
+    "texture_res": 0,
+    "clut_size": 4,
+    "texture_mix": 0.0,
+    "light_steps": 4,
+    "facet_floor": 1.0,
+    "shadow_res": 128,
+    "world_terrain_grid": 24,
+    "post_bloom_levels": 2,
+    "figure_exposure_day": 0.5,
+    "sky_veil": 0.6,
+    "floor_reflect": 0.0,
+    "opacity_rim": 0.5,
+    "fresnel_power": 1.2,
+    "blend_additive": 1.0,
+    "screen_door": 0.8,
+    "scan_density": 30,
+    "scan_speed": 10,
+    "scan_depth": 0.6,
+    "band_amp": 0.6,
+    "chroma_px": 2.0,
+    "flicker": 0.6,
+    "dropout_rate": 0.6,
+    "selflight": 0.25,
+    "halo_intensity": 0.4,
+    "halo_radius": 1.8,
+    "secondary_opacity": 0.0,
+    "present_gain": 0.5,
+    "trail_feed": 1.0,
+    "trail_gain": 0.9,
+    "trail_complement": 0.0,
+    "ghost_count": 0,
+    "bloom": 0.6,
+    "cam_distance": 6.0,
+    "cam_cut_interval_s": 0,
+    "gaze_track": 0.0,
+    "audio_sample_rate": 8000,
+    "audio_bits": 6,
+    "audio_interp": "zoh",
+    "audio_reverb_mix": 0.7,
+    "audio_reverb_decay_s": 8.0,
+    "audio_wow_depth": 0.008
+   },
+   "afterimage": {
+    "index": 1,
+    "look": "A faint 80-triangle ghost that is barely drawn in the present frame and seen mostly in its trail; the membrane is still whole; coarse snap and 12-bit colour.",
+    "internal_res": [
+     320,
+     180
+    ],
+    "poly_budget": 80,
+    "membrane_budget": 160,
+    "point_count": 500,
+    "obj_quant": 96,
+    "affine": 1.0,
+    "colour_bits": 4,
+    "dither": 1.0,
+    "texture_res": 16,
+    "clut_size": 8,
+    "texture_mix": 0.2,
+    "light_steps": 6,
+    "facet_floor": 1.0,
+    "shadow_res": 128,
+    "world_terrain_grid": 28,
+    "post_bloom_levels": 2,
+    "figure_exposure_day": 0.45,
+    "sky_veil": 0.55,
+    "floor_reflect": 0.0,
+    "opacity_rim": 0.6,
+    "fresnel_power": 1.5,
+    "blend_additive": 0.9,
+    "screen_door": 0.6,
+    "scan_density": 40,
+    "scan_speed": 9,
+    "scan_depth": 0.55,
+    "band_amp": 0.5,
+    "chroma_px": 2.0,
+    "flicker": 0.5,
+    "dropout_rate": 0.5,
+    "selflight": 0.25,
+    "halo_intensity": 0.3,
+    "halo_radius": 1.7,
+    "secondary_opacity": 0.1,
+    "present_gain": 0.15,
+    "trail_feed": 1.0,
+    "trail_gain": 1.2,
+    "trail_complement": 0.4,
+    "ghost_count": 4,
+    "bloom": 0.5,
+    "cam_distance": 5.5,
+    "cam_cut_interval_s": 40,
+    "gaze_track": 0.1,
+    "audio_sample_rate": 11025,
+    "audio_bits": 8,
+    "audio_interp": "zoh",
+    "audio_reverb_mix": 0.65,
+    "audio_reverb_decay_s": 7.0,
+    "audio_wow_depth": 0.006
+   },
+   "apparition": {
+    "index": 2,
+    "look": "Low-poly flickering ghost at 384x216, 15-bit colour, full affine swim, heavy scanlines and dropout; forms take shape and melt.",
+    "internal_res": [
+     384,
+     216
+    ],
+    "poly_budget": 240,
+    "membrane_budget": 240,
+    "point_count": 0,
+    "obj_quant": 128,
+    "affine": 1.0,
+    "colour_bits": 5,
+    "dither": 1.0,
+    "texture_res": 32,
+    "clut_size": 16,
+    "texture_mix": 0.5,
+    "light_steps": 8,
+    "facet_floor": 0.8,
+    "shadow_res": 256,
+    "world_terrain_grid": 32,
+    "post_bloom_levels": 3,
+    "figure_exposure_day": 0.5,
+    "sky_veil": 0.45,
+    "floor_reflect": 0.05,
+    "opacity_rim": 0.75,
+    "fresnel_power": 2.0,
+    "blend_additive": 0.75,
+    "screen_door": 0.3,
+    "scan_density": 60,
+    "scan_speed": 8,
+    "scan_depth": 0.45,
+    "band_amp": 0.4,
+    "chroma_px": 1.5,
+    "flicker": 0.35,
+    "dropout_rate": 0.3,
+    "selflight": 0.3,
+    "halo_intensity": 0.45,
+    "halo_radius": 1.6,
+    "secondary_opacity": 0.3,
+    "present_gain": 0.8,
+    "trail_feed": 0.9,
+    "trail_gain": 0.8,
+    "trail_complement": 0.3,
+    "ghost_count": 3,
+    "bloom": 0.4,
+    "cam_distance": 5.0,
+    "cam_cut_interval_s": 30,
+    "gaze_track": 0.3,
+    "audio_sample_rate": 11025,
+    "audio_bits": 8,
+    "audio_interp": "zoh",
+    "audio_reverb_mix": 0.55,
+    "audio_reverb_decay_s": 6.0,
+    "audio_wow_depth": 0.005
+   },
+   "hologram": {
+    "index": 3,
+    "look": "Translucent faceted figure at 480x270, rim-lit against the sky; angelic rim and nimbus; secondary geometry readable; melts are shaken off.",
+    "internal_res": [
+     480,
+     270
+    ],
+    "poly_budget": 600,
+    "membrane_budget": 320,
+    "point_count": 0,
+    "obj_quant": 256,
+    "affine": 0.85,
+    "colour_bits": 5,
+    "dither": 0.9,
+    "texture_res": 64,
+    "clut_size": 16,
+    "texture_mix": 0.6,
+    "light_steps": 16,
+    "facet_floor": 0.5,
+    "shadow_res": 256,
+    "world_terrain_grid": 40,
+    "post_bloom_levels": 3,
+    "figure_exposure_day": 0.55,
+    "sky_veil": 0.35,
+    "floor_reflect": 0.1,
+    "opacity_rim": 0.85,
+    "fresnel_power": 2.5,
+    "blend_additive": 0.6,
+    "screen_door": 0.1,
+    "scan_density": 80,
+    "scan_speed": 6,
+    "scan_depth": 0.35,
+    "band_amp": 0.3,
+    "chroma_px": 1.0,
+    "flicker": 0.2,
+    "dropout_rate": 0.15,
+    "selflight": 0.35,
+    "halo_intensity": 0.6,
+    "halo_radius": 1.5,
+    "secondary_opacity": 0.6,
+    "present_gain": 1.0,
+    "trail_feed": 0.8,
+    "trail_gain": 0.6,
+    "trail_complement": 0.2,
+    "ghost_count": 2,
+    "bloom": 0.3,
+    "cam_distance": 4.5,
+    "cam_cut_interval_s": 24,
+    "gaze_track": 0.5,
+    "audio_sample_rate": 16000,
+    "audio_bits": 12,
+    "audio_interp": "gaussian4",
+    "audio_reverb_mix": 0.45,
+    "audio_reverb_decay_s": 4.5,
+    "audio_wow_depth": 0.003
+   },
+   "figure": {
+    "index": 4,
+    "look": "Defined figure at 560x315, casting a faint stippled shadow; sheen half in the native-resolution layer; short trails; the soul turns to address the viewer.",
+    "internal_res": [
+     560,
+     315
+    ],
+    "poly_budget": 1200,
+    "membrane_budget": 320,
+    "point_count": 0,
+    "obj_quant": 512,
+    "affine": 0.6,
+    "colour_bits": 5,
+    "dither": 0.75,
+    "texture_res": 64,
+    "clut_size": 256,
+    "texture_mix": 0.7,
+    "light_steps": 32,
+    "facet_floor": 0.25,
+    "shadow_res": 512,
+    "world_terrain_grid": 48,
+    "post_bloom_levels": 4,
+    "figure_exposure_day": 0.6,
+    "sky_veil": 0.3,
+    "floor_reflect": 0.15,
+    "opacity_rim": 0.95,
+    "fresnel_power": 3.0,
+    "blend_additive": 0.45,
+    "screen_door": 0.0,
+    "scan_density": 100,
+    "scan_speed": 4,
+    "scan_depth": 0.2,
+    "band_amp": 0.2,
+    "chroma_px": 0.6,
+    "flicker": 0.08,
+    "dropout_rate": 0.05,
+    "selflight": 0.45,
+    "halo_intensity": 0.7,
+    "halo_radius": 1.45,
+    "secondary_opacity": 0.85,
+    "present_gain": 1.0,
+    "trail_feed": 0.7,
+    "trail_gain": 0.5,
+    "trail_complement": 0.15,
+    "ghost_count": 1,
+    "bloom": 0.25,
+    "cam_distance": 4.2,
+    "cam_cut_interval_s": 20,
+    "gaze_track": 0.7,
+    "audio_sample_rate": 22050,
+    "audio_bits": 12,
+    "audio_interp": "gaussian4",
+    "audio_reverb_mix": 0.4,
+    "audio_reverb_decay_s": 3.5,
+    "audio_wow_depth": 0.002
+   },
+   "manifest": {
+    "index": 5,
+    "look": "Held figure at 640x360, 2000 triangles, sheen fully sharp, light dither, scanlines faint; occasional waver only.",
+    "internal_res": [
+     640,
+     360
+    ],
+    "poly_budget": 2000,
+    "membrane_budget": 320,
+    "point_count": 0,
+    "obj_quant": 1024,
+    "affine": 0.4,
+    "colour_bits": 5,
+    "dither": 0.6,
+    "texture_res": 128,
+    "clut_size": 256,
+    "texture_mix": 0.75,
+    "light_steps": 0,
+    "facet_floor": 0.0,
+    "shadow_res": 1024,
+    "world_terrain_grid": 56,
+    "post_bloom_levels": 4,
+    "figure_exposure_day": 0.65,
+    "sky_veil": 0.25,
+    "floor_reflect": 0.2,
+    "opacity_rim": 1.0,
+    "fresnel_power": 3.5,
+    "blend_additive": 0.35,
+    "screen_door": 0.0,
+    "scan_density": 120,
+    "scan_speed": 3,
+    "scan_depth": 0.1,
+    "band_amp": 0.1,
+    "chroma_px": 0.3,
+    "flicker": 0.03,
+    "dropout_rate": 0.02,
+    "selflight": 0.55,
+    "halo_intensity": 0.75,
+    "halo_radius": 1.4,
+    "secondary_opacity": 1.0,
+    "present_gain": 1.0,
+    "trail_feed": 0.6,
+    "trail_gain": 0.4,
+    "trail_complement": 0.1,
+    "ghost_count": 0,
+    "bloom": 0.2,
+    "cam_distance": 4.0,
+    "cam_cut_interval_s": 20,
+    "gaze_track": 0.85,
+    "audio_sample_rate": 22050,
+    "audio_bits": 16,
+    "audio_interp": "gaussian4",
+    "audio_reverb_mix": 0.35,
+    "audio_reverb_decay_s": 3.0,
+    "audio_wow_depth": 0.001
+   }
+  },
+  "demeanours": {
+   "emotion_response": {
+    "$comment": "delta = coefficient x coordinate (valence v -1..1, arousal a 0..1 centred at 0.3 as (a - 0.3), dominance d -1..1); max(0, x) written as pos(x), max(0, -x) as neg(x).",
+    "style.trail_decay": {
+     "arousal": 0.2
+    },
+    "style.ghost_count": {
+     "arousal": 5
+    },
+    "style.trail_break": {
+     "arousal_pos": 0.5,
+     "valence_neg": 0.3
+    },
+    "style.snap_px": {
+     "arousal_pos_mult": 0.8
+    },
+    "style.shake_jitter": {
+     "arousal_pos": 0.01
+    },
+    "style.flicker": {
+     "arousal_x_valence_neg": 0.25
+    },
+    "style.dropout_rate": {
+     "valence_neg": 0.3
+    },
+    "style.grade_saturation": {
+     "valence_mult": 0.25
+    },
+    "style.grade_warmth": {
+     "valence": 0.12,
+     "arousal_pos_x_dominance_neg": -0.15
+    },
+    "style.halo_intensity": {
+     "dominance_mult": 0.5
+    },
+    "style.halo_radius": {
+     "dominance": 0.2
+    },
+    "style.selflight": {
+     "dominance_mult": 0.3,
+     "valence_pos_mult": 0.2
+    },
+    "style.scan_speed": {
+     "arousal_mult": 1.2
+    },
+    "style.band_amp": {
+     "arousal": 0.2
+    },
+    "style.chroma_px": {
+     "arousal_pos_x_dominance_pos": 1.0
+    },
+    "style.chroma_red": {
+     "dominance_pos_x_valence_neg": 0.8
+    },
+    "style.cam_cut_interval_s": {
+     "arousal_pos_x_dominance_neg_mult": -0.6
+    },
+    "style.cam_distance": {
+     "dominance": -0.5
+    },
+    "style.gaze_track": {
+     "dominance": 0.3
+    },
+    "style.trail_complement": {
+     "valence_neg": 0.3
+    },
+    "style.audio_wow_depth": {
+     "arousal_x_valence_neg": 0.004
+    },
+    "style.audio_reverb_mix": {
+     "dominance_neg": 0.15
+    },
+    "style.bloom": {
+     "valence_pos_x_arousal_low": 0.25
+    }
+   },
+   "emotion_presets": {
+    "pain (anguish)": {
+     "style.trail_complement": "+0.3",
+     "style.chroma_px": "+0.8",
+     "style.dropout_rate": "+0.2",
+     "style.grade_saturation": "x0.8",
+     "style.melt_dissolve": "+0.15",
+     "style.audio_wow_depth": "+0.003"
+    },
+    "ecstasy": {
+     "style.selflight": "x1.6",
+     "style.halo_intensity": "x1.5",
+     "style.halo_radius": "+0.3",
+     "style.trail_zoom": "1.012",
+     "style.blend_additive": "1",
+     "style.grade_saturation": "x1.2",
+     "style.scan_depth": "x0.5",
+     "style.secondary_spin_hz": "x4",
+     "style.post_rays_strength": "x1.4",
+     "style.cam_angles": "prefer icon"
+    },
+    "terror": {
+     "style.grade_warmth": "-0.2",
+     "style.grade_saturation": "x0.6",
+     "style.flicker": "+0.3",
+     "style.snap_px": "x1.5",
+     "style.trail_break": "+0.5",
+     "style.cam_cut_interval_s": "x0.3",
+     "style.cam_angles": "prefer witness, profile",
+     "style.halo_intensity": "x0.4",
+     "style.atmo_fog_density": "x1.3",
+     "style.audio_interp": "zoh",
+     "style.audio_wow_depth": "+0.004"
+    },
+    "contentment": {
+     "style.trail_decay": "min 0.35",
+     "style.ghost_count": "0",
+     "style.flicker": "x0.3",
+     "style.dropout_rate": "x0.2",
+     "style.scan_speed": "x0.5",
+     "style.cam_cut_interval_s": "0",
+     "style.cam_drift_deg_s": "x0.6",
+     "style.bloom": "+0.1",
+     "style.gaze_track": "+0.2"
+    },
+    "tension": {
+     "style.scan_speed": "x1.5",
+     "style.scan_depth": "+0.15",
+     "style.band_amp": "+0.2",
+     "style.trail_decay": "x0.8",
+     "style.snap_px": "x1.2",
+     "style.cam_drift_deg_s": "0",
+     "style.cam_mode": "fixed"
+    },
+    "anger": {
+     "style.chroma_red": "+1.0",
+     "style.grade_warmth": "+0.15",
+     "style.dither": "+0.15",
+     "style.trail_break": "+0.3",
+     "style.selflight": "x1.3",
+     "style.halo_colour": "mix 40% toward #ff3a1a",
+     "style.weather_ember_count": "+60"
+    },
+    "emptiness": {
+     "style.grade_saturation": "x0.35",
+     "style.present_gain": "x0.75",
+     "style.halo_intensity": "x0.3",
+     "style.scan_depth": "+0.2",
+     "style.trail_decay": "min 0.3",
+     "style.audio_reverb_mix": "+0.2"
+    },
+    "longing": {
+     "style.trail_decay": "+0.12",
+     "style.trail_drift": "0.5 px toward the familiar's screen position",
+     "style.gaze_track": "+0.2",
+     "style.grade_warmth": "+0.05",
+     "style.halo_radius": "+0.1"
+    },
+    "shame": {
+     "style.gaze_track": "-0.4 (turns away)",
+     "style.present_gain": "x0.8",
+     "style.halo_intensity": "x0.5",
+     "style.cam_angles": "prefer over",
+     "style.grade_lift": "+0.01"
+    },
+    "reverence": {
+     "style.halo_radius": "+0.4",
+     "style.secondary_opacity": "x1.3",
+     "style.cam_angles": "prefer icon",
+     "style.post_rays_strength": "x1.3",
+     "style.bloom": "+0.2",
+     "style.audio_reverb_decay_s": "x1.6"
+    },
+    "sexual desire": {
+     "style.bloom": "+0.25",
+     "style.grade_warmth": "+0.15",
+     "style.membrane_sss": "+0.3",
+     "style.scan_speed": "x0.6",
+     "style.chroma_red": "+0.3",
+     "style.gaze_track": "+0.3"
+    },
+    "numbness": {
+     "style.grade_saturation": "x0.3",
+     "style.flicker": "x0.2",
+     "style.dropout_rate": "+0.3",
+     "style.trail_decay": "min 0.25",
+     "style.audio_lowpass_hz": "x0.5"
+    },
+    "calm": {
+     "style.trail_decay": "x0.7",
+     "style.flicker": "x0.5",
+     "style.scan_speed": "x0.7",
+     "style.cam_drift_deg_s": "x0.8"
+    }
+   },
+   "demeanour_presets": {
+    "sultry": {
+     "style.bloom": "+0.3",
+     "style.grade_warmth": "+0.18",
+     "style.scan_speed": "x0.4",
+     "style.band_speed": "x0.5",
+     "style.halo_colour": "mix 30% toward #ff9a6a",
+     "style.trail_decay": "+0.1",
+     "style.trail_complement": "0",
+     "style.cam_drift_deg_s": "x0.5",
+     "style.gaze_track": "+0.3",
+     "style.gaze_lag_s": "x1.8",
+     "style.audio_reverb_mix": "+0.1",
+     "style.audio_lowpass_hz": "x0.7"
+    },
+    "overtly sexually aggressive": {
+     "style.dither": "+0.25",
+     "style.chroma_red": "+1.0",
+     "style.chroma_angle": "screen direction of the lunge",
+     "style.trail_drift": "along the lunge, 2 px",
+     "style.trail_break": "+0.3",
+     "style.bloom": "+0.2",
+     "style.grade_warmth": "+0.15",
+     "style.membrane_sss": "+0.3",
+     "style.ghost_interval_s": "x0.5",
+     "style.cam_angles": "prefer icon"
+    },
+    "withdrawn": {
+     "style.cam_distance": "+1.0",
+     "style.gaze_track": "-0.3",
+     "style.halo_intensity": "x0.6",
+     "style.grade_saturation": "x0.8",
+     "style.cam_angles": "prefer witness"
+    },
+    "radiant": {
+     "style.selflight": "x1.5",
+     "style.halo_intensity": "x1.4",
+     "style.bloom": "+0.2",
+     "style.post_rays_strength": "x1.3",
+     "style.grade_saturation": "x1.15"
+    },
+    "predatory": {
+     "style.chroma_red": "+0.6",
+     "style.trail_drift": "along the heading, 1.5 px",
+     "style.scan_depth": "+0.1",
+     "style.cam_angles": "prefer profile",
+     "style.gaze_track": "+0.4",
+     "style.gaze_lag_s": "x0.4"
+    },
+    "devotional": {
+     "style.halo_radius": "+0.3",
+     "style.post_rays_strength": "x1.3",
+     "style.grade_warmth": "+0.08",
+     "style.cam_angles": "prefer over"
+    },
+    "brittle": {
+     "style.obj_quant": "/2",
+     "style.snap_px": "x1.3",
+     "style.facet": "+0.3",
+     "style.flicker": "+0.15",
+     "style.dither": "+0.1"
+    },
+    "playful": {
+     "style.scan_speed": "x1.5",
+     "style.secondary_spin_hz": "x3",
+     "style.chroma_px": "+0.5",
+     "style.grade_saturation": "x1.2",
+     "style.cam_cut_interval_s": "x0.7"
+    },
+    "dissociated": {
+     "style.grade_saturation": "x0.4",
+     "style.dropout_rate": "+0.5",
+     "style.dropout_len_s": "x2",
+     "style.present_gain": "x0.7",
+     "style.trail_drift": "0.6 px upward",
+     "style.gaze_track": "0",
+     "style.cam_distance": "+1.2",
+     "style.cam_angles": "prefer witness",
+     "style.audio_reverb_mix": "+0.25",
+     "style.audio_dropout_link": "1"
+    },
+    "imperious": {
+     "style.cam_angles": "prefer icon",
+     "style.cam_distance": "-0.4",
+     "style.halo_intensity": "x1.3",
+     "style.chroma_px": "x0.3",
+     "style.flicker": "x0.3",
+     "style.gaze_track": "+0.4"
+    },
+    "clinging": {
+     "style.trail_entangle": "+0.3",
+     "style.trail_decay": "+0.15",
+     "style.trail_drift": "0.6 px toward the familiar"
+    },
+    "tempestuous": {
+     "style.trail_break": "+0.5",
+     "style.flicker": "+0.25",
+     "style.weather_wind": "x2",
+     "style.cam_cut_interval_s": "x0.4",
+     "style.band_amp": "+0.3"
+    },
+    "austere": {
+     "style.grade_saturation": "x0.7",
+     "style.bloom": "x0.5",
+     "style.scan_depth": "x0.5",
+     "style.trail_decay": "min 0.3",
+     "style.cam_mode": "fixed"
+    },
+    "haunted": {
+     "style.hidden_present_threshold": "-0.15",
+     "style.hidden_gain": "+0.3",
+     "style.dropout_rate": "+0.2",
+     "style.grade_warmth": "-0.12",
+     "style.atmo_fog_density": "x1.3"
+    },
+    "mercurial": {
+     "style.chroma_px": "+0.8",
+     "style.trail_complement": "+0.3",
+     "style.scan_phase": "jumps by 0.5 on each beat (motion.pulse_phase wrap)"
+    },
+    "daredevil": {
+     "style.trail_decay": "+0.1",
+     "style.ghost_count": "+2",
+     "style.cam_drift_deg_s": "x2",
+     "style.post_rays_strength": "x1.2"
+    },
+    "melancholic": {
+     "style.grade_saturation": "x0.6",
+     "style.trail_drift": "0.4 px downward",
+     "style.grade_warmth": "-0.06",
+     "style.weather_mist": "+0.2"
+    },
+    "tender": {
+     "style.bloom": "+0.15",
+     "style.grade_warmth": "+0.1",
+     "style.opacity_face": "+0.05",
+     "style.scan_depth": "x0.6",
+     "style.trail_entangle": "+0.2"
+    },
+    "feral": {
+     "style.dither": "+0.25",
+     "style.colour_bits": "-1 at hologram and above",
+     "style.snap_px": "x1.5",
+     "style.chroma_red": "+0.6",
+     "style.trail_break": "+0.4",
+     "style.weather_ember_count": "+40",
+     "style.audio_bits": "-2"
+    },
+    "oracular": {
+     "style.halo_kind": "glyph_disc",
+     "style.secondary_spin_hz": "x0.3",
+     "style.scan_speed": "x0.3",
+     "style.band_amp": "+0.3",
+     "style.gaze_track": "1",
+     "style.cam_angles": "prefer regard",
+     "style.audio_reverb_mix": "+0.2"
+    },
+    "masked": {
+     "style.chroma_px": "0 in the present",
+     "style.flicker": "x0.2",
+     "style.scan_depth": "x0.5",
+     "style.hidden_gain": "+0.3"
+    },
+    "wounded-seductive": {
+     "style.bloom": "+0.2",
+     "style.grade_warmth": "+0.1",
+     "style.trail_complement": "+0.25",
+     "style.dropout_rate": "+0.1",
+     "style.gaze_track": "+0.2"
+    }
+   },
+   "leak": {
+    "$comment": "motion.emo.leak is the unexpressed share of the emotion; motion.emo.display overt / masked / suppressed",
+    "rule": "the afterimage layer (trail_* parameters, hidden_gain) takes the emotion response at coordinates scaled by 1 + 2 x motion.emo.leak; the present takes the expressed coordinates only. masked: present chroma and flicker x0.5; suppressed: x0.3. What the person does not show is seen in their afterimage."
+   },
+   "demeanour_axes": {
+    "$comment": "motion.demeanour.* (named by clarity.json tables.struggle.demeanour_inputs) shape the struggle through clarity.manner.*; style reads clarity.manner.shake_amplitude and shake_s, and adds:",
+    "motion.demeanour.force": {
+     "style.push_width": "x (1.2 - 0.4 x force)"
+    },
+    "motion.demeanour.recovery": {
+     "style.shake_jitter": "x (1.5 - recovery)"
+    }
+   }
+  },
+  "secondary": {
+   "$comment": "First active symbol id found here (ordered by clarity.symbol value) sets style.halo_kind when form.attributes has no halo, wings or veil.",
+   "dante_three_circles": "rings",
+   "dante_nine_heavens": "rings",
+   "dante_primum_mobile": "rings",
+   "dante_empyrean": "rings",
+   "dante_celestial_rose": "rose",
+   "cw_four_roses": "rose",
+   "descartes_kepler_mysterium": "shells",
+   "descartes_regular_solids": "shells",
+   "vas_hermeticum": "shells",
+   "cw_egg": "shells",
+   "cw_golden_globe": "shells",
+   "fmab_transmutation_circle": "glyph_disc",
+   "self_mandala": "glyph_disc",
+   "fmab_alkahestry": "glyph_disc",
+   "emerald_tablet": "glyph_disc",
+   "ouroboros": "ouroboros",
+   "circulatio": "ouroboros",
+   "pelican": "ouroboros",
+   "fmab_ouroboros_mark": "ouroboros",
+   "phoenix": "vanes",
+   "puer": "vanes",
+   "cw_bird": "vanes",
+   "cw_flying_lion": "vanes",
+   "dante_griffin": "vanes",
+   "caput_corvi": "vanes",
+   "cw_dove_and_raven": "vanes",
+   "anima_figure": "veil",
+   "sublimatio": "veil",
+   "ascensio_animae": "veil"
+  },
+  "secondary_geometry": {
+   "rings": "three coplanar-offset thin rings (8-segment polygons, radius 1.3 / 1.5 / 1.7), tilted 12 / -8 / 20 degrees, spinning at 1x / -0.7x / 0.4x secondary_spin_hz",
+   "rose": "three tiers of 7 petal quads (two triangles each) on a cone behind the head, opening 25 / 45 / 65 degrees, opacity falling outward",
+   "shells": "two or three nested low-poly polyhedra (octahedron 1.35, cube 1.6, dodecahedron 1.85) drawn edges-only by fresnel_power 1.0 and opacity_face 0",
+   "glyph_disc": "a flat 16-gon disc behind the soul, radius 1.6, with the active glyphs (form.glyphs) inscribed as a 64x64 one-bit texture, slow spin",
+   "ouroboros": "a 24-segment tube torus, radius 1.5, its texture scrolling at secondary_spin_hz around the loop",
+   "vanes": "two fans of 5 thin blades (two triangles each) from the shoulders, span 1.3, sweeping on motion.pulse_phase; feathered vanes, never bird anatomy",
+   "veil": "an offset shell at 1.08x around the upper body, opacity_face 0.05, flutter noise 0.03 at 1.5 Hz"
+  },
+  "texture_words": {
+   "granular|dense|crumbly|powdery": {
+    "style.dither": "+0.15",
+    "style.texture_res": "x0.5"
+   },
+   "liquid|flowing|dissolving|molten": {
+    "style.affine": "+0.2",
+    "style.trail_drift": "+0.4 px downward"
+   },
+   "shimmering|iridescent|kaleidoscopic": {
+    "style.chroma_px": "+0.5",
+    "style.membrane_film": "+2"
+   },
+   "crystalline|faceted|diamond": {
+    "style.facet": "+0.3",
+    "style.light_steps": "x0.5"
+   },
+   "luminous|radiant|glowing|candle": {
+    "style.selflight": "+0.2",
+    "style.halo_intensity": "+0.15"
+   },
+   "veiled|smoke|vaporous|glimpsed|fading": {
+    "style.opacity_face": "-0.05",
+    "style.flicker": "+0.1"
+   },
+   "feather|winged": {
+    "style.halo_kind": "vanes if no form attribute sets it"
+   },
+   "mirror|reflective|polished": {
+    "style.floor_reflect": "+0.08"
+   }
+  },
+  "camera_angles": {
+   "regard": {
+    "yaw_deg": 0,
+    "pitch_deg": 0,
+    "distance": "cam_distance",
+    "note": "eye level, face to face"
+   },
+   "icon": {
+    "yaw_deg": 10,
+    "pitch_deg": -18,
+    "distance": "cam_distance x 0.9",
+    "note": "from below, looking up, nimbus framing the head"
+   },
+   "witness": {
+    "yaw_deg": 35,
+    "pitch_deg": 30,
+    "distance": "cam_distance x 1.4",
+    "note": "high three-quarter, far, the void floor reflection visible"
+   },
+   "profile": {
+    "yaw_deg": 90,
+    "pitch_deg": 0,
+    "distance": "cam_distance",
+    "note": "side on; chroma and trails read as horizontal streaks"
+   },
+   "over": {
+    "yaw_deg": 180,
+    "pitch_deg": 12,
+    "distance": "cam_distance x 0.8",
+    "note": "from behind and above the soul toward the lagna glow and the sky behind it"
+   }
+  },
+  "familiar": {
+   "register": {
+    "tint": "style.familiar_tint",
+    "scan_phase": 0.5,
+    "scan_speed": "- style.scan_speed",
+    "band_speed": "-1.6 x style.band_speed",
+    "chroma_angle": "style.chroma_angle + pi/2 (vertical split)",
+    "blend_additive": 1.0,
+    "flicker_hz": "0.75 x style.flicker_hz",
+    "trail_break": 0.0
+   },
+   "stage": "own row of tables.stages at style.familiar_stage; no membrane, no melt",
+   "interaction": {
+    "entangle": "each afterimage takes in the other's at style.trail_entangle",
+    "braid": "where both overlap, fringes at style.trail_braid_px in the mean of the two colours",
+    "present": "the two present figures never blend with each other; each is drawn into its own buffer"
+   }
+  },
+  "ps1_dither_4x4": [
+   [
+    -4,
+    0,
+    -3,
+    1
+   ],
+   [
+    2,
+    -2,
+    3,
+    -1
+   ],
+   [
+    -3,
+    1,
+    -4,
+    0
+   ],
+   [
+    3,
+    -1,
+    2,
+    -2
+   ]
+  ],
+  "pipeline": [
+   "shadow map from sky.light.key.dir: plinth, terrain near the clearing, soul stippled at avatar_shadow (depth-only)",
+   "sky (sky.* layer) and world (atmosphere_post PASS_WORLD: terrain, plinth, grass, mist cards, motes, embers) into the HDR scene buffer with depth",
+   "plinth-top reflection of the soul into the scene buffer",
+   "PASS_FOG over the scene",
+   "soul: membrane, inner figure, stored ghost poses, secondary geometry, nimbus into the figure buffer (x figure_exposure)",
+   "hidden traits and melt-linger pose into the hidden buffer",
+   "familiar into the familiar buffer",
+   "afterimage_pass with u_postFollows = 1: histories and HDR composite",
+   "PASS_RAYS at half resolution (sources: bright sky and the trails)",
+   "PASS_BRIGHT, then PASS_BLUR H and V per level at half resolution",
+   "PASS_GRADE: rays + bloom + composite, tone curve, painterly grade, 15-bit dither",
+   "native-resolution sheen layer (sheen_only) over the upscaled frame",
+   "blitFramebuffer NEAREST at integer scale, letterbox void_colour"
+  ],
+  "time_of_day": {
+   "night": {
+    "sun": "moon via sky.light.accent",
+    "fog_far": "#10202a",
+    "fog_near": "#0e1a1c",
+    "ambient_sky": "#1a2630",
+    "rays": "silver, x0.4",
+    "figure_exposure": 1.0
+   },
+   "golden": {
+    "sun": "toward #ffb070",
+    "fog_far": "#e6b37a",
+    "fog_near": "#4d6b6b",
+    "ambient_sky": "#59808c",
+    "rays": "amber, x1.5"
+   },
+   "day": {
+    "sun": "toward #fff4e0",
+    "fog_far": "#c8d6d8",
+    "fog_near": "#5f7f7a",
+    "ambient_sky": "#7fa3b3",
+    "rays": "white, x0.8"
+   }
+  },
+  "weather_moods": {
+   "sade_sati_peak": "veil ~1: overcast 0.9, mist 0.95, fog density x2.9 and climbing, soft grey shadows, rays faint and wide, mist cards 23, grade desaturated",
+   "dhaiya": "veil partial: light mist, high thin overcast",
+   "exalted_lord": "clear golden hour: overcast 0, long amber rays through the trails, crisp shadows",
+   "mars_period": "gusting wind, embers, the key light flickers",
+   "rahu_or_ketu_lord": "smoky in-scatter: inscatter colour toward the metal.smoke film hue (metal.* reads Rahu smoke)"
+  }
+ }
+}

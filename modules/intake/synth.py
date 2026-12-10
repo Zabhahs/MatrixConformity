@@ -6,6 +6,12 @@ A message that appears in more than one export (same actor, same normalized text
 listed in its provenance. Gaps (no messages from a source for longer than --gap-days inside its
 own span) and overlaps (time spans two sources share, and how many messages they share) are
 reported per source.
+
+Journal entries and blog posts (kind "entry") of the chosen actors are included whatever
+--conversations says (a journal is one writer's, not an exchange between the actors): entries="include"
+(default) merges them into the same chronological sequence, "only" writes the entries alone,
+"exclude" leaves them out. The same entry carried by two sources (a WordPress export and the blog's
+feed) is kept once, like a message.
 """
 import json
 import os
@@ -13,9 +19,13 @@ from collections import deque
 
 from .core import slug
 
+# meta keys of an entry carried into the sequence record under "entry"
+ENTRY_KEYS = ("title", "url", "date_from", "date_only", "status", "post_type", "tags", "source_author",
+              "paragraphs", "quoted_paragraphs", "content_from", "file")
+
 
 def synthesize(store, actors, name=None, window=120.0, gap_days=7.0, conversations="shared",
-               prefer=None, sources=None, out_dir=None):
+               prefer=None, sources=None, out_dir=None, entries="include"):
     db = store.db
     actors = sorted(set(actors))
     known = {r[0] for r in db.execute("SELECT DISTINCT actor FROM messages WHERE actor IS NOT NULL")}
@@ -30,7 +40,13 @@ def synthesize(store, actors, name=None, window=120.0, gap_days=7.0, conversatio
     need = min(2, len(actors)) if conversations == "shared" else 1
     db.execute("""INSERT INTO temp.syn_conv SELECT conversation FROM messages WHERE actor IN (%s)
                   GROUP BY conversation HAVING count(DISTINCT actor) >= ?""" % q_act, actors + [need])
-    where = "actor IN (%s) AND kind IN ('message','reaction') AND conversation IN (SELECT conversation FROM temp.syn_conv)" % q_act
+    chat = "kind IN ('message','reaction') AND conversation IN (SELECT conversation FROM temp.syn_conv)"
+    if entries == "only":
+        where = "actor IN (%s) AND kind='entry'" % q_act
+    elif entries == "exclude":
+        where = "actor IN (%s) AND %s" % (q_act, chat)
+    else:
+        where = "actor IN (%s) AND (%s OR kind='entry')" % (q_act, chat)
     args = list(actors)
     if sources:
         where += " AND source IN (%s)" % ",".join("?" * len(sources))
@@ -48,6 +64,7 @@ def synthesize(store, actors, name=None, window=120.0, gap_days=7.0, conversatio
     last_seen = {}
     gaps = {}
     n_out = [0]
+    n_entries = [0]
     all_gaps, last_any = [], [None]
     gap_s = gap_days * 86400
 
@@ -55,6 +72,8 @@ def synthesize(store, actors, name=None, window=120.0, gap_days=7.0, conversatio
         r = e["row"]
         if r["kind"] == "reaction":
             return (r["actor"], "r", r["reaction"], remap.get(r["react_to"], r["react_to"]))
+        if r["kind"] == "entry":
+            return (r["actor"], "e", r["thash"])
         return (r["actor"], "m", r["thash"])
 
     def emit(e, f):
@@ -74,6 +93,10 @@ def synthesize(store, actors, name=None, window=120.0, gap_days=7.0, conversatio
                "react_to": remap.get(r["react_to"], r["react_to"]), "reaction": r["reaction"],
                "time_inferred": bool(r["time_inferred"]), "source": r["source"],
                "conversation": r["conversation"], "provenance": e["prov"]}
+        if r["kind"] == "entry":
+            meta = json.loads(r["meta"] or "{}")
+            rec["entry"] = {k: meta[k] for k in ENTRY_KEYS if k in meta}
+            n_entries[0] += 1
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         stats[r["source"]]["kept"] += 1
 
@@ -140,6 +163,9 @@ def synthesize(store, actors, name=None, window=120.0, gap_days=7.0, conversatio
               "sources": [dict(stats[s], gaps=gaps.get(s, [])) for s in srcs],
               "overlaps": overlaps, "sequence_gaps": all_gaps,
               "sequence": "sequence.jsonl"}
+    if n_entries[0] or entries != "include":
+        report["entries"] = n_entries[0]
+        report["entries_mode"] = entries
     with open(os.path.join(out_dir, "report.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(report, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")

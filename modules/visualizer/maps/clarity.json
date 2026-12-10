@@ -1,0 +1,2995 @@
+{
+  "namespace": "clarity",
+  "description": "Fidelity metric, clarity gating and the emergence struggle. Main-phase rules read only profile values and observation metadata; every other namespace reads clarity.*. Body-plan rules read form.* parts and therefore run in the compose phase with the struggle manner. Rules marked \"phase\": \"compose\" run after motion and shape the struggle by motion.demeanour.*. Design: docs/visualizer/clarity-and-scene.md. Expression grammar and builtins: same document, section 6.3.",
+  "inputs": [
+    "jyotish.*",
+    "pas.*",
+    "qcae.*",
+    "raadsr.*",
+    "soir.*",
+    "anima_animus.*",
+    "borderline.*",
+    "symbol.active",
+    "journal.word_count",
+    "journal.entry_count",
+    "journal.span_days",
+    "consistency.divergences",
+    "consistency.checked_modules",
+    "<module>.observation.observed_at",
+    "<module>.observation.confidence",
+    "<module>.observation.retake_count",
+    "<module>.observation.items_answered",
+    "<module>.observation.items_total",
+    "<module>.history[]",
+    "<module>.key_meta",
+    "jyotish.observation.birth_time_uncertainty_min",
+    "jyotish.observation.birth_time_sources",
+    "previous.clarity.total",
+    "motion.demeanour.force",
+    "motion.demeanour.urgency",
+    "motion.demeanour.regularity",
+    "motion.demeanour.recovery",
+    "form.attempts",
+    "form.attempts",
+    "form.attributes",
+    "form.glyphs",
+    "form.vessel",
+    "form.layers",
+    "form.shadow",
+    "form.companions",
+    "jyotish.positions.*"
+  ],
+  "parameters": [
+    {
+      "name": "clarity.total",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Total profile fidelity: importance-weighted sum of the module fidelities. Absent modules count as 0."
+    },
+    {
+      "name": "clarity.jyotish",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the Jyotish module."
+    },
+    {
+      "name": "clarity.pas",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the PAS module."
+    },
+    {
+      "name": "clarity.qcae",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the QCAE module."
+    },
+    {
+      "name": "clarity.raadsr",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the RAADS-R module."
+    },
+    {
+      "name": "clarity.soir",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the SOI-R module."
+    },
+    {
+      "name": "clarity.anima_animus",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the Anima / Animus module."
+    },
+    {
+      "name": "clarity.journal",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the subject's own writing (journal intake): volume, span, confidence."
+    },
+    {
+      "name": "clarity.borderline",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the Borderline composite: feed coverage times the mean fidelity of its source modules times its own confidence. 0 unless at least one non-timing feed has a source."
+    },
+    {
+      "name": "clarity.symbol",
+      "type": "object",
+      "range": null,
+      "default": {},
+      "meaning": "Per active symbol id: {evidence, stored, value, trend}. evidence = fidelity of the module that called the symbol up x binding status factor; stored = the symbol's own values.clarity word as a number; value = evidence x stored; trend = +1, 0 or -1 from the word."
+    },
+    {
+      "name": "clarity.daat",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of Da'at, the cross-exam consistency check: importance-weighted consistency ingredient over the present modules. Owns the throat zone."
+    },
+    {
+      "name": "clarity.zone.crown",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the crown zone (keter): sum over rows of W[row][crown] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.head_right",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the head_right zone (chokhmah): sum over rows of W[row][head_right] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.head_left",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the head_left zone (binah): sum over rows of W[row][head_left] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.face",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the face zone (malkhut (mouth) with hod): sum over rows of W[row][face] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.throat",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the throat zone (daat): sum over rows of W[row][throat] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.chest",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the chest zone (tiferet, with binah): sum over rows of W[row][chest] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.back",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the back zone (tiferet between chesed and gevurah): sum over rows of W[row][back] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.right_arm",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the right_arm zone (chesed): sum over rows of W[row][right_arm] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.left_arm",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the left_arm zone (gevurah): sum over rows of W[row][left_arm] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.belly",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the belly zone (tiferet into yesod): sum over rows of W[row][belly] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.loins",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the loins zone (yesod): sum over rows of W[row][loins] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.right_leg",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the right_leg zone (netzach): sum over rows of W[row][right_leg] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.left_leg",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the left_leg zone (hod): sum over rows of W[row][left_leg] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.tail",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the tail zone (yesod into malkhut): sum over rows of W[row][tail] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.feet",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the feet zone (malkhut): sum over rows of W[row][feet] x row fidelity."
+    },
+    {
+      "name": "clarity.zone.envelope",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the envelope zone (binah (the palace) and malkhut): sum over rows of W[row][envelope] x row fidelity."
+    },
+    {
+      "name": "clarity.zone_matrix",
+      "type": "object",
+      "range": null,
+      "default": {},
+      "meaning": "The resolved W[row][zone] for this profile: static matrix plus the Jyotish kalapurusha boost, columns renormalised."
+    },
+    {
+      "name": "clarity.body_plan",
+      "type": "array",
+      "range": null,
+      "default": [],
+      "meaning": "Parts of the active body plan: [{part, from (symbol id or 'core'), zones, prominence, definition, resolve, held, sharpness, melt_order}]. Section 3.7 of the design."
+    },
+    {
+      "name": "clarity.gate.<module>",
+      "type": "boolean",
+      "range": null,
+      "default": false,
+      "meaning": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing."
+    },
+    {
+      "name": "clarity.components.<module>.coverage",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Coverage ingredient of the module, for the explain view."
+    },
+    {
+      "name": "clarity.components.<module>.retakes",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Retake ingredient: 1 - exp(-n_eff / tau)."
+    },
+    {
+      "name": "clarity.components.<module>.consistency",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.5,
+      "meaning": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement."
+    },
+    {
+      "name": "clarity.components.<module>.confidence",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Confidence ingredient: latest observation's confidence x recency factor."
+    },
+    {
+      "name": "clarity.curve",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Shared response curve smoothstep(0.05, 0.85, total). Most multipliers are affine in it."
+    },
+    {
+      "name": "clarity.emergence",
+      "type": "number",
+      "range": [
+        0,
+        5
+      ],
+      "default": 0,
+      "meaning": "Continuous emergence position, piecewise linear in total across the stage thresholds; integer part = stage, fraction = progress toward the next stage (for cross-fading stage looks)."
+    },
+    {
+      "name": "clarity.emergence_stage",
+      "type": "integer",
+      "range": [
+        0,
+        5
+      ],
+      "default": 0,
+      "meaning": "Emergence stage index: 0 membrane, 1 struggle, 2 melt, 3 shake_off, 4 figure, 5 manifest."
+    },
+    {
+      "name": "clarity.emergence_name",
+      "type": "string",
+      "range": [
+        "membrane",
+        "struggle",
+        "melt",
+        "shake_off",
+        "figure",
+        "manifest"
+      ],
+      "default": "membrane",
+      "meaning": "Name of the emergence stage."
+    },
+    {
+      "name": "clarity.form_resolution",
+      "type": "number",
+      "range": [
+        0.15,
+        1
+      ],
+      "default": 0.15,
+      "meaning": "How fully a form resolves: 0.15 = haze, 1 = fully defined surface."
+    },
+    {
+      "name": "clarity.geometry_lod",
+      "type": "integer",
+      "range": [
+        1,
+        5
+      ],
+      "default": 1,
+      "meaning": "Geometric level of detail (icosphere subdivision level / mesh resolution step)."
+    },
+    {
+      "name": "clarity.haze",
+      "type": "number",
+      "range": [
+        0,
+        0.85
+      ],
+      "default": 0.85,
+      "meaning": "Density of the volumetric haze the form sits in: 1 - form_resolution."
+    },
+    {
+      "name": "clarity.vertex_snap",
+      "type": "integer",
+      "range": [
+        64,
+        1024
+      ],
+      "default": 64,
+      "meaning": "Screen-space vertex snapping grid (PS1 wobble): vertices snap to a grid of this many cells across the viewport. Coarse at low fidelity."
+    },
+    {
+      "name": "clarity.translucency",
+      "type": "number",
+      "range": [
+        0.15,
+        1
+      ],
+      "default": 1,
+      "meaning": "Hologram translucency of the figure: 1 = only scanlines and edges, 0.15 = nearly opaque."
+    },
+    {
+      "name": "clarity.afterimage_persistence",
+      "type": "number",
+      "range": [
+        0.2,
+        0.9
+      ],
+      "default": 0.9,
+      "meaning": "Per-frame retention of the afterimage trail (0.9 = long smear, 0.2 = short)."
+    },
+    {
+      "name": "clarity.attempt_limit",
+      "type": "integer",
+      "range": [
+        1,
+        7
+      ],
+      "default": 1,
+      "meaning": "Maximum number of attempted forms shown at once."
+    },
+    {
+      "name": "clarity.attempt_floor",
+      "type": "number",
+      "range": [
+        0.05,
+        0.25
+      ],
+      "default": 0.25,
+      "meaning": "Minimum normalised weight an attempted form needs to be shown."
+    },
+    {
+      "name": "clarity.hold",
+      "type": "number",
+      "range": [
+        0.15,
+        0.9
+      ],
+      "default": 0.15,
+      "meaning": "Fraction of a motion cycle a form holds before it dissolves into the next attempt."
+    },
+    {
+      "name": "clarity.sheen_sharpness",
+      "type": "number",
+      "range": [
+        0.1,
+        1
+      ],
+      "default": 0.1,
+      "meaning": "Sharpness of the metal sheen at the edges (metal roughness = 1 - sheen_sharpness x 0.9)."
+    },
+    {
+      "name": "clarity.metal_identity",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Certainty of which planetary metal shows: the Jyotish fidelity, since the metal comes from the dasha lords."
+    },
+    {
+      "name": "clarity.sky_detail",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Detail of the Jyotish skybox: 0.8 x clarity.jyotish + 0.2 x curve."
+    },
+    {
+      "name": "clarity.star_count",
+      "type": "integer",
+      "range": [
+        300,
+        10000
+      ],
+      "default": 300,
+      "meaning": "Number of background stars: 300 + 9700 x sky_detail^2."
+    },
+    {
+      "name": "clarity.sky_jitter_deg.asc",
+      "type": "number",
+      "range": [
+        0,
+        30.1
+      ],
+      "default": null,
+      "meaning": "Angular uncertainty of the ascendant from the birth-time uncertainty (0.2507 deg per minute). Null without Jyotish."
+    },
+    {
+      "name": "clarity.sky_jitter_deg.moon",
+      "type": "number",
+      "range": [
+        0,
+        1.1
+      ],
+      "default": null,
+      "meaning": "Angular uncertainty of the Moon from the birth-time uncertainty (0.00915 deg per minute)."
+    },
+    {
+      "name": "clarity.saturation",
+      "type": "number",
+      "range": [
+        0.2,
+        1
+      ],
+      "default": 0.2,
+      "meaning": "Global colour saturation multiplier: 0.2 + 0.8 x curve. A colour from module m uses local_saturation(m) = 0.2 + 0.8 x (0.6 x clarity.m + 0.4 x curve)."
+    },
+    {
+      "name": "clarity.sound_focus",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "0 = filtered noise and drone, 1 = pitched, harmonic, focused sound. Equals curve."
+    },
+    {
+      "name": "clarity.lowpass_hz",
+      "type": "number",
+      "range": [
+        300,
+        12670
+      ],
+      "default": 300,
+      "meaning": "Low-pass cutoff on the master sound bus: 300 x 2^(5.4 x sound_focus)."
+    },
+    {
+      "name": "clarity.voice_count",
+      "type": "integer",
+      "range": [
+        1,
+        5
+      ],
+      "default": 1,
+      "meaning": "Number of distinct voices the sound may use: 1 + floor(4 x sound_focus)."
+    },
+    {
+      "name": "clarity.detune_cents",
+      "type": "number",
+      "range": [
+        0,
+        25
+      ],
+      "default": 25,
+      "meaning": "Random detune of voices: 25 x (1 - sound_focus)."
+    },
+    {
+      "name": "clarity.pulse_jitter_ms",
+      "type": "number",
+      "range": [
+        0,
+        150
+      ],
+      "default": 150,
+      "meaning": "Timing jitter of rhythmic pulses: 150 x (1 - curve)."
+    },
+    {
+      "name": "clarity.delta",
+      "type": "number",
+      "range": [
+        -1,
+        1
+      ],
+      "default": null,
+      "meaning": "Change of clarity.total since the previous snapshot (timeline scrubber, emergence animation)."
+    },
+    {
+      "name": "clarity.struggle.membrane",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 1,
+      "meaning": "Share of the soul that is membrane blob rather than figure: 1 - smoothstep(0.10, 0.35, total). 1 in haze and early afterimage."
+    },
+    {
+      "name": "clarity.struggle.push_rate",
+      "type": "number",
+      "range": [
+        0.6,
+        1.2
+      ],
+      "default": 0.6,
+      "meaning": "Push events per second while in the blob state: 0.6 + 0.6 x curve (the struggle intensifies as emergence nears)."
+    },
+    {
+      "name": "clarity.struggle.push_force_mean",
+      "type": "number",
+      "range": [
+        0.35,
+        0.75
+      ],
+      "default": 0.35,
+      "meaning": "Mean push force 0-1: 0.35 + 0.4 x curve. Forces are drawn from a normal distribution with sd push_force_sd, clamped to 0-1."
+    },
+    {
+      "name": "clarity.struggle.push_force_sd",
+      "type": "number",
+      "range": [
+        0,
+        0.5
+      ],
+      "default": 0.25,
+      "meaning": "Standard deviation of push force."
+    },
+    {
+      "name": "clarity.struggle.push_rise_s",
+      "type": "number",
+      "range": [
+        0,
+        2
+      ],
+      "default": 0.25,
+      "meaning": "Seconds for a push to reach full stretch."
+    },
+    {
+      "name": "clarity.struggle.push_hold_s",
+      "type": "number",
+      "range": [
+        0,
+        2
+      ],
+      "default": 0.5,
+      "meaning": "Seconds the push stays at full stretch (x (0.5 + force))."
+    },
+    {
+      "name": "clarity.struggle.push_sink_s",
+      "type": "number",
+      "range": [
+        0.6,
+        1.2
+      ],
+      "default": 1.2,
+      "meaning": "Seconds the bulge takes to sink back: 0.6 + 0.6 x (1 - curve)."
+    },
+    {
+      "name": "clarity.struggle.push_stretch",
+      "type": "number",
+      "range": [
+        0,
+        0.5
+      ],
+      "default": 0.35,
+      "meaning": "Maximum outward displacement of the membrane at force 1, as a fraction of the blob radius."
+    },
+    {
+      "name": "clarity.struggle.push_targets",
+      "type": "object",
+      "range": null,
+      "default": {},
+      "meaning": "Part of the active body plan -> probability that a push presses out with it: prominence x push_affinity, normalised. A wing, horns, a face, a fist."
+    },
+    {
+      "name": "clarity.struggle.push_form_prob",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Probability that a push carries the whole silhouette of the top attempted form (form.attempts) instead of one part: curve."
+    },
+    {
+      "name": "clarity.struggle.imprint_sharpness",
+      "type": "number",
+      "range": [
+        0.2,
+        1
+      ],
+      "default": 0.2,
+      "meaning": "How readable the pressed shape is through the membrane (a face as a smear or as features): 0.2 + 0.8 x curve."
+    },
+    {
+      "name": "clarity.struggle.membrane_stiffness",
+      "type": "number",
+      "range": [
+        0.4,
+        1
+      ],
+      "default": 1,
+      "meaning": "Membrane stiffness: 1 - 0.6 x curve. A stiff membrane stretches less per unit force."
+    },
+    {
+      "name": "clarity.struggle.rebound_damping",
+      "type": "number",
+      "range": [
+        0.25,
+        0.55
+      ],
+      "default": 0.25,
+      "meaning": "Damping ratio of the membrane's rebound after a push: 0.25 + 0.3 x curve. Low damping wobbles and overshoots."
+    },
+    {
+      "name": "clarity.struggle.tear_threshold",
+      "type": "number",
+      "range": [
+        0.45,
+        0.95
+      ],
+      "default": 0.95,
+      "meaning": "Push force above which the membrane tears: 0.95 - 0.5 x curve. Through a tear the part shows defined for tear_glimpse_s."
+    },
+    {
+      "name": "clarity.struggle.tear_glimpse_s",
+      "type": "number",
+      "range": [
+        0,
+        2
+      ],
+      "default": 0.4,
+      "meaning": "Seconds a body part shows defined through a tear."
+    },
+    {
+      "name": "clarity.struggle.tear_heal_s",
+      "type": "number",
+      "range": [
+        0,
+        5
+      ],
+      "default": 1.5,
+      "meaning": "Seconds a tear takes to close."
+    },
+    {
+      "name": "clarity.struggle.emerge_rate",
+      "type": "number",
+      "range": [
+        0.02,
+        0.62
+      ],
+      "default": 0.02,
+      "meaning": "Per-second chance of leaving the blob to begin forming a figure: 0.02 + 0.6 x curve^2."
+    },
+    {
+      "name": "clarity.struggle.form_s",
+      "type": "number",
+      "range": [
+        1,
+        2.5
+      ],
+      "default": 2.5,
+      "meaning": "Seconds to take shape from blob: 2.5 - 1.5 x curve."
+    },
+    {
+      "name": "clarity.struggle.hold_mean_s",
+      "type": "number",
+      "range": [
+        0.5,
+        12
+      ],
+      "default": 0.5,
+      "meaning": "Mean of an exponentially distributed hold: 0.5 + 11.5 x curve^3."
+    },
+    {
+      "name": "clarity.struggle.melt_prob",
+      "type": "number",
+      "range": [
+        0.02,
+        0.97
+      ],
+      "default": 0.97,
+      "meaning": "Probability that a hold ends in a melt rather than a waver: 0.02 + 0.95 x (1 - curve)^1.2."
+    },
+    {
+      "name": "clarity.struggle.melt_depth",
+      "type": "number",
+      "range": [
+        0.5,
+        1
+      ],
+      "default": 1,
+      "meaning": "How far a melt goes (0.5 = halfway down the figure, 1 = back to the base): 0.5 + 0.5 x (1 - curve)."
+    },
+    {
+      "name": "clarity.struggle.melt_s",
+      "type": "number",
+      "range": [
+        1.2,
+        2.2
+      ],
+      "default": 1.2,
+      "meaning": "Seconds a melt takes: 1.2 + 1.0 x curve (low fidelity collapses fast; high fidelity sags slowly)."
+    },
+    {
+      "name": "clarity.struggle.recover_prob",
+      "type": "number",
+      "range": [
+        0.15,
+        1
+      ],
+      "default": 0.15,
+      "meaning": "Probability that a melt is shaken off (back to hold) rather than slumping back to blob: 0.15 + 0.85 x curve^2."
+    },
+    {
+      "name": "clarity.struggle.shake_s",
+      "type": "number",
+      "range": [
+        0.3,
+        1.2
+      ],
+      "default": 1.2,
+      "meaning": "Seconds to shake off a melt and regain focus: 1.2 - 0.9 x curve."
+    },
+    {
+      "name": "clarity.struggle.slump_s",
+      "type": "number",
+      "range": [
+        1,
+        2
+      ],
+      "default": 2,
+      "meaning": "Seconds to slump from a melt back into the blob: 1 + (1 - curve)."
+    },
+    {
+      "name": "clarity.struggle.waver_rate",
+      "type": "number",
+      "range": [
+        0.02,
+        0.52
+      ],
+      "default": 0.52,
+      "meaning": "Per-second rate of small wavers in a held figure: 0.02 + 0.5 x (1 - curve)."
+    },
+    {
+      "name": "clarity.struggle.waver_amplitude",
+      "type": "number",
+      "range": [
+        0.01,
+        0.09
+      ],
+      "default": 0.09,
+      "meaning": "Waver displacement as a fraction of figure height: 0.01 + 0.08 x (1 - curve)."
+    },
+    {
+      "name": "clarity.manner.push_rate",
+      "type": "number",
+      "range": [
+        0.3,
+        1.8
+      ],
+      "default": 0.6,
+      "meaning": "Push rate shaped by the person: struggle.push_rate x (0.5 + urgency)."
+    },
+    {
+      "name": "clarity.manner.push_force_mean",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.35,
+      "meaning": "Push force shaped by the person: clamp(struggle.push_force_mean x (0.6 + 0.8 x force), 0, 1). Forceful vs hesitant."
+    },
+    {
+      "name": "clarity.manner.interval_jitter",
+      "type": "number",
+      "range": [
+        0.1,
+        0.8
+      ],
+      "default": 0.45,
+      "meaning": "Coefficient of variation of the intervals between pushes: 0.8 - 0.7 x regularity. Frantic vs methodical."
+    },
+    {
+      "name": "clarity.manner.location_persistence",
+      "type": "number",
+      "range": [
+        0.3,
+        0.9
+      ],
+      "default": 0.6,
+      "meaning": "Probability that the next push lands near the previous one: 0.3 + 0.6 x regularity (methodical people keep working the same spot)."
+    },
+    {
+      "name": "clarity.manner.emerge_rate",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0.02,
+      "meaning": "Emerge rate shaped by the person: struggle.emerge_rate x (0.6 + 0.8 x urgency)."
+    },
+    {
+      "name": "clarity.manner.shake_s",
+      "type": "number",
+      "range": [
+        0.1,
+        1.9
+      ],
+      "default": 1.2,
+      "meaning": "Shake-off duration shaped by the person: struggle.shake_s x (1.6 - 1.2 x recovery). Jolt (short) vs slow gathering (long)."
+    },
+    {
+      "name": "clarity.manner.shake_amplitude",
+      "type": "number",
+      "range": [
+        0.05,
+        0.3
+      ],
+      "default": 0.175,
+      "meaning": "Size of the shake-off motion, fraction of figure height: 0.05 + 0.25 x recovery."
+    }
+  ],
+  "rules": [
+    {
+      "when": "true",
+      "set": {
+        "clarity.components.jyotish.coverage": "coverage('jyotish')",
+        "clarity.components.jyotish.retakes": "retakes('jyotish')",
+        "clarity.components.jyotish.consistency": "consistency('jyotish')",
+        "clarity.components.jyotish.confidence": "confidence('jyotish')",
+        "clarity.jyotish": "fidelity('jyotish')",
+        "clarity.gate.jyotish": "coverage('jyotish') > 0"
+      },
+      "status": "proposed",
+      "basis": "OBJECTIVE section 3: fidelity grows with coverage, retakes, consistency and confidence. Jyotish retakes count independent birth-time sources; confidence follows birth-time uncertainty."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.components.pas.coverage": "coverage('pas')",
+        "clarity.components.pas.retakes": "retakes('pas')",
+        "clarity.components.pas.consistency": "consistency('pas')",
+        "clarity.components.pas.confidence": "confidence('pas')",
+        "clarity.pas": "fidelity('pas')",
+        "clarity.gate.pas": "coverage('pas') > 0"
+      },
+      "status": "proposed",
+      "basis": "As for Jyotish; PAS coverage = weighted subtests present / 10 (docs/modules/pas.md: Vocabulary omitted)."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.components.qcae.coverage": "coverage('qcae')",
+        "clarity.components.qcae.retakes": "retakes('qcae')",
+        "clarity.components.qcae.consistency": "consistency('qcae')",
+        "clarity.components.qcae.confidence": "confidence('qcae')",
+        "clarity.qcae": "fidelity('qcae')",
+        "clarity.gate.qcae": "coverage('qcae') > 0"
+      },
+      "status": "proposed",
+      "basis": "QCAE coverage = items answered / 31; cross-checked with RAADS-R (OBJECTIVE section 2.7)."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.components.raadsr.coverage": "coverage('raadsr')",
+        "clarity.components.raadsr.retakes": "retakes('raadsr')",
+        "clarity.components.raadsr.consistency": "consistency('raadsr')",
+        "clarity.components.raadsr.confidence": "confidence('raadsr')",
+        "clarity.raadsr": "fidelity('raadsr')",
+        "clarity.gate.raadsr": "coverage('raadsr') > 0"
+      },
+      "status": "proposed",
+      "basis": "RAADS-R coverage = items answered / 80; reliability .88 = mean of the four subscale alphas in docs/modules/raads-r.md."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.components.soir.coverage": "coverage('soir')",
+        "clarity.components.soir.retakes": "retakes('soir')",
+        "clarity.components.soir.consistency": "consistency('soir')",
+        "clarity.components.soir.confidence": "confidence('soir')",
+        "clarity.soir": "fidelity('soir')",
+        "clarity.gate.soir": "coverage('soir') > 0"
+      },
+      "status": "proposed",
+      "basis": "SOI-R coverage = items answered / 9; reliability .83 = global alpha in docs/modules/soi-r.md."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.components.anima_animus.coverage": "coverage('anima_animus')",
+        "clarity.components.anima_animus.retakes": "retakes('anima_animus')",
+        "clarity.components.anima_animus.consistency": "consistency('anima_animus')",
+        "clarity.components.anima_animus.confidence": "confidence('anima_animus')",
+        "clarity.anima_animus": "fidelity('anima_animus')",
+        "clarity.gate.anima_animus": "coverage('anima_animus') > 0"
+      },
+      "status": "proposed",
+      "basis": "Coverage by parts (tables.anima_animus_coverage_parts); self-observer polarity gap enters consistency (docs/modules/anima-animus.md, Polarity read)."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.components.journal.coverage": "coverage('journal')",
+        "clarity.components.journal.retakes": "retakes('journal')",
+        "clarity.components.journal.consistency": "consistency('journal')",
+        "clarity.components.journal.confidence": "confidence('journal')",
+        "clarity.journal": "fidelity('journal')",
+        "clarity.gate.journal": "coverage('journal') > 0"
+      },
+      "status": "proposed",
+      "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.components.borderline.coverage": "coverage('borderline')",
+        "clarity.components.borderline.confidence": "confidence('borderline')",
+        "clarity.borderline": "fidelity('borderline')",
+        "clarity.gate.borderline": "coverage('borderline') > 0"
+      },
+      "status": "proposed",
+      "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.total": "0.18*clarity.pas + 0.14*clarity.jyotish + 0.14*clarity.borderline + 0.14*clarity.anima_animus + 0.11*clarity.qcae + 0.11*clarity.raadsr + 0.10*clarity.soir + 0.08*clarity.journal"
+      },
+      "status": "proposed",
+      "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.daat": "daat()",
+        "clarity.zone_matrix": "zone_matrix()",
+        "clarity.zone.crown": "zone_fidelity('crown')",
+        "clarity.zone.head_right": "zone_fidelity('head_right')",
+        "clarity.zone.head_left": "zone_fidelity('head_left')",
+        "clarity.zone.face": "zone_fidelity('face')",
+        "clarity.zone.throat": "zone_fidelity('throat')",
+        "clarity.zone.chest": "zone_fidelity('chest')",
+        "clarity.zone.back": "zone_fidelity('back')",
+        "clarity.zone.right_arm": "zone_fidelity('right_arm')",
+        "clarity.zone.left_arm": "zone_fidelity('left_arm')",
+        "clarity.zone.belly": "zone_fidelity('belly')",
+        "clarity.zone.loins": "zone_fidelity('loins')",
+        "clarity.zone.right_leg": "zone_fidelity('right_leg')",
+        "clarity.zone.left_leg": "zone_fidelity('left_leg')",
+        "clarity.zone.tail": "zone_fidelity('tail')",
+        "clarity.zone.feet": "zone_fidelity('feet')",
+        "clarity.zone.envelope": "zone_fidelity('envelope')"
+      },
+      "status": "proposed",
+      "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body)."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.body_plan": "body_plan()",
+        "clarity.struggle.push_targets": "push_targets()"
+      },
+      "status": "proposed",
+      "basis": "Owner: the body plan comes from the active symbols' forms and features (wings, horns, a second head, a tail, a glyph on the chest); each part's clarity reads the owners of its zones and the module that called the symbol up.",
+      "phase": "compose"
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.curve": "smoothstep(0.05, 0.85, clarity.total)"
+      },
+      "status": "proposed",
+      "basis": "Shared response curve: nothing resolves below 0.05, everything is resolved by 0.85."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.emergence": "interp(clarity.total, [0, 0.10, 0.25, 0.45, 0.65, 0.85, 1.0], [0, 1, 2, 3, 4, 5, 5])",
+        "clarity.emergence_stage": "bucket(clarity.total, [0.10, 0.25, 0.45, 0.65, 0.85])",
+        "clarity.emergence_name": "table('emergence_stages', clarity.emergence_stage).name"
+      },
+      "status": "proposed",
+      "basis": "Owner: emergence is a struggle, not a fade-in: an amorphous blob with a person inside punching to get out; with more clarity it takes shape, melts halfway, shakes off the melt and regains focus. Thresholds in tables.emergence_stages; behaviour in clarity.struggle.*."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.form_resolution": "0.15 + 0.85*clarity.curve",
+        "clarity.haze": "1 - clarity.form_resolution",
+        "clarity.geometry_lod": "max(1, round(5*clarity.form_resolution))",
+        "clarity.vertex_snap": "round(64 * pow(2, 4*clarity.curve))",
+        "clarity.translucency": "1 - 0.85*clarity.curve",
+        "clarity.afterimage_persistence": "0.9 - 0.7*clarity.curve"
+      },
+      "status": "proposed",
+      "basis": "OBJECTIVE section 4: Clarity / resolution is driven by the fidelity metric."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.attempt_limit": "clamp(1 + round(6*clarity.total), 1, 7)",
+        "clarity.attempt_floor": "0.25 - 0.2*clarity.total",
+        "clarity.hold": "0.15 + 0.75*clarity.curve"
+      },
+      "status": "proposed",
+      "basis": "More evidence lets the soul show more attempted forms and hold each one longer."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.sheen_sharpness": "0.1 + 0.9*smoothstep(0.1, 0.9, clarity.total)",
+        "clarity.metal_identity": "clarity.jyotish"
+      },
+      "status": "proposed",
+      "basis": "The sheen lives on the whole figure's edges (global fidelity); which metal shows comes from the dasha lords (Jyotish fidelity)."
+    },
+    {
+      "when": "clarity.gate.jyotish",
+      "set": {
+        "clarity.sky_detail": "0.8*clarity.jyotish + 0.2*clarity.curve",
+        "clarity.star_count": "round(300 + 9700*pow(clarity.sky_detail, 2))",
+        "clarity.sky_jitter_deg.asc": "0.2507 * birth_time_uncertainty()",
+        "clarity.sky_jitter_deg.moon": "0.00915 * birth_time_uncertainty()"
+      },
+      "status": "sourced",
+      "basis": "The ascendant moves through 360 deg per sidereal day (1436 min): 0.2507 deg/min; the Moon's mean motion is 13.18 deg/day: 0.00915 deg/min. Sky detail weights are proposed."
+    },
+    {
+      "when": "not clarity.gate.jyotish",
+      "set": {
+        "clarity.sky_detail": "0.2*clarity.curve",
+        "clarity.star_count": "round(300 + 9700*pow(clarity.sky_detail, 2))"
+      },
+      "status": "proposed",
+      "basis": "Without birth data the sky has no chart: only a generic star field whose density follows the rest of the profile."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.saturation": "0.2 + 0.8*clarity.curve"
+      },
+      "status": "proposed",
+      "basis": "Colour saturates as the profile resolves; per-module colours use local_saturation(m)."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.sound_focus": "clarity.curve",
+        "clarity.lowpass_hz": "300 * pow(2, 5.4*clarity.sound_focus)",
+        "clarity.voice_count": "1 + floor(4*clarity.sound_focus)",
+        "clarity.detune_cents": "25*(1 - clarity.sound_focus)",
+        "clarity.pulse_jitter_ms": "150*(1 - clarity.curve)"
+      },
+      "status": "proposed",
+      "basis": "Sound goes from a filtered drone to focused, pitched voices as the profile resolves."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.symbol": "symbol_clarity()"
+      },
+      "status": "proposed",
+      "basis": "docs/modules/symbols.md section 5: active symbols add their stored clarity value; their evidence is the fidelity of the module that called them up."
+    },
+    {
+      "when": "present(previous.clarity.total)",
+      "set": {
+        "clarity.delta": "clarity.total - previous.clarity.total"
+      },
+      "status": "proposed",
+      "basis": "OBJECTIVE section 4: timeline scrubber replaying the soul-image's evolution."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.struggle.membrane": "1 - smoothstep(0.10, 0.35, clarity.total)",
+        "clarity.struggle.push_rate": "0.6 + 0.6*clarity.curve",
+        "clarity.struggle.push_force_mean": "0.35 + 0.4*clarity.curve",
+        "clarity.struggle.push_force_sd": 0.25,
+        "clarity.struggle.push_rise_s": 0.25,
+        "clarity.struggle.push_hold_s": 0.5,
+        "clarity.struggle.push_sink_s": "0.6 + 0.6*(1 - clarity.curve)",
+        "clarity.struggle.push_stretch": 0.35,
+        "clarity.struggle.push_form_prob": "clarity.curve",
+        "clarity.struggle.imprint_sharpness": "0.2 + 0.8*clarity.curve",
+        "clarity.struggle.membrane_stiffness": "1 - 0.6*clarity.curve",
+        "clarity.struggle.rebound_damping": "0.25 + 0.3*clarity.curve",
+        "clarity.struggle.tear_threshold": "0.95 - 0.5*clarity.curve",
+        "clarity.struggle.tear_glimpse_s": 0.4,
+        "clarity.struggle.tear_heal_s": 1.5
+      },
+      "status": "proposed",
+      "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.struggle.emerge_rate": "0.02 + 0.6*pow(clarity.curve, 2)",
+        "clarity.struggle.form_s": "2.5 - 1.5*clarity.curve",
+        "clarity.struggle.hold_mean_s": "0.5 + 11.5*pow(clarity.curve, 3)",
+        "clarity.struggle.melt_prob": "0.02 + 0.95*pow(1 - clarity.curve, 1.2)",
+        "clarity.struggle.melt_depth": "0.5 + 0.5*(1 - clarity.curve)",
+        "clarity.struggle.melt_s": "1.2 + 1.0*clarity.curve",
+        "clarity.struggle.recover_prob": "0.15 + 0.85*pow(clarity.curve, 2)",
+        "clarity.struggle.shake_s": "1.2 - 0.9*clarity.curve",
+        "clarity.struggle.slump_s": "1 + (1 - clarity.curve)",
+        "clarity.struggle.waver_rate": "0.02 + 0.5*(1 - clarity.curve)",
+        "clarity.struggle.waver_amplitude": "0.01 + 0.08*(1 - clarity.curve)"
+      },
+      "status": "proposed",
+      "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle."
+    },
+    {
+      "phase": "compose",
+      "when": "true",
+      "set": {
+        "clarity.manner.push_rate": "clarity.struggle.push_rate * (0.5 + coalesce(motion.demeanour.urgency, 0.5))",
+        "clarity.manner.push_force_mean": "clamp(clarity.struggle.push_force_mean * (0.6 + 0.8*coalesce(motion.demeanour.force, 0.5)), 0, 1)",
+        "clarity.manner.interval_jitter": "0.8 - 0.7*coalesce(motion.demeanour.regularity, 0.5)",
+        "clarity.manner.location_persistence": "0.3 + 0.6*coalesce(motion.demeanour.regularity, 0.5)",
+        "clarity.manner.emerge_rate": "clarity.struggle.emerge_rate * (0.6 + 0.8*coalesce(motion.demeanour.urgency, 0.5))",
+        "clarity.manner.shake_s": "clarity.struggle.shake_s * (1.6 - 1.2*coalesce(motion.demeanour.recovery, 0.5))",
+        "clarity.manner.shake_amplitude": "0.05 + 0.25*coalesce(motion.demeanour.recovery, 0.5)"
+      },
+      "status": "proposed",
+      "basis": "Owner: a personable avatar; the way this person struggles out follows their profile (impatient and forceful vs hesitant, frantic vs methodical, a jolt vs a slow gathering). Demeanour shapes the manner; fidelity alone sets the odds of holding, melting and recovering."
+    }
+  ],
+  "tables": {
+    "module_order": [
+      "jyotish",
+      "pas",
+      "qcae",
+      "raadsr",
+      "soir",
+      "anima_animus",
+      "journal",
+      "borderline"
+    ],
+    "importance_weights": {
+      "pas": 0.18,
+      "jyotish": 0.14,
+      "borderline": 0.14,
+      "anima_animus": 0.14,
+      "qcae": 0.11,
+      "raadsr": 0.11,
+      "soir": 0.1,
+      "journal": 0.08
+    },
+    "ingredient_weights": {
+      "retakes": 0.3,
+      "consistency": 0.3,
+      "confidence": 0.4
+    },
+    "consistency": {
+      "w_retest": 0.5,
+      "w_self_observer": 0.3,
+      "w_cross": 0.2,
+      "w_divergence": 0.3,
+      "w_prior": 0.2,
+      "prior": 0.5,
+      "retest_tolerance": 0.25,
+      "self_observer_tolerance": 0.5,
+      "divergence_scale": 3.0,
+      "explained_factor": 0.5
+    },
+    "retake": {
+      "tau": 2.0,
+      "min_interval_days": {
+        "pas": 180,
+        "qcae": 14,
+        "raadsr": 30,
+        "soir": 30,
+        "anima_animus": 30,
+        "journal": 30
+      }
+    },
+    "recency_half_life_days": {
+      "pas": 3650,
+      "qcae": 1095,
+      "raadsr": 3650,
+      "soir": 730,
+      "anima_animus": 730,
+      "borderline": 730,
+      "journal": 730
+    },
+    "reliability": {
+      "pas": 0.8,
+      "qcae": 0.8,
+      "raadsr": 0.88,
+      "soir": 0.83,
+      "anima_animus": 0.8,
+      "borderline": 0.7,
+      "journal": 0.7
+    },
+    "reliability_basis": {
+      "pas": "proposed; Couchon: NL29 is less effective for individual profile analysis (docs/modules/pas.md). The .89 in the same document is Saunders' formula, not NL29.",
+      "qcae": "proposed; no reliability figure in docs/modules/qcae.md.",
+      "raadsr": "mean of the subscale alphas .923, .905, .903, .789 (docs/modules/raads-r.md).",
+      "soir": "global alpha .83 (docs/modules/soi-r.md).",
+      "anima_animus": "proposed; AACS alpha is .964 but the stage read has no instrument and SL-TDI is not in hand. Use .964 for an observation that is AACS only.",
+      "borderline": "proposed; composite without its own instrument.",
+      "journal": "proposed."
+    },
+    "source_factor": {
+      "in_app": 1.0,
+      "transcribed": 0.95,
+      "engine": 1.0,
+      "computed": 1.0,
+      "synthetic": 1.0
+    },
+    "pas_test_form_factor": {
+      "Wechsler-Bellevue": 1.0,
+      "WAIS": 1.0,
+      "WB/G": 1.0,
+      "WAIS-R": 0.95,
+      "later": 0.0
+    },
+    "jyotish": {
+      "asc_deg_per_min": 0.2507,
+      "moon_deg_per_min": 0.00915,
+      "uncertainty_full_scale_min": 120,
+      "uncertainty_weight": 0.6,
+      "default_uncertainty_min": 15
+    },
+    "journal": {
+      "words_scale": 20000,
+      "word_count_key": "journal.word_count",
+      "entry_count_key": "journal.entry_count",
+      "span_days_key": "journal.span_days"
+    },
+    "items_total": {
+      "jyotish": 5,
+      "pas": 10,
+      "qcae": 31,
+      "raadsr": 80,
+      "soir": 9
+    },
+    "anima_animus_coverage_parts": {
+      "inputs": {
+        "weight": 0.2,
+        "keys": [
+          "anima_animus.input.sex_at_birth",
+          "anima_animus.input.sex_now",
+          "anima_animus.input.gender_identity",
+          "anima_animus.input.orientation",
+          "anima_animus.input.presentation",
+          "anima_animus.input.partner_presentation"
+        ]
+      },
+      "stage": {
+        "weight": 0.3,
+        "keys": [
+          "anima_animus.anima.stage.1",
+          "anima_animus.anima.stage.2",
+          "anima_animus.anima.stage.3",
+          "anima_animus.anima.stage.4",
+          "anima_animus.animus.stage.1",
+          "anima_animus.animus.stage.2",
+          "anima_animus.animus.stage.3",
+          "anima_animus.animus.stage.4"
+        ]
+      },
+      "polarity_self": {
+        "weight": 0.15,
+        "keys": [
+          "anima_animus.polarity.self"
+        ]
+      },
+      "polarity_observer": {
+        "weight": 0.15,
+        "keys": [
+          "anima_animus.polarity.observer"
+        ]
+      },
+      "type": {
+        "weight": 0.2,
+        "keys": [
+          "anima_animus.type.IS",
+          "anima_animus.type.ES",
+          "anima_animus.type.IN",
+          "anima_animus.type.EN",
+          "anima_animus.type.IT",
+          "anima_animus.type.ET",
+          "anima_animus.type.IF",
+          "anima_animus.type.EF"
+        ]
+      }
+    },
+    "borderline_feeds": {
+      "pas.contact": {
+        "source": "pas",
+        "timing": false
+      },
+      "pas.compensation": {
+        "source": "pas",
+        "timing": false
+      },
+      "pas.digit_symbol": {
+        "source": "pas",
+        "timing": false
+      },
+      "pas.regression": {
+        "source": "pas",
+        "timing": false
+      },
+      "soir.behavior": {
+        "source": "soir",
+        "timing": false
+      },
+      "soir.desire_behavior_gap": {
+        "source": "soir",
+        "timing": false
+      },
+      "raadsr.social_relatedness": {
+        "source": "raadsr",
+        "timing": false
+      },
+      "raadsr.sensory_motor": {
+        "source": "raadsr",
+        "timing": false
+      },
+      "qcae.contagion_vs_perspective": {
+        "source": "qcae",
+        "timing": false
+      },
+      "anima_animus.projection": {
+        "source": "anima_animus",
+        "timing": false
+      },
+      "anima_animus.stage": {
+        "source": "anima_animus",
+        "timing": false
+      },
+      "jyotish.dasha": {
+        "source": "jyotish",
+        "timing": true
+      },
+      "jyotish.sade_sati": {
+        "source": "jyotish",
+        "timing": true
+      }
+    },
+    "cross_checks": [
+      {
+        "a": "qcae.cognitive",
+        "norm_a": "range",
+        "b": "raadsr.social_relatedness",
+        "norm_b": "cut_anchored",
+        "direction": -1,
+        "weight": 1.0,
+        "basis": "OBJECTIVE section 2.7: low cognitive empathy is the autistic signature and cross-checks the RAADS-R result."
+      },
+      {
+        "a": "anima_animus.polarity.self",
+        "norm_a": "polarity",
+        "b": "anima_animus.input.presentation",
+        "norm_b": "presentation",
+        "direction": 1,
+        "weight": 0.5,
+        "basis": "Self-rated polarity and self-reported presentation describe the same masculine-feminine position."
+      }
+    ],
+    "cut_points": {
+      "raadsr.social_relatedness": 31,
+      "raadsr.circumscribed_interests": 15,
+      "raadsr.language": 4,
+      "raadsr.sensory_motor": 16,
+      "raadsr.total": 65
+    },
+    "ordinal_ladders": {
+      "ei": [
+        "E+",
+        "E",
+        "I",
+        "I+"
+      ],
+      "rf": [
+        "R+",
+        "R",
+        "F",
+        "F+"
+      ],
+      "au": [
+        "A+",
+        "A",
+        "U",
+        "U+"
+      ],
+      "uc": [
+        "u+",
+        "u",
+        "c",
+        "c+"
+      ],
+      "digit_symbol": [
+        "l+",
+        "l",
+        "m",
+        "h",
+        "h+"
+      ]
+    },
+    "retest_keys": {
+      "jyotish": [
+        "jyotish.lagna",
+        "jyotish.moon_sign",
+        "jyotish.janma_nakshatra",
+        "jyotish.mahadasha"
+      ],
+      "pas": [
+        "pas.ei.primitive",
+        "pas.ei.compensation",
+        "pas.ei.modification",
+        "pas.rf.primitive",
+        "pas.rf.compensation",
+        "pas.rf.modification",
+        "pas.au.primitive",
+        "pas.au.compensation",
+        "pas.au.modification",
+        "pas.digit_symbol"
+      ],
+      "qcae": [
+        "qcae.perspective_taking",
+        "qcae.online_simulation",
+        "qcae.emotion_contagion",
+        "qcae.peripheral_responsivity",
+        "qcae.proximal_responsivity"
+      ],
+      "raadsr": [
+        "raadsr.social_relatedness",
+        "raadsr.circumscribed_interests",
+        "raadsr.language",
+        "raadsr.sensory_motor"
+      ],
+      "soir": [
+        "soir.behavior",
+        "soir.attitude",
+        "soir.desire"
+      ],
+      "anima_animus": [
+        "anima_animus.anima.stage.1",
+        "anima_animus.anima.stage.2",
+        "anima_animus.anima.stage.3",
+        "anima_animus.anima.stage.4",
+        "anima_animus.animus.stage.1",
+        "anima_animus.animus.stage.2",
+        "anima_animus.animus.stage.3",
+        "anima_animus.animus.stage.4",
+        "anima_animus.polarity.self",
+        "anima_animus.type.IS",
+        "anima_animus.type.ES",
+        "anima_animus.type.IN",
+        "anima_animus.type.EN",
+        "anima_animus.type.IT",
+        "anima_animus.type.ET",
+        "anima_animus.type.IF",
+        "anima_animus.type.EF"
+      ],
+      "journal": []
+    },
+    "key_ranges": {
+      "qcae.perspective_taking": [
+        10,
+        40
+      ],
+      "qcae.online_simulation": [
+        9,
+        36
+      ],
+      "qcae.cognitive": [
+        19,
+        76
+      ],
+      "qcae.emotion_contagion": [
+        4,
+        16
+      ],
+      "qcae.peripheral_responsivity": [
+        4,
+        16
+      ],
+      "qcae.proximal_responsivity": [
+        4,
+        16
+      ],
+      "qcae.affective": [
+        12,
+        48
+      ],
+      "qcae.total": [
+        31,
+        124
+      ],
+      "qcae.split": [
+        -1,
+        1
+      ],
+      "raadsr.social_relatedness": [
+        0,
+        117
+      ],
+      "raadsr.circumscribed_interests": [
+        0,
+        42
+      ],
+      "raadsr.language": [
+        0,
+        21
+      ],
+      "raadsr.sensory_motor": [
+        0,
+        60
+      ],
+      "raadsr.total": [
+        0,
+        240
+      ],
+      "anima_animus.input.presentation": [
+        1,
+        7
+      ],
+      "anima_animus.input.partner_presentation": [
+        1,
+        7
+      ],
+      "anima_animus.anima.stage.*": [
+        0,
+        1
+      ],
+      "anima_animus.animus.stage.*": [
+        0,
+        1
+      ],
+      "borderline.dsm.count": [
+        0,
+        9
+      ],
+      "borderline.*": [
+        0,
+        1
+      ],
+      "_note": "soir.* from observation.aggregation and form; anima_animus.polarity.* from observation.polarity_range; anima_animus.type.* from observation.type_range; borderline.* from observation.value_range when given. Stage spreads, borderline 0-1 and journal are proposed ranges."
+    },
+    "bands": {
+      "low": 0.33,
+      "high": 0.67,
+      "stage_high": 0.4,
+      "gap_small": 0.1,
+      "gap_large": 0.3,
+      "flat": 0.4,
+      "stage_shift": 0.25,
+      "spread_move": 0.2
+    },
+    "emergence_stages": [
+      {
+        "stage": 0,
+        "name": "membrane",
+        "from_total": 0.0,
+        "look": "An amorphous membrane blob. Something human-sized inside pushes against it at a slow, steady rate: a fist, an elbow, a face pressing out and stretching the skin, then sinking back. Imprints are smears. Attempts to take shape are rare and collapse at once."
+      },
+      {
+        "stage": 1,
+        "name": "struggle",
+        "from_total": 0.1,
+        "look": "The blob fights: pushes come faster and harder, imprints become readable (knuckles, the line of a jaw), the membrane sometimes tears and a hand or face shows defined for a moment before the tear closes. The first brief shapes rise and slump back."
+      },
+      {
+        "stage": 2,
+        "name": "melt",
+        "from_total": 0.25,
+        "look": "The figure begins to take shape out of the blob, holds for a second or two, then melts: it drips, sags and mostly slumps back into the blob. Some recoveries. Parts from well-measured modules hold while the rest run."
+      },
+      {
+        "stage": 3,
+        "name": "shake_off",
+        "from_total": 0.45,
+        "look": "The figure holds for several seconds; melts go about halfway and are usually shaken off to regain focus. Partial holds are common: a defined head and hands over a torso still dripping."
+      },
+      {
+        "stage": 4,
+        "name": "figure",
+        "from_total": 0.65,
+        "look": "A defined figure. Melts are rare, shallow and shaken off at once; a small waver now and then."
+      },
+      {
+        "stage": 5,
+        "name": "manifest",
+        "from_total": 0.85,
+        "look": "A defined, stable figure that still occasionally wavers."
+      }
+    ],
+    "binding_status_factor": {
+      "sourced": 1.0,
+      "proposed": 0.85
+    },
+    "symbol_clarity_words": {
+      "very low": 0.3,
+      "deliberately low": 0.3,
+      "lost": 0.3,
+      "very clear": 1.0,
+      "very high": 1.0,
+      "blinding": 1.0,
+      "dazzling": 1.0,
+      "brighter than the sun": 1.0,
+      "exact": 1.0,
+      "precise": 1.0,
+      "total": 1.0,
+      "sharp": 0.9,
+      "hard-edged": 0.9,
+      "clear-edged": 0.9,
+      "concentrated": 0.9,
+      "high": 0.85,
+      "clear": 0.85,
+      "bright": 0.85,
+      "solid": 0.85,
+      "stark": 0.85,
+      "transparent": 0.85,
+      "structural": 0.85,
+      "medium": 0.65,
+      "plain": 0.65,
+      "partial": 0.65,
+      "shifting": 0.65,
+      "divided": 0.65,
+      "soft": 0.65,
+      "low": 0.45,
+      "dim": 0.45,
+      "faint": 0.45,
+      "fading": 0.45,
+      "blurred": 0.45,
+      "elusive": 0.45,
+      "dull": 0.45,
+      "hidden": 0.45,
+      "withheld": 0.45,
+      "encoded": 0.45,
+      "dissolving": 0.45,
+      "dream": 0.45,
+      "opaque": 0.45,
+      "_default": 0.65
+    },
+    "symbol_clarity_trend": {
+      "up": [
+        "increasing",
+        "rising",
+        "growing",
+        "sharpening",
+        "then decoded",
+        "then interpreted",
+        "then a shaft"
+      ],
+      "down": [
+        "fading",
+        "dissolving",
+        "erased",
+        "darkening"
+      ]
+    },
+    "struggle": {
+      "states": [
+        "blob",
+        "forming",
+        "hold",
+        "melt",
+        "shake",
+        "slump",
+        "waver"
+      ],
+      "demeanour_inputs": {
+        "force": "motion.demeanour.force",
+        "urgency": "motion.demeanour.urgency",
+        "regularity": "motion.demeanour.regularity",
+        "recovery": "motion.demeanour.recovery",
+        "neutral": 0.5
+      }
+    },
+    "emergence_render_look": {
+      "note": "Render look is the style map's; the words the owner gave for it are hologram, afterimage, PS1 fever dream. clarity.translucency, vertex_snap and afterimage_persistence carry the fidelity side of that look."
+    },
+    "body": {
+      "zones": [
+        "crown",
+        "head_right",
+        "head_left",
+        "face",
+        "throat",
+        "chest",
+        "back",
+        "right_arm",
+        "left_arm",
+        "belly",
+        "loins",
+        "right_leg",
+        "left_leg",
+        "tail",
+        "feet",
+        "envelope"
+      ],
+      "rows": [
+        "jyotish",
+        "pas",
+        "qcae",
+        "raadsr",
+        "soir",
+        "anima_animus",
+        "journal",
+        "borderline",
+        "daat"
+      ],
+      "zone_defs": {
+        "crown": {
+          "dir": [
+            0,
+            1,
+            0
+          ],
+          "sefirah": "keter",
+          "owners": {
+            "*": 1.0
+          },
+          "status": "sourced",
+          "basis": "Keter, the crown (Cordovero, Pardes Rimonim; Kircher 1652; access recall). Keter's occupant is the subject's inputs to every module (docs/audit/tree-of-life.md 7.1), so every module owns it equally."
+        },
+        "head_right": {
+          "dir": [
+            0.5,
+            0.85,
+            0
+          ],
+          "sefirah": "chokhmah",
+          "owners": {
+            "jyotish": 1.0
+          },
+          "status": "sourced",
+          "basis": "Chokhmah, right brain on the Adam Kadmon figure (access recall); Chokhmah = Jyotish in the audit."
+        },
+        "head_left": {
+          "dir": [
+            -0.5,
+            0.85,
+            0
+          ],
+          "sefirah": "binah",
+          "owners": {
+            "pas": 1.0
+          },
+          "status": "sourced",
+          "basis": "Binah, left brain on the Adam Kadmon figure (access recall); Binah = PAS in the audit."
+        },
+        "face": {
+          "dir": [
+            0,
+            0.75,
+            0.65
+          ],
+          "sefirah": "malkhut (mouth) with hod",
+          "owners": {
+            "*": 0.6,
+            "journal": 0.4
+          },
+          "status": "proposed",
+          "basis": "Malkhut is the mouth in Patach Eliyahu (Tikkunei Zohar, 2nd intro; access recall): it receives every station, so a uniform share. Speech is Hod's articulation (audit 3.1), Hod = journal and chat intake."
+        },
+        "throat": {
+          "dir": [
+            0,
+            0.55,
+            0.25
+          ],
+          "sefirah": "daat",
+          "owners": {
+            "daat": 1.0
+          },
+          "status": "proposed",
+          "basis": "Da'at placed at the throat or nape (later Kabbalistic and Hasidic diagrams; access recall). Da'at = the cross-exam consistency check and fidelity (audit 7.1)."
+        },
+        "chest": {
+          "dir": [
+            0,
+            0.3,
+            1
+          ],
+          "sefirah": "tiferet, with binah",
+          "owners": {
+            "borderline": 0.7,
+            "pas": 0.3
+          },
+          "status": "sourced",
+          "basis": "Tiferet, the torso and heart (Patach Eliyahu: 'Tiferet the body'); Patach Eliyahu also says 'Binah is the heart' (access recall). Tiferet = Borderline, Binah = PAS."
+        },
+        "back": {
+          "dir": [
+            0,
+            0.3,
+            -1
+          ],
+          "sefirah": "tiferet between chesed and gevurah",
+          "owners": {
+            "borderline": 0.5,
+            "qcae": 0.25,
+            "raadsr": 0.25
+          },
+          "status": "proposed",
+          "basis": "The back of the Tiferet torso; the shoulder blades join the Chesed and Gevurah arms."
+        },
+        "right_arm": {
+          "dir": [
+            1,
+            0.2,
+            0
+          ],
+          "sefirah": "chesed",
+          "owners": {
+            "qcae": 1.0
+          },
+          "status": "sourced",
+          "basis": "Chesed, right arm (Patach Eliyahu; access recall); Chesed = QCAE."
+        },
+        "left_arm": {
+          "dir": [
+            -1,
+            0.2,
+            0
+          ],
+          "sefirah": "gevurah",
+          "owners": {
+            "raadsr": 1.0
+          },
+          "status": "sourced",
+          "basis": "Gevurah, left arm (Patach Eliyahu; access recall); Gevurah = RAADS-R."
+        },
+        "belly": {
+          "dir": [
+            0,
+            -0.1,
+            1
+          ],
+          "sefirah": "tiferet into yesod",
+          "owners": {
+            "borderline": 0.5,
+            "anima_animus": 0.5
+          },
+          "status": "proposed",
+          "basis": "Between the Tiferet torso and Yesod on the middle pillar."
+        },
+        "loins": {
+          "dir": [
+            0,
+            -0.35,
+            0.9
+          ],
+          "sefirah": "yesod",
+          "owners": {
+            "anima_animus": 1.0
+          },
+          "status": "sourced",
+          "basis": "Yesod, the sign of the covenant (Patach Eliyahu; access recall); Yesod = Anima / Animus."
+        },
+        "right_leg": {
+          "dir": [
+            0.4,
+            -0.85,
+            0
+          ],
+          "sefirah": "netzach",
+          "owners": {
+            "soir": 1.0
+          },
+          "status": "sourced",
+          "basis": "Netzach, right thigh (Patach Eliyahu; access recall); Netzach = SOI-R."
+        },
+        "left_leg": {
+          "dir": [
+            -0.4,
+            -0.85,
+            0
+          ],
+          "sefirah": "hod",
+          "owners": {
+            "journal": 1.0
+          },
+          "status": "sourced",
+          "basis": "Hod, left thigh (Patach Eliyahu; access recall); Hod = journal and chat intake."
+        },
+        "tail": {
+          "dir": [
+            0,
+            -0.4,
+            -0.9
+          ],
+          "sefirah": "yesod into malkhut",
+          "owners": {
+            "anima_animus": 0.6,
+            "*": 0.4
+          },
+          "status": "proposed",
+          "basis": "Base of the spine, where Yesod passes into Malkhut."
+        },
+        "feet": {
+          "dir": [
+            0,
+            -1,
+            0
+          ],
+          "sefirah": "malkhut",
+          "owners": {
+            "*": 0.6,
+            "soir": 0.2,
+            "journal": 0.2
+          },
+          "status": "proposed",
+          "basis": "Malkhut as the feet that stand on the earth in Adam Kadmon diagrams (access recall); the Netzach and Hod legs run into them."
+        },
+        "envelope": {
+          "dir": null,
+          "sefirah": "binah (the palace) and malkhut",
+          "owners": {
+            "pas": 0.4,
+            "*": 0.6
+          },
+          "status": "proposed",
+          "basis": "The space and walls around the body (vessel, halo, orbit). Binah is the palace that gives form (audit 1.1); Malkhut receives all."
+        }
+      },
+      "matrix_floor": 0.04,
+      "matrix_rule": "W[row][zone] = floor + (1 - floor x rows) x share; share = the row's owner share in that zone plus the uniform share / rows. Columns sum to 1. Then the Jyotish row is raised by kalapurusha occupancy and each column renormalised to 1.",
+      "matrix_static": {
+        "jyotish": {
+          "crown": 0.1111,
+          "head_right": 0.68,
+          "head_left": 0.04,
+          "face": 0.0827,
+          "throat": 0.04,
+          "chest": 0.04,
+          "back": 0.04,
+          "right_arm": 0.04,
+          "left_arm": 0.04,
+          "belly": 0.04,
+          "loins": 0.04,
+          "right_leg": 0.04,
+          "left_leg": 0.04,
+          "tail": 0.0684,
+          "feet": 0.0827,
+          "envelope": 0.0827
+        },
+        "pas": {
+          "crown": 0.1111,
+          "head_right": 0.04,
+          "head_left": 0.68,
+          "face": 0.0827,
+          "throat": 0.04,
+          "chest": 0.232,
+          "back": 0.04,
+          "right_arm": 0.04,
+          "left_arm": 0.04,
+          "belly": 0.04,
+          "loins": 0.04,
+          "right_leg": 0.04,
+          "left_leg": 0.04,
+          "tail": 0.0684,
+          "feet": 0.0827,
+          "envelope": 0.3387
+        },
+        "qcae": {
+          "crown": 0.1111,
+          "head_right": 0.04,
+          "head_left": 0.04,
+          "face": 0.0827,
+          "throat": 0.04,
+          "chest": 0.04,
+          "back": 0.2,
+          "right_arm": 0.68,
+          "left_arm": 0.04,
+          "belly": 0.04,
+          "loins": 0.04,
+          "right_leg": 0.04,
+          "left_leg": 0.04,
+          "tail": 0.0684,
+          "feet": 0.0827,
+          "envelope": 0.0827
+        },
+        "raadsr": {
+          "crown": 0.1111,
+          "head_right": 0.04,
+          "head_left": 0.04,
+          "face": 0.0827,
+          "throat": 0.04,
+          "chest": 0.04,
+          "back": 0.2,
+          "right_arm": 0.04,
+          "left_arm": 0.68,
+          "belly": 0.04,
+          "loins": 0.04,
+          "right_leg": 0.04,
+          "left_leg": 0.04,
+          "tail": 0.0684,
+          "feet": 0.0827,
+          "envelope": 0.0827
+        },
+        "soir": {
+          "crown": 0.1111,
+          "head_right": 0.04,
+          "head_left": 0.04,
+          "face": 0.0827,
+          "throat": 0.04,
+          "chest": 0.04,
+          "back": 0.04,
+          "right_arm": 0.04,
+          "left_arm": 0.04,
+          "belly": 0.04,
+          "loins": 0.04,
+          "right_leg": 0.68,
+          "left_leg": 0.04,
+          "tail": 0.0684,
+          "feet": 0.2107,
+          "envelope": 0.0827
+        },
+        "anima_animus": {
+          "crown": 0.1111,
+          "head_right": 0.04,
+          "head_left": 0.04,
+          "face": 0.0827,
+          "throat": 0.04,
+          "chest": 0.04,
+          "back": 0.04,
+          "right_arm": 0.04,
+          "left_arm": 0.04,
+          "belly": 0.36,
+          "loins": 0.68,
+          "right_leg": 0.04,
+          "left_leg": 0.04,
+          "tail": 0.4524,
+          "feet": 0.0827,
+          "envelope": 0.0827
+        },
+        "journal": {
+          "crown": 0.1111,
+          "head_right": 0.04,
+          "head_left": 0.04,
+          "face": 0.3387,
+          "throat": 0.04,
+          "chest": 0.04,
+          "back": 0.04,
+          "right_arm": 0.04,
+          "left_arm": 0.04,
+          "belly": 0.04,
+          "loins": 0.04,
+          "right_leg": 0.04,
+          "left_leg": 0.68,
+          "tail": 0.0684,
+          "feet": 0.2107,
+          "envelope": 0.0827
+        },
+        "borderline": {
+          "crown": 0.1111,
+          "head_right": 0.04,
+          "head_left": 0.04,
+          "face": 0.0827,
+          "throat": 0.04,
+          "chest": 0.488,
+          "back": 0.36,
+          "right_arm": 0.04,
+          "left_arm": 0.04,
+          "belly": 0.36,
+          "loins": 0.04,
+          "right_leg": 0.04,
+          "left_leg": 0.04,
+          "tail": 0.0684,
+          "feet": 0.0827,
+          "envelope": 0.0827
+        },
+        "daat": {
+          "crown": 0.1111,
+          "head_right": 0.04,
+          "head_left": 0.04,
+          "face": 0.0827,
+          "throat": 0.68,
+          "chest": 0.04,
+          "back": 0.04,
+          "right_arm": 0.04,
+          "left_arm": 0.04,
+          "belly": 0.04,
+          "loins": 0.04,
+          "right_leg": 0.04,
+          "left_leg": 0.04,
+          "tail": 0.0684,
+          "feet": 0.0827,
+          "envelope": 0.0827
+        }
+      },
+      "daat_rule": "F_daat = sum over modules of importance_weight x gate x consistency ingredient.",
+      "kalapurusha": {
+        "status": "sourced",
+        "basis": "Brihat Parashara Hora Shastra, ch. 4, the limbs of Kalapurusha (access recall). Manilius, Astronomica IV (access recall) differs: Taurus the neck, Leo the flanks and back, Virgo the belly, Libra the loins; BPHS is used because the module is Jyotish.",
+        "signs": {
+          "Mesha": {
+            "head_right": 0.4,
+            "head_left": 0.4,
+            "crown": 0.2
+          },
+          "Vrishabha": {
+            "face": 0.7,
+            "throat": 0.3
+          },
+          "Mithuna": {
+            "right_arm": 0.5,
+            "left_arm": 0.5
+          },
+          "Karka": {
+            "chest": 1.0
+          },
+          "Simha": {
+            "belly": 1.0
+          },
+          "Kanya": {
+            "belly": 0.5,
+            "back": 0.5
+          },
+          "Tula": {
+            "belly": 0.5,
+            "loins": 0.5
+          },
+          "Vrischika": {
+            "loins": 1.0
+          },
+          "Dhanu": {
+            "right_leg": 0.5,
+            "left_leg": 0.5
+          },
+          "Makara": {
+            "right_leg": 0.5,
+            "left_leg": 0.5
+          },
+          "Kumbha": {
+            "right_leg": 0.5,
+            "left_leg": 0.5
+          },
+          "Meena": {
+            "feet": 1.0
+          }
+        },
+        "point_weights": {
+          "Asc": 2,
+          "Moon": 2,
+          "Sun": 1,
+          "Mars": 1,
+          "Mercury": 1,
+          "Jupiter": 1,
+          "Venus": 1,
+          "Saturn": 1,
+          "RahuMean": 0.5,
+          "KetuMean": 0.5
+        },
+        "fallback_points": {
+          "Asc": "jyotish.lagna",
+          "Moon": "jyotish.moon_sign"
+        },
+        "boost": 0.12,
+        "rule": "o(z) = sum over chart points of point_weight x sign share in z; Jyotish row in column z += boost x o(z) / max o; renormalise the column."
+      },
+      "planet_organs": {
+        "status": "sourced",
+        "basis": "Ptolemy, Tetrabiblos III.12 (access recall): Saturn right ear, spleen, bladder, bones; Jupiter touch, lungs, arteries, seed; Mars left ear, kidneys, veins, genitals; Sun sight, brain, heart, sinews, right side; Venus smell, liver, flesh; Mercury speech, thought, tongue, bile, buttocks; Moon taste, stomach, belly, womb, left side. Used to place a planetary or metal glyph on the body.",
+        "saturn": {
+          "head_right": 0.3,
+          "belly": 0.4,
+          "back": 0.3
+        },
+        "jupiter": {
+          "chest": 0.6,
+          "loins": 0.4
+        },
+        "mars": {
+          "head_left": 0.3,
+          "back": 0.3,
+          "loins": 0.4
+        },
+        "sol": {
+          "chest": 0.5,
+          "head_right": 0.3,
+          "right_arm": 0.2
+        },
+        "venus": {
+          "face": 0.3,
+          "belly": 0.5,
+          "chest": 0.2
+        },
+        "mercury": {
+          "face": 0.4,
+          "throat": 0.3,
+          "tail": 0.3
+        },
+        "luna": {
+          "belly": 0.6,
+          "face": 0.2,
+          "left_arm": 0.2
+        }
+      },
+      "part_definition": {
+        "beta": 0.4,
+        "held_scale": 0.75,
+        "held_power": 1.5,
+        "core_stored": 0.65,
+        "rule": "d = (1 - beta) x sum_z share_z x zone_fidelity(z) + beta x evidence(symbol); core parts have no symbol and use beta = 0."
+      },
+      "parts": {
+        "head": {
+          "zones": {
+            "head_right": 0.5,
+            "head_left": 0.5
+          },
+          "source": "core",
+          "push_affinity": 0.4
+        },
+        "face": {
+          "zones": {
+            "face": 1
+          },
+          "source": "core",
+          "push_affinity": 0.5
+        },
+        "neck": {
+          "zones": {
+            "throat": 1
+          },
+          "source": "core",
+          "push_affinity": 0.1
+        },
+        "torso": {
+          "zones": {
+            "chest": 0.6,
+            "back": 0.4
+          },
+          "source": "core",
+          "push_affinity": 0.3
+        },
+        "right_arm": {
+          "zones": {
+            "right_arm": 1
+          },
+          "source": "core",
+          "push_affinity": 0.5
+        },
+        "left_arm": {
+          "zones": {
+            "left_arm": 1
+          },
+          "source": "core",
+          "push_affinity": 0.5
+        },
+        "hands": {
+          "zones": {
+            "right_arm": 0.5,
+            "left_arm": 0.5
+          },
+          "source": "core",
+          "push_affinity": 1.0,
+          "note": "fists and palms; elbows push through the arm parts"
+        },
+        "belly": {
+          "zones": {
+            "belly": 1
+          },
+          "source": "core",
+          "push_affinity": 0.2
+        },
+        "loins": {
+          "zones": {
+            "loins": 1
+          },
+          "source": "core",
+          "push_affinity": 0.1
+        },
+        "right_leg": {
+          "zones": {
+            "right_leg": 1
+          },
+          "source": "core",
+          "push_affinity": 0.35
+        },
+        "left_leg": {
+          "zones": {
+            "left_leg": 1
+          },
+          "source": "core",
+          "push_affinity": 0.35
+        },
+        "feet": {
+          "zones": {
+            "feet": 1
+          },
+          "source": "core",
+          "push_affinity": 0.3
+        },
+        "crown": {
+          "zones": {
+            "crown": 1
+          },
+          "source": "attribute",
+          "push_affinity": 0.5,
+          "detect": {
+            "attribute": "crown"
+          }
+        },
+        "half_crown": {
+          "zones": {
+            "crown": 1
+          },
+          "source": "attribute",
+          "push_affinity": 0.5,
+          "detect": {
+            "attribute": "half_crown"
+          }
+        },
+        "crescent_crown": {
+          "zones": {
+            "crown": 0.7,
+            "head_right": 0.15,
+            "head_left": 0.15
+          },
+          "source": "attribute",
+          "push_affinity": 0.6,
+          "detect": {
+            "attribute": "crescent_crown"
+          }
+        },
+        "veil": {
+          "zones": {
+            "face": 0.4,
+            "head_right": 0.2,
+            "head_left": 0.2,
+            "back": 0.2
+          },
+          "source": "attribute",
+          "push_affinity": 0.2,
+          "detect": {
+            "attribute": "veil"
+          }
+        },
+        "half_veil": {
+          "zones": {
+            "face": 0.5,
+            "head_left": 0.5
+          },
+          "source": "attribute",
+          "push_affinity": 0.2,
+          "detect": {
+            "attribute": "half_veil"
+          }
+        },
+        "halo": {
+          "zones": {
+            "crown": 0.6,
+            "envelope": 0.4
+          },
+          "source": "attribute",
+          "push_affinity": 0.2,
+          "detect": {
+            "attribute": "halo"
+          }
+        },
+        "wings": {
+          "zones": {
+            "back": 0.8,
+            "right_arm": 0.1,
+            "left_arm": 0.1
+          },
+          "source": "attribute",
+          "push_affinity": 0.8,
+          "detect": {
+            "attribute": "wings"
+          }
+        },
+        "second_head": {
+          "zones": {
+            "head_left": 0.5,
+            "throat": 0.3,
+            "crown": 0.2
+          },
+          "source": "attribute",
+          "push_affinity": 0.7,
+          "detect": {
+            "attribute": "second_head"
+          }
+        },
+        "plinth": {
+          "zones": {
+            "feet": 1
+          },
+          "source": "attribute",
+          "push_affinity": 0.1,
+          "detect": {
+            "attribute": "plinth"
+          }
+        },
+        "lamp": {
+          "zones": {
+            "right_arm": 0.6,
+            "envelope": 0.4
+          },
+          "source": "attribute",
+          "push_affinity": 0.3,
+          "detect": {
+            "attribute": "lamp"
+          }
+        },
+        "wreath": {
+          "zones": {
+            "crown": 0.8,
+            "head_right": 0.1,
+            "head_left": 0.1
+          },
+          "source": "attribute",
+          "push_affinity": 0.2,
+          "detect": {
+            "attribute": "wreath"
+          }
+        },
+        "cowl": {
+          "zones": {
+            "crown": 0.4,
+            "back": 0.3,
+            "head_right": 0.15,
+            "head_left": 0.15
+          },
+          "source": "attribute",
+          "push_affinity": 0.3,
+          "detect": {
+            "attribute": "cowl"
+          }
+        },
+        "mask": {
+          "zones": {
+            "face": 1
+          },
+          "source": "attribute",
+          "push_affinity": 0.5,
+          "detect": {
+            "attribute": "mask"
+          }
+        },
+        "ribbon_cross": {
+          "zones": {
+            "chest": 0.5,
+            "back": 0.5
+          },
+          "source": "attribute",
+          "push_affinity": 0.1,
+          "detect": {
+            "attribute": "ribbon_cross"
+          }
+        },
+        "collar": {
+          "zones": {
+            "throat": 1
+          },
+          "source": "attribute",
+          "push_affinity": 0.1,
+          "detect": {
+            "attribute": "collar"
+          }
+        },
+        "cape": {
+          "zones": {
+            "back": 0.8,
+            "throat": 0.2
+          },
+          "source": "attribute",
+          "push_affinity": 0.3,
+          "detect": {
+            "attribute": "cape"
+          }
+        },
+        "eye": {
+          "zones": {
+            "face": 0.6,
+            "chest": 0.4
+          },
+          "source": "attribute",
+          "push_affinity": 0.4,
+          "detect": {
+            "attribute": "eye"
+          }
+        },
+        "blade": {
+          "zones": {
+            "right_arm": 0.7,
+            "back": 0.3
+          },
+          "source": "attribute",
+          "push_affinity": 0.9,
+          "detect": {
+            "attribute": "blade"
+          }
+        },
+        "double": {
+          "zones": {
+            "back": 0.5,
+            "envelope": 0.5
+          },
+          "source": "attribute",
+          "push_affinity": 0.3,
+          "detect": {
+            "attribute": "double"
+          }
+        },
+        "thorns": {
+          "zones": {
+            "envelope": 0.5,
+            "back": 0.25,
+            "chest": 0.25
+          },
+          "source": "attribute",
+          "push_affinity": 0.7,
+          "detect": {
+            "attribute": "thorns"
+          }
+        },
+        "glyph_inscribed": {
+          "zones": {
+            "chest": 1
+          },
+          "source": "glyph",
+          "push_affinity": 0.2,
+          "detect": {
+            "glyph_placement": "inscribed"
+          },
+          "note": "a planetary or metal glyph inscribed on the body goes to its planet's organ zones (planet_organs) instead of the chest"
+        },
+        "glyph_orbit": {
+          "zones": {
+            "envelope": 1
+          },
+          "source": "glyph",
+          "push_affinity": 0.1,
+          "detect": {
+            "glyph_placement": "orbit"
+          }
+        },
+        "glyph_plinth": {
+          "zones": {
+            "feet": 1
+          },
+          "source": "glyph",
+          "push_affinity": 0.1,
+          "detect": {
+            "glyph_placement": "plinth"
+          }
+        },
+        "glyph_floor": {
+          "zones": {
+            "feet": 1
+          },
+          "source": "glyph",
+          "push_affinity": 0.0,
+          "detect": {
+            "glyph_placement": "floor"
+          }
+        },
+        "glyph_crown": {
+          "zones": {
+            "crown": 1
+          },
+          "source": "glyph",
+          "push_affinity": 0.2,
+          "detect": {
+            "glyph_placement": "crown"
+          }
+        },
+        "horns": {
+          "zones": {
+            "crown": 0.5,
+            "head_right": 0.25,
+            "head_left": 0.25
+          },
+          "source": "construction",
+          "push_affinity": 0.9,
+          "detect": {
+            "construction_regex": "\\bhorns?\\b"
+          }
+        },
+        "tail": {
+          "zones": {
+            "tail": 1
+          },
+          "source": "construction",
+          "push_affinity": 0.6,
+          "detect": {
+            "construction_regex": "\\btail\\b"
+          }
+        },
+        "serpent_coil": {
+          "zones": {
+            "belly": 0.3,
+            "loins": 0.3,
+            "tail": 0.4
+          },
+          "source": "construction",
+          "push_affinity": 0.6,
+          "detect": {
+            "construction_regex": "\\b(serpent|snake|coil(s|ed)?)\\b"
+          }
+        },
+        "mane": {
+          "zones": {
+            "throat": 0.5,
+            "back": 0.3,
+            "crown": 0.2
+          },
+          "source": "construction",
+          "push_affinity": 0.4,
+          "detect": {
+            "construction_regex": "\\bmane\\b"
+          }
+        },
+        "beak": {
+          "zones": {
+            "face": 1
+          },
+          "source": "construction",
+          "push_affinity": 0.8,
+          "detect": {
+            "construction_regex": "\\bbeak\\b"
+          }
+        },
+        "feathers": {
+          "zones": {
+            "back": 0.5,
+            "right_arm": 0.25,
+            "left_arm": 0.25
+          },
+          "source": "construction",
+          "push_affinity": 0.3,
+          "detect": {
+            "construction_regex": "\\bfeathers?\\b"
+          }
+        },
+        "rays": {
+          "zones": {
+            "crown": 0.5,
+            "envelope": 0.5
+          },
+          "source": "construction",
+          "push_affinity": 0.4,
+          "detect": {
+            "construction_regex": "\\brays?\\b"
+          }
+        },
+        "flames": {
+          "zones": {
+            "crown": 0.4,
+            "envelope": 0.6
+          },
+          "source": "construction",
+          "push_affinity": 0.5,
+          "detect": {
+            "construction_regex": "\\bflames?\\b"
+          }
+        },
+        "petals": {
+          "zones": {
+            "envelope": 0.5,
+            "chest": 0.5
+          },
+          "source": "construction",
+          "push_affinity": 0.2,
+          "detect": {
+            "construction_regex": "\\bpetals?\\b"
+          }
+        },
+        "roots": {
+          "zones": {
+            "feet": 0.7,
+            "tail": 0.3
+          },
+          "source": "construction",
+          "push_affinity": 0.3,
+          "detect": {
+            "construction_regex": "\\broots?\\b"
+          }
+        },
+        "branches": {
+          "zones": {
+            "crown": 0.4,
+            "right_arm": 0.3,
+            "left_arm": 0.3
+          },
+          "source": "construction",
+          "push_affinity": 0.4,
+          "detect": {
+            "construction_regex": "\\bbranch(es)?\\b"
+          }
+        },
+        "spikes": {
+          "zones": {
+            "back": 0.5,
+            "envelope": 0.5
+          },
+          "source": "construction",
+          "push_affinity": 0.8,
+          "detect": {
+            "construction_regex": "\\bspikes?\\b"
+          }
+        },
+        "extra_limbs": {
+          "zones": {
+            "right_arm": 0.4,
+            "left_arm": 0.4,
+            "back": 0.2
+          },
+          "source": "construction",
+          "push_affinity": 0.9,
+          "detect": {
+            "construction_regex": "\\b(limbs?|arms)\\b"
+          }
+        },
+        "extra_eyes": {
+          "zones": {
+            "face": 0.5,
+            "chest": 0.3,
+            "envelope": 0.2
+          },
+          "source": "construction",
+          "push_affinity": 0.4,
+          "detect": {
+            "construction_regex": "\\beyes\\b"
+          }
+        },
+        "maw": {
+          "zones": {
+            "face": 0.6,
+            "chest": 0.4
+          },
+          "source": "construction",
+          "push_affinity": 0.8,
+          "detect": {
+            "construction_regex": "\\b(mouth|jaws?)\\b"
+          }
+        },
+        "claws": {
+          "zones": {
+            "right_arm": 0.5,
+            "left_arm": 0.5
+          },
+          "source": "construction",
+          "push_affinity": 0.9,
+          "detect": {
+            "construction_regex": "\\b(claws?|talons?)\\b"
+          }
+        },
+        "heart_core": {
+          "zones": {
+            "chest": 1
+          },
+          "source": "construction",
+          "push_affinity": 0.3,
+          "detect": {
+            "construction_regex": "\\b(heart|emissive core|core sphere|inner light)\\b"
+          }
+        },
+        "seed_core": {
+          "zones": {
+            "belly": 1
+          },
+          "source": "construction",
+          "push_affinity": 0.2,
+          "detect": {
+            "construction_regex": "\\bseeds?\\b"
+          }
+        },
+        "wings_built": {
+          "zones": {
+            "back": 0.8,
+            "right_arm": 0.1,
+            "left_arm": 0.1
+          },
+          "source": "construction",
+          "push_affinity": 0.8,
+          "detect": {
+            "construction_regex": "\\bwings?\\b"
+          },
+          "note": "the same part as wings, found in a form's construction text rather than its attribute list"
+        },
+        "ring_band": {
+          "zones": {
+            "envelope": 0.6,
+            "belly": 0.4
+          },
+          "source": "construction",
+          "push_affinity": 0.2,
+          "detect": {
+            "construction_regex": "\\b(equatorial ring|ring around|saturn's ring)\\b"
+          }
+        },
+        "vessel_wall": {
+          "zones": {
+            "envelope": 1
+          },
+          "source": "form",
+          "push_affinity": 0.6,
+          "detect": {
+            "role": "vessel"
+          }
+        },
+        "pas_shell": {
+          "zones": {
+            "envelope": 0.6,
+            "chest": 0.1,
+            "back": 0.1,
+            "head_left": 0.1,
+            "belly": 0.1
+          },
+          "source": "form",
+          "push_affinity": 0.4,
+          "detect": {
+            "form_param": "form.layers.shell"
+          }
+        },
+        "shadow_double": {
+          "zones": {
+            "back": 0.5,
+            "envelope": 0.5
+          },
+          "source": "form",
+          "push_affinity": 0.3,
+          "detect": {
+            "form_param": "form.shadow"
+          }
+        },
+        "companion": {
+          "zones": {
+            "envelope": 1
+          },
+          "source": "form",
+          "push_affinity": 0.0,
+          "detect": {
+            "form_param": "form.companions"
+          }
+        }
+      },
+      "push_parts_rule": "A push picks a part of the active body plan with probability proportional to prominence x push_affinity; its direction is the share-weighted mean direction of the part's zones, jittered by 35 degrees (envelope: uniform over the sphere)."
+    }
+  }
+}

@@ -1,0 +1,287 @@
+[
+ {
+  "id": "JOURNAL-VOLUME",
+  "title": "How much you have written",
+  "group": "pattern",
+  "modules": [
+   "journal"
+  ],
+  "requires": [
+   "journal.word_count",
+   "journal.entry_count",
+   "journal.span_days"
+  ],
+  "when": "journal.word_count > 0",
+  "when_text": "journal word count above zero",
+  "strength": "0.3 + 0.4 * ramp(journal.word_count, 0, T.journal_words_full)",
+  "says": "Your journal holds {=if(journal.word_count >= T.journal_words_full, 'a large body of writing', if(journal.word_count >= T.journal_words_full / 4, 'a fair amount of writing', 'only a little writing so far'))}, gathered over {=dur(journal.span_days)}. {=if(journal.word_count >= T.journal_words_full, 'That is enough to read patterns from across seasons and periods.', 'More writing makes the patterns in it readable.')}",
+  "do": [
+   "Keep writing on the days something from these insights shows up in your life; date it so it lines up with the Timing section."
+  ],
+  "status": "proposed",
+  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); 'full corpus' is the engine's journal_words_full",
+  "symbols": []
+ },
+ {
+  "id": "JOURNAL-RHYTHM",
+  "title": "You write regularly",
+  "group": "pattern",
+  "modules": [
+   "journal"
+  ],
+  "requires": [
+   "journal.word_count",
+   "journal.entry_count",
+   "journal.span_days"
+  ],
+  "when": "journal.span_days > 0 and journal.entry_count / journal.span_days >= T.journal_weekly",
+  "when_text": "at least one entry a week on average over the span",
+  "strength": "0.35 + 0.3 * clamp(journal.entry_count / journal.span_days, 0, 1)",
+  "says": "You write {=freq(7 * journal.entry_count / journal.span_days)}: the journal is a steady record, close enough to follow mood and events week to week.",
+  "do": [
+   "Note your mood in one word at the top of each entry; with this rhythm it becomes a mood record for free."
+  ],
+  "status": "proposed",
+  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); 'weekly' is the engine's journal_weekly",
+  "symbols": []
+ },
+ {
+  "id": "JOURNAL-SPARSE",
+  "title": "You write in bursts",
+  "group": "next_step",
+  "modules": [
+   "journal"
+  ],
+  "requires": [
+   "journal.word_count",
+   "journal.entry_count",
+   "journal.span_days"
+  ],
+  "when": "journal.span_days > 0 and journal.entry_count / journal.span_days < T.journal_weekly",
+  "when_text": "fewer than one entry a week on average over the span",
+  "strength": "0.45",
+  "says": "You write {=freq(7 * journal.entry_count / journal.span_days)}, less than once a week: the journal records the moments you chose to write, not the weeks between them.",
+  "do": [
+   "Write three lines every Sunday for the next three months, whatever happened."
+  ],
+  "status": "proposed",
+  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); 'weekly' is the engine's journal_weekly",
+  "symbols": []
+ },
+ {
+  "id": "JOURNAL-SHORT-SPAN",
+  "title": "Your journal covers less than six months",
+  "group": "next_step",
+  "modules": [
+   "journal"
+  ],
+  "requires": [
+   "journal.span_days"
+  ],
+  "when": "journal.span_days < T.journal_span_short",
+  "when_text": "journal span under 180 days",
+  "strength": "0.5",
+  "says": "Your journal covers {=dur(journal.span_days)}. Less than six months shows the current state, not the cycles and period changes the Timing section is about.",
+  "do": [
+   "Add older writing if you have it (notes, letters, old journals) through the journal intake."
+  ],
+  "status": "proposed",
+  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); 'six months' is the engine's journal_span_short",
+  "symbols": []
+ },
+ {
+  "id": "JOURNAL-CONTENT",
+  "title": "What your writing says",
+  "group": "pattern",
+  "modules": [
+   "journal"
+  ],
+  "requires": [
+   "journal.content.*"
+  ],
+  "when": "true",
+  "when_text": "when journal content analysis exists",
+  "strength": "0.7",
+  "says": "Your journal's recurring themes are {journal.content.themes}.",
+  "do": [
+   "Compare the themes with your exam insights and note where they disagree."
+  ],
+  "blocked_until": {
+   "by": "Journal content analysis",
+   "what": "journal.content.*: no module reads the content of the subject's writing",
+   "ref": "docs/modules/intake.md (the analysis tool is named, not built)"
+  },
+  "status": "proposed",
+  "basis": "docs/modules/intake.md (journal entries feed 'the analysis tool')",
+  "symbols": []
+ },
+ {
+  "id": "INTAKE-VOLUME",
+  "title": "Your chat record",
+  "group": "pattern",
+  "modules": [
+   "intake"
+  ],
+  "requires": [
+   "intake.messages",
+   "intake.actors",
+   "intake.span_days"
+  ],
+  "when": "intake.messages > 0",
+  "when_text": "chat intake export with messages",
+  "strength": "0.3 + 0.4 * ramp(intake.messages, 0, T.intake_messages_full)",
+  "says": "Your chat export holds {=if(intake.messages >= T.intake_messages_full, 'a long record', 'a record')} of conversation between {=join(intake.actors, ' and ')} over {=dur(intake.span_days)}. That is the record of how you actually talk to the people in your relationship insights.",
+  "do": [
+   "Choose the one relationship your Relationship insights are most about and export that conversation on its own for analysis."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/intake.md 3.5 (manifest.json); 'full' is the engine's intake_messages_full",
+  "symbols": []
+ },
+ {
+  "id": "INTAKE-SAMPLE",
+  "title": "Your chat export is a sample",
+  "group": "next_step",
+  "modules": [
+   "intake"
+  ],
+  "requires": [
+   "intake.coverage"
+  ],
+  "when": "intake.coverage == 'sample'",
+  "when_text": "manifest coverage is sample",
+  "strength": "0.55",
+  "says": "Your chat export is a sample of chunks, not the full record.",
+  "do": [
+   "Re-run export-analysis without --sample so the analysis reads every message."
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/intake.md 3.5 (manifest.json) (coverage: full by default, sample with --sample N)",
+  "symbols": []
+ },
+ {
+  "id": "INTAKE-CONTENT",
+  "title": "What your conversations show",
+  "group": "relationship",
+  "modules": [
+   "intake"
+  ],
+  "requires": [
+   "intake.content.*"
+  ],
+  "when": "true",
+  "when_text": "when chat content analysis exists",
+  "strength": "0.7",
+  "says": "In your conversations, {intake.content.pattern}.",
+  "do": [
+   "Compare it with your Relationship insights."
+  ],
+  "blocked_until": {
+   "by": "Chat intake analysis",
+   "what": "intake.content.*: 'the analysis tool' is named in the intake document and not built",
+   "ref": "docs/modules/intake.md"
+  },
+  "status": "proposed",
+  "basis": "docs/modules/intake.md (export feeds 'the analysis tool')",
+  "symbols": []
+ },
+ {
+  "id": "PAS-INDIRECT",
+  "title": "A PAS reading from your writing",
+  "group": "pattern",
+  "modules": [
+   "pas",
+   "journal",
+   "intake"
+  ],
+  "requires": [
+   "pas.indirect.*"
+  ],
+  "when": "true",
+  "when_text": "when an indirect PAS scoring exists",
+  "strength": "0.6",
+  "says": "Read from your writing, your PAS pattern is {pas.indirect.pattern}.",
+  "do": [
+   "Compare it with your Wechsler-based PAS reading."
+  ],
+  "blocked_until": {
+   "by": "PAS",
+   "what": "pas.indirect.*: indirect assessment ('reading speeches') has no scoring specified",
+   "ref": "docs/modules/pas.md (Inputs accepted)"
+  },
+  "status": "proposed",
+  "basis": "docs/modules/pas.md (Inputs accepted: indirect assessment by reading speeches)",
+  "symbols": []
+ },
+ {
+  "id": "WRITING-NONE",
+  "title": "Add your writing",
+  "group": "next_step",
+  "modules": [
+   "journal",
+   "intake"
+  ],
+  "requires": [],
+  "when": "not has(journal.word_count) and not has(intake.messages)",
+  "when_text": "no journal and no chat intake",
+  "strength": "0.45",
+  "says": "The profile has none of your own writing. The exams measure you through questions; your writing shows you in your own words.",
+  "do": [
+   "Import a journal or notes through the journal intake.",
+   "Export a long chat with someone close through the chat intake."
+  ],
+  "status": "proposed",
+  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); docs/modules/intake.md 3.5 (manifest.json)",
+  "symbols": []
+ },
+ {
+  "id": "WRITING-BOTH",
+  "title": "Private and addressed writing side by side",
+  "group": "next_step",
+  "modules": [
+   "journal",
+   "intake"
+  ],
+  "requires": [
+   "journal.word_count",
+   "intake.messages"
+  ],
+  "when": "journal.word_count > 0 and intake.messages > 0",
+  "when_text": "both journal and chat intake present",
+  "strength": "0.4",
+  "says": "You have both private writing and conversations. The gap between what you write to yourself and what you say to others is one of the most telling things in a profile.",
+  "do": [
+   "Pick one event that appears in both, and read how you told it each way."
+  ],
+  "status": "proposed",
+  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); docs/modules/intake.md 3.5 (manifest.json)",
+  "symbols": []
+ },
+ {
+  "id": "X-JOURNAL-BEFORE-SADE-SATI",
+  "title": "Your journal reaches back before Sade Sati",
+  "group": "timing",
+  "modules": [
+   "journal",
+   "jyotish"
+  ],
+  "requires": [
+   "journal.span_days",
+   "jyotish.sade_sati_phase"
+  ],
+  "when": "jyotish.sade_sati_phase in ['rising (12th)', 'peak (1st)', 'setting (2nd)'] and journal.span_days > -days_to_start('sade_sati_cycle')",
+  "when_text": "in Sade Sati, and the journal span is longer than the time since the cycle began",
+  "strength": "0.55",
+  "says": "Your journal starts before your Sade Sati did: you have your own words from both sides of it.",
+  "do": [
+   "Read the entries from the month before the cycle began and the month after; note what changed in how you write about yourself."
+  ],
+  "timing": {
+   "window": "sade_sati_cycle",
+   "says": "Sade Sati began on {timing.start}, {timing.since} ago."
+  },
+  "status": "proposed",
+  "basis": "modules/visualizer/schema/profile.schema.json (modules.journal: word_count, entry_count, span_days); docs/modules/jyotish.md (Sade Sati)",
+  "symbols": []
+ }
+]

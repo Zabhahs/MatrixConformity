@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - name: Intake tests
+        working-directory: modules
+        run: python -m unittest discover -s intake/tests -t . -v
+      - name: Consistency tests
+        working-directory: modules
+        run: python -m unittest discover -s consistency/tests -t . -v
+      - name: Insights tests
+        working-directory: modules
+        run: python -m unittest discover -s insights/tests -t . -v
+      - name: Insights rule check
+        working-directory: modules
+        run: python -m insights check
+      - name: Tree audit
+        run: python modules/structure/audit.py
+      - name: Visualizer samples against schema
+        run: |
+          python - <<'PY'
+          import json, glob, jsonschema
+          schema = json.load(open("modules/visualizer/schema/profile.schema.json"))
+          for f in sorted(glob.glob("modules/visualizer/samples/*.json")):
+              jsonschema.validate(json.load(open(f)), schema)
+              print("valid:", f)
+          PY
+      - name: JSON files parse
+        run: |
+          python - <<'PY'
+          import json, glob
+          files = [f for f in glob.glob("modules/**/*.json", recursive=True)]
+          for f in files: json.load(open(f))
+          print(len(files), "JSON files parse")
+          PY

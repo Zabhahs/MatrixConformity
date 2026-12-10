@@ -5,6 +5,7 @@ Layout of a store directory:
     sources/<source>/source.json                    summary: files, adapter, zone, speakers
     sources/<source>/speakers/<speaker>.jsonl       one speaker's own messages, nothing else
     sources/<source>/speakers/<speaker>.txt         plain-text rendering of the same log
+                                                    (records of kind message, reaction, system, entry)
     synth/<name>/sequence.jsonl, report.json        synthesized sequences (synth.py)
 """
 import json
@@ -95,8 +96,8 @@ def ingest(store, paths, source=None, adapter="auto", tz="UTC", opts=None, progr
     batch = []
     convs = {}
     ins = "INSERT INTO messages(%s) VALUES(%s)" % (",".join(COLS), ",".join("?" * len(COLS)))
-    for path, from_dir in adapters.iter_files(paths):
-        name = adapter if adapter and adapter != "auto" else adapters.detect(path, opts)
+    for path, from_dir, root in adapters.iter_files_rooted(paths):
+        name = adapter if adapter and adapter != "auto" else adapters.detect(path, opts, from_dir)
         if name is None:
             if from_dir:
                 continue
@@ -105,6 +106,8 @@ def ingest(store, paths, source=None, adapter="auto", tz="UTC", opts=None, progr
         files.append({"path": path, "adapter": name})
         if name not in used:
             used.append(name)
+        if opts is not None and name in adapters.ENTRY_ADAPTERS:
+            opts.input_root = root      # journal adapters name the journal after the input directory
         for rec in adapters.ADAPTERS[name](path, clock, opts):
             order += 1
             ck = (rec["conversation"])
@@ -119,7 +122,7 @@ def ingest(store, paths, source=None, adapter="auto", tz="UTC", opts=None, progr
                           rec["reply_native"], rec["react_native"], rec["reaction"], rec["text"],
                           json.dumps(rec["attachments"], ensure_ascii=False),
                           int(rec["edited"]), int(rec["unsent"]), int(rec["time_inferred"]),
-                          text_hash(rec["text"], rec["attachments"]) if rec["kind"] == "message" else None,
+                          text_hash(rec["text"], rec["attachments"]) if rec["kind"] in ("message", "entry") else None,
                           json.dumps(rec["meta"], ensure_ascii=False, sort_keys=True)))
             if len(batch) >= 5000:
                 db.executemany(ins, batch)
@@ -132,6 +135,9 @@ def ingest(store, paths, source=None, adapter="auto", tz="UTC", opts=None, progr
                    sorted((cid, source, label) for label, cid in convs.items()))
     _finalize(store, source)
     info = {"source": source, "adapters": used, "files": files, "tz": clock.zone_name, "records": order}
+    if getattr(opts, "journal_skipped", None):
+        info["skipped"] = dict(sorted(opts.journal_skipped.items()))   # entries left out, by reason
+        opts.journal_skipped = {}
     db.execute("INSERT OR REPLACE INTO sources VALUES(?,?)", (source, json.dumps(info, sort_keys=True)))
     from .actors import apply_stored
     apply_stored(store)
@@ -204,6 +210,9 @@ def render_log_line(rec):
     head = "%s %s [%s]" % (rec["local"], rec["id"], rec["conversation"])
     if rec["kind"] == "reaction":
         return "%s (reaction %s -> %s)" % (head, rec["reaction"], rec["react_to"] or "?")
+    if rec["kind"] == "entry":
+        title = (rec.get("meta") or {}).get("title")
+        head += " (entry%s)" % (": " + title if title else "")
     body = rec["text"].replace("\n", "\n\t")
     extra = "".join(" [attachment: %s]" % a for a in rec["attachments"])
     if rec["reply_to"]:

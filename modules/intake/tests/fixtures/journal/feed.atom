@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:app="http://www.w3.org/2007/app">
+  <title>Alex writes</title>
+  <id>tag:alexwrites.example.org,2023:feed</id>
+  <updated>2023-11-09T12:00:00Z</updated>
+  <entry>
+    <title type="html">Coffee &amp;amp; clouds</title>
+    <link rel="alternate" href="https://alexwrites.example.org/coffee-and-clouds"/>
+    <id>tag:alexwrites.example.org,2023:1</id>
+    <published>2023-11-08T09:30:00+01:00</published>
+    <updated>2023-11-08T10:00:00+01:00</updated>
+    <author><name>Alex Doe</name></author>
+    <category term="mornings"/>
+    <content type="html">&lt;p&gt;The clouds came in low this morning.&lt;/p&gt;&lt;p&gt;I drank my coffee &lt;em&gt;slowly&lt;/em&gt;.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Inline markup</title>
+    <link rel="alternate" href="https://alexwrites.example.org/inline-markup"/>
+    <id>tag:alexwrites.example.org,2023:2</id>
+    <updated>2023-11-09T12:00:00Z</updated>
+    <author><name>Alex Doe</name></author>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>My own paragraph.</p><blockquote><p>Reblogged from a friend.</p></blockquote></div></content>
+  </entry>
+  <entry>
+    <title>Summary only</title>
+    <id>tag:alexwrites.example.org,2023:3</id>
+    <published>2023-11-10T08:00:00Z</published>
+    <author><name>Alex Doe</name></author>
+    <summary>Just the summary is published here.</summary>
+  </entry>
+  <entry>
+    <title>Re: Coffee</title>
+    <id>tag:alexwrites.example.org,2023:c1</id>
+    <published>2023-11-08T11:00:00Z</published>
+    <author><name>A Reader</name></author>
+    <thr:in-reply-to ref="tag:alexwrites.example.org,2023:1"/>
+    <content type="text">Nice one.</content>
+  </entry>
+  <entry>
+    <title>Draft in the feed</title>
+    <id>tag:alexwrites.example.org,2023:4</id>
+    <published>2023-11-11T08:00:00Z</published>
+    <author><name>Alex Doe</name></author>
+    <app:control><app:draft>yes</app:draft></app:control>
+    <content type="text">Not yet.</content>
+  </entry>
+</feed>

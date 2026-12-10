@@ -1,0 +1,346 @@
+{
+ "schema_version": "1.0",
+ "snapshot_id": "fixture-cross",
+ "subject_id": "F",
+ "as_of": "2027-03-01",
+ "modules": {
+  "pas": {
+   "observation": {
+    "observation_id": "pas",
+    "instrument": "pas",
+    "observed_at": "2026-01-10T00:00:00Z",
+    "confidence": 0.8,
+    "retake_count": 0,
+    "rater": "self",
+    "source": "fixture",
+    "test_form": "WAIS-R",
+    "items_answered": 11,
+    "items_total": 11
+   },
+   "values": {
+    "pas.ei.primitive": "I",
+    "pas.ei.compensation": "u",
+    "pas.ei.modification": "u",
+    "pas.rf.primitive": "F+",
+    "pas.rf.compensation": "c+",
+    "pas.rf.modification": "c",
+    "pas.au.primitive": "U",
+    "pas.au.compensation": "u",
+    "pas.au.modification": "u+",
+    "pas.digit_symbol": "u+",
+    "pas.normal_level": 12
+   }
+  },
+  "qcae": {
+   "observation": {
+    "observation_id": "qcae",
+    "instrument": "qcae",
+    "observed_at": "2027-02-20T00:00:00Z",
+    "confidence": 0.9,
+    "retake_count": 1,
+    "rater": "self",
+    "source": "fixture",
+    "items_answered": 31,
+    "items_total": 31
+   },
+   "values": {
+    "qcae.perspective_taking": 15,
+    "qcae.online_simulation": 20,
+    "qcae.cognitive": 35,
+    "qcae.emotion_contagion": 14,
+    "qcae.peripheral_responsivity": 13,
+    "qcae.proximal_responsivity": 13,
+    "qcae.affective": 40,
+    "qcae.total": 75
+   },
+   "history": [
+    {
+     "observed_at": "2026-08-01T00:00:00Z",
+     "values": {
+      "qcae.perspective_taking": 18,
+      "qcae.online_simulation": 22,
+      "qcae.cognitive": 40,
+      "qcae.emotion_contagion": 10,
+      "qcae.peripheral_responsivity": 10,
+      "qcae.proximal_responsivity": 10,
+      "qcae.affective": 30,
+      "qcae.total": 70
+     }
+    }
+   ]
+  },
+  "raadsr": {
+   "observation": {
+    "observation_id": "raadsr",
+    "instrument": "raadsr",
+    "observed_at": "2027-02-21T00:00:00Z",
+    "confidence": 0.8,
+    "retake_count": 0,
+    "rater": "self",
+    "source": "fixture",
+    "items_answered": 78,
+    "items_total": 80
+   },
+   "values": {
+    "raadsr.social_relatedness": 60,
+    "raadsr.circumscribed_interests": 20,
+    "raadsr.language": 8,
+    "raadsr.sensory_motor": 30,
+    "raadsr.total": 118
+   }
+  },
+  "soir": {
+   "observation": {
+    "observation_id": "soir",
+    "instrument": "soir",
+    "observed_at": "2027-02-22T00:00:00Z",
+    "confidence": 0.8,
+    "retake_count": 0,
+    "rater": "self",
+    "source": "fixture",
+    "aggregation": "average",
+    "form": "9-point"
+   },
+   "values": {
+    "soir.behavior": 7.0,
+    "soir.attitude": 5.0,
+    "soir.desire": 3.0,
+    "soir.global": 5.0
+   }
+  },
+  "anima_animus": {
+   "observation": {
+    "observation_id": "anima_animus",
+    "instrument": "anima_animus",
+    "observed_at": "2027-02-23T00:00:00Z",
+    "confidence": 0.7,
+    "retake_count": 0,
+    "rater": "self",
+    "source": "fixture",
+    "polarity_range": [
+     0,
+     60
+    ],
+    "polarity_feminine_high": true
+   },
+   "values": {
+    "anima_animus.figure.operative": "anima",
+    "anima_animus.figure.basis": 2,
+    "anima_animus.figure.divergent": true,
+    "anima_animus.figure.divergent_steps": [
+     4
+    ],
+    "anima_animus.anima.stage.1": 0.6,
+    "anima_animus.anima.stage.2": 0.2,
+    "anima_animus.anima.stage.3": 0.1,
+    "anima_animus.anima.stage.4": 0.1,
+    "anima_animus.anima.face": "negative",
+    "anima_animus.animus.stage.1": 0.4,
+    "anima_animus.animus.stage.2": 0.3,
+    "anima_animus.animus.stage.3": 0.2,
+    "anima_animus.animus.stage.4": 0.1,
+    "anima_animus.animus.face": "positive",
+    "anima_animus.polarity.self": 30,
+    "anima_animus.polarity.observer": 36,
+    "anima_animus.polarity.gap": -6,
+    "anima_animus.type.dominant": "ET",
+    "anima_animus.type.auxiliary": "ES",
+    "anima_animus.type.inferior": "IF"
+   }
+  },
+  "borderline": {
+   "observation": {
+    "observation_id": "borderline",
+    "instrument": "borderline",
+    "observed_at": "2027-02-24T00:00:00Z",
+    "confidence": 0.7,
+    "retake_count": 1,
+    "rater": "computed",
+    "source": "fixture",
+    "value_range": [
+     0,
+     1
+    ]
+   },
+   "values": {
+    "borderline.coordinate": 0.62,
+    "borderline.dsm.count": 6,
+    "borderline.states.depressive": 0.6,
+    "borderline.states.anxiety": 0.4,
+    "borderline.feeds.pas.contact.state": "on",
+    "borderline.feeds.soir.behavior.state": "off",
+    "borderline.feeds.soir.behavior.value": null,
+    "borderline.dsm.1": 0.6,
+    "borderline.dsm.2": 0.7,
+    "borderline.dsm.3": 0.5,
+    "borderline.dsm.4": 0.6,
+    "borderline.dsm.5": 0.1,
+    "borderline.dsm.6": 0.9,
+    "borderline.dsm.7": 0.6,
+    "borderline.dsm.8": 0.5,
+    "borderline.dsm.9": 0.3
+   },
+   "history": [
+    {
+     "observed_at": "2026-09-01T00:00:00Z",
+     "values": {
+      "borderline.coordinate": 0.41
+     }
+    }
+   ]
+  },
+  "jyotish": {
+   "observation": {
+    "observation_id": "jyotish",
+    "instrument": "jyotish",
+    "observed_at": "2027-03-01T00:00:00Z",
+    "confidence": 1.0,
+    "retake_count": 0,
+    "rater": "computed",
+    "source": "fixture",
+    "birth_time_uncertainty_min": 30
+   },
+   "values": {
+    "jyotish.mahadasha": "Saturn",
+    "jyotish.antardasha": "Jupiter",
+    "jyotish.pratyantardasha": "Venus",
+    "jyotish.sade_sati_phase": "peak (1st)",
+    "jyotish.dhaiya": "none",
+    "jyotish.moon_sign": "Kumbha"
+   },
+   "extra": {
+    "current": {
+     "as_of": "2027-03-01",
+     "mahadasha": "Saturn",
+     "antardasha": "Jupiter",
+     "pratyantardasha": "Venus"
+    },
+    "mahadashas": [
+     {
+      "lord": "Rahu",
+      "start": "1990-05-01",
+      "end": "2008-05-01"
+     },
+     {
+      "lord": "Saturn",
+      "start": "2008-05-01",
+      "end": "2027-05-01"
+     },
+     {
+      "lord": "Mercury",
+      "start": "2027-05-01",
+      "end": "2044-05-01"
+     }
+    ],
+    "antardashas_in_current_md": [
+     {
+      "lord": "Rahu",
+      "start": "2022-01-01",
+      "end": "2024-10-01"
+     },
+     {
+      "lord": "Jupiter",
+      "start": "2024-10-01",
+      "end": "2027-05-01"
+     }
+    ],
+    "pratyantardashas_in_current_ad": [
+     {
+      "lord": "Ketu",
+      "start": "2027-01-01",
+      "end": "2027-02-10"
+     },
+     {
+      "lord": "Venus",
+      "start": "2027-02-10",
+      "end": "2027-03-20"
+     },
+     {
+      "lord": "Sun",
+      "start": "2027-03-20",
+      "end": "2027-04-02"
+     }
+    ],
+    "saturn_transits": [
+     {
+      "phase": "rising (12th)",
+      "start": "2022-04-29",
+      "end": "2025-03-29"
+     },
+     {
+      "phase": "peak (1st)",
+      "start": "2025-03-29",
+      "end": "2027-06-03"
+     },
+     {
+      "phase": "setting (2nd)",
+      "start": "2027-06-03",
+      "end": "2029-08-08"
+     },
+     {
+      "phase": "none",
+      "start": "2029-08-08",
+      "end": "2032-01-01"
+     },
+     {
+      "phase": "dhaiya (4th)",
+      "start": "2032-01-01",
+      "end": "2034-06-01"
+     }
+    ],
+    "sade_sati_cycles": [
+     {
+      "start": "2022-04-29",
+      "end": "2029-08-08"
+     },
+     {
+      "start": "2051-03-01",
+      "end": "2058-06-01"
+     }
+    ]
+   }
+  },
+  "journal": {
+   "observation": {
+    "observation_id": "journal",
+    "instrument": "journal",
+    "observed_at": "2027-02-28T00:00:00Z",
+    "confidence": 0.7,
+    "retake_count": 0,
+    "rater": "self",
+    "source": "fixture"
+   },
+   "values": {
+    "journal.word_count": 12000,
+    "journal.entry_count": 80,
+    "journal.span_days": 120
+   }
+  },
+  "consistency": {
+   "observation": {
+    "observation_id": "consistency",
+    "instrument": "consistency",
+    "observed_at": "2027-02-28T00:00:00Z",
+    "confidence": 1.0,
+    "retake_count": 0,
+    "rater": "computed",
+    "source": "fixture"
+   },
+   "values": {
+    "consistency.divergences": [
+     {
+      "items": [
+       "qcae.item.4",
+       "raadsr.item.20"
+      ],
+      "modules": [
+       "qcae",
+       "raadsr"
+      ],
+      "severity": 0.5
+     }
+    ]
+   }
+  }
+ }
+}

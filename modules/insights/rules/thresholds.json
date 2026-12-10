@@ -1,0 +1,272 @@
+{
+ "raadsr_sr_cut": {
+  "value": 31,
+  "kind": "documented",
+  "meaning": "RAADS-R Social Relatedness cut point",
+  "basis": "docs/modules/raads-r.md, Subscales: cut point 31 (sensitivity 96.0%, specificity 96.2%)"
+ },
+ "raadsr_ci_cut": {
+  "value": 15,
+  "kind": "documented",
+  "meaning": "RAADS-R Circumscribed Interests cut point",
+  "basis": "docs/modules/raads-r.md, Subscales: cut point 15 (89.6% / 97.1%)"
+ },
+ "raadsr_lang_cut": {
+  "value": 4,
+  "kind": "documented",
+  "meaning": "RAADS-R Language cut point",
+  "basis": "docs/modules/raads-r.md, Subscales: cut point 4 (88.6% / 91.5%)"
+ },
+ "raadsr_sm_cut": {
+  "value": 16,
+  "kind": "documented",
+  "meaning": "RAADS-R Sensory Motor cut point",
+  "basis": "docs/modules/raads-r.md, Subscales: cut point 16 (85.1% / 95.2%)"
+ },
+ "raadsr_total_cut": {
+  "value": 65,
+  "kind": "documented",
+  "meaning": "RAADS-R total: 65 or greater is consistent with a clinical diagnosis of ASD",
+  "basis": "docs/modules/raads-r.md, Published statistics"
+ },
+ "raadsr_sr_asd_mean": {
+  "value": 67.89,
+  "kind": "documented",
+  "meaning": "Social Relatedness mean, autistic spectrum group (n = 66)",
+  "basis": "docs/modules/raads-r.md, Subscale means by group"
+ },
+ "raadsr_ci_asd_mean": {
+  "value": 28.11,
+  "kind": "documented",
+  "meaning": "Circumscribed Interests mean, autistic spectrum group",
+  "basis": "docs/modules/raads-r.md, Subscale means by group"
+ },
+ "raadsr_lang_asd_mean": {
+  "value": 11.08,
+  "kind": "documented",
+  "meaning": "Language mean, autistic spectrum group",
+  "basis": "docs/modules/raads-r.md, Subscale means by group"
+ },
+ "raadsr_sm_asd_mean": {
+  "value": 32.82,
+  "kind": "documented",
+  "meaning": "Sensory Motor mean, autistic spectrum group",
+  "basis": "docs/modules/raads-r.md, Subscale means by group"
+ },
+ "raadsr_total_asd_mean": {
+  "value": 139.9,
+  "kind": "documented",
+  "meaning": "Sum of the four autistic-spectrum subscale means (67.89 + 32.82 + 28.11 + 11.08); the total is the sum of the subscales",
+  "basis": "docs/modules/raads-r.md, Subscale means by group"
+ },
+ "raadsr_sr_nodx_mean": {
+  "value": 9.24,
+  "kind": "documented",
+  "meaning": "Social Relatedness mean, no DSM-IV diagnosis group (n = 276)",
+  "basis": "docs/modules/raads-r.md, Subscale means by group"
+ },
+ "raadsr_retest_days": {
+  "value": 365,
+  "kind": "documented",
+  "meaning": "RAADS-R test-retest interval in the paper (about one year, r = .987)",
+  "basis": "docs/modules/raads-r.md, Reliability"
+ },
+ "qcae_item_high": {
+  "value": 3.0,
+  "kind": "anchor",
+  "meaning": "QCAE mean item response at 'Slightly agree' (3) or above",
+  "basis": "docs/modules/qcae.md, Response options (1 Strongly disagree, 2 Slightly disagree, 3 Slightly agree, 4 Strongly agree). The document gives no norms or thresholds; the anchor is the response label."
+ },
+ "qcae_item_low": {
+  "value": 2.0,
+  "kind": "anchor",
+  "meaning": "QCAE mean item response at 'Slightly disagree' (2) or below",
+  "basis": "docs/modules/qcae.md, Response options"
+ },
+ "bl_dsm_rule": {
+  "value": 5,
+  "kind": "documented",
+  "meaning": "DSM-5-TR five-or-more rule, reported as one reading of the criterion vector",
+  "basis": "docs/modules/borderline.md, section 2"
+ },
+ "bl_coordinate_high": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a high borderline coordinate",
+  "defined_by": "Borderline Status: no formula, weights or range for borderline.coordinate",
+  "ref": "docs/index/dimensions.md section 6 item 16; docs/modules/borderline.md section 8",
+  "basis": "docs/modules/borderline.md, Output"
+ },
+ "bl_criterion_high": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a high severity on one DSM-5-TR criterion",
+  "defined_by": "Borderline Status: criterion severities have no range or scoring",
+  "ref": "docs/index/dimensions.md section 6 items 16-17",
+  "basis": "docs/modules/borderline.md, sections 2 and 8"
+ },
+ "bl_bollas_high": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a high value on one Bollas construct",
+  "defined_by": "Borderline Status: Bollas vector has no range, scoring or sub-key names",
+  "ref": "docs/index/dimensions.md section 6 items 16-17",
+  "basis": "docs/modules/borderline.md, sections 1 and 8"
+ },
+ "bl_feature_high": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a high value on one Southward & Cheavens feature",
+  "defined_by": "Borderline Status: feature values have no range; PAI-BOR items are not in hand",
+  "ref": "docs/index/dimensions.md section 6 item 17",
+  "basis": "docs/modules/borderline.md, section 6"
+ },
+ "bl_state_high": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a high weight on one related state",
+  "defined_by": "Borderline Status: state weights have no range",
+  "ref": "docs/index/dimensions.md section 6 item 16",
+  "basis": "docs/modules/borderline.md, section 8"
+ },
+ "bl_axis_high": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a high value on an AMPD, ICD-11 or CPTSD axis",
+  "defined_by": "Borderline Status: AMPD, ICD-11 and CPTSD values have no range or sub-key names",
+  "ref": "docs/index/dimensions.md section 6 item 16",
+  "basis": "docs/modules/borderline.md, sections 3-5"
+ },
+ "aa_stage_flat": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a stage spread that is flat or low (figure not yet differentiated)",
+  "defined_by": "Anima / Animus: no stage item bank, scoring rule or range",
+  "ref": "docs/index/dimensions.md section 6 item 29",
+  "basis": "docs/modules/anima-animus.md section 1; lexicon mixtum_compositum binding"
+ },
+ "aa_polarity_gap_large": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a large self-observer polarity gap (projection signal)",
+  "defined_by": "Anima / Animus: AACS items, norms, range and sign convention not in hand",
+  "ref": "docs/index/dimensions.md section 6 item 30",
+  "basis": "docs/modules/anima-animus.md section 2; lexicon shadow and projection_alchemical bindings"
+ },
+ "aa_polarity_gap_small": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a small self-observer polarity gap",
+  "defined_by": "Anima / Animus: AACS range and norms not in hand",
+  "ref": "docs/index/dimensions.md section 6 item 30",
+  "basis": "lexicon coniunctio binding (anima_animus.polarity.gap: small)"
+ },
+ "aa_type_low": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a low score on the inferior SL-TDI mode (carrier little developed)",
+  "defined_by": "Anima / Animus: SL-TDI item set and score range not in hand",
+  "ref": "docs/modules/anima-animus.md section 3",
+  "basis": "docs/modules/anima-animus.md section 3: its score shows how developed the carrier is"
+ },
+ "soir_norm": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "an SOI-R facet compared with the published norms",
+  "defined_by": "SOI-R: norms are PDFs on the author's page, not reproduced; sum vs average not chosen",
+  "ref": "docs/index/dimensions.md section 6 item 27",
+  "basis": "docs/modules/soi-r.md, Interpretation"
+ },
+ "qcae_pt_instability": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "unstable perspective taking",
+  "defined_by": "QCAE: 'unstable perspective taking' has no measurement defined",
+  "ref": "docs/index/dimensions.md section 6 item 22",
+  "basis": "docs/OBJECTIVE.md 2.7"
+ },
+ "confidence_low": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a low per-observation confidence",
+  "defined_by": "System: per-observation confidence and the fidelity metric have no formula or range",
+  "ref": "docs/index/dimensions.md section 6 item 1",
+  "basis": "docs/OBJECTIVE.md section 3"
+ },
+ "pas_indirect": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a PAS reading from indirect assessment (PASQ, reading speeches)",
+  "defined_by": "PAS: no scoring is specified for indirect inputs",
+  "ref": "docs/index/dimensions.md section 6 item 15",
+  "basis": "docs/modules/pas.md, Inputs accepted"
+ },
+ "window_soon_days": {
+  "value": 30,
+  "kind": "engine",
+  "meaning": "a period ends 'soon' within this many days",
+  "basis": "insights engine parameter (docs/modules/insights.md, Tuning)"
+ },
+ "next_sade_sati_soon_days": {
+  "value": 730,
+  "kind": "engine",
+  "meaning": "a Sade Sati cycle starts 'soon' within this many days",
+  "basis": "insights engine parameter"
+ },
+ "retake_days_default": {
+  "value": 180,
+  "kind": "engine",
+  "meaning": "suggest a retake of a single-take self-report exam after this many days",
+  "basis": "insights engine parameter; fidelity grows with retakes (docs/OBJECTIVE.md section 3)"
+ },
+ "change_min_frac": {
+  "value": 0.1,
+  "kind": "engine",
+  "meaning": "a change between takes is reported when it moves the score by this fraction of its range",
+  "basis": "insights engine parameter"
+ },
+ "journal_words_full": {
+  "value": 50000,
+  "kind": "engine",
+  "meaning": "journal word count at which the volume insight reaches full strength",
+  "basis": "insights engine parameter"
+ },
+ "journal_span_short": {
+  "value": 180,
+  "kind": "engine",
+  "meaning": "a journal spanning fewer days than this is short",
+  "basis": "insights engine parameter"
+ },
+ "journal_weekly": {
+  "value": 0.142857,
+  "kind": "engine",
+  "meaning": "entries per day equal to one a week",
+  "basis": "insights engine parameter"
+ },
+ "intake_messages_full": {
+  "value": 20000,
+  "kind": "engine",
+  "meaning": "chat message count at which the volume insight reaches full strength",
+  "basis": "insights engine parameter"
+ },
+ "birth_shift_days_notable": {
+  "value": 7,
+  "kind": "engine",
+  "meaning": "a birth-time uncertainty that moves dasha boundaries by this many days or more is reported",
+  "basis": "insights engine parameter"
+ },
+ "md_end_soon_days": {
+  "value": 730,
+  "kind": "engine",
+  "meaning": "a mahadasha ends 'soon' within this many days",
+  "basis": "insights engine parameter (docs/modules/insights.md, Tuning)"
+ },
+ "bl_criterion_low": {
+  "value": null,
+  "kind": "undefined",
+  "meaning": "a low severity on one DSM-5-TR criterion",
+  "defined_by": "Borderline Status: criterion severities have no range or scoring",
+  "ref": "docs/index/dimensions.md section 6 items 16-17",
+  "basis": "docs/modules/borderline.md, sections 2 and 8; lexicon coagulatio binding (borderline.dsm.3 low)"
+ }
+}

@@ -1,0 +1,648 @@
+# Insights (modules/insights)
+
+The insights module turns a completed profile into statements a subject can act on. It reads a
+Universal Profile snapshot, evaluates a set of JSON rules against it, ranks what fires, fills each
+rule's text from the subject's own values, and returns the result as JSON for the UI and as
+Markdown for the write-up. It also writes the result back to the profile as the `insights.*`
+observation.
+
+Rules come in four kinds:
+
+- **single-module**: one exam's values read on their own (a PAS compensation pattern, a RAADS-R
+  subscale past its cut, the running dasha);
+- **cross-module**: two or more exams read together (QCAE's empathy split against RAADS-R Social
+  Relatedness, SOI-R behaviour against desire with the PAS Digit Symbol, a Borderline criterion
+  count inside Sade Sati);
+- **writing**: the subject's journal and chat intake (volume, rhythm and span today; content
+  analysis is a named input that does not exist yet);
+- **data**: which exam to take or retake next, which answers to revisit.
+
+## 1. Command line
+
+Run from `modules/`. Standard library only.
+
+```
+python3 -m insights run --profile SNAPSHOT.json [--asof YYYY-MM-DD] [--top N] [--format json|md]
+                        [--intake-manifest manifest.json] [--observation OUT.json] [--no-basis]
+python3 -m insights check                 # validate rules against the module docs and the lexicon
+python3 -m insights catalogue [--blocked] # rule catalogue (or the blocked list) as Markdown
+```
+
+| Option | Effect |
+|---|---|
+| `--profile` | Snapshot in the visualizer's format (`modules/visualizer/schema/profile.schema.json`), or a flat object of profile keys. |
+| `--asof` | Date the timing windows, ages and "ends soon" readings are computed for. Default: the snapshot's `as_of`. When it differs, the running dasha and Saturn status are re-read from the Jyotish period lists in `extra` where they cover the date, and each change is listed under `notes`. |
+| `--top N` | Show only the N highest-ranked insights (across all groups). |
+| `--format` | `json` (default; for the UI) or `md` (for the write-up). |
+| `--intake-manifest` | A chat intake `manifest.json` (docs/modules/intake.md 3.5); its volume and span become the `intake.*` keys below. |
+| `--observation` | Also write the `insights.*` observation (section 8) to this file. |
+| `--no-basis` | Markdown: leave out the small id / status / basis line under each insight. |
+
+`check` exits 1 when it finds a problem. It verifies, for every rule: required fields present;
+`status` and `group` valid; every `requires` key named in a module document's "Profile
+dimensions" section (or in the open keys of section 3); every expression parses; every threshold
+and function exists; every key an expression reads is declared in `requires`; every symbol id
+(also those reachable through `symbols_from` tables) exists in `modules/symbols/lexicon`; every
+lookup table exists; every timing window is a known kind; every `docs/...` file the basis cites
+exists; every undefined threshold names who defines it.
+
+## 2. Files
+
+| File | Contents |
+|---|---|
+| `modules/insights/expr.py` | Condition-language tokenizer, parser and evaluator. |
+| `modules/insights/profile.py` | Snapshot loading, per-key metadata, history, Jyotish timing windows, intake manifest reader. |
+| `modules/insights/engine.py` | Rule loading, evaluation context and functions, ranking, templates, JSON / Markdown / observation output. |
+| `modules/insights/keys.py` | Profile keys parsed from the module documents; rule validation. |
+| `modules/insights/cli.py` | Command line. |
+| `modules/insights/rules/*.json` | Rules: `pas`, `qcae`, `raadsr`, `soir`, `anima_animus`, `borderline`, `jyotish`, `cross`, `writing`, `data`. |
+| `modules/insights/rules/thresholds.json` | Every named threshold (`T.name`): documented cut points, response-label anchors, engine parameters, and the values no document defines yet (`null`). |
+| `modules/insights/rules/tables.json` | Lookup tables used by templates (pole names, PAS readings, stage names, lord texts, Sade Sati texts and actions, symbol lists). |
+| `modules/insights/tests/` | unittest suite and fixtures (section 13). |
+
+## 3. Inputs
+
+**Snapshot.** Values, the observation block of each module (confidence, retake_count,
+items_answered / items_total, observed_at, and module fields such as SOI-R `aggregation` and
+`form`, Anima / Animus `polarity_range` and `polarity_feminine_high`, Borderline `value_range`,
+Jyotish `birth_time_uncertainty_min`), per-key metadata, earlier takes (`history`) and the
+Jyotish engine's `extra` block.
+
+**Keys.** Module keys are the ones the module documents list under "Profile dimensions". Keys of
+namespaces that have no module document:
+
+| Key | Named in |
+|---|---|
+| `journal.word_count`, `journal.entry_count`, `journal.span_days` | profile.schema.json, `modules.journal` |
+| `consistency.divergences` (items, modules, severity, explanation) | profile.schema.json, `modules.consistency` |
+| `intake.messages`, `intake.coverage`, `intake.chunks_total`, `intake.actors`, `intake.first_day`, `intake.last_day`, `intake.span_days` | docs/modules/intake.md 3.5 (`manifest.json`; span from the chunks' first and last day) |
+
+Keys that name inputs no module produces yet, usable only in rules marked `blocked_until`:
+`journal.content.*` (content analysis of the subject's writing), `intake.content.*` ("the
+analysis tool" of the intake document), `pas.indirect.*` (PAS indirect assessment by reading
+speeches; no scoring is specified).
+
+**Jyotish timing.** `extra.mahadashas`, `extra.antardashas_in_current_md`,
+`extra.pratyantardashas_in_current_ad` (rows of `lord`, `start`, `end`),
+`extra.saturn_transits` (rows of `phase`, `start`, `end`) and `extra.sade_sati_cycles`. Where a
+list is absent the engine falls back: the pratyantardasha window from
+`extra.current.pratyantardasha_window`; the Sade Sati phase window from the cycle that holds the
+date (marked as cycle dates); a sub-period's successor from the fixed Vimshottari order.
+
+## 4. Rule format
+
+One JSON object per rule, in a list per file.
+
+| Field | Required | Meaning |
+|---|---|---|
+| `id` | yes | Unique id. Prefix by source: `PAS-`, `QCAE-`, `RAADSR-`, `SOIR-`, `AA-`, `BL-`, `JY-`, `X-` (cross-module), `JOURNAL-`, `INTAKE-`, `WRITING-`, `NEXT-`. |
+| `title` | yes | Heading shown to the subject; a template like `says` (section 5.4), so a timing title can name the time actually left. |
+| `group` | yes | `now`, `pattern`, `relationship`, `timing` or `next_step` (section 7). |
+| `modules` | yes | The modules the rule reads. Two or more (other than `insights`) makes it cross-module. |
+| `requires` | yes | Profile keys that must be present; a key ending in `.*` needs at least one key under it. A rule with an absent key is skipped and reported with the exam that supplies the key. |
+| `when` | yes | Condition (section 5). The rule fires when it is true. |
+| `when_text` | yes | The condition in words, for the catalogue. |
+| `strength` | yes | Expression giving 0–1 (clamped). A strength of 0 does not show. |
+| `says` | yes | Template (section 5.4) for the insight text. |
+| `do` | yes | List of templates: the actions. |
+| `symbols` | yes | Lexicon ids attached to the insight (may be empty). |
+| `symbols_from` | no | `[{"table": T, "key": K}]` or `[{"table": T, "expr": E}]`: more lexicon ids looked up by a value. |
+| `timing` | no | `{"window": KIND, "says": TEMPLATE, "required": BOOL}`: the timing window attached to the insight (section 9). With `required`, a rule whose window is not in the snapshot is skipped. |
+| `blocked_until` | no | `{"by", "what", "ref"}`: the rule waits for an input no module produces yet. |
+| `status` | yes | `sourced` (the reading is stated in a source the repo holds) or `proposed` (the project's own reading). |
+| `basis` | yes | Where the condition and the reading come from. |
+| `threshold_disclosure` | no | `[{"threshold": T, "aligns_with": MODULE or null, "why": TEXT}]`: the thresholds (`T.name`) this rule may name, with their number, in the text the subject reads, the module whose result the crossing aligns with (null when the crossing is itself the insight), and why it matters to the reading. Section 10.1. |
+
+## 5. Condition language
+
+Infix expressions over profile keys, named thresholds and function calls; `and`, `or`, `not`,
+comparisons and `in`; arithmetic `+ - * /`.
+A key that is absent raises *missing* (the rule is skipped and the exam that unlocks it reported);
+a threshold or scale no document defines raises *undefined* (the rule is listed as blocked).
+Templates fill `{key}`, `{=expression}` and `{timing.field}` slots.
+
+### 5.1 Grammar
+
+```
+expr    := or
+or      := and ("or" and)*
+and     := not ("and" not)*
+not     := "not" not | cmp
+cmp     := sum (("==" | "!=" | "<" | "<=" | ">" | ">=" | "in" | "not in") sum)?
+sum     := prod (("+" | "-") prod)*
+prod    := unary (("*" | "/") unary)*
+unary   := "-" unary | atom
+atom    := NUMBER | 'string' | true | false | null | KEY | T.NAME | NAME "(" args ")" | "[" args "]" | "(" expr ")"
+KEY     := module.part(.part)*   (a final .* names a family of keys)
+```
+
+`and` and `or` short-circuit, so `has(x) and x > 3` is safe when `x` is absent.
+
+### 5.2 Thresholds
+
+`T.name` reads `rules/thresholds.json`. Each entry has `value`, `kind` (`documented`, `anchor`,
+`engine`, `undefined`), `meaning` and `basis`; an `undefined` entry has `value: null`,
+`defined_by` (the module whose document must define it) and `ref`. A rule whose `when` or
+`strength` names a `null` threshold is **blocked until defined**: it is not evaluated, and it is
+listed in the output's `blocked` with the module that must define the value. When the module
+defines it, filling in `value` turns the rule on.
+
+| Kind | Examples |
+|---|---|
+| documented | RAADS-R subscale cuts 31 / 15 / 4 / 16, total 65; ASD-group means; DSM five-or-more rule |
+| anchor | QCAE mean item 3 ("slightly agree") and 2 ("slightly disagree") as high and low |
+| engine | "ends soon" 30 days, retake after 180 days, 50,000 journal words as a full corpus (section 12) |
+| undefined | Borderline coordinate, criterion, Bollas, feature, state and axis highs; Anima / Animus stage flatness, polarity gap sizes, SL-TDI low; SOI-R norms; QCAE perspective-taking instability; observation confidence low; PAS indirect scoring |
+
+### 5.3 Functions
+
+Functions marked *key* take key names, not values.
+
+| Function | Returns |
+|---|---|
+| `has(k)` *key* | Key present. |
+| `frac(k)` *key* | Value as a fraction of its range: documented range (QCAE, RAADS-R), SOI-R scale from `aggregation` and `form`, Borderline `value_range`, Anima / Animus `polarity_range` / `type_range`. Undefined otherwise. |
+| `span(k)` *key* | Width of that range. |
+| `item_mean(k)` *key* | Score divided by the documented item count (QCAE, RAADS-R). |
+| `soir_item(k)`, `soir_frac(k)` *key* | SOI-R facet on the item scale; as a fraction of it. Undefined without `aggregation` and `form`. |
+| `prev(k)`, `delta(k)` *key* | Value in the latest earlier take; current minus that. Missing without history. |
+| `conf(k)`, `retakes(k)`, `age_days(k)` *key* | Observation confidence, retake count, days since `observed_at`. |
+| `top_key(f.*)`, `top_value(f.*)`, `second_value(f.*)` *key* | Name and value of the highest key in a family; the second-highest value. |
+| `ramp(x, a, b)`, `clamp(x, lo, hi)`, `if(c, a, b)`, `abs`, `min`, `max`, `mean`, `round(x, n)`, `len`, `pct(x)`, `cat(...)`, `join(list)` | Arithmetic and text helpers. `ramp` is 0 at `a`, 1 at `b`, linear between. |
+| `lookup(table, value)` | Entry of a `tables.json` table. |
+| `argmax(x1, ...)`, `share_max(...)` | 1-based index of the largest; largest as a share of the sum. |
+| `meta(module, field)`, `has_meta(module, field)`, `asof()` | Observation fields; the as-of date. |
+| `pole(sym)`, `plus(sym)`, `comp(sym)`, `ds_band(sym)` | PAS: pole letter; whether `+`; `u`/`c` without `+`; Digit Symbol band (chart `l+ l m h h+` and prose `u+ u c c+` to `very_low` … `very_high`). |
+| `pas_basic()`, `pas_cluster()`, `pas_appear(dim)`, `pas_dims(kind)` | PAS Basic code (`EcFuAc`), convergent cluster (`ifu`), pole a dimension appears as (the opposite when compensated), dimensions that are `compensated`, `uncompensated`, `modified`, `unmodified`, `unmodified_plus`, `repression` (`X+` with `c+`) or `late_surface` (uncompensated, modified). |
+| `stage_top(fig)`, `stage_share(fig)`, `stage_top_prev(fig)`, `type_frac(mode)`, `polarity_dir()`, `polarity_span()` | Anima / Animus: highest stage, its share, previous highest stage, SL-TDI mode as fraction of `type_range`, which way the self rating lies from the observer's (needs `polarity_feminine_high`), polarity scale width. |
+| `feeds_with_state(s)` | Borderline feed ids in state `on`, `fixed` or `off`. |
+| `divergences()`, `unexplained()`, `div_items(list)` | Consistency divergences; those without an explanation; their items as text. |
+| `days_left(kind)`, `days_to_start(kind)`, `window_next(kind)`, `has_window(kind)`, `lord_years(lord)`, `birth_shift_days()` | Jyotish windows (section 9); Vimshottari years; days the mahadasha boundaries move for the recorded birth-time uncertainty (minutes × 13.176°/day ÷ 1440 ÷ 13°20′ × lord years × 365.25). |
+| `best_exam()`, `best_exam_count()`, `second_exam()`, `incomplete()`, `taken()`, `single_takes()`, `oldest_single_module()`, `oldest_single_days()`, `min_confidence()`, `min_confidence_module()` | Data: the exam that unlocks the most skipped rules and how many; observations with unanswered items; self-report exams taken; those never retaken; the oldest of those; the lowest observation confidence. |
+
+### 5.4 Templates
+
+`title`, `says`, `do` and `timing.says` are text with slots: `{key}` (the value), `{=expression}`
+(any expression above) and `{timing.field}` of the rule's window: `start`, `end`, `next_start`
+(dates, written "1 May 2027"), `left`, `until`, `since` (exact calendar spans from the as-of date
+to the end, to the start, and from the start: "19 days", "3 months and 2 days", "1 year, 4 months
+and 2 days"), `label`, `next`, and the raw `days_left`, `days_to_start`, `years_left`. Lists join
+with commas. A slot that cannot be filled makes the rule skipped (missing key) or blocked
+(undefined), never shown half-filled. What a slot may show is limited by section 10.1.
+
+Functions for the subject's text: `agree(k)` (QCAE: the response label nearest the item mean),
+`raads(k)` (RAADS-R against cut and autistic-group mean, in words), `dur(days)` (exact span),
+`date(d)`, `minutes(n)`, `words(n)` (a number spelled out), `cap(text)`, `names(modules)`,
+`feed_names(state)`, `div_text(divergences)`, `freq(per_week)`, `count_words(n)`,
+`best_exam_name()`.
+
+## 6. Evaluation
+
+For each rule, in order:
+
+1. **Blocked until defined.** A `blocked_until` field, or a `null` threshold in `when` or
+   `strength`: listed under `blocked` (`kind: until_defined`) with `by`, `what`, `ref`.
+2. **Skipped.** A `requires` key absent: listed under `skipped` with the missing keys and the
+   exam that supplies them (`unlocked_by`). The same counts build `unlock`: for each exam, how
+   many rules it would unlock, most first.
+3. **Evaluated.** `when`, then `strength`, then the templates. A key found absent during
+   evaluation (an earlier take, a window date) skips the rule as in step 2. A scale or field the
+   observation does not record (SOI-R scoring, polarity sign convention) lists the rule as
+   blocked with `kind: runtime`.
+4. **Ranked and grouped** (sections 7 and 8).
+
+## 7. Ranking and groups
+
+```
+fidelity(key) = confidence × completeness × retake factor
+                confidence   = observation confidence (0.7 when not recorded)
+                completeness = items_answered / items_total (1 when not recorded)
+                retake factor = min(1, 0.8 + 0.1 × retake_count)
+fidelity      = geometric mean of fidelity(key) over the keys the rule read
+rank          = strength × fidelity × status weight (sourced 1.0, proposed 0.85)
+```
+
+Items are sorted by rank (then id) and placed in their group. `--top N` keeps the N
+highest-ranked across groups.
+
+| Group | Holds |
+|---|---|
+| `now` | What is active in the subject's state at this reading (Digit Symbol, the Borderline count and states, the borderline empathy signature). |
+| `pattern` | Stable structure (PAS levels and cluster, RAADS-R, the autistic empathy signature, journal volume). |
+| `relationship` | How the subject relates (QCAE, SOI-R, Anima / Animus, PAS A-U and R-F with QCAE and RAADS-R). |
+| `timing` | Running periods and transits, and readings placed inside them. |
+| `next_step` | What to take, retake, complete, revisit or add. |
+
+## 8. Profile namespace `insights.*`
+
+`--observation` writes, and `engine.observation()` returns:
+
+```json
+{"observation": {"instrument": "insights", "instrument_version": "1.0.0", "observed_at": "...",
+                 "rater": "computed", "source": "computed", "retake_count": 0, "snapshot_id": "..."},
+ "values": {
+   "insights.active":  [{"id", "group", "strength", "rank", "status", "inputs": {key: value},
+                         "text", "actions": [...], "timing": {"kind", "label", "start", "end"}}],
+   "insights.unlock":  [{"exam", "count"}],
+   "insights.blocked": ["rule id", ...]}}
+```
+
+`insights.active` is ordered by rank. `inputs` holds every profile value the rule required, so an
+insight can be traced to the answers behind it.
+
+## 9. Timing windows
+
+A rule's `timing.window` is one of `mahadasha`, `antardasha`, `pratyantardasha`,
+`sade_sati_phase`, `dhaiya`, `sade_sati_cycle`, `next_sade_sati`. The window holding the as-of
+date is attached to the insight as `timing` (`kind`, `label`, `start`, `end`, `days_left`,
+`days_to_start`, `years_left`, `next`, `next_start`, and the filled `timing.says` as `text`).
+"Soon" readings use `days_left` against the engine thresholds `window_soon_days` (30) and
+`md_end_soon_days` (730), and `days_to_start` against `next_sade_sati_soon_days` (730).
+
+## 10. JSON output and UI presentation
+
+```json
+{"engine": "insights", "version", "as_of", "snapshot_id", "subject_id", "notes": [...],
+ "summary": {"rules", "fired", "shown", "skipped_missing", "blocked_until_defined", "blocked_runtime"},
+ "groups": {"now": [ITEM], "pattern": [...], "relationship": [...], "timing": [...], "next_step": [...]},
+ "unlock": [{"exam", "count", "rules", "keys"}],
+ "skipped": [{"id", "missing", "unlocked_by"}],
+ "blocked": [{"id", "kind", "by", "what", "ref"}]}
+ITEM = {"id", "title", "group", "modules", "strength", "fidelity", "rank", "status", "inputs",
+        "text", "actions", "symbols": [{"id", "name", "means"}], "basis", "timing"?}
+```
+
+How the UI is expected to show it:
+
+- Five tabs or sections in the group order above; inside each, cards in rank order. A card shows
+  the title, the text, the actions as a checklist, and, when present, the timing line with a bar
+  from `start` to `end` marked at the as-of date.
+- Symbols appear as chips under the card; a chip opens the lexicon entry (`id`) and shows
+  `means` on hover.
+- Cross-module cards (two or more `modules`) carry the module badges, so the subject sees which
+  exams agree.
+- `strength` and `fidelity` drive the card's emphasis (size or opacity); `basis` and `inputs`
+  sit behind an expander.
+- `unlock` becomes the "What more exams would add" list, each entry linking to the exam.
+- `blocked` is a developer view: what each module still has to define.
+
+The Markdown format follows the same order: a section per group, a sub-heading per insight,
+the text, the timing line (*When:*), the actions as bullets, the vocabulary line, an optional
+`<sub>` line with id, status and basis, then "What more exams would add" (counts in words).
+
+### 10.1 Scores are not shown to the subject (owner's decision)
+
+The owner's decision, in the owner's words:
+
+> "The actual numeric score does not need to be revealed to the end user at all."
+
+refined by the owner to:
+
+> "you can give exact dates, time periods, and dasas given that these are kind of important, but
+> don't tell them what their RAADS score is for instance unless it is relevant (you exceed the X
+> point threshold, aligning with Y result from Z module...)"
+
+How the insights layer carries it out:
+
+- **Machine fields keep every number.** `inputs`, `strength`, `fidelity`, `rank`, the `timing`
+  fields, `unlock` counts and the `insights.*` observation are unchanged, for the UI and the
+  system.
+- **The subject's text (`title`, `text`, `actions`, timing line) shows no scores**: no subscale
+  sums, totals, item means, percentages, criterion counts or strengths. A magnitude is said in
+  words: the instrument's own response labels (QCAE "nearest 'slightly agree'"), "strongly",
+  "past the point the instrument treats as significant", "stands out most", "noticeably".
+- **Timing is exact**: dates, time periods, the dasha, antardasha and pratyantardasha lords with
+  their start and end dates, Sade Sati phases with their dates, and the time left ("ends on 1 May
+  2027, in 2 months").
+- **A threshold may be named with its number** where the insight is about crossing it and that
+  matters to the reading, above all where it ties to another module's result ("your Social
+  Relatedness has reached the instrument's 31-point threshold, which matches the empathy pattern
+  from your QCAE"). The subject's own score still does not appear. Each such rule declares it in
+  `threshold_disclosure`; 21 rules do (13 cross-module, aligned with QCAE, PAS, Borderline,
+  Anima / Animus or Jyotish; 8 single-module, where the crossing of a published cut is itself the
+  insight: the RAADS-R total and subscale cuts and the DSM five-or-more rule).
+- **`check` enforces it**: literal digits in user text are refused (instrument names such as
+  DSM-5-TR and ICD-11 excepted); a `{key}` slot may show only a name-valued key (the dasha lords,
+  intake actors); a `{=expression}` slot may show only words, names, table text, dates and spans,
+  or a threshold listed in the rule's `threshold_disclosure`; each disclosed threshold must be
+  used and give a reason; table texts carry no numbers. `tests/test_disclosure.py` also renders
+  every fired insight on the fixtures and samples and fails on any digit that is not a date, a
+  span or a declared threshold.
+
+## 11. Rule catalogue
+
+### 11.1 Counts
+
+174 rules: 76 sourced, 98 proposed.
+
+| Group | Rules |
+|---|---|
+| now | 23 |
+| pattern | 57 |
+| relationship | 57 |
+| timing | 15 |
+| next_step | 22 |
+
+| File | Rules | What it covers |
+|---|---|---|
+| `pas.json` | 29 | Each primitive pole; compensation, non-compensation and modification per dimension; repression, late surface, unmodified-plus, no / full compensation; Basic type and convergent cluster; undisciplined A; the five Digit Symbol bands; primitive changed between takes; later Wechsler form. |
+| `qcae.json` | 18 | High and low on each of the five subscales; the cognitive-affective split both ways; both high, both low; contagion over perspective taking; change between takes. |
+| `raadsr.json` | 9 | Total and each subscale against its cut; subscale-only; sensory without social; crossing the cut between takes; retest due. |
+| `soir.json` | 10 | Each facet gap by sign; each facet against norms (blocked); record the scoring. |
+| `anima_animus.json` | 15 | Anima and animus stage; both; divergent routing; negative and positive faces; stage moved up; flat stages, polarity gap sizes, low carrier mode (blocked); polarity direction; carrier function; observer missing. |
+| `borderline.json` | 32 | DSM five-or-more and below; strongest criterion; coordinate high (blocked) and moved; each criterion high and identity low (blocked); eight Bollas constructs, four central features, depressive state, Antagonism, all-three CPTSD (blocked); the heaviest related state; feeds off or fixed. |
+| `jyotish.json` | 12 | Running mahadasha, antardasha, pratyantardasha; same lord; each ending soon; Sade Sati phase; next Sade Sati; Dhaiya; Saturn period inside Sade Sati; birth-time shift. |
+| `cross.json` | 30 | Cross-module (below). |
+| `writing.json` | 12 | Journal volume, rhythm, sparseness, short span; chat volume and sampled export; no writing; both kinds; journal reaching before Sade Sati; journal content, chat content, PAS from writing (blocked). |
+| `data.json` | 7 | Exam that unlocks most; unfinished exams; oldest single reading; unexplained divergences; consistency check not run; Jyotish period lists missing; low confidence (blocked). |
+
+Cross-module rules (two or more exam modules): 31, the 30 of `cross.json` plus
+`X-JOURNAL-BEFORE-SADE-SATI` (journal with Jyotish). By pair: QCAE with RAADS-R 5, QCAE with PAS 5,
+QCAE with Borderline 1, SOI-R with PAS 2, SOI-R with QCAE 1, SOI-R with Borderline 1, Anima / Animus
+with Borderline 2, with consistency 1, with PAS 1, PAS with RAADS-R 3, PAS with Borderline 2,
+RAADS-R with Borderline 2, Jyotish with PAS 1, with Borderline 1, with QCAE 1, with the self-report
+retakes 1, with the journal 1.
+
+Blocked until a module defines a value: 39 (Borderline 26, Anima / Animus 4, SOI-R 4, QCAE 1,
+system confidence 1, PAS indirect scoring 1, journal content analysis 1, chat content analysis 1).
+
+### 11.2 All rules
+
+Generated by `python3 -m insights catalogue`. Status "(blocked)" marks a rule listed in 11.3.
+
+| id | group | modules | inputs | condition | status |
+|---|---|---|---|---|---|
+| AA-ANIMA-STAGE | relationship | anima_animus | `anima_animus.figure.operative`, `anima_animus.anima.stage.1`, `anima_animus.anima.stage.2`, `anima_animus.anima.stage.3`, `anima_animus.anima.stage.4` | operative figure is anima or both; reads the highest of anima.stage.1-4 | sourced |
+| AA-ANIMUS-STAGE | relationship | anima_animus | `anima_animus.figure.operative`, `anima_animus.animus.stage.1`, `anima_animus.animus.stage.2`, `anima_animus.animus.stage.3`, `anima_animus.animus.stage.4` | operative figure is animus or both; reads the highest of animus.stage.1-4 | sourced |
+| AA-BOTH | relationship | anima_animus | `anima_animus.figure.operative` | operative figure is both | proposed |
+| AA-DIVERGENT | relationship | anima_animus | `anima_animus.figure.divergent`, `anima_animus.figure.operative`, `anima_animus.figure.basis`, `anima_animus.figure.divergent_steps` | figure.divergent is true | sourced |
+| AA-FACE-NEGATIVE-ANIMUS | relationship | anima_animus | `anima_animus.animus.face`, `anima_animus.figure.operative` | animus.face is negative and the animus is operative | sourced |
+| AA-FACE-NEGATIVE-ANIMA | relationship | anima_animus | `anima_animus.anima.face`, `anima_animus.figure.operative` | anima.face is negative and the anima is operative | proposed |
+| AA-FACE-POSITIVE | relationship | anima_animus | `anima_animus.figure.operative`, `anima_animus.anima.face`, `anima_animus.animus.face` | the operative figure's face is positive | proposed |
+| AA-STAGE-MOVED-UP | now | anima_animus | `anima_animus.figure.operative`, `anima_animus.anima.stage.1`, `anima_animus.anima.stage.2`, `anima_animus.anima.stage.3`, `anima_animus.anima.stage.4`, `anima_animus.animus.stage.1`, `anima_animus.animus.stage.2`, `anima_animus.animus.stage.3`, `anima_animus.animus.stage.4` | the operative figure's highest stage is higher than in the previous take | proposed |
+| AA-STAGE-FLAT | relationship | anima_animus | `anima_animus.anima.stage.1`, `anima_animus.anima.stage.2`, `anima_animus.anima.stage.3`, `anima_animus.anima.stage.4`, `anima_animus.animus.stage.1`, `anima_animus.animus.stage.2`, `anima_animus.animus.stage.3`, `anima_animus.animus.stage.4` | both stage spreads flat or low (no range or flatness measure defined) | sourced (blocked) |
+| AA-POLARITY-DIRECTION | relationship | anima_animus | `anima_animus.polarity.self`, `anima_animus.polarity.observer`, `anima_animus.polarity.gap` | polarity.gap is not 0 (direction read with the recorded sign convention) | sourced |
+| AA-POLARITY-GAP-LARGE | relationship | anima_animus | `anima_animus.polarity.gap` | abs(polarity.gap) at or above the (undefined) large-gap value | proposed (blocked) |
+| AA-POLARITY-GAP-SMALL | relationship | anima_animus | `anima_animus.polarity.gap` | abs(polarity.gap) at or below the (undefined) small-gap value | proposed (blocked) |
+| AA-TYPE-CARRIER | pattern | anima_animus | `anima_animus.type.inferior`, `anima_animus.type.dominant`, `anima_animus.figure.operative` | type.inferior and type.dominant present | sourced |
+| AA-TYPE-CARRIER-LOW | pattern | anima_animus | `anima_animus.type.inferior`, `anima_animus.type.IS`, `anima_animus.type.ES`, `anima_animus.type.IN`, `anima_animus.type.EN`, `anima_animus.type.IT`, `anima_animus.type.ET`, `anima_animus.type.IF`, `anima_animus.type.EF` | score of the inferior mode at or below the (undefined) low value | proposed (blocked) |
+| AA-OBSERVER-MISSING | next_step | anima_animus | `anima_animus.polarity.self` | polarity.self present and polarity.observer absent | sourced |
+| BL-DSM-FIVE | now | borderline | `borderline.dsm.count` | DSM criterion count 5 or more (the DSM-5-TR five-or-more rule) | sourced |
+| BL-DSM-BELOW | pattern | borderline | `borderline.dsm.count` | DSM criterion count 1 to 4 | sourced |
+| BL-DSM-TOP | pattern | borderline | `borderline.dsm.1`, `borderline.dsm.2`, `borderline.dsm.3`, `borderline.dsm.4`, `borderline.dsm.5`, `borderline.dsm.6`, `borderline.dsm.7`, `borderline.dsm.8`, `borderline.dsm.9` | always, when the nine criterion scores are present and one is above zero | proposed |
+| BL-COORDINATE-HIGH | now | borderline | `borderline.coordinate` | borderline coordinate high (no formula or range defined) | proposed (blocked) |
+| BL-COORDINATE-CHANGED | pattern | borderline | `borderline.coordinate` | coordinate moved by at least 10% of its recorded range since the previous reading | proposed |
+| BL-DSM-1-HIGH | pattern | borderline | `borderline.dsm.1` | DSM criterion 1 severity high (no range or scoring defined) | sourced (blocked) |
+| BL-DSM-2-HIGH | pattern | borderline | `borderline.dsm.2` | DSM criterion 2 severity high (no range or scoring defined) | proposed (blocked) |
+| BL-DSM-3-HIGH | pattern | borderline | `borderline.dsm.3` | DSM criterion 3 severity high (no range or scoring defined) | sourced (blocked) |
+| BL-DSM-4-HIGH | pattern | borderline | `borderline.dsm.4` | DSM criterion 4 severity high (no range or scoring defined) | proposed (blocked) |
+| BL-DSM-5-HIGH | pattern | borderline | `borderline.dsm.5` | DSM criterion 5 severity high (no range or scoring defined) | proposed (blocked) |
+| BL-DSM-6-HIGH | pattern | borderline | `borderline.dsm.6` | DSM criterion 6 severity high (no range or scoring defined) | sourced (blocked) |
+| BL-DSM-7-HIGH | pattern | borderline | `borderline.dsm.7` | DSM criterion 7 severity high (no range or scoring defined) | proposed (blocked) |
+| BL-DSM-8-HIGH | pattern | borderline | `borderline.dsm.8` | DSM criterion 8 severity high (no range or scoring defined) | proposed (blocked) |
+| BL-DSM-9-HIGH | pattern | borderline | `borderline.dsm.9` | DSM criterion 9 severity high (no range or scoring defined) | proposed (blocked) |
+| BL-DSM-3-LOW | pattern | borderline | `borderline.dsm.3` | DSM criterion 3 (identity disturbance) low (no range or scoring defined) | proposed (blocked) |
+| BL-BOLLAS-TURBULENCE | pattern | borderline | `borderline.bollas.turbulence_as_primary_object` | Bollas construct 'Turbulence as primary object' high (no range, scoring or sub-key names defined) | proposed (blocked) |
+| BL-BOLLAS-WIDENING | pattern | borderline | `borderline.bollas.widening_gyre` | Bollas construct 'Widening gyre' high (no range, scoring or sub-key names defined) | proposed (blocked) |
+| BL-BOLLAS-MERGER-AFFLICTION | pattern | borderline | `borderline.bollas.merger_through_affliction` | Bollas construct 'Merger through affliction' high (no range, scoring or sub-key names defined) | proposed (blocked) |
+| BL-BOLLAS-FULLNESS-EMPTINESS | pattern | borderline | `borderline.bollas.fullness_and_emptiness` | Bollas construct 'Fullness and emptiness' high (no range, scoring or sub-key names defined) | proposed (blocked) |
+| BL-BOLLAS-SCREEN-SELF | pattern | borderline | `borderline.bollas.screen_objects_and_the_contractual_false_self` | Bollas construct 'Screen objects and the contractual false self' high (no range, scoring or sub-key names defined) | proposed (blocked) |
+| BL-BOLLAS-VERTIGINOUS | pattern | borderline | `borderline.bollas.vertiginous_self` | Bollas construct 'The vertiginous self' high (no range, scoring or sub-key names defined) | proposed (blocked) |
+| BL-BOLLAS-CATASTROPHE | pattern | borderline | `borderline.bollas.catastrophe_affinity` | Bollas construct 'Catastrophe affinity' high (no range, scoring or sub-key names defined) | proposed (blocked) |
+| BL-BOLLAS-RETREAT-RETURN | pattern | borderline | `borderline.bollas.retreat_and_return` | Bollas construct 'Retreat and return' high (no range, scoring or sub-key names defined) | proposed (blocked) |
+| BL-FEATURE-4 | pattern | borderline | `borderline.features.4` | PAI-BOR feature 4 (Intense moods) high (no range defined) | sourced (blocked) |
+| BL-FEATURE-1 | pattern | borderline | `borderline.features.1` | PAI-BOR feature 1 (Sudden mood shifts) high (no range defined) | sourced (blocked) |
+| BL-FEATURE-5 | pattern | borderline | `borderline.features.5` | PAI-BOR feature 5 (Chronic emptiness) high (no range defined) | sourced (blocked) |
+| BL-FEATURE-23 | pattern | borderline | `borderline.features.23` | PAI-BOR feature 23 (Reckless person) high (no range defined) | sourced (blocked) |
+| BL-STATE-DEPRESSIVE | now | borderline | `borderline.states.depressive` | depressive state weight high (no range defined) | proposed (blocked) |
+| BL-STATE-TOP | now | borderline | `borderline.states.*` | always, when related-state weights are present and one is above zero | proposed |
+| BL-AMPD-ANTAGONISM | relationship | borderline | `borderline.ampd.antagonism` | Section III Antagonism high (no range or sub-key names defined) | proposed (blocked) |
+| BL-CPTSD-ALL | now | borderline | `borderline.cptsd.affect_regulation`, `borderline.cptsd.negative_self_concept`, `borderline.cptsd.relationship_difficulty` | all three CPTSD disturbances high (no range or sub-key names defined) | sourced (blocked) |
+| BL-FEED-OFF | next_step | borderline | `borderline.feeds.*` | one or more feeds recorded as off or fixed | sourced |
+| X-AUTISTIC-SIGNATURE-CONFIRMED | pattern | qcae, raadsr | `qcae.cognitive`, `qcae.affective`, `raadsr.social_relatedness` | QCAE cognitive low (mean item 2 or less) with affective intact or high, and RAADS-R Social Relatedness at or above 31 | sourced |
+| X-AUTISTIC-SIGNATURE-UNCONFIRMED | pattern | qcae, raadsr | `qcae.cognitive`, `qcae.affective`, `raadsr.social_relatedness` | QCAE cognitive low with affective intact or high, and RAADS-R Social Relatedness below 31 | sourced |
+| X-SOCIAL-COST-NOT-READING | pattern | qcae, raadsr | `qcae.cognitive`, `raadsr.social_relatedness` | QCAE cognitive high (mean item 3 or more) and RAADS-R Social Relatedness at or above 31 | proposed |
+| X-PT-LOW-SR | relationship | qcae, raadsr | `qcae.perspective_taking`, `raadsr.social_relatedness` | QCAE Perspective Taking low and RAADS-R Social Relatedness at or above 31 | sourced |
+| X-SPLIT-COG-PAS-R | relationship | qcae, pas | `qcae.cognitive`, `qcae.affective`, `pas.rf.primitive`, `pas.rf.compensation` | QCAE cognitive high and affective low, and PAS R-F appears Regulated (R primitive uncompensated, or F compensated) | proposed |
+| X-SPLIT-COG-PAS-F | relationship | qcae, pas | `qcae.cognitive`, `qcae.affective`, `pas.rf.primitive`, `pas.rf.compensation` | QCAE cognitive high and affective low, and PAS R-F primitive F | proposed |
+| X-CONTAGION-PAS-F | relationship | qcae, pas | `qcae.emotion_contagion`, `pas.rf.primitive` | QCAE Emotion Contagion high and PAS R-F primitive F | proposed |
+| X-CONTAGION-LOW-PAS-R | relationship | qcae, pas | `qcae.emotion_contagion`, `pas.rf.primitive`, `pas.rf.compensation` | QCAE Emotion Contagion low and PAS R-F primitive R, uncompensated | proposed |
+| X-BORDERLINE-EMPATHY-SIGNATURE | now | qcae, borderline | `qcae.emotion_contagion`, `qcae.perspective_taking`, `borderline.dsm.count` | QCAE Emotion Contagion high, Perspective Taking low, and DSM criterion count 5 or more | sourced |
+| X-DESIRE-HELD-PAS-COMP | relationship | soir, pas | `soir.desire`, `soir.behavior`, `pas.ei.primitive`, `pas.ei.compensation`, `pas.ei.modification`, `pas.rf.primitive`, `pas.rf.compensation`, `pas.rf.modification`, `pas.au.primitive`, `pas.au.compensation`, `pas.au.modification` | SOI-R Desire above Behavior and at least one PAS dimension compensated | proposed |
+| X-BEHAVIOR-AHEAD-DS-EXTREME | now | soir, pas | `soir.desire`, `soir.behavior`, `pas.digit_symbol` | SOI-R Behavior above Desire and PAS Digit Symbol extreme (u+/l+ or c+/h+) | sourced |
+| X-BEHAVIOR-AHEAD-CONTAGION | relationship | soir, qcae | `soir.desire`, `soir.behavior`, `qcae.emotion_contagion` | SOI-R Behavior above Desire and QCAE Emotion Contagion high | proposed |
+| X-BEHAVIOR-AHEAD-CRITERION-4 | now | soir, borderline | `soir.desire`, `soir.behavior`, `borderline.dsm.1`, `borderline.dsm.2`, `borderline.dsm.3`, `borderline.dsm.4`, `borderline.dsm.5`, `borderline.dsm.6`, `borderline.dsm.7`, `borderline.dsm.8`, `borderline.dsm.9` | SOI-R Behavior above Desire and DSM criterion 4 (impulsivity) the highest of the nine | sourced |
+| X-POLARITY-GAP-DIVERGENCES | next_step | anima_animus, consistency | `anima_animus.polarity.gap`, `consistency.divergences` | AACS self and observer ratings differ and at least one cross-exam divergence has no explanation | proposed |
+| X-NEGATIVE-FACE-CRITERIA | relationship | anima_animus, borderline | `anima_animus.figure.operative`, `anima_animus.anima.face`, `anima_animus.animus.face`, `borderline.dsm.count` | operative figure shows its negative face, and DSM criterion count 5 or more | sourced |
+| X-DIVERGENT-FIGURE-RELATIONSHIPS | relationship | anima_animus, borderline | `anima_animus.figure.divergent`, `borderline.dsm.1`, `borderline.dsm.2`, `borderline.dsm.3`, `borderline.dsm.4`, `borderline.dsm.5`, `borderline.dsm.6`, `borderline.dsm.7`, `borderline.dsm.8`, `borderline.dsm.9` | figure answers diverge across steps, and DSM criterion 2 or 3 is the highest of the nine | proposed |
+| X-SLTDI-PAS-EI | pattern | anima_animus, pas | `anima_animus.type.dominant`, `pas.ei.primitive`, `pas.ei.compensation` | SL-TDI dominant attitude differs from PAS E-I as it appears (primitive, or its opposite if compensated) | proposed |
+| X-DS-LOW-SADE-SATI | timing | pas, jyotish | `pas.digit_symbol`, `jyotish.sade_sati_phase` | PAS Digit Symbol low or very low, during any Sade Sati phase | proposed |
+| X-CRITERIA-IN-SADE-SATI | timing | borderline, jyotish | `borderline.dsm.count`, `jyotish.sade_sati_phase` | DSM criterion count 5 or more, during any Sade Sati phase | sourced |
+| X-BORDERLINE-OR-AUTISTIC-SOCIAL | pattern | borderline, raadsr | `borderline.dsm.count`, `raadsr.social_relatedness` | at least one DSM criterion counts, and RAADS-R Social Relatedness at or above 31 | sourced |
+| X-BORDERLINE-OR-SENSORY | pattern | borderline, raadsr | `borderline.dsm.count`, `raadsr.sensory_motor` | at least one DSM criterion counts, and RAADS-R Sensory Motor at or above 16 | sourced |
+| X-PAS-U-SOCIAL | relationship | pas, raadsr | `pas.au.primitive`, `pas.au.compensation`, `raadsr.social_relatedness` | PAS A-U appears role-Uniform and RAADS-R Social Relatedness at or above 31 | proposed |
+| X-PAS-I-SOCIAL | relationship | pas, raadsr | `pas.ei.primitive`, `pas.ei.compensation`, `raadsr.social_relatedness` | PAS E-I primitive I, uncompensated, and RAADS-R Social Relatedness at or above 31 | proposed |
+| X-PAS-A-PT-HIGH | relationship | pas, qcae | `pas.au.primitive`, `pas.au.compensation`, `qcae.perspective_taking` | PAS A-U appears role-Adaptive and QCAE Perspective Taking high | proposed |
+| X-CI-PAS-R | pattern | raadsr, pas | `raadsr.circumscribed_interests`, `pas.rf.primitive` | RAADS-R Circumscribed Interests at or above 15 and PAS R-F primitive R | proposed |
+| X-LANGUAGE-PT-LOW | relationship | raadsr, qcae | `raadsr.language`, `qcae.perspective_taking` | RAADS-R Language at or above 4 and QCAE Perspective Taking low | proposed |
+| X-REPRESSION-CRITERIA | now | pas, borderline | `pas.ei.primitive`, `pas.ei.compensation`, `pas.ei.modification`, `pas.rf.primitive`, `pas.rf.compensation`, `pas.rf.modification`, `pas.au.primitive`, `pas.au.compensation`, `pas.au.modification`, `borderline.dsm.count` | a PAS dimension with a strong primitive and intense compensation (repression), and at least one DSM criterion | sourced |
+| X-DS-EXTREME-MOOD | now | pas, borderline | `pas.digit_symbol`, `borderline.dsm.1`, `borderline.dsm.2`, `borderline.dsm.3`, `borderline.dsm.4`, `borderline.dsm.5`, `borderline.dsm.6`, `borderline.dsm.7`, `borderline.dsm.8`, `borderline.dsm.9` | PAS Digit Symbol extreme and DSM criterion 6 (affective instability) the highest of the nine | sourced |
+| X-RETAKE-AFTER-PERIOD-CHANGE | next_step | jyotish, pas, qcae, raadsr, soir, anima_animus | `jyotish.antardasha` | antardasha ends within 30 days and at least one self-report exam has been taken only once | proposed |
+| X-SATURN-SPLIT-COG | timing | jyotish, qcae | `jyotish.mahadasha`, `qcae.cognitive`, `qcae.affective` | Saturn mahadasha and QCAE cognitive high with affective low | proposed |
+| NEXT-EXAM | next_step | insights | none | some rule is waiting on an exam not yet taken | proposed |
+| NEXT-INCOMPLETE | next_step | insights | none | an observation records fewer items answered than items total | proposed |
+| NEXT-RETAKE | next_step | insights | none | a self-report exam taken once, 180 or more days ago | proposed |
+| NEXT-DIVERGENCES | next_step | consistency | `consistency.divergences` | at least one cross-exam divergence without an explanation | sourced |
+| NEXT-CONSISTENCY-RUN | next_step | consistency | none | two or more self-report exams and no consistency check | sourced |
+| NEXT-JYOTISH-PERIODS | next_step | jyotish | `jyotish.mahadasha`, `jyotish.antardasha` | Jyotish present but its extra lacks the antardasha list | proposed |
+| NEXT-CONFIDENCE-LOW | next_step | insights | none | an observation's confidence low (no formula or range defined) | proposed (blocked) |
+| JY-MD | timing | jyotish | `jyotish.mahadasha` | always, when the mahadasha is known | sourced |
+| JY-AD | timing | jyotish | `jyotish.mahadasha`, `jyotish.antardasha` | antardasha lord differs from the mahadasha lord | sourced |
+| JY-MD-AD-SAME | timing | jyotish | `jyotish.mahadasha`, `jyotish.antardasha` | antardasha lord equals mahadasha lord (the first sub-period of a mahadasha) | sourced |
+| JY-PD | timing | jyotish | `jyotish.pratyantardasha`, `jyotish.antardasha` | always, when the pratyantardasha is known | sourced |
+| JY-AD-ENDS-SOON | timing | jyotish | `jyotish.antardasha` | the running antardasha ends within 30 days | proposed |
+| JY-PD-ENDS-SOON | timing | jyotish | `jyotish.pratyantardasha` | the running pratyantardasha ends within 30 days | proposed |
+| JY-MD-ENDS | timing | jyotish | `jyotish.mahadasha` | the running mahadasha ends within 730 days | proposed |
+| JY-SS-PHASE | timing | jyotish | `jyotish.sade_sati_phase` | Saturn in the 12th, 1st or 2nd sign from the natal Moon | proposed |
+| JY-SS-NEXT | timing | jyotish | `jyotish.sade_sati_phase` | not in Sade Sati, and the next cycle starts within 730 days | proposed |
+| JY-DHAIYA | timing | jyotish | `jyotish.dhaiya` | Saturn in the 4th or 8th sign from the natal Moon | proposed |
+| JY-SATURN-DOUBLE | timing | jyotish | `jyotish.mahadasha`, `jyotish.sade_sati_phase` | Saturn mahadasha and any Sade Sati phase | proposed |
+| JY-BIRTH-TIME | next_step | jyotish | `jyotish.mahadasha` | birth-time uncertainty shifts the mahadasha boundaries by 7 days or more | proposed |
+| PAS-EI-E | pattern | pas | `pas.ei.primitive` | pas.ei.primitive is E or E+ | sourced |
+| PAS-EI-I | pattern | pas | `pas.ei.primitive` | pas.ei.primitive is I or I+ | sourced |
+| PAS-RF-R | pattern | pas | `pas.rf.primitive` | pas.rf.primitive is R or R+ | sourced |
+| PAS-RF-F | pattern | pas | `pas.rf.primitive` | pas.rf.primitive is F or F+ | sourced |
+| PAS-AU-A | relationship | pas | `pas.au.primitive` | pas.au.primitive is A or A+ | sourced |
+| PAS-AU-U | relationship | pas | `pas.au.primitive` | pas.au.primitive is U or U+ | sourced |
+| PAS-EI-COMP | pattern | pas | `pas.ei.primitive`, `pas.ei.compensation` | pas.ei.compensation is c or c+ | sourced |
+| PAS-RF-COMP | pattern | pas | `pas.rf.primitive`, `pas.rf.compensation` | pas.rf.compensation is c or c+ | sourced |
+| PAS-AU-COMP | relationship | pas | `pas.au.primitive`, `pas.au.compensation` | pas.au.compensation is c or c+ | sourced |
+| PAS-EI-UNCOMP | pattern | pas | `pas.ei.primitive`, `pas.ei.compensation` | pas.ei.compensation is u or u+ | sourced |
+| PAS-RF-UNCOMP | pattern | pas | `pas.rf.primitive`, `pas.rf.compensation` | pas.rf.compensation is u or u+ | sourced |
+| PAS-AU-UNCOMP | relationship | pas | `pas.au.primitive`, `pas.au.compensation` | pas.au.compensation is u or u+ | sourced |
+| PAS-EI-MOD | pattern | pas | `pas.ei.primitive`, `pas.ei.modification` | pas.ei.modification is c or c+ | sourced |
+| PAS-RF-MOD | pattern | pas | `pas.rf.primitive`, `pas.rf.modification` | pas.rf.modification is c or c+ | sourced |
+| PAS-AU-MOD | relationship | pas | `pas.au.primitive`, `pas.au.modification` | pas.au.modification is c or c+ | sourced |
+| PAS-MOD-UPLUS | pattern | pas | `pas.ei.primitive`, `pas.ei.compensation`, `pas.ei.modification`, `pas.rf.primitive`, `pas.rf.compensation`, `pas.rf.modification`, `pas.au.primitive`, `pas.au.compensation`, `pas.au.modification` | any of pas.ei/rf/au.modification is u+ | sourced |
+| PAS-LATE-SURFACE | now | pas | `pas.ei.primitive`, `pas.ei.compensation`, `pas.ei.modification`, `pas.rf.primitive`, `pas.rf.compensation`, `pas.rf.modification`, `pas.au.primitive`, `pas.au.compensation`, `pas.au.modification` | on some dimension compensation is u/u+ and modification is c/c+ | sourced |
+| PAS-REPRESSION | now | pas | `pas.ei.primitive`, `pas.ei.compensation`, `pas.ei.modification`, `pas.rf.primitive`, `pas.rf.compensation`, `pas.rf.modification`, `pas.au.primitive`, `pas.au.compensation`, `pas.au.modification` | on some dimension the primitive carries + and compensation is c+ | sourced |
+| PAS-COMP-NONE | pattern | pas | `pas.ei.primitive`, `pas.ei.compensation`, `pas.ei.modification`, `pas.rf.primitive`, `pas.rf.compensation`, `pas.rf.modification`, `pas.au.primitive`, `pas.au.compensation`, `pas.au.modification` | all three compensations and all three modifications are u or u+ | sourced |
+| PAS-COMP-MAX | pattern | pas | `pas.ei.primitive`, `pas.ei.compensation`, `pas.ei.modification`, `pas.rf.primitive`, `pas.rf.compensation`, `pas.rf.modification`, `pas.au.primitive`, `pas.au.compensation`, `pas.au.modification` | all three compensations and all three modifications are c or c+ | sourced |
+| PAS-BASIC-CLUSTER | pattern | pas | `pas.ei.primitive`, `pas.ei.compensation`, `pas.rf.primitive`, `pas.rf.compensation`, `pas.au.primitive`, `pas.au.compensation` | all three primitives and compensations present | sourced |
+| PAS-A-UNDISCIPLINED | relationship | pas | `pas.au.primitive`, `pas.au.compensation`, `pas.au.modification` | pas.au is A+ u+ u+ | sourced |
+| PAS-DS-VERY-LOW | now | pas | `pas.digit_symbol` | pas.digit_symbol is l+ (chart) or u+ (prose) | sourced |
+| PAS-DS-LOW | now | pas | `pas.digit_symbol` | pas.digit_symbol is l (chart) or u (prose) | sourced |
+| PAS-DS-MODERATE | now | pas | `pas.digit_symbol` | pas.digit_symbol is m (chart) or c (prose) | sourced |
+| PAS-DS-HIGH | now | pas | `pas.digit_symbol` | pas.digit_symbol is h | sourced |
+| PAS-DS-VERY-HIGH | now | pas | `pas.digit_symbol` | pas.digit_symbol is h+ (chart) or c+ (prose) | sourced |
+| PAS-PRIMITIVE-CHANGED | next_step | pas | `pas.ei.primitive`, `pas.rf.primitive`, `pas.au.primitive` | a primitive pole differs from the previous PAS take | sourced |
+| PAS-FORM-LATER | next_step | pas | `pas.ei.primitive` | the PAS observation's test_form is 'later' | sourced |
+| QCAE-PT-HIGH | relationship | qcae | `qcae.perspective_taking` | Perspective Taking items average 3 (Slightly agree) or more | proposed |
+| QCAE-PT-LOW | relationship | qcae | `qcae.perspective_taking` | Perspective Taking items average 2 (Slightly disagree) or less | proposed |
+| QCAE-OS-HIGH | relationship | qcae | `qcae.online_simulation` | Online Simulation items average 3 or more | proposed |
+| QCAE-OS-LOW | relationship | qcae | `qcae.online_simulation` | Online Simulation items average 2 or less | proposed |
+| QCAE-EC-HIGH | now | qcae | `qcae.emotion_contagion` | Emotion Contagion items average 3 or more | proposed |
+| QCAE-EC-LOW | relationship | qcae | `qcae.emotion_contagion` | Emotion Contagion items average 2 or less | proposed |
+| QCAE-PER-HIGH | pattern | qcae | `qcae.peripheral_responsivity` | Peripheral Responsivity items average 3 or more | proposed |
+| QCAE-PER-LOW | relationship | qcae | `qcae.peripheral_responsivity` | Peripheral Responsivity items average 2 or less | proposed |
+| QCAE-PROX-HIGH | relationship | qcae | `qcae.proximal_responsivity` | Proximal Responsivity items average 3 or more | proposed |
+| QCAE-PROX-LOW | relationship | qcae | `qcae.proximal_responsivity` | Proximal Responsivity items average 2 or less | proposed |
+| QCAE-SPLIT-COG | relationship | qcae | `qcae.cognitive`, `qcae.affective` | cognitive items average 3 or more and affective items 2 or less | proposed |
+| QCAE-SPLIT-AFF | relationship | qcae | `qcae.cognitive`, `qcae.affective` | affective items average 3 or more and cognitive items 2 or less | proposed |
+| QCAE-BOTH-HIGH | relationship | qcae | `qcae.cognitive`, `qcae.affective` | cognitive and affective items both average 3 or more | proposed |
+| QCAE-BOTH-LOW | relationship | qcae | `qcae.cognitive`, `qcae.affective` | cognitive and affective items both average 2 or less | proposed |
+| QCAE-CONTAGION-OVER-PT | relationship | qcae | `qcae.emotion_contagion`, `qcae.perspective_taking` | Emotion Contagion items average 3 or more and Perspective Taking items 2 or less | proposed |
+| QCAE-CONTAGION-UNSTABLE-PT | relationship | qcae | `qcae.emotion_contagion`, `qcae.perspective_taking` | Emotion Contagion items average 3 or more and Perspective Taking varies between takes by the (undefined) instability amount | proposed (blocked) |
+| QCAE-CHANGE-AFF | now | qcae | `qcae.affective` | affective empathy moved by at least 10% of its range since the previous take | proposed |
+| QCAE-CHANGE-COG | now | qcae | `qcae.cognitive` | cognitive empathy moved by at least 10% of its range since the previous take | proposed |
+| RAADSR-TOTAL | pattern | raadsr | `raadsr.total` | raadsr.total >= 65 | sourced |
+| RAADSR-SR | relationship | raadsr | `raadsr.social_relatedness` | raadsr.social_relatedness >= 31 | sourced |
+| RAADSR-CI | pattern | raadsr | `raadsr.circumscribed_interests` | raadsr.circumscribed_interests >= 15 | sourced |
+| RAADSR-LANG | relationship | raadsr | `raadsr.language` | raadsr.language >= 4 | sourced |
+| RAADSR-SM | now | raadsr | `raadsr.sensory_motor` | raadsr.sensory_motor >= 16 | sourced |
+| RAADSR-SUBSCALE-ONLY | pattern | raadsr | `raadsr.total`, `raadsr.social_relatedness`, `raadsr.circumscribed_interests`, `raadsr.language`, `raadsr.sensory_motor` | total below 65 and at least one subscale at or above its cut point | sourced |
+| RAADSR-SENSORY-WITHOUT-SOCIAL | now | raadsr | `raadsr.sensory_motor`, `raadsr.social_relatedness` | sensory_motor >= 16 and social_relatedness < 31 | proposed |
+| RAADSR-CROSSED-CUT | next_step | raadsr | `raadsr.total` | raadsr.total and the previous take fall on different sides of 65 | sourced |
+| RAADSR-RETEST-DUE | next_step | raadsr | `raadsr.total` | RAADS-R taken once, at least 365 days ago | sourced |
+| SOIR-DESIRE-OVER-BEHAVIOR | relationship | soir | `soir.desire`, `soir.behavior` | soir.desire > soir.behavior | proposed |
+| SOIR-BEHAVIOR-OVER-DESIRE | relationship | soir | `soir.desire`, `soir.behavior` | soir.behavior > soir.desire | proposed |
+| SOIR-DESIRE-OVER-ATTITUDE | relationship | soir | `soir.desire`, `soir.attitude` | soir.desire > soir.attitude | proposed |
+| SOIR-BEHAVIOR-OVER-ATTITUDE | relationship | soir | `soir.behavior`, `soir.attitude` | soir.behavior > soir.attitude | proposed |
+| SOIR-ATTITUDE-OVER-BEHAVIOR | relationship | soir | `soir.behavior`, `soir.attitude` | soir.attitude > soir.behavior | proposed |
+| SOIR-BEHAVIOR-NORM | relationship | soir | `soir.behavior` | Behavior above the norm (norms not reproduced) | proposed (blocked) |
+| SOIR-ATTITUDE-NORM | relationship | soir | `soir.attitude` | Attitude above the norm (norms not reproduced) | proposed (blocked) |
+| SOIR-DESIRE-NORM | relationship | soir | `soir.desire` | Desire above the norm (norms not reproduced) | proposed (blocked) |
+| SOIR-GLOBAL-NORM | relationship | soir | `soir.global` | Global above the norm (norms not reproduced) | proposed (blocked) |
+| SOIR-RECORD-SCORING | next_step | soir | `soir.desire` | the SOI-R observation lacks aggregation or form | sourced |
+| JOURNAL-VOLUME | pattern | journal | `journal.word_count`, `journal.entry_count`, `journal.span_days` | journal word count above zero | proposed |
+| JOURNAL-RHYTHM | pattern | journal | `journal.word_count`, `journal.entry_count`, `journal.span_days` | at least one entry a week on average over the span | proposed |
+| JOURNAL-SPARSE | next_step | journal | `journal.word_count`, `journal.entry_count`, `journal.span_days` | fewer than one entry a week on average over the span | proposed |
+| JOURNAL-SHORT-SPAN | next_step | journal | `journal.span_days` | journal span under 180 days | proposed |
+| JOURNAL-CONTENT | pattern | journal | `journal.content.*` | when journal content analysis exists | proposed (blocked) |
+| INTAKE-VOLUME | pattern | intake | `intake.messages`, `intake.actors`, `intake.span_days` | chat intake export with messages | proposed |
+| INTAKE-SAMPLE | next_step | intake | `intake.coverage` | manifest coverage is sample | sourced |
+| INTAKE-CONTENT | relationship | intake | `intake.content.*` | when chat content analysis exists | proposed (blocked) |
+| PAS-INDIRECT | pattern | pas, journal, intake | `pas.indirect.*` | when an indirect PAS scoring exists | proposed (blocked) |
+| WRITING-NONE | next_step | journal, intake | none | no journal and no chat intake | proposed |
+| WRITING-BOTH | next_step | journal, intake | `journal.word_count`, `intake.messages` | both journal and chat intake present | proposed |
+| X-JOURNAL-BEFORE-SADE-SATI | timing | journal, jyotish | `journal.span_days`, `jyotish.sade_sati_phase` | in Sade Sati, and the journal span is longer than the time since the cycle began | proposed |
+
+### 11.3 Rules blocked until a module defines a value
+
+Generated by `python3 -m insights catalogue --blocked`. Each rule is written against the named
+value; it runs once the module's document defines the value and `rules/thresholds.json` carries
+it (or, for `blocked_until`, once the input exists). The items match docs/index/dimensions.md
+section 6.
+
+| id | blocked by | value needed |
+|---|---|---|
+| AA-STAGE-FLAT | Anima / Animus: no stage item bank, scoring rule or range | T.aa_stage_flat: a stage spread that is flat or low (figure not yet differentiated) |
+| AA-POLARITY-GAP-LARGE | Anima / Animus: AACS items, norms, range and sign convention not in hand | T.aa_polarity_gap_large: a large self-observer polarity gap (projection signal) |
+| AA-POLARITY-GAP-SMALL | Anima / Animus: AACS range and norms not in hand | T.aa_polarity_gap_small: a small self-observer polarity gap |
+| AA-TYPE-CARRIER-LOW | Anima / Animus: SL-TDI item set and score range not in hand | T.aa_type_low: a low score on the inferior SL-TDI mode (carrier little developed) |
+| BL-COORDINATE-HIGH | Borderline Status: no formula, weights or range for borderline.coordinate | T.bl_coordinate_high: a high borderline coordinate |
+| BL-DSM-1-HIGH | Borderline Status: criterion severities have no range or scoring | T.bl_criterion_high: a high severity on one DSM-5-TR criterion |
+| BL-DSM-2-HIGH | Borderline Status: criterion severities have no range or scoring | T.bl_criterion_high: a high severity on one DSM-5-TR criterion |
+| BL-DSM-3-HIGH | Borderline Status: criterion severities have no range or scoring | T.bl_criterion_high: a high severity on one DSM-5-TR criterion |
+| BL-DSM-4-HIGH | Borderline Status: criterion severities have no range or scoring | T.bl_criterion_high: a high severity on one DSM-5-TR criterion |
+| BL-DSM-5-HIGH | Borderline Status: criterion severities have no range or scoring | T.bl_criterion_high: a high severity on one DSM-5-TR criterion |
+| BL-DSM-6-HIGH | Borderline Status: criterion severities have no range or scoring | T.bl_criterion_high: a high severity on one DSM-5-TR criterion |
+| BL-DSM-7-HIGH | Borderline Status: criterion severities have no range or scoring | T.bl_criterion_high: a high severity on one DSM-5-TR criterion |
+| BL-DSM-8-HIGH | Borderline Status: criterion severities have no range or scoring | T.bl_criterion_high: a high severity on one DSM-5-TR criterion |
+| BL-DSM-9-HIGH | Borderline Status: criterion severities have no range or scoring | T.bl_criterion_high: a high severity on one DSM-5-TR criterion |
+| BL-DSM-3-LOW | Borderline Status: criterion severities have no range or scoring | T.bl_criterion_low: a low severity on one DSM-5-TR criterion |
+| BL-BOLLAS-TURBULENCE | Borderline Status: Bollas vector has no range, scoring or sub-key names | T.bl_bollas_high: a high value on one Bollas construct |
+| BL-BOLLAS-WIDENING | Borderline Status: Bollas vector has no range, scoring or sub-key names | T.bl_bollas_high: a high value on one Bollas construct |
+| BL-BOLLAS-MERGER-AFFLICTION | Borderline Status: Bollas vector has no range, scoring or sub-key names | T.bl_bollas_high: a high value on one Bollas construct |
+| BL-BOLLAS-FULLNESS-EMPTINESS | Borderline Status: Bollas vector has no range, scoring or sub-key names | T.bl_bollas_high: a high value on one Bollas construct |
+| BL-BOLLAS-SCREEN-SELF | Borderline Status: Bollas vector has no range, scoring or sub-key names | T.bl_bollas_high: a high value on one Bollas construct |
+| BL-BOLLAS-VERTIGINOUS | Borderline Status: Bollas vector has no range, scoring or sub-key names | T.bl_bollas_high: a high value on one Bollas construct |
+| BL-BOLLAS-CATASTROPHE | Borderline Status: Bollas vector has no range, scoring or sub-key names | T.bl_bollas_high: a high value on one Bollas construct |
+| BL-BOLLAS-RETREAT-RETURN | Borderline Status: Bollas vector has no range, scoring or sub-key names | T.bl_bollas_high: a high value on one Bollas construct |
+| BL-FEATURE-4 | Borderline Status: feature values have no range; PAI-BOR items are not in hand | T.bl_feature_high: a high value on one Southward & Cheavens feature |
+| BL-FEATURE-1 | Borderline Status: feature values have no range; PAI-BOR items are not in hand | T.bl_feature_high: a high value on one Southward & Cheavens feature |
+| BL-FEATURE-5 | Borderline Status: feature values have no range; PAI-BOR items are not in hand | T.bl_feature_high: a high value on one Southward & Cheavens feature |
+| BL-FEATURE-23 | Borderline Status: feature values have no range; PAI-BOR items are not in hand | T.bl_feature_high: a high value on one Southward & Cheavens feature |
+| BL-STATE-DEPRESSIVE | Borderline Status: state weights have no range | T.bl_state_high: a high weight on one related state |
+| BL-AMPD-ANTAGONISM | Borderline Status: AMPD, ICD-11 and CPTSD values have no range or sub-key names | T.bl_axis_high: a high value on an AMPD, ICD-11 or CPTSD axis |
+| BL-CPTSD-ALL | Borderline Status: AMPD, ICD-11 and CPTSD values have no range or sub-key names | T.bl_axis_high: a high value on an AMPD, ICD-11 or CPTSD axis |
+| NEXT-CONFIDENCE-LOW | System: per-observation confidence and the fidelity metric have no formula or range | T.confidence_low: a low per-observation confidence |
+| QCAE-CONTAGION-UNSTABLE-PT | QCAE: 'unstable perspective taking' has no measurement defined | T.qcae_pt_instability: unstable perspective taking |
+| SOIR-BEHAVIOR-NORM | SOI-R: norms are PDFs on the author's page, not reproduced; sum vs average not chosen | T.soir_norm: an SOI-R facet compared with the published norms |
+| SOIR-ATTITUDE-NORM | SOI-R: norms are PDFs on the author's page, not reproduced; sum vs average not chosen | T.soir_norm: an SOI-R facet compared with the published norms |
+| SOIR-DESIRE-NORM | SOI-R: norms are PDFs on the author's page, not reproduced; sum vs average not chosen | T.soir_norm: an SOI-R facet compared with the published norms |
+| SOIR-GLOBAL-NORM | SOI-R: norms are PDFs on the author's page, not reproduced; sum vs average not chosen | T.soir_norm: an SOI-R facet compared with the published norms |
+| JOURNAL-CONTENT | Journal content analysis | journal.content.*: no module reads the content of the subject's writing |
+| INTAKE-CONTENT | Chat intake analysis | intake.content.*: 'the analysis tool' is named in the intake document and not built |
+| PAS-INDIRECT | PAS | pas.indirect.*: indirect assessment ('reading speeches') has no scoring specified |
+
+Rules can also be blocked at run time (`kind: runtime`) when an observation does not record a
+field the reading needs: SOI-R `aggregation` and `form` (all `soir_frac` strengths), Anima /
+Animus `polarity_feminine_high` (polarity direction) and `polarity_range`, Borderline
+`value_range` (coordinate change).
+
+## 12. Tuning
+
+| Name | File:line | Current value | Effect |
+|---|---|---|---|
+| DEFAULT_CONFIDENCE | modules/insights/engine.py:19 | 0.7 | Key fidelity when an observation records no confidence. |
+| RETAKE_BASE | modules/insights/engine.py:20 | 0.8 | Retake factor of a first take; lower favours retaken exams more. |
+| RETAKE_STEP | modules/insights/engine.py:21 | 0.1 | Added per earlier take (capped at 1). |
+| STATUS_WEIGHT | modules/insights/engine.py:22 | sourced 1.0, proposed 0.85 | How much a proposed reading ranks below a sourced one of equal strength. |
+| MOON_DEG_PER_MIN | modules/insights/engine.py:26 | 13.176 / 1440 | Lunar motion used for the birth-time shift. |
+| unlock list length | modules/insights/engine.py:902 | 6 | Exams listed under "What more exams would add" in Markdown. |
+| window_soon_days | modules/insights/rules/thresholds.json:204 | 30 | A sub-period "ends soon" (JY-AD-ENDS-SOON, JY-PD-ENDS-SOON, X-RETAKE-AFTER-PERIOD-CHANGE). |
+| md_end_soon_days | modules/insights/rules/thresholds.json:258 | 730 | A mahadasha is "in its last two years" (JY-MD-ENDS). |
+| next_sade_sati_soon_days | modules/insights/rules/thresholds.json:210 | 730 | Next Sade Sati announced (JY-SS-NEXT). |
+| retake_days_default | modules/insights/rules/thresholds.json:216 | 180 | A single reading this old is due for a retake (NEXT-RETAKE). |
+| raadsr_retest_days | modules/insights/rules/thresholds.json:68 | 365 | RAADS-R retest due (RAADSR-RETEST-DUE). |
+| change_min_frac | modules/insights/rules/thresholds.json:222 | 0.1 | Change between takes, as a share of the range, that counts as a move (QCAE-CHANGE-*, BL-COORDINATE-CHANGED). |
+| journal_words_full | modules/insights/rules/thresholds.json:228 | 50000 | Journal words counted as a full corpus (JOURNAL-VOLUME strength and text). |
+| journal_span_short | modules/insights/rules/thresholds.json:234 | 180 | Journal span below which JOURNAL-SHORT-SPAN fires. |
+| journal_weekly | modules/insights/rules/thresholds.json:240 | 1/7 | Entries per day separating JOURNAL-RHYTHM from JOURNAL-SPARSE. |
+| intake_messages_full | modules/insights/rules/thresholds.json:246 | 20000 | Messages counted as a full chat record (INTAKE-VOLUME strength). |
+| birth_shift_days_notable | modules/insights/rules/thresholds.json:252 | 7 | Birth-time shift of the mahadasha boundaries that triggers JY-BIRTH-TIME. |
+| qcae_item_high | modules/insights/rules/thresholds.json:74 | 3.0 | QCAE mean item counted as high ("slightly agree"). |
+| qcae_item_low | modules/insights/rules/thresholds.json:80 | 2.0 | QCAE mean item counted as low ("slightly disagree"). |
+| rule strengths | modules/insights/rules/*.json, `strength` | per rule | Order of insights inside a group. |
+
+Documented values (RAADS-R cuts and means, the DSM five-or-more rule) are in the same file with
+`kind: documented`; they follow their module documents, not tuning.
+
+## 13. Tests
+
+```
+cd modules && python3 -m unittest discover -s insights/tests -t .
+```
+
+| File | Covers |
+|---|---|
+| `test_expr.py` | Precedence, `in`, parse errors, unknown functions, key and threshold discovery; missing keys, null thresholds, short-circuiting, item means and fractions, PAS, SOI-R and family functions. |
+| `test_engine.py` | Skipping with the unlocking exam, the unlock map and NEXT-EXAM, until-defined and runtime blocks; rank = strength × fidelity × status, fidelity from confidence / completeness / retakes, `--top`; template slots and number formatting, no open slots in any fired text; timing windows from period lists and fallbacks, `--asof` re-reading the dasha and Saturn status, window rules by date, birth-time shift; cross-module rules on the fixture; intake manifest; observation shape, lexicon symbols, CLI JSON / Markdown / observation file. |
+| `test_disclosure.py` | Section 10.1: the rule files pass; score slots, literal numbers and undeclared thresholds are refused; rendered text on the fixtures and samples carries no score; machine fields keep the numbers; timing titles match the time left; exact spans and dates. |
+| `test_rules.py` | `check` clean; at least 60 rules, unique ids; every `requires` key in a module document's key list; every symbol id in the lexicon; parseable conditions with a basis; keys read are declared; undefined thresholds name their module; cross-module share; all groups used. |
+
+Fixtures: `tests/fixtures/profile_cross.json` (every exam module, Jyotish period lists and Saturn
+transit segments, one earlier take of QCAE and of the Borderline coordinate) and
+`tests/fixtures/intake_manifest.json` (a sampled two-actor chat export). The visualizer samples
+`modules/visualizer/samples/sample_full.json` and `sample_jyotish_only.json` are also run.

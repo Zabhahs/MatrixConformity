@@ -12,15 +12,68 @@ day. A day longer than a whole chunk continues in the next chunk under the same 
 Speaker labels are neutral letters assigned at random per chunk from --seed, balanced across
 chunks; manifest.json gives each chunk's file, date range, message counts and the
 label-to-actor mapping (which is kept out of the chunk text).
+
+Journal entries and blog posts (kind "entry") render as several lines with the entry's time and
+label: a header line "[entry] <title>", then one line per paragraph. Quoted paragraphs keep their
+"> " prefix; list paragraphs give one line per item; a line break inside a paragraph is written as
+--entry-breaks (space by default). Lines after the header count as continuations (like the pieces
+of an over-long message). A paragraph longer than a chunk is cut at word boundaries.
+
+    21:40 A: [entry] A walk in the rain
+    21:40 A: First paragraph of the entry.
+    21:40 A: > A quoted paragraph (not the writer's words).
+    21:40 A: Last paragraph.
+
+The chunk header reads "# Entries, complete for ... Writers: A ..." when only entries are
+exported, and "# Conversation and entries, complete for ... Speakers: ..." when both are.
 """
 import glob
 import itertools
 import json
 import os
 import random
+import re
 from datetime import datetime, timedelta
 
+from .adapters.entries import is_quote, paragraphs
+
 WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+HEADERS = {
+    "chat": "# Conversation, complete for %s to %s. Speakers: %s. Times are local.",
+    "entries": "# Entries, complete for %s to %s. Writers: %s. Times are local.",
+    "mixed": "# Conversation and entries, complete for %s to %s. Speakers: %s. Times are local.",
+}
+ENTRY_BREAKS = {"space": " ", "slash": " / ", "pipe": " | "}
+LIST_LINE = re.compile(r"^\s*(?:[-*+]|\d{1,3}[.)])\s+")
+QUOTE_MARKS = re.compile(r"^\s{0,3}((?:>\s?)+)")
+
+
+def entry_lines(r, breaks=" "):
+    """The export lines of one entry: header, then paragraphs (see the module docstring)."""
+    info = r.get("entry") or r.get("meta") or {}
+    title = info.get("title")
+    head = "[entry]" + (" " + title if title else "")
+    if info.get("date_only"):
+        head += " (time not given)"
+    elif info.get("date_from") == "mtime":
+        head += " (date from file modification time)"
+    out = [head]
+    for p in paragraphs((r.get("text") or "").replace("\r\n", "\n")):
+        lines = [l.strip() for l in p.split("\n") if l.strip()]
+        if is_quote(p):
+            depth = QUOTE_MARKS.match(lines[0]).group(1).count(">")
+            inner = [QUOTE_MARKS.sub("", l).strip() for l in lines]
+            inner = [l for l in inner if l]
+            if inner:
+                out.append("> " * depth + breaks.join(inner))
+        elif len(lines) > 1 and all(LIST_LINE.match(l) for l in lines):
+            out.extend(lines)
+        else:
+            out.append(breaks.join(lines))
+    extras = ["[attachment: %s]" % _att(a) for a in r.get("attachments") or []]
+    if extras:
+        out[-1] = " ".join([out[-1]] + extras)
+    return out
 
 
 def _labels(k):
@@ -66,13 +119,18 @@ def _att(a):
 
 
 def export_analysis(path, out_dir, budget=235000, day_offset=5.0, seed=0, only_actor=None,
-                    log_actor=None, sample=0, source_name=None):
+                    log_actor=None, sample=0, source_name=None, entry_breaks="space"):
     is_log = log_actor is not None
+    breaks = ENTRY_BREAKS.get(entry_breaks, entry_breaks)
     actors, reactions, n_react = set(), {}, 0
+    has_msg = has_entry = False
     for r in _iter(path, log_actor):
         if only_actor and r["actor"] != only_actor:
             continue
         actors.add(r["actor"])
+        if r["actor"] is not None:
+            has_msg = has_msg or r["kind"] == "message"
+            has_entry = has_entry or r["kind"] == "entry"
         if r["kind"] == "reaction":
             n_react += 1
             if r.get("react_to"):
@@ -82,8 +140,8 @@ def export_analysis(path, out_dir, budget=235000, day_offset=5.0, seed=0, only_a
         raise SystemExit("nothing to export")
     labels = _labels(len(actors))
     lw = max(len(l) for l in labels)
-    header_len = len("# Conversation, complete for 0000-00-00 to 0000-00-00. Speakers: %s. Times are local.\n"
-                     % _speakers_phrase(labels))
+    header_fmt = HEADERS["mixed" if has_msg and has_entry else "entries" if has_entry else "chat"]
+    header_len = len((header_fmt + "\n") % ("0000-00-00", "0000-00-00", _speakers_phrase(labels)))
     day_len = len("## 0000-00-00 Ddd\n")
     room = budget - header_len - day_len
     if room < 40:
@@ -138,10 +196,19 @@ def export_analysis(path, out_dir, budget=235000, day_offset=5.0, seed=0, only_a
 
     day, msgs = None, []
     for r in _iter(path, log_actor):
-        if r["kind"] != "message" or (only_actor and r["actor"] != only_actor) or r["actor"] is None:
+        if r["kind"] not in ("message", "entry") or (only_actor and r["actor"] != only_actor) or r["actor"] is None:
             continue
         w = _wall(r["local"])
         d = (w - timedelta(hours=day_offset)).date()
+        if r["kind"] == "entry":
+            if d != day:
+                if msgs:
+                    add_day(day, msgs)
+                day, msgs = d, []
+            for i, line in enumerate(entry_lines(r, breaks)):
+                msgs.append({"hhmm": w.strftime("%H:%M"), "actor": r["actor"], "text": line, "reacts": [],
+                             "utc": r["ts_utc"], "entry": r["id"], "cont": i > 0})
+            continue
         text = " | ".join(x for x in r["text"].replace("\r\n", "\n").split("\n") if x.strip())
         extras = ["[attachment: %s]" % _att(a) for a in r.get("attachments") or []]
         if r.get("unsent") and not text:
@@ -179,20 +246,25 @@ def export_analysis(path, out_dir, budget=235000, day_offset=5.0, seed=0, only_a
     for old in glob.glob(os.path.join(out_dir, "chunk_*.txt")):
         os.remove(old)
     manifest_chunks = []
+    entry_chunks = {}
     width = max(3, len(str(len(chunks))))
     for ci in keep:
         ch = chunks[ci]
         perm = order[ci]
         lab = {actors[a]: labels[i] for i, a in enumerate(perm)}
         first, last = ch[0][0], ch[-1][0]
-        lines = ["# Conversation, complete for %s to %s. Speakers: %s. Times are local."
-                 % (first.isoformat(), last.isoformat(), _speakers_phrase(labels))]
+        lines = [header_fmt % (first.isoformat(), last.isoformat(), _speakers_phrase(labels))]
         counts = {a: 0 for a in actors}
+        ecounts = {a: 0 for a in actors}
         nre = 0
         for d, ms in ch:
             lines.append("## %s %s" % (d.isoformat(), WEEKDAYS[d.weekday()]))
             for m in ms:
-                if not m.get("cont"):
+                if m.get("entry"):
+                    entry_chunks.setdefault(m["entry"], set()).add(ci)
+                    if not m.get("cont"):
+                        ecounts[m["actor"]] += 1
+                elif not m.get("cont"):
                     counts[m["actor"]] += 1
                 s = "%s %s: %s" % (m["hhmm"], lab[m["actor"]], m["text"])
                 for rx, a in m["reacts"]:
@@ -209,6 +281,9 @@ def export_analysis(path, out_dir, budget=235000, day_offset=5.0, seed=0, only_a
             "messages": sum(counts.values()), "messages_by_actor": counts, "reactions": nre,
             "chars": len(text), "labels": {labels[i]: actors[a] for i, a in enumerate(perm)},
         })
+        if has_entry:
+            manifest_chunks[-1]["entries"] = sum(ecounts.values())
+            manifest_chunks[-1]["entries_by_actor"] = ecounts
     manifest = {
         "format": "analysis-reader", "input": source_name or os.path.basename(path),
         "mode": "per-speaker" if (is_log or only_actor) else "synthesized",
@@ -218,6 +293,10 @@ def export_analysis(path, out_dir, budget=235000, day_offset=5.0, seed=0, only_a
         "reactions_total": n_react, "reactions_rendered": rendered[0],
         "reactions_unrendered": n_react - rendered[0],
     }
+    if has_entry:
+        manifest["entries"] = sum(c["entries"] for c in manifest_chunks)
+        manifest["entries_split_across_chunks"] = sum(1 for v in entry_chunks.values() if len(v) > 1)
+        manifest["entry_breaks"] = entry_breaks
     with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
@@ -231,8 +310,28 @@ def _split(m, limit, size):
     over = size(dict(m, text=""))
     step = max(1, limit - over - 1)
     t = m["text"]
-    parts = [t[i:i + step] for i in range(0, len(t), step)]
+    if m.get("entry"):
+        parts = _word_pieces(t, step)
+    else:
+        parts = [t[i:i + step] for i in range(0, len(t), step)]
     out = []
     for i, p in enumerate(parts):
-        out.append(dict(m, text=p, reacts=m["reacts"] if i == len(parts) - 1 else [], cont=i > 0))
+        out.append(dict(m, text=p, reacts=m["reacts"] if i == len(parts) - 1 else [],
+                        cont=(i > 0) or bool(m.get("cont") and m.get("entry"))))
+    return out
+
+
+def _word_pieces(t, step):
+    """Cut an entry line into pieces of at most step characters at the last space of each piece
+    (a hard cut only when a piece holds no space in its second half). The space at a cut is dropped."""
+    out = []
+    while len(t) > step:
+        cut = t.rfind(" ", 0, step + 1)
+        if cut < step // 2:
+            out.append(t[:step])
+            t = t[step:]
+        else:
+            out.append(t[:cut])
+            t = t[cut + 1:]
+    out.append(t)
     return out

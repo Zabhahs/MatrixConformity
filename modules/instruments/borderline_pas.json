@@ -1,0 +1,1961 @@
+{
+  "document": "docs/instruments/borderline-and-pas.md",
+  "date": "2026-12-10",
+  "status": "draft",
+  "response_scales": {
+    "freq5_2y": {
+      "points": 5,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "time_frame": "the past two years",
+      "stem": "Over the past two years, how often has this been true of you?"
+    },
+    "agree5": {
+      "points": 5,
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "time_frame": "in general, as an adult",
+      "stem": "How far do you agree with each statement?"
+    },
+    "qcae4": {
+      "points": 4,
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Slightly disagree",
+        "3": "Slightly agree",
+        "4": "Strongly agree"
+      },
+      "time_frame": "in general",
+      "stem": "How far do you agree with each statement? (QCAE anchors, docs/modules/qcae.md:34)"
+    }
+  },
+  "blocks": [
+    {
+      "name": "DSM-5-TR Criterion Severity supplement",
+      "gap": 4,
+      "verdict": "extant plus project supplement: MSI-BPD for presence and count; this supplement for the per-criterion severity the module scores",
+      "profile_keys": [
+        "borderline.dsm.1",
+        "borderline.dsm.2",
+        "borderline.dsm.3",
+        "borderline.dsm.4",
+        "borderline.dsm.5",
+        "borderline.dsm.6",
+        "borderline.dsm.7",
+        "borderline.dsm.8",
+        "borderline.dsm.9",
+        "borderline.dsm.count"
+      ],
+      "scoring": "borderline.dsm.k = (item k.a + item k.b) / 8, range 0-1. borderline.dsm.count = number of k with borderline.dsm.k >= 0.5 (proposed threshold: both items at 'Sometimes' or above on average). The MSI-BPD yes count (0-10) is stored beside it for comparison. Section 7 feeds (soir.behavior, soir.desire_behavior_gap on criterion 4) combine with dsm.4 as the module's feed states decide; no weight is set here.",
+      "references": [
+        "dsm5tr_bfa",
+        "msi_bpd"
+      ],
+      "convergent": [
+        "msi_bpd",
+        "bsl23",
+        "pai"
+      ],
+      "id": "dcs",
+      "item_count": 18,
+      "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation).",
+      "status": "draft"
+    },
+    {
+      "name": "ICD-11 Borderline pattern supplement",
+      "gap": 4,
+      "verdict": "extant plus project supplement: PDS-ICD-11 (or LPFS-BF 2.0) for severity; the DSM criterion severities for the seven descriptors that match; these four items for descriptors 4 and 9, which differ from the DSM wording",
+      "profile_keys": [
+        "borderline.icd11.severity",
+        "borderline.icd11.pattern.1",
+        "borderline.icd11.pattern.2",
+        "borderline.icd11.pattern.3",
+        "borderline.icd11.pattern.4",
+        "borderline.icd11.pattern.5",
+        "borderline.icd11.pattern.6",
+        "borderline.icd11.pattern.7",
+        "borderline.icd11.pattern.8",
+        "borderline.icd11.pattern.9",
+        "borderline.icd11.pattern.count"
+      ],
+      "scoring": "borderline.icd11.pattern.k = borderline.dsm.k for k in 1, 2, 3, 5, 6, 7, 8. borderline.icd11.pattern.4 = (icd11bp.1 + icd11bp.2) / 8. borderline.icd11.pattern.9 = (dcs.9a + dcs.9b + icd11bp.3 + icd11bp.4) / 16. borderline.icd11.pattern.count = number of descriptors >= 0.5. borderline.icd11.severity = the PDS-ICD-11 total as its authors score it (sub-keys under borderline.icd11.* are proposed names).",
+      "references": [
+        "dsm5tr_bfa",
+        "pdsicd11"
+      ],
+      "convergent": [
+        "pdsicd11",
+        "pid5bfm",
+        "msi_bpd"
+      ],
+      "id": "icd11bp",
+      "item_count": 4,
+      "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation).",
+      "status": "draft"
+    },
+    {
+      "name": "Borderline Desire Scale (Bollas constructs)",
+      "gap": 4,
+      "verdict": "generate a new short instrument: no published instrument measures Bollas's constructs",
+      "profile_keys": [
+        "borderline.bollas.turbulence",
+        "borderline.bollas.borderline_objects",
+        "borderline.bollas.widening_gyre",
+        "borderline.bollas.merger_through_affliction",
+        "borderline.bollas.fullness_emptiness",
+        "borderline.bollas.screen_objects",
+        "borderline.bollas.vertiginous_self",
+        "borderline.bollas.catastrophe_affinity",
+        "borderline.bollas.retreat_and_return",
+        "borderline.bollas.total"
+      ],
+      "scoring": "Reverse items keyed '-' (6 - x). borderline.bollas.<construct> = (mean of its two items - 1) / 4, range 0-1. borderline.bollas.total = mean of the nine construct scores. The construct slugs under borderline.bollas.* are proposed names taken from docs/modules/borderline.md section 1.",
+      "references": [
+        "bollas1996"
+      ],
+      "convergent": [
+        "bsl23",
+        "msi_bpd",
+        "pai"
+      ],
+      "id": "bollas",
+      "item_count": 18,
+      "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation).",
+      "status": "draft"
+    },
+    {
+      "name": "PASQ Basic-level supplement: suppressed or repressed Compensation",
+      "gap": 5,
+      "verdict": "adopt extant (PASF's PASQ Basic level, 36 items per respondent, by permission of PASF and with PASF's scoring key) plus this supplement for the suppressed / repressed state the PASQ does not read",
+      "profile_keys": [
+        "pas.ei.compensation",
+        "pas.rf.compensation",
+        "pas.au.compensation",
+        "pas.ei.compensation_state",
+        "pas.rf.compensation_state",
+        "pas.au.compensation_state"
+      ],
+      "scoring": "Each item is shown with {natural} and {acquired} filled from the subject's primitive pole on that dimension (fills below). Per dimension: awareness Aw = (mean of the two 'awareness' items - 1) / 4; defended tension T = (mean of the two 'defended_tension' items - 1) / 4. If pas.<dim>.compensation is u or u+: compensation_state = none. Otherwise: repressed if Aw < 0.5 and T >= 0.5; suppressed in every other case. compensation_state is a proposed key (docs/index/dimensions.md section 6 item 8 records that OBJECTIVE's none / suppressed / repressed has no key in docs/modules/pas.md).",
+      "fills": {
+        "ei": {
+          "E": {
+            "natural": "outgoing and caught up in what is going on around me",
+            "acquired": "quiet, self-contained and inward"
+          },
+          "I": {
+            "natural": "self-contained and absorbed in my own thoughts",
+            "acquired": "outgoing and caught up in what is going on around me"
+          }
+        },
+        "rf": {
+          "R": {
+            "natural": "steady, literal and fixed on the task in front of me",
+            "acquired": "sensitive to feelings and to everything going on around me"
+          },
+          "F": {
+            "natural": "sensitive to feelings and easily drawn by everything going on around me",
+            "acquired": "steady, controlled and fixed on the task in front of me"
+          }
+        },
+        "au": {
+          "A": {
+            "natural": "at ease taking on whatever social role a situation calls for",
+            "acquired": "the same person with everyone, whatever the situation"
+          },
+          "U": {
+            "natural": "the same person with everyone, whatever the situation",
+            "acquired": "at ease taking on whatever social role a situation calls for"
+          }
+        }
+      },
+      "references": [
+        "objective",
+        "pasf_model",
+        "pasf_pasq"
+      ],
+      "convergent": [
+        "pasf_pasq"
+      ],
+      "id": "pasqbs",
+      "item_count": 12,
+      "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation).",
+      "status": "draft"
+    },
+    {
+      "name": "PAS Contact-level inventory (Modification)",
+      "gap": 6,
+      "verdict": "generate a new short instrument: PASF never developed the Contact level and no other questionnaire reads PAS Modification",
+      "profile_keys": [
+        "pas.ei.modification",
+        "pas.rf.modification",
+        "pas.au.modification",
+        "pas.contact_stability"
+      ],
+      "scoring": "Reverse items keyed '-' (6 - x). Per dimension M = (mean of its four items - 1) / 4, range 0-1. Symbol: M < 0.25 -> u+; 0.25 <= M < 0.50 -> u; 0.50 <= M < 0.75 -> c; M >= 0.75 -> c+. Modification is read in the same direction for both poles of each dimension (Information and Comprehension high = modified for both poles; Object Assembly low = modified for both poles; knowledgebase/pasf/wechsler.php.md), so the items need no pole fill. pas.contact_stability (proposed key) = 1 - (mean of pasqc.13-15 after reversal - 1) / 4; it serves the borderline feed pas.contact ('stability of the Contact level').",
+      "references": [
+        "pasf_model",
+        "pasf_summary"
+      ],
+      "convergent": [
+        "pasf_model"
+      ],
+      "id": "pasqc",
+      "item_count": 15,
+      "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation).",
+      "status": "draft"
+    },
+    {
+      "name": "Perspective Taking Under Arousal",
+      "gap": 7,
+      "verdict": "generate a new short supplement to the QCAE: no published scale measures the stability of perspective taking under arousal (docs/index/dimensions.md section 6 item 22)",
+      "profile_keys": [
+        "qcae.perspective_taking_stability"
+      ],
+      "scoring": "Reverse items keyed '-' (5 - x). Instability = (mean of six items - 1) / 3, range 0-1. qcae.perspective_taking_stability (proposed key) = 1 - instability. A second, item-free reading is the spread of qcae.perspective_taking across retakes; both are reported.",
+      "references": [
+        "qcae",
+        "objective"
+      ],
+      "convergent": [
+        "qcae"
+      ],
+      "id": "ptarousal",
+      "item_count": 6,
+      "validation_status": "No published reliability or validity evidence. Needs internal consistency, test-retest, convergent correlation with the named extant instruments, and a pilot sample (see docs/instruments/borderline-and-pas.md, Validation).",
+      "status": "draft"
+    }
+  ],
+  "items": [
+    {
+      "id": "dcs.1a",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 1: Frantic efforts to avoid abandonment",
+      "text": "When I thought someone close to me might leave, I did desperate things to keep them.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_1",
+      "profile_key": "borderline.dsm.1",
+      "captures": "The 'frantic efforts' of criterion 1: behaviour aimed at preventing a real or imagined departure.",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.1b",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 1: Frantic efforts to avoid abandonment",
+      "text": "The thought of being left by someone I depend on filled me with panic.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_1",
+      "profile_key": "borderline.dsm.1",
+      "captures": "The fear that drives criterion 1, apart from what is done about it.",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.2a",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 2: Unstable, intense relationships (idealisation and devaluation)",
+      "text": "My view of someone close to me swung between thinking they were wonderful and thinking they were awful.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_2",
+      "profile_key": "borderline.dsm.2",
+      "captures": "The alternation between idealisation and devaluation named in criterion 2.",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.2b",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 2: Unstable, intense relationships (idealisation and devaluation)",
+      "text": "My close relationships went through intense ups and downs.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_2",
+      "profile_key": "borderline.dsm.2",
+      "captures": "The instability and intensity of relationships in criterion 2.",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.3a",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 3: Identity disturbance",
+      "text": "My sense of who I am changed sharply from one period to the next.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_3",
+      "profile_key": "borderline.dsm.3",
+      "captures": "Markedly unstable self-image (criterion 3).",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.3b",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 3: Identity disturbance",
+      "text": "I was unsure what I really valued or wanted from my life.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_3",
+      "profile_key": "borderline.dsm.3",
+      "captures": "Unstable sense of self as goals and values (criterion 3).",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.4a",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 4: Self-damaging impulsivity",
+      "text": "I acted on impulse in ways that harmed me, for example with money, sex, alcohol or drugs, driving, or eating.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_4",
+      "profile_key": "borderline.dsm.4",
+      "captures": "Impulsivity across the areas criterion 4 lists; the sex area is also fed by soir.behavior.",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.4b",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 4: Self-damaging impulsivity",
+      "text": "I did things on the spur of the moment that I regretted soon after.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_4",
+      "profile_key": "borderline.dsm.4",
+      "captures": "Impulsive action with cost, apart from the area.",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.5a",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 5: Recurrent suicidal behaviour or self-harm",
+      "text": "I hurt myself on purpose when I was upset.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_5",
+      "profile_key": "borderline.dsm.5",
+      "captures": "Self-mutilating behaviour (criterion 5).",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.5b",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 5: Recurrent suicidal behaviour or self-harm",
+      "text": "I thought about, threatened or attempted ending my life.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_5",
+      "profile_key": "borderline.dsm.5",
+      "captures": "Suicidal ideation, threats, gestures or behaviour (criterion 5).",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.6a",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 6: Affective instability",
+      "text": "My mood changed sharply within a few hours in reaction to what was happening around me.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_6",
+      "profile_key": "borderline.dsm.6",
+      "captures": "Marked reactivity of mood (criterion 6).",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.6b",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 6: Affective instability",
+      "text": "I had spells of intense sadness, irritability or anxiety that lasted hours rather than days.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_6",
+      "profile_key": "borderline.dsm.6",
+      "captures": "The episodic dysphoria lasting a few hours that criterion 6 describes.",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.7a",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 7: Chronic emptiness",
+      "text": "I felt empty inside.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_7",
+      "profile_key": "borderline.dsm.7",
+      "captures": "Feelings of emptiness (criterion 7).",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.7b",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 7: Chronic emptiness",
+      "text": "I felt a hollowness that nothing seemed to fill.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_7",
+      "profile_key": "borderline.dsm.7",
+      "captures": "The chronic, unfillable quality of criterion 7.",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.8a",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 8: Inappropriate, intense anger",
+      "text": "My anger was stronger than the situation called for.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_8",
+      "profile_key": "borderline.dsm.8",
+      "captures": "Inappropriate intensity of anger (criterion 8).",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.8b",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 8: Inappropriate, intense anger",
+      "text": "I had trouble controlling my temper.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_8",
+      "profile_key": "borderline.dsm.8",
+      "captures": "Difficulty controlling anger (criterion 8).",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.9a",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 9: Stress-related paranoia or dissociation",
+      "text": "When I was under stress, I became suspicious that people were against me.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_9",
+      "profile_key": "borderline.dsm.9",
+      "captures": "Transient, stress-related paranoid ideation (criterion 9).",
+      "status": "draft"
+    },
+    {
+      "id": "dcs.9b",
+      "block": "dcs",
+      "construct": "DSM-5-TR criterion 9: Stress-related paranoia or dissociation",
+      "text": "When I was under stress, I felt unreal, cut off from myself, or as if things around me were not real.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "criterion_9",
+      "profile_key": "borderline.dsm.9",
+      "captures": "Severe dissociative symptoms under stress (criterion 9).",
+      "status": "draft"
+    },
+    {
+      "id": "icd11bp.1",
+      "block": "icd11bp",
+      "construct": "ICD-11 Borderline pattern descriptor 4",
+      "text": "When I was very upset, I acted before I thought.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "descriptor_4",
+      "profile_key": "borderline.icd11.pattern.4",
+      "captures": "Descriptor 4: a tendency to act rashly in states of high negative affect (acting, not impulsivity in general).",
+      "status": "draft"
+    },
+    {
+      "id": "icd11bp.2",
+      "block": "icd11bp",
+      "construct": "ICD-11 Borderline pattern descriptor 4",
+      "text": "Things I did in moments of intense distress caused me serious problems later.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "descriptor_4",
+      "profile_key": "borderline.icd11.pattern.4",
+      "captures": "Descriptor 4: the potentially self-damaging consequence of rash action under negative affect.",
+      "status": "draft"
+    },
+    {
+      "id": "icd11bp.3",
+      "block": "icd11bp",
+      "construct": "ICD-11 Borderline pattern descriptor 9",
+      "text": "When my feelings were running very high, I heard, saw or sensed things that other people did not.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "descriptor_9",
+      "profile_key": "borderline.icd11.pattern.9",
+      "captures": "Descriptor 9: psychotic-like features in situations of high affective arousal, which the DSM criterion does not name.",
+      "status": "draft"
+    },
+    {
+      "id": "icd11bp.4",
+      "block": "icd11bp",
+      "construct": "ICD-11 Borderline pattern descriptor 9",
+      "text": "When my feelings were running very high, I became convinced of things about people that I later realised were not true.",
+      "response_scale": "freq5_2y",
+      "anchors": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very often"
+      },
+      "keyed": "+",
+      "subscale": "descriptor_9",
+      "profile_key": "borderline.icd11.pattern.9",
+      "captures": "Descriptor 9: transient, arousal-bound beliefs that resolve when arousal falls.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.1",
+      "block": "bollas",
+      "construct": "Bollas: Turbulence as primary object",
+      "text": "When things are calm between me and the people close to me, I find myself stirring something up.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "turbulence",
+      "profile_key": "borderline.bollas.turbulence",
+      "captures": "Turmoil sought in place of the object: calm is disturbed rather than kept.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.2",
+      "block": "bollas",
+      "construct": "Bollas: Turbulence as primary object",
+      "text": "I am content when my relationships are quiet and uneventful.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "-",
+      "subscale": "turbulence",
+      "profile_key": "borderline.bollas.turbulence",
+      "captures": "Reverse pole: ordinary calm is tolerated and enough.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.3",
+      "block": "bollas",
+      "construct": "Bollas: Borderline objects",
+      "text": "There is a grievance or cause I can return to whenever I want to feel something strongly.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "borderline_objects",
+      "profile_key": "borderline.bollas.borderline_objects",
+      "captures": "An object on the border of inside and outside that can be conjured at will to escalate feeling.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.4",
+      "block": "bollas",
+      "construct": "Bollas: Borderline objects",
+      "text": "Thinking about one particular person can set off intense feelings in me at any moment, even when they are nowhere near.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "borderline_objects",
+      "profile_key": "borderline.bollas.borderline_objects",
+      "captures": "A partner held as a borderline object, available inside whatever the outer situation.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.5",
+      "block": "bollas",
+      "construct": "Bollas: Widening gyre",
+      "text": "Once something upsets me, I go over it again and again in my head without getting anywhere.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "widening_gyre",
+      "profile_key": "borderline.bollas.widening_gyre",
+      "captures": "'Thinking and thinking and thinking again about x' without resolution.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.6",
+      "block": "bollas",
+      "construct": "Bollas: Widening gyre",
+      "text": "When I talk about something that upset me, I keep going even when I can see the listener is overwhelmed.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "widening_gyre",
+      "profile_key": "borderline.bollas.widening_gyre",
+      "captures": "Talk that floods the self and overwhelms the listener.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.7",
+      "block": "bollas",
+      "construct": "Bollas: Merger through affliction",
+      "text": "I feel closest to someone after we have been through an upset together.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "merger_through_affliction",
+      "profile_key": "borderline.bollas.merger_through_affliction",
+      "captures": "Closeness reached through shared turbulence: 'breaking bread in the communion of turbulence'.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.8",
+      "block": "bollas",
+      "construct": "Bollas: Merger through affliction",
+      "text": "I sometimes find that I have made someone close to me as upset as I am.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "merger_through_affliction",
+      "profile_key": "borderline.bollas.merger_through_affliction",
+      "captures": "Bringing about distress in the other as the route to merger.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.9",
+      "block": "bollas",
+      "construct": "Bollas: Fullness and emptiness",
+      "text": "After a stretch of intense feeling, I am left feeling hollow.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "fullness_emptiness",
+      "profile_key": "borderline.bollas.fullness_emptiness",
+      "captures": "Emptiness as the absence of the turbulent object once it has passed.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.10",
+      "block": "bollas",
+      "construct": "Bollas: Fullness and emptiness",
+      "text": "I swing between being flooded with feeling and feeling nothing at all.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "fullness_emptiness",
+      "profile_key": "borderline.bollas.fullness_emptiness",
+      "captures": "The cycle of being stirred up and then abandoned.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.11",
+      "block": "bollas",
+      "construct": "Bollas: Screen objects and the contractual false self",
+      "text": "I prefer to settle things with people through clear agreements rather than through feelings.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "screen_objects",
+      "profile_key": "borderline.bollas.screen_objects",
+      "captures": "Conflict managed by agreements and assurances, outside the primary object.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.12",
+      "block": "bollas",
+      "construct": "Bollas: Screen objects and the contractual false self",
+      "text": "In some of my relationships I say the right things while feeling very little.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "screen_objects",
+      "profile_key": "borderline.bollas.screen_objects",
+      "captures": "The affectless, contractual false self.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.13",
+      "block": "bollas",
+      "construct": "Bollas: The vertiginous self",
+      "text": "I feel most alive when things are close to falling apart.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "vertiginous_self",
+      "profile_key": "borderline.bollas.vertiginous_self",
+      "captures": "'The catastrophic feels enlivening.'",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.14",
+      "block": "bollas",
+      "construct": "Bollas: The vertiginous self",
+      "text": "I prefer a life that is calm and predictable.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "-",
+      "subscale": "vertiginous_self",
+      "profile_key": "borderline.bollas.vertiginous_self",
+      "captures": "Reverse pole: no pull toward the edge.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.15",
+      "block": "bollas",
+      "construct": "Bollas: Catastrophe affinity",
+      "text": "I am drawn to people and situations in crisis.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "catastrophe_affinity",
+      "profile_key": "borderline.bollas.catastrophe_affinity",
+      "captures": "The pull toward disaster and victim work.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.16",
+      "block": "bollas",
+      "construct": "Bollas: Catastrophe affinity",
+      "text": "I tend to end up as the one who is hurt or wronged.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "catastrophe_affinity",
+      "profile_key": "borderline.bollas.catastrophe_affinity",
+      "captures": "The 'unconsciously devoted victim'.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.17",
+      "block": "bollas",
+      "construct": "Bollas: Retreat and return",
+      "text": "After an emotional storm, I withdraw from everyone until I have recovered.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "retreat_and_return",
+      "profile_key": "borderline.bollas.retreat_and_return",
+      "captures": "Withdrawal into isolation to recover.",
+      "status": "draft"
+    },
+    {
+      "id": "bollas.18",
+      "block": "bollas",
+      "construct": "Bollas: Retreat and return",
+      "text": "After I have pulled away to recover, I go back to the same person or situation that upset me.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "retreat_and_return",
+      "profile_key": "borderline.bollas.retreat_and_return",
+      "captures": "Return to the object of desire after the retreat.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqbs.1",
+      "block": "pasqbs",
+      "construct": "PAS E-I Compensation state",
+      "text": "I know that I had to learn to be {acquired}; it did not come naturally to me.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "ei.awareness",
+      "profile_key": "pas.ei.compensation_state",
+      "captures": "Insight into the compensation as acquired: the original tendency is not lost to awareness (suppressed).",
+      "status": "draft",
+      "fills": {
+        "E": {
+          "natural": "outgoing and caught up in what is going on around me",
+          "acquired": "quiet, self-contained and inward"
+        },
+        "I": {
+          "natural": "self-contained and absorbed in my own thoughts",
+          "acquired": "outgoing and caught up in what is going on around me"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.2",
+      "block": "pasqbs",
+      "construct": "PAS E-I Compensation state",
+      "text": "I can still feel the pull to be {natural}, even when I act otherwise.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "ei.awareness",
+      "profile_key": "pas.ei.compensation_state",
+      "captures": "The primitive tendency still felt from inside, held down rather than out of awareness.",
+      "status": "draft",
+      "fills": {
+        "E": {
+          "natural": "outgoing and caught up in what is going on around me",
+          "acquired": "quiet, self-contained and inward"
+        },
+        "I": {
+          "natural": "self-contained and absorbed in my own thoughts",
+          "acquired": "outgoing and caught up in what is going on around me"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.3",
+      "block": "pasqbs",
+      "construct": "PAS E-I Compensation state",
+      "text": "When I am being {acquired}, I feel a strain that I cannot explain.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "ei.defended_tension",
+      "profile_key": "pas.ei.compensation_state",
+      "captures": "Tension whose source the person cannot see: the mark of repressed compensation.",
+      "status": "draft",
+      "fills": {
+        "E": {
+          "natural": "outgoing and caught up in what is going on around me",
+          "acquired": "quiet, self-contained and inward"
+        },
+        "I": {
+          "natural": "self-contained and absorbed in my own thoughts",
+          "acquired": "outgoing and caught up in what is going on around me"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.4",
+      "block": "pasqbs",
+      "construct": "PAS E-I Compensation state",
+      "text": "People who are openly {natural} irritate me more than I can account for.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "ei.defended_tension",
+      "profile_key": "pas.ei.compensation_state",
+      "captures": "Defensive rejection of one's own primitive pattern seen in others.",
+      "status": "draft",
+      "fills": {
+        "E": {
+          "natural": "outgoing and caught up in what is going on around me",
+          "acquired": "quiet, self-contained and inward"
+        },
+        "I": {
+          "natural": "self-contained and absorbed in my own thoughts",
+          "acquired": "outgoing and caught up in what is going on around me"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.5",
+      "block": "pasqbs",
+      "construct": "PAS R-F Compensation state",
+      "text": "I know that I had to learn to be {acquired}; it did not come naturally to me.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "rf.awareness",
+      "profile_key": "pas.rf.compensation_state",
+      "captures": "Insight into the compensation as acquired: the original tendency is not lost to awareness (suppressed).",
+      "status": "draft",
+      "fills": {
+        "R": {
+          "natural": "steady, literal and fixed on the task in front of me",
+          "acquired": "sensitive to feelings and to everything going on around me"
+        },
+        "F": {
+          "natural": "sensitive to feelings and easily drawn by everything going on around me",
+          "acquired": "steady, controlled and fixed on the task in front of me"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.6",
+      "block": "pasqbs",
+      "construct": "PAS R-F Compensation state",
+      "text": "I can still feel the pull to be {natural}, even when I act otherwise.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "rf.awareness",
+      "profile_key": "pas.rf.compensation_state",
+      "captures": "The primitive tendency still felt from inside, held down rather than out of awareness.",
+      "status": "draft",
+      "fills": {
+        "R": {
+          "natural": "steady, literal and fixed on the task in front of me",
+          "acquired": "sensitive to feelings and to everything going on around me"
+        },
+        "F": {
+          "natural": "sensitive to feelings and easily drawn by everything going on around me",
+          "acquired": "steady, controlled and fixed on the task in front of me"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.7",
+      "block": "pasqbs",
+      "construct": "PAS R-F Compensation state",
+      "text": "When I am being {acquired}, I feel a strain that I cannot explain.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "rf.defended_tension",
+      "profile_key": "pas.rf.compensation_state",
+      "captures": "Tension whose source the person cannot see: the mark of repressed compensation.",
+      "status": "draft",
+      "fills": {
+        "R": {
+          "natural": "steady, literal and fixed on the task in front of me",
+          "acquired": "sensitive to feelings and to everything going on around me"
+        },
+        "F": {
+          "natural": "sensitive to feelings and easily drawn by everything going on around me",
+          "acquired": "steady, controlled and fixed on the task in front of me"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.8",
+      "block": "pasqbs",
+      "construct": "PAS R-F Compensation state",
+      "text": "People who are openly {natural} irritate me more than I can account for.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "rf.defended_tension",
+      "profile_key": "pas.rf.compensation_state",
+      "captures": "Defensive rejection of one's own primitive pattern seen in others.",
+      "status": "draft",
+      "fills": {
+        "R": {
+          "natural": "steady, literal and fixed on the task in front of me",
+          "acquired": "sensitive to feelings and to everything going on around me"
+        },
+        "F": {
+          "natural": "sensitive to feelings and easily drawn by everything going on around me",
+          "acquired": "steady, controlled and fixed on the task in front of me"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.9",
+      "block": "pasqbs",
+      "construct": "PAS A-U Compensation state",
+      "text": "I know that I had to learn to be {acquired}; it did not come naturally to me.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "au.awareness",
+      "profile_key": "pas.au.compensation_state",
+      "captures": "Insight into the compensation as acquired: the original tendency is not lost to awareness (suppressed).",
+      "status": "draft",
+      "fills": {
+        "A": {
+          "natural": "at ease taking on whatever social role a situation calls for",
+          "acquired": "the same person with everyone, whatever the situation"
+        },
+        "U": {
+          "natural": "the same person with everyone, whatever the situation",
+          "acquired": "at ease taking on whatever social role a situation calls for"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.10",
+      "block": "pasqbs",
+      "construct": "PAS A-U Compensation state",
+      "text": "I can still feel the pull to be {natural}, even when I act otherwise.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "au.awareness",
+      "profile_key": "pas.au.compensation_state",
+      "captures": "The primitive tendency still felt from inside, held down rather than out of awareness.",
+      "status": "draft",
+      "fills": {
+        "A": {
+          "natural": "at ease taking on whatever social role a situation calls for",
+          "acquired": "the same person with everyone, whatever the situation"
+        },
+        "U": {
+          "natural": "the same person with everyone, whatever the situation",
+          "acquired": "at ease taking on whatever social role a situation calls for"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.11",
+      "block": "pasqbs",
+      "construct": "PAS A-U Compensation state",
+      "text": "When I am being {acquired}, I feel a strain that I cannot explain.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "au.defended_tension",
+      "profile_key": "pas.au.compensation_state",
+      "captures": "Tension whose source the person cannot see: the mark of repressed compensation.",
+      "status": "draft",
+      "fills": {
+        "A": {
+          "natural": "at ease taking on whatever social role a situation calls for",
+          "acquired": "the same person with everyone, whatever the situation"
+        },
+        "U": {
+          "natural": "the same person with everyone, whatever the situation",
+          "acquired": "at ease taking on whatever social role a situation calls for"
+        }
+      }
+    },
+    {
+      "id": "pasqbs.12",
+      "block": "pasqbs",
+      "construct": "PAS A-U Compensation state",
+      "text": "People who are openly {natural} irritate me more than I can account for.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "au.defended_tension",
+      "profile_key": "pas.au.compensation_state",
+      "captures": "Defensive rejection of one's own primitive pattern seen in others.",
+      "status": "draft",
+      "fills": {
+        "A": {
+          "natural": "at ease taking on whatever social role a situation calls for",
+          "acquired": "the same person with everyone, whatever the situation"
+        },
+        "U": {
+          "natural": "the same person with everyone, whatever the situation",
+          "acquired": "at ease taking on whatever social role a situation calls for"
+        }
+      }
+    },
+    {
+      "id": "pasqc.1",
+      "block": "pasqc",
+      "construct": "PAS E-I Modification",
+      "text": "As an adult I have made a point of keeping up with what is going on in the world.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "ei",
+      "profile_key": "pas.ei.modification",
+      "captures": "Information read as modification: the adult has turned ideational skill toward, or acquired attention to, external events.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.2",
+      "block": "pasqc",
+      "construct": "PAS E-I Modification",
+      "text": "Since leaving school I have built up a broad store of general knowledge.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "ei",
+      "profile_key": "pas.ei.modification",
+      "captures": "Acquired, retained general knowledge (the Information subtest's content).",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.3",
+      "block": "pasqc",
+      "construct": "PAS E-I Modification",
+      "text": "I make an effort to remember facts I come across, even when they are of no use to me right away.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "ei",
+      "profile_key": "pas.ei.modification",
+      "captures": "The disciplined retention that the E must acquire and the I must turn outward.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.4",
+      "block": "pasqc",
+      "construct": "PAS E-I Modification",
+      "text": "Outside my own interests, I pay little attention to news or general knowledge.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "-",
+      "subscale": "ei",
+      "profile_key": "pas.ei.modification",
+      "captures": "Reverse pole: unmodified, still working on inherent skills alone.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.5",
+      "block": "pasqc",
+      "construct": "PAS R-F Modification",
+      "text": "In everyday practical matters, I know the sensible thing to do and I do it.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "rf",
+      "profile_key": "pas.rf.modification",
+      "captures": "Comprehension read as modification: practical, procedural judgment used appropriately.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.6",
+      "block": "pasqc",
+      "construct": "PAS R-F Modification",
+      "text": "As an adult I have come to understand the reasons behind social rules and customs, not just the rules themselves.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "rf",
+      "profile_key": "pas.rf.modification",
+      "captures": "Conventional judgment acquired and understood after the Basic level stabilised.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.7",
+      "block": "pasqc",
+      "construct": "PAS R-F Modification",
+      "text": "When a situation calls for following procedure, I can set my own inclinations aside and follow it.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "rf",
+      "profile_key": "pas.rf.modification",
+      "captures": "Control of the inherent tendency (R discipline, or F effort) in procedural situations.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.8",
+      "block": "pasqc",
+      "construct": "PAS R-F Modification",
+      "text": "I often find I have misjudged what was expected of me in practical situations.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "-",
+      "subscale": "rf",
+      "profile_key": "pas.rf.modification",
+      "captures": "Reverse pole: unmodified practical judgment.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.9",
+      "block": "pasqc",
+      "construct": "PAS A-U Modification",
+      "text": "As an adult I set out to change the way I come across to people.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "au",
+      "profile_key": "pas.au.modification",
+      "captures": "Object Assembly read as modification: change undertaken from dissatisfaction with the Basic adjustment.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.10",
+      "block": "pasqc",
+      "construct": "PAS A-U Modification",
+      "text": "I am not satisfied with the way I naturally deal with people.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "au",
+      "profile_key": "pas.au.modification",
+      "captures": "The 'motivational anxiety for personality change'.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.11",
+      "block": "pasqc",
+      "construct": "PAS A-U Modification",
+      "text": "I pay close attention to what other people expect of me.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "au",
+      "profile_key": "pas.au.modification",
+      "captures": "Concern with others' expectations, which the source ties to modified A-U states.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.12",
+      "block": "pasqc",
+      "construct": "PAS A-U Modification",
+      "text": "I am comfortable with the way I deal with people and see no need to change it.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "-",
+      "subscale": "au",
+      "profile_key": "pas.au.modification",
+      "captures": "Reverse pole: favourable self-perception and no motive to modify.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.13",
+      "block": "pasqc",
+      "construct": "PAS Contact-level stability under stress",
+      "text": "Under heavy stress, the manner I show the world falls away and an older way of being comes through.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "stability",
+      "profile_key": "pas.contact_stability",
+      "captures": "The Contact level as the first layer to break down under stress.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.14",
+      "block": "pasqc",
+      "construct": "PAS Contact-level stability under stress",
+      "text": "The person people meet at first is not the person they find when I am under pressure.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "stability",
+      "profile_key": "pas.contact_stability",
+      "captures": "Gap between the first-impression surface and the self under pressure.",
+      "status": "draft"
+    },
+    {
+      "id": "pasqc.15",
+      "block": "pasqc",
+      "construct": "PAS Contact-level stability under stress",
+      "text": "Under stress I come across to people much the same as I usually do.",
+      "response_scale": "agree5",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Neither agree nor disagree",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "keyed": "-",
+      "subscale": "stability",
+      "profile_key": "pas.contact_stability",
+      "captures": "Reverse pole: a Contact level that holds under stress.",
+      "status": "draft"
+    },
+    {
+      "id": "ptarousal.1",
+      "block": "ptarousal",
+      "construct": "Perspective taking stability under arousal",
+      "text": "When I am upset with someone, I lose sight of how things look from their side.",
+      "response_scale": "qcae4",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Slightly disagree",
+        "3": "Slightly agree",
+        "4": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "instability",
+      "profile_key": "qcae.perspective_taking_stability",
+      "captures": "Perspective taking that drops out under negative affect toward the other.",
+      "status": "draft"
+    },
+    {
+      "id": "ptarousal.2",
+      "block": "ptarousal",
+      "construct": "Perspective taking stability under arousal",
+      "text": "In an argument, I can still work out why the other person is reacting as they are.",
+      "response_scale": "qcae4",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Slightly disagree",
+        "3": "Slightly agree",
+        "4": "Strongly agree"
+      },
+      "keyed": "-",
+      "subscale": "instability",
+      "profile_key": "qcae.perspective_taking_stability",
+      "captures": "Reverse pole: perspective taking held under conflict.",
+      "status": "draft"
+    },
+    {
+      "id": "ptarousal.3",
+      "block": "ptarousal",
+      "construct": "Perspective taking stability under arousal",
+      "text": "Once my feelings run high, I cannot imagine what the other person might be thinking.",
+      "response_scale": "qcae4",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Slightly disagree",
+        "3": "Slightly agree",
+        "4": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "instability",
+      "profile_key": "qcae.perspective_taking_stability",
+      "captures": "Arousal as the condition under which perspective taking fails.",
+      "status": "draft"
+    },
+    {
+      "id": "ptarousal.4",
+      "block": "ptarousal",
+      "construct": "Perspective taking stability under arousal",
+      "text": "After I calm down, I see the other person's point of view quite differently from how I saw it in the moment.",
+      "response_scale": "qcae4",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Slightly disagree",
+        "3": "Slightly agree",
+        "4": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "instability",
+      "profile_key": "qcae.perspective_taking_stability",
+      "captures": "State dependence shown by the change once arousal falls.",
+      "status": "draft"
+    },
+    {
+      "id": "ptarousal.5",
+      "block": "ptarousal",
+      "construct": "Perspective taking stability under arousal",
+      "text": "Even when I am hurt, I can usually tell what someone meant.",
+      "response_scale": "qcae4",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Slightly disagree",
+        "3": "Slightly agree",
+        "4": "Strongly agree"
+      },
+      "keyed": "-",
+      "subscale": "instability",
+      "profile_key": "qcae.perspective_taking_stability",
+      "captures": "Reverse pole: intact reading of intent when hurt.",
+      "status": "draft"
+    },
+    {
+      "id": "ptarousal.6",
+      "block": "ptarousal",
+      "construct": "Perspective taking stability under arousal",
+      "text": "How well I understand other people depends a lot on my mood.",
+      "response_scale": "qcae4",
+      "anchors": {
+        "1": "Strongly disagree",
+        "2": "Slightly disagree",
+        "3": "Slightly agree",
+        "4": "Strongly agree"
+      },
+      "keyed": "+",
+      "subscale": "instability",
+      "profile_key": "qcae.perspective_taking_stability",
+      "captures": "Self-observed mood dependence of perspective taking.",
+      "status": "draft"
+    }
+  ],
+  "references": [
+    {
+      "id": "dsm5tr_bfa",
+      "citation": "BPD Foundation Australia, Diagnostic Criteria (DSM-5-TR BPD criteria, DSM-5 Section III, ICD-11 PD and Borderline pattern, ICD-11 CPTSD), https://www.bpdfoundation.org.au/diagnostic-criteria.php, as set out in docs/modules/borderline.md:39-109",
+      "access": "quotation",
+      "licence": "Criteria text as quoted in the repository; the project items are original wording written to those criteria."
+    },
+    {
+      "id": "msi_bpd",
+      "citation": "Zanarini, M. C., Vujanovic, A. A., Parachini, E. A., Boulanger, J. L., Frankenburg, F. R., & Hennen, J. (2003). A screening measure for BPD: The McLean Screening Instrument for Borderline Personality Disorder (MSI-BPD). Journal of Personality Disorders, 17(6), 568-573. https://doi.org/10.1521/pedi.17.6.568.25355",
+      "access": "quotation",
+      "licence": "Item text printed in open-access validation papers (e.g. Mirkovic et al., 2020, BMC Psychiatry 20:222, Table 1, CC BY 4.0 article). No licence statement for the instrument itself was found in the sources opened."
+    },
+    {
+      "id": "msi_bpd_fr",
+      "citation": "Mirkovic, B., Speranza, M., Cailhol, L., Guelfi, J.-D., Perez-Diaz, F., Corcos, M., Robin, M., & Pham-Scottez, A. (2020). Validation of the French version of the McLean screening instrument for borderline personality disorder (MSI-BPD) in an adolescent sample. BMC Psychiatry, 20, 222. https://doi.org/10.1186/s12888-020-02643-8 (PMC7216676)",
+      "access": "full text",
+      "licence": "Article CC BY 4.0."
+    },
+    {
+      "id": "msi_bpd_br",
+      "citation": "Dias, D. S., & Natividade, J. C. (2024). Brazilian adaptation of the McLean Screening Instrument for Borderline Personality Disorder. Trends in Psychiatry and Psychotherapy, 46, e20220486. https://doi.org/10.47626/2237-6089-2022-0486 (PMC11140767)",
+      "access": "full text",
+      "licence": "Article CC BY."
+    },
+    {
+      "id": "bsl23",
+      "citation": "Bohus, M., Kleindienst, N., Limberger, M. F., Stieglitz, R. D., Domsalla, M., Chapman, A. L., Steil, R., Philipsen, A., & Wolf, M. (2009). The short version of the Borderline Symptom List (BSL-23): Development and initial data on psychometric properties. Psychopathology, 42(1), 32-39. https://doi.org/10.1159/000173701",
+      "access": "quotation",
+      "licence": "Distributed free of charge by its authors (Central Institute of Mental Health, Mannheim) with copyright retained (recall; the distributor's site was not reachable)."
+    },
+    {
+      "id": "bsl23_fr",
+      "citation": "Nicastro, R., Prada, P., Kung, A.-L., Salamin, V., Dayer, A., Aubry, J.-M., Guenot, F., & Perroud, N. (2016). Psychometric properties of the French borderline symptom list, short form (BSL-23). Borderline Personality Disorder and Emotion Dysregulation, 3, 4. https://doi.org/10.1186/s40479-016-0038-0 (PMC4901495)",
+      "access": "full text",
+      "licence": "Article CC BY 4.0."
+    },
+    {
+      "id": "pai",
+      "citation": "Morey, L. C. (1991). Personality Assessment Inventory: Professional manual. Odessa, FL: Psychological Assessment Resources (PAR).",
+      "access": "recall",
+      "licence": "Proprietary; sold by PAR. Item text not publicly released (docs/modules/borderline.md:146)."
+    },
+    {
+      "id": "southward2018",
+      "citation": "Southward, M. W., & Cheavens, J. S. (2018). Identifying core deficits in a dimensional model of Borderline Personality Disorder features: A network analysis. Clinical Psychological Science, 6(5), 685-703. https://doi.org/10.1177/2167702618769560 (PMC6402351)",
+      "access": "quotation",
+      "licence": "Figures as quoted in docs/modules/borderline.md:111-146; the PMC copy could not be re-opened in this session."
+    },
+    {
+      "id": "ffbi",
+      "citation": "Mullins-Sweatt, S. N., Edmundson, M., Sauer-Zavala, S., Lynam, D. R., Miller, J. D., & Widiger, T. A. (2012). Five-factor measure of borderline personality traits. Journal of Personality Assessment, 94(5), 475-487.",
+      "access": "recall",
+      "licence": "Free for research from the authors (recall)."
+    },
+    {
+      "id": "ffbi_sf",
+      "citation": "DeShong, H. L., Mullins-Sweatt, S. N., Miller, J. D., Widiger, T. A., & Lynam, D. R. (2016). Development of a short form of the Five-Factor Borderline Inventory. Assessment, 23(3), 342-352.",
+      "access": "search result",
+      "licence": "Free for research from the authors (recall)."
+    },
+    {
+      "id": "pdq4",
+      "citation": "Hyler, S. E. (1994). Personality Diagnostic Questionnaire-4 (PDQ-4). New York: New York State Psychiatric Institute.",
+      "access": "recall",
+      "licence": "Copyrighted by the author; use by permission (recall)."
+    },
+    {
+      "id": "scid5spq",
+      "citation": "First, M. B., Williams, J. B. W., Benjamin, L. S., & Spitzer, R. L. (2016). SCID-5-PD and SCID-5-SPQ (Structured Clinical Interview for DSM-5 Personality Disorders, Screening Personality Questionnaire). Arlington, VA: American Psychiatric Association Publishing.",
+      "access": "recall",
+      "licence": "Proprietary; sold and licensed by American Psychiatric Association Publishing."
+    },
+    {
+      "id": "bpi",
+      "citation": "Leichsenring, F. (1999). Development and first results of the Borderline Personality Inventory: A self-report instrument for assessing borderline personality organization. Journal of Personality Assessment, 73(1), 45-63.",
+      "access": "recall",
+      "licence": "German original published as a test by Hogrefe (recall); English item text appears in the 1999 article (recall)."
+    },
+    {
+      "id": "lpfsbf2",
+      "citation": "Weekers, L. C., Hutsebaut, J., & Kamphuis, J. H. (2019). The Level of Personality Functioning Scale-Brief Form 2.0: Update of a brief instrument for assessing level of personality functioning. Personality and Mental Health, 13(1), 3-14.",
+      "access": "search result",
+      "licence": "Free for clinical and research use (recall)."
+    },
+    {
+      "id": "pid5",
+      "citation": "Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., & Skodol, A. E. (2012). Initial construction of a maladaptive personality trait model and inventory for DSM-5. Psychological Medicine, 42(9), 1879-1890.",
+      "access": "recall",
+      "licence": "PID-5 and PID-5-BF are copyright American Psychiatric Association; APA's online measures page states they may be reproduced without permission by researchers and by clinicians for use with their patients (recall; psychiatry.org was not reachable)."
+    },
+    {
+      "id": "pid5bfm",
+      "citation": "Bach, B., Kerber, A., Aluja, A., Bastiaens, T., Keeley, J. W., Claes, L., et al. (2020). International assessment of DSM-5 and ICD-11 personality disorder traits: Toward a common nosology in DSM-5.1. Psychopathology, 53(3-4), 179-188 (PID5BF+M).",
+      "access": "search result",
+      "licence": "Free for research (recall)."
+    },
+    {
+      "id": "pdsicd11",
+      "citation": "Bach, B., Brown, T. A., Mulder, R. T., Newton-Howes, G., Simonsen, E., & Sellbom, M. (2021). Development and initial evaluation of the ICD-11 personality disorder severity scale: PDS-ICD-11. Personality and Mental Health, 15(3), 223-236.",
+      "access": "search result",
+      "licence": "Free for research and clinical use (recall)."
+    },
+    {
+      "id": "saspd",
+      "citation": "Olajide, K., Munjiza, J., Moran, P., O'Connell, L., Newton-Howes, G., Bassett, P., et al. (2018). Development and psychometric properties of the Standardized Assessment of Severity of Personality Disorder (SASPD). Journal of Personality Disorders, 32(1), 44-56.",
+      "access": "recall",
+      "licence": "Item text published in the article; free for research (recall)."
+    },
+    {
+      "id": "picd",
+      "citation": "Oltmanns, J. R., & Widiger, T. A. (2018). A self-report measure for the ICD-11 dimensional trait model proposal: The Personality Inventory for ICD-11. Psychological Assessment, 30(2), 154-169. (PMC5930359)",
+      "access": "search result",
+      "licence": "Free for research (recall)."
+    },
+    {
+      "id": "itq",
+      "citation": "Cloitre, M., Shevlin, M., Brewin, C. R., Bisson, J. I., Roberts, N. P., Maercker, A., Karatzias, T., & Hyland, P. (2018). The International Trauma Questionnaire: Development of a self-report measure of ICD-11 PTSD and complex PTSD. Acta Psychiatrica Scandinavica, 138(6), 536-546.",
+      "access": "quotation",
+      "licence": "Free of charge for clinical and research use, distributed by the authors (recall; the distributor's site was not reachable). Item count 18 quoted from an OSF preregistration abstract (archive.org, osf-registrations-u4dgs-v1)."
+    },
+    {
+      "id": "gad7",
+      "citation": "Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. Archives of Internal Medicine, 166(10), 1092-1097.",
+      "access": "recall",
+      "licence": "No permission required to reproduce, translate, display or distribute (Pfizer statement, recall)."
+    },
+    {
+      "id": "phq9",
+      "citation": "Kroenke, K., Spitzer, R. L., & Williams, J. B. W. (2001). The PHQ-9: Validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9), 606-613.",
+      "access": "recall",
+      "licence": "No permission required to reproduce, translate, display or distribute (Pfizer statement, recall)."
+    },
+    {
+      "id": "desb",
+      "citation": "Dalenberg, C., & Carlson, E. (2010). Severity of Dissociative Symptoms - Adult (Brief Dissociative Experiences Scale, DES-B). American Psychiatric Association, DSM-5 online assessment measures.",
+      "access": "recall",
+      "licence": "APA online measure; may be reproduced without permission by researchers and clinicians (recall)."
+    },
+    {
+      "id": "bpni",
+      "citation": "Schoenleber, M., Roche, M. J., Wetzel, E., Pincus, A. L., & Roberts, B. W. (2015). Development of a brief version of the Pathological Narcissism Inventory. Psychological Assessment, 27(4), 1520-1526.",
+      "access": "search result",
+      "licence": "Free for research (recall)."
+    },
+    {
+      "id": "ecrs",
+      "citation": "Wei, M., Russell, D. W., Mallinckrodt, B., & Vogel, D. L. (2007). The Experiences in Close Relationship Scale (ECR)-Short Form: Reliability, validity, and factor structure. Journal of Personality Assessment, 88(2), 187-204.",
+      "access": "recall",
+      "licence": "Item text published in the article; free for research (recall)."
+    },
+    {
+      "id": "teique_sf",
+      "citation": "Petrides, K. V. (2009). Psychometric properties of the Trait Emotional Intelligence Questionnaire (TEIQue). In C. Stough, D. H. Saklofske, & J. D. A. Parker (Eds.), Assessing emotional intelligence (pp. 85-101). Springer.",
+      "access": "recall",
+      "licence": "Free for academic research from the London Psychometric Laboratory; commercial use licensed (recall)."
+    },
+    {
+      "id": "wusct",
+      "citation": "Hy, L. X., & Loevinger, J. (1996). Measuring ego development (2nd ed.). Mahwah, NJ: Lawrence Erlbaum.",
+      "access": "recall",
+      "licence": "Sentence stems published in the manual; scoring requires trained raters using the manual (recall)."
+    },
+    {
+      "id": "bollas1996",
+      "citation": "Bollas, C. (1996). Borderline desire. International Forum of Psychoanalysis, 5, 5-9, as set out in docs/modules/borderline.md:19-37",
+      "access": "quotation",
+      "licence": "Constructs as quoted in the repository; the project items are original wording."
+    },
+    {
+      "id": "pasf_pasq",
+      "citation": "PAS Foundation. PAS Indirect Assessment Inventory (index, Basic and Contact pages), https://www.pasf.org/pasq/index.htm, pasqb.htm, pasqc.htm; question file https://www.pasf.org/pasq/pasqbques.js and driver pasqblev.js (fetched 2026-12-10 to the session scratchpad).",
+      "access": "full text",
+      "licence": "Copyright 2006-2026 Personality Assessment System Foundation (copyright.htm). The GNU GPL grant on that page covers the Formula Calculator programming code only; no licence for reuse of the questionnaire text is stated."
+    },
+    {
+      "id": "pasf_model",
+      "citation": "PAS Foundation. The PAS Model (model1.php), A Non-Technical Introduction (nontech.htm), Wechsler Scores and the PAS (wechsler.php), PAS Symbols (symbols.php), as mirrored in knowledgebase/pasf/.",
+      "access": "full text",
+      "licence": "Copyright 2006-2026 Personality Assessment System Foundation."
+    },
+    {
+      "id": "pasf_summary",
+      "citation": "PAS Foundation. Summary (summary.htm), knowledgebase/pasf/summary.htm.md:185: \"Questionnaire measures have been tried, none of which are satisfactory. They violate the basic assumption of the theory, which may be why they do not work well.\"",
+      "access": "full text",
+      "licence": "Copyright 2006-2026 Personality Assessment System Foundation."
+    },
+    {
+      "id": "qcae",
+      "citation": "Reniers, R. L. E. P., Corcoran, R., Drake, R., Shryane, N. M., & Völlm, B. A. (2011). The QCAE: A Questionnaire of Cognitive and Affective Empathy. Journal of Personality Assessment, 93(1), 84-95; as set out in docs/modules/qcae.md",
+      "access": "quotation",
+      "licence": "As recorded in docs/modules/qcae.md."
+    },
+    {
+      "id": "objective",
+      "citation": "MatrixConformity, docs/OBJECTIVE.md:63-64 (Compensation states none / suppressed / repressed) and :235 (high affective contagion with unstable perspective taking as the borderline signature)",
+      "access": "full text",
+      "licence": "Project document."
+    }
+  ]
+}

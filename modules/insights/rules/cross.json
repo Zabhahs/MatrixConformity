@@ -1,0 +1,907 @@
+[
+ {
+  "id": "X-AUTISTIC-SIGNATURE-CONFIRMED",
+  "title": "Your empathy pattern and RAADS-R agree",
+  "group": "pattern",
+  "modules": [
+   "qcae",
+   "raadsr"
+  ],
+  "requires": [
+   "qcae.cognitive",
+   "qcae.affective",
+   "raadsr.social_relatedness"
+  ],
+  "when": "item_mean(qcae.cognitive) <= T.qcae_item_low and item_mean(qcae.affective) > T.qcae_item_low and raadsr.social_relatedness >= T.raadsr_sr_cut",
+  "when_text": "QCAE cognitive low (mean item 2 or less) with affective intact or high, and RAADS-R Social Relatedness at or above 31",
+  "strength": "0.6 + 0.35 * ramp(raadsr.social_relatedness, T.raadsr_sr_cut, T.raadsr_sr_asd_mean)",
+  "says": "Your RAADS-R Social Relatedness has reached the instrument's {=T.raadsr_sr_cut}-point threshold, which matches the empathy pattern from your QCAE: you feel with people more than you can work out what they think and intend. Two separate instruments point the same way: the autistic signature, where the difficulty is in reading people, not in caring about them.",
+  "do": [
+   "Ask for the explicit version: what someone wants, by when, and what they meant. You do not lack care, you lack the implicit channel.",
+   "Tell the people close to you that you feel a lot and read little; it changes how they read your silences.",
+   "If you have not had one, book an adult autism assessment and bring both results."
+  ],
+  "status": "sourced",
+  "basis": "docs/OBJECTIVE.md 2.7 (cognitive-affective split readings) ('low cognitive with intact or high affective is the autistic signature, and cross-checks the RAADS-R result'); docs/modules/raads-r.md (subscale cut points)",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_sr_cut",
+    "aligns_with": "qcae",
+    "why": "the crossing confirms the QCAE low-cognitive, intact-affective pattern (OBJECTIVE 2.7 cross-check)"
+   }
+  ]
+ },
+ {
+  "id": "X-AUTISTIC-SIGNATURE-UNCONFIRMED",
+  "title": "Low cognitive empathy that RAADS-R does not back",
+  "group": "pattern",
+  "modules": [
+   "qcae",
+   "raadsr"
+  ],
+  "requires": [
+   "qcae.cognitive",
+   "qcae.affective",
+   "raadsr.social_relatedness"
+  ],
+  "when": "item_mean(qcae.cognitive) <= T.qcae_item_low and item_mean(qcae.affective) > T.qcae_item_low and raadsr.social_relatedness < T.raadsr_sr_cut",
+  "when_text": "QCAE cognitive low with affective intact or high, and RAADS-R Social Relatedness below 31",
+  "strength": "0.45 + 0.3 * (1 - ramp(raadsr.social_relatedness, T.raadsr_sr_nodx_mean, T.raadsr_sr_cut))",
+  "says": "Your QCAE shows the autistic empathy shape (working out what others think comes hard, while their feelings still reach you), but your RAADS-R Social Relatedness stays under the instrument's {=T.raadsr_sr_cut}-point threshold. The cross-check fails: the trouble working out what others think is not the lifelong social pattern RAADS-R measures. It is more likely recent, situational or about the people you are around.",
+  "do": [
+   "Note when reading people got harder (a move, a loss, a new group, low mood); the QCAE reading belongs to that period.",
+   "Retake the QCAE in six months; if cognitive empathy comes back up, it was state, not trait."
+  ],
+  "status": "sourced",
+  "basis": "docs/OBJECTIVE.md 2.7 (cognitive-affective split readings); docs/modules/raads-r.md (subscale cut points)",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_sr_cut",
+    "aligns_with": "qcae",
+    "why": "not crossing it is what fails the OBJECTIVE 2.7 cross-check of the QCAE pattern"
+   }
+  ]
+ },
+ {
+  "id": "X-SOCIAL-COST-NOT-READING",
+  "title": "Social contact costs you, though you read people well",
+  "group": "pattern",
+  "modules": [
+   "qcae",
+   "raadsr"
+  ],
+  "requires": [
+   "qcae.cognitive",
+   "raadsr.social_relatedness"
+  ],
+  "when": "item_mean(qcae.cognitive) >= T.qcae_item_high and raadsr.social_relatedness >= T.raadsr_sr_cut",
+  "when_text": "QCAE cognitive high (mean item 3 or more) and RAADS-R Social Relatedness at or above 31",
+  "strength": "0.5 + 0.3 * ramp(raadsr.social_relatedness, T.raadsr_sr_cut, T.raadsr_sr_asd_mean)",
+  "says": "You are good at working out what others think, and your RAADS-R Social Relatedness has still reached the instrument's {=T.raadsr_sr_cut}-point threshold. Your social difficulty does not come from failing to read people: you read them, and it costs you. This is the pattern of learned, effortful reading, often called camouflaging.",
+  "do": [
+   "Count the hours of social contact in a week and the recovery each needed; plan recovery time in, not after.",
+   "Drop one social performance a week that you keep up only because you can."
+  ],
+  "status": "proposed",
+  "basis": "docs/OBJECTIVE.md 2.7 (cognitive-affective split readings); docs/modules/raads-r.md (subscale cut points); the split of reading from relating is the project's inference",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_sr_cut",
+    "aligns_with": "qcae",
+    "why": "the crossing set against high QCAE cognitive empathy is the reading"
+   }
+  ]
+ },
+ {
+  "id": "X-PT-LOW-SR",
+  "title": "Perspective taking low, social relatedness high",
+  "group": "relationship",
+  "modules": [
+   "qcae",
+   "raadsr"
+  ],
+  "requires": [
+   "qcae.perspective_taking",
+   "raadsr.social_relatedness"
+  ],
+  "when": "item_mean(qcae.perspective_taking) <= T.qcae_item_low and raadsr.social_relatedness >= T.raadsr_sr_cut",
+  "when_text": "QCAE Perspective Taking low and RAADS-R Social Relatedness at or above 31",
+  "strength": "0.55 + 0.35 * ramp(raadsr.social_relatedness, T.raadsr_sr_cut, T.raadsr_sr_asd_mean)",
+  "says": "Stepping into another's point of view does not come readily to you (QCAE), and your RAADS-R Social Relatedness has reached the instrument's {=T.raadsr_sr_cut}-point threshold: social life has been hard for a long time. The two are one pattern.",
+  "do": [
+   "In disagreements, ask the other person to state their view in one sentence before you answer; do not infer it.",
+   "Rehearse the hard conversations in writing first, with what the other person is likely to want written down."
+  ],
+  "status": "sourced",
+  "basis": "docs/OBJECTIVE.md 2.7 (cognitive-affective split readings); docs/modules/raads-r.md (subscale cut points)",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_sr_cut",
+    "aligns_with": "qcae",
+    "why": "the crossing aligns with low QCAE Perspective Taking"
+   }
+  ]
+ },
+ {
+  "id": "X-SPLIT-COG-PAS-R",
+  "title": "Understanding without feeling, and a regulated primitive",
+  "group": "relationship",
+  "modules": [
+   "qcae",
+   "pas"
+  ],
+  "requires": [
+   "qcae.cognitive",
+   "qcae.affective",
+   "pas.rf.primitive",
+   "pas.rf.compensation"
+  ],
+  "when": "item_mean(qcae.cognitive) >= T.qcae_item_high and item_mean(qcae.affective) <= T.qcae_item_low and pas_appear('rf') == 'R'",
+  "when_text": "QCAE cognitive high and affective low, and PAS R-F appears Regulated (R primitive uncompensated, or F compensated)",
+  "strength": "0.55 + 0.3 * clamp(frac(qcae.cognitive) - frac(qcae.affective), 0, 1)",
+  "says": "Your QCAE (you understand others more than you feel with them) and your PAS R-F level (you appear Regulated) say the same: you focus on what is defined and insulate yourself from the feelings around you, while working out what people think. The insulation is what keeps their feelings from reaching you.",
+  "do": [
+   "Ask one person a week how something you did landed with them, and let the answer reach you before you respond.",
+   "When you notice you have worked someone out, name one feeling of theirs, not their next move."
+  ],
+  "status": "proposed",
+  "basis": "docs/OBJECTIVE.md 2.7 (cognitive-affective split readings); docs/modules/pas.md (R primitive: 'insulation ... narrows your awareness of other people's feelings')",
+  "symbols": []
+ },
+ {
+  "id": "X-SPLIT-COG-PAS-F",
+  "title": "Low affective empathy against a Flexible primitive",
+  "group": "relationship",
+  "modules": [
+   "qcae",
+   "pas"
+  ],
+  "requires": [
+   "qcae.cognitive",
+   "qcae.affective",
+   "pas.rf.primitive",
+   "pas.rf.compensation"
+  ],
+  "when": "item_mean(qcae.cognitive) >= T.qcae_item_high and item_mean(qcae.affective) <= T.qcae_item_low and pole(pas.rf.primitive) == 'F'",
+  "when_text": "QCAE cognitive high and affective low, and PAS R-F primitive F",
+  "strength": "0.6 + 0.3 * clamp(frac(qcae.cognitive) - frac(qcae.affective), 0, 1)",
+  "says": "PAS reads your primitive as Flexible: wide awareness of atmosphere and other people, easily hurt. Your QCAE says other people's feelings move you little, though you understand them well. The low feeling sits over a feeling-open primitive: it is held down, not absent. {=if(comp(pas.rf.compensation) == 'c', 'Your R-F compensation confirms it: you learned the regulated look.', 'Your R-F is not compensated, so the holding down is recent or situational, not built into your Basic level.')}",
+  "do": [
+   "Notice where you shut feeling off on purpose (work, family, one relationship); that is where it is held.",
+   "Give yourself one place a week where you let what others feel reach you fully."
+  ],
+  "status": "proposed",
+  "basis": "docs/OBJECTIVE.md 2.7 (cognitive-affective split readings); docs/modules/pas.md (F primitive; compensation carries tension)",
+  "symbols": []
+ },
+ {
+  "id": "X-CONTAGION-PAS-F",
+  "title": "Feeling what others feel, built in",
+  "group": "relationship",
+  "modules": [
+   "qcae",
+   "pas"
+  ],
+  "requires": [
+   "qcae.emotion_contagion",
+   "pas.rf.primitive"
+  ],
+  "when": "item_mean(qcae.emotion_contagion) >= T.qcae_item_high and pole(pas.rf.primitive) == 'F'",
+  "when_text": "QCAE Emotion Contagion high and PAS R-F primitive F",
+  "strength": "0.5 + 0.3 * if(plus(pas.rf.primitive), 1, 0.5)",
+  "says": "Other people's moods enter you strongly, and your PAS primitive is Flexible: they have done so since before you learned anything else. It is temperament, not a habit you can drop.",
+  "do": [
+   "Choose the rooms and people you spend long hours with by the mood they carry.",
+   "After a heavy encounter, take ten minutes alone before the next one, to let the borrowed mood go."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md (Emotion Contagion, 4 items); docs/modules/pas.md (F primitive)",
+  "symbols": []
+ },
+ {
+  "id": "X-CONTAGION-LOW-PAS-R",
+  "title": "Insulated from others' moods, built in",
+  "group": "relationship",
+  "modules": [
+   "qcae",
+   "pas"
+  ],
+  "requires": [
+   "qcae.emotion_contagion",
+   "pas.rf.primitive",
+   "pas.rf.compensation"
+  ],
+  "when": "item_mean(qcae.emotion_contagion) <= T.qcae_item_low and pole(pas.rf.primitive) == 'R' and comp(pas.rf.compensation) == 'u'",
+  "when_text": "QCAE Emotion Contagion low and PAS R-F primitive R, uncompensated",
+  "strength": "0.55",
+  "says": "Other people's moods hardly reach you, and your PAS R-F level is an uncompensated Regulated primitive: nothing in your development changed that. You stay steady where others are swept along; you also miss what the room feels.",
+  "do": [
+   "Ask what people feel rather than waiting to pick it up; you will not pick it up.",
+   "Use the steadiness on purpose: be the one who stays calm in a crisis."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md; docs/modules/pas.md (R primitive; uncompensated development 'relaxed and largely free of conflict')",
+  "symbols": []
+ },
+ {
+  "id": "X-BORDERLINE-EMPATHY-SIGNATURE",
+  "title": "The borderline empathy signature with the criteria to match",
+  "group": "now",
+  "modules": [
+   "qcae",
+   "borderline"
+  ],
+  "requires": [
+   "qcae.emotion_contagion",
+   "qcae.perspective_taking",
+   "borderline.dsm.count"
+  ],
+  "when": "item_mean(qcae.emotion_contagion) >= T.qcae_item_high and item_mean(qcae.perspective_taking) <= T.qcae_item_low and borderline.dsm.count >= T.bl_dsm_rule",
+  "when_text": "QCAE Emotion Contagion high, Perspective Taking low, and DSM criterion count 5 or more",
+  "strength": "0.75 + 0.2 * ramp(borderline.dsm.count, T.bl_dsm_rule, 9)",
+  "says": "You catch others' emotions strongly and lose their point of view (QCAE), and {=words(T.bl_dsm_rule)} or more of the nine DSM-5-TR criteria count in your composite, the line the diagnosis is drawn at. Feelings arrive from others faster than you can see where they come from, and the relationships take the swings.",
+  "do": [
+   "When a strong feeling arrives in company, ask: is this mine or theirs? Write the answer down.",
+   "DBT's interpersonal effectiveness module targets exactly this pairing."
+  ],
+  "status": "sourced",
+  "basis": "docs/OBJECTIVE.md 2.7 (cognitive-affective split readings) ('high affective contagion with unstable perspective taking is the borderline signature'); docs/modules/borderline.md section 2",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "bl_dsm_rule",
+    "aligns_with": "qcae",
+    "why": "reaching the five-or-more line aligns with OBJECTIVE's QCAE borderline signature"
+   }
+  ]
+ },
+ {
+  "id": "X-DESIRE-HELD-PAS-COMP",
+  "title": "Desire held back, and a compensated Basic level",
+  "group": "relationship",
+  "modules": [
+   "soir",
+   "pas"
+  ],
+  "requires": [
+   "soir.desire",
+   "soir.behavior",
+   "pas.ei.primitive",
+   "pas.ei.compensation",
+   "pas.ei.modification",
+   "pas.rf.primitive",
+   "pas.rf.compensation",
+   "pas.rf.modification",
+   "pas.au.primitive",
+   "pas.au.compensation",
+   "pas.au.modification"
+  ],
+  "when": "soir.desire > soir.behavior and len(pas_dims('compensated')) >= 1",
+  "when_text": "SOI-R Desire above Behavior and at least one PAS dimension compensated",
+  "strength": "clamp(0.45 + 0.6 * (soir_frac(soir.desire) - soir_frac(soir.behavior)) + 0.05 * len(pas_dims('compensated')), 0, 1)",
+  "says": "Your sociosexual desire runs ahead of what you do, and PAS shows compensation on {=join(pas_dims('compensated'))}: you learned in childhood to act against your primitive grain there, and compensation carries tension. The desire you hold back is held by the same mechanism.",
+  "do": [
+   "Name what stops you acting on the desire (a rule, a fear, a person's opinion) and whose rule it originally was.",
+   "Decide on purpose, once, whether you want to keep that rule. Either answer lowers the tension."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/soi-r.md (Desire and Behavior facets); docs/modules/pas.md (compensated orientations always carry tension)",
+  "symbols": []
+ },
+ {
+  "id": "X-BEHAVIOR-AHEAD-DS-EXTREME",
+  "title": "Sex ahead of desire, with an episodic Digit Symbol",
+  "group": "now",
+  "modules": [
+   "soir",
+   "pas"
+  ],
+  "requires": [
+   "soir.desire",
+   "soir.behavior",
+   "pas.digit_symbol"
+  ],
+  "when": "soir.behavior > soir.desire and ds_band(pas.digit_symbol) in ['very_low', 'very_high']",
+  "when_text": "SOI-R Behavior above Desire and PAS Digit Symbol extreme (u+/l+ or c+/h+)",
+  "strength": "0.65 + 0.3 * clamp(soir_frac(soir.behavior) - soir_frac(soir.desire), 0, 1)",
+  "says": "Your sexual behaviour runs ahead of your own desire, and your Digit Symbol is {=lookup('ds_band_text', ds_band(pas.digit_symbol))}, which PAS reads as wide mood swings and an episodic quality. The two together are what the borderline composite reads as the sex area of impulsivity: acting in a mood, not from wanting.",
+  "do": [
+   "For the next three months, note your mood before each sexual encounter; look for the pattern.",
+   "Set one condition of your own (time, sobriety, knowing the person) before acting, and keep it."
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/borderline.md section 7 (feed pas.digit_symbol, soir.desire_behavior_gap); docs/modules/pas.md (Reading Digit Symbol: extreme scores episodic)",
+  "symbols": []
+ },
+ {
+  "id": "X-BEHAVIOR-AHEAD-CONTAGION",
+  "title": "Sex that follows others' feelings more than your own desire",
+  "group": "relationship",
+  "modules": [
+   "soir",
+   "qcae"
+  ],
+  "requires": [
+   "soir.desire",
+   "soir.behavior",
+   "qcae.emotion_contagion"
+  ],
+  "when": "soir.behavior > soir.desire and item_mean(qcae.emotion_contagion) >= T.qcae_item_high",
+  "when_text": "SOI-R Behavior above Desire and QCAE Emotion Contagion high",
+  "strength": "0.5 + 0.4 * clamp(soir_frac(soir.behavior) - soir_frac(soir.desire), 0, 1)",
+  "says": "You act sexually more than you want to, and you take on others' emotions strongly. Their wanting becomes yours in the moment, and the behaviour follows theirs.",
+  "do": [
+   "Before saying yes, take one breath and ask whether you would want this if they did not.",
+   "Talk about what you want before the situation, when their mood is not in the room."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/soi-r.md; docs/modules/qcae.md (Emotion Contagion); the link is the project's inference",
+  "symbols": []
+ },
+ {
+  "id": "X-BEHAVIOR-AHEAD-CRITERION-4",
+  "title": "Sex ahead of desire, and impulsivity your top criterion",
+  "group": "now",
+  "modules": [
+   "soir",
+   "borderline"
+  ],
+  "requires": [
+   "soir.desire",
+   "soir.behavior",
+   "borderline.dsm.1",
+   "borderline.dsm.2",
+   "borderline.dsm.3",
+   "borderline.dsm.4",
+   "borderline.dsm.5",
+   "borderline.dsm.6",
+   "borderline.dsm.7",
+   "borderline.dsm.8",
+   "borderline.dsm.9"
+  ],
+  "when": "soir.behavior > soir.desire and argmax(borderline.dsm.1, borderline.dsm.2, borderline.dsm.3, borderline.dsm.4, borderline.dsm.5, borderline.dsm.6, borderline.dsm.7, borderline.dsm.8, borderline.dsm.9) == 4",
+  "when_text": "SOI-R Behavior above Desire and DSM criterion 4 (impulsivity) the highest of the nine",
+  "strength": "0.6 + 0.35 * clamp(soir_frac(soir.behavior) - soir_frac(soir.desire), 0, 1)",
+  "says": "Impulsivity is your strongest borderline criterion, and your sexual behaviour runs ahead of your desire. Sex is one of the areas the impulsivity runs through.",
+  "do": [
+   "Put a one-day wait on new sexual contacts for three months and see which you still want after it."
+  ],
+  "symbols": [
+   "sulphur",
+   "green_lion"
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/borderline.md section 7 (feed soir.desire_behavior_gap ('a positive gap raises the criterion'))"
+ },
+ {
+  "id": "X-POLARITY-GAP-DIVERGENCES",
+  "title": "Others see you differently, and your answers disagree",
+  "group": "next_step",
+  "modules": [
+   "anima_animus",
+   "consistency"
+  ],
+  "requires": [
+   "anima_animus.polarity.gap",
+   "consistency.divergences"
+  ],
+  "when": "anima_animus.polarity.gap != 0 and len(unexplained()) >= 1",
+  "when_text": "AACS self and observer ratings differ and at least one cross-exam divergence has no explanation",
+  "strength": "0.35 + 0.1 * len(unexplained()) + 0.3 * clamp(abs(anima_animus.polarity.gap) / polarity_span(), 0, 1)",
+  "says": "You rate your polarity {=polarity_dir()} than your observer does, and some of your answers disagree across exams with no explanation yet ({=div_text(unexplained())}). Both are places where how you describe yourself does not hold steady.",
+  "do": [
+   "Revisit the divergent items first and write a one-line explanation for each, or change the answer.",
+   "Ask your observer which of your answers surprised them."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/anima-animus.md (polarity.gap, self against observer); docs/modules/consistency.md (divergences and explanations)",
+  "symbols": []
+ },
+ {
+  "id": "X-NEGATIVE-FACE-CRITERIA",
+  "title": "The figure's negative face and the borderline criteria",
+  "group": "relationship",
+  "modules": [
+   "anima_animus",
+   "borderline"
+  ],
+  "requires": [
+   "anima_animus.figure.operative",
+   "anima_animus.anima.face",
+   "anima_animus.animus.face",
+   "borderline.dsm.count"
+  ],
+  "when": "((anima_animus.figure.operative in ['anima', 'both'] and anima_animus.anima.face == 'negative') or (anima_animus.figure.operative in ['animus', 'both'] and anima_animus.animus.face == 'negative')) and borderline.dsm.count >= T.bl_dsm_rule",
+  "when_text": "operative figure shows its negative face, and DSM criterion count 5 or more",
+  "strength": "0.8",
+  "says": "Your operative figure, {=lookup('figure_text', anima_animus.figure.operative)}, shows its negative face, and {=words(T.bl_dsm_rule)} or more of the nine DSM-5-TR criteria count, the line the diagnosis is drawn at. The negative figure is what gets projected onto partners: the swing from idealising them to finding them destructive runs through it.",
+  "do": [
+   "When a partner suddenly turns all-bad in your eyes, write what you see in them and check which of it you have also said about yourself.",
+   "Work on the projection with a therapist who uses Jungian or schema methods."
+  ],
+  "symbols": [
+   "projection_alchemical"
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/borderline.md section 7 (feed anima_animus.projection ('projection onto partners (idealisation and devaluation)')); lexicon projection_alchemical binding",
+  "threshold_disclosure": [
+   {
+    "threshold": "bl_dsm_rule",
+    "aligns_with": "anima_animus",
+    "why": "reaching the line aligns with the negative face of the operative figure (Borderline feed anima_animus.projection)"
+   }
+  ]
+ },
+ {
+  "id": "X-DIVERGENT-FIGURE-RELATIONSHIPS",
+  "title": "A divergent figure and unstable relationships",
+  "group": "relationship",
+  "modules": [
+   "anima_animus",
+   "borderline"
+  ],
+  "requires": [
+   "anima_animus.figure.divergent",
+   "borderline.dsm.1",
+   "borderline.dsm.2",
+   "borderline.dsm.3",
+   "borderline.dsm.4",
+   "borderline.dsm.5",
+   "borderline.dsm.6",
+   "borderline.dsm.7",
+   "borderline.dsm.8",
+   "borderline.dsm.9"
+  ],
+  "when": "anima_animus.figure.divergent == true and argmax(borderline.dsm.1, borderline.dsm.2, borderline.dsm.3, borderline.dsm.4, borderline.dsm.5, borderline.dsm.6, borderline.dsm.7, borderline.dsm.8, borderline.dsm.9) in [2, 3]",
+  "when_text": "figure answers diverge across steps, and DSM criterion 2 or 3 is the highest of the nine",
+  "strength": "0.65",
+  "says": "Your intake answers point to different contrasexual figures, and your strongest borderline criterion is {=lookup('bl_dsm_text', argmax(borderline.dsm.1, borderline.dsm.2, borderline.dsm.3, borderline.dsm.4, borderline.dsm.5, borderline.dsm.6, borderline.dsm.7, borderline.dsm.8, borderline.dsm.9))}. The figure that is not settled and the self or relationships that will not settle are the same split. The lexicon reads it as separatio.",
+  "do": [
+   "Write which figure you are drawn to in partners and which you identify with; where they differ is the work."
+  ],
+  "symbols": [
+   "separatio"
+  ],
+  "status": "proposed",
+  "basis": "lexicon separatio binding (anima_animus.figure.divergent true; borderline.dsm.2 high); docs/modules/anima-animus.md"
+ },
+ {
+  "id": "X-SLTDI-PAS-EI",
+  "title": "Your Jungian attitude and your PAS E-I disagree",
+  "group": "pattern",
+  "modules": [
+   "anima_animus",
+   "pas"
+  ],
+  "requires": [
+   "anima_animus.type.dominant",
+   "pas.ei.primitive",
+   "pas.ei.compensation"
+  ],
+  "when": "(anima_animus.type.dominant in ['IS', 'IN', 'IT', 'IF']) != (pas_appear('ei') == 'I')",
+  "when_text": "SL-TDI dominant attitude differs from PAS E-I as it appears (primitive, or its opposite if compensated)",
+  "strength": "if(pole(pas.ei.primitive) == pas_appear('ei'), 0.55, 0.7)",
+  "says": "Your SL-TDI dominant is {=lookup('sltdi_mode', anima_animus.type.dominant)}, but PAS makes you appear to be an {=lookup('pas_pole_name', pas_appear('ei'))}. {=if(pole(pas.ei.primitive) == pas_appear('ei'), 'Your self-report attitude goes against both your primitive and your appearance: you describe yourself by an ideal, not by how you work.', 'Your self-report matches your primitive, which compensation has turned the other way: you know who you are under the learned look.')}",
+  "do": [
+   "Ask two people who know you whether you recharge alone or with others; their answer settles which reading holds.",
+   "Plan your weeks by the primitive, not by the look you learned."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/anima-animus.md (SL-TDI); docs/modules/pas.md (E-I primitive and compensation; convergent appearance)",
+  "symbols": []
+ },
+ {
+  "id": "X-DS-LOW-SADE-SATI",
+  "title": "Low Digit Symbol in Sade Sati",
+  "group": "timing",
+  "modules": [
+   "pas",
+   "jyotish"
+  ],
+  "requires": [
+   "pas.digit_symbol",
+   "jyotish.sade_sati_phase"
+  ],
+  "when": "ds_band(pas.digit_symbol) in ['very_low', 'low'] and jyotish.sade_sati_phase in ['rising (12th)', 'peak (1st)', 'setting (2nd)']",
+  "when_text": "PAS Digit Symbol low or very low, during any Sade Sati phase",
+  "strength": "if(ds_band(pas.digit_symbol) == 'very_low', 0.75, 0.6)",
+  "says": "Your Digit Symbol is {=lookup('ds_band_text', ds_band(pas.digit_symbol))}, which PAS reads with low activity, anxiety or depression, and you are in {=lookup('sade_phase_name', jyotish.sade_sati_phase)} of Sade Sati. The low functioning is being read inside Saturn's heaviest transit.",
+  "do": [
+   "Keep commitments small and fixed until the phase ends; consistency matters more than range now.",
+   "Retake PAS after the Sade Sati ends and compare."
+  ],
+  "symbols": [
+   "nigredo",
+   "planet_saturn"
+  ],
+  "timing": {
+   "window": "sade_sati_phase",
+   "says": "Sade Sati ends on {timing.end}, in {timing.left}."
+  },
+  "status": "proposed",
+  "basis": "docs/modules/pas.md (Reading Digit Symbol); docs/modules/borderline.md section 7 (feed jyotish.sade_sati ('the window a state is read in'))"
+ },
+ {
+  "id": "X-CRITERIA-IN-SADE-SATI",
+  "title": "Borderline criteria at the diagnostic line during Sade Sati",
+  "group": "timing",
+  "modules": [
+   "borderline",
+   "jyotish"
+  ],
+  "requires": [
+   "borderline.dsm.count",
+   "jyotish.sade_sati_phase"
+  ],
+  "when": "borderline.dsm.count >= T.bl_dsm_rule and jyotish.sade_sati_phase in ['rising (12th)', 'peak (1st)', 'setting (2nd)']",
+  "when_text": "DSM criterion count 5 or more, during any Sade Sati phase",
+  "strength": "0.7 + 0.2 * ramp(borderline.dsm.count, T.bl_dsm_rule, 9)",
+  "says": "{=cap(words(T.bl_dsm_rule))} or more of the nine DSM-5-TR criteria count, the line the diagnosis is drawn at, and you are in {=lookup('sade_phase_name', jyotish.sade_sati_phase)} of Sade Sati. The composite reads this state inside that window: retake after it ends to see which part belongs to the window.",
+  "do": [
+   "{=lookup('sade_do', jyotish.sade_sati_phase)}",
+   "Retake the self-report exams after the Sade Sati ends."
+  ],
+  "symbols_from": [
+   {
+    "table": "sade_symbols",
+    "key": "jyotish.sade_sati_phase"
+   }
+  ],
+  "timing": {
+   "window": "sade_sati_phase",
+   "says": "Sade Sati ends on {timing.end}, in {timing.left}."
+  },
+  "status": "sourced",
+  "basis": "docs/modules/borderline.md section 7 (feed jyotish.sade_sati ('Timing: the window a state is read in'))",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "bl_dsm_rule",
+    "aligns_with": "jyotish",
+    "why": "the Borderline feed jyotish.sade_sati reads the state inside the transit window"
+   }
+  ]
+ },
+ {
+  "id": "X-BORDERLINE-OR-AUTISTIC-SOCIAL",
+  "title": "Relationship trouble that RAADS-R explains",
+  "group": "pattern",
+  "modules": [
+   "borderline",
+   "raadsr"
+  ],
+  "requires": [
+   "borderline.dsm.count",
+   "raadsr.social_relatedness"
+  ],
+  "when": "borderline.dsm.count >= 1 and raadsr.social_relatedness >= T.raadsr_sr_cut",
+  "when_text": "at least one DSM criterion counts, and RAADS-R Social Relatedness at or above 31",
+  "strength": "0.5 + 0.4 * ramp(raadsr.social_relatedness, T.raadsr_sr_cut, T.raadsr_sr_asd_mean)",
+  "says": "Some borderline criteria count, and your RAADS-R Social Relatedness has reached the instrument's {=T.raadsr_sr_cut}-point threshold. Autistic social relatedness looks like relational instability from outside: misreadings, withdrawals and ruptures that come from how you process people, not from fear of abandonment.",
+  "do": [
+   "Go through your last three relationship ruptures and mark each as a misreading or a fear; the count tells you which pattern drives you.",
+   "Ask for an assessor who knows both autism and BPD; the two are often confused in adults."
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/borderline.md section 7 (feed raadsr.social_relatedness ('social relatedness that can look like relational instability'))",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_sr_cut",
+    "aligns_with": "borderline",
+    "why": "the crossing is the differential the Borderline feed raadsr.social_relatedness names"
+   }
+  ]
+ },
+ {
+  "id": "X-BORDERLINE-OR-SENSORY",
+  "title": "Mood swings that sensory load explains",
+  "group": "pattern",
+  "modules": [
+   "borderline",
+   "raadsr"
+  ],
+  "requires": [
+   "borderline.dsm.count",
+   "raadsr.sensory_motor"
+  ],
+  "when": "borderline.dsm.count >= 1 and raadsr.sensory_motor >= T.raadsr_sm_cut",
+  "when_text": "at least one DSM criterion counts, and RAADS-R Sensory Motor at or above 16",
+  "strength": "0.45 + 0.4 * ramp(raadsr.sensory_motor, T.raadsr_sm_cut, T.raadsr_sm_asd_mean)",
+  "says": "Some borderline criteria count, and your RAADS-R Sensory Motor score has reached the instrument's {=T.raadsr_sm_cut}-point threshold. Sensory overload produces reactions that look like affective and relational instability: shutdowns, irritability, sudden withdrawal.",
+  "do": [
+   "For a month, note the sensory conditions (noise, light, crowds, touch) before each mood swing.",
+   "Cut the worst sensory load first and see how many swings go with it."
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/borderline.md section 7 (feed raadsr.sensory_motor ('sensory reactivity that can look like relational instability'))",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_sm_cut",
+    "aligns_with": "borderline",
+    "why": "the crossing is the differential the Borderline feed raadsr.sensory_motor names"
+   }
+  ]
+ },
+ {
+  "id": "X-PAS-U-SOCIAL",
+  "title": "Role-uniform and socially apart",
+  "group": "relationship",
+  "modules": [
+   "pas",
+   "raadsr"
+  ],
+  "requires": [
+   "pas.au.primitive",
+   "pas.au.compensation",
+   "raadsr.social_relatedness"
+  ],
+  "when": "pas_appear('au') == 'U' and raadsr.social_relatedness >= T.raadsr_sr_cut",
+  "when_text": "PAS A-U appears role-Uniform and RAADS-R Social Relatedness at or above 31",
+  "strength": "0.5 + 0.35 * ramp(raadsr.social_relatedness, T.raadsr_sr_cut, T.raadsr_sr_asd_mean)",
+  "says": "PAS makes you appear role-uniform: a few well-learned roles carried into every situation, first impressions that go against you. Your RAADS-R Social Relatedness has reached the instrument's {=T.raadsr_sr_cut}-point threshold. Both say the same: social roles do not come to you by themselves.",
+  "do": [
+   "Learn the two or three roles you need most (meeting someone new, a work meeting, a conflict) as scripts, on purpose.",
+   "Pick settings where you are valued for a specific skill; PAS says that is where you get accepted."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/pas.md (U primitive); docs/modules/raads-r.md (subscale cut points)",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_sr_cut",
+    "aligns_with": "pas",
+    "why": "the crossing aligns with the PAS role-uniform appearance"
+   }
+  ]
+ },
+ {
+  "id": "X-PAS-I-SOCIAL",
+  "title": "Self-contained by primitive, and socially apart",
+  "group": "relationship",
+  "modules": [
+   "pas",
+   "raadsr"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.compensation",
+   "raadsr.social_relatedness"
+  ],
+  "when": "pole(pas.ei.primitive) == 'I' and comp(pas.ei.compensation) == 'u' and raadsr.social_relatedness >= T.raadsr_sr_cut",
+  "when_text": "PAS E-I primitive I, uncompensated, and RAADS-R Social Relatedness at or above 31",
+  "strength": "0.5 + 0.35 * ramp(raadsr.social_relatedness, T.raadsr_sr_cut, T.raadsr_sr_asd_mean)",
+  "says": "Your PAS primitive is an uncompensated Internalizer: ideas are real to you and satisfaction is private. Your RAADS-R Social Relatedness has reached the instrument's {=T.raadsr_sr_cut}-point threshold. You never learned the extraverted look, and social contact stays effortful.",
+  "do": [
+   "Choose the few relationships that matter and invest there; breadth is not your way.",
+   "Make contact through shared work or ideas, the channel your primitive already uses."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/pas.md (I primitive; uncompensated development); docs/modules/raads-r.md (subscale cut points)",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_sr_cut",
+    "aligns_with": "pas",
+    "why": "the crossing aligns with the uncompensated PAS Internalizer primitive"
+   }
+  ]
+ },
+ {
+  "id": "X-PAS-A-PT-HIGH",
+  "title": "Role-adaptive and good at others' perspective",
+  "group": "relationship",
+  "modules": [
+   "pas",
+   "qcae"
+  ],
+  "requires": [
+   "pas.au.primitive",
+   "pas.au.compensation",
+   "qcae.perspective_taking"
+  ],
+  "when": "pas_appear('au') == 'A' and item_mean(qcae.perspective_taking) >= T.qcae_item_high",
+  "when_text": "PAS A-U appears role-Adaptive and QCAE Perspective Taking high",
+  "strength": "0.5 + 0.2 * if(comp(pas.au.compensation) == 'c', 1, 0)",
+  "says": "You appear role-adaptive in PAS and take others' perspective easily. You see what each person expects and give it to them. {=if(comp(pas.au.compensation) == 'c', 'Your A-U is compensated: the adapting is learned and costs you; you are living up to impressions you did not choose.', 'It comes naturally; the cost is the expectation your first impression creates.')}",
+  "do": [
+   "Notice in which relationships you only ever play the expected role, and show one of them something unexpected.",
+   "Use the skill where it pays: negotiation, teaching, care work."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/pas.md (A primitive: 'the expectation that impression creates'); docs/modules/qcae.md",
+  "symbols": []
+ },
+ {
+  "id": "X-CI-PAS-R",
+  "title": "Circumscribed interests and a regulated primitive",
+  "group": "pattern",
+  "modules": [
+   "raadsr",
+   "pas"
+  ],
+  "requires": [
+   "raadsr.circumscribed_interests",
+   "pas.rf.primitive"
+  ],
+  "when": "raadsr.circumscribed_interests >= T.raadsr_ci_cut and pole(pas.rf.primitive) == 'R'",
+  "when_text": "RAADS-R Circumscribed Interests at or above 15 and PAS R-F primitive R",
+  "strength": "0.5 + 0.35 * ramp(raadsr.circumscribed_interests, T.raadsr_ci_cut, T.raadsr_ci_asd_mean)",
+  "says": "Your RAADS-R Circumscribed Interests score has reached the instrument's {=T.raadsr_ci_cut}-point threshold, and your PAS primitive is Regulated: focus on a limited number of well-defined things, distraction only when routine has to change. The two instruments describe the same deep, narrow focus.",
+  "do": [
+   "Build your work around one or two deep interests instead of spreading yourself.",
+   "Announce routine changes to yourself in advance; the change is where your focus breaks."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/raads-r.md (subscale cut points); docs/modules/pas.md (R primitive)",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_ci_cut",
+    "aligns_with": "pas",
+    "why": "the crossing aligns with the PAS Regulated primitive"
+   }
+  ]
+ },
+ {
+  "id": "X-LANGUAGE-PT-LOW",
+  "title": "Literal language and low perspective taking",
+  "group": "relationship",
+  "modules": [
+   "raadsr",
+   "qcae"
+  ],
+  "requires": [
+   "raadsr.language",
+   "qcae.perspective_taking"
+  ],
+  "when": "raadsr.language >= T.raadsr_lang_cut and item_mean(qcae.perspective_taking) <= T.qcae_item_low",
+  "when_text": "RAADS-R Language at or above 4 and QCAE Perspective Taking low",
+  "strength": "0.5 + 0.35 * ramp(raadsr.language, T.raadsr_lang_cut, T.raadsr_lang_asd_mean)",
+  "says": "Your RAADS-R Language score has reached the instrument's {=T.raadsr_lang_cut}-point threshold, and stepping into another's point of view does not come readily to you (QCAE). You take words literally and do not readily supply the speaker's intent, so misunderstandings come from both sides of the exchange.",
+  "do": [
+   "When a message seems odd, ask what was meant before answering it.",
+   "Tell close people that you read words literally, so they say what they mean."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/raads-r.md (subscale cut points); docs/modules/qcae.md (Perspective Taking)",
+  "symbols": [],
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_lang_cut",
+    "aligns_with": "qcae",
+    "why": "the crossing aligns with low QCAE Perspective Taking"
+   }
+  ]
+ },
+ {
+  "id": "X-REPRESSION-CRITERIA",
+  "title": "Repressed compensation and borderline criteria",
+  "group": "now",
+  "modules": [
+   "pas",
+   "borderline"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.compensation",
+   "pas.ei.modification",
+   "pas.rf.primitive",
+   "pas.rf.compensation",
+   "pas.rf.modification",
+   "pas.au.primitive",
+   "pas.au.compensation",
+   "pas.au.modification",
+   "borderline.dsm.count"
+  ],
+  "when": "len(pas_dims('repression')) >= 1 and borderline.dsm.count >= 1",
+  "when_text": "a PAS dimension with a strong primitive and intense compensation (repression), and at least one DSM criterion",
+  "strength": "0.55 + 0.1 * len(pas_dims('repression')) + 0.05 * clamp(borderline.dsm.count, 0, 5)",
+  "says": "PAS shows repression on {=join(pas_dims('repression'))}: a strong primitive under intense compensation, with tension whose source you cannot see. Some borderline criteria count. Under stress the Contact layer gives way and the repressed compensation breaks through; that is when the criteria show.",
+  "do": [
+   "Track what stress precedes your worst episodes; it is the stress that cracks the Contact layer.",
+   "Work with a therapist on the {=join(pas_dims('repression'))} conflict directly: it runs below awareness."
+  ],
+  "status": "sourced",
+  "basis": "docs/OBJECTIVE.md 2.5 (PAS bridge: 'the Contact layer collapses and repressed Compensation breaks through'); docs/modules/pas.md (repression)",
+  "symbols": []
+ },
+ {
+  "id": "X-DS-EXTREME-MOOD",
+  "title": "Episodic Digit Symbol and mood your top criterion",
+  "group": "now",
+  "modules": [
+   "pas",
+   "borderline"
+  ],
+  "requires": [
+   "pas.digit_symbol",
+   "borderline.dsm.1",
+   "borderline.dsm.2",
+   "borderline.dsm.3",
+   "borderline.dsm.4",
+   "borderline.dsm.5",
+   "borderline.dsm.6",
+   "borderline.dsm.7",
+   "borderline.dsm.8",
+   "borderline.dsm.9"
+  ],
+  "when": "ds_band(pas.digit_symbol) in ['very_low', 'very_high'] and argmax(borderline.dsm.1, borderline.dsm.2, borderline.dsm.3, borderline.dsm.4, borderline.dsm.5, borderline.dsm.6, borderline.dsm.7, borderline.dsm.8, borderline.dsm.9) == 6",
+  "when_text": "PAS Digit Symbol extreme and DSM criterion 6 (affective instability) the highest of the nine",
+  "strength": "0.75",
+  "says": "Your Digit Symbol is {=lookup('ds_band_text', ds_band(pas.digit_symbol))}, which PAS reads as wide mood swings and an episodic quality, and affective instability is your strongest borderline criterion. Two instruments name the same swings.",
+  "do": [
+   "Track mood three times a day for four weeks.",
+   "Keep sleep and meals fixed; the swings feed on irregularity."
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/borderline.md section 7 (feed pas.digit_symbol ('the episodic reading (the extreme scores) for mood swings'))",
+  "symbols": []
+ },
+ {
+  "id": "X-RETAKE-AFTER-PERIOD-CHANGE",
+  "title": "Retake an exam after your period changes",
+  "group": "next_step",
+  "modules": [
+   "jyotish",
+   "pas",
+   "qcae",
+   "raadsr",
+   "soir",
+   "anima_animus"
+  ],
+  "requires": [
+   "jyotish.antardasha"
+  ],
+  "when": "days_left('antardasha') <= T.window_soon_days and len(single_takes()) >= 1",
+  "when_text": "antardasha ends within 30 days and at least one self-report exam has been taken only once",
+  "strength": "0.55",
+  "says": "Your {jyotish.antardasha} antardasha ends in {=dur(days_left('antardasha'))}. Your {=join(names(single_takes()))} readings have been taken once each; a retake after the change gives you a reading from each side of it.",
+  "do": [
+   "Retake {=join(names(single_takes()))} in the first month of the {=window_next('antardasha')} antardasha."
+  ],
+  "timing": {
+   "window": "antardasha",
+   "says": "The change comes on {timing.end}.",
+   "required": true
+  },
+  "status": "proposed",
+  "basis": "docs/modules/jyotish.md (antardasha); docs/modules/borderline.md section 7 (jyotish.dasha: timing, the window a state is read in)",
+  "symbols": []
+ },
+ {
+  "id": "X-SATURN-SPLIT-COG",
+  "title": "Saturn period and understanding without feeling",
+  "group": "timing",
+  "modules": [
+   "jyotish",
+   "qcae"
+  ],
+  "requires": [
+   "jyotish.mahadasha",
+   "qcae.cognitive",
+   "qcae.affective"
+  ],
+  "when": "jyotish.mahadasha == 'Saturn' and item_mean(qcae.cognitive) >= T.qcae_item_high and item_mean(qcae.affective) <= T.qcae_item_low",
+  "when_text": "Saturn mahadasha and QCAE cognitive high with affective low",
+  "strength": "0.5",
+  "says": "You are in a Saturn mahadasha, which the lexicon binds to the senex (order, limit, coldness), and your empathy is cognitive more than affective: you understand others more than you feel with them. The period's coldness and your own run in the same direction.",
+  "do": [
+   "Retake the QCAE when the Saturn period ends; part of the affective low may belong to it."
+  ],
+  "symbols": [
+   "senex"
+  ],
+  "timing": {
+   "window": "mahadasha",
+   "says": "The Saturn mahadasha ends on {timing.end}, in {timing.left}."
+  },
+  "status": "proposed",
+  "basis": "lexicon senex binding (jyotish.mahadasha Saturn); docs/OBJECTIVE.md 2.7 (cognitive-affective split readings)"
+ }
+]

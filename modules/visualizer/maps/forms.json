@@ -1,0 +1,5078 @@
+{
+ "namespace": "form",
+ "version": "0.1 (proposal)",
+ "doc": "docs/visualizer/forms.md",
+ "reads_from_other_namespaces": {
+  "clarity.*": "form.detail (resolution of SDF march, glyph edges, spark counts, recursion cap)",
+  "metal.*": "material finish for metal and planet forms (form names the symbol; metal.* shades it)",
+  "sky.*": "background drawn behind form.setting",
+  "motion.*": "consumes form.attempts and form.track / form.track.position; form defines no timing"
+ },
+ "inputs": [
+  "anima_animus.anima.face",
+  "anima_animus.anima.stage.1",
+  "anima_animus.anima.stage.2",
+  "anima_animus.anima.stage.3",
+  "anima_animus.anima.stage.4",
+  "anima_animus.animus.face",
+  "anima_animus.animus.stage.1",
+  "anima_animus.animus.stage.2",
+  "anima_animus.animus.stage.3",
+  "anima_animus.animus.stage.4",
+  "anima_animus.figure.divergent",
+  "anima_animus.figure.operative",
+  "anima_animus.input.orientation",
+  "anima_animus.input.presentation",
+  "anima_animus.polarity.gap",
+  "anima_animus.polarity.self",
+  "anima_animus.type.dominant",
+  "anima_animus.type.inferior",
+  "borderline.ampd.*",
+  "borderline.bollas.*",
+  "borderline.coordinate",
+  "borderline.cptsd.*",
+  "borderline.dsm.1",
+  "borderline.dsm.2",
+  "borderline.dsm.3",
+  "borderline.dsm.4",
+  "borderline.dsm.5",
+  "borderline.dsm.6",
+  "borderline.dsm.7",
+  "borderline.dsm.8",
+  "borderline.dsm.9",
+  "borderline.features.*",
+  "borderline.feeds.anima_animus.projection.value",
+  "borderline.feeds.pas.regression.value",
+  "borderline.states.*",
+  "borderline.states.anxiety",
+  "borderline.states.dissociative",
+  "borderline.states.narcissistic",
+  "borderline.states.ptsd",
+  "jyotish.antardasha",
+  "jyotish.dhaiya",
+  "jyotish.mahadasha",
+  "jyotish.moon_sign",
+  "jyotish.positions.*",
+  "jyotish.positions.Jupiter",
+  "jyotish.positions.Mars",
+  "jyotish.positions.Mercury",
+  "jyotish.positions.Moon",
+  "jyotish.positions.Saturn",
+  "jyotish.positions.Sun",
+  "jyotish.positions.Venus",
+  "jyotish.pratyantardasha",
+  "jyotish.sade_sati_phase",
+  "pas.au.compensation",
+  "pas.au.modification",
+  "pas.au.primitive",
+  "pas.digit_symbol",
+  "pas.ei.compensation",
+  "pas.ei.modification",
+  "pas.ei.primitive",
+  "pas.rf.compensation",
+  "pas.rf.modification",
+  "pas.rf.primitive",
+  "qcae.emotion_contagion",
+  "qcae.online_simulation",
+  "qcae.peripheral_responsivity",
+  "qcae.perspective_taking",
+  "qcae.proximal_responsivity",
+  "qcae.split",
+  "raadsr.circumscribed_interests",
+  "raadsr.language",
+  "raadsr.sensory_motor",
+  "raadsr.social_relatedness",
+  "raadsr.total",
+  "soir.attitude",
+  "soir.behavior",
+  "soir.desire",
+  "soir.desire_behavior_gap",
+  "symbol.active"
+ ],
+ "parameters": [
+  {
+   "name": "form.candidates",
+   "type": "list<{id, score, via, status}>",
+   "range": "score 0..1",
+   "default": [],
+   "meaning": "Every symbol called up for the profile with its score; input to slotting."
+  },
+  {
+   "name": "form.attempts",
+   "type": "list<{id, weight, role}>",
+   "range": "1-4 entries, weights sum to 1, first is the primary",
+   "default": [
+    {
+     "id": "prima_materia",
+     "weight": 1.0,
+     "role": "base"
+    }
+   ],
+   "meaning": "The forms the soul attempts: the primary and up to three secondary attractors. Motion moves between these."
+  },
+  {
+   "name": "form.primary",
+   "type": "symbol id",
+   "range": "any id with role base",
+   "default": "prima_materia",
+   "meaning": "The form the soul currently holds."
+  },
+  {
+   "name": "form.base.primitive",
+   "type": "enum",
+   "range": [
+    "blob",
+    "solid",
+    "lathe",
+    "glyph",
+    "assembly"
+   ],
+   "default": "blob",
+   "meaning": "Primitive family of the primary."
+  },
+  {
+   "name": "form.base.solid",
+   "type": "enum",
+   "range": [
+    "none",
+    "tetrahedron",
+    "cube",
+    "octahedron",
+    "dodecahedron",
+    "icosahedron"
+   ],
+   "default": "none",
+   "meaning": "The Platonic solid the primary is built on or biased toward."
+  },
+  {
+   "name": "form.symmetry",
+   "type": "{group, order}",
+   "range": "group in C1, Cn, Dn, sigma, T, O, I, SO(3); order 1..100",
+   "default": {
+    "group": "C1",
+    "order": 1
+   },
+   "meaning": "Symmetry the form is folded into (from a number symbol or the primary)."
+  },
+  {
+   "name": "form.conformity",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "How far the primary adopts the symmetry of its vessel and setting (1) or keeps its own (0)."
+  },
+  {
+   "name": "form.facet",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Smooth (0) to faceted, crystalline (1)."
+  },
+  {
+   "name": "form.extroversion",
+   "type": "float",
+   "range": [
+    -1,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Cupped, inward-folded (-1) to outward lobes and stellation (+1)."
+  },
+  {
+   "name": "form.grain",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.3,
+   "meaning": "Amplitude and frequency of surface micro-structure."
+  },
+  {
+   "name": "form.depth",
+   "type": "int",
+   "range": [
+    1,
+    6
+   ],
+   "default": 2,
+   "meaning": "Recursion depth of nested or self-similar constructions (Kepler nesting, multiplicatio, arbor, one-is-all); capped by form.detail."
+  },
+  {
+   "name": "form.cohesion",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.8,
+   "meaning": "Fused (1) to parts drifting apart (0); scales every smooth-union k and fragment offset."
+  },
+  {
+   "name": "form.polarity",
+   "type": "float",
+   "range": [
+    -1,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Luna, queen, anima pole (-1) to Sol, king, animus pole (+1): proportion of attributes and colour taken from each side of a pair."
+  },
+  {
+   "name": "form.union",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Smooth-union k between paired bodies (syzygy, rebis, coniunctio)."
+  },
+  {
+   "name": "form.shadow",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Strength and offset of the shadow double."
+  },
+  {
+   "name": "form.figure_stage",
+   "type": "{anima: [4], animus: [4]}",
+   "range": "each spread sums to 1",
+   "default": {
+    "anima": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ],
+    "animus": [
+     0.25,
+     0.25,
+     0.25,
+     0.25
+    ]
+   },
+   "meaning": "Blend weights of the four stage constructions of each figure."
+  },
+  {
+   "name": "form.layers",
+   "type": "{core, shell, veneer, sealed, permeability}",
+   "range": "core: symbol id; shell, veneer, permeability 0..1; sealed bool",
+   "default": {
+    "core": "prima_materia",
+    "shell": 0.0,
+    "veneer": 0.0,
+    "sealed": false,
+    "permeability": 0.5
+   },
+   "meaning": "PAS three-level build: core (Primitive), coagulated shell (Compensation), outer veneer (Modification)."
+  },
+  {
+   "name": "form.deformations",
+   "type": "list<{id, operator, amount}>",
+   "range": "0-3 entries, amount 0..1, applied in list order",
+   "default": [],
+   "meaning": "Operators applied to the primary's distance field."
+  },
+  {
+   "name": "form.surface",
+   "type": "{id, treatment, bands}",
+   "range": "id: stage or colour symbol",
+   "default": {
+    "id": null,
+    "treatment": "matte",
+    "bands": []
+   },
+   "meaning": "Surface state from the active stage or the track station."
+  },
+  {
+   "name": "form.attributes",
+   "type": "list<{name, from, strength}>",
+   "range": "names from tables.attributes",
+   "default": [],
+   "meaning": "Figure attributes carried by the primary."
+  },
+  {
+   "name": "form.companions",
+   "type": "list<{id, pose, strength}>",
+   "range": "0-3; pose ahead",
+   "default": [],
+   "meaning": "Guides drawn as their own small forms 0.8 ahead of the soul along its track (Virgil, Beatrice), at scale 0.35 x strength."
+  },
+  {
+   "name": "form.glyphs",
+   "type": "list<{glyph, from, placement}>",
+   "range": "0-7; placement inscribed | orbit | plinth | floor | crown",
+   "default": [],
+   "meaning": "Signs carried on or around the form."
+  },
+  {
+   "name": "form.vessel",
+   "type": "{id, profile, opacity, closure} | null",
+   "range": "opacity, closure 0..1; up to two nested",
+   "default": null,
+   "meaning": "Enclosure around the form."
+  },
+  {
+   "name": "form.setting",
+   "type": "{id, structure} | null",
+   "range": "id: place or setting-role symbol",
+   "default": null,
+   "meaning": "Spatial structure behind the form, in front of the sky."
+  },
+  {
+   "name": "form.track",
+   "type": "{name, stations, secondary}",
+   "range": "name from tables.tracks",
+   "default": null,
+   "meaning": "The ordered path the form sits on, plus up to two secondary tracks."
+  },
+  {
+   "name": "form.track.position",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Fractional position along form.track (0 first station, 1 last)."
+  },
+  {
+   "name": "form.detail",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "Geometric resolution: SDF march steps, glyph edge sharpness, spark count, recursion cap. Read from clarity.* (owned by the clarity agent)."
+  }
+ ],
+ "rules": [
+  {
+   "when": "pas.ei.primitive = any",
+   "set": {
+    "form.candidates": "+prima_materia"
+   },
+   "status": "proposed",
+   "basis": "The PAS Primitive level is the inherent pattern present from birth, the raw material on which the acquired layers are built, as the prima materia is the raw material of the opus.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "pas.rf.primitive = any",
+   "set": {
+    "form.candidates": "+prima_materia"
+   },
+   "status": "proposed",
+   "basis": "As for pas.ei.primitive: the native endowment is the first matter that compensation and modification work on.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "pas.au.primitive = any",
+   "set": {
+    "form.candidates": "+prima_materia"
+   },
+   "status": "proposed",
+   "basis": "As for pas.ei.primitive: the native endowment is the first matter that compensation and modification work on.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.bollas.* = Turbulence as primary object: high",
+   "set": {
+    "form.candidates": "+massa_confusa"
+   },
+   "status": "proposed",
+   "basis": "Bollas's turbulence sought as the shape of the object is read as a chosen return to the unseparated, warring mass before differentiation.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.features.* = 4 Intense moods: high",
+   "set": {
+    "form.candidates": "+massa_confusa"
+   },
+   "status": "proposed",
+   "basis": "Intense, mixed and unseparated affect is the psychological face of the confused mass.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = both",
+   "set": {
+    "form.candidates": "+mixtum_compositum"
+   },
+   "status": "proposed",
+   "basis": "When the module cannot route to one figure, the undifferentiated two-in-one is the image the project gives that state.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.input.presentation = 4 (neither masculine nor feminine)",
+   "set": {
+    "form.candidates": "+mixtum_compositum"
+   },
+   "status": "proposed",
+   "basis": "A presentation that is neither masculine nor feminine holds masculine and feminine unseparated, as the mixtum compositum does.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.1 = both stage spreads flat or low, figure not yet differentiated",
+   "set": {
+    "form.candidates": "+mixtum_compositum"
+   },
+   "status": "sourced",
+   "basis": "Gullì (2014, pp. 3, 11) reads the mixtum compositum as the undifferentiated image from which anima and animus figures later come to light.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.stage.1 = both stage spreads flat or low, figure not yet differentiated",
+   "set": {
+    "form.candidates": "+mixtum_compositum"
+   },
+   "status": "sourced",
+   "basis": "Gullì (2014, pp. 5, 11) stages the animus that differentiates out of the mixtum compositum at von Franz's first level, mere physical power.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.sade_sati_phase = peak (1st)",
+   "set": {
+    "form.candidates": "+nigredo"
+   },
+   "status": "proposed",
+   "basis": "Saturn is the planet of lead and of the nigredo, and the peak of Sade Sati is Saturn's transit over the natal Moon sign.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.sade_sati_phase = rising (12th)",
+   "set": {
+    "form.candidates": "+nigredo"
+   },
+   "status": "proposed",
+   "basis": "Saturn's approach to the Moon sign is read as the descent into the blackening.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Saturn",
+   "set": {
+    "form.candidates": "+nigredo"
+   },
+   "status": "proposed",
+   "basis": "The Saturn period is read as a time under the rule of lead and the blackening.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.states.* = depressive: high",
+   "set": {
+    "form.candidates": "+nigredo"
+   },
+   "status": "proposed",
+   "basis": "Jung and Edinger read the nigredo as depression and the dark night of the soul.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.bollas.* = The vertiginous self: high",
+   "set": {
+    "form.candidates": "+nigredo"
+   },
+   "status": "proposed",
+   "basis": "\"The catastrophic feels enlivening\": the subject lives near the black stage and is drawn back into it.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.sade_sati_phase = setting (2nd)",
+   "set": {
+    "form.candidates": "+albedo"
+   },
+   "status": "proposed",
+   "basis": "Saturn leaving the Moon sign is read as the washing that follows the blackening.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Venus",
+   "set": {
+    "form.candidates": "+cauda_pavonis"
+   },
+   "status": "proposed",
+   "basis": "Splendor Solis places the peacock under Venus; a Venus sub-period is read as a time of the many colours.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.sade_sati_phase = peak (1st)",
+   "set": {
+    "form.candidates": "+putrefactio"
+   },
+   "status": "proposed",
+   "basis": "The rotting under Saturn's heat is read into the peak of the Saturn transit.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.sade_sati_phase = peak (1st)",
+   "set": {
+    "form.candidates": "+mortificatio"
+   },
+   "status": "proposed",
+   "basis": "Saturn as the killer and the grave is read into the peak of Sade Sati.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.bollas.* = Catastrophe affinity: high",
+   "set": {
+    "form.candidates": "+mortificatio"
+   },
+   "status": "proposed",
+   "basis": "The pull toward disaster and the \"devoted victim\" is read as an unconscious seeking of the killing operation.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.dsm.5 = high",
+   "set": {
+    "form.candidates": "+mortificatio"
+   },
+   "status": "proposed",
+   "basis": "Self-harm is read as a concretised, unconscious mortificatio, carried out on the body instead of on the attitude.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.dsm.8 = high",
+   "set": {
+    "form.candidates": "+calcinatio"
+   },
+   "status": "proposed",
+   "basis": "Edinger's calcinatio is the fire of frustrated desire and rage; intense anger is read as that fire.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.ampd.* = Antagonism: high",
+   "set": {
+    "form.candidates": "+calcinatio"
+   },
+   "status": "proposed",
+   "basis": "The hostile trait domain is read as fire turned outward, before it is contained in the vessel.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.feeds.pas.regression.value = high",
+   "set": {
+    "form.candidates": "+solutio"
+   },
+   "status": "proposed",
+   "basis": "Edinger's solutio is regression, the return of the dissolved state; the PAS return of the Primitive under stress is read as it.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.bollas.* = Widening gyre: high",
+   "set": {
+    "form.candidates": "+solutio"
+   },
+   "status": "proposed",
+   "basis": "Bollas's flooding of the self and the listener is read as a solutio that is not contained.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "qcae.emotion_contagion = high",
+   "set": {
+    "form.candidates": "+solutio"
+   },
+   "status": "proposed",
+   "basis": "Being dissolved into another's feeling is read as the water operation.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.dsm.2 = high",
+   "set": {
+    "form.candidates": "+separatio"
+   },
+   "status": "proposed",
+   "basis": "Alternation between idealisation and devaluation is read as a separatio stuck in its first cut, light and dark held apart without the later union.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.divergent = true",
+   "set": {
+    "form.candidates": "+separatio"
+   },
+   "status": "proposed",
+   "basis": "When compensatory and eros figures diverge, the opposites have separated and are carried by two different figures.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.polarity.gap = small",
+   "set": {
+    "form.candidates": "+coniunctio"
+   },
+   "status": "proposed",
+   "basis": "A small gap between self and observer polarity is read as a figure owned and joined rather than projected onto the other.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.bollas.* = Merger through affliction: high",
+   "set": {
+    "form.candidates": "+coniunctio"
+   },
+   "status": "proposed",
+   "basis": "Bollas's \"communion of turbulence\" is read as a lesser, unconscious coniunctio, the union that ends in the nigredo.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "pas.ei.compensation = u+, u, c or c+",
+   "set": {
+    "form.candidates": "+coagulatio"
+   },
+   "status": "proposed",
+   "basis": "The PAS Compensation is an acquired, fixed adjustment set in childhood on the Primitive, read as a first coagulation of the native matter.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "pas.rf.compensation = u+, u, c or c+",
+   "set": {
+    "form.candidates": "+coagulatio"
+   },
+   "status": "proposed",
+   "basis": "As for pas.ei.compensation.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "pas.au.compensation = u+, u, c or c+",
+   "set": {
+    "form.candidates": "+coagulatio"
+   },
+   "status": "proposed",
+   "basis": "As for pas.ei.compensation.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "pas.ei.modification = u+, u, c or c+",
+   "set": {
+    "form.candidates": "+coagulatio"
+   },
+   "status": "proposed",
+   "basis": "The PAS Modification is the adult surface laid over the Basic level, a second, less stable coagulation.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "pas.rf.modification = u+, u, c or c+",
+   "set": {
+    "form.candidates": "+coagulatio"
+   },
+   "status": "proposed",
+   "basis": "As for pas.ei.modification.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "pas.au.modification = u+, u, c or c+",
+   "set": {
+    "form.candidates": "+coagulatio"
+   },
+   "status": "proposed",
+   "basis": "As for pas.ei.modification.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.dsm.3 = low",
+   "set": {
+    "form.candidates": "+coagulatio"
+   },
+   "status": "proposed",
+   "basis": "A stable self-image is read as a coagulated identity.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.dsm.9 = high",
+   "set": {
+    "form.candidates": "+sublimatio"
+   },
+   "status": "proposed",
+   "basis": "Edinger warns that sublimatio carried too far loses the body; dissociation is read as that extreme.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.bollas.* = Retreat and return: high",
+   "set": {
+    "form.candidates": "+solve_et_coagula"
+   },
+   "status": "proposed",
+   "basis": "Withdrawal to recover and return to the object is read as a dissolving and recoagulating rhythm.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.features.* = 1 Sudden mood shifts: high",
+   "set": {
+    "form.candidates": "+solve_et_coagula"
+   },
+   "status": "proposed",
+   "basis": "Rapid alternation of states is read as solve et coagula without the vessel that makes it cumulative.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = animus",
+   "set": {
+    "form.candidates": "+red_king"
+   },
+   "status": "proposed",
+   "basis": "Jung reads the Rosarium pair as adept and soror; the king is the masculine figure the module calls the animus when it is the operative one.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = anima",
+   "set": {
+    "form.candidates": "+white_queen"
+   },
+   "status": "proposed",
+   "basis": "Jung reads the queen of the Rosarium as the anima; she stands for the figure when the module routes to the anima.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = both, with both stage spreads weighted at stages 3-4",
+   "set": {
+    "form.candidates": "+rebis"
+   },
+   "status": "proposed",
+   "basis": "Both figures developed and held together is the differentiated two-in-one the Rebis pictures, unlike the unseparated mixtum compositum.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.input.presentation = 4 (neither masculine nor feminine)",
+   "set": {
+    "form.candidates": "+rebis"
+   },
+   "status": "proposed",
+   "basis": "A presentation that is neither masculine nor feminine is read as the double thing when the figures are differentiated.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.4 = high",
+   "set": {
+    "form.candidates": "+rebis"
+   },
+   "status": "proposed",
+   "basis": "Sophia, the anima's fourth stage, joined with a developed animus is read as the Rebis.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.stage.4 = high",
+   "set": {
+    "form.candidates": "+rebis"
+   },
+   "status": "proposed",
+   "basis": "The man of meaning, the animus's fourth stage, joined with a developed anima is read as the Rebis.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.features.* = 1 Sudden mood shifts: high",
+   "set": {
+    "form.candidates": "+mercurius"
+   },
+   "status": "proposed",
+   "basis": "Mercurius is the volatile, shape-changing spirit that will not stay fixed.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Mercury = the graha's position",
+   "set": {
+    "form.candidates": "+mercurius"
+   },
+   "status": "proposed",
+   "basis": "Mercurius takes his name and character from the planet; the philosophical principle is not the same as the metal, so this link is the project's.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "soir.desire = high",
+   "set": {
+    "form.candidates": "+sulphur"
+   },
+   "status": "proposed",
+   "basis": "Jung reads alchemical sulphur as desire and compulsion; sociosexual desire is read as its heat.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.dsm.4 = high",
+   "set": {
+    "form.candidates": "+sulphur"
+   },
+   "status": "proposed",
+   "basis": "Impulsivity is read as sulphur's compulsive burning before it is bound.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.bollas.* = Screen objects and the contractual false self: high",
+   "set": {
+    "form.candidates": "+salt"
+   },
+   "status": "proposed",
+   "basis": "The affectless fixed body that keeps the soul outside is read as salt without its bitterness and wisdom.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Sun = the graha's position",
+   "set": {
+    "form.candidates": "+sol"
+   },
+   "status": "sourced",
+   "basis": "The alchemical canon gives the Sun as the planet of gold and of Sol (Splendor Solis, Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Sun",
+   "set": {
+    "form.candidates": "+sol"
+   },
+   "status": "sourced",
+   "basis": "The Sun period is the period of the planet of gold in the planet-metal correspondence (Splendor Solis, Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Moon = the graha's position",
+   "set": {
+    "form.candidates": "+luna"
+   },
+   "status": "sourced",
+   "basis": "The alchemical canon gives the Moon as the planet of silver and of Luna (Splendor Solis, Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Moon",
+   "set": {
+    "form.candidates": "+luna"
+   },
+   "status": "sourced",
+   "basis": "The Moon period is the period of the planet of silver in the planet-metal correspondence (Splendor Solis, Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.moon_sign = any",
+   "set": {
+    "form.candidates": "+luna"
+   },
+   "status": "proposed",
+   "basis": "The natal Moon sign is read as Luna's place in the chart.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "soir.behavior = high",
+   "set": {
+    "form.candidates": "+green_lion"
+   },
+   "status": "proposed",
+   "basis": "The green lion is raw instinctual appetite; sociosexual behaviour is read as its devouring.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.dsm.4 = high",
+   "set": {
+    "form.candidates": "+green_lion"
+   },
+   "status": "proposed",
+   "basis": "Raw devouring appetite is read into impulsivity.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.dsm.7 = high",
+   "set": {
+    "form.candidates": "+ascensio_animae"
+   },
+   "status": "proposed",
+   "basis": "The body left without its soul is read as chronic emptiness.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.dsm.7 = high",
+   "set": {
+    "form.candidates": "+caput_mortuum"
+   },
+   "status": "proposed",
+   "basis": "Chronic emptiness is read as the spent residue left after the spirit has gone.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.bollas.* = Fullness and emptiness: high",
+   "set": {
+    "form.candidates": "+caput_mortuum"
+   },
+   "status": "proposed",
+   "basis": "Bollas's emptiness after the storm is read as the dead head left in the vessel.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Saturn = the graha's position",
+   "set": {
+    "form.candidates": "+metal_lead"
+   },
+   "status": "sourced",
+   "basis": "The alchemical canon assigns lead to Saturn (Splendor Solis, planetary flasks; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Saturn",
+   "set": {
+    "form.candidates": "+metal_lead"
+   },
+   "status": "sourced",
+   "basis": "The Saturn Mahadasha is ruled by the planet that the planet-metal correspondence assigns to lead (Splendor Solis; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Saturn",
+   "set": {
+    "form.candidates": "+metal_lead"
+   },
+   "status": "sourced",
+   "basis": "As for the Mahadasha: the sub-period lord is the planet of lead in the planet-metal correspondence.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.sade_sati_phase = rising (12th), peak (1st) or setting (2nd)",
+   "set": {
+    "form.candidates": "+metal_lead"
+   },
+   "status": "proposed",
+   "basis": "Sade Sati is Saturn's transit around the natal Moon, read as a time under lead.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.dhaiya = dhaiya (4th) or dhaiya (8th)",
+   "set": {
+    "form.candidates": "+metal_lead"
+   },
+   "status": "proposed",
+   "basis": "The small Saturn transit is read as a lighter weight of lead.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Jupiter = the graha's position",
+   "set": {
+    "form.candidates": "+metal_tin"
+   },
+   "status": "sourced",
+   "basis": "The alchemical canon assigns tin to Jupiter (Splendor Solis, planetary flasks; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Jupiter",
+   "set": {
+    "form.candidates": "+metal_tin"
+   },
+   "status": "sourced",
+   "basis": "The Jupiter Mahadasha is ruled by the planet that the planet-metal correspondence assigns to tin (Splendor Solis; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Jupiter",
+   "set": {
+    "form.candidates": "+metal_tin"
+   },
+   "status": "sourced",
+   "basis": "As for the Mahadasha: the sub-period lord is the planet of tin in the planet-metal correspondence.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Mars = the graha's position",
+   "set": {
+    "form.candidates": "+metal_iron"
+   },
+   "status": "sourced",
+   "basis": "The alchemical canon assigns iron to Mars (Splendor Solis, planetary flasks; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Mars",
+   "set": {
+    "form.candidates": "+metal_iron"
+   },
+   "status": "sourced",
+   "basis": "The Mars Mahadasha is ruled by the planet that the planet-metal correspondence assigns to iron (Splendor Solis; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Mars",
+   "set": {
+    "form.candidates": "+metal_iron"
+   },
+   "status": "sourced",
+   "basis": "As for the Mahadasha: the sub-period lord is the planet of iron in the planet-metal correspondence.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Sun = the graha's position",
+   "set": {
+    "form.candidates": "+metal_gold"
+   },
+   "status": "sourced",
+   "basis": "The alchemical canon assigns gold to Sun (Splendor Solis, planetary flasks; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Sun",
+   "set": {
+    "form.candidates": "+metal_gold"
+   },
+   "status": "sourced",
+   "basis": "The Sun Mahadasha is ruled by the planet that the planet-metal correspondence assigns to gold (Splendor Solis; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Sun",
+   "set": {
+    "form.candidates": "+metal_gold"
+   },
+   "status": "sourced",
+   "basis": "As for the Mahadasha: the sub-period lord is the planet of gold in the planet-metal correspondence.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Venus = the graha's position",
+   "set": {
+    "form.candidates": "+metal_copper"
+   },
+   "status": "sourced",
+   "basis": "The alchemical canon assigns copper to Venus (Splendor Solis, planetary flasks; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Venus",
+   "set": {
+    "form.candidates": "+metal_copper"
+   },
+   "status": "sourced",
+   "basis": "The Venus Mahadasha is ruled by the planet that the planet-metal correspondence assigns to copper (Splendor Solis; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Venus",
+   "set": {
+    "form.candidates": "+metal_copper"
+   },
+   "status": "sourced",
+   "basis": "As for the Mahadasha: the sub-period lord is the planet of copper in the planet-metal correspondence.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Mercury = the graha's position",
+   "set": {
+    "form.candidates": "+metal_quicksilver"
+   },
+   "status": "sourced",
+   "basis": "The alchemical canon assigns quicksilver to Mercury (Splendor Solis, planetary flasks; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Mercury",
+   "set": {
+    "form.candidates": "+metal_quicksilver"
+   },
+   "status": "sourced",
+   "basis": "The Mercury Mahadasha is ruled by the planet that the planet-metal correspondence assigns to quicksilver (Splendor Solis; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Mercury",
+   "set": {
+    "form.candidates": "+metal_quicksilver"
+   },
+   "status": "sourced",
+   "basis": "As for the Mahadasha: the sub-period lord is the planet of quicksilver in the planet-metal correspondence.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Moon = the graha's position",
+   "set": {
+    "form.candidates": "+metal_silver"
+   },
+   "status": "sourced",
+   "basis": "The alchemical canon assigns silver to Moon (Splendor Solis, planetary flasks; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Moon",
+   "set": {
+    "form.candidates": "+metal_silver"
+   },
+   "status": "sourced",
+   "basis": "The Moon Mahadasha is ruled by the planet that the planet-metal correspondence assigns to silver (Splendor Solis; Jung CW 14).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Moon",
+   "set": {
+    "form.candidates": "+metal_silver"
+   },
+   "status": "sourced",
+   "basis": "As for the Mahadasha: the sub-period lord is the planet of silver in the planet-metal correspondence.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Saturn = the graha's position",
+   "set": {
+    "form.candidates": "+planet_saturn"
+   },
+   "status": "sourced",
+   "basis": "The same planet: Jyotish's graha Saturn and the alchemical planet Saturn are one body, whose metal the alchemical canon gives as lead (Splendor Solis).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Saturn",
+   "set": {
+    "form.candidates": "+planet_saturn"
+   },
+   "status": "sourced",
+   "basis": "The Saturn period is ruled by the planet the alchemical canon pairs with lead (Splendor Solis).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.sade_sati_phase = rising (12th), peak (1st) or setting (2nd)",
+   "set": {
+    "form.candidates": "+planet_saturn"
+   },
+   "status": "proposed",
+   "basis": "Sade Sati is Saturn's own transit, read as a time under the alchemical Saturn.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Jupiter = the graha's position",
+   "set": {
+    "form.candidates": "+planet_jupiter"
+   },
+   "status": "sourced",
+   "basis": "The same planet: Jyotish's graha Jupiter and the alchemical planet Jupiter are one body, whose metal the alchemical canon gives as tin (Splendor Solis).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Jupiter",
+   "set": {
+    "form.candidates": "+planet_jupiter"
+   },
+   "status": "sourced",
+   "basis": "The Jupiter period is ruled by the planet the alchemical canon pairs with tin (Splendor Solis).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Mars = the graha's position",
+   "set": {
+    "form.candidates": "+planet_mars"
+   },
+   "status": "sourced",
+   "basis": "The same planet: Jyotish's graha Mars and the alchemical planet Mars are one body, whose metal the alchemical canon gives as iron (Splendor Solis).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Mars",
+   "set": {
+    "form.candidates": "+planet_mars"
+   },
+   "status": "sourced",
+   "basis": "The Mars period is ruled by the planet the alchemical canon pairs with iron (Splendor Solis).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Venus = the graha's position",
+   "set": {
+    "form.candidates": "+planet_venus"
+   },
+   "status": "sourced",
+   "basis": "The same planet: Jyotish's graha Venus and the alchemical planet Venus are one body, whose metal the alchemical canon gives as copper (Splendor Solis).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Venus",
+   "set": {
+    "form.candidates": "+planet_venus"
+   },
+   "status": "sourced",
+   "basis": "The Venus period is ruled by the planet the alchemical canon pairs with copper (Splendor Solis).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.Mercury = the graha's position",
+   "set": {
+    "form.candidates": "+planet_mercury"
+   },
+   "status": "sourced",
+   "basis": "The same planet: Jyotish's graha Mercury and the alchemical planet Mercury are one body, whose metal the alchemical canon gives as quicksilver (Splendor Solis).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Mercury",
+   "set": {
+    "form.candidates": "+planet_mercury"
+   },
+   "status": "sourced",
+   "basis": "The Mercury period is ruled by the planet the alchemical canon pairs with quicksilver (Splendor Solis).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.positions.* = any",
+   "set": {
+    "form.candidates": "+as_above_so_below"
+   },
+   "status": "proposed",
+   "basis": "Reading the natal planets as images of the person is the macrocosm-microcosm correspondence the Tablet states.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.1 = spread moving between observations",
+   "set": {
+    "form.candidates": "+transmutation"
+   },
+   "status": "proposed",
+   "basis": "Movement of the stage spread across retakes is read as transmutation in progress.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.stage.1 = spread moving between observations",
+   "set": {
+    "form.candidates": "+transmutation"
+   },
+   "status": "proposed",
+   "basis": "As for the anima spread.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = anima",
+   "set": {
+    "form.candidates": "+anima_figure"
+   },
+   "status": "sourced",
+   "basis": "The module's anima is Jung's and von Franz's anima (von Franz 1964, quoted in Gullì 2014, p. 2).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = both",
+   "set": {
+    "form.candidates": "+anima_figure"
+   },
+   "status": "sourced",
+   "basis": "Gullì (2014, pp. 4-5) holds that every person has both figures and finds the anima beside the animus in one analysand.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.1 = Eve",
+   "set": {
+    "form.candidates": "+anima_figure"
+   },
+   "status": "sourced",
+   "basis": "von Franz (1964) gives Eve as the anima's first stage.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.2 = Helen",
+   "set": {
+    "form.candidates": "+anima_figure"
+   },
+   "status": "sourced",
+   "basis": "von Franz (1964) gives Helen as the second stage.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.3 = Mary",
+   "set": {
+    "form.candidates": "+anima_figure"
+   },
+   "status": "sourced",
+   "basis": "von Franz (1964) gives Mary as the third stage.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.4 = Sophia",
+   "set": {
+    "form.candidates": "+anima_figure"
+   },
+   "status": "sourced",
+   "basis": "von Franz (1964) gives Sophia as the fourth stage.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.face = positive or negative",
+   "set": {
+    "form.candidates": "+anima_figure"
+   },
+   "status": "proposed",
+   "basis": "The face read by the module colours the figure: the negative anima darkens it, the positive one clears it.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.divergent = true",
+   "set": {
+    "form.candidates": "+anima_figure"
+   },
+   "status": "proposed",
+   "basis": "When the routes diverge the anima is held by one determination and the animus by another, both active.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = animus",
+   "set": {
+    "form.candidates": "+animus_figure"
+   },
+   "status": "sourced",
+   "basis": "The module's animus is Emma Jung's and von Franz's animus (Emma Jung 1957; von Franz 1964).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = both",
+   "set": {
+    "form.candidates": "+animus_figure"
+   },
+   "status": "sourced",
+   "basis": "Gullì (2014, pp. 4-6) holds that every person has both figures and stages the animus in an analysand who also showed anima figures.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.stage.1 = Man of physical power",
+   "set": {
+    "form.candidates": "+animus_figure"
+   },
+   "status": "sourced",
+   "basis": "Emma Jung's power and von Franz's Tarzan; Gullì (2014, p. 5) applies this stage to an FtM analysand's dream figure.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.stage.2 = Man of action",
+   "set": {
+    "form.candidates": "+animus_figure"
+   },
+   "status": "sourced",
+   "basis": "Emma Jung's deed; von Franz's Hemingway.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.stage.3 = Man of the word",
+   "set": {
+    "form.candidates": "+animus_figure"
+   },
+   "status": "sourced",
+   "basis": "Emma Jung's word; von Franz's Lloyd George.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.stage.4 = Man of meaning",
+   "set": {
+    "form.candidates": "+animus_figure"
+   },
+   "status": "sourced",
+   "basis": "Emma Jung's meaning; von Franz's Gandhi.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.face = negative",
+   "set": {
+    "form.candidates": "+animus_figure"
+   },
+   "status": "sourced",
+   "basis": "von Franz and Emma Jung describe the negative animus (quoted in Gullì 2014, p. 5).",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.divergent = true",
+   "set": {
+    "form.candidates": "+animus_figure"
+   },
+   "status": "proposed",
+   "basis": "When the routes diverge the animus is held by one determination and the anima by another, both active.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = both",
+   "set": {
+    "form.candidates": "+syzygy"
+   },
+   "status": "proposed",
+   "basis": "When both figures are operative they are held as a pair, the syzygy.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.divergent = true",
+   "set": {
+    "form.candidates": "+syzygy"
+   },
+   "status": "proposed",
+   "basis": "Divergent compensatory and eros figures are read as the two members of the syzygy carried by different routes.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.input.orientation = bisexual",
+   "set": {
+    "form.candidates": "+syzygy"
+   },
+   "status": "proposed",
+   "basis": "Attraction to more than one gender is read as desire in the field of the syzygy, after Schwartz-Salant.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.input.presentation = 4 (neither masculine nor feminine)",
+   "set": {
+    "form.candidates": "+syzygy"
+   },
+   "status": "proposed",
+   "basis": "A presentation that is neither masculine nor feminine compensates toward both members of the pair.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.face = negative",
+   "set": {
+    "form.candidates": "+shadow"
+   },
+   "status": "proposed",
+   "basis": "The figure's negative face is read as still mixed with the shadow.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.face = negative",
+   "set": {
+    "form.candidates": "+shadow"
+   },
+   "status": "proposed",
+   "basis": "As for the anima's negative face.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.polarity.gap = large",
+   "set": {
+    "form.candidates": "+shadow"
+   },
+   "status": "proposed",
+   "basis": "A large self-observer gap shows what others see and the subject does not own.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = both, with both stage spreads at the higher stages",
+   "set": {
+    "form.candidates": "+self_mandala"
+   },
+   "status": "proposed",
+   "basis": "Integration of both figures is read, after Gullì's closing mandala, as an image of the self.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.1 = spread moving toward higher stages across observations",
+   "set": {
+    "form.candidates": "+individuation"
+   },
+   "status": "proposed",
+   "basis": "Movement up the stage spread across retakes is read as individuation in progress.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.stage.1 = spread moving toward higher stages across observations",
+   "set": {
+    "form.candidates": "+individuation"
+   },
+   "status": "proposed",
+   "basis": "As for the anima spread.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.polarity.gap = large",
+   "set": {
+    "form.candidates": "+projection_alchemical"
+   },
+   "status": "proposed",
+   "basis": "The anima/animus module reads the self-observer polarity gap as projection, the concept Jung found in alchemy.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.feeds.anima_animus.projection.value = high",
+   "set": {
+    "form.candidates": "+projection_alchemical"
+   },
+   "status": "proposed",
+   "basis": "The borderline feed of projection onto partners (idealisation and devaluation) is read as the projection Jung found in alchemy.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.dsm.2 = high",
+   "set": {
+    "form.candidates": "+projection_alchemical"
+   },
+   "status": "proposed",
+   "basis": "Idealisation and devaluation are read as the contrasexual figure projected onto the partner and withdrawn.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Saturn",
+   "set": {
+    "form.candidates": "+senex"
+   },
+   "status": "proposed",
+   "basis": "Saturn is the senex's planet; the Saturn period is read as a time of the old man.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.sade_sati_phase = rising (12th), peak (1st) or setting (2nd)",
+   "set": {
+    "form.candidates": "+senex"
+   },
+   "status": "proposed",
+   "basis": "Saturn's transit over the Moon is read as the senex weighing on feeling.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.bollas.* = The vertiginous self: high",
+   "set": {
+    "form.candidates": "+puer"
+   },
+   "status": "proposed",
+   "basis": "Living at the edge, enlivened by risk, is read as the puer's flight from limit.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "borderline.features.* = 23 Reckless person: high",
+   "set": {
+    "form.candidates": "+puer"
+   },
+   "status": "proposed",
+   "basis": "Recklessness is read as the puer refusing the senex.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.operative = both",
+   "set": {
+    "form.candidates": "+castlevania_rebis"
+   },
+   "status": "proposed",
+   "basis": "The Rebis holds a masculine and a feminine soul in one body, the image of a profile whose operative contrasexual figure is both.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.figure.divergent = true",
+   "set": {
+    "form.candidates": "+castlevania_rebis"
+   },
+   "status": "proposed",
+   "basis": "The series' Rebis is a forced, unresolved union of two figures, which fits a profile whose compensatory and eros figures diverge.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.4 (present)",
+   "set": {
+    "form.candidates": "+cw_virgo_lucifera"
+   },
+   "status": "proposed",
+   "basis": "As the guide and mistress of the work who knows its order, she stands at the wisdom end of the anima spread.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.2 (present)",
+   "set": {
+    "form.candidates": "+cw_sleeping_venus"
+   },
+   "status": "proposed",
+   "basis": "Beauty seen with desire and forbidden is the romantic, aesthetic level that still carries sexual elements.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Venus",
+   "set": {
+    "form.candidates": "+cw_sleeping_venus"
+   },
+   "status": "proposed",
+   "basis": "The figure is the goddess whose planet is the dasha lord Venus (Shukra), significator of love and beauty.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.stage.3 (present)",
+   "set": {
+    "form.candidates": "+dante_virgil"
+   },
+   "status": "proposed",
+   "basis": "A guide who leads by speech, teaching and reason fits the man of the word.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.3 (present)",
+   "set": {
+    "form.candidates": "+dante_beatrice"
+   },
+   "status": "proposed",
+   "basis": "In the Jungian reading she is love raised to spiritual devotion, the Mary stage.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.anima.stage.4 (present)",
+   "set": {
+    "form.candidates": "+dante_beatrice"
+   },
+   "status": "proposed",
+   "basis": "As the teacher who explains the order of the heavens she shades into Sophia, wisdom.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "anima_animus.animus.stage.4 (present)",
+   "set": {
+    "form.candidates": "+dante_bernard"
+   },
+   "status": "proposed",
+   "basis": "A mediator of spiritual experience who opens the final meaning fits the man of meaning.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Moon",
+   "set": {
+    "form.candidates": "+dante_heaven_moon"
+   },
+   "status": "proposed",
+   "basis": "Dante's heaven of Moon and the graha Chandra are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Moon",
+   "set": {
+    "form.candidates": "+dante_heaven_moon"
+   },
+   "status": "proposed",
+   "basis": "The same planetary identity, at the sub-period level.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Mercury",
+   "set": {
+    "form.candidates": "+dante_heaven_mercury"
+   },
+   "status": "proposed",
+   "basis": "Dante's heaven of Mercury and the graha Budha are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Mercury",
+   "set": {
+    "form.candidates": "+dante_heaven_mercury"
+   },
+   "status": "proposed",
+   "basis": "The same planetary identity, at the sub-period level.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Venus",
+   "set": {
+    "form.candidates": "+dante_heaven_venus"
+   },
+   "status": "proposed",
+   "basis": "Dante's heaven of Venus and the graha Shukra are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Venus",
+   "set": {
+    "form.candidates": "+dante_heaven_venus"
+   },
+   "status": "proposed",
+   "basis": "The same planetary identity, at the sub-period level.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Sun",
+   "set": {
+    "form.candidates": "+dante_heaven_sun"
+   },
+   "status": "proposed",
+   "basis": "Dante's heaven of Sun and the graha Surya are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Sun",
+   "set": {
+    "form.candidates": "+dante_heaven_sun"
+   },
+   "status": "proposed",
+   "basis": "The same planetary identity, at the sub-period level.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Mars",
+   "set": {
+    "form.candidates": "+dante_heaven_mars"
+   },
+   "status": "proposed",
+   "basis": "Dante's heaven of Mars and the graha Mangala are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Mars",
+   "set": {
+    "form.candidates": "+dante_heaven_mars"
+   },
+   "status": "proposed",
+   "basis": "The same planetary identity, at the sub-period level.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Jupiter",
+   "set": {
+    "form.candidates": "+dante_heaven_jupiter"
+   },
+   "status": "proposed",
+   "basis": "Dante's heaven of Jupiter and the graha Guru are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Jupiter",
+   "set": {
+    "form.candidates": "+dante_heaven_jupiter"
+   },
+   "status": "proposed",
+   "basis": "The same planetary identity, at the sub-period level.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.mahadasha = Saturn",
+   "set": {
+    "form.candidates": "+dante_heaven_saturn"
+   },
+   "status": "proposed",
+   "basis": "Dante's heaven of Saturn and the graha Shani are the same planet; the correspondence of the soul-type to the dasha lord is this project's mapping.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "jyotish.antardasha = Saturn",
+   "set": {
+    "form.candidates": "+dante_heaven_saturn"
+   },
+   "status": "proposed",
+   "basis": "The same planetary identity, at the sub-period level.",
+   "origin": "lexicon"
+  },
+  {
+   "when": "raadsr.sensory_motor = >= 16 (published cut)",
+   "set": {
+    "form.candidates": "+lumen_naturae"
+   },
+   "status": "proposed",
+   "basis": "Paracelsus' light of nature as scattered sparks: sensation arriving as many separate bright points rather than one dimmed field.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "raadsr.circumscribed_interests = >= 15 (published cut)",
+   "set": {
+    "form.candidates": "+circulatio"
+   },
+   "status": "proposed",
+   "basis": "Jung reads circulatio as circumambulation of the centre, the repeated return to the same contents at new levels.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "raadsr.circumscribed_interests = >= 15 (published cut)",
+   "set": {
+    "form.candidates": "+descartes_regular_solids"
+   },
+   "status": "proposed",
+   "basis": "A closed, fully enumerable family of forms studied for its own order, as Descartes studied the five solids.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "raadsr.social_relatedness = >= 31 (published cut)",
+   "set": {
+    "form.candidates": "+vas_hermeticum"
+   },
+   "status": "proposed",
+   "basis": "The sealed vessel: the work held inside, little passing in or out.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "raadsr.language = >= 4 (published cut)",
+   "set": {
+    "form.candidates": "+descartes_cryptic_sequences"
+   },
+   "status": "proposed",
+   "basis": "A private notation that others have to work out as they read.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "raadsr.total = >= 65 (published cut)",
+   "set": {
+    "form.candidates": "+descartes_larvatus_prodeo"
+   },
+   "status": "proposed",
+   "basis": "'I advance masked': a social face worn over a differently built interior, read as camouflaging.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "qcae.perspective_taking = upper third of range (>= 30)",
+   "set": {
+    "form.candidates": "+sublimatio"
+   },
+   "status": "proposed",
+   "basis": "Edinger reads sublimatio as the gain in perspective from rising above a situation.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "qcae.online_simulation = upper third of range (>= 27)",
+   "set": {
+    "form.candidates": "+castlevania_mirror"
+   },
+   "status": "proposed",
+   "basis": "A glass that opens onto another place and carries one through: imagining oneself in another's position.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "qcae.proximal_responsivity = upper third of range (>= 12)",
+   "set": {
+    "form.candidates": "+pelican"
+   },
+   "status": "proposed",
+   "basis": "The pelican feeds those closest with its own blood: responsiveness to the feelings of those near.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "qcae.peripheral_responsivity = upper third of range (>= 12)",
+   "set": {
+    "form.candidates": "+anima_mundi"
+   },
+   "status": "proposed",
+   "basis": "Feeling spread into the surrounding world, as the world soul pervades matter.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "qcae.split = cognitive ahead by > 0.25",
+   "set": {
+    "form.candidates": "+unio_mentalis"
+   },
+   "status": "proposed",
+   "basis": "Dorn's mental union separates the mind from the body's passions: understanding ahead of feeling.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "qcae.split = affective ahead by > 0.25",
+   "set": {
+    "form.candidates": "+luna"
+   },
+   "status": "proposed",
+   "basis": "Jung's Luna is the moist, feeling side whose light is received rather than generated.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "soir.attitude = upper third of range",
+   "set": {
+    "form.candidates": "+planet_venus"
+   },
+   "status": "proposed",
+   "basis": "Venus, planet of love and union, read as an open stance toward union.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "soir.desire_behavior_gap = desire well above behaviour",
+   "set": {
+    "form.candidates": "+cw_sleeping_venus"
+   },
+   "status": "proposed",
+   "basis": "Beauty seen and desired but not touched: desire that is not acted on.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "borderline.dsm.1 = high",
+   "set": {
+    "form.candidates": "+castlevania_lost_love"
+   },
+   "status": "proposed",
+   "basis": "A love that exists only as loss and as the motive for everything done: abandonment as the organising fear.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "borderline.dsm.6 = high",
+   "set": {
+    "form.candidates": "+cauda_pavonis"
+   },
+   "status": "proposed",
+   "basis": "Jung reads the peacock's tail as the many colours of the emotions breaking up the black, all present, none resolved.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "borderline.dsm.3 = high",
+   "set": {
+    "form.candidates": "+mercurius"
+   },
+   "status": "proposed",
+   "basis": "The shape-changing spirit that will not stay fixed; the converse of the lexicon's dsm.3 low -> coagulatio.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "borderline.states.anxiety = high",
+   "set": {
+    "form.candidates": "+dante_three_beasts"
+   },
+   "status": "proposed",
+   "basis": "The beasts press and drive Dante back down the slope: threat felt as advancing pressure.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "borderline.states.dissociative = high",
+   "set": {
+    "form.candidates": "+fmab_soul_armour"
+   },
+   "status": "proposed",
+   "basis": "A soul bound to a hollow body that cannot eat, sleep or feel.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "borderline.states.ptsd = high",
+   "set": {
+    "form.candidates": "+dante_cocytus"
+   },
+   "status": "proposed",
+   "basis": "Locked in ice by the beating of wings: the freeze.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "borderline.cptsd.* = negative self-concept: high",
+   "set": {
+    "form.candidates": "+fmab_toll"
+   },
+   "status": "proposed",
+   "basis": "What the Gate took is carried in the body afterwards.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "borderline.states.narcissistic = high",
+   "set": {
+    "form.candidates": "+fmab_pride"
+   },
+   "status": "proposed",
+   "basis": "The first homunculus is a shadow full of eyes that spreads wherever light falls.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "pas.digit_symbol = l+ or h+",
+   "set": {
+    "form.candidates": "+solve_et_coagula"
+   },
+   "status": "proposed",
+   "basis": "The PAS reads extreme Digit Symbol as wide mood swings and an episodic quality: dissolving and setting in alternation.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "anima_animus.type.dominant = IS or ES (sensation)",
+   "set": {
+    "form.candidates": "+element_earth"
+   },
+   "status": "proposed",
+   "basis": "The lexicon's element entries record that Jung links the four elements to the four functions; the pairing sensation-earth, intuition-fire, thinking-air, feeling-water is the common reading. The dominant function's element sets the base solid.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "anima_animus.type.inferior = IS or ES (sensation)",
+   "set": {
+    "form.candidates": "+element_earth"
+   },
+   "status": "proposed",
+   "basis": "As for the dominant: Beebe places the anima/animus in the least-deployed function, so its element is the secondary solid the form is pulled toward.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "anima_animus.type.dominant = IN or EN (intuition)",
+   "set": {
+    "form.candidates": "+element_fire"
+   },
+   "status": "proposed",
+   "basis": "The lexicon's element entries record that Jung links the four elements to the four functions; the pairing sensation-earth, intuition-fire, thinking-air, feeling-water is the common reading. The dominant function's element sets the base solid.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "anima_animus.type.inferior = IN or EN (intuition)",
+   "set": {
+    "form.candidates": "+element_fire"
+   },
+   "status": "proposed",
+   "basis": "As for the dominant: Beebe places the anima/animus in the least-deployed function, so its element is the secondary solid the form is pulled toward.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "anima_animus.type.dominant = IT or ET (thinking)",
+   "set": {
+    "form.candidates": "+element_air"
+   },
+   "status": "proposed",
+   "basis": "The lexicon's element entries record that Jung links the four elements to the four functions; the pairing sensation-earth, intuition-fire, thinking-air, feeling-water is the common reading. The dominant function's element sets the base solid.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "anima_animus.type.inferior = IT or ET (thinking)",
+   "set": {
+    "form.candidates": "+element_air"
+   },
+   "status": "proposed",
+   "basis": "As for the dominant: Beebe places the anima/animus in the least-deployed function, so its element is the secondary solid the form is pulled toward.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "anima_animus.type.dominant = IF or EF (feeling)",
+   "set": {
+    "form.candidates": "+element_water"
+   },
+   "status": "proposed",
+   "basis": "The lexicon's element entries record that Jung links the four elements to the four functions; the pairing sensation-earth, intuition-fire, thinking-air, feeling-water is the common reading. The dominant function's element sets the base solid.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "anima_animus.type.inferior = IF or EF (feeling)",
+   "set": {
+    "form.candidates": "+element_water"
+   },
+   "status": "proposed",
+   "basis": "As for the dominant: Beebe places the anima/animus in the least-deployed function, so its element is the secondary solid the form is pulled toward.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.pratyantardasha = Sun",
+   "set": {
+    "form.candidates": "+metal_gold"
+   },
+   "status": "proposed",
+   "basis": "The planet-metal correspondence the lexicon sources from Splendor Solis for the Mahadasha and Antardasha, carried to the third dasha level.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.pratyantardasha = Moon",
+   "set": {
+    "form.candidates": "+metal_silver"
+   },
+   "status": "proposed",
+   "basis": "The planet-metal correspondence the lexicon sources from Splendor Solis for the Mahadasha and Antardasha, carried to the third dasha level.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.pratyantardasha = Mars",
+   "set": {
+    "form.candidates": "+metal_iron"
+   },
+   "status": "proposed",
+   "basis": "The planet-metal correspondence the lexicon sources from Splendor Solis for the Mahadasha and Antardasha, carried to the third dasha level.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.pratyantardasha = Mercury",
+   "set": {
+    "form.candidates": "+metal_quicksilver"
+   },
+   "status": "proposed",
+   "basis": "The planet-metal correspondence the lexicon sources from Splendor Solis for the Mahadasha and Antardasha, carried to the third dasha level.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.pratyantardasha = Jupiter",
+   "set": {
+    "form.candidates": "+metal_tin"
+   },
+   "status": "proposed",
+   "basis": "The planet-metal correspondence the lexicon sources from Splendor Solis for the Mahadasha and Antardasha, carried to the third dasha level.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.pratyantardasha = Venus",
+   "set": {
+    "form.candidates": "+metal_copper"
+   },
+   "status": "proposed",
+   "basis": "The planet-metal correspondence the lexicon sources from Splendor Solis for the Mahadasha and Antardasha, carried to the third dasha level.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.pratyantardasha = Saturn",
+   "set": {
+    "form.candidates": "+metal_lead"
+   },
+   "status": "proposed",
+   "basis": "The planet-metal correspondence the lexicon sources from Splendor Solis for the Mahadasha and Antardasha, carried to the third dasha level.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.mahadasha = Rahu",
+   "set": {
+    "form.candidates": "+fmab_eclipse"
+   },
+   "status": "proposed",
+   "basis": "Rahu is the eclipse node that swallows sun and moon; the series' eclipse is the joining of sun and moon.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.mahadasha = Rahu",
+   "set": {
+    "form.candidates": "+ouroboros"
+   },
+   "status": "proposed",
+   "basis": "Rahu and Ketu are the head and tail of the one dragon of the lunar nodes; the tail-eater holds both.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.mahadasha = Ketu",
+   "set": {
+    "form.candidates": "+cw_beheading"
+   },
+   "status": "proposed",
+   "basis": "Ketu is the headless body of the severed dragon; the Wedding's beheading is the severing that precedes renewal.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.mahadasha = Ketu",
+   "set": {
+    "form.candidates": "+ouroboros"
+   },
+   "status": "proposed",
+   "basis": "As for Rahu: the tail of the one dragon.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.antardasha = Rahu",
+   "set": {
+    "form.candidates": "+fmab_eclipse"
+   },
+   "status": "proposed",
+   "basis": "Rahu is the eclipse node that swallows sun and moon; the series' eclipse is the joining of sun and moon.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.antardasha = Rahu",
+   "set": {
+    "form.candidates": "+ouroboros"
+   },
+   "status": "proposed",
+   "basis": "Rahu and Ketu are the head and tail of the one dragon of the lunar nodes; the tail-eater holds both.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.antardasha = Ketu",
+   "set": {
+    "form.candidates": "+cw_beheading"
+   },
+   "status": "proposed",
+   "basis": "Ketu is the headless body of the severed dragon; the Wedding's beheading is the severing that precedes renewal.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "jyotish.antardasha = Ketu",
+   "set": {
+    "form.candidates": "+ouroboros"
+   },
+   "status": "proposed",
+   "basis": "As for Rahu: the tail of the one dragon.",
+   "origin": "forms (new binding)"
+  },
+  {
+   "when": "symbol.active[]",
+   "set": {
+    "form.candidates": "+id with score from via and status"
+   },
+   "status": "proposed",
+   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "pas.ei.primitive",
+   "set": {
+    "form.extroversion": "E+ 1.0, E 0.5, I -0.5, I+ -1.0"
+   },
+   "status": "proposed",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "pas.rf.primitive",
+   "set": {
+    "form.facet": "R+ 1.0, R 0.75, F 0.25, F+ 0.0"
+   },
+   "status": "proposed",
+   "basis": "R (regulated) as crystalline order, F (flexible) as the smooth fluid surface.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "pas.au.primitive",
+   "set": {
+    "form.conformity": "A+ 1.0, A 0.75, U 0.25, U+ 0.0"
+   },
+   "status": "proposed",
+   "basis": "A (role-adaptive) takes on the setting's symmetry, U (role-uniform) keeps its own.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "pas.<dim>.primitive",
+   "set": {
+    "form.layers.core": "prima_materia, shaped by that dimension's pole"
+   },
+   "status": "proposed",
+   "basis": "The lexicon binds the PAS Primitive to prima_materia (inherent pattern, the raw material).",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "pas.<dim>.compensation",
+   "set": {
+    "form.layers.shell": "u+ 0.0, u 0.2, c 0.6, c+ 1.0 (mean over the three dimensions); the shell takes the opposite pole's shape on that dimension"
+   },
+   "status": "proposed",
+   "basis": "The lexicon binds Compensation to coagulatio: an acquired fixed layer set over the Primitive.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "pas.<dim>.modification",
+   "set": {
+    "form.layers.veneer": "u+ 0.0, u 0.2, c 0.6, c+ 1.0 (mean)"
+   },
+   "status": "proposed",
+   "basis": "The lexicon binds Modification to a second, less stable coagulation, the adult surface.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "pas.<dim>.primitive at + strength and compensation c+",
+   "set": {
+    "form.layers.sealed": true
+   },
+   "status": "proposed",
+   "basis": "PAS trajectories: strong primitive with intense compensation is repression; the shell closes and the core presses on it from inside.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "pas.digit_symbol",
+   "set": {
+    "form.layers.permeability": "l+ 0.0, l 0.25, m 0.5, h 0.75, h+ 1.0"
+   },
+   "status": "proposed",
+   "basis": "Digit Symbol estimates awareness of and inclination to interact with the environment; the veneer takes up the setting's light in proportion.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "raadsr.sensory_motor",
+   "set": {
+    "form.grain": "score / 60; frequency doubles above the cut (16)"
+   },
+   "status": "proposed",
+   "basis": "OBJECTIVE section 4 gives the RAADS-R sensory subscale the texture channel.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "raadsr.circumscribed_interests",
+   "set": {
+    "form.depth": "2 + round(3 * score / 42), capped by form.detail"
+   },
+   "status": "proposed",
+   "basis": "OBJECTIVE section 4 gives the RAADS-R structure subscales the form channel; depth of ordered recursion.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "raadsr.social_relatedness",
+   "set": {
+    "form.vessel.closure": "score / 117"
+   },
+   "status": "proposed",
+   "basis": "The vessel's opening narrows as social relatedness difficulties rise.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "borderline.coordinate",
+   "set": {
+    "form.cohesion": "1 - 0.7 * coordinate (normalised 0..1)"
+   },
+   "status": "proposed",
+   "basis": "Bollas's turbulence and fragmentation, carried by the coordinate, loosen the form's unions.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "anima_animus.polarity.self",
+   "set": {
+    "form.polarity": "AACS self rating rescaled to -1 (anima pole) .. +1 (animus pole)"
+   },
+   "status": "proposed",
+   "basis": "The AACS is one continuum between the two poles.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "anima_animus.polarity.gap",
+   "set": {
+    "form.shadow": "gap / max gap",
+    "form.union": "1 - gap / max gap"
+   },
+   "status": "proposed",
+   "basis": "The lexicon binds a large gap to shadow and projection and a small gap to coniunctio.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "anima_animus.anima.stage.1-4",
+   "set": {
+    "form.figure_stage.anima": "the spread, normalised"
+   },
+   "status": "proposed",
+   "basis": "von Franz's four stages as four constructions blended by the stored spread.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "anima_animus.animus.stage.1-4",
+   "set": {
+    "form.figure_stage.animus": "the spread, normalised"
+   },
+   "status": "proposed",
+   "basis": "Emma Jung's four stages as four constructions blended by the stored spread.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "anima_animus.<figure>.face = negative",
+   "set": {
+    "form.attributes": "+thorns on that figure",
+    "form.shadow": "+0.2"
+   },
+   "status": "proposed",
+   "basis": "The lexicon reads the negative face as still mixed with the shadow.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "anima_animus.figure.operative",
+   "set": {
+    "form.primary": "anima_figure | animus_figure | syzygy (both)"
+   },
+   "status": "proposed",
+   "basis": "Follows the lexicon's sourced bindings of the operative figure.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "anima_animus.figure.divergent = true",
+   "set": {
+    "form.attempts": "anima_figure and animus_figure as near-equal secondary attractors"
+   },
+   "status": "proposed",
+   "basis": "The lexicon reads divergence as both figures held by different routes, both active.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "anima_animus.<operative>.stage mean m",
+   "set": {
+    "form.track": "individuation",
+    "form.track.position": "0.25 + 0.75 * (m - 1) / 3"
+   },
+   "status": "proposed",
+   "basis": "Movement up the stage spread is read in the lexicon as individuation in progress.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "jyotish.sade_sati_phase",
+   "set": {
+    "form.track": "opus_colours",
+    "form.track.position": "rising 0.14, peak 0.16 (nigredo station, deepest), setting 0.57 (albedo station)"
+   },
+   "status": "proposed",
+   "basis": "Follows the lexicon's Sade Sati bindings: rising and peak to nigredo, setting to albedo.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "jyotish.mahadasha",
+   "set": {
+    "form.track.position": "on planetary_ladder and dante_heavens: the station of the lord's metal or heaven"
+   },
+   "status": "proposed",
+   "basis": "Follows the lexicon's sourced planet-metal bindings and proposed heaven bindings.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "active metal, planet, element or principle symbols (not primary)",
+   "set": {
+    "form.glyphs": "+their glyph, inscribed; planets orbit"
+   },
+   "status": "proposed",
+   "basis": "Grammar: a sign that is not the primary is carried on the primary.",
+   "origin": "forms (direct)"
+  },
+  {
+   "when": "clarity.* (clarity agent)",
+   "set": {
+    "form.detail": "read directly"
+   },
+   "status": "proposed",
+   "basis": "OBJECTIVE section 4 gives clarity/resolution to the fidelity metric; form reads it for geometric resolution.",
+   "origin": "forms (direct)"
+  }
+ ],
+ "tables": {
+  "grammar": {
+   "substance": {
+    "role": "base",
+    "contributes": "the solid the soul is made of",
+    "geometry": "a signed-distance body: blob (metaballs plus fbm), a Platonic solid, a lathe, or an extruded glyph for metals",
+    "writes": [
+     "form.base.primitive",
+     "form.base.solid",
+     "form.glyphs"
+    ],
+    "when_not_primary": "inscribed: its glyph is cut into the primary's surface, or a small copy orbits it"
+   },
+   "figure": {
+    "role": "base",
+    "contributes": "an abstract body with attributes, never a character model",
+    "geometry": "body primitive (lathe, capsule, Platonic solid or assembly) plus attributes from the attribute vocabulary, plus a pose (upright, recumbent, bowed, ahead, pressing, orbiting)",
+    "writes": [
+     "form.base.primitive",
+     "form.attributes",
+     "form.figure_stage"
+    ],
+    "when_not_primary": "its attributes transfer to the primary (a crown, a veil, wings) at strength proportional to score; guides stand ahead on the track"
+   },
+   "body": {
+    "role": "base",
+    "contributes": "a celestial or made body",
+    "geometry": "sphere or assembly carrying the planet's glyph in relief and one signature attribute (Saturn's ring, Jupiter's bands, the sun's rays)",
+    "writes": [
+     "form.base.primitive",
+     "form.glyphs"
+    ],
+    "when_not_primary": "an orbiting small sphere with its glyph, on the planetary ladder's radius for its rank"
+   },
+   "stage": {
+    "role": "surface",
+    "contributes": "the state the whole form is in",
+    "geometry": "surface treatment (albedo, roughness, translucency, emission) plus one global deformation (sinking, rising, fusing); no new solid",
+    "writes": [
+     "form.surface",
+     "form.track.position"
+    ],
+    "when_not_primary": "stages are never primary; the highest-scoring stage, or the station at the track position, owns form.surface"
+   },
+   "operation": {
+    "role": "deformation",
+    "contributes": "an operator applied to the primary's distance field",
+    "geometry": "SDF operator with an amount a in 0..1: erode, melt, split, smooth-union pair, facet, rise, bubble, replicate, front, drip, vortex; Edinger's four elemental operations also bias the base toward their element's Platonic solid",
+    "writes": [
+     "form.deformations"
+    ],
+    "when_not_primary": "up to three apply, in track order (operators do not commute)"
+   },
+   "principle": {
+    "role": "base or deformation",
+    "contributes": "either an elemental solid (the four elements, sulphur, salt, mercurius) or a rule that rearranges the form (mirror, triad, alternation, conservation)",
+    "geometry": "Platonic solid with glyph, or an arrangement/symmetry operator",
+    "writes": [
+     "form.base.solid",
+     "form.deformations",
+     "form.symmetry"
+    ],
+    "when_not_primary": "elemental principles become secondary attractors; rule principles apply as deformations"
+   },
+   "place": {
+    "role": "setting",
+    "contributes": "the spatial structure behind and around the form",
+    "geometry": "large lathe or repeated field: funnel, mountain, nested spheres, forest lattice, tower, void; drawn in front of the sky",
+    "writes": [
+     "form.setting"
+    ],
+    "when_not_primary": "one setting at a time; a track's realm wins over an isolated place"
+   },
+   "number": {
+    "role": "deformation",
+    "contributes": "a count and a symmetry order",
+    "geometry": "domain repetition: polar repeat (C_n), dihedral fold (D_n), ring stack (n concentric rings), phyllotaxis (n points), or a polyhedral group (T, O, I)",
+    "writes": [
+     "form.symmetry"
+    ],
+    "when_not_primary": "the highest-scoring number sets form.symmetry.order; form.conformity decides how strictly the primary obeys it"
+   },
+   "colour": {
+    "role": "surface",
+    "contributes": "banded or layered colour on the form",
+    "geometry": "strata, braids or stacked slabs in the listed colours",
+    "writes": [
+     "form.surface"
+    ],
+    "when_not_primary": "adds bands to form.surface"
+   },
+   "event": {
+    "role": "deformation",
+    "contributes": "a one-shot change; the form records the event's peak shape, motion supplies the timing",
+    "geometry": "one-shot operator: cut, prick, inflate, shatter, beam, gust, freeze",
+    "writes": [
+     "form.deformations"
+    ],
+    "when_not_primary": "applies at amount 1 at its track station, 0 elsewhere"
+   },
+   "emblem": {
+    "role": "base or surface",
+    "contributes": "a sign: either a composite emblem body or a glyph inscribed on the form",
+    "geometry": "extruded 2D glyph (rings, segments, crescents, triangles) or an emblem assembly (ouroboros, tree, sun with rays)",
+    "writes": [
+     "form.glyphs",
+     "form.base.primitive"
+    ],
+    "when_not_primary": "inscribed on the primary's surface, or placed under it as a plinth or floor glyph"
+   },
+   "vessel": {
+    "role": "vessel",
+    "contributes": "the enclosure the form is held in",
+    "geometry": "surface of revolution from a profile of (r, y) points, shelled (onion 0.02) and given an opacity; some vessels are assemblies (tower, castle, armour)",
+    "writes": [
+     "form.vessel"
+    ],
+    "when_not_primary": "up to two nest (athanor around the vas); the vessel is always drawn around the primary, never as the primary"
+   }
+  },
+  "glyphs": {
+   "sol": {
+    "sign": "gold, the sun",
+    "parts": [
+     "ring c(0,0) r 0.8",
+     "disk c(0,0) r 0.15"
+    ]
+   },
+   "luna": {
+    "sign": "silver, the moon",
+    "parts": [
+     "crescent: disk c(0,0) r 0.8 minus disk c(0.35,0.1) r 0.7 (horns open to +x)"
+    ]
+   },
+   "mercury": {
+    "sign": "quicksilver, Mercury, mercurius",
+    "parts": [
+     "crescent c(0,0.78) r 0.3, horns up",
+     "ring c(0,0.15) r 0.38",
+     "segment (0,-0.23)-(0,-0.95)",
+     "segment (-0.3,-0.62)-(0.3,-0.62)"
+    ]
+   },
+   "venus": {
+    "sign": "copper, Venus",
+    "parts": [
+     "ring c(0,0.35) r 0.45",
+     "segment (0,-0.1)-(0,-0.95)",
+     "segment (-0.35,-0.55)-(0.35,-0.55)"
+    ]
+   },
+   "mars": {
+    "sign": "iron, Mars",
+    "parts": [
+     "ring c(-0.2,-0.2) r 0.5",
+     "segment (0.15,0.15)-(0.75,0.75)",
+     "segment (0.75,0.75)-(0.35,0.75)",
+     "segment (0.75,0.75)-(0.75,0.35)"
+    ]
+   },
+   "jupiter": {
+    "sign": "tin, Jupiter",
+    "parts": [
+     "arc c(-0.3,0.3) r 0.4 from 60 to 270 degrees (the hook)",
+     "segment (-0.7,-0.1)-(0.7,-0.1) joined to the hook's end",
+     "segment (0.3,0.6)-(0.3,-0.9)"
+    ]
+   },
+   "saturn": {
+    "sign": "lead, Saturn",
+    "parts": [
+     "segment (-0.2,0.95)-(-0.2,-0.2)",
+     "segment (-0.55,0.6)-(0.15,0.6)",
+     "arc c(0.15,-0.2) r 0.35 from 180 to 360 degrees",
+     "segment (0.5,-0.2)-(0.35,-0.9) (the sickle's tail)"
+    ]
+   },
+   "fire": {
+    "sign": "element fire",
+    "parts": [
+     "triangle outline, apex up, side 1.6"
+    ]
+   },
+   "water": {
+    "sign": "element water",
+    "parts": [
+     "triangle outline, apex down, side 1.6"
+    ]
+   },
+   "air": {
+    "sign": "element air",
+    "parts": [
+     "triangle outline, apex up, side 1.6",
+     "segment (-0.55,0.05)-(0.55,0.05)"
+    ]
+   },
+   "earth": {
+    "sign": "element earth",
+    "parts": [
+     "triangle outline, apex down, side 1.6",
+     "segment (-0.55,-0.05)-(0.55,-0.05)"
+    ]
+   },
+   "sulphur": {
+    "sign": "sulphur",
+    "parts": [
+     "triangle outline, apex up, side 1.0, centre (0,0.35)",
+     "segment (0,-0.15)-(0,-0.95)",
+     "segment (-0.35,-0.55)-(0.35,-0.55)"
+    ]
+   },
+   "salt": {
+    "sign": "salt",
+    "parts": [
+     "ring c(0,0) r 0.8",
+     "segment (-0.8,0)-(0.8,0)"
+    ]
+   },
+   "stone": {
+    "sign": "the philosophers' stone, squared circle (Maier, Atalanta Fugiens, emblem 21)",
+    "parts": [
+     "ring r 1.0",
+     "triangle inscribed in it",
+     "square inscribed in the triangle",
+     "ring inscribed in the square"
+    ]
+   },
+   "quintessence": {
+    "sign": "the fifth (this design's construction; the tradition has no single sign)",
+    "parts": [
+     "pentagram inscribed in ring r 0.8"
+    ]
+   },
+   "ouroboros": {
+    "sign": "the tail-eater",
+    "parts": [
+     "ring c(0,0) r 0.75 whose stroke tapers from 0.2 to 0.04",
+     "disk c(0.75,0) r 0.16 overlapping the thin end (the head)"
+    ]
+   },
+   "cross": {
+    "sign": "cross of the seal",
+    "parts": [
+     "segment (0,0.9)-(0,-0.9)",
+     "segment (-0.6,0.3)-(0.6,0.3)"
+    ]
+   },
+   "rose": {
+    "sign": "rose",
+    "parts": [
+     "polar rose r = 0.8 cos(2 theta), filled"
+    ]
+   },
+   "rose_cross": {
+    "sign": "rose cross",
+    "parts": [
+     "cross",
+     "polar rose r = 0.3 cos(2.5 theta) at the crossing"
+    ]
+   },
+   "p_mark": {
+    "sign": "P of peccatum",
+    "parts": [
+     "segment (-0.3,0.8)-(-0.3,-0.8)",
+     "arc c(-0.3,0.4) r 0.4 from -90 to 90 degrees"
+    ]
+   },
+   "dots": {
+    "sign": "figurate numbers",
+    "parts": [
+     "triangular arrangement of 1, 3, 6, 10 disks r 0.05"
+    ]
+   },
+   "question": {
+    "sign": "Quod vitae sectabor iter?",
+    "parts": [
+     "arc c(0,0.4) r 0.35 from 160 to -60 degrees",
+     "segment (0.1,0.1)-(0,-0.3)",
+     "disk c(0,-0.7) r 0.08"
+    ]
+   },
+   "transmutation_circle": {
+    "sign": "the series' array",
+    "parts": [
+     "ring r 0.95",
+     "hexagram (two triangles) inscribed",
+     "ring r 0.4"
+    ]
+   },
+   "pentagram": {
+    "sign": "alkahestry array",
+    "parts": [
+     "pentagram",
+     "ring r 0.9"
+    ]
+   },
+   "flamel": {
+    "sign": "serpent on a cross, crowned and winged",
+    "parts": [
+     "cross",
+     "sine-wave stroke wound on the vertical",
+     "three-point crown above",
+     "two wing arcs"
+    ]
+   }
+  },
+  "solids": {
+   "tetrahedron": {
+    "V": 4,
+    "E": 6,
+    "F": 4,
+    "faces": "triangle",
+    "group": "Td",
+    "dual": "tetrahedron",
+    "element": "element_fire",
+    "kepler": "between Jupiter and Mars"
+   },
+   "cube": {
+    "V": 8,
+    "E": 12,
+    "F": 6,
+    "faces": "square",
+    "group": "Oh",
+    "dual": "octahedron",
+    "element": "element_earth",
+    "kepler": "between Saturn and Jupiter"
+   },
+   "octahedron": {
+    "V": 6,
+    "E": 12,
+    "F": 8,
+    "faces": "triangle",
+    "group": "Oh",
+    "dual": "cube",
+    "element": "element_air",
+    "kepler": "between Venus and Mercury"
+   },
+   "icosahedron": {
+    "V": 12,
+    "E": 30,
+    "F": 20,
+    "faces": "triangle",
+    "group": "Ih",
+    "dual": "dodecahedron",
+    "element": "element_water",
+    "kepler": "between Earth and Venus"
+   },
+   "dodecahedron": {
+    "V": 20,
+    "E": 30,
+    "F": 12,
+    "faces": "pentagon",
+    "group": "Ih",
+    "dual": "icosahedron",
+    "element": "quintessence",
+    "kepler": "between Mars and Earth"
+   }
+  },
+  "attributes": {
+   "crown": "ring of n small tetrahedra (n from form.symmetry.order, default 7) at the top of the body",
+   "half_crown": "the crown cut by a vertical plane",
+   "crescent_crown": "the luna glyph extruded and set upright on the top",
+   "veil": "translucent offset shell (onion 0.08) with flutter noise",
+   "half_veil": "the veil on one side only",
+   "halo": "thin torus (r 0.02) behind and above the body",
+   "wings": "two thin swept membranes (span 1.1-1.6)",
+   "second_head": "a second head sphere mirrored across x = 0",
+   "plinth": "the figure's glyph extruded under it as a base",
+   "lamp": "small emissive sphere (r 0.08) ahead of the body",
+   "wreath": "laurel torus with polar-repeated leaf bumps",
+   "cowl": "hooded lathe over the body",
+   "mask": "offset shell over the front hemisphere in another finish",
+   "ribbon_cross": "two crossed bands over the shoulders",
+   "collar": "torus with fibre displacement at the neck",
+   "cape": "cloth shell hanging from the shoulders",
+   "eye": "sphere with an iris disc",
+   "blade": "thin cones extending from one side",
+   "double": "an offset copy (the shadow's)",
+   "ahead": "pose: placed 0.8 ahead of the form along the track direction",
+   "in_vessel": "pose: held inside a flask at scale 0.4",
+   "thorns": "negative face: short cones pointing outward from the veil or shell"
+  },
+  "ranking": {
+   "status_weight": {
+    "sourced": 1.0,
+    "proposed": 0.7
+   },
+   "strength": {
+    "categorical match": 1.0,
+    "stage spread": "the spread's weight for that stage",
+    "high/low": "0.5 at the cut rising linearly to 1.0 at the end of the range",
+    "any / present": 0.5
+   },
+   "combine_bindings": "noisy-OR: score = 1 - product(1 - status_weight * strength) over the symbol's matched bindings",
+   "merge_equivalents": "two candidates joined by equivalent_to collapse into one: the higher score stays (tie: figure, then substance, then body, then the rest), adds 0.25 of the other's score when the other was called up by at least one key the kept one was not, and carries the other's glyph",
+   "convergence": "score += 0.25 * pre-convergence score of each other candidate it echoes, is part of, contains or is an instance of (one pass, either direction, not capped; weights are normalised later). A neighbour counts only if it was called up by at least one profile key that did not call up the candidate itself: convergence rewards agreement between different dimensions, not one key echoing itself",
+   "timescale": {
+    "transient_keys": [
+     "jyotish.mahadasha",
+     "jyotish.antardasha",
+     "jyotish.pratyantardasha",
+     "jyotish.sade_sati_phase",
+     "jyotish.dhaiya"
+    ],
+    "base_slot_factor": 0.6,
+    "note": "for the primary and secondary (base) slots only, strengths from transient keys are multiplied by 0.6: what the soul is going through colours, deforms and places the form, what it is chooses the form; transient keys count in full for every other slot"
+   },
+   "track_bonus": "score += 0.1 for a candidate that is a station of the chosen track",
+   "tie_break": [
+    "sourced before proposed",
+    "more bindings matched",
+    "later station on its track"
+   ],
+   "slots": {
+    "primary": "highest-scoring candidate whose role is base; if none, prima_materia at weight 1",
+    "secondary": "next three base candidates by score; an active 'opposes' partner of the primary is always included if present",
+    "weights": "w_i = score_i / sum(scores of primary and secondaries); primary floored at 0.4 and the rest renormalised",
+    "deformations": "top three deformation-role candidates, ordered by their station on opus_operations (others after, by score)",
+    "surface": "the track station at form.track.position if the track's score exceeds the best stage's; otherwise the best stage or colour",
+    "vessel": "best vessel candidate; if none and any operation is active, vas_hermeticum; athanor nests around vas_hermeticum when both are active",
+    "setting": "the realm of the chosen track when it is a Dante, Wedding or series track; otherwise the best place or setting-role candidate",
+    "symmetry": "best number candidate; otherwise the primary's own group",
+    "attributes": "attributes of figure candidates scoring at least 0.3 * primary score, at strength score / primary score (pose attributes excluded)",
+    "companions": "figure candidates with pose ahead (guides) scoring at least 0.3 * primary score, up to three, drawn as their own small forms ahead of the soul",
+    "glyphs": "signs of non-primary metal, planet, element and principle candidates, at most 7, in planetary-ladder order",
+    "track": "a direct track rule whose key is present (Sade Sati -> opus_colours, stage mean -> individuation) sets the track; otherwise the track with the largest sum of its active stations' scores times (1 + 0.1 * count of active stations); next two are secondary",
+    "track_position": "score-weighted mean index of the active stations / (stations - 1), unless a direct rule drives it"
+   }
+  },
+  "forms": {
+   "prima_materia": {
+    "role": "base",
+    "primitive": "blob",
+    "construction": "Metaball cluster of 7 spheres (r 0.25-0.45, centres jittered within r 0.5) joined by smooth union k 0.35; fbm displacement amplitude 0.12, frequency 2.5, 3 octaves. Two faint seeds inside, a warm one (sol) and a cool one (luna), visible only as clarity rises.",
+    "symmetry": "C1 (none)",
+    "surface": "viscous, matte, mixed tones",
+    "contains": [
+     "sol",
+     "luna"
+    ]
+   },
+   "massa_confusa": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "The four element solids (tetrahedron, cube, octahedron, icosahedron, each circumradius 0.45) interpenetrating at the centre with hard union (no smoothing); a turbulence domain warp (curl noise, amplitude 0.2) tears their faces into each other.",
+    "symmetry": "C1 (four groups fighting: T, O, O, I overlaid without a common axis)"
+   },
+   "mixtum_compositum": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A prolate ellipsoid (0.35, 0.7, 0.35) and an oblate one (0.6, 0.3, 0.6) fused by smooth union k 0.45 along an off-axis seam (tilted 23 degrees); each carries half an attribute, half a crown on one, half a veil on the other; their lobes are offset by a quarter turn so the pair never settles into a mirror.",
+    "symmetry": "C1 (a C2 pair that has not separated)",
+    "attributes": [
+     "half_crown",
+     "half_veil"
+    ]
+   },
+   "opus_magnum": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "A helical band of the four stage colours (black, white, yellow, red) wound once around the base from bottom to top, band width 0.15; the band stands for the whole track, and the form's current track position is the band segment that glows.",
+    "symmetry": "C-infinity about y, broken by the helix",
+    "operator": "track_band"
+   },
+   "nigredo": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "Albedo 0.03, no rim light; fbm displacement amplitude 0.06, frequency 12 (granular); the base sinks 0.2 and flattens to y-scale 0.85; edges lose definition (smooth-union k of all internal seams raised by 0.1).",
+    "symmetry": "inherits",
+    "surface": "black, light-absorbing, granular"
+   },
+   "albedo": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "All displacement eased to 0; edges rounded by 0.05; the base returns to the centre and full height; cool white with thin subsurface rim; reflections show the setting faintly (moon-like).",
+    "symmetry": "inherits",
+    "surface": "washed white, smooth, cool"
+   },
+   "citrinitas": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "The white body becomes translucent (transmission 0.4); an emissive core sphere r 0.3 lights it from one side (+x, dawn direction), so the glow is lopsided.",
+    "symmetry": "inherits",
+    "surface": "warming yellow, translucent"
+   },
+   "rubedo": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "Every internal seam is fused (smooth-union k to 0.6); emissive red core r 0.5 with steady glow; the outer surface thickens (offset +0.03) and becomes glossy.",
+    "symmetry": "inherits",
+    "surface": "glowing red, fused, warm"
+   },
+   "cauda_pavonis": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "Thin-film iridescence over the base; a fan of eye-spots (concentric disc decals of three rings each) polar-repeated n 18 around the vertical axis on the upper hemisphere.",
+    "symmetry": "C18 about y on the upper hemisphere",
+    "surface": "iridescent, many-coloured"
+   },
+   "viriditas": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "Buds: small capsules (r 0.03, length 0.05-0.15) grown along surface normals on the upper hemisphere at Poisson spacing 0.12, smooth-unioned k 0.02; moist green sheen.",
+    "symmetry": "inherits",
+    "surface": "sprouting green, moist"
+   },
+   "putrefactio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Slump: y' = y * (1 - 0.3*a) with soft noise sag (amplitude 0.1*a); pits subtracted (spheres r 0.02-0.06, density 40 per unit area); edges soften (k +0.15).",
+    "symmetry": "inherits, lowered toward C1",
+    "operator": "slump",
+    "amount": "a in 0..1"
+   },
+   "mortificatio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Fracture: Voronoi cells (3-7 seeds) subtracted along their walls (width 0.02*a); fragments pushed apart 0.04*a; desaturate 0.6*a; motion stops.",
+    "symmetry": "inherits, broken into cells",
+    "operator": "fracture"
+   },
+   "calcinatio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Erosion: SDF offset inward 0.05*a with high-frequency noise (f 20); points shed from the surface as ash; pushes the base toward the tetrahedron (fire's solid) by facet blend 0.3*a; tongues of flame below (inverted cone displacement).",
+    "symmetry": "inherits, biased to T",
+    "operator": "erode",
+    "element_solid": "tetrahedron"
+   },
+   "solutio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Melt: domain warp y' = y - 0.25*a*(1 - y)^2 with lateral wave; smooth union with a pool plane at y -1 (k 0.4*a); hard edges dissolve; pushes toward the icosahedron's rounded limit (water's solid).",
+    "symmetry": "inherits, lowered toward C-infinity about y",
+    "operator": "melt",
+    "element_solid": "icosahedron"
+   },
+   "separatio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Split: a plane through the centre (normal set by the opposites in play: horizontal for spirit/body, vertical for king/queen) cuts the base; halves translated apart +/-0.15*a; the light half tinted up, the dark half down.",
+    "symmetry": "C2 or mirror (sigma) across the cut",
+    "operator": "split"
+   },
+   "coniunctio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Union of a pair: the two bodies (halves, figures or the primary and its strongest secondary) approach along the pair axis and join by smooth union with k ramping 0 to 0.5*a; at a = 1 the seam is invisible.",
+    "symmetry": "C2 tending to the single body's own group",
+    "operator": "smooth_union_pair"
+   },
+   "coagulatio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Setting: normals quantised toward the faces of the nearest Platonic solid (facet blend 0.8*a), noise frozen, surface becomes crystalline; pushes toward the cube (earth's solid).",
+    "symmetry": "inherits, raised toward O",
+    "operator": "facet",
+    "element_solid": "cube"
+   },
+   "sublimatio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Rise: elongate along +y by 0.4*a; a horizontal band (y 0.2-0.35) subtracted so the top separates from the body; the detached top condenses as a smaller copy (scale 0.5) at y +1.1; particles drift upward; pushes toward the octahedron (air's solid).",
+    "symmetry": "inherits, vertical axis emphasised",
+    "operator": "rise",
+    "element_solid": "octahedron"
+   },
+   "fermentatio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Leavening: Poisson spheres r 0.03-0.08 smooth-unioned on the surface (k 0.03), volume swells by 10*a percent; a warm ferment point (gold) at the centre.",
+    "symmetry": "inherits",
+    "operator": "bubble"
+   },
+   "multiplicatio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Replication: the base repeated as copies at scale 0.5 in an expanding polar array, count doubling per step (1, 2, 4, 8, max 16); copies sit on a sphere r 1.4.",
+    "symmetry": "C_n with n = 2^step",
+    "operator": "replicate"
+   },
+   "projectio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Transmutation front: a spherical wavefront from a contact point repaints the base with the target material; a 0.03 bulge travels with the front.",
+    "symmetry": "inherits",
+    "operator": "front"
+   },
+   "distillatio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Drops: a column of droplet spheres (r 0.04) rises from the top, condenses in an arc (radius 0.6) and falls back on the far side; repeated passes sharpen the base (displacement -15 percent per pass).",
+    "symmetry": "C1 (one arc), C_n for n passes",
+    "operator": "drip_arc"
+   },
+   "circulatio": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Torus flow: twist about y (0.5*a turns per unit height) and a ring vortex, material rising on the outside and falling through the centre; the base becomes torus-like as a -> 1 (inner radius 0.15).",
+    "symmetry": "C-infinity about y",
+    "operator": "vortex"
+   },
+   "solve_et_coagula": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Alternation: the form holds two end states, the solutio-deformed base and the coagulatio-deformed base; the phase between them is motion's to drive (form exposes both states).",
+    "symmetry": "inherits",
+    "operator": "alternate",
+    "pair": [
+     "solutio",
+     "coagulatio"
+    ]
+   },
+   "unio_mentalis": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "A bright inner sphere (r 0.25) leaves the base upward and joins a ring (torus R 0.4) above it; the body below dims to 0.5 brightness.",
+    "symmetry": "C-infinity about y",
+    "operator": "lift_core"
+   },
+   "chymical_wedding": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Coniunctio of two crowned bodies on a horizontal axis, a red king capsule and a white queen lathe, embracing (smooth union k 0.3); a processional ring (torus) beneath them.",
+    "symmetry": "C2",
+    "operator": "smooth_union_pair",
+    "attributes": [
+     "crown"
+    ]
+   },
+   "hieros_gamos": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Coniunctio with a luminous ceremonial halo torus (R 1.2, r 0.02) around the joined pair.",
+    "symmetry": "C2 inside C-infinity",
+    "operator": "smooth_union_pair",
+    "attributes": [
+     "halo"
+    ]
+   },
+   "transmutation": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "SDF morph between the current base and a target base (lerp of distance fields), with the grain changing along a moving front.",
+    "symmetry": "lerp of the two groups",
+    "operator": "morph"
+   },
+   "red_king": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Upright capsule (r 0.35, height 1.2), heavy base; crown of 7 small tetrahedra on a ring (R 0.3) at the top; stands on a sol-glyph plinth (extruded, depth 0.1).",
+    "symmetry": "C7 crown on C-infinity body",
+    "glyph": "sol",
+    "attributes": [
+     "crown",
+     "plinth"
+    ],
+    "surface": "rich red, heavy"
+   },
+   "white_queen": {
+    "role": "base",
+    "primitive": "lathe",
+    "construction": "Bell lathe body, profile (0,-0.8) (0.5,-0.8) (0.35,-0.2) (0.22,0.3) (0.28,0.6) (0,0.8); a crescent crown (luna glyph, extruded) at the top; stands on a luna-glyph plinth.",
+    "symmetry": "C-infinity about y",
+    "glyph": "luna",
+    "attributes": [
+     "crescent_crown",
+     "plinth"
+    ],
+    "surface": "pearl white, smooth"
+   },
+   "rebis": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "One capsule body (r 0.35, height 1.0) with two head spheres (r 0.2) at (+/-0.25, 0.75); the body split in colour by the mirror plane x = 0 (red right, white left); two wing membranes (swept thin sheets, span 1.4); one crown spanning both heads.",
+    "symmetry": "sigma (bilateral mirror, x = 0)",
+    "attributes": [
+     "second_head",
+     "wings",
+     "crown"
+    ],
+    "surface": "red and white halves"
+   },
+   "philosophers_stone": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "The squared circle made solid (Maier, emblem 21): an outer sphere shell (r 1.0, thin, transparent) inscribing a tetrahedron, inscribing a cube, inscribing a dense faceted core sphere; all nested on shared centre; radiant core.",
+    "symmetry": "T (the group shared by all the nested parts)",
+    "glyph": "stone",
+    "surface": "dense, crystalline, radiant"
+   },
+   "elixir_of_life": {
+    "role": "base",
+    "primitive": "lathe",
+    "construction": "The stone liquefied: a teardrop lathe, profile (0,-0.9) (0.5,-0.5) (0.45,0.1) (0.15,0.6) (0,0.85), emissive red core, refractive surface.",
+    "symmetry": "C-infinity about y",
+    "surface": "liquid, glowing red"
+   },
+   "filius_philosophorum": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A small radiant sphere (r 0.35) held between two large enclosing arcs (torus segments, one red and one white, R 0.8, 140 degrees each) like parentheses.",
+    "symmetry": "C2 about y",
+    "surface": "golden, luminous"
+   },
+   "homunculus": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A small curled capsule (r 0.12, bent 200 degrees) floating inside a vas_hermeticum flask at scale 0.4; translucent, faint fast pulse.",
+    "symmetry": "C1",
+    "attributes": [
+     "in_vessel"
+    ]
+   },
+   "mercurius": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Mercurius duplex: two liquid-metal spheres (r 0.4) joined by a thinning neck (smooth union k 0.25), a dumbbell that can pinch apart; mirror-chrome surface; mercury glyph rides on the neck.",
+    "symmetry": "C2 (D-infinity-h as a dumbbell)",
+    "glyph": "mercury",
+    "surface": "liquid metal, mirror"
+   },
+   "sulphur": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Tetrahedron (circumradius 0.8), apex up, with flame displacement rising from its top edges (upward noise, amplitude 0.15); sulphur glyph (triangle over cross) inscribed on the front face.",
+    "symmetry": "T broken to C3v by the flame",
+    "solid": "tetrahedron",
+    "glyph": "sulphur",
+    "surface": "oily, combustible yellow"
+   },
+   "salt": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Cube crystal (half-edge 0.55) with stepped hopper faces (each face subtracted by three nested inset squares, depth 0.03); salt glyph (circle with horizontal bar) inscribed.",
+    "symmetry": "O (Oh)",
+    "solid": "cube",
+    "glyph": "salt",
+    "surface": "crystalline, dry, clear-edged"
+   },
+   "tria_prima": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Triad arrangement: three sub-forms, sulphur's tetrahedron, mercurius's dumbbell and salt's cube, at the vertices of an equilateral triangle (circumradius 0.7) in the horizontal plane, scaled 0.45.",
+    "symmetry": "D3",
+    "operator": "arrange_3",
+    "members": [
+     "sulphur",
+     "mercurius",
+     "salt"
+    ]
+   },
+   "element_fire": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Tetrahedron (Timaeus), circumradius 0.9, fire glyph (upward triangle) on each face; flickering upward displacement 0.05.",
+    "symmetry": "T (Td)",
+    "solid": "tetrahedron",
+    "glyph": "fire"
+   },
+   "element_air": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Octahedron (Timaeus), circumradius 0.9, air glyph (upward triangle with bar) on each face; thin, slightly transparent.",
+    "symmetry": "O (Oh)",
+    "solid": "octahedron",
+    "glyph": "air"
+   },
+   "element_water": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Icosahedron (Timaeus), circumradius 0.9, water glyph (downward triangle) on each face; faces softly rounded (edge radius 0.08).",
+    "symmetry": "I (Ih)",
+    "solid": "icosahedron",
+    "glyph": "water"
+   },
+   "element_earth": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Cube (Timaeus), half-edge 0.6, earth glyph (downward triangle with bar) on each face; dense, granular.",
+    "symmetry": "O (Oh)",
+    "solid": "cube",
+    "glyph": "earth"
+   },
+   "quintessence": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Dodecahedron (the fifth solid, which the Timaeus gives to the cosmos), circumradius 0.7, nearly transparent, at the centre of the four element solids placed at the vertices of a tetrahedron (distance 1.1, scale 0.3).",
+    "symmetry": "I (Ih)",
+    "solid": "dodecahedron",
+    "glyph": "quintessence"
+   },
+   "as_above_so_below": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Mirror across the horizontal plane y = 0: the lower half is the reflection of the upper, with inverted brightness.",
+    "symmetry": "adds sigma-h",
+    "operator": "mirror_y"
+   },
+   "axiom_of_maria": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Four-step construction: one sphere splits into two (C2), a third appears between them on a triangle (D3), and the three are enclosed by a fourth, a sphere shell that holds them as one.",
+    "symmetry": "C1 -> C2 -> D3 -> SO(3) shell",
+    "operator": "one_two_three_four"
+   },
+   "anima_mundi": {
+    "role": "setting",
+    "primitive": "field",
+    "construction": "Volumetric density field filling the scene, density 1/(1 + r^2) centred on the form, slowly breathing; the form is its densest point.",
+    "symmetry": "SO(3)"
+   },
+   "lumen_naturae": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "Scintillae: emissive points scattered over the base (Poisson spacing 0.08), count rising with clarity.",
+    "symmetry": "inherits",
+    "surface": "scattered sparks"
+   },
+   "unus_mundus": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Seamless union of form, vessel and setting: smooth union of all three distance fields with k rising to 1, so nothing is outside the one body.",
+    "symmetry": "the setting's group",
+    "operator": "union_all"
+   },
+   "sol": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Sphere r 0.6 with 12 radial cones (base r 0.08, length 0.35) on the icosahedron's vertices; sun glyph (circle with central dot) on the front.",
+    "symmetry": "I",
+    "glyph": "sol",
+    "surface": "radiant gold"
+   },
+   "luna": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "3D crescent: sphere r 0.7 minus a sphere r 0.62 offset (0.3, 0.05, 0.1); soft edges (round 0.04).",
+    "symmetry": "sigma (one mirror plane)",
+    "glyph": "luna",
+    "surface": "cool, dim, reflected"
+   },
+   "planet_saturn": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Sphere r 0.5 with a thin ring (torus R 0.85, r 0.02, tilted 27 degrees); Saturn glyph in relief.",
+    "symmetry": "D-infinity-h",
+    "glyph": "saturn"
+   },
+   "planet_jupiter": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Oblate sphere (0.6, 0.52, 0.6) with banded displacement (latitudinal sine, amplitude 0.01); Jupiter glyph in relief.",
+    "symmetry": "D-infinity-h",
+    "glyph": "jupiter"
+   },
+   "planet_mars": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Sphere r 0.45 with a rough rust displacement (f 8, amplitude 0.03); Mars glyph in relief.",
+    "symmetry": "SO(3) broken by the glyph",
+    "glyph": "mars"
+   },
+   "planet_venus": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Smooth sphere r 0.5 with verdigris streaks; Venus glyph in relief.",
+    "symmetry": "SO(3) broken by the glyph",
+    "glyph": "venus"
+   },
+   "planet_mercury": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Small sphere r 0.35, quick, with a faint trailing copy; Mercury glyph in relief.",
+    "symmetry": "SO(3) broken by the glyph",
+    "glyph": "mercury"
+   },
+   "sol_niger": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "The sol construction inverted: black sphere r 0.6 with 12 cones subtracted inward instead of added; only a thin bright corona rim (fresnel) is visible.",
+    "symmetry": "I",
+    "glyph": "sol",
+    "surface": "light-absorbing black, bright rim"
+   },
+   "caput_corvi": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Raven's head: glossy black ellipsoid (0.45, 0.4, 0.55) with a forward cone (beak, length 0.4); fine feather displacement.",
+    "symmetry": "sigma",
+    "surface": "glossy black"
+   },
+   "ouroboros": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Torus (R 0.7) whose tube radius tapers from 0.18 at the head to 0.03 at the tail; the head (ellipsoid) overlaps and swallows the tail; hexagonal scale pattern.",
+    "symmetry": "C1 (an almost C-infinity ring with one seam)",
+    "glyph": "ouroboros",
+    "surface": "scaled"
+   },
+   "green_lion": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Corrosion: a green mane-sphere (sphere r 0.4 with 30 radial cones, stellated) opens a mouth (subtracted sphere) onto a small gold sphere (sol, r 0.25), which dissolves where they touch; applied to the primary, the mane eats into its gold parts.",
+    "symmetry": "C1",
+    "operator": "corrode",
+    "surface": "raw green"
+   },
+   "pelican": {
+    "role": "vessel",
+    "primitive": "lathe",
+    "construction": "Circulatory flask: lathe belly plus two return arms (tubes r 0.06 swept on semicircles) that leave the neck and re-enter the belly.",
+    "symmetry": "C2",
+    "profile": [
+     [
+      0,
+      -0.9
+     ],
+     [
+      0.6,
+      -0.7
+     ],
+     [
+      0.75,
+      -0.2
+     ],
+     [
+      0.5,
+      0.4
+     ],
+     [
+      0.2,
+      0.8
+     ],
+     [
+      0,
+      1.0
+     ]
+    ],
+    "opacity": 0.25
+   },
+   "phoenix": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A tetrahedral flame body (apex up, circumradius 0.5) with two wing membranes of flame (span 1.6), rising from an ash disc (cylinder r 0.6, height 0.05).",
+    "symmetry": "sigma",
+    "attributes": [
+     "wings"
+    ],
+    "surface": "flaming"
+   },
+   "mercurial_fountain": {
+    "role": "vessel",
+    "primitive": "assembly",
+    "construction": "Square walled basin (box shell 1.6 x 0.4 x 1.6, wall 0.05) with a central column carrying three spouts (C3) and above it a two-headed serpent arch; sun, moon and star glyphs over the arch.",
+    "symmetry": "C3 inside D4",
+    "glyphs": [
+     "sol",
+     "luna"
+    ]
+   },
+   "ascensio_animae": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "The soul (sphere r 0.15, bright) detaches from the base and rises; the base dims and lies down (rotated 90 degrees about x) in a box coffin.",
+    "symmetry": "C1",
+    "operator": "soul_rise"
+   },
+   "athanor": {
+    "role": "vessel",
+    "primitive": "lathe",
+    "construction": "Furnace tower around the flask: lathe profile (0.9,-1.2) (0.9,0.6) (0.7,1.0) (0.35,1.2) (0.35,1.5) (0,1.5), with an arched fire opening subtracted at the base front; brick tiling; radiates heat.",
+    "symmetry": "C-infinity about y broken by the opening",
+    "profile": [
+     [
+      0.9,
+      -1.2
+     ],
+     [
+      0.9,
+      0.6
+     ],
+     [
+      0.7,
+      1.0
+     ],
+     [
+      0.35,
+      1.2
+     ],
+     [
+      0.35,
+      1.5
+     ],
+     [
+      0,
+      1.5
+     ]
+    ],
+    "opacity": 1.0
+   },
+   "vas_hermeticum": {
+    "role": "vessel",
+    "primitive": "lathe",
+    "construction": "Sealed egg flask: lathe profile (0,-1) (0.55,-0.85) (0.8,-0.4) (0.8,0.1) (0.55,0.55) (0.18,0.8) (0.12,1.2) (0,1.25); glass, closed at the top.",
+    "symmetry": "C-infinity about y",
+    "profile": [
+     [
+      0,
+      -1
+     ],
+     [
+      0.55,
+      -0.85
+     ],
+     [
+      0.8,
+      -0.4
+     ],
+     [
+      0.8,
+      0.1
+     ],
+     [
+      0.55,
+      0.55
+     ],
+     [
+      0.18,
+      0.8
+     ],
+     [
+      0.12,
+      1.2
+     ],
+     [
+      0,
+      1.25
+     ]
+    ],
+    "opacity": 0.15
+   },
+   "aqua_permanens": {
+    "role": "base",
+    "primitive": "blob",
+    "construction": "Clear refractive liquid blob (metaballs, k 0.5) with continuous internal flow lines.",
+    "symmetry": "C1",
+    "surface": "clear liquid"
+   },
+   "alkahest": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Universal dissolution: a growing noise field subtracted from the base (threshold rising with a), clean edges.",
+    "symmetry": "inherits",
+    "operator": "dissolve"
+   },
+   "caput_mortuum": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Flat crumbly slab at the floor of the vessel (cylinder r 0.6, height 0.15) with Voronoi crumble; inert purple-brown.",
+    "symmetry": "C1",
+    "surface": "dull, crumbly"
+   },
+   "emerald_tablet": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Green gem slab (box 0.9 x 1.3 x 0.1, bevelled), its face carved with a mirror-symmetric relief (upper half reflected in the lower).",
+    "symmetry": "sigma-h",
+    "surface": "carved, gem"
+   },
+   "anima_figure": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Body: soft lathe (profile of white_queen, waist 0.22) inside a translucent veil shell (onion offset 0.08, flutter noise). Four stage constructions blended by the stage spread: Eve, broad low organic blob, centre of mass at y -0.3; Helen, sculpted smooth lathe with waist at the golden section of its height; Mary, veiled lathe with a halo torus and cupped inner shell; Sophia, transparent with a dodecahedral strut crown and inner points of light.",
+    "symmetry": "C-infinity about y",
+    "attributes": [
+     "veil",
+     "halo",
+     "crown"
+    ],
+    "variants": [
+     "eve",
+     "helen",
+     "mary",
+     "sophia"
+    ],
+    "surface": "veiled, fluid"
+   },
+   "animus_figure": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Body: firm, articulated. Four stage constructions blended by the stage spread: physical power, wide rounded box (0.6, 0.5, 0.45) on a broad stance; action, an elongated tetrahedral prism pointing along the motion vector; word, a column (cylinder r 0.25) with an incised band of glyphs and a speaking aperture; meaning, a lantern, a hollow icosahedral strut lattice with an inner light.",
+    "symmetry": "C-infinity about y (power, word), C3 (action), I (meaning)",
+    "attributes": [
+     "lamp"
+    ],
+    "variants": [
+     "power",
+     "action",
+     "word",
+     "meaning"
+    ],
+    "surface": "defined, articulated"
+   },
+   "syzygy": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Two bodies (the anima and animus constructions at scale 0.55) on a horizontal axis at x = +/-0.6, facing, joined by a thin bridge capsule (r 0.03).",
+    "symmetry": "C2 about y",
+    "members": [
+     "anima_figure",
+     "animus_figure"
+    ]
+   },
+   "shadow": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A dark offset copy of the primary displaced away from the key light (behind and below, 0.3), smudged (smoothing raised, displacement low-passed), light-absorbing; where it is owned it joins the primary by smooth union, where it is not it stays apart.",
+    "symmetry": "the primary's group, displaced",
+    "attributes": [
+     "double"
+    ],
+    "surface": "obscured, smudged"
+   },
+   "self_mandala": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Quaternity: a sphere (r 0.45) inside a cube (half-edge 0.6, wire struts) inside a sphere shell (r 1.0, thin); four lobes on the equator (D4); a still centre point.",
+    "symmetry": "D4h",
+    "surface": "symmetric, radial, gold"
+   },
+   "individuation": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Drives the position on the individuation track; with position p the shadow's union with the primary rises (k 0.5*p) and the symmetry of the primary is raised toward D4.",
+    "symmetry": "toward D4h",
+    "operator": "integrate"
+   },
+   "projection_alchemical": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Doubled image: a copy of the primary's strongest attribute is cast outward along the view axis 1.5 units onto another figure or onto a plane, sharp-edged but hollow (onion 0.01).",
+    "symmetry": "C1",
+    "operator": "cast_copy"
+   },
+   "senex": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Heavy cube (half-edge 0.55), hard edges, crack network on every face; Saturn glyph incised; grey.",
+    "symmetry": "O",
+    "solid": "cube",
+    "glyph": "saturn",
+    "surface": "dry, cracked"
+   },
+   "puer": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Light sphere (r 0.35) with two wing membranes (span 1.1), positioned above centre (y +0.4).",
+    "symmetry": "sigma",
+    "attributes": [
+     "wings"
+    ],
+    "surface": "light, bright"
+   },
+   "arbor_philosophica": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Branching tree: capsule segments in an L-system (branch angle 28 degrees, 3-5 levels, depth from form.depth) growing up from the floor of the vessel; seven small spheres as fruit, one per planetary metal.",
+    "symmetry": "C3 branching",
+    "glyphs": [
+     "saturn",
+     "jupiter",
+     "mars",
+     "sol",
+     "venus",
+     "mercury",
+     "luna"
+    ]
+   },
+   "metal_lead": {
+    "role": "base",
+    "primitive": "glyph",
+    "construction": "Saturn glyph extruded (depth 0.25); heavy sag deformation (lower half widened 10 percent); dull grey.",
+    "symmetry": "C1",
+    "glyph": "saturn",
+    "surface": "heavy, dull"
+   },
+   "metal_tin": {
+    "role": "base",
+    "primitive": "glyph",
+    "construction": "Jupiter glyph extruded (depth 0.25); crackle surface.",
+    "symmetry": "C1",
+    "glyph": "jupiter",
+    "surface": "bright, crackling"
+   },
+   "metal_iron": {
+    "role": "base",
+    "primitive": "glyph",
+    "construction": "Mars glyph extruded (depth 0.25); rough rust displacement.",
+    "symmetry": "C1",
+    "glyph": "mars",
+    "surface": "hard, rusting"
+   },
+   "metal_gold": {
+    "role": "base",
+    "primitive": "glyph",
+    "construction": "Sun glyph extruded (depth 0.25); untarnished polish.",
+    "symmetry": "C-infinity (ring and point)",
+    "glyph": "sol",
+    "surface": "lustrous"
+   },
+   "metal_copper": {
+    "role": "base",
+    "primitive": "glyph",
+    "construction": "Venus glyph extruded (depth 0.25); verdigris in the recesses.",
+    "symmetry": "sigma",
+    "glyph": "venus",
+    "surface": "warm, verdigris"
+   },
+   "metal_quicksilver": {
+    "role": "base",
+    "primitive": "glyph",
+    "construction": "Mercury glyph extruded (depth 0.25) whose strokes bead into droplets (smooth union of spheres along the strokes).",
+    "symmetry": "sigma",
+    "glyph": "mercury",
+    "surface": "liquid, beading"
+   },
+   "metal_silver": {
+    "role": "base",
+    "primitive": "glyph",
+    "construction": "Moon glyph extruded (depth 0.25); cool reflective.",
+    "symmetry": "sigma",
+    "glyph": "luna",
+    "surface": "cool, reflective"
+   },
+   "dante_dark_wood": {
+    "role": "setting",
+    "primitive": "field",
+    "construction": "Forest field: vertical capsule trunks (r 0.05-0.09) by domain repetition on a 0.4 grid with jitter 0.15, thorn cones on the trunks, canopy closing overhead; no straight lane through it.",
+    "symmetry": "none (jittered lattice)",
+    "surface": "dense, tangled"
+   },
+   "dante_three_beasts": {
+    "role": "deformation",
+    "primitive": "assembly",
+    "construction": "Three bodies on a triangle (circumradius 1.3) pressing inward on the form: the leopard, a lithe ellipsoid (0.25, 0.2, 0.5) with spotted (Voronoi) surface; the lion, a sphere (r 0.3) with a mane of radial cones (stellated icosahedron); the she-wolf, a gaunt long capsule (r 0.12, length 0.8) with rib grooves.",
+    "symmetry": "D3 (one body at each vertex)",
+    "operator": "press_inward"
+   },
+   "dante_virgil": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Guide: a matte laurel wreath (torus R 0.35, r 0.05, with 24 polar-repeated leaf bumps) around a small steady lamp sphere (r 0.08); placed 0.8 ahead of the form along the track direction; walks with it to the summit of Purgatory and there stops.",
+    "symmetry": "C24 (wreath)",
+    "attributes": [
+     "wreath",
+     "lamp",
+     "ahead"
+    ],
+    "surface": "worn, steady"
+   },
+   "dante_beatrice": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Three concentric shells in the virtue colours: a white veil (outer, translucent, r 0.6), a green mantle (r 0.5), a flame-red core (r 0.35); placed ahead and above the form; brightness steps up at each heaven station.",
+    "symmetry": "SO(3) shells",
+    "attributes": [
+     "veil",
+     "ahead"
+    ],
+    "surface": "white, green, flame red"
+   },
+   "dante_bernard": {
+    "role": "base",
+    "primitive": "lathe",
+    "construction": "A still white cowl: hooded lathe (cone with a hood opening) bowed toward the centre of the rose, axis pointing at the three circles; no motion.",
+    "symmetry": "C-infinity broken by the bow",
+    "attributes": [
+     "cowl"
+    ],
+    "surface": "still white"
+   },
+   "dante_inferno": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Inverted stepped funnel: nine annular terraces descending inward, ring k at radius R(1 - k/10) and depth 0.6k; the eighth ring grooved into ten concentric ditches (Malebolge); a flat ice disc at the bottom (Cocytus).",
+    "symmetry": "C9 order of rings, C-infinity about y",
+    "stations": 9
+   },
+   "dante_purgatorio": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Mountain: a frustum cone rising from a sea plane, seven annular ledges cut into its flank, the three gate steps at the foot, a level plateau with a light forest at the summit.",
+    "symmetry": "C7 order of ledges, C-infinity about y",
+    "stations": 7
+   },
+   "dante_paradiso": {
+    "role": "setting",
+    "primitive": "assembly",
+    "construction": "Nine concentric transparent sphere shells (radii 1.5 to 6, logarithmic), each rotating faster than the one inside; beyond them uniform light.",
+    "symmetry": "SO(3) shells, order 9",
+    "stations": 9
+   },
+   "dante_contrapasso": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Mirror rule: the strongest active deformation is applied to its own source again, inverted in sign and repeated without end (the storm that drives, the split that divides).",
+    "symmetry": "the deformation's own group, doubled",
+    "operator": "reflect_deformation"
+   },
+   "dante_nine_circles": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Nine stacked concentric rings descending and narrowing around the base (ring radius 1.2 - 0.1k, y -0.12k), counted in three groups of three (incontinence, violence, fraud).",
+    "symmetry": "C9 with emphasised C3",
+    "operator": "ring_stack",
+    "order": 9
+   },
+   "dante_gate_steps": {
+    "role": "surface",
+    "primitive": "assembly",
+    "construction": "Three stacked slabs under the form (each 0.08 high): polished white marble (mirror), dark cracked stone, blood-red porphyry.",
+    "symmetry": "C1 stack",
+    "surface": "white mirror, dark cracked, porphyry red"
+   },
+   "dante_seven_ps": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "Seven P glyphs (vertical stroke with an upper half-ring) incised on the upper front of the form in a row; one is erased at each terrace station.",
+    "symmetry": "C1 row of 7",
+    "glyph": "p_mark",
+    "count": 7
+   },
+   "dante_seven_terraces": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Seven annular ledges cut into the base from bottom to top (ledge depth 0.04), each ledge carrying its vice's treatment: pride weighted down, envy seamed shut, wrath smoked, sloth running, avarice face down, gluttony thinned, lust in flame.",
+    "symmetry": "C7 order",
+    "operator": "ledges",
+    "order": 7
+   },
+   "dante_wall_of_fire": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "A vertical cylindrical curtain of flame (r 1.3, upward noise displacement), crossed once by the form.",
+    "symmetry": "C-infinity about y"
+   },
+   "dante_earthly_paradise": {
+    "role": "setting",
+    "primitive": "field",
+    "construction": "Plateau with an open forest (trunk spacing 1.0, rounded crowns) and two streams from one source; light wind.",
+    "symmetry": "none (open lattice)"
+   },
+   "dante_griffin": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Two natures in one: a body split by a vertical plane, the front half faceted gold with tetrahedral feather spikes (eagle), the rear half smooth white mingled with red (lion), joined by smooth union k 0.1; two chariot wheels (tori) behind.",
+    "symmetry": "C1 (front/back)",
+    "surface": "gold front, white and red rear"
+   },
+   "dante_lethe": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "A cool flowing ribbon passes over the form and washes it: inscriptions (the seven P's) and the shadow's smudge are erased.",
+    "symmetry": "inherits",
+    "operator": "wash"
+   },
+   "dante_eunoe": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "A second ribbon from the same source restores and brightens the form's own glyphs.",
+    "symmetry": "inherits",
+    "operator": "restore"
+   },
+   "dante_theological_virtues": {
+    "role": "surface",
+    "primitive": "assembly",
+    "construction": "Three swept tubes (r 0.03), red, green and white, braided as a triple helix around the form.",
+    "symmetry": "C3 about y",
+    "surface": "red, green, white"
+   },
+   "dante_nine_heavens": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Nine nested sphere shells around the form, each rotating; order 9.",
+    "symmetry": "order 9, SO(3)",
+    "operator": "nested_shells",
+    "order": 9
+   },
+   "dante_heaven_moon": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Heaven shell 1: pearl surface like a face seen in water.",
+    "symmetry": "SO(3)",
+    "stations": 1
+   },
+   "dante_heaven_mercury": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Heaven shell 2: small quick lights circling the form.",
+    "symmetry": "C_n quick orbit"
+   },
+   "dante_heaven_venus": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Heaven shell 3: a circling dance of lights in one ring.",
+    "symmetry": "C12 ring"
+   },
+   "dante_heaven_sun": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Heaven shell 4: two concentric garlands of 12 lights each around the form.",
+    "symmetry": "C12 x 2"
+   },
+   "dante_heaven_mars": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Heaven shell 5: a Greek cross of red lights on the shell.",
+    "symmetry": "D4"
+   },
+   "dante_heaven_jupiter": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Heaven shell 6: lights that spell letters, then gather into an eagle silhouette.",
+    "symmetry": "sigma (the eagle)"
+   },
+   "dante_heaven_saturn": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Heaven shell 7: a golden ladder (two rails, rungs every 0.15) rising beyond sight, lights moving up and down it.",
+    "symmetry": "translation along y"
+   },
+   "dante_heaven_fixed_stars": {
+    "role": "setting",
+    "primitive": "field",
+    "construction": "Heaven shell 8: a field of lights; the small earth visible below.",
+    "symmetry": "none (star field)"
+   },
+   "dante_primum_mobile": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Heaven shell 9: transparent, fastest; a point of intense light with nine rings (angel orders) wheeling around it.",
+    "symmetry": "C-infinity, order 9"
+   },
+   "dante_empyrean": {
+    "role": "setting",
+    "primitive": "field",
+    "construction": "No geometry: pure radiance surrounding everything.",
+    "symmetry": "SO(3)"
+   },
+   "dante_celestial_rose": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Amphitheatre of petal tiers: a concave paraboloid lathe with 12 tiers, each tier a ring of petals polar-repeated n 24; white; the form at its centre.",
+    "symmetry": "C24 per tier, C-infinity overall"
+   },
+   "dante_three_circles": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Three tori of one size (R 0.6, r 0.04) sharing a centre, rotated about a common diameter at 0, 60 and 120 degrees; three colours; a human profile intaglio inside the second.",
+    "symmetry": "D3"
+   },
+   "dante_number_three": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Threefold repetition of the base about y.",
+    "symmetry": "D3",
+    "operator": "polar_repeat",
+    "order": 3
+   },
+   "dante_number_nine": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Ninefold repetition, three groups of three.",
+    "symmetry": "C9 with C3",
+    "operator": "polar_repeat",
+    "order": 9
+   },
+   "dante_numbers_33_100": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Phyllotaxis of 100 points in three spiral arms of 33 plus one centre point.",
+    "symmetry": "C3 + centre",
+    "operator": "phyllotaxis",
+    "order": 100
+   },
+   "dante_terza_rima": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Interlocking chain: tori linked along the track, each taking one link from the one before (ABA BCB CDC).",
+    "symmetry": "translation along the track",
+    "operator": "chain"
+   },
+   "dante_cocytus": {
+    "role": "setting",
+    "primitive": "lathe",
+    "construction": "Frozen lake: flat ice disc (r 1.6) in four concentric zones; at its centre Lucifer, a triple-lobed solid (three ellipsoid faces, red, yellow-white and black, at 120 degrees) with three pairs of blade wings, locked in ice to the chest.",
+    "symmetry": "C3 (Lucifer) inside C-infinity",
+    "surface": "hard, glassy, frozen"
+   },
+   "dante_geryon": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A swept tube (r 0.15 tapering to 0.03) along a descending helix (2 turns, pitch 0.8), a smooth just face cap at the head end and a hooked scorpion tail at the other; knot-and-circle surface pattern.",
+    "symmetry": "helical (screw axis)",
+    "surface": "patterned, knotted"
+   },
+   "dante_old_man_of_crete": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A vertical stack: gold sphere head, silver box chest, copper (brass) box belly, iron capsule legs, one terracotta foot taking the weight; a crack network on every part but the head; four drip streams falling from the cracks.",
+    "symmetry": "sigma broken by the clay foot",
+    "surface": "metal fading downward into cracked clay"
+   },
+   "cw_seven_days": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Seven-station track; the form advances one station per day, quickening in the tower.",
+    "symmetry": "order 7",
+    "operator": "track",
+    "order": 7
+   },
+   "cw_christian_rosenkreutz": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Plain linen capsule with a red ribbon crossed over the shoulders (two crossed bands) and four small rose knots.",
+    "symmetry": "sigma",
+    "attributes": [
+     "ribbon_cross"
+    ]
+   },
+   "cw_invitation": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "A gust: directional shear along x (0.2) and a blue winged sheet with star points arriving at the form.",
+    "symmetry": "C1",
+    "operator": "gust"
+   },
+   "cw_seal": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "A red wax disc with a cross glyph pressed on the front of the form.",
+    "symmetry": "D4 (cross)",
+    "glyph": "cross"
+   },
+   "cw_dungeon_dream": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "A dark tower cylinder around the form; a rope descends seven times and lifts the form one step each time.",
+    "symmetry": "order 7",
+    "operator": "lift_steps",
+    "order": 7
+   },
+   "cw_four_roses": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "Four rose curves (r = cos 2 theta, extruded) set in C4 around a ribbon cross on the form.",
+    "symmetry": "C4",
+    "glyph": "rose"
+   },
+   "cw_bread_salt_water": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Three small bodies: a loaf ellipsoid, a salt cube, a water drop, on a triangle.",
+    "symmetry": "D3"
+   },
+   "cw_four_ways": {
+    "role": "setting",
+    "primitive": "assembly",
+    "construction": "Crossroad: four paths radiating from the form, unequal (short and steep, long and winding, pleasant, royal).",
+    "symmetry": "C4 broken"
+   },
+   "cw_dove_and_raven": {
+    "role": "deformation",
+    "primitive": "assembly",
+    "construction": "Two birds (white and black ellipsoids with wing sheets) circling each other near the form and pulling it after them.",
+    "symmetry": "C2",
+    "operator": "pull"
+   },
+   "cw_virgo_lucifera": {
+    "role": "base",
+    "primitive": "lathe",
+    "construction": "Slender lathe with a flame at its top as the scene's light source; a blue robe sheet with star points.",
+    "symmetry": "C-infinity about y",
+    "attributes": [
+     "lamp"
+    ]
+   },
+   "cw_scales": {
+    "role": "deformation",
+    "primitive": "assembly",
+    "construction": "A balance beam above the form: the form hangs in one pan, weights are added to the other; the beam's tilt is the outcome.",
+    "symmetry": "sigma (two pans)",
+    "operator": "weigh"
+   },
+   "cw_seven_weights": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Seven cylinders of increasing size in a row, added one at a time.",
+    "symmetry": "order 7",
+    "operator": "count",
+    "order": 7
+   },
+   "cw_draught_of_oblivion": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "Dulling: surface detail blurred, inscriptions faded.",
+    "symmetry": "inherits",
+    "operator": "dull"
+   },
+   "cw_golden_fleece": {
+    "role": "surface",
+    "primitive": "assembly",
+    "construction": "A gold fleece collar (torus with fibre displacement) around the form.",
+    "symmetry": "C-infinity about y",
+    "attributes": [
+     "collar"
+    ]
+   },
+   "cw_flying_lion": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Heavy sphere (r 0.45) with two wing membranes: the fixed made volatile.",
+    "symmetry": "sigma",
+    "attributes": [
+     "wings"
+    ]
+   },
+   "cw_fountain_lion": {
+    "role": "vessel",
+    "primitive": "assembly",
+    "construction": "A fountain column with a lion's sword blade and tablet; running water around the form's base.",
+    "symmetry": "C1"
+   },
+   "cw_royal_persons": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Six crowned capsules in three pairs on a triangle.",
+    "symmetry": "D3 of C2 pairs",
+    "attributes": [
+     "crown"
+    ]
+   },
+   "cw_sun_house_play": {
+    "role": "setting",
+    "primitive": "assembly",
+    "construction": "A proscenium frame (box arch) in front of the form; the wedding acted in advance as small figures.",
+    "symmetry": "sigma"
+   },
+   "cw_beheading": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Cut: a horizontal plane removes the top 20 percent of each royal body; the cap falls; a golden goblet (lathe) catches the red.",
+    "symmetry": "inherits",
+    "operator": "cap_cut"
+   },
+   "cw_moor_executioner": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A dark heavy block with an axe (box plus wedge), itself cut after the work.",
+    "symmetry": "C1"
+   },
+   "cw_seven_ships": {
+    "role": "setting",
+    "primitive": "assembly",
+    "construction": "Seven small hulls (half-ellipsoids) with flame points crossing dark water in a line.",
+    "symmetry": "translation, order 7"
+   },
+   "cw_sleeping_venus": {
+    "role": "base",
+    "primitive": "lathe",
+    "construction": "A recumbent smooth lathe form (axis horizontal) under a silk coverlet shell in a vault.",
+    "symmetry": "C-infinity about x",
+    "attributes": [
+     "veil"
+    ]
+   },
+   "cw_transgression": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "A thin cone pricks the surface; the mark persists to the last station.",
+    "symmetry": "C1",
+    "operator": "prick"
+   },
+   "cw_tower_of_olympus": {
+    "role": "setting",
+    "primitive": "assembly",
+    "construction": "Square tower of seven stacked square prisms, each 0.9 the width of the one below, on an island disc; the form rises one floor per station.",
+    "symmetry": "D4 x order 7",
+    "stations": 7
+   },
+   "cw_seven_floors": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Seven-level stacking of the form's stations.",
+    "symmetry": "order 7",
+    "operator": "stack",
+    "order": 7
+   },
+   "cw_golden_globe": {
+    "role": "vessel",
+    "primitive": "lathe",
+    "construction": "Gold sphere shell (r 1.1, opaque) split at the equator, heated by a focused beam; it opens on the egg.",
+    "symmetry": "SO(3)",
+    "profile": [
+     [
+      0,
+      -1.1
+     ],
+     [
+      1.1,
+      0
+     ],
+     [
+      0,
+      1.1
+     ]
+    ],
+    "opacity": 1.0
+   },
+   "cw_egg": {
+    "role": "base",
+    "primitive": "lathe",
+    "construction": "Ovoid lathe (1 : 1.3), smooth shell, slow warmth.",
+    "symmetry": "C-infinity about y"
+   },
+   "cw_bird": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Ellipsoid body with two wings and a beak cone; colour runs black, white, many-coloured along its track position.",
+    "symmetry": "sigma",
+    "attributes": [
+     "wings"
+    ]
+   },
+   "cw_bird_sacrifice": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "The head is removed, the body calcined to ash and cast into two moulds.",
+    "symmetry": "C2 (two moulds)",
+    "operator": "cap_cut"
+   },
+   "cw_homunculi": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Two small translucent capsules side by side, still, waiting.",
+    "symmetry": "C2"
+   },
+   "cw_fire_from_above": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "A vertical beam from above through a roof opening, flaring into the figures through trumpet cones.",
+    "symmetry": "C-infinity about y",
+    "operator": "beam_down"
+   },
+   "cw_knights_golden_stone": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Gold stone medallion with five arms.",
+    "symmetry": "C5"
+   },
+   "cw_five_articles": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Fivefold repetition about the form's axis.",
+    "symmetry": "C5",
+    "operator": "polar_repeat",
+    "order": 5
+   },
+   "cw_doorkeeper": {
+    "role": "setting",
+    "primitive": "assembly",
+    "construction": "A gate of two pillars and a lintel; the form stands still at the threshold.",
+    "symmetry": "sigma"
+   },
+   "descartes_secret_notebook": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "A small closed book slab whose cover carries rows of figurate-number dots.",
+    "symmetry": "C1",
+    "glyph": "dots"
+   },
+   "descartes_papers_in_seine": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Soaking: wrinkled displacement and wet sheen, then slow drying (displacement relaxes).",
+    "symmetry": "inherits",
+    "operator": "soak"
+   },
+   "descartes_leibniz_copy": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "A copy of the form at lower resolution, offset beside it; the copy survives if the original fades.",
+    "symmetry": "C2 (original and copy)",
+    "operator": "copy"
+   },
+   "descartes_cryptic_sequences": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "The surface replaced by a lattice of points in figurate (tetrahedral) numbers: 1, 4, 10, 20.",
+    "symmetry": "T",
+    "operator": "figurate_lattice"
+   },
+   "descartes_regular_solids": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "The five regular solids; as primary, all five arranged on a ring (C5) around a common centre; as secondary, the selector of the primary's Platonic solid.",
+    "symmetry": "the solids' groups T, O, I",
+    "solid": "all"
+   },
+   "descartes_polyhedron_formula": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Invariant on morphs between solids: they pass through truncations and duals so V - E + F stays 2 at every step.",
+    "symmetry": "preserves the group across duals",
+    "operator": "euler_invariant"
+   },
+   "descartes_stove_heated_room": {
+    "role": "setting",
+    "primitive": "assembly",
+    "construction": "A small warm box room closely enclosing the form; walls glow warm.",
+    "symmetry": "D4"
+   },
+   "descartes_three_dreams": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Three-step sequence: whirlwind twist, spark burst, then two books appearing and vanishing.",
+    "symmetry": "order 3",
+    "operator": "sequence",
+    "order": 3
+   },
+   "descartes_first_dream": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Whirlwind: twist about a tilted axis; the left side spins, the right side shrinks (x < 0 scaled 0.8).",
+    "symmetry": "C1",
+    "operator": "twist"
+   },
+   "descartes_melon": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Ribbed ellipsoid (12 lobes).",
+    "symmetry": "C12 about y"
+   },
+   "descartes_second_dream": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Sparks scattered from the form in one burst.",
+    "symmetry": "SO(3) burst",
+    "operator": "burst"
+   },
+   "descartes_third_dream": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Two book slabs appear beside the form and vanish.",
+    "symmetry": "C2",
+    "operator": "appear"
+   },
+   "descartes_corpus_poetarum": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "An open book (two planes in a V) with a question glyph.",
+    "symmetry": "sigma",
+    "glyph": "question"
+   },
+   "descartes_est_et_non": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "The base alternates between solid and hollow (onion 0.02).",
+    "symmetry": "C2 in time",
+    "operator": "toggle"
+   },
+   "descartes_olympica": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "A closed private notebook slab carried at the form's side.",
+    "symmetry": "C1"
+   },
+   "descartes_larvatus_prodeo": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "Mask: an offset shell (0.05) covering the front hemisphere in a different finish, hiding the base surface beneath.",
+    "symmetry": "sigma",
+    "attributes": [
+     "mask"
+    ]
+   },
+   "descartes_polybius_cosmopolitanus": {
+    "role": "surface",
+    "primitive": "op",
+    "construction": "A name-mask: the larvatus mask carrying a rose-cross glyph.",
+    "symmetry": "sigma",
+    "attributes": [
+     "mask"
+    ],
+    "glyph": "rose_cross"
+   },
+   "descartes_rosicrucian_link": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "A veiled rose-cross glyph (cross with a rose at the crossing) at opacity 0.4 on the form.",
+    "symmetry": "D4",
+    "glyph": "rose_cross"
+   },
+   "descartes_faulhaber": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Columns of numbers: the form sliced into vertical columns of counted cells.",
+    "symmetry": "translation",
+    "operator": "columns"
+   },
+   "descartes_kepler_mysterium": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Kepler's nesting: sphere (Saturn) > cube > sphere (Jupiter) > tetrahedron > sphere (Mars) > dodecahedron > sphere (Earth) > icosahedron > sphere (Venus) > octahedron > sphere (Mercury), each solid inscribed in the sphere outside it and circumscribing the sphere inside.",
+    "symmetry": "each shell its own group; shared centre",
+    "solid": "nested"
+   },
+   "descartes_copernican_danger": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Pressure: uniform compression 0.85 and a sudden stop.",
+    "symmetry": "inherits",
+    "operator": "compress"
+   },
+   "descartes_le_monde": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Withheld: the form closed in an opaque folio shell.",
+    "symmetry": "inherits",
+    "operator": "close"
+   },
+   "descartes_compass": {
+    "role": "vessel",
+    "primitive": "assembly",
+    "construction": "Mesolabe: hinged sliding arms (capsules) opening around the form and tracing curves (mean proportionals).",
+    "symmetry": "sigma"
+   },
+   "descartes_doubling_cube": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "A cube and its double (scale 2^(1/3)) nested on a shared corner.",
+    "symmetry": "C3v",
+    "solid": "cube"
+   },
+   "descartes_method": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Grid decomposition: the form divided into ordered voxels (cell 0.1) and re-enumerated from simplest to most complex.",
+    "symmetry": "lattice",
+    "operator": "voxelise"
+   },
+   "descartes_cogito": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "One bright sphere (r 0.2) at the centre; everything else fades to doubt.",
+    "symmetry": "SO(3)"
+   },
+   "descartes_queen_christina": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Cold formal crystalline figure (octahedral ice).",
+    "symmetry": "O",
+    "solid": "octahedron"
+   },
+   "descartes_death_stockholm": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Freeze: displacement and motion stop, frost surface.",
+    "symmetry": "inherits",
+    "operator": "freeze"
+   },
+   "descartes_skull": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Ellipsoid cranium with two orbit subtractions and inked bands; separated from any body.",
+    "symmetry": "sigma"
+   },
+   "descartes_loreto_vow": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "A pilgrimage: the form moves along a path toward a distant shrine point.",
+    "symmetry": "translation",
+    "operator": "journey"
+   },
+   "fmab_equivalent_exchange": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Volume conservation: any volume added in one place is subtracted elsewhere (distance field renormalised to constant volume); two pans.",
+    "symmetry": "C2 (two pans)",
+    "operator": "conserve_volume"
+   },
+   "fmab_three_steps": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Comprehend (wire lattice overlay), deconstruct (voxel shatter), reconstruct (re-form as the target).",
+    "symmetry": "order 3",
+    "operator": "three_steps"
+   },
+   "fmab_transmutation_circle": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "A floor glyph under the form: outer ring with inscribed hexagram and inner ring, flashing.",
+    "symmetry": "D6",
+    "glyph": "transmutation_circle"
+   },
+   "fmab_human_transmutation": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Tearing: black tendrils (thin swept tubes) pull the form apart from its centre, convulsive, then stop.",
+    "symmetry": "C1",
+    "operator": "tear"
+   },
+   "fmab_human_transmutation_taboo": {
+    "role": "setting",
+    "primitive": "assembly",
+    "construction": "A sealed door slab in front of the form.",
+    "symmetry": "sigma"
+   },
+   "fmab_gate": {
+    "role": "setting",
+    "primitive": "assembly",
+    "construction": "A tall double-door slab (1.2 x 2 x 0.2) carved with a tree diagram, standing in an infinite white void.",
+    "symmetry": "sigma"
+   },
+   "fmab_truth": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A flat white unlit silhouette (outline only) that copies the primary's silhouette.",
+    "symmetry": "the primary's group"
+   },
+   "fmab_toll": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "One lobe or limb of the form dissolves into particles and is gone.",
+    "symmetry": "breaks one symmetry element",
+    "operator": "remove_part"
+   },
+   "fmab_philosophers_stone": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Rounded red icosahedron, translucent gel, with faces pressing outward from inside (bump displacements).",
+    "symmetry": "I broken by the faces",
+    "solid": "icosahedron"
+   },
+   "fmab_one_is_all": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Self-similarity: the whole form repeated as detail on its own surface (recursion depth from form.depth).",
+    "symmetry": "the form's group, scale-invariant",
+    "operator": "self_similar"
+   },
+   "fmab_dwarf_in_the_flask": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A black sphere with one eye inside a flask (vas at scale 0.5).",
+    "symmetry": "C-infinity",
+    "attributes": [
+     "eye",
+     "in_vessel"
+    ]
+   },
+   "fmab_father": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A seated still mass with pipe roots radiating down into the floor.",
+    "symmetry": "C-infinity, roots C12"
+   },
+   "fmab_xerxes": {
+    "role": "setting",
+    "primitive": "field",
+    "construction": "Dry ruins: broken column field around a faded floor circle.",
+    "symmetry": "none"
+   },
+   "fmab_seven_homunculi": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Seven distinct small bodies on a ring (R 0.8), each marked with the ouroboros glyph.",
+    "symmetry": "C7",
+    "glyph": "ouroboros"
+   },
+   "fmab_lust": {
+    "role": "base",
+    "primitive": "lathe",
+    "construction": "Slim dark lathe with five blade cones extending from one side.",
+    "symmetry": "C1"
+   },
+   "fmab_gluttony": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Round sphere with a dark interior cavity (a void Gate copy) opened at the front.",
+    "symmetry": "C-infinity"
+   },
+   "fmab_envy": {
+    "role": "base",
+    "primitive": "blob",
+    "construction": "A mass of many small ellipsoid faces under a shifting skin; beneath, a small weak core.",
+    "symmetry": "C1"
+   },
+   "fmab_greed": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "A diamond-hard octahedral shell around a soft body.",
+    "symmetry": "O",
+    "solid": "octahedron"
+   },
+   "fmab_sloth": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "Massive heavy rounded box (1.0 x 0.8 x 0.7).",
+    "symmetry": "D2"
+   },
+   "fmab_wrath": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Steel-edged slim blade form with a single eye.",
+    "symmetry": "sigma",
+    "attributes": [
+     "eye",
+     "blade"
+    ]
+   },
+   "fmab_pride": {
+    "role": "setting",
+    "primitive": "op",
+    "construction": "Flat liquid darkness on the ground plane, full of eyes, spreading where light casts shadow.",
+    "symmetry": "C1"
+   },
+   "fmab_ouroboros_mark": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "Winged ouroboros ring around a hexagram, tattooed on the form.",
+    "symmetry": "D6 inside C1",
+    "glyph": "ouroboros"
+   },
+   "fmab_hohenheim": {
+    "role": "base",
+    "primitive": "solid",
+    "construction": "A worn capsule, translucent, with a dense red cloud of points inside: a living stone.",
+    "symmetry": "C-infinity"
+   },
+   "fmab_nationwide_transmutation_circle": {
+    "role": "setting",
+    "primitive": "glyph",
+    "construction": "A country-sized circle glyph on the ground with nodes at the hexagram points.",
+    "symmetry": "D6",
+    "glyph": "transmutation_circle"
+   },
+   "fmab_promised_day": {
+    "role": "setting",
+    "primitive": "op",
+    "construction": "Radial cracks across the ground and a darkening sky disc.",
+    "symmetry": "C_n radial"
+   },
+   "fmab_eclipse": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A black disc occluding a bright disc, leaving a white rim.",
+    "symmetry": "C-infinity",
+    "glyphs": [
+     "sol",
+     "luna"
+    ]
+   },
+   "fmab_alkahestry": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "Fine flowing lines and five-pointed arrays distributed around the form.",
+    "symmetry": "C5",
+    "glyph": "pentagram"
+   },
+   "fmab_dragons_pulse": {
+    "role": "setting",
+    "primitive": "field",
+    "construction": "Branching veins under the ground plane, pulsing.",
+    "symmetry": "none"
+   },
+   "fmab_elric_brothers": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A pair: one body with a steel limb, one empty armour shell.",
+    "symmetry": "C2 broken"
+   },
+   "fmab_automail": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "One lobe replaced by articulated steel segments (capsules with joints).",
+    "symmetry": "breaks one symmetry element",
+    "operator": "replace_part"
+   },
+   "fmab_soul_armour": {
+    "role": "vessel",
+    "primitive": "assembly",
+    "construction": "A hollow armour shell (onion of a rounded box-capsule, wall 0.04) with a seal glyph drawn inside; empty.",
+    "symmetry": "sigma",
+    "glyph": "transmutation_circle",
+    "opacity": 1.0
+   },
+   "fmab_final_exchange": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "The Gate slab shatters into light particles; release.",
+    "symmetry": "SO(3) burst",
+    "operator": "shatter_light"
+   },
+   "fmab_flamel": {
+    "role": "surface",
+    "primitive": "glyph",
+    "construction": "Serpent on a cross, crowned and winged, on the back of the form.",
+    "symmetry": "sigma",
+    "glyph": "flamel"
+   },
+   "fmab_chimera": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Two different solids fused by hard union (no smoothing), mismatched surfaces.",
+    "symmetry": "C1"
+   },
+   "fmab_rebound": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Violent recoil: outward arcs (lightning lines) and an inward collapse.",
+    "symmetry": "C1",
+    "operator": "recoil"
+   },
+   "castlevania_dracula": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Tall dark capsule with a cape shell from the shoulders and brass instrument rings.",
+    "symmetry": "sigma",
+    "attributes": [
+     "cape"
+    ]
+   },
+   "castlevania_lisa": {
+    "role": "base",
+    "primitive": "lathe",
+    "construction": "Small linen lathe with a glass flask and herb sprigs.",
+    "symmetry": "C-infinity"
+   },
+   "castlevania_lisa_burning": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Fire consumes from below without refining; smoke.",
+    "symmetry": "C1",
+    "operator": "burn"
+   },
+   "castlevania_dracula_and_lisa": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Two capsules of unequal height joined at the hands by a bridge.",
+    "symmetry": "C2 broken"
+   },
+   "castlevania_castle": {
+    "role": "vessel",
+    "primitive": "assembly",
+    "construction": "Gothic keep cylinder with polar-repeated spires (cones, n 8) and a toothed gear ring around its middle; it can displace itself.",
+    "symmetry": "C8",
+    "opacity": 1.0
+   },
+   "castlevania_belmont_hold": {
+    "role": "setting",
+    "primitive": "assembly",
+    "construction": "Underground barrel vault lined with shelves (box repetition).",
+    "symmetry": "translation"
+   },
+   "castlevania_forgemaster": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A figure block with hammer and anvil.",
+    "symmetry": "C1"
+   },
+   "castlevania_forging": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Casting: the form goes molten, then sets, and a spark is set into it.",
+    "symmetry": "inherits",
+    "operator": "cast"
+   },
+   "castlevania_night_creature": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Sinew-and-bone body with leathery wings, many copies swarming.",
+    "symmetry": "sigma, swarm",
+    "attributes": [
+     "wings"
+    ]
+   },
+   "castlevania_hector": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Soft small form with animal companions (small spheres) around it.",
+    "symmetry": "C1"
+   },
+   "castlevania_isaac": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Weathered figure with engraved scar lines, walking.",
+    "symmetry": "sigma"
+   },
+   "castlevania_isaac_journey": {
+    "role": "setting",
+    "primitive": "op",
+    "construction": "Changing landscapes along the track.",
+    "symmetry": "translation"
+   },
+   "castlevania_mirror": {
+    "role": "vessel",
+    "primitive": "assembly",
+    "construction": "An oval frame with a liquid glass plane the form steps through.",
+    "symmetry": "sigma",
+    "opacity": 0.6
+   },
+   "castlevania_saint_germain": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Worn-coat figure with a door frame attribute.",
+    "symmetry": "sigma"
+   },
+   "castlevania_infinite_corridor": {
+    "role": "setting",
+    "primitive": "field",
+    "construction": "Door frames repeated along a receding corridor, kaleidoscopic colour.",
+    "symmetry": "translation, kaleidoscope C6"
+   },
+   "castlevania_lost_love": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "A faint fading silhouette (opacity 0.2) at the far end of the corridor.",
+    "symmetry": "the primary's group"
+   },
+   "castlevania_rebis": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Two bodies stitched into one: two capsules fused by hard union along a grooved seam with stitch marks; two hearts out of phase.",
+    "symmetry": "C2 forced",
+    "attributes": [
+     "second_head"
+    ]
+   },
+   "castlevania_death": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Cloaked cone with many mask ellipsoids.",
+    "symmetry": "C1"
+   },
+   "castlevania_resurrection": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Inflation from flat: the form fills out from a collapsed sheet.",
+    "symmetry": "inherits",
+    "operator": "inflate"
+   },
+   "castlevania_hell": {
+    "role": "setting",
+    "primitive": "field",
+    "construction": "Seething scorched rock basin with heat haze.",
+    "symmetry": "none"
+   },
+   "castlevania_speakers": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Travelling carts and woven cloth around the form.",
+    "symmetry": "C1"
+   },
+   "castlevania_sypha": {
+    "role": "deformation",
+    "primitive": "op",
+    "construction": "Elemental bursts: fire tetrahedra and frost spikes alternating from the form.",
+    "symmetry": "T and O alternating",
+    "operator": "burst"
+   },
+   "castlevania_alucard": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Slim form split light and dark (silk and steel), poised.",
+    "symmetry": "sigma"
+   },
+   "castlevania_trinity": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Three interlocking forms on a triangle.",
+    "symmetry": "D3"
+   },
+   "castlevania_council_of_sisters": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Four seated forms around a square.",
+    "symmetry": "C4"
+   },
+   "castlevania_carmilla": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Ice-and-silk figure with a crystalline crown.",
+    "symmetry": "C1",
+    "attributes": [
+     "crown"
+    ]
+   },
+   "castlevania_lenore": {
+    "role": "base",
+    "primitive": "assembly",
+    "construction": "Soft polished figure with a ring.",
+    "symmetry": "C-infinity"
+   }
+  },
+  "tracks": {
+   "opus_colours": [
+    "prima_materia",
+    "nigredo",
+    "viriditas",
+    "cauda_pavonis",
+    "albedo",
+    "citrinitas",
+    "rubedo",
+    "philosophers_stone"
+   ],
+   "opus_operations": [
+    "calcinatio",
+    "solutio",
+    "separatio",
+    "coniunctio",
+    "putrefactio",
+    "coagulatio",
+    "sublimatio",
+    "fermentatio",
+    "multiplicatio",
+    "projectio"
+   ],
+   "royal_union": [
+    "mercurial_fountain",
+    "red_king",
+    "white_queen",
+    "coniunctio",
+    "mortificatio",
+    "ascensio_animae",
+    "albedo",
+    "fermentatio",
+    "rebis",
+    "philosophers_stone"
+   ],
+   "individuation": [
+    "mixtum_compositum",
+    "shadow",
+    "anima_figure",
+    "animus_figure",
+    "syzygy",
+    "coniunctio",
+    "rebis",
+    "self_mandala"
+   ],
+   "planetary_ladder": [
+    "metal_lead",
+    "metal_tin",
+    "metal_iron",
+    "metal_gold",
+    "metal_copper",
+    "metal_quicksilver",
+    "metal_silver"
+   ],
+   "elements_rotation": [
+    "element_earth",
+    "element_water",
+    "element_air",
+    "element_fire",
+    "quintessence"
+   ],
+   "solve_et_coagula": [
+    "solutio",
+    "coagulatio"
+   ],
+   "dante_descent": [
+    "dante_dark_wood",
+    "dante_three_beasts",
+    "dante_virgil",
+    "dante_inferno",
+    "dante_nine_circles",
+    "dante_geryon",
+    "dante_cocytus"
+   ],
+   "dante_ascent": [
+    "dante_purgatorio",
+    "dante_gate_steps",
+    "dante_seven_ps",
+    "dante_seven_terraces",
+    "dante_wall_of_fire",
+    "dante_earthly_paradise",
+    "dante_lethe",
+    "dante_eunoe",
+    "dante_beatrice"
+   ],
+   "dante_heavens": [
+    "dante_heaven_moon",
+    "dante_heaven_mercury",
+    "dante_heaven_venus",
+    "dante_heaven_sun",
+    "dante_heaven_mars",
+    "dante_heaven_jupiter",
+    "dante_heaven_saturn",
+    "dante_heaven_fixed_stars",
+    "dante_primum_mobile",
+    "dante_empyrean",
+    "dante_celestial_rose",
+    "dante_bernard",
+    "dante_three_circles"
+   ],
+   "dante_guides": [
+    "dante_virgil",
+    "dante_beatrice",
+    "dante_bernard"
+   ],
+   "cw_seven_days": [
+    "cw_invitation",
+    "cw_dungeon_dream",
+    "cw_four_roses",
+    "cw_four_ways",
+    "cw_dove_and_raven",
+    "cw_virgo_lucifera",
+    "cw_scales",
+    "cw_seven_weights",
+    "cw_golden_fleece",
+    "cw_royal_persons",
+    "cw_sun_house_play",
+    "cw_beheading",
+    "cw_moor_executioner",
+    "cw_seven_ships",
+    "cw_sleeping_venus",
+    "cw_transgression",
+    "cw_tower_of_olympus",
+    "cw_golden_globe",
+    "cw_egg",
+    "cw_bird",
+    "cw_bird_sacrifice",
+    "cw_homunculi",
+    "cw_fire_from_above",
+    "cw_knights_golden_stone",
+    "cw_doorkeeper"
+   ],
+   "descartes_night": [
+    "descartes_stove_heated_room",
+    "descartes_first_dream",
+    "descartes_second_dream",
+    "descartes_third_dream",
+    "descartes_method",
+    "descartes_cogito"
+   ],
+   "descartes_solids": [
+    "descartes_regular_solids",
+    "descartes_kepler_mysterium",
+    "descartes_polyhedron_formula"
+   ],
+   "descartes_notebook_fate": [
+    "descartes_queen_christina",
+    "descartes_death_stockholm",
+    "descartes_papers_in_seine",
+    "descartes_leibniz_copy",
+    "descartes_secret_notebook"
+   ],
+   "fmab_gate": [
+    "fmab_human_transmutation",
+    "fmab_rebound",
+    "fmab_gate",
+    "fmab_truth",
+    "fmab_toll",
+    "fmab_automail"
+   ],
+   "fmab_promised_day": [
+    "fmab_dwarf_in_the_flask",
+    "fmab_xerxes",
+    "fmab_father",
+    "fmab_nationwide_transmutation_circle",
+    "fmab_promised_day",
+    "fmab_eclipse",
+    "fmab_final_exchange"
+   ],
+   "castlevania_rebis": [
+    "castlevania_dracula_and_lisa",
+    "castlevania_lisa_burning",
+    "castlevania_hell",
+    "castlevania_rebis",
+    "castlevania_resurrection"
+   ],
+   "castlevania_forging": [
+    "castlevania_hell",
+    "castlevania_forging",
+    "castlevania_night_creature"
+   ],
+   "commedia": [
+    "dante_dark_wood",
+    "dante_three_beasts",
+    "dante_virgil",
+    "dante_inferno",
+    "dante_nine_circles",
+    "dante_geryon",
+    "dante_cocytus",
+    "dante_purgatorio",
+    "dante_gate_steps",
+    "dante_seven_ps",
+    "dante_seven_terraces",
+    "dante_wall_of_fire",
+    "dante_earthly_paradise",
+    "dante_lethe",
+    "dante_eunoe",
+    "dante_beatrice",
+    "dante_heaven_moon",
+    "dante_heaven_mercury",
+    "dante_heaven_venus",
+    "dante_heaven_sun",
+    "dante_heaven_mars",
+    "dante_heaven_jupiter",
+    "dante_heaven_saturn",
+    "dante_heaven_fixed_stars",
+    "dante_primum_mobile",
+    "dante_empyrean",
+    "dante_celestial_rose",
+    "dante_bernard",
+    "dante_three_circles"
+   ]
+  },
+  "track_meta": {
+   "opus_colours": {
+    "loop": false,
+    "note": "viriditas and cauda_pavonis are parallel stations between nigredo and albedo; a profile that calls neither passes straight through."
+   },
+   "solve_et_coagula": {
+    "loop": true,
+    "note": "two-station loop; position is a phase."
+   },
+   "elements_rotation": {
+    "loop": true,
+    "loop_stations": 4,
+    "note": "the first four loop (the rotation of the elements); quintessence is reached by leaving the loop."
+   },
+   "royal_union": {
+    "loop": false,
+    "note": "red_king and white_queen are one paired station; motion holds them together."
+   },
+   "individuation": {
+    "loop": false,
+    "note": "anima_figure or animus_figure is the station used, by the operative figure; both when operative is both."
+   },
+   "planetary_ladder": {
+    "loop": false,
+    "note": "Splendor Solis order Saturn to Moon; read in reverse it is Dante's heavens 1-7 (Moon to Saturn), so a position p on one is 1 - p on the other's first seven stations."
+   },
+   "cw_seven_days": {
+    "loop": false,
+    "days": {
+     "1": [
+      "cw_invitation",
+      "cw_dungeon_dream"
+     ],
+     "2": [
+      "cw_four_roses",
+      "cw_four_ways",
+      "cw_dove_and_raven",
+      "cw_virgo_lucifera"
+     ],
+     "3": [
+      "cw_scales",
+      "cw_seven_weights",
+      "cw_golden_fleece"
+     ],
+     "4": [
+      "cw_royal_persons",
+      "cw_sun_house_play",
+      "cw_beheading",
+      "cw_moor_executioner",
+      "cw_seven_ships"
+     ],
+     "5": [
+      "cw_sleeping_venus",
+      "cw_transgression",
+      "cw_tower_of_olympus"
+     ],
+     "6": [
+      "cw_golden_globe",
+      "cw_egg",
+      "cw_bird",
+      "cw_bird_sacrifice",
+      "cw_homunculi",
+      "cw_fire_from_above"
+     ],
+     "7": [
+      "cw_knights_golden_stone",
+      "cw_doorkeeper"
+     ]
+    }
+   },
+   "commedia": {
+    "loop": false,
+    "note": "descent, ascent and heavens joined; the turn at Cocytus (index 6) inverts the vertical axis."
+   }
+  }
+ }
+}

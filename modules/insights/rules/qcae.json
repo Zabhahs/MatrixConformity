@@ -1,0 +1,411 @@
+[
+ {
+  "id": "QCAE-PT-HIGH",
+  "title": "You read people quickly",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.perspective_taking"
+  ],
+  "when": "item_mean(qcae.perspective_taking) >= T.qcae_item_high",
+  "when_text": "Perspective Taking items average 3 (Slightly agree) or more",
+  "strength": "0.4 + 0.5 * ramp(item_mean(qcae.perspective_taking), T.qcae_item_high, 4)",
+  "says": "On the Perspective Taking items your answers sit nearest '{=agree(qcae.perspective_taking)}': you agree that you can work out what someone wants to talk about, tell when they mask an emotion or say one thing and mean another, sense when you are intruding and spot who in a group feels awkward.",
+  "do": [
+   "Put it to work where it pays: negotiation, teaching, hosting, interviewing, care.",
+   "Check your read against what the person says once a week; quick readers drift when they stop checking."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md items 1-10 (Perspective Taking); band anchored on the response labels (rules/thresholds.json qcae_item_high)"
+ },
+ {
+  "id": "QCAE-PT-LOW",
+  "title": "Reading people in real time is slow for you",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.perspective_taking"
+  ],
+  "when": "item_mean(qcae.perspective_taking) <= T.qcae_item_low",
+  "when_text": "Perspective Taking items average 2 (Slightly disagree) or less",
+  "strength": "0.45 + 0.5 * ramp(item_mean(qcae.perspective_taking), T.qcae_item_low, 1)",
+  "says": "On the Perspective Taking items your answers sit nearest '{=agree(qcae.perspective_taking)}': you disagree that you can tell when someone is bored or interested, wants to enter a conversation, or says one thing and means another. Those reads happen slowly or not at all.",
+  "do": [
+   "Ask instead of reading: 'Do you want to keep going on this?', 'Is now a bad time?'. Make it a habit in the first minutes of a conversation.",
+   "After an important conversation, ask one person you trust what they noticed that you did not."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md items 1-10; band anchored on the response labels (qcae_item_low)"
+ },
+ {
+  "id": "QCAE-OS-HIGH",
+  "title": "You put yourself in the other's place",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.online_simulation"
+  ],
+  "when": "item_mean(qcae.online_simulation) >= T.qcae_item_high",
+  "when_text": "Online Simulation items average 3 or more",
+  "strength": "0.4 + 0.5 * ramp(item_mean(qcae.online_simulation), T.qcae_item_high, 4)",
+  "says": "On the Online Simulation items your answers sit nearest '{=agree(qcae.online_simulation)}': before criticising someone you imagine how you would feel in their place, you look at everybody's side of a disagreement, and you consider how friends will react before you act.",
+  "do": [
+   "Use it in conflict: say the other person's view back to them before you give your own.",
+   "Watch for decisions you delay because every side looks right; set the time you will choose by."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md items 11-19 (17 reversed); band anchored on the response labels"
+ },
+ {
+  "id": "QCAE-OS-LOW",
+  "title": "You rarely run the other person's side",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.online_simulation"
+  ],
+  "when": "item_mean(qcae.online_simulation) <= T.qcae_item_low",
+  "when_text": "Online Simulation items average 2 or less",
+  "strength": "0.45 + 0.5 * ramp(item_mean(qcae.online_simulation), T.qcae_item_low, 1)",
+  "says": "On the Online Simulation items your answers sit nearest '{=agree(qcae.online_simulation)}': you seldom imagine yourself in someone else's place before criticising or deciding, and find it difficult to see things from the other's point of view.",
+  "do": [
+   "Before criticising someone, write one sentence on how you would feel in their place and read it before you speak.",
+   "Before a decision that affects friends, write down how each will react."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md items 11-19; band anchored on the response labels"
+ },
+ {
+  "id": "QCAE-EC-HIGH",
+  "title": "Other people's moods become yours",
+  "group": "now",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.emotion_contagion"
+  ],
+  "when": "item_mean(qcae.emotion_contagion) >= T.qcae_item_high",
+  "when_text": "Emotion Contagion items average 3 or more",
+  "strength": "0.45 + 0.5 * ramp(item_mean(qcae.emotion_contagion), T.qcae_item_high, 4)",
+  "says": "On the Emotion Contagion items your answers sit nearest '{=agree(qcae.emotion_contagion)}': the people you are with have a strong influence on your mood; you are happy with a cheerful group, sad when others are glum, and nervous when those around you are nervous.",
+  "do": [
+   "Before a tense meeting or visit, decide what state you will hold and how you will leave if you lose it.",
+   "When a mood arrives suddenly, ask 'whose is this?' before acting on it.",
+   "On days you need to be steady, choose your company on purpose."
+  ],
+  "symbols": [
+   "solutio"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md items 20-23; band anchored on the response labels; lexicon solutio binding (qcae.emotion_contagion: high)"
+ },
+ {
+  "id": "QCAE-EC-LOW",
+  "title": "Other people's moods do not take you over",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.emotion_contagion"
+  ],
+  "when": "item_mean(qcae.emotion_contagion) <= T.qcae_item_low",
+  "when_text": "Emotion Contagion items average 2 or less",
+  "strength": "0.4 + 0.4 * ramp(item_mean(qcae.emotion_contagion), T.qcae_item_low, 1)",
+  "says": "On the Emotion Contagion items your answers sit nearest '{=agree(qcae.emotion_contagion)}': other people's worry, panic or gloom does not move into you.",
+  "do": [
+   "Use it in a crisis: you can be the steady one.",
+   "Say out loud that you notice the other person's mood; steadiness can read as indifference."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md items 20-23; band anchored on the response labels"
+ },
+ {
+  "id": "QCAE-PER-HIGH",
+  "title": "Stories move you deeply",
+  "group": "pattern",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.peripheral_responsivity"
+  ],
+  "when": "item_mean(qcae.peripheral_responsivity) >= T.qcae_item_high",
+  "when_text": "Peripheral Responsivity items average 3 or more",
+  "strength": "0.35 + 0.4 * ramp(item_mean(qcae.peripheral_responsivity), T.qcae_item_high, 4)",
+  "says": "On the Peripheral Responsivity items your answers sit nearest '{=agree(qcae.peripheral_responsivity)}': you get deeply involved with the feelings of characters in films, plays and novels and rarely stay detached.",
+  "do": [
+   "Use fiction on purpose to rehearse feelings you avoid in life; pick the film for the feeling.",
+   "Notice whether you give more feeling to stories than to the people near you this month."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md items 24-27 (24, 25, 27 reversed); band anchored on the response labels"
+ },
+ {
+  "id": "QCAE-PER-LOW",
+  "title": "You stay detached at a distance",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.peripheral_responsivity"
+  ],
+  "when": "item_mean(qcae.peripheral_responsivity) <= T.qcae_item_low",
+  "when_text": "Peripheral Responsivity items average 2 or less",
+  "strength": "0.4 + 0.4 * ramp(item_mean(qcae.peripheral_responsivity), T.qcae_item_low, 1)",
+  "says": "On the Peripheral Responsivity items your answers sit nearest '{=agree(qcae.peripheral_responsivity)}': you stay emotionally detached watching a film or play, and it is hard for you to see why some things upset people so much.",
+  "do": [
+   "When someone is upset by something that looks small to you, ask what it means to them before you judge its size.",
+   "Write down the next three times you thought 'why is this a big deal?' and ask the person afterwards."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md items 24-27, item 27 ('It is hard for me to see why some things upset people so much'); band anchored on the response labels"
+ },
+ {
+  "id": "QCAE-PROX-HIGH",
+  "title": "Your friends' troubles become yours",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.proximal_responsivity"
+  ],
+  "when": "item_mean(qcae.proximal_responsivity) >= T.qcae_item_high",
+  "when_text": "Proximal Responsivity items average 3 or more",
+  "strength": "0.45 + 0.5 * ramp(item_mean(qcae.proximal_responsivity), T.qcae_item_high, 4)",
+  "says": "On the Proximal Responsivity items your answers sit nearest '{=agree(qcae.proximal_responsivity)}': you get emotionally involved with friends' problems, it affects you very much when a friend is upset, and friends bring you their problems because you understand.",
+  "do": [
+   "Before taking on a friend's problem, set its limits: how long, what you will do and what you will not.",
+   "Have your own person to bring what you carry for others."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md items 28-31; band anchored on the response labels"
+ },
+ {
+  "id": "QCAE-PROX-LOW",
+  "title": "Friends' distress reaches you little",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.proximal_responsivity"
+  ],
+  "when": "item_mean(qcae.proximal_responsivity) <= T.qcae_item_low",
+  "when_text": "Proximal Responsivity items average 2 or less",
+  "strength": "0.45 + 0.5 * ramp(item_mean(qcae.proximal_responsivity), T.qcae_item_low, 1)",
+  "says": "On the Proximal Responsivity items your answers sit nearest '{=agree(qcae.proximal_responsivity)}': a friend's distress does not move you much, and friends seldom bring you their problems.",
+  "do": [
+   "When a friend is upset, stay and ask one question before offering a solution.",
+   "Tell the two or three people closest to you that you want to hear when something is wrong; they may have stopped telling you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md items 28-31; band anchored on the response labels"
+ },
+ {
+  "id": "QCAE-SPLIT-COG",
+  "title": "You understand others more than you feel with them",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.cognitive",
+   "qcae.affective"
+  ],
+  "when": "item_mean(qcae.cognitive) >= T.qcae_item_high and item_mean(qcae.affective) <= T.qcae_item_low",
+  "when_text": "cognitive items average 3 or more and affective items 2 or less",
+  "strength": "clamp(frac(qcae.cognitive) - frac(qcae.affective), 0, 1)",
+  "says": "Your cognitive empathy items sit nearest '{=agree(qcae.cognitive)}' and your affective ones nearest '{=agree(qcae.affective)}': you work out what others feel and think, and are moved by it little. OBJECTIVE reads high cognitive with low affective empathy as the narcissistic / antagonistic signature: understanding that can be used without being felt.",
+  "do": [
+   "In close relationships, add the step your scores leave out: once you understand what someone feels, say what it does to you.",
+   "Look back over the last month for times you used your read of someone to steer them, and ask whether they would agree to it if they knew."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/OBJECTIVE.md 2.7 (cognitive-affective split readings); docs/modules/qcae.md Profile dimensions (qcae.split: each score as a fraction of its own range)"
+ },
+ {
+  "id": "QCAE-SPLIT-AFF",
+  "title": "You feel with others more than you can read them",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.cognitive",
+   "qcae.affective"
+  ],
+  "when": "item_mean(qcae.affective) >= T.qcae_item_high and item_mean(qcae.cognitive) <= T.qcae_item_low",
+  "when_text": "affective items average 3 or more and cognitive items 2 or less",
+  "strength": "clamp(frac(qcae.affective) - frac(qcae.cognitive), 0, 1)",
+  "says": "Your affective empathy items sit nearest '{=agree(qcae.affective)}' and your cognitive ones nearest '{=agree(qcae.cognitive)}': other people's feelings reach you, but working out what they think and want is hard. OBJECTIVE reads low cognitive with intact or high affective empathy as the autistic signature and checks it against RAADS-R.",
+  "do": [
+   "Ask people directly what they think and want; you feel with them more than you can read them.",
+   "Tell the people close to you that you would rather be told than left to guess."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/OBJECTIVE.md 2.7; docs/modules/qcae.md Profile dimensions"
+ },
+ {
+  "id": "QCAE-BOTH-HIGH",
+  "title": "You read people and feel with them",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.cognitive",
+   "qcae.affective"
+  ],
+  "when": "item_mean(qcae.cognitive) >= T.qcae_item_high and item_mean(qcae.affective) >= T.qcae_item_high",
+  "when_text": "cognitive and affective items both average 3 or more",
+  "strength": "0.35 + 0.4 * min(frac(qcae.cognitive), frac(qcae.affective))",
+  "says": "Both your cognitive and your affective empathy sit on the agreeing side: you understand others and are moved by them.",
+  "do": [
+   "Put the combination where both are needed: care, mediation, teaching, leading small teams.",
+   "Plan recovery after emotionally demanding days the way you would after physical ones."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md Scoring; band anchored on the response labels"
+ },
+ {
+  "id": "QCAE-BOTH-LOW",
+  "title": "Empathy is effortful on both sides",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.cognitive",
+   "qcae.affective"
+  ],
+  "when": "item_mean(qcae.cognitive) <= T.qcae_item_low and item_mean(qcae.affective) <= T.qcae_item_low",
+  "when_text": "cognitive and affective items both average 2 or less",
+  "strength": "0.45 + 0.4 * (1 - max(frac(qcae.cognitive), frac(qcae.affective)))",
+  "says": "Both your cognitive and your affective empathy sit on the disagreeing side: you neither read others easily nor catch their feelings.",
+  "do": [
+   "In close relationships, agree on explicit signals: 'tell me when you need comfort', 'tell me when I have hurt you'.",
+   "Choose work and friends that value directness and reliability over attunement."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/qcae.md Scoring; band anchored on the response labels"
+ },
+ {
+  "id": "QCAE-CONTAGION-OVER-PT",
+  "title": "Feelings arrive without the context",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.emotion_contagion",
+   "qcae.perspective_taking"
+  ],
+  "when": "item_mean(qcae.emotion_contagion) >= T.qcae_item_high and item_mean(qcae.perspective_taking) <= T.qcae_item_low",
+  "when_text": "Emotion Contagion items average 3 or more and Perspective Taking items 2 or less",
+  "strength": "clamp(frac(qcae.emotion_contagion) - frac(qcae.perspective_taking), 0, 1)",
+  "says": "You catch others' feelings strongly and read their minds weakly: feelings arrive without the context that would explain them. OBJECTIVE names high contagion with unstable perspective taking as the borderline signature, and the Borderline composite reads this pair on its empathy and intimacy axes.",
+  "do": [
+   "When a feeling arrives in company, ask the other person what is going on with them before deciding what it means.",
+   "Retake the QCAE in three to six months; the signature is about unstable perspective taking, and only retakes show whether yours moves."
+  ],
+  "symbols": [
+   "solutio"
+  ],
+  "status": "proposed",
+  "basis": "docs/OBJECTIVE.md 2.7; docs/modules/borderline.md section 7 feed qcae.contagion_vs_perspective"
+ },
+ {
+  "id": "QCAE-CONTAGION-UNSTABLE-PT",
+  "title": "High contagion with unstable perspective taking",
+  "group": "relationship",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.emotion_contagion",
+   "qcae.perspective_taking"
+  ],
+  "when": "item_mean(qcae.emotion_contagion) >= T.qcae_item_high and abs(delta(qcae.perspective_taking)) >= T.qcae_pt_instability",
+  "when_text": "Emotion Contagion items average 3 or more and Perspective Taking varies between takes by the (undefined) instability amount",
+  "strength": "frac(qcae.emotion_contagion)",
+  "says": "You catch others' feelings strongly, and your perspective taking shifts from one take to the next: OBJECTIVE's borderline signature, high contagion with unstable perspective taking.",
+  "do": [
+   "Keep a log of the days you misread someone and the days you read them well; note sleep, stress and company.",
+   "Bring the log and both QCAE takes to the Borderline composite review."
+  ],
+  "symbols": [
+   "solutio"
+  ],
+  "status": "proposed",
+  "basis": "docs/OBJECTIVE.md 2.7; docs/index/dimensions.md section 6 item 22 (unstable perspective taking has no measurement)"
+ },
+ {
+  "id": "QCAE-CHANGE-AFF",
+  "title": "Your affective empathy moved",
+  "group": "now",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.affective"
+  ],
+  "when": "abs(delta(qcae.affective)) / 36 >= T.change_min_frac",
+  "when_text": "affective empathy moved by at least 10% of its range since the previous take",
+  "strength": "0.4 + 0.5 * ramp(abs(delta(qcae.affective)) / 36, T.change_min_frac, 0.4)",
+  "says": "Your affective empathy has {=if(delta(qcae.affective) > 0, 'risen', 'fallen')} noticeably since your last QCAE: other people's feelings reach you {=if(delta(qcae.affective) > 0, 'more', 'less')} than they did.",
+  "do": [
+   "Write down what changed in your life between the two takes (relationships, work, health, the time of the dasha) next to the two numbers.",
+   "Retake once more before treating the change as lasting."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/OBJECTIVE.md section 5 (changes since the last snapshot); docs/modules/qcae.md Scoring (range 12-48)"
+ },
+ {
+  "id": "QCAE-CHANGE-COG",
+  "title": "Your cognitive empathy moved",
+  "group": "now",
+  "modules": [
+   "qcae"
+  ],
+  "requires": [
+   "qcae.cognitive"
+  ],
+  "when": "abs(delta(qcae.cognitive)) / 57 >= T.change_min_frac",
+  "when_text": "cognitive empathy moved by at least 10% of its range since the previous take",
+  "strength": "0.4 + 0.5 * ramp(abs(delta(qcae.cognitive)) / 57, T.change_min_frac, 0.4)",
+  "says": "Your cognitive empathy has {=if(delta(qcae.cognitive) > 0, 'risen', 'fallen')} noticeably since your last QCAE: working out what others think comes {=if(delta(qcae.cognitive) > 0, 'more', 'less')} easily than it did.",
+  "do": [
+   "Write down what changed between the two takes next to the two numbers.",
+   "Retake once more before treating the change as lasting."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/OBJECTIVE.md section 5; docs/modules/qcae.md Scoring (range 19-76)"
+ }
+]

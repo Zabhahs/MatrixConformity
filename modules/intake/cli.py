@@ -31,7 +31,8 @@ def build_parser():
     p.add_argument("--adapter", default="auto", choices=["auto"] + sorted(adapters.ADAPTERS))
     p.add_argument("--tz", default="UTC", help="IANA zone for sources whose times carry no zone, and for "
                    "rendering local time of sources that carry only UTC (default UTC)")
-    p.add_argument("--date-order", default="auto", choices=["auto", "dmy", "mdy", "ymd"], help="WhatsApp date order")
+    p.add_argument("--date-order", default="auto", choices=["auto", "dmy", "mdy", "ymd"],
+                   help="WhatsApp date order; also numeric dates (04/11/2023) in journal date lines")
     p.add_argument("--fix-mojibake", default="auto", choices=["auto", "off"], help="Facebook/Instagram encoding repair")
     p.add_argument("--conversation", help="force one conversation name for every record")
     for c in ("time", "speaker", "text", "conversation", "id", "reply", "react", "reaction"):
@@ -40,6 +41,18 @@ def build_parser():
     p.add_argument("--time-format", help="strptime format for generic sources")
     p.add_argument("--sep", help="plain text: separator regex between timestamp and speaker")
     p.add_argument("--line-regex", help="plain text: full line regex with groups ts, speaker, text")
+    g = p.add_argument_group("journal entries and blog posts (adapters journal, html, dayone, journal-json, "
+                             "wordpress, rss, atom)")
+    g.add_argument("--author", help="identity of the writer for every entry (default: the source's own author "
+                   "field, else 'Me')")
+    g.add_argument("--only-author", help="keep only entries whose source author field equals this (multi-author blogs)")
+    g.add_argument("--include-drafts", action="store_true",
+                   help="also take entries that are not published (WordPress status, front matter draft, Atom app:draft)")
+    g.add_argument("--post-types", default="post", help="WordPress post types to take, comma-separated (default post)")
+    g.add_argument("--entry-split", default="auto", choices=["auto", "file", "date"],
+                   help="Markdown/text: auto = several entries per file when the file is a dated log; "
+                        "file = one entry per file; date = split at every date line")
+    g.add_argument("--col-title", dest="col_title", help="journal-json: key (dotted path) of the title")
 
     p = sub.add_parser("actors", help="list identities, or apply an actor map")
     p.add_argument("action", choices=["list", "apply", "show"])
@@ -61,6 +74,9 @@ def build_parser():
                    help="shared: only conversations where at least two of the actors speak (default); all: every conversation")
     p.add_argument("--prefer", help="comma-separated source order: which copy of a duplicate is primary")
     p.add_argument("--sources", help="comma-separated sources to include (default all)")
+    p.add_argument("--entries", choices=["include", "exclude", "only"], default="include",
+                   help="journal entries / blog posts of the actors: include (default, in the same sequence), "
+                        "exclude, or only (entries alone)")
     p.add_argument("-o", "--out", help="output directory (default <store>/synth/<name>)")
 
     p = sub.add_parser("flag", help="attach a named flag to a message, id range or time range; or list flags")
@@ -103,9 +119,15 @@ def build_parser():
     p.add_argument("--day-offset", type=float, default=5.0, help="hours subtracted from local time to find the day (default 5)")
     p.add_argument("--seed", default="0", help="seed for the per-chunk speaker letters")
     p.add_argument("--sample", type=int, default=0, help="0 = full coverage (default); N = only N chunks chosen by seed")
+    p.add_argument("--entry-breaks", choices=["space", "slash", "pipe"], default="space",
+                   help="entries: how a line break inside a paragraph is written (default space: ' ', slash: ' / ', pipe: ' | ')")
 
-    p = sub.add_parser("stats", help="counts per source, speaker and kind")
+    p = sub.add_parser("stats", help="counts per source, speaker and kind; --journal: journal.* profile per writer")
     p.add_argument("--source")
+    p.add_argument("--journal", action="store_true",
+                   help="report the journal.* profile (entries, words, span ...) per actor, or per source "
+                        "identity when no actor is mapped")
+    p.add_argument("--actor", help="with --journal: this actor only")
     return ap
 
 
@@ -114,11 +136,14 @@ def main(argv=None):
     if a.cmd == "export-analysis":
         if a.synth:
             path = a.synth if a.synth.endswith(".jsonl") else os.path.join(a.store, "synth", a.synth, "sequence.jsonl")
-            m = export.export_analysis(path, a.out, a.budget, a.day_offset, a.seed, only_actor=a.only_actor, sample=a.sample)
+            m = export.export_analysis(path, a.out, a.budget, a.day_offset, a.seed, only_actor=a.only_actor, sample=a.sample,
+                                       entry_breaks=a.entry_breaks)
         else:
             name = a.actor_name or os.path.splitext(os.path.basename(a.log))[0]
-            m = export.export_analysis(a.log, a.out, a.budget, a.day_offset, a.seed, log_actor=name, sample=a.sample)
-        _p({k: m[k] for k in ("chunks_total", "messages", "coverage", "reactions_rendered", "reactions_unrendered")})
+            m = export.export_analysis(a.log, a.out, a.budget, a.day_offset, a.seed, log_actor=name, sample=a.sample,
+                                       entry_breaks=a.entry_breaks)
+        _p({k: m[k] for k in ("chunks_total", "messages", "coverage", "reactions_rendered", "reactions_unrendered",
+                              "entries") if k in m})
         return 0
     st = Store(a.store)
     try:
@@ -153,7 +178,8 @@ def main(argv=None):
             rep, out = synth.synthesize(st, [x.strip() for x in a.actors.split(",") if x.strip()], a.name,
                                         a.dedup_window, a.gap_days, a.conversations,
                                         [x for x in (a.prefer or "").split(",") if x],
-                                        [x for x in (a.sources or "").split(",") if x] or None, a.out)
+                                        [x for x in (a.sources or "").split(",") if x] or None, a.out,
+                                        entries=a.entries)
             rep["out"] = out
             _p(rep)
         elif a.cmd == "flag":
@@ -175,7 +201,7 @@ def main(argv=None):
             n = flags.mine(st, a.name, a.out, a.n, a.minutes, a.scope, a.format)
             _p({"flags": n, "out": a.out})
         elif a.cmd == "stats":
-            _p(stats(st, a.source))
+            _p(journal_stats(st, a.source, a.actor) if a.journal else stats(st, a.source))
     finally:
         st.close()
     return 0
@@ -196,3 +222,58 @@ def stats(st, source=None):
     out["flags"] = db.execute("SELECT count(*) FROM flags").fetchone()[0]
     out["actors"] = {r[0]: r[1] for r in db.execute("SELECT actor, count(*) FROM messages WHERE actor IS NOT NULL GROUP BY actor ORDER BY actor")}
     return out
+
+
+def journal_stats(st, source=None, actor=None):
+    """The journal.* profile: one block per writer (actor when mapped, else source + identity)."""
+    from .adapters.entries import word_counts
+    from datetime import datetime
+    db = st.db
+    where, args = "kind='entry'", []
+    if source:
+        where += " AND source=?"
+        args.append(source)
+    if actor:
+        where += " AND actor=?"
+        args.append(actor)
+    groups = {}
+    for r in db.execute("SELECT * FROM messages WHERE %s ORDER BY epoch, source, src_order" % where, args):
+        key = ("actor", r["actor"]) if r["actor"] else ("identity", "%s:%s" % (r["source"], r["identity"]))
+        groups.setdefault(key, []).append(r)
+    out = []
+    for (kind, name), rs in sorted(groups.items()):
+        words = [word_counts(r["text"]) for r in rs]
+        own = sorted(w[0] for w in words)
+        n = len(rs)
+        metas = [json.loads(r["meta"] or "{}") for r in rs]
+        first, last = rs[0], rs[-1]
+        days = sorted({r["local"][:10] for r in rs})
+        gaps = [(datetime.fromisoformat(b) - datetime.fromisoformat(a)).days for a, b in zip(days, days[1:])]
+        years = {}
+        for r in rs:
+            years[r["local"][:4]] = years.get(r["local"][:4], 0) + 1
+        mid = n // 2
+        median = own[mid] if n % 2 else (own[mid - 1] + own[mid]) / 2
+        out.append({
+            "subject": name, "subject_kind": kind,
+            "journal.entries_count": n,
+            "journal.words": sum(own),
+            "journal.quoted_words": sum(w[1] for w in words),
+            "journal.mean_words": round(sum(own) / n, 1),
+            "journal.median_words": median,
+            "journal.max_words": own[-1],
+            "journal.first": first["ts_utc"],
+            "journal.last": last["ts_utc"],
+            "journal.first_local": first["local"],
+            "journal.last_local": last["local"],
+            "journal.span_days": round((last["epoch"] - first["epoch"]) / 86400, 2),
+            "journal.active_days": len(days),
+            "journal.max_gap_days": max(gaps) if gaps else 0,
+            "journal.titled": sum(1 for m in metas if m.get("title")),
+            "journal.time_inferred": sum(1 for r in rs if r["time_inferred"]),
+            "journal.with_quotes": sum(1 for m in metas if m.get("quoted_paragraphs")),
+            "journal.by_year": dict(sorted(years.items())),
+            "journal.sources": sorted({r["source"] for r in rs}),
+            "journal.conversations": len({r["conversation"] for r in rs}),
+        })
+    return {"profiles": out, "namespace": "journal", "source": source, "actor": actor}

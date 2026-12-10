@@ -1,0 +1,744 @@
+[
+ {
+  "id": "PAS-EI-E",
+  "title": "You are a primitive Externalizer",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive"
+  ],
+  "when": "pas.ei.primitive in ['E', 'E+']",
+  "when_text": "pas.ei.primitive is E or E+",
+  "strength": "if(plus(pas.ei.primitive), 0.85, 0.6)",
+  "says": "Your PAS primitive on E-I is that of an Externalizer{=if(plus(pas.ei.primitive), ', and strongly so', '')}: {=lookup('pas_prim', 'E')}.",
+  "do": [
+   "Put ideational or solitary work where something external holds you to it: a set place, a deadline, a person you report to.",
+   "Plan your main satisfactions around people and activity instead of expecting them from reflection alone."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/model1.php.md 'The Externalizer-Internalizer Dimension'; knowledgebase/pasf/nontech.htm.md 'The E - I Dimension'; docs/modules/pas.md Structure"
+ },
+ {
+  "id": "PAS-EI-I",
+  "title": "You are a primitive Internalizer",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive"
+  ],
+  "when": "pas.ei.primitive in ['I', 'I+']",
+  "when_text": "pas.ei.primitive is I or I+",
+  "strength": "if(plus(pas.ei.primitive), 0.85, 0.6)",
+  "says": "Your PAS primitive on E-I is that of an Internalizer{=if(plus(pas.ei.primitive), ', and strongly so', '')}: {=lookup('pas_prim', 'I')}.",
+  "do": [
+   "Schedule one deliberate contact with people or events each day; the source names relating on a genuinely interpersonal basis as the Internalizer's main task.",
+   "Write ideas down before acting on them: that is where you work best."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/model1.php.md 'The Externalizer-Internalizer Dimension'; knowledgebase/pasf/nontech.htm.md 'The E - I Dimension'"
+ },
+ {
+  "id": "PAS-RF-R",
+  "title": "You are primitively Regulated (R)",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.rf.primitive"
+  ],
+  "when": "pas.rf.primitive in ['R', 'R+']",
+  "when_text": "pas.rf.primitive is R or R+",
+  "strength": "if(plus(pas.rf.primitive), 0.85, 0.6)",
+  "says": "Your PAS primitive on R-F is Regulated{=if(plus(pas.rf.primitive), ', and strongly so', '')}: {=lookup('pas_prim', 'R')}.",
+  "do": [
+   "Turn each new task into a written procedure before you start; you learn procedures fast.",
+   "When someone is upset, ask what they feel instead of inferring it; your insulation narrows what you pick up."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/model1.php.md 'The Rigid-Flexible Dimension'; knowledgebase/pasf/nontech.htm.md 'The R-F Dimension'"
+ },
+ {
+  "id": "PAS-RF-F",
+  "title": "You are primitively Flexible (F)",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.rf.primitive"
+  ],
+  "when": "pas.rf.primitive in ['F', 'F+']",
+  "when_text": "pas.rf.primitive is F or F+",
+  "strength": "if(plus(pas.rf.primitive), 0.85, 0.6)",
+  "says": "Your PAS primitive on R-F is Flexible{=if(plus(pas.rf.primitive), ', and strongly so', '')}: {=lookup('pas_prim', 'F')}.",
+  "do": [
+   "Ask for the purpose of a task before its steps; you learn slowly until the meaning is clear.",
+   "Cut inputs when you need to concentrate: one window, one task, no background talk."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/model1.php.md 'The Rigid-Flexible Dimension'; knowledgebase/pasf/nontech.htm.md 'The R-F Dimension'"
+ },
+ {
+  "id": "PAS-AU-A",
+  "title": "You are primitively role-adaptive (A)",
+  "group": "relationship",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.au.primitive"
+  ],
+  "when": "pas.au.primitive in ['A', 'A+']",
+  "when_text": "pas.au.primitive is A or A+",
+  "strength": "if(plus(pas.au.primitive), 0.85, 0.6)",
+  "says": "Your PAS primitive on A-U{=if(plus(pas.au.primitive), ', a strong one,', '')} is {=lookup('pas_prim', 'A')}. The source notes that such people tend to be accepted wholeheartedly at first and over-punished later when expectations are not met, and often leave before that happens.",
+  "do": [
+   "Before a new job or relationship, name what you can sustain after the first weeks, and say it early.",
+   "Check whether the feeling you show is the one you have."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/model1.php.md 'The Acceptable-Unacceptable Dimension'; knowledgebase/pasf/nontech.htm.md 'The A-U Dimension'"
+ },
+ {
+  "id": "PAS-AU-U",
+  "title": "You are primitively role-uniform (U)",
+  "group": "relationship",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.au.primitive"
+  ],
+  "when": "pas.au.primitive in ['U', 'U+']",
+  "when_text": "pas.au.primitive is U or U+",
+  "strength": "if(plus(pas.au.primitive), 0.85, 0.6)",
+  "says": "Your PAS primitive on A-U{=if(plus(pas.au.primitive), ', a strong one,', '')} is {=lookup('pas_prim', 'U')}. The source adds that you prefer tests to interviews and stay in a job as long as possible.",
+  "do": [
+   "Choose settings where your skill is seen before you are judged: written applications, tests, work samples, trial projects.",
+   "Learn one more social role on purpose (for example how to open and close a meeting) and practise it where little is at stake."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/model1.php.md 'The Acceptable-Unacceptable Dimension'; knowledgebase/pasf/nontech.htm.md 'The A-U Dimension'"
+ },
+ {
+  "id": "PAS-EI-COMP",
+  "title": "Your E-I style is acquired, and it carries tension",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.compensation"
+  ],
+  "when": "comp(pas.ei.compensation) == 'c'",
+  "when_text": "pas.ei.compensation is c or c+",
+  "strength": "if(pas.ei.compensation == 'c+', 0.85, 0.65)",
+  "says": "E-I is {=if(pas.ei.compensation == 'c+', 'strongly ', '')}compensated. You are {=lookup('pas_comp_look', pole(pas.ei.primitive))}. Compensation is acquired up to the early or middle teens under reward and punishment, is guilt-linked and always carries some tension; it also widens your range of coping skills.",
+  "do": [
+   "{=lookup('pas_comp_do', pole(pas.ei.primitive))}",
+   "When you feel driven without a reason you can name, ask whether the push comes from the acquired style or from the task; note the occasions for two weeks."
+  ],
+  "symbols": [
+   "coagulatio"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/nontech.htm.md (Arithmetic and E-I compensation; 'look-alikes never feel alike'); knowledgebase/pasf/model1.php.md 'Compensation' ('Natural, relaxed' vs 'Driven, Type-A'); docs/modules/pas.md Compensation and Modification trajectories"
+ },
+ {
+  "id": "PAS-RF-COMP",
+  "title": "Your R-F style is acquired, and it carries tension",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.rf.primitive",
+   "pas.rf.compensation"
+  ],
+  "when": "comp(pas.rf.compensation) == 'c'",
+  "when_text": "pas.rf.compensation is c or c+",
+  "strength": "if(pas.rf.compensation == 'c+', 0.85, 0.65)",
+  "says": "R-F is {=if(pas.rf.compensation == 'c+', 'strongly ', '')}compensated. You are {=lookup('pas_comp_look', pole(pas.rf.primitive))}. The acquired orientation is stable but guilt-linked, and keeps some tension.",
+  "do": [
+   "{=lookup('pas_comp_do', pole(pas.rf.primitive))}",
+   "Notice when the acquired style is demanded all day; that is when the tension shows, and when to plan the recovery above."
+  ],
+  "symbols": [
+   "coagulatio"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/nontech.htm.md (Similarities and R-F compensation); knowledgebase/pasf/model1.php.md 'Compensation'"
+ },
+ {
+  "id": "PAS-AU-COMP",
+  "title": "Your social role style is acquired",
+  "group": "relationship",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.au.primitive",
+   "pas.au.compensation"
+  ],
+  "when": "comp(pas.au.compensation) == 'c'",
+  "when_text": "pas.au.compensation is c or c+",
+  "strength": "if(pas.au.compensation == 'c+', 0.85, 0.65)",
+  "says": "A-U is {=if(pas.au.compensation == 'c+', 'strongly ', '')}compensated. You are {=lookup('pas_comp_look', pole(pas.au.primitive))}.",
+  "do": [
+   "{=lookup('pas_comp_do', pole(pas.au.primitive))}",
+   "Tell one person close to you which social situations cost you most; acquired styles are invisible from outside."
+  ],
+  "symbols": [
+   "coagulatio"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/nontech.htm.md (Picture Completion and A-U compensation); knowledgebase/pasf/model1.php.md 'Compensation'"
+ },
+ {
+  "id": "PAS-EI-UNCOMP",
+  "title": "Your E-I orientation is unaltered",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.compensation"
+  ],
+  "when": "comp(pas.ei.compensation) == 'u'",
+  "when_text": "pas.ei.compensation is u or u+",
+  "strength": "if(pas.ei.compensation == 'u+', 0.6, 0.45)",
+  "says": "E-I is {=if(pas.ei.compensation == 'u+', 'clearly ', '')}uncompensated: your {=lookup('pas_pole_name', pole(pas.ei.primitive))} orientation developed as it began. The source reads this as relaxed and largely free of conflict, guilt and anxiety on this dimension, at the cost of a narrower range of coping skills.",
+  "do": [
+   "{=lookup('pas_uncomp_do', pole(pas.ei.primitive))}",
+   "When a situation calls for the {=lookup('pas_pole_name', lookup('pas_opposite', pole(pas.ei.primitive)))} style you never acquired, bring in someone who has it instead of forcing it."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/model1.php.md 'The Process in Summary'; knowledgebase/pasf/nontech.htm.md 'Adjustments of Original Tendencies'"
+ },
+ {
+  "id": "PAS-RF-UNCOMP",
+  "title": "Your R-F orientation is unaltered",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.rf.primitive",
+   "pas.rf.compensation"
+  ],
+  "when": "comp(pas.rf.compensation) == 'u'",
+  "when_text": "pas.rf.compensation is u or u+",
+  "strength": "if(pas.rf.compensation == 'u+', 0.6, 0.45)",
+  "says": "R-F is {=if(pas.rf.compensation == 'u+', 'clearly ', '')}uncompensated: your {=lookup('pas_pole_name', pole(pas.rf.primitive))} orientation developed as it began, relaxed on this dimension and narrower in coping range.",
+  "do": [
+   "{=lookup('pas_uncomp_do', pole(pas.rf.primitive))}",
+   "When a situation calls for the {=lookup('pas_pole_name', lookup('pas_opposite', pole(pas.rf.primitive)))} style, bring in someone who has it."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/model1.php.md 'The Process in Summary'; knowledgebase/pasf/nontech.htm.md 'Adjustments of Original Tendencies'"
+ },
+ {
+  "id": "PAS-AU-UNCOMP",
+  "title": "Your social role style is unaltered",
+  "group": "relationship",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.au.primitive",
+   "pas.au.compensation"
+  ],
+  "when": "comp(pas.au.compensation) == 'u'",
+  "when_text": "pas.au.compensation is u or u+",
+  "strength": "if(pas.au.compensation == 'u+', 0.6, 0.45)",
+  "says": "A-U is {=if(pas.au.compensation == 'u+', 'clearly ', '')}uncompensated: your {=lookup('pas_pole_name', pole(pas.au.primitive))} orientation developed as it began, relaxed on this dimension and narrower in coping range.",
+  "do": [
+   "{=lookup('pas_uncomp_do', pole(pas.au.primitive))}",
+   "When a setting needs the {=lookup('pas_pole_name', lookup('pas_opposite', pole(pas.au.primitive)))} style, bring in someone who has it."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/model1.php.md 'The Process in Summary'; knowledgebase/pasf/nontech.htm.md 'Adjustments of Original Tendencies'"
+ },
+ {
+  "id": "PAS-EI-MOD",
+  "title": "Your adult surface on E-I is modified",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.modification"
+  ],
+  "when": "comp(pas.ei.modification) == 'c'",
+  "when_text": "pas.ei.modification is c or c+",
+  "strength": "if(pas.ei.modification == 'c+', 0.7, 0.55)",
+  "says": "On E-I your Contact level is {=if(pas.ei.modification == 'c+', 'strongly ', '')}modified. {=lookup('pas_mod_text', cat('ei.', pole(pas.ei.primitive)))}. This is the 'first impression' layer; the Contact level is less stable than the Basic level and is the first to break down under stress.",
+  "do": [
+   "List the habits you built as an adult on this dimension; under stress expect them to drop first, and keep a checklist or a person who can cover them.",
+   "Keep the conditions that hold the adult layer up (sleep, routine, a plan for the day) steady in demanding weeks."
+  ],
+  "symbols": [
+   "coagulatio"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/wechsler.htm.md 'Modification' (Information); knowledgebase/pasf/nontech.htm.md (modification and the Contact level); docs/modules/pas.md Structure"
+ },
+ {
+  "id": "PAS-RF-MOD",
+  "title": "Your adult surface on R-F is modified",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.rf.primitive",
+   "pas.rf.modification"
+  ],
+  "when": "comp(pas.rf.modification) == 'c'",
+  "when_text": "pas.rf.modification is c or c+",
+  "strength": "if(pas.rf.modification == 'c+', 0.7, 0.55)",
+  "says": "On R-F your Contact level is {=if(pas.rf.modification == 'c+', 'strongly ', '')}modified. {=lookup('pas_mod_text', cat('rf.', pole(pas.rf.primitive)))}. This is the 'first impression' layer; the Contact level is less stable than the Basic level and is the first to break down under stress.",
+  "do": [
+   "Write down the procedures you rely on at work; in a crisis, follow the written version instead of improvising.",
+   "Keep the conditions that hold the adult layer up steady in demanding weeks."
+  ],
+  "symbols": [
+   "coagulatio"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/wechsler.htm.md 'Modification' (Comprehension); knowledgebase/pasf/nontech.htm.md"
+ },
+ {
+  "id": "PAS-AU-MOD",
+  "title": "Your adult social surface is modified, and anxious",
+  "group": "relationship",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.au.primitive",
+   "pas.au.modification"
+  ],
+  "when": "comp(pas.au.modification) == 'c'",
+  "when_text": "pas.au.modification is c or c+",
+  "strength": "if(pas.au.modification == 'c+', 0.7, 0.55)",
+  "says": "On A-U your Contact level is {=if(pas.au.modification == 'c+', 'strongly ', '')}modified. {=lookup('pas_mod_text', cat('au.', pole(pas.au.primitive)))}. This is the 'first impression' layer; the Contact level is less stable than the Basic level and is the first to break down under stress.",
+  "do": [
+   "Before social situations that matter, rehearse the opening and the exit; the modified state is the one you lack confidence in.",
+   "After a social misstep, write what happened and what you would do next time, then close it; the anxiety is about the adjustment, not the event."
+  ],
+  "symbols": [
+   "coagulatio"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/wechsler.htm.md 'Modification' (Object Assembly: low score = modified, with anxiety about the basic adjustment); knowledgebase/pasf/nontech.htm.md ('a brake on behavior')"
+ },
+ {
+  "id": "PAS-MOD-UPLUS",
+  "title": "Your Basic pattern is what people meet first",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.compensation",
+   "pas.ei.modification",
+   "pas.rf.primitive",
+   "pas.rf.compensation",
+   "pas.rf.modification",
+   "pas.au.primitive",
+   "pas.au.compensation",
+   "pas.au.modification"
+  ],
+  "when": "len(pas_dims('unmodified_plus')) >= 1",
+  "when_text": "any of pas.ei/rf/au.modification is u+",
+  "strength": "0.45 + 0.1 * len(pas_dims('unmodified_plus'))",
+  "says": "On {=join(pas_dims('unmodified_plus'))} the Contact level is extremely unmodified: the adult surface adds nothing to your Basic adjustment, so people meet the Basic pattern directly and it does not change under stress.",
+  "do": [
+   "Expect what people see first on {=join(pas_dims('unmodified_plus'))} to be what they get; choose settings that want that pattern instead of putting on a surface.",
+   "If a role asks for a surface you do not have, ask for explicit rules for it (what to say, when) and treat it as a procedure."
+  ],
+  "symbols": [
+   "coagulatio"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/wechsler.htm.md 'Modification' (u+ = extremely unmodified adjustment); docs/modules/pas.md Table 2"
+ },
+ {
+  "id": "PAS-LATE-SURFACE",
+  "title": "An adult surface over an unaltered base",
+  "group": "now",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.compensation",
+   "pas.ei.modification",
+   "pas.rf.primitive",
+   "pas.rf.compensation",
+   "pas.rf.modification",
+   "pas.au.primitive",
+   "pas.au.compensation",
+   "pas.au.modification"
+  ],
+  "when": "len(pas_dims('late_surface')) >= 1",
+  "when_text": "on some dimension compensation is u/u+ and modification is c/c+",
+  "strength": "0.5 + 0.15 * len(pas_dims('late_surface'))",
+  "says": "On {=join(pas_dims('late_surface'))} your Basic level is uncompensated but your Contact level is modified: the adult surface moved away from a Basic adjustment that never did. Modification 'may reinforce the basic adjustment or may reflect development in a different direction'; here it took a different direction, so under pressure the surface gives way to the unaltered orientation underneath.",
+  "do": [
+   "Before high-pressure events, prepare a fallback that suits your primitive orientation on {=join(pas_dims('late_surface'))} instead of counting on the adult surface.",
+   "Treat a sudden return to old behaviour under pressure as the surface giving way, not as failure; it comes back when the pressure drops."
+  ],
+  "symbols": [
+   "coagulatio",
+   "solve_et_coagula"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/nontech.htm.md (modification 'may reinforce the basic adjustment or may reflect development in a different direction'); docs/modules/pas.md Structure (Contact is the first to break down under stress)"
+ },
+ {
+  "id": "PAS-REPRESSION",
+  "title": "Strong primitive, intense compensation: tension you cannot trace",
+  "group": "now",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.compensation",
+   "pas.ei.modification",
+   "pas.rf.primitive",
+   "pas.rf.compensation",
+   "pas.rf.modification",
+   "pas.au.primitive",
+   "pas.au.compensation",
+   "pas.au.modification"
+  ],
+  "when": "len(pas_dims('repression')) >= 1",
+  "when_text": "on some dimension the primitive carries + and compensation is c+",
+  "strength": "0.7 + 0.1 * len(pas_dims('repression'))",
+  "says": "On {=join(pas_dims('repression'))} a strong primitive meets intense compensation. The source: 'a strong original tendency coupled with intense compensation leads to acute defensiveness and repression', with tension and anxiety whose source you cannot see, because the conflict runs below awareness.",
+  "do": [
+   "When anxiety rises without a reason you can name, write down what you were about to do or be at that moment; the primitive tendency being held down is often the source.",
+   "Work through what the opposite pole on {=join(pas_dims('repression'))} means to you with someone trained to see what you cannot (an analyst or therapist); conscious control does not reach repressed conflict."
+  ],
+  "symbols": [
+   "coagulatio",
+   "shadow"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/nontech.htm.md 'Adjustments of Original Tendencies'; docs/modules/pas.md Compensation and Modification trajectories"
+ },
+ {
+  "id": "PAS-COMP-NONE",
+  "title": "No compensation, no modification: one-sided",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.compensation",
+   "pas.ei.modification",
+   "pas.rf.primitive",
+   "pas.rf.compensation",
+   "pas.rf.modification",
+   "pas.au.primitive",
+   "pas.au.compensation",
+   "pas.au.modification"
+  ],
+  "when": "len(pas_dims('compensated')) == 0 and len(pas_dims('modified')) == 0",
+  "when_text": "all three compensations and all three modifications are u or u+",
+  "strength": "0.7",
+  "says": "None of your three dimensions is compensated or modified. The source calls such a person 'very one-sided': relaxed and free of major conflict, with the coping range of the primitive pattern only, and finds it undesirable to reach adulthood with no compensation or modification.",
+  "do": [
+   "Pick the dimension where the primitive pattern costs you most in daily life and practise its opposite deliberately for three months.",
+   "Build your environment around your primitive pattern where you can (work, partner, routine) so the one-sidedness is an asset."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/nontech.htm.md 'Adjustments of Original Tendencies' (moderation; Saunders, Mean Frequency of Compensation, knowledgebase/pasf/pasfj/compfreq.pdf.md)"
+ },
+ {
+  "id": "PAS-COMP-MAX",
+  "title": "Everything compensated and modified",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.compensation",
+   "pas.ei.modification",
+   "pas.rf.primitive",
+   "pas.rf.compensation",
+   "pas.rf.modification",
+   "pas.au.primitive",
+   "pas.au.compensation",
+   "pas.au.modification"
+  ],
+  "when": "len(pas_dims('compensated')) == 3 and len(pas_dims('modified')) == 3",
+  "when_text": "all three compensations and all three modifications are c or c+",
+  "strength": "0.55 + 0.05 * len(pas_dims('repression'))",
+  "says": "All three dimensions are compensated and modified: you have moved away from your primitive pattern at every level. This brings versatility and coping skill, and the source finds arriving at adulthood with extreme compensation and modification as undesirable as none: the more you move against strong original tendencies, the more tension and anxiety you carry.",
+  "do": [
+   "Find one area of life where you can be your primitive pattern without correction (a hobby, a friend, a place) and protect it.",
+   "When you are tired, notice which acquired style drops first; that is the one costing most."
+  ],
+  "symbols": [
+   "coagulatio"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/nontech.htm.md 'Adjustments of Original Tendencies'; knowledgebase/pasf/model1.php.md 'Compensation'"
+ },
+ {
+  "id": "PAS-BASIC-CLUSTER",
+  "title": "Your Basic type and its look-alikes",
+  "group": "pattern",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.ei.compensation",
+   "pas.rf.primitive",
+   "pas.rf.compensation",
+   "pas.au.primitive",
+   "pas.au.compensation"
+  ],
+  "when": "true",
+  "when_text": "all three primitives and compensations present",
+  "strength": "0.75",
+  "says": "Your Basic level is {=pas_basic()}, in the convergent '{=pas_cluster()}' cluster of Gittinger's sixty-four Basic types: {=lookup('pas_cluster', pas_cluster())}. People in one convergent cluster look alike from outside although their primitive patterns differ; they do not feel alike, because compensation brings tension.",
+  "do": [
+   "{=lookup('pas_cluster_do', pas_cluster())}",
+   "Read the {=pas_basic()} type description in the PAS knowledge base and mark what fits you and what does not."
+  ],
+  "symbols": [
+   "coagulatio"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/b64types/preface.htm.md (divergent and convergent clusters); knowledgebase/pasf/b64types/c*.htm.md (cluster descriptions); knowledgebase/pasf/b64types/basicclusters.htm.md (editor's note: 'autistic' there means inward-self-focused)"
+ },
+ {
+  "id": "PAS-A-UNDISCIPLINED",
+  "title": "Social skill with nothing holding it",
+  "group": "relationship",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.au.primitive",
+   "pas.au.compensation",
+   "pas.au.modification"
+  ],
+  "when": "pas.au.primitive == 'A+' and pas.au.compensation == 'u+' and pas.au.modification == 'u+'",
+  "when_text": "pas.au is A+ u+ u+",
+  "strength": "0.8",
+  "says": "A-U reads A+ u+ u+: extreme role adaptability, neither compensated nor modified. The source calls this the completely undisciplined extreme A: someone who grasps social situations and is inclined to use them to their own advantage, seldom anxious but able to show anxiety when the occasion calls for it, quick to spot others' weaknesses.",
+  "do": [
+   "For a month, log the times you used your read of a situation to get what you wanted, and what it cost the other person.",
+   "Give one relationship a rule of plain speech: say what you want instead of arranging it."
+  ],
+  "symbols": [
+   "prima_materia"
+  ],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/nontech.htm.md 'The A-U Dimension' ('the completely undisciplined ... extreme A (that is, an A+u+u+)')"
+ },
+ {
+  "id": "PAS-DS-VERY-LOW",
+  "title": "Low energy reading with wide swings",
+  "group": "now",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.digit_symbol"
+  ],
+  "when": "ds_band(pas.digit_symbol) == 'very_low'",
+  "when_text": "pas.digit_symbol is l+ (chart) or u+ (prose)",
+  "strength": "0.8",
+  "says": "Your Digit Symbol reading is {=lookup('ds_band_text', ds_band(pas.digit_symbol))} against your Normal Level. Low scores go with anxiety, depression, low activity and low alertness; an extreme score marks wide mood swings with an 'episodic' quality, and under stress your swings move toward your Basic adjustment. A later PAS paper reads low Digit Symbol as a tendency to collapse under stress.",
+  "do": [
+   "Plan demanding weeks with recovery built in from the start: put the rest days in the calendar before the week begins.",
+   "Track mood twice a day for four weeks (a rating from one to five and one word) so you can see a swing coming.",
+   "Retake the Digit Symbol subtest when rested; the source notes that anxiety, depression and fatigue lower it."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/wechsler.htm.md (Digit Symbol interpretation); docs/modules/pas.md Reading Digit Symbol; knowledgebase/pasf/pasfj/typea.pdf.md (Heyman 1980: low = tendency to collapse under stress)"
+ },
+ {
+  "id": "PAS-DS-LOW",
+  "title": "Moderately low energy reading",
+  "group": "now",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.digit_symbol"
+  ],
+  "when": "ds_band(pas.digit_symbol) == 'low'",
+  "when_text": "pas.digit_symbol is l (chart) or u (prose)",
+  "strength": "0.55",
+  "says": "Your Digit Symbol reading is {=lookup('ds_band_text', ds_band(pas.digit_symbol))}. A moderate-low score still implies you can meet everyday pressures; it shows more back-and-forth between your adult surface and your Basic adjustment, which the PAS reads as moodiness, than a higher score.",
+  "do": [
+   "Notice which situations tip you from your adult manner into your Basic one; write down the first three you catch.",
+   "Keep energy-sensitive work for the part of the day you are most alert."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/wechsler.htm.md (moodiness as vacillation between basic and contact levels; moderate u or c scores)"
+ },
+ {
+  "id": "PAS-DS-MODERATE",
+  "title": "Steady energy reading",
+  "group": "now",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.digit_symbol"
+  ],
+  "when": "ds_band(pas.digit_symbol) == 'moderate'",
+  "when_text": "pas.digit_symbol is m (chart) or c (prose)",
+  "strength": "0.4",
+  "says": "Your Digit Symbol reading is {=lookup('ds_band_text', ds_band(pas.digit_symbol))}: the source reads this as the ability to respond appropriately to the pressures and strains of everyday living, with your Contact level held fairly steadily.",
+  "do": [
+   "Use the steadiness: take on the sustained, medium-pressure work others find draining.",
+   "Watch for the occasional swing anyway; the source calls fluctuation between the two levels common."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/wechsler.htm.md (moderate Digit Symbol scores)"
+ },
+ {
+  "id": "PAS-DS-HIGH",
+  "title": "High energy reading",
+  "group": "now",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.digit_symbol"
+  ],
+  "when": "ds_band(pas.digit_symbol) == 'high'",
+  "when_text": "pas.digit_symbol is h",
+  "strength": "0.55",
+  "says": "Your Digit Symbol reading is {=lookup('ds_band_text', ds_band(pas.digit_symbol))}: alertness, a high activity level, aggressiveness and intensity, and the ability to maintain your surface level; a later PAS paper reads high scores as working well under stress. In some patterns the same energy turns into negativism and overt hostility.",
+  "do": [
+   "Take on the high-pressure tasks; you hold your adult surface under stress.",
+   "When you feel the push toward a fight, give the energy a target (a deadline, a sport) before a person gets it."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/wechsler.htm.md (high Digit Symbol); knowledgebase/pasf/nontech.htm.md 'Activity Level'; knowledgebase/pasf/pasfj/typea.pdf.md (Heyman 1980)"
+ },
+ {
+  "id": "PAS-DS-VERY-HIGH",
+  "title": "Very high energy reading with episodic swings",
+  "group": "now",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.digit_symbol"
+  ],
+  "when": "ds_band(pas.digit_symbol) == 'very_high'",
+  "when_text": "pas.digit_symbol is h+ (chart) or c+ (prose)",
+  "strength": "0.8",
+  "says": "Your Digit Symbol reading is {=lookup('ds_band_text', ds_band(pas.digit_symbol))}: wide mood swings and an 'episodic', uneven quality. Under stress you intensify your Contact personality, moving away from your Basic adjustment; a later PAS paper reads extremely high scores as ineffective over-activity.",
+  "do": [
+   "In stressful stretches, cut the number of things you start; finish one before opening the next.",
+   "Ask someone close to tell you when you are 'on' too hard; the over-activity is easier to see from outside."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "knowledgebase/pasf/wechsler.htm.md (extreme Digit Symbol scores; c+ under stress); knowledgebase/pasf/pasfj/typea.pdf.md (extremely high = ineffective over-activity)"
+ },
+ {
+  "id": "PAS-PRIMITIVE-CHANGED",
+  "title": "Your primitive pattern changed between takes",
+  "group": "next_step",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive",
+   "pas.rf.primitive",
+   "pas.au.primitive"
+  ],
+  "when": "pole(pas.ei.primitive) != pole(prev(pas.ei.primitive)) or pole(pas.rf.primitive) != pole(prev(pas.rf.primitive)) or pole(pas.au.primitive) != pole(prev(pas.au.primitive))",
+  "when_text": "a primitive pole differs from the previous PAS take",
+  "strength": "0.7",
+  "says": "One or more of your PAS primitive poles reads differently from your previous take. The PAS holds the primitive pattern to be inherent, present from birth, so a changed pole points at the scores, not at you.",
+  "do": [
+   "Check that both takes used the same test form, the chart that matches it, and the same Normal Level method."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/pas.md Structure (Primitive: native endowment) and Scoring rules (NL rounding, table by form)"
+ },
+ {
+  "id": "PAS-FORM-LATER",
+  "title": "Your PAS scores come from a later Wechsler",
+  "group": "next_step",
+  "modules": [
+   "pas"
+  ],
+  "requires": [
+   "pas.ei.primitive"
+  ],
+  "when": "meta('pas', 'test_form') == 'later'",
+  "when_text": "the PAS observation's test_form is 'later'",
+  "strength": "0.9",
+  "says": "Your PAS reading was taken from a Wechsler form later than the WAIS-R. The PAS Foundation: 'Later versions of the Wechsler, especially newer than the WAIS-R are not suitable for PAS use.'",
+  "do": [
+   "Use Wechsler-Bellevue, WAIS or WAIS-R subtest scores if you have them, and re-enter those.",
+   "Until then, base decisions on the other exams' insights."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/pas.md Inputs accepted, per the source"
+ }
+]

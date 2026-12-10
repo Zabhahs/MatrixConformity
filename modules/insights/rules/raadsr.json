@@ -1,0 +1,245 @@
+[
+ {
+  "id": "RAADSR-TOTAL",
+  "title": "Your RAADS-R total is in the range consistent with autism",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.total"
+  ],
+  "when": "raadsr.total >= T.raadsr_total_cut",
+  "when_text": "raadsr.total >= 65",
+  "strength": "0.55 + 0.45 * ramp(raadsr.total, T.raadsr_total_cut, T.raadsr_total_asd_mean)",
+  "says": "Your RAADS-R total has reached {=T.raadsr_total_cut}, the point at or above which the authors call a total 'consistent with a clinical diagnosis of ASD'.",
+  "do": [
+   "Take the four subscale scores to a clinician who assesses adults for autism; the scale was built to assist that assessment.",
+   "Read the subscale insights to see which areas carry your total; the practical adjustments differ by area."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/raads-r.md Published statistics (Ritvo et al. 2011)",
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_total_cut",
+    "aligns_with": null,
+    "why": "the insight is the crossing of the authors' diagnostic cut"
+   }
+  ]
+ },
+ {
+  "id": "RAADSR-SR",
+  "title": "Social relatedness above its cut point",
+  "group": "relationship",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.social_relatedness"
+  ],
+  "when": "raadsr.social_relatedness >= T.raadsr_sr_cut",
+  "when_text": "raadsr.social_relatedness >= 31",
+  "strength": "0.5 + 0.5 * ramp(raadsr.social_relatedness, T.raadsr_sr_cut, T.raadsr_sr_asd_mean)",
+  "says": "Your Social Relatedness score has reached the instrument's {=T.raadsr_sr_cut}-point threshold{=if(raadsr.social_relatedness >= T.raadsr_sr_asd_mean, ', at the level typical of the autistic adults in the validation study', '')}. Its items cover not knowing how to act in social situations, finding it hard to tell what others feel or expect, missing when it is your turn to talk, and getting along by following rules that help you look normal.",
+  "do": [
+   "Write down the social rules you already use and keep them where you can check them; you run on explicit rules, so make them good ones.",
+   "Ask people for direct signals instead of hints ('tell me when you want to end the call'), and say that you prefer them."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/raads-r.md Subscales, Published statistics and items (Social Relatedness)",
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_sr_cut",
+    "aligns_with": null,
+    "why": "the insight is the crossing of the subscale's published cut point"
+   }
+  ]
+ },
+ {
+  "id": "RAADSR-CI",
+  "title": "Circumscribed interests above their cut point",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.circumscribed_interests"
+  ],
+  "when": "raadsr.circumscribed_interests >= T.raadsr_ci_cut",
+  "when_text": "raadsr.circumscribed_interests >= 15",
+  "strength": "0.5 + 0.5 * ramp(raadsr.circumscribed_interests, T.raadsr_ci_cut, T.raadsr_ci_asd_mean)",
+  "says": "Your Circumscribed Interests score has reached the instrument's {=T.raadsr_ci_cut}-point threshold{=if(raadsr.circumscribed_interests >= T.raadsr_ci_asd_mean, ', at the level typical of the autistic adults in the validation study', '')}. Its items cover focus on details, a few absorbing interests, being upset when routines or the way you do things change suddenly, and needing to finish a subject once started.",
+  "do": [
+   "Build your work around one of your interests; depth is what this subscale measures.",
+   "When a change of plan is coming, ask for it in advance and in writing; give yourself a buffer before the switch."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/raads-r.md Subscales and items (Circumscribed Interests)",
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_ci_cut",
+    "aligns_with": null,
+    "why": "the insight is the crossing of the subscale's published cut point"
+   }
+  ]
+ },
+ {
+  "id": "RAADSR-LANG",
+  "title": "Language above its cut point",
+  "group": "relationship",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.language"
+  ],
+  "when": "raadsr.language >= T.raadsr_lang_cut",
+  "when_text": "raadsr.language >= 4",
+  "strength": "0.45 + 0.5 * ramp(raadsr.language, T.raadsr_lang_cut, T.raadsr_lang_asd_mean)",
+  "says": "Your Language score has reached the instrument's {=T.raadsr_lang_cut}-point threshold{=if(raadsr.language >= T.raadsr_lang_asd_mean, ', at the level typical of the autistic adults in the validation study', '')}. Its items cover taking things literally, figurative phrases that do not make sense ('he wears his heart on his sleeve'), and borrowing phrases from films and television.",
+  "do": [
+   "When a phrase sounds odd, ask 'do you mean that literally?'; it costs less than a misunderstanding.",
+   "In writing that matters to you (applications, messages to a partner), have one person read for tone before you send."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/raads-r.md Subscales and items (Language)",
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_lang_cut",
+    "aligns_with": null,
+    "why": "the insight is the crossing of the subscale's published cut point"
+   }
+  ]
+ },
+ {
+  "id": "RAADSR-SM",
+  "title": "Sensory-motor reactivity above its cut point",
+  "group": "now",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.sensory_motor"
+  ],
+  "when": "raadsr.sensory_motor >= T.raadsr_sm_cut",
+  "when_text": "raadsr.sensory_motor >= 16",
+  "strength": "0.5 + 0.5 * ramp(raadsr.sensory_motor, T.raadsr_sm_cut, T.raadsr_sm_asd_mean)",
+  "says": "Your Sensory Motor score has reached the instrument's {=T.raadsr_sm_cut}-point threshold{=if(raadsr.sensory_motor >= T.raadsr_sm_asd_mean, ', at the level typical of the autistic adults in the validation study', '')}. Its items cover sounds, textures, smells and lights that feel painful or overwhelming, sensations that change intensity, and needing to isolate yourself to shut the senses down.",
+  "do": [
+   "Audit your three main places (home, work, transport) for the inputs that cost you most and change one in each: ear protection, lighting, clothing, a quieter route.",
+   "Plan a shutdown space and time after crowded or loud events before you go."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/raads-r.md Subscales and items (Sensory Motor)",
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_sm_cut",
+    "aligns_with": null,
+    "why": "the insight is the crossing of the subscale's published cut point"
+   }
+  ]
+ },
+ {
+  "id": "RAADSR-SUBSCALE-ONLY",
+  "title": "One area stands out while the total does not",
+  "group": "pattern",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.total",
+   "raadsr.social_relatedness",
+   "raadsr.circumscribed_interests",
+   "raadsr.language",
+   "raadsr.sensory_motor"
+  ],
+  "when": "raadsr.total < T.raadsr_total_cut and (raadsr.social_relatedness >= T.raadsr_sr_cut or raadsr.circumscribed_interests >= T.raadsr_ci_cut or raadsr.language >= T.raadsr_lang_cut or raadsr.sensory_motor >= T.raadsr_sm_cut)",
+  "when_text": "total below 65 and at least one subscale at or above its cut point",
+  "strength": "0.5",
+  "says": "Your RAADS-R total stays below the level the authors call consistent with ASD, while at least one subscale is past its own threshold. The trait is concentrated in one area rather than spread across the scale.",
+  "do": [
+   "Act on the area that is above its cut point; the subscale insight says how.",
+   "Read the total and the subscale together when you talk to anyone about the result; each alone misleads."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/raads-r.md Subscales and Published statistics; docs/OBJECTIVE.md 2.4 (each subscale compared with its published threshold)"
+ },
+ {
+  "id": "RAADSR-SENSORY-WITHOUT-SOCIAL",
+  "title": "Sensory load without the social signature",
+  "group": "now",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.sensory_motor",
+   "raadsr.social_relatedness"
+  ],
+  "when": "raadsr.sensory_motor >= T.raadsr_sm_cut and raadsr.social_relatedness < T.raadsr_sr_cut",
+  "when_text": "sensory_motor >= 16 and social_relatedness < 31",
+  "strength": "0.5 + 0.3 * ramp(raadsr.sensory_motor, T.raadsr_sm_cut, T.raadsr_sm_asd_mean)",
+  "says": "Your RAADS-R Sensory Motor score is past its threshold while Social Relatedness is not: your environment costs you more than people do.",
+  "do": [
+   "When you are irritable in company, check the room first (noise, light, temperature, clothing) before blaming the people.",
+   "Ask for the sensory adjustment directly; it is easier to grant than a social one."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/raads-r.md Subscales (separate cut points per subscale)"
+ },
+ {
+  "id": "RAADSR-CROSSED-CUT",
+  "title": "Your RAADS-R total crossed the diagnostic cut between takes",
+  "group": "next_step",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.total"
+  ],
+  "when": "(raadsr.total >= T.raadsr_total_cut) != (prev(raadsr.total) >= T.raadsr_total_cut)",
+  "when_text": "raadsr.total and the previous take fall on different sides of 65",
+  "strength": "0.75",
+  "says": "Your RAADS-R total has moved across the authors' cut of {=T.raadsr_total_cut} since your previous take, now {=if(raadsr.total >= T.raadsr_total_cut, 'above', 'below')} it. The paper reports very high test-retest agreement over about a year, so a crossing is unusual.",
+  "do": [
+   "Compare the two takes item by item for answers that moved between 'true now and when young' and 'true only now' or 'only before sixteen'; those codes carry most of the change."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/raads-r.md Reliability (test-retest r = .987) and response coding",
+  "threshold_disclosure": [
+   {
+    "threshold": "raadsr_total_cut",
+    "aligns_with": null,
+    "why": "the insight is the crossing between takes"
+   }
+  ]
+ },
+ {
+  "id": "RAADSR-RETEST-DUE",
+  "title": "Time for a RAADS-R retest",
+  "group": "next_step",
+  "modules": [
+   "raadsr"
+  ],
+  "requires": [
+   "raadsr.total"
+  ],
+  "when": "retakes(raadsr.total) == 0 and age_days(raadsr.total) >= T.raadsr_retest_days",
+  "when_text": "RAADS-R taken once, at least 365 days ago",
+  "strength": "0.5",
+  "says": "You took the RAADS-R once, {=dur(age_days(raadsr.total))} ago. The authors retested after about a year; a second take now matches their interval.",
+  "do": [
+   "Answer from the same frame both times: the response options ask about now and about before age sixteen."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/raads-r.md Reliability; docs/OBJECTIVE.md section 3 (fidelity grows with retakes)"
+ }
+]

@@ -1,0 +1,5660 @@
+{
+ "namespace": "familiar",
+ "version": "1",
+ "doc": "docs/visualizer/familiar.md",
+ "pipeline": "clarity -> sky -> metal -> form -> motion -> familiar -> style. familiar reads clarity, sky, form and motion; style reads familiar.* (style.familiar_*).",
+ "inputs": [
+  "anima_animus.figure.step.1",
+  "anima_animus.figure.step.2",
+  "anima_animus.figure.step.3",
+  "anima_animus.figure.step.4",
+  "anima_animus.figure.step.5",
+  "anima_animus.figure.step.6",
+  "anima_animus.figure.operative",
+  "anima_animus.figure.basis",
+  "anima_animus.figure.divergent",
+  "anima_animus.figure.divergent_steps",
+  "anima_animus.anima.stage.1",
+  "anima_animus.anima.stage.2",
+  "anima_animus.anima.stage.3",
+  "anima_animus.anima.stage.4",
+  "anima_animus.animus.stage.1",
+  "anima_animus.animus.stage.2",
+  "anima_animus.animus.stage.3",
+  "anima_animus.animus.stage.4",
+  "anima_animus.anima.face",
+  "anima_animus.animus.face",
+  "anima_animus.polarity.self",
+  "anima_animus.polarity.observer",
+  "anima_animus.polarity.gap",
+  "anima_animus.type.IS",
+  "anima_animus.type.ES",
+  "anima_animus.type.IN",
+  "anima_animus.type.EN",
+  "anima_animus.type.IT",
+  "anima_animus.type.ET",
+  "anima_animus.type.IF",
+  "anima_animus.type.EF",
+  "anima_animus.type.inferior",
+  "jyotish.janma_nakshatra",
+  "jyotish.lagna",
+  "jyotish.moon_sign",
+  "jyotish.positions.Moon",
+  "jyotish.positions.Asc",
+  "jyotish.positions.Venus",
+  "jyotish.positions.Jupiter",
+  "jyotish.positions.Sun",
+  "jyotish.mahadasha",
+  "jyotish.antardasha",
+  "jyotish.observation.birth_time_uncertainty_min",
+  "engine:ayanamsa_deg",
+  "birth.date (date of birth from intake, for the Western fallback when Jyotish was not run; proposed key)",
+  "symbol.active",
+  "clarity.gate.anima_animus",
+  "clarity.gate.jyotish",
+  "clarity.anima_animus",
+  "clarity.jyotish",
+  "clarity.curve",
+  "clarity.geometry_lod",
+  "sky.frame.theta",
+  "sky.frame.position",
+  "sky.graha.<G>.glow_colour",
+  "form.surface",
+  "motion.phase",
+  "motion.style",
+  "motion.settle",
+  "motion.pain_inst",
+  "motion.flare_env",
+  "motion.heat",
+  "motion.spike_amp",
+  "motion.emotion.valence",
+  "motion.emotion.arousal",
+  "motion.emotion.dominance",
+  "motion.definition",
+  "motion.ghosts",
+  "motion.pulse_phase",
+  "motion.breath_period_s",
+  "motion.track_direction",
+  "motion.period_boundary"
+ ],
+ "parameters": [
+  {
+   "name": "familiar.present",
+   "type": "bool",
+   "range": [
+    false,
+    true
+   ],
+   "default": false,
+   "meaning": "Whether a familiar is drawn at all."
+  },
+  {
+   "name": "familiar.tier",
+   "type": "enum",
+   "range": [
+    "yoni",
+    "rashi",
+    "vahana",
+    "western",
+    "lexicon",
+    "none"
+   ],
+   "default": "none",
+   "meaning": "Which table chose the creature: the nakshatra yoni, the sign figure, a graha's vahana (no routing), the tropical sign (no Jyotish), the lexicon sequence (no birth date)."
+  },
+  {
+   "name": "familiar.mode",
+   "type": "enum",
+   "range": [
+    "single",
+    "shifting",
+    "pair",
+    "none"
+   ],
+   "default": "none",
+   "meaning": "One creature; one creature shifting between the operative and the divergent figure's creature; two creatures (figure 'both')."
+  },
+  {
+   "name": "familiar.figure",
+   "type": "enum",
+   "range": [
+    "anima",
+    "animus",
+    "both",
+    "none"
+   ],
+   "default": "none",
+   "meaning": "The figure the familiar embodies: anima_animus.figure.operative."
+  },
+  {
+   "name": "familiar.route",
+   "type": "enum",
+   "range": [
+    "eros",
+    "compensatory",
+    "present_body",
+    "classical",
+    "default",
+    "none"
+   ],
+   "default": "none",
+   "meaning": "The determination that decided the operative figure (from anima_animus.figure.basis), which names the chart unit read."
+  },
+  {
+   "name": "familiar.unit",
+   "type": "{kind, lon, nakshatra, pada, sign}",
+   "range": null,
+   "default": null,
+   "meaning": "The chart point the creature is read from: kind karaka_venus | karaka_jupiter | seventh | lagna | moon | chandra_seventh | sun_tropical."
+  },
+  {
+   "name": "familiar.candidates",
+   "type": "list<{species, sex, weight, nakshatra|sign}>",
+   "range": "1-2 entries, weights sum to 1",
+   "default": [],
+   "meaning": "Creatures still possible under birth-time uncertainty; the renderer flickers between them by weight."
+  },
+  {
+   "name": "familiar.species",
+   "type": "creature id",
+   "range": "keys of tables.creatures",
+   "default": null,
+   "meaning": "The ordinary creature (stages 1-3)."
+  },
+  {
+   "name": "familiar.fantastic_form",
+   "type": "creature id",
+   "range": "keys of tables.creatures",
+   "default": null,
+   "meaning": "The creature's fantastic form (stage 4 construction) for its tradition."
+  },
+  {
+   "name": "familiar.sex",
+   "type": "enum",
+   "range": [
+    "female",
+    "male",
+    "both",
+    "none"
+   ],
+   "default": "none",
+   "meaning": "Sex the creature is drawn in: the figure's (anima female, animus male)."
+  },
+  {
+   "name": "familiar.yoni_sex",
+   "type": "enum",
+   "range": [
+    "female",
+    "male",
+    null
+   ],
+   "default": null,
+   "meaning": "Sex the nakshatra's own yoni carries."
+  },
+  {
+   "name": "familiar.concord",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 1,
+   "meaning": "1 when the yoni's sex equals the figure's; 0 when it differs (the creature keeps a residue of the yoni's sex features at 0.35)."
+  },
+  {
+   "name": "familiar.stage_spread",
+   "type": "[4] floats",
+   "range": "sums to 1",
+   "default": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "meaning": "Blend weights of the four stage constructions (rough, animal, bearer, luminous): the figure's stage spread."
+  },
+  {
+   "name": "familiar.stage_mean",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0,
+   "meaning": "(sum k p_k - 1) / 3 over familiar.stage_spread (the same measure as motion's stage_mean)."
+  },
+  {
+   "name": "familiar.fantastic",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0,
+   "meaning": "Weight of the fantastic form: stage 4 share."
+  },
+  {
+   "name": "familiar.hybrid",
+   "type": "enum",
+   "range": [
+    null,
+    "makara"
+   ],
+   "default": null,
+   "meaning": "Makara overlay when the unit lies in the sign Makara: fish tail and fins at 0.6 + 0.4 x fantastic."
+  },
+  {
+   "name": "familiar.habitat",
+   "type": "enum",
+   "range": [
+    "ground",
+    "upright",
+    "water",
+    "burrow"
+   ],
+   "default": "ground",
+   "meaning": "How the creature meets the floor, from the class of the unit's sign: quadruped, biped (rears upright at stages 3-4), watery (glides half-sunk in a rippling floor plane), insect (rises out of the floor)."
+  },
+  {
+   "name": "familiar.coat",
+   "type": "symbol id",
+   "range": [
+    "nigredo",
+    "viriditas",
+    "cauda_pavonis",
+    "albedo",
+    "citrinitas",
+    "rubedo",
+    null
+   ],
+   "default": null,
+   "meaning": "Alchemical colour stage laid over the creature's hide or plumage: form.surface.id when it is a colour stage."
+  },
+  {
+   "name": "familiar.face",
+   "type": "enum",
+   "range": [
+    "positive",
+    "negative",
+    "unknown"
+   ],
+   "default": "unknown",
+   "meaning": "The figure's face."
+  },
+  {
+   "name": "familiar.menace",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "1 negative, 0 positive, 0.5 unknown; for 'both' the larger of the two faces."
+  },
+  {
+   "name": "familiar.enemy_feature",
+   "type": "creature id",
+   "range": "keys of tables.creatures",
+   "default": null,
+   "meaning": "With a negative face: the enemy yoni whose signature part the creature grows (horns, mane, tusks, hood) at 0.5 strength."
+  },
+  {
+   "name": "familiar.dimorphism",
+   "type": "float",
+   "range": [
+    0.4,
+    1
+   ],
+   "default": 0.7,
+   "meaning": "How strongly the creature's sex features show: 0.4 + 0.6 x |2 x polarity.self - 1|."
+  },
+  {
+   "name": "familiar.second",
+   "type": "{species, fantastic_form, sex, figure, route, unit, stage_spread, face}",
+   "range": null,
+   "default": null,
+   "meaning": "The second creature: the divergent figure's (mode shifting) or the yoni partner (mode pair)."
+  },
+  {
+   "name": "familiar.shift_share",
+   "type": "float",
+   "range": [
+    0,
+    0.5
+   ],
+   "default": 0,
+   "meaning": "Share of each cycle spent as the second creature (shifting); 0.5 for a pair."
+  },
+  {
+   "name": "familiar.determinations",
+   "type": "{classical, compensatory, eros}",
+   "range": null,
+   "default": null,
+   "meaning": "The creature each determination would give (unit, species, sex), for the explain view."
+  },
+  {
+   "name": "familiar.carrier",
+   "type": "enum",
+   "range": [
+    "IS",
+    "ES",
+    "IN",
+    "EN",
+    "IT",
+    "ET",
+    "IF",
+    "EF",
+    null
+   ],
+   "default": null,
+   "meaning": "The inferior type mode, which carries the figure."
+  },
+  {
+   "name": "familiar.element",
+   "type": "enum",
+   "range": [
+    "earth",
+    "air",
+    "fire",
+    "water",
+    null
+   ],
+   "default": null,
+   "meaning": "Element of the carrier's function: sensation earth, thinking air, intuition fire, feeling water."
+  },
+  {
+   "name": "familiar.sureness",
+   "type": "float",
+   "range": [
+    0.3,
+    1
+   ],
+   "default": 0.5,
+   "meaning": "How sure the gait is: 0.3 + 0.7 x norm(score of the inferior mode). Low values stumble and lurch."
+  },
+  {
+   "name": "familiar.response",
+   "type": "enum",
+   "range": [
+    "compensate",
+    "mirror"
+   ],
+   "default": "compensate",
+   "meaning": "How it answers the soul's state: positive face opposes and steadies; negative face mirrors and amplifies."
+  },
+  {
+   "name": "familiar.lord",
+   "type": "graha",
+   "range": null,
+   "default": null,
+   "meaning": "The running dasha lord whose vahana the species is, if any."
+  },
+  {
+   "name": "familiar.lord_bond",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0,
+   "meaning": "1 when the species is the mahadasha lord's vahana, 0.5 the antardasha lord's."
+  },
+  {
+   "name": "familiar.operation",
+   "type": "symbol id",
+   "range": null,
+   "default": null,
+   "meaning": "Alchemical operation of the unit's sign (the twelve processes): the look of the familiar's own shape changes."
+  },
+  {
+   "name": "familiar.scale",
+   "type": "float",
+   "range": [
+    0.3,
+    1.3
+   ],
+   "default": 0.55,
+   "meaning": "Size relative to the soul's radius."
+  },
+  {
+   "name": "familiar.distance",
+   "type": "float (soul radii)",
+   "range": [
+    0.6,
+    6
+   ],
+   "default": 1.5,
+   "meaning": "Home distance from the soul's centre."
+  },
+  {
+   "name": "familiar.home_theta",
+   "type": "degrees",
+   "range": [
+    0,
+    360
+   ],
+   "default": 0,
+   "meaning": "sky.frame.theta of the unit: the side of the soul the familiar keeps to (0 behind, toward the lagna; 180 in front)."
+  },
+  {
+   "name": "familiar.home_dir",
+   "type": "vec3",
+   "range": "unit",
+   "default": [
+    0,
+    0,
+    -1
+   ],
+   "meaning": "Horizontal part of sky.frame.position(unit lon, 0): the direction it keeps to; for 'afar' the full dome direction."
+  },
+  {
+   "name": "familiar.behaviour",
+   "type": "enum",
+   "range": [
+    "circling",
+    "behind",
+    "facing",
+    "guarding",
+    "stalking",
+    "blocking",
+    "resting",
+    "perched",
+    "afar",
+    "steadying"
+   ],
+   "default": "circling",
+   "meaning": "Base behaviour before per-frame reactions."
+  },
+  {
+   "name": "familiar.attention",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.6,
+   "meaning": "Share of time its gaze holds its target."
+  },
+  {
+   "name": "familiar.gaze",
+   "type": "enum",
+   "range": [
+    "soul",
+    "viewer",
+    "sky",
+    "world"
+   ],
+   "default": "soul",
+   "meaning": "Default gaze target."
+  },
+  {
+   "name": "familiar.clarity",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0,
+   "meaning": "0.5 x (local('anima_animus') + local('jyotish')): the same value style.familiar_stage reads."
+  },
+  {
+   "name": "familiar.resolution",
+   "type": "float",
+   "range": [
+    0.15,
+    1
+   ],
+   "default": 0.15,
+   "meaning": "0.15 + 0.85 x familiar.clarity."
+  },
+  {
+   "name": "familiar.visibility",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0,
+   "meaning": "Opacity multiplier."
+  },
+  {
+   "name": "familiar.triangle_budget",
+   "type": "int",
+   "range": [
+    0,
+    700
+   ],
+   "default": 0,
+   "meaning": "Triangles of the meshes drawn (ordinary and fantastic, each when its weight >= 0.1), times the LOD factor."
+  },
+  {
+   "name": "familiar.colour",
+   "type": "hex",
+   "range": null,
+   "default": null,
+   "meaning": "Creature colour: coat, else the fantastic form's colour when fantastic >= 0.5, else the species colour. style.familiar_tint reads it."
+  },
+  {
+   "name": "familiar.symbol",
+   "type": "creature id",
+   "range": null,
+   "default": null,
+   "meaning": "Id of the creature currently shown (style reads it as the creature symbol id)."
+  },
+  {
+   "name": "familiar.lexicon_id",
+   "type": "symbol id",
+   "range": null,
+   "default": null,
+   "meaning": "Lexicon entry of the shown creature when one exists (caput_corvi, green_lion, ouroboros, phoenix, cw_flying_lion, dante_griffin, cauda_pavonis, cw_golden_fleece)."
+  },
+  {
+   "name": "familiar.frame.behaviour",
+   "type": "enum",
+   "range": [
+    "circling",
+    "behind",
+    "facing",
+    "guarding",
+    "stalking",
+    "blocking",
+    "resting",
+    "perched",
+    "afar",
+    "steadying",
+    "pouncing",
+    "retreating"
+   ],
+   "default": "circling",
+   "meaning": "Behaviour this frame.",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.position",
+   "type": "vec3 (soul radii)",
+   "range": null,
+   "default": [
+    0,
+    0,
+    -1.5
+   ],
+   "meaning": "Position this frame.",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.velocity",
+   "type": "vec3 (radii/s)",
+   "range": null,
+   "default": [
+    0,
+    0,
+    0
+   ],
+   "meaning": "Velocity this frame (style trails read it).",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.heading",
+   "type": "vec3",
+   "range": "unit",
+   "default": [
+    0,
+    0,
+    1
+   ],
+   "meaning": "Facing direction this frame.",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.pose",
+   "type": "enum",
+   "range": [
+    "stand",
+    "walk",
+    "run",
+    "couchant",
+    "rear",
+    "crouch",
+    "perch",
+    "fly",
+    "coil",
+    "swim"
+   ],
+   "default": "stand",
+   "meaning": "Pose this frame.",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.valence",
+   "type": "float",
+   "range": [
+    -1,
+    1
+   ],
+   "default": 0,
+   "meaning": "Expressed valence of the familiar (head and tail carriage).",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.arousal",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.3,
+   "meaning": "Expressed arousal (gait tempo, orbit speed).",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.dominance",
+   "type": "float",
+   "range": [
+    -1,
+    1
+   ],
+   "default": 0,
+   "meaning": "Expressed dominance (swell, approach).",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.definition",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0,
+   "meaning": "min(familiar.clarity, motion.definition + 0.1): it becomes defined as the soul does.",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.resonance",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0,
+   "meaning": "Visibility of motion's ghost of the operative figure: eyes and outline glow by 1 + resonance.",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.split",
+   "type": "bool",
+   "range": [
+    false,
+    true
+   ],
+   "default": false,
+   "meaning": "Both creatures shown at once (mode shifting during motion.phase split).",
+   "per_frame": true
+  },
+  {
+   "name": "familiar.frame.form_mix",
+   "type": "float",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0,
+   "meaning": "Share of the second creature in the shown mesh (shifting) this frame.",
+   "per_frame": true
+  }
+ ],
+ "rules": [
+  {
+   "when": "not clarity.gate.anima_animus and not clarity.gate.jyotish and not present('birth.date')",
+   "set": {
+    "familiar.present": false,
+    "familiar.tier": "none",
+    "familiar.mode": "none"
+   },
+   "status": "proposed",
+   "basis": "Null contribution with neither the figure nor any birth data (clarity-and-scene.md 3.4).",
+   "ref": "gate.none"
+  },
+  {
+   "when": "clarity.gate.anima_animus",
+   "set": {
+    "familiar.present": true,
+    "familiar.figure": "anima_animus.figure.operative",
+    "familiar.route": "table('route_by_step', anima_animus.figure.basis)",
+    "familiar.face": "anima_animus.figure.operative == 'both' ? 'unknown' : value('anima_animus.' + anima_animus.figure.operative + '.face')",
+    "familiar.stage_spread": "spread(anima_animus.figure.operative)"
+   },
+   "status": "sourced",
+   "basis": "The familiar embodies the operative figure; its stage spread and face are the module's (anima-animus.md: routing, stage spreads, face).",
+   "ref": "figure"
+  },
+  {
+   "when": "clarity.gate.anima_animus and clarity.gate.jyotish",
+   "set": {
+    "familiar.tier": "yoni",
+    "familiar.unit": "unit(familiar.route, familiar.figure)",
+    "familiar.candidates": "candidates(familiar.unit, birth_time_uncertainty())",
+    "familiar.species": "tables.yoni[familiar.unit.nakshatra].species",
+    "familiar.yoni_sex": "tables.yoni[familiar.unit.nakshatra].sex"
+   },
+   "status": "proposed",
+   "basis": "Unit by route (tables.units): eros -> nakshatra of Venus (anima) or Jupiter (animus), the partner significators; compensatory -> nakshatra of the 7th point, opposite the lagna; present body -> the lagna; classical and default -> the janma nakshatra, the unit of yoni koota. The yoni animals are sourced (Muhurta Chintamani); the choice of unit per route is this design's.",
+   "ref": "select.yoni"
+  },
+  {
+   "when": "familiar.tier == 'yoni' and count(familiar.candidates) > 2",
+   "set": {
+    "familiar.tier": "rashi",
+    "familiar.species": "tables.rashi[familiar.unit.sign].familiar",
+    "familiar.yoni_sex": null,
+    "familiar.candidates": "sign_candidates(familiar.unit, birth_time_uncertainty())"
+   },
+   "status": "proposed",
+   "basis": "When the unit's window spans three or more nakshatras, the sign figure (Brihat Jataka 1.5) is used if the sign is stable; human signs give their lord's vahana.",
+   "ref": "select.rashi"
+  },
+  {
+   "when": "familiar.tier == 'rashi' and count(familiar.candidates) > 2",
+   "set": {
+    "familiar.tier": "western"
+   },
+   "status": "proposed",
+   "basis": "Sign also unstable: fall through to the tropical Sun sign.",
+   "ref": "select.rashi_fail"
+  },
+  {
+   "when": "clarity.gate.anima_animus and (not clarity.gate.jyotish or familiar.tier == 'western') and present('birth.date')",
+   "set": {
+    "familiar.tier": "western",
+    "familiar.unit": "{kind: 'sun_tropical', lon: sun_tropical(birth.date)}",
+    "familiar.species": "tables.western[tropical_sign(familiar.unit.lon)].creature",
+    "familiar.fantastic_form": "tables.western[tropical_sign(familiar.unit.lon)].fantastic_form",
+    "familiar.candidates": "sign_candidates(familiar.unit, 720)",
+    "familiar.yoni_sex": null
+   },
+   "status": "proposed",
+   "basis": "Without Jyotish the tropical Sun sign from the birth date gives the creature (tables.western); the Sun moves about 1 degree a day, so only the day of ingress has two candidates.",
+   "ref": "select.western"
+  },
+  {
+   "when": "clarity.gate.anima_animus and not clarity.gate.jyotish and not present('birth.date')",
+   "set": {
+    "familiar.tier": "lexicon",
+    "familiar.species": "tables.lexicon_sequence[familiar.figure][argmax(familiar.stage_spread)].creature",
+    "familiar.coat": "tables.lexicon_sequence[familiar.figure][argmax(familiar.stage_spread)].coat"
+   },
+   "status": "proposed",
+   "basis": "With no birth date the creature follows the lexicon: for the anima the colour birds (caput_corvi, cauda_pavonis, the white swan, phoenix), for the animus the lion from green to red to winged (green_lion, cw_flying_lion), for both the griffin (dante_griffin, two natures in one).",
+   "ref": "select.lexicon"
+  },
+  {
+   "when": "not clarity.gate.anima_animus and clarity.gate.jyotish",
+   "set": {
+    "familiar.present": true,
+    "familiar.tier": "vahana",
+    "familiar.mode": "single",
+    "familiar.figure": "none",
+    "familiar.species": "tables.vahana[tables.yoni[jyotish.janma_nakshatra].lord].species",
+    "familiar.sex": "none",
+    "familiar.stage_spread": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "familiar.visibility": "0.25 * local('jyotish')"
+   },
+   "status": "proposed",
+   "basis": "With no routing there is no sex to give the yoni, so the familiar is the unsexed mount (vahana) of the janma nakshatra's lord, rough and faint: the creature waiting to be claimed.",
+   "ref": "select.vahana"
+  },
+  {
+   "when": "familiar.tier in ['yoni', 'rashi', 'vahana']",
+   "set": {
+    "familiar.fantastic_form": "fantastic_of(familiar.species, 'jyotish', familiar.sex)"
+   },
+   "status": "sourced",
+   "basis": "Each ordinary creature's fantastic form in the Indian tradition (tables.creatures.*.fantastic_form.jyotish): Uchchaihshravas, Airavata, Agni's ram, Shesha, Yama's dogs, the vyala family, Mushika, Nandi and Kamadhenu, Yama's buffalo, Mriganka, the vanara, Kubera's mongoose, Garuda, Jatayu, Kakabhushundi, makara.",
+   "ref": "fantastic.jyotish"
+  },
+  {
+   "when": "familiar.figure == 'anima'",
+   "set": {
+    "familiar.sex": "female"
+   },
+   "status": "sourced",
+   "basis": "The anima is the feminine figure (anima-animus.md); the familiar is drawn in its sex whatever the subject's sex, so a same-sex routed figure gives a same-sex familiar.",
+   "ref": "sex.anima"
+  },
+  {
+   "when": "familiar.figure == 'animus'",
+   "set": {
+    "familiar.sex": "male"
+   },
+   "status": "sourced",
+   "basis": "The animus is the masculine figure (anima-animus.md).",
+   "ref": "sex.animus"
+  },
+  {
+   "when": "familiar.yoni_sex != null and familiar.sex in ['female', 'male']",
+   "set": {
+    "familiar.concord": "familiar.yoni_sex == familiar.sex ? 1 : 0"
+   },
+   "status": "proposed",
+   "basis": "The nakshatra fixes the species; the figure fixes the sex; the yoni's own sex is kept as concord. A discordant familiar keeps the yoni sex's features at 0.35 (a faint mane on a lioness, short antlers on a doe).",
+   "ref": "sex.concord"
+  },
+  {
+   "when": "familiar.figure == 'both'",
+   "set": {
+    "familiar.mode": "pair",
+    "familiar.sex": "both",
+    "familiar.shift_share": 0.5,
+    "familiar.second": "{species: familiar.species, sex: opposite(familiar.yoni_sex), unit: tables.yoni[familiar.unit.nakshatra].partner}"
+   },
+   "status": "proposed",
+   "basis": "The yoni pairs are male and female of one species in two nakshatras: the syzygy (lexicon syzygy <- figure.operative both). Two creatures circle in opposite directions.",
+   "ref": "mode.pair"
+  },
+  {
+   "when": "anima_animus.figure.divergent == true and familiar.figure in ['anima', 'animus']",
+   "set": {
+    "familiar.mode": "shifting",
+    "familiar.second": "creature_for(opposite(familiar.figure), table('route_by_step', min(anima_animus.figure.divergent_steps)))",
+    "familiar.shift_share": "clamp(0.5 * count(anima_animus.figure.divergent_steps) / count_answering_steps(), 0.15, 0.45)"
+   },
+   "status": "proposed",
+   "basis": "Divergence (anima-animus.md: every step's answer is stored, divergent_steps listed) gives one creature that shifts into the divergent figure's creature, read from the unit of the highest-priority divergent step. Its shifts coincide with the soul's transits and become two creatures during a motion split (motion: div drives p_split and separatio; lexicon separatio, syzygy <- divergent).",
+   "ref": "mode.shifting"
+  },
+  {
+   "when": "familiar.mode == 'none' and familiar.present",
+   "set": {
+    "familiar.mode": "single"
+   },
+   "status": "proposed",
+   "basis": "Default.",
+   "ref": "mode.single"
+  },
+  {
+   "when": "familiar.present",
+   "set": {
+    "familiar.stage_mean": "(1*familiar.stage_spread[0] + 2*familiar.stage_spread[1] + 3*familiar.stage_spread[2] + 4*familiar.stage_spread[3] - 1) / 3",
+    "familiar.fantastic": "familiar.stage_spread[3]"
+   },
+   "status": "proposed",
+   "basis": "Stage 1 rough, 2 animal, 3 bearer, 4 luminous fantastic (tables.stage_constructions), blended by the spread; the module stores the stage as a spread so movement shows (anima-animus.md).",
+   "ref": "stage"
+  },
+  {
+   "when": "familiar.unit.sign == 'Makara' and familiar.species not in ['crocodile']",
+   "set": {
+    "familiar.hybrid": "makara"
+   },
+   "status": "sourced",
+   "basis": "Makara is the sea-creature sign, deer-faced with a crocodile's body (Brihat Jataka 1.5); a creature read there grows the makara's fish tail and fins. Strength 0.6 + 0.4 x fantastic is proposed.",
+   "ref": "hybrid.makara"
+  },
+  {
+   "when": "present('familiar.unit.sign')",
+   "set": {
+    "familiar.habitat": "habitat(familiar.unit.sign, familiar.unit.sign_deg)",
+    "familiar.operation": "tables.rashi[familiar.unit.sign].western_operation"
+   },
+   "status": "proposed",
+   "basis": "Sign classes (biped, quadruped, watery, insect; Dhanu and Makara split at 15 degrees) are sourced (Brihat Jataka ch. 1, BPHS ch. 4); using them as the creature's floor behaviour is proposed. The twelve processes by sign follow Pernety (recall).",
+   "ref": "habitat"
+  },
+  {
+   "when": "form.surface.id in ['nigredo', 'viriditas', 'cauda_pavonis', 'albedo', 'citrinitas', 'rubedo']",
+   "set": {
+    "familiar.coat": "form.surface.id"
+   },
+   "status": "proposed",
+   "basis": "The familiar wears the soul's colour stage as its coat, after the alchemical birds of each colour (raven, swan, peacock, phoenix) and the Chymical Wedding's bird whose feathers go black, white, many-coloured (lexicon cw_bird).",
+   "ref": "coat"
+  },
+  {
+   "when": "familiar.face == 'negative'",
+   "set": {
+    "familiar.menace": 1,
+    "familiar.enemy_feature": "tables.creatures[familiar.species].enemy_yoni"
+   },
+   "status": "proposed",
+   "basis": "Negative face: the same creature in its menacing aspect (tables.creatures.*.negative_face, Puranic demon forms where the tradition gives them), growing one part of its enemy yoni (enmities sourced: Muhurta Chintamani).",
+   "ref": "face.negative"
+  },
+  {
+   "when": "familiar.face == 'positive'",
+   "set": {
+    "familiar.menace": 0
+   },
+   "status": "sourced",
+   "basis": "anima-animus.md records the positive or negative face per figure.",
+   "ref": "face.positive"
+  },
+  {
+   "when": "present('anima_animus.polarity.self')",
+   "set": {
+    "familiar.dimorphism": "0.4 + 0.6 * abs(2 * norm('anima_animus.polarity.self') - 1)"
+   },
+   "status": "proposed",
+   "basis": "Jung, CW 6: the soul compensates the conscious attitude in degree; a strongly polarised attitude gives a strongly sexed figure.",
+   "ref": "dimorphism"
+  },
+  {
+   "when": "present('anima_animus.type.inferior')",
+   "set": {
+    "familiar.carrier": "anima_animus.type.inferior",
+    "familiar.element": "tables.carriers[anima_animus.type.inferior].element",
+    "familiar.gaze": "tables.carriers[anima_animus.type.inferior].gaze",
+    "familiar.sureness": "0.3 + 0.7 * norm('anima_animus.type.' + anima_animus.type.inferior)"
+   },
+   "status": "proposed",
+   "basis": "The inferior function carries the anima/animus (Beebe; anima-animus.md); its score shows how developed the carrier is. The element per function follows the Jungian astrological convention (sensation earth, thinking air, intuition fire, feeling water; recall).",
+   "ref": "carrier"
+  },
+  {
+   "when": "familiar.face == 'negative'",
+   "set": {
+    "familiar.response": "mirror"
+   },
+   "status": "proposed",
+   "basis": "A negative figure possesses rather than compensates: anima moods and animus opinions (Jung, CW 9ii; recall). It mirrors and amplifies the soul's state.",
+   "ref": "response.mirror"
+  },
+  {
+   "when": "familiar.face != 'negative'",
+   "set": {
+    "familiar.response": "compensate"
+   },
+   "status": "sourced",
+   "basis": "The figure exists to compensate the conscious attitude (anima-animus.md; CW 9ii).",
+   "ref": "response.compensate"
+  },
+  {
+   "when": "familiar.species in tables.vahana_species[jyotish.mahadasha]",
+   "set": {
+    "familiar.lord": "jyotish.mahadasha",
+    "familiar.lord_bond": 1
+   },
+   "status": "proposed",
+   "basis": "The creature is the running mahadasha lord's mount: it carries the lord's glow (sky.graha.<lord>.glow_colour) on its rim and turns toward the lord's place on the dome at dasha boundaries.",
+   "ref": "lord.md"
+  },
+  {
+   "when": "familiar.lord_bond == 0 and familiar.species in tables.vahana_species[jyotish.antardasha]",
+   "set": {
+    "familiar.lord": "jyotish.antardasha",
+    "familiar.lord_bond": 0.5
+   },
+   "status": "proposed",
+   "basis": "As above for the antardasha lord, at half strength.",
+   "ref": "lord.ad"
+  },
+  {
+   "when": "familiar.present",
+   "set": {
+    "familiar.scale": "clamp(tables.size[tables.creatures[familiar.species].size_class] * (0.85 + 0.3 * familiar.stage_mean) * (familiar.fantastic >= 0.5 ? 1.15 : 1), 0.3, 1.3)",
+    "familiar.distance": "1.1 + 2.4 * clamp(abs(norm('anima_animus.polarity.gap')) / 0.3, 0, 1)",
+    "familiar.home_theta": "sky.frame.theta(familiar.unit.lon)",
+    "familiar.home_dir": "horizontal(sky.frame.position(familiar.unit.lon, 0))"
+   },
+   "status": "proposed",
+   "basis": "The self-observer gap is the projection signal (anima-animus.md; lexicon projection_alchemical <- gap large, coniunctio <- gap small): a small gap keeps the familiar close, a large one sends it out. It keeps to the side of the soul where its chart point stands on the dome.",
+   "ref": "place"
+  },
+  {
+   "when": "abs(norm('anima_animus.polarity.gap')) >= 0.3",
+   "set": {
+    "familiar.behaviour": "afar",
+    "familiar.distance": 6,
+    "familiar.home_dir": "sky.frame.position(familiar.unit.lon, 0)"
+   },
+   "status": "proposed",
+   "basis": "Large gap: the figure is projected outward; the familiar stands out in the sky at its own nakshatra, in front of the dome.",
+   "ref": "behaviour.afar"
+  },
+  {
+   "when": "familiar.behaviour != 'afar' and familiar.face == 'negative' and familiar.stage_spread[0] >= 0.4",
+   "set": {
+    "familiar.behaviour": "blocking"
+   },
+   "status": "proposed",
+   "basis": "Dante's beasts turn him back from the hill (lexicon dante_three_beasts): a negative, rough familiar stands ahead of the soul on its track and faces it.",
+   "ref": "behaviour.blocking"
+  },
+  {
+   "when": "familiar.behaviour not in ['afar', 'blocking'] and familiar.face == 'negative'",
+   "set": {
+    "familiar.behaviour": "stalking"
+   },
+   "status": "proposed",
+   "basis": "Menacing aspect.",
+   "ref": "behaviour.stalking"
+  },
+  {
+   "when": "familiar.behaviour == 'circling' and familiar.face == 'positive' and argmax(familiar.stage_spread) == 2",
+   "set": {
+    "familiar.behaviour": "guarding",
+    "familiar.gaze": "viewer"
+   },
+   "status": "proposed",
+   "basis": "Stage 3 is the bearer: like Nandi before the shrine and the yali at the gate, it stands before the soul facing outward.",
+   "ref": "behaviour.guarding"
+  },
+  {
+   "when": "familiar.behaviour == 'circling' and familiar.face == 'positive' and tables.carriers[familiar.carrier].orientation == 'introverted'",
+   "set": {
+    "familiar.behaviour": "abs(familiar.home_theta - 180) > 90 ? 'behind' : 'facing'"
+   },
+   "status": "proposed",
+   "basis": "Introverted carrier: it keeps still at its home point; behind the soul when its chart point is on the far half of the dome, in front of the soul facing it when on the near half.",
+   "ref": "behaviour.still"
+  },
+  {
+   "when": "familiar.present",
+   "set": {
+    "familiar.attention": "familiar.face == 'negative' ? 0.9 : (familiar.face == 'positive' ? 0.5 + 0.5 * familiar.stage_mean : 0.6)"
+   },
+   "status": "proposed",
+   "basis": "A developed positive figure attends more steadily; a negative one fixates.",
+   "ref": "attention"
+  },
+  {
+   "when": "familiar.present",
+   "set": {
+    "familiar.clarity": "clarity.gate.anima_animus ? 0.5 * (local('anima_animus') + local('jyotish')) : 0.25 * local('jyotish')",
+    "familiar.resolution": "0.15 + 0.85 * familiar.clarity",
+    "familiar.visibility": "clarity.gate.anima_animus ? 0.3 + 0.7 * familiar.clarity : 0.25 * local('jyotish')",
+    "familiar.triangle_budget": "round(mesh_triangles(familiar) * tables.lod_factor[clarity.geometry_lod - 1])"
+   },
+   "status": "proposed",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses).",
+   "ref": "clarity"
+  },
+  {
+   "when": "familiar.present",
+   "set": {
+    "familiar.colour": "familiar.coat != null ? tables.coats[familiar.coat].colour : (familiar.fantastic >= 0.5 ? tables.creatures[familiar.fantastic_form].colour : tables.creatures[familiar.species].colour)",
+    "familiar.symbol": "familiar.fantastic >= 0.5 ? familiar.fantastic_form : familiar.species",
+    "familiar.lexicon_id": "tables.creatures[familiar.symbol].lexicon"
+   },
+   "status": "proposed",
+   "basis": "Colour and id handed to style.",
+   "ref": "colour"
+  },
+  {
+   "when": "frame: familiar.response == 'compensate' and (motion.phase in ['snapback', 'collapse'] or motion.pain_inst >= 0.6 or motion.style == 'solutio')",
+   "set": {
+    "familiar.frame.behaviour": "steadying",
+    "familiar.frame.position": "soul + 0.6 * (familiar.scale + 1) * dir_to_familiar",
+    "familiar.frame.pose": "stand"
+   },
+   "status": "proposed",
+   "basis": "When the soul melts, fails or collapses, the compensating figure comes to it and holds still against it, the fixed point (its own tremor 0).",
+   "ref": "frame.steady"
+  },
+  {
+   "when": "frame: familiar.response == 'mirror' and (motion.phase in ['snapback', 'collapse'] or motion.pain_inst >= 0.6)",
+   "set": {
+    "familiar.frame.behaviour": "pouncing then retreating",
+    "familiar.frame.position": "closes to 0.8 x familiar.distance, orbit speed x 1.5; at collapse start it lunges to 0.7 radius and draws back over 1 s"
+   },
+   "status": "proposed",
+   "basis": "The negative figure preys on the soul's weakness.",
+   "ref": "frame.prey"
+  },
+  {
+   "when": "frame: motion.settle >= 0.5 and familiar.face != 'negative'",
+   "set": {
+    "familiar.frame.behaviour": "familiar.element == 'air' or has_wings(familiar.symbol) ? 'perched' : 'resting'",
+    "familiar.frame.pose": "couchant / perch",
+    "breath_period_s": "motion.breath_period_s, in phase with the soul"
+   },
+   "status": "proposed",
+   "basis": "Secure rest (motion.settle): it lies down at the soul's feet or perches on it and breathes with it.",
+   "ref": "frame.rest"
+  },
+  {
+   "when": "frame: motion.flare_env > 0.3",
+   "set": {
+    "familiar.frame.pose": "familiar.response == 'compensate' ? 'crouch' : 'rear'",
+    "familiar.frame.position": "compensate: steps back 0.2 radius; mirror: rises 0.1 radius toward the soul",
+    "spikes": "mirror: 0.6 * motion.spike_amp on its own surface",
+    "tint": "compensate: toward #cfe6ff by 0.5 * motion.heat; mirror: toward the soul's heat colour by motion.heat"
+   },
+   "status": "proposed",
+   "basis": "A flare of anger: the compensating familiar cools and gives ground; the mirroring one flares with it.",
+   "ref": "frame.flare"
+  },
+  {
+   "when": "frame: always",
+   "set": {
+    "familiar.frame.valence": "familiar.response == 'compensate' ? clamp(-0.5 * motion.emotion.valence + 0.2, -1, 1) : motion.emotion.valence",
+    "familiar.frame.arousal": "familiar.response == 'compensate' ? clamp(0.6 - 0.5 * (motion.emotion.arousal - 0.4), 0, 1) : clamp(1.3 * motion.emotion.arousal, 0, 1)",
+    "familiar.frame.dominance": "familiar.response == 'compensate' ? -0.6 * motion.emotion.dominance : motion.emotion.dominance"
+   },
+   "status": "proposed",
+   "basis": "Compensation opposes the soul's expressed emotion (calm against agitation, liveliness against flatness, yielding against dominance, protective swell against submission); a negative figure mirrors and amplifies it. Valence carries the head and tail; arousal sets gait tempo and orbit speed (0.03 + 0.12 x arousal revolutions per second); dominance swells the creature by up to 10% and moves it toward the soul.",
+   "ref": "frame.emotion"
+  },
+  {
+   "when": "frame: always",
+   "set": {
+    "familiar.frame.definition": "min(familiar.clarity, motion.definition + 0.1)",
+    "familiar.frame.resonance": "max visibility in motion.ghosts with source 'operative figure'"
+   },
+   "status": "proposed",
+   "basis": "It condenses with the soul (motion.definition) and never runs far ahead of it; when the soul's own ghost of the figure shows, the familiar lights up and turns its gaze to it: they are the same figure.",
+   "ref": "frame.definition"
+  },
+  {
+   "when": "frame: familiar.mode == 'shifting'",
+   "set": {
+    "familiar.frame.form_mix": "rises to 1 during a motion transit with probability familiar.shift_share and falls back at the next transit",
+    "familiar.frame.split": "motion.phase == 'split'"
+   },
+   "status": "proposed",
+   "basis": "The familiar changes creature when the soul changes form; in a split both creatures stand, one beside each partial form.",
+   "ref": "frame.shift"
+  },
+  {
+   "when": "frame: always",
+   "set": {
+    "footfall": "gait phase locked to motion.pulse_phase (quadrupeds at 0 and 0.5, bipeds and birds at 0)",
+    "stumble": "a missed step with probability 0.15 x (1 - familiar.sureness) per stride"
+   },
+   "status": "proposed",
+   "basis": "Rhythm comes from motion; the carrier's development sets how sure the gait is.",
+   "ref": "frame.gait"
+  },
+  {
+   "when": "frame: familiar.lord_bond > 0 and motion.period_boundary > 0.5",
+   "set": {
+    "familiar.frame.heading": "toward sky.frame.position(jyotish.positions.<familiar.lord>.lon, 0)"
+   },
+   "status": "proposed",
+   "basis": "At a dasha boundary the lord's mount turns to its lord.",
+   "ref": "frame.lord"
+  }
+ ],
+ "tables": {
+  "yoni": {
+   "Ashwini": {
+    "index": 0,
+    "span_deg": [
+     0.0,
+     13.3333
+    ],
+    "lord": "Ketu",
+    "yoni": "ashva",
+    "species": "horse",
+    "sex": "male",
+    "partner": "Shatabhisha",
+    "enemy": "buffalo",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Bharani": {
+    "index": 1,
+    "span_deg": [
+     13.3333,
+     26.6667
+    ],
+    "lord": "Venus",
+    "yoni": "gaja",
+    "species": "elephant",
+    "sex": "male",
+    "partner": "Revati",
+    "enemy": "lion",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Krittika": {
+    "index": 2,
+    "span_deg": [
+     26.6667,
+     40.0
+    ],
+    "lord": "Sun",
+    "yoni": "mesha (ram / ewe; aja, goat, in some lists)",
+    "species": "ram",
+    "sex": "female",
+    "partner": "Pushya",
+    "enemy": "monkey",
+    "note": "The animal is given as sheep (mesha) in most lists, goat (aja) in some.",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Rohini": {
+    "index": 3,
+    "span_deg": [
+     40.0,
+     53.3333
+    ],
+    "lord": "Moon",
+    "yoni": "sarpa",
+    "species": "serpent",
+    "sex": "male",
+    "partner": "Mrigashira",
+    "enemy": "mongoose",
+    "note": "A minority of tables swap the sexes of the Rohini / Mrigashira serpents.",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Mrigashira": {
+    "index": 4,
+    "span_deg": [
+     53.3333,
+     66.6667
+    ],
+    "lord": "Mars",
+    "yoni": "sarpa",
+    "species": "serpent",
+    "sex": "female",
+    "partner": "Rohini",
+    "enemy": "mongoose",
+    "note": "A minority of tables swap the sexes of the Rohini / Mrigashira serpents.",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Ardra": {
+    "index": 5,
+    "span_deg": [
+     66.6667,
+     80.0
+    ],
+    "lord": "Rahu",
+    "yoni": "shvan",
+    "species": "dog",
+    "sex": "female",
+    "partner": "Mula",
+    "enemy": "deer",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Punarvasu": {
+    "index": 6,
+    "span_deg": [
+     80.0,
+     93.3333
+    ],
+    "lord": "Jupiter",
+    "yoni": "marjara",
+    "species": "cat",
+    "sex": "female",
+    "partner": "Ashlesha",
+    "enemy": "rat",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Pushya": {
+    "index": 7,
+    "span_deg": [
+     93.3333,
+     106.6667
+    ],
+    "lord": "Saturn",
+    "yoni": "mesha (ram / ewe; aja, goat, in some lists)",
+    "species": "ram",
+    "sex": "male",
+    "partner": "Krittika",
+    "enemy": "monkey",
+    "note": "The animal is given as sheep (mesha) in most lists, goat (aja) in some.",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Ashlesha": {
+    "index": 8,
+    "span_deg": [
+     106.6667,
+     120.0
+    ],
+    "lord": "Mercury",
+    "yoni": "marjara",
+    "species": "cat",
+    "sex": "male",
+    "partner": "Punarvasu",
+    "enemy": "rat",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Magha": {
+    "index": 9,
+    "span_deg": [
+     120.0,
+     133.3333
+    ],
+    "lord": "Ketu",
+    "yoni": "mushaka",
+    "species": "rat",
+    "sex": "male",
+    "partner": "PurvaPhalguni",
+    "enemy": "cat",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "PurvaPhalguni": {
+    "index": 10,
+    "span_deg": [
+     133.3333,
+     146.6667
+    ],
+    "lord": "Venus",
+    "yoni": "mushaka",
+    "species": "rat",
+    "sex": "female",
+    "partner": "Magha",
+    "enemy": "cat",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "UttaraPhalguni": {
+    "index": 11,
+    "span_deg": [
+     146.6667,
+     160.0
+    ],
+    "lord": "Sun",
+    "yoni": "go (bull / cow)",
+    "species": "cow",
+    "sex": "male",
+    "partner": "UttaraBhadrapada",
+    "enemy": "tiger",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Hasta": {
+    "index": 12,
+    "span_deg": [
+     160.0,
+     173.3333
+    ],
+    "lord": "Moon",
+    "yoni": "mahisha",
+    "species": "buffalo",
+    "sex": "female",
+    "partner": "Swati",
+    "enemy": "horse",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Chitra": {
+    "index": 13,
+    "span_deg": [
+     173.3333,
+     186.6667
+    ],
+    "lord": "Mars",
+    "yoni": "vyaghra",
+    "species": "tiger",
+    "sex": "female",
+    "partner": "Vishakha",
+    "enemy": "cow",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Swati": {
+    "index": 14,
+    "span_deg": [
+     186.6667,
+     200.0
+    ],
+    "lord": "Rahu",
+    "yoni": "mahisha",
+    "species": "buffalo",
+    "sex": "male",
+    "partner": "Hasta",
+    "enemy": "horse",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Vishakha": {
+    "index": 15,
+    "span_deg": [
+     200.0,
+     213.3333
+    ],
+    "lord": "Jupiter",
+    "yoni": "vyaghra",
+    "species": "tiger",
+    "sex": "male",
+    "partner": "Chitra",
+    "enemy": "cow",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Anuradha": {
+    "index": 16,
+    "span_deg": [
+     213.3333,
+     226.6667
+    ],
+    "lord": "Saturn",
+    "yoni": "mriga (deer; shasha, hare, in some lists)",
+    "species": "deer",
+    "sex": "female",
+    "partner": "Jyeshtha",
+    "enemy": "dog",
+    "note": "Deer (mriga) in most lists; hare (shasha) in some.",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Jyeshtha": {
+    "index": 17,
+    "span_deg": [
+     226.6667,
+     240.0
+    ],
+    "lord": "Mercury",
+    "yoni": "mriga (deer; shasha, hare, in some lists)",
+    "species": "deer",
+    "sex": "male",
+    "partner": "Anuradha",
+    "enemy": "dog",
+    "note": "Deer (mriga) in most lists; hare (shasha) in some.",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Mula": {
+    "index": 18,
+    "span_deg": [
+     240.0,
+     253.3333
+    ],
+    "lord": "Ketu",
+    "yoni": "shvan",
+    "species": "dog",
+    "sex": "male",
+    "partner": "Ardra",
+    "enemy": "deer",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "PurvaAshadha": {
+    "index": 19,
+    "span_deg": [
+     253.3333,
+     266.6667
+    ],
+    "lord": "Venus",
+    "yoni": "vanara",
+    "species": "monkey",
+    "sex": "male",
+    "partner": "Shravana",
+    "enemy": "ram",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "UttaraAshadha": {
+    "index": 20,
+    "span_deg": [
+     266.6667,
+     280.0
+    ],
+    "lord": "Sun",
+    "yoni": "nakula",
+    "species": "mongoose",
+    "sex": "male",
+    "partner": "Abhijit (28-nakshatra scheme)",
+    "enemy": "serpent",
+    "note": "The mongoose has no partner among the 27; in the 28-nakshatra scheme Abhijit carries the other sex. Tables differ on Uttara Ashadha's sex (male in most, female in some).",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Shravana": {
+    "index": 21,
+    "span_deg": [
+     280.0,
+     293.3333
+    ],
+    "lord": "Moon",
+    "yoni": "vanara",
+    "species": "monkey",
+    "sex": "female",
+    "partner": "PurvaAshadha",
+    "enemy": "ram",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Dhanishta": {
+    "index": 22,
+    "span_deg": [
+     293.3333,
+     306.6667
+    ],
+    "lord": "Mars",
+    "yoni": "simha",
+    "species": "lion",
+    "sex": "female",
+    "partner": "PurvaBhadrapada",
+    "enemy": "elephant",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Shatabhisha": {
+    "index": 23,
+    "span_deg": [
+     306.6667,
+     320.0
+    ],
+    "lord": "Rahu",
+    "yoni": "ashva",
+    "species": "horse",
+    "sex": "female",
+    "partner": "Ashwini",
+    "enemy": "buffalo",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "PurvaBhadrapada": {
+    "index": 24,
+    "span_deg": [
+     320.0,
+     333.3333
+    ],
+    "lord": "Jupiter",
+    "yoni": "simha",
+    "species": "lion",
+    "sex": "male",
+    "partner": "Dhanishta",
+    "enemy": "elephant",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "UttaraBhadrapada": {
+    "index": 25,
+    "span_deg": [
+     333.3333,
+     346.6667
+    ],
+    "lord": "Saturn",
+    "yoni": "go (bull / cow)",
+    "species": "cow",
+    "sex": "female",
+    "partner": "UttaraPhalguni",
+    "enemy": "tiger",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Revati": {
+    "index": 26,
+    "span_deg": [
+     346.6667,
+     360.0
+    ],
+    "lord": "Mercury",
+    "yoni": "gaja",
+    "species": "elephant",
+    "sex": "female",
+    "partner": "Bharani",
+    "enemy": "lion",
+    "note": "",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Narada Samhita",
+      "locator": "marriage chapter, yoni koota",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   }
+  },
+  "vahana": {
+   "Sun": {
+    "vahana": "chariot drawn by seven horses (saptashva), Aruna as charioteer",
+    "species": "horse",
+    "variants": [
+     "a single-wheeled chariot with seven horses named for the seven metres (Vishnu Purana)"
+    ],
+    "sources": [
+     {
+      "work": "Rig Veda",
+      "locator": "1.50.8-9 (the seven bay mares draw Surya)",
+      "access": "recall"
+     },
+     {
+      "work": "Vishnu Purana",
+      "locator": "II.12 (the chariots and horses of the planets)",
+      "access": "recall"
+     },
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Moon": {
+    "vahana": "antelope (mriga)",
+    "species": "deer",
+    "variants": [
+     "chariot of ten white horses (Vishnu Purana)"
+    ],
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Vishnu Purana",
+      "locator": "II.12 (the chariots and horses of the planets)",
+      "access": "recall"
+     },
+     {
+      "work": "Chandra's epithets Mriganka, Shashanka ('deer-marked', 'hare-marked')",
+      "locator": "the animal in the Moon",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Mars": {
+    "vahana": "ram (mesha)",
+    "species": "ram",
+    "variants": [
+     "goat",
+     "chariot of eight red horses (Vishnu Purana)"
+    ],
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Vishnu Purana",
+      "locator": "II.12 (the chariots and horses of the planets)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Mercury": {
+    "vahana": "lion (simha)",
+    "species": "lion",
+    "variants": [
+     "horse",
+     "chariot of eight wind-coloured horses (Vishnu Purana)"
+    ],
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Vishnu Purana",
+      "locator": "II.12 (the chariots and horses of the planets)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Jupiter": {
+    "vahana": "elephant (gaja)",
+    "species": "elephant",
+    "variants": [
+     "chariot of eight pale horses (Vishnu Purana)"
+    ],
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Vishnu Purana",
+      "locator": "II.12 (the chariots and horses of the planets)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Venus": {
+    "vahana": "horse (white)",
+    "species": "horse",
+    "variants": [
+     "crocodile (makara)",
+     "chariot of horses born of the earth (Vishnu Purana)"
+    ],
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Vishnu Purana",
+      "locator": "II.12 (the chariots and horses of the planets)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Saturn": {
+    "vahana": "crow (kaka)",
+    "species": "crow",
+    "variants": [
+     "vulture (gridhra)",
+     "buffalo",
+     "iron chariot with piebald horses (Vishnu Purana)"
+    ],
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Vishnu Purana",
+      "locator": "II.12 (the chariots and horses of the planets)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Rahu": {
+    "vahana": "lion (simha), dark",
+    "species": "lion",
+    "variants": [
+     "tiger",
+     "chariot of eight black horses (Vishnu Purana)"
+    ],
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Vishnu Purana",
+      "locator": "II.12 (the chariots and horses of the planets)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Ketu": {
+    "vahana": "vulture (gridhra)",
+    "species": "vulture",
+    "variants": [
+     "eagle",
+     "chariot of eight smoke-coloured horses (Vishnu Purana)"
+    ],
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Vishnu Purana",
+      "locator": "II.12 (the chariots and horses of the planets)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   }
+  },
+  "rashi": {
+   "Mesha": {
+    "index": 0,
+    "start_lon": 0,
+    "figure": "a ram",
+    "class": "chatushpada (quadruped)",
+    "lord": "Mars",
+    "creature": "ram",
+    "familiar": "ram",
+    "familiar_basis": "the sign's own figure",
+    "habitat": "ground",
+    "western_operation": "calcinatio",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Vrishabha": {
+    "index": 1,
+    "start_lon": 30,
+    "figure": "a bull",
+    "class": "chatushpada (quadruped)",
+    "lord": "Venus",
+    "creature": "cow",
+    "familiar": "cow",
+    "familiar_basis": "the sign's own figure",
+    "habitat": "ground",
+    "western_operation": "coagulatio",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Mithuna": {
+    "index": 2,
+    "start_lon": 60,
+    "figure": "a man and a woman, holding a mace and a lute",
+    "class": "dvipada (biped)",
+    "lord": "Mercury",
+    "creature": null,
+    "familiar": "lion",
+    "familiar_basis": "human figure: the vahana of the sign lord Mercury",
+    "habitat": "upright",
+    "western_operation": "fixation",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "proposed"
+   },
+   "Karka": {
+    "index": 3,
+    "start_lon": 90,
+    "figure": "a crab",
+    "class": "jalachara (watery); keeta (insect) in some lists",
+    "lord": "Moon",
+    "creature": "crab",
+    "familiar": "crab",
+    "familiar_basis": "the sign's own figure",
+    "habitat": "water",
+    "western_operation": "solutio",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Simha": {
+    "index": 4,
+    "start_lon": 120,
+    "figure": "a lion",
+    "class": "chatushpada (quadruped)",
+    "lord": "Sun",
+    "creature": "lion",
+    "familiar": "lion",
+    "familiar_basis": "the sign's own figure",
+    "habitat": "ground",
+    "western_operation": "digestion",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Kanya": {
+    "index": 5,
+    "start_lon": 150,
+    "figure": "a maiden in a boat, holding grain and a lamp",
+    "class": "dvipada (biped)",
+    "lord": "Mercury",
+    "creature": null,
+    "familiar": "lion",
+    "familiar_basis": "human figure: the vahana of the sign lord Mercury",
+    "habitat": "upright",
+    "western_operation": "distillatio",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "proposed"
+   },
+   "Tula": {
+    "index": 6,
+    "start_lon": 180,
+    "figure": "a man holding a balance",
+    "class": "dvipada (biped)",
+    "lord": "Venus",
+    "creature": null,
+    "familiar": "horse",
+    "familiar_basis": "human figure: the vahana of the sign lord Venus",
+    "habitat": "upright",
+    "western_operation": "sublimatio",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "proposed"
+   },
+   "Vrischika": {
+    "index": 7,
+    "start_lon": 210,
+    "figure": "a scorpion",
+    "class": "keeta (insect)",
+    "lord": "Mars",
+    "creature": "scorpion",
+    "familiar": "scorpion",
+    "familiar_basis": "the sign's own figure",
+    "habitat": "burrow",
+    "western_operation": "separatio",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Dhanu": {
+    "index": 8,
+    "start_lon": 240,
+    "figure": "a man with a bow whose hind part is a horse",
+    "class": "first half dvipada, second half chatushpada",
+    "lord": "Jupiter",
+    "creature": "horse",
+    "familiar": "horse",
+    "familiar_basis": "the sign's own figure",
+    "habitat": [
+     "upright",
+     "ground"
+    ],
+    "western_operation": "ceration",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Makara": {
+    "index": 9,
+    "start_lon": 270,
+    "figure": "a deer-faced crocodile (mrigasya), a sea-creature",
+    "class": "first half chatushpada, second half jalachara",
+    "lord": "Saturn",
+    "creature": "makara",
+    "familiar": "makara",
+    "familiar_basis": "the sign's own figure",
+    "habitat": [
+     "ground",
+     "water"
+    ],
+    "western_operation": "fermentatio",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Kumbha": {
+    "index": 10,
+    "start_lon": 300,
+    "figure": "a man carrying an empty pot on his shoulder",
+    "class": "dvipada (biped)",
+    "lord": "Saturn",
+    "creature": null,
+    "familiar": "crow",
+    "familiar_basis": "human figure: the vahana of the sign lord Saturn",
+    "habitat": "upright",
+    "western_operation": "multiplicatio",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "proposed"
+   },
+   "Meena": {
+    "index": 11,
+    "start_lon": 330,
+    "figure": "two fish, head to tail",
+    "class": "jalachara (watery)",
+    "lord": "Jupiter",
+    "creature": "fish",
+    "familiar": "fish",
+    "familiar_basis": "the sign's own figure",
+    "habitat": "water",
+    "western_operation": "projectio",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Brihat Parashara Hora Shastra",
+      "locator": "ch. 4 (rashi forms and classes)",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   }
+  },
+  "western": {
+   "Aries": {
+    "start_lon_tropical": 0,
+    "figure": "ram",
+    "creature": "ram",
+    "fantastic_form": "golden_ram",
+    "alchemical_process": "calcination",
+    "lexicon_operation": "calcinatio",
+    "basis": "Aries is the ram of the Golden Fleece (Hyginus II.20); the Chymical Wedding's guests receive the Fleece with the flying lion (lexicon cw_golden_fleece).",
+    "sources": [
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Apollonius, Argonautica; Hyginus II.20",
+      "locator": "the golden ram (Chrysomallos) and its fleece",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Taurus": {
+    "start_lon_tropical": 30,
+    "figure": "bull",
+    "creature": "cow",
+    "fantastic_form": "winged_bull",
+    "alchemical_process": "congelation",
+    "lexicon_operation": "coagulatio",
+    "basis": "The ox of the four living creatures, winged; later set on the fixed sign Taurus.",
+    "sources": [
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Ezekiel 1:10; Revelation 4:7",
+      "locator": "the four living creatures (man, lion, ox, eagle), later set on the fixed signs",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Gemini": {
+    "start_lon_tropical": 60,
+    "figure": "twins",
+    "creature": "swan",
+    "fantastic_form": "double_swan",
+    "alchemical_process": "fixation",
+    "lexicon_operation": null,
+    "basis": "The Dioscuri hatched from Leda's egg after Zeus came to her as a swan (Hyginus, Fabulae 77); the white swan is the alchemists' bird of the whitening.",
+    "sources": [
+     {
+      "work": "Hyginus, Fabulae",
+      "locator": "77 (Leda and the swan; the Dioscuri)",
+      "access": "recall"
+     },
+     {
+      "work": "Alchemical colour birds (Splendor Solis; Mylius, Philosophia Reformata; read by Jung, CW 12 and CW 14)",
+      "locator": "raven (black), swan or dove (white), peacock (many colours), phoenix (red)",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "proposed"
+   },
+   "Cancer": {
+    "start_lon_tropical": 90,
+    "figure": "crab",
+    "creature": "crab",
+    "fantastic_form": "lunar_crab",
+    "alchemical_process": "dissolution",
+    "lexicon_operation": "solutio",
+    "basis": "Hera's crab Karkinos (Hyginus II.23); the sign of the Moon.",
+    "sources": [
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Leo": {
+    "start_lon_tropical": 120,
+    "figure": "lion",
+    "creature": "lion",
+    "fantastic_form": "flying_lion",
+    "alchemical_process": "digestion",
+    "lexicon_operation": null,
+    "basis": "The Nemean lion (Hyginus II.24); the alchemists' green lion and red lion; the Chymical Wedding's flying lion.",
+    "sources": [
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Rosarium Philosophorum (1550)",
+      "locator": "the green lion devouring the sun",
+      "access": "recall"
+     },
+     {
+      "work": "The Chymical Wedding of Christian Rosenkreutz (1616)",
+      "locator": "the flying lion with the Golden Fleece; the bird hatched from the egg",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Virgo": {
+    "start_lon_tropical": 150,
+    "figure": "maiden",
+    "creature": "deer",
+    "fantastic_form": "unicorn",
+    "alchemical_process": "distillation",
+    "lexicon_operation": "distillatio",
+    "basis": "The unicorn is caught only in a virgin's lap (Physiologus), Jung's 'paradigm of the unicorn'; Lambspring's forest holds the deer and the unicorn together.",
+    "sources": [
+     {
+      "work": "Physiologus",
+      "locator": "the unicorn caught in a virgin's lap",
+      "access": "recall"
+     },
+     {
+      "work": "Jung, Psychology and Alchemy (CW 12)",
+      "locator": "Part III, 'The paradigm of the unicorn'",
+      "access": "recall"
+     },
+     {
+      "work": "The Book of Lambspring (Musaeum Hermeticum, 1625)",
+      "locator": "figure 3: the deer and the unicorn in the forest",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "proposed"
+   },
+   "Libra": {
+    "start_lon_tropical": 180,
+    "figure": "scales",
+    "creature": "dove",
+    "fantastic_form": "peacock",
+    "alchemical_process": "sublimation",
+    "lexicon_operation": "sublimatio",
+    "basis": "Libra is Venus's sign; the dove is Venus's bird; the peacock fills the flask under Venus in Splendor Solis (lexicon cauda_pavonis, planet_venus).",
+    "sources": [
+     {
+      "work": "Alchemical colour birds (Splendor Solis; Mylius, Philosophia Reformata; read by Jung, CW 12 and CW 14)",
+      "locator": "raven (black), swan or dove (white), peacock (many colours), phoenix (red)",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "proposed"
+   },
+   "Scorpio": {
+    "start_lon_tropical": 210,
+    "figure": "scorpion",
+    "creature": "scorpion",
+    "fantastic_form": "phoenix",
+    "alchemical_process": "separation",
+    "lexicon_operation": "separatio",
+    "basis": "The eagle of the four living creatures stands on Scorpio's fixed quarter; later lore gives the sign three forms, scorpion, eagle and phoenix.",
+    "sources": [
+     {
+      "work": "Ezekiel 1:10; Revelation 4:7",
+      "locator": "the four living creatures (man, lion, ox, eagle), later set on the fixed signs",
+      "access": "recall"
+     },
+     {
+      "work": "Alchemical colour birds (Splendor Solis; Mylius, Philosophia Reformata; read by Jung, CW 12 and CW 14)",
+      "locator": "raven (black), swan or dove (white), peacock (many colours), phoenix (red)",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Sagittarius": {
+    "start_lon_tropical": 240,
+    "figure": "archer",
+    "creature": "horse",
+    "fantastic_form": "centaur",
+    "alchemical_process": "ceration",
+    "lexicon_operation": null,
+    "basis": "Most authors make the archer a centaur; Eratosthenes makes him Crotus the satyr (Hyginus II.27 reports both).",
+    "sources": [
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Eratosthenes (pseudo-), Catasterismi",
+      "locator": "28 (Sagittarius as Crotus the satyr, not a centaur)",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "proposed"
+   },
+   "Capricorn": {
+    "start_lon_tropical": 270,
+    "figure": "sea-goat",
+    "creature": "goat",
+    "fantastic_form": "sea_goat",
+    "alchemical_process": "fermentation",
+    "lexicon_operation": "fermentatio",
+    "basis": "The Babylonian goat-fish; Pan / Aegipan turning half-fish as he leapt into the Nile (Hyginus II.28).",
+    "sources": [
+     {
+      "work": "Babylonian star lore (MUL.APIN)",
+      "locator": "the goat-fish (suhurmashu), forerunner of Capricornus",
+      "access": "recall"
+     },
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   },
+   "Aquarius": {
+    "start_lon_tropical": 300,
+    "figure": "water-bearer",
+    "creature": "eagle",
+    "fantastic_form": "eagle_of_lights",
+    "alchemical_process": "multiplication",
+    "lexicon_operation": "multiplicatio",
+    "basis": "Aquarius is Ganymede, carried up by Zeus's eagle Aquila (Hyginus II.16, II.29); the eagle of lights speaks in Dante's heaven of Jupiter (lexicon dante_heaven_jupiter).",
+    "sources": [
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Dante, Commedia",
+      "locator": "Inferno I (leopard, lion, she-wolf); Purgatorio XXIX (griffin); Paradiso XVIII-XX (the eagle of lights)",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "proposed"
+   },
+   "Pisces": {
+    "start_lon_tropical": 330,
+    "figure": "fishes",
+    "creature": "fish",
+    "fantastic_form": "aion_fishes",
+    "alchemical_process": "projection",
+    "lexicon_operation": "projectio",
+    "basis": "The two fishes swimming apart on one cord, which Jung reads as the aeon of Christ and Antichrist (Aion).",
+    "sources": [
+     {
+      "work": "Jung, Aion (CW 9ii)",
+      "locator": "chs. 6-13, the sign of the fishes",
+      "access": "recall"
+     },
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Pernety, Dictionnaire mytho-hermetique (1758)",
+      "locator": "the twelve processes of the work under the twelve signs",
+      "access": "recall"
+     }
+    ],
+    "status": "sourced"
+   }
+  },
+  "creatures": {
+   "horse": {
+    "name": "horse (ashva)",
+    "kind": "ordinary",
+    "size_class": "large",
+    "colour": "#e8e4da",
+    "colour_name": "white of Surya's and Shukra's horses",
+    "silhouette": "long horizontal body on four long legs, neck raised forward at 45 degrees, head a long box",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "snout": 1,
+     "leg": 4,
+     "tail": 1,
+     "crest": 1,
+     "ear": 2,
+     "eye": 2
+    },
+    "triangle_budget": 168,
+    "gait": "walk, trot, gallop; four-beat footfalls on motion.pulse_phase",
+    "dimorphism": {
+     "male": "arched, heavier neck and full crest (stallion)",
+     "female": "finer neck, low crest (mare)"
+    },
+    "positive_face": "a steady courser: head carried low, walks at the soul's pace, ears forward toward it",
+    "negative_face": "rearing, ears flat, white of the eye showing, nostrils flared; the run turns into a bolt away and back",
+    "negative_form": "Keshi, the horse demon (Bhagavata Purana X.37)",
+    "enemy_yoni": "buffalo",
+    "fantastic_form": {
+     "jyotish": "uchchaihshravas",
+     "western": "centaur"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Rig Veda",
+      "locator": "1.50.8-9 (the seven bay mares draw Surya)",
+      "access": "recall"
+     },
+     {
+      "work": "Bhagavata Purana",
+      "locator": "book X: 16 (Kaliya), 36 (Arishta the bull), 37 (Keshi the horse), 43 (Kuvalayapida the elephant)",
+      "access": "recall"
+     }
+    ]
+   },
+   "elephant": {
+    "name": "elephant (gaja)",
+    "kind": "ordinary",
+    "size_class": "huge",
+    "colour": "#8d8a86",
+    "colour_name": "grey",
+    "silhouette": "massive rounded body, columnar legs, large flat ears, trunk hanging to the ground",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "trunk": 1,
+     "ear_flap": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "tusk": 2,
+     "eye": 2
+    },
+    "triangle_budget": 184,
+    "gait": "slow amble, swaying; trunk swings on the beat",
+    "dimorphism": {
+     "male": "tusks",
+     "female": "no tusks (the Asian elephant)"
+    },
+    "positive_face": "calm, trunk curled toward the soul, ears fanning slowly",
+    "negative_face": "in musth: dark streak from the temple, ears out, trunk raised, a lumbering charge",
+    "negative_form": "Kuvalayapida, the maddened elephant (Bhagavata Purana X.43)",
+    "enemy_yoni": "lion",
+    "fantastic_form": {
+     "jyotish": "airavata",
+     "western": "airavata"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Bhagavata Purana",
+      "locator": "book X: 16 (Kaliya), 36 (Arishta the bull), 37 (Keshi the horse), 43 (Kuvalayapida the elephant)",
+      "access": "recall"
+     }
+    ]
+   },
+   "ram": {
+    "name": "ram / ewe (mesha; goat in some lists)",
+    "kind": "ordinary",
+    "size_class": "medium",
+    "colour": "#d9cdb4",
+    "colour_name": "fleece",
+    "silhouette": "compact woolly body on short legs, blunt head with curled horns",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "horn": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "ear": 2,
+     "eye": 2
+    },
+    "triangle_budget": 152,
+    "gait": "trotting with sudden stops; head-butt lunges",
+    "dimorphism": {
+     "male": "great curled horns",
+     "female": "small horns or none"
+    },
+    "positive_face": "grazing near the soul, head down, unhurried",
+    "negative_face": "head lowered, horns forward, pawing, then a butting charge",
+    "negative_form": null,
+    "enemy_yoni": "monkey",
+    "fantastic_form": {
+     "jyotish": "agni_ram",
+     "western": "golden_ram"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Agni iconography (Puranic and temple)",
+      "locator": "the ram (mesha) as Agni's mount",
+      "access": "recall"
+     }
+    ]
+   },
+   "serpent": {
+    "name": "serpent (sarpa, naga)",
+    "kind": "ordinary",
+    "size_class": "medium",
+    "colour": "#3c6e47",
+    "colour_name": "serpent green",
+    "silhouette": "a swept coil of eight segments ending in a raised head with a hood",
+    "features": {
+     "coil": 8,
+     "head": 1,
+     "hood": 1,
+     "eye": 2
+    },
+    "triangle_budget": 92,
+    "gait": "sinuous glide; the body follows the head's path",
+    "dimorphism": {
+     "male": "broad hood",
+     "female": "narrow hood"
+    },
+    "positive_face": "coiled at rest around the soul's base, head low, slow tongue",
+    "negative_face": "hood spread, raised to strike, swaying in time with the soul's tremor",
+    "negative_form": "Kaliya, the poisoning serpent (Bhagavata Purana X.16)",
+    "enemy_yoni": "mongoose",
+    "fantastic_form": {
+     "jyotish": "shesha",
+     "western": "shesha"
+    },
+    "lexicon": "ouroboros",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Vishnu Purana; Bhagavata Purana",
+      "locator": "Shesha / Ananta, the many-hooded serpent",
+      "access": "recall"
+     },
+     {
+      "work": "Bhagavata Purana",
+      "locator": "book X: 16 (Kaliya), 36 (Arishta the bull), 37 (Keshi the horse), 43 (Kuvalayapida the elephant)",
+      "access": "recall"
+     }
+    ]
+   },
+   "dog": {
+    "name": "dog (shvan)",
+    "kind": "ordinary",
+    "size_class": "medium",
+    "colour": "#7a6248",
+    "colour_name": "tawny",
+    "silhouette": "lean body on four legs, pointed muzzle, upright ears, curled tail",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "snout": 1,
+     "ear": 2,
+     "leg": 4,
+     "tail": 1,
+     "eye": 2
+    },
+    "triangle_budget": 160,
+    "gait": "trot, circling, sitting; follows the soul",
+    "dimorphism": {
+     "male": "heavier neck ruff",
+     "female": "lighter frame"
+    },
+    "positive_face": "sits at the soul's side, ears up, tail moving on the beat",
+    "negative_face": "hackles up, teeth bared, low prowl, a growl on the beat",
+    "negative_form": null,
+    "enemy_yoni": "deer",
+    "fantastic_form": {
+     "jyotish": "yama_dog",
+     "western": "yama_dog"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Rig Veda",
+      "locator": "10.14.10-12 (Shyama and Sabala, the four-eyed broad-nosed dogs of Yama)",
+      "access": "recall"
+     }
+    ]
+   },
+   "cat": {
+    "name": "cat (marjara)",
+    "kind": "ordinary",
+    "size_class": "small",
+    "colour": "#5b5550",
+    "colour_name": "grey-brown",
+    "silhouette": "supple body, round head with triangular ears, long tail",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "ear": 2,
+     "leg": 4,
+     "tail": 1,
+     "eye": 2
+    },
+    "triangle_budget": 140,
+    "gait": "silent padding, sudden leaps, perching on high points",
+    "dimorphism": {
+     "male": "broader head",
+     "female": "finer head"
+    },
+    "positive_face": "curled close, eyes half shut, tail around its feet",
+    "negative_face": "back arched, tail puffed, eyes wide and shining, stalking in a crouch",
+    "negative_form": null,
+    "enemy_yoni": "rat",
+    "fantastic_form": {
+     "jyotish": "vyala",
+     "western": "vyala"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "South and Central Indian temple sculpture",
+      "locator": "vyala / yali, shardula, gajasimha guardians",
+      "access": "recall"
+     }
+    ]
+   },
+   "rat": {
+    "name": "rat (mushaka)",
+    "kind": "ordinary",
+    "size_class": "small",
+    "colour": "#6e6258",
+    "colour_name": "dun",
+    "silhouette": "small low body, cone-shaped head, round ears, long naked tail",
+    "features": {
+     "torso": 1,
+     "snout": 1,
+     "ear": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "eye": 2
+    },
+    "triangle_budget": 120,
+    "gait": "scurrying in short dashes, stopping to sit up",
+    "dimorphism": {
+     "male": "larger",
+     "female": "smaller"
+    },
+    "positive_face": "sitting up at the soul's feet, whiskers moving, quick and bright",
+    "negative_face": "gnawing at the soul's edge; afterimage copies make it a swarm",
+    "negative_form": "Gajamukhasura before Ganesha subdued him into the rat (Mudgala / Ganesha Purana)",
+    "enemy_yoni": "cat",
+    "fantastic_form": {
+     "jyotish": "mushika",
+     "western": "mushika"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Mudgala Purana; Ganesha Purana",
+      "locator": "Mushika, the rat mount of Ganesha",
+      "access": "recall"
+     }
+    ]
+   },
+   "cow": {
+    "name": "bull / cow (go, vrisha)",
+    "kind": "ordinary",
+    "size_class": "large",
+    "colour": "#ece6d8",
+    "colour_name": "white",
+    "silhouette": "deep body on four legs, humped shoulders, lyre or heavy horns, dewlap",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "snout": 1,
+     "horn": 2,
+     "hump": 1,
+     "dewlap": 1,
+     "leg": 4,
+     "tail_thin": 1,
+     "ear": 2,
+     "eye": 2
+    },
+    "triangle_budget": 176,
+    "gait": "slow walk, lying down to ruminate",
+    "dimorphism": {
+     "male": "hump and heavy horns (bull)",
+     "female": "lyre horns, no hump (cow)"
+    },
+    "positive_face": "lying couchant facing the soul, ruminating, a steady presence",
+    "negative_face": "pawing the ground, head swinging, a heavy charge",
+    "negative_form": "Arishta, the bull demon (Bhagavata Purana X.36)",
+    "enemy_yoni": "tiger",
+    "fantastic_form": {
+     "jyotish": {
+      "male": "nandi",
+      "female": "kamadhenu"
+     },
+     "western": "winged_bull"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Shaiva iconography",
+      "locator": "Nandi, the bull of Shiva",
+      "access": "recall"
+     },
+     {
+      "work": "Kamadhenu / Surabhi in Puranic and popular iconography",
+      "locator": "the wish-cow: cow's body, wings, a woman's face, a peacock's tail",
+      "access": "recall"
+     },
+     {
+      "work": "Bhagavata Purana",
+      "locator": "book X: 16 (Kaliya), 36 (Arishta the bull), 37 (Keshi the horse), 43 (Kuvalayapida the elephant)",
+      "access": "recall"
+     }
+    ]
+   },
+   "buffalo": {
+    "name": "buffalo (mahisha)",
+    "kind": "ordinary",
+    "size_class": "large",
+    "colour": "#2a2624",
+    "colour_name": "black",
+    "silhouette": "massive low body, head held low, wide swept-back horns",
+    "features": {
+     "torso": 1,
+     "head": 1,
+     "snout": 1,
+     "horn": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "ear": 2,
+     "eye": 2
+    },
+    "triangle_budget": 148,
+    "gait": "heavy plodding, wallowing",
+    "dimorphism": {
+     "male": "very wide horns, heavier neck",
+     "female": "lighter horns"
+    },
+    "positive_face": "still, half-sunk as in water, eyes on the soul",
+    "negative_face": "horns lowered, steam from the nostrils, stamping",
+    "negative_form": "Mahishasura, the buffalo demon (Devi Mahatmya)",
+    "enemy_yoni": "horse",
+    "fantastic_form": {
+     "jyotish": "yama_buffalo",
+     "western": "yama_buffalo"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Devi Mahatmya (Markandeya Purana)",
+      "locator": "Mahishasura, the buffalo demon",
+      "access": "recall"
+     },
+     {
+      "work": "Yama iconography",
+      "locator": "the buffalo mount; the noose",
+      "access": "recall"
+     }
+    ]
+   },
+   "tiger": {
+    "name": "tiger (vyaghra)",
+    "kind": "ordinary",
+    "size_class": "large",
+    "colour": "#c8742a",
+    "colour_name": "striped orange",
+    "silhouette": "long low body, round head, long tail; stripes as banded facets",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "ear": 2,
+     "leg": 4,
+     "tail": 1,
+     "ruff": 1,
+     "eye": 2
+    },
+    "triangle_budget": 156,
+    "gait": "padding, crouch, spring",
+    "dimorphism": {
+     "male": "cheek ruff, heavier forequarters",
+     "female": "no ruff, longer body line (tigress)"
+    },
+    "positive_face": "lying watchful at the soul's side, tail tip moving",
+    "negative_face": "crouched low, shoulders up, the stalk and the spring",
+    "negative_form": null,
+    "enemy_yoni": "cow",
+    "fantastic_form": {
+     "jyotish": "shardula",
+     "western": "shardula"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "South and Central Indian temple sculpture",
+      "locator": "vyala / yali, shardula, gajasimha guardians",
+      "access": "recall"
+     }
+    ]
+   },
+   "deer": {
+    "name": "deer / antelope (mriga; hare in some lists)",
+    "kind": "ordinary",
+    "size_class": "medium",
+    "colour": "#a7744a",
+    "colour_name": "fawn",
+    "silhouette": "slender body on thin legs, long neck, large ears; antlers on the male",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "snout": 1,
+     "ear": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "antler": 2,
+     "eye": 2
+    },
+    "triangle_budget": 172,
+    "gait": "light stepping, freezing, bounding",
+    "dimorphism": {
+     "male": "antlers",
+     "female": "no antlers"
+    },
+    "positive_face": "grazing near, ears turning toward the soul, startling and returning",
+    "negative_face": "gleaming gold, it shows itself and bounds away, drawing the eye from the soul",
+    "negative_form": "Maricha's golden deer, the lure (Ramayana, Aranya Kanda)",
+    "enemy_yoni": "dog",
+    "fantastic_form": {
+     "jyotish": "mriganka",
+     "western": "unicorn"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Valmiki Ramayana",
+      "locator": "Aranya Kanda (Maricha's golden deer; Jatayu); Sundara Kanda (Kakasura, told by Sita)",
+      "access": "recall"
+     },
+     {
+      "work": "Chandra's epithets Mriganka, Shashanka ('deer-marked', 'hare-marked')",
+      "locator": "the animal in the Moon",
+      "access": "recall"
+     }
+    ]
+   },
+   "monkey": {
+    "name": "monkey (vanara)",
+    "kind": "ordinary",
+    "size_class": "medium",
+    "colour": "#8c6a44",
+    "colour_name": "brown",
+    "silhouette": "upright round body, long arms and legs, long curling tail",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "arm": 2,
+     "leg": 2,
+     "tail": 1,
+     "ear": 2,
+     "eye": 2
+    },
+    "triangle_budget": 140,
+    "gait": "climbing, swinging, squatting, sudden leaps",
+    "dimorphism": {
+     "male": "larger, with a mane of hair",
+     "female": "smaller"
+    },
+    "positive_face": "sitting on its haunches, watching, offering",
+    "negative_face": "chattering mimic: copies the soul's gestures out of time, snatches",
+    "negative_form": null,
+    "enemy_yoni": "ram",
+    "fantastic_form": {
+     "jyotish": "vanara",
+     "western": "vanara"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     }
+    ]
+   },
+   "mongoose": {
+    "name": "mongoose (nakula)",
+    "kind": "ordinary",
+    "size_class": "small",
+    "colour": "#8a7f6a",
+    "colour_name": "grizzled",
+    "silhouette": "long low body, pointed head, short legs, bushy tail",
+    "features": {
+     "torso": 1,
+     "head": 1,
+     "snout": 1,
+     "leg": 4,
+     "tail": 1,
+     "ear": 2,
+     "eye": 2
+    },
+    "triangle_budget": 144,
+    "gait": "quick zig-zag runs, rearing to look",
+    "dimorphism": {
+     "male": "larger",
+     "female": "smaller"
+    },
+    "positive_face": "upright on its hind legs, alert, close to the soul",
+    "negative_face": "fur bristling, darting in and out in a frenzy",
+    "negative_form": null,
+    "enemy_yoni": "serpent",
+    "fantastic_form": {
+     "jyotish": "nakula_jewel",
+     "western": "nakula_jewel"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Kubera / Jambhala iconography",
+      "locator": "the mongoose (nakula) that spits jewels",
+      "access": "recall"
+     }
+    ]
+   },
+   "lion": {
+    "name": "lion (simha)",
+    "kind": "ordinary",
+    "size_class": "large",
+    "colour": "#c9a45a",
+    "colour_name": "tawny gold",
+    "silhouette": "powerful body, large round head, mane (male), tufted tail",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "mane": 1,
+     "leg": 4,
+     "tail": 1,
+     "ear": 2,
+     "eye": 2
+    },
+    "triangle_budget": 172,
+    "gait": "slow stalk, lying like a sphinx",
+    "dimorphism": {
+     "male": "mane",
+     "female": "no mane (lioness)"
+    },
+    "positive_face": "lying couchant before the soul like a temple guardian, head up",
+    "negative_face": "roaring, mane raised, crouched to spring",
+    "negative_form": null,
+    "enemy_yoni": "elephant",
+    "fantastic_form": {
+     "jyotish": "simha_yali",
+     "western": "flying_lion"
+    },
+    "lexicon": "green_lion",
+    "sources": [
+     {
+      "work": "Daivajna Rama, Muhurta Chintamani (c. 1600)",
+      "locator": "vivaha prakarana, yoni koota (the fourteen yonis, their sexes and enmities)",
+      "access": "recall"
+     },
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "South and Central Indian temple sculpture",
+      "locator": "vyala / yali, shardula, gajasimha guardians",
+      "access": "recall"
+     }
+    ]
+   },
+   "crow": {
+    "name": "crow (kaka)",
+    "kind": "ordinary",
+    "size_class": "small",
+    "colour": "#141418",
+    "colour_name": "black with blue sheen",
+    "silhouette": "compact body, strong beak, folded wings, fan tail",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "beak": 1,
+     "wing": 2,
+     "tail_fan": 1,
+     "leg_thin": 2,
+     "eye": 2
+    },
+    "triangle_budget": 92,
+    "gait": "hopping, perching, short flights",
+    "dimorphism": {
+     "male": "larger beak",
+     "female": "smaller"
+    },
+    "positive_face": "perched on the soul's shoulder, head cocked, watching",
+    "negative_face": "harsh calls, pecking at the soul's surface, wheeling overhead",
+    "negative_form": "Kakasura, the crow who attacked Sita (Ramayana)",
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "kakabhushundi",
+     "western": "kakabhushundi"
+    },
+    "lexicon": "caput_corvi",
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Valmiki Ramayana",
+      "locator": "Aranya Kanda (Maricha's golden deer; Jatayu); Sundara Kanda (Kakasura, told by Sita)",
+      "access": "recall"
+     },
+     {
+      "work": "Tulsidas, Ramcharitmanas",
+      "locator": "Uttara Kanda (Kakabhushundi, the crow-sage)",
+      "access": "recall"
+     }
+    ]
+   },
+   "vulture": {
+    "name": "vulture (gridhra)",
+    "kind": "ordinary",
+    "size_class": "medium",
+    "colour": "#4c3f36",
+    "colour_name": "dark brown",
+    "silhouette": "hunched body, bare long neck, hooked beak, broad wings",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "beak": 1,
+     "wing": 2,
+     "tail_fan": 1,
+     "leg_thin": 2,
+     "ruff": 1,
+     "eye": 2
+    },
+    "triangle_budget": 116,
+    "gait": "soaring in wide circles, hunched perching",
+    "dimorphism": {
+     "male": "larger ruff",
+     "female": "smaller ruff"
+    },
+    "positive_face": "perched high and still above the soul, wings half-open as a canopy",
+    "negative_face": "circling and waiting, dropping lower whenever the soul weakens",
+    "negative_form": null,
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "jatayu",
+     "western": "jatayu"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Valmiki Ramayana",
+      "locator": "Aranya Kanda (Maricha's golden deer; Jatayu); Sundara Kanda (Kakasura, told by Sita)",
+      "access": "recall"
+     }
+    ]
+   },
+   "eagle": {
+    "name": "eagle",
+    "kind": "ordinary",
+    "size_class": "medium",
+    "colour": "#6b4a2a",
+    "colour_name": "brown-gold",
+    "silhouette": "broad-winged raptor, hooked beak, fan tail, talons",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "beak": 1,
+     "wing": 2,
+     "tail_fan": 1,
+     "leg_thin": 2,
+     "talon": 2,
+     "eye": 2
+    },
+    "triangle_budget": 100,
+    "gait": "soaring, stooping, perching upright",
+    "dimorphism": {
+     "male": "smaller (raptor females are larger)",
+     "female": "larger"
+    },
+    "positive_face": "perched upright and level-eyed beside the soul",
+    "negative_face": "stooping at the soul with talons out, then pulling up",
+    "negative_form": null,
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "garuda",
+     "western": "eagle_of_lights"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Ezekiel 1:10; Revelation 4:7",
+      "locator": "the four living creatures (man, lion, ox, eagle), later set on the fixed signs",
+      "access": "recall"
+     }
+    ]
+   },
+   "crocodile": {
+    "name": "crocodile (nakra; makara's body)",
+    "kind": "ordinary",
+    "size_class": "large",
+    "colour": "#4a5a3a",
+    "colour_name": "olive",
+    "silhouette": "long low body, splayed legs, long jaws, heavy tail",
+    "features": {
+     "torso": 1,
+     "head": 1,
+     "snout": 1,
+     "leg": 4,
+     "tail": 1,
+     "crest": 1,
+     "eye": 2
+    },
+    "triangle_budget": 144,
+    "gait": "slow belly-crawl, lying still",
+    "dimorphism": {
+     "male": "larger, heavier jaw",
+     "female": "smaller"
+    },
+    "positive_face": "lying still at the soul's feet, jaws closed",
+    "negative_face": "only eyes and back above the floor plane; jaws open",
+    "negative_form": null,
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "makara",
+     "western": "makara"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     }
+    ]
+   },
+   "crab": {
+    "name": "crab (karka)",
+    "kind": "ordinary",
+    "size_class": "small",
+    "colour": "#b8573a",
+    "colour_name": "red-brown",
+    "silhouette": "flat carapace, two raised pincers, six legs",
+    "features": {
+     "shell": 1,
+     "pincer": 2,
+     "leg_thin": 6,
+     "eye": 2
+    },
+    "triangle_budget": 104,
+    "gait": "sideways scuttle",
+    "dimorphism": {
+     "male": "one larger pincer",
+     "female": "equal pincers, broader shell"
+    },
+    "positive_face": "settled against the soul, pincers folded",
+    "negative_face": "pincers raised and open, scuttling round the soul",
+    "negative_form": null,
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "lunar_crab",
+     "western": "lunar_crab"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     }
+    ]
+   },
+   "scorpion": {
+    "name": "scorpion (vrischika)",
+    "kind": "ordinary",
+    "size_class": "small",
+    "colour": "#5a3a20",
+    "colour_name": "dark amber",
+    "silhouette": "low body with pincers, tail of four segments curled over the back to a sting",
+    "features": {
+     "torso": 1,
+     "coil": 4,
+     "stinger": 1,
+     "pincer": 2,
+     "leg_thin": 8,
+     "eye": 2
+    },
+    "triangle_budget": 160,
+    "gait": "low scuttle; the tail sways",
+    "dimorphism": {
+     "male": "slimmer",
+     "female": "broader"
+    },
+    "positive_face": "still, tail lowered, guarding the soul's base",
+    "negative_face": "tail high and arched, sting flicking toward the soul",
+    "negative_form": null,
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "phoenix",
+     "western": "phoenix"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Ezekiel 1:10; Revelation 4:7",
+      "locator": "the four living creatures (man, lion, ox, eagle), later set on the fixed signs",
+      "access": "recall"
+     }
+    ]
+   },
+   "fish": {
+    "name": "fish (matsya, meena)",
+    "kind": "ordinary",
+    "size_class": "small",
+    "colour": "#7fa6b8",
+    "colour_name": "water blue",
+    "silhouette": "spindle body, fins, forked tail",
+    "features": {
+     "torso": 1,
+     "fin": 3,
+     "tail_fan": 1,
+     "eye": 2
+    },
+    "triangle_budget": 44,
+    "gait": "swimming in the air around the soul as through water",
+    "dimorphism": {
+     "male": "brighter colour",
+     "female": "fuller body"
+    },
+    "positive_face": "circling slowly at the soul's height",
+    "negative_face": "darting, flashing, scattering",
+    "negative_form": null,
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "aion_fishes",
+     "western": "aion_fishes"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Jung, Aion (CW 9ii)",
+      "locator": "chs. 6-13, the sign of the fishes",
+      "access": "recall"
+     }
+    ]
+   },
+   "swan": {
+    "name": "swan",
+    "kind": "ordinary",
+    "size_class": "medium",
+    "colour": "#f4f4f0",
+    "colour_name": "white",
+    "silhouette": "boat-shaped body, long S-neck, folded wings",
+    "features": {
+     "torso": 1,
+     "neck": 2,
+     "head": 1,
+     "beak": 1,
+     "wing": 2,
+     "eye": 2
+    },
+    "triangle_budget": 92,
+    "gait": "gliding as on water; rising with wing beats",
+    "dimorphism": {
+     "male": "thicker neck, larger knob at the beak",
+     "female": "finer"
+    },
+    "positive_face": "gliding beside the soul, neck curved toward it",
+    "negative_face": "wings half-raised, neck forward, hissing",
+    "negative_form": null,
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "double_swan",
+     "western": "double_swan"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Hyginus, Fabulae",
+      "locator": "77 (Leda and the swan; the Dioscuri)",
+      "access": "recall"
+     },
+     {
+      "work": "Alchemical colour birds (Splendor Solis; Mylius, Philosophia Reformata; read by Jung, CW 12 and CW 14)",
+      "locator": "raven (black), swan or dove (white), peacock (many colours), phoenix (red)",
+      "access": "recall"
+     }
+    ]
+   },
+   "dove": {
+    "name": "dove",
+    "kind": "ordinary",
+    "size_class": "small",
+    "colour": "#e9e6e0",
+    "colour_name": "white",
+    "silhouette": "small round body, small head, fan tail",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "beak": 1,
+     "wing": 2,
+     "tail_fan": 1,
+     "eye": 2
+    },
+    "triangle_budget": 76,
+    "gait": "short flights, cooing, settling",
+    "dimorphism": {
+     "male": "puffed breast",
+     "female": "slimmer"
+    },
+    "positive_face": "settling on the soul, still",
+    "negative_face": "beating its wings against the soul, a flurry",
+    "negative_form": null,
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "peacock_display",
+     "western": "peacock_display"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Alchemical colour birds (Splendor Solis; Mylius, Philosophia Reformata; read by Jung, CW 12 and CW 14)",
+      "locator": "raven (black), swan or dove (white), peacock (many colours), phoenix (red)",
+      "access": "recall"
+     }
+    ]
+   },
+   "goat": {
+    "name": "goat (aja)",
+    "kind": "ordinary",
+    "size_class": "medium",
+    "colour": "#9a8a72",
+    "colour_name": "grey-brown",
+    "silhouette": "lean body, straight back-swept horns, beard",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "horn": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "ear": 2,
+     "crest": 1,
+     "eye": 2
+    },
+    "triangle_budget": 160,
+    "gait": "sure-footed climbing; standing on high points",
+    "dimorphism": {
+     "male": "long horns and beard",
+     "female": "short horns, small beard"
+    },
+    "positive_face": "standing on a high point near the soul, looking out",
+    "negative_face": "rearing on its hind legs, horns forward",
+    "negative_form": null,
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "sea_goat",
+     "western": "sea_goat"
+    },
+    "lexicon": null,
+    "sources": [
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Babylonian star lore (MUL.APIN)",
+      "locator": "the goat-fish (suhurmashu), forerunner of Capricornus",
+      "access": "recall"
+     }
+    ]
+   },
+   "peacock": {
+    "name": "peacock (mayura)",
+    "kind": "ordinary",
+    "size_class": "medium",
+    "colour": "#126e82",
+    "colour_name": "iridescent blue-green",
+    "silhouette": "slender body, crest, long train",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "plume": 3,
+     "wing": 2,
+     "tail_fan": 1,
+     "leg_thin": 2,
+     "eye": 2
+    },
+    "triangle_budget": 116,
+    "gait": "stately walk; the train fans open",
+    "dimorphism": {
+     "male": "the train",
+     "female": "no train (peahen)"
+    },
+    "positive_face": "train open behind the soul like a nimbus",
+    "negative_face": "harsh cries, the train shaken in the soul's face",
+    "negative_form": null,
+    "enemy_yoni": null,
+    "fantastic_form": {
+     "jyotish": "peacock_display",
+     "western": "peacock_display"
+    },
+    "lexicon": "cauda_pavonis",
+    "sources": [
+     {
+      "work": "Alchemical colour birds (Splendor Solis; Mylius, Philosophia Reformata; read by Jung, CW 12 and CW 14)",
+      "locator": "raven (black), swan or dove (white), peacock (many colours), phoenix (red)",
+      "access": "recall"
+     },
+     {
+      "work": "MatrixConformity symbol lexicon (modules/symbols/lexicon)",
+      "locator": "entry named in the row",
+      "access": "full text"
+     }
+    ]
+   },
+   "uchchaihshravas": {
+    "name": "Uchchaihshravas, the seven-headed white horse",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#f6f4ee",
+    "colour_name": "moon white",
+    "silhouette": "the horse with seven heads fanned on seven necks, wings of light",
+    "features": {
+     "torso": 1,
+     "neck": 7,
+     "head": 7,
+     "leg": 4,
+     "tail": 1,
+     "crest": 1,
+     "wing": 2,
+     "eye": 2
+    },
+    "triangle_budget": 332,
+    "base": "horse",
+    "positive_face": "all seven heads turned to the soul, hovering a hand above the ground",
+    "negative_face": "the seven heads scatter in seven directions, neighing out of phase",
+    "fantastic_form": null,
+    "note": "Born from the churning of the ocean; Indra's horse. The seven heads echo Surya's seven horses.",
+    "sources": [
+     {
+      "work": "Mahabharata",
+      "locator": "Adi Parva: the churning of the ocean (Uchchaihshravas, Airavata, Surabhi); Garuda",
+      "access": "recall"
+     },
+     {
+      "work": "Rig Veda",
+      "locator": "1.50.8-9 (the seven bay mares draw Surya)",
+      "access": "recall"
+     }
+    ]
+   },
+   "airavata": {
+    "name": "Airavata, the white elephant of Indra",
+    "kind": "fantastic",
+    "size_class": "huge",
+    "colour": "#f2f2ee",
+    "colour_name": "white",
+    "silhouette": "white elephant with four tusks and a caparison, halo behind the head",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "trunk": 1,
+     "ear_flap": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "tusk": 4,
+     "caparison": 1,
+     "halo": 1,
+     "eye": 2
+    },
+    "triangle_budget": 228,
+    "base": "elephant",
+    "positive_face": "standing behind the soul, trunk raised in blessing",
+    "negative_face": "trumpeting, the caparison torn, tusks lowered",
+    "fantastic_form": null,
+    "note": "Born from the churning of the ocean; Brihaspati (Jupiter) is Indra's guru.",
+    "sources": [
+     {
+      "work": "Mahabharata",
+      "locator": "Adi Parva: the churning of the ocean (Uchchaihshravas, Airavata, Surabhi); Garuda",
+      "access": "recall"
+     }
+    ]
+   },
+   "agni_ram": {
+    "name": "the ram of Agni",
+    "kind": "fantastic",
+    "size_class": "medium",
+    "colour": "#d1440c",
+    "colour_name": "flame",
+    "silhouette": "the ram with a fleece of standing flames and glowing horns",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "horn": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "ear": 2,
+     "flame": 6,
+     "eye": 2
+    },
+    "triangle_budget": 200,
+    "base": "ram",
+    "positive_face": "the flames burn upright and steady, a hearth beside the soul",
+    "negative_face": "the flames gutter and flare; it butts sparks at the soul",
+    "fantastic_form": null,
+    "note": "Agni's mount is a ram; Mars, whose vahana is also the ram, is fiery.",
+    "sources": [
+     {
+      "work": "Agni iconography (Puranic and temple)",
+      "locator": "the ram (mesha) as Agni's mount",
+      "access": "recall"
+     }
+    ]
+   },
+   "golden_ram": {
+    "name": "the golden ram (Chrysomallos)",
+    "kind": "fantastic",
+    "size_class": "medium",
+    "colour": "#d4af37",
+    "colour_name": "gold",
+    "silhouette": "the ram with a golden fleece and wings",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "horn": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "ear": 2,
+     "wing": 2,
+     "eye": 2
+    },
+    "triangle_budget": 168,
+    "base": "ram",
+    "positive_face": "flying low around the soul, the fleece shining",
+    "negative_face": "the fleece hangs flayed; it flies off and returns",
+    "fantastic_form": null,
+    "note": "Lexicon cw_golden_fleece.",
+    "sources": [
+     {
+      "work": "Apollonius, Argonautica; Hyginus II.20",
+      "locator": "the golden ram (Chrysomallos) and its fleece",
+      "access": "recall"
+     },
+     {
+      "work": "MatrixConformity symbol lexicon (modules/symbols/lexicon)",
+      "locator": "entry named in the row",
+      "access": "full text"
+     }
+    ]
+   },
+   "shesha": {
+    "name": "Shesha (Ananta), the many-hooded serpent",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#3c6e47",
+    "colour_name": "serpent green with gold",
+    "silhouette": "coils closing into a ring around the soul; five hoods fanned overhead",
+    "features": {
+     "coil": 16,
+     "head": 5,
+     "hood": 5,
+     "eye": 10
+    },
+    "triangle_budget": 268,
+    "base": "serpent",
+    "positive_face": "the coils form a seat and the hoods a canopy over the soul",
+    "negative_face": "the ring tightens; the hoods strike in turn",
+    "fantastic_form": null,
+    "note": "The ring of coils echoes the ouroboros (lexicon ouroboros).",
+    "sources": [
+     {
+      "work": "Vishnu Purana; Bhagavata Purana",
+      "locator": "Shesha / Ananta, the many-hooded serpent",
+      "access": "recall"
+     },
+     {
+      "work": "MatrixConformity symbol lexicon (modules/symbols/lexicon)",
+      "locator": "entry named in the row",
+      "access": "full text"
+     }
+    ]
+   },
+   "yama_dog": {
+    "name": "the four-eyed dog of Yama (Shyama or Sabala)",
+    "kind": "fantastic",
+    "size_class": "medium",
+    "colour": "#20222a",
+    "colour_name": "dark (Shyama) or spotted (Sabala)",
+    "silhouette": "the dog with four eyes and a broad muzzle; with a second, spotted dog when the familiar is a pair",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "snout": 1,
+     "ear": 2,
+     "leg": 4,
+     "tail": 1,
+     "ruff": 1,
+     "eye": 4
+    },
+    "triangle_budget": 180,
+    "base": "dog",
+    "positive_face": "guarding the path, the four eyes open on the soul",
+    "negative_face": "the four eyes glowing, barring the way",
+    "fantastic_form": null,
+    "note": "Rig Veda: two dogs, one dark (Shyama), one spotted (Sabala); with mode pair both appear.",
+    "sources": [
+     {
+      "work": "Rig Veda",
+      "locator": "10.14.10-12 (Shyama and Sabala, the four-eyed broad-nosed dogs of Yama)",
+      "access": "recall"
+     }
+    ]
+   },
+   "vyala": {
+    "name": "vyala (yali), the horned leonine guardian",
+    "kind": "fantastic",
+    "size_class": "medium",
+    "colour": "#b48c5a",
+    "colour_name": "carved stone",
+    "silhouette": "feline rearing on its hind legs, short horns, a mane",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "ear": 2,
+     "leg": 4,
+     "tail": 1,
+     "horn": 2,
+     "mane": 1,
+     "eye": 2
+    },
+    "triangle_budget": 188,
+    "base": "cat",
+    "positive_face": "rearing beside the soul as a pillar guardian",
+    "negative_face": "rearing over the soul, claws out",
+    "fantastic_form": null,
+    "note": "The temple vyala is the composite feline guardian of South and Central Indian architecture.",
+    "sources": [
+     {
+      "work": "South and Central Indian temple sculpture",
+      "locator": "vyala / yali, shardula, gajasimha guardians",
+      "access": "recall"
+     }
+    ]
+   },
+   "shardula": {
+    "name": "shardula, the winged striped vyala",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#c8742a",
+    "colour_name": "striped flame",
+    "silhouette": "the tiger with short horns and wings",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "ear": 2,
+     "leg": 4,
+     "tail": 1,
+     "ruff": 1,
+     "horn": 2,
+     "wing": 2,
+     "eye": 2
+    },
+    "triangle_budget": 188,
+    "base": "tiger",
+    "positive_face": "wings folded around the soul",
+    "negative_face": "wings spread, springing",
+    "fantastic_form": null,
+    "note": "Shardula is the tiger-form of the vyala in temple sculpture.",
+    "sources": [
+     {
+      "work": "South and Central Indian temple sculpture",
+      "locator": "vyala / yali, shardula, gajasimha guardians",
+      "access": "recall"
+     }
+    ]
+   },
+   "simha_yali": {
+    "name": "simha-yali / gajasimha, the lion with the elephant's trunk",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#c9a45a",
+    "colour_name": "gold",
+    "silhouette": "the lion with horns and a curled trunk",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "mane": 1,
+     "leg": 4,
+     "tail": 1,
+     "ear": 2,
+     "horn": 2,
+     "trunk": 1,
+     "eye": 2
+    },
+    "triangle_budget": 220,
+    "base": "lion",
+    "positive_face": "seated upright before the soul as a gate guardian",
+    "negative_face": "trunk lashing, roaring",
+    "fantastic_form": null,
+    "note": "The lion-elephant composite joins the lion and elephant, the enemy yonis, in one body.",
+    "sources": [
+     {
+      "work": "South and Central Indian temple sculpture",
+      "locator": "vyala / yali, shardula, gajasimha guardians",
+      "access": "recall"
+     }
+    ]
+   },
+   "mushika": {
+    "name": "Mushika, the mount of Ganesha",
+    "kind": "fantastic",
+    "size_class": "medium",
+    "colour": "#6e6258",
+    "colour_name": "dun with gold",
+    "silhouette": "the rat grown to a mount, crowned, a caparison on its back",
+    "features": {
+     "torso": 1,
+     "snout": 1,
+     "ear": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "crown": 1,
+     "caparison": 1,
+     "jewel": 1,
+     "eye": 2
+    },
+    "triangle_budget": 152,
+    "base": "rat",
+    "positive_face": "carrying a sweet, waiting at the soul's feet",
+    "negative_face": "crown askew, gnawing at the soul's base",
+    "fantastic_form": null,
+    "note": "The gandharva Krauncha, cursed into a rat, became Ganesha's mount.",
+    "sources": [
+     {
+      "work": "Mudgala Purana; Ganesha Purana",
+      "locator": "Mushika, the rat mount of Ganesha",
+      "access": "recall"
+     }
+    ]
+   },
+   "nandi": {
+    "name": "Nandi, the bull of Shiva",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#f0ece2",
+    "colour_name": "white",
+    "silhouette": "the white bull couchant, garlanded, a bell at the neck, halo",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "snout": 1,
+     "horn": 2,
+     "hump": 1,
+     "dewlap": 1,
+     "leg": 4,
+     "tail_thin": 1,
+     "ear": 2,
+     "caparison": 1,
+     "jewel": 1,
+     "halo": 1,
+     "eye": 2
+    },
+    "triangle_budget": 208,
+    "base": "cow",
+    "positive_face": "couchant, facing the soul as Nandi faces the shrine",
+    "negative_face": "risen, head swinging, the bell clanging",
+    "fantastic_form": null,
+    "note": "Nandi sits facing the sanctum.",
+    "sources": [
+     {
+      "work": "Shaiva iconography",
+      "locator": "Nandi, the bull of Shiva",
+      "access": "recall"
+     }
+    ]
+   },
+   "kamadhenu": {
+    "name": "Kamadhenu (Surabhi), the wish-cow",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#f6efe4",
+    "colour_name": "white with peacock tail",
+    "silhouette": "the cow with wings, a fanned peacock tail and a human face",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "horn": 2,
+     "dewlap": 1,
+     "leg": 4,
+     "ear": 2,
+     "wing": 2,
+     "tail_fan": 1,
+     "plume": 3,
+     "eye": 2
+    },
+    "triangle_budget": 192,
+    "base": "cow",
+    "positive_face": "standing close, wings folded over the soul",
+    "negative_face": "wings raised, withholding",
+    "fantastic_form": null,
+    "note": "Surabhi rose from the churning of the ocean.",
+    "sources": [
+     {
+      "work": "Kamadhenu / Surabhi in Puranic and popular iconography",
+      "locator": "the wish-cow: cow's body, wings, a woman's face, a peacock's tail",
+      "access": "recall"
+     },
+     {
+      "work": "Mahabharata",
+      "locator": "Adi Parva: the churning of the ocean (Uchchaihshravas, Airavata, Surabhi); Garuda",
+      "access": "recall"
+     }
+    ]
+   },
+   "winged_bull": {
+    "name": "the winged bull (the ox of the four living creatures)",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#c98a4b",
+    "colour_name": "bronze",
+    "silhouette": "the bull with wings and a halo",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "snout": 1,
+     "horn": 2,
+     "hump": 1,
+     "leg": 4,
+     "tail_thin": 1,
+     "ear": 2,
+     "wing": 2,
+     "halo": 1,
+     "eye": 2
+    },
+    "triangle_budget": 204,
+    "base": "cow",
+    "positive_face": "standing at the soul's side, wings raised behind it",
+    "negative_face": "head lowered, wings beating",
+    "fantastic_form": null,
+    "note": "Ezekiel 1:10; Revelation 4:7.",
+    "sources": [
+     {
+      "work": "Ezekiel 1:10; Revelation 4:7",
+      "locator": "the four living creatures (man, lion, ox, eagle), later set on the fixed signs",
+      "access": "recall"
+     }
+    ]
+   },
+   "yama_buffalo": {
+    "name": "the buffalo of Yama",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#121214",
+    "colour_name": "black",
+    "silhouette": "the black buffalo with a ring (the noose) floating at its horns and a caparison",
+    "features": {
+     "torso": 1,
+     "head": 1,
+     "snout": 1,
+     "horn": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "ear": 2,
+     "halo": 1,
+     "caparison": 1,
+     "eye": 2
+    },
+    "triangle_budget": 176,
+    "base": "buffalo",
+    "positive_face": "standing still as a judge, the ring level",
+    "negative_face": "the ring drops over the soul's head",
+    "fantastic_form": null,
+    "note": "Yama rides a buffalo and carries a noose.",
+    "sources": [
+     {
+      "work": "Yama iconography",
+      "locator": "the buffalo mount; the noose",
+      "access": "recall"
+     }
+    ]
+   },
+   "mriganka": {
+    "name": "Mriganka, the deer in the Moon",
+    "kind": "fantastic",
+    "size_class": "medium",
+    "colour": "#eef1f6",
+    "colour_name": "moon white",
+    "silhouette": "the deer with a crescent between its antlers, made of moonlight",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "snout": 1,
+     "ear": 2,
+     "leg": 4,
+     "tail_thin": 1,
+     "antler": 2,
+     "halo": 1,
+     "eye": 2
+    },
+    "triangle_budget": 188,
+    "base": "deer",
+    "positive_face": "stepping lightly around the soul, the crescent lit",
+    "negative_face": "golden, glinting, leading away (Maricha's lure)",
+    "fantastic_form": null,
+    "note": "Chandra's mount is the antelope; the Moon is 'deer-marked'.",
+    "sources": [
+     {
+      "work": "Chandra's epithets Mriganka, Shashanka ('deer-marked', 'hare-marked')",
+      "locator": "the animal in the Moon",
+      "access": "recall"
+     },
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     },
+     {
+      "work": "Valmiki Ramayana",
+      "locator": "Aranya Kanda (Maricha's golden deer; Jatayu); Sundara Kanda (Kakasura, told by Sita)",
+      "access": "recall"
+     }
+    ]
+   },
+   "unicorn": {
+    "name": "the unicorn",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#f4f4f0",
+    "colour_name": "white",
+    "silhouette": "a white horse-like body with a single long horn and a beard",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "snout": 1,
+     "leg": 4,
+     "tail": 1,
+     "crest": 1,
+     "ear": 2,
+     "horn": 1,
+     "eye": 2
+    },
+    "triangle_budget": 176,
+    "base": "horse",
+    "positive_face": "lying with its head in the soul's lap",
+    "negative_face": "horn lowered at the soul, untameable",
+    "fantastic_form": null,
+    "note": "Western fallback for Virgo; its ordinary form is the deer (Lambspring).",
+    "sources": [
+     {
+      "work": "Physiologus",
+      "locator": "the unicorn caught in a virgin's lap",
+      "access": "recall"
+     },
+     {
+      "work": "Jung, Psychology and Alchemy (CW 12)",
+      "locator": "Part III, 'The paradigm of the unicorn'",
+      "access": "recall"
+     },
+     {
+      "work": "The Book of Lambspring (Musaeum Hermeticum, 1625)",
+      "locator": "figure 3: the deer and the unicorn in the forest",
+      "access": "recall"
+     }
+    ]
+   },
+   "vanara": {
+    "name": "the vanara at full stature (Hanuman's form)",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#c8862e",
+    "colour_name": "saffron",
+    "silhouette": "the monkey grown tall, floating, holding a mountain-peak in one hand",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "arm": 2,
+     "leg": 2,
+     "tail": 1,
+     "ear": 2,
+     "rock": 1,
+     "crown": 1,
+     "eye": 2
+    },
+    "triangle_budget": 164,
+    "base": "monkey",
+    "positive_face": "hovering at the soul's side, offering the peak",
+    "negative_face": "growing huge and burning (the burning of Lanka)",
+    "fantastic_form": null,
+    "note": "The vanara who leaps the ocean and carries the mountain of herbs.",
+    "sources": [
+     {
+      "work": "Valmiki Ramayana",
+      "locator": "Aranya Kanda (Maricha's golden deer; Jatayu); Sundara Kanda (Kakasura, told by Sita)",
+      "access": "recall"
+     }
+    ]
+   },
+   "nakula_jewel": {
+    "name": "the jewel-spitting mongoose of Kubera",
+    "kind": "fantastic",
+    "size_class": "small",
+    "colour": "#8a7f6a",
+    "colour_name": "grizzled with jewels",
+    "silhouette": "the mongoose with jewels falling from its mouth",
+    "features": {
+     "torso": 1,
+     "head": 1,
+     "snout": 1,
+     "leg": 4,
+     "tail": 1,
+     "ear": 2,
+     "jewel": 6,
+     "eye": 2
+    },
+    "triangle_budget": 168,
+    "base": "mongoose",
+    "positive_face": "jewels spill at the soul's feet",
+    "negative_face": "it hoards the jewels and bares its teeth",
+    "fantastic_form": null,
+    "note": "",
+    "sources": [
+     {
+      "work": "Kubera / Jambhala iconography",
+      "locator": "the mongoose (nakula) that spits jewels",
+      "access": "recall"
+     }
+    ]
+   },
+   "garuda": {
+    "name": "Garuda, the eagle-man",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#d4a017",
+    "colour_name": "gold and red",
+    "silhouette": "eagle body with human arms, a crown and a halo, wings wide",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "beak": 1,
+     "wing": 2,
+     "tail_fan": 1,
+     "leg_thin": 2,
+     "talon": 2,
+     "arm": 2,
+     "crown": 1,
+     "halo": 1,
+     "eye": 2
+    },
+    "triangle_budget": 164,
+    "base": "eagle",
+    "positive_face": "hovering above the soul with hands joined",
+    "negative_face": "talons out, the eater of serpents stooping",
+    "fantastic_form": null,
+    "note": "Vishnu's mount; enemy of the nagas.",
+    "sources": [
+     {
+      "work": "Mahabharata",
+      "locator": "Adi Parva: the churning of the ocean (Uchchaihshravas, Airavata, Surabhi); Garuda",
+      "access": "recall"
+     }
+    ]
+   },
+   "jatayu": {
+    "name": "Jatayu, the vulture-king",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#5a4636",
+    "colour_name": "dark gold",
+    "silhouette": "the vulture crowned, with immense wings",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "beak": 1,
+     "wing": 2,
+     "tail_fan": 1,
+     "leg_thin": 2,
+     "ruff": 1,
+     "crown": 1,
+     "eye": 2
+    },
+    "triangle_budget": 132,
+    "base": "vulture",
+    "positive_face": "wings spread over the soul in defence",
+    "negative_face": "wounded, one wing cut, falling and rising",
+    "fantastic_form": null,
+    "note": "Jatayu died defending Sita.",
+    "sources": [
+     {
+      "work": "Valmiki Ramayana",
+      "locator": "Aranya Kanda (Maricha's golden deer; Jatayu); Sundara Kanda (Kakasura, told by Sita)",
+      "access": "recall"
+     }
+    ]
+   },
+   "kakabhushundi": {
+    "name": "Kakabhushundi, the crow-sage",
+    "kind": "fantastic",
+    "size_class": "small",
+    "colour": "#141418",
+    "colour_name": "black with a gold halo",
+    "silhouette": "the crow with a crest and a halo, perched still",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "beak": 1,
+     "wing": 2,
+     "tail_fan": 1,
+     "leg_thin": 2,
+     "crest": 1,
+     "halo": 1,
+     "eye": 2
+    },
+    "triangle_budget": 116,
+    "base": "crow",
+    "positive_face": "perched on the soul's shoulder, telling (its beak opens on the beat)",
+    "negative_face": "silent, eyes closed, turned away",
+    "fantastic_form": null,
+    "note": "The crow who narrates the Ramayana in the Ramcharitmanas.",
+    "sources": [
+     {
+      "work": "Tulsidas, Ramcharitmanas",
+      "locator": "Uttara Kanda (Kakabhushundi, the crow-sage)",
+      "access": "recall"
+     }
+    ]
+   },
+   "makara": {
+    "name": "makara, the sea-creature",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#2f6f6a",
+    "colour_name": "sea green",
+    "silhouette": "deer- or elephant-headed crocodile with a fish's tail and fins",
+    "features": {
+     "torso": 1,
+     "head": 1,
+     "snout": 1,
+     "leg": 2,
+     "tail": 1,
+     "antler": 2,
+     "trunk": 1,
+     "fin": 2,
+     "tail_fan": 1,
+     "eye": 2
+    },
+    "triangle_budget": 176,
+    "base": "crocodile",
+    "positive_face": "swimming in the air around the soul, the tail curling",
+    "negative_face": "jaws open, circling below",
+    "fantastic_form": null,
+    "note": "The sign Makara is mrigasya, deer-faced (Brihat Jataka 1.5); Ganga's and Varuna's mount; Kama's banner.",
+    "sources": [
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     },
+     {
+      "work": "Navagraha iconography: dhyana verses and the planetary images of the Puranas (Matsya Purana) and South Indian temple shrines",
+      "locator": "vahanas of the nine grahas",
+      "access": "recall"
+     }
+    ]
+   },
+   "centaur": {
+    "name": "the centaur archer",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#c79a4b",
+    "colour_name": "tawny",
+    "silhouette": "horse body with a human torso, arms drawing a bow",
+    "features": {
+     "torso": 2,
+     "head": 1,
+     "arm": 2,
+     "bow": 1,
+     "leg": 4,
+     "tail": 1,
+     "eye": 2
+    },
+    "triangle_budget": 184,
+    "base": "horse",
+    "positive_face": "bow lowered, walking beside the soul",
+    "negative_face": "bow drawn on the soul",
+    "fantastic_form": null,
+    "note": "Dhanu is 'a man with a bow whose hind part is a horse' (Brihat Jataka 1.5).",
+    "sources": [
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "Eratosthenes (pseudo-), Catasterismi",
+      "locator": "28 (Sagittarius as Crotus the satyr, not a centaur)",
+      "access": "recall"
+     },
+     {
+      "work": "Varahamihira, Brihat Jataka",
+      "locator": "ch. 1 v. 5 (forms of the signs); ch. 1 (biped, quadruped, watery and insect signs)",
+      "access": "recall"
+     }
+    ]
+   },
+   "sea_goat": {
+    "name": "the sea-goat",
+    "kind": "fantastic",
+    "size_class": "medium",
+    "colour": "#3f6a6e",
+    "colour_name": "sea grey-green",
+    "silhouette": "goat's forequarters and horns ending in a fish's coiled tail",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "horn": 2,
+     "leg": 2,
+     "coil": 4,
+     "tail_fan": 1,
+     "crest": 1,
+     "eye": 2
+    },
+    "triangle_budget": 148,
+    "base": "goat",
+    "positive_face": "swimming up the air beside the soul",
+    "negative_face": "diving, dragging downward",
+    "fantastic_form": null,
+    "note": "",
+    "sources": [
+     {
+      "work": "Babylonian star lore (MUL.APIN)",
+      "locator": "the goat-fish (suhurmashu), forerunner of Capricornus",
+      "access": "recall"
+     },
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     }
+    ]
+   },
+   "flying_lion": {
+    "name": "the flying lion (the red lion)",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#d4af37",
+    "colour_name": "gold, red at the mane",
+    "silhouette": "the lion with wings: the fixed made volatile",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "mane": 1,
+     "leg": 4,
+     "tail": 1,
+     "ear": 2,
+     "wing": 2,
+     "eye": 2
+    },
+    "triangle_budget": 188,
+    "base": "lion",
+    "positive_face": "wings raised, lying before the soul",
+    "negative_face": "roaring in the air above the soul",
+    "fantastic_form": null,
+    "note": "Lexicon cw_flying_lion; the red lion is the green lion ripened (rubedo).",
+    "sources": [
+     {
+      "work": "The Chymical Wedding of Christian Rosenkreutz (1616)",
+      "locator": "the flying lion with the Golden Fleece; the bird hatched from the egg",
+      "access": "recall"
+     },
+     {
+      "work": "Rosarium Philosophorum (1550)",
+      "locator": "the green lion devouring the sun",
+      "access": "recall"
+     },
+     {
+      "work": "MatrixConformity symbol lexicon (modules/symbols/lexicon)",
+      "locator": "entry named in the row",
+      "access": "full text"
+     }
+    ]
+   },
+   "phoenix": {
+    "name": "the phoenix",
+    "kind": "fantastic",
+    "size_class": "medium",
+    "colour": "#d1440c",
+    "colour_name": "fire red-gold",
+    "silhouette": "a flame-bodied bird rising from an ash disc, wings of flame",
+    "features": {
+     "torso": 1,
+     "head": 1,
+     "beak": 1,
+     "wing": 2,
+     "tail_fan": 1,
+     "plume": 5,
+     "flame": 4,
+     "eye": 2
+    },
+    "triangle_budget": 140,
+    "base": "eagle",
+    "positive_face": "burning steadily above the soul",
+    "negative_face": "burning down to ash, rising, burning again without rest",
+    "fantastic_form": null,
+    "note": "Lexicon phoenix: the end of the opus, the red stone.",
+    "sources": [
+     {
+      "work": "Alchemical colour birds (Splendor Solis; Mylius, Philosophia Reformata; read by Jung, CW 12 and CW 14)",
+      "locator": "raven (black), swan or dove (white), peacock (many colours), phoenix (red)",
+      "access": "recall"
+     },
+     {
+      "work": "MatrixConformity symbol lexicon (modules/symbols/lexicon)",
+      "locator": "entry named in the row",
+      "access": "full text"
+     }
+    ]
+   },
+   "double_swan": {
+    "name": "the double-necked swan",
+    "kind": "fantastic",
+    "size_class": "medium",
+    "colour": "#f4f4f0",
+    "colour_name": "white",
+    "silhouette": "one swan body with two necks and heads, facing each other",
+    "features": {
+     "torso": 1,
+     "neck": 4,
+     "head": 2,
+     "beak": 2,
+     "wing": 2,
+     "eye": 4
+    },
+    "triangle_budget": 148,
+    "base": "swan",
+    "positive_face": "the two heads turned to the soul in harmony",
+    "negative_face": "the two heads turned against each other",
+    "fantastic_form": null,
+    "note": "The twin of Gemini as one body; echoes the rebis (lexicon rebis).",
+    "sources": [
+     {
+      "work": "Hyginus, Fabulae",
+      "locator": "77 (Leda and the swan; the Dioscuri)",
+      "access": "recall"
+     },
+     {
+      "work": "MatrixConformity symbol lexicon (modules/symbols/lexicon)",
+      "locator": "entry named in the row",
+      "access": "full text"
+     }
+    ]
+   },
+   "lunar_crab": {
+    "name": "the lunar crab",
+    "kind": "fantastic",
+    "size_class": "small",
+    "colour": "#e4e8f0",
+    "colour_name": "moon silver",
+    "silhouette": "the crab whose carapace is a crescent, legs of light",
+    "features": {
+     "shell": 1,
+     "pincer": 2,
+     "leg_thin": 6,
+     "halo": 1,
+     "eye": 2
+    },
+    "triangle_budget": 120,
+    "base": "crab",
+    "positive_face": "resting in the soul's shadow, shell glowing",
+    "negative_face": "pincers closing on the soul's edge",
+    "fantastic_form": null,
+    "note": "Cancer is the Moon's sign.",
+    "sources": [
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     }
+    ]
+   },
+   "aion_fishes": {
+    "name": "the two fishes of Aion",
+    "kind": "fantastic",
+    "size_class": "small",
+    "colour": "#5f8fb0",
+    "colour_name": "deep blue",
+    "silhouette": "two luminous fishes joined by a cord, swimming in opposite directions",
+    "features": {
+     "torso": 2,
+     "fin": 6,
+     "tail_fan": 2,
+     "cord": 1,
+     "halo": 1,
+     "eye": 4
+    },
+    "triangle_budget": 116,
+    "base": "fish",
+    "positive_face": "circling the soul in opposite directions, the cord a ring",
+    "negative_face": "pulling apart, the cord taut across the soul",
+    "fantastic_form": null,
+    "note": "",
+    "sources": [
+     {
+      "work": "Jung, Aion (CW 9ii)",
+      "locator": "chs. 6-13, the sign of the fishes",
+      "access": "recall"
+     }
+    ]
+   },
+   "eagle_of_lights": {
+    "name": "the eagle of lights",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#f2e6b0",
+    "colour_name": "white gold",
+    "silhouette": "an eagle drawn by points of light",
+    "features": {
+     "torso": 1,
+     "head_round": 1,
+     "beak": 1,
+     "wing": 2,
+     "tail_fan": 1,
+     "leg_thin": 2,
+     "talon": 2,
+     "lamp": 6,
+     "eye": 2
+    },
+    "triangle_budget": 148,
+    "base": "eagle",
+    "positive_face": "hovering above the soul, speaking with one voice",
+    "negative_face": "the lights scatter and re-form",
+    "fantastic_form": null,
+    "note": "Lexicon dante_heaven_jupiter.",
+    "sources": [
+     {
+      "work": "Dante, Commedia",
+      "locator": "Inferno I (leopard, lion, she-wolf); Purgatorio XXIX (griffin); Paradiso XVIII-XX (the eagle of lights)",
+      "access": "recall"
+     },
+     {
+      "work": "Hyginus, De Astronomia",
+      "locator": "book II: 16 Aquila, 20 Aries, 21 Taurus, 23 Cancer, 24 Leo, 27 Sagittarius, 28 Capricornus, 29 Aquarius",
+      "access": "recall"
+     },
+     {
+      "work": "MatrixConformity symbol lexicon (modules/symbols/lexicon)",
+      "locator": "entry named in the row",
+      "access": "full text"
+     }
+    ]
+   },
+   "peacock_display": {
+    "name": "the peacock of all colours",
+    "kind": "fantastic",
+    "size_class": "medium",
+    "colour": "#126e82",
+    "colour_name": "all colours",
+    "silhouette": "the peacock with its train fully opened into a wheel of eyes",
+    "features": {
+     "torso": 1,
+     "neck": 1,
+     "head": 1,
+     "plume": 12,
+     "wing": 2,
+     "leg_thin": 2,
+     "eye": 2
+    },
+    "triangle_budget": 180,
+    "base": "peacock",
+    "positive_face": "the wheel of the train turns slowly behind the soul",
+    "negative_face": "the eyes of the train stare; it screams",
+    "fantastic_form": null,
+    "note": "Lexicon cauda_pavonis, planet_venus.",
+    "sources": [
+     {
+      "work": "Alchemical colour birds (Splendor Solis; Mylius, Philosophia Reformata; read by Jung, CW 12 and CW 14)",
+      "locator": "raven (black), swan or dove (white), peacock (many colours), phoenix (red)",
+      "access": "recall"
+     },
+     {
+      "work": "MatrixConformity symbol lexicon (modules/symbols/lexicon)",
+      "locator": "entry named in the row",
+      "access": "full text"
+     }
+    ]
+   },
+   "griffin": {
+    "name": "the griffin",
+    "kind": "fantastic",
+    "size_class": "large",
+    "colour": "#d4af37",
+    "colour_name": "gold in front, white and red behind",
+    "silhouette": "eagle in front, lion behind: two natures in one body",
+    "features": {
+     "torso": 1,
+     "head": 1,
+     "beak": 1,
+     "wing": 2,
+     "talon": 2,
+     "leg_thin": 2,
+     "leg": 2,
+     "tail": 1,
+     "eye": 2
+    },
+    "triangle_budget": 140,
+    "base": "eagle",
+    "positive_face": "drawing slowly around the soul as the griffin draws the chariot",
+    "negative_face": "the halves pull apart",
+    "fantastic_form": null,
+    "note": "Lexicon dante_griffin, which echoes rebis.",
+    "sources": [
+     {
+      "work": "Dante, Commedia",
+      "locator": "Inferno I (leopard, lion, she-wolf); Purgatorio XXIX (griffin); Paradiso XVIII-XX (the eagle of lights)",
+      "access": "recall"
+     },
+     {
+      "work": "MatrixConformity symbol lexicon (modules/symbols/lexicon)",
+      "locator": "entry named in the row",
+      "access": "full text"
+     }
+    ]
+   }
+  },
+  "parts": {
+   "torso": {
+    "triangles": 20,
+    "construction": "ellipsoid, icosahedron tessellation (20 faces)"
+   },
+   "shell": {
+    "triangles": 20,
+    "construction": "flattened ellipsoid (crab, tortoise-like carapace), 20 faces"
+   },
+   "head": {
+    "triangles": 12,
+    "construction": "box, bevel-free (12 faces)"
+   },
+   "head_round": {
+    "triangles": 20,
+    "construction": "ellipsoid, 20 faces"
+   },
+   "snout": {
+    "triangles": 12,
+    "construction": "box tapering forward (12 faces)"
+   },
+   "neck": {
+    "triangles": 16,
+    "construction": "capsule as a 4-sided tapered prism, one joint (16 faces)"
+   },
+   "leg": {
+    "triangles": 16,
+    "construction": "capsule as a 4-sided tapered prism, one knee (16 faces)"
+   },
+   "leg_thin": {
+    "triangles": 8,
+    "construction": "3-sided prism, one segment (8 faces)"
+   },
+   "arm": {
+    "triangles": 16,
+    "construction": "capsule as a 4-sided prism, one elbow (16 faces)"
+   },
+   "tail": {
+    "triangles": 24,
+    "construction": "capsule chain, 3 segments, 4 sides (24 faces)"
+   },
+   "tail_thin": {
+    "triangles": 12,
+    "construction": "3-sided prism chain, 2 segments (12 faces)"
+   },
+   "tail_fan": {
+    "triangles": 8,
+    "construction": "fan of 4 triangles, double-sided (8 faces)"
+   },
+   "coil": {
+    "triangles": 8,
+    "construction": "one 4-sided ring band of a swept body (8 faces per segment)"
+   },
+   "ear": {
+    "triangles": 4,
+    "construction": "tetrahedron"
+   },
+   "ear_flap": {
+    "triangles": 8,
+    "construction": "octahedron flattened to a plate"
+   },
+   "horn": {
+    "triangles": 8,
+    "construction": "cone, 4 sides with base (8 faces)"
+   },
+   "antler": {
+    "triangles": 12,
+    "construction": "three joined cones, unbased (12 faces)"
+   },
+   "tusk": {
+    "triangles": 8,
+    "construction": "cone, 4 sides (8 faces)"
+   },
+   "trunk": {
+    "triangles": 32,
+    "construction": "capsule chain, 4 segments, 4 sides (32 faces)"
+   },
+   "mane": {
+    "triangles": 32,
+    "construction": "ring of 8 radial cones (stellated collar, 32 faces)"
+   },
+   "ruff": {
+    "triangles": 16,
+    "construction": "ring of 4 radial cones (16 faces)"
+   },
+   "crest": {
+    "triangles": 8,
+    "construction": "ridge of 4 thin triangles along the neck or back"
+   },
+   "hump": {
+    "triangles": 8,
+    "construction": "half octahedron"
+   },
+   "dewlap": {
+    "triangles": 4,
+    "construction": "thin double-sided plate"
+   },
+   "wing": {
+    "triangles": 8,
+    "construction": "swept membrane, fan of 4 triangles, double-sided (forms attribute 'wings', one side)"
+   },
+   "beak": {
+    "triangles": 8,
+    "construction": "cone, 4 sides"
+   },
+   "talon": {
+    "triangles": 4,
+    "construction": "tetrahedron"
+   },
+   "hood": {
+    "triangles": 12,
+    "construction": "fan of 6 triangles, double-sided"
+   },
+   "fin": {
+    "triangles": 4,
+    "construction": "double-sided triangle pair"
+   },
+   "pincer": {
+    "triangles": 16,
+    "construction": "two cones on a 4-sided prism"
+   },
+   "stinger": {
+    "triangles": 8,
+    "construction": "cone, 4 sides"
+   },
+   "eye": {
+    "triangles": 2,
+    "construction": "emissive quad (forms attribute 'eye' at low poly)"
+   },
+   "plume": {
+    "triangles": 8,
+    "construction": "cone, 4 sides, thin"
+   },
+   "halo": {
+    "triangles": 16,
+    "construction": "torus 8 x 1 segments (forms attribute 'halo')"
+   },
+   "caparison": {
+    "triangles": 12,
+    "construction": "cloth shell over the back (forms attribute 'cape')"
+   },
+   "flame": {
+    "triangles": 8,
+    "construction": "cone with upward noise"
+   },
+   "jewel": {
+    "triangles": 4,
+    "construction": "tetrahedron, emissive"
+   },
+   "lamp": {
+    "triangles": 8,
+    "construction": "octahedron, emissive (forms attribute 'lamp')"
+   },
+   "crown": {
+    "triangles": 16,
+    "construction": "ring of 4 small tetrahedra (forms attribute 'crown')"
+   },
+   "bow": {
+    "triangles": 8,
+    "construction": "bent 2-segment prism"
+   },
+   "rock": {
+    "triangles": 8,
+    "construction": "octahedron (the mountain a vanara carries)"
+   },
+   "cord": {
+    "triangles": 12,
+    "construction": "3-sided prism chain"
+   }
+  },
+  "lod_factor": [
+   0.4,
+   0.6,
+   0.8,
+   0.9,
+   1.0
+  ],
+  "size": {
+   "small": 0.35,
+   "medium": 0.55,
+   "large": 0.8,
+   "huge": 1.0
+  },
+  "units": {
+   "eros": {
+    "unit": "kalatra karaka of the desired sex",
+    "point": "nakshatra of Venus for anima, of Jupiter for animus",
+    "steps": "steps 1, 3",
+    "basis": "Yoni koota is the marriage-matching (sexual) compatibility of two people. The eros figure is the figure of the desired partner; the tradition's significator of the partner is Venus for a wife (BPHS ch. 32) and Jupiter for a husband (stree jataka).",
+    "without_birth_time": "unchanged (Venus and Jupiter move slowly)"
+   },
+   "compensatory": {
+    "unit": "the 7th point (descendant)",
+    "point": "nakshatra of Asc + 180 deg",
+    "steps": "steps 2, 4",
+    "basis": "The lagna is the self and body (tanu); the 7th house is the other and the partner (kalatra). The compensatory figure is the opposite of the conscious attitude, so it is read at the point opposite the lagna. On the dome this point is always at theta 180, in front of the soul: the familiar faces the soul.",
+    "without_birth_time": "7th from the Moon (chandra lagna)"
+   },
+   "present_body": {
+    "unit": "the lagna",
+    "point": "nakshatra of Asc",
+    "steps": "step 5",
+    "basis": "Step 5 routes by present sex, the body as it is now; the lagna is the body (tanu bhava).",
+    "without_birth_time": "the Moon (chandra lagna)"
+   },
+   "classical": {
+    "unit": "the janma nakshatra",
+    "point": "nakshatra of the Moon",
+    "steps": "step 6",
+    "basis": "The janma nakshatra is the unit of yoni koota itself, fixed at birth as the classical figure is fixed by sex at birth.",
+    "without_birth_time": "unchanged, with candidates"
+   },
+   "default": {
+    "unit": "the janma nakshatra, as a pair",
+    "point": "nakshatra of the Moon; the yoni and its partner",
+    "steps": "step 7 (both)",
+    "basis": "With no figure decided the familiar is the yoni pair of the janma nakshatra, male and female of one species: a syzygy.",
+    "without_birth_time": "unchanged, with candidates"
+   }
+  },
+  "route_by_step": {
+   "1": "eros",
+   "2": "compensatory",
+   "3": "eros",
+   "4": "compensatory",
+   "5": "present_body",
+   "6": "classical",
+   "7": "default"
+  },
+  "point_speed_deg_per_min": {
+   "Asc": 0.2507,
+   "seventh": 0.2507,
+   "Moon": 0.00915,
+   "Sun": 0.000685,
+   "Venus": 0.00087,
+   "Jupiter": 0.000174,
+   "sun_tropical": 0.000685
+  },
+  "stage_constructions": {
+   "1": {
+    "name": "rough",
+    "share_of_parts": 0.4,
+    "construction": "Torso and head fused into one blob; legs as fused stubs in pairs; no ears, horns or tail detail; vertices jittered 0.05 radius; centre of mass 0.2 low. The species reads only by silhouette.",
+    "anima": "Eve: rounded, heavy-bellied, nuzzling close to the ground",
+    "animus": "Physical power: forequarters x1.3, head low, a charging stance"
+   },
+   "2": {
+    "name": "animal",
+    "share_of_parts": 1.0,
+    "construction": "The full part list in natural proportion; the species and its sex are legible.",
+    "anima": "Helen: elongated, graceful line, slow sinuous turns, bright eyes",
+    "animus": "Action: head up, directed movement along a line, a purposeful trot"
+   },
+   "3": {
+    "name": "bearer (vahana)",
+    "share_of_parts": 1.0,
+    "construction": "The animal as a mount: caparison (forms attribute 'cape') and garland ('wreath'); slower, upright carriage.",
+    "anima": "Mary: couchant or kneeling, facing the soul, a halo",
+    "animus": "Word: carries a lamp ahead; its mouth emits concentric rings on the beat (motion.pulse_phase)"
+   },
+   "4": {
+    "name": "luminous",
+    "share_of_parts": 1.0,
+    "construction": "The fantastic form (the creature's fantastic_form): translucent body, inner points of light, luminous edges, floating 0.1 radius above the floor.",
+    "anima": "Sophia: transparent, with a crown ('crown') and inner points of light",
+    "animus": "Meaning: a halo and a lamp turned into a star above the head"
+   }
+  },
+  "carriers": {
+   "IS": {
+    "element": "earth",
+    "orientation": "introverted",
+    "manner": "stays close behind the soul at a fixed spot and returns to it; slow, deliberate steps",
+    "gaze": "ground",
+    "element_mark": "legs x1.15 and dust at the feet"
+   },
+   "ES": {
+    "element": "earth",
+    "orientation": "extraverted",
+    "manner": "ranges wide on the ground, touching and nosing things, paws the floor",
+    "gaze": "world",
+    "element_mark": "legs x1.15 and dust at the feet"
+   },
+   "IN": {
+    "element": "fire",
+    "orientation": "introverted",
+    "manner": "hovers behind, eyes half closed, seen in flickers; leaps now and then to a far point",
+    "gaze": "sky",
+    "element_mark": "flame tips on tail and mane (2 x flame)"
+   },
+   "EN": {
+    "element": "fire",
+    "orientation": "extraverted",
+    "manner": "darts and leaps between points around the soul, changing direction often",
+    "gaze": "sky",
+    "element_mark": "flame tips on tail and mane (2 x flame)"
+   },
+   "IT": {
+    "element": "air",
+    "orientation": "introverted",
+    "manner": "perches or stands still at a high point and watches with a fixed gaze; moves in straight lines",
+    "gaze": "viewer",
+    "element_mark": "ears or crest lengthened into feather points (crest)"
+   },
+   "ET": {
+    "element": "air",
+    "orientation": "extraverted",
+    "manner": "patrols a regular polygon around the soul",
+    "gaze": "viewer",
+    "element_mark": "ears or crest lengthened into feather points (crest)"
+   },
+   "IF": {
+    "element": "water",
+    "orientation": "introverted",
+    "manner": "keeps near and low, gazes at the soul, slow flowing movement, breathes with the soul",
+    "gaze": "soul",
+    "element_mark": "fins at the joints (2 x fin), sinuous gait"
+   },
+   "EF": {
+    "element": "water",
+    "orientation": "extraverted",
+    "manner": "approaches, nuzzles, circles close, answers every change in the soul",
+    "gaze": "soul",
+    "element_mark": "fins at the joints (2 x fin), sinuous gait"
+   }
+  },
+  "coats": {
+   "nigredo": {
+    "colour": "#0b0b0b",
+    "look": "black, glossy like the raven's head (caput_corvi)"
+   },
+   "viriditas": {
+    "colour": "#4a7c3a",
+    "look": "green, raw (the green lion)"
+   },
+   "cauda_pavonis": {
+    "colour": "#126e82",
+    "look": "iridescent eyes over the hide or plumage (the peacock's tail)"
+   },
+   "albedo": {
+    "colour": "#f4f4f0",
+    "look": "white (the swan and the dove of the whitening)"
+   },
+   "citrinitas": {
+    "colour": "#e4b92b",
+    "look": "yellow-gold"
+   },
+   "rubedo": {
+    "colour": "#9b111e",
+    "look": "red, with flame at the edges (the phoenix, the red lion)"
+   }
+  },
+  "lexicon_sequence": {
+   "anima": [
+    {
+     "stage": 1,
+     "creature": "crow",
+     "coat": "nigredo",
+     "lexicon": "caput_corvi"
+    },
+    {
+     "stage": 2,
+     "creature": "peacock",
+     "coat": "cauda_pavonis",
+     "lexicon": "cauda_pavonis"
+    },
+    {
+     "stage": 3,
+     "creature": "swan",
+     "coat": "albedo",
+     "lexicon": null
+    },
+    {
+     "stage": 4,
+     "creature": "phoenix",
+     "coat": "rubedo",
+     "lexicon": "phoenix"
+    }
+   ],
+   "animus": [
+    {
+     "stage": 1,
+     "creature": "lion",
+     "coat": "viriditas",
+     "lexicon": "green_lion"
+    },
+    {
+     "stage": 2,
+     "creature": "lion",
+     "coat": null,
+     "lexicon": null
+    },
+    {
+     "stage": 3,
+     "creature": "lion",
+     "coat": "rubedo",
+     "lexicon": null
+    },
+    {
+     "stage": 4,
+     "creature": "flying_lion",
+     "coat": "rubedo",
+     "lexicon": "cw_flying_lion"
+    }
+   ],
+   "both": [
+    {
+     "stage": 1,
+     "creature": "griffin",
+     "coat": null,
+     "lexicon": "dante_griffin"
+    },
+    {
+     "stage": 2,
+     "creature": "griffin",
+     "coat": null,
+     "lexicon": "dante_griffin"
+    },
+    {
+     "stage": 3,
+     "creature": "griffin",
+     "coat": null,
+     "lexicon": "dante_griffin"
+    },
+    {
+     "stage": 4,
+     "creature": "griffin",
+     "coat": null,
+     "lexicon": "dante_griffin"
+    }
+   ]
+  },
+  "vahana_species": {
+   "Sun": [
+    "horse"
+   ],
+   "Moon": [
+    "deer"
+   ],
+   "Mars": [
+    "ram",
+    "goat"
+   ],
+   "Mercury": [
+    "lion",
+    "horse"
+   ],
+   "Jupiter": [
+    "elephant"
+   ],
+   "Venus": [
+    "horse",
+    "crocodile",
+    "makara"
+   ],
+   "Saturn": [
+    "crow",
+    "vulture"
+   ],
+   "Rahu": [
+    "lion",
+    "tiger"
+   ],
+   "Ketu": [
+    "vulture",
+    "eagle"
+   ]
+  },
+  "functions": {
+   "spread(fig)": "anima or animus: [anima_animus.<fig>.stage.1 .. .stage.4]; both: the mean of the two spreads.",
+   "unit(route, figure)": "eros: Venus.lon for anima, Jupiter.lon for animus (kind karaka_venus / karaka_jupiter); compensatory: (Asc.lon + 180) mod 360 (kind seventh); present_body: Asc.lon (kind lagna); classical, default: Moon.lon (kind moon). With birth_time_uncertainty() >= 720 the lagna is unknown: compensatory uses (Moon.lon + 180) mod 360 (kind chandra_seventh), present_body uses Moon.lon. nakshatra = tables.yoni key at floor(lon / 13.333333); pada = floor((lon mod 13.333333) / 3.333333) + 1; sign = floor(lon / 30); sign_deg = lon mod 30.",
+   "candidates(unit, u)": "half-window w = tables.point_speed_deg_per_min[point] x u (u in minutes; 720 for a date with no time and a known place, 1500 with neither time nor place). The nakshatras overlapped by [lon - w, lon + w], each weighted by its share of the window. One entry when the window lies inside one nakshatra.",
+   "sign_candidates(unit, u)": "as candidates, over the twelve 30-degree signs.",
+   "sun_tropical(date)": "the Sun's apparent tropical longitude at local noon (Astronomical Almanac low-precision formula: L = 280.460 + 0.9856474 n, g = 357.528 + 0.9856003 n, lambda = L + 1.915 sin g + 0.020 sin 2g, n days from J2000.0).",
+   "tropical_sign(lon)": "tables.western key whose start_lon_tropical <= lon < start + 30.",
+   "fantastic_of(species, tradition, sex)": "tables.creatures[species].fantastic_form[tradition], resolved by sex where it is an object (the cow: Nandi male, Kamadhenu female).",
+   "creature_for(figure, route)": "the familiar this map would produce for that figure read through that route's unit: {species, fantastic_form, sex, figure, route, unit, stage_spread, face}.",
+   "count_answering_steps()": "number of anima_animus.figure.step.1..6 that are not null.",
+   "opposite(x)": "anima <-> animus; female <-> male.",
+   "habitat(sign, deg)": "tables.rashi[sign].habitat; for Dhanu and Makara the first entry below 15 degrees, the second from 15.",
+   "horizontal(v)": "v with its vertical component removed, normalised.",
+   "mesh_triangles(f)": "tables.creatures[species].triangle_budget if 1 - fantastic >= 0.1, plus tables.creatures[fantastic_form].triangle_budget if fantastic >= 0.1, plus 8 for a makara hybrid (tail fan) and 8 for the element mark; for pair and shifting modes the second creature's mesh is added.",
+   "has_wings(id)": "the creature's features include 'wing'."
+  },
+  "worked_example": {
+   "chart": "docs/index/jyotish-and-tools.md A5: 1990-01-01 12:00 America/Los_Angeles, 47.6 N 122.3 W; Asc 354.4883 (Meena, Revati 3), Moon 314.0481 (Kumbha, Shatabhisha 3), Venus Makara 12 27 (Shravana 1, R), Jupiter Mithuna 11 22 (Ardra 2, R); as of 2026-12-10 Saturn-Mars-Saturn, Sade Sati setting.",
+   "assumed_routing": "The anima_animus values of modules/visualizer/samples/sample_full.json (synthetic): straight man, presentation 3; steps 2-6 anima, step 1 null; operative anima, basis step 2; not divergent; anima spread [0.15, 0.45, 0.30, 0.10], face positive; polarity self 22/60, observer 19/60, gap 3/60; inferior IF (41/100).",
+   "determinations": {
+    "compensatory (operative)": {
+     "route": "compensatory",
+     "lon": 174.4883,
+     "nakshatra": "Chitra",
+     "pada": 1,
+     "sign": "Kanya",
+     "sign_deg": 24.49,
+     "species": "tiger",
+     "yoni_sex": "female"
+    },
+    "classical": {
+     "route": "classical",
+     "lon": 314.0481,
+     "nakshatra": "Shatabhisha",
+     "pada": 3,
+     "sign": "Kumbha",
+     "sign_deg": 14.05,
+     "species": "horse",
+     "yoni_sex": "female"
+    },
+    "eros": {
+     "route": "eros",
+     "lon": 282.45,
+     "nakshatra": "Shravana",
+     "pada": 1,
+     "sign": "Makara",
+     "sign_deg": 12.45,
+     "species": "monkey",
+     "yoni_sex": "female"
+    }
+   },
+   "result": {
+    "familiar.tier": "yoni",
+    "familiar.mode": "single",
+    "familiar.figure": "anima",
+    "familiar.route": "compensatory",
+    "familiar.unit": {
+     "kind": "seventh",
+     "lon": 174.4883,
+     "nakshatra": "Chitra",
+     "pada": 1,
+     "sign": "Kanya"
+    },
+    "familiar.species": "tiger",
+    "familiar.sex": "female",
+    "familiar.yoni_sex": "female",
+    "familiar.concord": 1,
+    "familiar.fantastic_form": "shardula",
+    "familiar.stage_spread": [
+     0.15,
+     0.45,
+     0.3,
+     0.1
+    ],
+    "familiar.stage_mean": 0.45,
+    "familiar.fantastic": 0.1,
+    "familiar.hybrid": null,
+    "familiar.habitat": "upright",
+    "familiar.coat": "albedo (with form.surface.id = albedo, the Sade Sati setting phase)",
+    "familiar.face": "positive",
+    "familiar.menace": 0,
+    "familiar.enemy_feature": null,
+    "familiar.dimorphism": 0.56,
+    "familiar.carrier": "IF",
+    "familiar.element": "water",
+    "familiar.sureness": 0.587,
+    "familiar.response": "compensate",
+    "familiar.lord": null,
+    "familiar.lord_bond": 0,
+    "familiar.operation": "distillatio",
+    "familiar.scale": 0.788,
+    "familiar.distance": 1.5,
+    "familiar.home_theta": 180.0,
+    "familiar.behaviour": "facing",
+    "familiar.attention": 0.725,
+    "familiar.gaze": "soul",
+    "familiar.clarity": 0.871,
+    "familiar.resolution": 0.89,
+    "familiar.visibility": 0.909,
+    "familiar.triangle_budget": 352,
+    "familiar.colour": "#f4f4f0 (albedo coat)"
+   },
+   "date_only_same_birth_date": {
+    "janma_nakshatra_candidates (classical)": [
+     {
+      "nakshatra": "Shatabhisha",
+      "species": "horse",
+      "yoni_sex": "female",
+      "weight": 0.94
+     },
+     {
+      "nakshatra": "PurvaBhadrapada",
+      "species": "lion",
+      "yoni_sex": "male",
+      "weight": 0.06
+     }
+    ],
+    "chandra_7th_candidates (compensatory, no lagna)": [
+     {
+      "nakshatra": "Magha",
+      "species": "rat",
+      "yoni_sex": "male",
+      "weight": 0.447
+     },
+     {
+      "nakshatra": "PurvaPhalguni",
+      "species": "rat",
+      "yoni_sex": "female",
+      "weight": 0.553
+     }
+    ],
+    "eros (Venus)": "Shravana throughout the day (Venus 2.45 deg past the Uttara Ashadha boundary, moving about 0.6 deg/day)"
+   },
+   "western_fallback_same_birth_date": {
+    "tropical_sun_lon": 281.15,
+    "sign": "Capricorn",
+    "sign_deg": 11.15,
+    "creature": "goat",
+    "sex": "female (anima)",
+    "fantastic_form": "sea_goat",
+    "operation": "fermentatio",
+    "stage": "stage 2 dominant: a living she-goat standing on a high point near the soul; sea-goat at weight 0.10"
+   },
+   "divergent_variant": {
+    "assumed_routing": "Gay man, masculine, prefers a masculine partner (module case table): step 1 animus (operative, eros), steps 2, 4, 5, 6 anima; divergent_steps [2, 4, 5, 6]; animus spread [0.30, 0.40, 0.20, 0.10], anima spread as above.",
+    "operative": {
+     "route": "eros (animus): Jupiter",
+     "lon": 71.3667,
+     "nakshatra": "Ardra",
+     "pada": 2,
+     "sign": "Mithuna",
+     "sign_deg": 11.37,
+     "species": "dog",
+     "yoni_sex": "female"
+    },
+    "second": {
+     "route": "compensatory",
+     "lon": 174.4883,
+     "nakshatra": "Chitra",
+     "pada": 1,
+     "sign": "Kanya",
+     "sign_deg": 24.49,
+     "species": "tiger",
+     "yoni_sex": "female"
+    },
+    "result": "A male dog (Jupiter in Ardra, a female yoni: concord 0, so a faint residue of the bitch's lighter frame) that shifts into the tigress of the 7th point for a third of each cycle (shift_share = clamp(0.5 x 4/6, 0.15, 0.45) = 0.333). Ardra lies in Mithuna (biped), so the dog stands upright when its stage 3-4 weight is high. In a motion split both creatures stand at once."
+   }
+  }
+ }
+}

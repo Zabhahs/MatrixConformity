@@ -1,0 +1,2877 @@
+{
+  "instrument_set": "jungian",
+  "module": "anima_animus",
+  "spec": "docs/instruments/jungian.md",
+  "module_document": "docs/modules/anima-animus.md",
+  "version": "0.1-draft",
+  "created": "2026-12-10",
+  "validation_status": "No item in 'items' has published reliability or validity evidence. See docs/instruments/jungian.md section 5.",
+  "response_scales": {
+    "polarity7": {
+      "id": "polarity7",
+      "points": 7,
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+    },
+    "stage5": {
+      "id": "stage5",
+      "points": 5,
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "direction": "5 = the statement is completely true of the respondent"
+    },
+    "freq5": {
+      "id": "freq5",
+      "points": 5,
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "direction": "5 = the respondent always does or experiences what the statement says"
+    }
+  },
+  "blocks": [
+    {
+      "id": "polarity",
+      "items": [
+        "aa_pol_obs_1",
+        "aa_pol_obs_2",
+        "aa_pol_obs_3",
+        "aa_pol_obs_4",
+        "aa_pol_obs_5",
+        "aa_pol_obs_6",
+        "tmf_1",
+        "tmf_2",
+        "tmf_3",
+        "tmf_4",
+        "tmf_5",
+        "tmf_6"
+      ],
+      "instructions_self": "Please rate yourself on each statement. 1 = very masculine, 7 = very feminine.",
+      "instructions_observer": "Think of the person you are rating. Rate them on each statement. 1 = very masculine, 7 = very feminine.",
+      "scoring": {
+        "anima_animus.polarity.self": "(mean of tmf_1..tmf_6 - 1) / 6; 0 = very masculine, 1 = very feminine; requires 5 of 6 answered",
+        "anima_animus.polarity.observer": "(mean of aa_pol_obs_1..6 - 1) / 6; same direction; requires 5 of 6 answered; with several observers, the mean of their scores",
+        "anima_animus.polarity.gap": "polarity.self - polarity.observer; range -1..1; positive = the subject places themself further toward the feminine pole than the observer does"
+      }
+    },
+    {
+      "id": "anima_stage",
+      "items": [
+        "aa_anima_s1_1",
+        "aa_anima_s1_2",
+        "aa_anima_s1_3",
+        "aa_anima_s2_1",
+        "aa_anima_s2_2",
+        "aa_anima_s2_3",
+        "aa_anima_s3_1",
+        "aa_anima_s3_2",
+        "aa_anima_s3_3",
+        "aa_anima_s4_1",
+        "aa_anima_s4_2",
+        "aa_anima_s4_3",
+        "aa_anima_face_pos_1",
+        "aa_anima_face_pos_2",
+        "aa_anima_face_neg_1",
+        "aa_anima_face_neg_2"
+      ],
+      "instructions": "The statements below are about feminine figures that move you: real people you are drawn to or admire, figures in your dreams, and figures in films, books, art or religion. Answer for how things are now.",
+      "scoring": {
+        "anima_animus.anima.stage.k (k = 1..4)": "d_k = (mean of the three stage-k items - 1) / 4; stage.k = d_k / (d_1 + d_2 + d_3 + d_4); the four values sum to 1; null if the sum is 0 or if any stage has fewer than 2 answered items",
+        "anima_animus.anima.face": "F = mean(face_pos) - mean(face_neg), range -4..4; 'positive' if F > 0, 'negative' if F < 0, null if F = 0 or unanswered; F itself is kept in the observation's derived scores"
+      }
+    },
+    {
+      "id": "animus_stage",
+      "items": [
+        "aa_animus_s1_1",
+        "aa_animus_s1_2",
+        "aa_animus_s1_3",
+        "aa_animus_s2_1",
+        "aa_animus_s2_2",
+        "aa_animus_s2_3",
+        "aa_animus_s3_1",
+        "aa_animus_s3_2",
+        "aa_animus_s3_3",
+        "aa_animus_s4_1",
+        "aa_animus_s4_2",
+        "aa_animus_s4_3",
+        "aa_animus_face_pos_1",
+        "aa_animus_face_pos_2",
+        "aa_animus_face_neg_1",
+        "aa_animus_face_neg_2"
+      ],
+      "instructions": "The statements below are about masculine figures that move you: real people you are drawn to or admire, figures in your dreams, and figures in films, books, art or religion. Answer for how things are now.",
+      "scoring": {
+        "anima_animus.animus.stage.k (k = 1..4)": "as for the anima block, on the animus items",
+        "anima_animus.animus.face": "as for the anima block, on the animus face items"
+      }
+    },
+    {
+      "id": "type_modes",
+      "items": [
+        "aa_type_ES_1",
+        "aa_type_ES_2",
+        "aa_type_ES_3",
+        "aa_type_IS_1",
+        "aa_type_IS_2",
+        "aa_type_IS_3",
+        "aa_type_EN_1",
+        "aa_type_EN_2",
+        "aa_type_EN_3",
+        "aa_type_IN_1",
+        "aa_type_IN_2",
+        "aa_type_IN_3",
+        "aa_type_ET_1",
+        "aa_type_ET_2",
+        "aa_type_ET_3",
+        "aa_type_IT_1",
+        "aa_type_IT_2",
+        "aa_type_IT_3",
+        "aa_type_EF_1",
+        "aa_type_EF_2",
+        "aa_type_EF_3",
+        "aa_type_IF_1",
+        "aa_type_IF_2",
+        "aa_type_IF_3"
+      ],
+      "instructions": "How often is each statement true of you? 1 = never, 5 = always. There are no right answers, and each statement is rated on its own.",
+      "scoring": {
+        "anima_animus.type.<MODE> (IS, ES, IN, EN, IT, ET, IF, EF)": "(mean of the mode's three items - 1) / 4; 0..1; requires 2 of 3 answered",
+        "anima_animus.type.dominant": "the mode with the highest score",
+        "anima_animus.type.auxiliary": "the mode with the second-highest score",
+        "anima_animus.type.inferior": "the mode with the lowest score (the least-deployed mode, docs/modules/anima-animus.md)",
+        "ties": "where modes tie for a rank, every tied mode is listed for that rank"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "aa_pol_obs_1",
+      "construct": "masculine-feminine polarity (observer-rated)",
+      "text": "I consider this person as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "polarity observer",
+      "profile_key": "anima_animus.polarity.observer",
+      "captures": "Observer's overall placement of the subject (TMF item 1 in third person).",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "draft",
+      "notes": "Adapted from the TMF under its CC BY licence (attribution: Kachel, Steffens & Niedlich 2016)."
+    },
+    {
+      "id": "aa_pol_obs_2",
+      "construct": "masculine-feminine polarity (observer-rated)",
+      "text": "People who know this person well would consider them as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "polarity observer",
+      "profile_key": "anima_animus.polarity.observer",
+      "captures": "How the subject is seen by those close to them. Replaces TMF item 2 ('Ideally, I would like to be…'), which asks for the respondent's own ideal and cannot be answered by an observer.",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "draft",
+      "notes": "New stem, not in the TMF."
+    },
+    {
+      "id": "aa_pol_obs_3",
+      "construct": "masculine-feminine polarity (observer-rated)",
+      "text": "Traditionally, this person's interests would be considered as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "polarity observer",
+      "profile_key": "anima_animus.polarity.observer",
+      "captures": "Interests (TMF item 3 in third person).",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "draft",
+      "notes": "Adapted from the TMF under its CC BY licence (attribution: Kachel, Steffens & Niedlich 2016)."
+    },
+    {
+      "id": "aa_pol_obs_4",
+      "construct": "masculine-feminine polarity (observer-rated)",
+      "text": "Traditionally, this person's attitudes and beliefs would be considered as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "polarity observer",
+      "profile_key": "anima_animus.polarity.observer",
+      "captures": "Attitudes and beliefs (TMF item 4 in third person).",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "draft",
+      "notes": "Adapted from the TMF under its CC BY licence (attribution: Kachel, Steffens & Niedlich 2016)."
+    },
+    {
+      "id": "aa_pol_obs_5",
+      "construct": "masculine-feminine polarity (observer-rated)",
+      "text": "Traditionally, this person's behavior would be considered as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "polarity observer",
+      "profile_key": "anima_animus.polarity.observer",
+      "captures": "Behaviour (TMF item 5 in third person).",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "draft",
+      "notes": "Adapted from the TMF under its CC BY licence (attribution: Kachel, Steffens & Niedlich 2016)."
+    },
+    {
+      "id": "aa_pol_obs_6",
+      "construct": "masculine-feminine polarity (observer-rated)",
+      "text": "Traditionally, this person's outer appearance would be considered as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "polarity observer",
+      "profile_key": "anima_animus.polarity.observer",
+      "captures": "Outer appearance, the persona as shown (TMF item 6 in third person).",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "draft",
+      "notes": "Adapted from the TMF under its CC BY licence (attribution: Kachel, Steffens & Niedlich 2016)."
+    },
+    {
+      "id": "aa_anima_s1_1",
+      "construct": "anima stage",
+      "text": "What draws me to a woman or a feminine figure is mostly physical: her body, her closeness, her warmth.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 1",
+      "profile_key": "anima_animus.anima.stage.1",
+      "captures": "Eve: purely instinctual and biological relatedness; the feminine as body.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s1_2",
+      "construct": "anima stage",
+      "text": "I want a feminine presence near me to care for me or comfort me more than I want to know her as a person.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 1",
+      "profile_key": "anima_animus.anima.stage.1",
+      "captures": "Eve: relatedness at the level of need and care, the mother-stamped early form.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s1_3",
+      "construct": "anima stage",
+      "text": "The feminine figures in my dreams and fantasies are mostly about bodily desire or physical comfort.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 1",
+      "profile_key": "anima_animus.anima.stage.1",
+      "captures": "Eve: the image as it appears in fantasy and dream.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s2_1",
+      "construct": "anima stage",
+      "text": "I am drawn to feminine figures whose beauty seems almost like a work of art.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 2",
+      "profile_key": "anima_animus.anima.stage.2",
+      "captures": "Helen: the aesthetic level.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s2_2",
+      "construct": "anima stage",
+      "text": "A feminine figure can captivate me through romance and allure, and for a while I idealise her.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 2",
+      "profile_key": "anima_animus.anima.stage.2",
+      "captures": "Helen: the romantic level, still carrying sexual elements.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s2_3",
+      "construct": "anima stage",
+      "text": "The feminine figures who move me most are found in love stories, poetry, music or art.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 2",
+      "profile_key": "anima_animus.anima.stage.2",
+      "captures": "Helen: the figure carried by romantic and aesthetic forms.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s3_1",
+      "construct": "anima stage",
+      "text": "I feel a devotion toward a feminine figure, real or sacred, that is more reverent than romantic.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 3",
+      "profile_key": "anima_animus.anima.stage.3",
+      "captures": "Mary: love raised to spiritual devotion.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s3_2",
+      "construct": "anima stage",
+      "text": "A feminine figure I admire makes me want to be a better and kinder person.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 3",
+      "profile_key": "anima_animus.anima.stage.3",
+      "captures": "Mary: the figure as moral and spiritual ideal.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s3_3",
+      "construct": "anima stage",
+      "text": "I want to serve what a feminine figure stands for without asking anything back.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 3",
+      "profile_key": "anima_animus.anima.stage.3",
+      "captures": "Mary: devotion without possession.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s4_1",
+      "construct": "anima stage",
+      "text": "The feminine figures that matter most to me are those who carry wisdom: they see through to what is true.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 4",
+      "profile_key": "anima_animus.anima.stage.4",
+      "captures": "Sophia: wisdom beyond the holy and pure.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s4_2",
+      "construct": "anima stage",
+      "text": "When I am lost, an inner feminine voice or image guides me toward understanding.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 4",
+      "profile_key": "anima_animus.anima.stage.4",
+      "captures": "Sophia: the figure as inner guide to understanding.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_s4_3",
+      "construct": "anima stage",
+      "text": "I relate to the feminine less as someone to love or worship than as a source of insight into life itself.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima stage 4",
+      "profile_key": "anima_animus.anima.stage.4",
+      "captures": "Sophia: the step past devotion (stage 3) to wisdom.",
+      "source_refs": [
+        "jung_cw16",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_face_pos_1",
+      "construct": "anima face",
+      "text": "Contact with the feminine figures that fascinate me leaves me more alive, creative and in touch with my feelings.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima face positive",
+      "profile_key": "anima_animus.anima.face",
+      "captures": "Positive anima: the figure as giver of life, feeling and creativity.",
+      "source_refs": [
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_face_pos_2",
+      "construct": "anima face",
+      "text": "When a feminine side of me comes forward, I become more open and related to other people.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "anima face positive",
+      "profile_key": "anima_animus.anima.face",
+      "captures": "Positive anima: the function of relatedness.",
+      "source_refs": [
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_face_neg_1",
+      "construct": "anima face",
+      "text": "When a feminine side of me takes over, I become moody, touchy or resentful.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "negative",
+      "subscale": "anima face negative",
+      "profile_key": "anima_animus.anima.face",
+      "captures": "Negative anima: moods, irritability, touchiness.",
+      "source_refs": [
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_anima_face_neg_2",
+      "construct": "anima face",
+      "text": "A feminine figure I am drawn to lures me toward choices that harm me.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "negative",
+      "subscale": "anima face negative",
+      "profile_key": "anima_animus.anima.face",
+      "captures": "Negative anima: the destructive lure (femme fatale).",
+      "source_refs": [
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s1_1",
+      "construct": "animus stage",
+      "text": "What draws me to a man or a masculine figure is mostly physical strength and an imposing body.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 1",
+      "profile_key": "anima_animus.animus.stage.1",
+      "captures": "Man of physical power (Tarzan): the masculine as body and force.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s1_2",
+      "construct": "animus stage",
+      "text": "I admire masculine figures most when they are physically powerful: athletes, fighters, people who work with their bodies.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 1",
+      "profile_key": "anima_animus.animus.stage.1",
+      "captures": "Man of physical power: the 'muscle man' as ideal.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s1_3",
+      "construct": "animus stage",
+      "text": "The masculine figures in my dreams and fantasies are mostly about raw physical force.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 1",
+      "profile_key": "anima_animus.animus.stage.1",
+      "captures": "Man of physical power: the image in fantasy and dream.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s2_1",
+      "construct": "animus stage",
+      "text": "I am drawn to masculine figures who take the initiative and make things happen.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 2",
+      "profile_key": "anima_animus.animus.stage.2",
+      "captures": "Man of action (deed): initiative.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s2_2",
+      "construct": "animus stage",
+      "text": "A masculine figure who plans his course and carries it through boldly captivates me.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 2",
+      "profile_key": "anima_animus.animus.stage.2",
+      "captures": "Man of action: the capacity for planned action.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s2_3",
+      "construct": "animus stage",
+      "text": "I am drawn to the romantic, adventurous man who throws himself into life.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 2",
+      "profile_key": "anima_animus.animus.stage.2",
+      "captures": "Man of action, romantic variant (von Franz: Hemingway as man of action, Shelley as romantic man).",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s3_1",
+      "construct": "animus stage",
+      "text": "I am drawn to masculine figures who think and speak well: teachers, writers, speakers, scholars.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 3",
+      "profile_key": "anima_animus.animus.stage.3",
+      "captures": "Man of the word: the professor, the clergyman, the orator.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s3_2",
+      "construct": "animus stage",
+      "text": "A masculine figure wins my respect mainly through his knowledge and his command of words.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 3",
+      "profile_key": "anima_animus.animus.stage.3",
+      "captures": "Man of the word: authority through word and knowledge.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s3_3",
+      "construct": "animus stage",
+      "text": "The masculine figures I admire most are those whose ideas and arguments change how I think.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 3",
+      "profile_key": "anima_animus.animus.stage.3",
+      "captures": "Man of the word: the figure as carrier of logos.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s4_1",
+      "construct": "animus stage",
+      "text": "The masculine figures that matter most to me are guides who open a spiritual path.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 4",
+      "profile_key": "anima_animus.animus.stage.4",
+      "captures": "Man of meaning (Gandhi): mediator of spiritual experience.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s4_2",
+      "construct": "animus stage",
+      "text": "An inner masculine figure helps me find the meaning in what happens to me.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 4",
+      "profile_key": "anima_animus.animus.stage.4",
+      "captures": "Man of meaning: the figure through which life takes on new meaning.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_s4_3",
+      "construct": "animus stage",
+      "text": "I relate to the masculine less as strength or cleverness than as a source of purpose and spiritual direction.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus stage 4",
+      "profile_key": "anima_animus.animus.stage.4",
+      "captures": "Man of meaning: the step past power, deed and word.",
+      "source_refs": [
+        "emma_jung_1957",
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_face_pos_1",
+      "construct": "animus face",
+      "text": "When a masculine side of me comes forward, it gives me courage, focus and the power to act.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus face positive",
+      "profile_key": "anima_animus.animus.face",
+      "captures": "Positive animus: initiative, courage, enterprise.",
+      "source_refs": [
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_face_pos_2",
+      "construct": "animus face",
+      "text": "Contact with the masculine figures that fascinate me helps me think clearly and stand by my own judgement.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "animus face positive",
+      "profile_key": "anima_animus.animus.face",
+      "captures": "Positive animus: objectivity and the power of reflection.",
+      "source_refs": [
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_face_neg_1",
+      "construct": "animus face",
+      "text": "When a masculine side of me takes over, I become harsh, reckless or cutting.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "negative",
+      "subscale": "animus face negative",
+      "profile_key": "anima_animus.animus.face",
+      "captures": "Negative animus: brutality and recklessness.",
+      "source_refs": [
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_animus_face_neg_2",
+      "construct": "animus face",
+      "text": "I get caught in fixed opinions or cold thoughts that I hold onto stubbornly, even when they cut me off from others.",
+      "response_scale": {
+        "id": "stage5",
+        "points": 5,
+        "direction": "5 = the statement is completely true of the respondent"
+      },
+      "anchors": [
+        [
+          1,
+          "not at all true of me"
+        ],
+        [
+          2,
+          "slightly true of me"
+        ],
+        [
+          3,
+          "moderately true of me"
+        ],
+        [
+          4,
+          "very true of me"
+        ],
+        [
+          5,
+          "completely true of me"
+        ]
+      ],
+      "keyed": "negative",
+      "subscale": "animus face negative",
+      "profile_key": "anima_animus.animus.face",
+      "captures": "Negative animus: empty talk and silent, obstinate ideas.",
+      "source_refs": [
+        "von_franz_1964"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_ES_1",
+      "construct": "type mode ES",
+      "text": "I notice the physical details of a place the moment I walk in: colours, sounds, smells, who is there.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "ES",
+      "profile_key": "anima_animus.type.ES",
+      "captures": "Extraverted sensation: perception of the concrete object as it is.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_ES_2",
+      "construct": "type mode ES",
+      "text": "I would rather do something hands-on right now than plan it or talk about it.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "ES",
+      "profile_key": "anima_animus.type.ES",
+      "captures": "Extraverted sensation: orientation to present, tangible reality.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_ES_3",
+      "construct": "type mode ES",
+      "text": "I enjoy food, music, movement and surroundings for exactly what they are, without needing them to mean something.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "ES",
+      "profile_key": "anima_animus.type.ES",
+      "captures": "Extraverted sensation: enjoyment of sensation without reading meaning into it.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IS_1",
+      "construct": "type mode IS",
+      "text": "A smell, a sound or a texture brings back an old moment so vividly that I feel I am in it again.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IS",
+      "profile_key": "anima_animus.type.IS",
+      "captures": "Introverted sensation: the subjective sensory impression and its stored traces.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IS_2",
+      "construct": "type mode IS",
+      "text": "When I take something in, what stays with me is my own inner impression of it more than the thing itself.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IS",
+      "profile_key": "anima_animus.type.IS",
+      "captures": "Introverted sensation: the subjective component of perception.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IS_3",
+      "construct": "type mode IS",
+      "text": "I rely on what I have personally experienced before to judge what is in front of me now.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IS",
+      "profile_key": "anima_animus.type.IS",
+      "captures": "Introverted sensation: the present compared against stored concrete experience.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_EN_1",
+      "construct": "type mode EN",
+      "text": "When I meet a new person or situation, I see at once what it could turn into.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "EN",
+      "profile_key": "anima_animus.type.EN",
+      "captures": "Extraverted intuition: perception of the possibilities in the outer object.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_EN_2",
+      "construct": "type mode EN",
+      "text": "Once a project is settled, I grow restless and want to move on to the next possibility.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "EN",
+      "profile_key": "anima_animus.type.EN",
+      "captures": "Extraverted intuition: leaving the realised for the possible.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_EN_3",
+      "construct": "type mode EN",
+      "text": "I spot opportunities in the world around me that other people have not noticed yet.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "EN",
+      "profile_key": "anima_animus.type.EN",
+      "captures": "Extraverted intuition: scanning the environment for what is not yet there.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IN_1",
+      "construct": "type mode IN",
+      "text": "Images, symbols or dreams come to me that seem to point to where things are heading.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IN",
+      "profile_key": "anima_animus.type.IN",
+      "captures": "Introverted intuition: perception of inner images and their direction.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IN_2",
+      "construct": "type mode IN",
+      "text": "I have hunches about the hidden meaning of events that I could not explain step by step.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IN",
+      "profile_key": "anima_animus.type.IN",
+      "captures": "Introverted intuition: perception through the unconscious, not by steps.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IN_3",
+      "construct": "type mode IN",
+      "text": "My inner world of images and visions feels as real to me as the outer one.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IN",
+      "profile_key": "anima_animus.type.IN",
+      "captures": "Introverted intuition: the inner object as reality.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_ET_1",
+      "construct": "type mode ET",
+      "text": "I sort out a messy situation by setting out the facts, the goal and the steps to reach it.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "ET",
+      "profile_key": "anima_animus.type.ET",
+      "captures": "Extraverted thinking: ordering by objective data and external aims.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_ET_2",
+      "construct": "type mode ET",
+      "text": "I judge an idea by whether it works and can be checked against evidence.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "ET",
+      "profile_key": "anima_animus.type.ET",
+      "captures": "Extraverted thinking: criteria taken from outside the subject.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_ET_3",
+      "construct": "type mode ET",
+      "text": "I organise people and resources so that a job gets done efficiently.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "ET",
+      "profile_key": "anima_animus.type.ET",
+      "captures": "Extraverted thinking: logic applied to the outer world.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IT_1",
+      "construct": "type mode IT",
+      "text": "I keep working an idea over in my head until its logic fits together, whether or not it is useful.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IT",
+      "profile_key": "anima_animus.type.IT",
+      "captures": "Introverted thinking: thinking toward the idea, not the fact.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IT_2",
+      "construct": "type mode IT",
+      "text": "I question the definitions and assumptions behind what others take for granted.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IT",
+      "profile_key": "anima_animus.type.IT",
+      "captures": "Introverted thinking: the subjective, critical examination of premises.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IT_3",
+      "construct": "type mode IT",
+      "text": "I build my own frameworks for understanding things rather than adopting the standard ones.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IT",
+      "profile_key": "anima_animus.type.IT",
+      "captures": "Introverted thinking: inner conceptual structure.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_EF_1",
+      "construct": "type mode EF",
+      "text": "I sense the mood of a group and act to keep things warm and harmonious.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "EF",
+      "profile_key": "anima_animus.type.EF",
+      "captures": "Extraverted feeling: feeling in accord with the situation and others.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_EF_2",
+      "construct": "type mode EF",
+      "text": "I take care to say and do what is fitting for the people and the occasion.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "EF",
+      "profile_key": "anima_animus.type.EF",
+      "captures": "Extraverted feeling: valuation by collective and situational standards.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_EF_3",
+      "construct": "type mode EF",
+      "text": "I express appreciation and sympathy to people openly.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "EF",
+      "profile_key": "anima_animus.type.EF",
+      "captures": "Extraverted feeling: feeling expressed toward the object.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IF_1",
+      "construct": "type mode IF",
+      "text": "I hold values so deep that I rarely speak of them, yet they decide what I will and will not do.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IF",
+      "profile_key": "anima_animus.type.IF",
+      "captures": "Introverted feeling: inner valuation that is seldom shown.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IF_2",
+      "construct": "type mode IF",
+      "text": "I feel things intensely inside while showing little on the surface.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IF",
+      "profile_key": "anima_animus.type.IF",
+      "captures": "Introverted feeling: 'still waters run deep'.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "aa_type_IF_3",
+      "construct": "type mode IF",
+      "text": "I know at once whether something is right or wrong for me, even when I cannot give reasons.",
+      "response_scale": {
+        "id": "freq5",
+        "points": 5,
+        "direction": "5 = the respondent always does or experiences what the statement says"
+      },
+      "anchors": [
+        [
+          1,
+          "never"
+        ],
+        [
+          2,
+          "rarely"
+        ],
+        [
+          3,
+          "sometimes"
+        ],
+        [
+          4,
+          "often"
+        ],
+        [
+          5,
+          "always"
+        ]
+      ],
+      "keyed": "positive",
+      "subscale": "IF",
+      "profile_key": "anima_animus.type.IF",
+      "captures": "Introverted feeling: valuation by an inner standard.",
+      "source_refs": [
+        "jung_cw6"
+      ],
+      "status": "draft"
+    }
+  ],
+  "adopted_items": [
+    {
+      "id": "tmf_1",
+      "construct": "masculine-feminine polarity (self-rated)",
+      "text": "I consider myself as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "TMF (unidimensional)",
+      "profile_key": "anima_animus.polarity.self",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "adopted",
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+    },
+    {
+      "id": "tmf_2",
+      "construct": "masculine-feminine polarity (self-rated)",
+      "text": "Ideally, I would like to be…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "TMF (unidimensional)",
+      "profile_key": "anima_animus.polarity.self",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "adopted",
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+    },
+    {
+      "id": "tmf_3",
+      "construct": "masculine-feminine polarity (self-rated)",
+      "text": "Traditionally, my interests would be considered as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "TMF (unidimensional)",
+      "profile_key": "anima_animus.polarity.self",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "adopted",
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+    },
+    {
+      "id": "tmf_4",
+      "construct": "masculine-feminine polarity (self-rated)",
+      "text": "Traditionally, my attitudes and beliefs would be considered as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "TMF (unidimensional)",
+      "profile_key": "anima_animus.polarity.self",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "adopted",
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+    },
+    {
+      "id": "tmf_5",
+      "construct": "masculine-feminine polarity (self-rated)",
+      "text": "Traditionally, my behavior would be considered as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "TMF (unidimensional)",
+      "profile_key": "anima_animus.polarity.self",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "adopted",
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+    },
+    {
+      "id": "tmf_6",
+      "construct": "masculine-feminine polarity (self-rated)",
+      "text": "Traditionally, my outer appearance would be considered as…",
+      "response_scale": {
+        "id": "polarity7",
+        "points": 7,
+        "direction": "7 = very feminine (same direction as the presentation input, 7 = very feminine)"
+      },
+      "anchors": [
+        [
+          1,
+          "very masculine"
+        ],
+        [
+          7,
+          "very feminine"
+        ]
+      ],
+      "keyed": "positive (higher = more feminine)",
+      "subscale": "TMF (unidimensional)",
+      "profile_key": "anima_animus.polarity.self",
+      "source_refs": [
+        "kachel_2016"
+      ],
+      "status": "adopted",
+      "notes": "Wording and bipolar 1-7 anchors as given in Kachel, Steffens & Niedlich (2016), Pilot Study Table 1; CC BY, attribution required."
+    }
+  ],
+  "sources": [
+    {
+      "id": "chow_jeffery_2018",
+      "citation": "Chow, P., & Jeffery, M. (2018). The reliability and validity of the Anima-Animus Continuum Scale. Education, 138(3), 264-270. ERIC EJ1171602.",
+      "access": "search result",
+      "access_note": "ERIC record (abstract) read at eric.ed.gov; ERIC holds no full text; the item text was not seen.",
+      "licence": "Item text not publicly released: published in Education (Project Innovation), not open access; no licence for the items is stated in the ERIC record."
+    },
+    {
+      "id": "kachel_2016",
+      "citation": "Kachel, S., Steffens, M. C., & Niedlich, C. (2016). Traditional masculinity and femininity: Validation of a new scale assessing gender roles. Frontiers in Psychology, 7, 956. doi:10.3389/fpsyg.2016.00956. PMC4932111.",
+      "access": "full text",
+      "access_note": "Read at pmc.ncbi.nlm.nih.gov (main text; the supplementary DataSheet1.docx was not read).",
+      "licence": "Open access under the Creative Commons Attribution License (CC BY), as stated in the article; reuse and adaptation permitted with attribution. Copyright 2016 Kachel, Steffens and Niedlich."
+    },
+    {
+      "id": "jung_cw6",
+      "citation": "Jung, C. G. Psychological Types (Collected Works vol. 6), ch. X 'General Description of the Types' and ch. XI 'Definitions'.",
+      "access": "recall",
+      "access_note": "Mode definitions stated from knowledge of the work, not re-read in this session.",
+      "licence": "In copyright (Princeton University Press / Routledge); no text reproduced."
+    },
+    {
+      "id": "von_franz_1964",
+      "citation": "von Franz, M.-L. (1964). The process of individuation. In C. G. Jung (Ed.), Man and His Symbols (pp. 158-229). Aldus Books.",
+      "access": "recall",
+      "access_note": "Stage and face descriptions taken from docs/modules/anima-animus.md (the module's source of record) and from knowledge of the chapter; not re-read in this session.",
+      "licence": "In copyright; no text reproduced."
+    },
+    {
+      "id": "emma_jung_1957",
+      "citation": "Jung, E. (1957). Animus and Anima. Spring Publications.",
+      "access": "recall",
+      "access_note": "Animus sequence power, deed, word, meaning as given in docs/modules/anima-animus.md and docs/research/anima-animus-routing.md (secondary access there).",
+      "licence": "In copyright; no text reproduced."
+    },
+    {
+      "id": "jung_cw16",
+      "citation": "Jung, C. G. The Psychology of the Transference (Collected Works vol. 16): the four stages of the anima (Eve, Helen, Mary, Sophia).",
+      "access": "recall",
+      "access_note": "As cited in docs/modules/anima-animus.md; not re-read in this session.",
+      "licence": "In copyright; no text reproduced."
+    },
+    {
+      "id": "arnau_1997",
+      "citation": "Arnau, R. C., Thompson, B., & Rosen, D. H. (1997). Measurement of Jungian personality types. Paper presented at the Southwestern Psychological Association, Fort Worth, TX. ERIC ED414335.",
+      "access": "full text",
+      "access_note": "PDF from files.eric.ed.gov read in full (text layer).",
+      "licence": "ERIC document; the paper does not reproduce SL-TDI items."
+    },
+    {
+      "id": "arnau_2000",
+      "citation": "Arnau, R. C., Rosen, D. H., & Thompson, B. (2000). Reliability and validity of scores from the Singer-Loomis Type Deployment Inventory. Journal of Analytical Psychology, 45, 409-426. doi:10.1111/1465-5922.00173.",
+      "access": "search result",
+      "access_note": "Abstract seen through search; the publisher host (onlinelibrary.wiley.com) was refused by the network policy. Volume and pages from the reference list of Lee & Kim (2024), read in full.",
+      "licence": "Journal article (Wiley); does not reproduce SL-TDI items as far as the abstract shows."
+    },
+    {
+      "id": "lee_kim_2024",
+      "citation": "Lee, S., & Kim, J. (2024). Testing the bipolar assumption of Singer-Loomis Type Deployment Inventory for Korean adults using classification and multidimensional scaling. Frontiers in Psychology, 14, 1249185. doi:10.3389/fpsyg.2023.1249185. PMC10864660.",
+      "access": "full text",
+      "access_note": "Read at pmc.ncbi.nlm.nih.gov.",
+      "licence": "Article CC BY. The authors state their data are 'not publicly available due to copyright issues related to the scales'."
+    },
+    {
+      "id": "sl_tdi",
+      "citation": "Singer, J., Loomis, M., Kirkhart, E., & Kirkhart, L. (1996). The Singer-Loomis Type Deployment Inventory, Version 4.1, and Interpretive Guide. Gresham, OR: Moving Boundaries.",
+      "access": "quotation",
+      "access_note": "Format (20 situations x 8 reactions = 160 items; 1 = never, 5 = always) as described in Arnau et al. 1997 and Lee & Kim 2024. The publisher's site (movingboundaries.com) was refused by the network policy.",
+      "licence": "Proprietary, sold by Moving Boundaries; item text not publicly released. No item of this inventory was seen or used."
+    }
+  ]
+}

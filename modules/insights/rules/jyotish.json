@@ -1,0 +1,338 @@
+[
+ {
+  "id": "JY-MD",
+  "title": "Your running mahadasha",
+  "group": "timing",
+  "requires": [
+   "jyotish.mahadasha"
+  ],
+  "when": "true",
+  "when_text": "always, when the mahadasha is known",
+  "strength": "0.55",
+  "says": "You are in your {jyotish.mahadasha} mahadasha, a {=lord_years(jyotish.mahadasha)}-year period of the Vimshottari cycle. Its lord stands for {=lookup('lord_text', jyotish.mahadasha)}.",
+  "do": [
+   "Read the rest of this report in the light of the period: its themes are the background the other insights play against."
+  ],
+  "symbols_from": [
+   {
+    "table": "lord_symbols",
+    "key": "jyotish.mahadasha"
+   }
+  ],
+  "timing": {
+   "window": "mahadasha",
+   "says": "{jyotish.mahadasha} mahadasha: {timing.start} to {timing.end}, {timing.left} left; {timing.next} follows."
+  },
+  "status": "sourced",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya); lexicon bindings on jyotish.mahadasha (planet, metal and Dante heaven, sourced/proposed as the lexicon marks them)",
+  "symbols": [],
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-AD",
+  "title": "Your running antardasha",
+  "group": "timing",
+  "requires": [
+   "jyotish.mahadasha",
+   "jyotish.antardasha"
+  ],
+  "when": "jyotish.antardasha != jyotish.mahadasha",
+  "when_text": "antardasha lord differs from the mahadasha lord",
+  "strength": "0.5",
+  "says": "Within the {jyotish.mahadasha} period you are in the {jyotish.antardasha} sub-period: {=lookup('lord_text', jyotish.antardasha)}, coloured by the {jyotish.mahadasha} background.",
+  "do": [
+   "Plan the next months around the sub-period's theme rather than the whole mahadasha's."
+  ],
+  "symbols_from": [
+   {
+    "table": "ad_symbols",
+    "key": "jyotish.antardasha"
+   }
+  ],
+  "timing": {
+   "window": "antardasha",
+   "says": "{jyotish.antardasha} antardasha: {timing.start} to {timing.end}, {timing.left} left; {timing.next} follows."
+  },
+  "status": "sourced",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya); lexicon bindings on jyotish.antardasha",
+  "symbols": [],
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-MD-AD-SAME",
+  "title": "Mahadasha and antardasha share a lord",
+  "group": "timing",
+  "requires": [
+   "jyotish.mahadasha",
+   "jyotish.antardasha"
+  ],
+  "when": "jyotish.antardasha == jyotish.mahadasha",
+  "when_text": "antardasha lord equals mahadasha lord (the first sub-period of a mahadasha)",
+  "strength": "0.7",
+  "says": "You are in the {jyotish.mahadasha}-{jyotish.antardasha} sub-period, the first of the mahadasha, where its lord runs undiluted: {=lookup('lord_text', jyotish.mahadasha)}.",
+  "do": [
+   "Set the commitments you mean to carry through the whole {jyotish.mahadasha} period now; this sub-period is where its pattern is laid down."
+  ],
+  "symbols_from": [
+   {
+    "table": "lord_symbols",
+    "key": "jyotish.mahadasha"
+   }
+  ],
+  "timing": {
+   "window": "antardasha",
+   "says": "Runs {timing.start} to {timing.end}."
+  },
+  "status": "sourced",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya) (sub-periods start with the mahadasha lord's own)",
+  "symbols": [],
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-PD",
+  "title": "Your running pratyantardasha",
+  "group": "timing",
+  "requires": [
+   "jyotish.pratyantardasha",
+   "jyotish.antardasha"
+  ],
+  "when": "true",
+  "when_text": "always, when the pratyantardasha is known",
+  "strength": "0.35",
+  "says": "The finest running period is the {jyotish.pratyantardasha} pratyantardasha inside {jyotish.antardasha}: weeks, not years, of {=lookup('lord_text', jyotish.pratyantardasha)}.",
+  "do": [
+   "Use it for timing short things (a conversation, a start, a retake), not for long plans."
+  ],
+  "timing": {
+   "window": "pratyantardasha",
+   "says": "{jyotish.pratyantardasha} pratyantardasha: {timing.start} to {timing.end}, {timing.left} left; {timing.next} follows."
+  },
+  "status": "sourced",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya) (third level of the Vimshottari periods)",
+  "symbols": [],
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-AD-ENDS-SOON",
+  "title": "Your {jyotish.antardasha} antardasha ends in {timing.left}",
+  "group": "timing",
+  "requires": [
+   "jyotish.antardasha"
+  ],
+  "when": "days_left('antardasha') <= T.window_soon_days",
+  "when_text": "the running antardasha ends within 30 days",
+  "strength": "0.6 + 0.3 * (1 - days_left('antardasha') / T.window_soon_days)",
+  "says": "Your {jyotish.antardasha} antardasha ends on {timing.end}, in {timing.left}; {=window_next('antardasha')} follows.",
+  "do": [
+   "Close what belongs to the {jyotish.antardasha} sub-period before it ends.",
+   "Retake one exam after the change so the profile has a reading from each side of it."
+  ],
+  "timing": {
+   "window": "antardasha",
+   "says": "Ends {timing.end}; {timing.next} from {timing.next_start}.",
+   "required": true
+  },
+  "status": "proposed",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya); 'soon' is the engine's window_soon_days",
+  "symbols": [],
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-PD-ENDS-SOON",
+  "title": "Your {jyotish.pratyantardasha} pratyantardasha ends in {timing.left}",
+  "group": "timing",
+  "requires": [
+   "jyotish.pratyantardasha"
+  ],
+  "when": "days_left('pratyantardasha') <= T.window_soon_days",
+  "when_text": "the running pratyantardasha ends within 30 days",
+  "strength": "0.35 + 0.2 * (1 - days_left('pratyantardasha') / T.window_soon_days)",
+  "says": "Your {jyotish.pratyantardasha} pratyantardasha ends on {timing.end}, in {timing.left}; {=window_next('pratyantardasha')} follows.",
+  "do": [
+   "If you are timing a start, wait for the {=window_next('pratyantardasha')} sub-period or use the days left deliberately."
+  ],
+  "timing": {
+   "window": "pratyantardasha",
+   "says": "Ends {timing.end}.",
+   "required": true
+  },
+  "status": "proposed",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya); 'soon' is the engine's window_soon_days",
+  "symbols": [],
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-MD-ENDS",
+  "title": "Your {jyotish.mahadasha} mahadasha ends in {timing.left}",
+  "group": "timing",
+  "requires": [
+   "jyotish.mahadasha"
+  ],
+  "when": "days_left('mahadasha') <= T.md_end_soon_days",
+  "when_text": "the running mahadasha ends within 730 days",
+  "strength": "0.6 + 0.3 * (1 - days_left('mahadasha') / T.md_end_soon_days)",
+  "says": "Your {jyotish.mahadasha} mahadasha ends on {timing.end}, in {timing.left}; {=window_next('mahadasha')} follows: {=lookup('lord_text', window_next('mahadasha'))}.",
+  "do": [
+   "Finish the projects that belong to the {jyotish.mahadasha} period and start preparing the ground for {=window_next('mahadasha')}."
+  ],
+  "timing": {
+   "window": "mahadasha",
+   "says": "Ends {timing.end}.",
+   "required": true
+  },
+  "status": "proposed",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya); 'last two years' is the engine's md_end_soon_days",
+  "symbols": [],
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-SS-PHASE",
+  "title": "You are in Sade Sati",
+  "group": "timing",
+  "requires": [
+   "jyotish.sade_sati_phase"
+  ],
+  "when": "jyotish.sade_sati_phase in ['rising (12th)', 'peak (1st)', 'setting (2nd)']",
+  "when_text": "Saturn in the 12th, 1st or 2nd sign from the natal Moon",
+  "strength": "if(jyotish.sade_sati_phase == 'peak (1st)', 0.85, 0.7)",
+  "says": "You are in Sade Sati, {=lookup('sade_phase_name', jyotish.sade_sati_phase)}. {=lookup('sade_text', jyotish.sade_sati_phase)}.",
+  "do": [
+   "{=lookup('sade_do', jyotish.sade_sati_phase)}"
+  ],
+  "symbols_from": [
+   {
+    "table": "sade_symbols",
+    "key": "jyotish.sade_sati_phase"
+   }
+  ],
+  "timing": {
+   "window": "sade_sati_phase",
+   "says": "This Sade Sati runs {timing.start} to {timing.end}; {timing.left} left."
+  },
+  "status": "proposed",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya); lexicon bindings on jyotish.sade_sati_phase (nigredo, putrefactio, mortificatio, albedo, planet_saturn, metal_lead, senex)",
+  "symbols": [],
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-SS-NEXT",
+  "title": "Your next Sade Sati starts in {timing.until}",
+  "group": "timing",
+  "requires": [
+   "jyotish.sade_sati_phase"
+  ],
+  "when": "jyotish.sade_sati_phase == 'none' and days_to_start('next_sade_sati') <= T.next_sade_sati_soon_days",
+  "when_text": "not in Sade Sati, and the next cycle starts within 730 days",
+  "strength": "0.5 + 0.3 * (1 - days_to_start('next_sade_sati') / T.next_sade_sati_soon_days)",
+  "says": "Your next Sade Sati starts on {timing.start}, in {timing.until}: seven and a half years of Saturn over your natal Moon, which the lexicon reads as the nigredo.",
+  "do": [
+   "Use the time before it to settle what you would not want dissolved: debts, health, the commitments you mean to keep."
+  ],
+  "symbols": [
+   "nigredo",
+   "planet_saturn"
+  ],
+  "timing": {
+   "window": "next_sade_sati",
+   "says": "Starts {timing.start}.",
+   "required": true
+  },
+  "status": "proposed",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya); 'within two years' is the engine's next_sade_sati_soon_days",
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-DHAIYA",
+  "title": "You are in Dhaiya",
+  "group": "timing",
+  "requires": [
+   "jyotish.dhaiya"
+  ],
+  "when": "jyotish.dhaiya in ['dhaiya (4th)', 'dhaiya (8th)']",
+  "when_text": "Saturn in the 4th or 8th sign from the natal Moon",
+  "strength": "0.6",
+  "says": "You are in Dhaiya (Small Panoti), {=lookup('dhaiya_name', jyotish.dhaiya)}: {=lookup('dhaiya_text', jyotish.dhaiya)}, for about two and a half years.",
+  "do": [
+   "Put structure under the area Saturn is in: a budget, a repair, a routine you keep."
+  ],
+  "symbols": [
+   "metal_lead"
+  ],
+  "timing": {
+   "window": "dhaiya",
+   "says": "Runs {timing.start} to {timing.end}."
+  },
+  "status": "proposed",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya); lexicon metal_lead binding (jyotish.dhaiya)",
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-SATURN-DOUBLE",
+  "title": "Saturn period and Sade Sati together",
+  "group": "timing",
+  "requires": [
+   "jyotish.mahadasha",
+   "jyotish.sade_sati_phase"
+  ],
+  "when": "jyotish.mahadasha == 'Saturn' and jyotish.sade_sati_phase in ['rising (12th)', 'peak (1st)', 'setting (2nd)']",
+  "when_text": "Saturn mahadasha and any Sade Sati phase",
+  "strength": "0.85",
+  "says": "Saturn rules your mahadasha and is also transiting over your natal Moon (Sade Sati, {=lookup('sade_phase_name', jyotish.sade_sati_phase)}): both timing systems point at Saturn at once. The lexicon gives it the senex and the nigredo: limitation, age, order and the dissolving of what no longer holds.",
+  "do": [
+   "Choose the one structure in your life you will build slowly and keep (a practice, a body of work, a home) and give it the years this lasts.",
+   "Do not fight the losses of this period; note each and what it cleared room for."
+  ],
+  "symbols": [
+   "senex",
+   "nigredo",
+   "planet_saturn",
+   "metal_lead"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya); lexicon senex and nigredo bindings (jyotish.mahadasha Saturn; jyotish.sade_sati_phase)",
+  "modules": [
+   "jyotish"
+  ]
+ },
+ {
+  "id": "JY-BIRTH-TIME",
+  "title": "Your birth time moves the period dates",
+  "group": "next_step",
+  "requires": [
+   "jyotish.mahadasha"
+  ],
+  "when": "birth_shift_days() >= T.birth_shift_days_notable",
+  "when_text": "birth-time uncertainty shifts the mahadasha boundaries by 7 days or more",
+  "strength": "0.5 + 0.4 * ramp(birth_shift_days(), T.birth_shift_days_notable, 365)",
+  "says": "Your recorded birth time is uncertain by {=minutes(meta('jyotish', 'birth_time_uncertainty_min'))}; the Moon moves enough in that time to shift your {jyotish.mahadasha} period's boundaries by about {=dur(birth_shift_days())}.",
+  "do": [
+   "Find a recorded birth time (birth certificate, hospital record) and re-run Jyotish; every date in the Timing section moves with it."
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/jyotish.md (Vimshottari dasha, Sade Sati and Dhaiya); Moon motion 13.176 deg/day over a 13 deg 20 min nakshatra scales the dasha lord's years",
+  "symbols": [],
+  "modules": [
+   "jyotish"
+  ]
+ }
+]

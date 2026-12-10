@@ -127,11 +127,16 @@ def context(store, flag_id=None, mid=None, n=10, minutes=None, scope="conversati
 
 
 def _ctx_row(r, flagged):
-    return {"seq": r["seq"], "id": r["id"], "source": r["source"], "conversation": r["conversation"],
+    row = {"seq": r["seq"], "id": r["id"], "source": r["source"], "conversation": r["conversation"],
             "speaker": r["speaker"], "actor": r["actor"], "who": r["actor"] or r["display"] or r["identity"],
             "kind": r["kind"], "ts_utc": r["ts_utc"], "local": r["local"], "text": r["text"],
             "attachments": json.loads(r["attachments"]), "reply_to": r["reply_to"], "react_to": r["react_to"],
             "reaction": r["reaction"], "unsent": bool(r["unsent"]), "flagged": flagged}
+    if r["kind"] == "entry":
+        meta = json.loads(r["meta"] or "{}")
+        row["title"] = meta.get("title")
+        row["url"] = meta.get("url")
+    return row
 
 
 def render_context(rows):
@@ -143,6 +148,8 @@ def render_context(rows):
             out.append("%s %s #%s %s %s" % (mark, r["local"], r["seq"], r["id"], body))
             continue
         text = r["text"].replace("\n", "\n\t")
+        if r["kind"] == "entry":
+            text = "[entry%s]\n\t%s" % (": " + r["title"] if r.get("title") else "", text)
         text += "".join(" [attachment: %s]" % a for a in r["attachments"])
         if r["unsent"]:
             text += " [unsent]"

@@ -1,0 +1,631 @@
+# UI design system: Frutiger Aero
+
+The owner: "I want the UI design to be laid out in a very Frutiger Aero style."
+
+This document is the design system and screen specification for MatrixConformity's user
+interface. A clickable static prototype implements it: [`ui/prototype/index.html`](../../ui/prototype/index.html)
+(open it from disk; no build step, no network). Screenshots at 1440 × 900 and 390 × 844 are in
+[`ui/prototype/screens/`](../../ui/prototype/screens/).
+
+| File | Content |
+|---|---|
+| `ui/prototype/index.html` | Every screen, reachable by hash route |
+| `ui/prototype/css/aero.css` | Tokens, glass recipe, components, layout, modes (this document's CSS, in full) |
+| `ui/prototype/js/app.js` | Routing, exam runner, timeline scrubber, explain view, write-up, profile |
+| `ui/prototype/js/soul.js` | Placeholder soul viewport (Canvas 2D) |
+| `ui/prototype/js/data.js` | Content generated from the repository by `ui/prototype/build_data.py` |
+| `ui/prototype/fonts/` | Mukta (Ek Type), SIL Open Font License 1.1, latin subset, four weights |
+
+Content in the prototype comes from the repository: exam items and response scales from
+`modules/consistency/extract.py`, the overlap registry, the sample profiles in
+`modules/visualizer/samples/`, and the insight engine's own output for `sample_full.json`
+(`python3 -m modules.insights run`). Rerun `python3 -B ui/prototype/build_data.py` to refresh it.
+
+---
+
+## 1. The idea
+
+Frutiger Aero is daylight seen through glass and water: glossy, translucent panels with a bright
+specular band across the top; sky blue, aqua, fresh green and white; soft gradients and lens
+flare; bubbles, water, leaves and clouds; pill-shaped glossy buttons and orbs; reflections under
+objects; a humanist sans; an optimistic, clean, airy mood.
+
+The chrome is built that way. The soul is not. The visualizer's own brief (`docs/visualizer/style.md`)
+asks for "a strange, angelic hologram or afterimage, something like a ps1 game's strange fever
+dream", lit by a Jyotish sky. The UI uses that contrast on purpose:
+
+- **The chrome is the surface.** Sky, light, glass, bubbles. Everything you operate (forms,
+  buttons, exams, settings) lives here and is calm, legible and friendly.
+- **The viewport is the deep.** The soul sits in a dark tank set into the glass like a porthole
+  or an aquarium window: a glass bezel with a specular highlight across the top, and behind it
+  the void tokens from the skybox (`#0b1020` zenith, `#1a2238` horizon). Nothing from the chrome
+  palette is drawn inside the tank except thin HUD chips; the sky, the metal and the soul own all
+  colour there.
+- **Optimism is the frame, not the content.** The chrome never decorates or softens what the
+  measurements say. It frames them in daylight so the strange thing in the window reads as
+  deliberate.
+
+The same move recurs at small scale: the "void" orb (a dark sphere with a glossy cap) marks the
+Soul everywhere in navigation, so the one dark object in an airy interface always means "the
+image".
+
+Nothing here copies an operating system's or product's logos, icons, wallpapers or chrome. The
+icons are drawn for this project (section 2.9), the brand mark is a glossy bubble holding the
+dark soul, and the background is this project's own sky, flare and leaves.
+
+### 1.1 No numeric scores on screen (the owner's decision)
+
+The owner decided: "The actual numeric score does not need to be revealed to the end user at
+all." The owner then refined it: "you can give exact dates, time periods, and dasas given that
+these are kind of important, but don't tell them what their RAADS score is for instance unless it
+is relevant (you exceed the X point threshold, aligning with Y result from Z module...)".
+
+How the UI applies it:
+
+- **Not shown** on any end-user screen (exam results, insights, write-up, profile and data, the
+  explain panel, the emergence meter, the top bar): raw scores, subscale sums, percentages,
+  clarity or fidelity numbers, emergence positions, weights, confidence values, divergence
+  severities, the PAS Normal Level, or counts of criteria met.
+- **Shown in form instead**: the soul itself; the emergence stage names (membrane, struggle,
+  melt, shake off, figure, manifest) and the six-stage track; water tubes and rings filled to the
+  magnitude; rows of five glowing pearls (`.pips`); and words. Magnitudes from 0 to 1 read as
+  faint, light, moderate, strong, very strong. Clarity reads as faint, forming, clearing, clear,
+  sharp. Changes read as up, down or unchanged. A score's position against a published cut point
+  reads as "below" or "at or above", with no numbers. These bands are display wording chosen for
+  the prototype; the owner's documents do not define them.
+- **Shown as they are**: exact dates, time periods (a 19-year mahadasha, 58 days left), the
+  dasha, antardasha and pratyantardasha lords with their dates, Sade Sati phases and windows,
+  exam progress ("item 44 of 80", "112 of 206"), chart positions in degrees, and counts of
+  things that are not scores (messages, entries, takes, insights).
+- **Thresholds.** An insight that is about crossing a threshold, and that links it to another
+  module's result, may name the threshold with its number. The insights engine marks these with
+  a `threshold_disclosure` field. The person's own score still does not appear.
+- **Inputs the person types or chooses** (PAS subtest scores copied from an existing report,
+  the 1-7 presentation slider, response-scale anchors) are their own entries and are not
+  results. The PAS form shows the resulting shape (letters, with words such as "Externalizer,
+  compensated"), not the Normal Level or deviations.
+- The machine fields keep their numbers for the UI's logic: tube fill, pip count, ranking,
+  stage and the soul's parameters.
+
+---
+
+## 2. Design system
+
+### 2.1 Colour tokens
+
+Light ("day") is the default; dark ("night aqua") is a full alternative. Text tokens are checked
+against WCAG 2.2 on the surfaces they sit on (ratios in brackets).
+
+| Token | Day | Night | Use |
+|---|---|---|---|
+| `--sky-50 … --sky-900` | `#f3fbff #e0f4ff #bae5fb #82cff5 #43b5ec #1797d6 #0b78b2 #075b88 #0a405f #0b2a40` | same | Sky ramp |
+| `--aqua-200 … --aqua-700` | `#b4f3ee #7fe6df #36d0c8 #12b2ad #0b8c89 #08696a` | same | Water, progress, selection |
+| `--leaf-200 … --leaf-700` | `#d4f5b4 #a9e57b #7ccf46 #50b02a #3b8a1e #2d6a17` | same | Growth, completion, primary "go" |
+| `--sun-200/300/400` | `#fff3c4 #ffe27a #ffc94a` | same | Lens flare, divergence notes |
+| `--coral-500/700` | `#e0573f #a8321f` | same | Danger only |
+| `--bg-top / mid / bottom` | `#bfe9ff #e9f8ff #d9f4d0` | `#031726 #062a3d #06301f` | Page sky-to-grass gradient |
+| `--ink` | `#0c2a3d` (14.9 on white) | `#e9f7ff` (13.7 on `#062a3d`) | Body text |
+| `--ink-2` | `#2b5570` (8.0) | `#b9dcef` (8.9 on `#0b3550`) | Secondary text |
+| `--ink-3` | `#4a6f86` (5.4 on white, 4.95 on `#e9f8ff`) | `#8fbcd4` (7.3) | Captions, hints |
+| `--accent` | `#0b78b2` (4.8) | `#7fe6df` (10.2) | Links, focus ring |
+| `--ok` | `#2d6a17` (6.6) | `#a9e57b` | Complete, positive deltas |
+| `--warn` | `#8f5b00` (5.7) | `#ffe27a` | In progress, attention |
+| `--danger` | `#a8321f` (6.7) | `#ff9a86` | Errors, negative deltas |
+| `--line`, `--line-strong` | `rgba(11,64,95,.14/.28)` | `rgba(170,225,255,.16/.30)` | Hairlines |
+| `--void-zenith / horizon / night` | `#0b1020 #1a2238 #06070b` | same | Viewport only |
+| `--void-ink`, `--void-ink-dim` | `#dfe8ff` (15.4 on zenith), `#9fb0d6` (8.7) | same | HUD text over the viewport |
+
+Gloss gradients (buttons, orbs, selected options). Every stop that lies under a white label is
+at least 4.7:1 against white; the bright cap is a separate layer above the letters:
+
+| Token | Stops |
+|---|---|
+| `--gloss-sky` | `#6cc8f4 0%, #0f78b8 46%, #0a64a0 52%, #0c70ac 100%` |
+| `--gloss-aqua` | `#6fe0d8 0%, #0a7f7c 46%, #086c6a 52%, #0b7875 100%` |
+| `--gloss-leaf` | `#a6e27a 0%, #337a1a 46%, #2b6a14 52%, #2f7417 100%` |
+| `--gloss-pearl` | day `#ffffff 0%, #eef8ff 48%, #dcf0fb 52%, #f3fbff 100%` with `#06324d` text (11.4); night `#4d8fb3 → #1f5f84 → #154e70 → #1f6a92` with white text |
+
+Progress fills (no text on them) keep the brighter, more Aero water gradients
+(`#9cf5ee → #2fcfc5 | #0aa9a3 → #2fd0c8`).
+
+Viewport colours are never chosen by the UI. They come from the visualizer maps: graha lustres
+and sign colours (`docs/visualizer/skybox.md` sections 4-5), metals (`metals.md`), the soul's
+saturation from clarity. The timeline uses the graha disc colours for dasha bands so that the band
+for Saturn on the scrubber is the same blue-black that lights the soul.
+
+### 2.2 The glass panel
+
+```css
+.glass {
+  position: relative; isolation: isolate;
+  background: linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.62) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+          backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255,255,255,.9);               /* bright rim */
+  border-radius: 22px;
+  box-shadow:
+    0 2px 4px rgba(8,60,100,.10), 0 12px 32px rgba(8,60,100,.18),   /* soft lift */
+    inset 0 1px 0 rgba(255,255,255,.95),                             /* top edge catch-light */
+    inset 0 -1px 0 rgba(11,91,136,.08),                              /* bottom edge */
+    0 0 0 1px rgba(11,91,136,.18);                                   /* outer definition on pale sky */
+}
+.glass::before {                                       /* specular band across the upper third */
+  content: ""; position: absolute; inset: 1px 1px auto 1px; height: min(64px, 45%);
+  border-radius: 21px 21px 40% 40% / 21px 21px 14px 14px;           /* curved lower edge, like a lens */
+  background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,0));
+  pointer-events: none; z-index: -1;
+}
+```
+
+Night: fill `rgba(40,110,150,.52) → rgba(8,44,66,.62)`, rim `rgba(170,230,255,.28)`, band
+`rgba(190,240,255,.18) → 0`, shadows in black. Variants: `.glass.thin` (blur 10px, radius 14px,
+smaller shadow) for toolbars, side panels and inline cards.
+
+Text on glass is checked against the panel's worst case: the fill is at least 62% white over a
+background whose darkest stop is `#bfe9ff`, so the effective surface is no darker than `#e7f7ff`
+and `--ink-3` keeps 4.9:1. With reduced transparency the fill becomes the solid
+`--glass-fill-solid` (`#f4fbff` / `#0b3550`).
+
+**Reflection.** Hero objects (the welcome porthole, the "exam complete" orb) carry
+`-webkit-box-reflect: below 6px linear-gradient(transparent 62%, rgba(255,255,255,.28))`, a short
+mirror on the floor. Off on phones and in reduced transparency.
+
+### 2.3 Type
+
+Face: **Mukta** (Ek Type, OFL), a humanist sans with open apertures in the Frutiger tradition,
+bundled as woff2 so the UI works offline. Stack:
+`"Mukta", "Frutiger", "Frutiger LT", "Segoe UI", "Myriad Pro", "Fira Sans", "Noto Sans", "DejaVu Sans", "Liberation Sans", Arial, sans-serif`.
+Numbers use tabular figures in tables and meters (`font-variant-numeric: tabular-nums`).
+
+| Token | Weight / size / line | Use |
+|---|---|---|
+| `--t-display` | 300 / clamp(2.2rem … 3rem) / 1.08 | Welcome headline |
+| `--t-h1` | 300 / clamp(1.75rem … 2.125rem) / 1.15 | Screen titles, the exam item stem |
+| `--t-h2` | 600 / 1.375rem / 1.25 | Panel titles |
+| `--t-h3` | 600 / 1.125rem / 1.3 | Card titles |
+| `--t-body` | 400 / 1rem / 1.55 | Body |
+| `--t-small` | 400 / .875rem / 1.45 | Secondary |
+| `--t-caption` | 600 / .75rem / 1.3, uppercase, +.06em | Eyebrows, labels |
+| `--t-num` | 300 / 2.25rem / 1 | Large stage names and big words (no scores, section 1.1) |
+
+Large type is light (300), small type is semibold: the airy look comes from big light headings,
+the legibility from heavier small text. Exam stems are set at h1 size in light weight so a single
+question fills the card.
+
+### 2.4 Shape, space, elevation
+
+Radii: pill 999px (buttons, chips, tabs, options), 28 (hero, rail, viewport bezel), 22 (panels),
+14 (inputs, thin glass), 9 (small). Spacing scale 4, 8, 12, 16, 24, 32, 48, 64. Elevation is three
+shadows (`--shadow-1/2/3`), all tinted sky-navy, never neutral grey.
+
+### 2.5 Components
+
+**Button** (`.btn`): a 44px-high pill, glossy gradient body, a separate glossy cap (`::before`,
+top 36% of the height, white .75 → .04), a 1px darker rim, an inner bottom shade and a soft drop
+shadow. Variants: sky (default), `aqua` (continue/primary inside exams), `leaf` (begin, save,
+confirm: the "go" colour), `pearl` (secondary, dark text), `ghost` (tertiary, outline only),
+`small` (36px). Hover brightens 6%; press scales to .96 with the bubble ease; disabled is
+desaturated at 55% opacity with `aria-disabled`.
+
+**Orb** (`.orb`): a glossy sphere 36/52/72/120px with a highlight cap on the upper 44%, a faint
+under-glow and a white stroke icon. Variants sky, aqua, leaf, pearl and **void** (the dark soul
+sphere). Orbs mark sections and modules; the void orb only ever means the soul.
+
+**Slider** (`.slider`): a sunken pill track (inner shadow), filled aqua-to-sky up to the value, a
+30px glass bead thumb. End labels below. Used for presentation (1-7), text size, and anywhere a
+scale is continuous.
+
+**Tabs** (`.tabs`): a sunken pill tray; the selected tab is a raised pearl pill. Used for zoom on
+the scrubber, insight groups, profile views, birth-time precision (as a radio group).
+
+**Card**: a `.glass` panel with 24px padding; title row with an orb, content, actions at the
+foot. Module cards carry a big light number (fidelity) at the right.
+
+**Chip** (`.chip`): 28px pill, frosted white, hairline border; `ok`, `warn`, `info` variants with a
+dot. Status, formats, modules, counts.
+
+**Text box** (`.input`, `textarea.input`): 44px min height, 14px radius, frosted white fill with a
+2px inner shadow so it reads as sunk into the glass; focus adds a 4px aqua halo. The divergence
+note is a textarea of 280 characters inside a sun-tinted panel.
+
+**Progress**: the **tube** (`.tube`), a sunken glass pipe filled with aqua water, a highlight line
+along the top of the water and, on overall progress, rising bubbles (`.bubbles`); `thin` (8px)
+inside cards, `leaf` for complete, `sky` for the exam in hand. The **ring** (`.ring`) is a conic
+version for compact places. The **stage track** (`.stages`) is six segments, membrane to
+manifest, filled up to the current stage with a pointer at the emergence position inside it.
+
+**Response option** (`.opt`): a 56px pearl pill with a numbered key bubble; selected turns aqua
+gloss with white text. Layouts: four in a row (QCAE), a vertical list (RAADS-R, PASQ a/b), a 9-up
+grid (SOI-R counts and agreement), an auto-fit list (SOI-R frequency labels).
+
+**Toggle** (`.toggle`): a pill switch with a pearl bead that slides on the bubble ease; on is leaf
+gloss.
+
+**Drop zone** (`.drop`): a dashed aqua rounded rectangle with a frosted interior and a large pearl
+orb; brightens to aqua on drag-over. Keyboard: Enter or Space opens the file chooser.
+
+**HUD chip** (`.void-chip`): dark translucent pill used only over the viewport; `--void-ink` text.
+
+**Toast**: a glass pill that rises from the bottom on the bubble ease and leaves after 2.6 s;
+`role="status"`.
+
+### 2.6 Motion
+
+| Token | Value | Use |
+|---|---|---|
+| `--ease-bubble` | `cubic-bezier(.34, 1.56, .64, 1)` | Press, toggles, toasts: a small overshoot, like a bubble settling |
+| `--ease-glide` | `cubic-bezier(.22, .61, .36, 1)` | Screen entry, progress fill, ripples |
+| `--ease-float` | `cubic-bezier(.45, 0, .55, 1)` | Ambient drift |
+| `--d-tap / quick / move / drift` | 120 / 220 / 420 / 900 ms | |
+
+- **Bubble ripple.** On pointer-down a glossy bubble (radial white with a rim) grows from the touch
+  point to 1.6 × the control's size and fades in 620 ms. Buttons, options, nav items.
+- **Surfacing.** Screens enter by rising 10px and fading in over 420 ms, as if coming up through
+  water.
+- **Ambient.** Twelve bubbles rise slowly behind the chrome (16-34 s each); one lens flare in the
+  upper right; leaves at the lower left. They never pass over content (they sit under the glass).
+- **Water in progress.** The overall progress tube has bubbles rising through the water.
+- **Answer and advance.** In the runner, choosing an answer advances after 380 ms unless a
+  divergence note appears (then the person stays to read it).
+
+### 2.7 Iconography
+
+Icons are a small set drawn for this project on a 24px grid: 2px round strokes, white on a glossy
+orb or in the current colour on pearl. Bubble (welcome), birth wheel (a sun with twelve rays),
+water drop with an up arrow (uploads), leaf with a check (exams), the soul's blob with two eyes
+(soul), lens (insights), page (write-up), concentric rings (profile), two knobs (settings), plus
+sun/moon, play/pause, camera, loop, sound, check, arrows, tree, cards, chat, journal and leaf.
+The rule: a natural motif (water, leaf, light, bubble) where one fits, a plain geometric form
+otherwise, never a pictogram borrowed from an operating system.
+
+### 2.8 Layout
+
+- **Desktop (≥ 980px).** A floating glass top bar (brand, clarity pill, day/night, settings) and a
+  floating glass rail on the left with grouped navigation; content to the right in a 24px gutter.
+- **Phone (< 980px).** The rail becomes a five-orb glass dock fixed at the bottom (Begin, Exams,
+  Soul, Insights, Profile); write-up and settings are reached from Insights, Profile and the top bar.
+  Grids collapse to one column; the viewport turns portrait (4:5).
+
+---
+
+## 3. Information architecture and navigation
+
+The product has a natural order (give inputs, measure, see, keep) and the navigation is grouped
+that way. Every screen is a hash route so it can be linked and reloaded.
+
+| Group | Screen | Route |
+|---|---|---|
+| Begin | Welcome, data use | `#/welcome` (`#/welcome/data` scrolls to the data-use panel) |
+| Begin | Birth data | `#/birth` |
+| Begin | Chats and writing | `#/uploads` |
+| Measure | Exams hub | `#/exams` |
+| Measure | Exam runner | `#/exam/<exam>[/<item>]`: `qcae`, `raadsr`, `soir`, `pasq`, `anima`, `pas` |
+| See | Soul | `#/soul` |
+| See | Insights | `#/insights` |
+| See | Write-up | `#/writeup` |
+| Keep | Profile and data | `#/profile` |
+| Keep | Settings and export | `#/settings` |
+
+The **clarity pill** in the top bar is always visible: the void orb, a thin water tube filled to
+the clarity, and the stage name ("figure"). It shows no number (section 1.1). It links to the profile, where the reasons
+and the next steps are.
+
+**Tree of Life view.** `docs/audit/tree-of-life.md` arranges the modules on the sefirot (section
+3.1, as found; section 4 places journal intake with chat intake at Hod). The profile offers it
+as a second view: ten glossy spheres on the three pillars with the 22 paths, each sphere ringed
+by its module's clarity (ring only, no number) and linking to where that module is fed (Keter → inputs, the middle
+spheres → exams, Malkhut → the soul). It is offered as a view, not as the primary navigation:
+the primary navigation has to stay usable before the person has taken anything, and the tree
+reads best once it has values.
+
+---
+
+## 4. Screens
+
+Each screen: purpose, contents, states. The prototype shows the populated state for the
+synthetic subject in `sample_full.json` (as of 2026-12-10); other states are described here.
+
+### 4.1 Welcome and data use (`#/welcome`)
+
+**Purpose.** Say what the product does and how each input is used, then start.
+
+**Contents.** Hero: eyebrow, display headline, a short lede (the README's "multiple effective
+measurements of personal dimensionality" in plain words), four numbered steps, Begin (leaf) and
+"See a sample soul" (pearl). Beside it a porthole: a live, small soul in its tank with a
+reflection. Below, **How your data is used**: one row per input naming the module it feeds and
+the channel or output it drives, taken from `docs/OBJECTIVE.md` sections 2-5 and the module
+documents, and the profile rule (immutable, timestamped observations; retakes append). Continue
+to birth data.
+
+**Consent.** The owner's documents define what each input is used for and nothing more; the
+screen shows exactly that and asks nothing further. No terms, warnings or restrictions are
+added. If the owner later defines consent wording, it goes in this panel.
+
+**States.** First visit (the porthole shows the membrane stage); returning (the porthole shows the
+person's own soul at its current stage and Begin becomes "Continue where you left off").
+
+### 4.2 Birth data (`#/birth`)
+
+**Purpose.** Collect the five Jyotish inputs and show what they yield.
+
+**Contents.** Date, local clock time, place (looked up to latitude, longitude and IANA time
+zone, all editable), birth-time precision (Documented, ± 5, ± 15, ± 30 min, Unknown) and the
+number of independent sources for the time; ayanamsa under "Calculation settings" (Lahiri
+default, configurable per OBJECTIVE 2.2). Beside the form: **Your chart** (lagna, Moon, Sun,
+Ketu with sign, degree, nakshatra and pada; janma nakshatra; the running dasha and its end; Sade
+Sati phase and cycle end; ayanamsa; dasha balance at birth) and **Precision in the sky**: the
+ascendant and Moon smear in degrees (0.2507 × u and 0.00915 × u, `clarity-and-scene.md` 3.1) and
+how sharply the chart is drawn in the image (a word from the fidelity formula: faint to sharp),
+updating as the precision and sources change.
+
+**States.** Empty; partial (date only: the familiar falls back as `familiar.md` section 5
+describes, and the chart panel says what is still needed); computing; computed; engine
+unavailable (the AstroFAIT source and ephemeris are not bundled, `docs/ARCHITECTURE.md`): the
+form saves and the chart panel says the chart will be computed when the engine is present.
+
+### 4.3 Chats and writing (`#/uploads`)
+
+**Purpose.** Bring in chat exports and the person's own journal or blog.
+
+**Contents.** Two panels side by side.
+
+- **Chat exports**, prefaced with the module's own line from the owner: "Auditing fictitious
+  narratives against benchmark." Drop zone; accepted formats as chips: WhatsApp .txt, iMessage,
+  Facebook / Instagram JSON, Telegram JSON, Discord JSON, SMS XML, CSV / TSV / JSONL / plain text
+  (`docs/index/intake-ingest.md`).
+- **Journal and blog.** Drop zone; formats: Markdown / plain text, saved HTML pages, Day One
+  JSON, JSON / JSONL of `{date, title, text}`, WordPress export (WXR), RSS, Atom
+  (`docs/index/intake-journal.md` section 2).
+
+Each file is a row: status orb, name, detected adapter, size, count when done, a thin water tube
+while reading. **What was found**: messages, speakers, conversations, date span, duplicates
+collapsed across exports; journal entries and blog posts, own words, quoted words, active days,
+dates inferred from the file (the `journal.*` profile keys); how clearly the journal reads, as a
+word. **Speakers**: one
+row per speaker with letter, identity and sources. **Same person across sources?**: the pairs
+`resolve` proposes, each with its evidence and a toggle; "Confirm and synthesize" applies the map
+and builds the one sequence.
+
+**States.** Empty (drop zones only); reading (per-file tubes); detected format differs from the
+extension (the chip names the adapter used, with a menu to force another, `--adapter`); file not
+recognised (the row says so and offers the generic reader with column choices); re-ingest of a
+known source (the row says it replaces the earlier import); done.
+
+### 4.4 Exams hub (`#/exams`)
+
+**Purpose.** Show every exam, where the person is in each, and start or continue.
+
+**Contents.** Overall progress (water tube with bubbles, items answered in this round). One card
+per exam: QCAE (31 items, 4-point agreement), RAADS-R (80 items and the cover page, 4 options by
+time of life), SOI-R (9 items: partner counts, 1-9 agreement, 1-9 frequency), PASQ (70
+forced-choice items, primitive level), Anima / Animus routing (6 fields), PAS scores (10
+weighted Wechsler subtests). Each card: status chip, item count, scale, time, how many takes and
+when, how clear the module is in the image (a word), when a retake next counts in full (the minimum meaningful interval `T_m`,
+`clarity-and-scene.md` 2.3), progress as "n of N" with a tube, and Retake / Continue / Review. Progress is never given as a
+percentage; the nav shows how many exams are open.
+
+**Not yet available.** Instruments named in the documents whose items are not in the repository:
+AACS (wordings not in hand), PAI-BOR (not administered), SL-TDI (proprietary), the stage item bank,
+PASQ basic and contact levels. They are listed, not hidden, so the profile's empty axes have a
+visible reason.
+
+### 4.5 Exam runner (`#/exam/<exam>`)
+
+**Purpose.** One item at a time, quickly and calmly.
+
+**Contents.** A back link, overall progress, and a row of exam pills with a mini tube each so the
+person can move between exams. The card: "<exam> · item n of N", answered count, a sky tube for
+this exam, the exam's own heading where it has one (RAADS-R: "Some life experiences and
+personality characteristics that may apply to you"), the item stem in light h1, the response
+scale, Back / Answer later / Next. Keys: digits choose, a/b on PASQ, arrows move.
+
+**Response scales per exam** (from `modules/consistency/scales.py`):
+
+| Exam | Scale | Control |
+|---|---|---|
+| QCAE | 1 Strongly disagree · 2 Slightly disagree · 3 Slightly agree · 4 Strongly agree | four options in a row |
+| RAADS-R | True now and when I was young · True only now · True only when I was younger than 16 · Never true | vertical list |
+| SOI-R 1-3 | 0, 1, 2, 3, 4, 5–6, 7–9, 10–19, 20 or more | 9-up grid |
+| SOI-R 4-6 | 1 strongly disagree … 9 strongly agree | 9-up grid with end labels |
+| SOI-R 7-9 | never · very seldom · about once every two or three months · about once a month · about once every two weeks · about once a week · several times per week · nearly every day · at least once a day | labelled list |
+| PASQ | (a) or (b), each a full sentence | two options |
+| Anima / Animus | sex at birth, sex now, gender identity, orientation (choices); presentation 1 very masculine … 7 very feminine (slider); preferred partner presentation, shown only for homosexual or bisexual orientation | a form, with the routing steps shown live beside it |
+| PAS | ten weighted subtest scores and the test form | a form that reads each subtest on the chart as you type and shows the PAS shape in letters and words (prefilled with PASF worked Case 1, shape EccFucAcc); the Normal Level and deviations are computed but not shown |
+| AACS | 11 points | slider, when the wordings are in hand |
+
+**Asked once.** For an overlap whose decision is `ask_once` (`docs/modules/consistency.md`
+sections 3.4 and 6), the suppressed item still appears in sequence as an **already answered**
+card (leaf tint): the other exam and item, its wording, the answer given, and the answer carried
+over ("True only now" for RAADS-R from a non-RAADS source); "Keep and continue" or "Answer it here
+instead". Prototype: `#/exam/raadsr/68` (carried from QCAE 7).
+
+**Divergence.** When an answer and its overlapping item point different ways (magnitude at or
+above the relation's threshold), a sun-tinted panel appears under the options with the
+follow-up prompt's own wording (`consistency.md` section 4): "Two questions ask about {the same
+thing | nearly the same thing | closely related things | the same thing, worded in opposite
+directions}, and your answers to them point different ways", both items with their wording and
+the answers given, the note "The two statements are worded in opposite directions" when one is
+flipped, and a short text box, "In a few words, how do these two answers fit together for you?"
+Both answers stay as given. The runner does not auto-advance while the panel is open. Prototype:
+`#/exam/raadsr/44/diverge` (RAADS-R 44 against QCAE 8).
+
+**States.** Not started (first item), in progress (resume at the next unanswered item), answered
+items preselected on a retake, answer later (skipped items listed at the end), complete (a large
+leaf orb with a reflection, "saved as a new observation", links to the soul and back).
+
+### 4.6 Soul (`#/soul`)
+
+**Purpose.** The living soul-image, its history, and why it looks the way it does.
+
+**Contents.**
+
+- **Viewport.** The tank: canvas, HUD chips for the as-of date and running dasha (top left),
+  Sound and Pause (top right), stage name (bottom left), the familiar's species
+  (bottom right). Tapping anything places a glowing probe ring and opens its explanation. Still
+  (PNG) and Loop (a short recording of the canvas) in the screen header. The prototype's
+  placeholder draws the example chart's sky (Meena dawn rim light, Saturn key light, Mars halo,
+  waxing crescent Moon up-right, Ketu's dark ring, Saturn's ghost ring on the horizon), a
+  translucent body that is pushed from inside, takes the shape of a figure, melts and shakes the
+  melt off at rates set by fidelity, PS1-style vertex snapping and afterimage trails, and the
+  familiar (a white tigress lying in front of the soul, facing it, `familiar.md` section 10).
+- **Emergence meter.** The stage name in large type ("figure"), the change since the previous
+  snapshot in words ("Up from shake off since 2026-07-20"), the six-stage track with the stages
+  reached filled and a marker inside the current one, and a one-line description of the stage
+  from `clarity-and-scene.md` 3.2. No total, no emergence position.
+- **Timeline scrubber.** Zoom: Life, Mahadasha, Antardasha. Tracks: mahadasha bands,
+  antardasha bands, pratyantardasha bands at the finest zoom, Sade Sati windows, and snapshot
+  bubbles (one per profile snapshot, each with its date and what was added). Drag, click or use
+  the arrow keys (Shift for ten steps; Home and End). The readout shows the date, the three
+  running lords, the pratyantardasha window and the Sade Sati phase; the soul re-renders at the
+  fidelity of the snapshot in force on that date. Dates after the latest snapshot are marked
+  "ahead of the latest snapshot: timing only". Dasha dates are computed in the page from the
+  sample's dasha balance and reproduce the engine's window (Saturn pratyantardasha
+  2026-12-04 → 2027-02-06).
+- **Explain this.** A list of channels (texture and form, base colour, colour shift, rhythm,
+  sound, metal sheen, sky, clarity, familiar). Each shows the trace from dimension to parameter:
+  for example base colour → key light Saturn mahadasha `#2e3a7a`, rim light lagna Meena
+  `#8fb9b5`, accent Moon in Shatabhisha (lord Rahu); rhythm → SOI-R facets and the borderline
+  coordinate as tubes with words, and how steady the pulse is at this stage; sound → anima stage
+  spread and borderline states as tubes with words; clarity → each module as a tube with a word.
+  Scores, cut points and render parameters (Hz, cents, jitter) are not shown.
+- **Familiar.** Species, figure, stage spreads of both figures as tubes and pearls, polarity in
+  words ("you see yourself as more feminine than your observer does"), type dominant / auxiliary
+  / inferior.
+
+**States.** No data (a membrane blob and a sky of 300 stars: "add birth data or take an exam");
+Jyotish only (membrane with a sharp sky, the case in `clarity-and-scene.md` 3.4); paused;
+reduced motion (the soul changes slowly, no pushes or twinkle, still frames on request); sound on
+(off by default, user-started); loop recording (toast while recording); WebGL unavailable (a still
+image with the explanation list).
+
+### 4.7 Insights (`#/insights`)
+
+**Purpose.** Actionable insights, grouped **Now / Pattern / Relationship / Timing / Next step**
+(`modules/insights/engine.py` groups and titles).
+
+**Contents.** Group tabs with counts, then the five groups in order, cards in the engine's rank
+order (`docs/modules/insights.md` section 10). The top-ranked card of a group spans the full width.
+Each card: title; text; a "When:" line and a bar from the window's start to its end with a bead
+at the as-of date, when the rule has a timing window; actions as a checklist (glossy round
+checkboxes, done items struck through); symbol chips (the lexicon entry's `means` on hover); the
+modules it reads as chips, so cross-module cards show which exams agree; status (sourced /
+proposed) and strength as a thin tube with no number; the basis and rule id behind a "Basis" expander. Under the
+groups, "What more exams would add" lists the engine's `unlock` entries, each linking to the exam
+or upload that would add them. The `blocked` list is a developer view and is not shown to the
+subject, and neither is the engine's rule count. The card text is the engine's own: the engine
+is being revised so its user-facing text carries no numbers (its machine fields keep them), and
+a threshold appears with its number only on a card marked `threshold_disclosure` (section 1.1).
+The prototype renders the engine's real output for `sample_full.json` (at the time of
+writing 33 of 174 rules fired: now 3, pattern 11, relationship 9, timing 5, next step 5).
+
+**States.** A group with nothing for this snapshot says so; an exam that would unlock more is
+listed with its count.
+
+### 4.8 Write-up (`#/writeup`)
+
+**Purpose.** The narrative report, for the whole profile and per module (OBJECTIVE section 5).
+
+**Contents.** A sticky contents list and a reading column on glass: the whole profile; timing
+(dasha and Sade Sati, with exact dates); PAS (the shape in letters and words, and the change
+between entries); empathy (subscale tubes with words, cognitive against affective in words);
+RAADS-R (each subscale "below" or "at or above" its published cut point, with its direction
+since the last take; no scores or cut-point numbers); SOI-R (tubes and words); Anima / Animus
+(the operative figure's spread first, in words); the Borderline composite as a word and its
+contributing states as tubes with words (no criteria count); changes since the last snapshot,
+as rose / fell / held. Changes are green or red words, never signed numbers. Print (to PDF) and Markdown
+export. The prototype's sentences are filled from the sample's values; the write-up engine's own
+templates are not yet defined.
+
+### 4.9 Profile and data (`#/profile`)
+
+**Purpose.** What the profile holds, how clear each part is, and what would raise it.
+
+**Contents.** Module cards (PAS, Jyotish, Borderline, Anima / Animus, QCAE, RAADS-R, SOI-R,
+Journal): clarity as five glowing pearls and a word (faint … sharp), last observation and takes,
+a one-line reading in words, and the four ingredients (coverage, retakes, consistency,
+confidence) as thin tubes with words; Borderline shows "inherited". **Tree** view as in section 3.
+**Raise the clarity**: the next takes ranked by the gain in total fidelity each would give,
+computed with the fidelity formula and respecting each module's retake interval; each shows
+its lift as pearls (large, medium, small), never as a number. **Consistency across exams**:
+checked modules, recorded divergences described as slightly apart, apart or far apart, with
+their notes or an "Add a note" action, and the number of registered overlaps.
+**Observations**: every observation, newest first, with date, instrument and rater.
+
+### 4.10 Settings and export (`#/settings`)
+
+**Appearance.** Night theme, reduce motion, reduce transparency, sound on open, text size
+(87.5-125%). **Export.** Still image, audiovisual loop, write-up (Markdown or print), the Universal
+Profile as JSON. The JSON file is the profile itself and holds every score; whether a person's
+export should carry them under section 1.1 is the owner's call (section 6). **Calculation.** Ayanamsa, SOI-R form (9- or 5-point), PAS chart for the test
+form. **Your data.** Sources and observations, with links to manage them.
+
+---
+
+## 5. Accessibility
+
+- **Contrast.** Text tokens meet 4.5:1 on their surfaces (section 2.1); white labels on glossy
+  buttons and selected options sit on gradient stops of at least 4.7:1, and the glossy cap is
+  limited to the top 36% so it stays above the letters. HUD text over the viewport is
+  `#dfe8ff` on a dark translucent chip (at least 8.7:1 against the void). Text set directly on the
+  sky background (screen titles and their eyebrows) uses `--ink-2` or darker: 6.2:1 on the lightest
+  sky stop, where `--ink-3` would give only 4.2:1.
+- **Focus.** A two-ring focus indicator, 3px of the surface colour inside 3px of `--accent`,
+  on every interactive element (`:focus-visible`), following the element's radius (pill on
+  pills, circle on snapshot bubbles). Headings that receive focus on route change show none.
+- **Structure.** Landmarks (banner, navigation, main), a skip link, one h1 per screen, focus moved
+  to the screen's h1 on navigation, `aria-current="page"` on the active nav item, radio groups for
+  answer options, `role="slider"` with `aria-valuetext` on the timeline, `aria-live` on the
+  explanation and the toast. The canvas has a label and every part of it is reachable through the
+  channel list, so nothing depends on pointing at the image.
+- **Keyboard.** Exam runner: digits, a/b, arrows. Timeline: arrows, Shift+arrows, Home, End.
+  Drop zones: Enter / Space.
+- **Reduced motion** (`prefers-reduced-motion` or the setting): no ambient bubbles, no ripples,
+  no screen-entry animation, no auto-advance in the runner; the soul runs at a fifth of its speed
+  without pushes or twinkle and can be paused.
+- **Reduced transparency** (`prefers-reduced-transparency` or the setting): glass becomes solid
+  `#f4fbff` / `#0b3550`, no backdrop blur, no ambient layer, no reflections.
+- **Forced colours.** Glass, buttons, options and orbs fall back to system colours with a
+  border; decorative caps are removed.
+- **Target size.** Controls are at least 44 × 44px (36px for small buttons, which always have
+  spacing around them).
+- **Text size.** The layout holds from 87.5% to 125% text and at 200% browser zoom (the phone
+  layout takes over).
+
+---
+
+## 6. What the documents do not define yet
+
+- **Display bands for magnitudes** (section 1.1): the words and pearl counts are the prototype's
+  own mapping; no document defines bands for scores or clarity.
+- **The profile JSON export** carries every score. Section 1.1 covers screens; the owner has not
+  said whether exports follow it.
+
+The UI shows these as the documents leave them; nothing is invented to fill them in a way that
+would read as settled.
+
+- **Consent and data-use terms**: only what each input is used for is defined. No retention,
+  sharing or deletion behaviour is specified.
+- **The analysis tool** that reads chat intake output is named but not specified; chat intake
+  has no `intake.*` profile namespace, so chats show "what was found" but no axis on the profile.
+- **Journal keys**: the clarity map reads placeholder names (`journal.word_count`,
+  `journal.entry_count`), the intake CLI emits `journal.words`, `journal.entries_count`. The
+  prototype's quoted-word, active-day and inferred-date counts are illustrative.
+- **Overlap decisions**: every overlap in the registry is `undecided`; the prototype treats
+  QCAE 7 / RAADS-R 68 as `ask_once` and the rest as `ask_both` to show both behaviours.
+- **Missing instruments**: AACS wordings and sign convention, SL-TDI, the anima/animus stage item
+  bank, PAI-BOR wordings, PASQ basic and contact levels, and the PASQ scoring key.
+- **Snapshot history**: only the latest total (0.757) and the Jyotish-only total (0.089) are
+  worked in the documents; the totals at earlier snapshots on the scrubber (and so the stage
+  shown for each, and the "up from shake off" change) are placeholders.
+- **Write-up templates**: topics are listed in OBJECTIVE section 5; no wording or template exists.
+  The prototype's sentences are built from the sample's values.
+- **Insights**: 39 rules are blocked until a module defines a value (the engine's `blocked` list),
+  so some readings cannot appear yet.
+- **The real renderer**: the viewport is a 2D stand-in; the visualizer's scene contract, maps and
+  shaders (`docs/visualizer/*.md`, `modules/visualizer/`) are not implemented. Loop export with
+  sound is not defined (the prototype records video only).
+- **Borderline**: coordinate formula, range and weights are undefined; values shown are the
+  sample's synthetic ones.
+- **Birth place lookup** (geocoding to latitude, longitude and zone) has no specified service.
+- **Accounts, sign-in, multiple subjects and the observer flow** (how an observer is invited to
+  rate AACS polarity) are not specified.

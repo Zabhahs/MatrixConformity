@@ -1,0 +1,422 @@
+[
+ {
+  "id": "AA-ANIMA-STAGE",
+  "title": "Where your anima stands",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.figure.operative",
+   "anima_animus.anima.stage.1",
+   "anima_animus.anima.stage.2",
+   "anima_animus.anima.stage.3",
+   "anima_animus.anima.stage.4"
+  ],
+  "when": "anima_animus.figure.operative in ['anima', 'both']",
+  "when_text": "operative figure is anima or both; reads the highest of anima.stage.1-4",
+  "strength": "0.4 + 0.5 * stage_share('anima')",
+  "says": "Your operative figure is the anima, so your anima spread is primary. It weighs most on {=lookup('aa_anima_stage', stage_top('anima'))}. The stages run from the physical through the romantic and the devotional to wisdom; the spread shows where the figure sits now and where it can move.",
+  "do": [
+   "{=lookup('aa_stage_do', stage_top('anima'))}",
+   "Read the next stage, {=lookup('aa_anima_stage', lookup('aa_stage_next', stage_top('anima')))}, as the direction of growth, and look for one place in your life where it already shows."
+  ],
+  "symbols_from": [
+   {
+    "table": "aa_anima_stage_symbols",
+    "expr": "stage_top('anima')"
+   }
+  ],
+  "symbols": [
+   "anima_figure"
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/anima-animus.md section 1 (Jung CW 16; von Franz, Man and His Symbols) and 'The module produces three reads' (operative spread primary); lexicon anima_figure stage bindings"
+ },
+ {
+  "id": "AA-ANIMUS-STAGE",
+  "title": "Where your animus stands",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.figure.operative",
+   "anima_animus.animus.stage.1",
+   "anima_animus.animus.stage.2",
+   "anima_animus.animus.stage.3",
+   "anima_animus.animus.stage.4"
+  ],
+  "when": "anima_animus.figure.operative in ['animus', 'both']",
+  "when_text": "operative figure is animus or both; reads the highest of animus.stage.1-4",
+  "strength": "0.4 + 0.5 * stage_share('animus')",
+  "says": "Your operative figure is the animus, so your animus spread is primary. It weighs most on {=lookup('aa_animus_stage', stage_top('animus'))}. Emma Jung's sequence runs power, deed, word, meaning.",
+  "do": [
+   "{=lookup('aa_stage_do', stage_top('animus'))}",
+   "Read the next stage, {=lookup('aa_animus_stage', lookup('aa_stage_next', stage_top('animus')))}, as the direction of growth, and look for one place in your life where it already shows."
+  ],
+  "symbols_from": [
+   {
+    "table": "aa_animus_stage_symbols",
+    "expr": "stage_top('animus')"
+   }
+  ],
+  "symbols": [
+   "animus_figure"
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/anima-animus.md section 1 (Emma Jung, Animus and Anima, 1957; von Franz); lexicon animus_figure stage bindings"
+ },
+ {
+  "id": "AA-BOTH",
+  "title": "Neither figure is decided",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.figure.operative"
+  ],
+  "when": "anima_animus.figure.operative == 'both'",
+  "when_text": "operative figure is both",
+  "strength": "0.6",
+  "says": "No routing step gave a single figure, so both the anima and the animus are read as operative and both stage spreads count equally.",
+  "do": [
+   "Read both stage insights side by side and notice which figure appears more in your dreams and attractions over the next month.",
+   "Answer the presentation and partner-presentation questions if you skipped them; they are the first two routing steps."
+  ],
+  "symbols": [
+   "syzygy",
+   "mixtum_compositum",
+   "castlevania_rebis"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/anima-animus.md Routing step 7; lexicon syzygy, mixtum_compositum and castlevania_rebis bindings (figure.operative: both)"
+ },
+ {
+  "id": "AA-DIVERGENT",
+  "title": "Your routing steps disagree about your figure",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.figure.divergent",
+   "anima_animus.figure.operative",
+   "anima_animus.figure.basis",
+   "anima_animus.figure.divergent_steps"
+  ],
+  "when": "anima_animus.figure.divergent == true",
+  "when_text": "figure.divergent is true",
+  "strength": "0.65",
+  "says": "Your routing answers do not agree on one figure: the question that decides your operative figure points to {=lookup('figure_text', anima_animus.figure.operative)}, while other questions point to the other figure. What you seek in a partner or how you carry gender now points one way, and identity or sex points the other.",
+  "do": [
+   "Read both stage spreads, not only the operative one; the module stores both for this reason.",
+   "Notice which figure turns up in dreams and in the people you idealise; over a few months that shows which reading fits."
+  ],
+  "symbols": [
+   "separatio",
+   "syzygy",
+   "castlevania_rebis"
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/anima-animus.md Routing (every step stored; divergent set when a later step gives the other figure); lexicon separatio and syzygy bindings (figure.divergent: true)"
+ },
+ {
+  "id": "AA-FACE-NEGATIVE-ANIMUS",
+  "title": "Your animus shows its negative face",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.animus.face",
+   "anima_animus.figure.operative"
+  ],
+  "when": "anima_animus.animus.face == 'negative' and anima_animus.figure.operative in ['animus', 'both']",
+  "when_text": "animus.face is negative and the animus is operative",
+  "strength": "0.7",
+  "says": "Your operative animus shows its negative face. von Franz describes the negative animus as brutality, recklessness, empty talk, and silent, obstinate, evil ideas: opinions that arrive ready-made and cut off relationship.",
+  "do": [
+   "When you notice a fixed opinion forming in a conflict, write it down and wait a day before saying it.",
+   "Find one man of the word or of meaning (a teacher, writer, mentor) whose way of thinking you respect, and study how he holds a view without closing the conversation."
+  ],
+  "symbols": [
+   "animus_figure",
+   "shadow"
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/anima-animus.md section 1 (von Franz on the negative animus; face recorded per figure); lexicon shadow binding (animus.face: negative)"
+ },
+ {
+  "id": "AA-FACE-NEGATIVE-ANIMA",
+  "title": "Your anima shows its negative face",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.anima.face",
+   "anima_animus.figure.operative"
+  ],
+  "when": "anima_animus.anima.face == 'negative' and anima_animus.figure.operative in ['anima', 'both']",
+  "when_text": "anima.face is negative and the anima is operative",
+  "strength": "0.7",
+  "says": "Your operative anima shows its negative face: the figure that mediates the unconscious is turned against you rather than guiding you.",
+  "do": [
+   "Track moods that arrive without a cause for two weeks; the negative anima is met first in them.",
+   "Notice which women you idealise or resent most strongly; the anima is at first projected onto women."
+  ],
+  "symbols": [
+   "anima_figure",
+   "shadow"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/anima-animus.md section 1 (face recorded per figure); lexicon anima_figure definition (at first projected onto women) and shadow binding (anima.face: negative)"
+ },
+ {
+  "id": "AA-FACE-POSITIVE",
+  "title": "Your operative figure shows its positive face",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.figure.operative",
+   "anima_animus.anima.face",
+   "anima_animus.animus.face"
+  ],
+  "when": "(anima_animus.figure.operative == 'anima' and anima_animus.anima.face == 'positive') or (anima_animus.figure.operative == 'animus' and anima_animus.animus.face == 'positive')",
+  "when_text": "the operative figure's face is positive",
+  "strength": "0.4",
+  "says": "Your operative figure, {=lookup('figure_text', anima_animus.figure.operative)}, shows its positive face: it mediates between you and the unconscious instead of possessing you.",
+  "do": [
+   "Use it: when you are stuck, ask in writing what the figure would do, and answer quickly without editing.",
+   "Keep a dream notebook for a month; a positive figure is easiest to meet there."
+  ],
+  "symbols": [
+   "anima_figure",
+   "animus_figure"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/anima-animus.md section 1 (positive or negative face per figure); lexicon anima_figure and animus_figure definitions"
+ },
+ {
+  "id": "AA-STAGE-MOVED-UP",
+  "title": "Your figure moved to a higher stage",
+  "group": "now",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.figure.operative",
+   "anima_animus.anima.stage.1",
+   "anima_animus.anima.stage.2",
+   "anima_animus.anima.stage.3",
+   "anima_animus.anima.stage.4",
+   "anima_animus.animus.stage.1",
+   "anima_animus.animus.stage.2",
+   "anima_animus.animus.stage.3",
+   "anima_animus.animus.stage.4"
+  ],
+  "when": "(anima_animus.figure.operative == 'anima' and stage_top('anima') > stage_top_prev('anima')) or (anima_animus.figure.operative == 'animus' and stage_top('animus') > stage_top_prev('animus'))",
+  "when_text": "the operative figure's highest stage is higher than in the previous take",
+  "strength": "0.7",
+  "says": "Your operative figure's spread has moved its weight to a higher stage since the last take.",
+  "do": [
+   "Write down what changed in the months between the takes: relationships, teachers, losses, work.",
+   "Keep doing what moved it; retake the stage read in six months."
+  ],
+  "symbols": [
+   "individuation",
+   "transmutation"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/anima-animus.md section 1 (spread stored so movement between stages is visible); lexicon individuation binding ('spread moving toward higher stages across observations')"
+ },
+ {
+  "id": "AA-STAGE-FLAT",
+  "title": "Neither figure is differentiated yet",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.anima.stage.1",
+   "anima_animus.anima.stage.2",
+   "anima_animus.anima.stage.3",
+   "anima_animus.anima.stage.4",
+   "anima_animus.animus.stage.1",
+   "anima_animus.animus.stage.2",
+   "anima_animus.animus.stage.3",
+   "anima_animus.animus.stage.4"
+  ],
+  "when": "stage_share('anima') <= T.aa_stage_flat and stage_share('animus') <= T.aa_stage_flat",
+  "when_text": "both stage spreads flat or low (no range or flatness measure defined)",
+  "strength": "0.6",
+  "says": "Both stage spreads are flat: neither the anima nor the animus has taken a definite form yet.",
+  "do": [
+   "Record dreams and strong attractions for three months; the figures differentiate through the images they take.",
+   "Retake the stage read after that."
+  ],
+  "symbols": [
+   "mixtum_compositum"
+  ],
+  "status": "sourced",
+  "basis": "lexicon mixtum_compositum binding (sourced: 'both stage spreads flat or low, figure not yet differentiated'; von Franz via Gullì 2014)"
+ },
+ {
+  "id": "AA-POLARITY-DIRECTION",
+  "title": "You see yourself differently from how you are seen",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.polarity.self",
+   "anima_animus.polarity.observer",
+   "anima_animus.polarity.gap"
+  ],
+  "when": "anima_animus.polarity.gap != 0",
+  "when_text": "polarity.gap is not 0 (direction read with the recorded sign convention)",
+  "strength": "0.3 + 0.6 * clamp(abs(anima_animus.polarity.gap) / polarity_span(), 0, 1)",
+  "says": "You rate yourself {=polarity_dir()} than your observer rates you on the masculine-feminine continuum. The module stores this self-observer gap as a projection signal: part of how you see yourself is not what others meet.",
+  "do": [
+   "Ask your observer for two concrete examples of where they see you as they rated you, and listen without correcting.",
+   "Ask a second observer to rate you; one rater can be the outlier."
+  ],
+  "symbols": [
+   "projection_alchemical"
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/anima-animus.md section 2 (AACS taken self- and observer-rated; gap stored) and 'How the three reads combine' (self-observer gap shows projection)"
+ },
+ {
+  "id": "AA-POLARITY-GAP-LARGE",
+  "title": "A large self-observer gap",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.polarity.gap"
+  ],
+  "when": "abs(anima_animus.polarity.gap) >= T.aa_polarity_gap_large",
+  "when_text": "abs(polarity.gap) at or above the (undefined) large-gap value",
+  "strength": "0.8",
+  "says": "Your self-rated and observer-rated polarity are far apart: a strong projection signal.",
+  "do": [
+   "Go through the AACS items with your observer and find the ones you rated furthest apart.",
+   "Ask what in you the observer is responding to; write it down in their words."
+  ],
+  "symbols": [
+   "shadow",
+   "projection_alchemical"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/anima-animus.md section 2; lexicon shadow and projection_alchemical bindings (polarity.gap: large)"
+ },
+ {
+  "id": "AA-POLARITY-GAP-SMALL",
+  "title": "You are seen as you see yourself",
+  "group": "relationship",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.polarity.gap"
+  ],
+  "when": "abs(anima_animus.polarity.gap) <= T.aa_polarity_gap_small",
+  "when_text": "abs(polarity.gap) at or below the (undefined) small-gap value",
+  "strength": "0.5",
+  "says": "Your self-rated and observer-rated polarity agree closely: little projection on this axis.",
+  "do": [
+   "Use the agreement as a base: work on the stage read, where the movement is.",
+   "Confirm with a second observer."
+  ],
+  "symbols": [
+   "coniunctio"
+  ],
+  "status": "proposed",
+  "basis": "lexicon coniunctio binding (polarity.gap: small)"
+ },
+ {
+  "id": "AA-TYPE-CARRIER",
+  "title": "The function your figure speaks through",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.type.inferior",
+   "anima_animus.type.dominant",
+   "anima_animus.figure.operative"
+  ],
+  "when": "true",
+  "when_text": "type.inferior and type.dominant present",
+  "strength": "0.6",
+  "says": "Your least-deployed type mode is {=lookup('sltdi_mode', anima_animus.type.inferior)}; your dominant is {=lookup('sltdi_mode', anima_animus.type.dominant)}. In Beebe's model the inferior function carries {=lookup('figure_text', anima_animus.figure.operative)}: the figure reaches you through {=lookup('sltdi_mode', anima_animus.type.inferior)}, where you are least practised and most easily taken over.",
+  "do": [
+   "{=lookup('sltdi_mode_do', anima_animus.type.inferior)}",
+   "Notice when {=lookup('sltdi_mode', anima_animus.type.inferior)} takes you over under stress; that is the figure speaking, and the moment to slow down."
+  ],
+  "symbols": [
+   "anima_figure",
+   "animus_figure"
+  ],
+  "status": "sourced",
+  "basis": "docs/modules/anima-animus.md section 3 (SL-TDI; Beebe: the least-deployed function carries the anima/animus)"
+ },
+ {
+  "id": "AA-TYPE-CARRIER-LOW",
+  "title": "Your carrier function is little developed",
+  "group": "pattern",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.type.inferior",
+   "anima_animus.type.IS",
+   "anima_animus.type.ES",
+   "anima_animus.type.IN",
+   "anima_animus.type.EN",
+   "anima_animus.type.IT",
+   "anima_animus.type.ET",
+   "anima_animus.type.IF",
+   "anima_animus.type.EF"
+  ],
+  "when": "type_frac(anima_animus.type.inferior) <= T.aa_type_low",
+  "when_text": "score of the inferior mode at or below the (undefined) low value",
+  "strength": "0.6",
+  "says": "Your inferior mode, {=lookup('sltdi_mode', anima_animus.type.inferior)}, is little developed: the function that carries your figure has had little practice.",
+  "do": [
+   "{=lookup('sltdi_mode_do', anima_animus.type.inferior)}",
+   "Retake the type read after six months of that practice."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/anima-animus.md section 3 ('its score shows how developed the carrier is')"
+ },
+ {
+  "id": "AA-OBSERVER-MISSING",
+  "title": "Ask someone to rate you",
+  "group": "next_step",
+  "modules": [
+   "anima_animus"
+  ],
+  "requires": [
+   "anima_animus.polarity.self"
+  ],
+  "when": "not has(anima_animus.polarity.observer)",
+  "when_text": "polarity.self present and polarity.observer absent",
+  "strength": "0.75",
+  "says": "You have rated your own masculine-feminine polarity but no observer has rated you. The AACS was validated as an observer rating, with people rating someone close to them, and the self-observer gap is the module's projection signal.",
+  "do": [
+   "Ask someone who knows you well (a partner, a sibling, a close friend) to take the observer AACS about you.",
+   "Do not discuss your own answers with them first."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/anima-animus.md section 2 (Chow & Jeffery 2018; taken twice, self and observer; gap stored)"
+ }
+]

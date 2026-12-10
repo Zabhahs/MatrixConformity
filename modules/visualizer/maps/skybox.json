@@ -1,0 +1,1771 @@
+{
+ "namespace": "sky",
+ "inputs": [
+  "jyotish.lagna",
+  "jyotish.moon_sign",
+  "jyotish.janma_nakshatra",
+  "jyotish.positions.Sun",
+  "jyotish.positions.Moon",
+  "jyotish.positions.Mars",
+  "jyotish.positions.Mercury",
+  "jyotish.positions.Jupiter",
+  "jyotish.positions.Venus",
+  "jyotish.positions.Saturn",
+  "jyotish.positions.RahuMean",
+  "jyotish.positions.RahuTrue",
+  "jyotish.positions.KetuMean",
+  "jyotish.positions.Asc",
+  "jyotish.mahadasha",
+  "jyotish.antardasha",
+  "jyotish.pratyantardasha",
+  "jyotish.sade_sati_phase",
+  "jyotish.dhaiya",
+  "engine:current.as_of",
+  "engine:current.pratyantardasha_window",
+  "engine:antardashas_in_current_md",
+  "engine:pratyantardashas_in_current_ad",
+  "engine:mahadashas",
+  "engine:saturn_transits",
+  "engine:sade_sati_cycles",
+  "engine:ayanamsa_deg",
+  "engine:lat",
+  "clarity:<resolution value, 0..1, owned by the clarity namespace>"
+ ],
+ "parameters": [
+  {
+   "name": "sky.mode",
+   "type": "enum",
+   "range": [
+    "chart",
+    "neutral"
+   ],
+   "default": "neutral",
+   "meaning": "chart: the sky is built from the Jyotish chart; neutral: no Jyotish input, plain night dome."
+  },
+  {
+   "name": "sky.asof",
+   "type": "date",
+   "range": "birth date ..",
+   "default": null,
+   "meaning": "The date the as-of layer (dasha lights, Saturn transit) is drawn for; the timeline scrubber sets it."
+  },
+  {
+   "name": "sky.frame.asc_lon",
+   "type": "degrees",
+   "range": [
+    0,
+    360
+   ],
+   "default": 0,
+   "meaning": "Sidereal longitude placed at the east horizon point directly behind the soul."
+  },
+  {
+   "name": "sky.frame.culmination_alt",
+   "type": "degrees",
+   "range": [
+    20,
+    80
+   ],
+   "default": 50,
+   "meaning": "Altitude of the culminating ecliptic point (theta = 90) above the horizon; sets how steeply the zodiac rises."
+  },
+  {
+   "name": "sky.frame.mirror_x",
+   "type": "bool",
+   "range": [
+    false,
+    true
+   ],
+   "default": false,
+   "meaning": "Mirror left/right for a southern-hemisphere birth (the ecliptic then culminates to the north, on the viewer's left)."
+  },
+  {
+   "name": "sky.frame.theta",
+   "type": "function",
+   "range": "theta(lon) = (asc_lon - lon) mod 360",
+   "default": null,
+   "meaning": "Angle along the ecliptic from the east point: 0 east horizon, 90 culmination, 180 west, 270 lower culmination. Every ecliptic object is placed with it."
+  },
+  {
+   "name": "sky.frame.position",
+   "type": "function",
+   "range": "unit vec3",
+   "default": null,
+   "meaning": "Dome direction of an ecliptic point: position(lon, beta) from theta(lon) and the frame vectors."
+  },
+  {
+   "name": "sky.below_horizon_dim",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.35,
+   "meaning": "Multiplier on everything below the horizon (houses 1-6 by sign, the not-yet-risen half)."
+  },
+  {
+   "name": "sky.background.zenith_colour",
+   "type": "hex",
+   "range": null,
+   "default": "#06070b",
+   "meaning": "Dome colour at the zenith."
+  },
+  {
+   "name": "sky.background.horizon_colour",
+   "type": "hex",
+   "range": null,
+   "default": "#10131b",
+   "meaning": "Dome colour at the horizon ring."
+  },
+  {
+   "name": "sky.background.tint_amount",
+   "type": "scalar",
+   "range": [
+    0,
+    0.2
+   ],
+   "default": 0.0,
+   "meaning": "How far the whole dome is tinted toward the mahadasha lord's light colour."
+  },
+  {
+   "name": "sky.day_birth",
+   "type": "bool",
+   "range": [
+    false,
+    true
+   ],
+   "default": false,
+   "meaning": "True when the natal Sun is above the horizon."
+  },
+  {
+   "name": "sky.horizon_glow.colour",
+   "type": "hex",
+   "range": null,
+   "default": "#000000",
+   "meaning": "Colour of the dawn glow at the east point behind the soul (the lagna)."
+  },
+  {
+   "name": "sky.horizon_glow.intensity",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Strength of that glow."
+  },
+  {
+   "name": "sky.horizon_glow.spread_deg",
+   "type": "degrees",
+   "range": [
+    5,
+    60
+   ],
+   "default": 28,
+   "meaning": "Angular radius of the glow along the horizon."
+  },
+  {
+   "name": "sky.band.halfwidth_deg",
+   "type": "degrees",
+   "range": [
+    2,
+    15
+   ],
+   "default": 8,
+   "meaning": "Half-width of the zodiac band either side of the ecliptic."
+  },
+  {
+   "name": "sky.band.sign_opacity",
+   "type": "array[12]",
+   "range": [
+    0,
+    1
+   ],
+   "default": [
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08
+   ],
+   "meaning": "Opacity of each sign's 30-degree band segment, index 0 = Mesha."
+  },
+  {
+   "name": "sky.band.sign_colour",
+   "type": "array[12] hex",
+   "range": null,
+   "default": "tables.signs[i].colour",
+   "meaning": "Colour of each sign segment."
+  },
+  {
+   "name": "sky.band.sign_variegation",
+   "type": "array[12]",
+   "range": [
+    0,
+    1
+   ],
+   "default": "tables.signs[i].variegation",
+   "meaning": "Hue-shimmer amount for signs the tradition calls variegated."
+  },
+  {
+   "name": "sky.band.boundary_opacity",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.18,
+   "meaning": "Sign boundary lines across the band."
+  },
+  {
+   "name": "sky.band.nakshatra_opacity",
+   "type": "array[27]",
+   "range": [
+    0,
+    1
+   ],
+   "default": [
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04,
+    0.04
+   ],
+   "meaning": "Opacity of each nakshatra's 13 deg 20' sub-band (outer half of the band), index 0 = Ashwini."
+  },
+  {
+   "name": "sky.band.nakshatra_colour",
+   "type": "array[27] hex",
+   "range": null,
+   "default": "tables.graha[tables.nakshatras[i].lord].disc",
+   "meaning": "Nakshatra sub-band tint: the disc colour of its Vimshottari lord."
+  },
+  {
+   "name": "sky.band.pada_tick_opacity",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.05,
+   "meaning": "Opacity of the 108 pada ticks (every 3 deg 20')."
+  },
+  {
+   "name": "sky.yogatara.brightness",
+   "type": "scalar",
+   "range": [
+    0,
+    2
+   ],
+   "default": 1.0,
+   "meaning": "Brightness multiplier on the 27 junction stars, drawn from a catalogue at their sidereal longitudes."
+  },
+  {
+   "name": "sky.yogatara.anchor",
+   "type": "text",
+   "range": null,
+   "default": "Spica (Chitra) at sidereal 180.0",
+   "meaning": "Fixed star used to register the catalogue to the Lahiri sidereal frame."
+  },
+  {
+   "name": "sky.equinox_marker.lon",
+   "type": "degrees",
+   "range": [
+    0,
+    360
+   ],
+   "default": null,
+   "meaning": "Sidereal longitude of the tropical 0 Aries point (vernal equinox) on the birth date."
+  },
+  {
+   "name": "sky.equinox_marker.opacity",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.12,
+   "meaning": "Opacity of the equinox marker."
+  },
+  {
+   "name": "sky.graha.<G>.theta",
+   "type": "degrees",
+   "range": [
+    0,
+    360
+   ],
+   "default": null,
+   "meaning": "Ecliptic angle of graha G on the dome (from sky.frame.theta).",
+   "for": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Rahu",
+    "Ketu"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.disc_colour",
+   "type": "hex",
+   "range": null,
+   "default": "tables.graha[G].disc",
+   "meaning": "Body colour of G.",
+   "for": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Rahu",
+    "Ketu"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.size_deg",
+   "type": "degrees",
+   "range": [
+    0.3,
+    5
+   ],
+   "default": "tables.graha[G].size_deg",
+   "meaning": "Angular diameter of G's disc.",
+   "for": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Rahu",
+    "Ketu"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.brightness",
+   "type": "scalar",
+   "range": [
+    0,
+    2
+   ],
+   "default": 1.0,
+   "meaning": "Emission multiplier of G's disc.",
+   "for": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Rahu",
+    "Ketu"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.glow_radius_deg",
+   "type": "degrees",
+   "range": [
+    0,
+    15
+   ],
+   "default": null,
+   "meaning": "Radius of G's halo.",
+   "for": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Rahu",
+    "Ketu"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.glow_colour",
+   "type": "hex",
+   "range": null,
+   "default": "tables.graha[G].light",
+   "meaning": "Halo colour of G.",
+   "for": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Rahu",
+    "Ketu"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.variegation",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": "tables.graha[G].variegation",
+   "meaning": "Prismatic shimmer on G's disc.",
+   "for": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Rahu",
+    "Ketu"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.retro_trail_deg",
+   "type": "degrees",
+   "range": [
+    0,
+    15
+   ],
+   "default": 0,
+   "meaning": "Length of the backward trail drawn toward increasing longitude when G is retrograde.",
+   "for": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Rahu",
+    "Ketu"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.combust",
+   "type": "bool",
+   "range": [
+    false,
+    true
+   ],
+   "default": false,
+   "meaning": "G lies within its combustion orb of the Sun.",
+   "for": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Rahu",
+    "Ketu"
+   ]
+  },
+  {
+   "name": "sky.graha.<G>.node_style",
+   "type": "enum",
+   "range": [
+    "disc",
+    "occulting_ring"
+   ],
+   "default": "disc",
+   "meaning": "Rahu and Ketu are drawn as dark rings that hide the stars behind them.",
+   "for": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn",
+    "Rahu",
+    "Ketu"
+   ]
+  },
+  {
+   "name": "sky.moon.illumination",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 1.0,
+   "meaning": "Lit fraction of the Moon's disc."
+  },
+  {
+   "name": "sky.moon.waxing",
+   "type": "bool",
+   "range": [
+    false,
+    true
+   ],
+   "default": true,
+   "meaning": "True in shukla paksha (bright half)."
+  },
+  {
+   "name": "sky.light.key.dir",
+   "type": "vec3",
+   "range": "unit",
+   "default": [
+    0.42,
+    0.57,
+    -0.7
+   ],
+   "meaning": "Direction from the soul toward the key light: the mahadasha lord's place on the dome."
+  },
+  {
+   "name": "sky.light.key.colour",
+   "type": "hex",
+   "range": null,
+   "default": "#f1ece2",
+   "meaning": "Key light colour: the mahadasha lord's lustre."
+  },
+  {
+   "name": "sky.light.key.intensity",
+   "type": "scalar",
+   "range": [
+    0,
+    1.5
+   ],
+   "default": 0.8,
+   "meaning": "Key light strength."
+  },
+  {
+   "name": "sky.light.key.flicker",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Flicker amount on the key light."
+  },
+  {
+   "name": "sky.light.rim.colour",
+   "type": "hex",
+   "range": null,
+   "default": "#000000",
+   "meaning": "Back light from the lagna glow behind the soul."
+  },
+  {
+   "name": "sky.light.rim.intensity",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Back light strength."
+  },
+  {
+   "name": "sky.light.accent.dir",
+   "type": "vec3",
+   "range": "unit",
+   "default": null,
+   "meaning": "Direction toward the natal Moon (seat of the janma nakshatra)."
+  },
+  {
+   "name": "sky.light.accent.colour",
+   "type": "hex",
+   "range": null,
+   "default": "#000000",
+   "meaning": "Accent light: the janma nakshatra lord's lustre."
+  },
+  {
+   "name": "sky.light.accent.intensity",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Accent light strength."
+  },
+  {
+   "name": "sky.dasha.md_halo",
+   "type": "object",
+   "range": null,
+   "default": {
+    "lord": null,
+    "radius_deg": 40,
+    "intensity": 0.35
+   },
+   "meaning": "Large halo around the mahadasha lord's natal place."
+  },
+  {
+   "name": "sky.dasha.ad_halo",
+   "type": "object",
+   "range": null,
+   "default": {
+    "lord": null,
+    "radius_deg": 22,
+    "intensity": 0.22
+   },
+   "meaning": "Halo around the antardasha lord's natal place."
+  },
+  {
+   "name": "sky.dasha.pd_halo",
+   "type": "object",
+   "range": null,
+   "default": {
+    "lord": null,
+    "radius_deg": 10,
+    "intensity": 0.15,
+    "pulse_hz": 0.25
+   },
+   "meaning": "Small pulsing halo around the pratyantardasha lord's natal place."
+  },
+  {
+   "name": "sky.dasha.pd_blend",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Crossfade from the running pratyantardasha lord's halo to the next one's."
+  },
+  {
+   "name": "sky.dasha.ad_blend",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Crossfade from the running antardasha lord's halo to the next one's."
+  },
+  {
+   "name": "sky.dasha.pd_next_lord",
+   "type": "enum",
+   "range": "graha name",
+   "default": null,
+   "meaning": "The pratyantardasha lord the pd halo is blending toward."
+  },
+  {
+   "name": "sky.dasha.ad_next_lord",
+   "type": "enum",
+   "range": "graha name",
+   "default": null,
+   "meaning": "The antardasha lord the ad halo is blending toward."
+  },
+  {
+   "name": "sky.dasha.saturation",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 1.0,
+   "meaning": "Saturation multiplier on the three dasha halos and the key light colour."
+  },
+  {
+   "name": "sky.saturn.veil",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Global darkening and desaturation of the dome under Sade Sati or Dhaiya."
+  },
+  {
+   "name": "sky.saturn.arc",
+   "type": "object",
+   "range": null,
+   "default": null,
+   "meaning": "The three Sade Sati signs: {start_lon, end_lon} = 30 x (moon sign index - 1) .. 30 x (moon sign index + 2)."
+  },
+  {
+   "name": "sky.saturn.sign_darkness",
+   "type": "array[12]",
+   "range": [
+    0,
+    1
+   ],
+   "default": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "meaning": "Extra darkness laid over each sign segment by Saturn's transit."
+  },
+  {
+   "name": "sky.saturn.phase_progress",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "How far the as-of date is through the running Saturn segment."
+  },
+  {
+   "name": "sky.saturn.ghost.visible",
+   "type": "bool",
+   "range": [
+    false,
+    true
+   ],
+   "default": false,
+   "meaning": "Show transit Saturn as a hollow ring."
+  },
+  {
+   "name": "sky.saturn.ghost.lon",
+   "type": "degrees",
+   "range": [
+    0,
+    360
+   ],
+   "default": null,
+   "meaning": "Estimated sidereal longitude of transit Saturn."
+  },
+  {
+   "name": "sky.saturn.albedo_lift",
+   "type": "scalar",
+   "range": [
+    0,
+    1
+   ],
+   "default": 0.0,
+   "meaning": "Whitening of the sign Saturn has left, in the setting phase."
+  },
+  {
+   "name": "sky.stars.count",
+   "type": "integer",
+   "range": [
+    300,
+    8000
+   ],
+   "default": 1500,
+   "meaning": "Number of background stars."
+  },
+  {
+   "name": "sky.stars.seed",
+   "type": "integer",
+   "range": null,
+   "default": 0,
+   "meaning": "Seed for the background star field."
+  }
+ ],
+ "rules": [
+  {
+   "when": "no jyotish.* key present",
+   "set": {
+    "sky.mode": "neutral",
+    "sky.band.*": "hidden",
+    "sky.graha.*": "hidden",
+    "sky.light.key.colour": "#f1ece2",
+    "sky.light.key.intensity": "0.8",
+    "sky.light.key.dir": "[0.42, 0.57, -0.70]",
+    "sky.light.rim.intensity": "0",
+    "sky.light.accent.intensity": "0",
+    "sky.saturn.veil": "0"
+   },
+   "status": "proposed",
+   "basis": "Plain dark dome, star field only; key light high on the right, warm neutral."
+  },
+  {
+   "when": "jyotish.positions.Asc present",
+   "set": {
+    "sky.mode": "chart",
+    "sky.frame.asc_lon": "positions.Asc.lon"
+   },
+   "status": "sourced",
+   "basis": "The ascendant is the ecliptic point rising on the eastern horizon (astronomical definition); the 1st house is tanu, the self (BPHS ch. 11, access recall), so the rising point sits behind the soul."
+  },
+  {
+   "when": "engine:lat present",
+   "set": {
+    "sky.frame.culmination_alt": "clamp(90 - abs(lat), 20, 80)",
+    "sky.frame.mirror_x": "lat < 0"
+   },
+   "status": "proposed",
+   "basis": "The ecliptic culminates at 90 - latitude +/- 23.44 deg; the mean value is used because the engine gives no MC or sidereal time."
+  },
+  {
+   "when": "always in chart mode",
+   "set": {
+    "sky.frame.theta": "(asc_lon - lon) mod 360",
+    "sky.frame.position": "cos(beta)*(cos(theta)*E + sin(theta)*C) + sin(beta)*N, with E = (0,0,-1) east (behind the soul), C = (cos(alt), sin(alt), 0) culmination (x negated when mirror_x), N = unit normal of the E-C plane on the upper side"
+   },
+   "status": "sourced",
+   "basis": "Points that have risen (houses 12 to 7 by sign) are above the horizon, those not yet risen (2 to 6) below: the geometry of the ecliptic and horizon."
+  },
+  {
+   "when": "always in chart mode",
+   "set": {
+    "sky.below_horizon_dim": "0.35"
+   },
+   "status": "proposed",
+   "basis": "Keeps the unrisen half present but quiet."
+  },
+  {
+   "when": "jyotish.positions.Sun present",
+   "set": {
+    "sky.day_birth": "0 < theta(Sun.lon) < 180",
+    "sky.background.horizon_colour": "day_birth ? '#1a2238' : '#10131b'",
+    "sky.background.zenith_colour": "day_birth ? '#0b1020' : '#06070b'"
+   },
+   "status": "sourced",
+   "basis": "Day birth means the Sun above the horizon (BPHS distinguishes day and night births in kala bala, access recall); the two dome colours are proposed and stay dark so stars read."
+  },
+  {
+   "when": "jyotish.lagna present",
+   "set": {
+    "sky.horizon_glow.colour": "tables.signs[lagna].colour",
+    "sky.horizon_glow.intensity": "0.55",
+    "sky.band.sign_opacity[lagna]": "0.22",
+    "sky.light.rim.colour": "tables.signs[lagna].colour",
+    "sky.light.rim.intensity": "0.45"
+   },
+   "status": "proposed",
+   "basis": "Lagna as the dawn behind the soul and its back light; colour from the sourced sign table."
+  },
+  {
+   "when": "jyotish.lagna is a variegated sign (Kanya, Makara)",
+   "set": {
+    "sky.horizon_glow.colour": "slow hue cycle across tables.signs[lagna].shimmer_hues at 0.02 Hz"
+   },
+   "status": "proposed",
+   "basis": "Citra / karbura rendered as a shifting colour rather than one hex."
+  },
+  {
+   "when": "jyotish.moon_sign present",
+   "set": {
+    "sky.band.sign_opacity[moon_sign]": "0.18"
+   },
+   "status": "proposed",
+   "basis": "The Moon sign (rashi) is the second ascendant in Jyotish practice (chandra lagna); a lesser highlight than the lagna."
+  },
+  {
+   "when": "always in chart mode",
+   "set": {
+    "sky.band.sign_colour[i]": "tables.signs[i].colour",
+    "sky.band.sign_variegation[i]": "tables.signs[i].variegation"
+   },
+   "status": "sourced",
+   "basis": "Sign colours of BPHS ch. 4 (rashi svarupa) and Saravali, access recall."
+  },
+  {
+   "when": "always in chart mode",
+   "set": {
+    "sky.band.nakshatra_colour[i]": "tables.graha[tables.nakshatras[i].lord].disc"
+   },
+   "status": "sourced",
+   "basis": "The Vimshottari lord of each nakshatra (BPHS ch. 46; the engine's own rule NAKS[i] -> SEQ[i % 9]); tinting by the lord's colour is the sourced graha colour."
+  },
+  {
+   "when": "jyotish.janma_nakshatra present",
+   "set": {
+    "sky.band.nakshatra_opacity[janma]": "0.25"
+   },
+   "status": "proposed",
+   "basis": "The birth star is the most personal of the 27; it is lit like a constellation picked out."
+  },
+  {
+   "when": "any natal point lies in nakshatra i",
+   "set": {
+    "sky.band.nakshatra_opacity[i]": "min(0.04 + 0.05 * points_in_i, 0.2)"
+   },
+   "status": "proposed",
+   "basis": "Occupied mansions read faintly brighter."
+  },
+  {
+   "when": "always in chart mode",
+   "set": {
+    "sky.yogatara.brightness": "1.0",
+    "sky.yogatara.anchor": "Spica (Chitra) at sidereal 180.0"
+   },
+   "status": "sourced",
+   "basis": "Junction stars of the 27 nakshatras (Surya Siddhanta ch. 8, identifications as commonly given, access recall); Lahiri ayanamsa fixes Spica (Chitra) at 0 deg Tula."
+  },
+  {
+   "when": "engine:ayanamsa_deg present",
+   "set": {
+    "sky.equinox_marker.lon": "(360 - ayanamsa_deg) mod 360"
+   },
+   "status": "proposed",
+   "basis": "Shows the tropical zero point drifting against the sidereal zodiac: the gap between the two zodiacs on the birth date."
+  },
+  {
+   "when": "jyotish.positions.<G> present",
+   "set": {
+    "sky.graha.<G>.theta": "theta(positions.<G>.lon)",
+    "sky.graha.<G>.disc_colour": "tables.graha[G].disc",
+    "sky.graha.<G>.glow_colour": "tables.graha[G].light",
+    "sky.graha.<G>.variegation": "tables.graha[G].variegation"
+   },
+   "status": "sourced",
+   "basis": "Varahamihira, Brihat Jataka 2.4 (graha colours: tamra, shukla, rakta, harita, pita, citra, krishna); access recall; Navagraha Stotra attributed to Vyasa (japa-kusuma, dadhi-shankha-tushara, vidyut-kanti, priyangu-kalika-shyama, kanchana, hima-kunda-mrinala, nilanjana, palasha-pushpa); access recall. Disc = body colour (Brihat Jataka), halo = lustre (Stotra)."
+  },
+  {
+   "when": "jyotish.positions.<G> present",
+   "set": {
+    "sky.graha.<G>.size_deg": "tables.graha[G].size_deg"
+   },
+   "status": "proposed",
+   "basis": "Sun and Moon are the two luminaries and are drawn large; the five star-planets are sized by their usual naked-eye brightness (Venus, Jupiter, Mars, Saturn, Mercury)."
+  },
+  {
+   "when": "G in Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn",
+   "set": {
+    "sky.graha.<G>.brightness": "0.7 + 0.6 * (1 - angdist(theta_G, tables.graha[G].dig_strength_theta) / 180)"
+   },
+   "status": "sourced",
+   "basis": "Dig bala (BPHS ch. 27): Jupiter and Mercury strongest in the 1st (east), Sun and Mars in the 10th (culmination), Saturn in the 7th (west), Moon and Venus in the 4th (below), falling linearly to zero at the opposite point. The 0.7-1.3 brightness scale is proposed; theta 90 stands in for the MC."
+  },
+  {
+   "when": "G in Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn",
+   "set": {
+    "sky.graha.<G>.glow_radius_deg": "size_deg * (1.5 + 2.5 * (1 - angdist(lon_G, tables.graha[G].exaltation_lon) / 180))"
+   },
+   "status": "sourced",
+   "basis": "Uchcha bala (BPHS ch. 27): strength is greatest at the exaltation degree (BPHS ch. 3: Sun 10 Mesha, Moon 3 Vrishabha, Mars 28 Makara, Mercury 15 Kanya, Jupiter 5 Karka, Venus 27 Meena, Saturn 20 Tula) and least at the debilitation point opposite. Halo scale proposed."
+  },
+  {
+   "when": "G in Rahu, Ketu",
+   "set": {
+    "sky.graha.<G>.node_style": "occulting_ring",
+    "sky.graha.<G>.brightness": "0.5",
+    "sky.graha.<G>.glow_radius_deg": "3.0",
+    "sky.graha.<G>.theta": "theta(positions.RahuMean.lon) / theta(positions.KetuMean.lon)"
+   },
+   "status": "sourced",
+   "basis": "Rahu and Ketu are chaya grahas, shadow planets with no body, the eclipse points (BPHS ch. 3, access recall): drawn as dark rings that hide stars. Mean node used, as the dashas doc uses it; RahuTrue is drawn as a 0.3-opacity tick 0-1.5 deg away."
+  },
+  {
+   "when": "positions.<G>.retro == true",
+   "set": {
+    "sky.graha.<G>.retro_trail_deg": "6",
+    "sky.graha.<G>.brightness": "brightness * 1.15"
+   },
+   "status": "sourced",
+   "basis": "A retrograde graha gets full cheshta bala (BPHS ch. 27) and is nearest the Earth and brightest; trail length and the 1.15 factor are proposed. The trail lies toward increasing longitude, the way it came."
+  },
+  {
+   "when": "angdist(lon_G, lon_Sun) < (retro ? combust_orb_retro : combust_orb)",
+   "set": {
+    "sky.graha.<G>.combust": "true",
+    "sky.graha.<G>.brightness": "brightness * 0.4",
+    "sky.graha.<G>.glow_colour": "mix(glow_colour, tables.graha.Sun.light, 0.6)"
+   },
+   "status": "sourced",
+   "basis": "Combustion (asta) orbs: Moon 12, Mars 17, Mercury 14 (12 retro), Jupiter 11, Venus 10 (8 retro), Saturn 15 deg (Surya Siddhanta ch. 9 and later manuals, access recall). The graha drowns in the Sun's glare; factors proposed."
+  },
+  {
+   "when": "jyotish.positions.Moon and jyotish.positions.Sun present",
+   "set": {
+    "sky.moon.illumination": "(1 - cos(e)) / 2, e = (Moon.lon - Sun.lon) mod 360",
+    "sky.moon.waxing": "e < 180",
+    "sky.graha.Moon.brightness": "brightness * (0.5 + 0.5 * illumination)"
+   },
+   "status": "sourced",
+   "basis": "Tithi and paksha are set by the Moon-Sun elongation (Surya Siddhanta ch. 2; paksha bala BPHS ch. 27); phase drawing is astronomy. The 0.5 floor is proposed."
+  },
+  {
+   "when": "jyotish.mahadasha present",
+   "set": {
+    "sky.dasha.md_halo.lord": "mahadasha",
+    "sky.light.key.dir": "position(lon of the lord's natal point)",
+    "sky.light.key.colour": "tables.graha[mahadasha].light",
+    "sky.light.key.intensity": "tables.graha[mahadasha].light_intensity",
+    "sky.background.tint_amount": "0.08"
+   },
+   "status": "sourced",
+   "basis": "OBJECTIVE section 4 gives base colour to the mahadasha lord; the lustre colour is Navagraha Stotra attributed to Vyasa (japa-kusuma, dadhi-shankha-tushara, vidyut-kanti, priyangu-kalika-shyama, kanchana, hima-kunda-mrinala, nilanjana, palasha-pushpa); access recall. Using the lord's own natal place as the light's direction and the 0.08 tint are proposed."
+  },
+  {
+   "when": "jyotish.mahadasha present and jyotish.positions.<lord> absent",
+   "set": {
+    "sky.light.key.dir": "compass direction tables.graha[mahadasha].dik at 30 deg altitude, with east = behind the soul, south = right"
+   },
+   "status": "sourced",
+   "basis": "Graha directions of Brihat Jataka 2.5 (Sun E, Venus SE, Mars S, Rahu SW, Saturn W, Moon NW, Mercury N, Jupiter NE; access recall). Ketu has none there: it takes Rahu's opposite, northeast."
+  },
+  {
+   "when": "jyotish.janma_nakshatra and jyotish.positions.Moon present",
+   "set": {
+    "sky.light.accent.dir": "position(Moon.lon)",
+    "sky.light.accent.colour": "tables.graha[tables.nakshatras[janma].lord].light",
+    "sky.light.accent.intensity": "0.30"
+   },
+   "status": "proposed",
+   "basis": "OBJECTIVE section 4 gives base colour to the Moon nakshatra: an accent light from the Moon, in the lustre of the nakshatra's Vimshottari lord (lustre sourced, Navagraha Stotra)."
+  },
+  {
+   "when": "jyotish.mahadasha == Mars",
+   "set": {
+    "sky.light.key.flicker": "0.15"
+   },
+   "status": "proposed",
+   "basis": "Vidyut-kanti, lightning lustre, as a flicker."
+  },
+  {
+   "when": "jyotish.antardasha present",
+   "set": {
+    "sky.dasha.ad_halo.lord": "antardasha",
+    "sky.dasha.ad_halo.radius_deg": "22",
+    "sky.dasha.ad_halo.intensity": "0.22",
+    "sky.dasha.ad_halo.colour": "tables.graha[antardasha].light"
+   },
+   "status": "proposed",
+   "basis": "OBJECTIVE gives colour shifting to the antardasha; here it is a second, smaller light at the lord's natal place."
+  },
+  {
+   "when": "jyotish.pratyantardasha present",
+   "set": {
+    "sky.dasha.pd_halo.lord": "pratyantardasha",
+    "sky.dasha.pd_halo.radius_deg": "10",
+    "sky.dasha.pd_halo.intensity": "0.15",
+    "sky.dasha.pd_halo.pulse_hz": "0.25",
+    "sky.dasha.pd_halo.colour": "tables.graha[pratyantardasha].light"
+   },
+   "status": "proposed",
+   "basis": "Third, smallest light, pulsing slowly; it changes every few weeks."
+  },
+  {
+   "when": "two or three of md, ad, pd lords are the same graha",
+   "set": {
+    "sky.dasha.ad_halo": "if ad lord == md lord: hidden, md_halo.intensity += 0.1",
+    "sky.dasha.pd_halo": "if pd lord == ad or md lord: hidden, that halo's intensity += 0.1"
+   },
+   "status": "proposed",
+   "basis": "Avoids stacked halos in Saturn-Saturn-Saturn style periods; the repetition shows as a stronger single light."
+  },
+  {
+   "when": "engine:current.pratyantardasha_window present",
+   "set": {
+    "sky.dasha.pd_blend": "smoothstep(0.85, 1.0, (asof - window.start) / (window.end - window.start))",
+    "sky.dasha.pd_next_lord": "next entry of engine:pratyantardashas_in_current_ad, or at its end the next antardasha lord"
+   },
+   "status": "proposed",
+   "basis": "The colour shift OBJECTIVE assigns to pratyantardasha transitions, as a crossfade over the last 15% of the period."
+  },
+  {
+   "when": "engine:antardashas_in_current_md present",
+   "set": {
+    "sky.dasha.ad_blend": "smoothstep(0.95, 1.0, (asof - ad.start) / (ad.end - ad.start))",
+    "sky.dasha.ad_next_lord": "next entry of engine:antardashas_in_current_md, or at its end the next mahadasha lord"
+   },
+   "status": "proposed",
+   "basis": "Antardasha crossfade over its last 5%."
+  },
+  {
+   "when": "jyotish.sade_sati_phase in rising (12th), peak (1st), setting (2nd)",
+   "set": {
+    "sky.saturn.arc": "{start_lon: 30 * ((m - 1) mod 12), end_lon: 30 * ((m + 2) mod 12)}, m = index of moon_sign",
+    "sky.saturn.ghost.visible": "true"
+   },
+   "status": "sourced",
+   "basis": "Sade Sati is Saturn's transit through the 12th, 1st and 2nd signs from the natal Moon (docs/modules/jyotish.md; traditional Saturn transit doctrine)."
+  },
+  {
+   "when": "jyotish.sade_sati_phase == rising (12th)",
+   "set": {
+    "sky.saturn.veil": "0.20",
+    "sky.saturn.sign_darkness[m-1]": "0.55",
+    "sky.saturn.sign_darkness[m]": "0.25",
+    "sky.saturn.sign_darkness[m+1]": "0.25"
+   },
+   "status": "proposed",
+   "basis": "Saturn's black (krishna, Brihat Jataka 2.4) gathering ahead of the Moon; symbol binding nigredo (lexicon, proposed)."
+  },
+  {
+   "when": "jyotish.sade_sati_phase == peak (1st)",
+   "set": {
+    "sky.saturn.veil": "0.40",
+    "sky.saturn.sign_darkness[m]": "0.70",
+    "sky.saturn.sign_darkness[m-1]": "0.25",
+    "sky.saturn.sign_darkness[m+1]": "0.25",
+    "sky.graha.Moon.brightness": "brightness * 0.6"
+   },
+   "status": "proposed",
+   "basis": "Saturn on the natal Moon's own sign: the darkest phase, the Moon itself dimmed; lexicon binds peak to nigredo, putrefactio, mortificatio (proposed)."
+  },
+  {
+   "when": "jyotish.sade_sati_phase == setting (2nd)",
+   "set": {
+    "sky.saturn.veil": "0.20",
+    "sky.saturn.sign_darkness[m+1]": "0.55",
+    "sky.saturn.sign_darkness[m]": "0.25",
+    "sky.saturn.albedo_lift": "0.3 * phase_progress"
+   },
+   "status": "proposed",
+   "basis": "Leaving: the signs behind lighten toward white; lexicon binds setting to albedo (proposed)."
+  },
+  {
+   "when": "jyotish.dhaiya in dhaiya (4th), dhaiya (8th)",
+   "set": {
+    "sky.saturn.veil": "0.08",
+    "sky.saturn.sign_darkness[m+3 or m+7]": "0.30",
+    "sky.saturn.ghost.visible": "true"
+   },
+   "status": "proposed",
+   "basis": "Dhaiya (small panoti) as a lighter version of the same veil on the one sign."
+  },
+  {
+   "when": "jyotish.sade_sati_phase == none and jyotish.dhaiya == none",
+   "set": {
+    "sky.saturn.veil": "0",
+    "sky.saturn.sign_darkness": "all 0",
+    "sky.saturn.ghost.visible": "false"
+   },
+   "status": "proposed",
+   "basis": "No Saturn layer outside the cycles the engine reports."
+  },
+  {
+   "when": "sky.saturn.veil > 0",
+   "set": {
+    "sky.background.zenith_colour": "mix(zenith_colour, #15151c, veil)",
+    "sky.background.horizon_colour": "mix(horizon_colour, #15151c, veil)",
+    "sky.dasha.saturation": "1 - 0.4 * veil"
+   },
+   "status": "proposed",
+   "basis": "The veil darkens toward Saturn's krishna and mutes the dasha lights; the light directions stay."
+  },
+  {
+   "when": "engine:saturn_transits holds the segment containing asof",
+   "set": {
+    "sky.saturn.phase_progress": "(asof - seg.start) / (seg.end - seg.start)",
+    "sky.saturn.ghost.lon": "30 * sign_of(seg.phase) + 30 * phase_progress, sign_of: rising m-1, peak m, setting m+1, dhaiya (4th) m+3, dhaiya (8th) m+7"
+   },
+   "status": "proposed",
+   "basis": "Sign-level placement of transit Saturn from the only transit data the engine gives; the within-sign degree is a linear estimate. Retrograde re-entry segments run the estimate backward (start at 30 deg, end at 0) when the preceding segment was the next sign."
+  },
+  {
+   "when": "always",
+   "set": {
+    "sky.stars.count": "round(600 + 5400 * clarity)",
+    "sky.stars.seed": "hash(birth_utc) or 0"
+   },
+   "status": "proposed",
+   "basis": "Star density reads the clarity namespace's 0-1 resolution value: a sparser sky for a thinner profile. The seed keeps one person's sky the same across sessions."
+  },
+  {
+   "when": "timeline scrubber moves asof",
+   "set": {
+    "sky.asof": "scrubber date",
+    "sky.frame.*, sky.band.*, sky.graha.*, sky.moon.*, sky.horizon_glow.*, sky.light.rim.*, sky.light.accent.*": "unchanged (natal)",
+    "sky.dasha.*, sky.light.key.*, sky.background.tint_amount": "re-read from engine dasha lists for sky.asof",
+    "sky.saturn.*": "re-read from engine:saturn_transits for sky.asof"
+   },
+   "status": "proposed",
+   "basis": "The birth sky is fixed; time moves the lights and Saturn's shadow across it."
+  }
+ ],
+ "tables": {
+  "graha": {
+   "Sun": {
+    "point": "Sun",
+    "disc": "#c46a3a",
+    "disc_name": "tamra, copper-red",
+    "light": "#d7263d",
+    "light_name": "japa-kusuma, hibiscus red",
+    "light_intensity": 1.0,
+    "size_deg": 3.0,
+    "exaltation_lon": 10,
+    "dig_strength_theta": 90,
+    "combust_orb": null,
+    "combust_orb_retro": null,
+    "variegation": 0.0,
+    "dik": "east"
+   },
+   "Moon": {
+    "point": "Moon",
+    "disc": "#f2f2ee",
+    "disc_name": "shukla, white",
+    "light": "#eef1f6",
+    "light_name": "dadhi-shankha-tushara, curd, conch and snow white",
+    "light_intensity": 0.85,
+    "size_deg": 2.8,
+    "exaltation_lon": 33,
+    "dig_strength_theta": 270,
+    "combust_orb": 12,
+    "combust_orb_retro": 12,
+    "variegation": 0.0,
+    "dik": "northwest"
+   },
+   "Mars": {
+    "point": "Mars",
+    "disc": "#c2261c",
+    "disc_name": "rakta, blood red",
+    "light": "#efe8ff",
+    "light_name": "vidyut-kanti, lightning lustre",
+    "light_intensity": 0.9,
+    "size_deg": 0.9,
+    "exaltation_lon": 298,
+    "dig_strength_theta": 90,
+    "combust_orb": 17,
+    "combust_orb_retro": 17,
+    "variegation": 0.0,
+    "dik": "south"
+   },
+   "Mercury": {
+    "point": "Mercury",
+    "disc": "#3f9e4d",
+    "disc_name": "harita, green",
+    "light": "#3c6e5c",
+    "light_name": "priyangu-kalika-shyama, dark like the priyangu bud",
+    "light_intensity": 0.7,
+    "size_deg": 0.7,
+    "exaltation_lon": 165,
+    "dig_strength_theta": 0,
+    "combust_orb": 14,
+    "combust_orb_retro": 12,
+    "variegation": 0.0,
+    "dik": "north"
+   },
+   "Jupiter": {
+    "point": "Jupiter",
+    "disc": "#e3b51e",
+    "disc_name": "pita, yellow",
+    "light": "#e0b030",
+    "light_name": "kanchana, gold",
+    "light_intensity": 0.95,
+    "size_deg": 1.1,
+    "exaltation_lon": 95,
+    "dig_strength_theta": 0,
+    "combust_orb": 11,
+    "combust_orb_retro": 11,
+    "variegation": 0.0,
+    "dik": "northeast"
+   },
+   "Venus": {
+    "point": "Venus",
+    "disc": "#f4f0ff",
+    "disc_name": "citra, variegated",
+    "light": "#f7f7f2",
+    "light_name": "hima-kunda-mrinala, snow, jasmine and lotus-fibre white",
+    "light_intensity": 0.9,
+    "size_deg": 1.2,
+    "exaltation_lon": 357,
+    "dig_strength_theta": 270,
+    "combust_orb": 10,
+    "combust_orb_retro": 8,
+    "variegation": 0.6,
+    "dik": "southeast"
+   },
+   "Saturn": {
+    "point": "Saturn",
+    "disc": "#15151c",
+    "disc_name": "krishna / asita, black",
+    "light": "#2e3a7a",
+    "light_name": "nilanjana, blue-black collyrium",
+    "light_intensity": 0.55,
+    "size_deg": 0.9,
+    "exaltation_lon": 200,
+    "dig_strength_theta": 180,
+    "combust_orb": 15,
+    "combust_orb_retro": 15,
+    "variegation": 0.0,
+    "dik": "west"
+   },
+   "Rahu": {
+    "point": "RahuMean",
+    "disc": "#3a3d4a",
+    "disc_name": "dhumra, smoky dark",
+    "light": "#6b6f80",
+    "light_name": "dhumra, smoke",
+    "light_intensity": 0.5,
+    "size_deg": 1.8,
+    "exaltation_lon": null,
+    "dig_strength_theta": null,
+    "combust_orb": null,
+    "combust_orb_retro": null,
+    "variegation": 0.0,
+    "dik": "southwest"
+   },
+   "Ketu": {
+    "point": "KetuMean",
+    "disc": "#5a5048",
+    "disc_name": "dhumra, smoky",
+    "light": "#e2531f",
+    "light_name": "palasha-pushpa, flame-of-the-forest orange",
+    "light_intensity": 0.75,
+    "size_deg": 1.8,
+    "exaltation_lon": null,
+    "dig_strength_theta": null,
+    "combust_orb": null,
+    "combust_orb_retro": null,
+    "variegation": 0.0,
+    "dik": "northeast",
+    "dik_basis": "not given in Brihat Jataka 2.5; set opposite Rahu (proposed)"
+   }
+  },
+  "signs": [
+   {
+    "index": 0,
+    "name": "Mesha",
+    "start_lon": 0,
+    "colour": "#a8261d",
+    "colour_name": "rakta, blood red",
+    "variegation": 0.0
+   },
+   {
+    "index": 1,
+    "name": "Vrishabha",
+    "start_lon": 30,
+    "colour": "#e9e6dc",
+    "colour_name": "shveta, white",
+    "variegation": 0.0
+   },
+   {
+    "index": 2,
+    "name": "Mithuna",
+    "start_lon": 60,
+    "colour": "#5da34a",
+    "colour_name": "parrot green",
+    "variegation": 0.0
+   },
+   {
+    "index": 3,
+    "name": "Karka",
+    "start_lon": 90,
+    "colour": "#e4a3a0",
+    "colour_name": "patala, pale rose",
+    "variegation": 0.0
+   },
+   {
+    "index": 4,
+    "name": "Simha",
+    "start_lon": 120,
+    "colour": "#b9ad8f",
+    "colour_name": "dhumra-pandu, smoky pale",
+    "variegation": 0.0
+   },
+   {
+    "index": 5,
+    "name": "Kanya",
+    "start_lon": 150,
+    "colour": "#a99bb5",
+    "colour_name": "citra, variegated",
+    "variegation": 0.6,
+    "shimmer_hues": [
+     "#c06a8a",
+     "#6a8ac0",
+     "#8ac06a",
+     "#c0a46a"
+    ]
+   },
+   {
+    "index": 6,
+    "name": "Tula",
+    "start_lon": 180,
+    "colour": "#1e1e26",
+    "colour_name": "krishna, black",
+    "variegation": 0.0
+   },
+   {
+    "index": 7,
+    "name": "Vrischika",
+    "start_lon": 210,
+    "colour": "#c8952c",
+    "colour_name": "suvarna, golden",
+    "variegation": 0.0
+   },
+   {
+    "index": 8,
+    "name": "Dhanu",
+    "start_lon": 240,
+    "colour": "#c79a4b",
+    "colour_name": "pingala, tawny",
+    "variegation": 0.0
+   },
+   {
+    "index": 9,
+    "name": "Makara",
+    "start_lon": 270,
+    "colour": "#7c7a6a",
+    "colour_name": "karbura, variegated",
+    "variegation": 0.6,
+    "shimmer_hues": [
+     "#c06a8a",
+     "#6a8ac0",
+     "#8ac06a",
+     "#c0a46a"
+    ]
+   },
+   {
+    "index": 10,
+    "name": "Kumbha",
+    "start_lon": 300,
+    "colour": "#8a6a4c",
+    "colour_name": "babhru, mongoose brown",
+    "variegation": 0.0
+   },
+   {
+    "index": 11,
+    "name": "Meena",
+    "start_lon": 330,
+    "colour": "#8fb9b5",
+    "colour_name": "colour of the fish, sea-pale",
+    "variegation": 0.0
+   }
+  ],
+  "nakshatras": [
+   {
+    "index": 0,
+    "name": "Ashwini",
+    "start_lon": 0.0,
+    "end_lon": 13.3333,
+    "lord": "Ketu",
+    "yogatara": "beta Arietis"
+   },
+   {
+    "index": 1,
+    "name": "Bharani",
+    "start_lon": 13.3333,
+    "end_lon": 26.6667,
+    "lord": "Venus",
+    "yogatara": "41 Arietis"
+   },
+   {
+    "index": 2,
+    "name": "Krittika",
+    "start_lon": 26.6667,
+    "end_lon": 40.0,
+    "lord": "Sun",
+    "yogatara": "eta Tauri (Alcyone)"
+   },
+   {
+    "index": 3,
+    "name": "Rohini",
+    "start_lon": 40.0,
+    "end_lon": 53.3333,
+    "lord": "Moon",
+    "yogatara": "alpha Tauri (Aldebaran)"
+   },
+   {
+    "index": 4,
+    "name": "Mrigashira",
+    "start_lon": 53.3333,
+    "end_lon": 66.6667,
+    "lord": "Mars",
+    "yogatara": "lambda Orionis"
+   },
+   {
+    "index": 5,
+    "name": "Ardra",
+    "start_lon": 66.6667,
+    "end_lon": 80.0,
+    "lord": "Rahu",
+    "yogatara": "alpha Orionis (Betelgeuse)"
+   },
+   {
+    "index": 6,
+    "name": "Punarvasu",
+    "start_lon": 80.0,
+    "end_lon": 93.3333,
+    "lord": "Jupiter",
+    "yogatara": "beta Geminorum (Pollux)"
+   },
+   {
+    "index": 7,
+    "name": "Pushya",
+    "start_lon": 93.3333,
+    "end_lon": 106.6667,
+    "lord": "Saturn",
+    "yogatara": "delta Cancri"
+   },
+   {
+    "index": 8,
+    "name": "Ashlesha",
+    "start_lon": 106.6667,
+    "end_lon": 120.0,
+    "lord": "Mercury",
+    "yogatara": "epsilon Hydrae"
+   },
+   {
+    "index": 9,
+    "name": "Magha",
+    "start_lon": 120.0,
+    "end_lon": 133.3333,
+    "lord": "Ketu",
+    "yogatara": "alpha Leonis (Regulus)"
+   },
+   {
+    "index": 10,
+    "name": "PurvaPhalguni",
+    "start_lon": 133.3333,
+    "end_lon": 146.6667,
+    "lord": "Venus",
+    "yogatara": "delta Leonis"
+   },
+   {
+    "index": 11,
+    "name": "UttaraPhalguni",
+    "start_lon": 146.6667,
+    "end_lon": 160.0,
+    "lord": "Sun",
+    "yogatara": "beta Leonis (Denebola)"
+   },
+   {
+    "index": 12,
+    "name": "Hasta",
+    "start_lon": 160.0,
+    "end_lon": 173.3333,
+    "lord": "Moon",
+    "yogatara": "delta Corvi"
+   },
+   {
+    "index": 13,
+    "name": "Chitra",
+    "start_lon": 173.3333,
+    "end_lon": 186.6667,
+    "lord": "Mars",
+    "yogatara": "alpha Virginis (Spica)"
+   },
+   {
+    "index": 14,
+    "name": "Swati",
+    "start_lon": 186.6667,
+    "end_lon": 200.0,
+    "lord": "Rahu",
+    "yogatara": "alpha Bootis (Arcturus)"
+   },
+   {
+    "index": 15,
+    "name": "Vishakha",
+    "start_lon": 200.0,
+    "end_lon": 213.3333,
+    "lord": "Jupiter",
+    "yogatara": "alpha Librae"
+   },
+   {
+    "index": 16,
+    "name": "Anuradha",
+    "start_lon": 213.3333,
+    "end_lon": 226.6667,
+    "lord": "Saturn",
+    "yogatara": "delta Scorpii"
+   },
+   {
+    "index": 17,
+    "name": "Jyeshtha",
+    "start_lon": 226.6667,
+    "end_lon": 240.0,
+    "lord": "Mercury",
+    "yogatara": "alpha Scorpii (Antares)"
+   },
+   {
+    "index": 18,
+    "name": "Mula",
+    "start_lon": 240.0,
+    "end_lon": 253.3333,
+    "lord": "Ketu",
+    "yogatara": "lambda Scorpii"
+   },
+   {
+    "index": 19,
+    "name": "PurvaAshadha",
+    "start_lon": 253.3333,
+    "end_lon": 266.6667,
+    "lord": "Venus",
+    "yogatara": "delta Sagittarii"
+   },
+   {
+    "index": 20,
+    "name": "UttaraAshadha",
+    "start_lon": 266.6667,
+    "end_lon": 280.0,
+    "lord": "Sun",
+    "yogatara": "sigma Sagittarii"
+   },
+   {
+    "index": 21,
+    "name": "Shravana",
+    "start_lon": 280.0,
+    "end_lon": 293.3333,
+    "lord": "Moon",
+    "yogatara": "alpha Aquilae (Altair)"
+   },
+   {
+    "index": 22,
+    "name": "Dhanishta",
+    "start_lon": 293.3333,
+    "end_lon": 306.6667,
+    "lord": "Mars",
+    "yogatara": "beta Delphini"
+   },
+   {
+    "index": 23,
+    "name": "Shatabhisha",
+    "start_lon": 306.6667,
+    "end_lon": 320.0,
+    "lord": "Rahu",
+    "yogatara": "lambda Aquarii"
+   },
+   {
+    "index": 24,
+    "name": "PurvaBhadrapada",
+    "start_lon": 320.0,
+    "end_lon": 333.3333,
+    "lord": "Jupiter",
+    "yogatara": "alpha Pegasi"
+   },
+   {
+    "index": 25,
+    "name": "UttaraBhadrapada",
+    "start_lon": 333.3333,
+    "end_lon": 346.6667,
+    "lord": "Saturn",
+    "yogatara": "gamma Pegasi"
+   },
+   {
+    "index": 26,
+    "name": "Revati",
+    "start_lon": 346.6667,
+    "end_lon": 360.0,
+    "lord": "Mercury",
+    "yogatara": "zeta Piscium"
+   }
+  ],
+  "sade_sati_levels": {
+   "rising (12th)": {
+    "veil": 0.2,
+    "phase_sign_darkness": 0.55,
+    "other_signs": 0.25
+   },
+   "peak (1st)": {
+    "veil": 0.4,
+    "phase_sign_darkness": 0.7,
+    "other_signs": 0.25,
+    "moon_dim": 0.6
+   },
+   "setting (2nd)": {
+    "veil": 0.2,
+    "phase_sign_darkness": 0.55,
+    "other_signs": 0.25,
+    "albedo_lift_max": 0.3
+   },
+   "dhaiya (4th)": {
+    "veil": 0.08,
+    "phase_sign_darkness": 0.3
+   },
+   "dhaiya (8th)": {
+    "veil": 0.08,
+    "phase_sign_darkness": 0.3
+   },
+   "none": {
+    "veil": 0.0
+   }
+  },
+  "dasha_halos": {
+   "md": {
+    "radius_deg": 40,
+    "intensity": 0.35
+   },
+   "ad": {
+    "radius_deg": 22,
+    "intensity": 0.22
+   },
+   "pd": {
+    "radius_deg": 10,
+    "intensity": 0.15,
+    "pulse_hz": 0.25
+   }
+  },
+  "dik_vectors": {
+   "_frame": "camera looks east (-z), south = +x, up = +y, altitude 30 deg",
+   "east": [
+    0,
+    0.5,
+    -0.866
+   ],
+   "southeast": [
+    0.612,
+    0.5,
+    -0.612
+   ],
+   "south": [
+    0.866,
+    0.5,
+    0
+   ],
+   "southwest": [
+    0.612,
+    0.5,
+    0.612
+   ],
+   "west": [
+    0,
+    0.5,
+    0.866
+   ],
+   "northwest": [
+    -0.612,
+    0.5,
+    0.612
+   ],
+   "north": [
+    -0.866,
+    0.5,
+    0
+   ],
+   "northeast": [
+    -0.612,
+    0.5,
+    -0.612
+   ]
+  },
+  "neutral": {
+   "zenith_colour": "#06070b",
+   "horizon_colour": "#10131b",
+   "key_light_colour": "#f1ece2",
+   "key_light_dir": [
+    0.42,
+    0.57,
+    -0.7
+   ],
+   "key_light_intensity": 0.8
+  }
+ }
+}

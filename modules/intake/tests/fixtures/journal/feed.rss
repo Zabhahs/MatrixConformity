@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Field Notes</title>
+  <link>https://fieldnotes.example.org</link>
+  <description>Notes from walks</description>
+  <item>
+    <title>On maps</title>
+    <link>https://fieldnotes.example.org/2023/11/05/on-maps/</link>
+    <dc:creator>alexd</dc:creator>
+    <pubDate>Sun, 05 Nov 2023 15:00:00 +0000</pubDate>
+    <guid isPermaLink="false">https://fieldnotes.example.org/?p=11</guid>
+    <description><![CDATA[I have always liked paper maps. They fold wrong [&#8230;]]]></description>
+    <content:encoded><![CDATA[<p>I have always liked paper maps.</p>
+<p>They fold wrong and tear at the creases, but they show you where you are.</p>
+<blockquote><p>A map is not the territory.</p></blockquote>
+<p>That line keeps coming back to me.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>Excerpt only</title>
+    <link>https://fieldnotes.example.org/2023/11/08/excerpt-only/</link>
+    <dc:creator>alexd</dc:creator>
+    <pubDate>Wed, 08 Nov 2023 12:00:00 -0500</pubDate>
+    <guid>https://fieldnotes.example.org/?p=15</guid>
+    <description>&lt;p&gt;Only the excerpt is in the feed.&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Comment on On maps by A Reader</title>
+    <link>https://fieldnotes.example.org/2023/11/05/on-maps/#comment-3</link>
+    <dc:creator>A Reader</dc:creator>
+    <pubDate>Sun, 05 Nov 2023 16:00:00 +0000</pubDate>
+    <description>Great post, I agree completely.</description>
+  </item>
+</channel>
+</rss>

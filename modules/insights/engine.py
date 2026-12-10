@@ -1,0 +1,906 @@
+"""Insight engine: load rules, evaluate them against a profile snapshot, rank, fill templates.
+
+Authoritative description: docs/modules/insights.md.
+"""
+import glob
+import json
+import math
+import os
+import re
+
+from . import expr
+from .expr import Missing, Undefined
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RULES_DIR = os.path.join(HERE, "rules")
+LEXICON_DIR = os.path.join(HERE, "..", "symbols", "lexicon")
+
+# ---- tuning (docs/modules/insights.md, Tuning) ---------------------------------------------
+DEFAULT_CONFIDENCE = 0.7     # key fidelity when an observation carries no confidence value
+RETAKE_BASE = 0.8            # retake factor of a first take
+RETAKE_STEP = 0.1            # added per earlier take, capped at 1.0
+STATUS_WEIGHT = {"sourced": 1.0, "proposed": 0.85}
+GROUPS = ["now", "pattern", "relationship", "timing", "next_step"]
+GROUP_TITLES = {"now": "Now", "pattern": "Pattern", "relationship": "Relationship",
+                "timing": "Timing", "next_step": "Next step"}
+MOON_DEG_PER_MIN = 13.176 / 1440.0   # mean lunar motion, degrees per minute of birth-time error
+NAKSHATRA_DEG = 360.0 / 27            # docs/modules/jyotish.md, Chart
+
+# Documented score ranges (min, max, items); docs/modules/qcae.md Scoring, docs/modules/raads-r.md Subscales.
+RANGES = {
+    "qcae.perspective_taking": (10, 40, 10), "qcae.online_simulation": (9, 36, 9),
+    "qcae.cognitive": (19, 76, 19), "qcae.emotion_contagion": (4, 16, 4),
+    "qcae.peripheral_responsivity": (4, 16, 4), "qcae.proximal_responsivity": (4, 16, 4),
+    "qcae.affective": (12, 48, 12), "qcae.total": (31, 124, 31),
+    "raadsr.social_relatedness": (0, 117, 39), "raadsr.circumscribed_interests": (0, 42, 14),
+    "raadsr.language": (0, 21, 7), "raadsr.sensory_motor": (0, 60, 20), "raadsr.total": (0, 240, 80),
+}
+SOIR_ITEMS = {"soir.behavior": 3, "soir.attitude": 3, "soir.desire": 3, "soir.global": 9}
+
+# Which exam supplies a key (for "skipped: unlocked by ...").
+EXAMS = [
+    ("anima_animus.polarity.observer", "AACS polarity, rated by an observer"),
+    ("anima_animus.polarity.gap", "AACS polarity, rated by an observer"),
+    ("anima_animus.polarity.", "AACS polarity, self-rated"),
+    ("anima_animus.type.", "SL-TDI type read"),
+    ("anima_animus.anima.", "Anima / Animus stage read"),
+    ("anima_animus.animus.", "Anima / Animus stage read"),
+    ("anima_animus.", "Anima / Animus intake questions (sex, identity, orientation, presentation)"),
+    ("pas.", "PAS (weighted Wechsler subtest scores)"),
+    ("qcae.", "QCAE (empathy questionnaire)"),
+    ("raadsr.", "RAADS-R (autism-spectrum questionnaire)"),
+    ("soir.", "SOI-R (sociosexual orientation questionnaire)"),
+    ("borderline.", "Borderline composite (scored from the other modules)"),
+    ("jyotish.", "Jyotish (birth date, time and place)"),
+    ("journal.", "Journal intake (your own writing)"),
+    ("intake.", "Chat intake export"),
+    ("consistency.", "Cross-exam consistency check"),
+]
+
+PAS_DIMS = (("ei", "E-I"), ("rf", "R-F"), ("au", "A-U"))
+APPEAR = {"E": "I", "I": "E", "R": "F", "F": "R", "A": "U", "U": "A"}
+
+
+def exam_for(key):
+    for prefix, name in EXAMS:
+        if key.startswith(prefix):
+            return name
+    return key.split(".")[0]
+
+
+# ---- loading -----------------------------------------------------------------------------
+def load_rules(rules_dir=RULES_DIR):
+    rules, tables, thresholds = [], {}, {}
+    for path in sorted(glob.glob(os.path.join(rules_dir, "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        name = os.path.basename(path)
+        if name == "thresholds.json":
+            thresholds.update(data)
+        elif name == "tables.json":
+            tables.update(data)
+        else:
+            for r in data:
+                r["_file"] = name
+                rules.append(r)
+    ids = [r["id"] for r in rules]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        raise ValueError("duplicate rule ids: %s" % ", ".join(dup))
+    return rules, tables, thresholds
+
+
+def load_lexicon(lex_dir=LEXICON_DIR):
+    lex = {}
+    for path in sorted(glob.glob(os.path.join(lex_dir, "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            for e in json.load(f):
+                lex[e["id"]] = e
+    return lex
+
+
+def first_sentence(text):
+    m = re.match(r"(.+?\.)(\s+[A-Z]|$)", text or "", re.S)
+    return (m.group(1) if m else text or "").strip()
+
+
+# ---- evaluation context ------------------------------------------------------------------
+class Context:
+    def __init__(self, snap, tables, thresholds, unlock):
+        self.s, self.tables, self.thr, self.unlock = snap, tables, thresholds, unlock
+
+    def get(self, key):
+        if key.endswith(".*"):
+            ks = self.s.matching(key)
+            if not ks:
+                raise Missing(key)
+            return {k: self.s.values[k] for k in ks}
+        v = self.s.values.get(key)
+        if v is None:
+            raise Missing(key)
+        return v
+
+    def threshold(self, name):
+        if name not in self.thr:
+            raise expr.ParseError("unknown threshold T.%s" % name)
+        v = self.thr[name].get("value")
+        if v is None:
+            raise Undefined("T.%s (%s)" % (name, self.thr[name].get("defined_by", "not defined")))
+        return v
+
+    # functions whose arguments are key names, not values
+    RAW = {"has", "frac", "item_mean", "prev", "delta", "conf", "retakes", "age_days", "soir_frac",
+           "soir_item", "pfrac", "top_key", "top_value", "second_value", "span"}
+
+    def call(self, name, args):
+        fn = getattr(self, "f_" + name, None)
+        if fn is None:
+            raise expr.ParseError("unknown function %s()" % name)
+        if name in self.RAW:
+            keys = []
+            for a in args:
+                if a[0] != "key":
+                    raise expr.ParseError("%s() takes profile key names" % name)
+                keys.append(a[1])
+            return fn(*keys)
+        return fn(*[expr.evaluate(a, self) for a in args])
+
+    # -- key functions
+    def f_has(self, key):
+        return self.s.has(key)
+
+    def f_frac(self, key):
+        v = self.get(key)
+        lo, hi = self._range(key)
+        return (v - lo) / float(hi - lo)
+
+    def _range(self, key):
+        if key in RANGES:
+            return RANGES[key][:2]
+        if key.startswith("soir."):
+            lo, hi = self._soir_range(key)
+            return lo, hi
+        m = self.s.meta(key)
+        if key.startswith("borderline.") and m.get("value_range"):
+            return m["value_range"]
+        if key.startswith("anima_animus.polarity.") and m.get("polarity_range"):
+            r = self.s.module_meta("anima_animus").get("polarity_range") or m.get("polarity_range")
+            return r
+        if key.startswith("anima_animus.type.") and self.s.module_meta("anima_animus").get("type_range"):
+            return self.s.module_meta("anima_animus")["type_range"]
+        raise Undefined("range of %s is not defined" % key)
+
+    def _soir_scale(self):
+        m = self.s.module_meta("soir")
+        agg, form = m.get("aggregation"), m.get("form")
+        if agg not in ("sum", "average") or form not in ("9-point", "5-point"):
+            raise Undefined("SOI-R observation does not record aggregation (sum/average) and form (9-point/5-point)")
+        return agg, 9 if form == "9-point" else 5
+
+    def _soir_range(self, key):
+        agg, top = self._soir_scale()
+        n = SOIR_ITEMS[key]
+        return (1, top) if agg == "average" else (n, n * top)
+
+    def f_soir_item(self, key):
+        agg, top = self._soir_scale()
+        v = self.get(key)
+        return v if agg == "average" else v / float(SOIR_ITEMS[key])
+
+    def f_soir_frac(self, key):
+        agg, top = self._soir_scale()
+        return (self.f_soir_item(key) - 1) / float(top - 1)
+
+    def f_span(self, key):
+        """Width of the key's documented or recorded range."""
+        lo, hi = self._range(key)
+        return float(hi - lo)
+
+    def f_pfrac(self, key):
+        """Polarity or type value as a fraction of the scale recorded on the observation."""
+        return self.f_frac(key)
+
+    def f_item_mean(self, key):
+        if key not in RANGES:
+            raise Undefined("item count of %s is not documented" % key)
+        return self.get(key) / float(RANGES[key][2])
+
+    def f_prev(self, key):
+        v = self.s.previous(key)
+        if v is None:
+            raise Missing(key + " (earlier take)")
+        return v
+
+    def f_delta(self, key):
+        return self.get(key) - self.f_prev(key)
+
+    def f_conf(self, key):
+        c = self.s.meta(key).get("confidence")
+        return DEFAULT_CONFIDENCE if c is None else c
+
+    def f_retakes(self, key):
+        return self.s.meta(key).get("retake_count") or 0
+
+    def f_age_days(self, key):
+        from .profile import to_date
+        t = self.s.meta(key).get("observed_at")
+        if not t:
+            raise Undefined("observation date of %s not recorded" % key)
+        return (self.s.asof - to_date(t)).days
+
+    # -- value functions
+    def f_ramp(self, x, a, b):
+        if a == b:
+            return 1.0 if x >= a else 0.0
+        return max(0.0, min(1.0, (x - a) / float(b - a)))
+
+    def f_if(self, cond, a, b):
+        return a if cond else b
+
+    def f_clamp(self, x, lo, hi):
+        return max(lo, min(hi, x))
+
+    def f_abs(self, x):
+        return abs(x)
+
+    def f_min(self, *xs):
+        return min(xs[0] if len(xs) == 1 else xs)
+
+    def f_max(self, *xs):
+        return max(xs[0] if len(xs) == 1 else xs)
+
+    def f_mean(self, *xs):
+        xs = xs[0] if len(xs) == 1 else xs
+        return sum(xs) / float(len(xs))
+
+    def f_round(self, x, nd=0):
+        r = round(x, int(nd))
+        return int(r) if nd == 0 else r
+
+    def f_len(self, x):
+        return len(x)
+
+    def f_pct(self, x):
+        return "%d%%" % round(100 * x)
+
+    def f_cat(self, *xs):
+        return "".join(fmt(x) for x in xs)
+
+    def f_join(self, xs, sep=", "):
+        return sep.join(fmt(x) for x in xs) if xs else "none"
+
+    def f_lookup(self, table, value):
+        t = self.tables.get(table)
+        if t is None:
+            raise expr.ParseError("unknown table %s" % table)
+        v = t.get(str(value))
+        if v is None:
+            raise Undefined("table %s has no entry %r" % (table, value))
+        return v
+
+    def f_pole(self, sym):
+        return str(sym).rstrip("+")
+
+    def f_plus(self, sym):
+        return str(sym).endswith("+")
+
+    def f_comp(self, sym):
+        return str(sym).rstrip("+")
+
+    def f_ds_band(self, sym):
+        bands = {"l+": "very_low", "l": "low", "m": "moderate", "h": "high", "h+": "very_high",
+                 "u+": "very_low", "u": "low", "c": "moderate", "c+": "very_high"}
+        if sym not in bands:
+            raise Undefined("Digit Symbol reading %r is not in the chart or prose symbol sets" % sym)
+        return bands[sym]
+
+    def f_argmax(self, *xs):
+        xs = xs[0] if len(xs) == 1 else xs
+        return 1 + max(range(len(xs)), key=lambda i: xs[i])
+
+    def f_share_max(self, *xs):
+        xs = xs[0] if len(xs) == 1 else xs
+        if any(x < 0 for x in xs) or sum(xs) == 0:
+            raise Undefined("stage spread values are not non-negative weights")
+        return max(xs) / float(sum(xs))
+
+    def f_asof(self):
+        return str(self.s.asof)
+
+    def f_meta(self, module, field):
+        v = self.s.module_meta(module).get(field)
+        if v is None:
+            raise Missing("%s observation field %s" % (module, field))
+        return v
+
+    def f_has_meta(self, module, field):
+        return self.s.module_meta(module).get(field) is not None
+
+    # -- PAS
+    def _pas(self, dim, level):
+        return self.get("pas.%s.%s" % (dim, level))
+
+    def f_pas_basic(self):
+        return "".join(self.f_pole(self._pas(d, "primitive")) + self.f_comp(self._pas(d, "compensation"))[0]
+                       for d, _ in PAS_DIMS)
+
+    def f_pas_cluster(self):
+        out = ""
+        for d, _ in PAS_DIMS:
+            p = self.f_pole(self._pas(d, "primitive"))
+            out += (APPEAR[p] if self.f_comp(self._pas(d, "compensation")) == "c" else p).lower()
+        return out
+
+    def f_pas_appear(self, dim):
+        p = self.f_pole(self._pas(dim, "primitive"))
+        return APPEAR[p] if self.f_comp(self._pas(dim, "compensation")) == "c" else p
+
+    def f_pas_dims(self, kind):
+        out = []
+        for d, label in PAS_DIMS:
+            prim, c, m = self._pas(d, "primitive"), self._pas(d, "compensation"), self._pas(d, "modification")
+            ok = {"compensated": self.f_comp(c) == "c", "uncompensated": self.f_comp(c) == "u",
+                  "modified": self.f_comp(m) == "c", "unmodified": self.f_comp(m) == "u",
+                  "unmodified_plus": m == "u+",
+                  "repression": self.f_plus(prim) and c == "c+",
+                  "late_surface": self.f_comp(c) == "u" and self.f_comp(m) == "c"}[kind]
+            if ok:
+                out.append(label)
+        return out
+
+    # -- Anima / Animus
+    def f_stage_top(self, fig):
+        return self.f_argmax([self.get("anima_animus.%s.stage.%d" % (fig, i)) for i in range(1, 5)])
+
+    def f_stage_share(self, fig):
+        return self.f_share_max([self.get("anima_animus.%s.stage.%d" % (fig, i)) for i in range(1, 5)])
+
+    def f_stage_top_prev(self, fig):
+        return self.f_argmax([self.f_prev("anima_animus.%s.stage.%d" % (fig, i)) for i in range(1, 5)])
+
+    def f_type_frac(self, mode):
+        r = self.s.module_meta("anima_animus").get("type_range")
+        if not r:
+            raise Undefined("SL-TDI score range not recorded (anima_animus observation type_range)")
+        return (self.get("anima_animus.type." + mode) - r[0]) / float(r[1] - r[0])
+
+    def f_polarity_dir(self):
+        fem = self.s.module_meta("anima_animus").get("polarity_feminine_high")
+        if fem is None:
+            raise Undefined("polarity sign convention not recorded (anima_animus observation polarity_feminine_high)")
+        gap = self.get("anima_animus.polarity.gap")
+        return ("more feminine" if (gap > 0) == bool(fem) else "more masculine") if gap else "the same"
+
+    def f_polarity_span(self):
+        r = self.s.module_meta("anima_animus").get("polarity_range")
+        if not r:
+            raise Undefined("polarity scale not recorded (anima_animus observation polarity_range)")
+        return float(r[1] - r[0])
+
+    # -- Borderline
+    def f_feeds_with_state(self, state):
+        out = []
+        for k, v in sorted(self.s.values.items()):
+            if k.startswith("borderline.feeds.") and k.endswith(".state") and v == state:
+                out.append(k[len("borderline.feeds."):-len(".state")])
+        return out
+
+    # -- consistency
+    def f_divergences(self):
+        return list(self.get("consistency.divergences"))
+
+    def f_unexplained(self):
+        return [d for d in self.f_divergences() if not (isinstance(d, dict) and d.get("explanation"))]
+
+    def f_div_items(self, divs):
+        out = []
+        for d in divs:
+            if isinstance(d, dict):
+                out.append(" vs ".join(str(i) for i in d.get("items", [])) or str(d))
+            else:
+                out.append(str(d))
+        return "; ".join(out)
+
+    # -- data / next step
+    def f_best_exam(self):
+        if not self.unlock:
+            raise Undefined("no exam would unlock a rule")
+        return self.unlock[0]["exam"]
+
+    def f_best_exam_count(self):
+        return self.unlock[0]["count"] if self.unlock else 0
+
+    def f_second_exam(self):
+        if len(self.unlock) < 2:
+            raise Undefined("no second exam")
+        return self.unlock[1]["exam"]
+
+    def f_incomplete(self):
+        out = []
+        for mod, m in sorted(self.s.obs.items()):
+            a, t = m.get("items_answered"), m.get("items_total")
+            if a is not None and t and a < t:
+                out.append(mod)
+        return out
+
+    SELF_REPORT = ("qcae", "raadsr", "soir", "anima_animus", "pas")
+
+    # -- words for the subject (scores stay in the machine fields; docs/modules/insights.md 10.1)
+    def f_words(self, n):
+        return number_words(n)
+
+    def f_dur(self, days):
+        """Exact span of this many days from the as-of date ('61 days', '1 year, 2 months and 3 days')."""
+        return duration_words(days, self.s.asof)
+
+    def f_cap(self, text):
+        text = fmt(text)
+        return text[:1].upper() + text[1:]
+
+    def f_minutes(self, n):
+        return _plural(int(round(n)), "minute")
+
+    def f_feed_names(self, state):
+        return [self.f_lookup("feed_text", f) if f in self.tables.get("feed_text", {}) else f
+                for f in self.f_feeds_with_state(state)]
+
+    def f_date(self, d):
+        return date_words(d)
+
+    def f_names(self, mods):
+        return [MODULE_NAMES.get(m, m) for m in mods]
+
+    def f_exam_name(self, label):
+        return str(label).split(" (")[0]
+
+    def f_best_exam_name(self):
+        return self.f_exam_name(self.f_best_exam())
+
+    def f_count_words(self, n):
+        n = int(n)
+        if n <= 0:
+            return "no"
+        if n == 1:
+            return "one more"
+        if n <= 4:
+            return "a few more"
+        if n <= 15:
+            return "several more"
+        return "many more"
+
+    def f_agree(self, key):
+        """QCAE subscale in the instrument's own response labels: the label nearest the item mean."""
+        m = self.f_item_mean(key)
+        if m >= 3.5:
+            return "strongly agree"
+        if m >= 2.5:
+            return "slightly agree"
+        if m >= 1.5:
+            return "slightly disagree"
+        return "strongly disagree"
+
+    RAADS_T = {"raadsr.social_relatedness": ("raadsr_sr_cut", "raadsr_sr_asd_mean"),
+               "raadsr.circumscribed_interests": ("raadsr_ci_cut", "raadsr_ci_asd_mean"),
+               "raadsr.language": ("raadsr_lang_cut", "raadsr_lang_asd_mean"),
+               "raadsr.sensory_motor": ("raadsr_sm_cut", "raadsr_sm_asd_mean"),
+               "raadsr.total": ("raadsr_total_cut", "raadsr_total_asd_mean")}
+
+    def f_raads(self, key):
+        """RAADS-R score against the paper's cut point and autistic-group mean, in words."""
+        cut, mean = (self.threshold(t) for t in self.RAADS_T[key])
+        v = self.get(key)
+        if v >= mean:
+            return "at or beyond the typical level of the autistic adults in the validation study"
+        if v >= cut:
+            return "past the point the instrument treats as significant"
+        return "below the point the instrument treats as significant"
+
+    def f_div_text(self, divs):
+        """Divergences named by the exams they sit between."""
+        out = []
+        for d in divs:
+            mods = (d.get("modules") if isinstance(d, dict) else None) or []
+            names = [MODULE_NAMES.get(m, m) for m in mods]
+            if len(set(names)) == 1:
+                out.append("two of your %s answers" % names[0])
+            elif names:
+                out.append("your %s answers" % " and ".join(names))
+        return "; ".join(out) or "your answers"
+
+    def f_freq(self, per_week):
+        if per_week >= 6:
+            return "almost daily"
+        if per_week >= 2:
+            return "several times a week"
+        if per_week >= 1:
+            return "about weekly"
+        if per_week >= 0.25:
+            return "a few times a month"
+        return "now and then"
+
+    def _confidences(self):
+        out = [(m, o.get("confidence")) for m, o in sorted(self.s.obs.items()) if o.get("confidence") is not None]
+        if not out:
+            raise Missing("observation confidence")
+        return out
+
+    def f_min_confidence(self):
+        return min(c for _, c in self._confidences())
+
+    def f_min_confidence_module(self):
+        return min(self._confidences(), key=lambda x: x[1])[0]
+
+    def f_taken(self):
+        return [m for m in self.SELF_REPORT if m in self.s.obs]
+
+    def f_has_window(self, kind):
+        return self.s.window(kind) is not None
+
+    def f_single_takes(self):
+        return [m for m in self.SELF_REPORT if m in self.s.obs and not self.s.obs[m].get("retake_count")]
+
+    def f_oldest_single(self):
+        from .profile import to_date
+        best = None
+        for m in self.f_single_takes():
+            t = self.s.obs[m].get("observed_at")
+            if t:
+                age = (self.s.asof - to_date(t)).days
+                if best is None or age > best[1]:
+                    best = (m, age)
+        if not best:
+            raise Undefined("no single-take module with an observation date")
+        return best
+
+    def f_oldest_single_module(self):
+        return self.f_oldest_single()[0]
+
+    def f_oldest_single_days(self):
+        return self.f_oldest_single()[1]
+
+    def f_birth_shift_days(self):
+        u = self.s.module_meta("jyotish").get("birth_time_uncertainty_min")
+        if u is None:
+            raise Missing("jyotish observation field birth_time_uncertainty_min")
+        lord = self.get("jyotish.mahadasha")
+        from .profile import LORD_YEARS
+        return u * MOON_DEG_PER_MIN / NAKSHATRA_DEG * LORD_YEARS[lord] * 365.25
+
+    def _window(self, kind):
+        w = self.s.window(kind)
+        if not w:
+            raise Missing("jyotish.%s window dates" % kind)
+        return w
+
+    def f_days_left(self, kind):
+        """Days from the as-of date to the end of the running window of this kind."""
+        d = self._window(kind)["days_left"]
+        if d is None:
+            raise Missing("jyotish.%s window end" % kind)
+        return d
+
+    def f_days_to_start(self, kind):
+        """Days from the as-of date to the start of the window of this kind (next_sade_sati)."""
+        return self._window(kind)["days_to_start"]
+
+    def f_window_next(self, kind):
+        n = self._window(kind)["next"]
+        if n is None:
+            raise Missing("jyotish.%s window successor" % kind)
+        return n
+
+    # -- generic: the highest of a family of keys
+    def _family(self, pattern):
+        keys = [k for k in self.s.matching(pattern) if isinstance(self.s.values[k], (int, float))
+                and not isinstance(self.s.values[k], bool)]
+        if not keys:
+            raise Missing(pattern)
+        return keys
+
+    def f_top_key(self, pattern):
+        """Last segment of the highest-valued key in a family such as borderline.states.*."""
+        ks = self._family(pattern)
+        best = max(ks, key=lambda k: self.s.values[k])
+        return best[len(pattern) - 1:]
+
+    def f_top_value(self, pattern):
+        ks = self._family(pattern)
+        return max(self.s.values[k] for k in ks)
+
+    def f_second_value(self, pattern):
+        vs = sorted((self.s.values[k] for k in self._family(pattern)), reverse=True)
+        return vs[1] if len(vs) > 1 else vs[0]
+
+    def f_lord_years(self, lord):
+        from .profile import LORD_YEARS
+        return LORD_YEARS[lord]
+
+
+# ---- words for the subject ---------------------------------------------------------------
+MODULE_NAMES = {"pas": "PAS", "qcae": "QCAE", "raadsr": "RAADS-R", "soir": "SOI-R", "anima_animus": "Anima / Animus",
+                "borderline": "Borderline", "jyotish": "Jyotish", "journal": "journal", "intake": "chat intake",
+                "consistency": "consistency check"}
+_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+           "November", "December"]
+
+
+def number_words(n):
+    n = int(round(n))
+    if n < 0:
+        return "minus " + number_words(-n)
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("-" + _ONES[n % 10] if n % 10 else "")
+    if n < 1000:
+        return _ONES[n // 100] + " hundred" + (" and " + number_words(n % 100) if n % 100 else "")
+    return "over a thousand"
+
+
+def _plural(n, unit):
+    return "%d %s%s" % (n, unit, "" if n == 1 else "s")
+
+
+def exact_span(d_from, d_to):
+    """Exact calendar span between two dates: '61 days', '1 year, 2 months and 3 days'."""
+    from .profile import to_date
+    a, b = to_date(d_from), to_date(d_to)
+    if b < a:
+        a, b = b, a
+    days = (b - a).days
+    if days < 60:
+        return _plural(days, "day")
+    y, m = b.year - a.year, b.month - a.month
+    if b.day < a.day:
+        m -= 1
+    if m < 0:
+        y, m = y - 1, m + 12
+    ay, am = a.year + y + (a.month - 1 + m) // 12, (a.month - 1 + m) % 12 + 1
+    import calendar
+    anchor = a.replace(year=ay, month=am, day=min(a.day, calendar.monthrange(ay, am)[1]))
+    d = (b - anchor).days
+    parts = [_plural(n, u) for n, u in ((y, "year"), (m, "month"), (d, "day")) if n]
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def duration_words(days, asof=None):
+    from datetime import date, timedelta
+    base = asof or date.today()
+    return exact_span(base, base + timedelta(days=int(round(days))))
+
+
+def date_words(d):
+    from .profile import to_date
+    x = to_date(d)
+    return "%d %s %d" % (x.day, _MONTHS[x.month - 1], x.year) if x else ""
+
+
+# ---- templates ---------------------------------------------------------------------------
+SLOT = re.compile(r"\{([^{}]+)\}")
+
+
+def fmt(v):
+    if isinstance(v, bool):
+        return "yes" if v else "no"
+    if isinstance(v, float):
+        if v == int(v) and abs(v) < 1e9:
+            return str(int(v))
+        return ("%.2f" % v).rstrip("0").rstrip(".")
+    if isinstance(v, (list, tuple)):
+        return ", ".join(fmt(x) for x in v)
+    if v is None:
+        return "none"
+    return str(v)
+
+
+def fill(template, ctx, window=None):
+    def rep(m):
+        s = m.group(1).strip()
+        if s.startswith("="):
+            return fmt(expr.evaluate(expr.parse(s[1:]), ctx))
+        if s.startswith("timing."):
+            if not window:
+                raise Undefined("timing window not available")
+            f = s[len("timing."):]
+            if f in ("start", "end", "next_start"):
+                v = date_words(window.get(f)) if window.get(f) else None
+            elif f == "left":
+                v = exact_span(ctx.s.asof, window["end"]) if window.get("end") else None
+            elif f == "until":
+                v = exact_span(ctx.s.asof, window["start"]) if window.get("start") else None
+            elif f == "since":
+                v = exact_span(window["start"], ctx.s.asof) if window.get("start") else None
+            else:
+                v = window.get(f)
+            if v is None:
+                raise Undefined("timing field %s not available" % s)
+            return fmt(v)
+        return fmt(ctx.get(s))
+    return SLOT.sub(rep, template)
+
+
+# ---- the run -----------------------------------------------------------------------------
+def key_fidelity(snap, key):
+    m = snap.meta(key)
+    c = m.get("confidence")
+    c = DEFAULT_CONFIDENCE if c is None else c
+    a, t = m.get("items_answered"), m.get("items_total")
+    comp = (a / float(t)) if (a is not None and t) else 1.0
+    rf = min(1.0, RETAKE_BASE + RETAKE_STEP * (m.get("retake_count") or 0))
+    return c * comp * rf
+
+
+def static_block(rule, thresholds):
+    """Reason a rule cannot run whatever the profile holds, or None."""
+    if rule.get("blocked_until"):
+        b = rule["blocked_until"]
+        return {"by": b.get("by"), "what": b.get("what"), "ref": b.get("ref")}
+    texts = [rule.get("when") or "true", rule.get("strength") or "0"]
+    for t in sorted(set().union(*[expr.thresholds_in(expr.parse(x)) for x in texts])):
+        if thresholds.get(t, {}).get("value") is None:
+            th = thresholds.get(t, {})
+            return {"by": th.get("defined_by"), "what": "T.%s: %s" % (t, th.get("meaning", "")), "ref": th.get("ref")}
+    return None
+
+
+def unlock_map(rules, snap, thresholds):
+    by_exam = {}
+    for r in rules:
+        if static_block(r, thresholds):
+            continue
+        miss = [k for k in r.get("requires", []) if not snap.has(k)]
+        for k in miss:
+            e = by_exam.setdefault(exam_for(k), {"exam": exam_for(k), "rules": set(), "keys": set()})
+            e["rules"].add(r["id"])
+            e["keys"].add(k)
+    out = [{"exam": e["exam"], "count": len(e["rules"]), "rules": sorted(e["rules"]), "keys": sorted(e["keys"])}
+           for e in by_exam.values()]
+    out.sort(key=lambda e: (-e["count"], e["exam"]))
+    return out
+
+
+def run(snap, rules=None, tables=None, thresholds=None, lexicon=None, top=None):
+    if rules is None:
+        rules, tables, thresholds = load_rules()
+    lexicon = load_lexicon() if lexicon is None else lexicon
+    unlock = unlock_map(rules, snap, thresholds)
+    ctx = Context(snap, tables, thresholds, unlock)
+    active, skipped, blocked = [], [], []
+    for r in rules:
+        sb = static_block(r, thresholds)
+        if sb:
+            blocked.append(dict(id=r["id"], kind="until_defined", **sb))
+            continue
+        miss = [k for k in r.get("requires", []) if not snap.has(k)]
+        if miss:
+            skipped.append({"id": r["id"], "missing": miss, "unlocked_by": sorted({exam_for(k) for k in miss})})
+            continue
+        try:
+            if r.get("when") and not expr.evaluate(expr.parse(r["when"]), ctx):
+                continue
+            strength = float(expr.evaluate(expr.parse(r["strength"]), ctx))
+            strength = max(0.0, min(1.0, strength))
+            window = snap.window(r["timing"]["window"]) if r.get("timing") else None
+            if r.get("timing", {}).get("required") and not window:
+                skipped.append({"id": r["id"], "missing": ["timing window " + r["timing"]["window"]],
+                                "unlocked_by": ["Jyotish engine period lists (extra)"]})
+                continue
+            title = fill(r["title"], ctx, window)
+            text = fill(r["says"], ctx, window)
+            actions = [fill(a, ctx, window) for a in r["do"]]
+            timing_text = None
+            if window and r["timing"].get("says"):
+                try:
+                    timing_text = fill(r["timing"]["says"], ctx, window)
+                except Undefined:
+                    timing_text = None
+        except Missing as e:
+            skipped.append({"id": r["id"], "missing": [e.key], "unlocked_by": [exam_for(e.key)]})
+            continue
+        except Undefined as e:
+            blocked.append({"id": r["id"], "kind": "runtime", "by": None, "what": e.what, "ref": None})
+            continue
+        if strength <= 0:
+            continue
+        inputs = {}
+        for k in r.get("requires", []):
+            for kk in snap.matching(k):
+                inputs[kk] = snap.values[kk]
+        fids = [key_fidelity(snap, k) for k in inputs] or [DEFAULT_CONFIDENCE]
+        fidelity = math.exp(sum(math.log(max(f, 1e-6)) for f in fids) / len(fids))
+        rank = strength * fidelity * STATUS_WEIGHT.get(r.get("status"), 0.85)
+        syms = list(r.get("symbols", []))
+        for sf in r.get("symbols_from", []):
+            try:
+                v = ctx.get(sf["key"]) if "key" in sf else expr.evaluate(expr.parse(sf["expr"]), ctx)
+                syms += ctx.f_lookup(sf["table"], v)
+            except (Missing, Undefined):
+                pass
+        seen, symbols = set(), []
+        for sid in syms:
+            if sid in seen or sid not in lexicon:
+                continue
+            seen.add(sid)
+            symbols.append({"id": sid, "name": lexicon[sid]["name"], "means": first_sentence(lexicon[sid]["definition"])})
+        item = {"id": r["id"], "title": title, "group": r["group"], "modules": r.get("modules", []),
+                "strength": round(strength, 3), "fidelity": round(fidelity, 3), "rank": round(rank, 3),
+                "status": r["status"], "inputs": inputs, "text": text, "actions": actions,
+                "symbols": symbols, "basis": r["basis"]}
+        if window:
+            item["timing"] = dict(window, text=timing_text)
+        active.append(item)
+    active.sort(key=lambda a: (-a["rank"], a["id"]))
+    shown = active[:top] if top else active
+    groups = {g: [a for a in shown if a["group"] == g] for g in GROUPS}
+    return {
+        "engine": "insights", "version": "1",
+        "as_of": str(snap.asof), "snapshot_id": snap.snapshot_id, "subject_id": snap.subject,
+        "notes": snap.notes,
+        "summary": {"rules": len(rules), "fired": len(active), "shown": len(shown),
+                    "skipped_missing": len(skipped), "blocked_until_defined": sum(1 for b in blocked if b["kind"] == "until_defined"),
+                    "blocked_runtime": sum(1 for b in blocked if b["kind"] == "runtime")},
+        "groups": groups,
+        "unlock": unlock,
+        "skipped": skipped,
+        "blocked": blocked,
+    }
+
+
+def observation(result, observed_at=None):
+    """The insights.* observation written to the Universal Profile."""
+    acts = [a for g in GROUPS for a in result["groups"][g]]
+    acts.sort(key=lambda a: (-a["rank"], a["id"]))
+    return {
+        "observation": {"instrument": "insights", "instrument_version": result["version"],
+                        "observed_at": observed_at or result["as_of"] + "T00:00:00Z",
+                        "rater": "computed", "source": "computed", "retake_count": 0,
+                        "snapshot_id": result["snapshot_id"]},
+        "values": {
+            "insights.active": [{"id": a["id"], "group": a["group"], "strength": a["strength"],
+                                 "rank": a["rank"], "inputs": a["inputs"], "text": a["text"],
+                                 "actions": a["actions"], "status": a["status"],
+                                 **({"timing": {k: a["timing"][k] for k in ("kind", "label", "start", "end")}}
+                                    if a.get("timing") else {})}
+                                for a in acts],
+            "insights.unlock": [{"exam": u["exam"], "count": u["count"]} for u in result["unlock"]],
+            "insights.blocked": sorted(b["id"] for b in result["blocked"]),
+        },
+    }
+
+
+# ---- Markdown ----------------------------------------------------------------------------
+def markdown(result, show_basis=True):
+    who = result.get("subject_id") or "subject"
+    out = ["# Insights: %s, as of %s" % (who, date_words(result["as_of"])), ""]
+    for g in GROUPS:
+        items = result["groups"][g]
+        if not items:
+            continue
+        out += ["## " + GROUP_TITLES[g], ""]
+        for a in items:
+            out.append("### %s" % a["title"])
+            out.append("")
+            out.append(a["text"])
+            if a.get("timing") and a["timing"].get("text"):
+                out.append("")
+                out.append("*When:* " + a["timing"]["text"])
+            out.append("")
+            for act in a["actions"]:
+                out.append("- " + act)
+            if a["symbols"]:
+                out.append("")
+                out.append("*Vocabulary:* " + "; ".join("%s: %s" % (s["name"], s["means"]) for s in a["symbols"]))
+            if show_basis:
+                out.append("")
+                out.append("<sub>%s · %s · %s</sub>" % (a["id"], a["status"], a["basis"]))
+            out.append("")
+    if result["unlock"]:
+        out += ["## What more exams would add", ""]
+        for u in result["unlock"][:6]:
+            n = Context.f_count_words(None, u["count"])
+            out.append("- %s: %s insight%s" % (u["exam"], n, "" if n == "one more" else "s"))
+        out.append("")
+    return "\n".join(out).rstrip() + "\n"

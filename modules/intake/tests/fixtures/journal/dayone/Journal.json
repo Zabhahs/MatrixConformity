@@ -1,0 +1,22 @@
+{
+  "metadata": {"version": "1.0"},
+  "entries": [
+    {
+      "uuid": "0F1E2D3C4B5A69788796A5B4C3D2E1F0",
+      "creationDate": "2023-11-05T02:10:00Z",
+      "modifiedDate": "2023-11-05T02:30:00Z",
+      "timeZone": "America/New_York",
+      "starred": false,
+      "tags": ["sleep"],
+      "text": "# Late night\n\nCouldn't sleep\\. Wrote this instead\\.\n\n![](dayone-moment://ABC123)\n\n> Sleep is the best meditation\\.\n\nTomorrow: call Sam\\.",
+      "photos": [{"identifier": "ABC123", "md5": "d41d8cd98f00b204", "type": "jpeg"}],
+      "location": {"placeName": "Home", "latitude": 40.7, "longitude": -74.0}
+    },
+    {
+      "uuid": "1A2B3C4D5E6F708192A3B4C5D6E7F801",
+      "creationDate": "2023-11-06T13:00:00Z",
+      "timeZone": "Europe/London",
+      "text": "Lunch by the canal."
+    }
+  ]
+}

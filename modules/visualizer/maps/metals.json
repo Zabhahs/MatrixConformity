@@ -1,0 +1,414 @@
+{
+  "namespace": "metal",
+  "doc": "docs/visualizer/metals.md",
+  "shader": "modules/visualizer/shaders/metal_sheen.glsl",
+  "inputs": [
+    "jyotish.positions.Sun",
+    "jyotish.positions.Moon",
+    "jyotish.positions.Mars",
+    "jyotish.positions.Mercury",
+    "jyotish.positions.Jupiter",
+    "jyotish.positions.Venus",
+    "jyotish.positions.Saturn",
+    "jyotish.positions.RahuMean",
+    "jyotish.positions.KetuMean",
+    "jyotish.lagna",
+    "jyotish.moon_sign",
+    "jyotish.mahadasha",
+    "jyotish.antardasha",
+    "jyotish.pratyantardasha",
+    "jyotish.sade_sati_phase",
+    "jyotish.dhaiya",
+    "symbol.active",
+    "clarity.* (the clarity map's 0-1 sharpness parameter)",
+    "sky.* (the sky map's horizon / rim radiance)",
+    "motion.* (the motion map's tempo scale, optional)"
+  ],
+  "parameters": [
+    {"name": "metal.weight.lead", "type": "float", "range": [0, 1], "default": 0.142857, "meaning": "Share of the surface sheen that is lead (Saturn). The seven weights sum to 1."},
+    {"name": "metal.weight.tin", "type": "float", "range": [0, 1], "default": 0.142857, "meaning": "Share of the surface sheen that is tin (Jupiter)."},
+    {"name": "metal.weight.iron", "type": "float", "range": [0, 1], "default": 0.142857, "meaning": "Share of the surface sheen that is iron (Mars)."},
+    {"name": "metal.weight.gold", "type": "float", "range": [0, 1], "default": 0.142857, "meaning": "Share of the surface sheen that is gold (Sun)."},
+    {"name": "metal.weight.copper", "type": "float", "range": [0, 1], "default": 0.142857, "meaning": "Share of the surface sheen that is copper (Venus)."},
+    {"name": "metal.weight.quicksilver", "type": "float", "range": [0, 1], "default": 0.142857, "meaning": "Share of the surface sheen that is quicksilver (Mercury)."},
+    {"name": "metal.weight.silver", "type": "float", "range": [0, 1], "default": 0.142858, "meaning": "Share of the surface sheen that is silver (Moon)."},
+    {"name": "metal.tarnish.lead", "type": "float", "range": [0, 1], "default": 0.45, "meaning": "0 polished lead, 1 fully dulled grey lead patina."},
+    {"name": "metal.tarnish.tin", "type": "float", "range": [0, 1], "default": 0.2, "meaning": "0 bright tin, 1 dull grey oxide skin."},
+    {"name": "metal.tarnish.iron", "type": "float", "range": [0, 1], "default": 0.35, "meaning": "0 bright iron, 0.35-0.6 dark oxide, 1 orange rust."},
+    {"name": "metal.tarnish.gold", "type": "float", "range": [0, 0], "default": 0.0, "meaning": "Always 0: gold does not tarnish."},
+    {"name": "metal.tarnish.copper", "type": "float", "range": [0, 1], "default": 0.3, "meaning": "0 bright copper, 0.35-0.6 brown cuprite, 1 green verdigris."},
+    {"name": "metal.tarnish.quicksilver", "type": "float", "range": [0, 0.4], "default": 0.04, "meaning": "0 liquid mirror, up to 0.4 a grey dust skin on the liquid."},
+    {"name": "metal.tarnish.silver", "type": "float", "range": [0, 1], "default": 0.3, "meaning": "0 bright silver, 0.35-0.6 yellow-brown sulphide film, 1 black."},
+    {"name": "metal.aniso_angle.lead", "type": "float", "range": [0, 1.5708], "default": 0.0, "meaning": "Grain direction of lead's highlight; pi/2 when Saturn is retrograde."},
+    {"name": "metal.aniso_angle.tin", "type": "float", "range": [0, 1.5708], "default": 0.0, "meaning": "Grain direction of tin's highlight; pi/2 when Jupiter is retrograde."},
+    {"name": "metal.aniso_angle.iron", "type": "float", "range": [0, 1.5708], "default": 0.0, "meaning": "Grain direction of iron's highlight; pi/2 when Mars is retrograde."},
+    {"name": "metal.aniso_angle.gold", "type": "float", "range": [0, 0], "default": 0.0, "meaning": "Always 0: the Sun is never retrograde."},
+    {"name": "metal.aniso_angle.copper", "type": "float", "range": [0, 1.5708], "default": 0.0, "meaning": "Grain direction of copper's highlight; pi/2 when Venus is retrograde."},
+    {"name": "metal.aniso_angle.quicksilver", "type": "float", "range": [0, 1.5708], "default": 0.0, "meaning": "Grain direction (quicksilver is isotropic, so this has no visible effect; kept for a uniform layout)."},
+    {"name": "metal.aniso_angle.silver", "type": "float", "range": [0, 0], "default": 0.0, "meaning": "Always 0: the Moon is never retrograde."},
+    {"name": "metal.smoke", "type": "float", "range": [0, 1], "default": 0.0, "meaning": "Rahu: a smoky thin film over every metal, darkening the sheen and adding tempering colours that shift with view angle."},
+    {"name": "metal.fleck", "type": "float", "range": [0, 1], "default": 0.0, "meaning": "Ketu: the sheen breaks into sparse, brighter glints."},
+    {"name": "metal.fleck_scale", "type": "float", "range": [10, 200], "default": 60.0, "meaning": "Glint cells per object-space unit for metal.fleck."},
+    {"name": "metal.intensity", "type": "float", "range": [0, 4], "default": 1.0, "meaning": "Overall gain on the sheen radiance."},
+    {"name": "metal.rim_power", "type": "float", "range": [1, 8], "default": 3.0, "meaning": "Exponent of the grazing-angle rim (1 - N.V)^p; higher keeps the sheen to a thinner edge."},
+    {"name": "metal.rim_floor", "type": "float", "range": [0, 1], "default": 0.08, "meaning": "Fraction of the sheen that still shows on faces turned to the viewer."},
+    {"name": "metal.edge_gain", "type": "float", "range": [0, 4], "default": 1.5, "meaning": "Gain on the crease / silhouette edge factor."},
+    {"name": "metal.env_gain", "type": "float", "range": [0, 2], "default": 0.6, "meaning": "Gain on the sky radiance reflected at the rim."},
+    {"name": "metal.coverage", "type": "float", "range": [0, 1], "default": 0.85, "meaning": "How much of the body's own radiance the sheen takes over where it shows (energy share)."},
+    {"name": "metal.band_mix", "type": "float", "range": [0, 1], "default": 0.35, "meaning": "0: metals sit in cell regions only; 1: metals sit in curvature bands only (lead in hollows, silver on the sharpest convex edges)."},
+    {"name": "metal.band_soft", "type": "float", "range": [0, 0.2], "default": 0.03, "meaning": "Half-width of the soft boundary between neighbouring metals in the selection value."},
+    {"name": "metal.cell_scale", "type": "float", "range": [0.5, 20], "default": 3.0, "meaning": "Metal regions per object-space unit."},
+    {"name": "metal.cell_blend", "type": "float", "range": [0, 0.5], "default": 0.12, "meaning": "Width of the blend across a region border, in cell units."},
+    {"name": "metal.drift", "type": "float", "range": [0, 0.2], "default": 0.02, "meaning": "Scroll rate of the region field, object units per second."},
+    {"name": "metal.clarity_input", "type": "float", "range": [0, 1], "default": 1.0, "meaning": "Clarity read from the clarity map; low clarity widens every highlight by up to 1.6x."},
+    {"name": "metal.weight_lerp_seconds", "type": "float", "range": [0, 10], "default": 1.5, "meaning": "Time over which weights, tarnish and angles glide to new values when the profile or the timeline scrubber changes them."}
+  ],
+  "rules": [
+    {
+      "when": "always",
+      "set": {"metal.weight.<m>": "S(planet(m)) / sum over the seven planets q of S(q)"},
+      "status": "proposed",
+      "basis": "Normalisation so the seven weights sum to 1. S is defined by the scoring rules below and tables.weighting.",
+      "ref": "weight.normalise"
+    },
+    {
+      "when": "always",
+      "set": {"metal.weight.<m>": "metal m is read from planet(m) per tables.metals.<m>.planet"},
+      "status": "sourced",
+      "basis": "Planet-metal correspondence: Splendor Solis (London MS 1582), the seven planetary flasks; Jung, Mysterium Coniunctionis (CW 14). Lexicon entries metal_* (relation equivalent_to, bindings on jyotish.positions.<graha>, jyotish.mahadasha, jyotish.antardasha).",
+      "ref": "weight.correspondence"
+    },
+    {
+      "when": "always",
+      "set": {"metal.weight.<m>": "S(p) starts at tables.weighting.base = 0.5 for every planet p"},
+      "status": "proposed",
+      "basis": "Every chart holds all seven grahas, so every soul shows a trace of all seven metals.",
+      "ref": "weight.base"
+    },
+    {
+      "when": "jyotish.mahadasha resolves to planet p (tables.node_dispositor for Rahu / Ketu)",
+      "set": {"metal.weight.<m>": "S(p) += 3.0"},
+      "status": "proposed",
+      "basis": "Lexicon binding metal_* on jyotish.mahadasha (sourced correspondence); the point value is this project's.",
+      "ref": "weight.mahadasha"
+    },
+    {
+      "when": "jyotish.antardasha resolves to planet p",
+      "set": {"metal.weight.<m>": "S(p) += 2.0"},
+      "status": "proposed",
+      "basis": "Lexicon binding metal_* on jyotish.antardasha (sourced correspondence); the point value is this project's.",
+      "ref": "weight.antardasha"
+    },
+    {
+      "when": "jyotish.pratyantardasha resolves to planet p",
+      "set": {"metal.weight.<m>": "S(p) += 1.0"},
+      "status": "proposed",
+      "basis": "Extends the lexicon's Mahadasha and Antardasha bindings one level down, at half the Antardasha's points.",
+      "ref": "weight.pratyantardasha"
+    },
+    {
+      "when": "p = tables.sign_lords[jyotish.lagna]",
+      "set": {"metal.weight.<m>": "S(p) += 2.0"},
+      "status": "proposed",
+      "basis": "The lagna lord rules the body of the chart; the soul's body carries its metal. Sign lords sourced (BPHS).",
+      "ref": "weight.lagna_lord"
+    },
+    {
+      "when": "p = tables.sign_lords[jyotish.moon_sign]",
+      "set": {"metal.weight.<m>": "S(p) += 1.5"},
+      "status": "proposed",
+      "basis": "The Moon-sign lord is the second reference point of a Jyotish reading after the lagna. Sign lords sourced (BPHS).",
+      "ref": "weight.moon_sign_lord"
+    },
+    {
+      "when": "jyotish.sade_sati_phase or jyotish.dhaiya is not none",
+      "set": {"metal.weight.lead": "S(Saturn) += tables.weighting.sade_sati_points[phase]"},
+      "status": "proposed",
+      "basis": "Lexicon metal_lead bindings on jyotish.sade_sati_phase and jyotish.dhaiya (proposed there: a time under lead).",
+      "ref": "weight.sade_sati"
+    },
+    {
+      "when": "the sign and degree of jyotish.positions.<p>.lon give a dignity in tables.dignity",
+      "set": {"metal.weight.<m>": "S(p) *= tables.weighting.dignity_factor[dignity(p)]"},
+      "status": "proposed",
+      "basis": "Dignity table sourced: Brihat Parashara Hora Shastra ch. 3 (exaltation, debilitation, moolatrikona, own sign; access recall). Factors are this project's.",
+      "ref": "weight.dignity"
+    },
+    {
+      "when": "jyotish.positions.<p>.retro is true",
+      "set": {"metal.weight.<m>": "S(p) *= 1.15", "metal.aniso_angle.<m>": 1.5708},
+      "status": "proposed",
+      "basis": "Parashari chesta bala counts a retrograde graha as strong (BPHS, chesta bala; access recall); the factor and the turned grain are this project's.",
+      "ref": "weight.retrograde"
+    },
+    {
+      "when": "angular distance between jyotish.positions.<p>.lon and jyotish.positions.Sun.lon < tables.combustion_orbs[p] (retrograde orb when retro)",
+      "set": {"metal.weight.<m>": "S(p) *= 0.7", "metal.tarnish.<m>": "+0.15"},
+      "status": "proposed",
+      "basis": "Combustion (asta) weakens a graha near the Sun; orbs as given in Surya Siddhanta and later Parashari manuals (access recall). Factor and tarnish step are this project's.",
+      "ref": "weight.combustion"
+    },
+    {
+      "when": "a running dasha lord is Rahu or Ketu",
+      "set": {"metal.weight.<m>": "the node's points go to the lord of the sign the node occupies (tables.node_dispositor)"},
+      "status": "proposed",
+      "basis": "Parashari practice reads the nodes through their dispositor. Neither node has a metal in the alchemical sevenfold correspondence (lexicon metal_* entries list seven).",
+      "ref": "weight.nodes"
+    },
+    {
+      "when": "Rahu is a running dasha lord",
+      "set": {"metal.smoke": "(3*[mahadasha=Rahu] + 2*[antardasha=Rahu] + 1*[pratyantardasha=Rahu]) / 6"},
+      "status": "proposed",
+      "basis": "Rahu is the eclipser, smoky in Parashari description of the grahas (BPHS ch. 3, access recall): a dark film over the shine.",
+      "ref": "node.smoke"
+    },
+    {
+      "when": "Ketu is a running dasha lord",
+      "set": {"metal.fleck": "(3*[mahadasha=Ketu] + 2*[antardasha=Ketu] + 1*[pratyantardasha=Ketu]) / 6"},
+      "status": "proposed",
+      "basis": "Ketu, the headless node of separation: the sheen comes apart into separate glints.",
+      "ref": "node.fleck"
+    },
+    {
+      "when": "always",
+      "set": {"metal.tarnish.<m>": "clamp(tarnish_base(m) + 0.30*[debilitated] - 0.20*[exalted or moolatrikona or own] + 0.15*[combust] - 0.25*active(p) + G, 0, 1) * tarnishability(m)"},
+      "status": "proposed",
+      "basis": "Tarnish base and tarnishability per metal follow how each real metal weathers (tables.metals). active(p) = min(1, [MD=p] + 0.66*[AD=p] + 0.33*[PD=p]): a metal in use is kept polished. G is the global term from the rules below.",
+      "ref": "tarnish.per_metal"
+    },
+    {
+      "when": "metal is gold",
+      "set": {"metal.tarnish.gold": 0.0},
+      "status": "sourced",
+      "basis": "Lexicon metal_gold: 'the perfect metal that does not tarnish' (Splendor Solis; Jung CW 14). Physically, gold does not oxidise in air.",
+      "ref": "tarnish.gold"
+    },
+    {
+      "when": "jyotish.sade_sati_phase = peak (1st) | rising (12th) or setting (2nd) | jyotish.dhaiya not none",
+      "set": {"metal.tarnish.<m>": "G += 0.15 | 0.08 | 0.04"},
+      "status": "proposed",
+      "basis": "Lexicon nigredo binds to Sade Sati rising and peak, ruled by Saturn and lead: the blackening dulls every metal.",
+      "ref": "tarnish.sade_sati"
+    },
+    {
+      "when": "symbol.active contains nigredo | sol_niger | albedo | rubedo",
+      "set": {"metal.tarnish.<m>": "G += 0.20 | 0.15 | -0.20 | -0.10"},
+      "status": "proposed",
+      "basis": "Lexicon: nigredo (blackening) and sol_niger (black sun) darken; albedo is the washing (ablutio) that whitens; rubedo the final fire.",
+      "ref": "tarnish.symbols"
+    },
+    {
+      "when": "symbol.active contains viriditas",
+      "set": {"metal.tarnish.copper": "+0.25"},
+      "status": "proposed",
+      "basis": "Lexicon viriditas: 'the green lion and the verdigris of copper carry it'; metal_copper echoes viriditas.",
+      "ref": "tarnish.viriditas"
+    },
+    {
+      "when": "symbol.active contains cauda_pavonis",
+      "set": {"metal.smoke": "max(metal.smoke, 0.3)"},
+      "status": "proposed",
+      "basis": "Lexicon cauda_pavonis: the play of all colours, under Venus in Splendor Solis; the thin-film tempering colours of metal.smoke render it.",
+      "ref": "smoke.cauda_pavonis"
+    },
+    {
+      "when": "always",
+      "set": {"metal.clarity_input": "the clarity map's 0-1 sharpness parameter"},
+      "status": "proposed",
+      "basis": "OBJECTIVE section 4: clarity / resolution follows the profile fidelity metric; a blurred soul has broad, soft highlights.",
+      "ref": "read.clarity"
+    },
+    {
+      "when": "always",
+      "set": {"metal.drift": "0.02 * the motion map's tempo scale (1 if the motion map gives none)"},
+      "status": "proposed",
+      "basis": "Keeps the regions' slow movement in step with the rest of the soul's motion.",
+      "ref": "read.motion"
+    },
+    {
+      "when": "always",
+      "set": {"metal.env_gain": "0.6; the shader's envRim input is the sky map's horizon radiance"},
+      "status": "proposed",
+      "basis": "Metals at grazing angles mirror their surroundings; the rim shows the soul's own sky.",
+      "ref": "read.sky"
+    },
+    {
+      "when": "any metal.weight.*, metal.tarnish.*, metal.aniso_angle.*, metal.smoke or metal.fleck changes",
+      "set": {"metal.*": "linear glide over metal.weight_lerp_seconds = 1.5 s"},
+      "status": "proposed",
+      "basis": "Dasha boundaries are steps; the glide shows them as a turn of the surface rather than a cut, and replays smoothly on the timeline scrubber.",
+      "ref": "time.glide"
+    },
+    {
+      "when": "always",
+      "set": {"metal.band_mix": 0.35},
+      "status": "proposed",
+      "basis": "Selection intervals in the Chaldean order of the Splendor Solis flasks (Saturn to Moon, lexicon precedes / follows relations) mapped from concave to convex: lead, the heavy, settles in hollows; quicksilver and silver run to the edges.",
+      "ref": "layout.bands"
+    }
+  ],
+  "tables": {
+    "metal_order": ["lead", "tin", "iron", "gold", "copper", "quicksilver", "silver"],
+    "metals": {
+      "lead": {
+        "planet": "Saturn", "lexicon": "metal_lead",
+        "f0": [0.63, 0.63, 0.66],
+        "f0_basis": "estimate: R at normal incidence from n ~ 1.9, k ~ 3.5 near 550 nm (recall), giving ~0.63; slight blue lift by eye",
+        "f82_tint": [0.98, 0.98, 1.0],
+        "roughness": 0.45, "roughness_tarnished": 0.75, "anisotropy": 0.0,
+        "tarnish_early": [0.3, 0.31, 0.33], "tarnish_late": [0.105, 0.112, 0.133],
+        "tarnish_late_basis": "lexicon metal_lead colour #5b5e66 in linear RGB",
+        "tarnish_base": 0.45, "tarnishability": 1.0,
+        "behaviour": "Soft, dull, grey: a fresh cut shines briefly, then dulls to blue-grey oxide and carbonate.",
+        "meaning": "Basest metal, starting point of transmutation; Saturn, nigredo, melancholy, the old king (senex). Transforms into gold."
+      },
+      "tin": {
+        "planet": "Jupiter", "lexicon": "metal_tin",
+        "f0": [0.74, 0.74, 0.73],
+        "f0_basis": "estimate: bright white metal between lead and silver in visible reflectance (recall); not from a measured table",
+        "f82_tint": [0.97, 0.97, 0.97],
+        "roughness": 0.25, "roughness_tarnished": 0.6, "anisotropy": 0.3,
+        "tarnish_early": [0.4, 0.4, 0.38], "tarnish_late": [0.22, 0.22, 0.21],
+        "tarnish_base": 0.25, "tarnishability": 0.8,
+        "behaviour": "Bright, white, faintly crystalline (the anisotropy stands for its crystal grain); weathers slowly to a dull grey skin.",
+        "meaning": "Jupiter's metal, the second step of the ladder of the planets; broad, measured."
+      },
+      "iron": {
+        "planet": "Mars", "lexicon": "metal_iron",
+        "f0": [0.562, 0.565, 0.578],
+        "f0_basis": "measured: Real-Time Rendering 4th ed. Table 9.2 (from Hoffman, Physics and Math of Shading), linear; access recall",
+        "f82_tint": [0.92, 0.93, 0.95],
+        "roughness": 0.35, "roughness_tarnished": 0.85, "anisotropy": 0.5,
+        "tarnish_early": [0.102, 0.107, 0.117], "tarnish_late": [0.22, 0.07, 0.03],
+        "tarnish_early_basis": "lexicon metal_iron colour #5a5c60 (dark oxide) in linear RGB",
+        "tarnish_late_basis": "rust (iron oxide-hydroxide), orange-red, approximate",
+        "tarnish_base": 0.35, "tarnishability": 1.0,
+        "behaviour": "Hard, forged, hammered grain (strong anisotropy); dark oxide first, then orange rust.",
+        "meaning": "Mars' metal: hard, martial, red with rust."
+      },
+      "gold": {
+        "planet": "Sun", "lexicon": "metal_gold",
+        "f0": [1.0, 0.782, 0.344],
+        "f0_basis": "measured: Real-Time Rendering 4th ed. Table 9.2, linear; access recall",
+        "f82_tint": [1.0, 0.94, 0.86],
+        "roughness": 0.18, "roughness_tarnished": 0.18, "anisotropy": 0.1,
+        "tarnish_early": [1.0, 0.782, 0.344], "tarnish_late": [1.0, 0.782, 0.344],
+        "tarnish_base": 0.0, "tarnishability": 0.0,
+        "behaviour": "Does not tarnish. Warm, saturated rim; faint beaten-leaf grain.",
+        "meaning": "The perfect metal that does not tarnish; the goal of transmutation; the sun, the king, the red stone (rubedo, philosophers' stone)."
+      },
+      "copper": {
+        "planet": "Venus", "lexicon": "metal_copper",
+        "f0": [0.955, 0.638, 0.538],
+        "f0_basis": "measured: Real-Time Rendering 4th ed. Table 9.2, linear; access recall",
+        "f82_tint": [1.0, 0.9, 0.86],
+        "roughness": 0.22, "roughness_tarnished": 0.7, "anisotropy": 0.2,
+        "tarnish_early": [0.35, 0.12, 0.07], "tarnish_late": [0.068, 0.202, 0.042],
+        "tarnish_early_basis": "cuprite brown, approximate",
+        "tarnish_late_basis": "lexicon viriditas colour #4a7c3a in linear RGB (copper echoes viriditas)",
+        "tarnish_base": 0.3, "tarnishability": 1.0,
+        "behaviour": "Warm, malleable, hammered; browns to cuprite, then greens to verdigris.",
+        "meaning": "Venus' metal (Cyprus, Venus' island); its verdigris links it to the greening; the peacock flask is under Venus."
+      },
+      "quicksilver": {
+        "planet": "Mercury", "lexicon": "metal_quicksilver",
+        "f0": [0.781, 0.78, 0.778],
+        "f0_basis": "measured: Real-Time Rendering 4th ed. Table 9.2 (mercury), linear; access recall",
+        "f82_tint": [1.0, 1.0, 1.0],
+        "roughness": 0.02, "roughness_tarnished": 0.3, "anisotropy": 0.0,
+        "tarnish_early": [0.45, 0.45, 0.45], "tarnish_late": [0.3, 0.3, 0.3],
+        "tarnish_base": 0.1, "tarnishability": 0.4,
+        "behaviour": "Liquid mirror: near-zero roughness, isotropic; at most a thin grey dust skin.",
+        "meaning": "Mercury's metal, liquid; the common body of the philosophical Mercurius: volatile, darting, elusive."
+      },
+      "silver": {
+        "planet": "Moon", "lexicon": "metal_silver",
+        "f0": [0.972, 0.96, 0.915],
+        "f0_basis": "measured: Real-Time Rendering 4th ed. Table 9.2, linear; access recall",
+        "f82_tint": [0.99, 0.99, 0.98],
+        "roughness": 0.15, "roughness_tarnished": 0.45, "anisotropy": 0.15,
+        "tarnish_early": [0.45, 0.35, 0.2], "tarnish_late": [0.006, 0.006, 0.006],
+        "tarnish_early_basis": "thin silver sulphide film, yellow-brown, approximate",
+        "tarnish_late_basis": "lexicon sol_niger colour #121212 in linear RGB",
+        "tarnish_base": 0.3, "tarnishability": 1.0,
+        "behaviour": "Cool, bright, burnished; sulphide film goes yellow, brown, then black.",
+        "meaning": "The moon's metal; goal of the white work (albedo); Luna, the queen, the receptive."
+      }
+    },
+    "sign_lords": {
+      "Mesha": "Mars", "Vrishabha": "Venus", "Mithuna": "Mercury", "Karka": "Moon",
+      "Simha": "Sun", "Kanya": "Mercury", "Tula": "Venus", "Vrischika": "Mars",
+      "Dhanu": "Jupiter", "Makara": "Saturn", "Kumbha": "Saturn", "Meena": "Jupiter",
+      "status": "sourced", "basis": "Brihat Parashara Hora Shastra, sign lordship; access recall"
+    },
+    "dignity": {
+      "status": "sourced",
+      "basis": "Brihat Parashara Hora Shastra ch. 3: exaltation, debilitation, moolatrikona and own signs of the seven grahas; access recall. Degrees are within the sign. Checked in order: exalted, debilitated, moolatrikona, own, other.",
+      "exalted": {
+        "Sun": ["Mesha", 0, 30], "Moon": ["Vrishabha", 0, 3], "Mars": ["Makara", 0, 30],
+        "Mercury": ["Kanya", 0, 15], "Jupiter": ["Karka", 0, 30], "Venus": ["Meena", 0, 30],
+        "Saturn": ["Tula", 0, 30]
+      },
+      "debilitated": {
+        "Sun": "Tula", "Moon": "Vrischika", "Mars": "Karka", "Mercury": "Meena",
+        "Jupiter": "Makara", "Venus": "Kanya", "Saturn": "Mesha"
+      },
+      "moolatrikona": {
+        "Sun": ["Simha", 0, 20], "Moon": ["Vrishabha", 3, 30], "Mars": ["Mesha", 0, 12],
+        "Mercury": ["Kanya", 15, 20], "Jupiter": ["Dhanu", 0, 10], "Venus": ["Tula", 0, 15],
+        "Saturn": ["Kumbha", 0, 20]
+      },
+      "own": {
+        "Sun": ["Simha"], "Moon": ["Karka"], "Mars": ["Mesha", "Vrischika"],
+        "Mercury": ["Mithuna", "Kanya"], "Jupiter": ["Dhanu", "Meena"],
+        "Venus": ["Vrishabha", "Tula"], "Saturn": ["Makara", "Kumbha"]
+      }
+    },
+    "combustion_orbs": {
+      "Moon": [12, 12], "Mars": [17, 17], "Mercury": [14, 12], "Jupiter": [11, 11],
+      "Venus": [10, 8], "Saturn": [15, 15],
+      "columns": ["direct", "retrograde"],
+      "status": "sourced",
+      "basis": "Surya Siddhanta orbs of invisibility as used in Parashari manuals; access recall"
+    },
+    "node_dispositor": {
+      "Rahu": "tables.sign_lords[sign of jyotish.positions.RahuMean.lon]",
+      "Ketu": "tables.sign_lords[sign of jyotish.positions.KetuMean.lon]"
+    },
+    "weighting": {
+      "base": 0.5,
+      "role_points": {"mahadasha": 3.0, "antardasha": 2.0, "pratyantardasha": 1.0, "lagna_lord": 2.0, "moon_sign_lord": 1.5},
+      "sade_sati_points": {"peak (1st)": 2.0, "rising (12th)": 1.5, "setting (2nd)": 1.5, "dhaiya (4th)": 0.75, "dhaiya (8th)": 0.75},
+      "dignity_factor": {"exalted": 1.5, "moolatrikona": 1.35, "own": 1.25, "other": 1.0, "debilitated": 0.6},
+      "retrograde_factor": 1.15,
+      "combustion_factor": 0.7,
+      "formula": "S(p) = (base + sum of role_points for roles p holds + sade_sati_points if p = Saturn) * dignity_factor[dignity(p)] * (retro ? 1.15 : 1) * (combust ? 0.7 : 1); w(m) = S(planet(m)) / sum S"
+    },
+    "tarnishing": {
+      "formula": "t(m) = clamp(tarnish_base + 0.30*deb - 0.20*(exalted|moolatrikona|own) + 0.15*combust - 0.25*active + G (+0.25 copper if viriditas), 0, 1) * tarnishability",
+      "active": "min(1, [MD=p] + 0.66*[AD=p] + 0.33*[PD=p])",
+      "G_sade_sati": {"peak (1st)": 0.15, "rising (12th)": 0.08, "setting (2nd)": 0.08, "dhaiya (4th)": 0.04, "dhaiya (8th)": 0.04},
+      "G_symbols": {"nigredo": 0.2, "sol_niger": 0.15, "albedo": -0.2, "rubedo": -0.1}
+    },
+    "worked_examples": {
+      "A": {
+        "chart": "1990-01-01 12:00 America/Los_Angeles, 47.6 N 122.3 W, as of 2026-12-10 (docs/index/jyotish-and-tools.md A5)",
+        "running": "Saturn-Mars-Saturn, lagna Meena (Jupiter), Moon sign Kumbha (Saturn), Sade Sati setting",
+        "notes": "Saturn combust (4.5 deg from Sun); Mars own sign (Vrischika); Mercury, Jupiter, Venus retrograde",
+        "S": {"Saturn": 5.25, "Jupiter": 2.875, "Mars": 3.125, "Sun": 0.5, "Venus": 0.575, "Mercury": 0.575, "Moon": 0.5},
+        "metal.weight": {"lead": 0.3918, "tin": 0.2146, "iron": 0.2332, "gold": 0.0373, "copper": 0.0429, "quicksilver": 0.0429, "silver": 0.0373},
+        "metal.tarnish": {"lead": 0.43, "tin": 0.264, "iron": 0.065, "gold": 0.0, "copper": 0.38, "quicksilver": 0.072, "silver": 0.38},
+        "metal.aniso_angle": {"tin": 1.5708, "copper": 1.5708, "quicksilver": 1.5708},
+        "metal.smoke": 0.0, "metal.fleck": 0.0
+      },
+      "B": {
+        "chart": "same birth, as of 1991-01-01",
+        "running": "Rahu-Ketu-Rahu; Rahu in Makara -> Saturn, Ketu in Karka -> Moon; Sade Sati rising",
+        "S": {"Saturn": 5.25, "Jupiter": 2.875, "Mars": 0.625, "Sun": 0.5, "Venus": 0.575, "Mercury": 0.575, "Moon": 2.5},
+        "metal.weight": {"lead": 0.407, "tin": 0.2229, "iron": 0.0484, "gold": 0.0388, "copper": 0.0446, "quicksilver": 0.0446, "silver": 0.1938},
+        "metal.tarnish": {"lead": 0.43, "tin": 0.264, "iron": 0.23, "gold": 0.0, "copper": 0.38, "quicksilver": 0.072, "silver": 0.215},
+        "metal.smoke": 0.6667, "metal.fleck": 0.3333
+      }
+    }
+  }
+}

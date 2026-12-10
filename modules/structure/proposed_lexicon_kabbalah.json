@@ -1,0 +1,2522 @@
+[
+ {
+  "id": "sy_keter",
+  "name": "Keter",
+  "aliases": [
+   "Crown"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "The first sefirah: the crown, will before any differentiation. It is so hidden that some lists replace it with Da'at. Top of the middle pillar; in the Golden Dawn its sphere is the primum mobile. Pillar: middle; triad: supernal; world on the YHVH scheme: atzilut.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "access": "recall"
+   },
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "precedes",
+    "target": "sy_chokhmah",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_ten_sefirot"
+   }
+  ]
+ },
+ {
+  "id": "sy_chokhmah",
+  "name": "Chokhmah",
+  "aliases": [
+   "Wisdom"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "The second sefirah: wisdom, the first point and seed, the father (Abba), the Yod of the Name. Head of the right pillar; in the Golden Dawn its sphere is the zodiac. Pillar: right; triad: supernal; world on the YHVH scheme: atzilut.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "access": "recall"
+   },
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "sy_keter",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "precedes",
+    "target": "sy_binah",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_ten_sefirot"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish",
+    "condition": "any observation of the module (station assignment)",
+    "status": "proposed",
+    "basis": "Chokhmah is the first point and seed, the given pattern before structure (Abba). Its mundane sphere in the Golden Dawn tables is the zodiac (mazzalot). Jyotish reads the pattern fixed at the moment of birth against the zodiac."
+   }
+  ]
+ },
+ {
+  "id": "sy_binah",
+  "name": "Binah",
+  "aliases": [
+   "Understanding"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "The third sefirah: understanding, the mother (Imma) and palace in which the seed is given form, the first He of the Name. Head of the left pillar; in the Golden Dawn its planet is Saturn. Pillar: left; triad: supernal; world on the YHVH scheme: beriah.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "access": "recall"
+   },
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "sy_chokhmah",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "precedes",
+    "target": "sy_chesed",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_ten_sefirot"
+   },
+   {
+    "type": "echoes",
+    "target": "planet_saturn",
+    "note": "Golden Dawn mundane chakra of this sefirah (777, recall)"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "pas",
+    "condition": "any observation of the module (station assignment)",
+    "status": "proposed",
+    "basis": "Binah is understanding: the mother that gives form, and the palace where the seed is built out over time. Its planet in the Golden Dawn tables is Saturn, time and limit. PAS reads an inborn Primitive pattern that is shaped through time into Basic (Compensation) and Contact (Modification) layers."
+   }
+  ]
+ },
+ {
+  "id": "sy_chesed",
+  "name": "Chesed",
+  "aliases": [
+   "Loving-kindness"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "The fourth sefirah: loving-kindness and outflow, the right arm. In the Golden Dawn its planet is Jupiter. Pillar: right; triad: ethical; world on the YHVH scheme: yetzirah.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "access": "recall"
+   },
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Tikkunei Zohar, second introduction ('Patach Eliyahu')",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "sy_binah",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "precedes",
+    "target": "sy_gevurah",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_ten_sefirot"
+   },
+   {
+    "type": "echoes",
+    "target": "planet_jupiter",
+    "note": "Golden Dawn mundane chakra of this sefirah (777, recall)"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "qcae",
+    "condition": "any observation of the module (station assignment)",
+    "status": "proposed",
+    "basis": "Chesed is loving-kindness, outflow towards the other, the right arm. QCAE measures empathy, cognitive and affective."
+   }
+  ]
+ },
+ {
+  "id": "sy_gevurah",
+  "name": "Gevurah",
+  "aliases": [
+   "Strength / Judgement"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "The fifth sefirah: strength, restraint and judgement (din), the left arm. In the Golden Dawn its planet is Mars. Pillar: left; triad: ethical; world on the YHVH scheme: yetzirah.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "access": "recall"
+   },
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Tikkunei Zohar, second introduction ('Patach Eliyahu')",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "sy_chesed",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "precedes",
+    "target": "sy_tiferet",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_ten_sefirot"
+   },
+   {
+    "type": "echoes",
+    "target": "planet_mars",
+    "note": "Golden Dawn mundane chakra of this sefirah (777, recall)"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "raadsr",
+    "condition": "any observation of the module (station assignment)",
+    "status": "proposed",
+    "basis": "Gevurah is restraint, boundary and judgement (din), the left arm. RAADS-R measures circumscription, sensory boundary and social restriction, and is the one instrument here with fixed diagnostic cut-points."
+   }
+  ]
+ },
+ {
+  "id": "sy_tiferet",
+  "name": "Tiferet",
+  "aliases": [
+   "Beauty"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "The sixth sefirah: beauty and the balance of Chesed and Gevurah, the heart and centre of the tree, the Vav of the Name with the five around it (Zeir Anpin). In the Golden Dawn its planet is the Sun. Pillar: middle; triad: ethical; world on the YHVH scheme: yetzirah.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "access": "recall"
+   },
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "sy_gevurah",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "precedes",
+    "target": "sy_netzach",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_ten_sefirot"
+   },
+   {
+    "type": "echoes",
+    "target": "sol",
+    "note": "Golden Dawn mundane chakra of this sefirah (777, recall)"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "borderline",
+    "condition": "any observation of the module (station assignment)",
+    "status": "proposed",
+    "basis": "Tiferet is the centre, the heart, the balance of Chesed and Gevurah. It has the most paths of any station (eight on the Kircher / Golden Dawn tree). The borderline composite takes no input of its own and balances every other module into one coordinate of how the self holds together."
+   }
+  ]
+ },
+ {
+  "id": "sy_netzach",
+  "name": "Netzach",
+  "aliases": [
+   "Victory / Endurance"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "The seventh sefirah: endurance, the right thigh, appetite and feeling. In the Golden Dawn its planet is Venus. Pillar: right; triad: astral; world on the YHVH scheme: yetzirah.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "access": "recall"
+   },
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Tikkunei Zohar, second introduction ('Patach Eliyahu')",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "sy_tiferet",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "precedes",
+    "target": "sy_hod",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_ten_sefirot"
+   },
+   {
+    "type": "echoes",
+    "target": "planet_venus",
+    "note": "Golden Dawn mundane chakra of this sefirah (777, recall)"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "soir",
+    "condition": "any observation of the module (station assignment)",
+    "status": "proposed",
+    "basis": "Netzach is endurance and victory, appetite and feeling. Its planet in the Golden Dawn tables is Venus. SOI-R measures sociosexual behaviour, attitude and desire."
+   }
+  ]
+ },
+ {
+  "id": "sy_hod",
+  "name": "Hod",
+  "aliases": [
+   "Splendour"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "The eighth sefirah: splendour and acknowledgement, the left thigh, articulated form. In the Golden Dawn its planet is Mercury. Pillar: left; triad: astral; world on the YHVH scheme: yetzirah.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "access": "recall"
+   },
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Tikkunei Zohar, second introduction ('Patach Eliyahu')",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "sy_netzach",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "precedes",
+    "target": "sy_yesod",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_ten_sefirot"
+   },
+   {
+    "type": "echoes",
+    "target": "planet_mercury",
+    "note": "Golden Dawn mundane chakra of this sefirah (777, recall)"
+   }
+  ]
+ },
+ {
+  "id": "sy_yesod",
+  "name": "Yesod",
+  "aliases": [
+   "Foundation"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "The ninth sefirah: foundation, the covenant and the union of male and female. It gathers all that is above it and passes it into Malkhut. In the Golden Dawn its planet is the Moon. Pillar: middle; triad: astral; world on the YHVH scheme: yetzirah.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "access": "recall"
+   },
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Tikkunei Zohar, second introduction ('Patach Eliyahu')",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "sy_hod",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "precedes",
+    "target": "sy_malkhut",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_ten_sefirot"
+   },
+   {
+    "type": "echoes",
+    "target": "luna",
+    "note": "Golden Dawn mundane chakra of this sefirah (777, recall)"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "anima_animus",
+    "condition": "any observation of the module (station assignment)",
+    "status": "proposed",
+    "basis": "Yesod is the foundation, the covenant of union of male and female, and the sphere of the Moon. It is the store of images that passes everything above into Malkhut. Anima / Animus measures the contrasexual image. The lexicon's own `luna` entry reads Luna as the anima, and Jung's term for the anima / animus is 'soul-image' (Psychological Types, CW 6, Definitions, recall), the name this project gives its output."
+   }
+  ]
+ },
+ {
+  "id": "sy_malkhut",
+  "name": "Malkhut",
+  "aliases": [
+   "Kingdom"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "The tenth sefirah: kingdom, the Shekhinah and the mouth, the final He of the Name. It receives all and has no light of its own. In the Golden Dawn its sphere is the four elements. Pillar: middle; triad: malkhut; world on the YHVH scheme: assiah.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "access": "recall"
+   },
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Tikkunei Zohar, second introduction ('Patach Eliyahu')",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "follows",
+    "target": "sy_yesod",
+    "note": "order of emanation (the lightning flash)"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_ten_sefirot"
+   }
+  ]
+ },
+ {
+  "id": "sy_ten_sefirot",
+  "name": "Ten sefirot belimah",
+  "aliases": [
+   "sefirot",
+   "ten sefirot of nothingness"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "number",
+  "definition": "Ten sefirot 'belimah' (of nothingness, or closed): ten and not nine, ten and not eleven. They are ten depths in five pairs: beginning and end, good and evil, above and below, east and west, north and south. Together with the 22 letters they are the 32 paths of wisdom.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "1:1-5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "sy_keter"
+   },
+   {
+    "type": "contains",
+    "target": "sy_chokhmah"
+   },
+   {
+    "type": "contains",
+    "target": "sy_binah"
+   },
+   {
+    "type": "contains",
+    "target": "sy_chesed"
+   },
+   {
+    "type": "contains",
+    "target": "sy_gevurah"
+   },
+   {
+    "type": "contains",
+    "target": "sy_tiferet"
+   },
+   {
+    "type": "contains",
+    "target": "sy_netzach"
+   },
+   {
+    "type": "contains",
+    "target": "sy_hod"
+   },
+   {
+    "type": "contains",
+    "target": "sy_yesod"
+   },
+   {
+    "type": "contains",
+    "target": "sy_malkhut"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_thirty_two_paths"
+   }
+  ]
+ },
+ {
+  "id": "sy_daat",
+  "name": "Da'at",
+  "aliases": [
+   "knowledge"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "principle",
+  "definition": "Knowledge: the hidden union of Chokhmah and Binah on the middle pillar. Where Keter is left out of the count Da'at is counted in its place, so the sefirot remain ten and not eleven. In the Golden Dawn it is the non-sefirah over the Abyss.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "1:4",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "unio_mentalis",
+    "note": "knowledge as the union of two opposed principles above the body"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "fidelity",
+    "condition": "cross-result consistency (proposed consistency check)",
+    "status": "proposed",
+    "basis": "Da'at (knowledge) is the hidden union of Chokhmah and Binah, not counted among the ten (SY 1:4 'ten and not eleven'; Golden Dawn: the non-sefirah over the Abyss). As found, three things are knowledge-like, hidden or unspecified, and not modules. Proposed: the cross-exam consistency check, which reads every station and judges how they agree, with the fidelity metric it drives."
+   }
+  ]
+ },
+ {
+  "id": "sy_thirty_two_paths",
+  "name": "Thirty-two paths of wisdom",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "number",
+  "definition": "The 32 wondrous paths of wisdom by which the world was engraved: the ten sefirot belimah and the 22 letters of foundation.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "1:1-2",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "sy_ten_sefirot"
+   },
+   {
+    "type": "contains",
+    "target": "sy_mothers"
+   },
+   {
+    "type": "contains",
+    "target": "sy_doubles"
+   },
+   {
+    "type": "contains",
+    "target": "sy_simples"
+   }
+  ]
+ },
+ {
+  "id": "sy_mothers",
+  "name": "Three mothers",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "number",
+  "definition": "Alef, Mem, Shin: air, water and fire, a great secret sealed with six rings. Fire is above, water below, and air decides between them. In the year they are hot, cold and temperate; in the soul, head, belly and chest. Earth is not a mother; it is formed from water.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "3:1-9; 1:11",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_thirty_two_paths"
+   },
+   {
+    "type": "echoes",
+    "target": "tria_prima",
+    "note": "a threefold root of all bodies; Paracelsian, not stated in SY"
+   }
+  ]
+ },
+ {
+  "id": "sy_doubles",
+  "name": "Seven doubles",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "number",
+  "definition": "Bet, Gimel, Dalet, Kaf, Peh, Resh, Tav: letters with a hard and a soft sound, each with a pair of opposites. They are the six directions with the holy palace in the middle, and in the universe, the year and the soul the seven planets, the seven days and the seven gates of the head (two eyes, two ears, two nostrils, the mouth). The planet assigned to each letter differs between recensions.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "4:1-14",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_thirty_two_paths"
+   }
+  ]
+ },
+ {
+  "id": "sy_simples",
+  "name": "Twelve simples",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "number",
+  "definition": "He, Vav, Zayin, Chet, Tet, Yod, Lamed, Nun, Samekh, Ayin, Tzadi, Qof: the twelve diagonal boundaries, the twelve signs, the twelve months and twelve faculties and leading organs of the soul.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5:1-8",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_thirty_two_paths"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_alef",
+  "name": "א Alef",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Alef, one of the three mothers: air; in the year temperate, in the soul the chest (geviyah).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "3",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_mothers"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_11",
+    "note": "in SY the letters are themselves paths of wisdom"
+   },
+   {
+    "type": "echoes",
+    "target": "element_air",
+    "note": "the mother letter's element"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_11",
+  "name": "Path 11 (Alef)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 11th path on the Kircher / Golden Dawn tree, carrying the letter Alef. It joins Keter and Chokhmah. On the Ari tree the same pair is joined by a simple (diagonal) path. In this project it carries input -> jyotish: birth date, local time, IANA zone, lat, lon.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_alef"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_keter",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_chokhmah",
+    "note": "lower end"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_bet",
+  "name": "ב Bet",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Bet, one of the seven doubles, with the opposites wisdom / folly (Gra order). Its planet is Saturn in the Short and Long recensions, Moon in the Gra, Sun in Saadia (low confidence) and Mercury in the Golden Dawn.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "4",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_doubles"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_12",
+    "note": "in SY the letters are themselves paths of wisdom"
+   },
+   {
+    "type": "echoes",
+    "target": "planet_saturn",
+    "note": "Short / Long recension planet; Gra Moon, Golden Dawn Mercury"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Saturn",
+    "status": "proposed",
+    "basis": "Short / Long recension planet of the letter (SY 4, recall); change if the owner ratifies another recension"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_12",
+  "name": "Path 12 (Bet)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 12th path on the Kircher / Golden Dawn tree, carrying the letter Bet. It joins Keter and Binah. On the Ari tree the same pair is joined by a simple (diagonal) path. In this project it carries input -> pas: weighted Wechsler subtest scores.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_bet"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_keter",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_binah",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_11"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_gimel",
+  "name": "ג Gimel",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Gimel, one of the seven doubles, with the opposites wealth / poverty (Gra order). Its planet is Jupiter in the Short and Long recensions, Mars in the Gra, Venus in Saadia (low confidence) and Moon in the Golden Dawn.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "4",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_doubles"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_13",
+    "note": "in SY the letters are themselves paths of wisdom"
+   },
+   {
+    "type": "echoes",
+    "target": "planet_jupiter",
+    "note": "Short / Long recension planet; Gra Mars, Golden Dawn Moon"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Jupiter",
+    "status": "proposed",
+    "basis": "Short / Long recension planet of the letter (SY 4, recall); change if the owner ratifies another recension"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_13",
+  "name": "Path 13 (Gimel)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 13th path on the Kircher / Golden Dawn tree, carrying the letter Gimel. It joins Keter and Tiferet. On the Ari tree the same pair is joined by a double (vertical) path. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_gimel"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_keter",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_tiferet",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_12"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_dalet",
+  "name": "ד Dalet",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Dalet, one of the seven doubles, with the opposites seed / desolation (Gra order). Its planet is Mars in the Short and Long recensions, Sun in the Gra, Mercury in Saadia (low confidence) and Venus in the Golden Dawn.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "4",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_doubles"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_14",
+    "note": "in SY the letters are themselves paths of wisdom"
+   },
+   {
+    "type": "echoes",
+    "target": "planet_mars",
+    "note": "Short / Long recension planet; Gra Sun, Golden Dawn Venus"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Mars",
+    "status": "proposed",
+    "basis": "Short / Long recension planet of the letter (SY 4, recall); change if the owner ratifies another recension"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_14",
+  "name": "Path 14 (Dalet)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 14th path on the Kircher / Golden Dawn tree, carrying the letter Dalet. It joins Chokhmah and Binah. On the Ari tree the same pair is joined by a mother (horizontal) path. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_dalet"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_chokhmah",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_binah",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_13"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_he",
+  "name": "ה He",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "He, one of the twelve simples: the sign Aries (Taleh), the month Nisan, the faculty of sight (Short order; speech in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_15",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Mesha",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Mesha); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Mesha",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_15",
+  "name": "Path 15 (He)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 15th path on the Kircher / Golden Dawn tree, carrying the letter He. It joins Chokhmah and Tiferet. On the Ari tree the same pair is joined by a simple (diagonal) path. In this project it carries jyotish -> borderline: feed jyotish.dasha; jyotish -> borderline: feed jyotish.sade_sati.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_he"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_chokhmah",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_tiferet",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_14"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_vav",
+  "name": "ו Vav",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Vav, one of the twelve simples: the sign Taurus (Shor), the month Iyar, the faculty of hearing (Short order; thought in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_16",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Vrishabha",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Vrishabha); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Vrishabha",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_16",
+  "name": "Path 16 (Vav)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 16th path on the Kircher / Golden Dawn tree, carrying the letter Vav. It joins Chokhmah and Chesed. On the Ari tree the same pair is joined by a double (vertical) path. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_vav"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_chokhmah",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_chesed",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_15"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_zayin",
+  "name": "ז Zayin",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Zayin, one of the twelve simples: the sign Gemini (Teomim), the month Sivan, the faculty of smell (Short order; motion in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_17",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Mithuna",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Mithuna); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Mithuna",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_17",
+  "name": "Path 17 (Zayin)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 17th path on the Kircher / Golden Dawn tree, carrying the letter Zayin. It joins Binah and Tiferet. On the Ari tree the same pair is joined by a simple (diagonal) path. In this project it carries pas -> borderline: feed pas.compensation; pas -> borderline: feed pas.contact; pas -> borderline: feed pas.digit_symbol; pas -> borderline: feed pas.regression.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_zayin"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_binah",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_tiferet",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_16"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_chet",
+  "name": "ח Chet",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Chet, one of the twelve simples: the sign Cancer (Sartan), the month Tammuz, the faculty of speech (Short order; sight in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_18",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Karka",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Karka); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Karka",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_18",
+  "name": "Path 18 (Chet)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 18th path on the Kircher / Golden Dawn tree, carrying the letter Chet. It joins Binah and Gevurah. On the Ari tree the same pair is joined by a double (vertical) path. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_chet"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_binah",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_gevurah",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_17"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_tet",
+  "name": "ט Tet",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Tet, one of the twelve simples: the sign Leo (Aryeh), the month Av, the faculty of taste (Short order; hearing in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_19",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Simha",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Simha); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Simha",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_19",
+  "name": "Path 19 (Tet)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 19th path on the Kircher / Golden Dawn tree, carrying the letter Tet. It joins Chesed and Gevurah. On the Ari tree the same pair is joined by a mother (horizontal) path. In this project it carries qcae -> raadsr: cross-check of the autistic signature.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_tet"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_chesed",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_gevurah",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_18"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_yod",
+  "name": "י Yod",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Yod, one of the twelve simples: the sign Virgo (Betulah), the month Elul, the faculty of coition (Short order; action in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_20",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Kanya",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Kanya); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Kanya",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_20",
+  "name": "Path 20 (Yod)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 20th path on the Kircher / Golden Dawn tree, carrying the letter Yod. It joins Chesed and Tiferet. On the Ari tree the same pair is joined by a simple (diagonal) path. In this project it carries qcae -> borderline: feed qcae.contagion_vs_perspective.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_yod"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_chesed",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_tiferet",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_19"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_kaf",
+  "name": "כ Kaf",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Kaf, one of the seven doubles, with the opposites life / death (Gra order). Its planet is Sun in the Short and Long recensions, Venus in the Gra, Moon in Saadia (low confidence) and Jupiter in the Golden Dawn.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "4",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_doubles"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_21",
+    "note": "in SY the letters are themselves paths of wisdom"
+   },
+   {
+    "type": "echoes",
+    "target": "sol",
+    "note": "Short / Long recension planet; Gra Venus, Golden Dawn Jupiter"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Sun",
+    "status": "proposed",
+    "basis": "Short / Long recension planet of the letter (SY 4, recall); change if the owner ratifies another recension"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_21",
+  "name": "Path 21 (Kaf)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 21th path on the Kircher / Golden Dawn tree, carrying the letter Kaf. It joins Chesed and Netzach. On the Ari tree the same pair is joined by a double (vertical) path. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_kaf"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_chesed",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_netzach",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_20"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_lamed",
+  "name": "ל Lamed",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Lamed, one of the twelve simples: the sign Libra (Moznayim), the month Tishrei, the faculty of action (Short order; coition in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_22",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Tula",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Tula); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Tula",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_22",
+  "name": "Path 22 (Lamed)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 22th path on the Kircher / Golden Dawn tree, carrying the letter Lamed. It joins Gevurah and Tiferet. On the Ari tree the same pair is joined by a simple (diagonal) path. In this project it carries raadsr -> borderline: feed raadsr.sensory_motor; raadsr -> borderline: feed raadsr.social_relatedness.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_lamed"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_gevurah",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_tiferet",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_21"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_mem",
+  "name": "מ Mem",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Mem, one of the three mothers: water; in the year cold, in the soul the belly.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "3",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_mothers"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_23",
+    "note": "in SY the letters are themselves paths of wisdom"
+   },
+   {
+    "type": "echoes",
+    "target": "element_water",
+    "note": "the mother letter's element"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_23",
+  "name": "Path 23 (Mem)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 23th path on the Kircher / Golden Dawn tree, carrying the letter Mem. It joins Gevurah and Hod. On the Ari tree the same pair is joined by a double (vertical) path. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_mem"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_gevurah",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_hod",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_22"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_nun",
+  "name": "נ Nun",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Nun, one of the twelve simples: the sign Scorpio (Akrav), the month Cheshvan, the faculty of motion (Short order; smell in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_24",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Vrishchika",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Vrishchika); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Vrishchika",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_24",
+  "name": "Path 24 (Nun)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 24th path on the Kircher / Golden Dawn tree, carrying the letter Nun. It joins Tiferet and Netzach. On the Ari tree the same pair is joined by a simple (diagonal) path. In this project it carries soir -> borderline: feed soir.behavior; soir -> borderline: feed soir.desire_behavior_gap.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_nun"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_tiferet",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_netzach",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_23"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_samekh",
+  "name": "ס Samekh",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Samekh, one of the twelve simples: the sign Sagittarius (Keshet), the month Kislev, the faculty of anger (Short order; sleep in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_25",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Dhanu",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Dhanu); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Dhanu",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_25",
+  "name": "Path 25 (Samekh)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 25th path on the Kircher / Golden Dawn tree, carrying the letter Samekh. It joins Tiferet and Yesod. On the Ari tree the same pair is joined by a double (vertical) path. In this project it carries anima_animus -> borderline: feed anima_animus.projection; anima_animus -> borderline: feed anima_animus.stage.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_samekh"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_tiferet",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_yesod",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_24"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_ayin",
+  "name": "ע Ayin",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Ayin, one of the twelve simples: the sign Capricorn (Gedi), the month Tevet, the faculty of laughter (Short order; anger in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_26",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Makara",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Makara); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Makara",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_26",
+  "name": "Path 26 (Ayin)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 26th path on the Kircher / Golden Dawn tree, carrying the letter Ayin. It joins Tiferet and Hod. On the Ari tree the same pair is joined by a simple (diagonal) path. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_ayin"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_tiferet",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_hod",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_25"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_peh",
+  "name": "פ Peh",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Peh, one of the seven doubles, with the opposites dominance / subjugation (Gra order). Its planet is Venus in the Short and Long recensions, Mercury in the Gra, Saturn in Saadia (low confidence) and Mars in the Golden Dawn.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "4",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_doubles"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_27",
+    "note": "in SY the letters are themselves paths of wisdom"
+   },
+   {
+    "type": "echoes",
+    "target": "planet_venus",
+    "note": "Short / Long recension planet; Gra Mercury, Golden Dawn Mars"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Venus",
+    "status": "proposed",
+    "basis": "Short / Long recension planet of the letter (SY 4, recall); change if the owner ratifies another recension"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_27",
+  "name": "Path 27 (Peh)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 27th path on the Kircher / Golden Dawn tree, carrying the letter Peh. It joins Netzach and Hod. On the Ari tree the same pair is joined by a mother (horizontal) path. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_peh"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_netzach",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_hod",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_26"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_tzadi",
+  "name": "צ Tzadi",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Tzadi, one of the twelve simples: the sign Aquarius (Deli), the month Shevat, the faculty of thought (Short order; taste in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_28",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Kumbha",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Kumbha); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Kumbha",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_28",
+  "name": "Path 28 (Tzadi)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 28th path on the Kircher / Golden Dawn tree, carrying the letter Tzadi. It joins Netzach and Yesod. On the Ari tree the same pair is joined by a simple (diagonal) path. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_tzadi"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_netzach",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_yesod",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_27"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_qof",
+  "name": "ק Qof",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Qof, one of the twelve simples: the sign Pisces (Dagim), the month Adar, the faculty of sleep (Short order; laughter in the Gra order).",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "5",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_simples"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_29",
+    "note": "in SY the letters are themselves paths of wisdom"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.moon_sign",
+    "condition": "Meena",
+    "status": "proposed",
+    "basis": "SY sign of the letter = the sidereal rashi of the same name (Meena); the zodiac definition is a named choice"
+   },
+   {
+    "dimension": "jyotish.lagna",
+    "condition": "Meena",
+    "status": "proposed",
+    "basis": "as for jyotish.moon_sign"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_29",
+  "name": "Path 29 (Qof)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 29th path on the Kircher / Golden Dawn tree, carrying the letter Qof. It joins Netzach and Malkhut. The Ari tree has no path between these two. In this project it carries soir -> profile: namespace soir.*; soir -> vis.motion: soir.* inputs normalised 0-1; soir -> vis.rhythm: SOI-R facets.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_qof"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_netzach",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_malkhut",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_28"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_resh",
+  "name": "ר Resh",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Resh, one of the seven doubles, with the opposites peace / war (Gra order). Its planet is Mercury in the Short and Long recensions, Saturn in the Gra, Jupiter in Saadia (low confidence) and Sun in the Golden Dawn.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "4",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_doubles"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_30",
+    "note": "in SY the letters are themselves paths of wisdom"
+   },
+   {
+    "type": "echoes",
+    "target": "planet_mercury",
+    "note": "Short / Long recension planet; Gra Saturn, Golden Dawn Sun"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Mercury",
+    "status": "proposed",
+    "basis": "Short / Long recension planet of the letter (SY 4, recall); change if the owner ratifies another recension"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_30",
+  "name": "Path 30 (Resh)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 30th path on the Kircher / Golden Dawn tree, carrying the letter Resh. It joins Hod and Yesod. On the Ari tree the same pair is joined by a simple (diagonal) path. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_resh"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_hod",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_yesod",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_29"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_shin",
+  "name": "ש Shin",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Shin, one of the three mothers: fire; in the year hot, in the soul the head.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "3",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_mothers"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_31",
+    "note": "in SY the letters are themselves paths of wisdom"
+   },
+   {
+    "type": "echoes",
+    "target": "element_fire",
+    "note": "the mother letter's element"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_31",
+  "name": "Path 31 (Shin)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 31th path on the Kircher / Golden Dawn tree, carrying the letter Shin. It joins Hod and Malkhut. The Ari tree has no path between these two. In this project no feed runs along it yet.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_shin"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_hod",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_malkhut",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_30"
+   }
+  ]
+ },
+ {
+  "id": "sy_letter_tav",
+  "name": "ת Tav",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "Tav, one of the seven doubles, with the opposites grace / ugliness (Gra order). Its planet is Moon in the Short and Long recensions, Jupiter in the Gra, Mars in Saadia (low confidence) and Saturn in the Golden Dawn.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "4",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "part_of",
+    "target": "sy_doubles"
+   },
+   {
+    "type": "equivalent_to",
+    "target": "sy_path_32",
+    "note": "in SY the letters are themselves paths of wisdom"
+   },
+   {
+    "type": "echoes",
+    "target": "luna",
+    "note": "Short / Long recension planet; Gra Jupiter, Golden Dawn Saturn"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.mahadasha",
+    "condition": "Moon",
+    "status": "proposed",
+    "basis": "Short / Long recension planet of the letter (SY 4, recall); change if the owner ratifies another recension"
+   }
+  ]
+ },
+ {
+  "id": "sy_path_32",
+  "name": "Path 32 (Tav)",
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The 32th path on the Kircher / Golden Dawn tree, carrying the letter Tav. It joins Yesod and Malkhut. On the Ari tree the same pair is joined by a double (vertical) path. In this project it carries anima_animus -> profile: namespace anima_animus.*; anima_animus -> vis.motion: anima_animus.* inputs normalised 0-1; anima_animus -> vis.sound: anima / animus stage; anima_animus -> writeup: operative figure's stage spread is primary.",
+  "sources": [
+   {
+    "work": "Athanasius Kircher, Oedipus Aegyptiacus II (1652), the sefirotic tree",
+    "access": "recall"
+   },
+   {
+    "work": "Aleister Crowley, 777 (1909), Golden Dawn correspondence tables",
+    "access": "recall"
+   },
+   {
+    "work": "Chaim Vital, Etz Chaim (Lurianic tree), as diagrammed in Kaplan (1990)",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "equivalent_to",
+    "target": "sy_letter_tav"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_yesod",
+    "note": "upper end"
+   },
+   {
+    "type": "part_of",
+    "target": "sy_malkhut",
+    "note": "lower end"
+   },
+   {
+    "type": "follows",
+    "target": "sy_path_31"
+   }
+  ]
+ },
+ {
+  "id": "sy_teli",
+  "name": "Teli",
+  "aliases": [
+   "the dragon",
+   "the axis"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "emblem",
+  "definition": "The Teli: in the universe like a king on his throne, as the cycle is in the year and the heart in the soul. Commentators read it as the celestial dragon or axis, and some as the lunar nodes (the head and tail of the dragon). It is not one of the seven planets.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "6:1-3",
+    "access": "recall"
+   },
+   {
+    "work": "Shabbetai Donnolo, Sefer Hakhmoni (946), commentary on SY",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "echoes",
+    "target": "ouroboros",
+    "note": "the dragon that encircles the world"
+   }
+  ],
+  "bindings": [
+   {
+    "dimension": "jyotish.positions.RahuMean",
+    "condition": "any",
+    "status": "proposed",
+    "basis": "the nodes read as the Teli keep the planets at seven (finding 14)"
+   },
+   {
+    "dimension": "jyotish.positions.KetuMean",
+    "condition": "any",
+    "status": "proposed",
+    "basis": "as for RahuMean"
+   }
+  ]
+ },
+ {
+  "id": "sy_six_directions",
+  "name": "Six directions and the holy palace",
+  "aliases": [
+   "six extremities",
+   "cube of space"
+  ],
+  "tradition": "kabbalah.sefer_yetzirah",
+  "kind": "place",
+  "definition": "The six extremities, above, below, east, west, south and north, each sealed with a permutation of Yod-He-Vav, with the holy palace in the middle that bears them all. The 'cube of space' that puts the letters on the faces, edges and axes of a cube is a later construction (Golden Dawn, Paul Foster Case), built from the text's twelve diagonal boundaries.",
+  "sources": [
+   {
+    "work": "Sefer Yetzirah (Gra-Ari recension as numbered in Kaplan, Sefer Yetzirah: The Book of Creation, 1990)",
+    "locator": "1:13; 4:3; 5:2",
+    "access": "recall"
+   }
+  ],
+  "relations": [
+   {
+    "type": "contains",
+    "target": "sy_doubles",
+    "note": "the seven doubles are the six sides and the centre"
+   }
+  ]
+ }
+]

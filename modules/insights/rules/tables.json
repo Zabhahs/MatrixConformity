@@ -1,0 +1,361 @@
+{
+ "pas_pole_name": {
+  "E": "Externalizer",
+  "I": "Internalizer",
+  "R": "Regulated (Rigid)",
+  "F": "Flexible",
+  "A": "role-Adaptive (Acceptable)",
+  "U": "role-Uniform (Unacceptable)"
+ },
+ "pas_prim": {
+  "E": "perceptual, active and more interested in doing than in thinking. Experience is real 'out there'; you seek your main satisfactions in relationships and expect the people around you to respond in kind. Work with ideas, being self-sufficient and holding back activity cost you effort",
+  "I": "ideational and self-contained. Ideas are real to you, you think before you act, and your feelings are directed inward and closely guarded. You seek your main satisfactions in the privacy of your own experience; the source names passivity, withdrawal and relating on a genuinely interpersonal basis as your work",
+  "R": "focused on a limited number of well-defined stimuli. You concentrate, are not easily distracted except when a routine has to change, and learn procedures quickly, often by rote. The same insulation that protects your focus narrows your awareness of other people's feelings",
+  "F": "aware of a wide range of stimuli at once. You sense the atmosphere of a situation, grasp subtleties and work from impressions; you need to understand the purpose of a task before you can do it, concentration costs effort, and you are easily hurt",
+  "A": "role-adaptive: you shift roles quickly and appropriately and make a favourable first impression whether or not you feel involved. Your main problem is the expectation that impression creates, which you then have to live up to",
+  "U": "role-uniform: you carry a few well-learned roles into every situation, appropriate or not. First impressions often go against you, so you limit the range of your encounters, and you tend to be accepted later for a specific, non-social skill"
+ },
+ "pas_comp_look": {
+  "E": "a primitive Externalizer who learned, under pressure, to be more passive, self-sufficient and aware of your own thinking. You look like an Internalizer, with an intensity the natural Internalizer does not have",
+  "I": "a primitive Internalizer who learned to be active, perceptually alert and related to others. You look extraverted, but the 'driven, Type-A' kind, not the 'natural, relaxed' one",
+  "R": "a primitive Regulated person who learned to see relationships and nuance. You look flexible, with the tension of an acquired style",
+  "F": "a primitive Flexible person who learned to restrict your reactivity and to deny your ability to see relationships. You look regulated, with the tension of an acquired style",
+  "A": "a primitive role-adaptive person who rejected your own role-playing skill by becoming less sensitive to social cues. You look role-uniform, with tension",
+  "U": "a primitive role-uniform person who made yourself sensitive to fine cues to become a better role-player. You look adaptable, with tension"
+ },
+ "pas_comp_do": {
+  "E": "After long stretches of solitary or ideational work, plan physical activity or company; that is your primitive mode and it is where the tension of the acquired style goes down.",
+  "I": "After social or high-activity stretches, keep protected time alone; that is your primitive mode and it is where the tension of the acquired style goes down.",
+  "R": "When nuance and ambiguity have filled a day, close it with a concrete, ordered task you can finish.",
+  "F": "When a day has been all procedure and focus, give yourself unstructured time with people, art or ideas.",
+  "A": "Notice the situations where you hold back from easy social performance, and ask whether the holding back still serves you.",
+  "U": "Notice how much effort reading the room costs you, and build recovery time after long social stretches."
+ },
+ "pas_cluster": {
+  "era": "externally involving, socially adept and non-empathic: active, dependent on people and activity for satisfaction, threatened by isolation and limited movement, quick to show feeling and slow to keep it",
+  "eru": "externally involving, socially inept and non-empathic: active, individualistic and non-conforming, involving on your own terms and ready to defy authority",
+  "efa": "externally involving, socially adept and empathic: a conscience makes you less self-centred, and some insight into your own sensuality keeps tension in the adjustment",
+  "efu": "externally involving, socially inept and empathic: sensitive to criticism and to subtle rejection, moody and negativistic toward authority; uncomfortable but not necessarily unproductive",
+  "ira": "externally non-involving, socially adept and non-empathic: you contain your individuality and inward focus through social skill, and you need someone or something that keeps you from withdrawing",
+  "iru": "externally non-involving, socially inept and non-empathic: more interested in things and procedures than in people, and insulated from social relationships",
+  "ifa": "externally non-involving, socially adept and relatively insightful: socially alert and responsible, loyal to constituted authority, passive but productive, protective of private emotion",
+  "ifu": "externally non-involving, socially inept and insightful: intellectual, individualistic and contemplative, preoccupied with internal events and often abstract"
+ },
+ "pas_cluster_do": {
+  "era": "Arrange your week so you are never long without movement and company; build one habit that holds a feeling past the moment (write it down that evening).",
+  "eru": "Pick the authorities you accept on purpose instead of defying them by reflex; take roles where independence is the job.",
+  "efa": "Use your empathy and social skill together in roles that need both (teaching, care, sales with long relationships); give the tension a regular outlet.",
+  "efu": "When you feel rejected, check the evidence with one trusted person before acting on it; choose work where output, not first impression, is judged.",
+  "ira": "Name the person or structure that keeps you engaged and make it explicit (a standing commitment, a regular collaborator).",
+  "iru": "Choose work with things, systems or procedures, and add one scheduled contact with people that does not depend on mood.",
+  "ifa": "Keep a place where private emotion is expressed (a journal, one confidant); your reliability makes it easy for others to forget you have it.",
+  "ifu": "Arrange practical support for daily life so your abstract work has room; ask one person to check in on you regularly."
+ },
+ "pas_mod_text": {
+  "ei.E": "As a primitive Externalizer you score well on Information only by having acquired internalized abilities as an adult: at the Contact level you added ideational awareness to an outward orientation",
+  "ei.I": "As a primitive Internalizer you score well on Information only by having become responsive to the events around you: at the Contact level you disciplined your ideational reactivity toward the environment",
+  "rf.R": "As a primitive Regulated person your Comprehension shows modification: at the Contact level you use mechanical and procedural skills appropriately and relevantly",
+  "rf.F": "As a primitive Flexible person your Comprehension shows modification: at the Contact level you acquired the practical, procedural control your primitive pattern lacks",
+  "au.A": "Your Object Assembly shows modification on A-U: dissatisfaction with your basic social adjustment led you to change it as an adult. The source reads this as anxiety about interpersonal relationships acting as a brake on behaviour, and the modified state as one you lack confidence in",
+  "au.U": "Your Object Assembly shows modification on A-U: dissatisfaction with your basic social adjustment led you to change it as an adult. The source reads this as anxiety about interpersonal relationships acting as a brake on behaviour, and the modified state as one you lack confidence in"
+ },
+ "ds_band_text": {
+  "very_low": "very low",
+  "low": "low",
+  "moderate": "moderate",
+  "high": "high",
+  "very_high": "very high"
+ },
+ "aa_anima_stage": {
+  "1": "Eve: purely instinctual and biological relatedness",
+  "2": "Helen: the romantic and aesthetic level, still carrying sexual elements",
+  "3": "Mary: love raised to spiritual devotion",
+  "4": "Sophia: wisdom that goes beyond even the most holy and pure"
+ },
+ "aa_animus_stage": {
+  "1": "the man of physical power: the personification of mere physical power",
+  "2": "the man of action (also the romantic man): initiative and the capacity for planned action",
+  "3": "the man of the word: the professor, the clergyman, the orator",
+  "4": "the man of meaning: a mediator of spiritual experience through which life takes on new meaning"
+ },
+ "aa_stage_next": {
+  "1": "2",
+  "2": "3",
+  "3": "4",
+  "4": "4"
+ },
+ "aa_anima_stage_symbols": {
+  "1": [
+   "anima_figure"
+  ],
+  "2": [
+   "anima_figure",
+   "cw_sleeping_venus"
+  ],
+  "3": [
+   "anima_figure",
+   "dante_beatrice"
+  ],
+  "4": [
+   "anima_figure",
+   "dante_beatrice",
+   "cw_virgo_lucifera",
+   "rebis"
+  ]
+ },
+ "aa_animus_stage_symbols": {
+  "1": [
+   "animus_figure"
+  ],
+  "2": [
+   "animus_figure"
+  ],
+  "3": [
+   "animus_figure",
+   "dante_virgil"
+  ],
+  "4": [
+   "animus_figure",
+   "dante_bernard",
+   "rebis"
+  ]
+ },
+ "aa_stage_do": {
+  "1": "Notice where the figure shows up as pure attraction or physical force (in dreams, crushes, heroes), and write down what it wants from you.",
+  "2": "Look at the romantic or heroic images you are drawn to; ask which quality in them you have not yet lived yourself.",
+  "3": "Give the figure a form of devotion or a voice (a practice, a teacher, a text you study) and check that it is yours and not borrowed.",
+  "4": "Use the figure as a guide in decisions: before a choice, ask what meaning, not what feeling, it carries."
+ },
+ "sltdi_mode": {
+  "IS": "introverted sensation",
+  "ES": "extraverted sensation",
+  "IN": "introverted intuition",
+  "EN": "extraverted intuition",
+  "IT": "introverted thinking",
+  "ET": "extraverted thinking",
+  "IF": "introverted feeling",
+  "EF": "extraverted feeling"
+ },
+ "sltdi_mode_do": {
+  "IS": "Spend ten minutes a day noting bodily sensations and remembered detail without interpreting them.",
+  "ES": "Do one thing a day through the senses alone: cook, walk, handle materials, without a goal.",
+  "IN": "Keep a notebook of hunches and images and look back at it after a month for patterns.",
+  "EN": "Brainstorm possibilities for a real situation with someone, without choosing one.",
+  "IT": "Write out the reasoning behind one decision a week, step by step, for yourself.",
+  "ET": "Organise one external task with a plan, criteria and a deadline, and hold to them.",
+  "IF": "Name, each evening, what you valued and what you did not in the day, in your own words.",
+  "EF": "Tell someone, in words, how their action affected you, the same day it happened."
+ },
+ "lord_symbols": {
+  "Sun": [
+   "sol",
+   "metal_gold",
+   "dante_heaven_sun"
+  ],
+  "Moon": [
+   "luna",
+   "metal_silver",
+   "dante_heaven_moon"
+  ],
+  "Mars": [
+   "planet_mars",
+   "metal_iron",
+   "dante_heaven_mars"
+  ],
+  "Mercury": [
+   "planet_mercury",
+   "metal_quicksilver",
+   "mercurius",
+   "dante_heaven_mercury"
+  ],
+  "Jupiter": [
+   "planet_jupiter",
+   "metal_tin",
+   "dante_heaven_jupiter"
+  ],
+  "Venus": [
+   "planet_venus",
+   "metal_copper",
+   "cw_sleeping_venus",
+   "dante_heaven_venus"
+  ],
+  "Saturn": [
+   "planet_saturn",
+   "metal_lead",
+   "senex",
+   "nigredo",
+   "dante_heaven_saturn"
+  ],
+  "Rahu": [],
+  "Ketu": []
+ },
+ "ad_symbols": {
+  "Sun": [
+   "metal_gold",
+   "dante_heaven_sun"
+  ],
+  "Moon": [
+   "metal_silver",
+   "dante_heaven_moon"
+  ],
+  "Mars": [
+   "metal_iron",
+   "dante_heaven_mars"
+  ],
+  "Mercury": [
+   "metal_quicksilver",
+   "dante_heaven_mercury"
+  ],
+  "Jupiter": [
+   "metal_tin",
+   "dante_heaven_jupiter"
+  ],
+  "Venus": [
+   "metal_copper",
+   "cauda_pavonis",
+   "dante_heaven_venus"
+  ],
+  "Saturn": [
+   "metal_lead",
+   "dante_heaven_saturn"
+  ],
+  "Rahu": [],
+  "Ketu": []
+ },
+ "lord_text": {
+  "Sun": "gold and the sun: in the lexicon, consciousness and its dominant",
+  "Moon": "silver and the moon: in the lexicon, the unconscious, night and the changing",
+  "Mars": "iron: in the lexicon, the hard, martial metal, red with rust",
+  "Mercury": "quicksilver and Mercurius: in the lexicon, the volatile, dual spirit of the work",
+  "Jupiter": "tin: in the lexicon, the second step of the ladder of the planets",
+  "Venus": "copper and the greening: in the lexicon, the metal under which the peacock flask stands",
+  "Saturn": "lead and the senex: in the lexicon, limitation, melancholy, order and time, the base metal from which transmutation starts",
+  "Rahu": "the north lunar node, to which the lexicon binds no metal",
+  "Ketu": "the south lunar node, to which the lexicon binds no metal"
+ },
+ "sade_symbols": {
+  "rising (12th)": [
+   "nigredo",
+   "planet_saturn",
+   "metal_lead",
+   "senex"
+  ],
+  "peak (1st)": [
+   "nigredo",
+   "putrefactio",
+   "mortificatio",
+   "planet_saturn",
+   "metal_lead"
+  ],
+  "setting (2nd)": [
+   "albedo",
+   "planet_saturn",
+   "metal_lead"
+  ]
+ },
+ "sade_text": {
+  "rising (12th)": "Saturn in the twelfth sign from your natal Moon: the first of three phases. The lexicon binds it to the nigredo, the blackening in which the starting matter is dissolved",
+  "peak (1st)": "Saturn in your Moon's own sign: the middle phase. The lexicon binds it to the nigredo, putrefactio and mortificatio, which Edinger reads as the death of an old attitude, 'the most negative and the most necessary operation'",
+  "setting (2nd)": "Saturn in the second sign from your natal Moon: the last phase. The lexicon binds it to the albedo, the whitening, the first light after the blackening"
+ },
+ "sade_do": {
+  "rising (12th)": "Write down which commitments, habits or attitudes you already feel are ending; the phase is about letting them dissolve, not defending them.",
+  "peak (1st)": "Name one old attitude or position you are done with and let it go on purpose (close the project, end the arrangement, say the sentence).",
+  "setting (2nd)": "List what survived the last years and is still yours; build on that, not on what dissolved."
+ },
+ "figure_text": {
+  "anima": "the anima, the feminine contrasexual figure",
+  "animus": "the animus, the masculine contrasexual figure",
+  "both": "both contrasexual figures, with neither decided"
+ },
+ "feed_text": {
+  "pas.contact": "PAS Contact level stability",
+  "pas.compensation": "PAS compensation",
+  "pas.digit_symbol": "PAS Digit Symbol",
+  "pas.regression": "PAS regression toward the Primitive",
+  "soir.behavior": "SOI-R Behavior",
+  "soir.desire_behavior_gap": "SOI-R behaviour against desire",
+  "raadsr.social_relatedness": "RAADS-R Social Relatedness",
+  "raadsr.sensory_motor": "RAADS-R Sensory Motor",
+  "qcae.contagion_vs_perspective": "QCAE contagion against perspective taking",
+  "anima_animus.projection": "anima/animus projection",
+  "anima_animus.stage": "anima/animus stage",
+  "jyotish.dasha": "the running dasha",
+  "jyotish.sade_sati": "the Sade Sati phase"
+ },
+ "pas_opposite": {
+  "E": "I",
+  "I": "E",
+  "R": "F",
+  "F": "R",
+  "A": "U",
+  "U": "A"
+ },
+ "pas_uncomp_do": {
+  "E": "Practise one Internalizer habit for a month where little is at stake: fifteen minutes of planning in writing before you act on anything that matters.",
+  "I": "Practise one Externalizer habit for a month where little is at stake: one unplanned contact with a person or an event each day.",
+  "R": "Practise one Flexible habit for a month: before deciding, list three readings of the situation instead of one.",
+  "F": "Practise one Regulated habit for a month: one fixed routine (same time, same steps) for a task you usually improvise.",
+  "A": "Practise one role-uniform discipline for a month: keep the same manner with everyone in one setting and see what it costs and what it gives.",
+  "U": "Practise one role-adaptive habit for a month: before a meeting, decide which role the setting asks of you and rehearse its opening."
+ },
+ "bl_dsm_text": {
+  "1": "frantic efforts to avoid real or imagined abandonment",
+  "2": "unstable, intense relationships that swing between idealising and devaluing",
+  "3": "an unstable self-image or sense of self",
+  "4": "impulsivity in at least two self-damaging areas",
+  "5": "recurrent suicidal behaviour, gestures or threats, or self-harm",
+  "6": "mood that reacts sharply and swings for hours at a time",
+  "7": "chronic emptiness",
+  "8": "intense anger or difficulty controlling it",
+  "9": "stress-related paranoid thinking or dissociation"
+ },
+ "bl_dsm_do": {
+  "1": "When the fear of being left rises, write down what actually happened in the last hour before you act on it (call, text, plead, leave first).",
+  "2": "For each person you are close to, write one sentence that holds both their good and their bad side; reread it when you swing to one pole.",
+  "3": "Write five things about yourself that have stayed true for ten years; go back to the list when your sense of who you are slides.",
+  "4": "Pick the one area where impulses cost you most (money, sex, substances, driving, food) and put a fixed one-day delay on decisions in it.",
+  "5": "Tell one person you trust about the self-harm or the urges, and agree with them what you will do the next time they come.",
+  "6": "Track mood three times a day for four weeks; the record shows what sets the swings off.",
+  "7": "List the times in the last month the emptiness lifted and what you were doing then; do more of exactly that.",
+  "8": "Name your anger's three most common triggers and decide in advance what you do in the first five minutes after each.",
+  "9": "Note when you feel unreal or suspicious and what stress came just before; reduce that stress first."
+ },
+ "bl_state_text": {
+  "anxiety": "anxiety",
+  "narcissistic": "the narcissistic state",
+  "ptsd": "PTSD",
+  "cptsd": "Complex PTSD",
+  "depressive": "the depressive state",
+  "dissociative": "the dissociative state",
+  "autistic_overlap": "autistic overlap"
+ },
+ "bl_state_do": {
+  "anxiety": "Work on the anxiety first: it is the state most of your borderline picture is read through.",
+  "narcissistic": "Look at where admiration and status regulate how you feel about yourself; that is the state your composite leans on.",
+  "ptsd": "Trauma-focused work (EMDR, prolonged exposure or CPT) targets the state that weighs most in your composite.",
+  "cptsd": "Trauma work that also covers affect regulation and relationships (phase-based CPTSD treatment) fits the state that weighs most.",
+  "depressive": "Treat the depressive state as the first target: it weighs most in your composite.",
+  "dissociative": "Keep a grounding routine (five senses, cold water, naming the room) for the moments you drift; dissociation weighs most in your composite.",
+  "autistic_overlap": "Read your RAADS-R insights alongside this: autistic traits weigh most among the related states and can account for what looks like relational instability."
+ },
+ "dhaiya_text": {
+  "dhaiya (4th)": "Saturn in the fourth sign from your natal Moon: home, mother, inner security and property are under Saturn's weight",
+  "dhaiya (8th)": "Saturn in the eighth sign from your natal Moon: hidden matters, shared resources, crises and transformation are under Saturn's weight"
+ },
+ "sade_phase_name": {
+  "rising (12th)": "the rising phase",
+  "peak (1st)": "the peak phase",
+  "setting (2nd)": "the setting phase"
+ },
+ "dhaiya_name": {
+  "dhaiya (4th)": "the Dhaiya of the fourth sign",
+  "dhaiya (8th)": "the Dhaiya of the eighth sign"
+ },
+ "qcae_strength": {
+  "strongly agree": "strongly",
+  "slightly agree": "clearly",
+  "slightly disagree": "only weakly",
+  "strongly disagree": "hardly at all"
+ }
+}

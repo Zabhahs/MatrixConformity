@@ -1,0 +1,4928 @@
+{
+ "about": "Overlap registry. `decision` (undecided | ask_once | ask_both) and `canonical` (index of the member asked under ask_once) are set from the overlap council's rulings; `status` dropped marks a group that is not compared; `ask_once` holds the wording asked, its response format and mapping rule; `council` holds the three verdicts, gaps, rank and the ruling's reason. See docs/modules/consistency.md.",
+ "overlaps": [
+  {
+   "id": "qcae7-raadsr68",
+   "construct": "detecting_said_vs_meant",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "7"
+    },
+    {
+     "exam": "raadsr",
+     "item": "68"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Both state the ability to tell when someone says one thing but means another; wording differs only in 'pick up quickly' vs 'tell'.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "ask_once": {
+    "wording": "I can tell when someone says one thing but means something else.",
+    "response_format": "Part A: Strongly disagree / Slightly disagree / Slightly agree / Strongly agree (QCAE 1-4). Part B: 'Was this true of you before you were 16?' Yes / No.",
+    "mapping_rule": "QCAE 7 = A (1-4, forward). RAADS-R 68 (normative 0/1/2/3): now = A >= 3, young = B Yes; now and young -> now_and_young (0), now only -> only_now (1), young only -> only_young (2), neither -> never (3).",
+    "split": true
+   },
+   "council": {
+    "verdicts": {
+     "psychometric": "merge-with-split-response",
+     "linguistic": "merge-with-split-response",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.2,
+     "linguistic": 0.2,
+     "construct": 0.15,
+     "mean": 0.183
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.3,
+     "construct": 0.45,
+     "mean": 0.383
+    },
+    "member_ranks": {
+     "psychometric": 8,
+     "linguistic": 3,
+     "construct": 4
+    },
+    "rank": 4,
+    "ruling": "keep-both",
+    "reason": "Two of three for merge-with-split-response (dissent: construct, keep-both). The construct member's dissent names a concrete downstream loss that the majority did not address: one shared answer would sit in both QCAE Cognitive and RAADS-R Social Relatedness, the two scores that the sourced cross-check (qcae_cognitive-raadsr_social_relatedness), the clarity pair qcae.cognitive / raadsr.social_relatedness (modules/visualizer/maps/clarity.json:1498-1500) and the insights cross rules (modules/insights/rules/cross.json: 'two separate instruments point the same way', 'the cross-check fails', camouflaging) read as independent. The psychometric member noted the shared answer in the cross-check but gave no remedy; the linguistic member did not mention it. The split response does answer the dissent's other point (the period is kept). Ruling: keep both (ask_both). The split-response merge is left open for the owner, with the fallback wording below.",
+    "open": "merge offered to the owner; ask_once holds the fallback wording"
+   }
+  },
+  {
+   "id": "qcae8-raadsr44",
+   "construct": "detecting_interest_or_boredom",
+   "relation": "opposite pole",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "8"
+    },
+    {
+     "exam": "raadsr",
+     "item": "44",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Same statement about telling whether someone is interested or bored with what I am saying; RAADS-R 44 is its negation ('cannot tell').",
+   "decision": "ask_both",
+   "canonical": 0,
+   "ask_once": {
+    "wording": "I can tell whether someone is interested in, or bored by, what I am saying.",
+    "response_format": "Part A: Strongly disagree / Slightly disagree / Slightly agree / Strongly agree (QCAE 1-4). Part B: 'Was this true of you before you were 16?' Yes / No.",
+    "mapping_rule": "QCAE 8 = A (1-4, forward). RAADS-R 44 (symptom 3/2/1/0, stated in the negative): now = A <= 2, young = B No; now and young -> now_and_young (3), now only -> only_now (2), young only -> only_young (1), neither -> never (0).",
+    "split": true
+   },
+   "council": {
+    "verdicts": {
+     "psychometric": "merge-with-split-response",
+     "linguistic": "merge-with-split-response",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.4,
+     "construct": 0.25,
+     "mean": 0.317
+    },
+    "semantic_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.35,
+     "construct": 0.5,
+     "mean": 0.45
+    },
+    "member_ranks": {
+     "psychometric": 9,
+     "linguistic": 5,
+     "construct": 9
+    },
+    "rank": 6,
+    "ruling": "keep-both",
+    "reason": "Two of three for merge-with-split-response (dissent: construct, keep-both). The construct member's dissent names a concrete downstream loss that the majority did not address: one shared answer would sit in both QCAE Cognitive and RAADS-R Social Relatedness, the two scores that the sourced cross-check (qcae_cognitive-raadsr_social_relatedness), the clarity pair qcae.cognitive / raadsr.social_relatedness (modules/visualizer/maps/clarity.json:1498-1500) and the insights cross rules (modules/insights/rules/cross.json: 'two separate instruments point the same way', 'the cross-check fails', camouflaging) read as independent. The psychometric member noted the shared answer in the cross-check but gave no remedy; the linguistic member did not mention it. The split response does answer the dissent's other point (the period is kept). Ruling: keep both (ask_both). The split-response merge is left open for the owner, with the fallback wording below.",
+    "open": "merge offered to the owner; ask_once holds the fallback wording"
+   }
+  },
+  {
+   "id": "qcae19-raadsr6",
+   "construct": "putting_self_in_others_shoes",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "19"
+    },
+    {
+     "exam": "raadsr",
+     "item": "6"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Both state the ability to put oneself in other people's shoes.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "ask_once": {
+    "wording": "I can \"put myself in other people's shoes\" (imagine how things look from their point of view).",
+    "response_format": "Part A: Strongly disagree / Slightly disagree / Slightly agree / Strongly agree (QCAE 1-4). Part B: 'Was this true of you before you were 16?' Yes / No.",
+    "mapping_rule": "QCAE 19 = A (1-4, forward). RAADS-R 6 (normative 0/1/2/3): now = A >= 3, young = B Yes; options as for qcae7-raadsr68.",
+    "split": true
+   },
+   "council": {
+    "verdicts": {
+     "psychometric": "merge-with-split-response",
+     "linguistic": "merge-with-split-response",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.25,
+     "linguistic": 0.2,
+     "construct": 0.15,
+     "mean": 0.2
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.3,
+     "construct": 0.45,
+     "mean": 0.367
+    },
+    "member_ranks": {
+     "psychometric": 7,
+     "linguistic": 4,
+     "construct": 5
+    },
+    "rank": 5,
+    "ruling": "keep-both",
+    "reason": "Two of three for merge-with-split-response (dissent: construct, keep-both). The construct member's dissent names a concrete downstream loss that the majority did not address: one shared answer would sit in both QCAE Cognitive and RAADS-R Social Relatedness, the two scores that the sourced cross-check (qcae_cognitive-raadsr_social_relatedness), the clarity pair qcae.cognitive / raadsr.social_relatedness (modules/visualizer/maps/clarity.json:1498-1500) and the insights cross rules (modules/insights/rules/cross.json: 'two separate instruments point the same way', 'the cross-check fails', camouflaging) read as independent. The psychometric member noted the shared answer in the cross-check but gave no remedy; the linguistic member did not mention it. The split response does answer the dissent's other point (the period is kept). Ruling: keep both (ask_both). The split-response merge is left open for the owner, with the fallback wording below.",
+    "open": "merge offered to the owner; ask_once holds the fallback wording"
+   }
+  },
+  {
+   "id": "qcae17-raadsr6",
+   "construct": "putting_self_in_others_shoes",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "17"
+    },
+    {
+     "exam": "raadsr",
+     "item": "6",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "QCAE 17 states difficulty seeing things from the other person's point of view; RAADS-R 6 states the ability to put oneself in other people's shoes.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.65,
+     "construct": 0.45,
+     "mean": 0.55
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.45,
+     "construct": 0.55,
+     "mean": 0.517
+    },
+    "member_ranks": {
+     "psychometric": 73,
+     "linguistic": 40,
+     "construct": 48
+    },
+    "rank": 54,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. 'Sometimes find it difficult' and 'can put myself in shoes' are both true of many people, so they are not logical opposites. QCAE 17 is the only reverse-keyed Online Simulation item and controls acquiescence there.",
+    "relation_corrected": {
+     "from": "opposite pole",
+     "to": "same construct",
+     "why": "All three: 'sometimes find it difficult' does not negate 'can put myself in other people's shoes' (linguistic: 'the relation is same construct, not opposite pole')."
+    }
+   }
+  },
+  {
+   "id": "qcae19-raadsr15",
+   "construct": "putting_self_in_others_shoes",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "19"
+    },
+    {
+     "exam": "raadsr",
+     "item": "15",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "QCAE 19: easy to put myself in somebody else's shoes; RAADS-R 15: cannot imagine what it would be like to be someone else. Same construct, opposite direction.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.5,
+     "mean": 0.617
+    },
+    "semantic_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.55,
+     "construct": 0.65,
+     "mean": 0.6
+    },
+    "member_ranks": {
+     "psychometric": 91,
+     "linguistic": 58,
+     "construct": 83
+    },
+    "rank": 82,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 15 is scored in Language (cut 4), not Social Relatedness. 'Cannot imagine what it would be like to be someone else' asks about imaginative identification; QCAE 19 asks about the ease of taking a perspective. The negated 'cannot' and the 'easy' stem are asymmetric."
+   }
+  },
+  {
+   "id": "qcae26-raadsr38",
+   "construct": "involvement_with_film_characters",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "26"
+    },
+    {
+     "exam": "raadsr",
+     "item": "38",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "QCAE 26: deeply involved with the feelings of a character in a film, play or novel; RAADS-R 38: do not connect with characters in movies and cannot feel what they feel.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.65,
+     "construct": 0.45,
+     "mean": 0.55
+    },
+    "semantic_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.4,
+     "construct": 0.6,
+     "mean": 0.5
+    },
+    "member_ranks": {
+     "psychometric": 66,
+     "linguistic": 29,
+     "construct": 78
+    },
+    "rank": 59,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE covers film, play or novel and says 'often deeply involved'; RAADS-R covers movies and is double-barrelled ('do not connect and cannot feel'). Disagreeing with 'often deeply involved' does not entail 'cannot feel'. The items sit in Peripheral Responsivity (affective) and Social Relatedness.",
+    "relation_corrected": {
+     "from": "opposite pole",
+     "to": "same construct",
+     "why": "Psychometric and linguistic: disagreeing with 'often deeply involved' does not entail 'do not connect and cannot feel'."
+    }
+   }
+  },
+  {
+   "id": "qcae24-raadsr38",
+   "construct": "involvement_with_film_characters",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "24"
+    },
+    {
+     "exam": "raadsr",
+     "item": "38"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Both describe emotional detachment from film characters, same direction.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.6,
+     "construct": 0.5,
+     "mean": 0.55
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.65,
+     "mean": 0.517
+    },
+    "member_ranks": {
+     "psychometric": 55,
+     "linguistic": 30,
+     "construct": 84
+    },
+    "rank": 57,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Same direction, but 'usually stay detached' (a habit, possibly chosen) differs from 'cannot feel' (an incapacity). QCAE 24 is reverse-keyed Peripheral Responsivity; RAADS-R 38 is a Social Relatedness symptom item with onset period."
+   }
+  },
+  {
+   "id": "qcae4-raadsr25",
+   "construct": "understanding_others_feelings",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "4"
+    },
+    {
+     "exam": "raadsr",
+     "item": "25",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "QCAE 4: good at predicting how someone will feel; RAADS-R 25: difficult to understand how other people are feeling. Same construct, opposite direction.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.65,
+     "construct": 0.55,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.45,
+     "construct": 0.55,
+     "mean": 0.517
+    },
+    "member_ranks": {
+     "psychometric": 84,
+     "linguistic": 41,
+     "construct": 66
+    },
+    "rank": 65,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 4 is about predicting someone's future feeling; RAADS-R 25 is about reading feelings online during talk. They also differ in polarity ('good at' against 'difficult') and in period."
+   }
+  },
+  {
+   "id": "qcae27-raadsr25",
+   "construct": "understanding_others_feelings",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "27"
+    },
+    {
+     "exam": "raadsr",
+     "item": "25"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Both state difficulty understanding other people's feelings (why things upset people / how people are feeling), same direction.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.6,
+     "construct": 0.5,
+     "mean": 0.6
+    },
+    "semantic_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.5,
+     "construct": 0.7,
+     "mean": 0.617
+    },
+    "member_ranks": {
+     "psychometric": 89,
+     "linguistic": 42,
+     "construct": 88
+    },
+    "rank": 76,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 27 is a reverse-keyed Peripheral Responsivity (affective) item about finding others' upset disproportionate. RAADS-R 25 is about reading feelings during talk, a cognitive and social-relatedness reading."
+   }
+  },
+  {
+   "id": "qcae6-raadsr28",
+   "construct": "recognising_embarrassment",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "6"
+    },
+    {
+     "exam": "raadsr",
+     "item": "28",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "QCAE 6: quick to spot someone feeling awkward or uncomfortable; RAADS-R 28: very difficult to understand when someone is embarrassed or jealous.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.55,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.45,
+     "construct": 0.55,
+     "mean": 0.5
+    },
+    "member_ranks": {
+     "psychometric": 74,
+     "linguistic": 45,
+     "construct": 67
+    },
+    "rank": 63,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 6 is about spotting awkwardness in a group quickly; RAADS-R 28 is about understanding embarrassment or jealousy (self-conscious and social emotions) in general. The polarity and the target emotions differ."
+   }
+  },
+  {
+   "id": "qcae2-raadsr45",
+   "construct": "reading_nonverbal_emotion",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "2"
+    },
+    {
+     "exam": "raadsr",
+     "item": "45",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "QCAE 2: can tell if someone is masking their true emotion; RAADS-R 45: hard to read someone's face, hand and body movements.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.75,
+     "linguistic": 0.75,
+     "construct": 0.65,
+     "mean": 0.717
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.5,
+     "construct": 0.6,
+     "mean": 0.55
+    },
+    "member_ranks": {
+     "psychometric": 85,
+     "linguistic": 59,
+     "construct": 79
+    },
+    "rank": 79,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 2 is about detecting a masked emotion (inference beyond the cues); RAADS-R 45 is about decoding face, hand and body cues while someone talks. The cue level differs from the inference level, and the polarity is opposite."
+   }
+  },
+  {
+   "id": "qcae9-raadsr60",
+   "construct": "conversational_turn_taking",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "9"
+    },
+    {
+     "exam": "raadsr",
+     "item": "60",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "QCAE 9: can tell if someone wants to enter a conversation; RAADS-R 60: hard to tell when it is my turn to talk or to listen.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.7,
+     "construct": 0.6,
+     "mean": 0.667
+    },
+    "semantic_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.45,
+     "construct": 0.6,
+     "mean": 0.517
+    },
+    "member_ranks": {
+     "psychometric": 81,
+     "linguistic": 46,
+     "construct": 75
+    },
+    "rank": 71,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 9 is about another person's bid to enter a conversation; RAADS-R 60 is about one's own turn-taking in a dyad. Each reads a different pragmatic signal."
+   }
+  },
+  {
+   "id": "qcae3-raadsr3",
+   "construct": "sensing_social_intrusion",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "3"
+    },
+    {
+     "exam": "raadsr",
+     "item": "3",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "QCAE 3: can sense if I am intruding without being told; RAADS-R 3: often surprised when others tell me I have been rude.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "drop-overlap",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.8,
+     "linguistic": 0.8,
+     "construct": 0.75,
+     "mean": 0.783
+    },
+    "semantic_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.55,
+     "construct": 0.65,
+     "mean": 0.633
+    },
+    "member_ranks": {
+     "psychometric": 97,
+     "linguistic": 82,
+     "construct": 86
+    },
+    "rank": 92,
+    "ruling": "keep-both",
+    "reason": "Two of three for keep-both (dissent: psychometric, drop-overlap). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Sensing that one is intruding (self-monitoring without feedback) is not the same as being surprised by feedback about rudeness, which is often about content. The two items do not ask the same thing."
+   }
+  },
+  {
+   "id": "qcae10-raadsr37",
+   "construct": "being_understanding",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "10"
+    },
+    {
+     "exam": "raadsr",
+     "item": "37"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "QCAE 10: others tell me I am good at understanding how they feel and think; RAADS-R 37: I am an understanding type of person.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.6,
+     "mean": 0.65
+    },
+    "semantic_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.45,
+     "construct": 0.6,
+     "mean": 0.517
+    },
+    "member_ranks": {
+     "psychometric": 75,
+     "linguistic": 47,
+     "construct": 76
+    },
+    "rank": 68,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 10 is others' report that I understand their feelings and thoughts; RAADS-R 37 is a trait self-label, and 'understanding' is ambiguous between comprehending and tolerant. One is a reputation report, the other a self-description."
+   }
+  },
+  {
+   "id": "qcae29-raadsr37",
+   "construct": "being_understanding",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "29"
+    },
+    {
+     "exam": "raadsr",
+     "item": "37"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "QCAE 29: friends say I am very understanding; RAADS-R 37: I am an understanding type of person.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.75,
+     "construct": 0.55,
+     "mean": 0.65
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.5,
+     "construct": 0.65,
+     "mean": 0.567
+    },
+    "member_ranks": {
+     "psychometric": 83,
+     "linguistic": 60,
+     "construct": 85
+    },
+    "rank": 80,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 29 is double-barrelled (friends confide in me, and they say I am understanding) and is scored in Proximal Responsivity (affective). RAADS-R 37 is a normative Social Relatedness trait label."
+   }
+  },
+  {
+   "id": "qcae29-raadsr48",
+   "construct": "responding_to_others_problems",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "29"
+    },
+    {
+     "exam": "raadsr",
+     "item": "48"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Both concern other people bringing their personal problems to the subject and the subject's response.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.75,
+     "construct": 0.6,
+     "mean": 0.683
+    },
+    "semantic_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.5,
+     "construct": 0.65,
+     "mean": 0.583
+    },
+    "member_ranks": {
+     "psychometric": 87,
+     "linguistic": 61,
+     "construct": 87
+    },
+    "rank": 84,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 29 is about others bringing problems to me; RAADS-R 48 is about my effort to help when they do. They are related prosocial items but not the same response."
+   }
+  },
+  {
+   "id": "raadsr1-37-53",
+   "construct": "being_understanding",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "1"
+    },
+    {
+     "exam": "raadsr",
+     "item": "37"
+    },
+    {
+     "exam": "raadsr",
+     "item": "53"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Sympathetic person / understanding type of person / considered a compassionate type of person: three normative items on the same trait.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.45,
+     "construct": 0.4,
+     "mean": 0.45
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.3,
+     "construct": 0.3,
+     "mean": 0.317
+    },
+    "member_ranks": {
+     "psychometric": 27,
+     "linguistic": 19,
+     "construct": 13
+    },
+    "rank": 14,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Three normative Social Relatedness items with distinct adjectives: sympathetic (affective), understanding (cognitive or tolerant), and compassionate (affective, as a reputation: 'considered'). Deriving two removes 2 of the 17 normative items, which shifts the sheet's acquiescence balance and up to 6 points of SR (cut 31)."
+   }
+  },
+  {
+   "id": "raadsr6-15",
+   "construct": "putting_self_in_others_shoes",
+   "relation": "opposite pole",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "6"
+    },
+    {
+     "exam": "raadsr",
+     "item": "15",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "'Put myself in other people's shoes' vs 'cannot imagine what it would be like to be someone else'.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.7,
+     "construct": 0.5,
+     "mean": 0.6
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.55,
+     "construct": 0.55,
+     "mean": 0.55
+    },
+    "member_ranks": {
+     "psychometric": 90,
+     "linguistic": 85,
+     "construct": 80
+    },
+    "rank": 91,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. These cross subscales: Social Relatedness (normative) and Language (symptom, cut 4). A merge would move answer variance between subscales with separate cut points."
+   }
+  },
+  {
+   "id": "raadsr33-62",
+   "construct": "normal_speech_prosody",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "33"
+    },
+    {
+     "exam": "raadsr",
+     "item": "62"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Speak with a normal rhythm / usually speak in a normal tone.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.4,
+     "construct": 0.35,
+     "mean": 0.383
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.3,
+     "construct": 0.3,
+     "mean": 0.333
+    },
+    "member_ranks": {
+     "psychometric": 34,
+     "linguistic": 14,
+     "construct": 6
+    },
+    "rank": 12,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Rhythm and tone are different components of prosody. These are the only two normative Sensory Motor items; deriving one leaves Sensory Motor with a single reverse-worded item."
+   }
+  },
+  {
+   "id": "raadsr62-49",
+   "construct": "normal_speech_prosody",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "62"
+    },
+    {
+     "exam": "raadsr",
+     "item": "49",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Usually speak in a normal tone vs told I have an unusual voice (flat, monotone, childish, high-pitched).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.75,
+     "construct": 0.6,
+     "mean": 0.683
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.45,
+     "mean": 0.45
+    },
+    "member_ranks": {
+     "psychometric": 76,
+     "linguistic": 83,
+     "construct": 49
+    },
+    "rank": 73,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 62 is a self-judgement of tone; RAADS-R 49 is others' feedback about voice quality (flat, childish, high-pitched). The source of the report and the feature differ."
+   }
+  },
+  {
+   "id": "raadsr62-4",
+   "construct": "normal_speech_prosody",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "62"
+    },
+    {
+     "exam": "raadsr",
+     "item": "4",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Usually speak in a normal tone vs sometimes talk too loudly or too softly without being aware of it.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "drop-overlap",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.7,
+     "construct": 0.6,
+     "mean": 0.667
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.5,
+     "construct": 0.45,
+     "mean": 0.467
+    },
+    "member_ranks": {
+     "psychometric": 77,
+     "linguistic": 95,
+     "construct": 50
+    },
+    "rank": 77,
+    "ruling": "keep-both",
+    "reason": "Two of three for keep-both (dissent: linguistic, drop-overlap). The linguistic member's dissent (drop) names a concrete loss: 'usually normal tone' and 'sometimes too loud or soft, not aware of it' are compatible, so with the flip a consistent pair is flagged. The majority did not address it. Ruling: keep both, as the majority; the drop is left open for the owner."
+   }
+  },
+  {
+   "id": "raadsr36-57",
+   "construct": "pain_from_sound",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "36"
+    },
+    {
+     "exam": "raadsr",
+     "item": "57"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Sounds can be painful to my ears / have to cover my ears to block out painful noises.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.55,
+     "construct": 0.45,
+     "mean": 0.517
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.3,
+     "construct": 0.3,
+     "mean": 0.3
+    },
+    "member_ranks": {
+     "psychometric": 35,
+     "linguistic": 31,
+     "construct": 10
+    },
+    "rank": 25,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Same subscale and direction. RAADS-R 36 is the experience (pain from sound); RAADS-R 57 is the coping behaviour (covering ears) and adds examples. On Sensory Motor (cut 16) a derived item can move 3 points."
+   }
+  },
+  {
+   "id": "raadsr19-29",
+   "construct": "tactile_sensitivity",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "19"
+    },
+    {
+     "exam": "raadsr",
+     "item": "29"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Very sensitive to how clothes feel / ordinary textures feel very offensive on the skin.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.6,
+     "construct": 0.55,
+     "mean": 0.583
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.3,
+     "construct": 0.3,
+     "mean": 0.317
+    },
+    "member_ranks": {
+     "psychometric": 47,
+     "linguistic": 36,
+     "construct": 18
+    },
+    "rank": 33,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 19 is about clothes, with feel prioritised over look; RAADS-R 29 is about ordinary textures on the skin, compared with others ('do not bother others'). Both are tactile, but the content and the comparison differ."
+   }
+  },
+  {
+   "id": "raadsr34-46-71",
+   "construct": "fluctuating_sensory_intensity",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "34"
+    },
+    {
+     "exam": "raadsr",
+     "item": "46"
+    },
+    {
+     "exam": "raadsr",
+     "item": "71"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Each states that the same stimulus (sound, colour, texture, clothes, temperature) feels different at different times.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.4,
+     "mean": 0.433
+    },
+    "semantic_gap": {
+     "psychometric": 0.25,
+     "linguistic": 0.2,
+     "construct": 0.25,
+     "mean": 0.233
+    },
+    "member_ranks": {
+     "psychometric": 20,
+     "linguistic": 12,
+     "construct": 14
+    },
+    "rank": 9,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Near-identical idea (the same stimulus feels different) over three stimulus domains: sudden change in sound, colour or texture; clothes or temperature; loudness 'even though I know it has not changed' (with insight). Deriving two items can move Sensory Motor by up to 6 points against a cut of 16 (non-ASD mean 5.26)."
+   }
+  },
+  {
+   "id": "raadsr23-47",
+   "construct": "ease_meeting_people",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "23"
+    },
+    {
+     "exam": "raadsr",
+     "item": "47"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Meeting new people is usually easy / very comfortable with dating or being in social situations.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.65,
+     "construct": 0.6,
+     "mean": 0.617
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.4,
+     "construct": 0.4,
+     "mean": 0.4
+    },
+    "member_ranks": {
+     "psychometric": 48,
+     "linguistic": 62,
+     "construct": 42
+    },
+    "rank": 48,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 47 adds dating and social situations in general to 'meeting new people'. Both are normative Social Relatedness items."
+   }
+  },
+  {
+   "id": "raadsr26-21",
+   "construct": "group_conversation",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "26"
+    },
+    {
+     "exam": "raadsr",
+     "item": "21",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Like having a conversation with several people vs very intimidating to talk to more than one person at the same time.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.65,
+     "construct": 0.55,
+     "mean": 0.583
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.4,
+     "construct": 0.4,
+     "mean": 0.417
+    },
+    "member_ranks": {
+     "psychometric": 51,
+     "linguistic": 63,
+     "construct": 38
+    },
+    "rank": 47,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Normative against symptom wording within Social Relatedness, so this is an acquiescence-control pair. Liking group conversation and finding it intimidating can both be true, so they are not complements.",
+    "relation_corrected": {
+     "from": "opposite pole",
+     "to": "same construct",
+     "why": "All three: liking group conversation and finding it intimidating can both be true; the items are not complements."
+    }
+   }
+  },
+  {
+   "id": "raadsr26-72",
+   "construct": "enjoying_shared_conversation",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "26"
+    },
+    {
+     "exam": "raadsr",
+     "item": "72"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Conversation with several people around a dinner table / enjoy eating and talking with family and friends.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.6,
+     "construct": 0.55,
+     "mean": 0.583
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.4,
+     "construct": 0.4,
+     "mean": 0.417
+    },
+    "member_ranks": {
+     "psychometric": 56,
+     "linguistic": 55,
+     "construct": 39
+    },
+    "rank": 45,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 26 is about a group of several people in any setting; RAADS-R 72 is about family and friends, with eating. The intimacy level differs."
+   }
+  },
+  {
+   "id": "raadsr43-72",
+   "construct": "enjoying_shared_conversation",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "43"
+    },
+    {
+     "exam": "raadsr",
+     "item": "72"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Like to talk things over with friends / enjoy eating and talking with family and friends.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.55,
+     "construct": 0.55,
+     "mean": 0.567
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.35,
+     "construct": 0.35,
+     "mean": 0.367
+    },
+    "member_ranks": {
+     "psychometric": 49,
+     "linguistic": 43,
+     "construct": 26
+    },
+    "rank": 38,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 43 is about talking things over (disclosure) with friends; RAADS-R 72 is about shared meals with family and friends (companionship)."
+   }
+  },
+  {
+   "id": "raadsr11-77",
+   "construct": "valuing_close_relationships",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "11"
+    },
+    {
+     "exam": "raadsr",
+     "item": "77"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Miss best friends or family when apart / like to have close friends.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.6,
+     "construct": 0.6,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.35,
+     "construct": 0.35,
+     "mean": 0.367
+    },
+    "member_ranks": {
+     "psychometric": 60,
+     "linguistic": 48,
+     "construct": 31
+    },
+    "rank": 41,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 11 is about missing people when apart (attachment); RAADS-R 77 is about wanting close friends (affiliative motive)."
+   }
+  },
+  {
+   "id": "raadsr61-69",
+   "construct": "preference_for_solitude",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "61"
+    },
+    {
+     "exam": "raadsr",
+     "item": "69"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Considered a loner / like to be by myself as much as I can.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.65,
+     "construct": 0.6,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.4,
+     "construct": 0.35,
+     "mean": 0.383
+    },
+    "member_ranks": {
+     "psychometric": 52,
+     "linguistic": 64,
+     "construct": 32
+    },
+    "rank": 44,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 61 is reputation ('considered a loner by those who know me best'); RAADS-R 69 is preference ('like to be by myself'). The source of the report differs."
+   }
+  },
+  {
+   "id": "raadsr30-63",
+   "construct": "distress_at_change_in_routine",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "30"
+    },
+    {
+     "exam": "raadsr",
+     "item": "63"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Extremely upset when the way I like to do things is suddenly changed / small changes in routines upset me.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.5,
+     "construct": 0.45,
+     "mean": 0.483
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.2,
+     "construct": 0.25,
+     "mean": 0.25
+    },
+    "member_ranks": {
+     "psychometric": 28,
+     "linguistic": 15,
+     "construct": 11
+    },
+    "rank": 13,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 63 adds a preference for sameness and reactivity to 'small changes'; RAADS-R 30 is about sudden changes to one's own way of doing things. On Circumscribed Interests (cut 15) a derived item can move 3 points."
+   }
+  },
+  {
+   "id": "raadsr24-56",
+   "construct": "distress_at_interrupted_topic",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "24"
+    },
+    {
+     "exam": "raadsr",
+     "item": "56"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Highly confused when interrupted on a topic of interest / upset and confused if the other person changes the subject.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.6,
+     "construct": 0.55,
+     "mean": 0.567
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.35,
+     "construct": 0.3,
+     "mean": 0.333
+    },
+    "member_ranks": {
+     "psychometric": 44,
+     "linguistic": 49,
+     "construct": 19
+    },
+    "rank": 36,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 24 is about being interrupted on a special interest; RAADS-R 56 is about difficulty changing the subject, plus distress when the other person changes it."
+   }
+  },
+  {
+   "id": "raadsr32-50",
+   "construct": "compulsion_to_continue_topic",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "32"
+    },
+    {
+     "exam": "raadsr",
+     "item": "50"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Need to keep going until finished / a subject gets stuck and I have to talk about it.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.65,
+     "construct": 0.6,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.4,
+     "construct": 0.35,
+     "mean": 0.383
+    },
+    "member_ranks": {
+     "psychometric": 61,
+     "linguistic": 65,
+     "construct": 33
+    },
+    "rank": 51,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 32 is about conversational start and stop control; RAADS-R 50 is about a perseverative thought pushing speech regardless of the listener."
+   }
+  },
+  {
+   "id": "raadsr7-66",
+   "construct": "idiom_comprehension",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "7"
+    },
+    {
+     "exam": "raadsr",
+     "item": "66"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Each gives an idiom ('apple of my eye', 'wears his heart on his sleeve') that the subject does not understand.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.45,
+     "mean": 0.45
+    },
+    "semantic_gap": {
+     "psychometric": 0.2,
+     "linguistic": 0.15,
+     "construct": 0.2,
+     "mean": 0.183
+    },
+    "member_ranks": {
+     "psychometric": 29,
+     "linguistic": 9,
+     "construct": 40
+    },
+    "rank": 26,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Two idiom samples of the same comprehension construct. On Language the cut is 4 (alpha .789, the lowest), so one derived item can move up to 3 of the 4 points to the cut. The construct is nearly identical, but the scoring leverage is the highest in the sheet."
+   }
+  },
+  {
+   "id": "raadsr27-7",
+   "construct": "literal_interpretation",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "27"
+    },
+    {
+     "exam": "raadsr",
+     "item": "7"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Take things too literally / hard time figuring out what some phrases mean.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.6,
+     "construct": 0.6,
+     "mean": 0.617
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.3,
+     "construct": 0.3,
+     "mean": 0.317
+    },
+    "member_ranks": {
+     "psychometric": 80,
+     "linguistic": 37,
+     "construct": 62
+    },
+    "rank": 60,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 27 is general literalness with a consequence ('miss what people are trying to say'); RAADS-R 7 is a specific idiom. Both are in Language (cut 4)."
+   }
+  },
+  {
+   "id": "raadsr68-27",
+   "construct": "literal_interpretation",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "68"
+    },
+    {
+     "exam": "raadsr",
+     "item": "27",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Can tell when someone says one thing but means something else vs take things too literally and miss what people are trying to say.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.55,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.45,
+     "construct": 0.5,
+     "mean": 0.483
+    },
+    "member_ranks": {
+     "psychometric": 88,
+     "linguistic": 80,
+     "construct": 81
+    },
+    "rank": 89,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. These cross subscales: Social Relatedness (normative) and Language (symptom). Detecting insincerity or irony is not the same as literal interpretation."
+   }
+  },
+  {
+   "id": "raadsr44-45",
+   "construct": "reading_nonverbal_emotion",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "44"
+    },
+    {
+     "exam": "raadsr",
+     "item": "45"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Cannot tell if someone is interested or bored / hard to read face, hand and body movements.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.6,
+     "mean": 0.65
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.4,
+     "construct": 0.3,
+     "mean": 0.367
+    },
+    "member_ranks": {
+     "psychometric": 53,
+     "linguistic": 79,
+     "construct": 27
+    },
+    "rank": 52,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 44 is about inferring the listener's interest; RAADS-R 45 is about decoding nonverbal cues. One is an inference, the other cue reading."
+   }
+  },
+  {
+   "id": "raadsr25-28",
+   "construct": "understanding_others_feelings",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "25"
+    },
+    {
+     "exam": "raadsr",
+     "item": "28"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Difficult to understand how others are feeling / difficult to understand when someone is embarrassed or jealous.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.45,
+     "construct": 0.45,
+     "mean": 0.483
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.3,
+     "construct": 0.3,
+     "mean": 0.317
+    },
+    "member_ranks": {
+     "psychometric": 36,
+     "linguistic": 20,
+     "construct": 12
+    },
+    "rank": 21,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 25 is about feelings in general during talk; RAADS-R 28 is about the specific self-conscious and social emotions (embarrassment, jealousy)."
+   }
+  },
+  {
+   "id": "raadsr58-23",
+   "construct": "ease_meeting_people",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "58"
+    },
+    {
+     "exam": "raadsr",
+     "item": "23"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Can chat and make small talk / meeting new people is usually easy.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.65,
+     "construct": 0.6,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.4,
+     "construct": 0.5,
+     "mean": 0.45
+    },
+    "member_ranks": {
+     "psychometric": 86,
+     "linguistic": 66,
+     "construct": 82
+    },
+    "rank": 83,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. These cross subscales: RAADS-R 58 is Language (small talk, a pragmatic skill) and RAADS-R 23 is Social Relatedness (ease meeting new people). Both are normative."
+   }
+  },
+  {
+   "id": "raadsr5-64",
+   "construct": "social_know_how",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "5"
+    },
+    {
+     "exam": "raadsr",
+     "item": "64"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Often don't know how to act in social situations / how to make friends and socialize is a mystery.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.6,
+     "construct": 0.55,
+     "mean": 0.6
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.3,
+     "construct": 0.3,
+     "mean": 0.317
+    },
+    "member_ranks": {
+     "psychometric": 45,
+     "linguistic": 38,
+     "construct": 20
+    },
+    "rank": 34,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 5 is about acting in social situations ('often'); RAADS-R 64 is about making friends, framed as a 'mystery' (lack of knowledge)."
+   }
+  },
+  {
+   "id": "raadsr20-22-54",
+   "construct": "social_camouflaging",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "20"
+    },
+    {
+     "exam": "raadsr",
+     "item": "22"
+    },
+    {
+     "exam": "raadsr",
+     "item": "54"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Copy how people speak to appear normal / have to 'act normal' / follow rules that help me look normal.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.55,
+     "construct": 0.55,
+     "mean": 0.567
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.3,
+     "construct": 0.35,
+     "mean": 0.333
+    },
+    "member_ranks": {
+     "psychometric": 40,
+     "linguistic": 32,
+     "construct": 43
+    },
+    "rank": 37,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Three distinct camouflage strategies: imitation (20), pleasing others under obligation (22), and explicit rules (54). Each carries separate information."
+   }
+  },
+  {
+   "id": "raadsr18-48",
+   "construct": "responding_to_others_problems",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "18"
+    },
+    {
+     "exam": "raadsr",
+     "item": "48"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Understand when friends need comforting / try to be helpful when people tell me their problems.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.65,
+     "construct": 0.6,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.4,
+     "construct": 0.35,
+     "mean": 0.383
+    },
+    "member_ranks": {
+     "psychometric": 54,
+     "linguistic": 67,
+     "construct": 34
+    },
+    "rank": 49,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 18 is recognising a need for comfort (cognitive); RAADS-R 48 is the helping effort (behavioural)."
+   }
+  },
+  {
+   "id": "raadsr73-67",
+   "construct": "sensory_overload",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "73"
+    },
+    {
+     "exam": "raadsr",
+     "item": "67"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Can't tolerate disliked smells, textures, sounds or colours / anxious where there are many smells, textures, noises, lights.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.6,
+     "construct": 0.6,
+     "mean": 0.6
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.35,
+     "construct": 0.35,
+     "mean": 0.367
+    },
+    "member_ranks": {
+     "psychometric": 57,
+     "linguistic": 50,
+     "construct": 35
+    },
+    "rank": 43,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. RAADS-R 73 is intolerance of disliked single stimuli; RAADS-R 67 is anxiety or fear in multisensory environments."
+   }
+  },
+  {
+   "id": "qcae17-19",
+   "construct": "putting_self_in_others_shoes",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "19"
+    },
+    {
+     "exam": "qcae",
+     "item": "17",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Easy to put myself in somebody else's shoes vs difficult to see things from the other guy's point of view (17 is reverse-scored in the key).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.55,
+     "construct": 0.45,
+     "mean": 0.517
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.3,
+     "construct": 0.35,
+     "mean": 0.317
+    },
+    "member_ranks": {
+     "psychometric": 17,
+     "linguistic": 33,
+     "construct": 21
+    },
+    "rank": 23,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Reverse-keyed against forward-keyed within Online Simulation. QCAE 17 is the scale's only reverse item there, and 'sometimes difficult' is compatible with 'easy'.",
+    "relation_corrected": {
+     "from": "opposite pole",
+     "to": "same construct",
+     "why": "Psychometric and linguistic: 'sometimes difficult' is compatible with 'easy', so the opposite-pole flip overstates the conflict."
+    }
+   }
+  },
+  {
+   "id": "qcae13-19",
+   "construct": "putting_self_in_others_shoes",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "19"
+    },
+    {
+     "exam": "qcae",
+     "item": "13"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Both use 'put myself in (his / somebody else's) shoes'; 13 limits it to when upset at someone.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.55,
+     "construct": 0.5,
+     "mean": 0.5
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.3,
+     "construct": 0.4,
+     "mean": 0.35
+    },
+    "member_ranks": {
+     "psychometric": 16,
+     "linguistic": 34,
+     "construct": 22
+    },
+    "rank": 24,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 13 is conditional ('when I am upset at someone') and about effort ('try'); QCAE 19 is about ease (ability)."
+   }
+  },
+  {
+   "id": "qcae15-19",
+   "construct": "putting_self_in_others_shoes",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "19"
+    },
+    {
+     "exam": "qcae",
+     "item": "15"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Imagine how things look from friends' perspective / put myself in somebody else's shoes.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.65,
+     "construct": 0.55,
+     "mean": 0.617
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.3,
+     "construct": 0.35,
+     "mean": 0.333
+    },
+    "member_ranks": {
+     "psychometric": 30,
+     "linguistic": 51,
+     "construct": 23
+    },
+    "rank": 35,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 15 is about effortful, occasional imagining with friends; QCAE 19 is about the general ease of perspective taking."
+   }
+  },
+  {
+   "id": "qcae24-26",
+   "construct": "involvement_with_film_characters",
+   "relation": "opposite pole",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "26"
+    },
+    {
+     "exam": "qcae",
+     "item": "24",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Deeply involved with a character's feelings vs stay emotionally detached when watching a film (24 reverse-scored).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.55,
+     "construct": 0.45,
+     "mean": 0.517
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.3,
+     "construct": 0.3,
+     "mean": 0.3
+    },
+    "member_ranks": {
+     "psychometric": 18,
+     "linguistic": 35,
+     "construct": 28
+    },
+    "rank": 27,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. A reverse/forward pair inside Peripheral Responsivity. Merging leaves the subscale's direction balance on one answer."
+   }
+  },
+  {
+   "id": "qcae25-26",
+   "construct": "involvement_with_film_characters",
+   "relation": "opposite pole",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "26"
+    },
+    {
+     "exam": "qcae",
+     "item": "25",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Deeply involved with a character's feelings vs objective and not caught up in a film or play (25 reverse-scored).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.6,
+     "construct": 0.5,
+     "mean": 0.55
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.3,
+     "construct": 0.3,
+     "mean": 0.3
+    },
+    "member_ranks": {
+     "psychometric": 19,
+     "linguistic": 39,
+     "construct": 41
+    },
+    "rank": 32,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. A reverse/forward pair inside Peripheral Responsivity; same reason as 24-26."
+   }
+  },
+  {
+   "id": "qcae24-25",
+   "construct": "involvement_with_film_characters",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "24"
+    },
+    {
+     "exam": "qcae",
+     "item": "25"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Both state emotional detachment / objectivity when watching a film; both reverse-scored.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "ask_once": {
+    "wording": "When I watch a film or play, I usually stay emotionally detached and don't get caught up in it.",
+    "response_format": "QCAE 4-point agreement (1-4).",
+    "mapping_rule": "QCAE 24 = QCAE 25 = the rating; both are reverse-scored by the QCAE key (5 - rating)."
+   },
+   "council": {
+    "verdicts": {
+     "psychometric": "merge",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.35,
+     "construct": 0.3,
+     "mean": 0.35
+    },
+    "semantic_gap": {
+     "psychometric": 0.15,
+     "linguistic": 0.15,
+     "construct": 0.15,
+     "mean": 0.15
+    },
+    "member_ranks": {
+     "psychometric": 3,
+     "linguistic": 7,
+     "construct": 3
+    },
+    "rank": 3,
+    "ruling": "keep-both",
+    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Both are reverse-keyed Peripheral Responsivity items stating detachment while watching a film. QCAE 25 adds 'play' and 'completely caught up'. There is no cut point; the subscale and totals stay computable.",
+    "open": "merge offered to the owner; ask_once holds the fallback wording"
+   }
+  },
+  {
+   "id": "qcae21-23",
+   "construct": "anxiety_contagion",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "21"
+    },
+    {
+     "exam": "qcae",
+     "item": "23"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Worried when others are worrying and panicky / nervous when others seem nervous.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "ask_once": {
+    "wording": "I get worried or nervous when the people around me seem worried, nervous or panicky.",
+    "response_format": "QCAE 4-point agreement (1-4).",
+    "mapping_rule": "QCAE 21 = QCAE 23 = the rating (both forward)."
+   },
+   "council": {
+    "verdicts": {
+     "psychometric": "merge",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.55,
+     "construct": 0.5,
+     "mean": 0.5
+    },
+    "semantic_gap": {
+     "psychometric": 0.2,
+     "linguistic": 0.15,
+     "construct": 0.2,
+     "mean": 0.183
+    },
+    "member_ranks": {
+     "psychometric": 6,
+     "linguistic": 18,
+     "construct": 36
+    },
+    "rank": 15,
+    "ruling": "keep-both",
+    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Both are forward-keyed Emotion Contagion items about catching anxiety from others. 'Worrying and panicky' and 'nervous' are the same affect class. There is no cut point.",
+    "open": "merge offered to the owner; ask_once holds the fallback wording"
+   }
+  },
+  {
+   "id": "qcae30-31",
+   "construct": "distress_at_others_upset",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "30"
+    },
+    {
+     "exam": "qcae",
+     "item": "31"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Affected very much when a friend seems upset / very upset when I see someone cry.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.55,
+     "construct": 0.6,
+     "mean": 0.583
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.2,
+     "construct": 0.3,
+     "mean": 0.267
+    },
+    "member_ranks": {
+     "psychometric": 21,
+     "linguistic": 21,
+     "construct": 44
+    },
+    "rank": 28,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 30 is about a friend who 'seems upset' (an inferred state, close other); QCAE 31 is about anyone visibly crying (an explicit cue)."
+   }
+  },
+  {
+   "id": "qcae11-16",
+   "construct": "considering_other_viewpoints",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "11"
+    },
+    {
+     "exam": "qcae",
+     "item": "16"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Look at everybody's side of a disagreement / appreciate the other person's viewpoint even if I do not agree.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.55,
+     "construct": 0.55,
+     "mean": 0.567
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.25,
+     "construct": 0.3,
+     "mean": 0.283
+    },
+    "member_ranks": {
+     "psychometric": 22,
+     "linguistic": 25,
+     "construct": 15
+    },
+    "rank": 16,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 11 is a deliberate procedure before a decision; QCAE 16 is the capacity to appreciate a view despite disagreeing."
+   }
+  },
+  {
+   "id": "qcae14-18",
+   "construct": "anticipating_others_reactions",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "qcae",
+     "item": "14"
+    },
+    {
+     "exam": "qcae",
+     "item": "18"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Consider the other fellow's feelings before I do something / before I do something consider how my friends will react.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.3,
+     "construct": 0.45,
+     "mean": 0.417
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.15,
+     "construct": 0.3,
+     "mean": 0.25
+    },
+    "member_ranks": {
+     "psychometric": 15,
+     "linguistic": 6,
+     "construct": 7
+    },
+    "rank": 7,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. QCAE 14 is about the other fellow's feelings ('always'); QCAE 18 is about friends' reactions. The target (a general other against friends) and the object (feelings against reactions) differ."
+   }
+  },
+  {
+   "id": "soir4-5",
+   "construct": "acceptance_of_casual_sex",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "soir",
+     "item": "4"
+    },
+    {
+     "exam": "soir",
+     "item": "5"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Sex without love is OK / comfortable enjoying casual sex with different partners (Attitude facet).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.75,
+     "linguistic": 0.7,
+     "construct": 0.7,
+     "mean": 0.717
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.25,
+     "construct": 0.3,
+     "mean": 0.283
+    },
+    "member_ranks": {
+     "psychometric": 41,
+     "linguistic": 52,
+     "construct": 63
+    },
+    "rank": 50,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. SOI-R 4 is an abstract moral permissiveness; SOI-R 5 is imagined personal comfort with multiple casual partners. Attitude has 3 items (alpha .87); deriving one leaves 2 independent answers."
+   }
+  },
+  {
+   "id": "soir5-6",
+   "construct": "acceptance_of_casual_sex",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "soir",
+     "item": "5"
+    },
+    {
+     "exam": "soir",
+     "item": "6",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Comfortable with casual sex vs do not want sex until sure of a long-term relationship (6 is reverse-coded in the manual).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.75,
+     "linguistic": 0.7,
+     "construct": 0.7,
+     "mean": 0.717
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.3,
+     "construct": 0.4,
+     "mean": 0.35
+    },
+    "member_ranks": {
+     "psychometric": 50,
+     "linguistic": 56,
+     "construct": 77
+    },
+    "rank": 62,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. SOI-R 6 is the Attitude facet's only reverse-coded item and is about commitment as a precondition. Merging removes the facet's direction balance."
+   }
+  },
+  {
+   "id": "soir7-9",
+   "construct": "uncommitted_sexual_fantasy",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "soir",
+     "item": "7"
+    },
+    {
+     "exam": "soir",
+     "item": "9"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Frequency of fantasies about sex with someone not in a committed relationship / someone just met.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.4,
+     "construct": 0.45,
+     "mean": 0.433
+    },
+    "semantic_gap": {
+     "psychometric": 0.25,
+     "linguistic": 0.15,
+     "construct": 0.25,
+     "mean": 0.217
+    },
+    "member_ranks": {
+     "psychometric": 13,
+     "linguistic": 8,
+     "construct": 45
+    },
+    "rank": 18,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. SOI-R 9 restricts SOI-R 7 to 'spontaneous', 'in everyday life' and 'someone you have just met', so its frequency is bounded by item 7's. Copying 7 to 9 overstates 9. Desire has 3 items (alpha .86); its 3-indicator factor would be left with 2."
+   }
+  },
+  {
+   "id": "soir2-3",
+   "construct": "uncommitted_sexual_partners",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "soir",
+     "item": "2"
+    },
+    {
+     "exam": "soir",
+     "item": "3"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Partners on one occasion only / partners without interest in a long-term relationship (Behavior facet).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.45,
+     "construct": 0.4,
+     "mean": 0.45
+    },
+    "semantic_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.2,
+     "construct": 0.35,
+     "mean": 0.3
+    },
+    "member_ranks": {
+     "psychometric": 23,
+     "linguistic": 13,
+     "construct": 51
+    },
+    "rank": 29,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. The partner sets overlap, but neither contains the other: one-occasion partners and partners without commitment interest are different counts. Behavior has 3 items (alpha .85)."
+   }
+  },
+  {
+   "id": "pasq1-8-15-50",
+   "construct": "self_rated_intelligence",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "1",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "8",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "15",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "50",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Each asks whether the subject rates their intelligence above average (option a) or about average (option b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.45,
+     "mean": 0.45
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.25,
+     "construct": 0.45,
+     "mean": 0.333
+    },
+    "member_ranks": {
+     "psychometric": 10,
+     "linguistic": 10,
+     "construct": 29
+    },
+    "rank": 11,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Items 1 and 50 would merge, but not the group. Item 8 adds 'always' (growing up), and item 15 changes the reference group to 'people with the same amount of education', so it reads capacity beyond attainment, the distinction PAS's Normal Level rests on. The PASQ key is not in the repository."
+   }
+  },
+  {
+   "id": "pasq22-29-57",
+   "construct": "school_grades",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "22",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "29",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "57",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Grades above C / test scores higher than average / A's and B's (option a) against average or C grades (option b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "ask_once": {
+    "wording": "In school, my grades and test scores were usually",
+    "options": {
+     "a": "above average, mostly A's and B's.",
+     "b": "about average, mostly C's."
+    },
+    "response_format": "PASQ forced choice (a) / (b).",
+    "mapping_rule": "PASQ 22 = PASQ 29 = PASQ 57 = the chosen option ((a) above average; (b) average)."
+   },
+   "council": {
+    "verdicts": {
+     "psychometric": "merge",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.55,
+     "construct": 0.45,
+     "mean": 0.483
+    },
+    "semantic_gap": {
+     "psychometric": 0.2,
+     "linguistic": 0.3,
+     "construct": 0.35,
+     "mean": 0.283
+    },
+    "member_ranks": {
+     "psychometric": 4,
+     "linguistic": 26,
+     "construct": 16
+    },
+    "rank": 10,
+    "ruling": "keep-both",
+    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: All three are about school attainment, with the same poles (above average against C or average) and the same period (school years). Item 29 says tests and 57 adds an intelligence frame. The PASQ has no published key or norms.",
+    "open": "merge offered to the owner; ask_once holds the fallback wording"
+   }
+  },
+  {
+   "id": "pasq13-27-41",
+   "construct": "ease_with_unfamiliar_people",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "13",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "27",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "41",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "At ease with people I didn't know / naturally act so people like me / likeable when first met (a) against nervous / anxious / awkward (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.55,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.4,
+     "construct": 0.5,
+     "mean": 0.433
+    },
+    "member_ranks": {
+     "psychometric": 31,
+     "linguistic": 68,
+     "construct": 52
+    },
+    "rank": 46,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Inner ease (13), social know-how (27) and reputation (41); the (b) options are nervous, anxious and awkward. The periods differ: growing up, always, growing up."
+   }
+  },
+  {
+   "id": "pasq49-55-56",
+   "construct": "fear_of_rejection",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "49",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "55",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "56",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Option (b) of each states anxiety about or fear of rejection.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.8,
+     "construct": 0.65,
+     "mean": 0.717
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.45,
+     "construct": 0.55,
+     "mean": 0.467
+    },
+    "member_ranks": {
+     "psychometric": 37,
+     "linguistic": 84,
+     "construct": 68
+    },
+    "rank": 64,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Only the (b) options share fear of rejection. The (a) options differ: confidence in making impressions, precocious social maturity, and being chosen by peers."
+   }
+  },
+  {
+   "id": "pasq18-19-40",
+   "construct": "rules_vs_feelings",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "18",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "19",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "40",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Guided by rules (a) or by feelings (b), in general, when threatened, and when the chips are down.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.4,
+     "mean": 0.433
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.25,
+     "construct": 0.5,
+     "mean": 0.35
+    },
+    "member_ranks": {
+     "psychometric": 11,
+     "linguistic": 11,
+     "construct": 46
+    },
+    "rank": 20,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Items 19 and 40 are conditional on threat ('chips are down'). In PAS theory, stress strips the Contact and Basic adjustments back toward the Primitive, so the conditional items may carry the level distinction. The key is not in the repository."
+   }
+  },
+  {
+   "id": "pasq46-53-54",
+   "construct": "rules_vs_feelings",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "46",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "53",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "54",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Rules / outline / learning by the rules (a) against feelings / spontaneity / impulse (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.75,
+     "construct": 0.7,
+     "mean": 0.717
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.4,
+     "construct": 0.55,
+     "mean": 0.45
+    },
+    "member_ranks": {
+     "psychometric": 38,
+     "linguistic": 71,
+     "construct": 71
+    },
+    "rank": 61,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Attraction to organised situations, writing style and game learning (growing up): three behavioural domains for the rules-against-feelings contrast."
+   }
+  },
+  {
+   "id": "pasq16-45-51",
+   "construct": "outward_vs_inward_attention",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "16",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "45",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "51",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Respond to / attend to others (a) against own ideas, thoughts, day-dreams (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.5,
+     "construct": 0.5,
+     "mean": 0.5
+    },
+    "semantic_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.25,
+     "construct": 0.45,
+     "mean": 0.333
+    },
+    "member_ranks": {
+     "psychometric": 14,
+     "linguistic": 16,
+     "construct": 37
+    },
+    "rank": 19,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Items 16 and 45 are close. Item 51 adds the surface-against-inner dissociation ('even though I might not show it / might appear to be listening'), which is the Contact-against-Primitive distinction PAS reads."
+   }
+  },
+  {
+   "id": "pasq30-52",
+   "construct": "social_energy",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "30",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "52",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "After an active day / when tired: still enjoy people (a) against withdraw from others (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "ask_once": {
+    "wording": "After an active day with people, or when I am tired, I usually",
+    "options": {
+     "a": "feel better staying involved with the people and things around me.",
+     "b": "withdraw and want to be left alone."
+    },
+    "response_format": "PASQ forced choice (a) / (b).",
+    "mapping_rule": "PASQ 30 = PASQ 52 = the chosen option."
+   },
+   "council": {
+    "verdicts": {
+     "psychometric": "merge",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.55,
+     "construct": 0.45,
+     "mean": 0.483
+    },
+    "semantic_gap": {
+     "psychometric": 0.2,
+     "linguistic": 0.25,
+     "construct": 0.25,
+     "mean": 0.233
+    },
+    "member_ranks": {
+     "psychometric": 5,
+     "linguistic": 23,
+     "construct": 8
+    },
+    "rank": 8,
+    "ruling": "keep-both",
+    "reason": "Two of three for keep-both (dissent: psychometric, merge). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Both are about social energy when depleted: still enjoy people (a) against withdraw (b). Item 30(b) adds 'enjoy reading'. Same period (now) and same poles.",
+    "open": "merge offered to the owner; ask_once holds the fallback wording"
+   }
+  },
+  {
+   "id": "pasq37-44",
+   "construct": "emotional_disclosure",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "37",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "44",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Willing to be close and share feelings / want to talk about my feelings (a) against avoid closeness / reluctant to share (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.65,
+     "construct": 0.55,
+     "mean": 0.6
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.35,
+     "construct": 0.5,
+     "mean": 0.417
+    },
+    "member_ranks": {
+     "psychometric": 25,
+     "linguistic": 53,
+     "construct": 53
+    },
+    "rank": 39,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Item 37 is about intimacy against avoidance of close relationships (attachment); item 44 is about self-disclosure, against reluctance with people 'I don't know very well'."
+   }
+  },
+  {
+   "id": "pasq6-7-14-42",
+   "construct": "sociability_with_strangers",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "6",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "7",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "14",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "42",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Talk with many / start conversations / join groups / talk easily in any setting (a) against waiting, few contacts, difficulty joining (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.65,
+     "construct": 0.6,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.35,
+     "construct": 0.5,
+     "mean": 0.417
+    },
+    "member_ranks": {
+     "psychometric": 32,
+     "linguistic": 54,
+     "construct": 55
+    },
+    "rank": 42,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Four settings and periods: new activities now, high school, playground, school in general. The behaviours are talking to strangers, starting conversations, joining groups, and comfort across settings."
+   }
+  },
+  {
+   "id": "pasq21-28",
+   "construct": "social_adaptiveness_vs_being_oneself",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "21",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "28",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Socially adaptive / life of the party (a) against being just myself (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.5,
+     "construct": 0.5,
+     "mean": 0.517
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.25,
+     "construct": 0.35,
+     "mean": 0.333
+    },
+    "member_ranks": {
+     "psychometric": 24,
+     "linguistic": 17,
+     "construct": 24
+    },
+    "rank": 17,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Item 28 is reputation ('life of the party'), which adds extraversion (E-I) to item 21's social adaptiveness (A-U). The two may read different PAS factors."
+   }
+  },
+  {
+   "id": "pasq35-69-70",
+   "construct": "social_versatility",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "35",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "69",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "70",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Sense what a group expects / behave like others in any group / act any way the group wanted (a) against not changing to fit (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.75,
+     "construct": 0.6,
+     "mean": 0.667
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.4,
+     "construct": 0.55,
+     "mean": 0.45
+    },
+    "member_ranks": {
+     "psychometric": 33,
+     "linguistic": 72,
+     "construct": 60
+    },
+    "rank": 55,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Item 35 is sensing what a group expects; item 69 is behaving like the group (growing up); item 70 is being well liked by acting as the group wanted (early school). Their (b) options differ: not changing, difficulty changing, and nervous in new groups."
+   }
+  },
+  {
+   "id": "pasq61-67",
+   "construct": "distractibility",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "61",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "67",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Not easily distracted / focus on one subject until done (a) against distracted / turning to other things (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.55,
+     "construct": 0.5,
+     "mean": 0.533
+    },
+    "semantic_gap": {
+     "psychometric": 0.25,
+     "linguistic": 0.3,
+     "construct": 0.4,
+     "mean": 0.317
+    },
+    "member_ranks": {
+     "psychometric": 12,
+     "linguistic": 27,
+     "construct": 30
+    },
+    "rank": 22,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Close in content, but item 61 is school years and item 67 is lifelong ('normally have been able'), and 67(b) adds not finishing tasks. The period may be what separates PAS levels; the key is not in the repository."
+   }
+  },
+  {
+   "id": "pasq47-68",
+   "construct": "anger_arousal",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "47",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "68",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Slow to arouse to anger / hard to arouse to anger (a) against easily angered / easily aroused (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.65,
+     "construct": 0.6,
+     "mean": 0.633
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.55,
+     "mean": 0.483
+    },
+    "member_ranks": {
+     "psychometric": 42,
+     "linguistic": 69,
+     "construct": 61
+    },
+    "rank": 58,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Item 68 bundles calm, stable and even insensitive against sensitive, intuitive and 'feeling'. That is a broad R-F reactivity item, of which anger is one element; item 47 is anger threshold only."
+   }
+  },
+  {
+   "id": "pasq26-39",
+   "construct": "technical_vs_humanities_interest",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "26",
+     "pole": "a"
+    },
+    {
+     "exam": "pasq",
+     "item": "39",
+     "pole": "a"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Mathematics and science / engineer (a) against history and music / poet (b).",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.85,
+     "construct": 0.75,
+     "mean": 0.767
+    },
+    "semantic_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.45,
+     "construct": 0.5,
+     "mean": 0.45
+    },
+    "member_ranks": {
+     "psychometric": 39,
+     "linguistic": 86,
+     "construct": 72
+    },
+    "rank": 67,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. School subjects liked in the past against occupational identity now. Item 26(a) includes English grammar and 26(b) music; item 39's one-word options carry status and identity connotations."
+   }
+  },
+  {
+   "id": "pasq34-raadsr76",
+   "construct": "reading_social_expectations",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "34",
+     "pole": "b"
+    },
+    {
+     "exam": "raadsr",
+     "item": "76"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "PASQ 34 option (b) 'have difficulty in quickly understanding what other people expect of me' and RAADS-R 76 'It is difficult to figure out what other people expect of me'.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.25,
+     "linguistic": 0.35,
+     "construct": 0.35,
+     "mean": 0.317
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.45,
+     "construct": 0.5,
+     "mean": 0.5
+    },
+    "member_ranks": {
+     "psychometric": 43,
+     "linguistic": 24,
+     "construct": 25
+    },
+    "rank": 31,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. The wording of PASQ 34(b) and RAADS-R 76 is nearly the same, but PASQ 34 is forced-choice: option (a) ('take advantage of my getting along well') is not the negation of 76, so a RAADS-R 'never' cannot be turned into a PASQ choice. RAADS-R carries a period; PASQ says 'usually'."
+   }
+  },
+  {
+   "id": "pasq35-raadsr76",
+   "construct": "reading_social_expectations",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "35",
+     "pole": "a"
+    },
+    {
+     "exam": "raadsr",
+     "item": "76",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "PASQ 35 option (a) 'sense quickly in a group what is expected of me' against RAADS-R 76 'difficult to figure out what other people expect of me'.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.6,
+     "construct": 0.55,
+     "mean": 0.55
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.5,
+     "construct": 0.55,
+     "mean": 0.533
+    },
+    "member_ranks": {
+     "psychometric": 68,
+     "linguistic": 70,
+     "construct": 56
+    },
+    "rank": 66,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. PASQ 35(b) ('don't change very much between groups') is not difficulty reading expectations, so the forced choice is not the negation of RAADS-R 76.",
+    "relation_corrected": {
+     "from": "opposite pole",
+     "to": "same construct",
+     "why": "All three: the implication runs one way only; PASQ 35(b) 'don't change between groups' does not imply RAADS-R 76."
+    }
+   }
+  },
+  {
+   "id": "pasq13-raadsr23",
+   "construct": "ease_meeting_people",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "13",
+     "pole": "a"
+    },
+    {
+     "exam": "raadsr",
+     "item": "23"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "At ease with people I didn't know (growing up) / meeting new people is usually easy. Time frames differ.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.6,
+     "construct": 0.55,
+     "mean": 0.583
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.45,
+     "mean": 0.45
+    },
+    "member_ranks": {
+     "psychometric": 62,
+     "linguistic": 57,
+     "construct": 47
+    },
+    "rank": 56,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. PASQ 13 is about growing up and RAADS-R 23 carries its period in the answer. 'At ease with people I didn't know' is not the same as 'meeting new people is easy'. The forced-choice and four-option formats cannot be derived from each other."
+   }
+  },
+  {
+   "id": "pasq6-raadsr23",
+   "construct": "ease_meeting_people",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "6",
+     "pole": "a"
+    },
+    {
+     "exam": "raadsr",
+     "item": "23"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "In new activities talk with many of those present, even strangers / meeting new people is usually easy.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.6,
+     "mean": 0.65
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.5,
+     "mean": 0.467
+    },
+    "member_ranks": {
+     "psychometric": 69,
+     "linguistic": 73,
+     "construct": 57
+    },
+    "rank": 69,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. PASQ 6 is a behaviour (talking with many in new activities, against only a few); RAADS-R 23 is ease. Option (b) is a preference, not difficulty."
+   }
+  },
+  {
+   "id": "pasq52-raadsr69",
+   "construct": "preference_for_solitude",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "52",
+     "pole": "b"
+    },
+    {
+     "exam": "raadsr",
+     "item": "69"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "When tired withdraw and want to be left alone / like to be by myself as much as I can.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "drop-overlap",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.6,
+     "mean": 0.65
+    },
+    "semantic_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.5,
+     "construct": 0.6,
+     "mean": 0.533
+    },
+    "member_ranks": {
+     "psychometric": 78,
+     "linguistic": 94,
+     "construct": 64
+    },
+    "rank": 86,
+    "ruling": "keep-both",
+    "reason": "Two of three for keep-both (dissent: linguistic, drop-overlap). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: A state-conditional ('when I am tired ... withdraw') against an unconditional trait ('as much as I can'). Withdrawal when tired is near-universal, so neither answer implies the other."
+   }
+  },
+  {
+   "id": "pasq58-raadsr69",
+   "construct": "preference_for_solitude",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "58",
+     "pole": "b"
+    },
+    {
+     "exam": "raadsr",
+     "item": "69"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Able to stay in my room alone for a long time / like to be by myself as much as I can.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.6,
+     "mean": 0.65
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.5,
+     "mean": 0.467
+    },
+    "member_ranks": {
+     "psychometric": 70,
+     "linguistic": 74,
+     "construct": 58
+    },
+    "rank": 70,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. PASQ 58 is the ability to be alone (b) against the inability to be alone (a); RAADS-R 69 is a preference for solitude. PASQ states 'today, just as when young'."
+   }
+  },
+  {
+   "id": "pasq37-raadsr77",
+   "construct": "valuing_close_relationships",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "37",
+     "pole": "a"
+    },
+    {
+     "exam": "raadsr",
+     "item": "77"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Willing to be close and share with others / like to have close friends.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.6,
+     "mean": 0.65
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.5,
+     "mean": 0.467
+    },
+    "member_ranks": {
+     "psychometric": 71,
+     "linguistic": 75,
+     "construct": 59
+    },
+    "rank": 72,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. PASQ 37 is a willingness to be close and to share, against avoidance; RAADS-R 77 is wanting close friends. Wanting a thing and showing it differ."
+   }
+  },
+  {
+   "id": "pasq44-raadsr43",
+   "construct": "emotional_disclosure",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "44",
+     "pole": "a"
+    },
+    {
+     "exam": "raadsr",
+     "item": "43"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Want to talk to others about my feelings and thoughts / like to talk things over with my friends.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.55,
+     "construct": 0.55,
+     "mean": 0.567
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.4,
+     "construct": 0.5,
+     "mean": 0.45
+    },
+    "member_ranks": {
+     "psychometric": 63,
+     "linguistic": 44,
+     "construct": 54
+    },
+    "rank": 53,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. PASQ 44 is disclosure to others in general, with (b) limited to strangers; RAADS-R 43 is talking things over with friends."
+   }
+  },
+  {
+   "id": "pasq41-raadsr5",
+   "construct": "social_know_how",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "41",
+     "pole": "b"
+    },
+    {
+     "exam": "raadsr",
+     "item": "5"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Described as awkward in new social situations (growing up) / often don't know how to act in social situations.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.65,
+     "mean": 0.667
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.55,
+     "mean": 0.483
+    },
+    "member_ranks": {
+     "psychometric": 72,
+     "linguistic": 76,
+     "construct": 69
+    },
+    "rank": 75,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. PASQ 41 is reputation while growing up (likeable against awkward); RAADS-R 5 is self-reported know-how, with its period in the answer."
+   }
+  },
+  {
+   "id": "pasq32-raadsr63",
+   "construct": "preference_for_sameness",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "32",
+     "pole": "a"
+    },
+    {
+     "exam": "raadsr",
+     "item": "63"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "A person of habits or patterns / like things exactly the same day after day.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.7,
+     "construct": 0.65,
+     "mean": 0.667
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.6,
+     "mean": 0.5
+    },
+    "member_ranks": {
+     "psychometric": 79,
+     "linguistic": 77,
+     "construct": 73
+    },
+    "rank": 81,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. PASQ 32 is about being a person of habits (neutral, possibly valued); RAADS-R 63 is about distress at small changes."
+   }
+  },
+  {
+   "id": "pasq62-raadsr21",
+   "construct": "speaking_to_groups",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "62",
+     "pole": "b"
+    },
+    {
+     "exam": "raadsr",
+     "item": "21"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Get nervous before speaking in front of a group / intimidating to talk to more than one person at the same time.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "drop-overlap",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.65,
+     "construct": 0.6,
+     "mean": 0.617
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.5,
+     "construct": 0.6,
+     "mean": 0.517
+    },
+    "member_ranks": {
+     "psychometric": 64,
+     "linguistic": 93,
+     "construct": 65
+    },
+    "rank": 78,
+    "ruling": "keep-both",
+    "reason": "Two of three for keep-both (dissent: linguistic, drop-overlap). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Public-speaking nerves are a normative experience. PASQ (b) 'would get nervous before I got up to speak' is endorsed by most people; RAADS-R 21 is about multi-party conversation. Different situations."
+   }
+  },
+  {
+   "id": "pasq42-raadsr47",
+   "construct": "ease_meeting_people",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "42",
+     "pole": "a"
+    },
+    {
+     "exam": "raadsr",
+     "item": "47"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Talk easily or act comfortably in class, at a dance or a game / very comfortable with dating or social situations.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.7,
+     "construct": 0.65,
+     "mean": 0.65
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.55,
+     "mean": 0.483
+    },
+    "member_ranks": {
+     "psychometric": 65,
+     "linguistic": 78,
+     "construct": 70
+    },
+    "rank": 74,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. PASQ 42 is about school settings, and its (b) is 'adequately in only a few' situations, not discomfort; RAADS-R 47 is about dating and social comfort, with its period in the answer."
+   }
+  },
+  {
+   "id": "pasq48-raadsr22",
+   "construct": "social_camouflaging",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "48",
+     "pole": "a"
+    },
+    {
+     "exam": "raadsr",
+     "item": "22"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Express the 'proper' feelings even if I didn't feel that way / have to 'act normal' to please other people.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.7,
+     "construct": 0.65,
+     "mean": 0.683
+    },
+    "semantic_gap": {
+     "psychometric": 0.5,
+     "linguistic": 0.5,
+     "construct": 0.6,
+     "mean": 0.533
+    },
+    "member_ranks": {
+     "psychometric": 82,
+     "linguistic": 81,
+     "construct": 74
+    },
+    "rank": 87,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. PASQ 48(a) is role versatility as a capacity in elementary school (A-U); RAADS-R 22 is camouflaging as an obligation ('have to'). Option (b) of PASQ 48 is not the negation."
+   }
+  },
+  {
+   "id": "pasq33-raadsr9",
+   "construct": "attention_to_detail",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "33",
+     "pole": "a"
+    },
+    {
+     "exam": "raadsr",
+     "item": "9"
+    }
+   ],
+   "comparator": "scale",
+   "status": "dropped",
+   "basis": "A logical person who pays attention to small details / focus on details rather than the overall idea.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "drop-overlap",
+     "linguistic": "drop-overlap",
+     "construct": "drop-overlap"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.7,
+     "construct": 0.75,
+     "mean": 0.717
+    },
+    "semantic_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.55,
+     "construct": 0.75,
+     "mean": 0.65
+    },
+    "member_ranks": {
+     "psychometric": 95,
+     "linguistic": 96,
+     "construct": 96
+    },
+    "rank": 97,
+    "ruling": "drop-overlap",
+    "reason": "Unanimous drop-overlap. PASQ 33(a) is a logical, detail-using problem solver, set against an understanding person; RAADS-R 9 is detail over gestalt (weak central coherence). The PASQ contrast is thinking against feeling, not local against global processing."
+   }
+  },
+  {
+   "id": "pasq33-raadsr37",
+   "construct": "being_understanding",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "33",
+     "pole": "b"
+    },
+    {
+     "exam": "raadsr",
+     "item": "37"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "PASQ 33 option (b) 'an understanding person, who pays attention to people's feelings' / RAADS-R 37 'I am an understanding type of person'.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.35,
+     "construct": 0.3,
+     "mean": 0.317
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.5,
+     "construct": 0.5,
+     "mean": 0.517
+    },
+    "member_ranks": {
+     "psychometric": 46,
+     "linguistic": 28,
+     "construct": 17
+    },
+    "rank": 30,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. The wording of 33(b) and RAADS-R 37 is close, but the PASQ is forced-choice against 'logical, attends to details'. Choosing (a) does not mean not understanding, so no RAADS-R answer can be derived from the PASQ choice, or the choice from the answer."
+   }
+  },
+  {
+   "id": "pasq33-qcae29",
+   "construct": "being_understanding",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "33",
+     "pole": "b"
+    },
+    {
+     "exam": "qcae",
+     "item": "29"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "An understanding person who pays attention to people's feelings / friends say I am very understanding.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "drop-overlap"
+    },
+    "lexical_gap": {
+     "psychometric": 0.65,
+     "linguistic": 0.75,
+     "construct": 0.65,
+     "mean": 0.683
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.55,
+     "construct": 0.65,
+     "mean": 0.583
+    },
+    "member_ranks": {
+     "psychometric": 67,
+     "linguistic": 87,
+     "construct": 95
+    },
+    "rank": 90,
+    "ruling": "keep-both",
+    "reason": "Two of three for keep-both (dissent: construct, drop-overlap). The construct member's dissent (drop) names a concrete loss: no pole of PASQ 33 denies QCAE 29, so a flag reads a coherent profile as inconsistent. The majority did not address it. Ruling: keep both, as the majority; the drop is left open for the owner."
+   }
+  },
+  {
+   "id": "pasq35-qcae3",
+   "construct": "reading_social_expectations",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "pasq",
+     "item": "35",
+     "pole": "a"
+    },
+    {
+     "exam": "qcae",
+     "item": "3"
+    }
+   ],
+   "comparator": "scale",
+   "status": "dropped",
+   "basis": "Sense quickly in a group what is expected of me / can sense if I am intruding without being told.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "drop-overlap",
+     "linguistic": "drop-overlap",
+     "construct": "drop-overlap"
+    },
+    "lexical_gap": {
+     "psychometric": 0.75,
+     "linguistic": 0.75,
+     "construct": 0.7,
+     "mean": 0.733
+    },
+    "semantic_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.55,
+     "construct": 0.6,
+     "mean": 0.617
+    },
+    "member_ranks": {
+     "psychometric": 94,
+     "linguistic": 97,
+     "construct": 94
+    },
+    "rank": 96,
+    "ruling": "drop-overlap",
+    "reason": "Unanimous drop-overlap. Sensing what a group expects of me (role adaptation, A-U) is not sensing that I am intruding (perspective taking on a dyadic boundary). The shared verb 'sense' is the only overlap."
+   }
+  },
+  {
+   "id": "raadsr_cover_gender-anima_gender_identity",
+   "construct": "gender",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "cover.gender"
+    },
+    {
+     "exam": "anima_animus",
+     "item": "gender_identity"
+    }
+   ],
+   "comparator": "equal",
+   "status": "proposed",
+   "basis": "The RAADS-R cover page asks for 'gender'; the anima/animus routing asks for gender_identity (man, woman, non-binary, unknown). Owner decision: the cover-page 'gender' means the gender the subject identifies with, so the two are the same field. The comparison maps man/male/m -> man, woman/female/f -> woman, non-binary -> non-binary.",
+   "decision": "ask_once",
+   "canonical": 1,
+   "value_map": {
+    "man": "man",
+    "male": "man",
+    "m": "man",
+    "woman": "woman",
+    "female": "woman",
+    "f": "woman",
+    "non-binary": "non-binary",
+    "nonbinary": "non-binary"
+   },
+   "ask_once": {
+    "wording": "What gender do you identify with?",
+    "response_format": "Single choice: Man / Woman / Non-binary / Not sure or prefer not to say (stored as man, woman, non-binary, unknown).",
+    "mapping_rule": "anima_animus.gender_identity = the answer; raadsr.cover.gender = the same value through value_map; unknown leaves the cover field blank."
+   },
+   "council": {
+    "verdicts": {
+     "psychometric": "merge",
+     "linguistic": "merge",
+     "construct": "merge"
+    },
+    "lexical_gap": {
+     "psychometric": 0.3,
+     "linguistic": 0.3,
+     "construct": 0.2,
+     "mean": 0.267
+    },
+    "semantic_gap": {
+     "psychometric": 0.05,
+     "linguistic": 0.0,
+     "construct": 0.1,
+     "mean": 0.05
+    },
+    "member_ranks": {
+     "psychometric": 2,
+     "linguistic": 1,
+     "construct": 1
+    },
+    "rank": 1,
+    "ruling": "merge",
+    "reason": "Unanimous merge. Owner decision: the cover-page 'gender' means the gender the subject identifies with, which is the same field as gender_identity. The cover field has no scoring use."
+   }
+  },
+  {
+   "id": "raadsr_cover_age-jyotish_birth_date",
+   "construct": "age",
+   "relation": "identical",
+   "members": [
+    {
+     "exam": "raadsr",
+     "item": "cover.age"
+    },
+    {
+     "exam": "jyotish",
+     "item": "birth_date"
+    }
+   ],
+   "comparator": "age_vs_birthdate",
+   "status": "proposed",
+   "basis": "Age on the RAADS-R cover page is fully determined by the Jyotish birth date and the RAADS-R cover date (or the answer's timestamp).",
+   "decision": "ask_once",
+   "canonical": 1,
+   "ask_once": {
+    "wording": "What is your date of birth?",
+    "response_format": "Date (day, month, year).",
+    "mapping_rule": "jyotish.birth_date = the answer; raadsr.cover.age = whole years from the birth date to raadsr.cover.date, else to the time the birth date was answered. A birth date is never derived from an age."
+   },
+   "council": {
+    "verdicts": {
+     "psychometric": "merge",
+     "linguistic": "merge",
+     "construct": "merge"
+    },
+    "lexical_gap": {
+     "psychometric": 0.35,
+     "linguistic": 0.4,
+     "construct": 0.3,
+     "mean": 0.35
+    },
+    "semantic_gap": {
+     "psychometric": 0.0,
+     "linguistic": 0.0,
+     "construct": 0.05,
+     "mean": 0.017
+    },
+    "member_ranks": {
+     "psychometric": 1,
+     "linguistic": 2,
+     "construct": 2
+    },
+    "rank": 2,
+    "ruling": "merge",
+    "reason": "Unanimous merge. Age is fully determined by the birth date and the administration date. The cover field has no scoring use."
+   }
+  },
+  {
+   "id": "anima_orientation-soir_desire",
+   "construct": "sexual_desire_presence",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "anima_animus",
+     "item": "orientation",
+     "map": {
+      "asexual": 0.0
+     }
+    },
+    {
+     "exam": "soir",
+     "items": [
+      "7",
+      "8",
+      "9"
+     ],
+     "label": "SOI-R Desire items 7-9 (mean frequency)"
+    }
+   ],
+   "comparator": "scale",
+   "status": "dropped",
+   "basis": "orientation = asexual states no sexual attraction; SOI-R items 7-9 ask how often the subject has sexual fantasies or arousal toward people outside a committed relationship. Compared only when orientation is asexual; asexuality concerns attraction and these items ask about fantasy and arousal, so a gap can have a legitimate reading.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "drop-overlap",
+     "linguistic": "drop-overlap",
+     "construct": "drop-overlap"
+    },
+    "lexical_gap": {
+     "psychometric": 0.9,
+     "linguistic": 0.85,
+     "construct": 0.9,
+     "mean": 0.883
+    },
+    "semantic_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.65,
+     "construct": 0.8,
+     "mean": 0.717
+    },
+    "member_ranks": {
+     "psychometric": 98,
+     "linguistic": 98,
+     "construct": 97
+    },
+    "rank": 98,
+    "ruling": "drop-overlap",
+    "reason": "Unanimous drop-overlap. Orientation 'asexual' (an absence of sexual attraction) does not entail an absence of fantasy or arousal, which SOI-R Desire counts. Asexual people commonly report both. This is a conditional plausibility check, not a redundancy, and it cannot be merged."
+   }
+  },
+  {
+   "id": "anima_presentation-aacs_self",
+   "construct": "masculine_feminine_polarity",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "anima_animus",
+     "item": "presentation"
+    },
+    {
+     "exam": "aacs",
+     "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "label": "AACS self-rated polarity (6 items)"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "presentation (1 very masculine ... 7 very feminine) and the AACS self-rating both place the subject on the masculine-feminine continuum (anima-animus.md lines 119-131). AACS item wordings, anchors and sign convention are not in the repository, so the direction is unset and the group is not compared until they are added.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "direction_confirmed": false,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": null,
+     "linguistic": null,
+     "construct": null,
+     "mean": null
+    },
+    "semantic_gap": {
+     "psychometric": 0.45,
+     "linguistic": 0.45,
+     "construct": 0.5,
+     "mean": 0.467
+    },
+    "member_ranks": {
+     "psychometric": 92,
+     "linguistic": 92,
+     "construct": 92
+    },
+    "rank": 93,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Not assessable at wording level: the AACS wording, anchors and sign convention are absent. Presentation is a single 1-7 routing rating; the AACS is a 6-item scale validated as an observer rating (alpha .964). Neither can replace the other."
+   }
+  },
+  {
+   "id": "qcae_cognitive-raadsr_social_relatedness",
+   "construct": "cognitive_empathy_vs_autistic_social_traits",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "qcae",
+     "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+     ],
+     "keyed": true,
+     "label": "QCAE Cognitive Empathy (items 1-19, item 17 reversed)"
+    },
+    {
+     "exam": "raadsr",
+     "items": [
+      "1",
+      "3",
+      "5",
+      "6",
+      "8",
+      "11",
+      "12",
+      "14",
+      "17",
+      "18",
+      "20",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "28",
+      "31",
+      "37",
+      "38",
+      "39",
+      "43",
+      "44",
+      "45",
+      "47",
+      "48",
+      "53",
+      "54",
+      "55",
+      "60",
+      "61",
+      "64",
+      "68",
+      "69",
+      "72",
+      "76",
+      "77",
+      "79",
+      "80"
+     ],
+     "keyed": true,
+     "flip": true,
+     "label": "RAADS-R Social Relatedness (39 items, scored 0-3, normative items reversed)"
+    }
+   ],
+   "comparator": "scale",
+   "status": "sourced",
+   "basis": "OBJECTIVE.md section 2.7: 'low cognitive with intact or high affective is the autistic signature, and cross-checks the RAADS-R result'. Compared as scale scores: QCAE Cognitive as a fraction of its range against 1 - RAADS-R Social Relatedness as a fraction of its range.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "level": "scale",
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": null,
+     "linguistic": null,
+     "construct": null,
+     "mean": null
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.5,
+     "construct": 0.55,
+     "mean": 0.533
+    },
+    "member_ranks": {
+     "psychometric": 93,
+     "linguistic": 91,
+     "construct": 93
+    },
+    "rank": 94,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. A sourced scale-level cross-check of two different constructs: cognitive empathy, and autistic social traits with onset period. Its value is the comparison. Item merges in groups 1-16 would make it partly circular."
+   }
+  },
+  {
+   "id": "paibor1-7",
+   "construct": "mood_instability",
+   "relation": "opposite pole",
+   "members": [
+    {
+     "exam": "paibor",
+     "item": "1"
+    },
+    {
+     "exam": "paibor",
+     "item": "7",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Feature labels 'Sudden mood shifts' and 'Steady mood (RS)' (borderline.md line 139). Item wordings not in the repository.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.6,
+     "construct": null,
+     "mean": 0.6
+    },
+    "semantic_gap": {
+     "psychometric": 0.25,
+     "linguistic": 0.35,
+     "construct": 0.25,
+     "mean": 0.283
+    },
+    "member_ranks": {
+     "psychometric": 58,
+     "linguistic": 88,
+     "construct": 90
+    },
+    "rank": 85,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Feature labels only. A symptom item against its reverse-scored (RS) counterpart, the instrument's acquiescence control. The PAI-BOR is proprietary and is not administered by any module."
+   }
+  },
+  {
+   "id": "paibor13-21",
+   "construct": "impulsivity",
+   "relation": "near-identical",
+   "members": [
+    {
+     "exam": "paibor",
+     "item": "13"
+    },
+    {
+     "exam": "paibor",
+     "item": "21"
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Feature labels 'Do things impulsively' and 'Too impulsive'. Item wordings not in the repository.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.4,
+     "linguistic": 0.3,
+     "construct": null,
+     "mean": 0.35
+    },
+    "semantic_gap": {
+     "psychometric": 0.2,
+     "linguistic": 0.15,
+     "construct": 0.2,
+     "mean": 0.183
+    },
+    "member_ranks": {
+     "psychometric": 26,
+     "linguistic": 22,
+     "construct": 89
+    },
+    "rank": 40,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Feature labels only ('do things impulsively' against 'too impulsive'). The wording is the publisher's and not in the repository, so no single item can be written. The PAI-BOR is not administered."
+   }
+  },
+  {
+   "id": "paibor22-24",
+   "construct": "spending_control",
+   "relation": "opposite pole",
+   "members": [
+    {
+     "exam": "paibor",
+     "item": "22"
+    },
+    {
+     "exam": "paibor",
+     "item": "24",
+     "flip": true
+    }
+   ],
+   "comparator": "scale",
+   "status": "proposed",
+   "basis": "Feature labels 'Spend money easily' and 'Careful about money (RS)'. Item wordings not in the repository.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "keep-both",
+     "linguistic": "keep-both",
+     "construct": "keep-both"
+    },
+    "lexical_gap": {
+     "psychometric": 0.6,
+     "linguistic": 0.65,
+     "construct": null,
+     "mean": 0.625
+    },
+    "semantic_gap": {
+     "psychometric": 0.25,
+     "linguistic": 0.35,
+     "construct": 0.25,
+     "mean": 0.283
+    },
+    "member_ranks": {
+     "psychometric": 59,
+     "linguistic": 89,
+     "construct": 91
+    },
+    "rank": 88,
+    "ruling": "keep-both",
+    "reason": "Unanimous keep-both. Feature labels only. A symptom item against its RS counterpart, kept for acquiescence control."
+   }
+  },
+  {
+   "id": "paibor10-pasq47",
+   "construct": "anger_arousal",
+   "relation": "same construct",
+   "members": [
+    {
+     "exam": "paibor",
+     "item": "10"
+    },
+    {
+     "exam": "pasq",
+     "item": "47",
+     "pole": "b"
+    }
+   ],
+   "comparator": "scale",
+   "status": "dropped",
+   "basis": "PAI-BOR feature label 'Little control over anger' and PASQ 47 option (b) 'easily angered'. PAI-BOR item wording not in the repository.",
+   "decision": "ask_both",
+   "canonical": 0,
+   "council": {
+    "verdicts": {
+     "psychometric": "drop-overlap",
+     "linguistic": "keep-both",
+     "construct": "drop-overlap"
+    },
+    "lexical_gap": {
+     "psychometric": 0.7,
+     "linguistic": 0.7,
+     "construct": null,
+     "mean": 0.7
+    },
+    "semantic_gap": {
+     "psychometric": 0.55,
+     "linguistic": 0.45,
+     "construct": 0.7,
+     "mean": 0.567
+    },
+    "member_ranks": {
+     "psychometric": 96,
+     "linguistic": 90,
+     "construct": 98
+    },
+    "rank": 95,
+    "ruling": "drop-overlap",
+    "reason": "Two of three for drop-overlap (dissent: linguistic, keep-both). The dissent names no downstream loss the majority left unaddressed; the majority stands. Dissent: Control over anger (regulation) against threshold ('easily angered', lifetime). The PAI-BOR wording is absent and PAI-BOR is not administered."
+   }
+  }
+ ]
+}

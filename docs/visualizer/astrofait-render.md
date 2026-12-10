@@ -1,0 +1,411 @@
+# Visualizer: AstroFAIT's chart graphics (evaluation and prototype)
+
+The Jyotish engine (`modules/jyotish/`) uses only the Swiss Ephemeris sources inside AstroFAIT, an
+unmodified copy of Astrolog 7.80 by Walter D. Pullen (github.com/zabhahs/astrofait, commit
+`b28a3ab`). Astrolog also draws charts: wheels, a 3D chart sphere, local horizon maps, orbits,
+globes, sky maps. This document catalogues those charts, records real headless renders of the
+engine's documented example, assesses three ways of bringing them into the visualizer, and
+prototypes the chart sphere as a "global container" (an armillary around the soul).
+
+Files: [`modules/visualizer/astrofait/`](../../modules/visualizer/astrofait/)
+
+| File | What it is |
+|---|---|
+| `render.sh` | builds a headless Astrolog from an external AstroFAIT checkout into a work directory and renders every chart below; converts BMP to PNG and the sphere wireframe to JSON |
+| `dw2json.py` | converts a `-XX -X3` Daedalus wireframe of the chart sphere into a JSON line set in the visualizer's frame |
+| `sphere.sample.json` | its output for the example chart (336 KB) |
+| `armillary.html` | standalone WebGL2 page: the sphere as a line armillary around a placeholder soul |
+| `armillary.png` | headless Chromium screenshot of that page |
+| `renders/*.png` | the Astrolog renders listed in section 3 |
+
+Example chart throughout: 1990-01-01 12:00 America/Los_Angeles (PST, 8 h west), 47.6 N 122.3 W,
+sidereal Lahiri, whole-sign houses, the engine's run in
+[`docs/index/jyotish-and-tools.md`](../index/jyotish-and-tools.md) A2.
+
+## 1. How Astrolog draws, and what a headless build keeps
+
+**Compile switches** (`astrolog.h:66-150`): `X11` (X window output, line 69), `WIN`/`WCLI`
+(Windows), `GRAPH` (all graphics, line 109), `PS` (PostScript, 126), `META` (Windows metafile,
+129), `WIRE` (Daedalus wireframe, 132), `SWISS` (Swiss Ephemeris, 114), `CONSTEL` (constellation
+outlines, 144). `ISG` (screen graphics) is defined by `X11`, `WIN` or `WCLI` (`astrolog.h:330-351`).
+
+**Headless build.** Comment out `#define X11` and drop `-lX11` from the Makefile's `LIBS`
+(Makefile lines 26-28 say so). Everything else stays: `GRAPH`, `PS`, `META`, `WIRE` all write
+files. On this machine (g++, glibc) the whole program compiled in about 6 s with
+`make -j8 LIBS="-lm -ldl"`; the binary is 1.6 MB and links only libc and libm. One chart takes
+11-21 ms to render and write.
+
+**File outputs without a screen** (`xdevice.cpp`):
+
+| Switch | Output | Writer |
+|---|---|---|
+| `-Xb` (`-Xbn/c/v` X11 bitmap, `-Xba` ASCII, `-Xbb` 16-colour BMP, `-Xbw` 24-bit BMP) | raster | `WriteXBitmap` :903, `WriteAscii` :966, `WriteBmp` :988, `WriteBmp2` :259 |
+| `-Xp`, `-Xp0` | encapsulated / full-page PostScript | `PsBegin` :1296, `PsEnd` :1333, PS branches in every primitive |
+| `-XM` | Windows metafile | `MetaInit` :1437, `WriteMeta` :1504 |
+| `-X3` | Daedalus wireframe: plain text, `DW#`, segment count, then `x1 y1 z1 x2 y2 z2` lines and colour-name lines | `WriteWire` :1536, `WireLine` :1596 |
+| `-Xo <file>` | file name for any of the above | `BeginFileX` :1038 |
+
+Not available headless: the interactive window, its hotkeys, `-Xn`/`-XN` animation (animation
+redraws a window; a headless equivalent is a loop over `-qa` times writing one file per frame),
+`-XB` root-window drawing. `-XI <file>` (a BMP drawn behind a chart) works in bitmap output.
+Bitmaps are aliased one-pixel lines with Astrolog's own stroke font (`DrawTurtle`,
+`xgeneral.cpp:1773`); `-Xx0` asks for antialiased lines. Colours are a fixed 16-entry palette
+(`xdata.cpp:154`), changeable with the `-Yk` family of colour switches.
+
+**Wireframes** are true 3D only for the chart sphere (`WireChartSphere`, `xdevice.cpp:2291`), the
+globe and sky globe (`WireDrawGlobe` :1784) and the orbit chart (`WireChartOrbit` :2043); other
+charts are written as flat 2D line sets. Glyphs and text are line strokes lying in the horizontal
+plane of the wireframe. Planets are marked with small octahedra (`WireOctahedron` :1652).
+
+## 2. Catalogue of Astrolog's charts
+
+"Use" says which visualizer role a chart could fill: **skybox** (texture or geometry for the sky
+dome of [`skybox.md`](skybox.md)), **container** (a sphere or armillary the soul and the familiar
+sit inside), **explain** (a 2D chart for the UI's explain view, `scene.explain`,
+[`clarity-and-scene.md`](clarity-and-scene.md) section 5), **widget** (phone home-screen widget).
+
+| Switches | Chart (function) | What it shows | Use |
+|---|---|---|---|
+| `-v -X` | wheel (`XChartWheel`, xcharts1.cpp:69) | signs ring, 5° ring, houses, glyphs with pointers to exact degrees, aspect lines, sidebar | explain (Western style), widget |
+| `-XJ -X` | Indian wheel (`XChartIndian`, :3792) | South, North or East Indian chart; planets as glyphs in sign/house boxes; aspect grid in the centre | **explain**, **widget** (the Jyotish-native 2D form) |
+| `-w -X` | house wheel | wheel with equal-sized houses | explain |
+| `-r0`, `-rt`, `-r2`..`-r6` `-X` | bi- to hexa-wheels (`XChartWheelRelation` xcharts2.cpp:355, `XChartWheelMulti` :450) | natal with transits or progressions in outer rings | widget (natal plus today) |
+| `-g -X` | aspect grid (`XChartGrid`, xcharts1.cpp:496) | aspect and midpoint grid | explain (detail) |
+| `-m -X` | dial / midpoint tree (`XChartMidpoint`, :2836) | 90° dial with midpoints | none |
+| `-XX -X` | **chart sphere** (`XChartSphere`, :4081; `WireChartSphere` xdevice.cpp:2291) | the celestial sphere at birth: horizon, prime vertical, meridian, 3D house wedges, ecliptic with sign wedges, planets at longitude and latitude, aspect chords; `-XX0` views from outside; `-XF` adds constellations, `-XU` stars | **container**, skybox geometry reference, widget |
+| `-Z -X` | local horizon (`XChartHorizon`, xcharts1.cpp:668) | rectangular sky facing south: azimuth across, altitude up, horizon line | skybox reference, widget |
+| `-Z0 -X` | horizon dome (`XChartHorizonSky`, :1073) | zenith-centred circular sky, horizon a circle, below-horizon squeezed to the corners | skybox reference (a fisheye of the dome) |
+| `-XZ <obj> -X` | telescope (`XChartTelescope`, :1463) | zoomed sky around one body, disc sizes, Moon phase | widget (Moon phase) |
+| `-S -X` | solar system orbits (`XChartOrbit` :2506; 3D `WireChartOrbit`) | heliocentric orbits, planets, zodiac spokes | none for Jyotish (geocentric tradition) |
+| `-XW`, `-XW0` | world map, Mollweide (`DrawMap`, xcharts0.cpp:1759) | continents; with `-XF` the **sky** as a rectangular constellation map, `-XU` adds stars | skybox texture (equatorial star map, max 1440x720) |
+| `-XG`, `-XP` | globe, polar globe | Earth (or with `-XF` the sky) as a rotatable globe with astro-graph lines | none |
+| `-L -X` | astro-graph (`XChartAstroGraph`, xcharts1.cpp:144) | where on Earth each planet is angular | none |
+| `-Nl -X` | local space map (`XChartLocal`, :2115) | nearby cities, planet azimuth lines | none |
+| `-l -X` | Gauquelin sectors (`XChartSector`, :2729) | 36-sector wheel | none |
+| `-j -X` | dispositors (`XChartDispositor`, :3035) | rulership trees | explain (Western rulerships) |
+| `-7 -X` | esoteric rays (`XChartEsoteric` xcharts2.cpp:925) | ray ephemeris | none |
+| `-K -X` | calendar (`XChartCalendar` xcharts1.cpp:3441) | month grid with events | widget (month of transits) |
+| `-E -X` | ephemeris graph (`XChartEphemeris` xcharts2.cpp:736) | planet longitudes over a year | explain (timeline); a Saturn-over-Moon track for Sade Sati |
+| `-Zd -X` | rising/visibility (`XChartRising` :1441) | when up to three planets are above the horizon, day by time | none |
+| transit graphs | `XChartTransit` (:1075) | transit-to-transit or transit-to-natal aspect timelines | explain (timeline) |
+| `-8 -X` | planetary moons (`XChartMoons` xcharts1.cpp:3483) | moons around planets | none |
+| `-rb -X` | biorhythm (`XChartBiorhythm` xcharts2.cpp:1664) | biorhythm curves | none |
+| `-XI <bmp>` | background bitmap | any chart drawn over a picture | widget (chart over artwork) |
+
+## 3. Renders of the example chart
+
+Built and run by `render.sh` (Astrolog finds the `.se1` files in its working directory). Common
+arguments:
+
+```
+CHART  = -qa 1 1 1990 12:00 8W 122.3W 47.6N -s Lahiri -c 14
+GRAHAS = -R0 Sun Moon Mercury Venus Mars Jupiter Saturn Node South
+```
+
+`-qa` month day year time zone longitude latitude (zone `8W` = PST, no daylight time); `-s Lahiri`
+the sidereal zodiac with the Lahiri ayanamsa; `-c 14` whole-sign houses; `-R0 ...` restricts the
+chart to the seven grahas and the two nodes (Astrolog's default node is the mean node, the same as
+the engine's `RahuMean`). The text chart (`astrolog $CHART $GRAHAS`) agrees with the engine to the
+minute: Sun 17Sag26, Moon 14Aqu02, Mercury 1Cap50 R, Venus 12Cap27 R, Mars 16Sco30, Jupiter
+11Gem22 R, Saturn 21Sag58, North Node 24Cap41, Ascendant 24Pis29.
+
+Every command below ran and wrote its file (exit 0):
+
+| Output | Command (after `astrolog $CHART $GRAHAS`) | Result |
+|---|---|---|
+| [`wheel.png`](../../modules/visualizer/astrofait/renders/wheel.png) | `-X -Xbw -Xw 800 800 -Xo wheel.bmp` | worked; 960x800 with the sidebar |
+| [`wheel_south_indian.png`](../../modules/visualizer/astrofait/renders/wheel_south_indian.png) | `-XJ -X -Xbw -Xw 600 600 -Xo wheel_south_indian.bmp` | worked; Meena box marked as lagna |
+| [`sphere.png`](../../modules/visualizer/astrofait/renders/sphere.png) | `-XX -X -Xbw -Xw 800 800 -Xo sphere.bmp` | worked; viewer inside, facing south |
+| [`sphere_outside.png`](../../modules/visualizer/astrofait/renders/sphere_outside.png) | `-XX0 -X -Xbw -Xw 800 800 -Xo sphere_outside.bmp` | worked |
+| [`sphere_constel.png`](../../modules/visualizer/astrofait/renders/sphere_constel.png) | `-XX -XF -X -Xbw -Xw 800 800 -Xo sphere_constel.bmp` | worked; constellation outlines on the sphere |
+| [`horizon.png`](../../modules/visualizer/astrofait/renders/horizon.png) | `-Z -X -Xbw -Xw 1000 500 -Xo horizon.bmp` | worked |
+| [`horizon_dome.png`](../../modules/visualizer/astrofait/renders/horizon_dome.png) | `-Z0 -X -Xbw -Xw 700 700 -Xo horizon_dome.bmp` | worked |
+| [`orbit.png`](../../modules/visualizer/astrofait/renders/orbit.png) | `-S -X -Xs 300 -Xbw -Xw 700 700 -Xo orbit.bmp` | worked |
+| [`telescope_moon.png`](../../modules/visualizer/astrofait/renders/telescope_moon.png) | `-XZ Moon -X -Xbw -Xw 500 500 -Xo telescope_moon.bmp` | worked; reports "Moon: 23% Full (area)", the same 23 % as skybox.md section 10 |
+| [`globe.png`](../../modules/visualizer/astrofait/renders/globe.png) | `-XG -X -Xbw -Xw 600 600 -Xo globe.bmp` | worked |
+| [`skymap_stars.png`](../../modules/visualizer/astrofait/renders/skymap_stars.png) | `-XW -XF -XU -X -Xs 400 -Xbw -Xw 2048 1024 -Xo skymap_stars.bmp` | worked; the map size follows `-Xs` (720x360 at 200, 1440x720 at 400), not `-Xw` |
+| `sphere.eps` (not kept) | `-XX -Xp -Xo sphere.eps` | worked; 161 KB PostScript |
+| `sphere.dw` (not kept) | `-XX -X3 -Xo sphere.dw` | worked; 9,688 segments, 277 KB |
+| `sphere_asc.dw` → `sphere.sample.json` | `$GRAHAS Ascendant Midheaven -XX -X3 -Xo sphere_asc.dw` | worked; 9,756 segments; the converter's input |
+
+BMP to PNG: `PIL.Image.open(f).save(png, optimize=True)` (Pillow 13.0.0); the BMPs are 0.75-2.3
+MB each, the PNGs 3-129 KB.
+
+What the renders look like: black ground, aliased one-pixel lines, Astrolog's stroke font and
+Western glyphs, a 16-colour palette, a text sidebar on wheel and sphere. The sphere and the
+horizon charts are the striking ones; the orbit chart is heliocentric and, with only the grahas, crowded at
+the centre.
+
+### 3.1 Geometry check against the engine
+
+`dw2json.py` fits the ecliptic plane from the Sun and Ascendant markers of the wireframe and reads
+every object's longitude and latitude back out of it (`--lon` takes the engine's values):
+
+| Object | Engine lon | From wireframe | Error | Latitude from wireframe | Astrolog text |
+|---|---|---|---|---|---|
+| Sun | 257.4334 | 257.433 | +0.000 | +0.00 | +0:00' |
+| Moon | 314.0481 | 314.069 | +0.021 | +1.87 | +1:51' |
+| Mercury | 271.8333 | 271.841 | +0.008 | +0.74 | +0:44' |
+| Venus | 282.4500 | 282.462 | +0.012 | +1.99 | +1:59' |
+| Mars | 226.5000 | 226.517 | +0.017 | -0.03 | -0:02' |
+| Jupiter | 71.3667 | 71.374 | +0.007 | -0.09 | -0:06' |
+| Saturn | 261.9667 | 261.973 | +0.006 | +0.31 | +0:17' |
+| Rahu | 294.6833 | 294.717 | +0.033 | +0.01 | +0:00' |
+| Ketu | 114.6966 | 114.689 | -0.007 | +0.01 | +0:00' |
+| Asc | 354.4883 | 354.484 | -0.004 | +0.00 | |
+
+(Engine values to four decimals where the docs give them, otherwise from the printed sign
+positions to the minute.) The wireframe's integer grid (radius 2,860 units) limits it to about
+0.02°; within that the geometry is the engine's.
+
+Two facts the sphere shows that the skybox design does not use:
+
+- **The Ascendant is not due east.** Its azimuth here is 79.4° (10.6° north of east). skybox.md
+  puts the lagna at the east point by construction; the prototype turns the sphere 10.6° about the
+  vertical to match (`align_yaw_deg`); its N/E/S/W letters are therefore turned 10.6° from true compass
+  directions.
+- **The ecliptic's real tilt.** At this birth the ecliptic stands only 19.5° above the southern
+  horizon at its highest (the MC is at altitude 19.2°); skybox.md's frame uses the mean
+  culmination `clamp(90 - |lat|, 20, 80)` = 42.4° for this latitude. The difference is the MC/RAMC
+  that the engine's driver discards (skybox.md section 12, "MC, RAMC or local sidereal time").
+  Astrolog computes it, and the sphere wireframe carries it. Planet latitudes (Moon +1.9°, Venus
+  +2.0°) are also in the wireframe; the skybox draws every graha at latitude 0.
+
+## 4. Integration routes
+
+### 4.1 (a) Run Astrolog server-side or offline; consume images and wireframes
+
+What was done here. One headless binary, one command per chart, files out.
+
+- **Effort:** done for the prototype. A production version is a small service or a step after
+  the engine run: build once, call with the profile's birth data, store PNG/JSON beside the
+  engine JSON. 11-21 ms per chart.
+- **Fidelity:** exactly Astrolog. Bitmaps are low-resolution pixel art (wheel/sphere sized at will;
+  sky maps at most 1440x720), so as sky textures they are coarse; wireframes are resolution-free
+  geometry and accurate to 0.02° (section 3.1). Styling is Astrolog's unless re-coloured with its
+  colour switches or, for wireframes, re-styled after conversion (the prototype does this).
+- **Constraints:** per chart and per date: anything that changes with the as-of date or the
+  scrubber needs a new render (cheap, but a round trip). Astrolog's chart conventions are Western
+  (aspect lines, Placidus-style 3D houses unless `-c` is set, Western glyphs); the Indian wheel is
+  the exception. Glyph strokes in wireframes lie flat in the horizontal plane, so labels in 3D are
+  better redrawn as sprites (the converter keeps only their anchor points by default).
+
+### 4.2 (b) Astrolog compiled to WebAssembly with a canvas/WebGL device layer
+
+Emscripten is not installed here, so this route was not built; the analysis is from the source.
+
+**How drawing is abstracted.** There is no device interface or function table. Each primitive in
+`xgeneral.cpp` is one C function containing an `#ifdef` branch per device (bitmap array,
+PostScript, metafile, wireframe, X11, Windows), chosen at run time by `gs.ft` and `gi.fFile`.
+Everything a chart draws goes through these:
+
+| Primitive | Where | Notes for a new device |
+|---|---|---|
+| `DrawColor(ki)` | xgeneral.cpp:66 | set pen colour (index into the 16-colour `rgbbmp`) |
+| `DrawThick(f)` | xgeneral.cpp:117 | line width toggle |
+| `DrawPoint(x, y)` | xgeneral.cpp:141 | the base pixel; bitmap mode writes `BmpSetXY` (xdevice.cpp:83) |
+| `DrawSpot(x, y)` | xgeneral.cpp:241 | a five-pixel dot |
+| `DrawBlock(x1, y1, x2, y2)` | xgeneral.cpp:277 | filled rectangle; also `DrawLineX`/`DrawLineY` (extern.h:775-776) |
+| `DrawBox(...)` | xgeneral.cpp:348 | rectangle outline (built from blocks or lines) |
+| `DrawClearScreen()` | xgeneral.cpp:463 | clear to background |
+| `DrawDash(x1, y1, x2, y2, skip)` | xgeneral.cpp:521 | the line; `DrawLine` is `DrawDash(..., 0)` (extern.h:772); `skip` > 0 is dotted/dashed (orb accuracy of aspect lines) |
+| `DrawArc(x1, y1, x2, y2, rot, t1, t2)` | xgeneral.cpp:788 | ellipse outline or arc; `DrawEllipse`, `DrawCircle` are macros (extern.h:777-780) |
+| `DrawEllipse2(...)` | xgeneral.cpp:864 | filled ellipse (planet discs in telescope/orbit) |
+| `DrawCrescent(...)` | xgeneral.cpp:933 | Moon/planet phase shape, built from `DrawLineX` spans |
+| `DrawFill(x, y, kv)` | xgeneral.cpp:1009 | flood fill; reads pixels back with `GetXY`, so a vector device needs a shadow bitmap or must skip it (wheel wedge fills, `DrawFillWheel` xcharts0.cpp:542) |
+| `DrawSz(sz, x, y, dt)` | xgeneral.cpp:1087 | text; native fonts on PS/Windows, else the stroke font `DrawTurtle` (:1773) via lines |
+| `DrawGlyph(ch, x, y, fi, scale)` | xgeneral.cpp:406 | font glyphs (Windows only); elsewhere `DrawSign`/`DrawObject`/`DrawAspect`/`DrawNakshatra` (:1212-1690) stroke them with `DrawTurtle` |
+| bitmap blits | xdevice.cpp:312 `BmpCopyBlock`, :468 `FBmpDrawBack`, :576 `FBmpDrawMap`, :813 `FBmpAntialias` | `-XI` backgrounds, the world-map bitmap, antialiasing; bitmap mode only |
+| wire 3D | xdevice.cpp:1596 `WireLine`, :1616 `WireSpot`, :1627 `WireCircle`, :1652 `WireOctahedron`, :1669 `WireSphere` | only used by the three true-3D charts |
+
+So a vector canvas device needs: colour, width, point, line with dash, filled rectangle, ellipse
+outline/arc, filled ellipse, text, and either flood fill or a shadow bitmap. The PostScript
+branches (`#ifdef PS` in each primitive, plus `xdevice.cpp:1168-1351`) are a complete template:
+canvas 2D maps nearly one-to-one onto PostScript.
+
+Two concrete builds:
+
+1. **Bitmap blit (least code).** Compile the program as is with `X11` off; add one exported
+   function that sets switches (`FProcessCommandLine`), runs `DrawChartX()` (xcharts0.cpp:2279)
+   into the in-memory 24-bit bitmap (`gi.fBmp`, `gs.ft = ftBmp`) and returns the buffer for
+   `putImageData`. The `.se1` files (2.0 MB for the planet, Moon and asteroid files `sepl_18`, `semo_18`, `seas_18`; 2.2 MB for all eleven in the checkout) go into Emscripten's
+   virtual file system, or positions are computed server-side and the WASM only draws. Estimated
+   2-4 days including the JS glue; output looks exactly like section 3, re-rendered per frame
+   (15 ms per chart natively allows live scrubbing).
+2. **Vector device.** Add an `ftCanvas` (or a command-list) branch beside each PS branch, emitting
+   draw calls to JS; WebGL needs its own tessellation of lines and text. More work (1-2 weeks) for
+   crisp, re-stylable output; the wireframe path (`-X3`) already gives this for the sphere without
+   touching C.
+
+**Constraints:** Astrolog keeps all state in globals and is single-threaded (fine in WASM, one
+chart at a time per instance); the interactive loop (`InteractX`, xscreen.cpp:598) is X11/Windows
+only and would be replaced by JS event handling; the code is ~1.6 MB native, so expect a
+multi-megabyte download with the ephemeris files.
+
+### 4.3 (c) Re-implement the chosen chart in JavaScript from the engine's JSON
+
+Use Astrolog's code as the reference for the geometry, draw in the visualizer's own stack.
+
+- **Chart sphere:** the projection is about 40 lines (`WireSphereLocal`, `WireSphereZodiac`,
+  `WireSpherePrime`, `WireSphereMeridian`, xdevice.cpp:2239-2285) plus loops for the great circles
+  and sign wedges (:2327-2466). Inputs: sidereal longitudes (engine), latitude, and the RAMC or
+  local sidereal time, which the engine does not output today (its driver prints only `ascmc[0]`).
+  1-2 days once the RAMC is available; until then the frame can be fitted from the Asc and one
+  other point, as `dw2json.py` does.
+- **South or North Indian chart for the explain view:** a fixed 4x4 grid (South) or diamond
+  (North) with grahas listed per sign; well under a day in SVG, fully interactive (hover a graha to
+  show its `scene.explain` entry), drawn in the skybox colours.
+- **Fidelity:** whatever is built; no Astrolog look unless imitated. Resolution-free, re-stylable,
+  animatable with the scrubber at frame rate.
+- **Constraints:** needs the RAMC (or MC) and graha latitudes for full sphere accuracy; both are
+  available from the Swiss Ephemeris calls the driver already makes (skybox.md section 12 lists
+  them).
+
+### 4.4 Phone widgets
+
+iOS widgets (WidgetKit) are SwiftUI views rendered on a timeline of entries; they cannot host a web
+view or WebGL and do not animate continuously (only transitions between timeline entries). Android
+app widgets are `RemoteViews` with a fixed set of view types (an `ImageView` takes a bitmap), no
+web view, and periodic updates at most every 30 minutes through `updatePeriodMillis` (more often
+through WorkManager or alarms). Both fit a **static image refreshed on a schedule**: route (a)
+rendering a PNG per day (or per dasha change, or per hour for a "sky now" sphere), or route (c)
+drawing natively in the app (SwiftUI `Path`/`Canvas`, Android `Canvas` into a bitmap) from the
+engine JSON. A live, rotating sphere is not possible inside a widget; it is possible in the app
+that owns the widget.
+
+### 4.5 Recommendation per use
+
+| Use | Route | Why |
+|---|---|---|
+| Skybox | (c), with (a) as the reference oracle | skybox.md is already a complete design driven by the engine JSON; Astrolog adds the true ecliptic frame (RAMC) and graha latitudes, which the engine can print, and the `-XX -X3` wireframe serves as a test fixture for the JS sky's positions (section 3.1) |
+| Global container | (a) now: `-XX -X3` → `dw2json.py` → WebGL lines; (c) later | a one-off per birth chart, already working; the armillary is static for a natal chart, and the diurnal turn is a rigid rotation about the pole, so nothing has to be recomputed while it animates |
+| Explain view | (c): an SVG South/North Indian chart | Jyotish-native, tiny, interactive, in the project's colours; Astrolog's `-XJ` render is the reference for the layout |
+| Phone widget | (a): server-rendered PNG on a timeline | widgets show images; the server keeps Astrolog and the ephemeris off the phone; the Astrolog look (sphere or Indian chart) is what the widget would show |
+
+## 5. Prototype: the chart sphere as an armillary
+
+![armillary](../../modules/visualizer/astrofait/armillary.png)
+
+**Pipeline.** `render.sh` → `astrolog $CHART $GRAHAS Ascendant Midheaven -XX -X3 -Xo
+sphere_asc.dw` → `python3 dw2json.py sphere_asc.dw sphere.json --lat 47.6 --objects Sun Moon
+Mercury Venus Mars Jupiter Saturn Rahu Ketu Asc MC --lon Sun=257.4334 ...` → `armillary.html`.
+
+**Converter (`dw2json.py`).** Parses the wireframe, sorts segments back into the parts
+`WireChartSphere` draws, in its order: segments on the sphere by colour (White horizon, Gray prime
+vertical, DkGreen meridian and house wedges, DkBlue ecliptic and sign wedges), the four direction
+spokes (from the centre), object markers (12-segment octahedra, `xdevice.cpp:1652`), aspect chords
+(between markers), and glyph strokes (grouped into labels by drawing order: 24 sign labels, 24
+house labels, 6 direction letters). Converts to the visualizer's frame (skybox.md section 3: +y up,
+east −z, south +x, unit radius), turns the sphere about +y so the Ascendant sits exactly at east,
+fits the ecliptic plane from points that lie on it by definition (Asc, Sun, nodes), tags each
+ecliptic segment with its sign, checks every object's longitude, and writes the celestial pole for
+the diurnal turn.
+
+Astrolog's sphere frame, for reference: `x = r cos(alt) sin(270 − azi)`, `y = r cos(alt) cos(270
+− azi)`, `z = −r sin(alt)`, azimuth 0 = north, 90 = east (`xdevice.cpp:2248-2253`,
+`data.cpp:399`); callers pass negative altitude for points above the horizon (the zenith label is
+drawn at −90, :2512-2517), so +z is up and the frame is left-handed. The converter maps
+(x, y, z) → (x, z, y), which is right-handed with x south, y up, z west.
+
+**JSON (`sphere.sample.json`).**
+
+```
+source, frame, astrolog_radius, asc_azimuth_deg (79.38), align_yaw_deg (-10.62)
+colours      ["#ffffff", ...]                 Astrolog palette entries used
+vertices     [[x, y, z], ...]                  8,584 unique points, 4 decimals
+groups       [{name, segments: [[v1, v2, colour], ...], sign?: [0..11 | -1]}]
+             horizon 1080, prime_vertical 1080, meridian_houses 3240, zodiac 3216, spokes 4, aspects 12
+objects      [{name, pos, astrolog_colour, marker_radius}]   11, in Astrolog's object order
+ecliptic     {pole, lon0, lon90, fitted_from}  point(lon, b) = cos b (cos lon lon0 + sin lon lon90) + sin b pole
+longitude_check [{name, given, from_wireframe, error_deg, beta_deg}]
+celestial_pole [x, y, z]                       north celestial pole, for the diurnal turn
+labels       [{kind: sign|house|direction, text, pos, colour}]
+glyph_strokes (with --keep-glyphs) Astrolog's stroke glyphs as line runs
+```
+
+**Page (`armillary.html`).** WebGL2, no libraries, 246 lines. Serve the folder over http
+(`python3 -m http.server`) and open `armillary.html`; `?src=other.json` loads another chart. It
+draws the horizon, prime vertical, meridian and house wedges faintly, the ecliptic in the sign
+colours of skybox.md section 4 with the ±8° band edges and the 27 nakshatra boundaries computed
+from the fitted ecliptic, the grahas as discs and halos in the Brihat Jataka and Navagraha Stotra
+colours of skybox.md section 5 (Rahu and Ketu as rings), the lagna as a glow at the east point
+directly behind the placeholder soul (a wire capsule at the centre), Sanskrit names as screen-space
+labels, everything below the horizon at `sky.below_horizon_dim` 0.35, on the day-birth dusk-blue
+ground. The camera sways slowly behind the soul looking east. Keys: `d` turns the sky about the
+celestial pole (westward, rising in the east), `a` switches to Astrolog's own colours, `h` hides
+the house lines, `x` shows the aspect chords; drag to orbit, wheel to zoom.
+
+Screenshot: headless Chromium through Playwright (`chromium.launch()` with no options, viewport
+1280x800, page served from the folder on localhost); WebGL2 ran on the software rasterizer with no
+page errors.
+
+What the prototype shows for this chart: all seven grahas and Rahu sit low over the southern
+horizon in a 60° arc from Mars (Vrischika) through Surya, Shani, Budha, Shukra to Chandra in
+Kumbha, because the ecliptic is only 19.5° high at noon in a Seattle winter; Guru and Ketu are
+below the northern horizon. The Meena lagna glows behind the soul at the east point.
+
+## 6. Licensing facts
+
+**What the AstroFAIT copy carries.** Its README states it is an unmodified copy of Astrolog 7.80
+from `astrolog.org/ftp/ast78src.zip`. Each Astrolog source file (e.g. `xdevice.cpp:1-52`) and the
+Makefile carry Pullen's notice: Astrolog and all chart display routines are Copyright (C) 1991-2025
+Walter D. Pullen; "Permission is granted to freely use, modify, and distribute these routines
+provided these credits and notices remain unmodified with any altered or distributed versions of
+the program." The same headers add: "More formally", the program is distributed under the GNU
+General Public License version 2 or (at your option) any later version, with the GPL text in
+`license.htm`; the Swiss Ephemeris parts are Astrodienst's, "subject to license for Swiss
+Ephemeris Free Edition"; the PLACALC parts are Copyright Astrodienst and Alois Treindl and "not in
+the public domain"; the PostScript code is Copyright Brian D. Willoughby; the atlas uses GeoNames
+data under CC BY 4.0. Each notice says it must not be changed or removed.
+
+**Swiss Ephemeris** (`swe*.cpp`, `swe*.h`, header of `sweph.cpp`; the `.se1` data files are
+Astrodienst's ephemeris files distributed with it): dual-licensed by Astrodienst under (a) the GNU
+Affero General Public License or (b) the Swiss Ephemeris Professional License, bought from
+Astrodienst. The header states that the choice is made before distributing software containing
+parts of Swiss Ephemeris and before activating a public service using it, and that choosing the
+AGPL includes placing the whole software project under the AGPL or a compatible licence. The
+header also states that the authors' and Astrodienst's names may not be used to promote software
+using it, and that the trademarks "Swiss Ephemeris" and "Swiss Ephemeris inside" may be.
+
+**This repository** has no LICENSE file and no copy of Astrolog or Swiss Ephemeris sources;
+`modules/jyotish/build.sh` copies `swe*.cpp`/`swe*.h` from an external checkout into
+`modules/jyotish/build/` and compiles the driver there (`drv.cpp` links Swiss Ephemeris today).
+This work adds no Astrolog source either: `render.sh` copies the external checkout into a
+separate work directory. The PNG renders and `sphere.sample.json` are output of the program.
+
+**What each route distributes:**
+
+| Route | Code distributed to users | Facts that attach |
+|---|---|---|
+| (a) server-side / offline | none; images and JSON only. The binary runs on the project's machine. | GPL v2 obligations attach to distributing the program (source, notices); running it and serving its output is not distribution of the program. The GPL FAQ's position is that program output is not covered by the program's licence unless it contains parts of the program. The AGPL (Swiss Ephemeris option a) adds section 13: a *modified* version that users interact with over a network must offer them its source. The headless build modifies one line of `astrolog.h` (the `X11` define); the Swiss Ephemeris files are unmodified. |
+| (b) WASM to browsers or phones | Astrolog's compiled code (GPL v2+ with Pullen's notice) and, if positions are computed in the client, Swiss Ephemeris code and `.se1` files | distribution of object code: GPL v2 sections 1-3 (license text, notices, corresponding source) and, for Swiss Ephemeris, either the AGPL (including its whole-project condition as stated in the header) or a Swiss Ephemeris Professional License. The FSF has stated that Apple App Store terms are incompatible with the GPL (VLC was removed from the App Store in 2011 over this). |
+| (c) JavaScript re-implementation | the project's own code; positions still from the server-side engine | a translation of Astrolog's source code into JavaScript is a derivative work of that code (GPL v2+ with Pullen's notice applies to it); geometry written independently from the mathematics (spherical astronomy formulas, which Astrolog also implements) is not a copy of Astrolog. Swiss Ephemeris stays on the server as today. |
+| Widget, image refresh (a) | images only | as route (a) |
+
+## 7. Assessment: does a global container add something the skybox does not?
+
+What it adds:
+
+- **The real frame.** The sphere is the true celestial sphere at birth: horizon, meridian, prime
+  vertical, the ecliptic at its real tilt, grahas at their real latitudes. The skybox, as
+  specified, approximates the frame (mean culmination 42.4° here against a true 19.5°; all grahas
+  at latitude 0; lagna forced due east). That accuracy is better fed into the skybox itself (print
+  RAMC and latitudes from the driver) than drawn a second time.
+- **A view from outside.** Inside the skybox the person sees the sky; pulled back, the armillary
+  shows the whole chart as one object with the soul at its centre, which no dome can (half of a
+  dome is always behind the camera or below the horizon). It reads as an instrument, a "soul in
+  its sphere".
+- **Diurnal motion** as a rigid rotation, an easy and legible animation.
+
+What it duplicates or costs: the ecliptic, grahas and lagna are already on the skybox dome; with
+both visible the scene shows the same zodiac twice at two scales. Astrolog's sphere also brings
+Western furniture (3D house wedges, aspect chords, prime vertical) that the Jyotish frame of the
+skybox (whole signs, nakshatras, dasha light) does not use; the prototype dims it and hides the
+aspects.
+
+My view: the container is not a gimmick, but it is a **view state rather than a permanent layer**:
+the camera pulling out of the skybox until the sky becomes the armillary around the soul (and back
+in), sharing one set of positions. As a phone widget it works well as a static daily image (the
+sphere or the South Indian chart, route (a)); a live rotating armillary belongs in the app, not
+the widget. If only one thing is taken from Astrolog, it is the geometry check and the true
+ecliptic frame for the skybox.

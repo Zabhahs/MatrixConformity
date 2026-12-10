@@ -1,0 +1,1054 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixconformity.local/modules/visualizer/schema/scene.schema.json",
+  "title": "Scene state consumed by the soul-image renderer",
+  "description": "Output of the resolver (docs/visualizer/clarity-and-scene.md section 5) for one profile snapshot. One section per map namespace. A parameter <ns>.<a>.<b> is found at scene.<ns>.<a>.<b>.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "as_of",
+    "sky",
+    "metal",
+    "form",
+    "motion",
+    "style",
+    "clarity"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "description": "snapshot_id of the profile snapshot this scene was resolved from."
+    },
+    "previous_snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the scene shows (the snapshot's as_of; the timeline scrubber moves it)."
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "maps": {
+      "type": "object",
+      "description": "Map file name -> content hash or version used for this scene.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "sky": {
+      "type": "object",
+      "$comment": "Contents defined by modules/visualizer/maps/sky.json (design: docs/visualizer/sky.md). Keys are that map's parameter names without the 'sky.' prefix, split on dots into nested objects.",
+      "description": "Jyotish skybox behind the soul."
+    },
+    "metal": {
+      "type": "object",
+      "$comment": "Contents defined by modules/visualizer/maps/metal.json (design: docs/visualizer/metal.md). Keys are that map's parameter names without the 'metal.' prefix, split on dots into nested objects.",
+      "description": "Planetary metal sheen at the soul's edges."
+    },
+    "form": {
+      "type": "object",
+      "$comment": "Contents defined by modules/visualizer/maps/form.json (design: docs/visualizer/form.md). Keys are that map's parameter names without the 'form.' prefix, split on dots into nested objects.",
+      "description": "The 3D forms the soul attempts, with the weighted list of attempted forms."
+    },
+    "motion": {
+      "type": "object",
+      "$comment": "Contents defined by modules/visualizer/maps/motion.json (design: docs/visualizer/motion.md). Keys are that map's parameter names without the 'motion.' prefix, split on dots into nested objects.",
+      "description": "Fluctuation between forms, pain, security, tension, emergence of hidden traits, rhythm."
+    },
+    "style": {
+      "type": "object",
+      "$comment": "Contents defined by modules/visualizer/maps/style.json (design: docs/visualizer/style.md). Keys are that map's parameter names without the 'style.' prefix, split on dots into nested objects.",
+      "description": "Render style: PS1 low-poly, hologram, afterimage."
+    },
+    "clarity": {
+      "type": "object",
+      "$comment": "Defined by modules/visualizer/maps/clarity.json (design: docs/visualizer/clarity-and-scene.md).",
+      "required": [
+        "total",
+        "curve",
+        "emergence",
+        "emergence_stage",
+        "emergence_name",
+        "gate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "description": "Total profile fidelity: importance-weighted sum of the module fidelities. Absent modules count as 0.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "jyotish": {
+          "description": "Fidelity of the Jyotish module.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pas": {
+          "description": "Fidelity of the PAS module.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "qcae": {
+          "description": "Fidelity of the QCAE module.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "raadsr": {
+          "description": "Fidelity of the RAADS-R module.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "soir": {
+          "description": "Fidelity of the SOI-R module.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "anima_animus": {
+          "description": "Fidelity of the Anima / Animus module.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "journal": {
+          "description": "Fidelity of the subject's own writing (journal intake): volume, span, confidence.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "borderline": {
+          "description": "Fidelity of the Borderline composite: feed coverage times the mean fidelity of its source modules times its own confidence. 0 unless at least one non-timing feed has a source.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "symbol": {
+          "type": "object",
+          "description": "Per active symbol id: {evidence, stored, value, trend}. evidence = fidelity of the module that called the symbol up x binding status factor; stored = the symbol's own values.clarity word as a number; value = evidence x stored; trend = +1, 0 or -1 from the word.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "evidence",
+              "stored",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "evidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "stored": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "trend": {
+                "enum": [
+                  -1,
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        "daat": {
+          "description": "Fidelity of Da'at, the cross-exam consistency check: importance-weighted consistency ingredient over the present modules. Owns the throat zone.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "zone": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "crown": {
+              "description": "Fidelity of the crown zone (keter): sum over rows of W[row][crown] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "head_right": {
+              "description": "Fidelity of the head_right zone (chokhmah): sum over rows of W[row][head_right] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "head_left": {
+              "description": "Fidelity of the head_left zone (binah): sum over rows of W[row][head_left] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "face": {
+              "description": "Fidelity of the face zone (malkhut (mouth) with hod): sum over rows of W[row][face] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "throat": {
+              "description": "Fidelity of the throat zone (daat): sum over rows of W[row][throat] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "chest": {
+              "description": "Fidelity of the chest zone (tiferet, with binah): sum over rows of W[row][chest] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "back": {
+              "description": "Fidelity of the back zone (tiferet between chesed and gevurah): sum over rows of W[row][back] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "right_arm": {
+              "description": "Fidelity of the right_arm zone (chesed): sum over rows of W[row][right_arm] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "left_arm": {
+              "description": "Fidelity of the left_arm zone (gevurah): sum over rows of W[row][left_arm] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "belly": {
+              "description": "Fidelity of the belly zone (tiferet into yesod): sum over rows of W[row][belly] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "loins": {
+              "description": "Fidelity of the loins zone (yesod): sum over rows of W[row][loins] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "right_leg": {
+              "description": "Fidelity of the right_leg zone (netzach): sum over rows of W[row][right_leg] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "left_leg": {
+              "description": "Fidelity of the left_leg zone (hod): sum over rows of W[row][left_leg] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tail": {
+              "description": "Fidelity of the tail zone (yesod into malkhut): sum over rows of W[row][tail] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "feet": {
+              "description": "Fidelity of the feet zone (malkhut): sum over rows of W[row][feet] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "envelope": {
+              "description": "Fidelity of the envelope zone (binah (the palace) and malkhut): sum over rows of W[row][envelope] x row fidelity.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "zone_matrix": {
+          "description": "The resolved W[row][zone] for this profile: static matrix plus the Jyotish kalapurusha boost, columns renormalised.",
+          "type": "object"
+        },
+        "body_plan": {
+          "description": "Parts of the active body plan: [{part, from (symbol id or 'core'), zones, prominence, definition, resolve, held, sharpness, melt_order}]. Section 3.7 of the design.",
+          "type": "array"
+        },
+        "gate": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "jyotish": {
+              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "type": "boolean"
+            },
+            "pas": {
+              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "type": "boolean"
+            },
+            "qcae": {
+              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "type": "boolean"
+            },
+            "raadsr": {
+              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "type": "boolean"
+            },
+            "soir": {
+              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "type": "boolean"
+            },
+            "anima_animus": {
+              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "type": "boolean"
+            },
+            "journal": {
+              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "type": "boolean"
+            },
+            "borderline": {
+              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "type": "boolean"
+            }
+          }
+        },
+        "components": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "jyotish": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "description": "Coverage ingredient of the module, for the explain view.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "retakes": {
+                  "description": "Retake ingredient: 1 - exp(-n_eff / tau).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "consistency": {
+                  "description": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "description": "Confidence ingredient: latest observation's confidence x recency factor.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "pas": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "description": "Coverage ingredient of the module, for the explain view.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "retakes": {
+                  "description": "Retake ingredient: 1 - exp(-n_eff / tau).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "consistency": {
+                  "description": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "description": "Confidence ingredient: latest observation's confidence x recency factor.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "qcae": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "description": "Coverage ingredient of the module, for the explain view.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "retakes": {
+                  "description": "Retake ingredient: 1 - exp(-n_eff / tau).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "consistency": {
+                  "description": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "description": "Confidence ingredient: latest observation's confidence x recency factor.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "raadsr": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "description": "Coverage ingredient of the module, for the explain view.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "retakes": {
+                  "description": "Retake ingredient: 1 - exp(-n_eff / tau).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "consistency": {
+                  "description": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "description": "Confidence ingredient: latest observation's confidence x recency factor.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "soir": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "description": "Coverage ingredient of the module, for the explain view.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "retakes": {
+                  "description": "Retake ingredient: 1 - exp(-n_eff / tau).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "consistency": {
+                  "description": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "description": "Confidence ingredient: latest observation's confidence x recency factor.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "anima_animus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "description": "Coverage ingredient of the module, for the explain view.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "retakes": {
+                  "description": "Retake ingredient: 1 - exp(-n_eff / tau).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "consistency": {
+                  "description": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "description": "Confidence ingredient: latest observation's confidence x recency factor.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "journal": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "description": "Coverage ingredient of the module, for the explain view.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "retakes": {
+                  "description": "Retake ingredient: 1 - exp(-n_eff / tau).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "consistency": {
+                  "description": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "description": "Confidence ingredient: latest observation's confidence x recency factor.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "borderline": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "description": "Coverage ingredient of the module, for the explain view.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "retakes": {
+                  "description": "Retake ingredient: 1 - exp(-n_eff / tau).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "consistency": {
+                  "description": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "description": "Confidence ingredient: latest observation's confidence x recency factor.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        },
+        "curve": {
+          "description": "Shared response curve smoothstep(0.05, 0.85, total). Most multipliers are affine in it.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "emergence": {
+          "description": "Continuous emergence position, piecewise linear in total across the stage thresholds; integer part = stage, fraction = progress toward the next stage (for cross-fading stage looks).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "emergence_stage": {
+          "description": "Emergence stage index: 0 membrane, 1 struggle, 2 melt, 3 shake_off, 4 figure, 5 manifest.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "emergence_name": {
+          "description": "Name of the emergence stage.",
+          "enum": [
+            "membrane",
+            "struggle",
+            "melt",
+            "shake_off",
+            "figure",
+            "manifest"
+          ]
+        },
+        "form_resolution": {
+          "description": "How fully a form resolves: 0.15 = haze, 1 = fully defined surface.",
+          "type": "number",
+          "minimum": 0.15,
+          "maximum": 1
+        },
+        "geometry_lod": {
+          "description": "Geometric level of detail (icosphere subdivision level / mesh resolution step).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "haze": {
+          "description": "Density of the volumetric haze the form sits in: 1 - form_resolution.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.85
+        },
+        "vertex_snap": {
+          "description": "Screen-space vertex snapping grid (PS1 wobble): vertices snap to a grid of this many cells across the viewport. Coarse at low fidelity.",
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 1024
+        },
+        "translucency": {
+          "description": "Hologram translucency of the figure: 1 = only scanlines and edges, 0.15 = nearly opaque.",
+          "type": "number",
+          "minimum": 0.15,
+          "maximum": 1
+        },
+        "afterimage_persistence": {
+          "description": "Per-frame retention of the afterimage trail (0.9 = long smear, 0.2 = short).",
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 0.9
+        },
+        "attempt_limit": {
+          "description": "Maximum number of attempted forms shown at once.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7
+        },
+        "attempt_floor": {
+          "description": "Minimum normalised weight an attempted form needs to be shown.",
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.25
+        },
+        "hold": {
+          "description": "Fraction of a motion cycle a form holds before it dissolves into the next attempt.",
+          "type": "number",
+          "minimum": 0.15,
+          "maximum": 0.9
+        },
+        "sheen_sharpness": {
+          "description": "Sharpness of the metal sheen at the edges (metal roughness = 1 - sheen_sharpness x 0.9).",
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1
+        },
+        "metal_identity": {
+          "description": "Certainty of which planetary metal shows: the Jyotish fidelity, since the metal comes from the dasha lords.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sky_detail": {
+          "description": "Detail of the Jyotish skybox: 0.8 x clarity.jyotish + 0.2 x curve.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "star_count": {
+          "description": "Number of background stars: 300 + 9700 x sky_detail^2.",
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 10000
+        },
+        "sky_jitter_deg": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "asc": {
+              "description": "Angular uncertainty of the ascendant from the birth-time uncertainty (0.2507 deg per minute). Null without Jyotish.",
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 30.1
+            },
+            "moon": {
+              "description": "Angular uncertainty of the Moon from the birth-time uncertainty (0.00915 deg per minute).",
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1.1
+            }
+          }
+        },
+        "saturation": {
+          "description": "Global colour saturation multiplier: 0.2 + 0.8 x curve. A colour from module m uses local_saturation(m) = 0.2 + 0.8 x (0.6 x clarity.m + 0.4 x curve).",
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 1
+        },
+        "sound_focus": {
+          "description": "0 = filtered noise and drone, 1 = pitched, harmonic, focused sound. Equals curve.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "lowpass_hz": {
+          "description": "Low-pass cutoff on the master sound bus: 300 x 2^(5.4 x sound_focus).",
+          "type": "number",
+          "minimum": 300,
+          "maximum": 12670
+        },
+        "voice_count": {
+          "description": "Number of distinct voices the sound may use: 1 + floor(4 x sound_focus).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "detune_cents": {
+          "description": "Random detune of voices: 25 x (1 - sound_focus).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "pulse_jitter_ms": {
+          "description": "Timing jitter of rhythmic pulses: 150 x (1 - curve).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 150
+        },
+        "delta": {
+          "description": "Change of clarity.total since the previous snapshot (timeline scrubber, emergence animation).",
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1,
+          "maximum": 1
+        },
+        "struggle": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "membrane": {
+              "description": "Share of the soul that is membrane blob rather than figure: 1 - smoothstep(0.10, 0.35, total). 1 in haze and early afterimage.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "push_rate": {
+              "description": "Push events per second while in the blob state: 0.6 + 0.6 x curve (the struggle intensifies as emergence nears).",
+              "type": "number",
+              "minimum": 0.6,
+              "maximum": 1.2
+            },
+            "push_force_mean": {
+              "description": "Mean push force 0-1: 0.35 + 0.4 x curve. Forces are drawn from a normal distribution with sd push_force_sd, clamped to 0-1.",
+              "type": "number",
+              "minimum": 0.35,
+              "maximum": 0.75
+            },
+            "push_force_sd": {
+              "description": "Standard deviation of push force.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5
+            },
+            "push_rise_s": {
+              "description": "Seconds for a push to reach full stretch.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "push_hold_s": {
+              "description": "Seconds the push stays at full stretch (x (0.5 + force)).",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "push_sink_s": {
+              "description": "Seconds the bulge takes to sink back: 0.6 + 0.6 x (1 - curve).",
+              "type": "number",
+              "minimum": 0.6,
+              "maximum": 1.2
+            },
+            "push_stretch": {
+              "description": "Maximum outward displacement of the membrane at force 1, as a fraction of the blob radius.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5
+            },
+            "push_targets": {
+              "description": "Part of the active body plan -> probability that a push presses out with it: prominence x push_affinity, normalised. A wing, horns, a face, a fist.",
+              "type": "object"
+            },
+            "push_form_prob": {
+              "description": "Probability that a push carries the whole silhouette of the top attempted form (form.attempts) instead of one part: curve.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "imprint_sharpness": {
+              "description": "How readable the pressed shape is through the membrane (a face as a smear or as features): 0.2 + 0.8 x curve.",
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 1
+            },
+            "membrane_stiffness": {
+              "description": "Membrane stiffness: 1 - 0.6 x curve. A stiff membrane stretches less per unit force.",
+              "type": "number",
+              "minimum": 0.4,
+              "maximum": 1
+            },
+            "rebound_damping": {
+              "description": "Damping ratio of the membrane's rebound after a push: 0.25 + 0.3 x curve. Low damping wobbles and overshoots.",
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 0.55
+            },
+            "tear_threshold": {
+              "description": "Push force above which the membrane tears: 0.95 - 0.5 x curve. Through a tear the part shows defined for tear_glimpse_s.",
+              "type": "number",
+              "minimum": 0.45,
+              "maximum": 0.95
+            },
+            "tear_glimpse_s": {
+              "description": "Seconds a body part shows defined through a tear.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "tear_heal_s": {
+              "description": "Seconds a tear takes to close.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "emerge_rate": {
+              "description": "Per-second chance of leaving the blob to begin forming a figure: 0.02 + 0.6 x curve^2.",
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 0.62
+            },
+            "form_s": {
+              "description": "Seconds to take shape from blob: 2.5 - 1.5 x curve.",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 2.5
+            },
+            "hold_mean_s": {
+              "description": "Mean of an exponentially distributed hold: 0.5 + 11.5 x curve^3.",
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 12
+            },
+            "melt_prob": {
+              "description": "Probability that a hold ends in a melt rather than a waver: 0.02 + 0.95 x (1 - curve)^1.2.",
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 0.97
+            },
+            "melt_depth": {
+              "description": "How far a melt goes (0.5 = halfway down the figure, 1 = back to the base): 0.5 + 0.5 x (1 - curve).",
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1
+            },
+            "melt_s": {
+              "description": "Seconds a melt takes: 1.2 + 1.0 x curve (low fidelity collapses fast; high fidelity sags slowly).",
+              "type": "number",
+              "minimum": 1.2,
+              "maximum": 2.2
+            },
+            "recover_prob": {
+              "description": "Probability that a melt is shaken off (back to hold) rather than slumping back to blob: 0.15 + 0.85 x curve^2.",
+              "type": "number",
+              "minimum": 0.15,
+              "maximum": 1
+            },
+            "shake_s": {
+              "description": "Seconds to shake off a melt and regain focus: 1.2 - 0.9 x curve.",
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 1.2
+            },
+            "slump_s": {
+              "description": "Seconds to slump from a melt back into the blob: 1 + (1 - curve).",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 2
+            },
+            "waver_rate": {
+              "description": "Per-second rate of small wavers in a held figure: 0.02 + 0.5 x (1 - curve).",
+              "type": "number",
+              "minimum": 0.02,
+              "maximum": 0.52
+            },
+            "waver_amplitude": {
+              "description": "Waver displacement as a fraction of figure height: 0.01 + 0.08 x (1 - curve).",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.09
+            }
+          }
+        },
+        "manner": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "push_rate": {
+              "description": "Push rate shaped by the person: struggle.push_rate x (0.5 + urgency).",
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 1.8
+            },
+            "push_force_mean": {
+              "description": "Push force shaped by the person: clamp(struggle.push_force_mean x (0.6 + 0.8 x force), 0, 1). Forceful vs hesitant.",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "interval_jitter": {
+              "description": "Coefficient of variation of the intervals between pushes: 0.8 - 0.7 x regularity. Frantic vs methodical.",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 0.8
+            },
+            "location_persistence": {
+              "description": "Probability that the next push lands near the previous one: 0.3 + 0.6 x regularity (methodical people keep working the same spot).",
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 0.9
+            },
+            "emerge_rate": {
+              "description": "Emerge rate shaped by the person: struggle.emerge_rate x (0.6 + 0.8 x urgency).",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "shake_s": {
+              "description": "Shake-off duration shaped by the person: struggle.shake_s x (1.6 - 1.2 x recovery). Jolt (short) vs slow gathering (long).",
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 1.9
+            },
+            "shake_amplitude": {
+              "description": "Size of the shake-off motion, fraction of figure height: 0.05 + 0.25 x recovery.",
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 0.3
+            }
+          }
+        }
+      }
+    },
+    "explain": {
+      "type": "object",
+      "description": "Provenance for the 'explain this colour/sound' view: parameter name -> the rule that set it.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "map",
+          "rule"
+        ],
+        "properties": {
+          "map": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "enum": [
+              "sourced",
+              "proposed"
+            ]
+          },
+          "basis": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "value": {}
+        }
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "description": "symbol.active after step 2, with each symbol's stored values, for the namespaces and the explain view.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "via",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "via": {
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "sourced",
+              "proposed"
+            ]
+          },
+          "values": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "description": "Binding conditions and map expressions the resolver could not evaluate, with the reason.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "where": {
+            "type": "string"
+          },
+          "expression": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+"""Rule files against the module documents and the symbol lexicon."""
+import unittest
+
+from insights import engine, expr, keys
+
+from .helpers import rules
+
+
+class TestRuleFiles(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rules, cls.tables, cls.thresholds = rules()
+        cls.lexicon = engine.load_lexicon()
+        cls.known = keys.doc_keys() | set(keys.OPEN_KEYS)
+
+    def test_validate_reports_no_problems(self):
+        self.assertEqual(keys.validate(self.rules, self.tables, self.thresholds, self.lexicon), [])
+
+    def test_at_least_sixty_rules_with_unique_ids(self):
+        ids = [r["id"] for r in self.rules]
+        self.assertGreaterEqual(len(ids), 60)
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_every_required_key_is_in_a_module_doc(self):
+        for r in self.rules:
+            for k in r["requires"]:
+                ok = keys.key_known(k, self.known) or (r.get("blocked_until") and keys.key_known(k, set(keys.FUTURE_KEYS)))
+                self.assertTrue(ok, "%s requires %s" % (r["id"], k))
+
+    def test_doc_keys_cover_every_module(self):
+        for ns in keys.NAMESPACES:
+            self.assertTrue(any(k.startswith(ns + ".") for k in self.known), ns)
+
+    def test_every_symbol_is_in_the_lexicon(self):
+        for r in self.rules:
+            for s in r["symbols"]:
+                self.assertIn(s, self.lexicon, "%s symbol %s" % (r["id"], s))
+            for sf in r.get("symbols_from", []):
+                for ids in self.tables[sf["table"]].values():
+                    for s in ids:
+                        self.assertIn(s, self.lexicon, "%s table %s symbol %s" % (r["id"], sf["table"], s))
+
+    def test_every_rule_has_basis_and_exact_condition(self):
+        for r in self.rules:
+            self.assertTrue(r["basis"].strip(), r["id"])
+            self.assertTrue(r["when_text"].strip(), r["id"])
+            expr.parse(r["when"])
+            expr.parse(r["strength"])
+
+    def test_keys_read_are_declared(self):
+        for r in self.rules:
+            read = set()
+            for t in (r["when"], r["strength"]):
+                read |= expr.keys_in(expr.parse(t))
+            for k in read:
+                self.assertTrue(any(k == q or (q.endswith(".*") and k.startswith(q[:-1])) for q in r["requires"]),
+                                "%s reads %s" % (r["id"], k))
+
+    def test_undefined_thresholds_name_who_defines_them(self):
+        for name, t in self.thresholds.items():
+            if t.get("value") is None:
+                self.assertTrue(t.get("defined_by"), name)
+
+    def test_cross_module_share(self):
+        cross = [r for r in self.rules if len(set(r["modules"]) - {"insights"}) > 1]
+        self.assertGreaterEqual(len(cross), 25)
+
+    def test_groups_all_used(self):
+        self.assertEqual({r["group"] for r in self.rules}, set(engine.GROUPS))
+
+
+if __name__ == "__main__":
+    unittest.main()

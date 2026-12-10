@@ -1,0 +1,373 @@
+# Visualizer: the skybox
+
+The sky dome the soul is rendered in front of. It is drawn from the Jyotish engine's output
+and nothing else (`modules/jyotish/jyotish.py`, output described in
+[`docs/index/jyotish-and-tools.md`](../index/jyotish-and-tools.md) A5). Its scene parameters
+are the `sky.*` namespace; the machine-readable version of every mapping below is
+[`modules/visualizer/maps/skybox.json`](../../modules/visualizer/maps/skybox.json).
+
+Status of each mapping: **sourced** means the tradition (or plain astronomy) gives the
+colour, direction, strength or geometry used, and the basis names where; **proposed** means a
+choice made here, with a concrete value for the owner to tune. Classical texts are cited from
+recall, in the lexicon's sense of the word (`modules/symbols/SCHEMA.md`).
+
+## 1. The idea in one paragraph
+
+The soul stands on the eastern horizon at the moment of birth, with its lagna rising directly
+behind it. The ecliptic climbs out of the horizon behind the soul, carrying the 12 signs and 27
+nakshatras as a coloured band; the seven grahas sit on it at their natal sidereal longitudes in
+their traditional colours, bright where Jyotish calls them strong, and Rahu and Ketu are dark
+rings, the eclipse points. That is the **natal sky** and it never moves. On top of it the
+**as-of layer** changes with the date: the running mahadasha lord's graha becomes the light
+source that lights the soul, the antardasha and pratyantardasha lords add smaller lights, and
+during Sade Sati or Dhaiya Saturn's shadow lies over the signs around the natal Moon.
+
+## 2. Inputs
+
+From the profile (the 19 `jyotish.*` keys): `jyotish.lagna`, `jyotish.moon_sign`,
+`jyotish.janma_nakshatra`, `jyotish.positions.<point>` for Sun, Moon, Mars, Mercury, Jupiter,
+Venus, Saturn, RahuMean, RahuTrue, KetuMean, Asc (each `{lon, sign_pos, nakshatra, pada,
+retro}`), `jyotish.mahadasha`, `jyotish.antardasha`, `jyotish.pratyantardasha`,
+`jyotish.sade_sati_phase`, `jyotish.dhaiya`.
+
+From the engine JSON beside the profile (written `engine:<key>` in the map file):
+`current.as_of`, `current.pratyantardasha_window`, `antardashas_in_current_md`,
+`pratyantardashas_in_current_ad`, `mahadashas`, `saturn_transits`, `sade_sati_cycles`,
+`ayanamsa_deg`, `lat`. The profile keys carry the running lords but not their dates; the
+crossfades and the Saturn ghost need the dates.
+
+From another namespace: the clarity namespace's 0-1 resolution value (star count, section 9).
+
+## 3. Coordinate frame
+
+**Camera and compass.** The camera looks at the soul and past it to the **east** (`-z`). Up is
+`+y`. South is to the right (`+x`), north to the left, west behind the camera. For a birth
+south of the equator (`lat < 0`) left and right are mirrored, because the ecliptic then
+culminates to the north.
+
+**Ecliptic angle.** Every ecliptic object is placed by
+
+```
+theta(lon) = (Asc.lon - lon) mod 360
+```
+
+`theta = 0` is the east horizon point, directly behind the soul. `theta = 90` is the
+culminating point, up and to the right. `theta = 180` is the west point behind the camera;
+`theta = 270` is the lower culmination, below the horizon to the left.
+
+This is the sky's real geometry: the ascendant is the point of the ecliptic rising in the east,
+the signs that have already risen (the 12th, 11th ... 7th from the lagna) are above the
+horizon, the ones still to rise (2nd ... 6th) below it (**sourced**, astronomy). Placing the
+rising point behind the soul is **sourced** to the 1st house as tanu bhava, the body and the
+self (BPHS ch. 11). In whole-sign terms the frame is the kendra cross of Jyotish: 1st house
+east (behind the soul), 10th up, 7th west, 4th below.
+
+**Dome direction.**
+
+```
+E = (0, 0, -1)                                  east point
+C = (cos alt, sin alt, 0)   (x negated if lat<0) culminating point
+N = unit normal of the E-C plane, upper side    ecliptic pole
+position(lon, beta) = cos(beta) * (cos(theta) E + sin(theta) C) + sin(beta) N
+```
+
+`alt` (`sky.frame.culmination_alt`) = `clamp(90 - |lat|, 20, 80)`, default 50. The ecliptic
+culminates at `90 - lat ± 23.44°` through the day; the mean is used because the engine gives
+no MC or sidereal time (**proposed**). `beta` is 0 for every graha (the engine gives no
+ecliptic latitude); it is used only for the band's width.
+
+**Horizon.** Everything below the horizon is multiplied by `sky.below_horizon_dim = 0.35` and
+seen through a horizon haze, so the unrisen half is present but quiet. In the default view the
+camera sees the lagna sign at the horizon behind the soul, the 12th sign rising up-right of
+it, the 2nd sign sinking down-left. Orbiting the camera shows the rest.
+
+**Day or night birth.** `sky.day_birth = 0 < theta(Sun) < 180` (Sun above the horizon,
+**sourced**; BPHS separates day and night births in kala bala). Night birth: zenith `#06070b`,
+horizon `#10131b`. Day birth: zenith `#0b1020`, horizon `#1a2238`, a dusk-blue rather than a
+day sky so stars and grahas stay readable (**proposed**).
+
+## 4. Signs, nakshatras, padas
+
+The **zodiac band** is ±8° about the ecliptic (`sky.band.halfwidth_deg`). Its inner half is
+divided into the 12 signs, its outer half into the 27 nakshatras; 108 pada ticks run along the
+outer edge.
+
+**Signs.** Each 30° segment takes its sign colour, opacity 0.08, boundary lines 0.18. The
+lagna sign is raised to 0.22, the Moon sign (chandra lagna, the second ascendant of Jyotish
+practice) to 0.18. Sign colours (**sourced**, BPHS ch. 4 rashi svarupa and Saravali):
+
+| # | Sign | Colour named | Hex | Shimmer |
+|---|---|---|---|---|
+| 0 | Mesha | rakta, blood red | `#a8261d` | |
+| 1 | Vrishabha | shveta, white | `#e9e6dc` | |
+| 2 | Mithuna | parrot green | `#5da34a` | |
+| 3 | Karka | patala, pale rose | `#e4a3a0` | |
+| 4 | Simha | dhumra-pandu, smoky pale | `#b9ad8f` | |
+| 5 | Kanya | citra, variegated | `#a99bb5` | 0.6 |
+| 6 | Tula | krishna, black | `#1e1e26` | |
+| 7 | Vrischika | suvarna, golden | `#c8952c` | |
+| 8 | Dhanu | pingala, tawny | `#c79a4b` | |
+| 9 | Makara | karbura, variegated | `#7c7a6a` | 0.6 |
+| 10 | Kumbha | babhru, mongoose brown | `#8a6a4c` | |
+| 11 | Meena | colour of the fish, sea-pale | `#8fb9b5` | |
+
+The two variegated signs are drawn with a slow hue shimmer (0.02 Hz) through
+`#c06a8a #6a8ac0 #8ac06a #c0a46a` around their base colour (**proposed** rendering of citra
+and karbura). Tula's black segment reads as a dark gap in the band.
+
+**Nakshatras.** Each 13°20' segment is tinted with the **disc colour of its Vimshottari lord**
+(**sourced**: the lord assignment is BPHS ch. 46, and it is the engine's own rule
+`NAKS[i] -> SEQ[i % 9]`). Opacity 0.04; +0.05 for each natal point in it, up to 0.2; the
+janma nakshatra 0.25 (**proposed**). The full table (index, start, lord, junction star) is
+`tables.nakshatras` in the map file.
+
+**Junction stars.** The 27 yogataras (Surya Siddhanta ch. 8, with the usual modern
+identifications: β Ari, 41 Ari, Alcyone, Aldebaran, λ Ori, Betelgeuse, Pollux, δ Cnc, ε Hya,
+Regulus, δ Leo, Denebola, δ Crv, Spica, Arcturus, α Lib, δ Sco, Antares, λ Sco, δ Sgr, σ Sgr,
+Altair, β Del, λ Aqr, α Peg, γ Peg, ζ Psc) are drawn as the brightest fixed stars, at their
+catalogue positions converted to the sidereal frame. Spica is the anchor: Lahiri ayanamsa puts
+it at 180.0°, 0° Tula (**sourced**). The nakshatras thus appear as the real star groups they
+are named after, inside their band segments.
+
+**Equinox marker.** A faint tick (opacity 0.12) at `(360 - ayanamsa_deg) mod 360`: the
+tropical 0° Aries on the birth date, the gap between the two zodiacs (**proposed**).
+
+## 5. The grahas
+
+Each graha `G` sits at `position(positions.G.lon, 0)`.
+
+**Colour (sourced).** The disc takes the graha's body colour from Brihat Jataka 2.4; the halo
+takes its lustre from the Navagraha Stotra. Rahu's and Ketu's discs are dhumra, smoky (BPHS
+ch. 3).
+
+| Graha | Disc (Brihat Jataka 2.4) | Hex | Halo / light (Navagraha Stotra) | Hex | Light intensity | Size ° |
+|---|---|---|---|---|---|---|
+| Sun | tamra, copper-red | `#c46a3a` | japa-kusuma, hibiscus red | `#d7263d` | 1.00 | 3.0 |
+| Moon | shukla, white | `#f2f2ee` | curd, conch and snow | `#eef1f6` | 0.85 | 2.8 |
+| Mars | rakta, blood red | `#c2261c` | vidyut-kanti, lightning | `#efe8ff` | 0.90 | 0.9 |
+| Mercury | harita, green | `#3f9e4d` | priyangu bud, dark green | `#3c6e5c` | 0.70 | 0.7 |
+| Jupiter | pita, yellow | `#e3b51e` | kanchana, gold | `#e0b030` | 0.95 | 1.1 |
+| Venus | citra, variegated (shimmer 0.6) | `#f4f0ff` | snow, jasmine, lotus fibre | `#f7f7f2` | 0.90 | 1.2 |
+| Saturn | krishna, black | `#15151c` | nilanjana, blue-black collyrium | `#2e3a7a` | 0.55 | 0.9 |
+| Rahu | dhumra, smoky dark | `#3a3d4a` | dhumra, smoke | `#6b6f80` | 0.50 | 1.8 ring |
+| Ketu | dhumra, smoky | `#5a5048` | palasha flower, flame orange | `#e2531f` | 0.75 | 1.8 ring |
+
+Sizes and light intensities are **proposed**: the two luminaries are drawn large, the five
+star-planets by their usual naked-eye brightness. Saturn's black disc reads against the dark
+dome by its blue-black halo.
+
+**Brightness: dig bala (sourced, BPHS ch. 27).** Directional strength is greatest at one
+angle and falls linearly to zero at the opposite one: Jupiter and Mercury in the 1st (theta 0),
+Sun and Mars in the 10th (theta 90), Saturn in the 7th (theta 180), Moon and Venus in the 4th
+(theta 270). `brightness = 0.7 + 0.6 * (1 - angdist(theta_G, strong_theta) / 180)`. The scale
+is proposed; theta 90 stands in for the MC.
+
+**Halo size: uchcha bala (sourced, BPHS ch. 3 and 27).** Strength is greatest at the
+exaltation degree and least at the debilitation point opposite: Sun 10° Mesha, Moon 3°
+Vrishabha, Mars 28° Makara, Mercury 15° Kanya, Jupiter 5° Karka, Venus 27° Meena, Saturn 20°
+Tula. `glow_radius = size * (1.5 + 2.5 * (1 - angdist(lon_G, exaltation_lon) / 180))`.
+
+**Retrograde (sourced).** A vakri graha takes full cheshta bala (BPHS ch. 27) and is at its
+nearest and brightest. Drawn: brightness × 1.15 and a 6° fading trail toward increasing
+longitude, the way it came (values proposed).
+
+**Combustion (sourced).** Within its asta orb of the Sun (Moon 12°, Mars 17°, Mercury 14° or
+12° retrograde, Jupiter 11°, Venus 10° or 8° retrograde, Saturn 15°; Surya Siddhanta ch. 9
+and later manuals) a graha drowns in the Sun's glare: brightness × 0.4, halo mixed 60% toward
+the Sun's light colour (factors proposed).
+
+**Moon phase (sourced).** Elongation `e = (Moon.lon - Sun.lon) mod 360` gives tithi and paksha
+(Surya Siddhanta ch. 2; paksha bala BPHS ch. 27). The disc is lit by `(1 - cos e) / 2`, lit
+side toward the Sun, waxing when `e < 180`; Moon brightness × `(0.5 + 0.5 * illumination)`.
+
+**Rahu and Ketu (sourced).** Chaya grahas, shadow planets with no body, the eclipse points
+(BPHS ch. 3). Each is a dark occulting ring 1.8° across that hides the stars behind it, with a
+3° smoky halo. They use the mean node, as the dashas document does; `RahuTrue` is a 0.3-opacity
+tick beside Rahu, 0-1.5° away.
+
+**Lagna (sourced geometry, proposed look).** The east point behind the soul carries a dawn
+glow in the lagna sign's colour, intensity 0.55, spread 28° along the horizon. A variegated
+lagna sign makes the dawn cycle slowly through its shimmer hues.
+
+## 6. Natal sky and as-of sky
+
+| Layer | Contents | Changes with the as-of date |
+|---|---|---|
+| Natal | frame, band, junction stars, equinox marker, grahas and nodes, Moon phase, lagna dawn, rim light, accent light | never |
+| As-of | key light and the three dasha halos with their crossfades, Saturn veil, Saturn sign darkness, Saturn ghost | yes |
+
+The engine computes the natal chart only; the only transit it reports is Saturn's, as a sign
+relative to the natal Moon with entry and exit dates. So the as-of layer shows time as **light
+and shadow on the birth sky**, not as moving planets.
+
+**Timeline scrubber.** Moving it sets `sky.asof`. The natal layer stays still. The dasha lights
+re-read the running lords from the engine lists for that date and crossfade at boundaries
+(section 7); the Saturn layer re-reads `saturn_transits`. Inside the running mahadasha the
+engine's lists cover the scrub; past its end the engine is re-run with `--asof` at the new date
+(it lists Antardashas only for the running Mahadasha).
+
+## 7. Dasha lighting, and how the sky relates to the soul's own colour
+
+OBJECTIVE section 4 gives **base colour** to the mahadasha lord, Moon nakshatra and lagna, and
+**colour shifting** to antardasha and pratyantardasha transitions and Sade Sati phase. The
+skybox takes these as **light**: where the light comes from and what colour it is. The soul's
+own material colour belongs to the `metal.*` namespace (the alchemical metal of a graha,
+lead for Saturn, tin for Jupiter, as the lexicon's `metal_*` entries give it). The sky never
+paints the soul; it lights it.
+
+| Light | Source on the dome | Colour | Intensity | Status |
+|---|---|---|---|---|
+| Key, `sky.light.key.*` | the mahadasha lord's natal place | that lord's Stotra lustre | the lord's light intensity (table above) | colour sourced, direction proposed |
+| Rim / back, `sky.light.rim.*` | the lagna dawn behind the soul | lagna sign colour | 0.45 | proposed |
+| Accent, `sky.light.accent.*` | the natal Moon (seat of the janma nakshatra) | lustre of the janma nakshatra's lord | 0.30 | proposed |
+
+So the three OBJECTIVE base-colour inputs become three lights from three real places in the
+birth sky: the period lord from wherever it stood, the lagna from behind, the birth star from
+the Moon.
+
+**Halos on the dome.** Mahadasha lord: radius 40°, intensity 0.35. Antardasha lord: 22°, 0.22.
+Pratyantardasha lord: 10°, 0.15, pulsing at 0.25 Hz. Each centred on the lord's natal place
+(node position for Rahu and Ketu), coloured with its lustre. When two levels share a lord the
+lower halo is dropped and the higher one gains +0.1 intensity, so Saturn-Saturn-Saturn is one
+strong light, not three stacked ones. The whole dome is tinted 8% toward the mahadasha lustre.
+A Mars mahadasha gives the key light a 0.15 flicker (vidyut-kanti, lightning).
+
+**Colour shift.** Over the last 15% of the pratyantardasha window the small halo crossfades
+to the next lord (next entry of `pratyantardashas_in_current_ad`, or at its end the next
+antardasha lord); over the last 5% of the antardasha the middle halo crossfades the same way.
+Both use `smoothstep`. A pratyantardasha lasts weeks, so the sky's small light visibly turns
+over on the scrubber while the large one holds for years.
+
+**Fallback direction.** If the profile has the mahadasha lord but no positions, the key light
+comes from the lord's compass direction in Brihat Jataka 2.5 (Sun E, Venus SE, Mars S, Rahu
+SW, Saturn W, Moon NW, Mercury N, Jupiter NE; Ketu, not listed there, NE opposite Rahu) at 30°
+altitude, east being behind the soul (**sourced** directions, `tables.dik_vectors`).
+
+**Where other namespaces should read the sky.** `metal.*` and `form.*` light the soul with
+`sky.light.key.*`, `sky.light.rim.*` and `sky.light.accent.*` and keep their own base colour;
+when they want the dasha colour shift on the soul itself, they read `sky.dasha.pd_blend` and
+`sky.dasha.ad_blend` so the shift happens on the same frame in sky and soul. `motion.*` can
+take the pd halo's 0.25 Hz pulse as a beat to align with.
+
+## 8. Sade Sati, Dhaiya and Saturn now
+
+Sade Sati is Saturn's transit through the 12th, 1st and 2nd signs from the natal Moon
+(**sourced**, `docs/modules/jyotish.md`). With `m` the Moon sign index, the three signs `m-1,
+m, m+1` form the **Saturn arc** of the band. A Saturn layer appears only while the engine
+reports a phase:
+
+| Status | Global veil | Darkness on the phase sign | On the other two arc signs | Also |
+|---|---|---|---|---|
+| rising (12th) | 0.20 | sign `m-1`: 0.55 | 0.25 | |
+| peak (1st) | 0.40 | sign `m`: 0.70 | 0.25 | natal Moon brightness × 0.6 |
+| setting (2nd) | 0.20 | sign `m+1`: 0.55 | 0.25 | signs left behind whiten: albedo lift up to 0.3 |
+| dhaiya (4th) / (8th) | 0.08 | sign `m+3` / `m+7`: 0.30 | | |
+| none | 0 | | | no ghost |
+
+The veil mixes the dome toward Saturn's black `#15151c` and lowers the dasha halos' saturation
+by `0.4 × veil`; the directions of the lights stay. The darkening is Saturn's krishna (Brihat
+Jataka 2.4); the phases follow the lexicon's proposed bindings (rising and peak to `nigredo`,
+peak also to `putrefactio` and `mortificatio`, setting to `albedo`). Values proposed.
+
+**Saturn ghost.** Transit Saturn is a hollow ring in Saturn's halo colour, 0.9° across, at
+
+```
+seg = the saturn_transits segment holding asof
+progress = (asof - seg.start) / (seg.end - seg.start)
+ghost.lon = 30 * sign_of(seg.phase) + 30 * progress
+sign_of: rising m-1, peak m, setting m+1, dhaiya (4th) m+3, dhaiya (8th) m+7
+```
+
+A segment that re-enters the sign behind (retrograde return) runs the estimate from 30° to 0°.
+Outside reported phases Saturn's transit position is not known to the sky and no ghost is drawn.
+
+## 9. Stars, and the sky with no Jyotish input
+
+**Background stars.** `sky.stars.count = round(600 + 5400 * clarity)`, reading the clarity
+namespace's 0-1 resolution value, so a thin profile has a sparse sky and a rich one a dense
+sky. The seed is a hash of `birth_utc` (0 without it), so a person's sky is the same each
+session.
+
+**Missing input.** With no `jyotish.*` key, `sky.mode = neutral`: zenith `#06070b`, horizon
+`#10131b`, the star field, no band, no grahas, no Saturn layer; key light warm neutral
+`#f1ece2`, intensity 0.8, from `[0.42, 0.57, -0.70]` (high on the right, ahead); no rim or
+accent light. Partial input fills what it can: positions without dasha keys give the natal
+sky with the neutral key light; dasha keys without positions give the neutral dome lit from
+the Brihat Jataka directions.
+
+## 10. Worked example (the engine's documented run)
+
+Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMean 114.70°; as of
+2026-12-10, Saturn-Mars-Saturn, Saturn status setting (2nd).
+
+- The lagna dawn behind the soul is Meena's sea-pale `#8fb9b5`, and the rim light is the same.
+- Sun: `theta = 97°`, just past culmination: a day birth (the birth was at noon), so the dusk-blue
+  dome. Sun and Mars are strongest at theta 90, so the Sun is near full dig bala.
+- Moon: `theta = 40°`, up-right of the soul in the Kumbha segment; elongation 56.6°, a waxing
+  crescent 23% lit.
+- Ketu: `theta = 240°`, below the horizon on the left, a dark ring under the haze.
+- Key light: Saturn's nilanjana blue `#2e3a7a`, intensity 0.55, from Saturn's natal place;
+  pd halo merged into it (+0.1). Middle halo: Mars, lightning `#efe8ff`, 22°.
+- Saturn setting (2nd) from Kumbha means Saturn in Meena, the lagna sign: the ghost ring sits
+  on the horizon right behind the soul, the Meena segment darkened 0.55, veil 0.20, the
+  Makara segment whitening as the phase runs out (it ends 2028-02-23).
+
+## 11. Mapping table
+
+| Profile key / engine field | Scene parameter | Rule | Status | Basis |
+|---|---|---|---|---|
+| none present | `sky.mode`, `sky.light.key.*`, `sky.background.*` | neutral dome, key `#f1ece2` 0.8 from `[0.42,0.57,-0.70]` | proposed | section 9 |
+| `jyotish.positions.Asc` | `sky.mode`, `sky.frame.asc_lon`, `sky.frame.theta` | `theta = (Asc.lon - lon) mod 360`; east point behind soul | sourced | ascendant = rising ecliptic point; 1st house tanu (BPHS ch. 11) |
+| `jyotish.positions.Asc` | `sky.frame.position` | `cos(beta)(cos theta E + sin theta C) + sin(beta) N` | sourced | ecliptic/horizon geometry |
+| `engine:lat` | `sky.frame.culmination_alt`, `sky.frame.mirror_x` | `clamp(90-|lat|,20,80)`; mirror if `lat<0` | proposed | mean culmination altitude |
+| (chart mode) | `sky.below_horizon_dim` | 0.35 | proposed | |
+| `jyotish.positions.Sun` | `sky.day_birth`, `sky.background.*` | day if `0<theta(Sun)<180`; colours section 3 | sourced / proposed colours | Sun above horizon; BPHS kala bala |
+| `jyotish.lagna` | `sky.horizon_glow.*`, `sky.light.rim.*`, `sky.band.sign_opacity[lagna]` | sign colour, glow 0.55, rim 0.45, band 0.22 | proposed | colour from sign table (sourced) |
+| `jyotish.lagna` (Kanya, Makara) | `sky.horizon_glow.colour` | hue cycle 0.02 Hz | proposed | citra / karbura |
+| `jyotish.moon_sign` | `sky.band.sign_opacity[moon_sign]` | 0.18 | proposed | chandra lagna |
+| (chart mode) | `sky.band.sign_colour`, `sky.band.sign_variegation` | sign table | sourced | BPHS ch. 4, Saravali |
+| (chart mode) | `sky.band.nakshatra_colour` | lord's disc colour | sourced | BPHS ch. 46; engine `NAKS[i] -> SEQ[i%9]` |
+| `jyotish.janma_nakshatra` | `sky.band.nakshatra_opacity[janma]` | 0.25 | proposed | |
+| `jyotish.positions.*.nakshatra` | `sky.band.nakshatra_opacity[i]` | `min(0.04 + 0.05 n, 0.2)` | proposed | |
+| (chart mode) | `sky.yogatara.*` | 27 junction stars; Spica at 180.0 | sourced | Surya Siddhanta ch. 8; Lahiri definition |
+| `engine:ayanamsa_deg` | `sky.equinox_marker.lon` | `(360 - ayanamsa_deg) mod 360` | proposed | |
+| `jyotish.positions.<G>.lon` | `sky.graha.<G>.theta` | `theta(lon)` | sourced | geometry |
+| `jyotish.positions.<G>` | `sky.graha.<G>.disc_colour`, `.variegation` | graha table, disc | sourced | Brihat Jataka 2.4 |
+| `jyotish.positions.<G>` | `sky.graha.<G>.glow_colour` | graha table, light | sourced | Navagraha Stotra |
+| `jyotish.positions.<G>` | `sky.graha.<G>.size_deg` | graha table | proposed | luminaries large; naked-eye brightness |
+| `jyotish.positions.<G>.lon` + Asc | `sky.graha.<G>.brightness` | `0.7 + 0.6 (1 - angdist(theta, strong)/180)` | sourced (scale proposed) | dig bala, BPHS ch. 27 |
+| `jyotish.positions.<G>.lon` | `sky.graha.<G>.glow_radius_deg` | `size (1.5 + 2.5 (1 - angdist(lon, exalt)/180))` | sourced (scale proposed) | uchcha bala, BPHS ch. 3, 27 |
+| `jyotish.positions.<G>.retro` | `sky.graha.<G>.retro_trail_deg`, `.brightness` | trail 6°, × 1.15 | sourced (values proposed) | cheshta bala, BPHS ch. 27 |
+| `jyotish.positions.<G>.lon`, Sun | `sky.graha.<G>.combust`, `.brightness`, `.glow_colour` | within orb: × 0.4, halo 60% to Sun | sourced (factors proposed) | asta orbs, Surya Siddhanta ch. 9 |
+| `jyotish.positions.Moon`, `.Sun` | `sky.moon.illumination`, `sky.moon.waxing`, `sky.graha.Moon.brightness` | `(1-cos e)/2`; `e<180`; × `(0.5+0.5 illum)` | sourced | tithi, Surya Siddhanta ch. 2; paksha bala |
+| `jyotish.positions.RahuMean`, `.KetuMean`, `.RahuTrue` | `sky.graha.Rahu/Ketu.*`, `.node_style` | occulting ring 1.8°, halo 3°, true node tick | sourced | chaya grahas, BPHS ch. 3 |
+| `jyotish.mahadasha` | `sky.light.key.*`, `sky.dasha.md_halo`, `sky.background.tint_amount` | lord's lustre from lord's natal place; halo 40°/0.35; tint 0.08 | sourced colour, proposed placement | OBJECTIVE s.4; Navagraha Stotra |
+| `jyotish.mahadasha` without positions | `sky.light.key.dir` | Brihat Jataka compass direction at 30° | sourced | Brihat Jataka 2.5 |
+| `jyotish.mahadasha` = Mars | `sky.light.key.flicker` | 0.15 | proposed | vidyut-kanti |
+| `jyotish.antardasha` | `sky.dasha.ad_halo` | 22°, 0.22, lord's lustre | proposed | OBJECTIVE s.4 colour shifting |
+| `jyotish.pratyantardasha` | `sky.dasha.pd_halo` | 10°, 0.15, 0.25 Hz | proposed | OBJECTIVE s.4 colour shifting |
+| shared lords | `sky.dasha.ad_halo`, `sky.dasha.pd_halo` | merge into higher, +0.1 | proposed | |
+| `engine:current.pratyantardasha_window`, `engine:pratyantardashas_in_current_ad` | `sky.dasha.pd_blend`, `sky.dasha.pd_next_lord` | smoothstep over last 15% | proposed | |
+| `engine:antardashas_in_current_md` | `sky.dasha.ad_blend`, `sky.dasha.ad_next_lord` | smoothstep over last 5% | proposed | |
+| `jyotish.janma_nakshatra`, `jyotish.positions.Moon` | `sky.light.accent.*` | lord's lustre from the Moon, 0.30 | proposed | OBJECTIVE s.4 base colour |
+| `jyotish.sade_sati_phase` (any phase) | `sky.saturn.arc`, `sky.saturn.ghost.visible` | signs `m-1..m+1` | sourced | Sade Sati doctrine, docs/modules/jyotish.md |
+| `jyotish.sade_sati_phase` | `sky.saturn.veil`, `sky.saturn.sign_darkness`, `sky.saturn.albedo_lift` | section 8 table | proposed | Saturn krishna; lexicon bindings |
+| `jyotish.dhaiya` | `sky.saturn.veil`, `sky.saturn.sign_darkness` | 0.08; 0.30 on `m+3` / `m+7` | proposed | |
+| both `none` | `sky.saturn.*` | all 0, no ghost | proposed | |
+| `sky.saturn.veil` | `sky.background.*`, `sky.dasha.saturation` | mix to `#15151c`; `1 - 0.4 veil` | proposed | |
+| `engine:saturn_transits` | `sky.saturn.phase_progress`, `sky.saturn.ghost.lon` | linear within the segment's sign | proposed | |
+| clarity namespace | `sky.stars.count`, `sky.stars.seed` | `600 + 5400 clarity`; hash(birth_utc) | proposed | |
+| scrubber | `sky.asof` and the as-of layer | natal layer fixed; lights and Saturn re-read | proposed | section 6 |
+
+## 12. What the engine does not output that this design uses or would use
+
+| Needed | Used for | Today |
+|---|---|---|
+| Transit positions of all grahas at the as-of date | as-of ghosts of every graha, not only Saturn | only Saturn's sign relative to the Moon; the driver's `pos` call at `jd(asof)` would give them |
+| MC, RAMC or local sidereal time | true dome orientation and the 10th point for dig bala | not output; `drv.cpp` discards `ascmc[1..]` and the cusps |
+| Ecliptic latitude of each graha | Moon up to ±5° off the ecliptic, the planets less | not output; grahas are drawn on the ecliptic |
+| Speed in degrees per day | retrograde trail length, stationary grahas | only the `retro` boolean |
+| Dates in the profile | crossfades, Saturn ghost, scrubber | dates are in the engine JSON, not among the 19 profile keys |
+| Antardashas outside the running Mahadasha | scrubbing across a Mahadasha boundary | re-run with `--asof` |
+| Birth-time confidence | how sharp the lagna dawn and frame should be (the ascendant moves about 15' per minute of birth time) | no field |
+| Yogatara and background star catalogue | junction stars, star field | static data, not person-specific; not in the repo |

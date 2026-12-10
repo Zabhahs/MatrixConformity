@@ -1,0 +1,1037 @@
+{
+  "schema_version": "1",
+  "snapshot_id": "snap-full-synthetic-2026-12-10",
+  "previous_snapshot_id": "snap-full-synthetic-2026-07-20",
+  "subject_id": "A",
+  "as_of": "2026-12-10",
+  "synthetic": true,
+  "note": "Synthetic test profile. Jyotish values are the real run of docs/index/jyotish-and-tools.md A5; PAS uses PASF worked Case 1 (WAIS, NL 15, 15(EccFucAcc), docs/modules/pas.md); every other value is invented within the documented ranges.",
+  "modules": {
+    "jyotish": {
+      "observation": {
+        "observation_id": "obs-jy-2",
+        "instrument": "jyotish.py",
+        "instrument_version": "repo",
+        "observed_at": "2026-12-10T00:00:00Z",
+        "confidence": 1.0,
+        "retake_count": 1,
+        "rater": "computed",
+        "source": "engine",
+        "items_answered": 5,
+        "items_total": 5,
+        "birth_time_uncertainty_min": 0,
+        "birth_time_sources": 2,
+        "as_of": "2026-12-10",
+        "ayanamsa": "Lahiri"
+      },
+      "values": {
+        "jyotish.lagna": "Meena",
+        "jyotish.moon_sign": "Kumbha",
+        "jyotish.janma_nakshatra": "Shatabhisha",
+        "jyotish.positions.Sun": {
+          "lon": 257.4334,
+          "sign_pos": "Dhanu 17°26'",
+          "nakshatra": "PurvaAshadha",
+          "pada": 2,
+          "retro": false
+        },
+        "jyotish.positions.Moon": {
+          "lon": 314.0481,
+          "sign_pos": "Kumbha 14°02'",
+          "nakshatra": "Shatabhisha",
+          "pada": 3,
+          "retro": false
+        },
+        "jyotish.positions.Asc": {
+          "lon": 354.4883,
+          "sign_pos": "Meena 24°29'",
+          "nakshatra": "Revati",
+          "pada": 3,
+          "retro": false
+        },
+        "jyotish.positions.KetuMean": {
+          "lon": 114.6966,
+          "sign_pos": "Karka 24°41'",
+          "nakshatra": "Ashlesha",
+          "pada": 3,
+          "retro": false
+        },
+        "jyotish.mahadasha": "Saturn",
+        "jyotish.antardasha": "Mars",
+        "jyotish.pratyantardasha": "Saturn",
+        "jyotish.sade_sati_phase": "setting (2nd)",
+        "jyotish.dhaiya": "none"
+      },
+      "extra": {
+        "birth_local": "1990-01-01 12:00 America/Los_Angeles",
+        "birth_utc": "1990-01-01T20:00:00",
+        "lat": 47.6,
+        "lon": -122.3,
+        "ayanamsa": "Lahiri",
+        "ayanamsa_deg": 23.7174,
+        "dasha_balance_at_birth": "Rahu 8.035y",
+        "current": {
+          "as_of": "2026-12-10",
+          "mahadasha": "Saturn",
+          "antardasha": "Mars",
+          "pratyantardasha": "Saturn",
+          "label": "Saturn–Mars–Saturn",
+          "pratyantardasha_window": [
+            "2026-12-04",
+            "2027-02-06"
+          ]
+        },
+        "sade_sati_cycles": [
+          {
+            "start": "1990-03-21",
+            "end": "1998-04-17"
+          },
+          {
+            "start": "2020-01-24",
+            "end": "2028-02-23"
+          },
+          {
+            "start": "2049-03-06",
+            "end": "2057-04-07"
+          },
+          {
+            "start": "2079-01-14",
+            "end": null
+          }
+        ],
+        "saturn_status_now": "setting (2nd)"
+      },
+      "history": [
+        {
+          "observation": {
+            "observation_id": "obs-jy-1",
+            "instrument": "jyotish.py",
+            "observed_at": "2026-02-01T00:00:00Z",
+            "confidence": 0.85,
+            "retake_count": 0,
+            "rater": "computed",
+            "source": "engine",
+            "items_answered": 5,
+            "items_total": 5,
+            "birth_time_uncertainty_min": 30,
+            "birth_time_sources": 1
+          },
+          "values": {
+            "jyotish.lagna": "Meena",
+            "jyotish.moon_sign": "Kumbha",
+            "jyotish.janma_nakshatra": "Shatabhisha",
+            "jyotish.mahadasha": "Saturn"
+          }
+        }
+      ]
+    },
+    "pas": {
+      "observation": {
+        "observation_id": "obs-pas-2",
+        "instrument": "WAIS",
+        "observed_at": "2026-06-10T15:00:00Z",
+        "confidence": 0.8,
+        "retake_count": 1,
+        "rater": "self",
+        "source": "transcribed",
+        "items_answered": 10,
+        "items_total": 10,
+        "test_form": "WAIS",
+        "chart": "Table 2 (WAIS)"
+      },
+      "values": {
+        "pas.ei.primitive": "E",
+        "pas.ei.compensation": "c",
+        "pas.ei.modification": "c",
+        "pas.rf.primitive": "F",
+        "pas.rf.compensation": "u",
+        "pas.rf.modification": "c",
+        "pas.au.primitive": "A",
+        "pas.au.compensation": "c",
+        "pas.au.modification": "c",
+        "pas.digit_symbol": "m",
+        "pas.normal_level": 15,
+        "pas.formula": "15(EccFucAcc)"
+      },
+      "history": [
+        {
+          "observation": {
+            "observation_id": "obs-pas-1",
+            "instrument": "WAIS",
+            "observed_at": "2025-06-02T15:00:00Z",
+            "confidence": 0.8,
+            "retake_count": 0,
+            "rater": "self",
+            "source": "transcribed",
+            "items_answered": 10,
+            "items_total": 10,
+            "test_form": "WAIS",
+            "chart": "Table 2 (WAIS)"
+          },
+          "values": {
+            "pas.ei.primitive": "E",
+            "pas.ei.compensation": "c",
+            "pas.ei.modification": "c",
+            "pas.rf.primitive": "F",
+            "pas.rf.compensation": "u",
+            "pas.rf.modification": "u",
+            "pas.au.primitive": "A",
+            "pas.au.compensation": "c",
+            "pas.au.modification": "c",
+            "pas.digit_symbol": "m",
+            "pas.normal_level": 15,
+            "pas.formula": "15(EccFuuAcc)"
+          }
+        }
+      ]
+    },
+    "qcae": {
+      "observation": {
+        "observation_id": "obs-qcae-3",
+        "instrument": "QCAE",
+        "observed_at": "2026-11-20T19:00:00Z",
+        "confidence": 0.8,
+        "retake_count": 2,
+        "rater": "self",
+        "source": "synthetic",
+        "items_answered": 31,
+        "items_total": 31
+      },
+      "values": {
+        "qcae.perspective_taking": 30,
+        "qcae.online_simulation": 26,
+        "qcae.cognitive": 56,
+        "qcae.emotion_contagion": 11,
+        "qcae.peripheral_responsivity": 10,
+        "qcae.proximal_responsivity": 12,
+        "qcae.affective": 33,
+        "qcae.total": 89,
+        "qcae.split": 0.0658
+      },
+      "history": [
+        {
+          "observation": {
+            "observation_id": "obs-qcae-1",
+            "instrument": "QCAE",
+            "observed_at": "2026-03-02T19:00:00Z",
+            "confidence": 0.8,
+            "retake_count": 0,
+            "rater": "self",
+            "source": "synthetic",
+            "items_answered": 31,
+            "items_total": 31
+          },
+          "values": {
+            "qcae.perspective_taking": 28,
+            "qcae.online_simulation": 25,
+            "qcae.cognitive": 53,
+            "qcae.emotion_contagion": 12,
+            "qcae.peripheral_responsivity": 10,
+            "qcae.proximal_responsivity": 12,
+            "qcae.affective": 34,
+            "qcae.total": 87,
+            "qcae.split": -0.0146
+          }
+        },
+        {
+          "observation": {
+            "observation_id": "obs-qcae-2",
+            "instrument": "QCAE",
+            "observed_at": "2026-07-15T19:00:00Z",
+            "confidence": 0.8,
+            "retake_count": 1,
+            "rater": "self",
+            "source": "synthetic",
+            "items_answered": 31,
+            "items_total": 31
+          },
+          "values": {
+            "qcae.perspective_taking": 31,
+            "qcae.online_simulation": 27,
+            "qcae.cognitive": 58,
+            "qcae.emotion_contagion": 11,
+            "qcae.peripheral_responsivity": 9,
+            "qcae.proximal_responsivity": 12,
+            "qcae.affective": 32,
+            "qcae.total": 90,
+            "qcae.split": 0.1287
+          }
+        }
+      ]
+    },
+    "raadsr": {
+      "observation": {
+        "observation_id": "obs-raadsr-3",
+        "instrument": "RAADS-R",
+        "observed_at": "2026-11-21T19:00:00Z",
+        "confidence": 0.88,
+        "retake_count": 2,
+        "rater": "self",
+        "source": "synthetic",
+        "items_answered": 80,
+        "items_total": 80
+      },
+      "values": {
+        "raadsr.social_relatedness": 24,
+        "raadsr.circumscribed_interests": 12,
+        "raadsr.language": 3,
+        "raadsr.sensory_motor": 14,
+        "raadsr.total": 53
+      },
+      "history": [
+        {
+          "observation": {
+            "observation_id": "obs-raadsr-1",
+            "instrument": "RAADS-R",
+            "observed_at": "2026-03-03T19:00:00Z",
+            "confidence": 0.88,
+            "retake_count": 0,
+            "rater": "self",
+            "source": "synthetic",
+            "items_answered": 80,
+            "items_total": 80
+          },
+          "values": {
+            "raadsr.social_relatedness": 27,
+            "raadsr.circumscribed_interests": 13,
+            "raadsr.language": 3,
+            "raadsr.sensory_motor": 15,
+            "raadsr.total": 58
+          }
+        },
+        {
+          "observation": {
+            "observation_id": "obs-raadsr-2",
+            "instrument": "RAADS-R",
+            "observed_at": "2026-07-16T19:00:00Z",
+            "confidence": 0.88,
+            "retake_count": 1,
+            "rater": "self",
+            "source": "synthetic",
+            "items_answered": 80,
+            "items_total": 80
+          },
+          "values": {
+            "raadsr.social_relatedness": 25,
+            "raadsr.circumscribed_interests": 12,
+            "raadsr.language": 4,
+            "raadsr.sensory_motor": 14,
+            "raadsr.total": 55
+          }
+        }
+      ]
+    },
+    "soir": {
+      "observation": {
+        "observation_id": "obs-soir-3",
+        "instrument": "SOI-R",
+        "observed_at": "2026-11-22T19:00:00Z",
+        "confidence": 0.83,
+        "retake_count": 2,
+        "rater": "self",
+        "source": "synthetic",
+        "items_answered": 9,
+        "items_total": 9,
+        "aggregation": "average",
+        "form": "9-point"
+      },
+      "values": {
+        "soir.behavior": 3.33,
+        "soir.attitude": 5.67,
+        "soir.desire": 4.33,
+        "soir.global": 4.44
+      },
+      "history": [
+        {
+          "observation": {
+            "observation_id": "obs-soir-1",
+            "instrument": "SOI-R",
+            "observed_at": "2026-03-04T19:00:00Z",
+            "confidence": 0.83,
+            "retake_count": 0,
+            "rater": "self",
+            "source": "synthetic",
+            "items_answered": 9,
+            "items_total": 9,
+            "aggregation": "average",
+            "form": "9-point"
+          },
+          "values": {
+            "soir.behavior": 3.0,
+            "soir.attitude": 5.33,
+            "soir.desire": 4.67,
+            "soir.global": 4.33
+          }
+        },
+        {
+          "observation": {
+            "observation_id": "obs-soir-2",
+            "instrument": "SOI-R",
+            "observed_at": "2026-07-17T19:00:00Z",
+            "confidence": 0.83,
+            "retake_count": 1,
+            "rater": "self",
+            "source": "synthetic",
+            "items_answered": 9,
+            "items_total": 9,
+            "aggregation": "average",
+            "form": "9-point"
+          },
+          "values": {
+            "soir.behavior": 3.33,
+            "soir.attitude": 6.0,
+            "soir.desire": 4.33,
+            "soir.global": 4.55
+          }
+        }
+      ]
+    },
+    "anima_animus": {
+      "observation": {
+        "observation_id": "obs-aa-2",
+        "instrument": "anima_animus (AACS self, SL-TDI, stage items)",
+        "observed_at": "2026-11-23T19:00:00Z",
+        "confidence": 0.8,
+        "retake_count": 1,
+        "rater": "self",
+        "source": "synthetic",
+        "items_answered": 60,
+        "items_total": 60,
+        "polarity_range": [
+          0,
+          60
+        ],
+        "polarity_feminine_high": true,
+        "type_range": [
+          0,
+          100
+        ]
+      },
+      "values": {
+        "anima_animus.input.sex_at_birth": "male",
+        "anima_animus.input.sex_now": "male",
+        "anima_animus.input.gender_identity": "man",
+        "anima_animus.input.orientation": "heterosexual",
+        "anima_animus.input.presentation": 3,
+        "anima_animus.figure.step.1": null,
+        "anima_animus.figure.step.2": "anima",
+        "anima_animus.figure.step.3": "anima",
+        "anima_animus.figure.step.4": "anima",
+        "anima_animus.figure.step.5": "anima",
+        "anima_animus.figure.step.6": "anima",
+        "anima_animus.figure.operative": "anima",
+        "anima_animus.figure.basis": 2,
+        "anima_animus.figure.divergent": false,
+        "anima_animus.figure.divergent_steps": [],
+        "anima_animus.anima.stage.1": 0.15,
+        "anima_animus.anima.stage.2": 0.45,
+        "anima_animus.anima.stage.3": 0.3,
+        "anima_animus.anima.stage.4": 0.1,
+        "anima_animus.anima.face": "positive",
+        "anima_animus.animus.stage.1": 0.3,
+        "anima_animus.animus.stage.2": 0.4,
+        "anima_animus.animus.stage.3": 0.2,
+        "anima_animus.animus.stage.4": 0.1,
+        "anima_animus.animus.face": "positive",
+        "anima_animus.polarity.self": 22,
+        "anima_animus.polarity.observer": 19,
+        "anima_animus.polarity.gap": 3,
+        "anima_animus.type.IS": 52,
+        "anima_animus.type.ES": 61,
+        "anima_animus.type.IN": 70,
+        "anima_animus.type.EN": 66,
+        "anima_animus.type.IT": 74,
+        "anima_animus.type.ET": 58,
+        "anima_animus.type.IF": 41,
+        "anima_animus.type.EF": 47,
+        "anima_animus.type.dominant": "IT",
+        "anima_animus.type.auxiliary": "IN",
+        "anima_animus.type.inferior": "IF"
+      },
+      "key_meta": {
+        "anima_animus.polarity.observer": {
+          "observed_at": "2026-11-28T12:00:00Z",
+          "confidence": 0.95,
+          "retake_count": 0,
+          "rater": "observer",
+          "source": "synthetic",
+          "instrument": "AACS"
+        }
+      },
+      "history": [
+        {
+          "observation": {
+            "observation_id": "obs-aa-1",
+            "instrument": "anima_animus (AACS self, SL-TDI, stage items)",
+            "observed_at": "2026-05-10T19:00:00Z",
+            "confidence": 0.8,
+            "retake_count": 0,
+            "rater": "self",
+            "source": "synthetic",
+            "items_answered": 60,
+            "items_total": 60,
+            "polarity_range": [
+              0,
+              60
+            ],
+            "polarity_feminine_high": true,
+            "type_range": [
+              0,
+              100
+            ]
+          },
+          "values": {
+            "anima_animus.input.sex_at_birth": "male",
+            "anima_animus.input.sex_now": "male",
+            "anima_animus.input.gender_identity": "man",
+            "anima_animus.input.orientation": "heterosexual",
+            "anima_animus.input.presentation": 3,
+            "anima_animus.figure.step.1": null,
+            "anima_animus.figure.step.2": "anima",
+            "anima_animus.figure.step.3": "anima",
+            "anima_animus.figure.step.4": "anima",
+            "anima_animus.figure.step.5": "anima",
+            "anima_animus.figure.step.6": "anima",
+            "anima_animus.figure.operative": "anima",
+            "anima_animus.figure.basis": 2,
+            "anima_animus.figure.divergent": false,
+            "anima_animus.figure.divergent_steps": [],
+            "anima_animus.anima.stage.1": 0.25,
+            "anima_animus.anima.stage.2": 0.45,
+            "anima_animus.anima.stage.3": 0.25,
+            "anima_animus.anima.stage.4": 0.05,
+            "anima_animus.anima.face": "positive",
+            "anima_animus.animus.stage.1": 0.3,
+            "anima_animus.animus.stage.2": 0.4,
+            "anima_animus.animus.stage.3": 0.2,
+            "anima_animus.animus.stage.4": 0.1,
+            "anima_animus.animus.face": "positive",
+            "anima_animus.polarity.self": 24,
+            "anima_animus.type.IS": 52,
+            "anima_animus.type.ES": 61,
+            "anima_animus.type.IN": 70,
+            "anima_animus.type.EN": 66,
+            "anima_animus.type.IT": 74,
+            "anima_animus.type.ET": 58,
+            "anima_animus.type.IF": 41,
+            "anima_animus.type.EF": 47,
+            "anima_animus.type.dominant": "IT",
+            "anima_animus.type.auxiliary": "IN",
+            "anima_animus.type.inferior": "IF"
+          }
+        }
+      ]
+    },
+    "borderline": {
+      "observation": {
+        "observation_id": "obs-bl-1",
+        "instrument": "borderline composite",
+        "observed_at": "2026-11-28T12:05:00Z",
+        "confidence": 0.7,
+        "retake_count": 0,
+        "rater": "computed",
+        "source": "synthetic",
+        "value_range": [
+          0,
+          1
+        ]
+      },
+      "values": {
+        "borderline.coordinate": 0.31,
+        "borderline.dsm.1": 0.2,
+        "borderline.dsm.2": 0.35,
+        "borderline.dsm.3": 0.25,
+        "borderline.dsm.4": 0.4,
+        "borderline.dsm.5": 0.05,
+        "borderline.dsm.6": 0.55,
+        "borderline.dsm.7": 0.3,
+        "borderline.dsm.8": 0.2,
+        "borderline.dsm.9": 0.15,
+        "borderline.dsm.count": 1,
+        "borderline.ampd.identity": 0.3,
+        "borderline.ampd.self_direction": 0.25,
+        "borderline.ampd.empathy": 0.2,
+        "borderline.ampd.intimacy": 0.35,
+        "borderline.ampd.negative_affectivity": 0.45,
+        "borderline.ampd.antagonism": 0.15,
+        "borderline.ampd.disinhibition": 0.3,
+        "borderline.icd11.severity": 0.25,
+        "borderline.icd11.borderline_pattern": 0.3,
+        "borderline.cptsd.affect_regulation": 0.35,
+        "borderline.cptsd.negative_self_concept": 0.3,
+        "borderline.cptsd.relationship_difficulty": 0.3,
+        "borderline.bollas.turbulence_as_primary_object": 0.3,
+        "borderline.bollas.borderline_objects": 0.25,
+        "borderline.bollas.widening_gyre": 0.7,
+        "borderline.bollas.merger_through_affliction": 0.15,
+        "borderline.bollas.fullness_and_emptiness": 0.35,
+        "borderline.bollas.screen_objects_and_the_contractual_false_self": 0.4,
+        "borderline.bollas.vertiginous_self": 0.2,
+        "borderline.bollas.catastrophe_affinity": 0.1,
+        "borderline.bollas.retreat_and_return": 0.45,
+        "borderline.features.1": 0.45,
+        "borderline.features.2": 0.35,
+        "borderline.features.3": 0.3,
+        "borderline.features.4": 0.55,
+        "borderline.features.5": 0.4,
+        "borderline.features.6": 0.25,
+        "borderline.features.7": 0.4,
+        "borderline.features.8": 0.35,
+        "borderline.features.9": 0.3,
+        "borderline.features.10": 0.2,
+        "borderline.features.11": 0.5,
+        "borderline.features.12": 0.35,
+        "borderline.features.13": 0.4,
+        "borderline.features.14": 0.3,
+        "borderline.features.15": 0.25,
+        "borderline.features.16": 0.3,
+        "borderline.features.17": 0.05,
+        "borderline.features.18": 0.35,
+        "borderline.features.19": 0.4,
+        "borderline.features.20": 0.3,
+        "borderline.features.21": 0.35,
+        "borderline.features.22": 0.4,
+        "borderline.features.23": 0.3,
+        "borderline.features.24": 0.35,
+        "borderline.states.anxiety": 0.4,
+        "borderline.states.narcissistic": 0.15,
+        "borderline.states.ptsd": 0.1,
+        "borderline.states.cptsd": 0.15,
+        "borderline.states.depressive": 0.3,
+        "borderline.states.dissociative": 0.1,
+        "borderline.states.autistic_overlap": 0.2,
+        "borderline.feeds.pas.contact.state": "on",
+        "borderline.feeds.pas.contact.value": {
+          "ei": "c",
+          "rf": "c",
+          "au": "c"
+        },
+        "borderline.feeds.pas.compensation.state": "on",
+        "borderline.feeds.pas.compensation.value": {
+          "ei": "c",
+          "rf": "u",
+          "au": "c"
+        },
+        "borderline.feeds.pas.digit_symbol.state": "on",
+        "borderline.feeds.pas.digit_symbol.value": "m",
+        "borderline.feeds.pas.regression.state": "on",
+        "borderline.feeds.pas.regression.value": 0.2,
+        "borderline.feeds.soir.behavior.state": "on",
+        "borderline.feeds.soir.behavior.value": 3.33,
+        "borderline.feeds.soir.desire_behavior_gap.state": "on",
+        "borderline.feeds.soir.desire_behavior_gap.value": -1.0,
+        "borderline.feeds.raadsr.social_relatedness.state": "on",
+        "borderline.feeds.raadsr.social_relatedness.value": 24,
+        "borderline.feeds.raadsr.sensory_motor.state": "on",
+        "borderline.feeds.raadsr.sensory_motor.value": 14,
+        "borderline.feeds.qcae.contagion_vs_perspective.state": "on",
+        "borderline.feeds.qcae.contagion_vs_perspective.value": {
+          "emotion_contagion": 11,
+          "perspective_taking": 30
+        },
+        "borderline.feeds.anima_animus.projection.state": "on",
+        "borderline.feeds.anima_animus.projection.value": {
+          "operative": "anima",
+          "anima.face": "positive",
+          "animus.face": "positive"
+        },
+        "borderline.feeds.anima_animus.stage.state": "on",
+        "borderline.feeds.anima_animus.stage.value": {
+          "anima": [
+            0.15,
+            0.45,
+            0.3,
+            0.1
+          ],
+          "animus": [
+            0.3,
+            0.4,
+            0.2,
+            0.1
+          ]
+        },
+        "borderline.feeds.jyotish.dasha.state": "on",
+        "borderline.feeds.jyotish.dasha.value": {
+          "mahadasha": "Saturn",
+          "antardasha": "Mars",
+          "pratyantardasha": "Saturn"
+        },
+        "borderline.feeds.jyotish.sade_sati.state": "on",
+        "borderline.feeds.jyotish.sade_sati.value": "setting (2nd)"
+      }
+    },
+    "journal": {
+      "observation": {
+        "observation_id": "obs-journal-1",
+        "instrument": "journal intake",
+        "observed_at": "2026-12-01T00:00:00Z",
+        "confidence": 0.7,
+        "retake_count": 0,
+        "rater": "self",
+        "source": "synthetic"
+      },
+      "values": {
+        "journal.word_count": 48000,
+        "journal.entry_count": 120,
+        "journal.span_days": 900
+      },
+      "note": "Open object; key names here are placeholders read by the clarity map until the journal pipeline settles them."
+    },
+    "consistency": {
+      "observation": {
+        "observation_id": "obs-consistency-1",
+        "instrument": "cross-exam check",
+        "observed_at": "2026-11-28T12:10:00Z",
+        "confidence": 1.0,
+        "retake_count": 0,
+        "rater": "computed",
+        "source": "synthetic"
+      },
+      "values": {
+        "consistency.checked_modules": [
+          "pas",
+          "qcae",
+          "raadsr",
+          "soir",
+          "anima_animus"
+        ],
+        "consistency.divergences": [
+          {
+            "items": [
+              "qcae.item.4",
+              "raadsr.item.20"
+            ],
+            "modules": [
+              "qcae",
+              "raadsr"
+            ],
+            "severity": 0.4,
+            "explanation": "I read one as about strangers and the other as about friends."
+          },
+          {
+            "items": [
+              "soir.item.5",
+              "soir.item.5@2026-07-17"
+            ],
+            "modules": [
+              "soir"
+            ],
+            "severity": 0.3
+          }
+        ]
+      },
+      "note": "Open object; shape of consistency.divergences is the cross-exam agent's. The clarity map reads count, severity, modules and explanation."
+    },
+    "symbol": {
+      "observation": {
+        "observation_id": "obs-symbol-2026-12-10",
+        "instrument": "symbol bindings (resolver step 2)",
+        "observed_at": "2026-12-10T00:00:00Z",
+        "confidence": 1.0,
+        "retake_count": 0,
+        "rater": "computed",
+        "source": "computed"
+      },
+      "values": {
+        "symbol.active": [
+          {
+            "id": "prima_materia",
+            "via": {
+              "dimension": "pas.ei.primitive",
+              "condition": "any"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "prima_materia",
+            "via": {
+              "dimension": "pas.rf.primitive",
+              "condition": "any"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "prima_materia",
+            "via": {
+              "dimension": "pas.au.primitive",
+              "condition": "any"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "nigredo",
+            "via": {
+              "dimension": "jyotish.mahadasha",
+              "condition": "Saturn"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "albedo",
+            "via": {
+              "dimension": "jyotish.sade_sati_phase",
+              "condition": "setting (2nd)"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "solutio",
+            "via": {
+              "dimension": "borderline.bollas.*",
+              "condition": "Widening gyre: high",
+              "key": "borderline.bollas.widening_gyre"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "coniunctio",
+            "via": {
+              "dimension": "anima_animus.polarity.gap",
+              "condition": "small"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "coagulatio",
+            "via": {
+              "dimension": "pas.ei.compensation",
+              "condition": "u+, u, c or c+"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "coagulatio",
+            "via": {
+              "dimension": "pas.rf.compensation",
+              "condition": "u+, u, c or c+"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "coagulatio",
+            "via": {
+              "dimension": "pas.au.compensation",
+              "condition": "u+, u, c or c+"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "coagulatio",
+            "via": {
+              "dimension": "pas.ei.modification",
+              "condition": "u+, u, c or c+"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "coagulatio",
+            "via": {
+              "dimension": "pas.rf.modification",
+              "condition": "u+, u, c or c+"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "coagulatio",
+            "via": {
+              "dimension": "pas.au.modification",
+              "condition": "u+, u, c or c+"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "coagulatio",
+            "via": {
+              "dimension": "borderline.dsm.3",
+              "condition": "low"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "white_queen",
+            "via": {
+              "dimension": "anima_animus.figure.operative",
+              "condition": "anima"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "sol",
+            "via": {
+              "dimension": "jyotish.positions.Sun",
+              "condition": "the graha's position"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "luna",
+            "via": {
+              "dimension": "jyotish.positions.Moon",
+              "condition": "the graha's position"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "luna",
+            "via": {
+              "dimension": "jyotish.moon_sign",
+              "condition": "any"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "metal_lead",
+            "via": {
+              "dimension": "jyotish.mahadasha",
+              "condition": "Saturn"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "metal_lead",
+            "via": {
+              "dimension": "jyotish.sade_sati_phase",
+              "condition": "rising (12th), peak (1st) or setting (2nd)"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "metal_iron",
+            "via": {
+              "dimension": "jyotish.antardasha",
+              "condition": "Mars"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "metal_gold",
+            "via": {
+              "dimension": "jyotish.positions.Sun",
+              "condition": "the graha's position"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "metal_silver",
+            "via": {
+              "dimension": "jyotish.positions.Moon",
+              "condition": "the graha's position"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "planet_saturn",
+            "via": {
+              "dimension": "jyotish.mahadasha",
+              "condition": "Saturn"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "planet_saturn",
+            "via": {
+              "dimension": "jyotish.sade_sati_phase",
+              "condition": "rising (12th), peak (1st) or setting (2nd)"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "as_above_so_below",
+            "via": {
+              "dimension": "jyotish.positions.*",
+              "condition": "any"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "transmutation",
+            "via": {
+              "dimension": "anima_animus.anima.stage.1",
+              "condition": "spread moving between observations"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "anima_figure",
+            "via": {
+              "dimension": "anima_animus.figure.operative",
+              "condition": "anima"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "anima_figure",
+            "via": {
+              "dimension": "anima_animus.anima.stage.2",
+              "condition": "Helen"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "anima_figure",
+            "via": {
+              "dimension": "anima_animus.anima.face",
+              "condition": "positive or negative"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "animus_figure",
+            "via": {
+              "dimension": "anima_animus.animus.stage.2",
+              "condition": "Man of action"
+            },
+            "status": "sourced"
+          },
+          {
+            "id": "individuation",
+            "via": {
+              "dimension": "anima_animus.anima.stage.1",
+              "condition": "spread moving toward higher stages across observations"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "senex",
+            "via": {
+              "dimension": "jyotish.mahadasha",
+              "condition": "Saturn"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "senex",
+            "via": {
+              "dimension": "jyotish.sade_sati_phase",
+              "condition": "rising (12th), peak (1st) or setting (2nd)"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "cw_sleeping_venus",
+            "via": {
+              "dimension": "anima_animus.anima.stage.2"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "dante_heaven_mars",
+            "via": {
+              "dimension": "jyotish.antardasha",
+              "condition": "Mars"
+            },
+            "status": "proposed"
+          },
+          {
+            "id": "dante_heaven_saturn",
+            "via": {
+              "dimension": "jyotish.mahadasha",
+              "condition": "Saturn"
+            },
+            "status": "proposed"
+          }
+        ]
+      }
+    }
+  }
+}

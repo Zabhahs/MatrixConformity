@@ -1,0 +1,11 @@
+{
+  "blog": "Notebook",
+  "posts": [
+    {"date": "2023-11-10", "title": "Ten days in", "text": "Plain text body.\n\nSecond paragraph."},
+    {"id": 21, "date_gmt": "2023-11-11T18:00:00", "date": "2023-11-11T13:00:00", "type": "post", "status": "publish",
+     "link": "https://example.org/rest", "author": 1,
+     "title": {"rendered": "From the REST API"},
+     "content": {"rendered": "<p>First.</p>\n<blockquote><p>Someone else&#8217;s words.</p></blockquote>\n"}},
+    {"date": "2023-11-12", "title": "Unfinished", "text": "Not ready.", "status": "draft"}
+  ]
+}

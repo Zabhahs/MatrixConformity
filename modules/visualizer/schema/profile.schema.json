@@ -1,0 +1,1463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://matrixconformity.local/modules/visualizer/schema/profile.schema.json",
+  "title": "Profile snapshot read by the visualizer",
+  "description": "One subject's Universal Profile as of one date: per module, the latest observation's values and metadata, earlier takes, and per-key metadata. Every module and every value is optional. Key names are the module documents' (docs/modules/*.md, profile dimensions sections). Design: docs/visualizer/clarity-and-scene.md.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "as_of",
+    "modules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "snapshot_id": {
+      "type": "string"
+    },
+    "previous_snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subject_id": {
+      "type": "string"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the snapshot describes; observations after it are excluded."
+    },
+    "synthetic": {
+      "type": "boolean",
+      "description": "true when the values are invented for testing."
+    },
+    "note": {
+      "type": "string"
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "jyotish": {
+          "type": "object",
+          "description": "docs/modules/jyotish.md, Profile dimensions; engine profile key, modules/jyotish/jyotish.py.",
+          "required": [
+            "observation",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/observation_jyotish"
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "jyotish.lagna": {
+                  "enum": [
+                    "Mesha",
+                    "Vrishabha",
+                    "Mithuna",
+                    "Karka",
+                    "Simha",
+                    "Kanya",
+                    "Tula",
+                    "Vrischika",
+                    "Dhanu",
+                    "Makara",
+                    "Kumbha",
+                    "Meena"
+                  ]
+                },
+                "jyotish.moon_sign": {
+                  "enum": [
+                    "Mesha",
+                    "Vrishabha",
+                    "Mithuna",
+                    "Karka",
+                    "Simha",
+                    "Kanya",
+                    "Tula",
+                    "Vrischika",
+                    "Dhanu",
+                    "Makara",
+                    "Kumbha",
+                    "Meena"
+                  ]
+                },
+                "jyotish.janma_nakshatra": {
+                  "enum": [
+                    "Ashwini",
+                    "Bharani",
+                    "Krittika",
+                    "Rohini",
+                    "Mrigashira",
+                    "Ardra",
+                    "Punarvasu",
+                    "Pushya",
+                    "Ashlesha",
+                    "Magha",
+                    "PurvaPhalguni",
+                    "UttaraPhalguni",
+                    "Hasta",
+                    "Chitra",
+                    "Swati",
+                    "Vishakha",
+                    "Anuradha",
+                    "Jyeshtha",
+                    "Mula",
+                    "PurvaAshadha",
+                    "UttaraAshadha",
+                    "Shravana",
+                    "Dhanishta",
+                    "Shatabhisha",
+                    "PurvaBhadrapada",
+                    "UttaraBhadrapada",
+                    "Revati"
+                  ]
+                },
+                "jyotish.positions.Sun": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.positions.Moon": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.positions.Mars": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.positions.Mercury": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.positions.Jupiter": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.positions.Venus": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.positions.Saturn": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.positions.RahuMean": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.positions.RahuTrue": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.positions.KetuMean": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.positions.Asc": {
+                  "$ref": "#/$defs/position"
+                },
+                "jyotish.mahadasha": {
+                  "enum": [
+                    "Ketu",
+                    "Venus",
+                    "Sun",
+                    "Moon",
+                    "Mars",
+                    "Rahu",
+                    "Jupiter",
+                    "Saturn",
+                    "Mercury"
+                  ]
+                },
+                "jyotish.antardasha": {
+                  "enum": [
+                    "Ketu",
+                    "Venus",
+                    "Sun",
+                    "Moon",
+                    "Mars",
+                    "Rahu",
+                    "Jupiter",
+                    "Saturn",
+                    "Mercury"
+                  ]
+                },
+                "jyotish.pratyantardasha": {
+                  "enum": [
+                    "Ketu",
+                    "Venus",
+                    "Sun",
+                    "Moon",
+                    "Mars",
+                    "Rahu",
+                    "Jupiter",
+                    "Saturn",
+                    "Mercury"
+                  ]
+                },
+                "jyotish.sade_sati_phase": {
+                  "enum": [
+                    "rising (12th)",
+                    "peak (1st)",
+                    "setting (2nd)",
+                    "none"
+                  ]
+                },
+                "jyotish.dhaiya": {
+                  "enum": [
+                    "dhaiya (4th)",
+                    "dhaiya (8th)",
+                    "none"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "key_meta": {
+              "type": "object",
+              "description": "Per-key observation metadata, for a key observed separately from the module's main observation (for example an observer rating). Keys are full profile keys.",
+              "additionalProperties": {
+                "$ref": "#/$defs/key_observation"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Earlier observations of this module, oldest first. Each holds the values of that take. The main observation is the latest take.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "observation",
+                  "values"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "observation": {
+                    "$ref": "#/$defs/observation_jyotish"
+                  },
+                  "values": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "object",
+              "description": "Module output that is not a profile key (for Jyotish: the engine's full JSON, e.g. current.pratyantardasha_window, mahadashas). Open."
+            }
+          }
+        },
+        "pas": {
+          "type": "object",
+          "description": "docs/modules/pas.md, Profile dimensions.",
+          "required": [
+            "observation",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/observation_pas"
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "pas.ei.primitive": {
+                  "enum": [
+                    "E+",
+                    "E",
+                    "I",
+                    "I+"
+                  ],
+                  "description": "Primitive pole and strength, as the chart symbol."
+                },
+                "pas.ei.compensation": {
+                  "enum": [
+                    "u+",
+                    "u",
+                    "c",
+                    "c+"
+                  ]
+                },
+                "pas.ei.modification": {
+                  "enum": [
+                    "u+",
+                    "u",
+                    "c",
+                    "c+"
+                  ]
+                },
+                "pas.rf.primitive": {
+                  "enum": [
+                    "R+",
+                    "R",
+                    "F",
+                    "F+"
+                  ],
+                  "description": "Primitive pole and strength, as the chart symbol."
+                },
+                "pas.rf.compensation": {
+                  "enum": [
+                    "u+",
+                    "u",
+                    "c",
+                    "c+"
+                  ]
+                },
+                "pas.rf.modification": {
+                  "enum": [
+                    "u+",
+                    "u",
+                    "c",
+                    "c+"
+                  ]
+                },
+                "pas.au.primitive": {
+                  "enum": [
+                    "A+",
+                    "A",
+                    "U",
+                    "U+"
+                  ],
+                  "description": "Primitive pole and strength, as the chart symbol."
+                },
+                "pas.au.compensation": {
+                  "enum": [
+                    "u+",
+                    "u",
+                    "c",
+                    "c+"
+                  ]
+                },
+                "pas.au.modification": {
+                  "enum": [
+                    "u+",
+                    "u",
+                    "c",
+                    "c+"
+                  ]
+                },
+                "pas.digit_symbol": {
+                  "type": "string",
+                  "description": "Digit Symbol reading. Symbol set open: l+, l, m, h, h+ on the charts; u/c in the prose."
+                },
+                "pas.normal_level": {
+                  "type": "number",
+                  "description": "Normal Level (NL29). Rounded or unrounded is open."
+                },
+                "pas.formula": {
+                  "type": "string",
+                  "description": "The full PAS formula string, e.g. 15(EccFucAcc). Key name proposed here; the module document names the value but not the key."
+                }
+              },
+              "additionalProperties": false
+            },
+            "key_meta": {
+              "type": "object",
+              "description": "Per-key observation metadata, for a key observed separately from the module's main observation (for example an observer rating). Keys are full profile keys.",
+              "additionalProperties": {
+                "$ref": "#/$defs/key_observation"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Earlier observations of this module, oldest first. Each holds the values of that take. The main observation is the latest take.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "observation",
+                  "values"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "observation": {
+                    "$ref": "#/$defs/observation_pas"
+                  },
+                  "values": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "object",
+              "description": "Module output that is not a profile key (for Jyotish: the engine's full JSON, e.g. current.pratyantardasha_window, mahadashas). Open."
+            }
+          }
+        },
+        "qcae": {
+          "type": "object",
+          "description": "docs/modules/qcae.md, Profile dimensions.",
+          "required": [
+            "observation",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/observation"
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "qcae.perspective_taking": {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 40
+                },
+                "qcae.online_simulation": {
+                  "type": "integer",
+                  "minimum": 9,
+                  "maximum": 36
+                },
+                "qcae.cognitive": {
+                  "type": "integer",
+                  "minimum": 19,
+                  "maximum": 76
+                },
+                "qcae.emotion_contagion": {
+                  "type": "integer",
+                  "minimum": 4,
+                  "maximum": 16
+                },
+                "qcae.peripheral_responsivity": {
+                  "type": "integer",
+                  "minimum": 4,
+                  "maximum": 16
+                },
+                "qcae.proximal_responsivity": {
+                  "type": "integer",
+                  "minimum": 4,
+                  "maximum": 16
+                },
+                "qcae.affective": {
+                  "type": "integer",
+                  "minimum": 12,
+                  "maximum": 48
+                },
+                "qcae.total": {
+                  "type": "integer",
+                  "minimum": 31,
+                  "maximum": 124
+                },
+                "qcae.split": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1,
+                  "description": "Gap between cognitive and affective, each as a fraction of its own range. Sign direction open; the resolver reads cognitive minus affective."
+                }
+              },
+              "additionalProperties": false
+            },
+            "key_meta": {
+              "type": "object",
+              "description": "Per-key observation metadata, for a key observed separately from the module's main observation (for example an observer rating). Keys are full profile keys.",
+              "additionalProperties": {
+                "$ref": "#/$defs/key_observation"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Earlier observations of this module, oldest first. Each holds the values of that take. The main observation is the latest take.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "observation",
+                  "values"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "observation": {
+                    "$ref": "#/$defs/observation"
+                  },
+                  "values": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "object",
+              "description": "Module output that is not a profile key (for Jyotish: the engine's full JSON, e.g. current.pratyantardasha_window, mahadashas). Open."
+            }
+          }
+        },
+        "raadsr": {
+          "type": "object",
+          "description": "docs/modules/raads-r.md, Profile dimensions.",
+          "required": [
+            "observation",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/observation"
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "raadsr.social_relatedness": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 117
+                },
+                "raadsr.circumscribed_interests": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 42
+                },
+                "raadsr.language": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 21
+                },
+                "raadsr.sensory_motor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                },
+                "raadsr.total": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 240
+                }
+              },
+              "additionalProperties": false
+            },
+            "key_meta": {
+              "type": "object",
+              "description": "Per-key observation metadata, for a key observed separately from the module's main observation (for example an observer rating). Keys are full profile keys.",
+              "additionalProperties": {
+                "$ref": "#/$defs/key_observation"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Earlier observations of this module, oldest first. Each holds the values of that take. The main observation is the latest take.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "observation",
+                  "values"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "observation": {
+                    "$ref": "#/$defs/observation"
+                  },
+                  "values": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "object",
+              "description": "Module output that is not a profile key (for Jyotish: the engine's full JSON, e.g. current.pratyantardasha_window, mahadashas). Open."
+            }
+          }
+        },
+        "soir": {
+          "type": "object",
+          "description": "docs/modules/soi-r.md, Profile dimensions.",
+          "required": [
+            "observation",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/observation_soir"
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "soir.behavior": {
+                  "type": "number",
+                  "description": "Range follows observation.aggregation and observation.form (open in the module document)."
+                },
+                "soir.attitude": {
+                  "type": "number",
+                  "description": "Range follows observation.aggregation and observation.form (open in the module document)."
+                },
+                "soir.desire": {
+                  "type": "number",
+                  "description": "Range follows observation.aggregation and observation.form (open in the module document)."
+                },
+                "soir.global": {
+                  "type": "number",
+                  "description": "Range follows observation.aggregation and observation.form (open in the module document)."
+                }
+              },
+              "additionalProperties": false
+            },
+            "key_meta": {
+              "type": "object",
+              "description": "Per-key observation metadata, for a key observed separately from the module's main observation (for example an observer rating). Keys are full profile keys.",
+              "additionalProperties": {
+                "$ref": "#/$defs/key_observation"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Earlier observations of this module, oldest first. Each holds the values of that take. The main observation is the latest take.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "observation",
+                  "values"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "observation": {
+                    "$ref": "#/$defs/observation_soir"
+                  },
+                  "values": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "object",
+              "description": "Module output that is not a profile key (for Jyotish: the engine's full JSON, e.g. current.pratyantardasha_window, mahadashas). Open."
+            }
+          }
+        },
+        "anima_animus": {
+          "type": "object",
+          "description": "docs/modules/anima-animus.md, Profile dimensions.",
+          "required": [
+            "observation",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/observation_anima_animus"
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "anima_animus.input.sex_at_birth": {
+                  "enum": [
+                    "male",
+                    "female",
+                    "intersex",
+                    "unknown"
+                  ]
+                },
+                "anima_animus.input.sex_now": {
+                  "enum": [
+                    "male",
+                    "female",
+                    "intersex",
+                    "unknown"
+                  ]
+                },
+                "anima_animus.input.gender_identity": {
+                  "enum": [
+                    "man",
+                    "woman",
+                    "non-binary",
+                    "unknown"
+                  ]
+                },
+                "anima_animus.input.orientation": {
+                  "enum": [
+                    "heterosexual",
+                    "homosexual",
+                    "bisexual",
+                    "asexual",
+                    "other",
+                    "unknown"
+                  ]
+                },
+                "anima_animus.input.presentation": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    },
+                    {
+                      "const": "unknown"
+                    }
+                  ]
+                },
+                "anima_animus.input.partner_presentation": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 7
+                    },
+                    {
+                      "const": "unknown"
+                    }
+                  ]
+                },
+                "anima_animus.figure.step.1": {
+                  "enum": [
+                    "anima",
+                    "animus",
+                    null
+                  ]
+                },
+                "anima_animus.figure.step.2": {
+                  "enum": [
+                    "anima",
+                    "animus",
+                    null
+                  ]
+                },
+                "anima_animus.figure.step.3": {
+                  "enum": [
+                    "anima",
+                    "animus",
+                    null
+                  ]
+                },
+                "anima_animus.figure.step.4": {
+                  "enum": [
+                    "anima",
+                    "animus",
+                    null
+                  ]
+                },
+                "anima_animus.figure.step.5": {
+                  "enum": [
+                    "anima",
+                    "animus",
+                    null
+                  ]
+                },
+                "anima_animus.figure.step.6": {
+                  "enum": [
+                    "anima",
+                    "animus",
+                    null
+                  ]
+                },
+                "anima_animus.figure.operative": {
+                  "enum": [
+                    "anima",
+                    "animus",
+                    "both"
+                  ]
+                },
+                "anima_animus.figure.basis": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7,
+                  "description": "The routing step that decided."
+                },
+                "anima_animus.figure.divergent": {
+                  "type": "boolean"
+                },
+                "anima_animus.figure.divergent_steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6
+                  }
+                },
+                "anima_animus.anima.stage.1": {
+                  "type": "number",
+                  "description": "Stage spread value. Range open."
+                },
+                "anima_animus.anima.stage.2": {
+                  "type": "number",
+                  "description": "Stage spread value. Range open."
+                },
+                "anima_animus.anima.stage.3": {
+                  "type": "number",
+                  "description": "Stage spread value. Range open."
+                },
+                "anima_animus.anima.stage.4": {
+                  "type": "number",
+                  "description": "Stage spread value. Range open."
+                },
+                "anima_animus.animus.stage.1": {
+                  "type": "number",
+                  "description": "Stage spread value. Range open."
+                },
+                "anima_animus.animus.stage.2": {
+                  "type": "number",
+                  "description": "Stage spread value. Range open."
+                },
+                "anima_animus.animus.stage.3": {
+                  "type": "number",
+                  "description": "Stage spread value. Range open."
+                },
+                "anima_animus.animus.stage.4": {
+                  "type": "number",
+                  "description": "Stage spread value. Range open."
+                },
+                "anima_animus.anima.face": {
+                  "enum": [
+                    "positive",
+                    "negative"
+                  ]
+                },
+                "anima_animus.animus.face": {
+                  "enum": [
+                    "positive",
+                    "negative"
+                  ]
+                },
+                "anima_animus.polarity.self": {
+                  "type": "number",
+                  "description": "Range and sign convention open."
+                },
+                "anima_animus.polarity.observer": {
+                  "type": "number",
+                  "description": "Range and sign convention open."
+                },
+                "anima_animus.polarity.gap": {
+                  "type": "number",
+                  "description": "Self minus observer. Range open."
+                },
+                "anima_animus.type.IS": {
+                  "type": "number",
+                  "description": "SL-TDI mode score. Range open."
+                },
+                "anima_animus.type.ES": {
+                  "type": "number",
+                  "description": "SL-TDI mode score. Range open."
+                },
+                "anima_animus.type.IN": {
+                  "type": "number",
+                  "description": "SL-TDI mode score. Range open."
+                },
+                "anima_animus.type.EN": {
+                  "type": "number",
+                  "description": "SL-TDI mode score. Range open."
+                },
+                "anima_animus.type.IT": {
+                  "type": "number",
+                  "description": "SL-TDI mode score. Range open."
+                },
+                "anima_animus.type.ET": {
+                  "type": "number",
+                  "description": "SL-TDI mode score. Range open."
+                },
+                "anima_animus.type.IF": {
+                  "type": "number",
+                  "description": "SL-TDI mode score. Range open."
+                },
+                "anima_animus.type.EF": {
+                  "type": "number",
+                  "description": "SL-TDI mode score. Range open."
+                },
+                "anima_animus.type.dominant": {
+                  "enum": [
+                    "IS",
+                    "ES",
+                    "IN",
+                    "EN",
+                    "IT",
+                    "ET",
+                    "IF",
+                    "EF"
+                  ]
+                },
+                "anima_animus.type.auxiliary": {
+                  "enum": [
+                    "IS",
+                    "ES",
+                    "IN",
+                    "EN",
+                    "IT",
+                    "ET",
+                    "IF",
+                    "EF"
+                  ]
+                },
+                "anima_animus.type.inferior": {
+                  "enum": [
+                    "IS",
+                    "ES",
+                    "IN",
+                    "EN",
+                    "IT",
+                    "ET",
+                    "IF",
+                    "EF"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "key_meta": {
+              "type": "object",
+              "description": "Per-key observation metadata, for a key observed separately from the module's main observation (for example an observer rating). Keys are full profile keys.",
+              "additionalProperties": {
+                "$ref": "#/$defs/key_observation"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Earlier observations of this module, oldest first. Each holds the values of that take. The main observation is the latest take.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "observation",
+                  "values"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "observation": {
+                    "$ref": "#/$defs/observation_anima_animus"
+                  },
+                  "values": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "object",
+              "description": "Module output that is not a profile key (for Jyotish: the engine's full JSON, e.g. current.pratyantardasha_window, mahadashas). Open."
+            }
+          }
+        },
+        "borderline": {
+          "type": "object",
+          "description": "docs/modules/borderline.md, Profile dimensions.",
+          "required": [
+            "observation",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/observation_borderline"
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "borderline.coordinate": {
+                  "type": "number",
+                  "description": "Continuous borderline coordinate. Range open."
+                },
+                "borderline.dsm.1": {
+                  "type": "number",
+                  "description": "Severity of DSM-5-TR criterion. Range open."
+                },
+                "borderline.dsm.2": {
+                  "type": "number",
+                  "description": "Severity of DSM-5-TR criterion. Range open."
+                },
+                "borderline.dsm.3": {
+                  "type": "number",
+                  "description": "Severity of DSM-5-TR criterion. Range open."
+                },
+                "borderline.dsm.4": {
+                  "type": "number",
+                  "description": "Severity of DSM-5-TR criterion. Range open."
+                },
+                "borderline.dsm.5": {
+                  "type": "number",
+                  "description": "Severity of DSM-5-TR criterion. Range open."
+                },
+                "borderline.dsm.6": {
+                  "type": "number",
+                  "description": "Severity of DSM-5-TR criterion. Range open."
+                },
+                "borderline.dsm.7": {
+                  "type": "number",
+                  "description": "Severity of DSM-5-TR criterion. Range open."
+                },
+                "borderline.dsm.8": {
+                  "type": "number",
+                  "description": "Severity of DSM-5-TR criterion. Range open."
+                },
+                "borderline.dsm.9": {
+                  "type": "number",
+                  "description": "Severity of DSM-5-TR criterion. Range open."
+                },
+                "borderline.dsm.count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9
+                }
+              },
+              "additionalProperties": false,
+              "patternProperties": {
+                "^borderline\\.(ampd|icd11|cptsd|bollas|states)\\.[a-z0-9_]+$": {
+                  "type": [
+                    "number",
+                    "string",
+                    "boolean"
+                  ],
+                  "description": "Sub-keys not named in the module document; names in docs/visualizer/clarity-and-scene.md section 3.3 are proposed."
+                },
+                "^borderline\\.features\\.([1-9]|1[0-9]|2[0-4])$": {
+                  "type": "number",
+                  "description": "Southward & Cheavens feature 1-24, numbered as in the module document. Range open."
+                },
+                "^borderline\\.feeds\\.(pas\\.contact|pas\\.compensation|pas\\.digit_symbol|pas\\.regression|soir\\.behavior|soir\\.desire_behavior_gap|raadsr\\.social_relatedness|raadsr\\.sensory_motor|qcae\\.contagion_vs_perspective|anima_animus\\.projection|anima_animus\\.stage|jyotish\\.dasha|jyotish\\.sade_sati)\\.state$": {
+                  "enum": [
+                    "on",
+                    "fixed",
+                    "off"
+                  ]
+                },
+                "^borderline\\.feeds\\.(pas\\.contact|pas\\.compensation|pas\\.digit_symbol|pas\\.regression|soir\\.behavior|soir\\.desire_behavior_gap|raadsr\\.social_relatedness|raadsr\\.sensory_motor|qcae\\.contagion_vs_perspective|anima_animus\\.projection|anima_animus\\.stage|jyotish\\.dasha|jyotish\\.sade_sati)\\.value$": {
+                  "description": "Value the feed passed: the source value, the fixed value, or null."
+                }
+              }
+            },
+            "key_meta": {
+              "type": "object",
+              "description": "Per-key observation metadata, for a key observed separately from the module's main observation (for example an observer rating). Keys are full profile keys.",
+              "additionalProperties": {
+                "$ref": "#/$defs/key_observation"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Earlier observations of this module, oldest first. Each holds the values of that take. The main observation is the latest take.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "observation",
+                  "values"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "observation": {
+                    "$ref": "#/$defs/observation_borderline"
+                  },
+                  "values": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "object",
+              "description": "Module output that is not a profile key (for Jyotish: the engine's full JSON, e.g. current.pratyantardasha_window, mahadashas). Open."
+            }
+          }
+        },
+        "journal": {
+          "type": "object",
+          "description": "Open. The subject's own writing (journal entries, blog posts) from the journal intake pipeline; key names are settled by that pipeline. The fidelity metric reads journal.word_count, journal.entry_count and journal.span_days when present (docs/visualizer/clarity-and-scene.md section 2.6)."
+        },
+        "consistency": {
+          "type": "object",
+          "description": "Open. The cross-exam check: where redundant or identical questions in different exams were answered divergently, with the subject's explanation. The fidelity metric reads consistency.divergences (docs/visualizer/clarity-and-scene.md section 2.4)."
+        },
+        "symbol": {
+          "type": "object",
+          "description": "docs/modules/symbols.md section 4. Usually computed by the resolver from the lexicon bindings; a stored value is replaced when the resolver recomputes.",
+          "required": [
+            "observation",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/observation"
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "symbol.active": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "via",
+                      "status"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+                      },
+                      "via": {
+                        "type": "object",
+                        "required": [
+                          "dimension"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "dimension": {
+                            "type": "string"
+                          },
+                          "condition": {
+                            "type": "string"
+                          },
+                          "key": {
+                            "type": "string",
+                            "description": "The concrete profile key that matched, when the dimension is a wildcard."
+                          }
+                        }
+                      },
+                      "status": {
+                        "enum": [
+                          "sourced",
+                          "proposed"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "key_meta": {
+              "type": "object",
+              "description": "Per-key observation metadata, for a key observed separately from the module's main observation (for example an observer rating). Keys are full profile keys.",
+              "additionalProperties": {
+                "$ref": "#/$defs/key_observation"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Earlier observations of this module, oldest first. Each holds the values of that take. The main observation is the latest take.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "observation",
+                  "values"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "observation": {
+                    "$ref": "#/$defs/observation"
+                  },
+                  "values": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "object",
+              "description": "Module output that is not a profile key (for Jyotish: the engine's full JSON, e.g. current.pratyantardasha_window, mahadashas). Open."
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "description": "Metadata of one observation (one administration of an instrument, or one engine run).",
+      "required": [
+        "observed_at",
+        "confidence",
+        "retake_count"
+      ],
+      "properties": {
+        "observation_id": {
+          "type": "string"
+        },
+        "instrument": {
+          "type": "string",
+          "description": "Instrument or engine name, e.g. QCAE, RAADS-R, SOI-R, WAIS, AACS, SL-TDI, jyotish.py."
+        },
+        "instrument_version": {
+          "type": "string"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Per-observation confidence. When the module does not supply one, the resolver computes it (docs/visualizer/clarity-and-scene.md section 2.5)."
+        },
+        "retake_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of earlier takes of this instrument; total takes = retake_count + 1."
+        },
+        "rater": {
+          "enum": [
+            "self",
+            "observer",
+            "computed"
+          ]
+        },
+        "source": {
+          "enum": [
+            "in_app",
+            "transcribed",
+            "engine",
+            "computed",
+            "synthetic"
+          ]
+        },
+        "items_answered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items_total": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "key_observation": {
+      "type": "object",
+      "required": [
+        "observed_at",
+        "confidence",
+        "retake_count"
+      ],
+      "properties": {
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Per-observation confidence. When the module does not supply one, the resolver computes it (docs/visualizer/clarity-and-scene.md section 2.5)."
+        },
+        "retake_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of earlier takes of this instrument; total takes = retake_count + 1."
+        },
+        "rater": {
+          "enum": [
+            "self",
+            "observer",
+            "computed"
+          ]
+        },
+        "source": {
+          "enum": [
+            "in_app",
+            "transcribed",
+            "engine",
+            "computed",
+            "synthetic"
+          ]
+        },
+        "instrument": {
+          "type": "string",
+          "description": "Instrument or engine name, e.g. QCAE, RAADS-R, SOI-R, WAIS, AACS, SL-TDI, jyotish.py."
+        },
+        "items_answered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items_total": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "position": {
+      "type": "object",
+      "required": [
+        "lon",
+        "sign_pos",
+        "nakshatra",
+        "pada",
+        "retro"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lon": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        },
+        "sign_pos": {
+          "type": "string"
+        },
+        "nakshatra": {
+          "enum": [
+            "Ashwini",
+            "Bharani",
+            "Krittika",
+            "Rohini",
+            "Mrigashira",
+            "Ardra",
+            "Punarvasu",
+            "Pushya",
+            "Ashlesha",
+            "Magha",
+            "PurvaPhalguni",
+            "UttaraPhalguni",
+            "Hasta",
+            "Chitra",
+            "Swati",
+            "Vishakha",
+            "Anuradha",
+            "Jyeshtha",
+            "Mula",
+            "PurvaAshadha",
+            "UttaraAshadha",
+            "Shravana",
+            "Dhanishta",
+            "Shatabhisha",
+            "PurvaBhadrapada",
+            "UttaraBhadrapada",
+            "Revati"
+          ]
+        },
+        "pada": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "retro": {
+          "type": "boolean"
+        }
+      }
+    },
+    "observation_jyotish": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/observation"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "birth_time_uncertainty_min": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Uncertainty of the birth clock time in minutes (0 = recorded to the minute on a document). Not an engine input today."
+            },
+            "birth_time_sources": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of independent sources that agree on the birth time."
+            },
+            "as_of": {
+              "type": "string",
+              "format": "date",
+              "description": "The engine's current.as_of: the date the running periods are read for."
+            },
+            "ayanamsa": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "observation_pas": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/observation"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "test_form": {
+              "enum": [
+                "Wechsler-Bellevue",
+                "WAIS",
+                "WB/G",
+                "WAIS-R",
+                "later"
+              ],
+              "description": "Wechsler form the subtest scores come from (docs/modules/pas.md, Inputs accepted)."
+            },
+            "chart": {
+              "enum": [
+                "Table 2 (WAIS)",
+                "Table 1 (WAIS-R)"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "observation_soir": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/observation"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "aggregation": {
+              "enum": [
+                "sum",
+                "average"
+              ],
+              "description": "SOI-R aggregation used (the module document leaves the choice open)."
+            },
+            "form": {
+              "enum": [
+                "9-point",
+                "5-point"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "observation_anima_animus": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/observation"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "polarity_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[min, max] of the polarity scale used (AACS scale and sign convention are open in the module document)."
+            },
+            "polarity_feminine_high": {
+              "type": "boolean",
+              "description": "true when higher polarity values are the feminine pole."
+            },
+            "type_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      ]
+    },
+    "observation_borderline": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/observation"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value_range": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "[min, max] of the coordinate and of every severity, vector and weight value (open in the module document)."
+            }
+          }
+        }
+      ]
+    }
+  }
+}

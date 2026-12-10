@@ -1,0 +1,238 @@
+[
+ {
+  "id": "SOIR-DESIRE-OVER-BEHAVIOR",
+  "title": "You want more uncommitted sex than you have",
+  "group": "relationship",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.desire",
+   "soir.behavior"
+  ],
+  "when": "soir.desire > soir.behavior",
+  "when_text": "soir.desire > soir.behavior",
+  "strength": "clamp(soir_frac(soir.desire) - soir_frac(soir.behavior), 0, 1) * 0.8 + 0.2",
+  "says": "Your SOI-R Desire runs ahead of your Behavior: your fantasies and arousal toward people you are not committed to run ahead of the uncommitted partners you have had. The SOI-R measures the three facets separately because they can part like this.",
+  "do": [
+   "Name what holds the behaviour back (values, a partner, opportunity, fear) and decide which of those you endorse.",
+   "If the gap is with a partner, talk about fantasy as fantasy; desire that is spoken loses some of its pressure."
+  ],
+  "symbols": [
+   "sulphur"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/soi-r.md Construct and items 1-3, 7-9; lexicon sulphur binding (soir.desire: high); sign comparison only, no cut-off ('no natural cut-off', Penke)"
+ },
+ {
+  "id": "SOIR-BEHAVIOR-OVER-DESIRE",
+  "title": "Your sexual behaviour runs ahead of your desire",
+  "group": "relationship",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.desire",
+   "soir.behavior"
+  ],
+  "when": "soir.behavior > soir.desire",
+  "when_text": "soir.behavior > soir.desire",
+  "strength": "clamp(soir_frac(soir.behavior) - soir_frac(soir.desire), 0, 1) * 0.8 + 0.2",
+  "says": "Your SOI-R Behavior runs ahead of your Desire: you have had more uncommitted partners than your own fantasies and arousal would lead to. The Borderline module reads this gap on DSM criterion four, sex area: behaviour that runs ahead of, or conflicts with, your own desire and needs.",
+  "do": [
+   "For the next encounters, note before and after what you wanted from it (company, reassurance, escape, pleasure).",
+   "If the answer is mostly not desire, find a second way to get that need met and try it first next time."
+  ],
+  "symbols": [
+   "green_lion"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/borderline.md section 7 feed soir.desire_behavior_gap ('A positive gap (behaviour above desire) raises the criterion'); lexicon green_lion binding (soir.behavior: high)"
+ },
+ {
+  "id": "SOIR-DESIRE-OVER-ATTITUDE",
+  "title": "You want what your values do not endorse",
+  "group": "relationship",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.desire",
+   "soir.attitude"
+  ],
+  "when": "soir.desire > soir.attitude",
+  "when_text": "soir.desire > soir.attitude",
+  "strength": "clamp(soir_frac(soir.desire) - soir_frac(soir.attitude), 0, 1) * 0.8 + 0.2",
+  "says": "Your SOI-R Desire runs ahead of your Attitude: your fantasies about uncommitted sex are more frequent than your agreement that sex without love is OK. Desire and value point in different directions.",
+  "do": [
+   "Write down the attitude in your own words (where did 'not until I am sure of a long-term relationship' come from?) and check it is still yours.",
+   "Decide which one you act from, and tell yourself so before the situation arrives, not in it."
+  ],
+  "symbols": [
+   "sulphur"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/soi-r.md items 4-9 (Attitude, Desire); sign comparison only"
+ },
+ {
+  "id": "SOIR-BEHAVIOR-OVER-ATTITUDE",
+  "title": "You act against your own stated attitude",
+  "group": "relationship",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.behavior",
+   "soir.attitude"
+  ],
+  "when": "soir.behavior > soir.attitude",
+  "when_text": "soir.behavior > soir.attitude",
+  "strength": "clamp(soir_frac(soir.behavior) - soir_frac(soir.attitude), 0, 1) * 0.8 + 0.2",
+  "says": "Your SOI-R Behavior runs ahead of your Attitude: you have had more uncommitted sex than your stated attitude toward it would predict.",
+  "do": [
+   "After the next uncommitted encounter, write one line on whether it fitted what you believe; do this for three encounters before deciding anything.",
+   "Either revise the attitude or set a rule you can keep (for example: not on the first evening, not after drinking)."
+  ],
+  "symbols": [
+   "green_lion"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/soi-r.md items 1-6; docs/modules/borderline.md section 7 (behaviour that conflicts with the subject's own needs)"
+ },
+ {
+  "id": "SOIR-ATTITUDE-OVER-BEHAVIOR",
+  "title": "Permissive in principle, restricted in practice",
+  "group": "relationship",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.behavior",
+   "soir.attitude"
+  ],
+  "when": "soir.attitude > soir.behavior",
+  "when_text": "soir.attitude > soir.behavior",
+  "strength": "clamp(soir_frac(soir.attitude) - soir_frac(soir.behavior), 0, 1) * 0.6 + 0.15",
+  "says": "Your SOI-R Attitude runs ahead of your Behavior: you accept uncommitted sex more than you have it.",
+  "do": [
+   "Ask whether the limit is choice, circumstance or confidence; each asks for a different move.",
+   "If it is circumstance you want to change, decide one concrete step (where you go, who you meet) and take it this month."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/soi-r.md items 1-6; sign comparison only"
+ },
+ {
+  "id": "SOIR-BEHAVIOR-NORM",
+  "title": "SOI-R Behavior against the published norms",
+  "group": "relationship",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.behavior"
+  ],
+  "when": "soir_frac(soir.behavior) >= T.soir_norm",
+  "when_text": "Behavior above the norm (norms not reproduced)",
+  "strength": "soir_frac(soir.behavior)",
+  "says": "Your SOI-R Behavior lies above the published norm for your form and sample.",
+  "do": [
+   "Read the facet against the norm table for your sex and age group.",
+   "Compare with Desire and Attitude before acting on it."
+  ],
+  "symbols": [
+   "green_lion"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/soi-r.md Interpretation (norms as PDFs on the author's page)"
+ },
+ {
+  "id": "SOIR-ATTITUDE-NORM",
+  "title": "SOI-R Attitude against the published norms",
+  "group": "relationship",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.attitude"
+  ],
+  "when": "soir_frac(soir.attitude) >= T.soir_norm",
+  "when_text": "Attitude above the norm (norms not reproduced)",
+  "strength": "soir_frac(soir.attitude)",
+  "says": "Your SOI-R Attitude lies above the published norm for your form and sample.",
+  "do": [
+   "Read the facet against the norm table for your sex and age group.",
+   "Compare with Behavior and Desire before acting on it."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/soi-r.md Interpretation"
+ },
+ {
+  "id": "SOIR-DESIRE-NORM",
+  "title": "SOI-R Desire against the published norms",
+  "group": "relationship",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.desire"
+  ],
+  "when": "soir_frac(soir.desire) >= T.soir_norm",
+  "when_text": "Desire above the norm (norms not reproduced)",
+  "strength": "soir_frac(soir.desire)",
+  "says": "Your SOI-R Desire lies above the published norm for your form and sample.",
+  "do": [
+   "Read the facet against the norm table for your sex and age group.",
+   "Compare with Behavior and Attitude before acting on it."
+  ],
+  "symbols": [
+   "sulphur"
+  ],
+  "status": "proposed",
+  "basis": "docs/modules/soi-r.md Interpretation"
+ },
+ {
+  "id": "SOIR-GLOBAL-NORM",
+  "title": "Global sociosexuality against the published norms",
+  "group": "relationship",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.global"
+  ],
+  "when": "soir_frac(soir.global) >= T.soir_norm",
+  "when_text": "Global above the norm (norms not reproduced)",
+  "strength": "soir_frac(soir.global)",
+  "says": "Your global SOI-R lies above the published norm for your form and sample.",
+  "do": [
+   "Read the three facets before the global score; the author built the SOI-R to separate them.",
+   "Read the global score against the norm table for your sex and age group."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/soi-r.md Interpretation"
+ },
+ {
+  "id": "SOIR-RECORD-SCORING",
+  "title": "Record how your SOI-R was scored",
+  "group": "next_step",
+  "modules": [
+   "soir"
+  ],
+  "requires": [
+   "soir.desire"
+  ],
+  "when": "not (has_meta('soir', 'aggregation') and has_meta('soir', 'form'))",
+  "when_text": "the SOI-R observation lacks aggregation or form",
+  "strength": "0.6",
+  "says": "Your SOI-R scores are stored without saying whether they are sums or averages, or which form (nine-point or five-point) you took. The module leaves both open, so the facets cannot be placed on their range and the SOI-R gap insights cannot be weighed.",
+  "do": [
+   "Record the aggregation (sum or average) and the form on the SOI-R observation, or retake the SOI-R in the app, which records both."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/soi-r.md Scoring ('Aggregate (sum or average)') and 5-point version; docs/index/dimensions.md section 6 item 27"
+ }
+]
