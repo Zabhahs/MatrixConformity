@@ -282,8 +282,11 @@ Everything else goes in `babylonian.extra` (the engine JSON). The observation ha
 - `source: engine`, `instrument: babylonian`.
 
 ## 5. Known limits
-- ORACC refuses TLS: it sends only its leaf certificate. SAA 8 and SAA 10 omen wording is
-  therefore from search extracts until it can be fetched.
+- ORACC sends only its leaf certificate; it was reached with the missing intermediate supplied
+  from crt.sh and verified against the USERTrust root. The SAA 8 and SAA 10 omen wording is now
+  checked there (docs/research/babylonian-sky/alexander.md §4, §8). Months I, VII, VIII, IX and XII
+  of the eclipse month scheme were not found stated in SAA 8 / SAA 10 and stay from search
+  extracts, and so does the tablet number EAE 20 for the Jupiter-in-eclipse omen.
 - The Babylonian calendar for modern years is a reconstruction (first crescent and intercalation
   rule); the method is recorded in the module doc.
 - The three Paths as ±17° declination bands are the scholarly approximation. MUL.APIN defines them

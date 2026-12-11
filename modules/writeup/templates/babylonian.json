@@ -61,7 +61,7 @@
    "when": "babylonian.eclipse.kind != 'none'",
    "says": "In {=bab_month()}, the month of your birth, there was {=bab_eclipse()}. In Enūma Anu Enlil an eclipse in {=bab_month()} concerns {=lookup('bab_land', babylonian.eclipse.land)}. {=if(babylonian.eclipse.jupiter_present, lookup('bab_eae', 'jupiter_present'), lookup('bab_eae', 'jupiter_absent'))}",
    "status": "proposed",
-   "basis": "docs/modules/babylonian.md (Method: Eclipses); docs/research/babylonian-sky/alexander.md 4 (month scheme and the EAE 20 line, from search extracts and a secondhand quotation, [S]); the Chaldean practice behind the warning to Alexander, 323 BCE; as insights rule BAB-ECLIPSE"
+   "basis": "docs/modules/babylonian.md (Method: Eclipses); docs/research/babylonian-sky/alexander.md 4 (the Jupiter line as quoted from 'the Series' in SAA 10 90 r 10'-11', fetched from ORACC, [V]; the month scheme attested on ORACC for months II, III, IV, V, VI, X and XI, the other five from search extracts, [S]); the Chaldean practice behind the warning to Alexander, 323 BCE; as insights rule BAB-ECLIPSE"
   },
   {
    "id": "BAB-WU-NO-ECLIPSE",

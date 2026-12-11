@@ -108,14 +108,18 @@ number is computed separately from sunset.
   (Rochberg 1998, pp. 40–45); six lunations always include the eclipse seasons on both sides.
 - Each has its type, magnitude (umbral for lunar, the fraction of the Sun's diameter covered for
   solar), its Babylonian month and day at Babylon, and the **land** of its month (EAE month scheme,
-  alexander.md §4: I/V/IX Akkad, II/VI/X Elam, III/VII/XI Amurru, IV/VIII/XII Subartu).
+  alexander.md §4: I/V/IX Akkad, II/VI/X Elam, III/VII/XI Amurru, IV/VIII/XII Subartu; attested
+  in SAA 8 / SAA 10 on ORACC for months II, III, IV, V, VI, X and XI, the other five from search
+  extracts).
 - `visible_babylon`: the eclipsed body above Babylon's horizon during the eclipse. The horoscopes also
   record eclipses that "passed by" or were "watched for, not observed".
 - `visible_at_place`: with a place, whether the eclipse can be seen there (`swe_lun_eclipse_when_loc`,
   `swe_sol_eclipse_when_loc`); `null` for a date only.
-- **`jupiter_present`**: EAE 20, "If an eclipse (of the moon) takes place and the planet Jupiter is
-  present in that eclipse, the king is safe; a noble dignitary will die in his stead" (alexander.md
-  §4, search extract). Taken as: Jupiter above the horizon at Babylon at some moment of the eclipse
+- **`jupiter_present`**: the omen Akkullanu quotes from "the Series", SAA 10 90 r 10'–11', "If
+  during the eclipse, Jupiter stands there: well-being for the king, a famous noble will die in his
+  stead" (Parpola's translation on ORACC; also SAA 8 300 r 12, SAA 8 535 r 5–6, SAA 8 316 r 3–4;
+  alexander.md §4). It replaces a secondhand quotation given as EAE 20; ORACC gives no tablet
+  number. Taken as: Jupiter above the horizon at Babylon at some moment of the eclipse
   (umbral phase, or penumbral for a penumbral eclipse; sampled 49 times) while the eclipsed body is
   above it too. An eclipse not visible at Babylon has no Jupiter present. Solar eclipses are tested
   the same way with the Sun.

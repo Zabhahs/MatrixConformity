@@ -693,9 +693,11 @@ computed on every birth and complements Jyotish (implementation_plan.md D7).
   regions; the status follows the omen records (the sign lines are `proposed`). An omen id the
   table does not hold is ignored (the visualizer samples carry placeholder ids).
 - **Eclipse.** The birth-month eclipse, its land by the Enūma Anu Enlil month scheme and Jupiter's
-  presence, with the EAE 20 line when Jupiter was present: the Chaldean practice behind the warning
-  to Alexander. `proposed`: the scheme and the line are from search extracts, the line a secondhand
-  quotation (docs/research/babylonian-sky/alexander.md 4).
+  presence, with the Jupiter-in-eclipse omen when Jupiter was present: the Chaldean practice behind
+  the warning to Alexander. The omen is given as Akkullanu quotes "the Series" in SAA 10 90 (ORACC),
+  "If during the eclipse, Jupiter stands there: well-being for the king, a famous noble will die in
+  his stead". `proposed`: months I, VII, VIII, IX and XII of the month scheme were not found stated in
+  SAA 8 / SAA 10 and are from search extracts (docs/research/babylonian-sky/alexander.md 4).
 - **Birth data, not exam items.** The Babylonian observation's `items_answered` and `confidence`
   count the birth data given (D3), so NEXT-INCOMPLETE and NEXT-CONFIDENCE-LOW leave it out
   (`Context.BIRTH_READINGS`); NEXT-BABYLONIAN-TO-JYOTISH names what is missing.
@@ -741,7 +743,7 @@ cd modules && python3 -m unittest discover -s insights/tests -t .
 | `test_expr.py` | Precedence, `in`, parse errors, unknown functions, key and threshold discovery; missing keys, null thresholds, short-circuiting, item means and fractions, PAS, SOI-R and family functions. |
 | `test_engine.py` | Skipping with the unlocking exam, the unlock map and NEXT-EXAM, until-defined and runtime blocks; rank = strength × fidelity × status, fidelity from confidence / completeness / retakes, `--top`; template slots and number formatting, no open slots in any fired text; timing windows from period lists and fallbacks, `--asof` re-reading the dasha and Saturn status, window rules by date, birth-time shift; cross-module rules on the fixture; the intake observation; observation shape, lexicon symbols, CLI JSON / Markdown / observation file; gathered snapshot: routes beside `inputs` and in the observation, `jyotish.extra.*` read from values, measure and provenance, the route check, `--gathered`, an earlier `--asof` refused. |
 | `test_disclosure.py` | Section 10.1: the rule files pass; score slots, literal numbers and undeclared thresholds are refused; rendered text on the fixtures and samples carries no score; machine fields keep the numbers; timing titles match the time left; exact spans and dates. |
-| `test_babylonian.py` | Section 11.5: the rules fire on the Babylonian samples and fixtures; the sky in the horoscopes' order with the Moon's two signs; the Babylonian date; the eclipse's land, with and without Jupiter (the EAE 20 line); the invisible planets; the omen table verbatim against `modules/babylonian/data/omens.json`; placeholder omen ids ignored; the rules fire beside the Jyotish rules, which outrank them on a full profile, and the next step is left out once a Jyotish chart exists; no Calanus; no digit but dates. |
+| `test_babylonian.py` | Section 11.5: the rules fire on the Babylonian samples and fixtures; the sky in the horoscopes' order with the Moon's two signs; the Babylonian date; the eclipse's land, with and without Jupiter (the omen as quoted in SAA 10 90); the invisible planets; the omen table verbatim against `modules/babylonian/data/omens.json`; placeholder omen ids ignored; the rules fire beside the Jyotish rules, which outrank them on a full profile, and the next step is left out once a Jyotish chart exists; no Calanus; no digit but dates. |
 | `test_rules.py` | `check` clean; at least 60 rules, unique ids; every `requires` key in a module document's key list; every symbol id in the lexicon; parseable conditions with a basis; keys read are declared; undefined thresholds name their module; cross-module share; all groups used. |
 
 Fixtures: `tests/fixtures/profile_cross.json` (every exam module, Jyotish period lists and Saturn

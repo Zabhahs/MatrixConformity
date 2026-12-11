@@ -176,14 +176,14 @@ class TestPlaceAndEclipse(unittest.TestCase):
         self.assertIn("sunset at your birthplace", f["BAB-MONTH"]["text"])
         self.assertIn("BAB-SKY", fired(run(SAMPLE_BAB_PLACE)))
 
-    def test_jupiter_present_quotes_eae_twenty(self):
+    def test_jupiter_present_quotes_the_series(self):
         a = fired(run(BAB_ECLIPSE))["BAB-ECLIPSE"]
         self.assertIn("a total eclipse of the moon on 13 Šabāṭu (9 February 1990)", a["text"])
         self.assertIn("concerns Amurru, the Westland.", a["text"])
-        self.assertIn("Jupiter was present in that eclipse. Enūma Anu Enlil, tablet twenty, reads: “If an eclipse "
-                      "(of the moon) takes place and the planet Jupiter is present in that eclipse, the king is safe; a "
-                      "noble dignitary will die in his stead.”", a["text"])
-        self.assertIn("secondhand", a["basis"])
+        self.assertIn("Jupiter was present in that eclipse. The omen series, as the scholar Akkullanu quoted it to "
+                      "the king of Assyria, reads: “If during the eclipse, Jupiter stands there: well-being for the "
+                      "king, a famous noble will die in his stead.”", a["text"])
+        self.assertIn("SAA 10 90", a["basis"])
 
 
 class TestBesideJyotish(unittest.TestCase):

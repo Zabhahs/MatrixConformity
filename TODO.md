@@ -162,8 +162,13 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
     2.10.03, `modules/astrofait/swehel.cpp`; D2), in place of the earlier arcus-visionis rule, so
     the Ptolemaic arcus visionis values no longer need checking against the *Almagest*. The Moon's
     crescent stays on Yallop's criterion (docs/modules/babylonian.md, Visibility).
-  - [ ] SAA 8 / SAA 10 omen wording (incl. the EAE 20 Jupiter-in-eclipse line) is from search
-    extracts until ORACC can be fetched (its server omits an intermediate TLS certificate).
+  - [ ] SAA 8 / SAA 10 omen wording (incl. the EAE 20 Jupiter-in-eclipse line) was from search
+    extracts. Now checked on ORACC (docs/research/babylonian-sky/alexander.md §4, §8): SAA 8 373,
+    459, 370 and SAA 10 352 verified; the Jupiter line replaced by its attested wording (SAA 10 90
+    r 10'–11', also SAA 8 300, 535, 316); the watch scheme corrected (morning = Elam). Still open,
+    none found stated in SAA 8 / SAA 10: months I, VII, VIII, IX and XII of the month scheme (II,
+    III, IV, V, VI, X and XI are attested and agree), the 13th-day and middle-watch assignments,
+    and the tablet number EAE 20. The next source to check is Rochberg-Halton's ABCD (EAE 15–22).
   - [x] Owner review of the `proposed` choices: sign colours, the familiar creatures for seven
     signs, the date-only frame, the confidence values (0.35 / 0.45 / 0.55). Delegated by the
     owner and ruled by the Babylonian council: `docs/audit/babylonian-council/resolution.md`
