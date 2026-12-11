@@ -1389,7 +1389,7 @@
       "journal": 730
     },
     "reliability": {
-      "babylonian": 0.35,
+      "babylonian": 0.4,
       "pas": 0.8,
       "qcae": 0.8,
       "raadsr": 0.88,
@@ -1399,6 +1399,7 @@
       "journal": 0.7
     },
     "reliability_basis": {
+      "babylonian": "ruled by the Babylonian council: the date-level confidence, 0.40, used only when an observation has neither a confidence nor a known input_level (docs/audit/babylonian-council/resolution.md 2.4).",
       "pas": "proposed; Couchon: NL29 is less effective for individual profile analysis (docs/modules/pas.md). The .89 in the same document is Saunders' formula, not NL29.",
       "qcae": "proposed; no reliability figure in docs/modules/qcae.md.",
       "raadsr": "mean of the subscale alphas .923, .905, .903, .789 (docs/modules/raads-r.md).",
@@ -1430,12 +1431,12 @@
     },
     "babylonian": {
       "confidence_by_input_level": {
-        "date": 0.35,
+        "date": 0.4,
         "date_place": 0.45,
         "full": 0.55
       },
-      "status": "proposed",
-      "basis": "implementation_plan.md D3 (proposed values): used when the observation carries no confidence; the engine supplies one. Coverage is items_answered / items_total over date, place and time (3). The reading complements Jyotish (implementation_plan.md D7): together they carry the birth-chart weight times 1 - (1 - f_j)(1 - f_b) (tables.shared_weight), and the Jyotish body row takes the higher of the two fidelities (body.row_stand_in)."
+      "status": "ruled",
+      "basis": "implementation_plan.md D3, values ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.4; the medians of the councilors' votes): used when the observation carries no confidence; the engine supplies one. Coverage is items_answered / items_total over date, place and time (3). The reading complements Jyotish (implementation_plan.md D7): together they carry the birth-chart weight times 1 - (1 - f_j)(1 - f_b) (tables.shared_weight), and the Jyotish body row takes the higher of the two fidelities (body.row_stand_in)."
     },
     "journal": {
       "words_scale": 20000,

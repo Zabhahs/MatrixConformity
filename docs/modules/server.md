@@ -139,7 +139,7 @@ A passphrase sign-in for the owner before Google and Apple credentials exist. Se
   - **always**: the Babylonian engine (`docs/modules/babylonian.md`) runs on what is there and its
     output is ingested (`--kind babylonian`, `observed_at` as for Jyotish): `--date`; `--tz` when a
     zone is known; `--lat --lon` with a place; `--time` with a place or a zone. Date only, or date and
-    zone: level `date`, confidence 0.35 (with a time and a zone but no place, the `date` level read
+    zone: level `date`, confidence 0.40 (with a time and a zone but no place, the `date` level read
     at that instant); date and place: `date_place`, 0.45; date, time and place: `full`, 0.55;
   - **time and place known**: the Jyotish engine runs as well and its output is ingested
     (`--kind jyotish`, with the birth-time uncertainty).
@@ -297,7 +297,7 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   `export-bundle` → `import-bundle` from the command line, and, with `UPROFILE_TEST_PG` set, the
   whole HTTP flow of `test_e2e.py` with both stores on PostgreSQL.
 - `test_babylonian.py`: the Babylonian reading on every birth, on the Babylonian stub's recorded
-  charts: date only (level `date`, confidence 0.35), date and place (`date_place`, 0.45), place
+  charts: date only (level `date`, confidence 0.40), date and place (`date_place`, 0.45), place
   omitted or `{}`, a time without place; full Seattle data (Jyotish and the Babylonian reading at
   `full`, 0.55, `charts: ["jyotish", "babylonian"]`, both in the gather, `BAB-*` and `JY-*` insights);
   a full submission after a date-only one (both readings gathered, the latest Babylonian take full,

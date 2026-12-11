@@ -147,7 +147,9 @@ The scene buffers are RGBA16F when `EXT_color_buffer_float` is present, and RGBA
 - **Sky.** Graha discs and glows from `sky.graha.*.position`, the 27 nakshatra boundaries on the
   ecliptic band, the dasha halos, the eastern glow and the stars. In `sky.mode = "babylonian"`:
   the seven bodies (the same uniform array, padded to 9), the band in 12 segments from
-  `sky.band.sign_colour`, each brightened by its `sign_opacity`, no halos, and for a body with
+  `sky.band.sign_colour`, each filled with its `sign_opacity` as the fill weight (the Sun's and
+  the Moon's signs stand out; Babylonian council, `docs/audit/babylonian-council/resolution.md`
+  §2.1), no halos, and for a body with
   `uncertain_arc` (the Moon on a date-only reading) a soft smear along the ecliptic over the arc,
   its disc at reduced opacity.
 - **World.** Terrain with hills beyond the clearing, the plinth, mist cards and height fog.

@@ -21,13 +21,14 @@ SID_MODE = 38  # SE_SIDM_BABYL_BRITTON
 ZODIAC_NAME = "Babylonian sidereal (Britton 2010)"
 BODIES = ["Moon", "Sun", "Jupiter", "Venus", "Mercury", "Saturn", "Mars"]
 PLANETS = ["Jupiter", "Venus", "Mercury", "Saturn", "Mars"]
-CONFIDENCE = {"date": 0.35, "date_place": 0.45, "full": 0.55}
+CONFIDENCE = {"date": 0.40, "date_place": 0.45, "full": 0.55}
 FRAME_KNOWN = {"date": "date", "date_place": "place", "full": "full"}
 SPAN_DAYS = 200        # lunations and seasons computed this far either side of the reading
 ECLIPSE_DAYS = 6 * babcal.SYNODIC  # eclipses listed within six lunations either side
 EVENT_DAYS = 15        # a first or last visibility this close to the reading is reported
 COME_FORTH_DAYS = 15   # "has come forth": a first visibility in the 15 days up to the reading
 HEL_MAX_LAT = 60       # swe_heliacal_ut works between 60S and 60N (Swiss Ephemeris manual, 7.17)
+WINDOW_END_EPS = 1 / 1440  # the window's last minute: its end (midnight) begins the next civil day
 
 J2000 = datetime(2000, 1, 1, 12)
 jd = lambda d: 2451545.0 + (d - J2000).total_seconds() / 86400
@@ -102,15 +103,37 @@ def chart(b, run):
     rise = None
     if place:
         d0 = jd(b["day0"])
-        rise = call(run, "rise", fj(d0 - 0.5), fj(d0 + 1.5), b["lat"], b["lon"])["events"]
+        rise = call(run, "rise", fj(d0 - 0.5), fj(d0 + 2), b["lat"], b["lon"])["events"]
     label = b["label_date"]
     if lvl == "full":  # a birth after the local sunset belongs to the next Babylonian day
         sets = [e["jd"] for e in rise if e["body"] == "Sun" and e["event"] == "set" and jd(b["day0"]) <= e["jd"] < jd(b["day0"]) + 1]
         if sets and J >= sets[0]:
             label += 1
     m, day = babcal.date_of_label(label, table)
+    # every Babylonian day the window covers (the day from sunset at the place, else at Babylon)
+    labels = [label]
+    if J1 > J0:
+        if place:
+            sunsets = [e["jd"] for e in rise if e["body"] == "Sun" and e["event"] == "set"]
+            at = b["lon"]
+        else:
+            sunsets = [e["jd"] for e in call(run, "rise", fj(J0 - 1), fj(J1 + 1), *babcal.BABYLON)["events"]
+                       if e["body"] == "Sun" and e["event"] == "set"]
+            at = babcal.BABYLON[1]
+        ends = [babcal.label_of(t, sunsets, at) for t in (J0, J1 - WINDOW_END_EPS)]
+        if None not in ends:
+            labels = list(range(min(ends[0], label), max(ends[1], label) + 1))
+    dates = []
+    for L in labels:
+        mm, dd = babcal.date_of_label(L, table)
+        if mm:
+            dates.append({"month": mm["month"], "month_index": mm["index"], "intercalary": mm["intercalary"],
+                          "day": dd, "se_year": mm["se"]})
     out["calendar"] = {"month": m["month"], "month_index": m["index"], "intercalary": m["intercalary"], "day": day,
-                       "se_year": m["se"], "day_starts": "sunset", "computed_at": "birthplace" if place else "Babylon"}
+                       "se_year": m["se"], "day_starts": "sunset", "computed_at": "birthplace" if place else "Babylon",
+                       "day_uncertain": len(dates) > 1, "day_range": [dates[0]["day"], dates[-1]["day"]],
+                       "month_uncertain": len({(d["month"], d["intercalary"], d["se_year"]) for d in dates}) > 1,
+                       "dates": dates}
     out["lunar_three"] = babcal.lunar_three(table, m)
 
     def bab_date(when, sunset):
@@ -155,9 +178,14 @@ def chart(b, run):
     out["frame"] = {"frame_known": FRAME_KNOWN[lvl], "ramc_deg": round(pos["ramc"], 4) if place else None,
                     "obliquity_deg": round(pos["obliquity"], 4), "lat": b["lat"] if place else None,
                     "conventional": lvl != "full"}
+    # the Moon's latitude and its motion at the reading and, over a window, at both ends of it
+    moon_lat = [(pos["bodies"]["Moon"]["lat"], pos["bodies"]["Moon"]["lat_speed"])]
+    if J1 > J0:
+        for t in (J0, J1):
+            mo = call(run, "pos", fj(t), SID_MODE)["bodies"]["Moon"]
+            moon_lat.append((mo["lat"], mo["lat_speed"]))
     ctx = {"positions": positions, "calendar": out["calendar"], "visibility": vis, "events": events, "reading_jd": J,
-           "watch": out["watch"], "moon_lat": pos["bodies"]["Moon"]["lat"], "moon_lat_speed": pos["bodies"]["Moon"]["lat_speed"],
-           "come_forth_days": COME_FORTH_DAYS}
+           "watch": out["watch"], "moon_lat": moon_lat, "come_forth_days": COME_FORTH_DAYS}
     out["omens"] = reading.select(ctx)
     pe = (sorted(birth_month, key=lambda e: e["kind"] != "lunar") or [None])[0]
     out["observation"] = {"confidence": CONFIDENCE[lvl], "items_answered": b["items"], "items_total": 3,

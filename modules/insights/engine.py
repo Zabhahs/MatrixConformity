@@ -706,10 +706,30 @@ class Context:
         return name + " II" if self._bab_x("calendar.intercalary") else name
 
     def f_bab_date(self):
-        """The Babylonian date: '3 Ṭebētu, year 2300 of the Seleucid Era' (exact, as dates are)."""
-        out = "%d %s" % (int(self.get("babylonian.day")), self.f_bab_month())
-        se = self._bab_x("calendar.se_year")
-        return out + (", year %d of the Seleucid Era" % se if isinstance(se, int) else "")
+        """The Babylonian date: '3 Ṭebētu, year 2300 of the Seleucid Era' (exact, as dates are). Without a
+        time the window's range of days, as the engine gives it (calendar.dates when calendar.day_uncertain):
+        '2, 3 or 4 Ṭebētu', '30 Kislīmu or 1 Ṭebētu, year 2300 of the Seleucid Era'."""
+        dates = self._bab_x("calendar.dates")
+        if not (self._bab_x("calendar.day_uncertain") and isinstance(dates, list) and len(dates) > 1):
+            out = "%d %s" % (int(self.get("babylonian.day")), self.f_bab_month())
+            se = self._bab_x("calendar.se_year")
+            return out + (", year %d of the Seleucid Era" % se if isinstance(se, int) else "")
+        groups = []  # [(month name, [days], se year)] in the window's order
+        for d in dates:
+            name = self.f_lookup("bab_month", d["month"]) + (" II" if d.get("intercalary") else "")
+            if groups and groups[-1][0] == name and groups[-1][2] == d.get("se_year"):
+                groups[-1][1].append(int(d["day"]))
+            else:
+                groups.append((name, [int(d["day"])], d.get("se_year")))
+        years = {g[2] for g in groups}
+        one_year = len(years) == 1 and isinstance(next(iter(years)), int)
+        parts = []
+        for i, (name, days, se) in enumerate(groups):
+            ds = ", ".join(str(x) for x in days[:-1]) + (" or " if len(days) > 1 else "") + str(days[-1])
+            parts.append("%s %s" % (ds, name) + (", year %d of the Seleucid Era" % se
+                                                 if not one_year and isinstance(se, int) else ""))
+        out = " or ".join(parts)
+        return out + (", year %d of the Seleucid Era" % next(iter(years)) if one_year else "")
 
     def _bab_birth_eclipse(self):
         """The engine's record of the birth-month eclipse (babylonian.extra.eclipses), or None."""

@@ -51,7 +51,8 @@ type and Borderline texts, and the Babylonian names and omen lines (`bab_*`; doc
 11.5). The Babylonian section says what the insights rules say, in prose: the date, the seven
 bodies by god and sign, the planets not seen, the birth-month eclipse, the omen lines as list items
 (verbatim), and, while there is no Jyotish reading, what adds it (it will stand beside this one).
-A Babylonian date ("3 Ṭebētu, year 2300 of the Seleucid Era") counts as an exact date.
+A Babylonian date ("3 Ṭebētu, year 2300 of the Seleucid Era", or the window's days without a time,
+"2, 3 or 4 Ṭebētu") counts as an exact date.
 
 | Order | Section | File |
 |---|---|---|

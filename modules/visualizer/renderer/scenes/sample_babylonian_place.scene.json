@@ -2333,14 +2333,161 @@
     }
    }
   },
+  "familiar.attention": {
+   "basis": "A developed positive figure attends more steadily; a negative one fixates.",
+   "inputs": [
+    {
+     "key": "familiar.face"
+    },
+    {
+     "key": "familiar.stage_mean"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 35,
+   "status": "proposed",
+   "value": 0.6
+  },
+  "familiar.body": {
+   "basis": "tables.creatures[familiar.symbol]: the parts the renderer builds.",
+   "inputs": [
+    {
+     "key": "familiar.symbol"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 37,
+   "status": "proposed",
+   "value": {
+    "features": {
+     "eye": 2,
+     "fin": 3,
+     "tail_fan": 1,
+     "torso": 1
+    },
+    "gait": "swimming in the air around the soul as through water",
+    "kind": "ordinary",
+    "silhouette": "spindle body, fins, forked tail",
+    "size_class": "small"
+   }
+  },
+  "familiar.candidates": {
+   "basis": "The Babylonian counterpart of rule 8, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d; rulings.json familiar_without_anima_animus): when the Babylonian reading leads (always so without a Jyotish chart) and there is no Anima/Animus data, the familiar is the creature of the Moon's Babylonian sign, else the Sun's (the Moon's sign uncertain over the window), the first sign of the range when that one is uncertain too; unsexed, stage 1, faint (visibility 0.25 x local('babylonian')): the creature waiting to be claimed. The sign creatures carry no sex, so when the figure arrives (rule 6) the same creature is claimed. No period lord: the horoscopes have no dasha (rules 27-28 skip this tier).",
+   "inputs": [
+    {
+     "key": "familiar.unit"
+    },
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.jyotish"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 9,
+   "status": "ruled",
+   "value": [
+    {
+     "name": "GreatOne",
+     "weight": 1.0
+    }
+   ]
+  },
+  "familiar.clarity": {
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
+   "inputs": [
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "familiar.tier"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 36,
+   "status": "proposed",
+   "value": 0.044804
+  },
+  "familiar.colour": {
+   "basis": "Colour and id handed to style. A creature with no fantastic form in its tradition (fantastic_form null) stays itself.",
+   "inputs": [
+    {
+     "key": "familiar.coat"
+    },
+    {
+     "key": "familiar.fantastic"
+    },
+    {
+     "key": "familiar.fantastic_form"
+    },
+    {
+     "key": "familiar.species"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 37,
+   "status": "proposed",
+   "value": "#7fa6b8"
+  },
+  "familiar.fantastic": {
+   "basis": "Stage 1 rough, 2 animal, 3 bearer, 4 luminous fantastic (tables.stage_constructions), blended by the spread; the module stores the stage as a spread so movement shows (anima-animus.md).",
+   "inputs": [
+    {
+     "key": "familiar.stage_spread"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 17,
+   "status": "proposed",
+   "value": 0
+  },
+  "familiar.figure": {
+   "basis": "The Babylonian counterpart of rule 8, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d; rulings.json familiar_without_anima_animus): when the Babylonian reading leads (always so without a Jyotish chart) and there is no Anima/Animus data, the familiar is the creature of the Moon's Babylonian sign, else the Sun's (the Moon's sign uncertain over the window), the first sign of the range when that one is uncertain too; unsexed, stage 1, faint (visibility 0.25 x local('babylonian')): the creature waiting to be claimed. The sign creatures carry no sex, so when the figure arrives (rule 6) the same creature is claimed. No period lord: the horoscopes have no dasha (rules 27-28 skip this tier).",
+   "inputs": [
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.jyotish"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 9,
+   "status": "ruled",
+   "value": "none"
+  },
   "familiar.frame_rules": {
    "basis": "Per-frame rules (when starts with 'frame:') run in the renderer.",
    "inputs": [],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 37,
+   "rule": 38,
    "status": "proposed",
    "value": [
-    37,
     38,
     39,
     40,
@@ -2348,8 +2495,100 @@
     42,
     43,
     44,
-    45
+    45,
+    46
    ]
+  },
+  "familiar.home_dir": {
+   "basis": "The self-observer gap is the projection signal (anima-animus.md; lexicon projection_alchemical <- gap large, coniunctio <- gap small): a small gap keeps the familiar close, a large one sends it out. It keeps to the side of the soul where its chart point stands on the dome.",
+   "inputs": [
+    {
+     "key": "familiar.unit.lon"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 29,
+   "status": "proposed",
+   "value": [
+    0.6842,
+    0.0,
+    -0.7293
+   ]
+  },
+  "familiar.home_theta": {
+   "basis": "The self-observer gap is the projection signal (anima-animus.md; lexicon projection_alchemical <- gap large, coniunctio <- gap small): a small gap keeps the familiar close, a large one sends it out. It keeps to the side of the soul where its chart point stands on the dome.",
+   "inputs": [
+    {
+     "key": "familiar.unit.lon"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 29,
+   "status": "proposed",
+   "value": 44.9304
+  },
+  "familiar.mode": {
+   "basis": "The Babylonian counterpart of rule 8, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d; rulings.json familiar_without_anima_animus): when the Babylonian reading leads (always so without a Jyotish chart) and there is no Anima/Animus data, the familiar is the creature of the Moon's Babylonian sign, else the Sun's (the Moon's sign uncertain over the window), the first sign of the range when that one is uncertain too; unsexed, stage 1, faint (visibility 0.25 x local('babylonian')): the creature waiting to be claimed. The sign creatures carry no sex, so when the figure arrives (rule 6) the same creature is claimed. No period lord: the horoscopes have no dasha (rules 27-28 skip this tier).",
+   "inputs": [
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.jyotish"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 9,
+   "status": "ruled",
+   "value": "single"
+  },
+  "familiar.present": {
+   "basis": "The Babylonian counterpart of rule 8, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d; rulings.json familiar_without_anima_animus): when the Babylonian reading leads (always so without a Jyotish chart) and there is no Anima/Animus data, the familiar is the creature of the Moon's Babylonian sign, else the Sun's (the Moon's sign uncertain over the window), the first sign of the range when that one is uncertain too; unsexed, stage 1, faint (visibility 0.25 x local('babylonian')): the creature waiting to be claimed. The sign creatures carry no sex, so when the figure arrives (rule 6) the same creature is claimed. No period lord: the horoscopes have no dasha (rules 27-28 skip this tier).",
+   "inputs": [
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.jyotish"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 9,
+   "status": "ruled",
+   "value": true
+  },
+  "familiar.resolution": {
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
+   "inputs": [
+    {
+     "key": "familiar.clarity"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 36,
+   "status": "proposed",
+   "value": 0.188083
   },
   "familiar.response": {
    "basis": "The figure exists to compensate the conscious attitude (anima-animus.md; CW 9ii).",
@@ -2359,9 +2598,158 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 25,
+   "rule": 26,
    "status": "sourced",
    "value": "compensate"
+  },
+  "familiar.scale": {
+   "basis": "The self-observer gap is the projection signal (anima-animus.md; lexicon projection_alchemical <- gap large, coniunctio <- gap small): a small gap keeps the familiar close, a large one sends it out. It keeps to the side of the soul where its chart point stands on the dome.",
+   "inputs": [
+    {
+     "key": "familiar.species"
+    },
+    {
+     "key": "familiar.stage_mean"
+    },
+    {
+     "key": "familiar.fantastic"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 29,
+   "status": "proposed",
+   "value": 0.3
+  },
+  "familiar.sex": {
+   "basis": "The Babylonian counterpart of rule 8, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d; rulings.json familiar_without_anima_animus): when the Babylonian reading leads (always so without a Jyotish chart) and there is no Anima/Animus data, the familiar is the creature of the Moon's Babylonian sign, else the Sun's (the Moon's sign uncertain over the window), the first sign of the range when that one is uncertain too; unsexed, stage 1, faint (visibility 0.25 x local('babylonian')): the creature waiting to be claimed. The sign creatures carry no sex, so when the figure arrives (rule 6) the same creature is claimed. No period lord: the horoscopes have no dasha (rules 27-28 skip this tier).",
+   "inputs": [
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.jyotish"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 9,
+   "status": "ruled",
+   "value": "none"
+  },
+  "familiar.species": {
+   "basis": "The Babylonian counterpart of rule 8, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d; rulings.json familiar_without_anima_animus): when the Babylonian reading leads (always so without a Jyotish chart) and there is no Anima/Animus data, the familiar is the creature of the Moon's Babylonian sign, else the Sun's (the Moon's sign uncertain over the window), the first sign of the range when that one is uncertain too; unsexed, stage 1, faint (visibility 0.25 x local('babylonian')): the creature waiting to be claimed. The sign creatures carry no sex, so when the figure arrives (rule 6) the same creature is claimed. No period lord: the horoscopes have no dasha (rules 27-28 skip this tier).",
+   "inputs": [
+    {
+     "key": "familiar.unit.sign"
+    },
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.jyotish"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 9,
+   "status": "ruled",
+   "value": "fish"
+  },
+  "familiar.stage_mean": {
+   "basis": "Stage 1 rough, 2 animal, 3 bearer, 4 luminous fantastic (tables.stage_constructions), blended by the spread; the module stores the stage as a spread so movement shows (anima-animus.md).",
+   "inputs": [
+    {
+     "key": "familiar.stage_spread"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 17,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "familiar.stage_spread": {
+   "basis": "The Babylonian counterpart of rule 8, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d; rulings.json familiar_without_anima_animus): when the Babylonian reading leads (always so without a Jyotish chart) and there is no Anima/Animus data, the familiar is the creature of the Moon's Babylonian sign, else the Sun's (the Moon's sign uncertain over the window), the first sign of the range when that one is uncertain too; unsexed, stage 1, faint (visibility 0.25 x local('babylonian')): the creature waiting to be claimed. The sign creatures carry no sex, so when the figure arrives (rule 6) the same creature is claimed. No period lord: the horoscopes have no dasha (rules 27-28 skip this tier).",
+   "inputs": [
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.jyotish"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 9,
+   "status": "ruled",
+   "value": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "familiar.symbol": {
+   "basis": "Colour and id handed to style. A creature with no fantastic form in its tradition (fantastic_form null) stays itself.",
+   "inputs": [
+    {
+     "key": "familiar.fantastic"
+    },
+    {
+     "key": "familiar.fantastic_form"
+    },
+    {
+     "key": "familiar.species"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 37,
+   "status": "proposed",
+   "value": "fish"
+  },
+  "familiar.tier": {
+   "basis": "The Babylonian counterpart of rule 8, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d; rulings.json familiar_without_anima_animus): when the Babylonian reading leads (always so without a Jyotish chart) and there is no Anima/Animus data, the familiar is the creature of the Moon's Babylonian sign, else the Sun's (the Moon's sign uncertain over the window), the first sign of the range when that one is uncertain too; unsexed, stage 1, faint (visibility 0.25 x local('babylonian')): the creature waiting to be claimed. The sign creatures carry no sex, so when the figure arrives (rule 6) the same creature is claimed. No period lord: the horoscopes have no dasha (rules 27-28 skip this tier).",
+   "inputs": [
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.jyotish"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 9,
+   "status": "ruled",
+   "value": "babylonian"
   },
   "familiar.tradition": {
    "basis": "implementation_plan.md D7 (owner's ruling): the Babylonian reading complements Jyotish, and where only one reading can be shown the one with the higher fidelity leads, Jyotish on a tie. The familiar is one creature, so its chart tiers (rules 2, 6, 8) read the leading reading; this records which. With full birth data that is Jyotish.",
@@ -2380,9 +2768,120 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 46,
+   "rule": 47,
    "status": "proposed",
    "value": "babylonian"
+  },
+  "familiar.triangle_budget": {
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
+   "inputs": [
+    {
+     "key": "familiar"
+    },
+    {
+     "key": "clarity.geometry_lod"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 36,
+   "status": "proposed",
+   "value": 21
+  },
+  "familiar.unit": {
+   "basis": "The Babylonian counterpart of rule 8, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d; rulings.json familiar_without_anima_animus): when the Babylonian reading leads (always so without a Jyotish chart) and there is no Anima/Animus data, the familiar is the creature of the Moon's Babylonian sign, else the Sun's (the Moon's sign uncertain over the window), the first sign of the range when that one is uncertain too; unsexed, stage 1, faint (visibility 0.25 x local('babylonian')): the creature waiting to be claimed. The sign creatures carry no sex, so when the figure arrives (rule 6) the same creature is claimed. No period lord: the horoscopes have no dasha (rules 27-28 skip this tier).",
+   "inputs": [
+    {
+     "key": "babylonian.positions.Moon",
+     "letters": [
+      "Chet",
+      "Resh",
+      "Tav"
+     ],
+     "route": [
+      14,
+      9,
+      10
+     ],
+     "station": "chokhmah"
+    },
+    {
+     "key": "babylonian.positions.Sun",
+     "letters": [
+      "Chet",
+      "Resh",
+      "Tav"
+     ],
+     "route": [
+      14,
+      9,
+      10
+     ],
+     "station": "chokhmah"
+    },
+    {
+     "key": "babylonian.moon_sign_uncertain",
+     "letters": [
+      "Chet",
+      "Resh",
+      "Tav"
+     ],
+     "route": [
+      14,
+      9,
+      10
+     ],
+     "station": "chokhmah"
+    },
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.jyotish"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 9,
+   "status": "ruled",
+   "value": {
+    "kind": "babylonian_moon",
+    "lon": 313.2961,
+    "lon_range": [
+     306.55,
+     320.09
+    ],
+    "sign": "GreatOne",
+    "sign_deg": 13.2961
+   }
+  },
+  "familiar.visibility": {
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
+   "inputs": [
+    {
+     "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "familiar.clarity"
+    },
+    {
+     "key": "familiar.tier"
+    },
+    {
+     "key": "familiar.present"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 36,
+   "status": "proposed",
+   "value": 0.044804
   },
   "form.attempts": {
    "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
@@ -4188,28 +4687,28 @@
    ]
   },
   "sky.band.sign_colour": {
-   "basis": "Twelve equal 30-degree signs from 0 deg of the Babylonian sidereal zodiac (implementation_plan.md 4.1, docs/research/babylonian-sky/horoscopes.md 3.1). The Sun's sign is the 'region' of LBAT 1593 as Monroe reads it (docs/research/babylonian-sky/horoscopes.md 2.2, an interpretation); the Moon's sign is always given in the horoscopes (Rochberg 1998 p. 39). No colours of the signs are attested; tables.babylonian_signs gives each a distinct hue.",
+   "basis": "Twelve equal 30-degree signs from 0 deg of the Babylonian sidereal zodiac (implementation_plan.md 4.1, docs/research/babylonian-sky/horoscopes.md 3.1). The Sun's sign is the 'region' of LBAT 1593 as Monroe reads it (docs/research/babylonian-sky/horoscopes.md 2.2, an interpretation); the Moon's sign is always given in the horoscopes (Rochberg 1998 p. 39). No colours of the signs are attested; tables.babylonian_signs colours them by land. Ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.1): the sign colours by land, and sign_opacity is the band's fill weight (the renderer fills each segment with colour x sign_opacity), so the Sun's and the Moon's signs stand out.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 50,
-   "status": "proposed",
+   "status": "ruled",
    "value": [
-    "#a6593f",
-    "#a68d3f",
-    "#8da63f",
-    "#59a63f",
-    "#3fa659",
-    "#3fa68d",
-    "#3f8da6",
-    "#3f59a6",
-    "#593fa6",
-    "#8d3fa6",
-    "#a63f8d",
-    "#a63f59"
+    "#d9a441",
+    "#6a90d4",
+    "#e3d6b8",
+    "#b9714f",
+    "#d9a441",
+    "#6a90d4",
+    "#e3d6b8",
+    "#b9714f",
+    "#d9a441",
+    "#6a90d4",
+    "#e3d6b8",
+    "#b9714f"
    ]
   },
   "sky.band.sign_opacity": {
-   "basis": "Twelve equal 30-degree signs from 0 deg of the Babylonian sidereal zodiac (implementation_plan.md 4.1, docs/research/babylonian-sky/horoscopes.md 3.1). The Sun's sign is the 'region' of LBAT 1593 as Monroe reads it (docs/research/babylonian-sky/horoscopes.md 2.2, an interpretation); the Moon's sign is always given in the horoscopes (Rochberg 1998 p. 39). No colours of the signs are attested; tables.babylonian_signs gives each a distinct hue.",
+   "basis": "Twelve equal 30-degree signs from 0 deg of the Babylonian sidereal zodiac (implementation_plan.md 4.1, docs/research/babylonian-sky/horoscopes.md 3.1). The Sun's sign is the 'region' of LBAT 1593 as Monroe reads it (docs/research/babylonian-sky/horoscopes.md 2.2, an interpretation); the Moon's sign is always given in the horoscopes (Rochberg 1998 p. 39). No colours of the signs are attested; tables.babylonian_signs colours them by land. Ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.1): the sign colours by land, and sign_opacity is the band's fill weight (the renderer fills each segment with colour x sign_opacity), so the Sun's and the Moon's signs stand out.",
    "inputs": [
     {
      "key": "babylonian.sun_sign",
@@ -4270,7 +4769,7 @@
    ],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 50,
-   "status": "proposed",
+   "status": "ruled",
    "value": [
     0.08,
     0.08,
@@ -4287,11 +4786,11 @@
    ]
   },
   "sky.band.sign_variegation": {
-   "basis": "Twelve equal 30-degree signs from 0 deg of the Babylonian sidereal zodiac (implementation_plan.md 4.1, docs/research/babylonian-sky/horoscopes.md 3.1). The Sun's sign is the 'region' of LBAT 1593 as Monroe reads it (docs/research/babylonian-sky/horoscopes.md 2.2, an interpretation); the Moon's sign is always given in the horoscopes (Rochberg 1998 p. 39). No colours of the signs are attested; tables.babylonian_signs gives each a distinct hue.",
+   "basis": "Twelve equal 30-degree signs from 0 deg of the Babylonian sidereal zodiac (implementation_plan.md 4.1, docs/research/babylonian-sky/horoscopes.md 3.1). The Sun's sign is the 'region' of LBAT 1593 as Monroe reads it (docs/research/babylonian-sky/horoscopes.md 2.2, an interpretation); the Moon's sign is always given in the horoscopes (Rochberg 1998 p. 39). No colours of the signs are attested; tables.babylonian_signs colours them by land. Ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.1): the sign colours by land, and sign_opacity is the band's fill weight (the renderer fills each segment with colour x sign_opacity), so the Sun's and the Moon's signs stand out.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 50,
-   "status": "proposed",
+   "status": "ruled",
    "value": [
     0.0,
     0.0,
@@ -4308,12 +4807,12 @@
    ]
   },
   "sky.below_horizon_dim": {
-   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention.",
+   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention. Below-horizon dimming 1.0, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3): the skybox does not turn, so the noon horizon cannot say which bodies are below it at the birth.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 45,
-   "status": "proposed",
-   "value": 0.35
+   "status": "ruled",
+   "value": 1.0
   },
   "sky.equinox_marker.lon": {
    "basis": "The tropical zero point against the Babylonian sidereal zodiac (Britton 2010, SE mode 38); the Chaldean system placed the solstices and equinoxes within the signs (Geminus, docs/research/babylonian-sky/horoscopes.md 3.1).",
@@ -4355,7 +4854,7 @@
    ]
   },
   "sky.frame.asc_azimuth": {
-   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention.",
+   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention. Below-horizon dimming 1.0, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3): the skybox does not turn, so the noon horizon cannot say which bodies are below it at the birth.",
    "inputs": [
     {
      "key": "babylonian.extra.frame.frame_known",
@@ -4430,11 +4929,11 @@
    ],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 45,
-   "status": "proposed",
+   "status": "ruled",
    "value": 76.8409
   },
   "sky.frame.asc_lon": {
-   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention.",
+   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention. Below-horizon dimming 1.0, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3): the skybox does not turn, so the noon horizon cannot say which bodies are below it at the birth.",
    "inputs": [
     {
      "key": "babylonian.extra.frame.frame_known",
@@ -4509,11 +5008,11 @@
    ],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 45,
-   "status": "proposed",
+   "status": "ruled",
    "value": 358.2265
   },
   "sky.frame.conventional": {
-   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention.",
+   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention. Below-horizon dimming 1.0, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3): the skybox does not turn, so the noon horizon cannot say which bodies are below it at the birth.",
    "inputs": [
     {
      "key": "babylonian.extra.frame.frame_known",
@@ -4532,11 +5031,11 @@
    ],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 45,
-   "status": "proposed",
+   "status": "ruled",
    "value": true
   },
   "sky.frame.culmination_alt": {
-   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention.",
+   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention. Below-horizon dimming 1.0, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3): the skybox does not turn, so the noon horizon cannot say which bodies are below it at the birth.",
    "inputs": [
     {
      "key": "babylonian.extra.frame.frame_known",
@@ -4611,11 +5110,11 @@
    ],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 45,
-   "status": "proposed",
+   "status": "ruled",
    "value": 19.8404
   },
   "sky.frame.frame_known": {
-   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention.",
+   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention. Below-horizon dimming 1.0, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3): the skybox does not turn, so the noon horizon cannot say which bodies are below it at the birth.",
    "inputs": [
     {
      "key": "babylonian.extra.frame.frame_known",
@@ -4634,15 +5133,15 @@
    ],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 45,
-   "status": "proposed",
+   "status": "ruled",
    "value": "place"
   },
   "sky.frame.mirror_x": {
-   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention.",
+   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention. Below-horizon dimming 1.0, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3): the skybox does not turn, so the noon horizon cannot say which bodies are below it at the birth.",
    "inputs": [],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 45,
-   "status": "proposed",
+   "status": "ruled",
    "value": false
   },
   "sky.graha.Jupiter.beta": {
@@ -4926,7 +5425,7 @@
    "value": 287.5952
   },
   "sky.graha.Jupiter.uncertain": {
-   "basis": "The Moon moves 11.8-15.4 deg a day, so on a date-only reading its sign changes within the window on about 44% of days; the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
+   "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
      "key": "babylonian.extra.positions.Jupiter.sign_uncertain",
@@ -5275,7 +5774,7 @@
    "value": 132.4645
   },
   "sky.graha.Mars.uncertain": {
-   "basis": "The Moon moves 11.8-15.4 deg a day, so on a date-only reading its sign changes within the window on about 44% of days; the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
+   "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
      "key": "babylonian.extra.positions.Mars.sign_uncertain",
@@ -5624,7 +6123,7 @@
    "value": 87.1356
   },
   "sky.graha.Mercury.uncertain": {
-   "basis": "The Moon moves 11.8-15.4 deg a day, so on a date-only reading its sign changes within the window on about 44% of days; the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
+   "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
      "key": "babylonian.extra.positions.Mercury.sign_uncertain",
@@ -5973,7 +6472,7 @@
    "value": 44.9304
   },
   "sky.graha.Moon.uncertain": {
-   "basis": "The Moon moves 11.8-15.4 deg a day, so on a date-only reading its sign changes within the window on about 44% of days; the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
+   "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
      "key": "babylonian.extra.positions.Moon.sign_uncertain",
@@ -6299,7 +6798,7 @@
    "value": 97.0022
   },
   "sky.graha.Saturn.uncertain": {
-   "basis": "The Moon moves 11.8-15.4 deg a day, so on a date-only reading its sign changes within the window on about 44% of days; the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
+   "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
      "key": "babylonian.extra.positions.Saturn.sign_uncertain",
@@ -6633,7 +7132,7 @@
    "value": 101.5451
   },
   "sky.graha.Sun.uncertain": {
-   "basis": "The Moon moves 11.8-15.4 deg a day, so on a date-only reading its sign changes within the window on about 44% of days; the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
+   "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
      "key": "babylonian.extra.positions.Sun.sign_uncertain",
@@ -6959,7 +7458,7 @@
    "value": 76.523
   },
   "sky.graha.Venus.uncertain": {
-   "basis": "The Moon moves 11.8-15.4 deg a day, so on a date-only reading its sign changes within the window on about 44% of days; the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
+   "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "inputs": [
     {
      "key": "babylonian.extra.positions.Venus.sign_uncertain",
@@ -7489,6 +7988,30 @@
    "rule": 10,
    "status": "proposed",
    "value": 1.0
+  },
+  "style.familiar_stage": {
+   "basis": "Coordinator: same render style, distinct register.",
+   "inputs": [
+    {
+     "key": "familiar.resolution"
+    }
+   ],
+   "map": "modules/visualizer/maps/style.json",
+   "rule": 41,
+   "status": "proposed",
+   "value": 1
+  },
+  "style.familiar_tint": {
+   "basis": "Coordinator: same render style, distinct register.",
+   "inputs": [
+    {
+     "key": "familiar.colour"
+    }
+   ],
+   "map": "modules/visualizer/maps/style.json",
+   "rule": 41,
+   "status": "proposed",
+   "value": "#7fa6b8"
   },
   "style.figure_exposure": {
    "basis": "Coordinator: the avatar stays the strange translucent thing in a grounded world; fog and god rays catch its trails.",
@@ -8181,6 +8704,18 @@
     }
    ]
   },
+  "style.trail_braid": {
+   "basis": "anima-animus.md: the polarity gap reads as projection; a small gap lets the two afterimages mix. form.union is the form layer's union between paired bodies.",
+   "inputs": [
+    {
+     "key": "form.union"
+    }
+   ],
+   "map": "modules/visualizer/maps/style.json",
+   "rule": 42,
+   "status": "proposed",
+   "value": 0.5
+  },
   "style.trail_decay": {
    "basis": "Contentment leaves almost no afterimage.",
    "inputs": [
@@ -8251,11 +8786,28 @@
  "familiar": {
   "attention": 0.6,
   "behaviour": "circling",
-  "candidates": [],
+  "body": {
+   "features": {
+    "eye": 2,
+    "fin": 3,
+    "tail_fan": 1,
+    "torso": 1
+   },
+   "gait": "swimming in the air around the soul as through water",
+   "kind": "ordinary",
+   "silhouette": "spindle body, fins, forked tail",
+   "size_class": "small"
+  },
+  "candidates": [
+   {
+    "name": "GreatOne",
+    "weight": 1.0
+   }
+  ],
   "carrier": null,
-  "clarity": 0,
+  "clarity": 0.044804,
   "coat": null,
-  "colour": null,
+  "colour": "#7fa6b8",
   "concord": 1,
   "determinations": null,
   "dimorphism": 0.7,
@@ -8293,7 +8845,6 @@
    ]
   },
   "frame_rules": [
-   37,
    38,
    39,
    40,
@@ -8301,33 +8852,34 @@
    42,
    43,
    44,
-   45
+   45,
+   46
   ],
   "gaze": "soul",
   "habitat": "ground",
   "home_dir": [
-   0,
-   0,
-   -1
+   0.6842,
+   0.0,
+   -0.7293
   ],
-  "home_theta": 0,
+  "home_theta": 44.9304,
   "hybrid": null,
   "lexicon_id": null,
   "lord": null,
   "lord_bond": 0,
   "menace": 0.5,
-  "mode": "none",
+  "mode": "single",
   "operation": null,
-  "present": false,
-  "resolution": 0.15,
+  "present": true,
+  "resolution": 0.188083,
   "response": "compensate",
   "route": "none",
-  "scale": 0.55,
+  "scale": 0.3,
   "second": null,
   "sex": "none",
   "shift_share": 0,
-  "species": null,
-  "stage_mean": 0,
+  "species": "fish",
+  "stage_mean": 0.0,
   "stage_spread": [
    1,
    0,
@@ -8335,12 +8887,21 @@
    0
   ],
   "sureness": 0.5,
-  "symbol": null,
-  "tier": "none",
+  "symbol": "fish",
+  "tier": "babylonian",
   "tradition": "babylonian",
-  "triangle_budget": 0,
-  "unit": null,
-  "visibility": 0,
+  "triangle_budget": 21,
+  "unit": {
+   "kind": "babylonian_moon",
+   "lon": 313.2961,
+   "lon_range": [
+    306.55,
+    320.09
+   ],
+   "sign": "GreatOne",
+   "sign_deg": 13.2961
+  },
+  "visibility": 0.044804,
   "yoni_sex": null
  },
  "form": {
@@ -8416,12 +8977,12 @@
   "vessel": null
  },
  "maps": {
-  "modules/visualizer/maps/clarity.json": "4cd00c01878b941ca85e736aa360734cc32a0a319b120cc13b0dcecf4d776cfa",
-  "modules/visualizer/maps/familiar.json": "54e1119ed02cd4bc8c82f55729ec777cc5c50cb56c973e31754c12ee4ffb780a",
+  "modules/visualizer/maps/clarity.json": "c876ff55b44ed6599a10e943f821a2fbd4d98d5f70ed2863a3b31b01b528d334",
+  "modules/visualizer/maps/familiar.json": "c1a5b15da4958b4f2d95fccfbeab2d62e8fe76f158d93c14de9973f8a8f72e61",
   "modules/visualizer/maps/forms.json": "2afc71b0f930661d24cf0cd21677f3f374498abbfaf0778979e7ac5529f414de",
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
   "modules/visualizer/maps/motion.json": "901bce524853ce2df52120b8aac27ab3e37fac69355c1edbd01e8597681f336e",
-  "modules/visualizer/maps/skybox.json": "8fdf6fb57727616fe3604482bb62fd82b3d406eaf3cc0e2a020b87b847b0066c",
+  "modules/visualizer/maps/skybox.json": "4d2cf4cd345c497860e50974ee8afecbc3bae0f9d3d74eb4ebfe33a99c1f8eaf",
   "modules/visualizer/maps/style.json": "e3a0f52d065b2ac01e98226bb3f2bfc91c96cba606f1bee0d3a99310554569e2"
  },
  "metal": {
@@ -9468,18 +10029,18 @@
    ],
    "pada_tick_opacity": 0.05,
    "sign_colour": [
-    "#a6593f",
-    "#a68d3f",
-    "#8da63f",
-    "#59a63f",
-    "#3fa659",
-    "#3fa68d",
-    "#3f8da6",
-    "#3f59a6",
-    "#593fa6",
-    "#8d3fa6",
-    "#a63f8d",
-    "#a63f59"
+    "#d9a441",
+    "#6a90d4",
+    "#e3d6b8",
+    "#b9714f",
+    "#d9a441",
+    "#6a90d4",
+    "#e3d6b8",
+    "#b9714f",
+    "#d9a441",
+    "#6a90d4",
+    "#e3d6b8",
+    "#b9714f"
    ],
    "sign_opacity": [
     0.08,
@@ -9510,7 +10071,7 @@
     0.0
    ]
   },
-  "below_horizon_dim": 0.35,
+  "below_horizon_dim": 1.0,
   "dasha": {
    "ad_blend": 0.0,
    "ad_halo": {
@@ -9845,8 +10406,8 @@
   "familiar_band_speed": -0.13,
   "familiar_scan_phase": 0.5,
   "familiar_scan_speed": -6,
-  "familiar_stage": 0,
-  "familiar_tint": "#ffbf73",
+  "familiar_stage": 1,
+  "familiar_tint": "#7fa6b8",
   "familiar_trail_decay": 0.55,
   "familiar_trail_drift": [
    0,

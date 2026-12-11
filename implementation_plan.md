@@ -39,8 +39,8 @@ Tradition of record:
 
 | Input | Positions | Moon | Frame for sky and armillary | Extras |
 |---|---|---|---|---|
-| date | 7 bodies at local noon if a zone is known, else 12:00 UT | sign range over the civil day anywhere on Earth (UTC+14 … UTC−12); two signs on ~44% of days, so it gets a `sign_uncertain` flag | ecliptic-up, Sun at the east point, no horizon | phase, Babylonian month and day (computed at Babylon), Lunar Three of the month, nearest solstice or equinox, eclipses ±1 month with land and Jupiter presence, visibility status |
-| date + place | at local noon; day window from sunset to sunset at the place | sign range over the local Babylonian day | horizon at conventional local noon, turning (the hour is unknown) | as above, plus rise and set times and eclipse visibility at the place |
+| date | 7 bodies at local noon if a zone is known, else 12:00 UT | sign range over the civil day anywhere on Earth (UTC+14 … UTC−12, a 50-hour window); two signs on ~92% of dates (~44% with a zone, whose window is the 24-hour civil day), so it gets a `sign_uncertain` flag | ecliptic-up, Sun at the east point, no horizon | phase, Babylonian month and day (computed at Babylon; with the window's range of days, three on every date), Lunar Three of the month, nearest solstice or equinox, eclipses ±1 month with land and Jupiter presence, visibility status |
+| date + place | at local noon; day window from sunset to sunset at the place | sign range over the local Babylonian day | horizon at conventional local noon, turning (the hour is unknown) | as above (two Babylonian days in the range: a sunset falls in the civil day), plus rise and set times and eclipse visibility at the place |
 | date + time + place | exact | exact, plus cubits to the nearest Normal Star | true horizon from RAMC and latitude | as above, plus watch of the night or day. Jyotish also runs; the two readings complement each other (D7). |
 
 Zodiac: Babylonian sidereal, Swiss Ephemeris mode **38 BABYL_BRITTON** (D1). Normal Stars come
@@ -204,8 +204,10 @@ files) once phase 2 has fixed the key contract.
   github.com/aloistr/swisseph is vendored as `swehel.cpp` and compiled into `drv_bab`; the `hel`
   command uses `swe_heliacal_ut` (the arcus-visionis rule, used until then, is gone). The Moon's
   crescent stays on Yallop's criterion. Details: docs/modules/babylonian.md, Visibility.
-- **D3 Confidence** (proposed values): date only 0.35, date + place 0.45, full 0.55. Jyotish
-  stays 0.925.
+- **D3 Confidence** (ruled by the Babylonian council, `docs/audit/babylonian-council/resolution.md`
+  §2.4): date only 0.40, date + place 0.45, full 0.55 (the medians of the councilors' votes; first
+  proposed as 0.35, 0.45, 0.55). The fallback `reliability.babylonian` is the date value, 0.40.
+  Jyotish stays 0.925.
 - **D4 Familiar.** The Babylonian tier replaces the tropical `western` fallback when there is no
   Jyotish. The alternative keeps western first and uses Babylonian only below it.
 - **D5 Calanus.** Keep him in the research doc and the module doc as a recorded prophecy, and
@@ -243,7 +245,9 @@ reading_utc; window {start_utc, end_utc}       # the span the birth can fall in
 positions {Body: {lon, lat, speed, retro, sign, akkadian, deg,
                   sign_uncertain, signs[], lon_range[lo,hi]}}
 moon {elongation_deg, illuminated, waxing, age_days}
-calendar {month, month_index, intercalary, day, se_year, day_starts "sunset", computed_at "Babylon"|"birthplace"}
+calendar {month, month_index, intercalary, day, se_year, day_starts "sunset", computed_at "Babylon"|"birthplace",
+          day_uncertain, day_range[first,last], month_uncertain,
+          dates [{month, month_index, intercalary, day, se_year}]}   # every Babylonian day the window covers
 lunar_three {prev_month_days, na_day, kur_day}
 solstice_equinox {kind, utc, month, day}
 eclipses [{kind "lunar"|"solar", type, utc, month, land, jupiter_present, visible_at_place|null, magnitude}]
@@ -273,7 +277,7 @@ profile {babylonian.* keys below}
 | `babylonian.omens` | array of omen ids |
 
 Everything else goes in `babylonian.extra` (the engine JSON). The observation has:
-- `confidence`: 0.35 / 0.45 / 0.55 by input level;
+- `confidence`: 0.40 / 0.45 / 0.55 by input level (D3);
 - `items_answered`: 1–3 of `items_total` 3 (date, place, time);
 - `source: engine`, `instrument: babylonian`.
 

@@ -1441,10 +1441,10 @@
     "sky.frame.*": "as rule 44 with RAMC = frame.ramc_deg (the engine's conventional local noon), or the Sun's right ascension when ramc_deg is null (the Sun on the meridian)",
     "sky.frame.frame_known": "place",
     "sky.frame.conventional": "true",
-    "sky.below_horizon_dim": "0.35"
+    "sky.below_horizon_dim": "1.0 (the sky does not turn here, so which bodies are below the noon horizon is not known)"
    },
-   "status": "proposed",
-   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention.",
+   "status": "ruled",
+   "basis": "implementation_plan.md section 1: with date and place the hour is unknown, so the horizon is drawn at a conventional local noon (frame.conventional true). The horizon is real for the place; its turn is a convention. Below-horizon dimming 1.0, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3): the skybox does not turn, so the noon horizon cannot say which bodies are below it at the birth.",
    "ref": "babylonian.frame.place"
   },
   {
@@ -1457,8 +1457,8 @@
     "sky.frame.conventional": "true",
     "sky.below_horizon_dim": "1.0 (no horizon)"
    },
-   "status": "proposed",
-   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (babylonian.extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon.",
+   "status": "ruled",
+   "basis": "implementation_plan.md section 1: with a date only there is no horizon; the ecliptic is drawn upright with the Sun at the east point. Babylon (32.54 N, docs/research/babylonian-sky/horoscopes.md 6 (a)) is the latitude the engine computes the calendar at (babylonian.extra.calendar.computed_at), so the mean culmination of rule 2 is taken there. Nothing is dimmed as below a horizon. The frame is kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.3), still marked conventional.",
    "ref": "babylonian.frame.date"
   },
   {
@@ -1501,7 +1501,7 @@
     "sky.graha.<G>.uncertain_arc_deg": "(lon_range[1] - lon_range[0]) mod 360"
    },
    "status": "proposed",
-   "basis": "The Moon moves 11.8-15.4 deg a day, so on a date-only reading its sign changes within the window on about 44% of days; the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
+   "basis": "The Moon moves 11.8-15.4 deg a day, so its sign changes within the window on about 92% of dates with the date only (a 50-hour window) and on about 44% with a zone or a place (one civil day; docs/audit/babylonian-council/measurement.md 2.2); the reading carries both signs and does not pick one (docs/research/babylonian-sky/horoscopes.md 6 (a), 'Moon ambiguity'; implementation_plan.md section 1). The renderer draws the arc as a soft smear along the ecliptic and the disc at reduced opacity.",
    "ref": "babylonian.uncertain"
   },
   {
@@ -1511,8 +1511,8 @@
     "sky.band.sign_variegation[i]": "0",
     "sky.band.sign_opacity[i]": "0.08; babylonian.sun_sign 0.22; each of babylonian.extra.positions.Moon.signs 0.18 (0.13 when the Moon's sign is uncertain)"
    },
-   "status": "proposed",
-   "basis": "Twelve equal 30-degree signs from 0 deg of the Babylonian sidereal zodiac (implementation_plan.md 4.1, docs/research/babylonian-sky/horoscopes.md 3.1). The Sun's sign is the 'region' of LBAT 1593 as Monroe reads it (docs/research/babylonian-sky/horoscopes.md 2.2, an interpretation); the Moon's sign is always given in the horoscopes (Rochberg 1998 p. 39). No colours of the signs are attested; tables.babylonian_signs gives each a distinct hue.",
+   "status": "ruled",
+   "basis": "Twelve equal 30-degree signs from 0 deg of the Babylonian sidereal zodiac (implementation_plan.md 4.1, docs/research/babylonian-sky/horoscopes.md 3.1). The Sun's sign is the 'region' of LBAT 1593 as Monroe reads it (docs/research/babylonian-sky/horoscopes.md 2.2, an interpretation); the Moon's sign is always given in the horoscopes (Rochberg 1998 p. 39). No colours of the signs are attested; tables.babylonian_signs colours them by land. Ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.1): the sign colours by land, and sign_opacity is the band's fill weight (the renderer fills each segment with colour x sign_opacity), so the Sun's and the Moon's signs stand out.",
    "ref": "babylonian.band"
   },
   {
@@ -2182,8 +2182,8 @@
    }
   },
   "babylonian_signs": {
-   "status": "proposed",
-   "basis": "Sign keys, horoscope writings and translations: docs/research/babylonian-sky/horoscopes.md 3.1 (Rochberg 1998 p. 29) and implementation_plan.md 4.1; constellation names as in MUL.APIN (same section). No colours of the signs are attested in the cuneiform sources; each sign gets an even step round the hue circle (30 deg apart, from 15 deg) so the twelve segments stay distinct.",
+   "status": "ruled",
+   "basis": "Sign keys, horoscope writings and translations: docs/research/babylonian-sky/horoscopes.md 3.1 (Rochberg 1998 p. 29) and implementation_plan.md 4.1; constellation names as in MUL.APIN (same section). No colours of the signs are attested in the cuneiform sources. Colours ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.1, rulings.json sign_colours): the signs take the colour of their land in the Enuma Anu Enlil month-to-land scheme the engine uses (modules/babylonian/data/lands.json; I/V/IX Akkad, II/VI/X Elam, III/VII/XI Amurru, IV/VIII/XII Subartu), carried to the signs in groups of three, so neighbouring signs always belong to different lands. The four hues are the glaze colours of Babylon's Ishtar Gate (design.md 1.4). colour is the skybox colour, label_colour the armillary's label tint; the armillary page reads this table through sphere.py (one table for both views).",
    "rows": [
     {
      "index": 0,
@@ -2192,7 +2192,9 @@
      "akkadian": "ḪUN",
      "constellation": "LÚ.ḪUN.GÁ",
      "gloss": "The Hired Man",
-     "colour": "#a6593f"
+     "land": "Akkad",
+     "colour": "#d9a441",
+     "label_colour": "#e2bb70"
     },
     {
      "index": 1,
@@ -2201,7 +2203,9 @@
      "akkadian": "MUL.MUL",
      "constellation": "MUL.MUL / GU4.AN.NA",
      "gloss": "The Stars (the Pleiades); the Bull of Heaven",
-     "colour": "#a68d3f"
+     "land": "Elam",
+     "colour": "#6a90d4",
+     "label_colour": "#8facdf"
     },
     {
      "index": 2,
@@ -2210,7 +2214,9 @@
      "akkadian": "MAŠ.MAŠ",
      "constellation": "MAŠ.TAB.BA.GAL.GAL",
      "gloss": "The Great Twins",
-     "colour": "#8da63f"
+     "land": "Amurru",
+     "colour": "#e3d6b8",
+     "label_colour": "#eae0ca"
     },
     {
      "index": 3,
@@ -2219,7 +2225,9 @@
      "akkadian": "ALLA",
      "constellation": "AL.LUL",
      "gloss": "The Crab",
-     "colour": "#59a63f"
+     "land": "Subartu",
+     "colour": "#b9714f",
+     "label_colour": "#ca947b"
     },
     {
      "index": 4,
@@ -2228,7 +2236,9 @@
      "akkadian": "A",
      "constellation": "UR.GU.LA",
      "gloss": "The Lion",
-     "colour": "#3fa659"
+     "land": "Akkad",
+     "colour": "#d9a441",
+     "label_colour": "#e2bb70"
     },
     {
      "index": 5,
@@ -2237,7 +2247,9 @@
      "akkadian": "ABSIN",
      "constellation": "AB.SÍN",
      "gloss": "The Furrow",
-     "colour": "#3fa68d"
+     "land": "Elam",
+     "colour": "#6a90d4",
+     "label_colour": "#8facdf"
     },
     {
      "index": 6,
@@ -2246,7 +2258,9 @@
      "akkadian": "RÍN",
      "constellation": "ZI.BA.AN.NA",
      "gloss": "The Scales",
-     "colour": "#3f8da6"
+     "land": "Amurru",
+     "colour": "#e3d6b8",
+     "label_colour": "#eae0ca"
     },
     {
      "index": 7,
@@ -2255,7 +2269,9 @@
      "akkadian": "GÍR.TAB",
      "constellation": "GÍR.TAB",
      "gloss": "The Scorpion",
-     "colour": "#3f59a6"
+     "land": "Subartu",
+     "colour": "#b9714f",
+     "label_colour": "#ca947b"
     },
     {
      "index": 8,
@@ -2264,7 +2280,9 @@
      "akkadian": "PA",
      "constellation": "PA.BIL.SAG",
      "gloss": "Pabilsag",
-     "colour": "#593fa6"
+     "land": "Akkad",
+     "colour": "#d9a441",
+     "label_colour": "#e2bb70"
     },
     {
      "index": 9,
@@ -2273,7 +2291,9 @@
      "akkadian": "MÁŠ",
      "constellation": "SUḪUR.MÁŠ",
      "gloss": "The Goat-fish",
-     "colour": "#8d3fa6"
+     "land": "Elam",
+     "colour": "#6a90d4",
+     "label_colour": "#8facdf"
     },
     {
      "index": 10,
@@ -2282,7 +2302,9 @@
      "akkadian": "GU",
      "constellation": "GU.LA",
      "gloss": "The Great One",
-     "colour": "#a63f8d"
+     "land": "Amurru",
+     "colour": "#e3d6b8",
+     "label_colour": "#eae0ca"
     },
     {
      "index": 11,
@@ -2291,7 +2313,9 @@
      "akkadian": "ZIB.ME",
      "constellation": "KUN.MEŠ",
      "gloss": "The Tails",
-     "colour": "#a63f59"
+     "land": "Subartu",
+     "colour": "#b9714f",
+     "label_colour": "#ca947b"
     }
    ]
   },

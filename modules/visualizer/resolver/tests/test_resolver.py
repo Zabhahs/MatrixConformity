@@ -41,6 +41,14 @@ def chart_a(snapshot):
     return s
 
 
+def without_babylonian(snapshot):
+    """snapshot with its Babylonian reading taken out (sample_full as the worked examples of
+    docs/visualizer/clarity-and-scene.md 2.9 case 3 and docs/visualizer/familiar.md compute it)."""
+    s = copy.deepcopy(snapshot)
+    s["modules"].pop("babylonian", None)
+    return s
+
+
 class Samples(unittest.TestCase):
     _full = None
 
@@ -54,6 +62,7 @@ class Samples(unittest.TestCase):
     def setUpClass(cls):
         cls.full = cls.full_scene()
         cls.jy = resolve(sample("sample_jyotish_only.json"))
+        cls.case3 = resolve(without_babylonian(sample("sample_full.json")))
 
     def test_validate(self):
         validate_scene(self.full)
@@ -89,8 +98,9 @@ class Samples(unittest.TestCase):
         self.assertGreater(jy["right_leg"], jy["belly"])
 
     def test_clarity_case_3(self):
-        """docs/visualizer/clarity-and-scene.md 2.9 case 3, amended values (cross-checks counted once)."""
-        c = self.full["clarity"]
+        """docs/visualizer/clarity-and-scene.md 2.9 case 3, amended values (cross-checks counted once): the
+        full sample without its Babylonian reading."""
+        c = self.case3["clarity"]
         self.assertAlmostEqual(c["total"], 0.755, delta=0.0015)
         for m, v in (("jyotish", 0.847), ("pas", 0.761), ("qcae", 0.795), ("raadsr", 0.840), ("soir", 0.813),
                      ("anima_animus", 0.772), ("journal", 0.662), ("borderline", 0.553)):
@@ -98,6 +108,24 @@ class Samples(unittest.TestCase):
         self.assertEqual(c["emergence_name"], "figure")
         for z in ZONES:
             self.assertGreater(c["zone"][z], 0.6)
+
+    def test_full_sample_with_its_babylonian_reading(self):
+        """sample_full carries a full Babylonian reading beside Jyotish (the real engine run, confidence
+        0.55): the two complement each other (tables.shared_weight), Jyotish keeps the higher fidelity and
+        draws the sky, and the total rises from case 3's 0.755 to 0.765."""
+        c, c3 = self.full["clarity"], self.case3["clarity"]
+        self.assertAlmostEqual(c["babylonian"], 0.488, delta=0.0015)
+        self.assertAlmostEqual(c["jyotish"], c3["jyotish"], places=6)
+        chart = 1 - (1 - c["jyotish"]) * (1 - c["babylonian"])
+        self.assertAlmostEqual(c["total"] - c3["total"], 0.14 * (chart - c["jyotish"]), places=5)
+        self.assertAlmostEqual(c["total"], 0.765, delta=0.0015)
+        self.assertEqual(c["emergence_name"], "figure")
+        self.assertEqual(self.full["sky"]["tradition"], "jyotish")
+        self.assertEqual(self.full["sky"]["mode"], "chart")
+        f = self.full["familiar"]
+        self.assertEqual((f["tier"], f["species"], f["tradition"]), ("yoni", "tiger", "jyotish"))
+        self.assertAlmostEqual(f["clarity"], 0.873, delta=0.001)
+        self.assertAlmostEqual(f["visibility"], 0.911, delta=0.002)
 
     def test_six_stages(self):
         rows = load(os.path.join(MODULES, "visualizer", "maps", "clarity.json"))["tables"]["emergence_stages"]
@@ -123,7 +151,7 @@ class Samples(unittest.TestCase):
         self.assertGreater(len(self.full["clarity"]["body_plan"]), len(self.jy["clarity"]["body_plan"]))
 
     def test_familiar_worked_example(self):
-        f = self.full["familiar"]
+        f = self.case3["familiar"]
         want = {"tier": "yoni", "mode": "single", "figure": "anima", "route": "compensatory", "species": "tiger",
                 "sex": "female", "yoni_sex": "female", "concord": 1, "fantastic_form": "shardula", "stage_mean": 0.45,
                 "fantastic": 0.1, "habitat": "upright", "coat": "albedo", "menace": 0, "dimorphism": 0.56,
@@ -272,8 +300,12 @@ class Babylonian(unittest.TestCase):
             self.assertEqual(sky["mode"], "babylonian")
             self.assertEqual(set(sky["graha"]), BAB_BODIES)  # 7 bodies, no nodes, no Asc
             self.assertIsNone(sky["band"]["nakshatra_colour"])
-            self.assertEqual(len(sky["band"]["sign_colour"]), 12)
-            self.assertEqual(len(set(sky["band"]["sign_colour"])), 12)
+            cols = sky["band"]["sign_colour"]
+            self.assertEqual(len(cols), 12)
+            # coloured by land (Babylonian council, resolution.md 2.1): four colours, neighbours always differ
+            self.assertEqual(len(set(cols)), 4)
+            self.assertTrue(all(cols[i] != cols[(i + 1) % 12] for i in range(12)))
+            self.assertEqual(cols[0], "#d9a441")  # HiredMan: Akkad
             for h in ("md_halo", "ad_halo", "pd_halo"):
                 self.assertFalse(sky["dasha"][h].get("visible"))
             self.assertEqual(sky["saturn"]["veil"], 0.0)
@@ -307,7 +339,7 @@ class Babylonian(unittest.TestCase):
         fr = sky["frame"]
         self.assertEqual(fr["frame_known"], "place")
         self.assertTrue(fr["conventional"])
-        self.assertEqual(sky["below_horizon_dim"], 0.35)
+        self.assertEqual(sky["below_horizon_dim"], 1.0)  # the noon sky does not turn (Babylonian council)
         self.assertTrue(60 < fr["asc_azimuth"] < 120)
         self.assertTrue(60 < sky["graha"]["Sun"]["theta"] < 120)  # conventional local noon: the Sun high
         self.assertFalse(sky["graha"]["Moon"]["uncertain"])
@@ -323,6 +355,7 @@ class Babylonian(unittest.TestCase):
         self.assertAlmostEqual(fr["asc_lon"], want["asc_lon"], places=3)
         self.assertAlmostEqual(fr["culmination_alt"], want["culmination_alt"], places=3)
         self.assertIn("day_birth", sky)
+        self.assertEqual(sky["below_horizon_dim"], 0.35)
         self.assertEqual(self.full["explain"]["sky.frame.asc_lon"]["rule"], 44)
 
     def test_horizon_frame_matches_jyotish_engine(self):
@@ -339,9 +372,36 @@ class Babylonian(unittest.TestCase):
             self.assertAlmostEqual(f["asc_azimuth"], ref["asc_azimuth_deg"], places=2)
             self.assertAlmostEqual(f["culmination_alt"], ref["ecliptic_tilt_deg"], places=2)
 
-    def test_no_figure_no_familiar(self):
-        self.assertFalse(self.date["familiar"]["present"])
-        self.assertEqual(self.date["familiar"]["tier"], "none")
+    def test_no_figure_unrouted_familiar(self):
+        """No Anima/Animus data and the Babylonian reading leading: the creature of the Moon's sign, else the
+        Sun's, unsexed, stage 1, visibility 0.25 x local('babylonian'), no lord (rule 9; Babylonian council,
+        docs/audit/babylonian-council/resolution.md 2.2, item 2d), as rule 8 does for Jyotish."""
+        from visualizer.resolver import clarity as C
+        want = {"date": ("babylonian_sun", "Pabilsag", "horse"), "place": ("babylonian_moon", "GreatOne", "fish")}
+        for name, sc in (("date", self.date), ("place", self.place)):
+            f = sc["familiar"]
+            self.assertTrue(f["present"], name)
+            self.assertEqual((f["tier"], f["figure"], f["sex"], f["mode"]), ("babylonian", "none", "none", "single"), name)
+            self.assertEqual((f["unit"]["kind"], f["unit"]["sign"], f["species"]), want[name])
+            self.assertEqual(f["stage_spread"], [1, 0, 0, 0])
+            self.assertIsNone(f["lord"])
+            self.assertEqual(f["lord_bond"], 0)
+            self.assertEqual(f["tradition"], "babylonian")
+            self.assertEqual(sc["explain"]["familiar.tier"]["rule"], 9)
+            self.assertEqual(sc["explain"]["familiar.tier"]["status"], "ruled")
+            local = 0.6 * sc["clarity"]["babylonian"] + 0.4 * sc["clarity"]["curve"]  # clarity-and-scene.md 3.1
+            self.assertAlmostEqual(f["visibility"], 0.25 * local, places=4)
+            self.assertLess(f["visibility"], 0.06)  # faint: the creature waiting to be claimed
+
+    def test_unrouted_familiar_first_sign_when_uncertain(self):
+        """The Sun's sign uncertain too (an ingress inside the window): the first sign of its range."""
+        s = sample("sample_babylonian_only.json")
+        ex = s["modules"]["babylonian"]["extra"]["positions"]["Sun"]
+        ex.update(sign_uncertain=True, signs=["Scorpion", "Pabilsag"], lon_range=[239.0, 241.0])
+        s["modules"]["babylonian"]["values"]["babylonian.positions.Sun"]["sign_uncertain"] = True
+        f = resolve(s, validate=True)["familiar"]
+        self.assertEqual((f["unit"]["kind"], f["unit"]["sign"], f["species"]), ("babylonian_sun", "Scorpion", "scorpion"))
+        self.assertEqual([c["name"] for c in f["candidates"]], ["Scorpion", "Pabilsag"])
 
     def test_sky_tradition_without_jyotish(self):
         for sc in (self.date, self.place, self.full):
@@ -366,7 +426,7 @@ class Babylonian(unittest.TestCase):
     def test_complement_raises_the_chart_fidelity(self):
         """The two readings complement each other (tables.shared_weight): the birth chart's fidelity is
         1 - (1 - f_j)(1 - f_b), so adding the Babylonian reading raises the total."""
-        jo = resolve(sample("sample_full.json"))["clarity"]
+        jo = resolve(without_babylonian(sample("sample_full.json")))["clarity"]
         both = resolve(with_babylonian(sample("sample_full.json"), babylonian_full()))["clarity"]
         fj, fb = both["jyotish"], both["babylonian"]
         self.assertAlmostEqual(jo["jyotish"], fj, places=6)
@@ -489,14 +549,15 @@ class FromScorerFixtures(unittest.TestCase):
         self.assertEqual(sc["explain"]["familiar.tier"]["rule"], 6)
 
     def test_babylonian_tier_moon(self):
-        """Date and place: the Moon's sign is certain and gives the creature (the Great One: Gula's dog)."""
+        """Date and place: the Moon's sign is certain and gives the creature (the Great One: Ea's fish, as the
+        Babylonian council ruled, docs/audit/babylonian-council/resolution.md 2.2)."""
         snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=False), "sample_babylonian_place.json")
         f = resolve(snap, validate=True)["familiar"]
         self.assertEqual(f["tier"], "babylonian")
         self.assertEqual((f["unit"]["kind"], f["unit"]["sign"]), ("babylonian_moon", "GreatOne"))
-        self.assertEqual(f["species"], "dog")
+        self.assertEqual(f["species"], "fish")
         self.assertIsNone(f["fantastic_form"])
-        self.assertEqual(f["symbol"], "dog")
+        self.assertEqual(f["symbol"], "fish")
 
     def test_babylonian_tier_tradition(self):
         snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=False))

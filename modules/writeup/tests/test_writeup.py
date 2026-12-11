@@ -65,11 +65,12 @@ class Sample(unittest.TestCase):
         self.assertEqual(self.doc["as_of"], "2026-12-10")
 
     def test_words_not_numbers(self):
+        # sample_full carries a Babylonian reading: its dates (day, month, Seleucid year) are exact dates
         for s in self.doc["sections"]:
             for b in s["blocks"]:
                 if b["id"].startswith("insight:"):
                     continue  # the insights engine's own text, checked by `insights check`
-                self.assertEqual(digits_left(b["text"]), [], (b["id"], b["text"]))
+                self.assertEqual(digits_left(bab_date().sub("", b["text"])), [], (b["id"], b["text"]))
 
     def test_exact_dates_kept(self):
         md = render.markdown(self.doc)
@@ -150,7 +151,7 @@ class Babylonian(unittest.TestCase):
         self.assertIn("BAB-WU-OMEN-PLACE", ids)
         text = " ".join(b["text"] for b in sec["blocks"])
         self.assertIn("it needs your birth time and place", text)
-        self.assertIn("you were born on 3 Ṭebētu, year 2300 of the Seleucid Era", text)
+        self.assertIn("you were born on 2, 3 or 4 Ṭebētu, year 2300 of the Seleucid Era", text)  # the window's days
         self.assertIn("or the Great One (GU.LA, Aquarius), passing from the one into the other", text)
         self.assertIn("In Enūma Anu Enlil an eclipse in Ṭebētu concerns Elam.", text)
         html = render.html_document(doc)
@@ -164,15 +165,13 @@ class Babylonian(unittest.TestCase):
         self.assertIn("“The place of Aquarius: at thirty he will have sons; death by water”", li["BAB-WU-OMEN-SIGN-PLACE"])
 
     def test_words_not_numbers(self):
-        months = "|".join(ins_tables()["bab_month"].values())
-        bab_date = re.compile(r"\b\d{1,2} (?:%s)(?: II)?(?:, year \d+ of the Seleucid Era)?" % months)
         for path in (self.SAMPLE_BAB, os.path.join(self.FIX, "babylonian_place.json"),
                      os.path.join(self.FIX, "babylonian_eclipse.json")):
             for s in writeup.build(load(path))["sections"]:
                 for b in s["blocks"]:
                     if b["id"].startswith("insight:"):
                         continue
-                    self.assertEqual(digits_left(bab_date.sub("", b["text"])), [], (b["id"], b["text"]))
+                    self.assertEqual(digits_left(bab_date().sub("", b["text"])), [], (b["id"], b["text"]))
 
     def test_beside_timing_once_jyotish_exists(self):
         data = load(self.SAMPLE_BAB)
@@ -200,6 +199,13 @@ class Babylonian(unittest.TestCase):
 def ins_tables():
     from insights.engine import load_rules
     return load_rules()[1]
+
+
+def bab_date():
+    """A Babylonian date as the insights render it: '3 Ṭebētu, year 2300 of the Seleucid Era', or a window
+    '2, 3 or 4 Ṭebētu, ...' on a date-only reading."""
+    months = "|".join(ins_tables()["bab_month"].values())
+    return re.compile(r"\b(?:\d{1,2}, )*(?:\d{1,2} or )?\d{1,2} (?:%s)(?: II)?(?:, year \d+ of the Seleucid Era)?" % months)
 
 
 if __name__ == "__main__":

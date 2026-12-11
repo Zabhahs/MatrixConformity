@@ -112,7 +112,8 @@ class TestDateOnly(unittest.TestCase):
         self.assertIn("no ascendant and no houses", t)
 
     def test_month_and_day(self):
-        self.assertIn("3 Ṭebētu, year 2300 of the Seleucid Era", self.fix["BAB-MONTH"]["text"])
+        # the 50-hour date-only window covers three Babylonian days (calendar.dates)
+        self.assertIn("on 2, 3 or 4 Ṭebētu, year 2300 of the Seleucid Era", self.fix["BAB-MONTH"]["text"])
         self.assertIn("sunset at Babylon", self.fix["BAB-MONTH"]["text"])
 
     def test_eclipse_land_and_jupiter_absent(self):
@@ -204,20 +205,27 @@ class TestBesideJyotish(unittest.TestCase):
 
     def test_jyotish_rules_outrank_babylonian_rules_on_a_full_profile(self):
         """Ranking uses key fidelity: the full Jyotish reading (confidence 1.0) leads the full Babylonian one
-        (0.55), so every Jyotish card ranks above every Babylonian card."""
-        res = engine.run(profile.Snapshot(full_with_babylonian()), *rules())
-        f = fired(res)
-        jy = [a["rank"] for i, a in f.items() if i.startswith("JY-")]
-        bab = [a["rank"] for i, a in f.items() if i in BAB_RULES]
-        self.assertTrue(jy and bab)
-        self.assertNotIn("NEXT-BABYLONIAN-TO-JYOTISH", f)
-        self.assertGreater(min(jy), max(bab))
+        (0.55), so every Jyotish card ranks above every Babylonian card. sample_full carries its own full
+        Babylonian reading (the real engine run for the same birth) beside Jyotish."""
+        self.assertEqual(load_json(SAMPLE_FULL)["modules"]["babylonian"]["observation"]["input_level"], "full")
+        for data in (full_with_babylonian(), load_json(SAMPLE_FULL)):
+            res = engine.run(profile.Snapshot(data), *rules())
+            f = fired(res)
+            jy = [a["rank"] for i, a in f.items() if i.startswith("JY-")]
+            bab = [a["rank"] for i, a in f.items() if i in BAB_RULES]
+            self.assertTrue(jy and bab)
+            self.assertIn("BAB-SKY", f)
+            self.assertNotIn("NEXT-BABYLONIAN-TO-JYOTISH", f)
+            self.assertGreater(min(jy), max(bab))
 
     def test_full_profile_without_a_babylonian_reading(self):
-        """A Jyotish profile with no Babylonian reading stored: the Babylonian rules are skipped and the
-        Babylonian reading is listed as what would add them."""
-        for path in (SAMPLE_FULL, SAMPLE_JYOTISH):
-            res = run(path)
+        """A Jyotish profile with no Babylonian reading stored (sample_full with its Babylonian reading
+        taken out, and the Jyotish-only sample): the Babylonian rules are skipped and the Babylonian
+        reading is listed as what would add them."""
+        full = load_json(SAMPLE_FULL)
+        del full["modules"]["babylonian"]
+        for data in (full, load_json(SAMPLE_JYOTISH)):
+            res = engine.run(profile.Snapshot(data), *rules())
             self.assertFalse(BAB_RULES & set(fired(res)))
             sk = {s["id"]: s for s in res["skipped"]}
             self.assertEqual(sk["BAB-SKY"]["unlocked_by"], ["Babylonian sky (birth date, and place if known)"])
@@ -226,7 +234,7 @@ class TestBesideJyotish(unittest.TestCase):
 class TestNoDigits(unittest.TestCase):
     def test_rendered_text_digits_are_dates_only(self):
         months = "|".join(rules()[1]["bab_month"].values())
-        bab_date = re.compile(r"\b\d{1,2} (?:%s)(?: II)?(?:, year \d+ of the Seleucid Era)?" % months)
+        bab_date = re.compile(r"\b(?:\d{1,2}, )*(?:\d{1,2} or )?\d{1,2} (?:%s)(?: II)?(?:, year \d+ of the Seleucid Era)?" % months)
         greg = re.compile(r"\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|"
                           r"November|December) \d{4}\b")
         for path in (SAMPLE_BAB, SAMPLE_BAB_PLACE, BAB_DATE, BAB_PLACE, BAB_ECLIPSE):

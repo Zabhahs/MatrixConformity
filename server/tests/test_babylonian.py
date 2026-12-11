@@ -47,7 +47,7 @@ class BabylonianBirth(unittest.TestCase):
         self.assertEqual(bab["values"]["babylonian.input_level"], "date")
         self.assertIn("babylonian.sun_sign", bab["values"])
         self.assertIn("babylonian.positions.Moon", bab["values"])
-        self.assertEqual(bab["observation"]["confidence"], 0.35)
+        self.assertEqual(bab["observation"]["confidence"], 0.4)
         self.assertEqual(bab["observation"]["instrument"], "babylonian")
         self.assertNotIn("jyotish", ex["profile"]["modules"])
         subj = ex["profile"]["modules"]["subject"]["values"]

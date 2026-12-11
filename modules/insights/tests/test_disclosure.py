@@ -16,7 +16,7 @@ DATE = re.compile(r"\b\d{1,2} (January|February|March|April|May|June|July|August
                   r"December) \d{4}\b")
 SPAN = re.compile(r"\b\d+[ -](day|days|month|months|year|years|minute|minutes)\b")
 # A Babylonian date ("3 Ṭebētu, year 2300 of the Seleucid Era"; docs/modules/babylonian.md, Calendar).
-BAB_DATE = re.compile(r"\b\d{1,2} (?:%s)(?: II)?(?:, year \d+ of the Seleucid Era)?" % "|".join(rules()[1]["bab_month"].values()))
+BAB_DATE = re.compile(r"\b(?:\d{1,2}, )*(?:\d{1,2} or )?\d{1,2} (?:%s)(?: II)?(?:, year \d+ of the Seleucid Era)?" % "|".join(rules()[1]["bab_month"].values()))
 
 
 def rendered(path, asof=None):

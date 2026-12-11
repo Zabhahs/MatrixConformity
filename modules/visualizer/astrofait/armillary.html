@@ -27,7 +27,7 @@
 // Frame (docs/visualizer/skybox.md section 3): +y up, east -z (behind the soul), south +x.
 // Tradition and frame come from the data: `tradition` "jyotish" (default) or "babylonian";
 // `frame_known` "full" (true horizon), "place" (horizon at a conventional noon, turning: the hour is
-// unknown) or "date" (ecliptic up, the Sun at the east point, no horizon).
+// unknown) or "date" (the zodiac laid flat, ecliptic pole up, the Sun at the east point, no horizon).
 // Jyotish colours: signs and grahas from skybox.md sections 4-5. Babylonian colours: see BAB_* below.
 // Keys: d diurnal turn, a Astrolog colours, h house lines, x aspect lines (Jyotish), p Paths of Enlil,
 // Anu and Ea, n Normal Star labels (Babylonian), t next reading (with several files); drag to orbit,
@@ -53,8 +53,11 @@ const GRAHA = { // disc, halo (lustre), size deg, ring  (skybox.md section 5)
 // Babylonian mode. Bodies: Mars is red (MUL ŠI.PA / Makrû "red star", Kasak & Veede, in
 // docs/research/babylonian-sky/horoscopes.md section 4) and Jupiter white (MUL.BABBAR "the White Star",
 // Rochberg 1998 p. 28); the research has no colour for the other bodies, so they keep the graha colours
-// above by planet. The research has no sign colours either: the twelve signs alternate two muted tones,
-// enough to show the boundaries without claiming a scheme. Labels: the god's name (sign_uncertain adds "?").
+// above by planet. The research has no sign colours either; the signs take the colour of their land (the
+// Enūma Anu Enlil month-to-land scheme, in groups of three), ruled by the Babylonian council
+// (docs/audit/babylonian-council/resolution.md 2.1). The page reads them from the data (sign_names[].colour
+// and .label_colour, which sphere.py copies from maps/skybox.json tables.babylonian_signs, the table the
+// skybox reads too). Labels: the god's name (sign_uncertain adds "?").
 // [disc, halo, size deg, label colour]
 const BAB_BODY = {
   Moon:    ["#f2f2ee", "#eef1f6", 2.8, "#eef1f6"],
@@ -65,8 +68,12 @@ const BAB_BODY = {
   Saturn:  ["#15151c", "#2e3a7a", 0.9, "#8c97cc"],
   Mars:    ["#c2261c", "#d8483c", 0.9, "#e0574a"],   // red star
 };
-const BAB_SIGN_HEX = ["#b8a782", "#8e9bb3"];         // alternating, even and odd signs
-const babSignHex = k => BAB_SIGN_HEX[k & 1];
+const babSign = k => (data.sign_names || [])[k] || {};
+const babSignHex = k => babSign(k).colour || "#8e9bb3";           // the land's colour (one table with the skybox)
+const babLabelHex = k => babSign(k).label_colour || babSignHex(k); // the land's label tint
+// The date frame (Babylonian council, resolution.md 2.3): the flat ring is seen from a higher pitch, and a body
+// whose sign is uncertain (the Moon) is drawn at reduced opacity.
+const DATE_PITCH = 0.45, PITCH = 0.22, UNCERTAIN_ALPHA = 0.45;
 const BAB_STAR = "#dfe6ff";
 let BAB = false, FRAME = "full", HAS_HZ = true;      // set from data.tradition, data.frame_known and the groups
 
@@ -158,6 +165,7 @@ function use(i) { // show reading i: tradition, frame and buffers from its data
   BAB = data.tradition === "babylonian"; FRAME = data.frame_known || "full";
   HAS_HZ = FRAME !== "date" && data.groups.some(g => g.name === "horizon");
   state.diurnal = FRAME === "place"; // the hour is unknown: the sky turns
+  state.pitch = BAB && FRAME === "date" ? DATE_PITCH : PITCH;
   labels3d = []; hoverables = [];
   build();
 }
@@ -218,8 +226,9 @@ function build() {
   for (const o of data.objects) {
     if (BAB) {
       const b = BAB_BODY[o.name]; if (!b) continue; // no Asc, MC or nodes in this tradition
-      push(o.pos, b[1], 0.9, b[2] * 3.2, 1);
-      push(o.pos, b[0], 1.0, b[2], 0);
+      const ua = o.name === "Moon" && o.sign_uncertain ? UNCERTAIN_ALPHA : 1;
+      push(o.pos, b[1], 0.9 * ua, b[2] * 3.2, 1);
+      push(o.pos, b[0], 1.0 * ua, b[2], 0);
       if (o.name === "Saturn") push(o.pos, b[1], 1.0, b[2] * 1.25, 2);
       labels3d.push({ p: o.pos, t: (o.god || o.name) + (o.sign_uncertain ? " ?" : ""), c: b[3] });
       hoverables.push({ p: o.pos, r: 12, body: o });
@@ -235,7 +244,7 @@ function build() {
     labels3d.push({ p: o.pos, t: g[0], c: g[2] });
   }
   for (let k = 0; k < 12; k++) labels3d.push(BAB
-    ? { p: eclPoint(k*30 + 15, 10.5), t: `${signName(k)} · ${signGloss(k)}`, c: babSignHex(k), small: true, sign: true }
+    ? { p: eclPoint(k*30 + 15, 10.5), t: `${signName(k)} · ${signGloss(k)}`, c: babLabelHex(k), small: true, sign: true }
     : { p: eclPoint(k*30 + 15, 10.5), t: SIGN_NAME[k], c: SIGN_HEX[k] === "#1e1e26" ? "#6a6a7a" : SIGN_HEX[k], small: true, sign: true });
   for (const l of data.labels) if (l.kind === "direction") labels3d.push({ p: l.pos, t: l.text, c: "#c8d0e0", dir: true });
   for (const l of data.labels) if (l.kind === "path") labels3d.push({ p: l.pos, t: l.text, c: "#b9b39a", small: true, path: true });
@@ -341,13 +350,22 @@ function tipText(h) {
   if (h.star) { const s = h.star;
     return `${s.name || s.id}${s.gloss ? "\n" + s.gloss : ""}\n${s.id}${s.mag != null ? ", mag " + s.mag : ""}, ${dms(s.lon)} ${signName(s.sign)} (${signGloss(s.sign)}), lat ${s.lat >= 0 ? "+" : ""}${s.lat.toFixed(1)}°`; }
   const o = h.body;
-  let t = `${o.god} (${o.name})${o.writing ? ", written " + o.writing : ""}\n${dms(o.lon)} ${signName(o.sign)} (${signGloss(o.sign)})${o.retro ? ", retrograde" : ""}`;
+  // with the time unknown (date and place frames) the position is a range over the window, in whole degrees
+  // (Babylonian council, resolution.md 2.3); with the time, degree and minute
+  const where = FRAME !== "full" && o.lon_range ? rangeText(o.lon_range) + " over the possible birth window"
+    : `${dms(o.lon)} ${signName(o.sign)} (${signGloss(o.sign)})`;
+  let t = `${o.god} (${o.name})${o.writing ? ", written " + o.writing : ""}\n${where}${o.retro ? ", retrograde" : ""}`;
   if (o.sign_uncertain) t += `\nsign uncertain: ${(o.signs || []).map(k => `${signName(k)} (${signGloss(k)})`).join(" or ")}`;
-  if (o.name === "Moon" && data.moon_range) { const mr = data.moon_range;
-    t += `\nover the possible birth window: ${dms(mr.lon_lo)} ${signName(Math.floor(mr.lon_lo / 30) % 12)} to ${dms(mr.lon_hi)} ${signName(Math.floor(mr.lon_hi / 30) % 12)}`; }
   return t;
 }
 
+const wholeDeg = lon => `${Math.floor(((lon % 360) + 360) % 360 % 30)}°`;
+function rangeText(r) { // [from, to] in the direction of motion -> "14° Pabilsag" or "12° to 14° Pabilsag" or "28° Goat-fish to 1° Great One"
+  const [a, b] = r, ka = Math.floor(((a % 360) + 360) % 360 / 30), kb = Math.floor(((b % 360) + 360) % 360 / 30);
+  const sg = k => `${signName(k)} (${signGloss(k)})`;
+  if (ka !== kb) return `${wholeDeg(a)} ${sg(ka)} to ${wholeDeg(b)} ${sg(kb)}`;
+  return wholeDeg(a) === wholeDeg(b) ? `${wholeDeg(a)} ${sg(ka)}` : `${wholeDeg(a)} to ${wholeDeg(b)} ${sg(ka)}`;
+}
 const fmtPlace = (lat, lon) => lat == null ? "" : `${Math.abs(lat).toFixed(2)}${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(2)}${lon >= 0 ? "E" : "W"}`;
 function readingsLine() { // with several readings: which one is shown, and the others
   if (readings.length < 2) return "";
@@ -362,12 +380,12 @@ function hudBody() { // built from the data only
     const when = [ch.date, ch.time, ch.tz].filter(Boolean).join(" ");
     const head = ["Babylonian sky" + (ch.name ? ": " + ch.name : ""), when, fmtPlace(ch.lat, ch.lon),
       `${data.zodiac_name || "sidereal"}${data.sid_mode != null ? " (SE mode " + data.sid_mode + ")" : ""}${data.ayanamsa_deg != null ? ", ayanamsa " + data.ayanamsa_deg.toFixed(2) + "°" : ""}`].filter(Boolean).join(" · ");
-    const fr = FRAME === "date" ? "date only: ecliptic up, Šamaš (the Sun) at the east point; no horizon, no hour, no place"
+    const fr = FRAME === "date" ? "date only: the zodiac laid flat (ecliptic pole up), Šamaš (the Sun) at the east point; no horizon, no hour, no place"
       : FRAME === "place" ? "date and place, hour unknown: the sky at local noon (a convention), turning"
       : "date, time and place: the true horizon at the birth" + (data.sun_altitude_deg != null ? `, Sun ${data.sun_altitude_deg.toFixed(1)}° ${data.sun_altitude_deg >= 0 ? "up" : "down"}` : "");
     let moon = "";
     if (data.moon_range) { const mr = data.moon_range;
-      moon = `  |  Sîn somewhere from ${dms(mr.lon_lo)} ${signName(Math.floor(mr.lon_lo / 30) % 12)} to ${dms(mr.lon_hi)} ${signName(Math.floor(mr.lon_hi / 30) % 12)}${mr.sign_uncertain ? " (sign uncertain)" : ""}`; }
+      moon = `  |  Sîn somewhere from ${wholeDeg(mr.lon_lo)} ${signName(Math.floor(mr.lon_lo / 30) % 12)} to ${wholeDeg(mr.lon_hi)} ${signName(Math.floor(mr.lon_hi / 30) % 12)}${mr.sign_uncertain ? " (sign uncertain)" : ""}`; }
     keys.push(turn, `p Paths ${state.paths ? "on" : "off"}${data.paths && data.paths.approximate ? " (±17° declination, approximate)" : ""}`,
               `n star labels ${state.starLabels ? "on" : "off"}`, `a ${state.astrolog ? "Astrolog" : "project"} colours`, "hover a body or star", "drag/wheel");
     return `${head}\n${fr}${moon}\n${keys.join("  ")}`;

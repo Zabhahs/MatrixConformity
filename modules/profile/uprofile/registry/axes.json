@@ -109,7 +109,7 @@
    "route": "14 9 10",
    "doc": "docs/modules/babylonian.md",
    "retest_interval_days": null,
-   "default_confidence": 0.35,
+   "default_confidence": 0.4,
    "half_life_days": null,
    "items_total": 3
   },

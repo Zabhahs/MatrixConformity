@@ -158,7 +158,11 @@ class Refusals(unittest.TestCase):
         self.assertEqual(g.route("jyotish.extra.ayanamsa_deg"), (14, 9, 10))
         self.assertFalse(hasattr(g, "extra"))
         self.assertFalse(any(k.startswith("extra") for k in g.keys))
-        self.assertFalse(any(".extra." in k and not k.startswith("jyotish.extra.") for k in g.keys))
+        # sample_full carries a Babylonian reading too, whose extra relays as well (Chokhmah, like Jyotish)
+        self.assertTrue(g.has("babylonian.extra.*"))
+        self.assertEqual(g.get("babylonian.extra.frame.frame_known"), "full")
+        self.assertFalse(any(".extra." in k and not k.startswith(("jyotish.extra.", "babylonian.extra."))
+                             for k in g.keys))
 
 
 class ProvenanceView(unittest.TestCase):
@@ -225,9 +229,16 @@ BABYLONIAN_ONLY = os.path.join(SAMPLES, "sample_babylonian_only.json")
 BABYLONIAN_PLACE = os.path.join(SAMPLES, "sample_babylonian_place.json")
 
 
+def without_babylonian(s):
+    s = copy.deepcopy(s)
+    s["modules"].pop("babylonian", None)
+    return s
+
+
 def full_with_babylonian():
-    """sample_full (a Jyotish reading with a lagna) plus the date-only Babylonian reading stored before it.
-    The two complement each other (implementation_plan.md D7): both are gathered."""
+    """sample_full (a Jyotish reading with a lagna) with its own full Babylonian reading replaced by the
+    date-only Babylonian reading stored before it. The two complement each other (implementation_plan.md
+    D7): both are gathered."""
     s = load(FULL)
     b = copy.deepcopy(load(BABYLONIAN_ONLY)["modules"]["babylonian"])
     b["observation"]["observed_at"] = "2026-01-01T00:00:00Z"
@@ -249,7 +260,7 @@ class Babylonian(unittest.TestCase):
         self.assertEqual(g.get("babylonian.extra.positions.Moon.signs"), ["GoatFish", "GreatOne"])
         self.assertEqual(g.route("babylonian.extra.frame.frame_known"), (14, 9, 10))
         self.assertEqual(g.measure["babylonian"]["input_level"], "date")
-        self.assertEqual(g.provenance().of("babylonian")["confidence"], 0.35)
+        self.assertEqual(g.provenance().of("babylonian")["confidence"], 0.4)
         self.assertEqual(g.unresolved, [])
         p = descend(load(BABYLONIAN_PLACE))
         self.assertEqual(p.get("babylonian.extra.frame.frame_known"), "place")
@@ -268,7 +279,7 @@ class Babylonian(unittest.TestCase):
         self.assertIn("babylonian", g.provenance().namespaces())
         self.assertFalse(any("supersed" in n for n in g.notes))
         # the Jyotish keys gather as without the Babylonian block
-        base = descend(load(FULL))
+        base = descend(without_babylonian(load(FULL)))
         jy = {k: v for k, v in g.values().items() if not k.startswith("babylonian.")}
         self.assertEqual(jy, base.values())
         self.assertEqual({k: v for k, v in g.measure.items() if k != "babylonian"}, base.measure)

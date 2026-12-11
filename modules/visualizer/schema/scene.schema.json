@@ -1072,8 +1072,10 @@
           "status": {
             "enum": [
               "sourced",
-              "proposed"
-            ]
+              "proposed",
+              "ruled"
+            ],
+            "description": "sourced, proposed, or ruled (a choice the owner delegated to a council, which ruled it; the basis names the resolution)."
           },
           "basis": {
             "type": "string"

@@ -2671,7 +2671,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 34,
+   "rule": 35,
    "status": "proposed",
    "value": 0.6
   },
@@ -2683,7 +2683,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 36,
+   "rule": 37,
    "status": "proposed",
    "value": {
     "features": {
@@ -2702,7 +2702,7 @@
    }
   },
   "familiar.clarity": {
-   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian.",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
    "inputs": [
     {
      "key": "clarity.gate.anima_animus"
@@ -2715,7 +2715,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 35,
+   "rule": 36,
    "status": "proposed",
    "value": 0.096407
   },
@@ -2727,7 +2727,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
    "value": "albedo"
   },
@@ -2751,7 +2751,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 36,
+   "rule": 37,
    "status": "proposed",
    "value": "#f4f4f0"
   },
@@ -2766,7 +2766,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 16,
+   "rule": 17,
    "status": "proposed",
    "value": 0
   },
@@ -2784,7 +2784,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 9,
+   "rule": 10,
    "status": "sourced",
    "value": "simha_yali"
   },
@@ -2813,10 +2813,9 @@
    "basis": "Per-frame rules (when starts with 'frame:') run in the renderer.",
    "inputs": [],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 37,
+   "rule": 38,
    "status": "proposed",
    "value": [
-    37,
     38,
     39,
     40,
@@ -2824,7 +2823,8 @@
     42,
     43,
     44,
-    45
+    45,
+    46
    ]
   },
   "familiar.lexicon_id": {
@@ -2838,7 +2838,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 36,
+   "rule": 37,
    "status": "proposed",
    "value": "green_lion"
   },
@@ -2885,7 +2885,7 @@
    "value": true
   },
   "familiar.resolution": {
-   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian.",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
    "inputs": [
     {
      "key": "familiar.clarity"
@@ -2895,7 +2895,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 35,
+   "rule": 36,
    "status": "proposed",
    "value": 0.231946
   },
@@ -2907,7 +2907,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 25,
+   "rule": 26,
    "status": "sourced",
    "value": "compensate"
   },
@@ -2928,7 +2928,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 28,
+   "rule": 29,
    "status": "proposed",
    "value": 0.68
   },
@@ -2999,7 +2999,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 16,
+   "rule": 17,
    "status": "proposed",
    "value": 0.0
   },
@@ -3046,7 +3046,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 36,
+   "rule": 37,
    "status": "proposed",
    "value": "lion"
   },
@@ -3088,12 +3088,12 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 46,
+   "rule": 47,
    "status": "proposed",
    "value": "jyotish"
   },
   "familiar.triangle_budget": {
-   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian.",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
    "inputs": [
     {
      "key": "familiar"
@@ -3106,12 +3106,12 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 35,
+   "rule": 36,
    "status": "proposed",
    "value": 72
   },
   "familiar.visibility": {
-   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian.",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
    "inputs": [
     {
      "key": "clarity.gate.anima_animus"
@@ -3120,11 +3120,14 @@
      "key": "familiar.clarity"
     },
     {
+     "key": "familiar.tier"
+    },
+    {
      "key": "familiar.present"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 35,
+   "rule": 36,
    "status": "proposed",
    "value": 0.096407
   },
@@ -9799,7 +9802,6 @@
    ]
   },
   "frame_rules": [
-   37,
    38,
    39,
    40,
@@ -9807,7 +9809,8 @@
    42,
    43,
    44,
-   45
+   45,
+   46
   ],
   "gaze": "soul",
   "habitat": "ground",
@@ -10160,12 +10163,12 @@
   "vessel": null
  },
  "maps": {
-  "modules/visualizer/maps/clarity.json": "4cd00c01878b941ca85e736aa360734cc32a0a319b120cc13b0dcecf4d776cfa",
-  "modules/visualizer/maps/familiar.json": "54e1119ed02cd4bc8c82f55729ec777cc5c50cb56c973e31754c12ee4ffb780a",
+  "modules/visualizer/maps/clarity.json": "c876ff55b44ed6599a10e943f821a2fbd4d98d5f70ed2863a3b31b01b528d334",
+  "modules/visualizer/maps/familiar.json": "c1a5b15da4958b4f2d95fccfbeab2d62e8fe76f158d93c14de9973f8a8f72e61",
   "modules/visualizer/maps/forms.json": "2afc71b0f930661d24cf0cd21677f3f374498abbfaf0778979e7ac5529f414de",
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
   "modules/visualizer/maps/motion.json": "901bce524853ce2df52120b8aac27ab3e37fac69355c1edbd01e8597681f336e",
-  "modules/visualizer/maps/skybox.json": "8fdf6fb57727616fe3604482bb62fd82b3d406eaf3cc0e2a020b87b847b0066c",
+  "modules/visualizer/maps/skybox.json": "4d2cf4cd345c497860e50974ee8afecbc3bae0f9d3d74eb4ebfe33a99c1f8eaf",
   "modules/visualizer/maps/style.json": "e3a0f52d065b2ac01e98226bb3f2bfc91c96cba606f1bee0d3a99310554569e2"
  },
  "metal": {

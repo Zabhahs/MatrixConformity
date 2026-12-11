@@ -419,8 +419,11 @@ Sati layer. The key light is the neutral one of section 9.
 | `frame_known` | `sky.frame.*` | `conventional` | `below_horizon_dim` | Rule | Status |
 |---|---|---|---|---|---|
 | `full` | `asc_lon`, `culmination_alt`, `asc_azimuth` from `ramc_deg`, `obliquity_deg`, `lat` and `zodiac.ayanamsa_deg` (`resolver/jy.py` `horizon_frame`, the same geometry as `modules/jyotish/jyotish.py` `frame()`); `mirror_x` false | false | 0.35 | 44 | sourced |
-| `place` | as `full`, with `ramc_deg` the engine's conventional local noon, or the Sun's right ascension when it is null | true | 0.35 | 45 | proposed |
-| `date` | `asc_lon` = the Sun's longitude (the Sun at the east point); `culmination_alt` = `clamp(90 - 32.54, 20, 80)` = 57.46, the mean frame of section 3 at Babylon's latitude, where the engine computes the calendar | true | 1.0 (no horizon) | 46 | proposed |
+| `place` | as `full`, with `ramc_deg` the engine's conventional local noon, or the Sun's right ascension when it is null | true | 1.0 (the sky does not turn, so the noon horizon cannot say what is below it at the birth) | 45 | ruled (dimming) |
+| `date` | `asc_lon` = the Sun's longitude (the Sun at the east point); `culmination_alt` = `clamp(90 - 32.54, 20, 80)` = 57.46, the mean frame of section 3 at Babylon's latitude, where the engine computes the calendar | true | 1.0 (no horizon) | 46 | ruled |
+
+The `date` frame and the `place` frame's dimming 1.0 are ruled by the Babylonian council
+(`docs/audit/babylonian-council/resolution.md` §2.3).
 
 The east point is a frame reference, not an ascendant. `sky.day_birth` is set only for `full`
 (rule 53); a conventional frame keeps the night dome.
@@ -443,9 +446,16 @@ the disc at reduced opacity.
 
 **Band** (rule 50): twelve equal 30-degree segments from 0° of the Babylonian sidereal zodiac
 (Britton 2010, SE mode 38), coloured from `tables.babylonian_signs` (key, Akkadian writing,
-MUL.APIN constellation, gloss, colour). No sign colours are attested, so the twelve hues are
-evenly spaced (proposed). `sign_opacity` is 0.22 for `babylonian.sun_sign`, 0.18 for the Moon's
-sign (0.13 for each of its two signs when uncertain), 0.08 otherwise. The equinox marker is
+MUL.APIN constellation, gloss, land, colour, label_colour). No sign colours are attested; the signs
+take the colour of their land in the Enūma Anu Enlil month-to-land scheme the engine uses for
+eclipses (`modules/babylonian/data/lands.json`), in groups of three: Akkad (HiredMan, Lion, Pabilsag)
+`#d9a441`, Elam (Stars, Furrow, GoatFish) `#6a90d4`, Amurru (Twins, Scales, GreatOne) `#e3d6b8`,
+Subartu (Crab, Scorpion, Tails) `#b9714f`; neighbouring signs always belong to different lands. The
+armillary reads the same table (`label_colour` for its labels). `sign_opacity` is 0.22 for
+`babylonian.sun_sign`, 0.18 for the Moon's sign (0.13 for each of its two signs when uncertain),
+0.08 otherwise, and is the band's fill weight: the renderer fills each segment with colour ×
+`sign_opacity`, so the Sun's and the Moon's signs stand out. The colours and the fill weight are
+ruled by the Babylonian council (`docs/audit/babylonian-council/resolution.md` §2.1). The equinox marker is
 `(360 - zodiac.ayanamsa_deg) mod 360` (rule 52). The star seed hashes
 `babylonian.extra.reading_utc`.
 

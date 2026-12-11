@@ -253,7 +253,29 @@
      "day": 3,
      "se_year": 2300,
      "day_starts": "sunset",
-     "computed_at": "birthplace"
+     "computed_at": "birthplace",
+     "day_uncertain": true,
+     "day_range": [
+      3,
+      4
+     ],
+     "month_uncertain": false,
+     "dates": [
+      {
+       "month": "Tebetu",
+       "month_index": 10,
+       "intercalary": false,
+       "day": 3,
+       "se_year": 2300
+      },
+      {
+       "month": "Tebetu",
+       "month_index": 10,
+       "intercalary": false,
+       "day": 4,
+       "se_year": 2300
+      }
+     ]
     },
     "lunar_three": {
      "prev_month_days": 29,

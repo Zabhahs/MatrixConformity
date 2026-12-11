@@ -200,6 +200,15 @@ With Jyotish but no Anima / Animus data there is no figure to give a sex. The fa
 vahana of the janma nakshatra's lord, unsexed, at stage 1, faint (visibility 0.25 × local
 clarity of Jyotish): the creature waiting to be claimed.
 
+When the Babylonian reading leads instead (`clarity.babylonian > clarity.jyotish`, always so
+without a Jyotish chart) and there is no Anima / Animus data, rule 9 gives the Babylonian
+counterpart: the creature of the Moon's Babylonian sign, or of the Sun's when the Moon's sign is
+uncertain over the window, or the first sign of the range when that one is uncertain too
+(`babylonian_unit(..., true)`); unsexed, at stage 1, faint (visibility 0.25 × local clarity of
+Babylonian), with no period lord (the horoscopes have no dasha; rules 27-28 skip the tier). The
+sign creatures carry no sex, so when the figure arrives rule 6 claims the same creature. Ruled by
+the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d).
+
 ### 4.4 When a fantastic creature is chosen
 
 1. **Stage 4.** The fantastic form is the stage-4 construction; its weight is the figure's stage-4
@@ -247,7 +256,7 @@ turns toward the lord's place on the dome at dasha boundaries.
    (animus); compensatory → the 7th point; present sex → the lagna; classical or none → the janma
    nakshatra.
 2. That nakshatra's yoni is the species; the figure is the sex (anima female, animus male); with no
-   routing the janma lord's vahana, unsexed.
+   routing the janma lord's vahana, unsexed (with the Babylonian reading leading, its sign creature).
 3. The stage-4 share brings in the fantastic form; a point in Makara adds the makara's tail; the
    soul's colour stage is the coat.
 4. Without a reliable nakshatra the sign figure; when the Babylonian reading has the higher fidelity
@@ -327,35 +336,41 @@ Jyotish on a tie (`clarity.jyotish >= clarity.babylonian`; implementation_plan.m
 and the Babylonian reading leading (always so without a Jyotish chart), rule 6 takes the creature
 from the Babylonian sign (implementation_plan.md D4), ahead of the Western fallback; the Western
 tier stays for a birth date with neither reading. With full data Jyotish leads and the Jyotish tiers
-apply (rules 2-4, 8).
+apply (rules 2-4, 8). Without the figure, rule 9 (section 4.3) takes the same creature, unsexed
+and faint.
 
 - **Unit.** The Moon's Babylonian sign (`babylonian.positions.Moon`, kind `babylonian_moon`) when
   `babylonian.moon_sign_uncertain` is false; otherwise the Sun's (`babylonian_sun`). The horoscopes
   always give the Moon's sign (Rochberg 1998 p. 39); on a date-only reading it changes within the
-  day on about 44% of days (docs/research/babylonian-sky/horoscopes.md 6 (a)).
+  50-hour window on about 92% of dates, and within the civil day on about 44% when a zone or a place
+  is known (docs/research/babylonian-sky/horoscopes.md 6 (a); docs/audit/babylonian-council/measurement.md
+  2.2).
 - **Candidates.** The Babylonian signs overlapped by the body's `lon_range`
   (`babylonian.extra.positions.<Body>.lon_range`), weighted by share.
 - **Fantastic form.** `tables.creatures.<species>.fantastic_form.babylonian`; null where the
   tradition gives none, and the creature then stays itself at stage 4.
-- **Not used.** Yoni sex (concord is 1), the dasha-lord bond (rules 26-27), the rashi habitat.
-- **Clarity.** `0.5 × (local(anima_animus) + local(babylonian))`.
+- **Not used.** Yoni sex (concord is 1), the dasha-lord bond (rules 27-28), the rashi habitat.
+- **Clarity.** `0.5 × (local(anima_animus) + local(babylonian))`; without the figure (rule 9)
+  `0.25 × local(babylonian)`.
 
 | Sign | From | Constellation | Figure | Creature | Fantastic form | Basis | Status |
 |---|---|---|---|---|---|---|---|
-| HiredMan | 0 | LÚ.ḪUN.GÁ | the Hired Man, a farm labourer | `ram` | none | The Babylonian figure is a man, the hired labourer (ḪUN 'The Hireling'); no animal of his is attested. The ram is the later Greek figure on the same stars, kept so the familiar is a creature. | proposed |
+| HiredMan | 0 | LÚ.ḪUN.GÁ | the Hired Man, a farm labourer | `ram` | none | The Babylonian figure is a man, the hired labourer (ḪUN 'The Hireling'); no animal of his is attested. The ram is the later Greek figure on the same stars, kept so the familiar is a creature. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2). | ruled |
 | Stars | 30 | MUL.MUL / GU4.AN.NA | the Stars (the Pleiades); the Bull of Heaven | `cow` | `winged_bull` | The sign is written GU4.AN 'Bull of Heaven' as well as MUL.MUL 'The Stars'; a nativity omen reads 'born in Taurus, the Bull of Heaven (is) Great Anu of heaven' (BM 32224). The bull of tables.creatures.cow. | sourced |
-| Twins | 60 | MAŠ.TAB.BA.GAL.GAL | the Great Twins | `lion` | none | The Great Twins are a pair of gods, Lugal-irra and Meslamta-ea, both names of Nergal, whose emblem is the lion-headed standard; no animal of the Twins themselves is attested. | proposed |
+| Twins | 60 | MAŠ.TAB.BA.GAL.GAL | the Great Twins | `lion` | none | The Great Twins are a pair of gods, Lugal-irra and Meslamta-ea, both names of Nergal, whose emblem is the lion-headed standard; no animal of the Twins themselves is attested. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2). | ruled |
 | Crab | 90 | AL.LUL | the Crab | `crab` | none | ALLA 'The Crab'. | sourced |
 | Lion | 120 | UR.GU.LA | the Lion | `lion` | none | UR.A 'The Lion'. | sourced |
-| Furrow | 150 | AB.SÍN | the Furrow: the barley ear held by the goddess Šala | `crow` | none | The figure is a goddess (Šala) holding an ear of barley; she has no animal of her own. The Raven (UGA.MUŠEN), the star of Adad, Šala's consort, stands beside the Furrow in MUL.APIN. | proposed |
-| Scales | 180 | ZI.BA.AN.NA | the Scales | `scorpion` | none | The Scales are an object, not a creature. The same stars are called the Pincer of the Scorpion in Text 1 (Rochberg 1998 p. 57), so the scorpion stands for them. | proposed |
+| Furrow | 150 | AB.SÍN | the Furrow: the barley ear held by the goddess Šala | `crow` | none | The figure is a goddess (Šala) holding an ear of barley; she has no animal of her own. The Raven (UGA.MUŠEN), the star of Adad, Šala's consort, stands beside the Furrow in MUL.APIN. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2). | ruled |
+| Scales | 180 | ZI.BA.AN.NA | the Scales | `scorpion` | none | The Scales are an object, not a creature. The same stars are called the Pincer of the Scorpion in Text 1 (Rochberg 1998 p. 57), so the scorpion stands for them. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2). | ruled |
 | Scorpion | 210 | GÍR.TAB | the Scorpion | `scorpion` | none | GÍR.TAB 'The Scorpion'. The scorpion-man (girtablullû) is not in tables.creatures, so the scorpion has no Babylonian fantastic form here. | sourced |
-| Pabilsag | 240 | PA.BIL.SAG | Pabilsag, the archer | `horse` | `centaur` | Pabilsag is drawn as a winged centaur archer; the horse is its animal half and the centaur its fantastic form. | proposed |
+| Pabilsag | 240 | PA.BIL.SAG | Pabilsag, the archer | `horse` | `centaur` | Pabilsag is drawn as a winged centaur archer; the horse is its animal half and the centaur its fantastic form. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2). | ruled |
 | GoatFish | 270 | SUḪUR.MÁŠ | the Goat-fish (suḫurmāšu) | `goat` | `sea_goat` | MÁŠ 'The Goat-fish': the goat whose fantastic form is the sea-goat. | sourced |
-| GreatOne | 300 | GU.LA | the Great One: Gula with her dog | `dog` | none | GU 'The Great One' is read as the goddess Gula, whose animal is the dog; the reading of the constellation as Gula is the scholarly identification. | proposed |
-| Tails | 330 | KUN.MEŠ | the Tails: the cords of the Swallow and Anunītu | `fish` | none | The Tails join the Swallow (SIM.MAḪ; 'the Swallow's Ribbon' among the Normal Stars) and the goddess Anunītu. The swallow is not in tables.creatures, so the fish of the later figure stands for the sign. | proposed |
+| GreatOne | 300 | GU.LA | the Great One: Ea, the Giant (GU.LA, 'Giant, Ea', MUL.APIN I ii 20) | `fish` | none | MUL.APIN I ii 20 reads mul GU.LA dÉ-a 'Giant, Ea'; GU.LA is not the goddess Gula, whose constellation is the She-goat. Ea, god of the Apsû, is drawn with streams of water and fish flowing from his shoulders, so the fish of Ea's streams stands for the sign (his emblem beast, the goat-fish, is already the GoatFish sign's). Ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2; docs/audit/babylonian-council/assyriology.md 2): the dog rested on reading GU.LA as Gula. | ruled |
+| Tails | 330 | KUN.MEŠ | the Tails: the cords of the Swallow and Anunītu | `fish` | none | The Tails join the Swallow (SIM.MAḪ; 'the Swallow's Ribbon' among the Normal Stars) and the goddess Anunītu. The swallow is not in tables.creatures, so the fish of the later figure stands for the sign. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2). | ruled |
 
-Sources per row: `tables.babylonian.<sign>.sources` (horoscopes.md 3.1, Rochberg 1998 p. 29; MUL.APIN).
+Sources per row: `tables.babylonian.<sign>.sources` (horoscopes.md 3.1, Rochberg 1998 p. 29; MUL.APIN;
+for GreatOne, assyriology.md 2). The creatures were ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2,
+rulings.json `familiar_creatures`); the fantastic forms per sign are open.
 
 ---
 
@@ -762,6 +777,10 @@ down at its feet.
 | `familiar.triangle_budget` | 352 |
 | `familiar.colour` | #f4f4f0 (albedo coat) |
 
+Values for `sample_full.json` without its Babylonian reading. With it (the full Babylonian reading
+beside Jyotish, which still leads) the creature is the same; the higher total raises the curve, so
+`familiar.clarity` is 0.873 and `familiar.visibility` 0.911.
+
 **Date only, same birth date** (place known, no time):
 
 - Classical (janma nakshatra): Shatabhisha (horse, female) 0.94, PurvaBhadrapada (lion, male) 0.06. A mare with a 6% flicker of a lioness.
@@ -795,6 +814,7 @@ animus reads Jupiter in Ardra 2 (Mithuna), the female dog: A male dog (Jupiter i
 | `jyotish.observation.birth_time_uncertainty_min` | `familiar.candidates`, `familiar.tier` | window = speed x u; >2 nakshatras → rashi; unstable sign → western | proposed | clarity.json sky jitter speeds (0.2507 and 0.00915 deg/min) |
 | unit sign | `familiar.species` (rashi tier) | sign figure; human signs → lord's vahana | sourced / proposed | Brihat Jataka 1.5; BPHS ch. 4 |
 | `jyotish.janma_nakshatra` without anima_animus | `familiar.species` (vahana tier) | vahana of the nakshatra lord, unsexed, stage 1, visibility 0.25 x local(jyotish) | proposed | vahana table (Navagraha iconography, recall) |
+| `babylonian.positions.Moon` / `.Sun` without anima_animus, Babylonian leading | `familiar.species` (babylonian tier, rule 9) | Moon's sign creature (else Sun's; first sign when uncertain), unsexed, stage 1, visibility 0.25 x local(babylonian), no lord | ruled | Babylonian council, docs/audit/babylonian-council/resolution.md 2.2 |
 | `subject.birth.date` without Jyotish | `familiar.species` (western tier) | tropical Sun sign creature | sourced / proposed | Hyginus II; tetramorph; Physiologus; Pernety (recall) |
 | anima_animus without birth date | `familiar.species` (lexicon tier) | colour birds (anima), lion green → red → winged (animus), griffin (both), by dominant stage | proposed | lexicon caput_corvi, cauda_pavonis, phoenix, green_lion, cw_flying_lion, dante_griffin |
 | `familiar.species` | `familiar.fantastic_form` | tables.creatures.*.fantastic_form by tradition (and sex for the cow) | sourced | MBH (Uchchaihshravas, Airavata, Surabhi, Garuda), RV 10.14 (Yama's dogs), Ramayana, temple vyala, etc. (recall) |

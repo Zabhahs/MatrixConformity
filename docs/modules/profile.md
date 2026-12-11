@@ -76,7 +76,7 @@ A module's station and route are read from `modules/structure/tree.json` (`rulin
 |---|---|---|---|---|---|---|
 | `subject` | Keter | 4 9 10 | family `subject.*` | | | |
 | `jyotish` | Chokhmah | 14 9 10 | 19 | sources | 1 − 0.6 · min(1, u / 120); 0.925 at u = 15 | none |
-| `babylonian` | Chokhmah | 14 9 10 | 22 | | the engine's, by input level: 0.35 date, 0.45 date and place, 0.55 full (proposed) | none |
+| `babylonian` | Chokhmah | 14 9 10 | 22 | | the engine's, by input level: 0.40 date, 0.45 date and place, 0.55 full (ruled by the Babylonian council, `docs/audit/babylonian-council/resolution.md`) | none |
 | `pas` | Binah | 16 9 10 | 16 | 180 | 0.80 | 3650 |
 | `consistency` | Da'at | 4 9 10 | 14 | | (supplied by the check) | |
 | `clarity` | Da'at | 4 9 10 | family `clarity.*` (resolver not built) | | | |

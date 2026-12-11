@@ -12,7 +12,8 @@ The input is the JSON of either engine:
 The output has the shape armillary.html reads (vertices, groups, objects[].pos, ecliptic {pole, lon0, lon90},
 labels, colours, celestial_pole, align_yaw_deg), the same as dw2json.py writes from an Astrolog wireframe,
 plus tradition, frame_known, sid_mode, ayanamsa_deg, objects[].{god, lon, lat, sign, sign_uncertain},
-moon_range, normal_stars, paths, sign_names and the equator.
+moon_range, normal_stars, paths, sign_names (Babylonian: with each sign's land, colour and label_colour, from
+maps/skybox.json tables.babylonian_signs) and the equator.
 
 Frame (docs/visualizer/skybox.md section 3): unit sphere, +y up, east -z, south +x, west +z.
   full   date, time and place: the true horizon frame from the RAMC, the latitude and the obliquity.
@@ -38,6 +39,13 @@ BAB_SIGNS = [("HiredMan", "LÚ.ḪUN.GÁ", "Hireling"), ("Stars", "MUL.MUL", "St
              ("Scales", "ZI.BA.AN.NA", "Scales"), ("Scorpion", "GÍR.TAB", "Scorpion"),
              ("Pabilsag", "PA.BIL.SAG", "Pabilsag"), ("GoatFish", "SUḪUR.MÁŠ", "Goat-fish"),
              ("GreatOne", "GU.LA", "Great One"), ("Tails", "KUN.MEŠ", "Tails")]
+# Sign colours by land (Babylonian council, docs/audit/babylonian-council/resolution.md 2.1): one table for the
+# skybox and the armillary, maps/skybox.json tables.babylonian_signs (land, colour, label_colour), read by
+# colour_table below. This copy (land: signs, skybox colour, armillary label tint) is the fallback.
+BAB_LANDS = {"Akkad": (("HiredMan", "Lion", "Pabilsag"), "#d9a441", "#e2bb70"),
+             "Elam": (("Stars", "Furrow", "GoatFish"), "#6a90d4", "#8facdf"),
+             "Amurru": (("Twins", "Scales", "GreatOne"), "#e3d6b8", "#eae0ca"),
+             "Subartu": (("Crab", "Scorpion", "Tails"), "#b9714f", "#ca947b")}
 BAB_ORDER = ["Moon", "Sun", "Jupiter", "Venus", "Mercury", "Saturn", "Mars"]  # the horoscopes' order (4.1)
 GODS = {"Moon": "Sîn", "Sun": "Šamaš", "Jupiter": "Marduk", "Venus": "Ištar", "Mercury": "Nabû",
         "Saturn": "Ninurta", "Mars": "Nergal"}
@@ -196,6 +204,21 @@ def sign_table():
     return rows, None
 
 
+def colour_table():
+    """Per sign key: (land, colour, label_colour) from maps/skybox.json tables.babylonian_signs, else BAB_LANDS."""
+    fallback = {k: (land, c, lc) for land, (keys, c, lc) in BAB_LANDS.items() for k in keys}
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "maps", "skybox.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            rows = json.load(f)["tables"]["babylonian_signs"]["rows"]
+        found = {r["key"]: (r["land"], r["colour"], r["label_colour"]) for r in rows}
+        if all(k in found for k in fallback):
+            return found
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return fallback
+
+
 def sign_index(v):
     if isinstance(v, int):
         return v
@@ -305,6 +328,10 @@ def build(E):
                              "pos": rnd(sph.ecl(s["lon"], s["lat"]))})
 
     sign_names = sign_table()[0] if bab else [{"key": n, "akk": None, "gloss": n} for n in SIGNS]
+    if bab:
+        cols = colour_table()
+        sign_names = [dict(row, land=cols[row["key"]][0], colour=cols[row["key"]][1], label_colour=cols[row["key"]][2])
+                      for row in sign_names]
     for k in range(12):
         lab = {"kind": "sign", "text": sign_names[k]["akk"] if bab else SIGNS[k], "index": k,
                "pos": rnd(sph.ecl(k * 30 + 15, 10.5))}

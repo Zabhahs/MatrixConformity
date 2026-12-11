@@ -206,7 +206,8 @@ Functions for the subject's text: `agree(k)` (QCAE: the response label nearest t
 `feed_names(state)`, `div_text(divergences)`, `freq(per_week)`, `count_words(n)`,
 `best_exam_name()`, `and_list(list)` ("a, b and c"). Babylonian (section 11.5): `bab_sky()` (the
 seven bodies by god and sign, in the horoscopes' order), `bab_hidden()` (the planets invisible at
-the birth), `bab_month()`, `bab_date()` ("3 Ṭebētu, year 2300 of the Seleucid Era"),
+the birth), `bab_month()`, `bab_date()` ("3 Ṭebētu, year 2300 of the Seleucid Era"; without a time
+the window's days, "2, 3 or 4 Ṭebētu, …", from `calendar.dates`),
 `bab_eclipse()` (the birth-month eclipse with its Babylonian and civil dates), `bab_omen_lines(family)`
 (the family's omens quoted whole from `bab_omen`).
 
@@ -331,7 +332,8 @@ How the insights layer carries it out:
   "past the point the instrument treats as significant", "stands out most", "noticeably".
 - **Timing is exact**: dates, time periods, the dasha, antardasha and pratyantardasha lords with
   their start and end dates, Sade Sati phases with their dates, and the time left ("ends on 1 May
-  2027, in 2 months"). A Babylonian date is a date ("3 Ṭebētu, year 2300 of the Seleucid Era";
+  2027, in 2 months"). A Babylonian date is a date ("3 Ṭebētu, year 2300 of the Seleucid Era", or the
+  window's days, "2, 3 or 4 Ṭebētu";
   `bab_date()`, `bab_eclipse()`).
 - **A threshold may be named with its number** where the insight is about crossing it and that
   matters to the reading, above all where it ties to another module's result ("your Social

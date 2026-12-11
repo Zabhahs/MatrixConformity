@@ -99,6 +99,16 @@ def label_at_babylon(jd, sunset_jd):
     return dayno(jd, BABYLON[1]) + (1 if jd >= sunset_jd else 0)
 
 
+def label_of(jd, sunsets, lon):
+    """Label of the Babylonian day containing the instant jd at longitude lon (east positive): the civil
+    date (local mean time) of the first sunset after jd, given the sunsets around it; None when none
+    follows jd within the list (or it is more than two days away, as in a polar night)."""
+    after = [s for s in sunsets if s > jd]
+    if not after or min(after) - jd > 2:
+        return None
+    return dayno(min(after), lon)
+
+
 def lunar_three(table, m):
     """Lunar Three of month m (Rochberg 1998, p. 39): length of the previous month (29 or 30), the day of
     na (first moonset after sunrise, mid-month) and the day of KUR (last visible crescent)."""

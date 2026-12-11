@@ -16,8 +16,8 @@ def come_forth(ctx, body):
 
 def applies(c, ctx):
     t = c["type"]
-    if t == "moon_come_forth":   # the Moon's first crescent: day 1 of the month
-        return ctx["calendar"]["day"] == 1
+    if t == "moon_come_forth":   # the Moon's first crescent: day 1 of the month, over the whole window
+        return all(d["day"] == 1 for d in ctx["calendar"].get("dates") or [ctx["calendar"]])
     if t == "sun_come_forth":    # the Sun is up: a daytime birth (known only with the time)
         return bool(ctx["watch"]) and ctx["watch"]["part"] == "day"
     if t == "come_forth":
@@ -26,8 +26,8 @@ def applies(c, ctx):
         return come_forth(ctx, c["body"]) and ctx["visibility"][c["set"]]["status"] == "invisible"
     if t == "place":             # MLC 2190: every body's place is read
         return True
-    if t == "moon_latitude_rising":
-        return ctx["moon_lat"] >= 0 and ctx["moon_lat_speed"] > 0
+    if t == "moon_latitude_rising":  # at the reading and at both ends of the window
+        return all(lat >= 0 and speed > 0 for lat, speed in ctx["moon_lat"])
     if t == "sign":
         p = ctx["positions"][c["body"]]
         return not p["sign_uncertain"] and p["sign"] == c["sign"]

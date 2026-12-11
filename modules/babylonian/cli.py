@@ -94,7 +94,9 @@ def main(argv=None):
             json.dump(r, f, indent=1, ensure_ascii=False)
     cal = r["calendar"]
     print(f"{r['name']} {r['birth']['date']} | {r['input_level']} | {r['zodiac']['name']}, ayanamsa {r['zodiac']['ayanamsa_deg']}")
-    print(f" S.E. {cal['se_year']} {cal['month']}{' II' if cal['intercalary'] else ''} {cal['day']} (day from sunset, {cal['computed_at']})")
+    md = lambda c: f"{c['month']}{' II' if c['intercalary'] else ''} {c['day']}"
+    print(f" S.E. {cal['se_year']} {md(cal)} (day from sunset, {cal['computed_at']})"
+          + (f"  (window: {' -> '.join(md(d) for d in cal['dates'])})" if cal.get("day_uncertain") else ""))
     for n, p in r["positions"].items():
         print(f"  {n.ljust(8)} {p['sign'].ljust(9)} {p['deg']:7.3f}{' R' if p['retro'] else ''}"
               + (f"  (window: {' -> '.join(p['signs'])})" if p["sign_uncertain"] else ""))

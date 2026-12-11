@@ -806,7 +806,7 @@
     "familiar.yoni_sex": null
    },
    "status": "proposed",
-   "basis": "When the Babylonian reading has the higher fidelity of the two birth-chart readings (always so without a Jyotish chart) it gives the creature, ahead of the tropical Sun sign (implementation_plan.md D4, D7): the figure of the Babylonian sign of the Moon, whose sign the horoscopes always give (Rochberg 1998 p. 39), or of the Sun when the Moon's sign is uncertain over the day (babylonian.moon_sign_uncertain; docs/research/babylonian-sky/horoscopes.md 6 (a)). The sign figures and their creatures are tables.babylonian; the Babylonian fantastic forms are tables.creatures.*.fantastic_form.babylonian. There are no dasha lords, so rules 26-27 do not bond.",
+   "basis": "When the Babylonian reading has the higher fidelity of the two birth-chart readings (always so without a Jyotish chart) it gives the creature, ahead of the tropical Sun sign (implementation_plan.md D4, D7): the figure of the Babylonian sign of the Moon, whose sign the horoscopes always give (Rochberg 1998 p. 39), or of the Sun when the Moon's sign is uncertain over the day (babylonian.moon_sign_uncertain; docs/research/babylonian-sky/horoscopes.md 6 (a)). The sign figures and their creatures are tables.babylonian; the Babylonian fantastic forms are tables.creatures.*.fantastic_form.babylonian. There are no dasha lords, so rules 27-28 do not bond (they skip the babylonian tier).",
    "ref": "select.babylonian"
   },
   {
@@ -840,6 +840,31 @@
    "status": "proposed",
    "basis": "With no routing there is no sex to give the yoni, so the familiar is the unsexed mount (vahana) of the janma nakshatra's lord, rough and faint: the creature waiting to be claimed.",
    "ref": "select.vahana"
+  },
+  {
+   "when": "not clarity.gate.anima_animus and clarity.gate.babylonian and clarity.babylonian > clarity.jyotish",
+   "set": {
+    "familiar.present": true,
+    "familiar.tier": "babylonian",
+    "familiar.mode": "single",
+    "familiar.figure": "none",
+    "familiar.unit": "babylonian_unit(babylonian.positions.Moon, babylonian.positions.Sun, babylonian.moon_sign_uncertain, true)",
+    "familiar.species": "tables.babylonian[familiar.unit.sign].creature",
+    "familiar.sex": "none",
+    "familiar.fantastic_form": "fantastic_of(familiar.species, 'babylonian', 'none')",
+    "familiar.candidates": "babylonian_candidates(familiar.unit)",
+    "familiar.yoni_sex": null,
+    "familiar.stage_spread": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "familiar.visibility": "0.25 * local('babylonian')"
+   },
+   "status": "ruled",
+   "basis": "The Babylonian counterpart of rule 8, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, item 2d; rulings.json familiar_without_anima_animus): when the Babylonian reading leads (always so without a Jyotish chart) and there is no Anima/Animus data, the familiar is the creature of the Moon's Babylonian sign, else the Sun's (the Moon's sign uncertain over the window), the first sign of the range when that one is uncertain too; unsexed, stage 1, faint (visibility 0.25 x local('babylonian')): the creature waiting to be claimed. The sign creatures carry no sex, so when the figure arrives (rule 6) the same creature is claimed. No period lord: the horoscopes have no dasha (rules 27-28 skip this tier).",
+   "ref": "select.babylonian_unrouted"
   },
   {
    "when": "familiar.tier in ['yoni', 'rashi', 'vahana']",
@@ -1006,17 +1031,17 @@
    "ref": "response.compensate"
   },
   {
-   "when": "familiar.species in tables.vahana_species[jyotish.mahadasha]",
+   "when": "familiar.tier != 'babylonian' and familiar.species in tables.vahana_species[jyotish.mahadasha]",
    "set": {
     "familiar.lord": "jyotish.mahadasha",
     "familiar.lord_bond": 1
    },
    "status": "proposed",
-   "basis": "The creature is the running mahadasha lord's mount: it carries the lord's glow (sky.graha.<lord>.glow_colour) on its rim and turns toward the lord's place on the dome at dasha boundaries.",
+   "basis": "The creature is the running mahadasha lord's mount: it carries the lord's glow (sky.graha.<lord>.glow_colour) on its rim and turns toward the lord's place on the dome at dasha boundaries. Not in the babylonian tier: the horoscopes have no periods (Babylonian council, docs/audit/babylonian-council/resolution.md 2.2).",
    "ref": "lord.md"
   },
   {
-   "when": "familiar.lord_bond == 0 and familiar.species in tables.vahana_species[jyotish.antardasha]",
+   "when": "familiar.tier != 'babylonian' and familiar.lord_bond == 0 and familiar.species in tables.vahana_species[jyotish.antardasha]",
    "set": {
     "familiar.lord": "jyotish.antardasha",
     "familiar.lord_bond": 0.5
@@ -1097,13 +1122,13 @@
   {
    "when": "familiar.present",
    "set": {
-    "familiar.clarity": "clarity.gate.anima_animus ? 0.5 * (local('anima_animus') + (familiar.tier == 'babylonian' ? local('babylonian') : local('jyotish'))) : 0.25 * local('jyotish')",
+    "familiar.clarity": "clarity.gate.anima_animus ? 0.5 * (local('anima_animus') + (familiar.tier == 'babylonian' ? local('babylonian') : local('jyotish'))) : 0.25 * (familiar.tier == 'babylonian' ? local('babylonian') : local('jyotish'))",
     "familiar.resolution": "0.15 + 0.85 * familiar.clarity",
-    "familiar.visibility": "clarity.gate.anima_animus ? 0.3 + 0.7 * familiar.clarity : 0.25 * local('jyotish')",
+    "familiar.visibility": "clarity.gate.anima_animus ? 0.3 + 0.7 * familiar.clarity : 0.25 * (familiar.tier == 'babylonian' ? local('babylonian') : local('jyotish'))",
     "familiar.triangle_budget": "round(mesh_triangles(familiar) * tables.lod_factor[clarity.geometry_lod - 1])"
    },
    "status": "proposed",
-   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian.",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
    "ref": "clarity"
   },
   {
@@ -5566,7 +5591,7 @@
    "mesh_triangles(f)": "tables.creatures[species].triangle_budget if 1 - fantastic >= 0.1, plus tables.creatures[fantastic_form].triangle_budget if fantastic >= 0.1, plus 8 for a makara hybrid (tail fan) and 8 for the element mark; for pair and shifting modes the second creature's mesh is added.",
    "has_wings(id)": "the creature's features include 'wing'.",
    "babylonian_candidates(unit)": "The Babylonian signs overlapped by unit.lon_range, each weighted by its share of it; one entry when the range lies in one sign or is absent.",
-   "babylonian_unit(moon, sun, moon_uncertain)": "The Babylonian Moon {kind babylonian_moon, lon, sign, sign_deg, lon_range} from moon (babylonian.positions.Moon) when moon_uncertain (babylonian.moon_sign_uncertain) is false; else sun (kind babylonian_sun). lon_range is babylonian.extra.positions.<Body>.lon_range, the span over the window the birth can fall in."
+   "babylonian_unit(moon, sun, moon_uncertain, first_when_uncertain)": "The Babylonian Moon {kind babylonian_moon, lon, sign, sign_deg, lon_range} from moon (babylonian.positions.Moon) when moon_uncertain (babylonian.moon_sign_uncertain) is false; else sun (kind babylonian_sun). lon_range is babylonian.extra.positions.<Body>.lon_range, the span over the window the birth can fall in. With first_when_uncertain (rule 9), a unit whose own sign is uncertain over the window takes the first sign of its range (babylonian.extra.positions.<Body>.signs[0])."
   },
   "worked_example": {
    "chart": "docs/index/jyotish-and-tools.md A5: 1990-01-01 12:00 America/Los_Angeles, 47.6 N 122.3 W; Asc 354.4883 (Meena, Revati 3), Moon 314.0481 (Kumbha, Shatabhisha 3), Venus Makara 12 27 (Shravana 1, R), Jupiter Mithuna 11 22 (Ardra 2, R); as of 2026-12-10 Saturn-Mars-Saturn, Sade Sati setting.",
@@ -5721,16 +5746,16 @@
    }
   },
   "babylonian": {
-   "status": "proposed",
-   "basis": "The twelve Babylonian signs (implementation_plan.md 4.1; docs/research/babylonian-sky/horoscopes.md 3.1) and the creature each gives the familiar. Rows whose animal is not attested for the figure are proposed, with the reason.",
+   "status": "ruled",
+   "basis": "The twelve Babylonian signs (implementation_plan.md 4.1; docs/research/babylonian-sky/horoscopes.md 3.1) and the creature each gives the familiar. Rows whose animal is not attested for the figure were proposed with the reason and are ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2, rulings.json familiar_creatures): HiredMan ram, Twins lion, Furrow crow, Scales scorpion, Pabilsag horse, GreatOne fish, Tails fish. Fantastic forms per sign are not ruled (open).",
    "HiredMan": {
     "index": 0,
     "start_lon": 0,
     "constellation": "LÚ.ḪUN.GÁ",
     "figure": "the Hired Man, a farm labourer",
     "creature": "ram",
-    "status": "proposed",
-    "basis": "The Babylonian figure is a man, the hired labourer (ḪUN 'The Hireling'); no animal of his is attested. The ram is the later Greek figure on the same stars, kept so the familiar is a creature.",
+    "status": "ruled",
+    "basis": "The Babylonian figure is a man, the hired labourer (ḪUN 'The Hireling'); no animal of his is attested. The ram is the later Greek figure on the same stars, kept so the familiar is a creature. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2).",
     "sources": [
      {
       "work": "docs/research/babylonian-sky/horoscopes.md",
@@ -5761,8 +5786,8 @@
     "constellation": "MAŠ.TAB.BA.GAL.GAL",
     "figure": "the Great Twins",
     "creature": "lion",
-    "status": "proposed",
-    "basis": "The Great Twins are a pair of gods, Lugal-irra and Meslamta-ea, both names of Nergal, whose emblem is the lion-headed standard; no animal of the Twins themselves is attested.",
+    "status": "ruled",
+    "basis": "The Great Twins are a pair of gods, Lugal-irra and Meslamta-ea, both names of Nergal, whose emblem is the lion-headed standard; no animal of the Twins themselves is attested. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2).",
     "sources": [
      {
       "work": "docs/research/babylonian-sky/horoscopes.md",
@@ -5814,8 +5839,8 @@
     "constellation": "AB.SÍN",
     "figure": "the Furrow: the barley ear held by the goddess Šala",
     "creature": "crow",
-    "status": "proposed",
-    "basis": "The figure is a goddess (Šala) holding an ear of barley; she has no animal of her own. The Raven (UGA.MUŠEN), the star of Adad, Šala's consort, stands beside the Furrow in MUL.APIN.",
+    "status": "ruled",
+    "basis": "The figure is a goddess (Šala) holding an ear of barley; she has no animal of her own. The Raven (UGA.MUŠEN), the star of Adad, Šala's consort, stands beside the Furrow in MUL.APIN. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2).",
     "sources": [
      {
       "work": "docs/research/babylonian-sky/horoscopes.md",
@@ -5835,8 +5860,8 @@
     "constellation": "ZI.BA.AN.NA",
     "figure": "the Scales",
     "creature": "scorpion",
-    "status": "proposed",
-    "basis": "The Scales are an object, not a creature. The same stars are called the Pincer of the Scorpion in Text 1 (Rochberg 1998 p. 57), so the scorpion stands for them.",
+    "status": "ruled",
+    "basis": "The Scales are an object, not a creature. The same stars are called the Pincer of the Scorpion in Text 1 (Rochberg 1998 p. 57), so the scorpion stands for them. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2).",
     "sources": [
      {
       "work": "docs/research/babylonian-sky/horoscopes.md",
@@ -5867,8 +5892,8 @@
     "constellation": "PA.BIL.SAG",
     "figure": "Pabilsag, the archer",
     "creature": "horse",
-    "status": "proposed",
-    "basis": "Pabilsag is drawn as a winged centaur archer; the horse is its animal half and the centaur its fantastic form.",
+    "status": "ruled",
+    "basis": "Pabilsag is drawn as a winged centaur archer; the horse is its animal half and the centaur its fantastic form. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2).",
     "sources": [
      {
       "work": "docs/research/babylonian-sky/horoscopes.md",
@@ -5907,20 +5932,20 @@
     "index": 10,
     "start_lon": 300,
     "constellation": "GU.LA",
-    "figure": "the Great One: Gula with her dog",
-    "creature": "dog",
-    "status": "proposed",
-    "basis": "GU 'The Great One' is read as the goddess Gula, whose animal is the dog; the reading of the constellation as Gula is the scholarly identification.",
+    "figure": "the Great One: Ea, the Giant (GU.LA, 'Giant, Ea', MUL.APIN I ii 20)",
+    "creature": "fish",
+    "status": "ruled",
+    "basis": "MUL.APIN I ii 20 reads mul GU.LA dÉ-a 'Giant, Ea', and an astrolabe 'The Giant ... Lord of the Source, Ea'; GU.LA is not the goddess Gula, whose constellation is the She-goat. Ea, god of the Apsû, is drawn with streams of water and fish flowing from his shoulders, so the fish of Ea's streams stands for the sign (his emblem beast, the goat-fish, is already the GoatFish sign's). Ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2; assyriology.md 2): the dog rested on reading GU.LA as Gula.",
     "sources": [
+     {
+      "work": "docs/audit/babylonian-council/assyriology.md",
+      "locator": "2 (GreatOne): MUL.APIN I ii 20; BM 82923; the Adda Seal, BM 89115",
+      "access": "secondary, verified there"
+     },
      {
       "work": "docs/research/babylonian-sky/horoscopes.md",
       "locator": "3.1 (Rochberg 1998 p. 29)",
       "access": "full text"
-     },
-     {
-      "work": "Babylonian star lore (MUL.APIN)",
-      "access": "recall",
-      "locator": "the Great One (Gula) and her dog"
      }
     ]
    },
@@ -5930,8 +5955,8 @@
     "constellation": "KUN.MEŠ",
     "figure": "the Tails: the cords of the Swallow and Anunītu",
     "creature": "fish",
-    "status": "proposed",
-    "basis": "The Tails join the Swallow (SIM.MAḪ; 'the Swallow's Ribbon' among the Normal Stars) and the goddess Anunītu. The swallow is not in tables.creatures, so the fish of the later figure stands for the sign.",
+    "status": "ruled",
+    "basis": "The Tails join the Swallow (SIM.MAḪ; 'the Swallow's Ribbon' among the Normal Stars) and the goddess Anunītu. The swallow is not in tables.creatures, so the fish of the later figure stands for the sign. Kept, ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.2).",
     "sources": [
      {
       "work": "docs/research/babylonian-sky/horoscopes.md",

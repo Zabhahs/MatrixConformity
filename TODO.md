@@ -164,8 +164,21 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
     crescent stays on Yallop's criterion (docs/modules/babylonian.md, Visibility).
   - [ ] SAA 8 / SAA 10 omen wording (incl. the EAE 20 Jupiter-in-eclipse line) is from search
     extracts until ORACC can be fetched (its server omits an intermediate TLS certificate).
-  - [ ] Owner review of the `proposed` choices: sign colours, the familiar creatures for seven
-    signs, the date-only frame, the confidence values (0.35 / 0.45 / 0.55).
+  - [x] Owner review of the `proposed` choices: sign colours, the familiar creatures for seven
+    signs, the date-only frame, the confidence values (0.35 / 0.45 / 0.55). Delegated by the
+    owner and ruled by the Babylonian council: `docs/audit/babylonian-council/resolution.md`
+    (sign colours by land; GreatOne fish, the other six kept; the unrouted Babylonian familiar;
+    the date frame; confidence 0.40 / 0.45 / 0.55; date-only precision as a window range).
+  - [ ] Fantastic forms per sign (council 2e), and the swallow-fish for Tails, wait for creature
+    geometry (resolution §3).
+  - [ ] M's observations (resolution §3): coverage counts date, place and time as equal thirds,
+    though the lower levels hold 77 % and 79 % of the full reading's content; date + zone + time
+    without a place is labelled the date level; the Babylonian retake count is fixed at 1; the
+    server names Jyotish as the leading chart when both run, while the scene follows fidelity.
+  - [ ] The sign-by-sign stone and wood lists (Heeßel 2005; the tabular part of VAT 7847 +
+    AO 6448), the one possible cuneiform route to sign colours, not yet read (resolution §3).
+  - [ ] Visibility beyond ±60° latitude is computed at Babylon (`swe_heliacal_ut`'s range); not put
+    to the council (resolution §3).
   - [ ] The Docker image builds neither ephemeris driver (as before for Jyotish).
 
 ## 7. Future

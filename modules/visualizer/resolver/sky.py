@@ -355,7 +355,8 @@ def babylonian(ctx):
         s("sky.frame.mirror_x", False, rule=rule, inputs=[])
         s("sky.frame.frame_known", known, rule=rule, inputs=[X + "frame.frame_known"])
         s("sky.frame.conventional", known != "full", rule=rule, inputs=[X + "frame.frame_known"])
-        s("sky.below_horizon_dim", 0.35, rule=rule)
+        # place: the sky does not turn, so nothing is dimmed as below the noon horizon (Babylonian council)
+        s("sky.below_horizon_dim", 0.35 if known == "full" else 1.0, rule=rule)
     else:
         lat0 = t["babylonian_frame"]["date_lat"]
         s("sky.frame.asc_lon", sun[0]["lon"] if sun else 0.0, rule=46, inputs=[sun[1]] if sun else [])

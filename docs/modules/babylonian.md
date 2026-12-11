@@ -50,7 +50,9 @@ number is computed separately from sunset.
 - Each body's longitude is also computed at both ends of the window. `lon_range` is `[lo, hi]` in the
   direction of motion (`hi` may be below `lo` when the range crosses 0°); `signs` lists every sign
   from `lo` through `hi`; `sign_uncertain` is true when that is more than one. The Moon changes sign
-  within a civil day on about 44% of days (horoscopes.md §6).
+  within the date-only window (50 hours, no zone) on about 92% of dates, and within one civil day
+  (with a zone or a place) on about 44% (horoscopes.md §6; `docs/audit/babylonian-council/measurement.md`
+  §2.2).
 - Checked against Astrolog 7.80 run headless with `-s 0.124546` (Britton's offset from Astrolog's
   default sidereal zodiac): all seven bodies of the Seattle chart agree to the arcminute.
 
@@ -65,6 +67,14 @@ number is computed separately from sunset.
   (Brack-Bernsen, "Predictions of Lunar Phenomena in Babylonian Astronomy": a month is "hollow" or
   "full"); an evening that would give a shorter or longer month is moved to the nearest that does not.
   Months are always counted at Babylon; with a place, only the day boundary moves to the birthplace.
+- **Day range.** `calendar.day` and `calendar.month` are the values at the reading moment. Without a
+  time the birth can fall on more than one Babylonian day, so the window's range is given beside them,
+  as for the signs: `calendar.dates` lists every Babylonian day the window covers, in order (month,
+  month index, intercalary flag, day, S.E. year), from the Sun's sets at the place (else at Babylon);
+  `day_range` is the first and last day number, `day_uncertain` is true when there is more than one
+  day, and `month_uncertain` when a month boundary falls inside the window. The 50-hour date-only window
+  covers three days on every date, the civil day at a place two (Babylonian council,
+  `docs/audit/babylonian-council/resolution.md` §2.3).
 - **Year**: the Seleucid Era in Babylonian reckoning, S.E. 1 beginning Nisannu 1 = 3 April 311 BCE
   (Wikipedia, Seleucid era; Parker & Dubberstein 1971). From Nisannu, S.E. = CE year + 311.
 - **Intercalation**: the Late Babylonian 19-year cycle. From about 380 BCE "the month Addaru 2 was
@@ -179,16 +189,18 @@ selects:
 
 | Omens | Applied when |
 |---|---|
-| TCL 6 14 obv. 27, the Moon "has come forth" | day 1 of the month (the evening of the first crescent) |
+| TCL 6 14 obv. 27, the Moon "has come forth" | day 1 of the month (the evening of the first crescent) over the whole window (`calendar.dates`) |
 | TCL 6 14 obv. 28, the Sun | a daytime birth (full only) |
 | TCL 6 14 obv. 29–33, planet X "has come forth" | X had a first visibility (morning or evening) in the 15 days up to the reading and is visible |
 | TCL 6 14 rev. 7–9, Jupiter come forth and Venus / Mercury / Saturn set | Jupiter as above and the other planet invisible |
 | MLC 2190, "the place of" Jupiter, Venus, Mercury | every chart (the Uruk practice; no Saturn or Mars line is attested) |
-| MLC 2190 obv. 5–6, the Moon "sets its face from the middle toward positive latitude" | the Moon's latitude zero or north and increasing |
+| MLC 2190 obv. 5–6, the Moon "sets its face from the middle toward positive latitude" | the Moon's latitude zero or north and increasing, at the reading and at both ends of the window |
 | TCL 6 14 obv. 22–25 "the place of" sign; LBAT 1593 "born in the region of" sign (`status: proposed`) | the Moon's sign, when certain |
 
 "Has come forth" as first visibility, and which body's sign the sign lines mean, are interpretations
 (horoscopes.md §9); the sign lines are marked `proposed` with that note in their records.
+The day-1, Moon-latitude and sign conditions are read over the whole window the birth can fall in, so a
+line that holds for only part of it is not selected (Babylonian council, resolution.md §2.3).
 LBAT 1593's Aries, Taurus and Virgo lines are lost and have no entries.
 
 ### Calanus
@@ -201,14 +213,17 @@ the story; nothing is computed from them (decision D5).
 
 `python -m babylonian chart … --out f.json` writes the engine JSON (implementation_plan.md §4.2):
 `tradition`, `name`, `input_level`, `birth`, `zodiac`, `reading_utc`, `window`, `positions` (with
-`lat`, `speed`, `signs`, `lon_range`), `moon`, `calendar`, `lunar_three`, `solstice_equinox`,
+`lat`, `speed`, `signs`, `lon_range`), `moon`, `calendar` (with `dates`, `day_range`,
+`day_uncertain`, `month_uncertain`), `lunar_three`, `solstice_equinox`,
 `eclipses` (also `day`, `intercalary`, `visible_babylon`), `visibility`, `visibility_computed_at`
 (`birthplace` or `Babylon`), `normal_stars`, `moon_star`,
 `watch`, `rise_set` (Sun and Moon on the civil day at the place, or `null`), `frame`, `omens`,
 `observation` and `profile`.
 
-`observation`: `confidence` 0.35 (date), 0.45 (date and place), 0.55 (full); `items_answered` 1–3 of
-`items_total` 3 (date, place, time); `input_level`; `source: engine`; `instrument: babylonian`.
+`observation`: `confidence` 0.40 (date), 0.45 (date and place), 0.55 (full; implementation_plan.md
+D3, ruled by the Babylonian council, `docs/audit/babylonian-council/resolution.md` §2.4);
+`items_answered` 1–3 of `items_total` 3 (date, place, time); `input_level`; `source: engine`;
+`instrument: babylonian`.
 
 ## Beside Jyotish
 
@@ -263,7 +278,7 @@ python -m unittest discover -s babylonian/tests -t . -v
 Without a build, `--drv babylonian/stub/drv_stub.py` replays driver output recorded from a real build
 for Seattle 1990-01-01, Sydney 1985-07-13 and Mumbai 2001-03-21 at all three levels, and for the
 historical checks (AB 251, −409 Apr 29; MLC 2190, −234 Jun 3, Moshier). The tests check the
-positions against Astrolog, the date-only Moon range, the eclipses of 1989-08-17 and 1990-02-09
+positions against Astrolog, the date-only Moon range, the day range, the omens read over the window, the eclipses of 1989-08-17 and 1990-02-09
 (Abu → Akkad, Šabāṭu → Amurru), the calendar, the visibility (and, with a build, the reading at
 Babylon for a place beyond 60°), the profile against `profile.schema.json`, and, with
 a build, every recorded call against it.

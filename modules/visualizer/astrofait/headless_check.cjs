@@ -7,7 +7,10 @@
 // armillary.babylonian.{date,place,full}.json, and with both readings of the 1990 birth (the Jyotish
 // sphere and the Babylonian full one, switched with t), waits for window.__ready === true, fails on any page
 // error, console error or failed request, and writes armillary.babylonian.<frame>.png at 1280x800,
-// deviceScaleFactor 1.
+// deviceScaleFactor 1. For the Babylonian samples it also checks the view the Babylonian council ruled
+// (docs/audit/babylonian-council/resolution.md 2.3): in the date frame the default pitch is 0.45 rad and the
+// HUD says "the zodiac laid flat (ecliptic pole up)"; at the date and place levels the hover gives each body's
+// range over the window in whole degrees (no arcminutes), at the full level degree and minute.
 "use strict";
 const { chromium } = require("playwright");
 const { spawn } = require("child_process");
@@ -17,9 +20,9 @@ const path = require("path");
 const DIR = __dirname;
 const PAGES = [
   { src: null, shot: null },
-  { src: "armillary.babylonian.date.json", shot: "armillary.babylonian.date.png" },
-  { src: "armillary.babylonian.place.json", shot: "armillary.babylonian.place.png" },
-  { src: "armillary.babylonian.full.json", shot: "armillary.babylonian.full.png" },
+  { src: "armillary.babylonian.date.json", shot: "armillary.babylonian.date.png", frame: "date" },
+  { src: "armillary.babylonian.place.json", shot: "armillary.babylonian.place.png", frame: "place" },
+  { src: "armillary.babylonian.full.json", shot: "armillary.babylonian.full.png", frame: "full" },
   { src: "sphere.sample.json,armillary.babylonian.full.json", shot: null, keys: ["t"] }, // both readings, t switches
 ];
 
@@ -62,6 +65,16 @@ async function waitForServer(port, ms) {
       await page.waitForTimeout(1500); // a few frames, labels placed
       for (const k of pg.keys || []) { await page.keyboard.press(k); await page.waitForTimeout(500); }
       const hud = await page.evaluate(() => document.getElementById("hud").textContent);
+      if (pg.frame && ready === true) {
+        const v = await page.evaluate(() => ({ pitch: state.pitch, tips: hoverables.filter(h => h.body).map(h => tipText(h)) }));
+        const want = pg.frame === "date" ? 0.45 : 0.22;
+        if (v.pitch !== want) errors.push(`pitch ${v.pitch}, expected ${want}`);
+        if (pg.frame === "date" && !hud.includes("the zodiac laid flat (ecliptic pole up)")) errors.push("HUD wording of the date frame");
+        for (const t of v.tips) {
+          const minutes = /\d+°\d\d'/.test(t), range = t.includes("over the possible birth window");
+          if (pg.frame === "full" ? (!minutes || range) : (minutes || !range)) errors.push("hover: " + JSON.stringify(t));
+        }
+      }
       if (pg.shot) await page.screenshot({ path: path.join(DIR, pg.shot) });
       const name = pg.src || "(default) sphere.sample.json";
       if (errors.length) { failed++; console.log(`FAIL ${name}\n  ` + errors.join("\n  ")); }

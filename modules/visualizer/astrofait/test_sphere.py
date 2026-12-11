@@ -171,6 +171,21 @@ class Consistency(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertEqual(load(out)["frame_known"], "date")
 
+    def test_sign_colours_by_land(self):
+        """One table for the skybox and the armillary: sign_names carry each sign's land colour and label tint from
+        maps/skybox.json, as the Babylonian council ruled them (docs/audit/babylonian-council/rulings.json)."""
+        rulings = load(os.path.join(MODULES, "..", "docs", "audit", "babylonian-council", "rulings.json"))["sign_colours"]["lands"]
+        rows = load(os.path.join(HERE, "..", "maps", "skybox.json"))["tables"]["babylonian_signs"]["rows"]
+        for frame in ("full", "place", "date"):
+            names = bab(frame)["sign_names"]
+            self.assertEqual([n["key"] for n in names], [r["key"] for r in rows])
+            for n, r in zip(names, rows):
+                land = rulings[n["land"]]
+                self.assertIn(n["key"], land["signs"])
+                self.assertEqual((n["colour"], n["label_colour"]), (land["skybox"], land["armillary_label"]))
+                self.assertEqual((n["land"], n["colour"], n["label_colour"]), (r["land"], r["colour"], r["label_colour"]))
+        self.assertEqual(sphere.colour_table(), {k: (land, c, lc) for land, (ks, c, lc) in sphere.BAB_LANDS.items() for k in ks})
+
     def test_jyotish_has_no_babylonian_fields(self):
         out = jyotish_1990()
         for k in ("moon_range", "normal_stars", "paths"):

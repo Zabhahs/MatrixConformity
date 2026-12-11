@@ -126,6 +126,30 @@ class Calendar(unittest.TestCase):
                 self.assertEqual(c["se_year"], int(r["birth"]["date"][:4]) + 311 - (c["month_index"] >= 10))
                 self.assertLess(abs(r["moon"]["age_days"] - (c["day"] - 1)), 3.5, (n, lvl))
 
+    def test_day_range_over_the_window(self):
+        """The Babylonian day is shown as the window's range, as the signs are (Babylonian council,
+        docs/audit/babylonian-council/resolution.md 2.3): three days over the 50-hour date-only window
+        (at Babylon), two over the civil day at a place (a sunset falls in it), one with the time."""
+        want = {"date": [("Tebetu", 2), ("Tebetu", 3), ("Tebetu", 4)], "date_place": [("Tebetu", 3), ("Tebetu", 4)],
+                "full": [("Tebetu", 3)]}
+        for lvl, days in want.items():
+            c = run("seattle", lvl)["calendar"]
+            self.assertEqual([(d["month"], d["day"]) for d in c["dates"]], days, lvl)
+            self.assertEqual(c["day_range"], [days[0][1], days[-1][1]], lvl)
+            self.assertEqual(c["day_uncertain"], len(days) > 1, lvl)
+            self.assertFalse(c["month_uncertain"], lvl)
+        for n in BIRTHS:
+            for lvl in LEVELS:
+                c = run(n, lvl)["calendar"]
+                self.assertIn({k: c[k] for k in ("month", "month_index", "intercalary", "day", "se_year")}, c["dates"])
+
+    def test_label_of(self):
+        """A Babylonian day is labelled by the civil date of the sunset that ends it."""
+        sunsets = [2447892.6, 2447893.6]
+        self.assertEqual(babcal.label_of(2447892.4, sunsets, 44.42), babcal.dayno(2447892.6, 44.42))
+        self.assertEqual(babcal.label_of(2447892.7, sunsets, 44.42), babcal.dayno(2447893.6, 44.42))
+        self.assertIsNone(babcal.label_of(2447893.7, sunsets, 44.42))
+
     def test_nisannu_near_the_vernal_equinox(self):
         se = run("mumbai", "date")["solstice_equinox"]  # 2001-03-20
         self.assertEqual(se["kind"], "vernal_equinox")
@@ -207,7 +231,7 @@ class Profile(unittest.TestCase):
                 for k, v in pr.items():
                     check(self, s, bab["properties"][k], v, f"{n} {lvl} {k}")
                 ob = r["observation"]
-                self.assertEqual(ob["confidence"], {"date": 0.35, "date_place": 0.45, "full": 0.55}[lvl])
+                self.assertEqual(ob["confidence"], {"date": 0.4, "date_place": 0.45, "full": 0.55}[lvl])
                 self.assertEqual((ob["items_answered"], ob["items_total"]), ({"date": 1, "date_place": 2, "full": 3}[lvl], 3))
                 self.assertEqual((r["tradition"], ob["input_level"], pr["babylonian.input_level"]), ("babylonian", lvl, lvl))
 
@@ -292,6 +316,24 @@ class Omens(unittest.TestCase):
         self.assertIn("LBAT1593-REGION-GREATONE", ids("seattle", "date_place"))
         self.assertIn("TCL6-14-OBV28-SUN", ids("seattle", "full"))       # born in daylight
         self.assertNotIn("TCL6-14-OBV28-SUN", ids("sydney", "full"))     # born before sunrise
+        # the Moon-latitude line holds at the reading of every Sydney chart and over the civil day at the
+        # place, but not over the whole 50-hour date-only window (Babylonian council, resolution.md 2.3)
+        self.assertIn("MLC2190-MOON-LATITUDE", ids("sydney", "full"))
+        self.assertIn("MLC2190-MOON-LATITUDE", ids("sydney", "date_place"))
+        self.assertNotIn("MLC2190-MOON-LATITUDE", ids("sydney", "date"))
+
+    def test_conditions_over_the_window(self):
+        """Day 1 and the Moon's rising positive latitude are read over the whole window, as the sign lines are."""
+        from babylonian import reading
+        day1 = {"type": "moon_come_forth"}
+        one = {"day": 1, "month": "Tebetu"}
+        self.assertTrue(reading.applies(day1, {"calendar": {**one, "dates": [one]}}))
+        self.assertFalse(reading.applies(day1, {"calendar": {**one, "dates": [{"day": 30}, one]}}))
+        self.assertTrue(reading.applies(day1, {"calendar": one}))  # an engine block without the range
+        lat = {"type": "moon_latitude_rising"}
+        self.assertTrue(reading.applies(lat, {"moon_lat": [(1.0, 0.5), (0.5, 0.6), (1.5, 0.4)]}))
+        self.assertFalse(reading.applies(lat, {"moon_lat": [(1.0, 0.5), (-0.2, 0.6), (1.5, 0.4)]}))
+        self.assertFalse(reading.applies(lat, {"moon_lat": [(4.9, 0.1), (4.8, 0.2), (4.9, -0.1)]}))
 
 
 def check(t, s, sch, v, msg):

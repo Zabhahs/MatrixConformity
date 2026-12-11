@@ -61,7 +61,7 @@ class Babylonian(StoreCase):
         self.assertEqual(report["schema_errors"], [])
         o = snap["modules"]["babylonian"]["observation"]
         self.assertEqual((o["confidence"], o["items_answered"], o["items_total"], o["input_level"]),
-                         (0.35, 1, 3, "date"))
+                         (0.4, 1, 3, "date"))
 
     def test_export_default_confidence(self):
         """A stored take without confidence gets it from its input level, else the module default."""
@@ -73,7 +73,7 @@ class Babylonian(StoreCase):
         f, _ = export.export(self.conn, "F", "2026-12-10")
         g, _ = export.export(self.conn, "G", "2026-12-10")
         self.assertEqual(f["modules"]["babylonian"]["observation"]["confidence"], 0.55)
-        self.assertEqual(g["modules"]["babylonian"]["observation"]["confidence"], 0.35)
+        self.assertEqual(g["modules"]["babylonian"]["observation"]["confidence"], 0.4)
         self.assertEqual(f["modules"]["babylonian"]["observation"]["confidence_basis"], export.CONFIDENCE_BASIS)
 
     def test_samples_round_trip(self):

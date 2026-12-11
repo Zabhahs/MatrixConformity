@@ -46,10 +46,11 @@ WINDOW_LISTS = {
 JYOTISH_VALUE_FIELDS = ("profile", "positions", "lagna", "moon_sign", "janma_nakshatra", "name")
 POSITION_FIELDS = ("lon", "sign_pos", "nakshatra", "pada", "retro")
 # The Babylonian engine (implementation_plan.md 4.2-4.3): fields kept out of extra, position fields
-# of a babylonian.positions.<Body> value, and confidence by input level when the engine gives none (D3, proposed).
+# of a babylonian.positions.<Body> value, and confidence by input level when the engine gives none (D3, ruled by
+# the Babylonian council: docs/audit/babylonian-council/resolution.md 2.4).
 BABYLONIAN_VALUE_FIELDS = ("profile", "observation", "name")
 BABYLONIAN_POSITION_FIELDS = ("lon", "sign", "akkadian", "deg", "retro", "sign_uncertain")
-BABYLONIAN_CONFIDENCE = {"date": 0.35, "date_place": 0.45, "full": 0.55}
+BABYLONIAN_CONFIDENCE = {"date": 0.40, "date_place": 0.45, "full": 0.55}
 BABYLONIAN_ITEMS = {"date": 1, "date_place": 2, "full": 3}
 # Item answers that scorers put in extra as flat {item: answer} maps: module -> extra fields.
 # The first field's items are filed under the instrument, the others under "<instrument>:<field>".

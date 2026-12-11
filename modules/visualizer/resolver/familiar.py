@@ -117,9 +117,11 @@ def functions(ctx):
                 return n
         return None
 
-    def babylonian_unit(moon=None, sun=None, moon_uncertain=None):
-        """The Babylonian Moon when its sign is certain, else the Sun (rule 6). The arguments are
-        babylonian.positions.Moon, .Sun and babylonian.moon_sign_uncertain as the rule reads them."""
+    def babylonian_unit(moon=None, sun=None, moon_uncertain=None, first_when_uncertain=False):
+        """The Babylonian Moon when its sign is certain, else the Sun (rules 6 and 9). The arguments are
+        babylonian.positions.Moon, .Sun and babylonian.moon_sign_uncertain as the rule reads them. With
+        first_when_uncertain (rule 9, Babylonian council), a unit whose own sign is uncertain over the window
+        takes the first sign of its range."""
         for body, kind, p in (("Moon", "babylonian_moon", moon), ("Sun", "babylonian_sun", sun)):
             if body == "Moon" and (moon_uncertain or ctx.gv("babylonian.extra.positions.Moon.sign_uncertain")):
                 continue
@@ -130,6 +132,9 @@ def functions(ctx):
             rng = ctx.gv("babylonian.extra.positions.%s.lon_range" % body)
             if isinstance(rng, list) and len(rng) == 2:
                 u["lon_range"] = [rng[0], rng[1]]
+            signs = ctx.gv("babylonian.extra.positions.%s.signs" % body)
+            if first_when_uncertain and p.get("sign_uncertain") and isinstance(signs, list) and signs and signs[0] in jy.BAB_SIGNS:
+                u["sign"] = signs[0]
             return u
         return None
 
@@ -258,6 +263,6 @@ def run(ctx):
         cr = t["creatures"].get(f.get("symbol") or f.get("species")) or t["creatures"].get(f.get("species")) or {}
         ctx.set("familiar.body", {"features": cr.get("features") or {}, "size_class": cr.get("size_class"),
                                   "silhouette": cr.get("silhouette"), "gait": cr.get("gait"), "kind": cr.get("kind")},
-                rule=36, inputs=["familiar.symbol"], basis="tables.creatures[familiar.symbol]: the parts the renderer builds.")
-    ctx.set("familiar.frame_rules", [x["rule"] for x in frame], rule=37,
+                rule=37, inputs=["familiar.symbol"], basis="tables.creatures[familiar.symbol]: the parts the renderer builds.")
+    ctx.set("familiar.frame_rules", [x["rule"] for x in frame], rule=38,
             basis="Per-frame rules (when starts with 'frame:') run in the renderer.")

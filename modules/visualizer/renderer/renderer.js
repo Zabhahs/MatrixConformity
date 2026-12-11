@@ -61,6 +61,7 @@ uniform float u_bandOpacity;
 uniform float u_bandOn;
 uniform sampler2D u_naks;
 uniform float u_segs;
+uniform float u_segFill;   // 1: each segment's fill weight is its texel alpha (sky.band.sign_opacity, Babylonian)
 uniform vec4 u_arc;
 uniform vec3 u_arcCol;
 uniform vec4 u_gDir[9];
@@ -107,9 +108,10 @@ void main() {
     if (u_bandOn > 0.5) {
         float inBand = smoothstep(u_bandHalf, u_bandHalf * 0.7, abs(eLat));
         float seg = eLon / (360.0 / u_segs);
-        vec3 nc = texture(u_naks, vec2((floor(seg) + 0.5) / u_segs, 0.5)).rgb;
+        vec4 nt = texture(u_naks, vec2((floor(seg) + 0.5) / u_segs, 0.5));
+        vec3 nc = nt.rgb;
         float edge = smoothstep(0.47, 0.5, abs(fract(seg) - 0.5));
-        c += nc * inBand * u_bandOpacity * 0.25;
+        c += nc * inBand * mix(u_bandOpacity * 0.25, nt.a, u_segFill);
         c += nc * edge * inBand * u_bandOpacity * 1.5;
     }
     // a body whose sign is uncertain (the Moon on a date-only Babylonian reading): a soft smear
@@ -256,8 +258,9 @@ export class SoulRenderer {
     // textures
     this._soulTexture(Math.round(get(st, "texture_res", 64)) || 16);
     this._worldTextures();
-    // band segments: the 27 nakshatras, or in the Babylonian sky the 12 signs, each brightened by its
-    // sign opacity (the Sun's and the Moon's signs)
+    // band segments: the 27 nakshatras, or in the Babylonian sky the 12 signs, each filled with its sign
+    // opacity as the fill weight (the Sun's and the Moon's signs stand out; Babylonian council,
+    // docs/audit/babylonian-council/resolution.md 2.1), carried in the texel's alpha
     const bab = get(scene, "sky.mode", "") === "babylonian";
     const segCols = bab ? get(scene, "sky.band.sign_colour", []) || [] : get(scene, "sky.band.nakshatra_colour", []) || [];
     const segOp = bab ? get(scene, "sky.band.sign_opacity", []) || [] : [];
@@ -266,8 +269,8 @@ export class SoulRenderer {
     for (let i = 0; i < this.bandSegs; i++) {
       const hx = segCols[i] || "#404040";
       const n = parseInt(hx.slice(1), 16);
-      const k = bab ? clamp(0.6 + 3 * (isNum(segOp[i]) ? segOp[i] : 0.08), 0.6, 1.6) : 1;
-      data.set([Math.min(255, ((n >> 16) & 255) * k), Math.min(255, ((n >> 8) & 255) * k), Math.min(255, (n & 255) * k), 255], i * 4);
+      const a = bab ? Math.round(255 * clamp(isNum(segOp[i]) ? segOp[i] : 0.08, 0, 1)) : 255;
+      data.set([(n >> 16) & 255, (n >> 8) & 255, n & 255, a], i * 4);
     }
     if (this.naksTex) gl.deleteTexture(this.naksTex);
     this.naksTex = texture(gl, this.bandSegs, 1, { data });
@@ -388,7 +391,8 @@ export class SoulRenderer {
       u_bandN: N, u_bandU: U, u_bandW: W, u_lon0: lon0,
       u_bandHalf: ((get(sky, "band.halfwidth_deg", 8) || 8) * Math.PI) / 180,
       u_bandOpacity: get(sky, "band.boundary_opacity", 0.15), u_bandOn: neutral ? 0 : 1,
-      u_segs: this.bandSegs || 27, u_arc: arc, u_arcCol: arcCol,
+      u_segs: this.bandSegs || 27, u_segFill: get(this.scene, "sky.mode", "") === "babylonian" ? 1 : 0,
+      u_arc: arc, u_arcCol: arcCol,
       u_halo: halos, u_haloCol: haloCol,
       u_glowDir: Array.isArray(get(this.scene, "style.fog_glow.dir", null)) ? this.scene.style.fog_glow.dir : [0, 0, -1],
       u_glowCol: hexToLinear(hg.colour || "#8fb9b5", hg.intensity ?? 0.5),

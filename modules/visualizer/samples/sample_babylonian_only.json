@@ -13,7 +13,7 @@
         "instrument": "babylonian",
         "instrument_version": "repo",
         "observed_at": "2026-12-10T00:00:00Z",
-        "confidence": 0.35,
+        "confidence": 0.4,
         "retake_count": 0,
         "rater": "computed",
         "source": "engine",
@@ -254,7 +254,36 @@
           "day": 3,
           "se_year": 2300,
           "day_starts": "sunset",
-          "computed_at": "Babylon"
+          "computed_at": "Babylon",
+          "day_uncertain": true,
+          "day_range": [
+            2,
+            4
+          ],
+          "month_uncertain": false,
+          "dates": [
+            {
+              "month": "Tebetu",
+              "month_index": 10,
+              "intercalary": false,
+              "day": 2,
+              "se_year": 2300
+            },
+            {
+              "month": "Tebetu",
+              "month_index": 10,
+              "intercalary": false,
+              "day": 3,
+              "se_year": 2300
+            },
+            {
+              "month": "Tebetu",
+              "month_index": 10,
+              "intercalary": false,
+              "day": 4,
+              "se_year": 2300
+            }
+          ]
         },
         "lunar_three": {
           "prev_month_days": 30,

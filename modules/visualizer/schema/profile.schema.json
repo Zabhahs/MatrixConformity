@@ -1701,7 +1701,7 @@
                 "date_place",
                 "full"
               ],
-              "description": "date, date_place or full: what the engine was given. Confidence follows it (0.35, 0.45, 0.55; implementation_plan.md D3, proposed)."
+              "description": "date, date_place or full: what the engine was given. Confidence follows it (0.40, 0.45, 0.55; implementation_plan.md D3, ruled by the Babylonian council, docs/audit/babylonian-council/resolution.md 2.4)."
             }
           }
         }

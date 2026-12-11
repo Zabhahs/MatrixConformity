@@ -263,6 +263,12 @@ and the total from 0.757. Values as `python3 -m visualizer.resolver` computes th
 further retake of the slow instruments (PAS, Anima / Animus), the Borderline composite retaken,
 or more writing.
 
+The table is `sample_full.json` without its Babylonian reading. The sample now also carries the
+full Babylonian reading of the same birth (the engine's real run, confidence 0.55, F 0.488)
+beside Jyotish; the two complement each other (`tables.shared_weight`), so the birth chart's
+fidelity is `1 - (1 - 0.847)(1 - 0.488) = 0.922` and `F_total = 0.755 + 0.14 · (0.922 - 0.847) =
+0.765`. Jyotish keeps the higher fidelity and draws the sky.
+
 ### 2.10 What can be computed from the repository today
 
 | Ingredient | Today |
@@ -1147,7 +1153,8 @@ added for the visualizer. `symbol.active` holds the 17 bindings (13 symbols) the
 condition grammar activates against the lexicon.
 
 **`sample_full.json`** (`"synthetic": true`). Same Jyotish run with a documented birth time and
-two agreeing sources. PAS is PASF worked Case 1 (WAIS, NL 15, `15(EccFucAcc)`) with an earlier
+two agreeing sources. Beside it, the full Babylonian reading of the same birth (the Babylonian
+engine's real run with the built driver: date, time and place, confidence 0.55). PAS is PASF worked Case 1 (WAIS, NL 15, `15(EccFucAcc)`) with an earlier
 take one year before that read `15(EccFuuAcc)`. QCAE, RAADS-R and SOI-R (average, 9-point) have
 three takes each in 2026. Anima / Animus: a heterosexual man presenting at 3, operative figure
 anima decided at step 2, both stage spreads, self and observer polarity on a 0-60 scale, eight

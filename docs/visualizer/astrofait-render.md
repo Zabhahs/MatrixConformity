@@ -386,7 +386,7 @@ and its data files, before the engine's Python command existed; their `_about` s
 |---|---|---|
 | `full` | date, time, place | the true horizon frame from the engine's RAMC, latitude and obliquity: each point (λ + ayanamsa, β) → right ascension and declination → altitude and azimuth (the formula of `jyotish.py` `horizon()`), mapped to x = −cos alt cos az, y = sin alt, z = −cos alt sin az. Babylonian: no turn, so N, E, S and W are true. Jyotish: turned about +y so the lagna is due east (`align_yaw_deg`), as `dw2json.py` does, which keeps the existing look. |
 | `place` | date, place | the same, at the conventional local-noon RAMC the engine gives (`frame.conventional` true). The page turns the sky from the start, since the hour is not known. |
-| `date` | date only | ecliptic-up: the ecliptic north pole is +y and the Sun's longitude is at the east point (−z), behind the soul. No horizon and no diurnal turn; the celestial pole is given only to draw the equator and the Paths. |
+| `date` | date only | the zodiac laid flat: the ecliptic north pole is +y and the Sun's longitude is at the east point (−z), behind the soul. No horizon and no diurnal turn; the celestial pole is given only to draw the equator and the Paths. The frame is kept as ruled by the Babylonian council (`docs/audit/babylonian-council/resolution.md` §2.3), still marked `conventional`. |
 
 The ecliptic basis `{pole, lon0, lon90}` is computed for the frame, then every point uses the page's
 own `eclPoint` formula. The north celestial pole is the ecliptic point (90 − ayanamsa, 90 − ε), the
@@ -416,7 +416,9 @@ moon_range       {lon_lo, lon_hi, span_deg, signs, sign_uncertain, lat, arc: [[x
 normal_stars[]   {id, name, gloss, lon, lat, mag, sign, pos}
 paths            {enlil: [17, 90], anu: [-17, 17], ea: [-90, -17], approximate: true, note}
 sign_names[]     {key, akk, gloss} x 12, from modules/babylonian/data/signs.json (`akkadian`, and
-                 `translation` without "The" or a parenthesis); a copy in sphere.py when it is absent
+                 `translation` without "The" or a parenthesis); a copy in sphere.py when it is absent;
+                 Babylonian: + land, colour, label_colour from maps/skybox.json tables.babylonian_signs
+                 (the skybox's table; a copy in sphere.py, BAB_LANDS, when it is absent)
 labels[]         sign (Akkadian, with gloss), direction (only with a horizon), path
 lagna            {lon, name} (Jyotish);  sun_altitude_deg, ramc_deg, lat (when there is a horizon)
 ```
@@ -429,17 +431,29 @@ shows the first, and `t` steps through them; the HUD names each reading and mark
 **Page in Babylonian mode** (`armillary.html`, chosen by the data alone; `?src=` picks the file and
 the default is still `sphere.sample.json`):
 
-- the twelve signs labelled with their Akkadian name and gloss, e.g. "MUL.MUL · Stars";
+- the twelve signs labelled with their Akkadian name and gloss, e.g. "MUL.MUL · Stars", in their land's
+  label tint;
 - the bodies labelled with their gods (Sîn, Šamaš, Marduk, Ištar, Nabû, Ninurta, Nergal), with "?"
   when the sign is uncertain; no nakshatra ticks, house wedges, lagna glow or MC; the ±8° band is kept;
 - the Moon's range as an arc with end ticks, labelled "Sîn's range" ("?" when it spans two signs);
+  the Moon's disc and halo at opacity 0.45 when its sign is uncertain;
 - the Normal Stars as small points, their names on hover;
 - the equator always, the Paths of Enlil, Anu and Ea with `p`;
 - dimming below the horizon only where there is one; the ground dusk blue while the Sun is up,
   night dark once it is 12° down, blended through twilight and following the turning sky; a neutral
   dark ground for the date frame;
 - the diurnal turn on from the start for `place`, unavailable for `date`;
-- the HUD built from the data: chart, zodiac and mode, frame, and the Moon's range.
+- the default pitch 0.45 rad in the `date` frame, so the flat ring opens to an ellipse and the bodies
+  near the Sun clear the soul (0.22 in the `place` and `full` frames);
+- the hover: at the `date` and `place` levels each body's range over the window the birth can fall
+  in (`objects[].lon_range`), in whole degrees ("12° to 14° PA.BIL.SAG (Pabilsag) over the possible
+  birth window"); at `full`, degree and minute;
+- the HUD built from the data: chart, zodiac and mode, frame ("date only: the zodiac laid flat
+  (ecliptic pole up), Šamaš (the Sun) at the east point; no horizon, no hour, no place"), and the
+  Moon's range in whole degrees.
+
+The pitch, the Moon's opacity, the HUD wording and the hover ranges are the Babylonian council's
+rulings (`docs/audit/babylonian-council/resolution.md` §2.3).
 
 | Key | Action |
 |---|---|
@@ -453,8 +467,12 @@ the default is still `sphere.sample.json`):
 
 Colours: Mars red (MUL ŠI.PA / Makrû "red star") and Jupiter white (MUL.BABBAR "the White Star"),
 from [`horoscopes.md`](../research/babylonian-sky/horoscopes.md) section 4; the research gives no
-colour for the other bodies, which keep the graha colours by planet, and none for the signs, which
-alternate two muted tones to show their boundaries.
+colour for the other bodies, which keep the graha colours by planet, and none for the signs. The signs
+take the colour of their land in the Enūma Anu Enlil month-to-land scheme, in groups of three (Akkad
+HiredMan, Lion, Pabilsag `#d9a441`; Elam Stars, Furrow, GoatFish `#6a90d4`; Amurru Twins, Scales,
+GreatOne `#e3d6b8`; Subartu Crab, Scorpion, Tails `#b9714f`), with lighter label tints (`#e2bb70`,
+`#8facdf`, `#eae0ca`, `#ca947b`), ruled by the Babylonian council (`docs/audit/babylonian-council/resolution.md`
+§2.1). The page reads them from `sign_names[]`, so the skybox and the armillary share one table.
 
 **`dw2json.py` changes** (the study's list, section 3.4):
 
@@ -482,7 +500,7 @@ converts `sphere_bab.dw` with `dw2json.py --tradition babylonian`; no longitudes
 writes `sphere_bab.ref.json`, kept as `samples_input/bab_full.astrolog_ref.json`. Without the flag
 the script does what it did.
 
-**Checks** (`test_sphere.py`, 13 tests, one of them run only with `DW2JSON_SPHERE_ASC_DW` set to
+**Checks** (`test_sphere.py`, 14 tests, one of them run only with `DW2JSON_SPHERE_ASC_DW` set to
 `render.sh`'s `out/sphere_asc.dw`):
 
 | Check | Result |
@@ -492,18 +510,20 @@ the script does what it did.
 | date frame | ecliptic pole +y, Sun at −z, no horizon, celestial pole ε from +y; Moon range 294.3°–322.4°, signs Goat-fish and Great One, the Moon the only body with `sign_uncertain` |
 | place frame | `conventional`, the Sun where the horizon formula puts it for the engine's RAMC; Moon range in one sign (Great One) |
 | all outputs | longitudes read back from the positions within 0.01°; the committed samples equal `sphere.py`'s output |
+| sign colours | `sign_names[]` carry each sign's land, colour and label tint from `maps/skybox.json`, equal to the council's `rulings.json` |
 | `dw2json.py` | a synthetic wireframe with no horizon converts (the old converter raised `IndexError`), stars named and placed; the existing pipeline still gives `sphere.sample.json` as above |
 
 `node headless_check.cjs` (Playwright and its Chromium; the folder is served with
 `python3 -m http.server` on a free port) loads the page with the default data and with each
 Babylonian sample, waits for `window.__ready`, fails on any page error, console error or failed
-request, and writes the screenshots at 1280x800:
+request, checks the council's view (pitch 0.45 and the HUD wording in the `date` frame; hover ranges in
+whole degrees at `date` and `place`, degree and minute at `full`), and writes the screenshots at 1280x800:
 
 ![Babylonian armillary, date only](../../modules/visualizer/astrofait/armillary.babylonian.date.png)
 
-Date only (above): the ecliptic ring seen from behind the soul, Šamaš at the east point, the gods
-along the ring, Sîn with "?" and its 28° range across the Goat-fish and the Great One, the Paths
-as two ellipses about the equator. Also
+Date only (above): the zodiac laid flat, seen from behind the soul at pitch 0.45, Šamaš at the east
+point, the gods along the ring, Sîn faint with "?" and its 28° range across the Goat-fish and the
+Great One, the signs in their lands' colours, the Paths as two ellipses about the equator. Also
 [`armillary.babylonian.place.png`](../../modules/visualizer/astrofait/armillary.babylonian.place.png)
 (the noon sky, turning) and
 [`armillary.babylonian.full.png`](../../modules/visualizer/astrofait/armillary.babylonian.full.png)
