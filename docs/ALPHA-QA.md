@@ -7,6 +7,10 @@ Ephemeris driver, built during setup). Nothing needs to be installed on your com
 Setup files: `.devcontainer/devcontainer.json`, `.devcontainer/post-create.sh` (packages,
 GeoNames, Jyotish driver) and `.devcontainer/start.sh` (starts `server/run.sh` on port 8750).
 
+The full guide to launching and using the live edition (every screen, your data, stopping and
+restarting, troubleshooting) is [LIVE.md](LIVE.md). This page is the alpha test and how to report
+what you find.
+
 ## 1. Your sign-in passphrase (once)
 
 Sign-in is owner access: a passphrase. Its hash is read from a Codespaces secret named
