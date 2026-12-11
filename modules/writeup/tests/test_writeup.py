@@ -65,11 +65,12 @@ class Sample(unittest.TestCase):
         self.assertEqual(self.doc["as_of"], "2026-12-10")
 
     def test_words_not_numbers(self):
+        # sample_full carries a Babylonian reading: its dates (day, month, Seleucid year) are exact dates
         for s in self.doc["sections"]:
             for b in s["blocks"]:
                 if b["id"].startswith("insight:"):
                     continue  # the insights engine's own text, checked by `insights check`
-                self.assertEqual(digits_left(b["text"]), [], (b["id"], b["text"]))
+                self.assertEqual(digits_left(bab_date().sub("", b["text"])), [], (b["id"], b["text"]))
 
     def test_exact_dates_kept(self):
         md = render.markdown(self.doc)
@@ -126,6 +127,85 @@ class Gather(unittest.TestCase):
         self.assertIn("<h1>Write-up, 10 December 2026</h1>", buf.getvalue())
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(main(["check"]), 0)
+
+
+class Babylonian(unittest.TestCase):
+    """The Babylonian sky section (templates/babylonian.json): its own section after Timing, rendered
+    beside it when a Jyotish chart exists too (the two readings complement each other, D7)."""
+    SAMPLE_BAB = os.path.join(MODULES, "visualizer", "samples", "sample_babylonian_only.json")
+    FIX = os.path.join(MODULES, "insights", "tests", "fixtures")
+
+    def section(self, doc):
+        return next((s for s in doc["sections"] if s["id"] == "babylonian"), None)
+
+    def test_section_renders_for_the_date_only_sample(self):
+        doc = writeup.build(load(self.SAMPLE_BAB))
+        sec = self.section(doc)
+        self.assertIsNotNone(sec)
+        self.assertEqual(sec["title"], "The Babylonian sky of your birth")
+        self.assertNotIn("timing", [s["id"] for s in doc["sections"]])
+        ids = [b["id"] for b in sec["blocks"]]
+        for want in ("BAB-WU-INTRO", "BAB-WU-DATE", "BAB-WU-SKY", "BAB-WU-HIDDEN", "BAB-WU-ECLIPSE", "BAB-WU-NEXT"):
+            self.assertIn(want, ids)
+        self.assertIn("BAB-WU-OMENS", ids)  # the sample carries the MLC 2190 place-of ids
+        self.assertIn("BAB-WU-OMEN-PLACE", ids)
+        text = " ".join(b["text"] for b in sec["blocks"])
+        self.assertIn("it needs your birth time and place", text)
+        self.assertIn("you were born on 2, 3 or 4 Ṭebētu, year 2300 of the Seleucid Era", text)  # the window's days
+        self.assertIn("or the Great One (GU.LA, Aquarius), passing from the one into the other", text)
+        self.assertIn("In Enūma Anu Enlil an eclipse in Ṭebētu concerns Elam.", text)
+        html = render.html_document(doc)
+        self.assertIn('<section id="wu-babylonian">', html)
+
+    def test_omen_lines_as_list_items(self):
+        sec = self.section(writeup.build(load(os.path.join(self.FIX, "babylonian_place.json"))))
+        li = {b["id"]: b["text"] for b in sec["blocks"] if b["kind"] == "li"}
+        self.assertEqual(set(li), {"BAB-WU-OMEN-PLACE", "BAB-WU-OMEN-COME-FORTH", "BAB-WU-OMEN-SIGN-PLACE",
+                                   "BAB-WU-OMEN-SIGN-REGION"})
+        self.assertIn("“The place of Aquarius: at thirty he will have sons; death by water”", li["BAB-WU-OMEN-SIGN-PLACE"])
+
+    def test_words_not_numbers(self):
+        for path in (self.SAMPLE_BAB, os.path.join(self.FIX, "babylonian_place.json"),
+                     os.path.join(self.FIX, "babylonian_eclipse.json")):
+            for s in writeup.build(load(path))["sections"]:
+                for b in s["blocks"]:
+                    if b["id"].startswith("insight:"):
+                        continue
+                    self.assertEqual(digits_left(bab_date().sub("", b["text"])), [], (b["id"], b["text"]))
+
+    def test_beside_timing_once_jyotish_exists(self):
+        data = load(self.SAMPLE_BAB)
+        data["modules"]["jyotish"] = load(os.path.join(MODULES, "visualizer", "samples",
+                                                       "sample_jyotish_only.json"))["modules"]["jyotish"]
+        doc = writeup.build(data)
+        sec = self.section(doc)
+        self.assertIsNotNone(sec)
+        order = [s["id"] for s in doc["sections"]]
+        self.assertIn("timing", order)
+        self.assertEqual(order.index("babylonian"), order.index("timing") + 1)
+        ids = [b["id"] for b in sec["blocks"]]
+        for want in ("BAB-WU-DATE", "BAB-WU-SKY"):
+            self.assertIn(want, ids)
+        # Jyotish is there, so the section does not offer it
+        self.assertNotIn("BAB-WU-INTRO", ids)
+        self.assertNotIn("BAB-WU-NEXT", ids)
+
+    def test_next_paragraph_says_complement(self):
+        sec = self.section(writeup.build(load(self.SAMPLE_BAB)))
+        text = {b["id"]: b["text"] for b in sec["blocks"]}["BAB-WU-NEXT"]
+        self.assertIn("the Jyotish reading stands beside this one", text)
+        self.assertNotIn("takes the place", text)
+
+def ins_tables():
+    from insights.engine import load_rules
+    return load_rules()[1]
+
+
+def bab_date():
+    """A Babylonian date as the insights render it: '3 Ṭebētu, year 2300 of the Seleucid Era', or a window
+    '2, 3 or 4 Ṭebētu, ...' on a date-only reading."""
+    months = "|".join(ins_tables()["bab_month"].values())
+    return re.compile(r"\b(?:\d{1,2}, )*(?:\d{1,2} or )?\d{1,2} (?:%s)(?: II)?(?:, year \d+ of the Seleucid Era)?" % months)
 
 
 if __name__ == "__main__":

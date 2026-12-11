@@ -26,6 +26,8 @@ GROUP_TITLES = {"now": "Now", "pattern": "Pattern", "relationship": "Relationshi
                 "timing": "Timing", "next_step": "Next step"}
 MOON_DEG_PER_MIN = 13.176 / 1440.0   # mean lunar motion, degrees per minute of birth-time error
 NAKSHATRA_DEG = 360.0 / 27            # docs/modules/jyotish.md, Chart
+# The seven bodies in the order of the cuneiform horoscopes (docs/modules/babylonian.md, Method).
+BAB_BODIES = ("Moon", "Sun", "Jupiter", "Venus", "Mercury", "Saturn", "Mars")
 
 # Documented score ranges (min, max, items); docs/modules/qcae.md Scoring, docs/modules/raads-r.md Subscales.
 RANGES = {
@@ -53,6 +55,7 @@ EXAMS = [
     ("soir.", "SOI-R (sociosexual orientation questionnaire)"),
     ("borderline.", "Borderline composite (scored from the other modules)"),
     ("jyotish.", "Jyotish (birth date, time and place)"),
+    ("babylonian.", "Babylonian sky (birth date, and place if known)"),
     ("journal.", "Journal intake (your own writing)"),
     ("intake.", "Chat intake export"),
     ("consistency.", "Cross-exam consistency check"),
@@ -436,9 +439,16 @@ class Context:
             raise Undefined("no second exam")
         return self.unlock[1]["exam"]
 
+    # Readings whose items_answered / items_total and confidence count the birth data given (date,
+    # place, time), not exam items: NEXT-BABYLONIAN-TO-JYOTISH names what is missing, so they are not
+    # "unfinished" or "to retake" (docs/modules/babylonian.md, Output).
+    BIRTH_READINGS = ("babylonian",)
+
     def f_incomplete(self):
         out = []
         for mod, m in sorted(self.s.obs.items()):
+            if mod in self.BIRTH_READINGS:
+                continue
             a, t = m.get("items_answered"), m.get("items_total")
             if a is not None and t and a < t:
                 out.append(mod)
@@ -540,7 +550,8 @@ class Context:
         return "now and then"
 
     def _confidences(self):
-        out = [(m, o.get("confidence")) for m, o in sorted(self.s.obs.items()) if o.get("confidence") is not None]
+        out = [(m, o.get("confidence")) for m, o in sorted(self.s.obs.items())
+               if o.get("confidence") is not None and m not in self.BIRTH_READINGS]
         if not out:
             raise Missing("observation confidence")
         return out
@@ -636,10 +647,149 @@ class Context:
         from .profile import LORD_YEARS
         return LORD_YEARS[lord]
 
+    # -- Babylonian sky (docs/modules/babylonian.md). Names and texts come from the bab_* tables.
+    def _bab_x(self, name):
+        """babylonian.extra.<name>, the engine block as the gather carries it (None when absent)."""
+        return self.s.values.get("babylonian.extra." + name)
+
+    def _bab_name(self, body):
+        """'Sîn (the Moon)'."""
+        return "%s (%s)" % (self.f_lookup("bab_god", body), self.f_lookup("bab_body", body))
+
+    def f_bab_sign(self, body):
+        """Sign key of a body at the reading moment (babylonian.positions.<body>)."""
+        p = self.get("babylonian.positions." + body)
+        if not isinstance(p, dict) or not p.get("sign"):
+            raise Missing("babylonian.positions.%s sign" % body)
+        return p["sign"]
+
+    def f_bab_signs(self, body):
+        """Every sign the body is in over the span the birth can fall in: one, or two when uncertain."""
+        p = self.get("babylonian.positions." + body)
+        signs = self._bab_x("positions.%s.signs" % body)
+        if isinstance(p, dict) and p.get("sign_uncertain") and signs:
+            return list(signs)
+        return [self.f_bab_sign(body)]
+
+    def _bab_sign_words(self, sign, seen):
+        """The sign with its gloss the first time it is named, its short name after that."""
+        if sign in seen:
+            return self.f_lookup("bab_sign_short", sign)
+        seen.add(sign)
+        return self.f_lookup("bab_sign", sign)
+
+    def f_bab_sky(self):
+        """The seven bodies by sign, in the horoscopes' order, named by their gods."""
+        seen, parts = set(), []
+        for i, body in enumerate(BAB_BODIES):
+            signs = self.f_bab_signs(body)
+            where = " or ".join(self._bab_sign_words(x, seen) for x in signs)
+            parts.append(("%s stood in %s" if i == 0 else "%s in %s") % (self._bab_name(body), where))
+            if len(signs) > 1:
+                parts[-1] += ", passing from the one into the other on the day of your birth"
+        return "That day " + "; ".join(parts) + "."
+
+    def f_bab_hidden(self):
+        """The planets invisible at the birth (babylonian.visibility.<Planet>), named by their gods."""
+        return [self._bab_name(b) for b in BAB_BODIES[2:]
+                if self.s.values.get("babylonian.visibility." + b) == "invisible"]
+
+    def f_and_list(self, xs):
+        """'a', 'a and b', 'a, b and c'."""
+        xs = [fmt(x) for x in xs]
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else "none"
+
+    def f_bab_month(self):
+        """The birth month's display name ('Ṭebētu', 'Addaru II')."""
+        m = self.get("babylonian.month")
+        name = self.f_lookup("bab_month", m)
+        return name + " II" if self._bab_x("calendar.intercalary") else name
+
+    def f_bab_date(self):
+        """The Babylonian date: '3 Ṭebētu, year 2300 of the Seleucid Era' (exact, as dates are). Without a
+        time the window's range of days, as the engine gives it (calendar.dates when calendar.day_uncertain):
+        '2, 3 or 4 Ṭebētu', '30 Kislīmu or 1 Ṭebētu, year 2300 of the Seleucid Era'."""
+        dates = self._bab_x("calendar.dates")
+        if not (self._bab_x("calendar.day_uncertain") and isinstance(dates, list) and len(dates) > 1):
+            out = "%d %s" % (int(self.get("babylonian.day")), self.f_bab_month())
+            se = self._bab_x("calendar.se_year")
+            return out + (", year %d of the Seleucid Era" % se if isinstance(se, int) else "")
+        groups = []  # [(month name, [days], se year)] in the window's order
+        for d in dates:
+            name = self.f_lookup("bab_month", d["month"]) + (" II" if d.get("intercalary") else "")
+            if groups and groups[-1][0] == name and groups[-1][2] == d.get("se_year"):
+                groups[-1][1].append(int(d["day"]))
+            else:
+                groups.append((name, [int(d["day"])], d.get("se_year")))
+        years = {g[2] for g in groups}
+        one_year = len(years) == 1 and isinstance(next(iter(years)), int)
+        parts = []
+        for i, (name, days, se) in enumerate(groups):
+            ds = ", ".join(str(x) for x in days[:-1]) + (" or " if len(days) > 1 else "") + str(days[-1])
+            parts.append("%s %s" % (ds, name) + (", year %d of the Seleucid Era" % se
+                                                 if not one_year and isinstance(se, int) else ""))
+        out = " or ".join(parts)
+        return out + (", year %d of the Seleucid Era" % next(iter(years)) if one_year else "")
+
+    def _bab_birth_eclipse(self):
+        """The engine's record of the birth-month eclipse (babylonian.extra.eclipses), or None."""
+        kind, month = self.get("babylonian.eclipse.kind"), self.get("babylonian.month")
+        for e in self._bab_x("eclipses") or []:
+            if isinstance(e, dict) and e.get("kind") == kind and e.get("month") == month and \
+                    bool(e.get("intercalary")) == bool(self._bab_x("calendar.intercalary")):
+                return e
+        return None
+
+    def f_bab_eclipse(self):
+        """'a total eclipse of the moon on 13 Šabāṭu (9 February 1990)', as far as the engine records it."""
+        kind = self.get("babylonian.eclipse.kind")
+        if kind not in ("lunar", "solar"):
+            raise Missing("babylonian.eclipse.kind (no eclipse)")
+        e = self._bab_birth_eclipse() or {}
+        typ = self.tables.get("bab_eclipse_type", {}).get(str(e.get("type")))
+        out = "%s eclipse of the %s" % (typ or "an", "moon" if kind == "lunar" else "sun")
+        when = []
+        if e.get("day"):
+            when.append("%d %s" % (int(e["day"]), self.f_bab_month()))
+        if e.get("utc"):
+            when.append(date_words(e["utc"]))
+        if len(when) == 2:
+            out += " on %s (%s)" % tuple(when)
+        elif when:
+            out += " on " + when[0]
+        if e.get("visible_babylon") is False:
+            out += ", which passed by unseen at Babylon"
+        return out
+
+    def f_bab_omens(self, family):
+        """Ids in babylonian.omens of one family of the bab_omen_family table, in the engine's order."""
+        fam = self.tables.get("bab_omen_family", {})
+        return [i for i in self.get("babylonian.omens") or [] if fam.get(i) == family]
+
+    def f_bab_omen_lines(self, family):
+        """The family's omens, each quoted whole (protasis and apodosis as the tablet gives them).
+        A 'place' line (the Uruk practice) is introduced by the body's own place."""
+        seen, out = set(), []
+        for i in self.f_bab_omens(family):
+            q = "“%s”" % self.f_lookup("bab_omen", i)
+            if re.search(r"[\w)\]]$", self.f_lookup("bab_omen", i)):
+                q += "."  # a line the tablet leaves without a stop ends the sentence outside the quote
+            body = self.tables.get("bab_omen_body", {}).get(i)
+            if family == "place" and body:
+                intro = "%s in %s:" % (self._bab_name(body), self._bab_sign_words(self.f_bab_sign(body), seen))
+                q = intro + " " + q
+            elif family == "place":
+                q = self.f_lookup("bab_omen_intro", i) + " " + q
+            out.append(q)
+        if not out:
+            raise Missing("babylonian.omens (%s)" % family)
+        return " ".join(out)
+
 
 # ---- words for the subject ---------------------------------------------------------------
 MODULE_NAMES = {"pas": "PAS", "qcae": "QCAE", "raadsr": "RAADS-R", "soir": "SOI-R", "anima_animus": "Anima / Animus",
-                "borderline": "Borderline", "jyotish": "Jyotish", "journal": "journal", "intake": "chat intake",
+                "borderline": "Borderline", "jyotish": "Jyotish", "babylonian": "Babylonian sky", "journal": "journal",
+                "intake": "chat intake",
                 "consistency": "consistency check"}
 _ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
          "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]

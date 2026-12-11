@@ -58,9 +58,9 @@ Yesod").
 | `modules/insights/engine.py` | Rule loading, evaluation context and functions, ranking, templates, JSON / Markdown / observation output. |
 | `modules/insights/keys.py` | Profile keys parsed from the module documents; rule validation, including the route check. |
 | `modules/insights/cli.py` | Command line. |
-| `modules/insights/rules/*.json` | Rules: `pas`, `qcae`, `raadsr`, `soir`, `anima_animus`, `borderline`, `jyotish`, `cross`, `writing`, `data`. |
+| `modules/insights/rules/*.json` | Rules: `pas`, `qcae`, `raadsr`, `soir`, `anima_animus`, `borderline`, `jyotish`, `babylonian`, `cross`, `writing`, `data`. |
 | `modules/insights/rules/thresholds.json` | Every named threshold (`T.name`): documented cut points, response-label anchors, engine parameters, and the values no document defines yet (`null`). |
-| `modules/insights/rules/tables.json` | Lookup tables used by templates (pole names, PAS readings, stage names, lord texts, Sade Sati texts and actions, symbol lists). |
+| `modules/insights/rules/tables.json` | Lookup tables used by templates (pole names, PAS readings, stage names, lord texts, Sade Sati texts and actions, symbol lists; the Babylonian gods, signs, months, lands, eclipse types and omen lines, `bab_*`). |
 | `modules/insights/tests/` | unittest suite and fixtures (section 13). |
 
 ## 3. Inputs
@@ -71,7 +71,10 @@ values after the as-of step and the gates, each with its station and route. Obse
 provenance view, per vessel and per key observed on its own; scale fields (SOI-R `aggregation` and
 `form`, Anima / Animus `polarity_range`, `polarity_feminine_high` and `type_range`, Borderline
 `value_range`, Jyotish `birth_time_uncertainty_min`) from the gather's `measure`; earlier takes
-from the gather's history. The Jyotish engine block arrives as `jyotish.extra.*`.
+from the gather's history. The Jyotish engine block arrives as `jyotish.extra.*`, the Babylonian
+engine block as `babylonian.extra.*` (read by the `bab_*` functions: the Moon's sign range, the
+calendar and the eclipse records). Both readings are gathered when both exist: they complement each
+other (implementation_plan.md D7).
 
 **Keys.** Module keys are the ones the module documents list under "Profile dimensions". Keys of
 namespaces that have no module document:
@@ -100,7 +103,7 @@ One JSON object per rule, in a list per file.
 
 | Field | Required | Meaning |
 |---|---|---|
-| `id` | yes | Unique id. Prefix by source: `PAS-`, `QCAE-`, `RAADSR-`, `SOIR-`, `AA-`, `BL-`, `JY-`, `X-` (cross-module), `JOURNAL-`, `INTAKE-`, `WRITING-`, `NEXT-`. |
+| `id` | yes | Unique id. Prefix by source: `PAS-`, `QCAE-`, `RAADSR-`, `SOIR-`, `AA-`, `BL-`, `JY-`, `BAB-`, `X-` (cross-module), `JOURNAL-`, `INTAKE-`, `WRITING-`, `NEXT-`. |
 | `title` | yes | Heading shown to the subject; a template like `says` (section 5.4), so a timing title can name the time actually left. |
 | `group` | yes | `now`, `pattern`, `relationship`, `timing` or `next_step` (section 7). |
 | `modules` | yes | The modules the rule reads. Two or more (other than `insights`) makes it cross-module. |
@@ -183,6 +186,7 @@ Functions marked *key* take key names, not values.
 | `stage_top(fig)`, `stage_share(fig)`, `stage_top_prev(fig)`, `type_frac(mode)`, `polarity_dir()`, `polarity_span()` | Anima / Animus: highest stage, its share, previous highest stage, SL-TDI mode as fraction of `type_range`, which way the self rating lies from the observer's (needs `polarity_feminine_high`), polarity scale width. |
 | `feeds_with_state(s)` | Borderline feed ids in state `on`, `fixed` or `off`. |
 | `divergences()`, `unexplained()`, `div_items(list)` | Consistency divergences; those without an explanation; their items as text. |
+| `bab_sign(body)`, `bab_signs(body)`, `bab_omens(family)` | Babylonian: a body's sign key; its signs over the span the birth can fall in (two for the Moon when `sign_uncertain`); the ids in `babylonian.omens` of one family of `bab_omen_family` (`place`, `come_forth`, `sign_place`, `sign_region`). |
 | `days_left(kind)`, `days_to_start(kind)`, `window_next(kind)`, `has_window(kind)`, `lord_years(lord)`, `birth_shift_days()` | Jyotish windows (section 9); Vimshottari years; days the mahadasha boundaries move for the recorded birth-time uncertainty (minutes × 13.176°/day ÷ 1440 ÷ 13°20′ × lord years × 365.25). |
 | `best_exam()`, `best_exam_count()`, `second_exam()`, `incomplete()`, `taken()`, `single_takes()`, `oldest_single_module()`, `oldest_single_days()`, `min_confidence()`, `min_confidence_module()` | Data: the exam that unlocks the most skipped rules and how many; observations with unanswered items; self-report exams taken; those never retaken; the oldest of those; the lowest observation confidence. |
 
@@ -200,7 +204,12 @@ Functions for the subject's text: `agree(k)` (QCAE: the response label nearest t
 `raads(k)` (RAADS-R against cut and autistic-group mean, in words), `dur(days)` (exact span),
 `date(d)`, `minutes(n)`, `words(n)` (a number spelled out), `cap(text)`, `names(modules)`,
 `feed_names(state)`, `div_text(divergences)`, `freq(per_week)`, `count_words(n)`,
-`best_exam_name()`.
+`best_exam_name()`, `and_list(list)` ("a, b and c"). Babylonian (section 11.5): `bab_sky()` (the
+seven bodies by god and sign, in the horoscopes' order), `bab_hidden()` (the planets invisible at
+the birth), `bab_month()`, `bab_date()` ("3 Ṭebētu, year 2300 of the Seleucid Era"; without a time
+the window's days, "2, 3 or 4 Ṭebētu, …", from `calendar.dates`),
+`bab_eclipse()` (the birth-month eclipse with its Babylonian and civil dates), `bab_omen_lines(family)`
+(the family's omens quoted whole from `bab_omen`).
 
 ## 6. Evaluation
 
@@ -323,7 +332,9 @@ How the insights layer carries it out:
   "past the point the instrument treats as significant", "stands out most", "noticeably".
 - **Timing is exact**: dates, time periods, the dasha, antardasha and pratyantardasha lords with
   their start and end dates, Sade Sati phases with their dates, and the time left ("ends on 1 May
-  2027, in 2 months").
+  2027, in 2 months"). A Babylonian date is a date ("3 Ṭebētu, year 2300 of the Seleucid Era", or the
+  window's days, "2, 3 or 4 Ṭebētu";
+  `bab_date()`, `bab_eclipse()`).
 - **A threshold may be named with its number** where the insight is about crossing it and that
   matters to the reading, above all where it ties to another module's result ("your Social
   Relatedness has reached the instrument's 31-point threshold, which matches the empathy pattern
@@ -343,15 +354,15 @@ How the insights layer carries it out:
 
 ### 11.1 Counts
 
-175 rules: 77 sourced, 98 proposed.
+184 rules: 80 sourced, 104 proposed.
 
 | Group | Rules |
 |---|---|
 | now | 24 |
-| pattern | 57 |
+| pattern | 65 |
 | relationship | 57 |
 | timing | 15 |
-| next_step | 22 |
+| next_step | 23 |
 
 | File | Rules | What it covers |
 |---|---|---|
@@ -362,6 +373,7 @@ How the insights layer carries it out:
 | `anima_animus.json` | 15 | Anima and animus stage; both; divergent routing; negative and positive faces; stage moved up; flat stages, polarity gap sizes, low carrier mode; polarity direction; carrier function; observer missing. |
 | `borderline.json` | 33 | DSM five-or-more and below; the self-harm flag raised (BL-SELF-HARM-MARKED); strongest criterion; coordinate high and moved; each criterion high and identity low; eight Bollas constructs, four central features, depressive state, Antagonism, all-three CPTSD; the heaviest related state; feeds off or fixed. |
 | `jyotish.json` | 12 | Running mahadasha, antardasha, pratyantardasha; same lord; each ending soon; Sade Sati phase; next Sade Sati; Dhaiya; Saturn period inside Sade Sati; birth-time shift. |
+| `babylonian.json` | 9 | The Babylonian sky, beside the Jyotish rules when both readings exist (section 11.5): the seven bodies by sign and god; the Babylonian date; planets invisible at the birth; the birth-month eclipse with its land and Jupiter's presence; the omen lines of MLC 2190, TCL 6 14 (come forth; sign places) and LBAT 1593; birth time (and place) to add Jyotish, while it is absent. |
 | `cross.json` | 30 | Cross-module (below). |
 | `writing.json` | 12 | Journal volume, rhythm, sparseness, short span; chat volume and sampled export; no writing; both kinds; journal reaching before Sade Sati; journal content, chat content, PAS from writing (blocked). |
 | `data.json` | 7 | Exam that unlocks most; unfinished exams; oldest single reading; unexplained divergences; consistency check not run; Jyotish period lists missing; low confidence. |
@@ -397,6 +409,15 @@ Generated by `python3 -m insights catalogue`. Status "(blocked)" marks a rule li
 | AA-TYPE-CARRIER | pattern | anima_animus | `anima_animus.type.inferior`, `anima_animus.type.dominant`, `anima_animus.figure.operative` | type.inferior and type.dominant present | sourced |
 | AA-TYPE-CARRIER-LOW | pattern | anima_animus | `anima_animus.type.inferior`, `anima_animus.type.IS`, `anima_animus.type.ES`, `anima_animus.type.IN`, `anima_animus.type.EN`, `anima_animus.type.IT`, `anima_animus.type.ET`, `anima_animus.type.IF`, `anima_animus.type.EF` | score of the inferior mode at or below T.aa_type_low (0.25, mean item 2 of 1-5; proposed) | proposed |
 | AA-OBSERVER-MISSING | next_step | anima_animus | `anima_animus.polarity.self` | polarity.self present and polarity.observer absent | sourced |
+| BAB-SKY | pattern | babylonian | `babylonian.positions.*` | always, when the Babylonian positions are known; the Moon's two signs when babylonian.moon_sign_uncertain | sourced |
+| BAB-MONTH | pattern | babylonian | `babylonian.month`, `babylonian.day`, `babylonian.input_level` | always, when the Babylonian month and day are known | proposed |
+| BAB-VISIBILITY | pattern | babylonian | `babylonian.visibility.*` | at least one planet's babylonian.visibility is invisible | proposed |
+| BAB-ECLIPSE | pattern | babylonian | `babylonian.eclipse.kind`, `babylonian.eclipse.land`, `babylonian.eclipse.jupiter_present`, `babylonian.month` | babylonian.eclipse.kind is lunar or solar (an eclipse in the birth's Babylonian month) | proposed |
+| BAB-OMEN-PLACE | pattern | babylonian | `babylonian.omens`, `babylonian.positions.*` | babylonian.omens holds an MLC 2190 line (the place of Jupiter, Venus, Mercury; the Moon rising in latitude) | sourced |
+| BAB-OMEN-COME-FORTH | pattern | babylonian | `babylonian.omens` | babylonian.omens holds a TCL 6 14 'has come forth' line (obv. 27-33, rev. 7-9) | sourced |
+| BAB-OMEN-SIGN-PLACE | pattern | babylonian | `babylonian.omens`, `babylonian.moon_sign` | babylonian.omens holds a TCL 6 14 'place of' sign line (obv. 22-25; the Moon's sign, when certain) | proposed |
+| BAB-OMEN-SIGN-REGION | pattern | babylonian | `babylonian.omens`, `babylonian.moon_sign` | babylonian.omens holds an LBAT 1593 'born in the region of' line (the Moon's sign, when certain) | proposed |
+| NEXT-BABYLONIAN-TO-JYOTISH | next_step | babylonian | `babylonian.input_level` | there is a Babylonian reading and no Jyotish reading, because the birth time (or the time and place) is missing | proposed |
 | BL-DSM-FIVE | now | borderline | `borderline.dsm.count` | DSM criterion count 5 or more (the DSM-5-TR five-or-more rule) | sourced |
 | BL-SELF-HARM-MARKED | now | borderline | `borderline.flags.self_harm_positive` | borderline.flags.self_harm_positive is true (dcs.5a or dcs.5b answered at or above the flag's threshold) | sourced |
 | BL-DSM-BELOW | pattern | borderline | `borderline.dsm.count` | DSM criterion count 1 to 4 | sourced |
@@ -649,6 +670,39 @@ want a support card. i am not here to infantilize people. after they mark it, it
 the analysis phase."). The key is in `docs/modules/borderline.md` Profile dimensions and in the
 schema (`borderline.flags.*`).
 
+### 11.5 The Babylonian sky
+
+`rules/babylonian.json` reads the `babylonian.*` keys of docs/modules/babylonian.md. The reading is
+computed on every birth and complements Jyotish (implementation_plan.md D7).
+
+- **Beside Jyotish.** Both namespaces are gathered, so the `BAB-*` rules fire beside the `JY-*`
+  rules. Ranking uses key fidelity (section 7), so on a full profile the Jyotish cards (confidence
+  1.0) rank above the Babylonian ones (0.55). NEXT-BABYLONIAN-TO-JYOTISH fires only while there is
+  no Jyotish reading (`not has(jyotish.lagna)`) and says that Jyotish will stand beside this reading.
+  A profile with Jyotish and no Babylonian reading lists the Babylonian sky as what unlocks its rules,
+  like any other missing reading.
+- **Words.** The bodies are named by their gods with the planet ("Sîn (the Moon)"), signs by
+  translation, MUL.APIN writing and western name on first mention ("the Great One (GU.LA,
+  Aquarius)"), from `bab_god`, `bab_body`, `bab_sign`, `bab_sign_short`, `bab_month`, `bab_land`,
+  `bab_eclipse_type` and `bab_eae` in `rules/tables.json`.
+- **Omens.** `bab_omen` holds every omen of `modules/babylonian/data/omens.json` as protasis and
+  apodosis, verbatim ("…", "(?)" and "[…]" kept); the three numerals of the TCL 6 14 sign lines
+  (forty, thirty, forty) are written as words (section 10.1). `tests/test_babylonian.py` compares
+  the table with the data file. One rule per family: MLC 2190 (each place line introduced by the
+  body's place, as the tablet does), TCL 6 14 "has come forth", TCL 6 14 sign places, LBAT 1593
+  regions; the status follows the omen records (the sign lines are `proposed`). An omen id the
+  table does not hold is ignored (the visualizer samples carry placeholder ids).
+- **Eclipse.** The birth-month eclipse, its land by the Enūma Anu Enlil month scheme and Jupiter's
+  presence, with the Jupiter-in-eclipse omen when Jupiter was present: the Chaldean practice behind
+  the warning to Alexander. The omen is given as Akkullanu quotes "the Series" in SAA 10 90 (ORACC),
+  "If during the eclipse, Jupiter stands there: well-being for the king, a famous noble will die in
+  his stead". `proposed`: months I, VII, VIII, IX and XII of the month scheme were not found stated in
+  SAA 8 / SAA 10 and are from search extracts (docs/research/babylonian-sky/alexander.md 4).
+- **Birth data, not exam items.** The Babylonian observation's `items_answered` and `confidence`
+  count the birth data given (D3), so NEXT-INCOMPLETE and NEXT-CONFIDENCE-LOW leave it out
+  (`Context.BIRTH_READINGS`); NEXT-BABYLONIAN-TO-JYOTISH names what is missing.
+- **Calanus** is not in the reading (implementation_plan.md D5).
+
 ## 12. Tuning
 
 | Name | File:line | Current value | Effect |
@@ -658,7 +712,7 @@ schema (`borderline.flags.*`).
 | RETAKE_STEP | modules/insights/engine.py:22 | 0.1 | Added per earlier take (capped at 1). |
 | STATUS_WEIGHT | modules/insights/engine.py:23 | sourced 1.0, proposed 0.85 | How much a proposed reading ranks below a sourced one of equal strength. |
 | MOON_DEG_PER_MIN | modules/insights/engine.py:27 | 13.176 / 1440 | Lunar motion used for the birth-time shift. |
-| unlock list length | modules/insights/engine.py:932 | 6 | Exams listed under "What more exams would add" in Markdown. |
+| unlock list length | modules/insights/engine.py:1067 | 6 | Exams listed under "What more exams would add" in Markdown. |
 | window_soon_days | modules/insights/rules/thresholds.json:192 | 30 | A sub-period "ends soon" (JY-AD-ENDS-SOON, JY-PD-ENDS-SOON, X-RETAKE-AFTER-PERIOD-CHANGE). |
 | md_end_soon_days | modules/insights/rules/thresholds.json:246 | 730 | A mahadasha is "in its last two years" (JY-MD-ENDS). |
 | next_sade_sati_soon_days | modules/insights/rules/thresholds.json:198 | 730 | Next Sade Sati announced (JY-SS-NEXT). |
@@ -689,10 +743,15 @@ cd modules && python3 -m unittest discover -s insights/tests -t .
 | `test_expr.py` | Precedence, `in`, parse errors, unknown functions, key and threshold discovery; missing keys, null thresholds, short-circuiting, item means and fractions, PAS, SOI-R and family functions. |
 | `test_engine.py` | Skipping with the unlocking exam, the unlock map and NEXT-EXAM, until-defined and runtime blocks; rank = strength × fidelity × status, fidelity from confidence / completeness / retakes, `--top`; template slots and number formatting, no open slots in any fired text; timing windows from period lists and fallbacks, `--asof` re-reading the dasha and Saturn status, window rules by date, birth-time shift; cross-module rules on the fixture; the intake observation; observation shape, lexicon symbols, CLI JSON / Markdown / observation file; gathered snapshot: routes beside `inputs` and in the observation, `jyotish.extra.*` read from values, measure and provenance, the route check, `--gathered`, an earlier `--asof` refused. |
 | `test_disclosure.py` | Section 10.1: the rule files pass; score slots, literal numbers and undeclared thresholds are refused; rendered text on the fixtures and samples carries no score; machine fields keep the numbers; timing titles match the time left; exact spans and dates. |
+| `test_babylonian.py` | Section 11.5: the rules fire on the Babylonian samples and fixtures; the sky in the horoscopes' order with the Moon's two signs; the Babylonian date; the eclipse's land, with and without Jupiter (the omen as quoted in SAA 10 90); the invisible planets; the omen table verbatim against `modules/babylonian/data/omens.json`; placeholder omen ids ignored; the rules fire beside the Jyotish rules, which outrank them on a full profile, and the next step is left out once a Jyotish chart exists; no Calanus; no digit but dates. |
 | `test_rules.py` | `check` clean; at least 60 rules, unique ids; every `requires` key in a module document's key list; every symbol id in the lexicon; parseable conditions with a basis; keys read are declared; undefined thresholds name their module; cross-module share; all groups used. |
 
 Fixtures: `tests/fixtures/profile_cross.json` (every exam module, Jyotish period lists and Saturn
 transit segments, one earlier take of QCAE and of the Borderline coordinate) and
 `tests/fixtures/intake_observation.json` (the `intake.*` observation of a sampled two-actor chat
-export, added to a snapshot as its `intake` vessel). The visualizer samples
-`modules/visualizer/samples/sample_full.json` and `sample_jyotish_only.json` are also run.
+export, added to a snapshot as its `intake` vessel), and `tests/fixtures/babylonian_{date,place,eclipse}.json`
+(Babylonian engine output from the real driver, ingested and exported by the profile store:
+1990-01-01 by date only and with a place, 1990-02-10 by date only, a lunar eclipse with Jupiter
+present). The visualizer samples `modules/visualizer/samples/sample_full.json`,
+`sample_jyotish_only.json`, `sample_babylonian_only.json` and `sample_babylonian_place.json` are also
+run.

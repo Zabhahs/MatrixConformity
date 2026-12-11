@@ -49,7 +49,25 @@
     "sky": {
       "type": "object",
       "$comment": "Contents defined by modules/visualizer/maps/sky.json (design: docs/visualizer/sky.md). Keys are that map's parameter names without the 'sky.' prefix, split on dots into nested objects.",
-      "description": "Jyotish skybox behind the soul."
+      "description": "The skybox behind the soul: the Jyotish chart (mode chart), the Babylonian reading (mode babylonian), or the neutral dome. With both readings the one with the higher fidelity draws it (tradition).",
+      "properties": {
+        "mode": {
+          "enum": [
+            "chart",
+            "neutral",
+            "babylonian"
+          ],
+          "description": "chart: from the Jyotish chart; babylonian: from the Babylonian reading; neutral: neither."
+        },
+        "tradition": {
+          "enum": [
+            "jyotish",
+            "babylonian",
+            null
+          ],
+          "description": "The birth-chart reading that draws the sky: the one with the higher fidelity of those that can be drawn, Jyotish on a tie; null with neither (maps/skybox.json rule 54)."
+        }
+      }
     },
     "metal": {
       "type": "object",
@@ -74,7 +92,29 @@
     "familiar": {
       "type": "object",
       "$comment": "Contents defined by modules/visualizer/maps/familiar.json (design: docs/visualizer/familiar.md). Keys are that map's parameter names without the 'familiar.' prefix, split on dots into nested objects.",
-      "description": "The familiar: a creature near the soul, from Jyotish (yoni, rashi or vahana) or the western zodiac."
+      "description": "The familiar: a creature near the soul, from Jyotish (yoni, rashi or vahana), the Babylonian sign figure, the western zodiac or the lexicon.",
+      "properties": {
+        "tier": {
+          "enum": [
+            "yoni",
+            "rashi",
+            "vahana",
+            "babylonian",
+            "western",
+            "lexicon",
+            "none"
+          ],
+          "description": "Which table chose the creature (maps/familiar.json familiar.tier)."
+        },
+        "tradition": {
+          "enum": [
+            "jyotish",
+            "babylonian",
+            null
+          ],
+          "description": "The birth-chart reading the familiar is read from: the one with the higher fidelity, Jyotish on a tie; null with neither (maps/familiar.json familiar.tradition)."
+        }
+      }
     },
     "clarity": {
       "type": "object",
@@ -97,6 +137,12 @@
         },
         "jyotish": {
           "description": "Fidelity of the Jyotish module.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "babylonian": {
+          "description": "Fidelity of the Babylonian reading. It complements Jyotish: the birth chart's fidelity is 1 - (1 - f_j)(1 - f_b).",
           "type": "number",
           "minimum": 0,
           "maximum": 1
@@ -301,35 +347,39 @@
           "additionalProperties": false,
           "properties": {
             "jyotish": {
-              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "type": "boolean"
+            },
+            "babylonian": {
+              "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
               "type": "boolean"
             },
             "pas": {
-              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
               "type": "boolean"
             },
             "qcae": {
-              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
               "type": "boolean"
             },
             "raadsr": {
-              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
               "type": "boolean"
             },
             "soir": {
-              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
               "type": "boolean"
             },
             "anima_animus": {
-              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
               "type": "boolean"
             },
             "journal": {
-              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
               "type": "boolean"
             },
             "borderline": {
-              "description": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
+              "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
               "type": "boolean"
             }
           }
@@ -339,6 +389,36 @@
           "additionalProperties": false,
           "properties": {
             "jyotish": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "description": "Coverage ingredient of the module, for the explain view.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "retakes": {
+                  "description": "Retake ingredient: 1 - exp(-n_eff / tau).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "consistency": {
+                  "description": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "description": "Confidence ingredient: latest observation's confidence x recency factor.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "babylonian": {
               "type": "object",
               "additionalProperties": false,
               "properties": {
@@ -676,7 +756,7 @@
           "maximum": 1
         },
         "sky_detail": {
-          "description": "Detail of the Jyotish skybox: 0.8 x clarity.jyotish + 0.2 x curve.",
+          "description": "Detail of the skybox: 0.8 x the fidelity of the birth-chart reading that leads (clarity.jyotish, or clarity.babylonian when it is higher) + 0.2 x curve; 0.2 x curve with neither.",
           "type": "number",
           "minimum": 0,
           "maximum": 1
@@ -992,8 +1072,10 @@
           "status": {
             "enum": [
               "sourced",
-              "proposed"
-            ]
+              "proposed",
+              "ruled"
+            ],
+            "description": "sourced, proposed, or ruled (a choice the owner delegated to a council, which ruled it; the basis names the resolution)."
           },
           "basis": {
             "type": "string"

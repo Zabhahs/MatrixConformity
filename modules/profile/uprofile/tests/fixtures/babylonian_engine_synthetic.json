@@ -1,0 +1,328 @@
+{
+ "_about": "SYNTHETIC test fixture shaped as the Babylonian engine's chart JSON (implementation_plan.md 4.2), not engine output. Positions are the Huber-frame values of docs/research/babylonian-sky/armillary.md 4.1 (1990-01-01 12:00 PST, 47.6N 122.3W) shifted by +0.1246 deg as a rough Britton frame; speeds, calendar day, Lunar Three, visibility events, star magnitudes and the omen entries are invented placeholders.",
+ "tradition": "babylonian",
+ "name": "B",
+ "input_level": "date_place",
+ "birth": {
+  "date": "1990-01-01",
+  "time": null,
+  "tz": "America/Los_Angeles",
+  "lat": 47.6,
+  "lon": -122.3,
+  "utc": null
+ },
+ "zodiac": {
+  "sid_mode": 38,
+  "name": "Babylonian sidereal (Britton 2010)",
+  "ayanamsa_deg": 24.4727
+ },
+ "reading_utc": "1990-01-01T20:00Z",
+ "window": {
+  "start_utc": "1990-01-01T08:00Z",
+  "end_utc": "1990-01-02T08:00Z"
+ },
+ "positions": {
+  "Moon": {
+   "lon": 313.2961,
+   "lat": 1.858,
+   "speed": 12.9,
+   "retro": false,
+   "sign": "GreatOne",
+   "akkadian": "GU",
+   "deg": 13.2961,
+   "sign_uncertain": false,
+   "signs": [
+    "GreatOne"
+   ],
+   "lon_range": [
+    306.55,
+    320.09
+   ]
+  },
+  "Sun": {
+   "lon": 256.6814,
+   "lat": 0.0,
+   "speed": 1.019,
+   "retro": false,
+   "sign": "Pabilsag",
+   "akkadian": "PA",
+   "deg": 16.6814,
+   "sign_uncertain": false,
+   "signs": [
+    "Pabilsag"
+   ],
+   "lon_range": [
+    256.1719,
+    257.1909
+   ]
+  },
+  "Jupiter": {
+   "lon": 70.6313,
+   "lat": -0.116,
+   "speed": -0.135,
+   "retro": true,
+   "sign": "Twins",
+   "akkadian": "MAŠ.MAŠ",
+   "deg": 10.6313,
+   "sign_uncertain": false,
+   "signs": [
+    "Twins"
+   ],
+   "lon_range": [
+    70.5638,
+    70.6988
+   ]
+  },
+  "Venus": {
+   "lon": 281.7035,
+   "lat": 1.983,
+   "speed": -0.52,
+   "retro": true,
+   "sign": "GoatFish",
+   "akkadian": "MÁŠ",
+   "deg": 11.7035,
+   "sign_uncertain": false,
+   "signs": [
+    "GoatFish"
+   ],
+   "lon_range": [
+    281.4435,
+    281.9635
+   ]
+  },
+  "Mercury": {
+   "lon": 271.0909,
+   "lat": 0.735,
+   "speed": -0.61,
+   "retro": true,
+   "sign": "GoatFish",
+   "akkadian": "MÁŠ",
+   "deg": 1.0909,
+   "sign_uncertain": false,
+   "signs": [
+    "GoatFish"
+   ],
+   "lon_range": [
+    270.7859,
+    271.3959
+   ]
+  },
+  "Saturn": {
+   "lon": 261.2243,
+   "lat": 0.293,
+   "speed": 0.122,
+   "retro": false,
+   "sign": "Pabilsag",
+   "akkadian": "PA",
+   "deg": 21.2243,
+   "sign_uncertain": false,
+   "signs": [
+    "Pabilsag"
+   ],
+   "lon_range": [
+    261.1633,
+    261.2853
+   ]
+  },
+  "Mars": {
+   "lon": 225.762,
+   "lat": -0.037,
+   "speed": 0.69,
+   "retro": false,
+   "sign": "Scorpion",
+   "akkadian": "GÍR.TAB",
+   "deg": 15.762,
+   "sign_uncertain": false,
+   "signs": [
+    "Scorpion"
+   ],
+   "lon_range": [
+    225.417,
+    226.107
+   ]
+  }
+ },
+ "moon": {
+  "elongation_deg": 56.6,
+  "illuminated": 0.226,
+  "waxing": true,
+  "age_days": 4.69
+ },
+ "calendar": {
+  "month": "Tebetu",
+  "month_index": 10,
+  "intercalary": false,
+  "day": 3,
+  "se_year": 2300,
+  "day_starts": "sunset",
+  "computed_at": "Babylon"
+ },
+ "lunar_three": {
+  "prev_month_days": 30,
+  "na_day": 14,
+  "kur_day": 27
+ },
+ "solstice_equinox": {
+  "kind": "winter_solstice",
+  "utc": "1989-12-21T21:22Z",
+  "month": "Kislimu",
+  "day": 22
+ },
+ "eclipses": [
+  {
+   "kind": "solar",
+   "type": "annular",
+   "utc": "1990-01-26T19:30Z",
+   "month": "Tebetu",
+   "land": "Elam",
+   "jupiter_present": false,
+   "visible_at_place": false,
+   "magnitude": 0.918
+  }
+ ],
+ "visibility": {
+  "Jupiter": {
+   "status": "visible",
+   "event": null,
+   "event_utc": null
+  },
+  "Venus": {
+   "status": "visible",
+   "event": null,
+   "event_utc": null
+  },
+  "Mercury": {
+   "status": "invisible",
+   "event": "last_visibility_evening",
+   "event_utc": "1989-12-28T01:00Z"
+  },
+  "Saturn": {
+   "status": "invisible",
+   "event": "last_visibility_evening",
+   "event_utc": "1989-12-12T01:00Z"
+  },
+  "Mars": {
+   "status": "visible",
+   "event": null,
+   "event_utc": null
+  }
+ },
+ "normal_stars": [
+  {
+   "id": "betaAri",
+   "name": "beta Ari",
+   "gloss": "Front of the Hired Man",
+   "lon": 9.3632,
+   "lat": 8.49,
+   "mag": 2.6
+  },
+  {
+   "id": "alphaTau",
+   "name": "alpha Tau",
+   "gloss": "Jaw of the Bull",
+   "lon": 45.185,
+   "lat": -5.47,
+   "mag": 0.9
+  },
+  {
+   "id": "muGem",
+   "name": "mu Gem",
+   "gloss": "Rear of the Twins' feet",
+   "lon": 70.6984,
+   "lat": -0.82,
+   "mag": 2.9
+  },
+  {
+   "id": "alphaLeo",
+   "name": "alpha Leo",
+   "gloss": "The King",
+   "lon": 125.2246,
+   "lat": 0.46,
+   "mag": 1.4
+  },
+  {
+   "id": "alphaVir",
+   "name": "alpha Vir",
+   "gloss": "Bright star of the Furrow",
+   "lon": 179.2312,
+   "lat": -2.05,
+   "mag": 1.0
+  },
+  {
+   "id": "alphaSco",
+   "name": "alpha Sco",
+   "gloss": "Breast of the Scorpion",
+   "lon": 225.1484,
+   "lat": -4.57,
+   "mag": 1.0
+  }
+ ],
+ "moon_star": null,
+ "watch": null,
+ "frame": {
+  "frame_known": "place",
+  "ramc_deg": 281.2,
+  "obliquity_deg": 23.4408,
+  "lat": 47.6,
+  "conventional": true
+ },
+ "omens": [
+  {
+   "id": "TCL6.14.Jupiter",
+   "source": "TCL 6 14",
+   "protasis": "(synthetic fixture: the entry for Jupiter)",
+   "apodosis": "(synthetic fixture: the text is read from modules/babylonian/data/omens.json)",
+   "status": "proposed"
+  },
+  {
+   "id": "LBAT1593.Pabilsag",
+   "source": "LBAT 1593",
+   "protasis": "(synthetic fixture: born in the region of Pabilsag)",
+   "apodosis": "(synthetic fixture: the text is read from modules/babylonian/data/omens.json)",
+   "status": "proposed"
+  }
+ ],
+ "observation": {
+  "confidence": 0.45,
+  "items_answered": 2,
+  "items_total": 3,
+  "source": "engine",
+  "instrument": "babylonian"
+ },
+ "profile": {
+  "babylonian.input_level": "date_place",
+  "babylonian.sun_sign": "Pabilsag",
+  "babylonian.moon_sign": "GreatOne",
+  "babylonian.moon_sign_uncertain": false,
+  "babylonian.positions.Moon": {
+   "lon": 313.2961,
+   "sign": "GreatOne",
+   "akkadian": "GU",
+   "deg": 13.2961,
+   "retro": false,
+   "sign_uncertain": false
+  },
+  "babylonian.positions.Sun": {
+   "lon": 256.6814,
+   "sign": "Pabilsag",
+   "akkadian": "PA",
+   "deg": 16.6814,
+   "retro": false,
+   "sign_uncertain": false
+  },
+  "babylonian.month": "Tebetu",
+  "babylonian.day": 3,
+  "babylonian.eclipse.kind": "solar",
+  "babylonian.eclipse.land": "Elam",
+  "babylonian.eclipse.jupiter_present": false,
+  "babylonian.visibility.Jupiter": "visible",
+  "babylonian.visibility.Venus": "visible",
+  "babylonian.visibility.Mercury": "invisible",
+  "babylonian.visibility.Saturn": "invisible",
+  "babylonian.visibility.Mars": "visible",
+  "babylonian.omens": [
+   "TCL6.14.Jupiter",
+   "LBAT1593.Pabilsag"
+  ]
+ }
+}

@@ -100,7 +100,18 @@
         "jyotish.antardasha",
         "jyotish.pratyantardasha",
         "jyotish.sade_sati_phase",
-        "jyotish.dhaiya"
+        "jyotish.dhaiya",
+        "babylonian",
+        "babylonian.input_level",
+        "babylonian.sun_sign",
+        "babylonian.moon_sign",
+        "babylonian.moon_sign_uncertain",
+        "babylonian.positions.*",
+        "babylonian.month",
+        "babylonian.day",
+        "babylonian.eclipse.*",
+        "babylonian.visibility.*",
+        "babylonian.omens"
       ],
       "status": "as-found",
       "basis": "Chokhmah is the first point and seed, the given pattern before structure (Abba). Its mundane sphere in the Golden Dawn tables is the zodiac (mazzalot). Jyotish reads the pattern fixed at the moment of birth against the zodiac.",
@@ -835,7 +846,8 @@
         "letter": "Alef"
       },
       "feed": [
-        "input -> jyotish: birth date, local time, IANA zone, lat, lon (docs/ARCHITECTURE.md:53; docs/modules/jyotish.md:11)"
+        "input -> jyotish: birth date, local time, IANA zone, lat, lon (docs/ARCHITECTURE.md:53; docs/modules/jyotish.md:11)",
+        "input -> babylonian: birth date; place and local time when given (docs/modules/babylonian.md, Inputs)"
       ],
       "proposed_feed": null
     },
@@ -938,7 +950,7 @@
         "jyotish -> borderline: feed jyotish.dasha (docs/modules/borderline.md:175)",
         "jyotish -> borderline: feed jyotish.sade_sati (docs/modules/borderline.md:176)"
       ],
-      "proposed_feed": "DESCENT: jyotish.* relayed down to Tiferet"
+      "proposed_feed": "DESCENT: jyotish.* and babylonian.* (the two readings complement each other) relayed down to Tiferet"
     },
     {
       "n": 15,
@@ -1253,6 +1265,13 @@
         "station_as_found": "chokhmah"
       },
       {
+        "id": "babylonian",
+        "label": "Babylonian sky reading (beside Jyotish)",
+        "type": "module",
+        "station": "chokhmah",
+        "station_as_found": "chokhmah"
+      },
+      {
         "id": "pas",
         "label": "PAS",
         "type": "module",
@@ -1446,6 +1465,23 @@
         "declared_at": "docs/ARCHITECTURE.md:53; docs/modules/jyotish.md:11",
         "path": 11,
         "gd_path": 11
+      },
+      {
+        "from": "input",
+        "to": "babylonian",
+        "value": "birth date; place and local time when given",
+        "declared_at": "docs/modules/babylonian.md, Inputs; implementation_plan.md 1",
+        "path": 11,
+        "gd_path": 11
+      },
+      {
+        "from": "babylonian",
+        "to": "profile",
+        "value": "namespace babylonian.*",
+        "declared_at": "implementation_plan.md 4.3",
+        "kind": "write",
+        "path": "vessel write (own namespace)",
+        "gd_path": "off-path"
       },
       {
         "from": "input",
@@ -2188,7 +2224,7 @@
         "from": "input",
         "to": "vis.familiar",
         "value": "birth.date (Western fallback, proposed key)",
-        "declared_at": "modules/visualizer/maps/familiar.json rules 0, 5, 6; docs/visualizer/familiar.md §5.3",
+        "declared_at": "modules/visualizer/maps/familiar.json rules 0, 5, 7; docs/visualizer/familiar.md §5.3",
         "untracked": true,
         "added": "resolution 2026-12-10",
         "path": "off-path"
@@ -3713,6 +3749,12 @@
         "kind": "line"
       },
       {
+        "from": "babylonian",
+        "to": "tiferet.relay",
+        "path": 14,
+        "kind": "line"
+      },
+      {
         "from": "pas",
         "to": "tiferet.relay",
         "path": 16,
@@ -3928,6 +3970,7 @@
       "consistency": "daat",
       "clarity": "daat",
       "jyotish": "chokhmah",
+      "babylonian": "chokhmah",
       "pas": "binah",
       "qcae": "chesed",
       "raadsr": "gevurah",
@@ -3964,8 +4007,9 @@
         "AS-OF: keeps only observations (main, key_meta, history) with observed_at on or before as_of; refuses a snapshot whose as_of is later than the gather's",
         "GATES: applies clarity.gate.<module> once; a closed vessel contributes no key (listed under gather.closed)",
         "ROUTE: records on each key its station, route (path numbers ending in 10) and letters, from ruling.routes and ruling.namespace_stations",
-        "MEASURE: carries each module's scale fields (aggregation, form, polarity_range, polarity_feminine_high, type_range, value_range, test_form, chart, birth_time_uncertainty_min, birth_time_sources, ayanamsa, as_of) with its values",
-        "EXTRA: renames the Jyotish engine block to jyotish.extra.* (part of Chokhmah's vessel)",
+        "MEASURE: carries each module's scale fields (aggregation, form, polarity_range, polarity_feminine_high, type_range, value_range, test_form, chart, birth_time_uncertainty_min, birth_time_sources, ayanamsa, as_of, input_level) with its values",
+        "EXTRA: renames the Jyotish engine block to jyotish.extra.* and the Babylonian engine block to babylonian.extra.* (part of Chokhmah's vessel)",
+        "BOTH CHARTS: jyotish.* and babylonian.* are both gathered when both are stored; the two readings complement each other (implementation_plan.md D7), and where only one can be shown the output takes the one with the higher fidelity (Da'at)",
         "LETTERS: symbol.active travels with the route of the station of each binding's key (via.key)",
         "REFUSE: a namespace with no station, and any Malkhut namespace (insights.*, scene) offered as a source, is a load error listed under gather.unresolved"
       ],

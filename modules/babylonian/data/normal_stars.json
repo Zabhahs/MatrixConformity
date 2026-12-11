@@ -1,0 +1,262 @@
+{
+ "_about": "The 32 Normal Stars (MUL.ŠID.MEŠ, 'counting stars') of Sachs-Hunger, Diaries I 17-19, in that order. id: the Swiss Ephemeris search key (',id'), from sefstars.txt, and for thCnc from data/stars_bab.txt. name: the cuneiform name; gloss: its translation; both verbatim from the All Skies Encyclopaedia table (https://ase.exopla.net/index.php/MUL2.%C5%A0ID.ME%C5%A0) as given in docs/research/babylonian-sky/horoscopes.md 5.1, with its numbering (ase_no). Distances to the Moon are counted in cubits, 1 cubit = 2 degrees (Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 31 and glossary).",
+ "cubit_deg": 2.0,
+ "stars": [
+  {
+   "id": "etPsc",
+   "ase_no": 1,
+   "name": "MUL₂ KUR ša₂ DUR nu-nu",
+   "gloss": "The shiny star of the Pisces ribbon",
+   "star": "η Psc",
+   "status": "sourced"
+  },
+  {
+   "id": "beAri",
+   "ase_no": 2,
+   "name": "MUL₂ IGI ša₂ SAG ḪUN",
+   "gloss": "The front star of the Hired Man's head",
+   "star": "β Ari",
+   "status": "sourced"
+  },
+  {
+   "id": "alAri",
+   "ase_no": 3,
+   "name": "MUL₂ ar₂ ša₂ SAG ḪUN",
+   "gloss": "Rear star of the Hired Man's head",
+   "star": "α Ari",
+   "status": "sourced"
+  },
+  {
+   "id": "etTau",
+   "ase_no": 4,
+   "name": "MUL₂.MUL₂",
+   "gloss": "Star Cluster",
+   "star": "η Tau",
+   "status": "sourced"
+  },
+  {
+   "id": "alTau",
+   "ase_no": 5,
+   "name": "is le₁₀",
+   "gloss": "Jaw of the Bull",
+   "star": "α Tau",
+   "status": "sourced"
+  },
+  {
+   "id": "beTau",
+   "ase_no": 6,
+   "name": "ŠUR GIGIR ša₂ SI",
+   "gloss": "The northern reins of the Chariot",
+   "star": "β Tau",
+   "status": "sourced"
+  },
+  {
+   "id": "zeTau",
+   "ase_no": 7,
+   "name": "ŠUR GIGIR ša₂ ULU₃",
+   "gloss": "Southern reins of the Chariot",
+   "star": "ζ Tau",
+   "status": "sourced"
+  },
+  {
+   "id": "etGem",
+   "ase_no": 8,
+   "name": "MUL₂ IGI ša₂ še-pit MAŠ.MAŠ",
+   "gloss": "The front star of the feet of the Gemini",
+   "star": "η Gem",
+   "status": "sourced"
+  },
+  {
+   "id": "muGem",
+   "ase_no": 9,
+   "name": "MUL₂ ar₂ ša₂ še-pit MAŠ.MAŠ",
+   "gloss": "Rear star of the feet of Gemini",
+   "star": "μ Gem",
+   "status": "sourced"
+  },
+  {
+   "id": "gaGem",
+   "ase_no": 10,
+   "name": "MAŠ.MAŠ ša₂ SIPA",
+   "gloss": "(The) star of the Gemini near the Shepherd",
+   "star": "γ Gem",
+   "status": "sourced"
+  },
+  {
+   "id": "alGem",
+   "ase_no": 11,
+   "name": "MAŠ.MAŠ IGI",
+   "gloss": "(The) foremost star of the Twins",
+   "star": "α Gem",
+   "status": "sourced"
+  },
+  {
+   "id": "beGem",
+   "ase_no": 12,
+   "name": "MAŠ.MAŠ ar₂",
+   "gloss": "Rear star of the Twins",
+   "star": "β Gem",
+   "status": "sourced"
+  },
+  {
+   "id": "etCnc",
+   "ase_no": 13,
+   "name": "MUL₂ IGI ša₂ ALLA ša₂ SI",
+   "gloss": "The front star of the Crab to the north",
+   "star": "η Cnc",
+   "status": "sourced"
+  },
+  {
+   "id": "thCnc",
+   "ase_no": 14,
+   "name": "MUL₂ IGI ša₂ ALLA ša₂ ULU₃",
+   "gloss": "Crab's front star to the south",
+   "star": "θ Cnc",
+   "status": "sourced"
+  },
+  {
+   "id": "gaCnc",
+   "ase_no": 15,
+   "name": "MUL₂ ar₂ ša₂ ALLA ša₂ SI",
+   "gloss": "Crab's back star to the north",
+   "star": "γ Cnc",
+   "status": "sourced"
+  },
+  {
+   "id": "deCnc",
+   "ase_no": 16,
+   "name": "MUL₂ ar₂ ša₂ ALLA ša₂ ULU₃",
+   "gloss": "Crab's back star to the south",
+   "star": "δ Cnc",
+   "status": "sourced"
+  },
+  {
+   "id": "epLeo",
+   "ase_no": 17,
+   "name": "SAG A",
+   "gloss": "Head of the Lion",
+   "star": "ε Leo",
+   "status": "sourced"
+  },
+  {
+   "id": "alLeo",
+   "ase_no": 18,
+   "name": "LUGAL",
+   "gloss": "King",
+   "star": "α Leo",
+   "status": "sourced"
+  },
+  {
+   "id": "rhLeo",
+   "ase_no": 19,
+   "name": "MUL₂ TUR ša₂ 4 KUŠ₃ ar₂ LUGAL",
+   "gloss": "A small star 4 cubits behind the King",
+   "star": "ρ Leo",
+   "status": "sourced"
+  },
+  {
+   "id": "thLeo",
+   "ase_no": 20,
+   "name": "GIŠ.KUN A",
+   "gloss": "The thigh of the Lion",
+   "star": "θ Leo",
+   "status": "sourced"
+  },
+  {
+   "id": "beVir",
+   "ase_no": 21,
+   "name": "GIR₃ ar₂ ša₂ A",
+   "gloss": "Lion's hind paw",
+   "star": "β Vir",
+   "status": "sourced"
+  },
+  {
+   "id": "gaVir",
+   "ase_no": 22,
+   "name": "DELE ša₂ IGI ABSIN",
+   "gloss": "Separate (star) in front of the Furrow",
+   "star": "γ Vir",
+   "status": "sourced"
+  },
+  {
+   "id": "alVir",
+   "ase_no": 23,
+   "name": "SA₄ ša₂ ABSIN",
+   "gloss": "Brilliant (star) of the Furrow",
+   "star": "α Vir",
+   "status": "sourced"
+  },
+  {
+   "id": "al-2Lib",
+   "ase_no": 24,
+   "name": "ERIN₂ ša₂ ULU₃",
+   "gloss": "Southern part of Libra",
+   "star": "α Lib",
+   "status": "sourced"
+  },
+  {
+   "id": "beLib",
+   "ase_no": 25,
+   "name": "ERIN₂ ša₂ SI",
+   "gloss": "Northern part of Libra",
+   "star": "β Lib",
+   "status": "sourced"
+  },
+  {
+   "id": "deSco",
+   "ase_no": 26,
+   "name": "MUL₂ MURUB₄ ša₂ SAG GIR₂.TAB",
+   "gloss": "The middle star of the head of Scorpius",
+   "star": "δ Sco",
+   "status": "sourced"
+  },
+  {
+   "id": "be-1Sco",
+   "ase_no": 27,
+   "name": "MUL₂ e ša₂ SAG GIR₂.TAB",
+   "gloss": "Upper star of the head of Scorpius",
+   "star": "β Sco",
+   "status": "sourced"
+  },
+  {
+   "id": "alSco",
+   "ase_no": 29,
+   "name": "SI₄",
+   "gloss": "\"Lisi\"",
+   "star": "α Sco",
+   "status": "sourced"
+  },
+  {
+   "id": "thOph",
+   "ase_no": 30,
+   "name": "MUL₂ KUR ša₂ KIR₄ šil PA",
+   "gloss": "Brilliant star at the end of the arrow of Pabilsag",
+   "star": "θ Oph",
+   "status": "sourced"
+  },
+  {
+   "id": "beCap",
+   "ase_no": 33,
+   "name": "SI MAŠ₂",
+   "gloss": "Horn of the Goat-Fish",
+   "star": "β Cap",
+   "status": "sourced"
+  },
+  {
+   "id": "gaCap",
+   "ase_no": 34,
+   "name": "MUL₂ IGI ša₂ SUḪUR.MAŠ₂",
+   "gloss": "The front star of the Goat-Fish",
+   "star": "γ Cap",
+   "status": "sourced"
+  },
+  {
+   "id": "deCap",
+   "ase_no": 35,
+   "name": "MUL₂ ar₂ ša₂ SUḪUR.MAŠ₂",
+   "gloss": "Hind star of the Goat-Fish",
+   "star": "δ Cap",
+   "status": "sourced"
+  }
+ ]
+}

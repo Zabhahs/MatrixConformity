@@ -1,0 +1,40 @@
+{
+ "_about": "The four lands of the Enūma Anu Enlil eclipse omens and the month scheme that assigns an eclipse to a land. Source: docs/research/babylonian-sky/alexander.md 4 (Koch-Westenholz 1995; Brown 2000; Jastrow, first from search extracts). Checked on ORACC against the SAA 8 reports and SAA 10 letters: months II, III, IV, V, VI, X and XI are attested and agree, e.g. SAA 8 487 (Iyyar (II) means Elam), SAA 8 500 (Sivan (III) means the Westland), SAA 8 106 (Tammuz (IV) means Subartu), SAA 8 372 (Ab (V) means Akkad), SAA 8 251 (an eclipse in Elul (VI) concerning Elam), SAA 8 120 (Tebet (X) means Elam), SAA 8 527 (Shebat (XI) means the Westland); months I, VII, VIII, IX and XII were not found stated and stay [S]. Amurru is the translations' Westland. The other schemes (quadrant of the disk, shadow direction, day, watch) are recorded there and not used by the engine.",
+ "lands": [
+  {
+   "key": "Akkad",
+   "gloss": "Babylonia",
+   "months": [
+    1,
+    5,
+    9
+   ]
+  },
+  {
+   "key": "Elam",
+   "months": [
+    2,
+    6,
+    10
+   ]
+  },
+  {
+   "key": "Amurru",
+   "gloss": "the West(land)",
+   "months": [
+    3,
+    7,
+    11
+   ]
+  },
+  {
+   "key": "Subartu",
+   "months": [
+    4,
+    8,
+    12
+   ]
+  }
+ ],
+ "status": "sourced"
+}

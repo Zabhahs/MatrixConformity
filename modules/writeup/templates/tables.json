@@ -145,5 +145,20 @@
   "none": "",
   "suppressed": ", held as a suppressed compensation: the original pull is still known to you",
   "repressed": ", held as a repressed compensation: the original pull is out of your awareness and the strain of holding it remains"
+ },
+ "bab_level_given": {
+  "date": "your birth date",
+  "date_place": "your birth date and place",
+  "full": "your birth date, time and place"
+ },
+ "bab_level_missing": {
+  "date": "time and place",
+  "date_place": "time",
+  "full": "details"
+ },
+ "bab_day_place": {
+  "date": "at Babylon",
+  "date_place": "at your birthplace",
+  "full": "at your birthplace"
  }
 }

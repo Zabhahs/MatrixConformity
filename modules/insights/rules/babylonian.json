@@ -1,0 +1,199 @@
+[
+ {
+  "id": "BAB-SKY",
+  "title": "The sky on the day of your birth",
+  "group": "pattern",
+  "modules": [
+   "babylonian"
+  ],
+  "requires": [
+   "babylonian.positions.*"
+  ],
+  "when": "true",
+  "when_text": "always, when the Babylonian positions are known; the Moon's two signs when babylonian.moon_sign_uncertain",
+  "strength": "0.6",
+  "says": "{=bab_sky()} This is how the cuneiform horoscopes set down a birth: the seven bodies by their signs, in this order, with no ascendant and no houses.",
+  "do": [
+   "Keep these places beside the omen lines in this reading: each line is read from one of them."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "docs/modules/babylonian.md (Tradition of record; Method: zodiac and positions, the Moon's sign range over the span the birth can fall in, sign_uncertain); the order Moon, Sun, Jupiter, Venus, Mercury, Saturn, Mars and the absence of ascendant and houses: Rochberg 1998, pp. 2, 28-50, 50 (docs/research/babylonian-sky/horoscopes.md); the gods of the bodies (Sîn, Šamaš, Marduk, Ištar, Nabû, Ninurta, Nergal): modules/babylonian/data/gods.json, horoscopes.md 4 (Rochberg 1998, pp. 9-10, 28); sign names and MUL.APIN writings: modules/babylonian/data/signs.json, horoscopes.md 3.1 (Rochberg 1998, p. 29)"
+ },
+ {
+  "id": "BAB-MONTH",
+  "title": "Your birth date in the Babylonian calendar",
+  "group": "pattern",
+  "modules": [
+   "babylonian"
+  ],
+  "requires": [
+   "babylonian.month",
+   "babylonian.day",
+   "babylonian.input_level"
+  ],
+  "when": "true",
+  "when_text": "always, when the Babylonian month and day are known",
+  "strength": "0.4",
+  "says": "By the Babylonian calendar you were born on {=bab_date()}. The day is counted from sunset {=if(babylonian.input_level == 'date', 'at Babylon', 'at your birthplace')}, and the month from the evening the new crescent was first seen over Babylon.",
+  "do": [
+   "Start from this date when you set your sky beside the cuneiform horoscopes: each of them opens with the year, the month and the day of the birth."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/babylonian.md (Method: Calendar). The day from sunset and the month from the first crescent are the tradition's (Rochberg 1998, pp. 33-39; horoscopes.md 8.2); the crescent criterion (Yallop) and the 19-year intercalation cycle carried on past its attested use make the date for a modern birth a reconstruction, the project's own (proposed). Month spellings: modules/babylonian/data/months.json"
+ },
+ {
+  "id": "BAB-VISIBILITY",
+  "title": "Planets not seen at your birth",
+  "group": "pattern",
+  "modules": [
+   "babylonian"
+  ],
+  "requires": [
+   "babylonian.visibility.*"
+  ],
+  "when": "len(bab_hidden()) > 0",
+  "when_text": "at least one planet's babylonian.visibility is invisible",
+  "strength": "0.35 + 0.05 * len(bab_hidden())",
+  "says": "{=and_list(bab_hidden())}, which had set, {=if(len(bab_hidden()) == 1, 'was', 'were')} invisible.",
+  "do": [
+   "In the picture of your birth sky, count {=if(len(bab_hidden()) == 1, 'it', 'them')} as present and unseen."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "The wording is the horoscopes' own ('Mercury, which had set, was not visible', Rochberg 1998, p. 46; horoscopes.md 1 and 5, Texts 1 and 'Year 88'). Whether a planet was visible is the engine's Swiss Ephemeris heliacal computation (swe_heliacal_ut, plan D2; docs/modules/babylonian.md, Method: Visibility): proposed"
+ },
+ {
+  "id": "BAB-ECLIPSE",
+  "title": "An eclipse in the month of your birth",
+  "group": "pattern",
+  "modules": [
+   "babylonian"
+  ],
+  "requires": [
+   "babylonian.eclipse.kind",
+   "babylonian.eclipse.land",
+   "babylonian.eclipse.jupiter_present",
+   "babylonian.month"
+  ],
+  "when": "babylonian.eclipse.kind != 'none'",
+  "when_text": "babylonian.eclipse.kind is lunar or solar (an eclipse in the birth's Babylonian month)",
+  "strength": "if(babylonian.eclipse.jupiter_present, 0.75, 0.6)",
+  "says": "In {=bab_month()}, the month of your birth, there was {=bab_eclipse()}. In Enūma Anu Enlil an eclipse in {=bab_month()} concerns {=lookup('bab_land', babylonian.eclipse.land)}. {=if(babylonian.eclipse.jupiter_present, lookup('bab_eae', 'jupiter_present'), lookup('bab_eae', 'jupiter_absent'))}",
+  "do": [
+   "Set this eclipse beside your birth, as the horoscopes did: they record the eclipses that fell near a birth as part of its sky."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "The Chaldean eclipse practice behind the warning to Alexander, 323 BCE (Diodorus 17.112, Arrian 7.16-18 and 7.24, Plutarch Alexander 73-75; Enūma Anu Enlil 15-22; docs/research/babylonian-sky/alexander.md 2-4): docs/modules/babylonian.md (Method: Eclipses; the birth-month eclipse, its land and jupiter_present). The Jupiter line is the omen as Akkullanu quotes it from 'the Series' in SAA 10 90 r 10'-11' ('If during the eclipse, Jupiter stands there: well-being for the king, a famous noble will die in his stead'; Parpola's translation, fetched from ORACC, https://oracc.museum.upenn.edu/saao/saa10/P333998/html), also in the reports SAA 8 300 r 12, SAA 8 535 r 5-6 and SAA 8 316 r 3-4; it replaces a secondhand quotation given as EAE 20, and the tablet number is not on ORACC (alexander.md 4, [V]). The month scheme (I/V/IX Akkad, II/VI/X Elam, III/VII/XI Amurru, IV/VIII/XII Subartu; modules/babylonian/data/lands.json) is attested on ORACC for months II, III, IV, V, VI, X and XI, all agreeing; months I, VII, VIII, IX and XII were not found stated in SAA 8 or SAA 10 and stay from search extracts (alexander.md 4, [S]): proposed for that reason. The engine tests a solar eclipse for Jupiter's presence the same way. Eclipses recorded near a birth: Rochberg 1998, pp. 40-45. Calanus is left out of the reading (implementation_plan.md D5)"
+ },
+ {
+  "id": "BAB-OMEN-PLACE",
+  "title": "The places of the planets, read as at Uruk",
+  "group": "pattern",
+  "modules": [
+   "babylonian"
+  ],
+  "requires": [
+   "babylonian.omens",
+   "babylonian.positions.*"
+  ],
+  "when": "len(bab_omens('place')) > 0",
+  "when_text": "babylonian.omens holds an MLC 2190 line (the place of Jupiter, Venus, Mercury; the Moon rising in latitude)",
+  "strength": "0.55",
+  "says": "The horoscope written at Uruk for Aristokrates gives each planet's place and follows it with its prediction. For your sky: {=bab_omen_lines('place')}",
+  "do": [
+   "Read the lines together, as the horoscope does: one reading of one sky."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "MLC 2190 (Rochberg Text 10, 'Aristokrates', Uruk, S.E. 77), obv. 5-6 and 7-8, obv. 9-10, rev. 1-3, translated by F. Rochberg 1998, p. 84; records MLC2190-MOON-LATITUDE, MLC2190-PLACE-JUPITER, -VENUS, -MERCURY in modules/babylonian/data/omens.json, quoted verbatim (status sourced); docs/research/babylonian-sky/horoscopes.md (Text 10). Applied as docs/modules/babylonian.md (Omens) says: every chart; the Moon line when its latitude is zero or north and rising. Each place line is introduced by the body's place, as MLC 2190 does ('Jupiter in 18° Sagittarius. The place of Jupiter: ...')"
+ },
+ {
+  "id": "BAB-OMEN-COME-FORTH",
+  "title": "Planets come forth at your birth",
+  "group": "pattern",
+  "modules": [
+   "babylonian"
+  ],
+  "requires": [
+   "babylonian.omens"
+  ],
+  "when": "len(bab_omens('come_forth')) > 0",
+  "when_text": "babylonian.omens holds a TCL 6 14 'has come forth' line (obv. 27-33, rev. 7-9)",
+  "strength": "0.6",
+  "says": "An omen tablet from Uruk reads a birth by the bodies that had just come forth into view: {=bab_omen_lines('come_forth')}",
+  "do": [
+   "Read the line with the sky above: it names the body that had newly appeared when you were born."
+  ],
+  "symbols": [],
+  "status": "sourced",
+  "basis": "TCL 6 14 (AO 6483, Uruk) obv. 27-33 and rev. 7-9, translated by A. Sachs 1952 (JCS 6, Appendix II, pp. 68-69); records TCL6-14-OBV27-MOON ... TCL6-14-REV9-JUPITER-SATURN in modules/babylonian/data/omens.json, quoted verbatim with their gaps and question marks (status sourced). 'Has come forth' is read as first visibility within the fifteen days up to the reading, an interpretation (horoscopes.md 9; docs/modules/babylonian.md, Omens)"
+ },
+ {
+  "id": "BAB-OMEN-SIGN-PLACE",
+  "title": "The place of the Moon's sign",
+  "group": "pattern",
+  "modules": [
+   "babylonian"
+  ],
+  "requires": [
+   "babylonian.omens",
+   "babylonian.moon_sign"
+  ],
+  "when": "len(bab_omens('sign_place')) > 0",
+  "when_text": "babylonian.omens holds a TCL 6 14 'place of' sign line (obv. 22-25; the Moon's sign, when certain)",
+  "strength": "0.45",
+  "says": "Sîn (the Moon) stood in {=lookup('bab_sign', babylonian.moon_sign)} for the whole of your birth day. The Uruk omen tablet gives a line for the place of each sign: {=bab_omen_lines('sign_place')}",
+  "do": [
+   "Read it beside the planets' own lines: the tablet sets the sign's line before them."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "TCL 6 14 (AO 6483, Uruk) obv. 22-25, translated by M. W. Monroe 2019 after Sachs 1952 (Rochberg 1998, p. 16 confirms the Leo line); records TCL6-14-PLACE-* in modules/babylonian/data/omens.json (status proposed). Which body's sign the lines mean is not stated in the tablet; applied to the Moon's sign when certain (docs/modules/babylonian.md, Omens; horoscopes.md 2.2 and 9). The translation's numerals (forty, thirty) are written as words, as docs/modules/insights.md 10.1 asks of the subject's text"
+ },
+ {
+  "id": "BAB-OMEN-SIGN-REGION",
+  "title": "Born in the region of the Moon's sign",
+  "group": "pattern",
+  "modules": [
+   "babylonian"
+  ],
+  "requires": [
+   "babylonian.omens",
+   "babylonian.moon_sign"
+  ],
+  "when": "len(bab_omens('sign_region')) > 0",
+  "when_text": "babylonian.omens holds an LBAT 1593 'born in the region of' line (the Moon's sign, when certain)",
+  "strength": "0.45",
+  "says": "A tablet of birth omens from Babylon reads the region of the sky a child is born in. For {=lookup('bab_sign', babylonian.moon_sign)}: {=bab_omen_lines('sign_region')}",
+  "do": [
+   "Read it with the line for the place of the same sign, where both are given."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "LBAT 1593 (BM 35402) rev. 3'-11', translated by M. W. Monroe 2019 after E. Reiner 2000 ('Early Zodiologia and Related Matters', pp. 421-27); records LBAT1593-REGION-* in modules/babylonian/data/omens.json (status proposed; the Aries, Taurus and Virgo lines are lost and have no entries). Applied to the Moon's sign when certain (docs/modules/babylonian.md, Omens; horoscopes.md 2.2 and 9)"
+ },
+ {
+  "id": "NEXT-BABYLONIAN-TO-JYOTISH",
+  "title": "Add your birth {=if(babylonian.input_level == 'date', 'time and place', 'time')} for the Jyotish reading",
+  "group": "next_step",
+  "modules": [
+   "babylonian"
+  ],
+  "requires": [
+   "babylonian.input_level"
+  ],
+  "when": "babylonian.input_level != 'full' and not has(jyotish.lagna)",
+  "when_text": "there is a Babylonian reading and no Jyotish reading, because the birth time (or the time and place) is missing",
+  "strength": "0.7",
+  "says": "This reading is the Babylonian sky of your birth date{=if(babylonian.input_level == 'date', '', ' and place')}. Giving your birth {=if(babylonian.input_level == 'date', 'time and place', 'time')} adds the Jyotish reading, with its ascendant, houses and dasha periods. It stands beside this one: the two readings complement each other, and this one stays in your profile.",
+  "do": [
+   "Add your birth {=if(babylonian.input_level == 'date', 'time and place', 'time')} to your birth details."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/babylonian.md (Inputs; Beside Jyotish: both readings are gathered and complement each other, implementation_plan.md D7); docs/modules/jyotish.md (the reading needs date, time and place)"
+ }
+]

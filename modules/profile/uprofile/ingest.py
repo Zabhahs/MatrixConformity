@@ -8,6 +8,7 @@ Accepted documents (detected, or named with kind=):
 - snapshot     a profile snapshot (modules/visualizer/schema/profile.schema.json); recorded as a
                pinned snapshot when it carries snapshot_id;
 - jyotish      modules/jyotish/jyotish.py --out JSON (the engine's full result with its "profile" key);
+- babylonian   `python -m babylonian chart ... --out` JSON (tradition "babylonian"; implementation_plan.md 4.2);
 - journal      `python3 -m intake stats --journal` JSON ({"namespace": "journal", "profiles": [...]});
 - intake       chat intake export manifest.json (docs/modules/intake.md 3.5);
 - responses    item answers in the consistency format: exam -> item -> answer | {"answer", "at", ...}.
@@ -27,6 +28,10 @@ from .adapter import begin_write
 from .db import now_iso
 from .registry import RegistryError
 
+# A main observation's record of the dated values its block's merged `values` override (export.py writes
+# it): {key: [{"role": "take", "value"} | {"role": "key", "observation", "value"}]}.
+SUPERSEDED = "superseded_values"
+
 OBS_COLUMNS = ("observation_id", "instrument", "instrument_version", "observed_at", "confidence", "retake_count",
                "rater", "source", "items_answered", "items_total")
 
@@ -40,6 +45,13 @@ WINDOW_LISTS = {
 }
 JYOTISH_VALUE_FIELDS = ("profile", "positions", "lagna", "moon_sign", "janma_nakshatra", "name")
 POSITION_FIELDS = ("lon", "sign_pos", "nakshatra", "pada", "retro")
+# The Babylonian engine (implementation_plan.md 4.2-4.3): fields kept out of extra, position fields
+# of a babylonian.positions.<Body> value, and confidence by input level when the engine gives none (D3, ruled by
+# the Babylonian council: docs/audit/babylonian-council/resolution.md 2.4).
+BABYLONIAN_VALUE_FIELDS = ("profile", "observation", "name")
+BABYLONIAN_POSITION_FIELDS = ("lon", "sign", "akkadian", "deg", "retro", "sign_uncertain")
+BABYLONIAN_CONFIDENCE = {"date": 0.40, "date_place": 0.45, "full": 0.55}
+BABYLONIAN_ITEMS = {"date": 1, "date_place": 2, "full": 3}
 # Item answers that scorers put in extra as flat {item: answer} maps: module -> extra fields.
 # The first field's items are filed under the instrument, the others under "<instrument>:<field>".
 RESPONSE_MAPS = {"qcae": ("responses", "ptarousal_responses"), "soir": ("item_codes",)}
@@ -236,9 +248,23 @@ class Ingestor:
         values = dict(block.get("values") or {})
         key_meta = block.get("key_meta") or {}
         own = {k: v for k, v in values.items() if k not in key_meta}
-        ids.append(self.store(subject_uid, module, _with_time(block.get("observation"), default_time), own,
+        obs = block.get("observation")
+        superseded = {}
+        if isinstance(obs, dict) and SUPERSEDED in obs:  # an export's overridden values: back to their observations
+            obs = {k: v for k, v in obs.items() if k != SUPERSEDED}
+            superseded = block["observation"][SUPERSEDED] or {}
+            for k, entries in superseded.items():
+                for e in entries:
+                    if e.get("role") == "take":
+                        own[k] = e.get("value")
+        ids.append(self.store(subject_uid, module, _with_time(obs, default_time), own,
                               extra=block.get("extra"), responses=block.get("responses") or block.get("items"),
                               synthetic=synthetic))
+        for k, entries in superseded.items():
+            for e in entries:
+                if e.get("role") == "key":
+                    ids.append(self.store(subject_uid, module, e.get("observation") or {}, {k: e.get("value")},
+                                          role="key", synthetic=synthetic))
         for k, meta in key_meta.items():
             if k in values:
                 ids.append(self.store(subject_uid, module, meta, {k: values[k]}, role="key", synthetic=synthetic))
@@ -300,6 +326,34 @@ class Ingestor:
             if isinstance(p, dict) and "jyotish.positions." + point not in values:
                 values["jyotish.positions." + point] = {f: p[f] for f in POSITION_FIELDS if f in p}
         return [self.store(subject_uid, "jyotish", obs, values, extra=extra)]
+
+    def babylonian(self, doc, subject_uid, observed_at=None, version=None):
+        """The Babylonian engine's chart JSON. Confidence and items_answered / items_total come from the
+        engine's top-level observation object (by input level when it has none); the profile keys from
+        its profile; every position becomes babylonian.positions.<Body>; the rest of the document,
+        positions included (lat, speed, signs, lon_range), is the module's extra."""
+        subject_uid = subject_uid or doc.get("name")
+        level = doc.get("input_level") or (doc.get("profile") or {}).get("babylonian.input_level")
+        eo = dict(doc.get("observation") or {})
+        obs = {"instrument": eo.get("instrument") or "babylonian",
+               "instrument_version": version or eo.get("instrument_version"),
+               "observed_at": observed_at or eo.get("observed_at") or now_iso(),
+               "confidence": eo.get("confidence", BABYLONIAN_CONFIDENCE.get(level)),
+               "rater": "computed", "source": eo.get("source") or "engine",
+               "items_answered": eo.get("items_answered", BABYLONIAN_ITEMS.get(level)),
+               "items_total": eo.get("items_total", 3)}
+        if level:
+            obs["input_level"] = level
+        for k, v in eo.items():  # other observation fields the engine supplies
+            if k not in obs and k not in ("observation_id", "retake_count"):
+                obs[k] = v
+        obs = {k: v for k, v in obs.items() if v is not None}
+        extra = {k: v for k, v in doc.items() if k not in BABYLONIAN_VALUE_FIELDS}
+        values = dict(doc.get("profile") or {})
+        for body, p in (doc.get("positions") or {}).items():
+            if isinstance(p, dict) and "babylonian.positions." + body not in values:
+                values["babylonian.positions." + body] = {f: p[f] for f in BABYLONIAN_POSITION_FIELDS if f in p}
+        return [self.store(subject_uid, "babylonian", obs, values, extra=extra)]
 
     def journal(self, doc, subject_uid=None, writer=None, observed_at=None):
         profiles = doc.get("profiles") or []
@@ -417,6 +471,8 @@ def detect(doc):
         raise IngestError("not a JSON object or list")
     if "modules" in doc and "as_of" in doc:
         return "snapshot"
+    if doc.get("tradition") == "babylonian":  # before the Jyotish test: its shape is alike
+        return "babylonian"
     if "profile" in doc and ("positions" in doc or "mahadashas" in doc):
         return "jyotish"
     if doc.get("namespace") == "journal" and "profiles" in doc:
@@ -475,6 +531,8 @@ def _dispatch(ing, doc, kind, subject, opts):
     elif k == "jyotish":
         ing.jyotish(doc, subject, opts.get("observed_at"), opts.get("uncertainty_min"), opts.get("sources"),
                     opts.get("version"))
+    elif k == "babylonian":
+        ing.babylonian(doc, subject, opts.get("observed_at"), opts.get("version"))
     elif k == "journal":
         ing.journal(doc, subject, opts.get("writer"), opts.get("observed_at"))
     elif k == "intake":

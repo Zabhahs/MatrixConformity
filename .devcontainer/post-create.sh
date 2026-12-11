@@ -4,6 +4,7 @@
 #   2. the GeoNames place database (download.geonames.org, cities1000, about 165,000 places)
 #   3. the Jyotish driver, compiled from the Swiss Ephemeris sources in AstroFAIT (Astrolog 7.80),
 #      kept in this repository (modules/astrofait), with its .se1 ephemeris files beside it
+#      and the Babylonian driver from the same sources (modules/babylonian/build.sh)
 # Paths can be overridden: MC_DATA_DIR (default server/data), ASTROFAIT_DIR (default modules/astrofait).
 # docs/ALPHA-QA.md
 set -euo pipefail
@@ -34,5 +35,9 @@ bash "$REPO/modules/jyotish/build.sh" "$ASTROFAIT_DIR"
 (cd "$REPO/modules/jyotish" && "$PY" jyotish.py --ephe "$ASTROFAIT_DIR" --drv build/drv --name smoke \
    --local "1990-01-01 12:00" --tz America/Los_Angeles --lat 47.6 --lon -122.3 --asof 2026-12-10 >/dev/null)
 echo "Jyotish driver ok"
+bash "$REPO/modules/babylonian/build.sh" "$ASTROFAIT_DIR"
+# smoke run, date only (refuses a driver that fell back to the Moshier ephemeris)
+(cd "$REPO/modules" && "$PY" -m babylonian chart --date 1990-01-01 --ephe "$ASTROFAIT_DIR" --name smoke >/dev/null)
+echo "Babylonian driver ok"
 
 printf '\nReady. The app starts in the terminal when you open the codespace (.devcontainer/start.sh).\n'

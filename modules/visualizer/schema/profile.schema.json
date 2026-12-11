@@ -244,6 +244,199 @@
             }
           }
         },
+        "babylonian": {
+          "type": "object",
+          "description": "docs/modules/babylonian.md, Profile dimensions; engine profile key, modules/babylonian (python -m babylonian chart). The Babylonian sky reading, computed from whatever birth data is given; it complements Jyotish and both are gathered (implementation_plan.md D7).",
+          "required": [
+            "observation",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/observation_babylonian"
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "babylonian.input_level": {
+                  "enum": [
+                    "date",
+                    "date_place",
+                    "full"
+                  ],
+                  "description": "What the subject gave: the birth date only, date and place, or date, time and place."
+                },
+                "babylonian.sun_sign": {
+                  "enum": [
+                    "HiredMan",
+                    "Stars",
+                    "Twins",
+                    "Crab",
+                    "Lion",
+                    "Furrow",
+                    "Scales",
+                    "Scorpion",
+                    "Pabilsag",
+                    "GoatFish",
+                    "GreatOne",
+                    "Tails"
+                  ]
+                },
+                "babylonian.moon_sign": {
+                  "enum": [
+                    "HiredMan",
+                    "Stars",
+                    "Twins",
+                    "Crab",
+                    "Lion",
+                    "Furrow",
+                    "Scales",
+                    "Scorpion",
+                    "Pabilsag",
+                    "GoatFish",
+                    "GreatOne",
+                    "Tails"
+                  ]
+                },
+                "babylonian.moon_sign_uncertain": {
+                  "type": "boolean",
+                  "description": "true when the Moon changes sign within the span the birth can fall in (the civil day anywhere on Earth for a date only; the local Babylonian day with a place)."
+                },
+                "babylonian.positions.Moon": {
+                  "$ref": "#/$defs/babylonian_position"
+                },
+                "babylonian.positions.Sun": {
+                  "$ref": "#/$defs/babylonian_position"
+                },
+                "babylonian.positions.Jupiter": {
+                  "$ref": "#/$defs/babylonian_position"
+                },
+                "babylonian.positions.Venus": {
+                  "$ref": "#/$defs/babylonian_position"
+                },
+                "babylonian.positions.Mercury": {
+                  "$ref": "#/$defs/babylonian_position"
+                },
+                "babylonian.positions.Saturn": {
+                  "$ref": "#/$defs/babylonian_position"
+                },
+                "babylonian.positions.Mars": {
+                  "$ref": "#/$defs/babylonian_position"
+                },
+                "babylonian.month": {
+                  "enum": [
+                    "Nisannu",
+                    "Ayyaru",
+                    "Simanu",
+                    "Duzu",
+                    "Abu",
+                    "Ululu",
+                    "Tashritu",
+                    "Arahsamnu",
+                    "Kislimu",
+                    "Tebetu",
+                    "Shabatu",
+                    "Addaru"
+                  ]
+                },
+                "babylonian.day": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 30
+                },
+                "babylonian.eclipse.kind": {
+                  "enum": [
+                    "lunar",
+                    "solar",
+                    "none"
+                  ]
+                },
+                "babylonian.eclipse.land": {
+                  "enum": [
+                    "Akkad",
+                    "Elam",
+                    "Amurru",
+                    "Subartu",
+                    "none"
+                  ]
+                },
+                "babylonian.eclipse.jupiter_present": {
+                  "type": "boolean"
+                },
+                "babylonian.visibility.Jupiter": {
+                  "enum": [
+                    "visible",
+                    "invisible"
+                  ]
+                },
+                "babylonian.visibility.Venus": {
+                  "enum": [
+                    "visible",
+                    "invisible"
+                  ]
+                },
+                "babylonian.visibility.Mercury": {
+                  "enum": [
+                    "visible",
+                    "invisible"
+                  ]
+                },
+                "babylonian.visibility.Saturn": {
+                  "enum": [
+                    "visible",
+                    "invisible"
+                  ]
+                },
+                "babylonian.visibility.Mars": {
+                  "enum": [
+                    "visible",
+                    "invisible"
+                  ]
+                },
+                "babylonian.omens": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Ids of the omen entries the reading selected (modules/babylonian/data/omens.json)."
+                }
+              },
+              "additionalProperties": false
+            },
+            "key_meta": {
+              "type": "object",
+              "description": "Per-key observation metadata, for a key observed separately from the module's main observation. Keys are full profile keys.",
+              "additionalProperties": {
+                "$ref": "#/$defs/key_observation"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Earlier observations of this module, oldest first. Each holds the values of that take. The main observation is the latest take.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "observation",
+                  "values"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "observation": {
+                    "$ref": "#/$defs/observation_babylonian"
+                  },
+                  "values": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "object",
+              "description": "Module output that is not a profile key (the engine's full JSON: birth, zodiac, window, positions with lat, speed, signs and lon_range, moon, calendar, lunar_three, solstice_equinox, eclipses, visibility, normal_stars, moon_star, watch, frame, omens). Open."
+            }
+          }
+        },
         "pas": {
           "type": "object",
           "description": "docs/modules/pas.md, Profile dimensions.",
@@ -1493,6 +1686,78 @@
           }
         }
       ]
+    },
+    "observation_babylonian": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/observation"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "input_level": {
+              "enum": [
+                "date",
+                "date_place",
+                "full"
+              ],
+              "description": "date, date_place or full: what the engine was given. Confidence follows it (0.40, 0.45, 0.55; implementation_plan.md D3, ruled by the Babylonian council, docs/audit/babylonian-council/resolution.md 2.4)."
+            }
+          }
+        }
+      ]
+    },
+    "babylonian_position": {
+      "type": "object",
+      "description": "One body in the Babylonian sidereal zodiac (Swiss Ephemeris mode 38, Britton 2010).",
+      "required": [
+        "lon",
+        "sign",
+        "deg",
+        "retro",
+        "sign_uncertain"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lon": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        },
+        "sign": {
+          "enum": [
+            "HiredMan",
+            "Stars",
+            "Twins",
+            "Crab",
+            "Lion",
+            "Furrow",
+            "Scales",
+            "Scorpion",
+            "Pabilsag",
+            "GoatFish",
+            "GreatOne",
+            "Tails"
+          ]
+        },
+        "akkadian": {
+          "type": "string",
+          "description": "The sign's Akkadian (logographic) name, modules/babylonian/data/signs.json."
+        },
+        "deg": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 30,
+          "description": "Degrees within the sign."
+        },
+        "retro": {
+          "type": "boolean"
+        },
+        "sign_uncertain": {
+          "type": "boolean",
+          "description": "true when the body changes sign within the span the birth can fall in."
+        }
+      }
     },
     "observation_pas": {
       "allOf": [

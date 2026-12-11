@@ -53,7 +53,7 @@ logging. Logging never changes a result; an error inside the logger is swallowed
 | Area | Stages | Where |
 |---|---|---|
 | Intake (Hod) | `intake.parse`, `intake.normalize`, `intake.normalize.apply`, `intake.normalize.resolve`, `intake.flag`, `intake.flag.mine`, `intake.synth`, `intake.export` | `intake/store.py` `ingest`, `actors.py`, `flags.py`, `synth.py`, `export.py` |
-| Scorers | `qcae.score`, `raadsr.score`, `soir.score`, `pas.score`, `pas.supplement`, `anima_animus.score`, `borderline.score`, `jyotish.chart` | each scorer's entry point |
+| Scorers | `qcae.score`, `raadsr.score`, `soir.score`, `pas.score`, `pas.supplement`, `anima_animus.score`, `borderline.score`, `jyotish.chart`, `babylonian.chart` | each scorer's entry point |
 | Consistency (Da'at) | `consistency.plan`, `consistency.check` (with `derived`, `compared`, `flagged`, `skipped`), `consistency.derive` and `consistency.compare` (one per overlap, DEBUG), `consistency.explain` | `consistency/plan.py`, `check.py` |
 | Profile | `profile.ingest`, `profile.export` | `profile/uprofile/ingest.py`, `export.py` |
 | Descent | `descent.relay` (Tiferet), `descent.gather` (Yesod), `descent.descend` | `descent/gather.py` |

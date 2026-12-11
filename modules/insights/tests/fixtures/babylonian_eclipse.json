@@ -1,0 +1,702 @@
+{
+ "schema_version": "1",
+ "snapshot_id": "snap-bab-ecl-2026-12-10",
+ "previous_snapshot_id": null,
+ "subject_id": "bab-ecl",
+ "as_of": "2026-12-10",
+ "modules": {
+  "babylonian": {
+   "observation": {
+    "instrument": "babylonian",
+    "observed_at": "2026-12-10T00:00:00Z",
+    "confidence": 0.4,
+    "retake_count": 0,
+    "rater": "computed",
+    "source": "engine",
+    "items_answered": 1,
+    "items_total": 3,
+    "input_level": "date"
+   },
+   "values": {
+    "babylonian.input_level": "date",
+    "babylonian.sun_sign": "GoatFish",
+    "babylonian.moon_sign": "Lion",
+    "babylonian.moon_sign_uncertain": true,
+    "babylonian.positions.Moon": {
+     "lon": 125.4019,
+     "sign": "Lion",
+     "akkadian": "UR.GU.LA",
+     "deg": 5.4019,
+     "retro": false,
+     "sign_uncertain": true
+    },
+    "babylonian.positions.Sun": {
+     "lon": 297.0074,
+     "sign": "GoatFish",
+     "akkadian": "SUḪUR.MÁŠ",
+     "deg": 27.0074,
+     "retro": false,
+     "sign_uncertain": false
+    },
+    "babylonian.positions.Jupiter": {
+     "lon": 66.6673,
+     "sign": "Twins",
+     "akkadian": "MAŠ.TAB.BA.GAL.GAL",
+     "deg": 6.6673,
+     "retro": true,
+     "sign_uncertain": false
+    },
+    "babylonian.positions.Venus": {
+     "lon": 266.5292,
+     "sign": "Pabilsag",
+     "akkadian": "PA.BIL.SAG",
+     "deg": 26.5292,
+     "retro": false,
+     "sign_uncertain": false
+    },
+    "babylonian.positions.Mercury": {
+     "lon": 273.4556,
+     "sign": "GoatFish",
+     "akkadian": "SUḪUR.MÁŠ",
+     "deg": 3.4556,
+     "retro": false,
+     "sign_uncertain": false
+    },
+    "babylonian.positions.Saturn": {
+     "lon": 265.7857,
+     "sign": "Pabilsag",
+     "akkadian": "PA.BIL.SAG",
+     "deg": 25.7857,
+     "retro": false,
+     "sign_uncertain": false
+    },
+    "babylonian.positions.Mars": {
+     "lon": 254.1306,
+     "sign": "Pabilsag",
+     "akkadian": "PA.BIL.SAG",
+     "deg": 14.1306,
+     "retro": false,
+     "sign_uncertain": false
+    },
+    "babylonian.month": "Shabatu",
+    "babylonian.day": 13,
+    "babylonian.eclipse.kind": "lunar",
+    "babylonian.eclipse.land": "Amurru",
+    "babylonian.eclipse.jupiter_present": true,
+    "babylonian.visibility.Jupiter": "visible",
+    "babylonian.visibility.Venus": "visible",
+    "babylonian.visibility.Mercury": "visible",
+    "babylonian.visibility.Saturn": "visible",
+    "babylonian.visibility.Mars": "visible",
+    "babylonian.omens": [
+     "MLC2190-PLACE-JUPITER",
+     "MLC2190-PLACE-VENUS",
+     "MLC2190-PLACE-MERCURY"
+    ]
+   },
+   "extra": {
+    "tradition": "babylonian",
+    "input_level": "date",
+    "birth": {
+     "date": "1990-02-10",
+     "time": null,
+     "tz": null,
+     "lat": null,
+     "lon": null,
+     "utc": null
+    },
+    "zodiac": {
+     "sid_mode": 38,
+     "name": "Babylonian sidereal (Britton 2010)",
+     "ayanamsa_deg": 24.4813
+    },
+    "reading_utc": "1990-02-10T12:00Z",
+    "window": {
+     "start_utc": "1990-02-09T10:00Z",
+     "end_utc": "1990-02-11T12:00Z"
+    },
+    "positions": {
+     "Moon": {
+      "lon": 125.4019,
+      "lat": -1.2258,
+      "speed": 12.9564,
+      "retro": false,
+      "sign": "Lion",
+      "akkadian": "UR.GU.LA",
+      "deg": 5.4019,
+      "sign_uncertain": true,
+      "signs": [
+       "Crab",
+       "Lion"
+      ],
+      "lon_range": [
+       111.2117,
+       138.2258
+      ]
+     },
+     "Sun": {
+      "lon": 297.0074,
+      "lat": -0.0,
+      "speed": 1.0115,
+      "retro": false,
+      "sign": "GoatFish",
+      "akkadian": "SUḪUR.MÁŠ",
+      "deg": 27.0074,
+      "sign_uncertain": false,
+      "signs": [
+       "GoatFish"
+      ],
+      "lon_range": [
+       295.9114,
+       298.0187
+      ]
+     },
+     "Jupiter": {
+      "lon": 66.6673,
+      "lat": -0.0206,
+      "speed": -0.0474,
+      "retro": true,
+      "sign": "Twins",
+      "akkadian": "MAŠ.TAB.BA.GAL.GAL",
+      "deg": 6.6673,
+      "sign_uncertain": false,
+      "signs": [
+       "Twins"
+      ],
+      "lon_range": [
+       66.6216,
+       66.7205
+      ]
+     },
+     "Venus": {
+      "lon": 266.5292,
+      "lat": 7.0757,
+      "speed": 0.0842,
+      "retro": false,
+      "sign": "Pabilsag",
+      "akkadian": "PA.BIL.SAG",
+      "deg": 26.5292,
+      "sign_uncertain": false,
+      "signs": [
+       "Pabilsag"
+      ],
+      "lon_range": [
+       266.4611,
+       266.6329
+      ]
+     },
+     "Mercury": {
+      "lon": 273.4556,
+      "lat": -0.5341,
+      "speed": 1.3142,
+      "retro": false,
+      "sign": "GoatFish",
+      "akkadian": "SUḪUR.MÁŠ",
+      "deg": 3.4556,
+      "sign_uncertain": false,
+      "signs": [
+       "GoatFish"
+      ],
+      "lon_range": [
+       272.0456,
+       274.7811
+      ]
+     },
+     "Saturn": {
+      "lon": 265.7857,
+      "lat": 0.2492,
+      "speed": 0.107,
+      "retro": false,
+      "sign": "Pabilsag",
+      "akkadian": "PA.BIL.SAG",
+      "deg": 25.7857,
+      "sign_uncertain": false,
+      "signs": [
+       "Pabilsag"
+      ],
+      "lon_range": [
+       265.6693,
+       265.8924
+      ]
+     },
+     "Mars": {
+      "lon": 254.1306,
+      "lat": -0.513,
+      "speed": 0.7262,
+      "retro": false,
+      "sign": "Pabilsag",
+      "akkadian": "PA.BIL.SAG",
+      "deg": 14.1306,
+      "sign_uncertain": false,
+      "signs": [
+       "Pabilsag"
+      ],
+      "lon_range": [
+       253.3442,
+       254.8572
+      ]
+     }
+    },
+    "moon": {
+     "elongation_deg": 188.39,
+     "illuminated": 0.9946,
+     "waxing": false,
+     "age_days": 14.69
+    },
+    "calendar": {
+     "month": "Shabatu",
+     "month_index": 11,
+     "intercalary": false,
+     "day": 13,
+     "se_year": 2300,
+     "day_starts": "sunset",
+     "computed_at": "Babylon",
+     "day_uncertain": true,
+     "day_range": [
+      12,
+      14
+     ],
+     "month_uncertain": false,
+     "dates": [
+      {
+       "month": "Shabatu",
+       "month_index": 11,
+       "intercalary": false,
+       "day": 12,
+       "se_year": 2300
+      },
+      {
+       "month": "Shabatu",
+       "month_index": 11,
+       "intercalary": false,
+       "day": 13,
+       "se_year": 2300
+      },
+      {
+       "month": "Shabatu",
+       "month_index": 11,
+       "intercalary": false,
+       "day": 14,
+       "se_year": 2300
+      }
+     ]
+    },
+    "lunar_three": {
+     "prev_month_days": 30,
+     "na_day": 13,
+     "kur_day": 27
+    },
+    "solstice_equinox": {
+     "kind": "vernal_equinox",
+     "utc": "1990-03-20T21:19Z",
+     "month": "Addaru",
+     "intercalary": false,
+     "day": 23
+    },
+    "eclipses": [
+     {
+      "kind": "solar",
+      "type": "partial",
+      "utc": "1989-08-31T05:31Z",
+      "month": "Abu",
+      "intercalary": false,
+      "day": 28,
+      "land": "Akkad",
+      "jupiter_present": false,
+      "visible_babylon": false,
+      "visible_at_place": null,
+      "magnitude": 0.635
+     },
+     {
+      "kind": "solar",
+      "type": "annular",
+      "utc": "1990-01-26T19:30Z",
+      "month": "Tebetu",
+      "intercalary": false,
+      "day": 29,
+      "land": "Elam",
+      "jupiter_present": false,
+      "visible_babylon": false,
+      "visible_at_place": null,
+      "magnitude": 0.982
+     },
+     {
+      "kind": "lunar",
+      "type": "total",
+      "utc": "1990-02-09T19:11Z",
+      "month": "Shabatu",
+      "intercalary": false,
+      "day": 13,
+      "land": "Amurru",
+      "jupiter_present": true,
+      "visible_babylon": true,
+      "visible_at_place": null,
+      "magnitude": 1.075
+     },
+     {
+      "kind": "solar",
+      "type": "total",
+      "utc": "1990-07-22T03:02Z",
+      "month": "Simanu",
+      "intercalary": false,
+      "day": 29,
+      "land": "Amurru",
+      "jupiter_present": false,
+      "visible_babylon": false,
+      "visible_at_place": null,
+      "magnitude": 1.019
+     },
+     {
+      "kind": "lunar",
+      "type": "partial",
+      "utc": "1990-08-06T14:12Z",
+      "month": "Duzu",
+      "intercalary": false,
+      "day": 14,
+      "land": "Subartu",
+      "jupiter_present": false,
+      "visible_babylon": false,
+      "visible_at_place": null,
+      "magnitude": 0.677
+     }
+    ],
+    "visibility": {
+     "Jupiter": {
+      "status": "visible",
+      "event": null,
+      "event_utc": null
+     },
+     "Venus": {
+      "status": "visible",
+      "event": null,
+      "event_utc": null
+     },
+     "Mercury": {
+      "status": "visible",
+      "event": "morning_last",
+      "event_utc": "1990-02-20T03:02Z"
+     },
+     "Saturn": {
+      "status": "visible",
+      "event": null,
+      "event_utc": null
+     },
+     "Mars": {
+      "status": "visible",
+      "event": null,
+      "event_utc": null
+     }
+    },
+    "normal_stars": [
+     {
+      "id": "etPsc",
+      "name": "MUL₂ KUR ša₂ DUR nu-nu",
+      "gloss": "The shiny star of the Pisces ribbon",
+      "lon": 2.19786,
+      "lat": 5.37751,
+      "mag": 3.62
+     },
+     {
+      "id": "beAri",
+      "name": "MUL₂ IGI ša₂ SAG ḪUN",
+      "gloss": "The front star of the Hired Man's head",
+      "lon": 9.35254,
+      "lat": 8.48763,
+      "mag": 2.65
+     },
+     {
+      "id": "alAri",
+      "name": "MUL₂ ar₂ ša₂ SAG ḪUN",
+      "gloss": "Rear star of the Hired Man's head",
+      "lon": 13.04518,
+      "lat": 9.96576,
+      "mag": 2.01
+     },
+     {
+      "id": "etTau",
+      "name": "MUL₂.MUL₂",
+      "gloss": "Star Cluster",
+      "lon": 35.37755,
+      "lat": 4.05031,
+      "mag": 2.87
+     },
+     {
+      "id": "alTau",
+      "name": "is le₁₀",
+      "gloss": "Jaw of the Bull",
+      "lon": 45.17515,
+      "lat": -5.46855,
+      "mag": 0.86
+     },
+     {
+      "id": "beTau",
+      "name": "ŠUR GIGIR ša₂ SI",
+      "gloss": "The northern reins of the Chariot",
+      "lon": 57.96218,
+      "lat": 5.38477,
+      "mag": 1.65
+     },
+     {
+      "id": "zeTau",
+      "name": "ŠUR GIGIR ša₂ ULU₃",
+      "gloss": "Southern reins of the Chariot",
+      "lon": 60.17208,
+      "lat": -2.19703,
+      "mag": 3.03
+     },
+     {
+      "id": "etGem",
+      "name": "MUL₂ IGI ša₂ še-pit MAŠ.MAŠ",
+      "gloss": "The front star of the feet of the Gemini",
+      "lon": 68.82448,
+      "lat": -0.88944,
+      "mag": 3.28
+     },
+     {
+      "id": "muGem",
+      "name": "MUL₂ ar₂ ša₂ še-pit MAŠ.MAŠ",
+      "gloss": "Rear star of the feet of Gemini",
+      "lon": 70.69,
+      "lat": -0.82115,
+      "mag": 2.87
+     },
+     {
+      "id": "gaGem",
+      "name": "MAŠ.MAŠ ša₂ SIPA",
+      "gloss": "(The) star of the Gemini near the Shepherd",
+      "lon": 74.49317,
+      "lat": -6.74408,
+      "mag": 1.92
+     },
+     {
+      "id": "alGem",
+      "name": "MAŠ.MAŠ IGI",
+      "gloss": "(The) foremost star of the Twins",
+      "lon": 85.62984,
+      "lat": 10.0956,
+      "mag": 1.58
+     },
+     {
+      "id": "beGem",
+      "name": "MAŠ.MAŠ ar₂",
+      "gloss": "Rear star of the Twins",
+      "lon": 88.60662,
+      "lat": 6.68381,
+      "mag": 1.14
+     },
+     {
+      "id": "etCnc",
+      "name": "MUL₂ IGI ša₂ ALLA ša₂ SI",
+      "gloss": "The front star of the Crab to the north",
+      "lon": 100.7976,
+      "lat": 1.57058,
+      "mag": 5.33
+     },
+     {
+      "id": "thCnc",
+      "name": "MUL₂ IGI ša₂ ALLA ša₂ ULU₃",
+      "gloss": "Crab's front star to the south",
+      "lon": 101.11837,
+      "lat": -0.76895,
+      "mag": 5.32
+     },
+     {
+      "id": "gaCnc",
+      "name": "MUL₂ ar₂ ša₂ ALLA ša₂ SI",
+      "gloss": "Crab's back star to the north",
+      "lon": 102.92851,
+      "lat": 3.18981,
+      "mag": 4.65
+     },
+     {
+      "id": "deCnc",
+      "name": "MUL₂ ar₂ ša₂ ALLA ša₂ ULU₃",
+      "gloss": "Crab's back star to the south",
+      "lon": 104.11175,
+      "lat": 0.07686,
+      "mag": 3.94
+     },
+     {
+      "id": "epLeo",
+      "name": "SAG A",
+      "gloss": "Head of the Lion",
+      "lon": 116.09489,
+      "lat": 9.71474,
+      "mag": 2.98
+     },
+     {
+      "id": "alLeo",
+      "name": "LUGAL",
+      "gloss": "King",
+      "lon": 125.21972,
+      "lat": 0.46452,
+      "mag": 1.4
+     },
+     {
+      "id": "rhLeo",
+      "name": "MUL₂ TUR ša₂ 4 KUŠ₃ ar₂ LUGAL",
+      "gloss": "A small star 4 cubits behind the King",
+      "lon": 131.77874,
+      "lat": 0.14934,
+      "mag": 3.87
+     },
+     {
+      "id": "thLeo",
+      "name": "GIŠ.KUN A",
+      "gloss": "The thigh of the Lion",
+      "lon": 138.81253,
+      "lat": 9.67396,
+      "mag": 3.35
+     },
+     {
+      "id": "beVir",
+      "name": "GIR₃ ar₂ ša₂ A",
+      "gloss": "Lion's hind paw",
+      "lon": 152.5509,
+      "lat": 0.69414,
+      "mag": 3.6
+     },
+     {
+      "id": "gaVir",
+      "name": "DELE ša₂ IGI ABSIN",
+      "gloss": "Separate (star) in front of the Furrow",
+      "lon": 165.53107,
+      "lat": 2.79093,
+      "mag": 2.74
+     },
+     {
+      "id": "alVir",
+      "name": "SA₄ ša₂ ABSIN",
+      "gloss": "Brilliant (star) of the Furrow",
+      "lon": 179.22836,
+      "lat": -2.05356,
+      "mag": 0.97
+     },
+     {
+      "id": "al-2Lib",
+      "name": "ERIN₂ ša₂ ULU₃",
+      "gloss": "Southern part of Libra",
+      "lon": 200.46774,
+      "lat": 0.33429,
+      "mag": 2.75
+     },
+     {
+      "id": "beLib",
+      "name": "ERIN₂ ša₂ SI",
+      "gloss": "Northern part of Libra",
+      "lon": 204.75625,
+      "lat": 8.49626,
+      "mag": 2.62
+     },
+     {
+      "id": "deSco",
+      "name": "MUL₂ MURUB₄ ša₂ SAG GIR₂.TAB",
+      "gloss": "The middle star of the head of Scorpius",
+      "lon": 217.95435,
+      "lat": -1.98457,
+      "mag": 2.32
+     },
+     {
+      "id": "be-1Sco",
+      "name": "MUL₂ e ša₂ SAG GIR₂.TAB",
+      "gloss": "Upper star of the head of Scorpius",
+      "lon": 218.57305,
+      "lat": 1.00893,
+      "mag": 2.62
+     },
+     {
+      "id": "alSco",
+      "name": "SI₄",
+      "gloss": "\"Lisi\"",
+      "lon": 225.14474,
+      "lat": -4.5682,
+      "mag": 0.91
+     },
+     {
+      "id": "thOph",
+      "name": "MUL₂ KUR ša₂ KIR₄ šil PA",
+      "gloss": "Brilliant star at the end of the arrow of Pabilsag",
+      "lon": 236.7762,
+      "lat": -1.84201,
+      "mag": 3.26
+     },
+     {
+      "id": "beCap",
+      "name": "SI MAŠ₂",
+      "gloss": "Horn of the Goat-Fish",
+      "lon": 279.42605,
+      "lat": 4.58953,
+      "mag": 3.08
+     },
+     {
+      "id": "gaCap",
+      "name": "MUL₂ IGI ša₂ SUḪUR.MAŠ₂",
+      "gloss": "The front star of the Goat-Fish",
+      "lon": 297.16875,
+      "lat": -2.55642,
+      "mag": 3.67
+     },
+     {
+      "id": "deCap",
+      "name": "MUL₂ ar₂ ša₂ SUḪUR.MAŠ₂",
+      "gloss": "Hind star of the Goat-Fish",
+      "lon": 298.9206,
+      "lat": -2.60004,
+      "mag": 2.83
+     }
+    ],
+    "moon_star": null,
+    "watch": null,
+    "rise_set": null,
+    "frame": {
+     "frame_known": "date",
+     "ramc_deg": null,
+     "obliquity_deg": 23.4425,
+     "lat": null,
+     "conventional": true
+    },
+    "omens": [
+     {
+      "id": "MLC2190-PLACE-JUPITER",
+      "source": {
+       "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
+       "line": "obv. 7-8",
+       "translator": "F. Rochberg 1998",
+       "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
+       "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
+      },
+      "protasis": "The place of Jupiter:",
+      "apodosis": "(the native's life[?] will be) prosperous, at peace(?); his wealth will be long-lasting, long days (i.e., life).",
+      "status": "sourced"
+     },
+     {
+      "id": "MLC2190-PLACE-VENUS",
+      "source": {
+       "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
+       "line": "obv. 9-10",
+       "translator": "F. Rochberg 1998",
+       "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
+       "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
+      },
+      "protasis": "The place of Venus:",
+      "apodosis": "he will find favor wherever he goes; he will have sons and daughters.",
+      "status": "sourced"
+     },
+     {
+      "id": "MLC2190-PLACE-MERCURY",
+      "source": {
+       "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
+       "line": "rev. 1-3",
+       "translator": "F. Rochberg 1998",
+       "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
+       "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
+      },
+      "protasis": "The place of Mercury:",
+      "apodosis": "the brave one will be first in rank; he will be more important than his brothers; he will take over his father's house.",
+      "status": "sourced"
+     }
+    ]
+   }
+  }
+ }
+}

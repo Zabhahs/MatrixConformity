@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Codespaces post-attach: start the whole app (server/run.sh) on port 8750 with the real Jyotish
-# driver, the full GeoNames database, the development login off and INFO logs in the data dir.
+# and Babylonian drivers, the full GeoNames database, the development login off and INFO logs in the data dir.
 # Sign-in: guest (no password) and owner access. The owner hash is your MC_OWNER_PASS_HASH Codespaces
 # secret if set, else server/owner_pass_hash.default. docs/LIVE.md
 set -euo pipefail
@@ -14,12 +14,14 @@ export MC_OWNER_PASS_HASH="${MC_OWNER_PASS_HASH:-$(cat "$REPO/server/owner_pass_
 export MC_GEONAMES_DB="${MC_GEONAMES_DB:-$MC_DATA_DIR/geonames.sqlite}"
 export MC_JYOTISH_DRV="${MC_JYOTISH_DRV:-$REPO/modules/jyotish/build/drv}"
 export MC_JYOTISH_EPHE="${MC_JYOTISH_EPHE:-${ASTROFAIT_DIR:-$REPO/modules/astrofait}}"
+export MC_BABYLONIAN_DRV="${MC_BABYLONIAN_DRV:-$REPO/modules/babylonian/build/drv_bab}"
+export MC_BABYLONIAN_EPHE="${MC_BABYLONIAN_EPHE:-$MC_JYOTISH_EPHE}"
 export MC_LOG_LEVEL="${MC_LOG_LEVEL:-INFO}"
 export MC_LOG_FILE="${MC_LOG_FILE:-$MC_DATA_DIR/mc-log.jsonl}"
 if [ -n "${CODESPACE_NAME:-}" ] && [ -n "${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-}" ]; then
   export MC_PUBLIC_URL="${MC_PUBLIC_URL:-https://$CODESPACE_NAME-$MC_PORT.$GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
 fi
-if [ ! -x "$MC_JYOTISH_DRV" ] || [ ! -s "$MC_GEONAMES_DB" ]; then
+if [ ! -x "$MC_JYOTISH_DRV" ] || [ ! -x "$MC_BABYLONIAN_DRV" ] || [ ! -s "$MC_GEONAMES_DB" ]; then
   echo "Setup has not finished: running .devcontainer/post-create.sh first."
   bash "$REPO/.devcontainer/post-create.sh"
 fi

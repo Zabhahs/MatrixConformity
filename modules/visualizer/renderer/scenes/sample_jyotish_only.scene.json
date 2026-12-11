@@ -5,6 +5,7 @@
   "anima_animus": 0.0,
   "attempt_floor": 0.232135,
   "attempt_limit": 2,
+  "babylonian": 0.0,
   "body_plan": [
    {
     "definition": 0.2325,
@@ -346,6 +347,12 @@
     "coverage": 0.0,
     "retakes": 0.0
    },
+   "babylonian": {
+    "confidence": 0.0,
+    "consistency": 0.5,
+    "coverage": 0.0,
+    "retakes": 0.0
+   },
    "borderline": {
     "confidence": 0.0,
     "consistency": 0.5,
@@ -399,6 +406,7 @@
   "form_resolution": 0.15596,
   "gate": {
    "anima_animus": false,
+   "babylonian": false,
    "borderline": false,
    "journal": false,
    "jyotish": true,
@@ -795,6 +803,14 @@
    "status": "proposed",
    "value": 2
   },
+  "clarity.babylonian": {
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 25,
+   "status": "proposed",
+   "value": 0.0
+  },
   "clarity.body_plan": {
    "basis": "Owner: the body plan comes from the active symbols' forms and features (wings, horns, a second head, a tail, a glyph on the chest); each part's clarity reads the owners of its zones and the module that called the symbol up.",
    "inputs": [],
@@ -1175,6 +1191,38 @@
    "status": "proposed",
    "value": 0.0
   },
+  "clarity.components.babylonian.confidence": {
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 25,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "clarity.components.babylonian.consistency": {
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 25,
+   "status": "proposed",
+   "value": 0.5
+  },
+  "clarity.components.babylonian.coverage": {
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 25,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "clarity.components.babylonian.retakes": {
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 25,
+   "status": "proposed",
+   "value": 0.0
+  },
   "clarity.components.borderline.confidence": {
    "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate.",
    "inputs": [],
@@ -1468,6 +1516,14 @@
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 5,
+   "status": "proposed",
+   "value": false
+  },
+  "clarity.gate.babylonian": {
+   "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 25,
    "status": "proposed",
    "value": false
   },
@@ -2237,13 +2293,10 @@
    }
   },
   "clarity.total": {
-   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4.",
+   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Jyotish and Babylonian readings complement each other (tables.shared_weight): the birth-chart weight (0.14) multiplies chart_fidelity() = 1 - (1 - f_j)(1 - f_b), so a profile with both readings has a higher birth-chart fidelity than either alone, and a single reading keeps its own.",
    "inputs": [
     {
      "key": "clarity.pas"
-    },
-    {
-     "key": "clarity.jyotish"
     },
     {
      "key": "clarity.borderline"
@@ -2618,7 +2671,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 33,
+   "rule": 35,
    "status": "proposed",
    "value": 0.6
   },
@@ -2630,7 +2683,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 35,
+   "rule": 37,
    "status": "proposed",
    "value": {
     "features": {
@@ -2649,17 +2702,20 @@
    }
   },
   "familiar.clarity": {
-   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses).",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
    "inputs": [
     {
      "key": "clarity.gate.anima_animus"
+    },
+    {
+     "key": "familiar.tier"
     },
     {
      "key": "familiar.present"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 34,
+   "rule": 36,
    "status": "proposed",
    "value": 0.096407
   },
@@ -2671,12 +2727,12 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 18,
+   "rule": 20,
    "status": "proposed",
    "value": "albedo"
   },
   "familiar.colour": {
-   "basis": "Colour and id handed to style.",
+   "basis": "Colour and id handed to style. A creature with no fantastic form in its tradition (fantastic_form null) stays itself.",
    "inputs": [
     {
      "key": "familiar.coat"
@@ -2695,7 +2751,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 35,
+   "rule": 37,
    "status": "proposed",
    "value": "#f4f4f0"
   },
@@ -2710,7 +2766,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 15,
+   "rule": 17,
    "status": "proposed",
    "value": 0
   },
@@ -2728,7 +2784,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 8,
+   "rule": 10,
    "status": "sourced",
    "value": "simha_yali"
   },
@@ -2740,10 +2796,16 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": "none"
   },
@@ -2751,22 +2813,22 @@
    "basis": "Per-frame rules (when starts with 'frame:') run in the renderer.",
    "inputs": [],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 36,
+   "rule": 38,
    "status": "proposed",
    "value": [
-    36,
-    37,
     38,
     39,
     40,
     41,
     42,
     43,
-    44
+    44,
+    45,
+    46
    ]
   },
   "familiar.lexicon_id": {
-   "basis": "Colour and id handed to style.",
+   "basis": "Colour and id handed to style. A creature with no fantastic form in its tradition (fantastic_form null) stays itself.",
    "inputs": [
     {
      "key": "familiar.symbol"
@@ -2776,7 +2838,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 35,
+   "rule": 37,
    "status": "proposed",
    "value": "green_lion"
   },
@@ -2788,10 +2850,16 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": "single"
   },
@@ -2803,15 +2871,21 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": true
   },
   "familiar.resolution": {
-   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses).",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
    "inputs": [
     {
      "key": "familiar.clarity"
@@ -2821,7 +2895,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 34,
+   "rule": 36,
    "status": "proposed",
    "value": 0.231946
   },
@@ -2833,7 +2907,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 24,
+   "rule": 26,
    "status": "sourced",
    "value": "compensate"
   },
@@ -2854,7 +2928,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 27,
+   "rule": 29,
    "status": "proposed",
    "value": 0.68
   },
@@ -2866,10 +2940,16 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": "none"
   },
@@ -2895,10 +2975,16 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": "lion"
   },
@@ -2913,7 +2999,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 15,
+   "rule": 17,
    "status": "proposed",
    "value": 0.0
   },
@@ -2925,10 +3011,16 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": [
     1,
@@ -2938,7 +3030,7 @@
    ]
   },
   "familiar.symbol": {
-   "basis": "Colour and id handed to style.",
+   "basis": "Colour and id handed to style. A creature with no fantastic form in its tradition (fantastic_form null) stays itself.",
    "inputs": [
     {
      "key": "familiar.fantastic"
@@ -2954,7 +3046,7 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 35,
+   "rule": 37,
    "status": "proposed",
    "value": "lion"
   },
@@ -2966,15 +3058,42 @@
     },
     {
      "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": "vahana"
   },
+  "familiar.tradition": {
+   "basis": "implementation_plan.md D7 (owner's ruling): the Babylonian reading complements Jyotish, and where only one reading can be shown the one with the higher fidelity leads, Jyotish on a tie. The familiar is one creature, so its chart tiers (rules 2, 6, 8) read the leading reading; this records which. With full birth data that is Jyotish.",
+   "inputs": [
+    {
+     "key": "clarity.gate.jyotish"
+    },
+    {
+     "key": "clarity.jyotish"
+    },
+    {
+     "key": "clarity.babylonian"
+    },
+    {
+     "key": "clarity.gate.babylonian"
+    }
+   ],
+   "map": "modules/visualizer/maps/familiar.json",
+   "rule": 47,
+   "status": "proposed",
+   "value": "jyotish"
+  },
   "familiar.triangle_budget": {
-   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses).",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
    "inputs": [
     {
      "key": "familiar"
@@ -2987,12 +3106,12 @@
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 34,
+   "rule": 36,
    "status": "proposed",
    "value": 72
   },
   "familiar.visibility": {
-   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses).",
+   "basis": "The familiar comes from two modules, so its clarity is the mean of their local clarities (the value style.familiar_stage already uses). In the Babylonian tier the chart's module is babylonian. Without the figure the familiar is faint: 0.25 x the local clarity of the leading chart reading (rules 8 and 9).",
    "inputs": [
     {
      "key": "clarity.gate.anima_animus"
@@ -3001,11 +3120,14 @@
      "key": "familiar.clarity"
     },
     {
+     "key": "familiar.tier"
+    },
+    {
      "key": "familiar.present"
     }
    ],
    "map": "modules/visualizer/maps/familiar.json",
-   "rule": 34,
+   "rule": 36,
    "status": "proposed",
    "value": 0.096407
   },
@@ -8500,6 +8622,14 @@
    "status": "proposed",
    "value": 1377580296
   },
+  "sky.tradition": {
+   "basis": "implementation_plan.md D7 (owner's ruling): the Babylonian reading complements Jyotish, and where only one reading can be shown the one with the higher fidelity leads. The sky shows one chart, so it takes the leading reading; with full birth data that is Jyotish (confidence 0.55 for the full Babylonian reading against Jyotish's own).",
+   "inputs": [],
+   "map": "modules/visualizer/maps/skybox.json",
+   "rule": 54,
+   "status": "proposed",
+   "value": "jyotish"
+  },
   "sky.yogatara.brightness": {
    "basis": "Junction stars of the 27 nakshatras (Surya Siddhanta ch. 8, identifications as commonly given, access recall); Lahiri ayanamsa fixes Spica (Chitra) at 0 deg Tula.",
    "inputs": [],
@@ -9672,15 +9802,15 @@
    ]
   },
   "frame_rules": [
-   36,
-   37,
    38,
    39,
    40,
    41,
    42,
    43,
-   44
+   44,
+   45,
+   46
   ],
   "gaze": "soul",
   "habitat": "ground",
@@ -9716,6 +9846,7 @@
   "sureness": 0.5,
   "symbol": "lion",
   "tier": "vahana",
+  "tradition": "jyotish",
   "triangle_budget": 72,
   "unit": null,
   "visibility": 0.096407,
@@ -10032,12 +10163,12 @@
   "vessel": null
  },
  "maps": {
-  "modules/visualizer/maps/clarity.json": "7a61a2323e9d34ae4618a6c99b041fd0fc61ad301e54c9262670dddcd147fffe",
-  "modules/visualizer/maps/familiar.json": "dc6b109270a8f41bfd6ece7de07107196938abec3d496e2e6a4bba4fab05f751",
+  "modules/visualizer/maps/clarity.json": "c876ff55b44ed6599a10e943f821a2fbd4d98d5f70ed2863a3b31b01b528d334",
+  "modules/visualizer/maps/familiar.json": "c1a5b15da4958b4f2d95fccfbeab2d62e8fe76f158d93c14de9973f8a8f72e61",
   "modules/visualizer/maps/forms.json": "2afc71b0f930661d24cf0cd21677f3f374498abbfaf0778979e7ac5529f414de",
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
   "modules/visualizer/maps/motion.json": "901bce524853ce2df52120b8aac27ab3e37fac69355c1edbd01e8597681f336e",
-  "modules/visualizer/maps/skybox.json": "4552721d157f49bb207a7c722f78fcb62d6c4f0f6d3260caffc410830f032949",
+  "modules/visualizer/maps/skybox.json": "4d2cf4cd345c497860e50974ee8afecbc3bae0f9d3d74eb4ebfe33a99c1f8eaf",
   "modules/visualizer/maps/style.json": "e3a0f52d065b2ac01e98226bb3f2bfc91c96cba606f1bee0d3a99310554569e2"
  },
  "metal": {
@@ -11221,7 +11352,9 @@
    ],
    "asc_azimuth": 90,
    "asc_lon": 354.4883,
+   "conventional": false,
    "culmination_alt": 42.4,
+   "frame_known": null,
    "mirror_x": false,
    "position": null,
    "theta": null
@@ -11346,6 +11479,7 @@
    "count": 1442,
    "seed": 1377580296
   },
+  "tradition": "jyotish",
   "yogatara": {
    "anchor": "Spica (Chitra) at sidereal 180.0",
    "brightness": 1.0

@@ -28,6 +28,8 @@
       <select id="sample">
         <option value="scenes/sample_full.scene.json">sample_full</option>
         <option value="scenes/sample_jyotish_only.scene.json">sample_jyotish_only</option>
+        <option value="scenes/sample_babylonian_only.scene.json">sample_babylonian_only</option>
+        <option value="scenes/sample_babylonian_place.scene.json">sample_babylonian_place</option>
       </select>
     </label>
     <div class="col">
@@ -57,6 +59,13 @@ function label(scene) {
   if (d.md_halo && d.md_halo.lord) parts.push("mahadasha " + d.md_halo.lord);
   if (d.ad_halo && d.ad_halo.lord) parts.push("antardasha " + d.ad_halo.lord);
   if (d.pd_halo && d.pd_halo.lord && d.pd_halo.visible) parts.push("pratyantardasha " + d.pd_halo.lord);
+  const sky = scene.sky || {};
+  if (sky.mode === "babylonian") {
+    const fr = sky.frame || {};
+    parts.push("Babylonian sky, " + (fr.frame_known || "date") + (fr.conventional ? " (conventional frame)" : ""));
+    const m = (sky.graha || {}).Moon;
+    if (m && m.uncertain && m.uncertain_arc) parts.push("Moon " + (m.uncertain_arc.signs || []).join(" or "));
+  }
   $("when").textContent = parts.join(" · ");
 }
 

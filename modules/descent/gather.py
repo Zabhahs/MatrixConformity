@@ -11,7 +11,7 @@ import copy
 import json
 import os
 from dataclasses import dataclass, field, replace
-from datetime import date
+from datetime import date, datetime, timezone
 
 from . import asof as asof_mod
 from .asof import to_date
@@ -23,10 +23,16 @@ TREE = os.path.join(MODULES, "structure", "tree.json")
 # Scale fields carried with the values as `measure` (resolution section 2.3, gather step 5).
 MEASURE_FIELDS = ("aggregation", "form", "polarity_range", "polarity_feminine_high", "type_range", "value_range",
                   "test_form", "chart", "birth_time_uncertainty_min", "birth_time_sources", "ayanamsa", "as_of",
-                  "model", "codebook_version", "lexicon_version", "coverage")
+                  "model", "codebook_version", "lexicon_version", "coverage", "input_level")
+# Engine blocks the relay forwards as <namespace>.extra.* (part of their station's vessel).
+ENGINE_EXTRA = ("jyotish", "babylonian")
+# The Babylonian and Jyotish readings complement each other: both namespaces relay whenever both
+# are stored (implementation_plan.md D7); where only one reading can be shown, the outputs pick the
+# one with the higher fidelity (modules/visualizer/resolver/fidelity.py).
 # Stations below Tiferet whose namespaces the gather adds itself (resolution section 2.3, step 3).
 LOWER = ("netzach", "hod", "yesod")
 PREPARED = "_descent_as_of_view"
+SUPERSEDED = "superseded_values"  # the store export's record of overridden dated values (uprofile/export.py)
 
 
 class DescentError(Exception):
@@ -203,27 +209,24 @@ def as_of_view(snapshot, as_of=None):
                 "values": _block_values(block)}
         takes.append(main)
         dated = [t for t in takes if t["observation"] and _obs_date(t["observation"])]
+        no_take = False
         if dated or main["observation"]:
             kept = [t for t in takes if t["observation"] is None or _obs_date(t["observation"]) is None
                     or _obs_date(t["observation"]) <= want]
             if len(kept) < len(takes):
                 notes.append("%s: %d take(s) observed after %s left out" % (mod, len(takes) - len(kept), want))
-            if not kept:
-                continue
-            main, earlier = kept[-1], kept[:-1]
+            if kept:
+                main, earlier = kept[-1], kept[:-1]
+            else:  # no take yet; a key observation on or before as_of still stands
+                main, earlier, no_take = {"observation": None, "values": {}}, [], True
         else:
             earlier = []
-        vals = dict(main["values"])
-        latest = takes[-1]["values"]
-        key_meta = {}
-        for k, m in (block.get("key_meta") or {}).items():
-            if _obs_date(m) and _obs_date(m) > want:  # a key observed on its own, after as_of
-                vals.pop(k, None)
-                notes.append("%s: observed %s, after %s; left out" % (k, m.get("observed_at"), want))
-                continue
-            if k in latest:  # its own observation stands whichever take is the main one
-                vals[k] = latest[k]
-                key_meta[k] = m
+        vals, key_meta = _key_values(takes, main, block, want, notes)
+        if no_take and not key_meta:
+            continue
+        if no_take:  # as the export: the latest key observation is main
+            main = {"observation": max(key_meta.values(), key=lambda m: _obs_time(m) or datetime.max.replace(
+                tzinfo=timezone.utc)), "values": vals}
         out = {"observation": main["observation"], "values": vals, "key_meta": key_meta,
                "history": earlier, "extra": copy.deepcopy(block.get("extra") or {}) if main is takes[-1] else {}}
         if main is not takes[-1] and block.get("extra"):
@@ -240,6 +243,61 @@ def as_of_view(snapshot, as_of=None):
                 b["values"], n = reader(b["values"], b["extra"], want)
                 view["notes"] += n
     return view
+
+
+def _obs_time(o):
+    """observed_at as an aware datetime for ordering (a date alone is its midnight UTC); None if undated."""
+    t = (o or {}).get("observed_at")
+    if not t:
+        return None
+    t = str(t).strip()
+    try:
+        dt = datetime.fromisoformat((t + "T00:00:00" if len(t) == 10 else t).replace("Z", "+00:00"))
+    except ValueError:
+        dt = datetime.combine(to_date(t), datetime.min.time())
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def _key_values(takes, main, block, want, notes):
+    """The main take's values with each separately observed key set to its value as of want.
+
+    A key's candidates: the main take's own value (dated by that take) and every key observation of the
+    key on or before want (key_meta, and the store export's SUPERSEDED record of the values the merged
+    `values` override). The latest stands; a key observation wins a tie, as in the export. -> (values,
+    key_meta of the keys whose value is a key observation's)."""
+    vals = dict(main["values"])
+    block_main = main is takes[-1]
+    latest = takes[-1]["values"]
+    km_in = block.get("key_meta") or {}
+    sup = (block.get("observation") if isinstance(block.get("observation"), dict) else {}) or {}
+    sup = sup.get(SUPERSEDED) or {}
+    key_meta = {}
+    for k in list(km_in) + [k for k in sup if k not in km_in]:
+        entries = sup.get(k) or []
+        own = [e for e in entries if e.get("role") == "take"]
+        if block_main:  # the block's values hold the key observation's value; the take's own is recorded apart
+            take = (own[-1]["value"],) if own else (vals[k],) if k in vals and k not in km_in else ()
+        else:
+            take = (vals[k],) if k in vals else ()
+        cands = [(km_in[k], latest[k])] if k in km_in and k in latest else []  # else moved out of `values`
+        cands += [(e.get("observation") or {}, e.get("value")) for e in entries if e.get("role") == "key"]
+        kept = []
+        for m, v in cands:
+            if _obs_date(m) and _obs_date(m) > want:  # a key observed on its own, after as_of
+                notes.append("%s: observed %s, after %s; left out" % (k, m.get("observed_at"), want))
+            else:
+                kept.append((m, v))
+        far = datetime.max.replace(tzinfo=timezone.utc)
+        best = max(kept, key=lambda c: _obs_time(c[0]) or far, default=None)
+        tt, bt = _obs_time(main["observation"]), best and (_obs_time(best[0]) or far)
+        if take and (best is None or (tt is not None and tt > bt)):
+            vals[k] = take[0]
+        elif best is not None:
+            vals[k] = best[1]
+            key_meta[k] = best[0]
+        else:
+            vals.pop(k, None)
+    return vals, key_meta
 
 
 def _flatten(prefix, obj, out):
@@ -270,7 +328,8 @@ def _is_surround(key, modules):
 @mclog.traced("descent.relay")
 def tiferet_relay(snapshot, daat, tree=None):
     """Forward every namespace of Keter, Da'at, Chokhmah, Binah, Chesed, Gevurah and Tiferet intact,
-    each key tagged with its station and route. The Jyotish engine block becomes jyotish.extra.*.
+    each key tagged with its station and route. The Jyotish and Babylonian engine blocks become
+    jyotish.extra.* and babylonian.extra.*.
     No gate, no merge, no arithmetic. -> {key: Gathered}"""
     tree = tree or load_tree()
     view = as_of_view(snapshot)
@@ -286,10 +345,10 @@ def tiferet_relay(snapshot, daat, tree=None):
             g = stamp(tree, k, v, ns, km.get("observation_id", oid))
             if g:
                 out[k] = g
-        if mod == "jyotish" and b["extra"]:
+        if mod in ENGINE_EXTRA and mod in relayed and b["extra"]:
             ex = {k: v for k, v in b["extra"].items() if k != "values_outside_schema"}
-            for k, v in _flatten("jyotish.extra", ex, {}).items():
-                out[k] = stamp(tree, k, v, "jyotish", oid)
+            for k, v in _flatten(mod + ".extra", ex, {}).items():
+                out[k] = stamp(tree, k, v, mod, oid)
     modules = set(view["blocks"]) | set(tree["ruling"].get("namespace_stations", {}))
     for k, v in (daat or {}).items():
         if k.split(".", 1)[0] in relayed:
@@ -315,6 +374,7 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
         if g.namespace in closed and not g.surround:
             continue
         keys[k] = g
+    notes = list(view["notes"])
     # 3. lower stations: soir (Tzadi), intake and journal (Qof), anima_animus (at Yesod)
     for mod, b in view["blocks"].items():
         oid = (b["observation"] or {}).get("observation_id")
@@ -371,7 +431,7 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
             if mk and k in keys:
                 measure.setdefault(ns, {}).setdefault("keys", {})[k] = mk
     return Gather(view["as_of"], view["snapshot_id"], keys, measure, closed, unresolved, view["subject_id"],
-                  view["snapshot_as_of"], history, list(view["notes"]), prov)
+                  view["snapshot_as_of"], history, notes, prov)
 
 
 def stored_symbols(snapshot):
