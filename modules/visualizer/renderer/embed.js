@@ -14,7 +14,9 @@
 //   soul.regionAt(ev.clientX, ev.clientY);   // 'form' | 'metal' | 'familiar' | 'sky' | 'armillary' | 'moon' | 'earth' | 'base' | null
 //   soul.setView("full");     // ease out (style.armillary.full_view_seconds) to the whole globe; "dome" eases back
 //   soul.view();              // "dome" | "full"
-//   soul.skyBodies();         // { moon: {altitude, azimuth, illumination, waxing, visible, ...}, earth: {...} }
+//   soul.skyBodies();         // { moon: {altitude, azimuth, illumination, waxing, visible, ...},
+//                             //   eye_moon: {altitude, azimuth, dir, radius_deg, visible, illumination,
+//                             //   anchor: "moon" | "fixed" (style.sky_bodies.eye_moon_anchor)} }
 //   soul.setBodySurface("moon", painter);   // swap a sky body's surface (painter name, function or {width, height, data})
 //   soul.setScene(otherScene);
 //   soul.dispose();

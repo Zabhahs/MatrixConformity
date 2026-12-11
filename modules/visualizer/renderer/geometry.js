@@ -875,50 +875,74 @@ export function paintEarth(w, h, seed = 1) {
   });
 }
 
-// The Eye-moon: a pale powder-blue face engraved as if cut into stone, the engraving a shade lighter
-// and a shade darker than the face (opts.engraving): great sweeping bands like armillary rings
-// crossing it, fine filigree between them, and one large almond-shaped eye with a ringed iris. An
-// original design.
+// paintMap, each texel the average of ss x ss samples over its area: the fine cut lines of an
+// engraving come out anti-aliased in the map, so a NEAREST sampler shows them as lines, not a grid
+function paintMapSS(w, h, ss, fn) {
+  const data = new Uint8Array(w * h * 4);
+  const inv = 1 / (ss * ss);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let r = 0, g = 0, b = 0;
+    for (let j = 0; j < ss; j++) for (let i = 0; i < ss; i++) {
+      const lat = ((y + (j + 0.5) / ss) / h - 0.5) * Math.PI, lon = ((x + (i + 0.5) / ss) / w) * 2 * Math.PI - Math.PI;
+      const c = fn([Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)]);
+      r += c[0]; g += c[1]; b += c[2];
+    }
+    data.set([r * inv, g * inv, b * inv, 255], (y * w + x) * 4);
+  }
+  return data;
+}
+
+// The Eye-moon: an original design. A pale stone face (opts.colour) engraved at low contrast
+// (opts.engraving, the relief's share of the brightness): three great sweeping bands crossing it like
+// armillary rings, each edged by a cut groove with a light lip beside it; fine curling filigree in
+// scattered scrolls between them; and one large almond eye on the near face with a creased lid, a
+// striated iris, a dark pupil and a glint. Near face: object +x (lon 0); the viewer's right: object -z.
 export function paintEyeMoon(w, h, seed = 1, opts = {}) {
   const hex = typeof opts.colour === "string" && /^#[0-9a-fA-F]{6}$/.test(opts.colour) ? opts.colour : "#a8c4e6";
   const n = parseInt(hex.slice(1), 16), base = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   const k = Math.max(0, Math.min(1, opts.engraving ?? 0.12));
   const s = (seed % 83) * 1.13;
-  // the bands: great circles (unit normals) tilted across the face, each a flat band with cut edges
-  const bands = [[0.25, 0.93, 0.27], [0.2, -0.42, 0.88], [0.35, 0.55, -0.76], [-0.1, 0.2, 0.97]].map(norm);
-  const BW = 0.07;                                     // half-width of a band, radians
+  // the bands: great circles (unit normals) sweeping across the near face at different slants
+  const bands = [[0.12, 0.86, 0.5], [0.08, -0.38, 0.92], [0.22, 0.62, -0.75]].map(norm);
+  const BW = 0.085;                                    // half-width of a band, radians
+  const cut = (x, wdt) => Math.max(0, 1 - Math.abs(x) / wdt);            // 1 on a cut line
   // the eye, in face coordinates (x right, y up, the orthographic disc of the near hemisphere)
-  const E = { x: -0.1, y: 0.05, a: 0.56, b: 0.24 };
+  const E = { x: -0.04, y: 0.04, a: 0.5, b: 0.21 };
   const Rv = (E.a * E.a + E.b * E.b) / (2 * E.b), dv = Rv - E.b;
-  const line = (d, wdt) => Math.max(0, 1 - Math.abs(d) / wdt);           // 1 on a cut line
-  return paintMap(w, h, (d) => {
-    // d in object space: +x toward the viewer, +y up, -z the viewer's right
+  return paintMapSS(w, h, 2, (d) => {
     const fx = -d[2], fy = d[1], front = d[0];
-    let e = 0.04 * noise3(d[0] * 14 + s, d[1] * 14, d[2] * 14);            // the stone's grain
-    // filigree: fine curling cut lines from the isolines of a small-scale field
-    const fil = fbm(d[0] * 5 + s, d[1] * 5, d[2] * 5 - s, 3);
-    const fl = line(((fil * 9) % 1 + 1) % 1 - 0.5, 0.09);
-    e += 0.55 * fl * (0.5 + 0.5 * noise3(d[0] * 3 - s, d[1] * 3, d[2] * 3));
-    // the bands: a lighter face between two darker cut edges
-    for (const nb of bands) {
-      const off = Math.asin(Math.max(-1, Math.min(1, dot(d, nb))));
-      if (Math.abs(off) < BW) e = 0.45 + 0.15 * Math.cos(off * 40);
-      e -= 1.0 * line(Math.abs(off) - BW, 0.012) + 0.6 * line(Math.abs(off) - BW * 0.55, 0.008);
+    let e = 0.08 * (noise3(d[0] * 5 + s, d[1] * 5, d[2] * 5) - 0.5);      // the stone's slow grain
+    // filigree: curling isolines of a small-scale field, in scattered scrolls
+    const scroll = Math.max(0, Math.min(1, (noise3(d[0] * 2.2 - s, d[1] * 2.2 + 3, d[2] * 2.2) - 0.42) * 5));
+    if (scroll > 0) {
+      const f = fbm(d[0] * 4 + s, d[1] * 4, d[2] * 4 - s, 3) * 6;
+      e -= 0.45 * scroll * cut((f % 1 + 1) % 1 - 0.5, 0.11);
     }
-    if (front > 0.05) {
+    // the bands: a slightly raised face, a groove at each edge and a light lip just inside it
+    let inBand = false;
+    for (const nb of bands) {
+      const off = Math.abs(Math.asin(Math.max(-1, Math.min(1, dot(d, nb)))));
+      if (off < BW) { e = 0.18 + 0.04 * (noise3(d[0] * 9, d[1] * 9 + s, d[2] * 9) - 0.5); inBand = true; }
+      e -= 1.0 * cut(off - BW, 0.016);
+      e += 0.75 * cut(off - (BW - 0.024), 0.01);
+    }
+    if (front > 0.1) {
       const x = fx - E.x, y = fy - E.y;
       const d1 = Math.hypot(x, y - dv), d2 = Math.hypot(x, y + dv);   // the almond: two circles' lens
       const inside = d1 < Rv && d2 < Rv;
+      const near = Math.abs(x) < E.a + 0.04;
       const edge = Math.min(Math.abs(d1 - Rv), Math.abs(d2 - Rv));
-      const lens = Math.abs(x) < E.a + 0.02;
-      if (inside) e = -0.25 + 0.5 * e;
-      if (lens) e -= 1.0 * line(edge, 0.016) + 0.5 * line(edge - 0.045, 0.01) * (inside ? 0 : 1);
-      const r = Math.hypot(x, y);
+      if (inside) e = -0.18 + (inBand ? 0 : 0.3 * e);                   // the eye's white, set in
+      if (near) e += -1.0 * cut(edge, 0.02) + (inside ? 0 : 0.7 * cut(edge - 0.036, 0.012));
+      // the lid's crease: an arc over the upper lid
+      if (y > 0 && Math.abs(x) < E.a * 0.82) e -= 0.6 * cut(Math.hypot(x, y + dv - 0.08) - Rv, 0.014);
       if (inside) {
-        if (r < 0.18) e = 0.35 + 0.5 * line(((r * 60) % 1) - 0.5, 0.25);              // the ringed iris
-        e -= 1.0 * line(r - 0.18, 0.012);
-        if (r < 0.065) e = -0.9;                                                  // the pupil
-        else if (r < 0.08) e = 0.8;
+        const r = Math.hypot(x, y), ang = Math.atan2(y, x);
+        if (r < 0.15) e = 0.1 + 0.32 * Math.cos(ang * 22) * Math.min(1, (r - 0.06) / 0.04);   // striated iris
+        e -= 1.0 * cut(r - 0.15, 0.018);
+        e += 0.5 * cut(r - 0.178, 0.01);
+        if (r < 0.06) e = -0.95;                                                  // the pupil
+        if (Math.hypot(x + 0.025, y - 0.025) < 0.018) e = 1;                      // its glint
       }
     }
     e = Math.max(-1, Math.min(1, e));

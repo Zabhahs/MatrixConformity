@@ -10,11 +10,18 @@
 //                      width however far the sphere is and read as an impossibly distant structure.
 //                      A stroke narrower than u_minPx internal pixels is drawn u_minPx wide and fainter
 //                      in proportion (its coverage), so the thousands of ticks never break into dots.
+//                      Every stroke and orb carries a soft HDR halo u_haloPx wide (its peak u_halo:
+//                      halo_day / halo_night), so at night the gold blooms like a lit cage. The halos
+//                      are a pass of their own (u_pass 0) before the cores (u_pass 1): each segment's
+//                      halo is a capsule about it, blended by MAX, so the halos of a ring's segments
+//                      meet seamlessly and the thousands of ticks never pile up into a glare.
 //                      Graha orbs are round discs (kind 1). The endpoints are snapped to the PS1 grid
 //                      of the internal framebuffer (style.snap_px) BEFORE the stroke is widened, so the
 //                      lines crawl a whole cell at a time but never collapse to nothing.
-//                      Drawn additively into the HDR scene buffer after the land (depth test, no depth
-//                      write); alpha goes through MAX as the landmark mask that PASS_RAYS reads.
+//                      Drawn into the HDR scene buffer after the land (depth test, no depth write): the
+//                      cores premultiplied over what is behind (so by day the pale rose takes the place
+//                      of the blue rather than tinting it violet), the halos by MAX; alpha goes through
+//                      MAX as the landmark mask that PASS_RAYS reads.
 //   BODY_VS / BODY_FS  the real Moon and the Eye-moon: low-poly flat-faceted spheres hung in the sky,
 //                      a surface map sampled NEAREST (any painter: see geometry.js BODY_PAINTERS),
 //                      lit by the real Sun so the phase is right; washed into the daylight sky by
@@ -45,6 +52,8 @@ uniform float u_radius;                  // style.armillary.dome_radius
 uniform float u_pxPerUnit;               // internal pixels per world unit at clip w = 1 (0.5 H proj[1][1])
 uniform float u_minPx;                   // narrowest stroke drawn, internal pixels
 uniform float u_minDiscPx;               // smallest orb radius drawn, internal pixels
+uniform float u_haloPx;                  // halo width beyond the core, each side, internal pixels
+uniform float u_pass;                    // 0 the halos, 1 the cores
 
 out vec4  v_colour;
 out vec3  v_dir;                         // world position over the radius (the dome is centred on the soul)
@@ -52,6 +61,10 @@ out vec2  v_disc;
 out float v_kind;
 out float v_cov;
 out float v_weight;
+out float v_across;                      // stroke: signed internal pixels from the centre line
+out float v_halfCore;                    // stroke: half the core width; disc: the core radius, pixels
+out float v_along;                       // stroke: internal pixels along it from its start
+flat out float v_len;                    // stroke: its length on screen, internal pixels
 
 vec2 toPx(vec4 c) { return (c.xy / c.w * 0.5 + 0.5) * u_internalRes; }
 
@@ -64,12 +77,19 @@ void main() {
     v_weight = a_line.y;
     v_disc = a_corner;
     v_cov = 1.0;
+    v_across = 0.0;
+    v_along = 0.0;
+    v_len = 0.0;
+    float halo = u_pass < 0.5 ? u_haloPx : 0.0;
     float worldW = u_radius * radians(a_line.x);
     if (a_line.z > 0.5) {
         if (cA.w <= 1e-3) { gl_Position = vec4(0.0, 0.0, 2.0, 1.0); return; }
         float rpx = worldW * u_pxPerUnit / cA.w;
         float r = max(rpx, u_minDiscPx);
-        vec2 p = snapPx(toPx(cA), u_snapPx) + a_corner * r;
+        float rt = r + halo;
+        v_disc = a_corner * (rt / r);                               // 1 at the core's edge
+        v_halfCore = r;
+        vec2 p = snapPx(toPx(cA), u_snapPx) + a_corner * rt;
         gl_Position = vec4((p / u_internalRes * 2.0 - 1.0) * cA.w, cA.z, cA.w);
         return;
     }
@@ -83,8 +103,15 @@ void main() {
     float wpx = worldW * u_pxPerUnit / cA.w;
     float wd = max(wpx, u_minPx);
     v_cov = wpx / wd;
-    // widen across the stroke, and extend each end by half the width (square caps close the joints)
-    vec2 p = sA + vec2(-d.y, d.x) * (a_corner.x * 0.5 * wd) + d * ((a_corner.y > 0.5 ? 0.5 : -0.5) * wd);
+    float hw = 0.5 * wd + halo;
+    v_across = a_corner.x * hw;
+    v_halfCore = 0.5 * wd;
+    v_len = L;
+    // widen across the stroke (to its halo in the halo pass), and extend each end by as much:
+    // square caps close the cores' joints, round capsules the halos'
+    float ext = a_corner.y > 0.5 ? hw : -hw;
+    v_along = a_corner.y > 0.5 ? L + hw : -hw;
+    vec2 p = sA + vec2(-d.y, d.x) * (a_corner.x * hw) + d * ext;
     gl_Position = vec4((p / u_internalRes * 2.0 - 1.0) * cA.w, cA.z, cA.w);
 }
 
@@ -97,32 +124,66 @@ in vec2  v_disc;
 in float v_kind;
 in float v_cov;
 in float v_weight;
+in float v_across;
+in float v_halfCore;
+in float v_along;
+flat in float v_len;
 layout(location = 0) out vec4 o_colour;
 
 uniform vec3  u_ringCol;                 // colour_day / colour_night blended by the Sun's weights (linear)
 uniform float u_emit;                    // emissive_* x glow gain x breathing
 uniform float u_ownGain;                 // Astrolog's own colours (glyphs, orbs) relative to the rings
 uniform float u_opacity;                 // opacity_day / opacity_night blended
-uniform float u_fadeDeg;                 // horizon_fade_deg: full above, nothing at the horizon
+uniform float u_fadeDeg;                 // horizon_fade_deg: full above, down to u_fadeFloor at the horizon
+uniform float u_fadeFloor;               // horizon_floor: the share left at the horizon (the land's edge)
 uniform float u_full;                    // 0 dome view .. 1 full view (the fade is lifted)
 uniform float u_scatter;                 // sky_scatter_day x the day weight
 uniform vec3  u_skyZenith;               // the blended sky behind it (as the sky pass paints it)
 uniform vec3  u_skyHorizon;
 uniform float u_minCov;                  // floor on a thin stroke's coverage
+uniform float u_halo;                    // halo_day / halo_night blended: the halo's peak against the core
+uniform float u_haloPx;
+uniform float u_pass;
 
 void main() {
+    // the distance beyond the core, in internal pixels: across a stroke (and past its ends, a
+    // capsule, in the halo pass) or out from an orb's rim
     float r2 = dot(v_disc, v_disc);
-    if (v_kind > 0.5 && r2 > 1.0) discard;
+    float out_;
+    if (v_kind > 0.5) {
+        out_ = max(sqrt(r2) - 1.0, 0.0) * v_halfCore;
+    } else {
+        float past = u_pass < 0.5 ? max(max(-v_along, v_along - v_len), 0.0) : 0.0;
+        out_ = max(length(vec2(abs(v_across), past)) - v_halfCore, 0.0);
+    }
+    if (u_pass > 0.5 && v_kind > 0.5 && r2 > 1.0) discard;
+    // the glyphs' strokes keep a fainter halo, so they stay legible
+    float halo = u_halo * exp(-out_ * out_ / max(0.2 * u_haloPx * u_haloPx, 1e-3)) * (v_colour.a > 0.5 && v_kind < 0.5 ? 0.35 : 1.0);
+    if (u_pass < 0.5 && halo < 0.004) discard;
     float up = clamp(v_dir.y / max(length(v_dir), 1e-4), -1.0, 1.0);
     float alt = degrees(asin(up));
-    float fade = mix(smoothstep(0.0, max(u_fadeDeg, 1e-3), alt), 1.0, u_full);
-    vec3 col = v_colour.a > 0.5 ? v_colour.rgb * u_ownGain : u_ringCol;
+    float fade = mix(u_fadeFloor, 1.0, smoothstep(0.0, max(u_fadeDeg, 1e-3), alt)) * smoothstep(-1.0, 0.0, alt);
+    fade = mix(fade, 1.0, u_full);
+    // Astrolog's own colours (glyphs, orbs), the darkest (pure blue) lifted a little so they read
+    vec3 own = v_colour.rgb + 0.2 * (1.0 - dot(v_colour.rgb, vec3(0.2126, 0.7152, 0.0722)));
+    vec3 col = v_colour.a > 0.5 ? own * u_ownGain : u_ringCol;
     col *= u_emit * v_weight;
     if (v_kind > 0.5) col *= 0.75 + 0.5 * smoothstep(0.45, 0.9, r2);       // an orb: a brighter rim
-    // by day the air between: the dome's colour is mixed toward the sky behind it
+    // by day the air between: the dome is washed toward a pale, faintly tinted veil of the sky's
+    // brightness, so it reads pale rose against the cobalt rather than taking the sky's blue
     vec3 sky = mix(u_skyHorizon, u_skyZenith, smoothstep(-0.02, 0.38, up));
-    col = mix(col, sky, u_scatter);
-    float a = u_opacity * fade * max(v_cov, u_minCov);
+    float skyB = max(sky.r, max(sky.g, sky.b));
+    vec3 hue = col / max(max(col.r, max(col.g, col.b)), 1e-4);
+    col = mix(col, skyB * 1.25 * mix(vec3(1.0), hue, 0.35), u_scatter);
+    float cov = max(v_cov, u_minCov);
+    if (u_pass < 0.5) {
+        // the halo: light only (alpha 0 leaves the landmark mask to the cores), MAX-blended
+        float h = u_opacity * fade * halo * sqrt(cov);
+        if (h <= 0.002) discard;
+        o_colour = vec4(col * h, 0.0);
+        return;
+    }
+    float a = u_opacity * fade * cov;
     if (a <= 0.002) discard;
     o_colour = vec4(col * a, a);
 }
@@ -178,6 +239,7 @@ uniform vec3  u_glow;                      // its own faint light (the Eye-moon 
 uniform float u_hazeDeg;                   // it dissolves into the haze below this altitude
 uniform float u_lowerFade;                 // and across its own lower part (0 off .. 1 the whole lower half)
 uniform float u_radiusDeg;
+uniform vec4  u_warm;                      // rgb a warm light, a its share (the Eye-moon at golden hour)
 
 void main() {
     // no depth here: the far side's facets are dropped so the near side alone shows
@@ -187,9 +249,12 @@ void main() {
     vec3 albedo = pow(texture(u_surface, uv).rgb, vec3(2.2));
     float lam = max(dot(normalize(v_normalW), normalize(u_sunDir)), 0.0);
     vec3 lit = albedo * u_tint * (u_sunCol * lam + u_ambient) + albedo * u_glow;
+    // golden hour: the low light floods it warm, the engraving still shows through its brightness
+    float lum = dot(albedo, vec3(0.3, 0.55, 0.15)) * 2.0;           // about 1 on the pale blue face
+    lit = mix(lit, u_warm.rgb * lum * (0.75 + 0.25 * lam), u_warm.a);
     // at night the whole disc hides what is behind it; by day only the sunlit part shows, pulled
     // toward the sky by day_fade (premultiplied: sky + a (lit - sky))
-    float shows = max(smoothstep(0.0, 0.12, lam), clamp(dot(u_glow, vec3(4.0)), 0.0, 1.0));
+    float shows = max(max(smoothstep(0.0, 0.12, lam), clamp(dot(u_glow, vec3(4.0)), 0.0, 1.0)), u_warm.a);
     float a = mix(1.0, shows * (1.0 - u_dayFade), u_day) * u_vis;
     // the haze: low over the land, and across the body's own lower part
     vec3 dw = normalize(v_dirW);

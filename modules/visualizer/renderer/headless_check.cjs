@@ -10,6 +10,8 @@
 //   moon-eye-night  the same midnight, a narrower lens on the eastern sky: the Moon and the Eye-moon
 //   eye-moon-day    2026-12-18 13:30 PST: the Eye-moon (75% lit) about 15 deg up in the east-north-east
 //                   by day, washed into the cobalt sky, its foot in the cloud banks
+//   eye-moon-golden-fixed  the golden hour with style.sky_bodies.eye_moon_anchor "fixed": the Eye-moon
+//                   held up and to the left of the camera's forward axis, flooded pale peach-gold
 // They check the controller's timeOfDay() against the expected hour, view(), skyBodies(), the dome's
 // triangle budget, and regionAt() at a few points (the soul, the ground, a sign glyph, the Moon, the
 // Eye-moon, the far sky corner).
@@ -35,13 +37,16 @@ const DOME_MAX_TRIS = 40000;
 const SHOTS0 = [
   // [scene, label, emergence (null = the scene's own), seconds of play before the shot, hour options]
   ["sample_full", "dome-day", null, 3, { clock: NOON, ...SEATTLE, expect: "day", view: "dome" }],
-  // golden: the camera turned to face the setting Sun (azimuth about 228): the red disc in the amber sky
-  ["sample_full", "dome-golden", null, 3, { clock: GOLDEN, ...SEATTLE, expect: "golden", view: "dome", angle: "regard", yaw: -136 }],
-  ["sample_full", "dome-night", null, 3, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", view: "dome", moonUp: true }],
+  // golden: the camera turned toward the setting Sun (azimuth about 231): the red disc in the amber sky,
+  // the Eye-moon beside the young Moon above it
+  ["sample_full", "dome-golden", null, 3, { clock: GOLDEN, ...SEATTLE, expect: "golden", view: "dome", angle: "regard", yaw: -124 }],
+  ["sample_full", "dome-night", null, 3, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", view: "dome", moonUp: true, bodies: true }],
   ["sample_full", "full-night", null, 1, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", setView: "full", view: "full" }],
   ["sample_full", "full-day", null, 2, { clock: NOON, ...SEATTLE, expect: "day", start: "full", view: "full" }],
-  ["sample_full", "moon-eye-night", null, 3, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", view: "dome", moonUp: true, fov: 36, angle: "regard", yaw: -3, eyeMoon: true }],
+  ["sample_full", "moon-eye-night", null, 3, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", view: "dome", moonUp: true, fov: 36, pitch: 8, turn: 0, angle: "regard", yaw: -3, bodies: true }],
   ["sample_full", "eye-moon-day", null, 3, { clock: EYE_DAY, ...SEATTLE, expect: "day", view: "dome", angle: "regard", yaw: 13, eyeMoon: true, bodies: true }],
+  // golden again, the Eye-moon held in view (style.sky_bodies.eye_moon_anchor "fixed"), flooded peach-gold
+  ["sample_full", "eye-moon-golden-fixed", null, 3, { clock: GOLDEN, ...SEATTLE, expect: "golden", view: "dome", angle: "regard", yaw: -124, anchor: "fixed", eyeMoon: true }],
   ["sample_full", "night-cover", null, 2, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", fit: "cover" }],
   ["sample_full", "own", null, 3],
   ["sample_full", "membrane", 0.4, 3],
@@ -86,6 +91,9 @@ function serve() {
         if (hour.fit) q.set("fit", hour.fit);
         if (hour.start) q.set("view", hour.start);
         if (hour.fov) q.set("fov", String(hour.fov));
+        if (hour.anchor) q.set("anchor", hour.anchor);
+        if (hour.pitch !== undefined) q.set("pitch", String(hour.pitch));
+        if (hour.turn !== undefined) q.set("turn", String(hour.turn));
         if (hour.angle) q.set("angle", hour.angle);
         if (hour.yaw !== undefined) q.set("yaw", String(hour.yaw));
       }
@@ -181,8 +189,10 @@ function serve() {
         if (hour.view && info.view !== hour.view) mine.push(`view() is ${info.view}, expected ${hour.view}`);
         if (hour.view === "dome") {
           if (rg.glyph !== "armillary") mine.push(`regionAt on a sign glyph is ${rg.glyph}, expected armillary`);
-          if (rg.ground !== "base") mine.push(`regionAt on the ground is ${rg.ground}, expected base`);
-          if (rg.centre !== "form" && rg.centre !== "metal") mine.push(`regionAt on the soul is ${rg.centre}, expected form`);
+          // (a narrow lens on the sky may leave the soul and the ground out of the frame)
+          if (rg.ground !== undefined && rg.ground !== "base") mine.push(`regionAt on the ground is ${rg.ground}, expected base`);
+          if (rg.centre !== undefined && rg.centre !== "form" && rg.centre !== "metal") mine.push(`regionAt on the soul is ${rg.centre}, expected form`);
+          if (rg.centre === undefined && !hour.fov) mine.push("the soul is out of the frame");
         }
         if (hour.moonUp && !(info.bodies && info.bodies.moon.altitude > 0)) mine.push("the Moon is not up: " + JSON.stringify(info.bodies && info.bodies.moon));
         if (hour.bodies) {
