@@ -110,14 +110,16 @@ export const ARMILLARY = {
 // style.sky_bodies defaults (phase 2 amendment). Renderer additions: moon_surface and eye_moon_surface
 // name the painter of each body's surface (geometry.js BODY_PAINTERS); a scene, or setBodySurface(),
 // can give another design without changing the body's lighting, phase, daylight fade or placement.
-// eye_moon_anchor places the Eye-moon: "moon" beside the real Moon at eye_moon_offset_deg, or "fixed"
-// always in view, eye_moon_fixed_az_offset_deg (+ right) and eye_moon_fixed_alt_deg (+ up) off the
-// camera's forward axis. Either way the real Sun lights it.
+// eye_moon_anchor places the Eye-moon: "fixed" (the default) always in view, eye_moon_fixed_az_offset_deg
+// (+ right) and eye_moon_fixed_alt_deg (+ up) off the camera's forward axis, low in the sky behind the
+// soul; or "moon" beside the real Moon at eye_moon_offset_deg. Either way the real Sun lights it.
+// The Eye-moon's own painter ("eye") paints the engraving of eye_moon_pattern.js into a flat map of its
+// face as seen (a painter's layout "face"); the others paint sphere maps.
 export const SKY_BODIES = {
-  moon_diameter_deg: 3.0, eye_moon_diameter_deg: 16, eye_moon_offset_deg: [-14, 6], eye_moon_colour: "#a8c4e6",
-  eye_moon_engraving: 0.12, day_fade: 0.6,
+  moon_diameter_deg: 3.0, eye_moon_diameter_deg: 40, eye_moon_offset_deg: [-14, 6], eye_moon_colour: "#a8c4e6",
+  eye_moon_engraving: 0.1, day_fade: 0.6,
   moon_surface: "moon", eye_moon_surface: "eye",
-  eye_moon_anchor: "moon", eye_moon_fixed_az_offset_deg: -22, eye_moon_fixed_alt_deg: 24,
+  eye_moon_anchor: "fixed", eye_moon_fixed_az_offset_deg: -26, eye_moon_fixed_alt_deg: -4,
 };
 
 const SUN_REFRESH_MS = 30000;
@@ -134,12 +136,18 @@ const ARM_PX_LINES = 270;       // the internal height the style.armillary *_px 
 const ARM_LINE_HALO = 1.2;      // a stroke's halo peak against its core, per unit of halo_day/halo_night
 const GLYPH_RESPIN_DEG = 0.05;  // the glyphs are re-laid when the sky has turned this far
 const BODY_DIST = 0.5;          // sky bodies hang at this share of the dome radius (inside it, behind the land)
-const MOON_SUN = 2.4, EYE_SUN = 1.9;     // sunlight on the bodies (HDR)
-const EYE_NIGHT_GLOW = [0.26, 0.27, 0.29];   // the Eye-moon's own faint silver-blue light at night
-const EYE_HAZE_DEG = 7, MOON_HAZE_DEG = 2;   // they dissolve into the haze below these altitudes
-const EYE_LOWER_FADE = 0.85;                 // and the Eye-moon across its own lower part
-const EYE_GOLDEN = "#f6c79a";                // the Eye-moon flooded by the golden hour: pale peach-gold
-const EYE_GOLDEN_SHARE = 0.8;
+const MOON_SUN = 2.4;           // sunlight on the Moon (HDR)
+const EYE_HAZE_DEG = 3, MOON_HAZE_DEG = 2;   // they dissolve into the haze below these altitudes
+// the Eye-moon's veil for each hour: its colour (over eye_moon_colour by day and night, peach at
+// golden hour), how much of the sky it hides (by day: 1 - day_fade), and its shading away from /
+// toward the real Sun (no dark terminator: by day hardly any)
+const EYE_DAY_GAIN = 1.35;
+const EYE_GOLDEN = "#f6c79a", EYE_GOLDEN_GAIN = 1.2, EYE_GOLDEN_ALPHA = 0.45;
+const EYE_NIGHT_GAIN = 0.6, EYE_NIGHT_SILVER = 0.5, EYE_NIGHT_ALPHA = 0.32;
+// at night the far side melts less (EYE_NIGHT_MELT of the day's), and the veil mostly adds its faint
+// light to the sky rather than hiding it (EYE_NIGHT_COVER of its alpha hides the stars behind it)
+const EYE_NIGHT_MELT = 0.35, EYE_NIGHT_COVER = 0.3;
+const EYE_SHADE = { day: [0.9, 1.05], golden: [0.8, 1.08], night: [0.75, 1.1] };
 const GOLD_GLOW = "#c8d860";   // golden hour: the green-yellow glow near the horizon
 const CLOUD_LIT = "#f4f6fa", CLOUD_DARK = "#2c1a1c", CLOUD_RIM = "#ffb648";   // cloud colours (clouds pass)
 const NIGHT_MOTES = 60;         // dust motes at night (maps/style.json, time of day)
@@ -853,18 +861,23 @@ export class SoulRenderer {
   _bodySurfaces() {
     const gl = this.gl;
     this.bodyTex = this.bodyTex || {};
+    this.bodyLayout = this.bodyLayout || {};
     const B = this.bodyCfg;
+    // a sphere map is w x h (equirectangular); a painter with layout "face" paints its own size square
     const make = (name, def, w, h, opts) => {
       const o = this.surfaceOverride[name];
-      let data = null, tw = w, th = h;
-      if (o && o.data instanceof Uint8Array && o.width * o.height * 4 === o.data.length) { data = o.data; tw = o.width; th = o.height; }
-      else {
+      let data = null, tw = w, th = h, layout = "sphere";
+      if (o && o.data instanceof Uint8Array && o.width * o.height * 4 === o.data.length) {
+        data = o.data; tw = o.width; th = o.height; layout = o.layout === "face" ? "face" : "sphere";
+      } else {
         const painter = typeof o === "function" ? o : BODY_PAINTERS[typeof o === "string" ? o : B[name + "_surface"]] || BODY_PAINTERS[def];
-        data = painter(w, h, this.seed, opts);
+        if (painter.layout === "face") { layout = "face"; tw = th = painter.size || 256; }
+        data = painter(tw, th, this.seed, opts);
       }
       if (this.bodyTex[name]) gl.deleteTexture(this.bodyTex[name]);
       // NEAREST within a level, the level picked for the size on screen: crisp texels, no shimmer
-      this.bodyTex[name] = texture(gl, tw, th, { data, wrap: gl.REPEAT, mipmap: true });
+      this.bodyTex[name] = texture(gl, tw, th, { data, wrap: layout === "face" ? gl.CLAMP_TO_EDGE : gl.REPEAT, mipmap: true, filter: gl.NEAREST });
+      this.bodyLayout[name] = layout;
     };
     make("moon", "moon", 48, 24, {});
     make("eye_moon", "eye", 384, 192, { colour: B.eye_moon_colour, engraving: B.eye_moon_engraving });
@@ -872,6 +885,8 @@ export class SoulRenderer {
 
   // Swap a sky body's surface: body "moon" | "eye_moon"; surface a painter name (geometry.js
   // BODY_PAINTERS), a painter function (w, h, seed, opts) -> RGBA bytes, or {width, height, data};
+  // a sphere map (equirectangular) unless the painter's .layout, or the object's layout, is "face":
+  // a square map of the face as seen, x right and y up, the disc touching its edges.
   // null returns to style.sky_bodies' choice.
   setBodySurface(body, surface) {
     if (body !== "moon" && body !== "eye_moon") return;
@@ -1743,19 +1758,31 @@ export class SoulRenderer {
           .tex({ u_surface: tex }, this.def);
         this.meshes.skyBody.draw();
       };
-      // the Eye-moon first: the real Moon is the nearer body and passes in front of it
+      // the Eye-moon first: the real Moon is the nearer body and passes in front of it. The Eye-moon
+      // is a veil barely apart from the sky: pale powder-blue by day with the blue showing through,
+      // a pale peach veil at golden hour, a faint silver-blue presence at night
       if (bodies.eye_moon.visible) {
-        // at night it is a faint silver-blue: less sunlight, its blue drawn toward silver
-        // at golden hour the low light floods it pale peach-gold, whichever side the Sun is on
-        const eSun = EYE_SUN * (1 - 0.55 * w.night), sil = w.night;
-        draw(bodies.eye_moon, this.bodyTex.eye_moon, [0, 1, 0], {
-          u_sunCol: [eSun, eSun, eSun], u_ambient: [0.02, 0.025, 0.035],
-          u_tint: [1 + 0.35 * sil, 1 + 0.12 * sil, 1 - 0.12 * sil],
-          u_warm: [...hexToLinear(EYE_GOLDEN, 1.8), EYE_GOLDEN_SHARE * w.golden * (1 - 0.7 * overcast)],
-          u_glow: scale(EYE_NIGHT_GLOW, aNight), u_hazeDeg: EYE_HAZE_DEG, u_lowerFade: EYE_LOWER_FADE,
+        const e = bodies.eye_moon;
+        const base = hexToLinear(BC.eye_moon_colour);
+        const silver = mix3(base, [1, 1, 1].map(() => (base[0] + base[1] + base[2]) / 3), EYE_NIGHT_SILVER);
+        const veilCol = add(add(scale(base, EYE_DAY_GAIN * w.day), scale(hexToLinear(EYE_GOLDEN), EYE_GOLDEN_GAIN * w.golden)),
+          scale(silver, EYE_NIGHT_GAIN * w.night));
+        const veilAlpha = (1 - clamp(BC.day_fade, 0, 1)) * w.day + EYE_GOLDEN_ALPHA * w.golden + EYE_NIGHT_ALPHA * w.night;
+        const shade = [0, 1].map((i) => EYE_SHADE.day[i] * w.day + EYE_SHADE.golden[i] * w.golden + EYE_SHADE.night[i] * w.night);
+        // the haze: the sky's horizon colour, paler (cyan-white) by day
+        const hazeCol = scale(mix3(tod.sky_horizon, [1, 1, 1], 0.3 * w.day), SKY_GAIN_HORIZON * 1.05);
+        const X = scale(e.dir, -1);
+        const discUp = norm(sub([0, 1, 0], scale(X, X[1])));
+        const discRight = cross(discUp, X);
+        Bp.set({
+          u_veil: 1, u_veilCol: scale(veilCol, 1 - 0.5 * overcast), u_veilAlpha: veilAlpha, u_shade: shade, u_baseAlbedo: base,
+          u_melt: lerp(1, EYE_NIGHT_MELT, w.night), u_cover: lerp(1, EYE_NIGHT_COVER, w.night),
+          u_hazeCol: hazeCol, u_faceMode: this.bodyLayout.eye_moon === "face" ? 1 : 0, u_discRight: discRight, u_discUp: discUp,
         });
+        draw(e, this.bodyTex.eye_moon, [0, 1, 0], { u_hazeDeg: EYE_HAZE_DEG });
       }
       if (bodies.moon.visible) {
+        Bp.set({ u_veil: 0, u_faceMode: 0 });
         draw(bodies.moon, this.bodyTex.moon, north, {
           u_sunCol: [MOON_SUN, MOON_SUN, MOON_SUN], u_ambient: [0.025, 0.028, 0.035], u_tint: [0.92, 0.95, 1.05],
           u_glow: [0, 0, 0], u_hazeDeg: MOON_HAZE_DEG, u_lowerFade: 0, u_warm: [0, 0, 0, 0],

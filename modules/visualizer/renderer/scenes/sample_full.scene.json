@@ -14398,14 +14398,19 @@
    "status": "sourced",
    "value": {
     "day_fade": 0.6,
+    "eye_moon_anchor": "fixed",
     "eye_moon_colour": "#a8c4e6",
-    "eye_moon_diameter_deg": 16,
-    "eye_moon_engraving": 0.12,
+    "eye_moon_diameter_deg": 40,
+    "eye_moon_engraving": 0.1,
+    "eye_moon_fixed_alt_deg": -4,
+    "eye_moon_fixed_az_offset_deg": -26,
     "eye_moon_offset_deg": [
      -14,
      6
     ],
-    "moon_diameter_deg": 3.0
+    "eye_moon_surface": "eye",
+    "moon_diameter_deg": 3.0,
+    "moon_surface": "moon"
    }
   },
   "style.snap_px": {
@@ -15702,7 +15707,7 @@
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
   "modules/visualizer/maps/motion.json": "901bce524853ce2df52120b8aac27ab3e37fac69355c1edbd01e8597681f336e",
   "modules/visualizer/maps/skybox.json": "f4e21f0a6e42a3eb4381a956ba04c9a3b0c26391abea6f1dd3c5689dcc0e948a",
-  "modules/visualizer/maps/style.json": "7fdb25c04c74b0afd553bd9ebd86a1fceb0f3b5748e10101a0ae8baf840b86e9"
+  "modules/visualizer/maps/style.json": "b96f275f1422c3594ee2836ec212344084f3d9d8bc7f6326f0479b0d0037505b"
  },
  "metal": {
   "aniso_angle": {
@@ -17349,14 +17354,19 @@
   "sheen_res_mix": 0.9818,
   "sky_bodies": {
    "day_fade": 0.6,
+   "eye_moon_anchor": "fixed",
    "eye_moon_colour": "#a8c4e6",
-   "eye_moon_diameter_deg": 16,
-   "eye_moon_engraving": 0.12,
+   "eye_moon_diameter_deg": 40,
+   "eye_moon_engraving": 0.1,
+   "eye_moon_fixed_alt_deg": -4,
+   "eye_moon_fixed_az_offset_deg": -26,
    "eye_moon_offset_deg": [
     -14,
     6
    ],
-   "moon_diameter_deg": 3.0
+   "eye_moon_surface": "eye",
+   "moon_diameter_deg": 3.0,
+   "moon_surface": "moon"
   },
   "sky_veil": 0.27376,
   "snap_px": 1.56907,

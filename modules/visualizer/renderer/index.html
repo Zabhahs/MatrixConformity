@@ -55,7 +55,8 @@ const params = new URLSearchParams(location.search);
 // set into scene.armillary.glyphs when it has none; ?view=full starts in the full view; ?fov= sets
 // the lens (style.cam_fov_deg and style.armillary.dome_fov_deg), ?angle= a single camera angle
 // (style.cam_angles), ?yaw= style.cam_yaw_deg, ?pitch= and ?turn= style.armillary.dome_pitch_deg and
-// dome_turn_deg, ?anchor= style.sky_bodies.eye_moon_anchor, ?arm= JSON of style.armillary keys
+// dome_turn_deg, ?anchor= style.sky_bodies.eye_moon_anchor, ?arm= and ?sky= JSON of style.armillary
+// and style.sky_bodies keys
 // (degrees, turning every camera angle about the soul), for framing tests
 const pinned = params.has("clock") ? new Date(params.get("clock")) : null;
 const clock = pinned && isFinite(pinned.getTime()) ? () => pinned : undefined;
@@ -103,12 +104,14 @@ async function load(url) {
     scene.style.armillary = { ...(scene.style.armillary || {}), dome_fov_deg: fov };
   }
   if (params.has("yaw")) scene.style.cam_yaw_deg = parseFloat(params.get("yaw"));
-  // ?arm={"key": value, ...}: style.armillary keys over the scene's (looks under review)
-  if (params.has("arm")) {
+  // ?arm= and ?sky= {"key": value, ...}: style.armillary / style.sky_bodies keys over the scene's
+  // (looks under review)
+  for (const [q, k] of [["arm", "armillary"], ["sky", "sky_bodies"]]) {
+    if (!params.has(q)) continue;
     try {
-      const o = JSON.parse(params.get("arm"));
-      if (o && typeof o === "object") scene.style.armillary = { ...(scene.style.armillary || {}), ...o };
-    } catch (err) { console.warn("?arm= is not JSON: " + err.message); }
+      const o = JSON.parse(params.get(q));
+      if (o && typeof o === "object") scene.style[k] = { ...(scene.style[k] || {}), ...o };
+    } catch (err) { console.warn(`?${q}= is not JSON: ${err.message}`); }
   }
   for (const [q, k] of [["pitch", "dome_pitch_deg"], ["turn", "dome_turn_deg"]]) {
     if (params.has(q)) scene.style.armillary = { ...(scene.style.armillary || {}), [k]: parseFloat(params.get(q)) };

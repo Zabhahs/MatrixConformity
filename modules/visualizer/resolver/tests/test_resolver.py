@@ -244,8 +244,10 @@ ARMILLARY_STYLE = {"view": "dome", "dome_radius": 3000, "colour_day": "#b3261e",
                    "spin": "sidereal", "breath_hz": 0.08, "breath_depth": 0.12, "tube_sides": 4, "line_width_deg": 0.12,
                    "minor_width_deg": 0.05, "halo_day": 0.04, "halo_night": 0.25, "full_view_distance": 2.6,
                    "full_view_seconds": 2.5}
-SKY_BODIES = {"moon_diameter_deg": 3.0, "eye_moon_diameter_deg": 16, "eye_moon_offset_deg": [-14, 6],
-              "eye_moon_colour": "#a8c4e6", "eye_moon_engraving": 0.12, "day_fade": 0.6}
+SKY_BODIES = {"moon_diameter_deg": 3.0, "eye_moon_diameter_deg": 40, "eye_moon_offset_deg": [-14, 6],
+              "eye_moon_colour": "#a8c4e6", "eye_moon_engraving": 0.1, "day_fade": 0.6,
+              "moon_surface": "moon", "eye_moon_surface": "eye", "eye_moon_anchor": "fixed",
+              "eye_moon_fixed_az_offset_deg": -26, "eye_moon_fixed_alt_deg": -4}
 SPHERE = os.path.join(MODULES, "visualizer", "astrofait", "sphere.sample.json")
 SEATTLE = {"lat": 47.6, "lon": -122.3, "tz": "America/Los_Angeles"}
 

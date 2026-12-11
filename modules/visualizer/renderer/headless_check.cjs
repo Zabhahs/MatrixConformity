@@ -7,11 +7,12 @@
 //   dome-night   2026-12-29 00:00 PST, midnight; the waning gibbous Moon is up in the east (about 11 deg)
 //   full-night   the same moment, setView("full") after loading: the camera eases out to the whole globe
 //   full-day     local noon, the full view from the start (opts.view)
-//   moon-eye-night  the same midnight, a narrower lens on the eastern sky: the Moon and the Eye-moon
-//   eye-moon-day    2026-12-18 13:30 PST: the Eye-moon (75% lit) about 15 deg up in the east-north-east
-//                   by day, washed into the cobalt sky, its foot in the cloud banks
-//   eye-moon-golden-fixed  the golden hour with style.sky_bodies.eye_moon_anchor "fixed": the Eye-moon
-//                   held up and to the left of the camera's forward axis, flooded pale peach-gold
+//   moon-eye-night  the same midnight, a narrower lens on the eastern sky: the Moon and the Eye-moon,
+//                   the Eye-moon anchored at its sky place beside the Moon (eye_moon_anchor "moon")
+//   eye-moon-day    2026-12-18 13:30 PST: the Eye-moon (75% lit) by day, a pale veil on the cobalt
+// The dome shots show the Eye-moon at its default anchor ("fixed"): hung low in the sky behind the
+// soul, off to one side, its foot in the haze and the cloud bank; a powder-blue veil by day, a pale
+// peach one at the golden hour, a faint silver-blue presence at night.
 // They check the controller's timeOfDay() against the expected hour, view(), skyBodies(), the dome's
 // triangle budget, and regionAt() at a few points (the soul, the ground, a sign glyph, the Moon, the
 // Eye-moon, the far sky corner).
@@ -34,21 +35,19 @@ const SEATTLE = { lat: 47.6, lon: -122.3 };
 const NOON = "2026-12-10T20:03:00Z", GOLDEN = "2026-12-10T23:50:00Z", MIDNIGHT_MOON = "2026-12-29T08:00:00Z";
 const EYE_DAY = "2026-12-18T21:30:00Z";
 const DOME_MAX_TRIS = 40000;
-// contract keys of style.armillary under review: the values proposed for maps/style.json (and the
+// contract keys of style.sky_bodies under review: the values proposed for maps/style.json (and the
 // scenes the resolver writes), laid over the sample scenes' own until those carry them
 const SHOTS0 = [
   // [scene, label, emergence (null = the scene's own), seconds of play before the shot, hour options]
-  ["sample_full", "dome-day", null, 3, { clock: NOON, ...SEATTLE, expect: "day", view: "dome" }],
+  ["sample_full", "dome-day", null, 3, { clock: NOON, ...SEATTLE, expect: "day", view: "dome", eyeMoon: true }],
   // golden: the camera turned toward the setting Sun (azimuth about 231): the red disc in the amber sky,
-  // the Eye-moon beside the young Moon above it
-  ["sample_full", "dome-golden", null, 3, { clock: GOLDEN, ...SEATTLE, expect: "golden", view: "dome", angle: "regard", yaw: -124 }],
+  // the young Moon above it
+  ["sample_full", "dome-golden", null, 3, { clock: GOLDEN, ...SEATTLE, expect: "golden", view: "dome", angle: "regard", yaw: -124, eyeMoon: true }],
   ["sample_full", "dome-night", null, 3, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", view: "dome", moonUp: true, bodies: true }],
   ["sample_full", "full-night", null, 1, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", setView: "full", view: "full" }],
   ["sample_full", "full-day", null, 2, { clock: NOON, ...SEATTLE, expect: "day", start: "full", view: "full" }],
-  ["sample_full", "moon-eye-night", null, 3, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", view: "dome", moonUp: true, fov: 36, pitch: 8, turn: 0, angle: "regard", yaw: -3, bodies: true }],
+  ["sample_full", "moon-eye-night", null, 3, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", view: "dome", moonUp: true, fov: 36, pitch: 8, turn: 0, anchor: "moon", angle: "regard", yaw: -3, bodies: true }],
   ["sample_full", "eye-moon-day", null, 3, { clock: EYE_DAY, ...SEATTLE, expect: "day", view: "dome", angle: "regard", yaw: 13, eyeMoon: true, bodies: true }],
-  // golden again, the Eye-moon held in view (style.sky_bodies.eye_moon_anchor "fixed"), flooded peach-gold
-  ["sample_full", "eye-moon-golden-fixed", null, 3, { clock: GOLDEN, ...SEATTLE, expect: "golden", view: "dome", angle: "regard", yaw: -124, anchor: "fixed", eyeMoon: true }],
   ["sample_full", "night-cover", null, 2, { clock: MIDNIGHT_MOON, ...SEATTLE, expect: "night", fit: "cover" }],
   ["sample_full", "own", null, 3],
   ["sample_full", "membrane", 0.4, 3],
@@ -146,17 +145,28 @@ function serve() {
           const gx = -e[0] / g * 10 + e[2] / g * 5, gz = -e[2] / g * 10 - e[0] / g * 5;     // beyond the soul, to its side
           const gp = proj([gx, r.terrainH(gx, gz) - 0.05, gz]);
           if (gp && v.full < 0.5) pts.ground = gp;
-          // a sign glyph that shows (above the horizon fade, or anywhere in the full view)
+          // a sign glyph that shows (above the horizon fade, or anywhere in the full view), and not
+          // behind a sky body (the bodies are drawn over the dome from inside)
           const R = v.armR, minY = v.full > 0.5 ? -2 : Math.sin(((r.armCfg.horizon_fade_deg || 25) * 0.6) * Math.PI / 180);
+          const behindBody = (w) => {
+            if (!v.bodies || v.full > 0.5) return false;
+            const d = [w[0] - v.eye[0], w[1] - v.eye[1], w[2] - v.eye[2]], l = Math.hypot(...d);
+            return ["moon", "eye_moon"].some((k) => {
+              const b = v.bodies[k];
+              if (!b || !b.visible) return false;
+              const c = (d[0] * b.dir[0] + d[1] * b.dir[1] + d[2] * b.dir[2]) / l;
+              return Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI < b.radius_deg * 1.15;
+            });
+          };
           for (const g of r.armGlyphPick || []) {
             const w = [g.c[0] * R, g.c[1] * R, g.c[2] * R];
-            const q = g.c[1] > minY ? proj(w) : null;
+            const q = g.c[1] > minY && !behindBody(w) ? proj(w) : null;
             if (q) { pts.glyph = q; break; }
           }
           // else a ring or tick that shows: the midpoint of a fixed-frame segment high enough
           if (!pts.glyph) for (const [A, B] of r.armPick.fixed) {
             const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2];
-            const q = m[1] > minY ? proj([m[0] * R, m[1] * R, m[2] * R]) : null;
+            const q = m[1] > minY && !behindBody([m[0] * R, m[1] * R, m[2] * R]) ? proj([m[0] * R, m[1] * R, m[2] * R]) : null;
             if (q) { pts.glyph = q; break; }
           }
           if (v.bodies) for (const k of ["moon", "eye_moon"]) {

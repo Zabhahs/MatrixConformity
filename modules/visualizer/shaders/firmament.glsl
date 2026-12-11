@@ -23,11 +23,15 @@
 //                      cores premultiplied over what is behind (so by day the pale rose takes the place
 //                      of the blue rather than tinting it violet), the halos by MAX; alpha goes through
 //                      MAX as the landmark mask that PASS_RAYS reads.
-//   BODY_VS / BODY_FS  the real Moon and the Eye-moon: low-poly flat-faceted spheres hung in the sky,
-//                      a surface map sampled NEAREST (any painter: see geometry.js BODY_PAINTERS),
-//                      lit by the real Sun so the phase is right; washed into the daylight sky by
-//                      style.sky_bodies.day_fade like the daytime Moon, dissolving into the haze low
-//                      down; the Eye-moon also glows faintly silver-blue at night.
+//   BODY_VS / BODY_FS  the real Moon and the Eye-moon: low-poly spheres hung in the sky with a surface
+//                      map (any painter: see geometry.js BODY_PAINTERS). The Moon is lit by the real
+//                      Sun so the phase is right, washed into the daylight sky by day_fade. The
+//                      Eye-moon is a veil (u_veil): a pale disc barely apart from the sky, as if seen
+//                      through thick air, its edge an exact circle on screen; its surface a flat map of
+//                      its face as seen (u_faceMode, the engraving of eye_moon_pattern.js) or a sphere
+//                      map; the real Sun only brightens its sunlit side and limb (no dark terminator),
+//                      the far side melts into the sky, the lower third into the haze; pale powder-blue
+//                      by day, pale peach at golden hour, faint silver-blue at night.
 
 precision highp float;
 
@@ -246,7 +250,7 @@ in vec3 v_normalW;
 in vec3 v_dirW;
 layout(location = 0) out vec4 o_colour;
 
-uniform sampler2D u_surface;               // equirectangular surface map (sRGB bytes), NEAREST
+uniform sampler2D u_surface;               // surface map (sRGB bytes), NEAREST: equirectangular, or the face
 uniform vec3  u_sunDir;                    // the real Sun (toward it)
 uniform vec3  u_sunCol;                    // sunlight on the body (HDR)
 uniform vec3  u_ambient;                   // light on its night side (earthshine)
@@ -259,7 +263,19 @@ uniform vec3  u_glow;                      // its own faint light (the Eye-moon 
 uniform float u_hazeDeg;                   // it dissolves into the haze below this altitude
 uniform float u_lowerFade;                 // and across its own lower part (0 off .. 1 the whole lower half)
 uniform float u_radiusDeg;
-uniform vec4  u_warm;                      // rgb a warm light, a its share (the Eye-moon at golden hour)
+uniform vec4  u_warm;                      // rgb a warm light, a its share (the Moon: unused, 0)
+// the Eye-moon's veil (u_veil 1): a pale disc barely apart from the sky, as if through thick air
+uniform float u_veil;
+uniform vec3  u_veilCol;                   // its colour for the hour (day, golden, night blended)
+uniform float u_veilAlpha;                 // and how much of the sky it hides
+uniform vec2  u_shade;                     // brightness away from / toward the real Sun (no terminator)
+uniform float u_melt;                      // how far the side away from the Sun melts into the sky (0 .. 1)
+uniform float u_cover;                     // how much of the sky behind it the veil hides (1), or adds to (0)
+uniform vec3  u_baseAlbedo;                // the surface's own base colour (linear): the map's relief over it
+uniform vec3  u_hazeCol;                   // the pale haze its lower third dissolves into
+uniform float u_faceMode;                  // 1: u_surface is the face as seen, the disc filling the square
+uniform vec3  u_discRight;                 // the disc's right and up across the screen
+uniform vec3  u_discUp;
 
 void main() {
     // no depth here: the far side's facets are dropped so the near side alone shows
@@ -267,6 +283,41 @@ void main() {
     vec3 p = normalize(v_obj);
     vec2 uv = vec2(atan(p.z, p.x) / 6.2831853 + 0.5, asin(clamp(p.y, -1.0, 1.0)) / 3.1415927 + 0.5);
     vec3 albedo = pow(texture(u_surface, uv).rgb, vec3(2.2));
+    vec3 dw = normalize(v_dirW);
+    float alt = degrees(asin(clamp(dw.y, -1.0, 1.0)));
+    float centreAlt = degrees(asin(clamp(u_bodyDir.y, -1.0, 1.0)));
+    float rel = (alt - centreAlt) / max(u_radiusDeg, 1e-3);                     // -1 bottom .. 1 top
+    if (u_veil > 0.5) {
+        // the place on the disc from the view ray: 0 at the centre, 1 at the limb, an exact circle of
+        // u_radiusDeg (the mesh's silhouette lies a little outside it)
+        vec3 c = normalize(u_bodyDir);
+        vec3 np = (dw - c * dot(dw, c)) / sin(radians(u_radiusDeg));
+        float r = length(np);
+        if (r > 1.0) discard;
+        vec3 sp = u_sunDir - c * dot(u_sunDir, c);
+        sp = length(sp) > 1e-3 ? normalize(sp) : u_discUp;
+        float side = r > 1e-4 ? dot(np, sp) / r : 0.0;                // -1 away from the Sun .. 1 toward it
+        vec3 surf = albedo;
+        if (u_faceMode > 0.5) {
+            vec2 q = vec2(dot(np, u_discRight), dot(np, u_discUp));    // -1..1 across the disc
+            surf = pow(texture(u_surface, vec2(0.5 + 0.5 * q.x, 0.5 - 0.5 * q.y)).rgb, vec3(2.2));
+        }
+        // the hour's colour, carrying the surface's relief (its colour over the base colour)
+        vec3 col = surf * u_veilCol / max(u_baseAlbedo, vec3(1e-3));
+        // the real Sun: a gentle brightening toward its side, never a dark terminator; the sunlit limb
+        // crisp and a touch brighter; the far side melting into the sky with no edge
+        col *= mix(u_shade.x, u_shade.y, smoothstep(-1.0, 1.0, side * r));
+        float limb = smoothstep(0.88, 0.985, r) * smoothstep(0.15, 0.8, side);
+        col *= 1.0 + 0.3 * limb;
+        float a = u_veilAlpha * (1.0 + 0.5 * limb);
+        a *= 1.0 - u_melt * smoothstep(0.25, 1.0, r) * (1.0 - smoothstep(-0.4, 0.5, side));
+        // the lower third dissolves into a pale haze (the cloud bank passes over it after)
+        float low = 1.0 - smoothstep(-0.95, -0.25, rel);
+        col = mix(col, u_hazeCol, 0.75 * low);
+        a *= (1.0 - 0.65 * low) * smoothstep(-0.5, u_hazeDeg, alt) * u_vis;
+        o_colour = vec4(col * a, a * u_cover);
+        return;
+    }
     float lam = max(dot(normalize(v_normalW), normalize(u_sunDir)), 0.0);
     vec3 lit = albedo * u_tint * (u_sunCol * lam + u_ambient) + albedo * u_glow;
     // golden hour: the low light floods it warm, the engraving still shows through its brightness
@@ -277,10 +328,6 @@ void main() {
     float shows = max(max(smoothstep(0.0, 0.12, lam), clamp(dot(u_glow, vec3(4.0)), 0.0, 1.0)), u_warm.a);
     float a = mix(1.0, shows * (1.0 - u_dayFade), u_day) * u_vis;
     // the haze: low over the land, and across the body's own lower part
-    vec3 dw = normalize(v_dirW);
-    float alt = degrees(asin(clamp(dw.y, -1.0, 1.0)));
-    float centreAlt = degrees(asin(clamp(u_bodyDir.y, -1.0, 1.0)));
-    float rel = (alt - centreAlt) / max(u_radiusDeg, 1e-3);                     // -1 bottom .. 1 top
     a *= smoothstep(-0.5, u_hazeDeg, alt) * mix(1.0, smoothstep(-1.0, 0.1, rel), u_lowerFade);
     o_colour = vec4(lit * a, a);
 }

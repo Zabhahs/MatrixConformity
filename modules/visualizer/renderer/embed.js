@@ -17,7 +17,9 @@
 //   soul.skyBodies();         // { moon: {altitude, azimuth, illumination, waxing, visible, ...},
 //                             //   eye_moon: {altitude, azimuth, dir, radius_deg, visible, illumination,
 //                             //   anchor: "moon" | "fixed" (style.sky_bodies.eye_moon_anchor)} }
-//   soul.setBodySurface("moon", painter);   // swap a sky body's surface (painter name, function or {width, height, data})
+//   soul.setBodySurface("moon", painter);   // swap a sky body's surface (painter name, function or {width, height, data}):
+//                                           // a sphere map, or with layout "face" (painter.layout / the object's
+//                                           // layout) a square map of the face as seen, the disc touching its edges
 //   soul.setScene(otherScene);
 //   soul.dispose();
 //

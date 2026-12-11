@@ -256,9 +256,10 @@ It turns about its `celestial_pole` at the real sidereal rate. A toggle (`setVie
 out to the whole globe. When no sphere can be computed it is null and the renderer draws horizon,
 meridian, equator and ecliptic rings from `sky.frame` and `sky.band` instead.
 
-Beside the Moon hangs the **Eye-moon** (`style.sky_bodies`; owner, 2026-12-10, phase 2 amendment,
-replacing the Earth that hung there before): an original, vast pale moon about 16° across, hanging
-low in the sky 14° to the left of the real Moon and 6° up. It is washed into the daylight blue like
+In the sky hangs the **Eye-moon** (`style.sky_bodies`; owner, 2026-12-10, phase 2 amendment,
+replacing the Earth that hung there before): a vast pale moon about 40° across, recreated from the owner's own reference image in this project's style, hanging
+low in the sky behind the soul, always in view (`eye_moon_anchor` fixed; `moon` hangs it 14° left of
+the real Moon and 6° up instead). It is washed into the daylight blue like
 the daytime Moon, powder blue-white and very low contrast, dissolving into the haze at its lower
 edge. Its face is engraved as if cut into stone: great sweeping bands like armillary rings crossing
 it, fine filigree, and one large almond-shaped eye, the engraving a shade lighter and a shade darker

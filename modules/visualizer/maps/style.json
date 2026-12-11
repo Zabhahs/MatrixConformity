@@ -1522,20 +1522,25 @@
   },
   {
    "name": "style.sky_bodies",
-   "type": "{moon_diameter_deg, eye_moon_diameter_deg (degrees of sky); eye_moon_offset_deg ([x, y] degrees from the real Moon along the sky, +x right, +y up: [-14, 6] is left and up); eye_moon_colour (hex); eye_moon_engraving (0-1, contrast of the engraving); day_fade (0-1)}",
+   "type": "{moon_diameter_deg, eye_moon_diameter_deg (degrees of sky); eye_moon_offset_deg ([x, y] degrees from the real Moon along the sky, +x right, +y up: [-14, 6] is left and up); eye_moon_colour (hex); eye_moon_engraving (0-1, contrast of the engraving); day_fade (0-1); moon_surface, eye_moon_surface (painter names); eye_moon_anchor ('fixed' or 'moon'); eye_moon_fixed_az_offset_deg, eye_moon_fixed_alt_deg (degrees off the camera's forward axis when fixed)}",
    "range": null,
    "default": {
     "moon_diameter_deg": 3.0,
-    "eye_moon_diameter_deg": 16,
+    "eye_moon_diameter_deg": 40,
     "eye_moon_offset_deg": [
      -14,
      6
     ],
     "eye_moon_colour": "#a8c4e6",
-    "eye_moon_engraving": 0.12,
-    "day_fade": 0.6
+    "eye_moon_engraving": 0.1,
+    "day_fade": 0.6,
+    "moon_surface": "moon",
+    "eye_moon_surface": "eye",
+    "eye_moon_anchor": "fixed",
+    "eye_moon_fixed_az_offset_deg": -26,
+    "eye_moon_fixed_alt_deg": -4
    },
-   "meaning": "The Moon and the Eye-moon in the sky. The real Moon stays small at its true place for the viewer (sky.observer) and the clock (a low-precision lunar ephemeris in the renderer), enlarged to moon_diameter_deg, its phase from the real Sun. The Eye-moon replaces the Earth (the Mystic Moon): an original, vast pale moon, eye_moon_diameter_deg across, hanging low in the sky eye_moon_offset_deg from the real Moon. Its face (eye_moon_colour, powder blue-white) is engraved as if cut into stone: great sweeping bands like armillary rings crossing it, fine filigree, and one large almond-shaped eye, the engraving a shade lighter and a shade darker than the face (eye_moon_engraving), readable only up close. By day it is washed into the daylight blue like the daytime Moon, very low contrast, dissolving into the haze at its lower edge; at night it glows faintly silver-blue against the stars. It is lit by the real Sun. By day both bodies are washed day_fade into the daylight sky."
+   "meaning": "The Moon and the Eye-moon in the sky. The real Moon stays small at its true place for the viewer (sky.observer) and the clock (a low-precision lunar ephemeris in the renderer), enlarged to moon_diameter_deg, its phase from the real Sun. The Eye-moon replaces the Earth (the Mystic Moon): an original, vast pale moon, eye_moon_diameter_deg across, hanging low in the sky behind the soul, always in view (eye_moon_anchor 'fixed', at eye_moon_fixed_az_offset_deg / eye_moon_fixed_alt_deg off the camera's forward axis; 'moon' hangs it eye_moon_offset_deg from the real Moon instead). Its face (eye_moon_colour, powder blue-white) recreates the owner's own reference image of the moon one to one, drawn in this project's style from vector data (renderer/eye_moon_pattern.js), the image itself kept out of the repository: the tall almond eye in its ring, the medallion beside it, the ribbon bands looping between them and sweeping to the limb, the concentric limb arcs and the filigree, the engraving a shade lighter and a shade darker than the face (eye_moon_engraving), readable only up close. By day it is washed into the daylight blue like the daytime Moon, very low contrast, dissolving into the haze at its lower edge; at night it glows faintly silver-blue against the stars. It is lit by the real Sun. By day both bodies are washed day_fade into the daylight sky."
   },
   {
    "name": "style.atmo_sun_colour",

@@ -3,6 +3,7 @@
 // tangent, edge, faceCentre). Shapes are deterministic: the same scene gives the same meshes.
 
 import { cross, sub, norm, dot, add, scale, len } from "./gl.js";
+import { EYE_MOON_PATTERN } from "./eye_moon_pattern.js";
 
 // ---------------------------------------------------------------- hashing and noise
 
@@ -884,80 +885,201 @@ export function paintEarth(w, h, seed = 1) {
   });
 }
 
-// paintMap, each texel the average of ss x ss samples over its area: the fine cut lines of an
-// engraving come out anti-aliased in the map, so a NEAREST sampler shows them as lines, not a grid
-function paintMapSS(w, h, ss, fn) {
-  const data = new Uint8Array(w * h * 4);
-  const inv = 1 / (ss * ss);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    let r = 0, g = 0, b = 0;
-    for (let j = 0; j < ss; j++) for (let i = 0; i < ss; i++) {
-      const lat = ((y + (j + 0.5) / ss) / h - 0.5) * Math.PI, lon = ((x + (i + 0.5) / ss) / w) * 2 * Math.PI - Math.PI;
-      const c = fn([Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)]);
-      r += c[0]; g += c[1]; b += c[2];
+// The Eye-moon's face: the engraving of eye_moon_pattern.js (vector data in the unit disc) painted
+// flat into a square texture of the disc as seen (layout "face": x right, y up, the limb touching the
+// texture's edges), in the pale stone colour (opts.colour) carved in low relief (opts.engraving: the
+// relief's share of the brightness, EYE_RELIEF times over), then brought down to the PS1's 15-bit colour with its 4x4 ordered
+// dither. Bands are raised ribbons lit from the upper right: the lip on an edge facing the light, the
+// groove on one facing away. Outside the disc the texels keep the stone colour (the shader cuts the
+// disc), so the coarser levels' edges stay clean. opts.pattern replaces the pattern.
+const EYE_FACE_PX = 512;
+const EYE_RELIEF = 2.5;                // the relief's reach per unit of opts.engraving: 0.1 spans about +-25%
+const EYE_LIGHT = norm([0.55, 0.83, 0]);
+const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const smooth01 = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const softFall = (x, wdt) => 1 - smooth01(0, wdt, Math.abs(x));
+
+// the smooth curve through pts (Catmull-Rom), as a polyline about step long per piece
+function curveThrough(pts, closed, step) {
+  const P = pts.map((p) => [p[0], p[1]]), n = P.length;
+  if (n < 2) return P;
+  const at = (i) => closed ? P[(i + n) % n] : P[Math.max(0, Math.min(n - 1, i))];
+  const out = [];
+  const spans = closed ? n : n - 1;
+  for (let i = 0; i < spans; i++) {
+    const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+    const k = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / step));
+    for (let s = 0; s < k; s++) {
+      const t = s / k, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map((c) => 0.5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2
+        + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3)));
     }
-    data.set([r * inv, g * inv, b * inv, 255], (y * w + x) * 4);
   }
-  return data;
+  out.push(closed ? out[0].slice() : P[n - 1].slice());
+  return out;
 }
 
-// The Eye-moon: an original design. A pale stone face (opts.colour) engraved at low contrast
-// (opts.engraving, the relief's share of the brightness): three great sweeping bands crossing it like
-// armillary rings, each edged by a cut groove with a light lip beside it; fine curling filigree in
-// scattered scrolls between them; and one large almond eye on the near face with a creased lid, a
-// striated iris, a dark pupil and a glint. Near face: object +x (lon 0); the viewer's right: object -z.
+function arcPoints(c, r, from = 0, to = 360, step = 0.01) {
+  const a0 = from * Math.PI / 180, a1 = to * Math.PI / 180;
+  const k = Math.max(8, Math.ceil(Math.abs(a1 - a0) * r / step));
+  const out = [];
+  for (let i = 0; i <= k; i++) { const a = a0 + (a1 - a0) * i / k; out.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]); }
+  return out;
+}
+
+// A rasteriser for the face: N x N texels over [-1, 1]^2. trace() finds, for every texel within reach
+// of a set of polylines, the distance to the nearest, the unit vector from it and its place along
+// the polyline (0 .. 1), then calls fn(index, distance, nx, ny, t) once per texel.
+function faceRaster(N) {
+  const u = 2 / N;
+  const D = new Float32Array(N * N).fill(Infinity), NX = new Float32Array(N * N), NY = new Float32Array(N * N), T = new Float32Array(N * N);
+  const X = (i) => (i + 0.5) * u - 1, Y = (j) => 1 - (j + 0.5) * u;
+  const box = (x0, y0, x1, y1, reach) => [
+    Math.max(0, Math.floor((x0 - reach + 1) / u)), Math.min(N - 1, Math.ceil((x1 + reach + 1) / u)),
+    Math.max(0, Math.floor((1 - y1 - reach) / u)), Math.min(N - 1, Math.ceil((1 - y0 + reach) / u)),
+  ];
+  function trace(lines, reach, fn) {
+    let bx0 = N, bx1 = -1, by0 = N, by1 = -1;
+    for (const L of lines) {
+      let total = 0;
+      for (let s = 1; s < L.length; s++) total += Math.hypot(L[s][0] - L[s - 1][0], L[s][1] - L[s - 1][1]);
+      let run = 0;
+      for (let s = 1; s < L.length; s++) {
+        const a = L[s - 1], b = L[s], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, sl = Math.sqrt(l2);
+        const [i0, i1, j0, j1] = box(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1]), reach);
+        if (i1 < i0 || j1 < j0) { run += sl; continue; }
+        for (let j = j0; j <= j1; j++) {
+          if (j < by0 || j > by1) { for (let i = 0; i < N; i++) { const q = j * N + i; D[q] = Infinity; } by0 = Math.min(by0, j); by1 = Math.max(by1, j); }
+          const y = Y(j);
+          for (let i = i0; i <= i1; i++) {
+            const x = X(i);
+            let t = l2 > 0 ? ((x - a[0]) * dx + (y - a[1]) * dy) / l2 : 0;
+            t = t < 0 ? 0 : t > 1 ? 1 : t;
+            const ex = x - (a[0] + dx * t), ey = y - (a[1] + dy * t), d = Math.hypot(ex, ey);
+            const q = j * N + i;
+            if (d < D[q]) { D[q] = d; NX[q] = d > 1e-6 ? ex / d : 0; NY[q] = d > 1e-6 ? ey / d : 0; T[q] = total > 0 ? (run + t * sl) / total : 0; }
+          }
+          bx0 = Math.min(bx0, i0); bx1 = Math.max(bx1, i1);
+        }
+        run += sl;
+      }
+    }
+    for (let j = by0; j <= by1; j++) for (let i = bx0; i <= bx1; i++) {
+      const q = j * N + i;
+      if (D[q] <= reach) fn(q, D[q], NX[q], NY[q], T[q]);
+    }
+    for (let j = by0; j <= by1; j++) D.fill(Infinity, j * N, j * N + N);
+  }
+  return { u, X, Y, trace, box };
+}
+
+function insidePoly(x, y, P) {
+  let c = false;
+  for (let i = 0, k = P.length - 1; i < P.length; k = i++) {
+    const a = P[i], b = P[k];
+    if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c;
+  }
+  return c;
+}
+
 export function paintEyeMoon(w, h, seed = 1, opts = {}) {
   const hex = typeof opts.colour === "string" && /^#[0-9a-fA-F]{6}$/.test(opts.colour) ? opts.colour : "#a8c4e6";
   const n = parseInt(hex.slice(1), 16), base = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  const k = Math.max(0, Math.min(1, opts.engraving ?? 0.12));
+  const k = Math.max(0, Math.min(1, opts.engraving ?? 0.1));
+  const pattern = Array.isArray(opts.pattern) ? opts.pattern : EYE_MOON_PATTERN;
+  const N = Math.max(16, Math.min(w, h) | 0);
+  const R = faceRaster(N), u = R.u, step = Math.max(u, 0.004);
   const s = (seed % 83) * 1.13;
-  // the bands: great circles (unit normals) sweeping across the near face at different slants
-  const bands = [[0.12, 0.86, 0.5], [0.08, -0.38, 0.92], [0.22, 0.62, -0.75]].map(norm);
-  const BW = 0.085;                                    // half-width of a band, radians
-  const cut = (x, wdt) => Math.max(0, 1 - Math.abs(x) / wdt);            // 1 on a cut line
-  // the eye, in face coordinates (x right, y up, the orthographic disc of the near hemisphere)
-  const E = { x: -0.04, y: 0.04, a: 0.5, b: 0.21 };
-  const Rv = (E.a * E.a + E.b * E.b) / (2 * E.b), dv = Rv - E.b;
-  return paintMapSS(w, h, 2, (d) => {
-    const fx = -d[2], fy = d[1], front = d[0];
-    let e = 0.08 * (noise3(d[0] * 5 + s, d[1] * 5, d[2] * 5) - 0.5);      // the stone's slow grain
-    // filigree: curling isolines of a small-scale field, in scattered scrolls
-    const scroll = Math.max(0, Math.min(1, (noise3(d[0] * 2.2 - s, d[1] * 2.2 + 3, d[2] * 2.2) - 0.42) * 5));
-    if (scroll > 0) {
-      const f = fbm(d[0] * 4 + s, d[1] * 4, d[2] * 4 - s, 3) * 6;
-      e -= 0.45 * scroll * cut((f % 1 + 1) % 1 - 0.5, 0.11);
-    }
-    // the bands: a slightly raised face, a groove at each edge and a light lip just inside it
-    let inBand = false;
-    for (const nb of bands) {
-      const off = Math.abs(Math.asin(Math.max(-1, Math.min(1, dot(d, nb)))));
-      if (off < BW) { e = 0.18 + 0.04 * (noise3(d[0] * 9, d[1] * 9 + s, d[2] * 9) - 0.5); inBand = true; }
-      e -= 1.0 * cut(off - BW, 0.016);
-      e += 0.75 * cut(off - (BW - 0.024), 0.01);
-    }
-    if (front > 0.1) {
-      const x = fx - E.x, y = fy - E.y;
-      const d1 = Math.hypot(x, y - dv), d2 = Math.hypot(x, y + dv);   // the almond: two circles' lens
-      const inside = d1 < Rv && d2 < Rv;
-      const near = Math.abs(x) < E.a + 0.04;
-      const edge = Math.min(Math.abs(d1 - Rv), Math.abs(d2 - Rv));
-      if (inside) e = -0.18 + (inBand ? 0 : 0.3 * e);                   // the eye's white, set in
-      if (near) e += -1.0 * cut(edge, 0.02) + (inside ? 0 : 0.7 * cut(edge - 0.036, 0.012));
-      // the lid's crease: an arc over the upper lid
-      if (y > 0 && Math.abs(x) < E.a * 0.82) e -= 0.6 * cut(Math.hypot(x, y + dv - 0.08) - Rv, 0.014);
-      if (inside) {
-        const r = Math.hypot(x, y), ang = Math.atan2(y, x);
-        if (r < 0.15) e = 0.1 + 0.32 * Math.cos(ang * 22) * Math.min(1, (r - 0.06) / 0.04);   // striated iris
-        e -= 1.0 * cut(r - 0.15, 0.018);
-        e += 0.5 * cut(r - 0.178, 0.01);
-        if (r < 0.06) e = -0.95;                                                  // the pupil
-        if (Math.hypot(x + 0.025, y - 0.025) < 0.018) e = 1;                      // its glint
+  const E = new Float32Array(N * N);
+  // the stone's slow mottle and fine grain
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const x = R.X(i), y = R.Y(j);
+    E[j * N + i] = 0.06 * noise3(x * 5 + s, y * 5, s) + 0.035 * noise3(x * 31, y * 31 + s, 2 * s);
+  }
+  const wid = (v) => Math.max(+v || 0, 0.6 * u);
+  for (const p of pattern) {
+    if (!p || typeof p !== "object") continue;
+    const tone = +p.tone || 0;
+    if (p.kind === "line" || p.kind === "ring" || p.kind === "frond") {
+      const lw = wid(p.w);
+      let lines;
+      if (p.kind === "ring") lines = [arcPoints(p.c, p.r, p.from ?? 0, p.to ?? 360, step)];
+      else {
+        const spine = curveThrough(p.pts, false, step);
+        lines = [spine];
+        if (p.kind === "frond") {
+          const nb = Math.max(1, p.n | 0), ang = (p.angle ?? 35) * Math.PI / 180, sides = p.side === "left" ? [1] : p.side === "right" ? [-1] : [1, -1];
+          for (let b = 0; b < nb; b++) {
+            const f = 0.08 + 0.87 * (b + 0.5) / nb, at = Math.min(spine.length - 2, Math.floor(f * (spine.length - 1)));
+            const a = spine[at], c = spine[at + 1], tx = c[0] - a[0], ty = c[1] - a[1], tl = Math.hypot(tx, ty) || 1;
+            const len2 = (p.barb || 0.04) * (1 - 0.45 * f);
+            for (const sd of sides) {
+              const ca = Math.cos(ang), sa = Math.sin(ang) * sd;
+              const dx = (tx * ca - ty * sa) / tl, dy = (tx * sa + ty * ca) / tl;
+              // a barb curving gently back toward the spine's direction
+              lines.push(curveThrough([a, [a[0] + dx * len2 * 0.55, a[1] + dy * len2 * 0.55],
+                [a[0] + (dx * 0.8 + tx / tl * 0.35) * len2, a[1] + (dy * 0.8 + ty / tl * 0.35) * len2]], false, step));
+            }
+          }
+        }
+      }
+      R.trace(lines, lw * 1.8 + u, (q, d) => { E[q] += tone * softFall(d, lw * 1.8); });
+    } else if (p.kind === "band") {
+      const hw = wid(p.w), gw = Math.max(0.28 * hw, 1.2 * u), tp = Math.max(0, Math.min(0.5, p.taper || 0));
+      const face = p.face ?? 0.15, groove = p.groove ?? -0.55, lip = p.lip ?? 0.5;
+      R.trace([curveThrough(p.pts, false, step)], hw + gw * 1.5 + u, (q, d, nx, ny, t) => {
+        const tw = tp > 0 ? hw * Math.sqrt(smooth01(0, tp, t) * smooth01(0, tp, 1 - t)) : hw;
+        if (tw <= 0) return;
+        const g = Math.min(gw, tw * 0.5 + 0.5 * u);
+        const cov = 1 - smooth01(tw - 0.6 * u, tw + 0.6 * u, d);
+        const lit = nx * EYE_LIGHT[0] + ny * EYE_LIGHT[1];                     // this edge toward the light
+        E[q] = E[q] * (1 - cov) + (face + 0.25 * E[q]) * cov;
+        E[q] += groove * softFall(d - tw, g) * (0.65 - 0.35 * lit);
+        E[q] += lip * softFall(d - (tw - 1.4 * g), g) * (0.65 + 0.35 * lit);
+      });
+    } else if (p.kind === "fill") {
+      const P = curveThrough(p.pts, true, step), edge = Math.max(+p.edge || 0, u);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const [x, y] of P) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+      const [i0, i1, j0, j1] = R.box(x0, y0, x1, y1, edge);
+      const S = new Map();
+      R.trace([P], edge + u, (q, d) => S.set(q, d));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const q = j * N + i, x = R.X(i), y = R.Y(j);
+        const d = S.has(q) ? S.get(q) : Infinity, inside = insidePoly(x, y, P);
+        const cov = inside ? 0.5 + 0.5 * smooth01(0, edge, d) : 0.5 - 0.5 * smooth01(0, edge, d);
+        if (cov > 0) E[q] = E[q] * (1 - cov) + (tone + 0.4 * E[q]) * cov;
+      }
+    } else if (p.kind === "grain") {
+      const c = p.c, r = +p.r || 0.1, sc = +p.scale || 24;
+      const [i0, i1, j0, j1] = R.box(c[0] - r, c[1] - r, c[0] + r, c[1] + r, u);
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const x = R.X(i), y = R.Y(j), rr = Math.hypot(x - c[0], y - c[1]) / r;
+        if (rr >= 1) continue;
+        const v = noise3(x * sc + s, y * sc, 3.7 * s) + 0.5 * noise3(x * sc * 2.3, y * sc * 2.3 + s, s);
+        const ridge = 1 - smooth01(0, 0.22, Math.abs(v));
+        E[j * N + i] += tone * (ridge - 0.4) * (1 - smooth01(0.75, 1, rr));
       }
     }
-    e = Math.max(-1, Math.min(1, e));
-    const g = 1 + k * e;
-    return [Math.min(255, base[0] * g), Math.min(255, base[1] * g), Math.min(255, base[2] * g)];
-  });
+  }
+  // stone colour carrying the relief, then the PS1's 15-bit colour through its ordered dither
+  const data = new Uint8Array(N * N * 4);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const q = j * N + i, x = R.X(i), y = R.Y(j);
+    const inDisc = x * x + y * y < 1.0;
+    const g = 1 + EYE_RELIEF * k * (inDisc ? Math.max(-1, Math.min(1, E[q])) : 0);
+    const b = (BAYER4[(j & 3) * 4 + (i & 3)] + 0.5) / 16;
+    for (let c = 0; c < 3; c++) {
+      const v5 = Math.max(0, Math.min(31, Math.floor(Math.min(255, base[c] * g) * 31 / 255 + b)));
+      data[q * 4 + c] = Math.round(v5 * 255 / 31);
+    }
+    data[q * 4 + 3] = 255;
+  }
+  return data;
 }
+paintEyeMoon.layout = "face";
+paintEyeMoon.size = EYE_FACE_PX;
 
+// The sky bodies' painters, (w, h, seed, opts) -> RGBA bytes: sphere maps (equirectangular, w x h), or
+// with .layout "face" a square map of the face as seen, .size texels across.
 export const BODY_PAINTERS = { moon: paintMoon, eye: paintEyeMoon, earth: paintEarth };

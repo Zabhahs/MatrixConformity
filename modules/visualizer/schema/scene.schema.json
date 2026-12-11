@@ -1750,6 +1750,26 @@
           "minimum": 0,
           "maximum": 1,
           "description": "Both bodies washed into the daylight sky."
+        },
+        "moon_surface": {
+          "type": "string",
+          "description": "Painter for the real Moon's surface."
+        },
+        "eye_moon_surface": {
+          "type": "string",
+          "description": "Painter for the Eye-moon's face."
+        },
+        "eye_moon_anchor": {
+          "enum": ["fixed", "moon"],
+          "description": "fixed: always in view at the fixed offsets from the camera's forward axis; moon: eye_moon_offset_deg from the real Moon."
+        },
+        "eye_moon_fixed_az_offset_deg": {
+          "type": "number",
+          "description": "Bearing off the camera's forward axis when fixed (negative = left)."
+        },
+        "eye_moon_fixed_alt_deg": {
+          "type": "number",
+          "description": "Height off the camera's forward axis when fixed."
         }
       }
     },
