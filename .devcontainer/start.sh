@@ -26,6 +26,13 @@ if python3 -c "import socket,sys; s=socket.socket(); sys.exit(0 if s.connect_ex(
   echo "The app is already running on port $MC_PORT (Ports tab: 'MatrixConformity app')."
   exit 0
 fi
+# Default owner passphrase for the codespace: pikachupikachu (hash only), used when no secret is set
+# and no passphrase hash has been stored yet.
+if [ -z "${MC_OWNER_PASS_HASH:-}" ] && [ ! -s "$MC_DATA_DIR/owner_pass_hash" ]; then
+  mkdir -p "$MC_DATA_DIR"
+  ( umask 077; echo 'pbkdf2_sha256$600000$zfRjBgpoOficzvdWzB1XFg==$dcaJX+DD5UqfMF4cz/XxTDvsGaL2dsAv0HGb2pWbsrU=' > "$MC_DATA_DIR/owner_pass_hash" )
+  echo "Owner sign-in: the default passphrase pikachupikachu."
+fi
 if [ -n "${MC_OWNER_PASS_HASH:-}" ]; then
   echo "Owner sign-in: your MC_OWNER_PASS_HASH Codespaces secret."
 else
