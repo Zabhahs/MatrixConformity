@@ -143,13 +143,18 @@ const EYE_HAZE_DEG = 3, MOON_HAZE_DEG = 2;   // they dissolve into the haze belo
 // toward the real Sun (no dark terminator: by day hardly any)
 const EYE_DAY_GAIN = 1.35;
 const EYE_GOLDEN = "#f6c79a", EYE_GOLDEN_GAIN = 1.2, EYE_GOLDEN_ALPHA = 0.45;
-const EYE_NIGHT_GAIN = 0.6, EYE_NIGHT_SILVER = 0.5, EYE_NIGHT_ALPHA = 0.32;
-// at night the far side melts less (EYE_NIGHT_MELT of the day's), and the veil mostly adds its faint
-// light to the sky rather than hiding it (EYE_NIGHT_COVER of its alpha hides the stars behind it)
-const EYE_NIGHT_MELT = 0.35, EYE_NIGHT_COVER = 0.3;
-const EYE_SHADE = { day: [0.9, 1.05], golden: [0.8, 1.08], night: [0.75, 1.1] };
+// at night it is no veil but a glowing cream-white face, the brightest thing in the sky (its radiance
+// EYE_NIGHT_GAIN, just into the bloom's knee: a soft glow, not blown out), hiding the stars behind it;
+// its darker strokes grey-blue (EYE_NIGHT_INK, EYE_NIGHT_INK_SHARE of them), its far side hardly
+// melting (EYE_NIGHT_MELT of the day's), its limb soft (EYE_NIGHT_EDGE of the radius) with a glow
+// just outside it (EYE_NIGHT_HALO)
+const EYE_NIGHT = "#e8ecd8", EYE_NIGHT_GAIN = 1.4, EYE_NIGHT_ALPHA = 0.95;
+const EYE_NIGHT_INK = "#8e9cb4", EYE_NIGHT_INK_SHARE = 0.5;
+const EYE_NIGHT_MELT = 0.15, EYE_NIGHT_COVER = 1, EYE_NIGHT_EDGE = 0.012, EYE_NIGHT_HALO = 0.55;
+const EYE_SHADE = { day: [0.9, 1.05], golden: [0.8, 1.08], night: [0.88, 1.04] };
 const GOLD_GLOW = "#c8d860";   // golden hour: the green-yellow glow near the horizon
 const CLOUD_LIT = "#f4f6fa", CLOUD_DARK = "#2c1a1c", CLOUD_RIM = "#ffb648";   // cloud colours (clouds pass)
+const CLOUD_NIGHT = "#1c2838", CLOUD_NIGHT_LIT = 0.9;   // night wisps, and their light over the Eye-moon
 const NIGHT_MOTES = 60;         // dust motes at night (maps/style.json, time of day)
 const MOTE_PX = 2.5;            // a mote's size in internal pixels (2x2 after the PS1 snap)
 const BLOOM_WIDEN = 1.5;        // at night: level i weighs 1 + 1.5 i before normalising
@@ -357,6 +362,11 @@ uniform float u_cloudGold;    // weight of the golden hour's dark clouds rimmed 
 uniform vec3 u_cloudLit;      // the white of the day's banks
 uniform vec3 u_cloudDark;     // the golden hour's cloud bodies
 uniform vec3 u_cloudRim;      // their gold rims
+uniform float u_cloudNight;   // weight of the night's thin drifting wisps
+uniform vec3 u_cloudNightCol; // their dark blue-grey
+uniform vec3 u_cloudNightLit; // their light near the Eye-moon (its cream glow through them)
+uniform vec3 u_eyeDir;        // toward the Eye-moon
+uniform float u_eyeRadius;    // its angular radius, radians
 
 float hash31(vec3 p) {
     p = fract(p * vec3(0.1031, 0.1030, 0.0973) + u_starSeed);
@@ -400,7 +410,8 @@ vec4 goldLayer(vec3 d, float lo, float hi, float scale, float stretch, float see
 }
 
 // The clouds, premultiplied: soft white banks low on the horizon by day; at golden hour two layers of
-// dark streaks rimmed in gold (the far one low and thin, the near one higher and darker).
+// dark streaks rimmed in gold (the far one low and thin, the near one higher and darker); at night thin
+// wisps drifting across the Eye-moon, lit by it.
 vec4 clouds(vec3 d) {
     float up = d.y;
     vec4 o = vec4(0.0);
@@ -418,6 +429,20 @@ vec4 clouds(vec3 d) {
         vec4 near = goldLayer(d, 0.05, 0.34, 0.6, 13.0, 2.0, 0.6, 0.9);
         vec4 g = near + far * (1.0 - near.a);
         o = o * (1.0 - g.a * u_cloudGold) + g * u_cloudGold;
+    }
+    if (u_cloudNight > 0.001) {
+        // thin wisps drifting across the sky, higher than the day's banks, so they pass in front of
+        // the Eye-moon; lit by it where they cross its face and glow, dark blue-grey elsewhere
+        float band = smoothstep(0.04, 0.14, up) * (1.0 - smoothstep(0.55, 0.85, up));
+        vec3 q = vec3(d.x * 0.55 + 11.0 + u_time * 0.0035, d.y * 0.4, d.z * 0.55 - 4.0);
+        float n = cloudField(q, 9.0);
+        float dens = smoothstep(0.5, 0.74, n) * band;
+        dens = floor(dens * 5.0 + 0.5) / 5.0;
+        float ang = acos(clamp(dot(d, u_eyeDir), -1.0, 1.0));
+        float lit = 1.0 - smoothstep(u_eyeRadius * 0.6, u_eyeRadius * 1.5, ang);
+        vec3 c = mix(u_cloudNightCol, u_cloudNightLit, lit);
+        float a = dens * mix(0.5, 0.7, lit) * u_cloudNight;
+        o = o * (1.0 - a) + vec4(c * a, a);
     }
     return o;
 }
@@ -1701,7 +1726,7 @@ export class SoulRenderer {
     const bgTint = clamp(get(sc, "sky.background.tint_amount", 0) || 0, 0, 1);
     const sunAbove = smooth(-tod.sun_diameter_deg * 0.5, tod.sun_diameter_deg * 0.5, hour.altitude);
     const sunGold = w.golden / Math.max(1e-3, w.golden + w.day);         // the red disc glows, not blazes
-    const cloudDay = w.day * (1 - F) * (1 - 0.6 * overcast), cloudGold = w.golden * (1 - F);
+    const cloudDay = w.day * (1 - F) * (1 - 0.6 * overcast), cloudGold = w.golden * (1 - F), cloudNight = w.night * (1 - F);
     this.prog.sky.use().set({
       ...this.skyU, u_invViewProj: invVP, u_cameraPos: eye, u_time: t, u_detail: get(sc, "clarity.sky_detail", 0.7),
       u_zenith: scale(mix3(tod.sky_zenith, this.skyU.u_zenith, bgTint), SKY_GAIN_ZENITH),
@@ -1712,6 +1737,7 @@ export class SoulRenderer {
       u_sunRadius: Math.max(0.2, tod.sun_diameter_deg) * 0.5 * RAD, u_cloudPass: 0,
       u_goldGlow: scale(hexToLinear(GOLD_GLOW), 0.9 * w.golden * (1 - overcast)),
       u_cloudDay: cloudDay, u_cloudGold: cloudGold, u_cloudLit: scale(hexToLinear(CLOUD_LIT), 1.25),
+      u_cloudNight: cloudNight, u_cloudNightCol: hexToLinear(CLOUD_NIGHT), u_cloudNightLit: scale(hexToLinear(EYE_NIGHT), CLOUD_NIGHT_LIT),
       u_cloudDark: hexToLinear(CLOUD_DARK, 0.9), u_cloudRim: hexToLinear(CLOUD_RIM, 2.2),
       u_sunGlow: scale(tod.key_colour, 0.55 * smooth(-6, 2, hour.altitude) * (1 - w.night) * (1 - 0.6 * overcast)),
       u_overcast: overcast, u_overcastCol: scale(mix3(fogMid, tod.sky_horizon, 0.5), 1.2),
@@ -1760,13 +1786,16 @@ export class SoulRenderer {
       };
       // the Eye-moon first: the real Moon is the nearer body and passes in front of it. The Eye-moon
       // is a veil barely apart from the sky: pale powder-blue by day with the blue showing through,
-      // a pale peach veil at golden hour, a faint silver-blue presence at night
+      // a pale peach veil at golden hour, a glowing cream-white face at night
       if (bodies.eye_moon.visible) {
         const e = bodies.eye_moon;
         const base = hexToLinear(BC.eye_moon_colour);
-        const silver = mix3(base, [1, 1, 1].map(() => (base[0] + base[1] + base[2]) / 3), EYE_NIGHT_SILVER);
+        const cream = scale(hexToLinear(EYE_NIGHT), EYE_NIGHT_GAIN);
         const veilCol = add(add(scale(base, EYE_DAY_GAIN * w.day), scale(hexToLinear(EYE_GOLDEN), EYE_GOLDEN_GAIN * w.golden)),
-          scale(silver, EYE_NIGHT_GAIN * w.night));
+          scale(cream, w.night));
+        // the ink at the cream's brightness, so a stroke darkens only as much as its relief says
+        const ink = hexToLinear(EYE_NIGHT_INK), lum = (c) => 0.3 * c[0] + 0.55 * c[1] + 0.15 * c[2];
+        const inkCol = scale(ink, lum(cream) / lum(ink));
         const veilAlpha = (1 - clamp(BC.day_fade, 0, 1)) * w.day + EYE_GOLDEN_ALPHA * w.golden + EYE_NIGHT_ALPHA * w.night;
         const shade = [0, 1].map((i) => EYE_SHADE.day[i] * w.day + EYE_SHADE.golden[i] * w.golden + EYE_SHADE.night[i] * w.night);
         // the haze: the sky's horizon colour, paler (cyan-white) by day
@@ -1777,6 +1806,8 @@ export class SoulRenderer {
         Bp.set({
           u_veil: 1, u_veilCol: scale(veilCol, 1 - 0.5 * overcast), u_veilAlpha: veilAlpha, u_shade: shade, u_baseAlbedo: base,
           u_melt: lerp(1, EYE_NIGHT_MELT, w.night), u_cover: lerp(1, EYE_NIGHT_COVER, w.night),
+          u_inkCol: scale(inkCol, 1 - 0.5 * overcast), u_ink: EYE_NIGHT_INK_SHARE * w.night, u_edgeSoft: EYE_NIGHT_EDGE * w.night,
+          u_halo: EYE_NIGHT_HALO * w.night,
           u_hazeCol: hazeCol, u_faceMode: this.bodyLayout.eye_moon === "face" ? 1 : 0, u_discRight: discRight, u_discUp: discUp,
         });
         draw(e, this.bodyTex.eye_moon, [0, 1, 0], { u_hazeDeg: EYE_HAZE_DEG });
@@ -1791,11 +1822,12 @@ export class SoulRenderer {
       gl.disable(gl.BLEND);
     }
     // the clouds, over the sky and the bodies (the Eye-moon's foot sinks behind the banks)
-    if (cloudDay + cloudGold > 0.001) {
+    if (cloudDay + cloudGold + cloudNight > 0.001) {
       gl.enable(gl.BLEND);
       gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
       gl.bindVertexArray(this.emptyVao);
-      this.prog.sky.use().set({ u_cloudPass: 1 });
+      const eb = bodies.eye_moon;
+      this.prog.sky.use().set({ u_cloudPass: 1, u_eyeDir: eb.dir, u_eyeRadius: eb.visible ? eb.radius_deg * RAD : 0 });
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       this.prog.sky.set({ u_cloudPass: 0 });
       gl.disable(gl.BLEND);

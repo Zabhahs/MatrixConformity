@@ -3,7 +3,7 @@
 // tangent, edge, faceCentre). Shapes are deterministic: the same scene gives the same meshes.
 
 import { cross, sub, norm, dot, add, scale, len } from "./gl.js";
-import { EYE_MOON_PATTERN } from "./eye_moon_pattern.js";
+import { EYE_MOON_FILLS, EYE_MOON_STROKES, EYE_MOON_HAND } from "./eye_moon_pattern.js";
 
 // ---------------------------------------------------------------- hashing and noise
 
@@ -892,7 +892,7 @@ export function paintEarth(w, h, seed = 1) {
 // dither. Bands are raised ribbons lit from the upper right: the lip on an edge facing the light, the
 // groove on one facing away. Outside the disc the texels keep the stone colour (the shader cuts the
 // disc), so the coarser levels' edges stay clean. opts.pattern replaces the pattern.
-const EYE_FACE_PX = 512;
+const EYE_FACE_PX = 512;     // texels across the face: more than the disc spans on screen, even in a close view
 const EYE_RELIEF = 2.5;                // the relief's reach per unit of opts.engraving: 0.1 spans about +-25%
 const EYE_LIGHT = norm([0.55, 0.83, 0]);
 const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -932,14 +932,18 @@ function arcPoints(c, r, from = 0, to = 360, step = 0.01) {
 // the polyline (0 .. 1), then calls fn(index, distance, nx, ny, t) once per texel.
 function faceRaster(N) {
   const u = 2 / N;
-  const D = new Float32Array(N * N).fill(Infinity), NX = new Float32Array(N * N), NY = new Float32Array(N * N), T = new Float32Array(N * N);
+  const D = new Float32Array(N * N), NX = new Float32Array(N * N), NY = new Float32Array(N * N), T = new Float32Array(N * N);
   const X = (i) => (i + 0.5) * u - 1, Y = (j) => 1 - (j + 0.5) * u;
   const box = (x0, y0, x1, y1, reach) => [
     Math.max(0, Math.floor((x0 - reach + 1) / u)), Math.min(N - 1, Math.ceil((x1 + reach + 1) / u)),
     Math.max(0, Math.floor((1 - y1 - reach) / u)), Math.min(N - 1, Math.ceil((1 - y0 + reach) / u)),
   ];
+  // texels touched by the current trace: stamped, so nothing needs clearing between traces
+  const S = new Int32Array(N * N), touched = new Int32Array(N * N);
+  let stamp = 0;
   function trace(lines, reach, fn) {
-    let bx0 = N, bx1 = -1, by0 = N, by1 = -1;
+    stamp++;
+    let n = 0;
     for (const L of lines) {
       let total = 0;
       for (let s = 1; s < L.length; s++) total += Math.hypot(L[s][0] - L[s - 1][0], L[s][1] - L[s - 1][1]);
@@ -947,50 +951,47 @@ function faceRaster(N) {
       for (let s = 1; s < L.length; s++) {
         const a = L[s - 1], b = L[s], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, sl = Math.sqrt(l2);
         const [i0, i1, j0, j1] = box(Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1]), reach);
-        if (i1 < i0 || j1 < j0) { run += sl; continue; }
         for (let j = j0; j <= j1; j++) {
-          if (j < by0 || j > by1) { for (let i = 0; i < N; i++) { const q = j * N + i; D[q] = Infinity; } by0 = Math.min(by0, j); by1 = Math.max(by1, j); }
           const y = Y(j);
           for (let i = i0; i <= i1; i++) {
             const x = X(i);
             let t = l2 > 0 ? ((x - a[0]) * dx + (y - a[1]) * dy) / l2 : 0;
             t = t < 0 ? 0 : t > 1 ? 1 : t;
             const ex = x - (a[0] + dx * t), ey = y - (a[1] + dy * t), d = Math.hypot(ex, ey);
+            if (d > reach) continue;
             const q = j * N + i;
+            if (S[q] !== stamp) { S[q] = stamp; D[q] = Infinity; touched[n++] = q; }
             if (d < D[q]) { D[q] = d; NX[q] = d > 1e-6 ? ex / d : 0; NY[q] = d > 1e-6 ? ey / d : 0; T[q] = total > 0 ? (run + t * sl) / total : 0; }
           }
-          bx0 = Math.min(bx0, i0); bx1 = Math.max(bx1, i1);
         }
         run += sl;
       }
     }
-    for (let j = by0; j <= by1; j++) for (let i = bx0; i <= bx1; i++) {
-      const q = j * N + i;
-      if (D[q] <= reach) fn(q, D[q], NX[q], NY[q], T[q]);
-    }
-    for (let j = by0; j <= by1; j++) D.fill(Infinity, j * N, j * N + N);
+    for (let k = 0; k < n; k++) { const q = touched[k]; fn(q, D[q], NX[q], NY[q], T[q]); }
   }
   return { u, X, Y, trace, box };
 }
 
-function insidePoly(x, y, P) {
-  let c = false;
-  for (let i = 0, k = P.length - 1; i < P.length; k = i++) {
-    const a = P[i], b = P[k];
-    if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c;
-  }
-  return c;
+// eye_moon_pattern.js as primitives: its traced tone shapes first, the hand-drawn continuation, then
+// its traced strokes over them
+function eyeMoonPattern() {
+  const pairs = (a) => { const o = []; for (let i = 0; i + 1 < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
+  return [
+    ...EYE_MOON_FILLS.map(([tone, a]) => ({ kind: "fill", tone, pts: pairs(a), edge: 0.004 })),
+    ...EYE_MOON_HAND,
+    ...EYE_MOON_STROKES.map(([w, tone, a]) => ({ kind: "line", w, tone, pts: pairs(a) })),
+  ];
 }
 
 export function paintEyeMoon(w, h, seed = 1, opts = {}) {
   const hex = typeof opts.colour === "string" && /^#[0-9a-fA-F]{6}$/.test(opts.colour) ? opts.colour : "#a8c4e6";
   const n = parseInt(hex.slice(1), 16), base = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   const k = Math.max(0, Math.min(1, opts.engraving ?? 0.1));
-  const pattern = Array.isArray(opts.pattern) ? opts.pattern : EYE_MOON_PATTERN;
+  const pattern = Array.isArray(opts.pattern) ? opts.pattern : eyeMoonPattern();
   const N = Math.max(16, Math.min(w, h) | 0);
   const R = faceRaster(N), u = R.u, step = Math.max(u, 0.004);
   const s = (seed % 83) * 1.13;
-  const E = new Float32Array(N * N);
+  const E = new Float32Array(N * N), FD = new Float32Array(N * N);
   // the stone's slow mottle and fine grain
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const x = R.X(i), y = R.Y(j);
@@ -1042,13 +1043,26 @@ export function paintEyeMoon(w, h, seed = 1, opts = {}) {
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const [x, y] of P) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
       const [i0, i1, j0, j1] = R.box(x0, y0, x1, y1, edge);
-      const S = new Map();
-      R.trace([P], edge + u, (q, d) => S.set(q, d));
-      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-        const q = j * N + i, x = R.X(i), y = R.Y(j);
-        const d = S.has(q) ? S.get(q) : Infinity, inside = insidePoly(x, y, P);
-        const cov = inside ? 0.5 + 0.5 * smooth01(0, edge, d) : 0.5 - 0.5 * smooth01(0, edge, d);
-        if (cov > 0) E[q] = E[q] * (1 - cov) + (tone + 0.4 * E[q]) * cov;
+      // the distance to the outline near it (for the soft edge), then each row's inside spans
+      for (let j = j0; j <= j1; j++) FD.fill(Infinity, j * N + i0, j * N + i1 + 1);
+      R.trace([P], edge + u, (q, d) => { FD[q] = d; });
+      const xs = [];
+      for (let j = j0; j <= j1; j++) {
+        const y = R.Y(j);
+        xs.length = 0;
+        for (let a = 0, b = P.length - 1; a < P.length; b = a++) {
+          const A = P[a], B = P[b];
+          if ((A[1] > y) !== (B[1] > y)) xs.push(A[0] + (y - A[1]) * (B[0] - A[0]) / (B[1] - A[1]));
+        }
+        xs.sort((m, n) => m - n);
+        let k = 0;
+        for (let i = i0; i <= i1; i++) {
+          const x = R.X(i);
+          while (k < xs.length && xs[k] < x) k++;
+          const q = j * N + i, inside = (k & 1) === 1, d = FD[q];
+          const cov = inside ? 0.5 + 0.5 * smooth01(0, edge, d) : 0.5 - 0.5 * smooth01(0, edge, d);
+          if (cov > 0) E[q] = E[q] * (1 - cov) + (tone + 0.4 * E[q]) * cov;
+        }
       }
     } else if (p.kind === "grain") {
       const c = p.c, r = +p.r || 0.1, sc = +p.scale || 24;

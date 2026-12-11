@@ -31,7 +31,8 @@
 //                      its face as seen (u_faceMode, the engraving of eye_moon_pattern.js) or a sphere
 //                      map; the real Sun only brightens its sunlit side and limb (no dark terminator),
 //                      the far side melts into the sky, the lower third into the haze; pale powder-blue
-//                      by day, pale peach at golden hour, faint silver-blue at night.
+//                      by day, pale peach at golden hour; at night a glowing cream-white face, the
+//                      brightest thing in the sky, its engraving grey-blue, its limb soft.
 
 precision highp float;
 
@@ -271,6 +272,10 @@ uniform float u_veilAlpha;                 // and how much of the sky it hides
 uniform vec2  u_shade;                     // brightness away from / toward the real Sun (no terminator)
 uniform float u_melt;                      // how far the side away from the Sun melts into the sky (0 .. 1)
 uniform float u_cover;                     // how much of the sky behind it the veil hides (1), or adds to (0)
+uniform vec3  u_inkCol;                    // the engraving's darker strokes take this colour (u_ink of it)
+uniform float u_ink;
+uniform float u_edgeSoft;                  // the limb's softness (share of the radius); 0 crisp
+uniform float u_halo;                      // a soft glow just outside the limb (share of u_veilCol)
 uniform vec3  u_baseAlbedo;                // the surface's own base colour (linear): the map's relief over it
 uniform vec3  u_hazeCol;                   // the pale haze its lower third dissolves into
 uniform float u_faceMode;                  // 1: u_surface is the face as seen, the disc filling the square
@@ -289,11 +294,19 @@ void main() {
     float rel = (alt - centreAlt) / max(u_radiusDeg, 1e-3);                     // -1 bottom .. 1 top
     if (u_veil > 0.5) {
         // the place on the disc from the view ray: 0 at the centre, 1 at the limb, an exact circle of
-        // u_radiusDeg (the mesh's silhouette lies a little outside it)
+        // u_radiusDeg (the mesh's silhouette lies a little outside it); a flat disc facing the viewer,
+        // so the face's map lies on it as a painting would
         vec3 c = normalize(u_bodyDir);
-        vec3 np = (dw - c * dot(dw, c)) / sin(radians(u_radiusDeg));
+        float ca = max(dot(dw, c), 1e-3);
+        vec3 np = (dw - c * ca) / (ca * tan(radians(u_radiusDeg)));
         float r = length(np);
-        if (r > 1.0) discard;
+        if (r > 1.0) {
+            // the glow round the limb (the mesh's silhouette reaches a little past it)
+            float gl = u_halo * pow(1.0 - smoothstep(1.0, 1.06, r), 2.0) * smoothstep(-0.5, u_hazeDeg, alt) * u_vis;
+            if (gl <= 0.0) discard;
+            o_colour = vec4(u_veilCol * gl, 0.0);
+            return;
+        }
         vec3 sp = u_sunDir - c * dot(u_sunDir, c);
         sp = length(sp) > 1e-3 ? normalize(sp) : u_discUp;
         float side = r > 1e-4 ? dot(np, sp) / r : 0.0;                // -1 away from the Sun .. 1 toward it
@@ -303,19 +316,26 @@ void main() {
             surf = pow(texture(u_surface, vec2(0.5 + 0.5 * q.x, 0.5 - 0.5 * q.y)).rgb, vec3(2.2));
         }
         // the hour's colour, carrying the surface's relief (its colour over the base colour)
-        vec3 col = surf * u_veilCol / max(u_baseAlbedo, vec3(1e-3));
+        vec3 relief = surf / max(u_baseAlbedo, vec3(1e-3));
+        vec3 col = relief * u_veilCol;
+        // the darker strokes in the ink colour (the night's grey-blue engraving on the cream face)
+        float lr = dot(relief, vec3(0.3, 0.55, 0.15));
+        col = mix(col, u_inkCol * lr, u_ink * clamp((1.0 - lr) * 2.5, 0.0, 1.0));
         // the real Sun: a gentle brightening toward its side, never a dark terminator; the sunlit limb
         // crisp and a touch brighter; the far side melting into the sky with no edge
         col *= mix(u_shade.x, u_shade.y, smoothstep(-1.0, 1.0, side * r));
         float limb = smoothstep(0.88, 0.985, r) * smoothstep(0.15, 0.8, side);
         col *= 1.0 + 0.3 * limb;
-        float a = u_veilAlpha * (1.0 + 0.5 * limb);
+        float edge = 1.0 - smoothstep(1.0 - u_edgeSoft, 1.0, r);
+        float a = min(1.0, u_veilAlpha * (1.0 + 0.5 * limb)) * edge;
         a *= 1.0 - u_melt * smoothstep(0.25, 1.0, r) * (1.0 - smoothstep(-0.4, 0.5, side));
         // the lower third dissolves into a pale haze (the cloud bank passes over it after)
         float low = 1.0 - smoothstep(-0.95, -0.25, rel);
         col = mix(col, u_hazeCol, 0.75 * low);
         a *= (1.0 - 0.65 * low) * smoothstep(-0.5, u_hazeDeg, alt) * u_vis;
-        o_colour = vec4(col * a, a * u_cover);
+        // the glow outside the limb begins under its soft edge, so the two meet without a seam
+        float glow = u_halo * (1.0 - edge) * smoothstep(-0.5, u_hazeDeg, alt) * u_vis;
+        o_colour = vec4(col * a + u_veilCol * glow, a * u_cover);
         return;
     }
     float lam = max(dot(normalize(v_normalW), normalize(u_sunDir)), 0.0);

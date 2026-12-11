@@ -107,6 +107,8 @@ function serve() {
         await page.waitForTimeout(secsView * 1000 + 500);
       }
       await page.waitForTimeout(secs * 1000);
+      // a software GL renders a frame in a second or so: give the slower shots time for a few
+      await page.waitForFunction(() => window.__soul && window.__soul.renderer.frameNo >= 3, null, { timeout: 20000 }).catch(() => {});
       const info = await page.evaluate(() => ({
         err: document.getElementById("err").textContent,
         stage: document.getElementById("stage").textContent,
