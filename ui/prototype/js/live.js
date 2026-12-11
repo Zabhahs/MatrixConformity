@@ -55,7 +55,7 @@
     showWho(); go("home");
   }
   function showWho() {
-    $("#who").textContent = me ? (me.email || me.subject_id) : "";
+    $("#who").textContent = me ? (me.email || ((me.providers || []).indexOf("guest") >= 0 ? "Guest" : me.subject_id)) : "";
     $("#btnSignOut").classList.toggle("live-hidden", !token);
   }
   function signOut(expired) {
@@ -73,7 +73,8 @@
       ps.forEach(function (p) {
         if (p.id === "google" || p.id === "apple") html += '<button class="btn ' + (p.id === "google" ? "aqua" : "pearl") + '" type="button" data-p="' + p.id + '">Continue with ' + esc(p.name) + "</button>";
       });
-      $("#providerList").innerHTML = html || '<p class="small muted">Google and Apple sign-in are not configured on this server yet.</p>';
+      $("#providerList").innerHTML = html;
+      $("#guestBox").classList.toggle("live-hidden", !ps.some(function (p) { return p.id === "guest"; }));
       $("#ownerForm").classList.toggle("live-hidden", !ps.some(function (p) { return p.id === "owner"; }));
       $("#devForm").classList.toggle("live-hidden", !ps.some(function (p) { return p.id === "dev"; }));
       $$("#providerList [data-p]").forEach(function (b) {
@@ -89,6 +90,11 @@
     var p = $("#ownerPass").value; $("#ownerPass").value = "";
     api("POST", "/api/auth/owner", { passphrase: p }).then(function (r) {
       if (r.ok) signedIn(r.data); else $("#signinErr").textContent = r.status === 429 ? "Too many attempts. Wait a while, then try again." : errText(r);
+    });
+  });
+  $("#guestGo").addEventListener("click", function () {
+    api("POST", "/api/auth/guest", {}).then(function (r) {
+      if (r.ok) signedIn(r.data); else $("#signinErr").textContent = errText(r);
     });
   });
   $("#devForm").addEventListener("submit", function () {

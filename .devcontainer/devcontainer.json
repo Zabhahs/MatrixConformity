@@ -1,6 +1,6 @@
 {
   // Alpha QA in GitHub Codespaces: the whole app (API, live UI, real Jyotish chart, GeoNames places).
-  // Guide: docs/ALPHA-QA.md
+  // Guide: docs/LIVE.md (launch and use), docs/ALPHA-QA.md (alpha test and findings)
   "name": "MatrixConformity (alpha QA)",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "hostRequirements": { "cpus": 2, "memory": "4gb", "storage": "16gb" },
@@ -14,11 +14,11 @@
   },
   "secrets": {
     "MC_OWNER_PASS_HASH": {
-      "description": "Owner sign-in: the line `python -m examrunner owner-hash` prints for your passphrase (docs/ALPHA-QA.md, step 1). Leave empty to get a one-time passphrase in the terminal instead."
+      "description": "Optional. Owner sign-in with a passphrase of your own: the line `python -m examrunner owner-hash` prints for it (docs/LIVE.md, step 1). Leave empty to use the default owner passphrase."
     }
   },
   "customizations": {
-    "codespaces": { "openFiles": ["docs/ALPHA-QA.md"] },
+    "codespaces": { "openFiles": ["docs/LIVE.md"] },
     "vscode": { "extensions": ["ms-python.python"] }
   }
 }
