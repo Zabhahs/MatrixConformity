@@ -58,6 +58,7 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 | `MC_CORS_ORIGINS` | none | comma-separated origins allowed to call the API from a browser (`*` for any) |
 | `MC_SESSION_DAYS` | 30 | sign-in session lifetime |
 | `MC_DEV_LOGIN` | off | `1` enables `POST /api/auth/dev` (no provider; for local work and CI) |
+| `MC_GUEST_LOGIN` | off | `1` enables `POST /api/auth/guest` ("Continue as guest", §3.2); `server/run.sh` and the codespace turn it on |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | | Google sign-in; enabled when the client id is set |
 | `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` or `APPLE_PRIVATE_KEY_FILE`, `APPLE_REDIRECT_URI` | | Sign in with Apple (Services ID, team, key id, the `.p8` key); enabled when the client id is set |
 | `GOOGLE_JWKS_URI`, `APPLE_JWKS_URI` | the providers' published key sets | override for a test provider |
@@ -117,7 +118,20 @@ A passphrase sign-in for the owner before Google and Apple credentials exist. Se
   groups of four letters and digits), writes only its hash there (mode 600), and prints the
   passphrase once to the terminal (stderr, not the log). Deleting the file and restarting gives a
   new one. `server.start` logs `owner_hash_source` (`environment`, `data dir`, `generated`).
-  Codespaces setup: `docs/ALPHA-QA.md`.
+- **Default hash.** `server/owner_pass_hash.default` holds the owner's default passphrase hash.
+  `server/run.sh` and `.devcontainer/start.sh` export it as `MC_OWNER_PASS_HASH` when that is not
+  already set (a Codespaces secret of that name wins). Codespaces setup: `docs/LIVE.md`.
+
+### 3.2 Guest access
+
+Sign-in with no name or password, beside owner access.
+
+- Enabled only when `MC_GUEST_LOGIN=1`; otherwise `POST /api/auth/guest` is 404 and it is not
+  listed in `/api/auth/providers` (listed as `{"id": "guest", "name": "Guest"}`).
+- `POST /api/auth/guest` (no body) → `{token, account}`. Every call makes a new account keyed by
+  `(guest, g-<32 hex>)`, with its own profile subject; the UI keeps the token in that browser's
+  local storage, so the same browser returns to the same account until it signs out.
+- Logged as `server.auth.guest`.
 
 ## 4. Birth data
 
@@ -296,7 +310,8 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
 **One command, locally:** `./server/run.sh` (from the repository root), then open
 http://127.0.0.1:8750/. It installs `requirements.txt` when a package is missing, keeps every store
 in `server/data/` (`MC_DATA_DIR`), enables the development login (`MC_DEV_LOGIN=1`; set it to `0`
-and set `MC_OWNER_PASS_HASH` to use owner access instead), and on first start downloads and builds
+to hide it), guest access (`MC_GUEST_LOGIN=1`) and owner access (the default hash, §3.1, unless
+`MC_OWNER_PASS_HASH` is set), and on first start downloads and builds
 the GeoNames database (`--offline` uses the test fixture instead). Any variable already set wins.
 Without `MC_JYOTISH_DRV` and `MC_JYOTISH_EPHE` birth data is stored but no chart is computed; the
 real driver needs the Swiss Ephemeris files (`docs/modules/jyotish.md`).

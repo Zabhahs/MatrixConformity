@@ -57,6 +57,10 @@
         <p>Your answers, birth data and profile are kept under your account.</p></div></div>
       <div class="glass pad" style="max-width:560px">
         <div class="stack" id="providerList"></div>
+        <div class="live-hidden" id="guestBox" style="margin-top:18px">
+          <button class="btn aqua" type="button" id="guestGo">Continue as guest</button>
+          <p class="small muted" style="margin:6px 0 0">No name or password. Your answers stay private to this browser's guest account.</p>
+        </div>
         <form class="live-hidden" id="ownerForm" onsubmit="return false" style="margin-top:18px">
           <div class="field"><label for="ownerPass">Owner access passphrase</label>
             <input class="input" id="ownerPass" type="password" autocomplete="current-password"></div>

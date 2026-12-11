@@ -329,5 +329,52 @@ class LiveUI(unittest.TestCase):
             self.assertNotIn(secret, text)
 
 
+class GuestAccess(unittest.TestCase):
+    """'Continue as guest' beside owner access: each guest gets its own account; off -> 404."""
+
+    def _serve(self, tmp, guest):
+        from examrunner import owner
+        cfg = H.config(tmp)
+        cfg.dev_login, cfg.guest_login = False, guest
+        cfg.owner_pass_hash = owner.make_hash("owner passphrase for the test", iterations=1000)
+        app = App(cfg, http=H.FakeHTTP())
+        app.quiet = True
+        srv = serve(app, "127.0.0.1", 0)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(app.db.close)
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        return "http://127.0.0.1:%d" % srv.server_address[1]
+
+    def test_guest_and_owner(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self._serve(tmp, True)
+            c = RawClient(base)
+            st, prov = c("GET", "/api/auth/providers")
+            self.assertTrue({"guest", "owner"} <= {p["id"] for p in prov["providers"]})
+            accounts = []
+            for _ in range(2):
+                g = RawClient(base)
+                st, out = g("POST", "/api/auth/guest", {})
+                self.assertEqual(st, 200, out)
+                g.token = out["token"]
+                st, me = g("GET", "/api/me")
+                self.assertEqual((st, me["providers"]), (200, ["guest"]))
+                accounts.append(me["subject_id"])
+            self.assertNotEqual(accounts[0], accounts[1])
+            st, out = c("POST", "/api/auth/owner", {"passphrase": "owner passphrase for the test"})
+            self.assertEqual(st, 200, out)
+
+    def test_guest_off(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            c = RawClient(self._serve(tmp, False))
+            st, prov = c("GET", "/api/auth/providers")
+            self.assertNotIn("guest", {p["id"] for p in prov["providers"]})
+            st, _ = c("POST", "/api/auth/guest", {})
+            self.assertEqual(st, 404)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -68,6 +68,7 @@ class App:
             ("POST", r"/api/auth/owner", self.owner_login, False),
             ("GET", r"/api/auth/providers", self.providers, False),
             ("POST", r"/api/auth/dev", self.dev_login, False),
+            ("POST", r"/api/auth/guest", self.guest_login, False),
             ("POST", r"/api/auth/(google|apple)/start", self.auth_start, False),
             ("GET", r"/api/auth/(google|apple)/callback", self.auth_callback, False),
             ("POST", r"/api/auth/(google|apple)/callback", self.auth_callback, False),
@@ -155,6 +156,8 @@ class App:
         out = [{"id": p.id, "name": p.name} for p in self.cfg.providers.values()]
         if self.cfg.dev_login:
             out.append({"id": "dev", "name": "Development login"})
+        if self.cfg.guest_login:
+            out.append({"id": "guest", "name": "Guest"})
         if self.cfg.owner_pass_hash:
             out.append({"id": "owner", "name": "Owner access"})
         return 200, {"providers": out}
@@ -180,6 +183,13 @@ class App:
         if not re.match(r"^[\w.@-]{1,64}$", sub):
             raise HTTPError(400, "subject: letters, digits and ._@- only")
         return 200, self._signed_in("dev", {"sub": sub, "email": req.body.get("email")})
+
+    def guest_login(self, req):
+        """POST /api/auth/guest: only with MC_GUEST_LOGIN on; every call makes a new private account."""
+        if not self.cfg.guest_login:
+            raise HTTPError(404, "not found")
+        mclog.emit("server.auth.guest", mclog.INFO, outcome="ok")
+        return 200, self._signed_in("guest", {"sub": "g-" + secrets.token_hex(16)})
 
     def auth_start(self, req, pid):
         try:

@@ -8,19 +8,27 @@ a browser is enough.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Zabhahs/MatrixConformity?quickstart=1)
 
-Contents: [1. Sign-in passphrase](#1-your-sign-in-passphrase) ·
+Contents: [1. Sign-in](#1-sign-in-guest-or-owner) ·
 [2. Launch](#2-launch-the-codespace) · [3. Use the app](#3-use-the-app) ·
 [4. Your data](#4-your-data) · [5. Stop, restart, resume](#5-stop-restart-resume) ·
 [6. Troubleshooting](#6-troubleshooting) · [7. Reference](#7-reference)
 
 ---
 
-## 1. Your sign-in passphrase
+## 1. Sign-in: guest or owner
 
-Sign-in is owner access: a passphrase. Two ways to get one.
+The **Sign in** screen offers both:
 
-**A. Your own passphrase (recommended, once).** Its hash is kept in a Codespaces secret named
-`MC_OWNER_PASS_HASH`; the passphrase itself is never stored in the repository or the codespace.
+- **Continue as guest**: no name, no password. Each guest gets a fresh, private account. The browser
+  remembers it, so coming back in the same browser shows the same answers and results;
+  **Sign out** (or clearing the browser's site data) leaves it, and the next guest sign-in starts a
+  new one. For a lasting profile of your own, use owner access.
+- **Owner access**: the owner passphrase. It works out of the box: its hash is kept in
+  `server/owner_pass_hash.default` and loaded by `.devcontainer/start.sh` (and `server/run.sh`).
+  The passphrase itself is not in the repository.
+
+**Your own owner passphrase instead (optional).** A Codespaces secret named `MC_OWNER_PASS_HASH`
+replaces the default:
 
 1. Make the hash, in any terminal that has the repository (the codespace terminal works too):
 
@@ -37,19 +45,12 @@ Sign-in is owner access: a passphrase. Two ways to get one.
 3. If a codespace is already open, GitHub offers to reload it to pick up the secret: accept, or
    stop and restart the codespace (§5).
 
-**B. A one-time passphrase (no setup).** Without the secret, the server prints a passphrase in the
-terminal on its first start, between two lines of `=` signs:
+To change the default for everyone instead, put the new line in `server/owner_pass_hash.default`.
 
-```
-========================================================================
-  MC_OWNER_PASS_HASH is not set, so a one-time owner passphrase was generated:
-
-      abcd-efgh-ijkl-mnop-qrst
-...
-```
-
-Copy it then: it is shown only once, and only its hash is kept (in `server/data/owner_pass_hash`).
-It keeps working on every restart. To get a new one, delete that file and restart the server (§5).
+**Letting other people in.** The codespace's address is private at first: only you, signed in to
+GitHub, can open it. To let anyone with the address use the app (as guests):
+**Ports** tab → right-click port **8750** → **Port Visibility** → **Public**, then share the
+address. The app runs only while your codespace is running (§5).
 
 ---
 
@@ -74,7 +75,7 @@ if you have one).
    - `3/3 Jyotish driver` (compiles it from `modules/astrofait`, then checks it on a test chart:
      `Jyotish driver ok`)
 2. The editor opens with this guide. A terminal at the bottom runs `.devcontainer/start.sh`, which
-   prints the sign-in line (your secret, or the one-time passphrase of §1 B) and then:
+   prints the sign-in line and then:
 
    ```
    examrunner listening on http://127.0.0.1:8750/
@@ -99,9 +100,10 @@ data) and **Sign out**.
 
 ### 3.1 Sign in
 
-Enter the passphrase under **Owner access passphrase** → **Sign in with owner access**. You stay
-signed in in that browser until you **Sign out** or the session ends (the app then says "Your
-sign-in has ended" and returns here).
+Either **Continue as guest** (top bar shows **Guest**), or enter the passphrase under **Owner
+access passphrase** → **Sign in with owner access**. You stay signed in in that browser until you
+**Sign out** or the session ends (`MC_SESSION_DAYS`, 30 days; the app then says "Your sign-in has
+ended" and returns here).
 
 ### 3.2 Birth data
 
@@ -225,21 +227,23 @@ codespace uses only storage.
 | Port 8750 is missing, or the page does not load | Look at the terminal running `start.sh` for an error. Restart it: `bash .devcontainer/start.sh`. |
 | "Setup has not finished" in the terminal | `start.sh` runs the setup itself, then starts the app; wait for `examrunner listening on …`. |
 | The creation log failed at step 2 (GeoNames) | A download hiccup: `bash .devcontainer/post-create.sh`, then `bash .devcontainer/start.sh`. |
-| The passphrase is not accepted | With the secret: check it was saved for this repository and the codespace was reloaded (§1 A). Without it: delete `server/data/owner_pass_hash`, restart the server, and use the new passphrase it prints. |
-| The one-time passphrase scrolled away or was lost | Same: delete `server/data/owner_pass_hash` and restart the server. |
+| The owner passphrase is not accepted | If you set an `MC_OWNER_PASS_HASH` secret, it replaces the default: use the passphrase you made it from, or remove the secret and restart the codespace. After 5 wrong tries, wait 15 minutes. |
+| "Continue as guest" is missing | The server was started without `MC_GUEST_LOGIN=1`: restart it with `bash .devcontainer/start.sh`. |
+| A guest's answers are gone | The guest signed out, or used another browser or a private window: each makes a new guest account. |
 | No places appear under Birth place | Type at least a few letters and wait a moment. If none ever appear, check that `server/data/geonames.sqlite` exists; if not, rerun the setup. |
 | "Chart" is not computed after Save | Check `modules/jyotish/build/drv` exists; if not, `bash .devcontainer/post-create.sh` rebuilds it. |
 | "Your sign-in has ended" | Sign in again; nothing is lost. |
-| Someone else needs to open the app | Ports are private by default (only you, signed in to GitHub). **Ports** tab → right-click port 8750 → **Port Visibility** → **Public** gives the address to anyone who has it. |
+| Someone else cannot open the app | The port is still private: **Ports** tab → right-click port 8750 → **Port Visibility** → **Public** (§1). |
 
 ---
 
 ## 7. Reference
 
-- Setup files: `.devcontainer/devcontainer.json` (Python 3.12 image, port 8750, the
+- Setup files: `.devcontainer/devcontainer.json` (Python 3.12 image, port 8750, the optional
   `MC_OWNER_PASS_HASH` secret), `.devcontainer/post-create.sh` (packages, GeoNames, Jyotish driver)
   and `.devcontainer/start.sh` (starts `server/run.sh` with the real driver, the full place
-  database, the development login off and INFO logs).
+  database, guest and owner sign-in, the development login off and INFO logs).
+- Sign-in on the server side: `docs/modules/server.md` §3.1 (owner), §3.2 (guest).
 - Settings: any `MC_*` variable set before `start.sh` wins (`docs/modules/server.md`,
   `docs/modules/logging.md`).
 - Running it on your own computer instead: `./server/run.sh`, then open http://127.0.0.1:8750/

@@ -9,6 +9,8 @@ python3 -c "import jwt, cryptography, jsonschema, timezonefinder, tzdata" 2>/dev
   || python3 -m pip install -r requirements.txt
 export MC_DATA_DIR="${MC_DATA_DIR:-$PWD/data}"
 export MC_DEV_LOGIN="${MC_DEV_LOGIN:-1}"
+export MC_GUEST_LOGIN="${MC_GUEST_LOGIN:-1}"
+export MC_OWNER_PASS_HASH="${MC_OWNER_PASS_HASH:-$(cat owner_pass_hash.default)}"
 mkdir -p "$MC_DATA_DIR"
 if [ "${1:-}" = "--offline" ]; then
   export MC_GEONAMES_DB="${MC_GEONAMES_DB:-$MC_DATA_DIR/geonames-fixture.sqlite}"

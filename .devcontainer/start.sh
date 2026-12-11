@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # Codespaces post-attach: start the whole app (server/run.sh) on port 8750 with the real Jyotish
 # driver, the full GeoNames database, the development login off and INFO logs in the data dir.
-# Sign-in: owner access. MC_OWNER_PASS_HASH comes from your Codespaces secret; without it the server
-# prints a one-time passphrase below on its first start. docs/ALPHA-QA.md
+# Sign-in: guest (no password) and owner access. The owner hash is your MC_OWNER_PASS_HASH Codespaces
+# secret if set, else server/owner_pass_hash.default. docs/LIVE.md
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 export MC_DATA_DIR="${MC_DATA_DIR:-$REPO/server/data}"
 export MC_PORT="${MC_PORT:-8750}"
 export MC_DEV_LOGIN=0
+export MC_GUEST_LOGIN="${MC_GUEST_LOGIN:-1}"
+# owner passphrase: your MC_OWNER_PASS_HASH Codespaces secret wins; otherwise the hash kept in the repo
+export MC_OWNER_PASS_HASH="${MC_OWNER_PASS_HASH:-$(cat "$REPO/server/owner_pass_hash.default")}"
 export MC_GEONAMES_DB="${MC_GEONAMES_DB:-$MC_DATA_DIR/geonames.sqlite}"
 export MC_JYOTISH_DRV="${MC_JYOTISH_DRV:-$REPO/modules/jyotish/build/drv}"
 export MC_JYOTISH_EPHE="${MC_JYOTISH_EPHE:-${ASTROFAIT_DIR:-$REPO/modules/astrofait}}"
@@ -24,11 +27,6 @@ if python3 -c "import socket,sys; s=socket.socket(); sys.exit(0 if s.connect_ex(
   echo "The app is already running on port $MC_PORT (Ports tab: 'MatrixConformity app')."
   exit 0
 fi
-if [ -n "${MC_OWNER_PASS_HASH:-}" ]; then
-  echo "Owner sign-in: your MC_OWNER_PASS_HASH Codespaces secret."
-else
-  echo "MC_OWNER_PASS_HASH is not set: the server prints a one-time passphrase on its first start"
-  echo "(or reuses the one whose hash is in $MC_DATA_DIR/owner_pass_hash)."
-fi
+echo "Sign-in: 'Continue as guest' (no password) or owner access (the owner passphrase)."
 echo "Logs: $MC_LOG_FILE  ·  app: ${MC_PUBLIC_URL:-http://127.0.0.1:$MC_PORT}/"
 exec bash "$REPO/server/run.sh"

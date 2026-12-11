@@ -48,6 +48,7 @@ class Config:
     ui_url: str = None
     cors_origins: tuple = ()
     dev_login: bool = False
+    guest_login: bool = False          # "Continue as guest": a fresh private account, no name or password
     session_days: int = 30
     providers: dict = field(default_factory=dict)
     geocoder: str = "geonames"
@@ -85,6 +86,7 @@ class Config:
             ui_url=os.environ.get("MC_UI_URL") or None,
             cors_origins=tuple(o.strip() for o in os.environ.get("MC_CORS_ORIGINS", "").split(",") if o.strip()),
             dev_login=_flag("MC_DEV_LOGIN"),
+            guest_login=_flag("MC_GUEST_LOGIN"),
             session_days=int(os.environ.get("MC_SESSION_DAYS", "30")),
             geocoder=os.environ.get("MC_GEOCODER", "geonames"),
             geonames_db=path("MC_GEONAMES_DB", "geonames.sqlite"),

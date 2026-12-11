@@ -14,7 +14,7 @@
   },
   "secrets": {
     "MC_OWNER_PASS_HASH": {
-      "description": "Owner sign-in: the line `python -m examrunner owner-hash` prints for your passphrase (docs/LIVE.md, step 1). Leave empty to get a one-time passphrase in the terminal instead."
+      "description": "Optional. Owner sign-in with a passphrase of your own: the line `python -m examrunner owner-hash` prints for it (docs/LIVE.md, step 1). Leave empty to use the default owner passphrase."
     }
   },
   "customizations": {
