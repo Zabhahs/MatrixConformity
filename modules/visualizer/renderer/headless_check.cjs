@@ -34,6 +34,8 @@ const SEATTLE = { lat: 47.6, lon: -122.3 };
 const NOON = "2026-12-10T20:03:00Z", GOLDEN = "2026-12-10T23:50:00Z", MIDNIGHT_MOON = "2026-12-29T08:00:00Z";
 const EYE_DAY = "2026-12-18T21:30:00Z";
 const DOME_MAX_TRIS = 40000;
+// contract keys of style.armillary under review: the values proposed for maps/style.json (and the
+// scenes the resolver writes), laid over the sample scenes' own until those carry them
 const SHOTS0 = [
   // [scene, label, emergence (null = the scene's own), seconds of play before the shot, hour options]
   ["sample_full", "dome-day", null, 3, { clock: NOON, ...SEATTLE, expect: "day", view: "dome" }],

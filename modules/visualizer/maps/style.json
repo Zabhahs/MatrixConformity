@@ -1502,7 +1502,7 @@
     "emissive_day": 1.0,
     "emissive_night": 3.0,
     "opacity_day": 0.32,
-    "opacity_night": 0.6,
+    "opacity_night": 0.4,
     "sky_scatter_day": 0.65,
     "horizon_fade_deg": 25,
     "glyph_size_deg": 4,
@@ -1514,7 +1514,7 @@
     "line_width_deg": 0.12,
     "minor_width_deg": 0.05,
     "halo_day": 0.04,
-    "halo_night": 0.6,
+    "halo_night": 0.25,
     "full_view_distance": 2.6,
     "full_view_seconds": 2.5
    },

@@ -8601,12 +8601,12 @@
     "glyph_size_deg": 4,
     "graha_glyph_size_deg": 2.5,
     "halo_day": 0.04,
-    "halo_night": 0.6,
+    "halo_night": 0.25,
     "horizon_fade_deg": 25,
     "line_width_deg": 0.12,
     "minor_width_deg": 0.05,
     "opacity_day": 0.32,
-    "opacity_night": 0.6,
+    "opacity_night": 0.4,
     "sky_scatter_day": 0.65,
     "spin": "sidereal",
     "tube_sides": 4,
@@ -10144,7 +10144,7 @@
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
   "modules/visualizer/maps/motion.json": "901bce524853ce2df52120b8aac27ab3e37fac69355c1edbd01e8597681f336e",
   "modules/visualizer/maps/skybox.json": "f4e21f0a6e42a3eb4381a956ba04c9a3b0c26391abea6f1dd3c5689dcc0e948a",
-  "modules/visualizer/maps/style.json": "b0ef72bd289dcdeaf6e83fb1ea9c37fa2ef1ea4b84d7e236c0972e5a2675471d"
+  "modules/visualizer/maps/style.json": "7fdb25c04c74b0afd553bd9ebd86a1fceb0f3b5748e10101a0ae8baf840b86e9"
  },
  "metal": {
   "aniso_angle": {
@@ -11479,12 +11479,12 @@
    "glyph_size_deg": 4,
    "graha_glyph_size_deg": 2.5,
    "halo_day": 0.04,
-   "halo_night": 0.6,
+   "halo_night": 0.25,
    "horizon_fade_deg": 25,
    "line_width_deg": 0.12,
    "minor_width_deg": 0.05,
    "opacity_day": 0.32,
-   "opacity_night": 0.6,
+   "opacity_night": 0.4,
    "sky_scatter_day": 0.65,
    "spin": "sidereal",
    "tube_sides": 4,

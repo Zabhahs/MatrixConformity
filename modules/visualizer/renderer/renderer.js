@@ -89,14 +89,22 @@ export const TIME_OF_DAY = {
 //   horizon_floor           share of the dome left at the horizon, so its foot still rings the land
 //   min_glyph_px            a sign glyph is never drawn shorter than this, internal pixels (dome view)
 //   min_graha_glyph_px      the same for the graha glyphs
+//   min_stroke_px_night     min_stroke_px at night (min_stroke_px is the day's; golden hour between)
+//   zenith_veil             at night and golden hour, the share of the dome the air veils away from
+//                           the zenith (none overhead, all of it near the horizon): the lower half
+//                           dissolves into the gloam, its colour drawn toward the sky's
+//   glyph_opacity           the glyphs' and orbs' opacity against the rings at night (1 by day)
+//   glyph_sky               the share of the glyphs' and orbs' Astrolog colours drawn toward the sky's
+//                           hue at night (none by day)
 export const ARMILLARY = {
   view: "dome", dome_radius: 3000, colour_day: "#b3261e", colour_night: "#e8b44a", emissive_day: 1.0, emissive_night: 3.0,
-  opacity_day: 0.32, opacity_night: 0.6, sky_scatter_day: 0.65, horizon_fade_deg: 25, glyph_size_deg: 4,
+  opacity_day: 0.32, opacity_night: 0.4, sky_scatter_day: 0.65, horizon_fade_deg: 25, glyph_size_deg: 4,
   graha_glyph_size_deg: 2.5, spin: "sidereal", breath_hz: 0.08, breath_depth: 0.12, tube_sides: 4,
-  line_width_deg: 0.12, minor_width_deg: 0.05, halo_day: 0.04, halo_night: 0.6, full_view_distance: 2.6,
+  line_width_deg: 0.12, minor_width_deg: 0.05, halo_day: 0.04, halo_night: 0.25, full_view_distance: 2.6,
   full_view_seconds: 2.5,
-  orb_size_deg: 0.6, full_view_elevation_deg: 18, min_stroke_px: 1.75, max_triangles: 40000, dome_pitch_deg: 28,
-  dome_fov_deg: 74, dome_turn_deg: 38, halo_px: 5, horizon_floor: 0.3, min_glyph_px: 24, min_graha_glyph_px: 16,
+  orb_size_deg: 0.35, full_view_elevation_deg: 18, min_stroke_px: 1.75, max_triangles: 40000, dome_pitch_deg: 28,
+  dome_fov_deg: 74, dome_turn_deg: 38, halo_px: 8, horizon_floor: 0.15, min_glyph_px: 18, min_graha_glyph_px: 14,
+  min_stroke_px_night: 1, zenith_veil: 0.55, glyph_opacity: 0.6, glyph_sky: 0.3,
 };
 
 // style.sky_bodies defaults (phase 2 amendment). Renderer additions: moon_surface and eye_moon_surface
@@ -116,14 +124,14 @@ const SUN_REFRESH_MS = 30000;
 const TERRAIN_OUTER = 800;      // the ridgelines reach this far; the dome lies far beyond
 // HDR radiance of the dome per unit of style.armillary.emissive_*: by day it stays under the bloom
 // threshold (no bloom, like the daylight Moon); at night the gold rises well above it
-const ARM_GLOW_DAY = 1.6, ARM_GLOW_NIGHT = 1.5;
-const ARM_OWN_GAIN = 1.5;       // Astrolog's own colours (glyphs, orbs) against the rings
+const ARM_GLOW_DAY = 1.6, ARM_GLOW_NIGHT = 0.9;
+const ARM_OWN_GAIN = 1.1;       // Astrolog's own colours (glyphs, orbs) against the rings
 const ARM_HALO_GAIN = 0.12;     // the dome's glow scattered in the fog, per unit of halo_day/halo_night
 const ARM_RAYS_CATCH = 0.22;    // share of the dome's glow that streams into the god rays
 const ARM_MIN_COV = 0.7;        // a stroke far thinner than a pixel still shows this much
 const ARM_DAY_VIS = 2.0;        // the day dome's opacity over opacity_day: pale, but clearly there
 const ARM_PX_LINES = 270;       // the internal height the style.armillary *_px keys are given for
-const ARM_LINE_HALO = 0.7;      // a stroke's halo peak against its core, per unit of halo_day/halo_night
+const ARM_LINE_HALO = 1.2;      // a stroke's halo peak against its core, per unit of halo_day/halo_night
 const GLYPH_RESPIN_DEG = 0.05;  // the glyphs are re-laid when the sky has turned this far
 const BODY_DIST = 0.5;          // sky bodies hang at this share of the dome radius (inside it, behind the land)
 const MOON_SUN = 2.4, EYE_SUN = 1.9;     // sunlight on the bodies (HDR)
@@ -1638,7 +1646,9 @@ export class SoulRenderer {
       gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ONE, gl.ONE);
       const Dp = this.prog.dome.use().set({
         u_viewProj: vp, u_internalRes: res, u_snapPx: P.snap_px ?? 1, u_radius: R, u_pxPerUnit: 0.5 * H * proj[5],
-        u_minPx: Math.max(1, AR.min_stroke_px * armPxK), u_minDiscPx: Math.max(1, 1.5 * armPxK),
+        u_minPx: Math.max(1, lerp(AR.min_stroke_px_night, AR.min_stroke_px, aDay) * armPxK),
+        u_veil: clamp(AR.zenith_veil, 0, 1) * (1 - w.day), u_ownAlpha: lerp(clamp(AR.glyph_opacity, 0, 1), 1, w.day),
+        u_ownSky: clamp(AR.glyph_sky, 0, 1) * (1 - w.day), u_minDiscPx: Math.max(1, 1.5 * armPxK),
         u_haloPx: Math.max(0, AR.halo_px * armPxK), u_halo: armLineHalo,
         u_fadeFloor: clamp(AR.horizon_floor, 0, 1), u_ringCol: armCol, u_emit: armEmit, u_ownGain: ARM_OWN_GAIN,
         u_opacity: armOpacity, u_fadeDeg: AR.horizon_fade_deg, u_full: F, u_scatter: clamp(AR.sky_scatter_day, 0, 1) * aDay,

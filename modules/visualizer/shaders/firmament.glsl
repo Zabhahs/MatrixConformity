@@ -10,8 +10,9 @@
 //                      width however far the sphere is and read as an impossibly distant structure.
 //                      A stroke narrower than u_minPx internal pixels is drawn u_minPx wide and fainter
 //                      in proportion (its coverage), so the thousands of ticks never break into dots.
-//                      Every stroke and orb carries a soft HDR halo u_haloPx wide (its peak u_halo:
-//                      halo_day / halo_night), so at night the gold blooms like a lit cage. The halos
+//                      Every ring carries a soft HDR halo u_haloPx wide (its peak u_halo: halo_day /
+//                      halo_night), a faint glow on the sky; the ticks, glyphs and orbs have none. Away
+//                      from the zenith the air veils it all (u_veil), down to horizon_floor. The halos
 //                      are a pass of their own (u_pass 0) before the cores (u_pass 1): each segment's
 //                      halo is a capsule about it, blended by MAX, so the halos of a ring's segments
 //                      meet seamlessly and the thousands of ticks never pile up into a glare.
@@ -61,6 +62,7 @@ out vec2  v_disc;
 out float v_kind;
 out float v_cov;
 out float v_weight;
+out float v_tick;                        // 1 a degree tick
 out float v_across;                      // stroke: signed internal pixels from the centre line
 out float v_halfCore;                    // stroke: half the core width; disc: the core radius, pixels
 out float v_along;                       // stroke: internal pixels along it from its start
@@ -75,6 +77,7 @@ void main() {
     v_dir = wA.xyz / u_radius;
     v_kind = a_line.z;
     v_weight = a_line.y;
+    v_tick = a_line.w;
     v_disc = a_corner;
     v_cov = 1.0;
     v_across = 0.0;
@@ -124,6 +127,7 @@ in vec2  v_disc;
 in float v_kind;
 in float v_cov;
 in float v_weight;
+in float v_tick;
 in float v_across;
 in float v_halfCore;
 in float v_along;
@@ -144,6 +148,9 @@ uniform float u_minCov;                  // floor on a thin stroke's coverage
 uniform float u_halo;                    // halo_day / halo_night blended: the halo's peak against the core
 uniform float u_haloPx;
 uniform float u_pass;
+uniform float u_veil;                    // zenith_veil x (1 - day): the air veils the dome away from the zenith
+uniform float u_ownAlpha;                // glyph_opacity (1 by day): Astrolog's own colours, quieter
+uniform float u_ownSky;                  // their share drawn toward the sky's hue (0 by day)
 
 void main() {
     // the distance beyond the core, in internal pixels: across a stroke (and past its ends, a
@@ -157,21 +164,34 @@ void main() {
         out_ = max(length(vec2(abs(v_across), past)) - v_halfCore, 0.0);
     }
     if (u_pass > 0.5 && v_kind > 0.5 && r2 > 1.0) discard;
-    // the glyphs' strokes keep a fainter halo, so they stay legible
-    float halo = u_halo * exp(-out_ * out_ / max(0.2 * u_haloPx * u_haloPx, 1e-3)) * (v_colour.a > 0.5 && v_kind < 0.5 ? 0.35 : 1.0);
+    // the halo is the rings' alone: glyphs, orbs and ticks have none
+    bool ownCol = v_colour.a > 0.5;
+    float halo = u_halo * exp(-out_ * out_ / max(0.2 * u_haloPx * u_haloPx, 1e-3)) * (ownCol || v_tick > 0.5 ? 0.0 : 1.0);
     if (u_pass < 0.5 && halo < 0.004) discard;
     float up = clamp(v_dir.y / max(length(v_dir), 1e-4), -1.0, 1.0);
     float alt = degrees(asin(up));
     float fade = mix(u_fadeFloor, 1.0, smoothstep(0.0, max(u_fadeDeg, 1e-3), alt)) * smoothstep(-1.0, 0.0, alt);
+    // the atmospheric veil: away from the zenith the air thickens over the dome, so its lower half
+    // dissolves into the gloam (alpha), its colour drawn toward the sky's (below)
+    float zen = smoothstep(5.0, 80.0, alt);
+    float veil = u_veil * (1.0 - zen);
+    fade *= 1.0 - veil;
+    if (v_tick > 0.5) fade *= fade;                                     // the ticks fade sooner
     fade = mix(fade, 1.0, u_full);
-    // Astrolog's own colours (glyphs, orbs), the darkest (pure blue) lifted a little so they read
-    vec3 own = v_colour.rgb + 0.2 * (1.0 - dot(v_colour.rgb, vec3(0.2126, 0.7152, 0.0722)));
-    vec3 col = v_colour.a > 0.5 ? own * u_ownGain : u_ringCol;
+    vec3 sky = mix(u_skyHorizon, u_skyZenith, smoothstep(-0.02, 0.38, up));
+    const vec3 LUM = vec3(0.2126, 0.7152, 0.0722);
+    // the sky's hue at a given brightness
+    vec3 skyHue = sky / max(dot(sky, LUM), 1e-4);
+    // Astrolog's own colours (glyphs, orbs): the darkest (pure blue) lifted a little so they read,
+    // then drawn toward the sky's hue like the dome itself
+    vec3 own = v_colour.rgb + 0.1 * (1.0 - dot(v_colour.rgb, LUM));
+    own = mix(own, skyHue * dot(own, LUM), u_ownSky);
+    vec3 col = ownCol ? own * u_ownGain : u_ringCol;
     col *= u_emit * v_weight;
     if (v_kind > 0.5) col *= 0.75 + 0.5 * smoothstep(0.45, 0.9, r2);       // an orb: a brighter rim
+    col = mix(col, skyHue * dot(col, LUM), 0.35 * veil);
     // by day the air between: the dome is washed toward a pale, faintly tinted veil of the sky's
     // brightness, so it reads pale rose against the cobalt rather than taking the sky's blue
-    vec3 sky = mix(u_skyHorizon, u_skyZenith, smoothstep(-0.02, 0.38, up));
     float skyB = max(sky.r, max(sky.g, sky.b));
     vec3 hue = col / max(max(col.r, max(col.g, col.b)), 1e-4);
     col = mix(col, skyB * 1.25 * mix(vec3(1.0), hue, 0.35), u_scatter);
@@ -183,7 +203,7 @@ void main() {
         o_colour = vec4(col * h, 0.0);
         return;
     }
-    float a = u_opacity * fade * cov;
+    float a = u_opacity * fade * cov * (ownCol ? u_ownAlpha : 1.0);
     if (a <= 0.002) discard;
     o_colour = vec4(col * a, a);
 }

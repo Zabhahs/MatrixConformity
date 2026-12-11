@@ -239,10 +239,10 @@ TIME_OF_DAY = {  # phase 2 amendment: cobalt day, red-sun amber golden hour, sla
 }
 # Phase 2 (implementation_plan.md, "Contract, phase 2"): the dome of the firmament and the sky bodies.
 ARMILLARY_STYLE = {"view": "dome", "dome_radius": 3000, "colour_day": "#b3261e", "colour_night": "#e8b44a",
-                   "emissive_day": 1.0, "emissive_night": 3.0, "opacity_day": 0.32, "opacity_night": 0.6,
+                   "emissive_day": 1.0, "emissive_night": 3.0, "opacity_day": 0.32, "opacity_night": 0.4,
                    "sky_scatter_day": 0.65, "horizon_fade_deg": 25, "glyph_size_deg": 4, "graha_glyph_size_deg": 2.5,
                    "spin": "sidereal", "breath_hz": 0.08, "breath_depth": 0.12, "tube_sides": 4, "line_width_deg": 0.12,
-                   "minor_width_deg": 0.05, "halo_day": 0.04, "halo_night": 0.6, "full_view_distance": 2.6,
+                   "minor_width_deg": 0.05, "halo_day": 0.04, "halo_night": 0.25, "full_view_distance": 2.6,
                    "full_view_seconds": 2.5}
 SKY_BODIES = {"moon_diameter_deg": 3.0, "eye_moon_diameter_deg": 16, "eye_moon_offset_deg": [-14, 6],
               "eye_moon_colour": "#a8c4e6", "eye_moon_engraving": 0.12, "day_fade": 0.6}

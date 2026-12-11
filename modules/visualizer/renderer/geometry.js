@@ -593,22 +593,26 @@ export function mistCards(count, seed, floorY) {
 // 1 end; or the disc corner), colour (rgb, a = 1 own colour, 0 the ring colour), line (width or disc
 // radius in degrees, glow weight, kind 0 stroke / 1 disc, 0).
 export const STROKE_LAYOUT = [["pos", 3], ["other", 3], ["corner", 2], ["colour", 4], ["line", 4]];
-export const W_MAJOR = 1, W_MINOR = 0.8, W_TICK = 0.7, W_GLYPH = 1.1, W_ORB = 1.3;
+export const W_MAJOR = 1, W_MINOR = 0.8, W_TICK = 0.5, W_GLYPH = 1.1, W_ORB = 0.7;
+// the degree ticks are drawn at this share of their length in the sphere (Astrolog's full-length
+// ticks read as barbed wire across the sky), shortened toward the circle they mark
+export const TICK_SCALE = 0.5;
 
 export class StrokeBuilder {
   constructor() { this.pos = []; this.other = []; this.corner = []; this.colour = []; this.line = []; this.tris = 0; }
 
-  _v(p, o, cx, cy, col, w, weight, kind) {
+  _v(p, o, cx, cy, col, w, weight, kind, tick = 0) {
     this.pos.push(p[0], p[1], p[2]);
     this.other.push(o[0], o[1], o[2]);
     this.corner.push(cx, cy);
     if (col) this.colour.push(col[0], col[1], col[2], 1); else this.colour.push(0, 0, 0, 0);
-    this.line.push(w, weight, kind, 0);
+    this.line.push(w, weight, kind, tick);
   }
 
-  // one straight stroke from a to b; col: linear rgb, or null for the ring colour
-  seg(a, b, widthDeg, col, weight) {
-    const v = (p, o, side, end) => this._v(p, o, side, end, col, widthDeg, weight, 0);
+  // one straight stroke from a to b; col: linear rgb, or null for the ring colour; tick: 1 for a
+  // degree tick (line.w: the dome shader fades the ticks faster than the rings and gives them no halo)
+  seg(a, b, widthDeg, col, weight, tick = 0) {
+    const v = (p, o, side, end) => this._v(p, o, side, end, col, widthDeg, weight, 0, tick);
     v(a, b, -1, 0); v(a, b, 1, 0); v(b, a, 1, 1);
     v(a, b, -1, 0); v(b, a, 1, 1); v(b, a, -1, 1);
     this.tris += 2;
@@ -674,7 +678,9 @@ function sortSegments(V, segs) {
     if (!A || !B) continue;
     const la = len(A), lb = len(B);
     if (la < 0.1 || lb < 0.1) { spokes.push([A, B]); continue; }
-    if (deg.get(s[0]) === 1 || deg.get(s[1]) === 1) { ticks.push([A, B]); continue; }
+    // a tick: [A, B, anchor], anchor the share along A->B of the end on its circle (0.5: crossing it)
+    const fa = deg.get(s[0]) === 1, fb = deg.get(s[1]) === 1;
+    if (fa || fb) { ticks.push([A, B, fa && fb ? 0.5 : fa ? 1 : 0]); continue; }
     const c = cross(A, B);
     const lc = len(c);
     if (lc < 1e-6) continue;
@@ -729,11 +735,11 @@ export function domeStrokes(sphere, cfg = {}) {
         // a stray run of one or two segments is a long tick drawn in pieces, not a circle
         const asTick = !isMain && c.segs.length < 4;
         for (const [ia, ib] of c.segs) {
-          if (asTick) ticks[where].push([V[ia], V[ib]]);
+          if (asTick) ticks[where].push([V[ia], V[ib], 0.5]);
           else add2(where, V[ia], V[ib], isMain ? major : minor, isMain ? W_MAJOR : W_MINOR);
         }
       }
-      for (const [A, B] of sorted.ticks) ticks[where].push([A, B]);
+      for (const t of sorted.ticks) ticks[where].push(t);
     }
     for (const o of Array.isArray(sphere.objects) ? sphere.objects : []) {
       if (!o || !Array.isArray(o.pos) || o.pos.length !== 3) continue;
@@ -748,14 +754,14 @@ export function domeStrokes(sphere, cfg = {}) {
       const pts = circlePts(n, 1);
       for (let i = 0; i < pts.length; i++) add2("fixed", pts[i], pts[(i + 1) % pts.length], major, W_MAJOR);
     }
-    for (const t of circleTicks([0, 1, 0], north)) ticks.fixed.push(t);
+    for (const t of circleTicks([0, 1, 0], north)) ticks.fixed.push([t[0], t[1], 0.5]);
   }
   if (!haveEcliptic) {
     const n = ecl || (cfg.eclipticPole ? norm(cfg.eclipticPole) : null);
     if (n) {
       const pts = circlePts(n, 1);
       for (let i = 0; i < pts.length; i++) add2("celestial", pts[i], pts[(i + 1) % pts.length], major, W_MAJOR);
-      for (const t of circleTicks(n)) ticks.celestial.push(t);
+      for (const t of circleTicks(n)) ticks.celestial.push([t[0], t[1], 0.5]);
     }
   }
   // the celestial equator, about the pole
@@ -774,10 +780,13 @@ export function domeStrokes(sphere, cfg = {}) {
   for (const where of ["fixed", "celestial"]) {
     const b = where === "fixed" ? fixedB : celB;
     for (const [a, c, w, weight] of lines[where]) { b.seg(a, c, w, null, weight); pick[where].push([a, c, w]); }
-    ticks[where].forEach(([a, c], i) => {
+    ticks[where].forEach(([a, c, k], i) => {
       if (i % keepEvery) return;
-      b.seg(a, c, minor, null, W_TICK);
-      pick[where].push([a, c, minor]);
+      // shortened toward the circle: the anchor point stays, both ends close in on it
+      const m = add(scale(a, 1 - k), scale(c, k));
+      const a2 = norm(add(m, scale(sub(a, m), TICK_SCALE))), c2 = norm(add(m, scale(sub(c, m), TICK_SCALE)));
+      b.seg(a2, c2, minor, null, W_TICK, 1);
+      pick[where].push([a2, c2, minor]);
     });
   }
   return { fixed: fixedB.build(), celestial: celB.build(), pick, orbs, tris: fixedB.tris + celB.tris };
