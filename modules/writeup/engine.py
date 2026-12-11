@@ -20,7 +20,7 @@ from . import source
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATES_DIR = os.path.join(HERE, "templates")
 INSIGHTS_TOP = 6          # insights listed in the "What the insights point to" section
-INSIGHTS_SECTION = {"id": "insights", "title": "What the insights point to", "order": 11}
+INSIGHTS_SECTION = {"id": "insights", "title": "What the insights point to", "order": 12}
 
 
 def load_templates(templates_dir=TEMPLATES_DIR):

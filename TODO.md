@@ -150,23 +150,41 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
 
 - [ ] **The Hod analyser** (`intake.*` and `intake.content.*`, architecture council §5).
 - [ ] **Instrument item banks** without wordings in the repository: AACS, PAI-BOR.
-- [ ] **Babylonian sky backup for Jyotish** (owner, 2026-12-10; expected to take several turns).
-  When the Jyotish inputs are missing or incomplete, use the in-repo Astrolog engine
-  (`modules/astrofait`) to produce a real, tradition-grounded Babylonian reading that stands in for
-  Jyotish until the subject submits accurate birth data. The owner's model is the Chaldean
-  practice behind the warning to Alexander before he entered Babylon: Belephantes and the
-  Chaldeans (Diodorus 17.112; Arrian, *Anabasis* 7.16–18; Plutarch, *Alexander* 73–75), with
-  Calanus's foretelling (Arrian 7.18; Plutarch 69) set beside it. Calanus was an Indian ascetic,
-  not a Chaldean, so his tradition needs separate sourcing.
-  - Research: the sources for the Alexander episode; Babylonian celestial divination (Enūma Anu
-    Enlil omens, the Astronomical Diaries, the eclipse and substitute-king rites of 323 BCE); and
-    the Babylonian nativity horoscopes (from about 410 BCE), which read planets by sign on the birth
-    date and need no birth time or place.
-  - Design: what the engine computes from what the subject has given (date only; date and place;
-    date, time and place), using sidereal Babylonian sign boundaries and the period's methods; which
-    profile keys it fills, with their station (Chokhmah) and lower confidence; how the skybox,
-    familiar and insights use it; and how a later Jyotish reading replaces it.
-  - Build and test it in `modules/`, with CI.
+- [x] **Babylonian sky backup for Jyotish** (owner, 2026-12-10). Built: `modules/babylonian/`
+  (engine and driver), `babylonian.*` at Chokhmah (schema, registry, gather), the server's
+  Babylonian reading on every birth (beside Jyotish when time and place are given), the Babylonian
+  skybox and familiar tier, the armillary's Babylonian mode (`modules/visualizer/astrofait/sphere.py`),
+  insights and write-up. The owner's ruling (D7): the reading complements Jyotish, it does not
+  replace it; where only one reading can be shown, the one with the higher fidelity leads. Research:
+  `docs/research/babylonian-sky/`; plan and decisions D1-D7: `implementation_plan.md`; module doc:
+  `docs/modules/babylonian.md`. Still open:
+  - [x] Heliacal events come from the Swiss Ephemeris `swehel` module (`swe_heliacal_ut`, SE
+    2.10.03, `modules/astrofait/swehel.cpp`; D2), in place of the earlier arcus-visionis rule, so
+    the Ptolemaic arcus visionis values no longer need checking against the *Almagest*. The Moon's
+    crescent stays on Yallop's criterion (docs/modules/babylonian.md, Visibility).
+  - [ ] SAA 8 / SAA 10 omen wording (incl. the EAE 20 Jupiter-in-eclipse line) was from search
+    extracts. Now checked on ORACC (docs/research/babylonian-sky/alexander.md §4, §8): SAA 8 373,
+    459, 370 and SAA 10 352 verified; the Jupiter line replaced by its attested wording (SAA 10 90
+    r 10'–11', also SAA 8 300, 535, 316); the watch scheme corrected (morning = Elam). Still open,
+    none found stated in SAA 8 / SAA 10: months I, VII, VIII, IX and XII of the month scheme (II,
+    III, IV, V, VI, X and XI are attested and agree), the 13th-day and middle-watch assignments,
+    and the tablet number EAE 20. The next source to check is Rochberg-Halton's ABCD (EAE 15–22).
+  - [x] Owner review of the `proposed` choices: sign colours, the familiar creatures for seven
+    signs, the date-only frame, the confidence values (0.35 / 0.45 / 0.55). Delegated by the
+    owner and ruled by the Babylonian council: `docs/audit/babylonian-council/resolution.md`
+    (sign colours by land; GreatOne fish, the other six kept; the unrouted Babylonian familiar;
+    the date frame; confidence 0.40 / 0.45 / 0.55; date-only precision as a window range).
+  - [ ] Fantastic forms per sign (council 2e), and the swallow-fish for Tails, wait for creature
+    geometry (resolution §3).
+  - [ ] M's observations (resolution §3): coverage counts date, place and time as equal thirds,
+    though the lower levels hold 77 % and 79 % of the full reading's content; date + zone + time
+    without a place is labelled the date level; the Babylonian retake count is fixed at 1; the
+    server names Jyotish as the leading chart when both run, while the scene follows fidelity.
+  - [ ] The sign-by-sign stone and wood lists (Heeßel 2005; the tabular part of VAT 7847 +
+    AO 6448), the one possible cuneiform route to sign colours, not yet read (resolution §3).
+  - [ ] Visibility beyond ±60° latitude is computed at Babylon (`swe_heliacal_ut`'s range); not put
+    to the council (resolution §3).
+  - [ ] The Docker image builds neither ephemeris driver (as before for Jyotish).
 
 ## 7. Future
 

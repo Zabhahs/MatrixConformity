@@ -14,15 +14,16 @@ Files: [`modules/visualizer/astrofait/`](../../modules/visualizer/astrofait/)
 | File | What it is |
 |---|---|
 | `build.sh` | builds the headless Astrolog from `modules/astrofait` (or a path given as the first argument) into `build/astrolog` (or a directory given as the second); used by the server's setups and by `render.sh` |
-| `sphere.py` | the per-subject chart sphere: runs that Astrolog for one birth and converts the wireframe; cached per birth; what the server puts in `scene.armillary` (section 5) |
-| `render.sh` | builds a headless Astrolog into a work directory and renders every chart below; converts BMP to PNG, and the sphere to JSON with `sphere.py` |
+| `chart_sphere.py` | the per-subject chart sphere: runs that Astrolog for one birth and converts the wireframe; cached per birth; what the server puts in `scene.armillary` (section 5) |
+| `sphere.py` | route (c): sphere JSON straight from an engine JSON (Babylonian or Jyotish; full, place or date frame), for `armillary.html` (section 5.1) |
+| `render.sh` | builds a headless Astrolog into a work directory and renders every chart below; converts BMP to PNG, and the sphere to JSON with `chart_sphere.py`; `--babylonian` renders the Babylonian reference (section 5.1) |
 | `glyphs.py` | reads Astrolog's turtle glyphs (`szDrawSign*`, `szDrawObjectDef*` in `modules/astrofait/xdata.cpp`) with `DrawTurtle`'s rules into polylines, and the sign colours; writes `glyphs.json` (section 6) |
-| `glyphs.json` | the 12 sign glyphs, the 11 sphere objects' glyphs and the sign colours, committed; `sphere.py` attaches it to every sphere as `glyphs` |
-| `dw2json.py` | converts a `-XX -X3` Daedalus wireframe of the chart sphere into a JSON line set in the visualizer's frame (library for `sphere.py`, and a command) |
-| `sphere.sample.json` | `sphere.py`'s output for the example chart (350 KB, 8 KB of it the glyphs); attached as the armillary of the sample scene `renderer/scenes/sample_full.scene.json` |
-| `tests/test_sphere.py` | time conversion, arguments, cache and failure handling; with the build, real Astrolog runs (the example chart must equal `sphere.sample.json`) |
+| `glyphs.json` | the 12 sign glyphs, the 11 sphere objects' glyphs and the sign colours, committed; `chart_sphere.py` attaches it to every sphere as `glyphs` |
+| `dw2json.py` | converts a `-XX -X3` Daedalus wireframe of the chart sphere into a JSON line set in the visualizer's frame (library for `chart_sphere.py`, and a command) |
+| `sphere.sample.json` | `chart_sphere.py`'s output for the example chart (350 KB, 8 KB of it the glyphs); attached as the armillary of the sample scene `renderer/scenes/sample_full.scene.json` |
+| `tests/test_chart_sphere.py` | time conversion, arguments, cache and failure handling; with the build, real Astrolog runs (the example chart must equal `sphere.sample.json`) |
 | `tests/test_glyphs.py` | `DrawTurtle`'s rules, the table reader, glyphs traced by hand from Astrolog's strings, the sign colours, `glyphs.json` up to date, the command |
-| `armillary.html` | standalone WebGL2 page: the sphere as a line armillary around a placeholder soul (the first prototype) |
+| `armillary.html` | standalone WebGL2 page: the sphere as a line armillary around a placeholder soul (the first prototype; also the Babylonian mode, section 5.1) |
 | `armillary.png` | headless Chromium screenshot of that page |
 | `renders/*.png` | the Astrolog renders listed in section 3 |
 
@@ -164,9 +165,10 @@ every object's longitude and latitude back out of it (`--lon` takes the engine's
 
 (Engine values to four decimals where the docs give them, otherwise from the printed sign
 positions to the minute.) The wireframe's integer grid (radius 2,860 units) limits it to about
-0.02°; within that the geometry is the engine's. `sphere.py` fits and checks with Astrolog's own
+0.02°; within that the geometry is the engine's. `chart_sphere.py` checks with Astrolog's own
 longitudes of the same chart instead (its text chart with `-sd =b0`, to 1e-7°), so production needs
-no engine run; the fitted frame agrees with the one above to 1e-6.
+no engine run; the ecliptic is fitted from the drawn ecliptic circle (section 5.1) and agrees with
+the frame above within 0.01°.
 
 Two facts the sphere shows that the skybox design does not use:
 
@@ -287,7 +289,7 @@ that owns the widget.
 | Use | Route | Why |
 |---|---|---|
 | Skybox | (c), with (a) as the reference oracle | skybox.md is already a complete design driven by the engine JSON; Astrolog adds the true ecliptic frame (RAMC) and graha latitudes, which the engine can print, and the `-XX -X3` wireframe serves as a test fixture for the JS sky's positions (section 3.1) |
-| Global container (the armillary) | (a), in production: `sphere.py` on the server, `-XX -X3` → `dw2json.convert()` → `scene.armillary` → the renderer's tubes | a one-off per birth chart, cached; the armillary is static for a natal chart, and the sidereal turn is a rigid rotation about the pole, so nothing has to be recomputed while it animates |
+| Global container (the armillary) | (a), in production: `chart_sphere.py` on the server, `-XX -X3` → `dw2json.convert()` → `scene.armillary` → the renderer's tubes | a one-off per birth chart, cached; the armillary is static for a natal chart, and the sidereal turn is a rigid rotation about the pole, so nothing has to be recomputed while it animates |
 | Explain view | (c): an SVG South/North Indian chart | Jyotish-native, tiny, interactive, in the project's colours; Astrolog's `-XJ` render is the reference for the layout |
 | Phone widget | (a): server-rendered PNG on a timeline | widgets show images; the server keeps Astrolog and the ephemeris off the phone; the Astrolog look (sphere or Indian chart) is what the widget would show |
 
@@ -302,8 +304,8 @@ house circles red by day and gold by night, the glyphs in Astrolog's colours; by
 daylight Moon, at night glowing over the stars (style.md 7.1-7.2).
 
 **Pipeline.** `GET /api/me/scene` (server/examrunner/app.py) reads the account's birth record and
-calls `sphere.for_birth()`, then hands the result to the resolver (`resolve(..., armillary=...)`),
-which puts it in the scene as `scene.armillary`. `sphere.py`:
+calls `chart_sphere.for_birth()`, then hands the result to the resolver (`resolve(..., armillary=...)`),
+which puts it in the scene as `scene.armillary`. `chart_sphere.py`:
 
 1. converts the birth to UTC (the record's `utc` when present, else the local date and time at the
    IANA zone or fixed offset); no birth time gives no sphere;
@@ -317,9 +319,10 @@ which puts it in the scene as `scene.armillary`. `sphere.py`:
    is given in UTC with daylight 0 and zone 0, so Astrolog's own zone and daylight defaults never
    enter;
 4. converts the wireframe with `dw2json.convert()` (objects named Sun … Ketu, Asc, MC; the
-   ecliptic fitted from the Asc and the Sun; the celestial pole from the latitude), attaches
-   `glyphs.json` as `glyphs` (section 6), and writes the cache file atomically. The format version
-   in the cache key is 2 since the glyphs: spheres cached before them are computed again.
+   ecliptic fitted from the drawn ecliptic circle, section 5.1, with Astrolog's longitudes as the
+   check; the celestial pole from the latitude), attaches `glyphs.json` as `glyphs` (section 6), and
+   writes the cache file atomically. The format version in the cache key is 3 (2: the glyphs; 3: the
+   ecliptic fitted from the zodiac circle): spheres cached before are computed again.
 
 A computation takes about 0.1 s (two Astrolog runs of about 5-10 ms each, the rest the conversion); a
 cached sphere is one file read.
@@ -331,14 +334,14 @@ equator and ecliptic rings from `sky.frame` and `sky.band`.
 **Build and configuration.** `build.sh` compiles the headless binary from `modules/astrofait`
 (about 5 s). `server/run.sh` builds it when missing and sets `MC_ASTROLOG`;
 `.devcontainer/post-create.sh` builds it and runs a smoke sphere; the server image builds it in its
-own Docker stage (`/app/bin/astrolog`); CI builds it and runs `tests/test_sphere.py` and the
+own Docker stage (`/app/bin/astrolog`); CI builds it and runs `tests/test_chart_sphere.py` and the
 server's scene tests against it. Settings: `MC_ASTROLOG` (the binary; unset: no sphere),
 `MC_ASTROLOG_EPHE` (default `modules/astrofait`), `MC_SPHERE_CACHE` (default `<data dir>/spheres`).
 
 From `modules/`, for one birth:
 
 ```
-python -m visualizer.astrofait.sphere --date 1990-01-01 --time 12:00 --tz America/Los_Angeles \
+python -m visualizer.astrofait.chart_sphere --date 1990-01-01 --time 12:00 --tz America/Los_Angeles \
     --lat 47.6 --lon -122.3 -o sphere.json
 ```
 
@@ -355,7 +358,8 @@ spokes (from the centre), object markers (12-segment octahedra, `xdevice.cpp:165
 (between markers), and glyph strokes (grouped into labels by drawing order: 24 sign labels, 24
 house labels, 6 direction letters). Converts to the visualizer's frame (skybox.md section 3: +y up,
 east −z, south +x, unit radius), turns the sphere about +y so the Ascendant sits exactly at east,
-fits the ecliptic plane from points that lie on it by definition (Asc, Sun, nodes), tags each
+fits the ecliptic plane from the ecliptic circle itself (without it, from points that lie on it by
+definition: Asc, Sun, nodes), tags each
 ecliptic segment with its sign, checks every object's longitude, and writes the celestial pole for
 the diurnal turn.
 
@@ -404,12 +408,205 @@ horizon in a 60° arc from Mars (Vrischika) through Surya, Shani, Budha, Shukra 
 Kumbha, because the ecliptic is only 19.5° high at noon in a Seattle winter; Guru and Ketu are
 below the northern horizon. The Meena lagna glows behind the soul at the east point.
 
+The page no longer hard-codes this chart: the lagna's longitude and sign come from the data
+(`lagna` from `sphere.py`, else the Asc entry of `longitude_check`, else the Asc marker read against
+the ecliptic), the HUD is built from the data, groups the page does not know are drawn in a default
+style instead of throwing, and the horizon, prime vertical, meridian, houses, spokes and compass
+letters stay fixed while `d` turns the sky (dimming follows the turned position).
+
+### 5.1 Babylonian mode (`sphere.py`, route (c))
+
+Phase 5 of [`implementation_plan.md`](../../implementation_plan.md). The Babylonian engine
+(`modules/babylonian`) gives a reading for every birth, beside Jyotish when the time and place are
+known (the two complement each other, D7), and the armillary is built straight from its JSON by
+`sphere.py` (route (c), section 4.3) for every input level; Astrolog stays the oracle. `sphere.py` reads the Jyotish engine JSON as well. The study behind it, with the
+prototype it grew from, is
+[`docs/research/babylonian-sky/armillary.md`](../research/babylonian-sky/armillary.md).
+
+| File (`modules/visualizer/astrofait/`) | What it is |
+|---|---|
+| `sphere.py` | engine JSON → sphere JSON, either tradition, any frame; standard library only |
+| `armillary.babylonian.{full,place,date}.json` | its output for the 1990 example at the three input levels |
+| `samples_input/bab_{full,place,date}.engine.json` | the inputs: contract-shaped engine JSON (plan section 4.2); see their `_about` |
+| `samples_input/bab_full.astrolog_ref.json` | Astrolog's object and star positions for the full chart (`render.sh --babylonian`), the test reference |
+| `test_sphere.py` | unittest, standard library: `python3 -m unittest test_sphere -v` in this folder |
+| `headless_check.cjs` | Playwright: every sample, and the Jyotish and Babylonian spheres together, load with no page errors; writes the screenshots below |
+
+**Pipeline.**
+
+```
+python3 -m babylonian chart --date 1990-01-01 [--tz …] [--lat … --lon …] [--time …] --out chart.json
+python3 sphere.py chart.json sphere.json            # or a Jyotish engine JSON (jyotish.py --out)
+armillary.html?src=sphere.json
+armillary.html?src=jyotish_sphere.json,babylonian_sphere.json   # both readings of one birth; t switches
+```
+
+The input is told apart by its `tradition` field (`"babylonian"`; absent means Jyotish). The sample
+inputs were made with the engine's driver `modules/babylonian/build/drv_bab` (mode 38, Britton)
+and its data files, before the engine's Python command existed; their `_about` says how.
+
+**Frames** (all in the visualizer frame: unit sphere, +y up, east −z, south +x).
+
+| `frame_known` | Input | How the sphere is placed |
+|---|---|---|
+| `full` | date, time, place | the true horizon frame from the engine's RAMC, latitude and obliquity: each point (λ + ayanamsa, β) → right ascension and declination → altitude and azimuth (the formula of `jyotish.py` `horizon()`), mapped to x = −cos alt cos az, y = sin alt, z = −cos alt sin az. Babylonian: no turn, so N, E, S and W are true. Jyotish: turned about +y so the lagna is due east (`align_yaw_deg`), as `dw2json.py` does, which keeps the existing look. |
+| `place` | date, place | the same, at the conventional local-noon RAMC the engine gives (`frame.conventional` true). The page turns the sky from the start, since the hour is not known. |
+| `date` | date only | the zodiac laid flat: the ecliptic north pole is +y and the Sun's longitude is at the east point (−z), behind the soul. No horizon and no diurnal turn; the celestial pole is given only to draw the equator and the Paths. The frame is kept as ruled by the Babylonian council (`docs/audit/babylonian-council/resolution.md` §2.3), still marked `conventional`. |
+
+The ecliptic basis `{pole, lon0, lon90}` is computed for the frame, then every point uses the page's
+own `eclPoint` formula. The north celestial pole is the ecliptic point (90 − ayanamsa, 90 − ε), the
+equator is spanned by the points at right ascension 0 and 90 (sidereal longitudes −ayanamsa and
+90 − ayanamsa).
+
+**Groups.** Babylonian: `equator`, `path_anu_enlil` and `path_anu_ea` (declination ±17°, small
+circles about the celestial pole), `zodiac` (1° segments tagged with their sign, Astrolog's 1/5/10°
+ticks, a ±12° tick at each sign boundary), and `horizon` and `spokes` only when the place is known.
+Jyotish: `horizon`, `prime_vertical`, `meridian_houses` (the meridian and the twelve whole-sign
+house wedges, half circles from the north point through each cusp to the south point), `zodiac`
+with Astrolog's full sign wedges, and `spokes`.
+
+**JSON.** The fields the page already read are kept (`vertices`, `groups`, `objects[].pos`,
+`ecliptic`, `labels`, `colours`, `celestial_pole`, `align_yaw_deg`); added:
+
+```
+tradition        "babylonian" | "jyotish"
+frame_known      "full" | "place" | "date";  conventional  true for place and date
+sid_mode, zodiac_name, ayanamsa_deg, obliquity_deg
+chart            name, date, time, tz, lat, lon (Babylonian) / local, utc, lat, lon (Jyotish), for the HUD
+objects[]        + lon, lat, sign (0-11), deg_in_sign, sign_uncertain;
+                   Babylonian: god, writing (as in the horoscopes), sign_key, akkadian, signs, lon_range, retro
+                   Jyotish: sign_name, nakshatra, pada, retro; Rahu, Ketu, Asc, MC as in sphere.sample.json
+moon_range       {lon_lo, lon_hi, span_deg, signs, sign_uncertain, lat, arc: [[x, y, z] ...]}
+                 null when the time (so the Moon's position) is known
+normal_stars[]   {id, name, gloss, lon, lat, mag, sign, pos}
+paths            {enlil: [17, 90], anu: [-17, 17], ea: [-90, -17], approximate: true, note}
+sign_names[]     {key, akk, gloss} x 12, from modules/babylonian/data/signs.json (`akkadian`, and
+                 `translation` without "The" or a parenthesis); a copy in sphere.py when it is absent;
+                 Babylonian: + land, colour, label_colour from maps/skybox.json tables.babylonian_signs
+                 (the skybox's table; a copy in sphere.py, BAB_LANDS, when it is absent)
+labels[]         sign (Akkadian, with gloss), direction (only with a horizon), path
+lagna            {lon, name} (Jyotish);  sun_altitude_deg, ramc_deg, lat (when there is a horizon)
+```
+
+**Both readings on one page.** `?src=` takes a comma-separated list of sphere files of one birth,
+the leading reading (the higher fidelity; Jyotish with full data) first: the page loads them all,
+shows the first, and `t` steps through them; the HUD names each reading and marks the one shown.
+`headless_check.cjs` loads `sphere.sample.json,armillary.babylonian.full.json` and presses `t`.
+
+**Page in Babylonian mode** (`armillary.html`, chosen by the data alone; `?src=` picks the file and
+the default is still `sphere.sample.json`):
+
+- the twelve signs labelled with their Akkadian name and gloss, e.g. "MUL.MUL · Stars", in their land's
+  label tint;
+- the bodies labelled with their gods (Sîn, Šamaš, Marduk, Ištar, Nabû, Ninurta, Nergal), with "?"
+  when the sign is uncertain; no nakshatra ticks, house wedges, lagna glow or MC; the ±8° band is kept;
+- the Moon's range as an arc with end ticks, labelled "Sîn's range" ("?" when it spans two signs);
+  the Moon's disc and halo at opacity 0.45 when its sign is uncertain;
+- the Normal Stars as small points, their names on hover;
+- the equator always, the Paths of Enlil, Anu and Ea with `p`;
+- dimming below the horizon only where there is one; the ground dusk blue while the Sun is up,
+  night dark once it is 12° down, blended through twilight and following the turning sky; a neutral
+  dark ground for the date frame;
+- the diurnal turn on from the start for `place`, unavailable for `date`;
+- the default pitch 0.45 rad in the `date` frame, so the flat ring opens to an ellipse and the bodies
+  near the Sun clear the soul (0.22 in the `place` and `full` frames);
+- the hover: at the `date` and `place` levels each body's range over the window the birth can fall
+  in (`objects[].lon_range`), in whole degrees ("12° to 14° PA.BIL.SAG (Pabilsag) over the possible
+  birth window"); at `full`, degree and minute;
+- the HUD built from the data: chart, zodiac and mode, frame ("date only: the zodiac laid flat
+  (ecliptic pole up), Šamaš (the Sun) at the east point; no horizon, no hour, no place"), and the
+  Moon's range in whole degrees.
+
+The pitch, the Moon's opacity, the HUD wording and the hover ranges are the Babylonian council's
+rulings (`docs/audit/babylonian-council/resolution.md` §2.3).
+
+| Key | Action |
+|---|---|
+| `d` | diurnal turn (on by default for `place`; not available for `date`) |
+| `p` | Paths of Enlil, Anu and Ea (approximate declination bands) |
+| `n` | labels for all Normal Stars (hover shows one) |
+| `a` | Astrolog's colours |
+| `h`, `x` | house lines, aspect lines (Jyotish) |
+| `t` | the next reading, when `?src=` lists several |
+| drag, wheel, hover | orbit, zoom, details of a body or star |
+
+Colours: Mars red (MUL ŠI.PA / Makrû "red star") and Jupiter white (MUL.BABBAR "the White Star"),
+from [`horoscopes.md`](../research/babylonian-sky/horoscopes.md) section 4; the research gives no
+colour for the other bodies, which keep the graha colours by planet, and none for the signs. The signs
+take the colour of their land in the Enūma Anu Enlil month-to-land scheme, in groups of three (Akkad
+HiredMan, Lion, Pabilsag `#d9a441`; Elam Stars, Furrow, GoatFish `#6a90d4`; Amurru Twins, Scales,
+GreatOne `#e3d6b8`; Subartu Crab, Scorpion, Tails `#b9714f`), with lighter label tints (`#e2bb70`,
+`#8facdf`, `#eae0ca`, `#ca947b`), ruled by the Babylonian council (`docs/audit/babylonian-council/resolution.md`
+§2.1). The page reads them from `sign_names[]`, so the skybox and the armillary share one table.
+
+**`dw2json.py` changes** (the study's list, section 3.4):
+
+- the sphere radius is the median point length of the first sphere part in the file (the horizon
+  when drawn), so a wireframe without a horizon (`-YRZ 1 1 1 1 -XC`, `-YXe`) no longer raises
+  `IndexError`;
+- horizon, spokes, prime vertical, house labels and direction letters are optional;
+- the extra stars of `-XU` (three-segment `WireSpot` dots) are kept as `stars` and named from
+  `--stars`; Astrolog draws them in byte order of their Bayer ids (the Swiss Ephemeris numbers its
+  stars by sorted search key, `sweph.cpp:6395`);
+- the ecliptic is fitted from the ecliptic circle itself (`fitted_from: "zodiac circle"`); `--lon`
+  is now only the check;
+- `--tradition babylonian` gives Akkadian sign names, never turns the sphere and writes
+  `tradition`, `frame_known` and the object longitudes; `--ayanamsa` with `--obliquity` places the
+  celestial pole from the ecliptic (for `-YXe` frames).
+
+On the existing pipeline the output is unchanged except for the ecliptic fit: vertices, segments,
+objects, labels and the celestial pole are identical to `sphere.sample.json`; the fitted ecliptic
+moves by under 0.01° and 3 of 3,216 zodiac segments at sign boundaries change their sign tag.
+`sphere.sample.json` is `chart_sphere.py`'s output with this converter, so it has the zodiac-circle
+fit; it also carries `glyphs` (section 6), which `dw2json.py` alone does not write and the check
+leaves aside.
+
+**`render.sh --babylonian`** renders the same birth with `-s 0.124546` (Britton on Astrolog's
+Fagan/Bradley base), the seven bodies and no nodes, the Normal Stars with `-XU -YRU0 "<list>"`, and
+converts `sphere_bab.dw` with `dw2json.py --tradition babylonian`; no longitudes are given. It also
+writes `sphere_bab.ref.json`, kept as `samples_input/bab_full.astrolog_ref.json`. Without the flag
+the script does what it did.
+
+**Checks** (`test_sphere.py`, 14 tests, one of them run only with `DW2JSON_SPHERE_ASC_DW` set to
+`render.sh`'s `out/sphere_asc.dw`):
+
+| Check | Result |
+|---|---|
+| Jyotish: `sphere.py` from the engine JSON (stub driver) against `sphere.sample.json`, same frame (lagna due east) | every object within 0.027° (Rahu; Moon 0.025°), yaw −10.621° against −10.62° |
+| Babylonian full against Astrolog's wireframe (`render.sh --babylonian`) | bodies within 0.023° (Moon; Jupiter 0.022°), the 31 Normal Stars Astrolog has within 0.05°, ecliptic pole within 0.03° |
+| date frame | ecliptic pole +y, Sun at −z, no horizon, celestial pole ε from +y; Moon range 294.3°–322.4°, signs Goat-fish and Great One, the Moon the only body with `sign_uncertain` |
+| place frame | `conventional`, the Sun where the horizon formula puts it for the engine's RAMC; Moon range in one sign (Great One) |
+| all outputs | longitudes read back from the positions within 0.01°; the committed samples equal `sphere.py`'s output |
+| sign colours | `sign_names[]` carry each sign's land, colour and label tint from `maps/skybox.json`, equal to the council's `rulings.json` |
+| `dw2json.py` | a synthetic wireframe with no horizon converts (the old converter raised `IndexError`), stars named and placed; the existing pipeline still gives `sphere.sample.json` as above |
+
+`node headless_check.cjs` (Playwright and its Chromium; the folder is served with
+`python3 -m http.server` on a free port) loads the page with the default data and with each
+Babylonian sample, waits for `window.__ready`, fails on any page error, console error or failed
+request, checks the council's view (pitch 0.45 and the HUD wording in the `date` frame; hover ranges in
+whole degrees at `date` and `place`, degree and minute at `full`), and writes the screenshots at 1280x800:
+
+![Babylonian armillary, date only](../../modules/visualizer/astrofait/armillary.babylonian.date.png)
+
+Date only (above): the zodiac laid flat, seen from behind the soul at pitch 0.45, Šamaš at the east
+point, the gods along the ring, Sîn faint with "?" and its 28° range across the Goat-fish and the
+Great One, the signs in their lands' colours, the Paths as two ellipses about the equator. Also
+[`armillary.babylonian.place.png`](../../modules/visualizer/astrofait/armillary.babylonian.place.png)
+(the noon sky, turning) and
+[`armillary.babylonian.full.png`](../../modules/visualizer/astrofait/armillary.babylonian.full.png)
+(the true horizon: Šamaš 19.4° up in the south, Marduk below the northern horizon).
+
+Limits: the Paths as ±17° declination bands are the scholarly approximation (MUL.APIN defines them
+by rising points on the horizon); the noon of the `place` frame and the east-point Sun of the
+`date` frame are layout conventions, not observed sky; with all 32 star labels on (`n`) the view is
+crowded, so they are off by default.
+
 ## 6. Astrolog's glyphs: `scene.armillary.glyphs`
 
 The dome carries Astrolog's own glyphs, not a font: the 12 sign glyphs ride the ecliptic and the
 graha glyphs sit at their chart places, drawn by the renderer as thin lit tubes
 (`style.armillary.glyph_size_deg` 4, `graha_glyph_size_deg` 2.5). `glyphs.py` reads them from
-Astrolog's source and `glyphs.json` keeps the result; `sphere.py` attaches it to every sphere.
+Astrolog's source and `glyphs.json` keeps the result; `chart_sphere.py` attaches it to every sphere.
 
 **Source.** Astrolog draws every glyph with a turtle string (`modules/astrofait/xdata.cpp`):
 `szDrawSign` and the hi-res `szDrawSign2` for the signs, `szDrawObjectDef` and the hi-res
@@ -477,7 +674,7 @@ python -m visualizer.astrofait.glyphs --svg sheet.svg  # also a contact sheet of
 ```
 
 `--src` reads another Astrolog source directory; `-o -` writes to stdout. After `glyphs.json`
-changes, regenerate `sphere.sample.json` (`render.sh`, or `sphere.py` for the example chart) and the
+changes, regenerate `sphere.sample.json` (`render.sh`, or `chart_sphere.py` for the example chart) and the
 sample scenes.
 
 ## 7. Assessment: does a global container add something the skybox does not?

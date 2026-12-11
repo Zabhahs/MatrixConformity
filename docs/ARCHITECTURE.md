@@ -21,6 +21,7 @@ locally as of 2026-12-10.
 | Consistency checker | Da'at | `modules/consistency/` | Code, tested: 70 tests in CI. Registries are data; the overlap and decisions councils' rulings are applied. |
 | Fidelity metric | Da'at | `modules/visualizer/resolver/fidelity.py`, `maps/clarity.json` | Code, tested: computed by the resolver (resolver tests in CI). Formula proposed. |
 | Jyotish engine | Chokhmah | `modules/jyotish/` | Code, tested: 12 tests in CI on the stub driver (recorded output of a real build). A real build uses the AstroFAIT source and ephemeris kept as a system module in `modules/astrofait/`. |
+| Babylonian sky backup | Chokhmah | `modules/babylonian/` | Code, tested in CI on a stub driver (recorded output of a real build): the Babylonian nativity reading from date only, date and place, or full data (Britton zodiac, Normal Stars, eclipses with their lands, crescent months, verbatim omens). Runs on every birth and complements Jyotish: both readings are gathered; where only one can be shown (sky, familiar) the one with the higher fidelity leads. Details: [`modules/babylonian.md`](modules/babylonian.md). |
 | PAS scorer (Wechsler, PASQ, PASQ supplements) | Binah | `modules/pas/` | Code, tested: 48 tests in CI. PASQ key probed against PASF. |
 | QCAE scorer | Chesed | `modules/qcae/` | Code, tested: 24 tests in CI. |
 | RAADS-R scorer | Gevurah | `modules/raadsr/` | Code, tested: 35 tests in CI. |
@@ -33,10 +34,10 @@ locally as of 2026-12-10.
 | Tiferet relay, Yesod gather, provenance | Tiferet, Yesod | `modules/descent/` | Code, tested: 19 tests in CI, plus a gather of the full sample. |
 | Tree of Life structure | all | `modules/structure/tree.json`, `audit.py` | `tree.json` is data; `audit.py` is code, run in CI with 17 tests. |
 | Symbol lexicon | the letters | `modules/symbols/` | Data. |
-| Visualizer resolver | Malkhut | `modules/visualizer/resolver/` | Code, tested: 32 tests in CI, plus both samples resolved to a valid `scene.json`. |
+| Visualizer resolver | Malkhut | `modules/visualizer/resolver/` | Code, tested: 52 tests in CI, plus the four samples resolved to a valid `scene.json`. |
 | WebGL renderer | Malkhut | `modules/visualizer/renderer/` | Code, not tested in CI: `headless_check.cjs` renders both sample scenes in headless Chromium by hand. |
 | Visualizer maps, schemas, samples, shaders | Malkhut | `modules/visualizer/{maps,schema,samples,shaders}/` | Data / spec. CI validates the samples against the profile schema; the renderer compiles the shaders. |
-| AstroFAIT armillary (chart sphere per subject) | Malkhut (surround) | `modules/visualizer/astrofait/` | Code, tested: CI builds the headless Astrolog (`build.sh`) and runs 42 tests (the sphere and Astrolog's glyphs) against it; the server computes each subject's sphere, with Astrolog's own sign and graha glyphs (`glyphs.py`, `glyphs.json`), into `scene.armillary`, cached per birth. `render.sh` and `armillary.html` remain the catalogue renders and the first prototype page. |
+| AstroFAIT armillary (chart sphere per subject) | Malkhut (surround) | `modules/visualizer/astrofait/` | Code, tested: CI builds the headless Astrolog (`build.sh`) and runs 42 tests (the sphere and Astrolog's glyphs) against it; the server computes each subject's sphere, with Astrolog's own sign and graha glyphs (`glyphs.py`, `glyphs.json`), into `scene.armillary`, cached per birth. `render.sh` and `armillary.html` remain the catalogue renders and the first prototype page; `sphere.py` (route (c)) builds the sphere straight from the Babylonian or Jyotish engine JSON for that page, with 14 tests (`test_sphere.py`) in CI. |
 | Insights engine | Malkhut | `modules/insights/` | Code, tested: 70 tests and `insights check` in CI. 175 rules, 7 blocked. |
 | Write-up engine | Malkhut | `modules/writeup/` | Code, tested: `writeup check`, 12 tests and an HTML run in CI. |
 | Exam runner backend | all (runs the pipeline) | `server/` | Code, tested in CI end to end over HTTP: Google and Apple sign-in, dev login, birth data and the local GeoNames geocoder, every exam, the scorers, the store, insights, write-up, export, and the scene with the subject's chart sphere. |
@@ -329,7 +330,7 @@ latitudes. Details: [`modules/jyotish.md`](modules/jyotish.md),
 export (with the scores). Details: [`modules/server.md`](modules/server.md).
 
 **AstroFAIT armillary.** `build.sh` builds a headless Astrolog from AstroFAIT, kept as a system module
-(`modules/astrofait/`). For each subject the server runs it on their birth data (`sphere.py`: the chart
+(`modules/astrofait/`). For each subject the server runs it on their birth data (`chart_sphere.py`: the chart
 sphere, `-XX -X3`, sidereal Lahiri, whole signs), converts the wireframe with `dw2json.py`, caches the
 result per birth and serves it as `scene.armillary`, with Astrolog's own sign and graha glyphs read
 from its turtle strings (`glyphs.py`, `scene.armillary.glyphs`); the renderer draws it as the dome of
@@ -376,7 +377,7 @@ The highest-effect points per stage. The full tables are in the index and module
 | J3 | Node choice | `jyotish.py:50` | Ketu = mean node + 180 |
 | J4 | Year length; dasha sequence | `jyotish.py:39-40` | 365.25 days; Vimshottari 120 |
 | J5 | Scan length and step; phase map; merge gap | `jyotish.py:81-94` | birth + 90 y; 1 day; 400 days |
-| A1 | Chart conventions; cache; glyphs; dome look | `modules/visualizer/astrofait/sphere.py` (`CHART_FLAGS`, `OBJECTS`, `FORMAT`); `MC_SPHERE_CACHE`; `glyphs.py` (`OBJECTS`, the hi-res tables first); `maps/style.json` `style.armillary`, `style.sky_bodies` | sidereal Lahiri, whole signs, grahas, mean nodes, Asc, MC; one file per birth; Astrolog's szDrawSign2 / szDrawObjectDef2 glyphs; red #b3261e by day, gold #e8b44a by night, dome radius 3000, opacity 0.32 by day and 0.6 at night |
+| A1 | Chart conventions; cache; glyphs; dome look | `modules/visualizer/astrofait/chart_sphere.py` (`CHART_FLAGS`, `OBJECTS`, `FORMAT`); `MC_SPHERE_CACHE`; `glyphs.py` (`OBJECTS`, the hi-res tables first); `maps/style.json` `style.armillary`, `style.sky_bodies` | sidereal Lahiri, whole signs, grahas, mean nodes, Asc, MC; one file per birth; Astrolog's szDrawSign2 / szDrawObjectDef2 glyphs; red #b3261e by day, gold #e8b44a by night, dome radius 3000, opacity 0.32 by day and 0.6 at night |
 | M1 | Normal Level formula; threshold charts; PASQ key | `docs/modules/pas.md`, `modules/pas/`, `modules/instruments/pasq_key.json` | NL29; deviations -6 to +3; PASQ cut n ≥ 8 of 20, Basic u 0-5 / o 6 / c 7-12 (probed) |
 | M2 | Reverse-scored items; split definition | `docs/modules/qcae.md` | 17, 24, 25, 27; two definitions |
 | M3 | Cut points; normative item list | `docs/modules/raads-r.md` | total 65; 31 / 15 / 4 / 16 |

@@ -29,7 +29,7 @@
   {
    "code": "chokhmah",
    "name": "Chokhmah",
-   "occupant": "Jyotish"
+   "occupant": "Jyotish, and the Babylonian sky reading that complements it"
   },
   {
    "code": "binah",
@@ -102,6 +102,16 @@
    "default_confidence": 0.925,
    "half_life_days": null,
    "items_total": 5
+  },
+  {
+   "code": "babylonian",
+   "station": "chokhmah",
+   "route": "14 9 10",
+   "doc": "docs/modules/babylonian.md",
+   "retest_interval_days": null,
+   "default_confidence": 0.4,
+   "half_life_days": null,
+   "items_total": 3
   },
   {
    "code": "pas",
@@ -523,6 +533,299 @@
    "status": "sourced",
    "window": "saturn_transit",
    "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
+  },
+  {
+   "key": "babylonian.input_level",
+   "type": "categorical",
+   "levels": [
+    "date",
+    "date_place",
+    "full"
+   ],
+   "unit": "inputs given",
+   "aggregation": "engine: date only, date and place, or date, time and place",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.sun_sign",
+   "type": "categorical",
+   "levels": [
+    "HiredMan",
+    "Stars",
+    "Twins",
+    "Crab",
+    "Lion",
+    "Furrow",
+    "Scales",
+    "Scorpion",
+    "Pabilsag",
+    "GoatFish",
+    "GreatOne",
+    "Tails"
+   ],
+   "unit": "Babylonian sidereal sign (Britton 2010, Swiss Ephemeris mode 38)",
+   "aggregation": "engine: sign of the Sun's longitude at the reading time",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.moon_sign",
+   "type": "categorical",
+   "levels": [
+    "HiredMan",
+    "Stars",
+    "Twins",
+    "Crab",
+    "Lion",
+    "Furrow",
+    "Scales",
+    "Scorpion",
+    "Pabilsag",
+    "GoatFish",
+    "GreatOne",
+    "Tails"
+   ],
+   "unit": "Babylonian sidereal sign (Britton 2010, Swiss Ephemeris mode 38)",
+   "aggregation": "engine: sign of the Moon's longitude at the reading time",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.moon_sign_uncertain",
+   "type": "boolean",
+   "unit": "flag",
+   "aggregation": "engine: true when the Moon changes sign within the span the birth can fall in",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian; implementation_plan.md 1 (proposed)"
+  },
+  {
+   "key": "babylonian.positions.Moon",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 Babylonian sidereal, sign, akkadian, deg 0-30, retro, sign_uncertain}",
+   "aggregation": "engine: Swiss Ephemeris position at the reading time (local noon, 12:00 UT without a zone, or the birth time)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.positions.Sun",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 Babylonian sidereal, sign, akkadian, deg 0-30, retro, sign_uncertain}",
+   "aggregation": "engine: Swiss Ephemeris position at the reading time (local noon, 12:00 UT without a zone, or the birth time)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.positions.Jupiter",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 Babylonian sidereal, sign, akkadian, deg 0-30, retro, sign_uncertain}",
+   "aggregation": "engine: Swiss Ephemeris position at the reading time (local noon, 12:00 UT without a zone, or the birth time)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.positions.Venus",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 Babylonian sidereal, sign, akkadian, deg 0-30, retro, sign_uncertain}",
+   "aggregation": "engine: Swiss Ephemeris position at the reading time (local noon, 12:00 UT without a zone, or the birth time)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.positions.Mercury",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 Babylonian sidereal, sign, akkadian, deg 0-30, retro, sign_uncertain}",
+   "aggregation": "engine: Swiss Ephemeris position at the reading time (local noon, 12:00 UT without a zone, or the birth time)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.positions.Saturn",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 Babylonian sidereal, sign, akkadian, deg 0-30, retro, sign_uncertain}",
+   "aggregation": "engine: Swiss Ephemeris position at the reading time (local noon, 12:00 UT without a zone, or the birth time)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.positions.Mars",
+   "type": "vector",
+   "min": 0,
+   "max": 360,
+   "unit": "{lon degrees 0-360 Babylonian sidereal, sign, akkadian, deg 0-30, retro, sign_uncertain}",
+   "aggregation": "engine: Swiss Ephemeris position at the reading time (local noon, 12:00 UT without a zone, or the birth time)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.month",
+   "type": "categorical",
+   "levels": [
+    "Nisannu",
+    "Ayyaru",
+    "Simanu",
+    "Duzu",
+    "Abu",
+    "Ululu",
+    "Tashritu",
+    "Arahsamnu",
+    "Kislimu",
+    "Tebetu",
+    "Shabatu",
+    "Addaru"
+   ],
+   "unit": "Babylonian month (first crescent at Babylon)",
+   "aggregation": "engine: the month holding the birth day; reconstructed calendar and intercalation rule for modern years",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian; implementation_plan.md 5 (reconstruction)"
+  },
+  {
+   "key": "babylonian.day",
+   "type": "integer",
+   "min": 1,
+   "max": 30,
+   "unit": "day of the month, from sunset",
+   "aggregation": "engine: as for babylonian.month",
+   "retest": "none",
+   "status": "proposed",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian; implementation_plan.md 5 (reconstruction)"
+  },
+  {
+   "key": "babylonian.eclipse.kind",
+   "type": "categorical",
+   "levels": [
+    "lunar",
+    "solar",
+    "none"
+   ],
+   "unit": "eclipse within a month of the birth",
+   "aggregation": "engine: the nearest eclipse within one month, else none",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.eclipse.land",
+   "type": "categorical",
+   "levels": [
+    "Akkad",
+    "Elam",
+    "Amurru",
+    "Subartu",
+    "none"
+   ],
+   "unit": "land the eclipse's month concerns (I/V/IX Akkad, II/VI/X Elam, III/VII/XI Amurru, IV/VIII/XII Subartu)",
+   "aggregation": "engine: month scheme of Enuma Anu Enlil",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.eclipse.jupiter_present",
+   "type": "boolean",
+   "unit": "flag",
+   "aggregation": "engine: Jupiter visible at the eclipse",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.visibility.Jupiter",
+   "type": "categorical",
+   "levels": [
+    "visible",
+    "invisible"
+   ],
+   "unit": "visibility on the birth date",
+   "aggregation": "engine: between first and last visibility (heliacal events)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.visibility.Venus",
+   "type": "categorical",
+   "levels": [
+    "visible",
+    "invisible"
+   ],
+   "unit": "visibility on the birth date",
+   "aggregation": "engine: between first and last visibility (heliacal events)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.visibility.Mercury",
+   "type": "categorical",
+   "levels": [
+    "visible",
+    "invisible"
+   ],
+   "unit": "visibility on the birth date",
+   "aggregation": "engine: between first and last visibility (heliacal events)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.visibility.Saturn",
+   "type": "categorical",
+   "levels": [
+    "visible",
+    "invisible"
+   ],
+   "unit": "visibility on the birth date",
+   "aggregation": "engine: between first and last visibility (heliacal events)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.visibility.Mars",
+   "type": "categorical",
+   "levels": [
+    "visible",
+    "invisible"
+   ],
+   "unit": "visibility on the birth date",
+   "aggregation": "engine: between first and last visibility (heliacal events)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
+  },
+  {
+   "key": "babylonian.omens",
+   "type": "list",
+   "unit": "omen ids (modules/babylonian/data/omens.json)",
+   "aggregation": "engine: entries whose protasis the reading meets",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
   },
   {
    "key": "pas.ei.primitive",

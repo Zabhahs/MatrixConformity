@@ -182,7 +182,7 @@ def main(argv=None):
                ui=app.cfg.serve_static, owner_access=bool(app.cfg.owner_pass_hash),
                owner_hash_source="environment" if os.environ.get("MC_OWNER_PASS_HASH") else
                ("generated" if generated else ("data dir" if app.cfg.owner_pass_hash else None)),
-               providers=sorted(app.cfg.providers), dev_login=app.cfg.dev_login,
+               providers=sorted(app.cfg.providers), dev_login=app.cfg.dev_login, guest_login=app.cfg.guest_login,
                data_dir=app.cfg.data_dir or os.getcwd())
     print("examrunner listening on http://%s:%d%s" % (srv.server_address[:2] + ("/" if app.cfg.serve_static else "",)),
           file=sys.stderr)

@@ -281,7 +281,7 @@ golden = max(0, 1 − night − day)
 ```
 
 The place is `scene.sky.observer` = `{lat, lon, tz}`, the birth place from `subject.birth.*`
-(maps/skybox.json rule 43); the app may pass a better one (`opts.observer`, the device's location,
+(maps/skybox.json rule 55); the app may pass a better one (`opts.observer`, the device's location,
 only when permission is already granted; the app never prompts for it). By day the key light is the
 Sun at its real direction; at night it is the Moon (`sky.light.accent.dir`), scaled by
 `sky.moon.illumination`. The resolver no longer chooses an hour: there is no `style.atmo_time`.
@@ -503,7 +503,7 @@ Input → `style.*` parameter → rule → status → basis. "Stage row" means t
 | `metal.weight.<m>` | `halo_colour` | ramp of the heaviest metal, mixed with tint | proposed | metals.md 2 |
 | (metal sheen) | `sheen_res_mix`, `sheen_dither` | sheen per fragment; native layer from figure stage | proposed | metals.md 5 |
 | (the real Sun for `sky.observer` and the clock, in the renderer) | `time_of_day` blend weights; key light direction, colour and intensity; shadow direction, god-ray source | night = 1 − smoothstep(−8, −2, a), day = smoothstep(8, 18, a), golden = the rest | sourced | owner, 2026-12-10: the time of day matches real life |
-| `subject.birth.lat`, `.lon`, `.tz` (else `jyotish.extra.lat`, `.lon`, `.birth_local`) | `sky.observer`, the place of that Sun | as given | proposed | owner, 2026-12-10; skybox.json rule 43 |
+| `subject.birth.lat`, `.lon`, `.tz` (else `jyotish.extra.lat`, `.lon`, `.birth_local`) | `sky.observer`, the place of that Sun | as given | proposed | owner, 2026-12-10; skybox.json rule 55 |
 | `scene.armillary` (the subject's chart sphere with Astrolog's glyphs, server) | the dome of the firmament, `armillary` | rings, ticks and house circles red by day, gold by night; sign glyphs in Astrolog's sign colours, graha glyphs and orbs in Astrolog's object colours; daylight-Moon fade by day; sidereal turn about the celestial pole | sourced | owner, 2026-12-10: the armillary built from AstroFAIT's chart sphere; phase 2: the dome of the firmament, colour (c), it belongs to both skies |
 | (the real Moon for `sky.observer` and the clock, in the renderer) | `sky_bodies`: the Moon and the Eye-moon | the real Moon small at its true place and phase; the Eye-moon beside it, engraved, lit by the real Sun; both washed `day_fade` into the day sky | sourced | owner, 2026-12-10: the Eye-moon replaces the Earth (phase 2 amendment) |
 | `sky.light.key.colour`, `.intensity` | `atmo_sun_colour`, `atmo_sun_intensity` (golden-hour base with the overcast factor) | as given | proposed | skybox.md 7 (key light at the mahadasha lord's place) |

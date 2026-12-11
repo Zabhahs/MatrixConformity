@@ -58,6 +58,7 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 | `MC_CORS_ORIGINS` | none | comma-separated origins allowed to call the API from a browser (`*` for any) |
 | `MC_SESSION_DAYS` | 30 | sign-in session lifetime |
 | `MC_DEV_LOGIN` | off | `1` enables `POST /api/auth/dev` (no provider; for local work and CI) |
+| `MC_GUEST_LOGIN` | off | `1` enables `POST /api/auth/guest` ("Continue as guest", §3.2); `server/run.sh` and the codespace turn it on |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | | Google sign-in; enabled when the client id is set |
 | `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` or `APPLE_PRIVATE_KEY_FILE`, `APPLE_REDIRECT_URI` | | Sign in with Apple (Services ID, team, key id, the `.p8` key); enabled when the client id is set |
 | `GOOGLE_JWKS_URI`, `APPLE_JWKS_URI` | the providers' published key sets | override for a test provider |
@@ -70,6 +71,8 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 | `MC_TIMEZONE` | `timezonefinder` | zone lookup for coordinates entered directly or by map pin: `timezonefinder` (offline), `google` or `static`. A GeoNames place brings its own zone |
 | `MC_STATIC_PLACES` | | JSON list of places for `static` (`tests/fixtures/places.json`) |
 | `MC_JYOTISH_DRV`, `MC_JYOTISH_EPHE` | unset | the Jyotish driver (`modules/jyotish/build/drv`) and ephemeris directory; unset: no chart. CI uses `modules/jyotish/stub/drv_stub.py` |
+| `MC_BABYLONIAN_DRV` | `modules/babylonian/build/drv_bab` when it exists, else unset | the Babylonian driver (`modules/babylonian/build.sh`); unset: no Babylonian reading. Tests use `modules/babylonian/stub/drv_stub.py` |
+| `MC_BABYLONIAN_EPHE` | `MC_JYOTISH_EPHE`, else the engine's default `modules/astrofait` | the Swiss Ephemeris directory for the Babylonian driver |
 | `MC_ASTROLOG` | unset (`run.sh`, the devcontainer and the image set it) | the headless Astrolog for each subject's chart sphere, `scene.armillary` (`modules/visualizer/astrofait/build.sh` builds `build/astrolog`); unset: `scene.armillary` is null |
 | `MC_ASTROLOG_EPHE` | `modules/astrofait` | the directory Astrolog runs in: the `.se1` ephemeris files and `astrolog.as` |
 | `MC_SPHERE_CACHE` | `spheres` (in `MC_DATA_DIR`) | computed chart spheres, one JSON file per birth, named by the SHA-256 of the birth moment, place and chart arguments |
@@ -120,22 +123,62 @@ A passphrase sign-in for the owner before Google and Apple credentials exist. Se
   groups of four letters and digits), writes only its hash there (mode 600), and prints the
   passphrase once to the terminal (stderr, not the log). Deleting the file and restarting gives a
   new one. `server.start` logs `owner_hash_source` (`environment`, `data dir`, `generated`).
-  Codespaces setup: `docs/ALPHA-QA.md`.
+- **Default hash.** `server/owner_pass_hash.default` holds the owner's default passphrase hash.
+  `server/run.sh` and `.devcontainer/start.sh` export it as `MC_OWNER_PASS_HASH` when that is not
+  already set (a Codespaces secret of that name wins). Codespaces setup: `docs/LIVE.md`.
+
+### 3.2 Guest access
+
+Sign-in with no name or password, beside owner access.
+
+- Enabled only when `MC_GUEST_LOGIN=1`; otherwise `POST /api/auth/guest` is 404 and it is not
+  listed in `/api/auth/providers` (listed as `{"id": "guest", "name": "Guest"}`).
+- `POST /api/auth/guest` (no body) → `{token, account}`. Every call makes a new account keyed by
+  `(guest, g-<32 hex>)`, with its own profile subject; the UI keeps the token in that browser's
+  local storage, so the same browser returns to the same account until it signs out.
+- Logged as `server.auth.guest`.
 
 ## 4. Birth data
 
 - `GET /api/geocode?q=&limit=` (default 8, at most 20) → candidates `{name, lat, lon, tz,
   geonameid, country_code, city, region, country, population, source}`; `name` is "City, Region,
   Country".
-- `PUT /api/me/birth {date, time | null, time_uncertainty_min?, place, fold?, utc_offset?}`, where
-  `place` is `{geonameid}` (a chosen candidate), `{query}` (first hit) or `{name?, lat, lon}`
-  (entered directly or by map pin; zone from `MC_TIMEZONE`).
-- The local time is read as UTC (§4.2); the record is stored, a `subject.birth.*` observation is
-  appended (Keter) and, when the birth time is known and the driver is configured, the Jyotish
-  engine runs and its output is ingested (`--kind jyotish`, with the birth-time uncertainty).
+- `PUT /api/me/birth {date, time | null, time_uncertainty_min?, place | null, tz?, fold?, utc_offset?}`.
+  `date` is required; `time` and `place` are optional (implementation_plan.md D6). `place` is
+  `{geonameid}` (a chosen candidate), `{query}` (first hit) or `{name?, lat, lon}` (entered directly
+  or by map pin; zone from `MC_TIMEZONE`); absent, `null` or `{}` means the place is unknown. `tz`
+  (an IANA zone or a UTC offset such as `UTC+05:30`) is read only when there is no place; with a
+  place the zone is the place's.
+- The local time is read as UTC (§4.2) when a zone or `utc_offset` is known; the record is stored
+  (place fields null when there is no place), and a `subject.birth.*` observation is appended
+  (Keter) with the fields that were given. Then the readings are computed; they complement each
+  other (implementation_plan.md D7):
+  - **always**: the Babylonian engine (`docs/modules/babylonian.md`) runs on what is there and its
+    output is ingested (`--kind babylonian`, `observed_at` as for Jyotish): `--date`; `--tz` when a
+    zone is known; `--lat --lon` with a place; `--time` with a place or a zone. Date only, or date and
+    zone: level `date`, confidence 0.40 (with a time and a zone but no place, the `date` level read
+    at that instant); date and place: `date_place`, 0.45; date, time and place: `full`, 0.55;
+  - **time and place known**: the Jyotish engine runs as well and its output is ingested
+    (`--kind jyotish`, with the birth-time uncertainty).
+- Every submission adds a take of each reading it computes. A later full submission adds Jyotish
+  beside the Babylonian reading; a later submission with less data adds a Babylonian take at that
+  level (the latest take is the main observation, the earlier ones history) and leaves Jyotish as it
+  was. The gather the outputs read holds both `jyotish.*` and `babylonian.*`.
 - Stored and returned: `place_name`, `lat`, `lon`, `tz`, `geonameid`, `utc`, `utc_offset`,
   `offset_source` (`tzdb`, `tzdb_fold`, `manual`), `time_check` (`ok`, `ambiguous`,
-  `nonexistent`, `manual`).
+  `nonexistent`, `manual`). Returned only:
+  - `chart`: the leading reading computed (`jyotish` when it was, else `babylonian`), or the status
+    of the one that was due when none was computed: `not run: <reason>` (the driver is not
+    configured) or `failed: <error>`;
+  - `charts`: the readings computed, leading first: `["jyotish", "babylonian"]` with full data,
+    `["babylonian"]` otherwise, `[]` when none was;
+  - `chart_level`: `full` (time and place known), the Babylonian `input_level` (`date`,
+    `date_place`), or null;
+  - `jyotish`: `computed`, or `not run: <reason>` (for example `not run: birth time unknown;
+    Babylonian reading computed`), or `failed: <error>`;
+  - `babylonian`: `computed`, `not run: <reason>` or `failed: <error>`.
+- Logged as `pipeline.birth` with `in: {time_known, place_known}` and `out: {chart, chart_level}`
+  (the status word only, no error text).
 
 ### 4.1 Local GeoNames geocoder (default)
 
@@ -216,7 +259,8 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
    `raadsr.scorer.score` (on the check result), `soir.observe.build`, `pas.observe.score`
    (Wechsler, and PASQ Primitive and Basic in one input), `anima_animus.scorer.score` (routing,
    TMF, stages, type modes), then `borderline.scorer.score` on the `dcs`, `icd11bp` and `bollas`
-   answers with the profile snapshot as its feeds. Jyotish runs at birth-data time (§4).
+   answers with the profile snapshot as its feeds. The Babylonian reading, and Jyotish when the
+   time and place are known, run at birth-data time (§4).
 3. Each output is appended to the profile store with observation id `<module>-<session>`; the
    store counts retakes. One scorer's error does not stop the others (`not_scored` in the reply).
 
@@ -235,7 +279,7 @@ Screens get words. The JSON export may carry scores (owner decision).
 | `GET /api/me/insights` | the insights engine on the gathered profile: title, group, text, actions, timing, symbols, unlock counts. No strength, rank, fidelity, inputs or basis |
 | `GET /api/me/writeup[?format=md\|html]` | the write-up (`modules/writeup`) as JSON blocks, Markdown or HTML |
 | `GET /api/me/export` | everything: the profile snapshot (schema-valid) and the loose one, the full insights result, the write-up, birth data and every answer |
-| `GET /api/me/scene` | the soul viewport's scene: `visualizer.resolver.resolve` on the schema-valid snapshot, without its `explain` and `unresolved` lists. Render parameters for the renderer, not text for the screen. `armillary` is the subject's own chart sphere, computed from the birth record with the headless Astrolog (`modules/visualizer/astrofait/sphere.py`) and cached per birth; it is null when there is no birth time, no `MC_ASTROLOG`, or the run fails (logged as `astrofait.sphere`, never a 500). `sky.observer` is the birth place `{lat, lon, tz}`, for the renderer's real Sun; `style.time_of_day` and `style.armillary` are the palettes of the hour and the landmark's look (docs/visualizer/style.md 7) |
+| `GET /api/me/scene` | the soul viewport's scene: `visualizer.resolver.resolve` on the schema-valid snapshot, without its `explain` and `unresolved` lists. Render parameters for the renderer, not text for the screen. `armillary` is the subject's own chart sphere, computed from the birth record with the headless Astrolog (`modules/visualizer/astrofait/chart_sphere.py`) and cached per birth; it is null when there is no birth time, no `MC_ASTROLOG`, or the run fails (logged as `astrofait.sphere`, never a 500). `sky.observer` is the birth place `{lat, lon, tz}`, for the renderer's real Sun; `style.time_of_day` and `style.armillary` are the palettes of the hour and the landmark's look (docs/visualizer/style.md 7) |
 | `GET /healthz` | `{ok, db, profile_db}`: both stores answer; 503 when one does not. No sign-in |
 
 `?as_of=YYYY-MM-DD` reads the profile as of that date. Outputs read the profile through the Yesod
@@ -274,6 +318,14 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   hash kept, not in the log, `serve` without a hash), `backup` → `restore` → `query` →
   `export-bundle` → `import-bundle` from the command line, and, with `UPROFILE_TEST_PG` set, the
   whole HTTP flow of `test_e2e.py` with both stores on PostgreSQL.
+- `test_babylonian.py`: the Babylonian reading on every birth, on the Babylonian stub's recorded
+  charts: date only (level `date`, confidence 0.40), date and place (`date_place`, 0.45), place
+  omitted or `{}`, a time without place; full Seattle data (Jyotish and the Babylonian reading at
+  `full`, 0.55, `charts: ["jyotish", "babylonian"]`, both in the gather, `BAB-*` and `JY-*` insights);
+  a full submission after a date-only one (both readings gathered, the latest Babylonian take full,
+  the write-up's Babylonian section after Timing); a date-only submission after a full one (a
+  Babylonian take at `date`, Jyotish unchanged); the engine arguments; validation; the driver not
+  configured; an unrecorded chart failing softly; the configuration.
 - `test_pipeline.py`: all nine exams scored into the store, ask-once, divergence follow-up and
   explanation, the self-harm items, answer checks, retakes, account isolation.
 
@@ -283,8 +335,11 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
 - The Borderline composite is re-scored after any session once a profile has one.
 - `subject.birth.*` key names (`date`, `time`, `place`, `lat`, `lon`, `tz`,
   `time_uncertainty_min`, and `geonameid`, `utc`, `utc_offset`, `offset_source`, `time_check`).
-  The registry admits them through `subject.*`. The pipeline's birth take carries the first
-  group; the server adds the second (and the IANA `tz`) as key observations after it.
+  The registry admits them through `subject.*`. The pipeline's birth take carries every key the
+  entry has (a missing one is absent), so a new entry replaces the old one; a key that an earlier
+  version stored as a key observation gets a null key observation when the new entry lacks it. An
+  entry without a computed chart (time unknown, engine not set up or failed) stores a Jyotish take
+  with no values over an earlier chart.
 - The geocoder's first hit is used for a bare query; the UI should offer the candidates and send
   `{geonameid}`.
 - A non-existent local time is read with the offset before the change.
@@ -304,12 +359,14 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
 **One command, locally:** `./server/run.sh` (from the repository root), then open
 http://127.0.0.1:8750/. It installs `requirements.txt` when a package is missing, keeps every store
 in `server/data/` (`MC_DATA_DIR`), enables the development login (`MC_DEV_LOGIN=1`; set it to `0`
-and set `MC_OWNER_PASS_HASH` to use owner access instead), and on first start downloads and builds
+to hide it), guest access (`MC_GUEST_LOGIN=1`) and owner access (the default hash, §3.1, unless
+`MC_OWNER_PASS_HASH` is set), and on first start downloads and builds
 the GeoNames database (`--offline` uses the test fixture instead). Any variable already set wins.
-Without `MC_JYOTISH_DRV` and `MC_JYOTISH_EPHE` birth data is stored but no chart is computed; the
-real driver needs the Swiss Ephemeris files (`docs/modules/jyotish.md`). `run.sh` also builds the
-headless Astrolog when it is missing (g++ and make) and sets `MC_ASTROLOG`, so the soul viewport's
-armillary is the subject's own chart sphere.
+Without `MC_JYOTISH_DRV` and `MC_JYOTISH_EPHE` birth data is stored but no Jyotish chart is computed; the
+real driver needs the Swiss Ephemeris files (`docs/modules/jyotish.md`). The script builds the
+Babylonian driver the same way (`modules/babylonian/build.sh`) and sets `MC_BABYLONIAN_DRV`. It also
+builds the headless Astrolog when it is missing (g++ and make) and sets `MC_ASTROLOG`, so the soul
+viewport's armillary is the subject's own chart sphere.
 
 **Same origin.** With `MC_SERVE_UI` on, `GET /` redirects to `/ui/prototype/live.html`; the server
 serves `ui/prototype/` and `modules/visualizer/{renderer,shaders}/` under the same URL paths as in
@@ -320,7 +377,9 @@ the repository, so the prototype's relative path to the renderer holds. Nothing 
 to it): sign-in (Google and Apple when configured, owner access, the development login when on),
 birth data with the GeoNames place search (candidates as you type; a GeoNames candidate is sent as
 `{geonameid}`, a vendor geocoder's as `{query: name}`; the repeated-hour question when the server
-answers 409), the exam list, the runner (one question at a time, option buttons or a typed answer,
+answers 409; time and place optional, with "I don't know the time" and "I don't know the place";
+the stored record shows "Charts: Jyotish and Babylonian" or "Chart: Babylonian (date only | date
+and place)" from the reply's `charts`, `chart` and `chart_level`), the exam list, the runner (one question at a time, option buttons or a typed answer,
 "I don't know" where allowed, the split part B, skip; questions answered once are not asked again),
 the divergence text boxes after finish, then insights, the write-up (Markdown and HTML downloads),
 the soul viewport (`/api/me/scene` through `window.Soul.embedRenderer`, `ui/prototype/js/soul.js`)

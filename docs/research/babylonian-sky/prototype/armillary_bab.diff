@@ -1,0 +1,143 @@
+--- /home/user/MatrixConformity/modules/visualizer/astrofait/armillary.html	2026-12-10 18:42:24.002395214 +0000
++++ page/armillary_bab.html	2026-12-10 18:51:53.595767908 +0000
+@@ -38,10 +38,13 @@
+   Ketu:    ["Ketu",    "#5a5048", "#e2531f", 1.8, 1],
+ };
+ 
++const AKK_SIGN = ["LÚ.ḪUN.GÁ","MUL","MAŠ.TAB.BA","ALLA","UR.GU.LA","AB.SÍN","ZI.BA.AN.NA","GÍR.TAB","PA.BIL.SAG","SUḪUR.MÁŠ","GU","zib.me"];
++const GOD = { Sun: "Šamaš", Moon: "Sîn", Mercury: "Nabû", Venus: "Ištar", Mars: "Nergal", Jupiter: "Marduk", Saturn: "Ninurta" };
++let BAB = false, FRAME = "full"; // set from data.tradition / data.frame_known
+ const hex = (h, a = 1) => [parseInt(h.slice(1,3),16)/255, parseInt(h.slice(3,5),16)/255, parseInt(h.slice(5,7),16)/255, a];
+ const glc = document.getElementById("gl"), ui = document.getElementById("ui"), ctx = ui.getContext("2d");
+ const gl = glc.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
+-const state = { yaw: 0, pitch: 0.22, dist: 2.6, drag: null, diurnal: false, astrolog: false, houses: true, aspects: false, t0: performance.now(), spin: 0 };
++const state = { yaw: 0, pitch: 0.22, dist: 2.6, drag: null, diurnal: false, astrolog: false, houses: true, aspects: false, stars: true, t0: performance.now(), spin: 0 };
+ 
+ // ---- small matrix helpers (column-major) ----
+ function persp(fovy, asp, n, f) { const t = 1/Math.tan(fovy/2); return [t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)/(n-f),-1, 0,0,2*f*n/(n-f),0]; }
+@@ -112,6 +115,7 @@
+   const styles = { // project palette: [hex, alpha]; Astrolog palette uses the JSON colour index
+     horizon: ["#c8d0e0", 0.55], prime_vertical: ["#7f8696", 0.16], meridian_houses: ["#3f8f6a", 0.22],
+     spokes: ["#c8d0e0", 0.25], aspects: ["#9aa4b8", 0.35],
++    equator: ["#9fb4d8", 0.18], path_anu_enlil: ["#d8c79f", 0.22], path_anu_ea: ["#7fb0c8", 0.22],
+   };
+   for (const mode of ["project", "astrolog"]) {
+     lineSets[mode] = {};
+@@ -121,7 +125,7 @@
+         let c;
+         if (mode === "astrolog") c = hex(C[s[2]], 0.8);
+         else if (g.name === "zodiac") { const k = g.sign ? g.sign[i] : -1; c = k >= 0 ? hex(SIGN_HEX[k], k === 6 ? 0.55 : 0.95) : hex("#8090b0", 0.2); }
+-        else c = hex(...styles[g.name]);
++        else c = hex(...(styles[g.name] || ["#8090b0", 0.2]));
+         for (const vi of [s[0], s[1]]) { pos.push(...V[vi]); col.push(...c); }
+       });
+       lineSets[mode][g.name] = makeLineSet(pos, col);
+@@ -129,9 +133,12 @@
+   }
+   // nakshatra boundaries: 27 short ticks across the band, and the band edges at +-8 deg (skybox.md 4)
+   const pos = [], col = [];
+-  for (let k = 0; k < 27; k++) { const lon = k * 40/3; pos.push(...eclPoint(lon, -8), ...eclPoint(lon, 8)); col.push(...hex("#b8c0d8", .35), ...hex("#b8c0d8", .35)); }
++  if (!BAB) for (let k = 0; k < 27; k++) { const lon = k * 40/3; pos.push(...eclPoint(lon, -8), ...eclPoint(lon, 8)); col.push(...hex("#b8c0d8", .35), ...hex("#b8c0d8", .35)); }
+   for (const b of [-8, 8]) for (let d = 0; d < 360; d += 2) { pos.push(...eclPoint(d, b), ...eclPoint(d + 2, b)); const c = hex(SIGN_HEX[Math.floor(d/30)], .35); col.push(...c, ...c); }
+   lineSets.band = makeLineSet(pos, col);
++  if (data.moon_range) { const mp = [], mc = [], a = data.moon_range.arc;
++    for (let i = 0; i + 1 < a.length; i += 2) { mp.push(...a[i], ...a[i+1]); mc.push(...hex("#eef1f6", .8), ...hex("#eef1f6", .8)); }
++    lineSets.moonRange = makeLineSet(mp, mc); }
+ 
+   // placeholder soul: a wire capsule at the centre, standing on the horizon plane's centre
+   const ap = [], ac = [], gold = hex("#e8d9b0", 0.32);
+@@ -146,16 +153,20 @@
+   const pts = []; // pos3 col4 size kind
+   const push = (p, h, a, size, kind) => pts.push(...p, ...hex(h, a), size, kind);
+   for (const o of data.objects) {
++    if (BAB && (o.name === "Asc" || o.name === "MC")) continue;
+     if (o.name === "Asc") { push(o.pos, SIGN_HEX[Math.floor(354.4883/30)], 0.9, 28, 1); labels3d.push({ p: o.pos, t: "Lagna (Meena)", c: "#8fb9b5" }); continue; }
+     if (o.name === "MC") { labels3d.push({ p: o.pos, t: "MC", c: "#7f8696", small: true }); push(o.pos, "#7f8696", .8, 0.5, 0); continue; }
+     const g = GRAHA[o.name]; if (!g) continue;
+     push(o.pos, g[2], 0.9, g[3] * 3.2, 1);
+     push(o.pos, g[1], 1.0, g[3], g[4] ? 2 : 0);
+     if (o.name === "Saturn") push(o.pos, g[2], 1.0, g[3] * 1.25, 2);
+-    labels3d.push({ p: o.pos, t: g[0], c: g[2] });
++    labels3d.push({ p: o.pos, t: BAB ? GOD[o.name] + (o.sign_uncertain ? " ?" : "") : g[0], c: g[2] });
+   }
+-  for (let k = 0; k < 12; k++) labels3d.push({ p: eclPoint(k*30 + 15, 10.5), t: SIGN_NAME[k], c: SIGN_HEX[k] === "#1e1e26" ? "#6a6a7a" : SIGN_HEX[k], small: true, sign: true });
++  for (let k = 0; k < 12; k++) labels3d.push({ p: eclPoint(k*30 + 15, 10.5), t: BAB ? AKK_SIGN[k] : SIGN_NAME[k], c: SIGN_HEX[k] === "#1e1e26" ? "#6a6a7a" : SIGN_HEX[k], small: true, sign: true });
+   for (const l of data.labels) if (l.kind === "direction") labels3d.push({ p: l.pos, t: l.text, c: "#c8d0e0", dir: true });
++  if (BAB && data.normal_stars) for (const s of data.normal_stars) { if (s.missing) continue;
++    push(s.pos, "#dfe6ff", 0.9, Math.max(0.25, 0.9 - 0.15 * s.mag), 0);
++    labels3d.push({ p: s.pos, t: s.gloss, c: "#9aa8c8", small: true, star: true }); }
+   ptCount = pts.length / 9;
+   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+   const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+@@ -170,7 +181,7 @@
+   gl.viewport(0, 0, glc.width, glc.height);
+   const t = (now - state.t0) / 1000;
+   // dusk-blue dome for a day birth (Sun above the horizon), skybox.md section 3
+-  gl.clearColor(0x0b/255, 0x10/255, 0x20/255, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
++  if (FRAME === "date") gl.clearColor(0x07/255, 0x08/255, 0x10/255, 1); else gl.clearColor(0x0b/255, 0x10/255, 0x20/255, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+ 
+   const yaw = state.yaw + (state.drag ? 0 : 0.42 * Math.sin(t * 0.12));
+@@ -184,10 +195,11 @@
+   gl.useProgram(lineProg);
+   gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "uMVP"), false, vp);
+   gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "uModel"), false, model);
+-  gl.uniform1f(gl.getUniformLocation(lineProg, "uDim"), 0.35); // sky.below_horizon_dim
++  gl.uniform1f(gl.getUniformLocation(lineProg, "uDim"), FRAME === "date" ? 1.0 : 0.35); // sky.below_horizon_dim
+   const set = lineSets[state.astrolog ? "astrolog" : "project"];
+-  const order = ["prime_vertical", ...(state.houses ? ["meridian_houses"] : []), "horizon", "spokes", "zodiac", ...(state.aspects ? ["aspects"] : [])];
++  const order = ["equator", "path_anu_enlil", "path_anu_ea", "prime_vertical", ...(state.houses ? ["meridian_houses"] : []), "horizon", "spokes", "zodiac", ...(state.aspects ? ["aspects"] : [])];
+   if (!state.astrolog) { gl.bindVertexArray(lineSets.band.vao); gl.drawArrays(gl.LINES, 0, lineSets.band.n); }
++  if (lineSets.moonRange) { gl.bindVertexArray(lineSets.moonRange.vao); gl.drawArrays(gl.LINES, 0, lineSets.moonRange.n); }
+   for (const k of order) if (set[k]) { gl.bindVertexArray(set[k].vao); gl.drawArrays(gl.LINES, 0, set[k].n); }
+   gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "uModel"), false, ident);
+   gl.uniform1f(gl.getUniformLocation(lineProg, "uDim"), 1.0);
+@@ -197,7 +209,7 @@
+   gl.uniformMatrix4fv(gl.getUniformLocation(ptProg, "uMVP"), false, vp);
+   gl.uniformMatrix4fv(gl.getUniformLocation(ptProg, "uModel"), false, model);
+   gl.uniform1f(gl.getUniformLocation(ptProg, "uScale"), glc.height * 0.0105);
+-  gl.uniform1f(gl.getUniformLocation(ptProg, "uDim"), 0.35);
++  gl.uniform1f(gl.getUniformLocation(ptProg, "uDim"), FRAME === "date" ? 1.0 : 0.35);
+   gl.bindVertexArray(ptBuf); gl.drawArrays(gl.POINTS, 0, ptCount);
+ 
+   // labels
+@@ -205,10 +217,10 @@
+   const mvp = mul(vp, model);
+   ctx.textAlign = "center"; ctx.textBaseline = "middle";
+   const placed = []; // greedy de-overlap: nudge a label up until it clears the ones already drawn
+-  for (const l of labels3d) {
++  for (const l of labels3d) { if (l.star && !state.stars) continue;
+     const q = xform(mvp, l.p); if (q[3] <= 0.05) continue;
+     const x = (q[0]/q[3] * 0.5 + 0.5) * W; let y = (0.5 - q[1]/q[3] * 0.5) * H - (l.dir || l.sign ? 0 : 13);
+-    const wp = xform(model, l.p), below = wp[1] < -0.01;
++    const wp = xform(model, l.p), below = FRAME !== "date" && wp[1] < -0.01;
+     ctx.font = (l.dir ? "600 13px " : l.small ? "11px " : "600 12px ") + "system-ui, sans-serif";
+     const w = ctx.measureText(l.t).width + 4, h = 13;
+     for (let n = 0; n < 8 && placed.some(r => Math.abs(r[0] - x) < (r[2] + w) / 2 && Math.abs(r[1] - y) < h); n++) y -= h;
+@@ -218,14 +230,15 @@
+   }
+   ctx.globalAlpha = 1;
+   document.getElementById("hud").textContent =
+-    "Chart sphere: Astrolog 7.80 (AstroFAIT, W. D. Pullen) -XX -X3, 1990-01-01 12:00 PST, 47.6N 122.3W, sidereal Lahiri\n" +
+-    `lagna rotated to the east point behind the soul (yaw ${data.align_yaw_deg} deg)  |  d diurnal ${state.diurnal ? "on" : "off"}  a ${state.astrolog ? "Astrolog" : "project"} colours  h houses  x aspects  drag/wheel`;
++    (BAB ? `Babylonian sky, ${data.source}; frame: ${FRAME === "date" ? "date only, ecliptic up, Sun at the east point" : FRAME === "place" ? "date and place, time unknown: shown at local noon, turning" : "date, time and place"}\n`
++         : "Chart sphere: Astrolog 7.80 (AstroFAIT, W. D. Pullen) -XX -X3, 1990-01-01 12:00 PST, 47.6N 122.3W, sidereal Lahiri\n") +
++    (BAB ? "no lagna, no houses (Babylonian)  |" : `lagna rotated to the east point behind the soul (yaw ${data.align_yaw_deg} deg)  |`) + `  d diurnal ${state.diurnal ? "on" : "off"}  a ${state.astrolog ? "Astrolog" : "project"} colours  h houses  x aspects  drag/wheel`;
+   requestAnimationFrame(frame);
+ }
+ 
+ addEventListener("keydown", e => { const k = e.key.toLowerCase();
+   if (k === "d") state.diurnal = !state.diurnal; if (k === "a") state.astrolog = !state.astrolog;
+-  if (k === "h") state.houses = !state.houses; if (k === "x") state.aspects = !state.aspects; });
++  if (k === "h") state.houses = !state.houses; if (k === "x") state.aspects = !state.aspects; if (k === "n") state.stars = !state.stars; });
+ addEventListener("pointerdown", e => state.drag = [e.clientX, e.clientY, state.yaw, state.pitch]);
+ addEventListener("pointerup", () => state.drag = null);
+ addEventListener("pointermove", e => { if (!state.drag) return; const [x0, y0, yw, pt] = state.drag;
+@@ -237,6 +250,7 @@
+     if (!gl) throw new Error("WebGL2 is not available");
+     lineProg = prog(LINE_VS, LINE_FS); ptProg = prog(PT_VS, PT_FS);
+     data = await (await fetch(SRC)).json();
++    BAB = data.tradition === "babylonian"; FRAME = data.frame_known || "full"; if (FRAME === "place") state.diurnal = true;
+     build(); requestAnimationFrame(frame);
+     window.__ready = true;
+   } catch (e) { document.getElementById("err").textContent = String(e) + " (serve this folder over http, e.g. python3 -m http.server)"; window.__ready = "error"; }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds a headless Astrolog 7.80 (AstroFAIT) from the copy kept in this repo (modules/astrofait): the
-# binary the server runs for each subject's chart sphere (sphere.py, scene.armillary) and render.sh uses.
+# binary the server runs for each subject's chart sphere (chart_sphere.py, scene.armillary) and render.sh uses.
 # Usage: ./build.sh [<astrofait-dir>|-] [<out-dir>]
 #   <astrofait-dir>  default (or -): modules/astrofait
 #   <out-dir>        default: modules/visualizer/astrofait/build; the binary is <out-dir>/astrolog

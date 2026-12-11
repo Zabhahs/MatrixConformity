@@ -55,7 +55,7 @@
     showWho(); go("home");
   }
   function showWho() {
-    $("#who").textContent = me ? (me.email || me.subject_id) : "";
+    $("#who").textContent = me ? (me.email || ((me.providers || []).indexOf("guest") >= 0 ? "Guest" : me.subject_id)) : "";
     $("#btnSignOut").classList.toggle("live-hidden", !token);
   }
   function signOut(expired) {
@@ -73,7 +73,8 @@
       ps.forEach(function (p) {
         if (p.id === "google" || p.id === "apple") html += '<button class="btn ' + (p.id === "google" ? "aqua" : "pearl") + '" type="button" data-p="' + p.id + '">Continue with ' + esc(p.name) + "</button>";
       });
-      $("#providerList").innerHTML = html || '<p class="small muted">Google and Apple sign-in are not configured on this server yet.</p>';
+      $("#providerList").innerHTML = html;
+      $("#guestBox").classList.toggle("live-hidden", !ps.some(function (p) { return p.id === "guest"; }));
       $("#ownerForm").classList.toggle("live-hidden", !ps.some(function (p) { return p.id === "owner"; }));
       $("#devForm").classList.toggle("live-hidden", !ps.some(function (p) { return p.id === "dev"; }));
       $$("#providerList [data-p]").forEach(function (b) {
@@ -91,6 +92,11 @@
       if (r.ok) signedIn(r.data); else $("#signinErr").textContent = r.status === 429 ? "Too many attempts. Wait a while, then try again." : errText(r);
     });
   });
+  $("#guestGo").addEventListener("click", function () {
+    api("POST", "/api/auth/guest", {}).then(function (r) {
+      if (r.ok) signedIn(r.data); else $("#signinErr").textContent = errText(r);
+    });
+  });
   $("#devForm").addEventListener("submit", function () {
     api("POST", "/api/auth/dev", { subject: $("#devSubject").value.trim() || "tester" }).then(function (r) {
       if (r.ok) signedIn(r.data); else $("#signinErr").textContent = errText(r);
@@ -98,9 +104,23 @@
   });
 
   // ---- birth data --------------------------------------------------------------------------------
+  var CHART_LEVEL = { date: "date only", date_place: "date and place", full: "date, time and place" };
+  function chartLabel(b) {  // the PUT response: charts ["jyotish", "babylonian"] computed, leading first;
+    // chart the leading one, or "not run: …" | "failed: …" when none was computed
+    var charts = b.charts || (b.chart === "jyotish" || b.chart === "babylonian" ? [b.chart] : []);
+    if (!charts.length) return b.chart || b.jyotish;
+    var names = charts.map(function (c) {
+      return c === "jyotish" ? "Jyotish" : "Babylonian (" + (CHART_LEVEL[b.chart_level] || b.chart_level) + ")";
+    });
+    if (names.length === 2 && charts[0] === "jyotish") names[1] = "Babylonian";
+    return names.join(" and ");
+  }
   function birthKv(b) {
-    var rows = [["Date", b.date], ["Time", b.time || "unknown"], ["Place", b.place_name], ["Time zone", b.tz],
-      ["UTC", b.utc], ["Clock check", b.time_check], ["Chart", b.jyotish]];
+    var charts = b.charts || [];
+    var rows = [["Date", b.date], ["Time", b.time || "unknown"], ["Place", b.place_name || (b.date ? "unknown" : null)], ["Time zone", b.tz],
+      ["UTC", b.utc], ["Clock check", b.time_check], [charts.length > 1 ? "Charts" : "Chart", chartLabel(b)]];
+    if (b.chart && charts.indexOf("jyotish") < 0) rows.push(["Jyotish", b.jyotish]);
+    if (b.babylonian && b.babylonian !== "computed" && charts.length) rows.push(["Babylonian", b.babylonian]);
     if (b.shifted_time) rows.push(["Read as", b.shifted_time]);
     $("#birthKv").innerHTML = rows.filter(function (r) { return r[1] != null && r[1] !== ""; })
       .map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
@@ -113,7 +133,7 @@
       var b = r.data; birthKv(b);
       $("#bDate").value = b.date || ""; $("#bTime").value = b.time || ""; $("#bNoTime").checked = !b.time;
       if (b.time_uncertainty_min != null) $("#bUnc").value = String(b.time_uncertainty_min);
-      $("#bPlace").value = b.place_name || "";
+      $("#bPlace").value = b.place_name || ""; $("#bNoPlace").checked = b.lat == null && !b.place_name;
       placePick = b.geonameid ? { geonameid: b.geonameid } : (b.lat != null ? { lat: b.lat, lon: b.lon, name: b.place_name } : null);
     });
   };
@@ -142,9 +162,10 @@
     }, 250);
   });
   $("#birthForm").addEventListener("submit", function () {
-    var noTime = $("#bNoTime").checked, body = {
+    var noTime = $("#bNoTime").checked, placeText = $("#bPlace").value.trim(), body = {
       date: $("#bDate").value, time: noTime || !$("#bTime").value ? null : $("#bTime").value,
-      place: placePick || { query: $("#bPlace").value.trim() }
+      // the place is optional: without it (or without the time) the server computes the Babylonian reading
+      place: $("#bNoPlace").checked ? null : (placePick || (placeText ? { query: placeText } : null))
     };
     if (body.time) body.time_uncertainty_min = +$("#bUnc").value;
     if (foldPick != null) body.fold = foldPick;
@@ -159,7 +180,7 @@
       }
       if (!r.ok) { $("#birthErr").textContent = errText(r); return; }
       foldPick = null; birthKv(r.data); if (me) me.birth_data = true;
-      toast("Birth data saved.");
+      toast("Birth data saved. Chart: " + chartLabel(r.data) + ".");
     });
   });
 

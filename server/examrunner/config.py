@@ -2,6 +2,10 @@
 import os
 from dataclasses import dataclass, field
 
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# the Babylonian driver as modules/babylonian/build.sh leaves it (the default when it exists)
+BABYLONIAN_DRV = os.path.join(REPO, "modules", "babylonian", "build", "drv_bab")
+
 
 def _flag(name, default=False):
     v = os.environ.get(name)
@@ -48,6 +52,7 @@ class Config:
     ui_url: str = None
     cors_origins: tuple = ()
     dev_login: bool = False
+    guest_login: bool = False          # "Continue as guest": a fresh private account, no name or password
     session_days: int = 30
     providers: dict = field(default_factory=dict)
     geocoder: str = "geonames"
@@ -64,6 +69,8 @@ class Config:
     astrolog: str = None               # headless Astrolog for the chart sphere (scene.armillary); unset: none
     astrolog_ephe: str = None          # its ephemeris directory (default modules/astrofait)
     sphere_cache: str = None           # computed chart spheres, one file per birth (default <data dir>/spheres)
+    babylonian_drv: str = None
+    babylonian_ephe: str = None
     consistency_decisions: str = None
     borderline_auto: bool = True
     data_dir: str = None
@@ -88,6 +95,7 @@ class Config:
             ui_url=os.environ.get("MC_UI_URL") or None,
             cors_origins=tuple(o.strip() for o in os.environ.get("MC_CORS_ORIGINS", "").split(",") if o.strip()),
             dev_login=_flag("MC_DEV_LOGIN"),
+            guest_login=_flag("MC_GUEST_LOGIN"),
             session_days=int(os.environ.get("MC_SESSION_DAYS", "30")),
             geocoder=os.environ.get("MC_GEOCODER", "geonames"),
             geonames_db=path("MC_GEONAMES_DB", "geonames.sqlite"),
@@ -103,6 +111,8 @@ class Config:
             astrolog=os.environ.get("MC_ASTROLOG") or None,
             astrolog_ephe=os.environ.get("MC_ASTROLOG_EPHE") or None,
             sphere_cache=path("MC_SPHERE_CACHE", "spheres"),
+            babylonian_drv=os.environ.get("MC_BABYLONIAN_DRV") or (BABYLONIAN_DRV if os.path.isfile(BABYLONIAN_DRV) else None),
+            babylonian_ephe=os.environ.get("MC_BABYLONIAN_EPHE") or os.environ.get("MC_JYOTISH_EPHE") or None,
             consistency_decisions=os.environ.get("MC_CONSISTENCY_DECISIONS") or None,
             borderline_auto=_flag("MC_BORDERLINE_AUTO", True),
             data_dir=data,

@@ -85,7 +85,7 @@ def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, 
             validate=False, armillary=None, observer=None):
     """-> scene dict. `snapshot`: a profile.schema.json document (uprofile Store.snapshot).
 
-    armillary: the subject's chart sphere (visualizer/astrofait/sphere.py), which the resolver does not
+    armillary: the subject's chart sphere (visualizer/astrofait/chart_sphere.py), which the resolver does not
     compute: it needs Astrolog, which the server runs (GET /api/me/scene); null when not given.
     observer: {lat, lon, tz} for sky.observer, in place of the profile's birth place."""
     observer = _observer(observer)

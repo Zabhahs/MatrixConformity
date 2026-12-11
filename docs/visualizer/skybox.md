@@ -1,8 +1,10 @@
 # Visualizer: the skybox
 
 The sky dome the soul is rendered in front of. It is drawn from the Jyotish engine's output
-and nothing else (`modules/jyotish/jyotish.py`, output described in
-[`docs/index/jyotish-and-tools.md`](../index/jyotish-and-tools.md) A5). Its scene parameters
+(`modules/jyotish/jyotish.py`, output described in
+[`docs/index/jyotish-and-tools.md`](../index/jyotish-and-tools.md) A5), or from the Babylonian
+reading (section 13) when that reading has the higher fidelity, as it always has without a Jyotish
+chart. Its scene parameters
 are the `sky.*` namespace; the machine-readable version of every mapping below is
 [`modules/visualizer/maps/skybox.json`](../../modules/visualizer/maps/skybox.json).
 
@@ -44,6 +46,9 @@ From another namespace: the clarity namespace's 0-1 resolution value (star count
 From the subject's own record: `subject.birth.lat`, `.lon` and `.tz`, the birth place, for
 `sky.observer` (section 6.1); without them the place the engine ran for (`jyotish.extra.lat`,
 `jyotish.extra.lon`, and the zone in `jyotish.extra.birth_local`).
+
+When the Babylonian reading leads, the Babylonian keys of section 13 (`babylonian.*` and
+`babylonian.extra.*`); to choose the reading, `clarity.jyotish` and `clarity.babylonian`.
 
 ## 3. Coordinate frame
 
@@ -232,7 +237,7 @@ engine's lists cover the scrub; past its end the engine is re-run with `--asof` 
 The natal dome above is the birth sky. Around it the world keeps the **real hour**: the renderer
 computes the real Sun's altitude for the viewer's place and the current clock and blends day,
 golden hour and night continuously (style.md 7.2, `style.time_of_day`). The place is
-`sky.observer = {lat, lon, tz}`, the birth place (maps/skybox.json rule 43); the app may pass the
+`sky.observer = {lat, lon, tz}`, the birth place (maps/skybox.json rule 55); the app may pass the
 device's location instead when the person has already allowed it. By day the world's key light is
 the Sun at its real direction; at night it is the Moon from the natal accent direction
 (`sky.light.accent.dir`), scaled by `sky.moon.illumination`. The dasha lights, halos and Saturn's
@@ -353,7 +358,8 @@ namespace's 0-1 resolution value, so a thin profile has a sparse sky and a rich 
 sky. The seed is a hash of `birth_utc` (0 without it), so a person's sky is the same each
 session.
 
-**Missing input.** With no `jyotish.*` key, `sky.mode = neutral`: zenith `#06070b`, horizon
+**Missing input.** With no Jyotish chart (no `jyotish.positions.Asc`) and a Babylonian reading
+(`babylonian.positions.*`), `sky.mode = babylonian` (section 13). With neither, `sky.mode = neutral`: zenith `#06070b`, horizon
 `#10131b`, the star field, no band, no grahas, no Saturn layer; key light warm neutral
 `#f1ece2`, intensity 0.8, from `[0.42, 0.57, -0.70]` (high on the right, ahead); no rim or
 accent light. Partial input fills what it can: positions without dasha keys give the natal
@@ -442,3 +448,69 @@ Asc 354.49° (Meena), Sun 257.43°, Moon 314.05° Kumbha in Shatabhisha, KetuMea
 | Antardashas outside the running Mahadasha | scrubbing across a Mahadasha boundary | re-run with `--asof` |
 | Birth-time confidence | how sharp the lagna dawn and frame should be (the ascendant moves about 15' per minute of birth time) | no field |
 | Yogatara and background star catalogue | junction stars, star field | static data, not person-specific; not in the repo |
+
+## 13. The Babylonian sky
+
+The Babylonian reading complements the Jyotish one, and the gather holds both when both exist
+(implementation_plan.md D7). The sky shows one of them: the reading with the higher fidelity of
+those that can be drawn (`clarity.jyotish`, `clarity.babylonian`; a Jyotish chart needs
+`jyotish.positions.Asc`), Jyotish on a tie, recorded as `sky.tradition` (rule 54). With full data
+that is Jyotish. When the Babylonian reading leads, always so without a Jyotish chart,
+`sky.mode = babylonian` (`maps/skybox.json` rules 43-53; implementation_plan.md section 2, Phase
+4), and the two skies do not mix. The
+cuneiform horoscopes have no ascendant, no houses and no lunar mansions
+(docs/research/babylonian-sky/horoscopes.md 1.2), and no dasha periods, so this sky has no
+lagna glow, no rim light, no nakshatra band, no dasha halos or dasha key light, and no Sade
+Sati layer. The key light is the neutral one of section 9.
+
+**Frame by input level** (`babylonian.extra.frame`):
+
+| `frame_known` | `sky.frame.*` | `conventional` | `below_horizon_dim` | Rule | Status |
+|---|---|---|---|---|---|
+| `full` | `asc_lon`, `culmination_alt`, `asc_azimuth` from `ramc_deg`, `obliquity_deg`, `lat` and `zodiac.ayanamsa_deg` (`resolver/jy.py` `horizon_frame`, the same geometry as `modules/jyotish/jyotish.py` `frame()`); `mirror_x` false | false | 0.35 | 44 | sourced |
+| `place` | as `full`, with `ramc_deg` the engine's conventional local noon, or the Sun's right ascension when it is null | true | 1.0 (the sky does not turn, so the noon horizon cannot say what is below it at the birth) | 45 | ruled (dimming) |
+| `date` | `asc_lon` = the Sun's longitude (the Sun at the east point); `culmination_alt` = `clamp(90 - 32.54, 20, 80)` = 57.46, the mean frame of section 3 at Babylon's latitude, where the engine computes the calendar | true | 1.0 (no horizon) | 46 | ruled |
+
+The `date` frame and the `place` frame's dimming 1.0 are ruled by the Babylonian council
+(`docs/audit/babylonian-council/resolution.md` §2.3).
+
+The east point is a frame reference, not an ascendant. `sky.day_birth` is set only for `full`
+(rule 53); a conventional frame keeps the night dome. The real hour of section 6.1 (the world's day, golden
+hour and night from the real Sun for `sky.observer`, rule 55) and the armillary dome are drawn in
+this mode as in the chart mode; `sky.day_birth` and `sky.background.*` stay the birth sky's.
+
+**Bodies** (rule 47): the seven of the horoscopes, `sky.graha.<Body>` for Moon, Sun, Jupiter,
+Venus, Mercury, Saturn, Mars, with `god` and `name` (the horoscopes' writing). No Rahu, Ketu or
+Asc. Colours are `tables.babylonian_bodies`: Mars is the "red star" (MUL Makrû, MUL ŠI.PA) in the
+graha table's red, Jupiter MUL.BABBAR "the White Star" in white; no other colour is attested, so
+the Sun, Moon, Venus, Mercury and Saturn reuse their graha colours (horoscopes.md 4). Sizes are
+the graha sizes; brightness is uniform (1.0), as the Jyotish strengths have no Babylonian
+counterpart. A planet with `babylonian.visibility.<Planet> = invisible` ("which had set, was
+not visible") is drawn at brightness 0.35 with `visible` false (rule 48). The Moon's phase is
+`babylonian.extra.moon` (rule 51).
+
+**The Moon's uncertain sign** (rule 49). When `babylonian.extra.positions.<Body>.sign_uncertain`
+is true (the Moon on a date-only reading), `sky.graha.<Body>.uncertain` is true,
+`uncertain_arc = {start_lon, end_lon, signs}` is the body's `lon_range`, and
+`uncertain_arc_deg` its length. The renderer draws the arc as a soft smear along the ecliptic and
+the disc at reduced opacity.
+
+**Band** (rule 50): twelve equal 30-degree segments from 0° of the Babylonian sidereal zodiac
+(Britton 2010, SE mode 38), coloured from `tables.babylonian_signs` (key, Akkadian writing,
+MUL.APIN constellation, gloss, land, colour, label_colour). No sign colours are attested; the signs
+take the colour of their land in the Enūma Anu Enlil month-to-land scheme the engine uses for
+eclipses (`modules/babylonian/data/lands.json`), in groups of three: Akkad (HiredMan, Lion, Pabilsag)
+`#d9a441`, Elam (Stars, Furrow, GoatFish) `#6a90d4`, Amurru (Twins, Scales, GreatOne) `#e3d6b8`,
+Subartu (Crab, Scorpion, Tails) `#b9714f`; neighbouring signs always belong to different lands. The
+armillary reads the same table (`label_colour` for its labels). `sign_opacity` is 0.22 for
+`babylonian.sun_sign`, 0.18 for the Moon's sign (0.13 for each of its two signs when uncertain),
+0.08 otherwise, and is the band's fill weight: the renderer fills each segment with colour ×
+`sign_opacity`, so the Sun's and the Moon's signs stand out. The colours and the fill weight are
+ruled by the Babylonian council (`docs/audit/babylonian-council/resolution.md` §2.1). The equinox marker is
+`(360 - zodiac.ayanamsa_deg) mod 360` (rule 52). The star seed hashes
+`babylonian.extra.reading_utc`.
+
+Engine fields read: `positions.<Body>.{lat, sign_uncertain, signs, lon_range}`,
+`frame.{frame_known, ramc_deg, obliquity_deg, lat}`, `zodiac.ayanamsa_deg`,
+`moon.{illuminated, waxing}`, `reading_utc`; profile keys `babylonian.positions.<Body>`,
+`sun_sign`, `moon_sign`, `moon_sign_uncertain`, `visibility.<Planet>`.

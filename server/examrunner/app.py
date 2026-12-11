@@ -7,6 +7,7 @@ import mimetypes
 import os
 import re
 import secrets
+import threading
 import time
 import traceback
 import urllib.parse
@@ -14,6 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import mclog
 import writeup
+from uprofile.ingest import IngestError
 
 from . import birthtime
 from . import geo as geo_mod
@@ -26,6 +28,11 @@ from .pipeline import Pipeline, ProfileStore
 from .runner import NotFound, Runner, RunnerError, catalogue, now_iso
 
 MAX_BODY = 256 * 1024
+# subject.birth.<key> -> the birth record's field
+BIRTH_KEY_FIELDS = {"subject.birth." + k: f for k, f in (
+    ("date", "date"), ("time", "time"), ("time_uncertainty_min", "time_uncertainty_min"), ("place", "place_name"),
+    ("lat", "lat"), ("lon", "lon"), ("tz", "tz"), ("geonameid", "geonameid"), ("utc", "utc"), ("utc_offset", "utc_offset"),
+    ("offset_source", "offset_source"), ("time_check", "time_check"))}
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Served from the same origin as the API (MC_SERVE_UI): the prototype UI and the soul renderer. The
 # URL paths mirror the repository, so the prototype's relative path to the renderer holds.
@@ -63,12 +70,14 @@ class App:
         if self.cfg.owner_pass_hash:
             owner.parse(self.cfg.owner_pass_hash)  # refuse to start on a malformed hash
         self.owner_limit = owner.RateLimiter(*self.cfg.owner_rate)
+        self._finishing, self._finishing_lock = set(), threading.Lock()  # sessions being finished here
         self.routes = [
             ("GET", r"/healthz", self.healthz, False),
             ("GET", r"/api/health", self.health, False),
             ("POST", r"/api/auth/owner", self.owner_login, False),
             ("GET", r"/api/auth/providers", self.providers, False),
             ("POST", r"/api/auth/dev", self.dev_login, False),
+            ("POST", r"/api/auth/guest", self.guest_login, False),
             ("POST", r"/api/auth/(google|apple)/start", self.auth_start, False),
             ("GET", r"/api/auth/(google|apple)/callback", self.auth_callback, False),
             ("POST", r"/api/auth/(google|apple)/callback", self.auth_callback, False),
@@ -156,6 +165,8 @@ class App:
         out = [{"id": p.id, "name": p.name} for p in self.cfg.providers.values()]
         if self.cfg.dev_login:
             out.append({"id": "dev", "name": "Development login"})
+        if self.cfg.guest_login:
+            out.append({"id": "guest", "name": "Guest"})
         if self.cfg.owner_pass_hash:
             out.append({"id": "owner", "name": "Owner access"})
         return 200, {"providers": out}
@@ -181,6 +192,13 @@ class App:
         if not re.match(r"^[\w.@-]{1,64}$", sub):
             raise HTTPError(400, "subject: letters, digits and ._@- only")
         return 200, self._signed_in("dev", {"sub": sub, "email": req.body.get("email")})
+
+    def guest_login(self, req):
+        """POST /api/auth/guest: only with MC_GUEST_LOGIN on; every call makes a new private account."""
+        if not self.cfg.guest_login:
+            raise HTTPError(404, "not found")
+        mclog.emit("server.auth.guest", mclog.INFO, outcome="ok")
+        return 200, self._signed_in("guest", {"sub": "g-" + secrets.token_hex(16)})
 
     def auth_start(self, req, pid):
         try:
@@ -275,13 +293,28 @@ class App:
         fold = b.get("fold")
         if fold is not None and fold not in (0, 1):
             raise HTTPError(400, "fold: 0 (the earlier of a repeated hour) or 1 (the later)")
-        try:
-            pl = self._birth_place(b.get("place") or {})
-        except geo_mod.GeoError as e:
-            raise HTTPError(502, str(e))
-        tz = pl["tz"]
+        unc = b.get("time_uncertainty_min")
+        if unc is not None and (isinstance(unc, bool) or not isinstance(unc, (int, float)) or not unc >= 0
+                                or unc == float("inf")):
+            raise HTTPError(400, "time_uncertainty_min: a number of minutes, 0 or more, or null")
+        place = b.get("place")
+        if place in (None, {}):  # no place (D6): the date alone, or with a zone
+            pl, tz = None, b.get("tz") or None
+            if tz is not None:
+                try:
+                    birthtime.check_zone(tz)
+                except birthtime.BirthTimeError as e:
+                    raise HTTPError(400, str(e))
+        else:
+            if not isinstance(place, dict):
+                raise HTTPError(400, "place: {geonameid}, {query} or {name, lat, lon}, or null when unknown")
+            try:
+                pl = self._birth_place(place)
+            except geo_mod.GeoError as e:
+                raise HTTPError(502, str(e))
+            tz = pl["tz"]
         conv = {}
-        if t is not None:
+        if t is not None and (tz or b.get("utc_offset") not in (None, "")):
             try:
                 conv = birthtime.to_utc(b["date"], t, tz, utc_offset=b.get("utc_offset"), fold=fold)
             except birthtime.AmbiguousTime as e:
@@ -289,9 +322,9 @@ class App:
                                 place=pl)
             except (birthtime.BirthTimeError, ValueError) as e:
                 raise HTTPError(400, str(e))
-        unc = b.get("time_uncertainty_min")
-        rec = {"date": b["date"], "time": t, "time_uncertainty_min": unc, "place_name": pl["name"], "lat": pl["lat"],
-               "lon": pl["lon"], "tz": tz, "geocoder": pl.get("source"), "country_code": pl.get("country_code"),
+        pl = pl or {}
+        rec = {"date": b["date"], "time": t, "time_uncertainty_min": unc, "place_name": pl.get("name"), "lat": pl.get("lat"),
+               "lon": pl.get("lon"), "tz": tz, "geocoder": pl.get("source"), "country_code": pl.get("country_code"),
                "geonameid": pl.get("geonameid"), "utc": conv.get("utc"), "utc_offset": conv.get("utc_offset"),
                "offset_source": conv.get("offset_source"), "time_check": conv.get("time_check")}
         cols = ("date", "time", "time_uncertainty_min", "place_name", "lat", "lon", "tz", "geocoder", "country_code",
@@ -302,37 +335,44 @@ class App:
                    rec["geocoder"], rec["country_code"], now_iso(), rec["geonameid"], rec["utc"], rec["utc_offset"],
                    rec["offset_source"], rec["time_check"]))
         subject = req.account["subject_uid"]
-        # the engine gets the IANA zone for a plain reading, else the fixed offset that was applied
-        run = dict(rec, tz=birthtime.engine_tz(tz, conv)) if conv else rec
+        # the engines get the IANA zone for a plain reading, else the fixed offset that was applied
         try:
-            jy = self.pipeline.birth(subject, run)
+            res = self.pipeline.birth(subject, rec, engine_tz=birthtime.engine_tz(tz, conv) if conv else None)
         except Exception as e:
-            jy = "failed: %s: %s" % (type(e).__name__, e)
+            res = {"chart": "failed: %s: %s" % (type(e).__name__, e), "chart_level": None}
         except SystemExit as e:  # the engine's argument checks exit
-            jy = "failed: %s" % e
+            res = {"chart": "failed: %s" % e, "chart_level": None}
+        ran = set(res)  # after a Jyotish failure the Babylonian take of this entry is stored already
+        res.setdefault("jyotish", res["chart"])
+        res.setdefault("charts", [])
+        res.setdefault("babylonian", res["chart"])
+        for m in ("jyotish", "babylonian"):  # a reading of the earlier birth data no longer holds
+            if res[m] != "computed" and (m == "jyotish" or m in ran):
+                self.pipeline.clear_chart(subject, m, res[m])
         self._birth_keys(subject, rec)
-        out = dict(rec, jyotish=jy)
+        out = dict(rec, chart=res["chart"], chart_level=res["chart_level"], charts=res["charts"],
+                   jyotish=res["jyotish"], babylonian=res["babylonian"])
         for k in ("shifted_time", "shifted_date", "candidates", "tzdata"):
             if k in conv:
                 out[k] = conv[k]
         return 200, out
 
     def _birth_keys(self, subject, rec):
-        """subject.birth.* keys the pipeline's birth take does not carry (and tz, which it carries as
-        the engine's zone when a fixed offset was applied), as key observations after that take."""
+        """The birth take carries every subject.birth.* key the entry has, so it replaces the values
+        of earlier birth data. Earlier versions also stored some of these keys as key observations,
+        which outlive a take that does not read them; a key the new entry lacks gets a null key
+        observation over such a value, so a geonameid or utc reading of earlier birth data does not
+        carry over."""
+        block = ((self.store.snapshot(subject, None, strict=False) or {}).get("modules") or {}).get("subject") or {}
+        stale = [k for k in (block.get("key_meta") or {})
+                 if k.startswith("subject.birth.") and block["values"].get(k) is not None
+                 and rec.get(BIRTH_KEY_FIELDS.get(k)) is None]
+        if not stale:
+            return
         at, tag = now_iso(), secrets.token_hex(3)
-
-        def meta(key=""):
-            return {"observation_id": "subject-birth%s-%s-%s" % (key, at, tag), "observed_at": at, "rater": "self",
-                    "source": "in_app", "instrument": "birth data"}
-        vals = {"subject.birth.tz": rec["tz"]}
-        for k in ("geonameid", "utc", "utc_offset", "offset_source", "time_check"):
-            if rec.get(k) is not None:
-                vals["subject.birth." + k] = rec[k]
-        if hasattr(self.store, "append_keys"):
-            self.store.append_keys(subject, "subject", [(k, v, meta("-" + k.rsplit(".", 1)[1])) for k, v in vals.items()])
-        else:
-            self.store.append(subject, "subject", {"observation": meta("-keys"), "values": vals})
+        self.store.append_keys(subject, "subject", [
+            (k, None, {"observation_id": "subject-birth-%s-%s-%s" % (k.rsplit(".", 1)[1], at, tag), "observed_at": at,
+                       "rater": "self", "source": "in_app", "instrument": "birth data"}) for k in stale])
 
     # ---- exams -------------------------------------------------------------------------------
     def exams(self, req):
@@ -351,14 +391,33 @@ class App:
         return 200, self.runner.answer(req.account["id"], sid, req.body)
 
     def finish(self, req, sid):
+        """open -> finishing -> scored. The first finish claims the session (one UPDATE ... WHERE
+        status = 'open') and fixes its time in finished_at; a finish of a session left 'finishing' by
+        an interrupted one runs the pipeline again with that time, and the pipeline skips what was
+        stored. A second finish while one is running in this server gets 409."""
         aid, subject = req.account["id"], req.account["subject_uid"]
-        row = self.runner.session(aid, sid)
-        if row["status"] != "open":
-            raise HTTPError(409, "this exam session is already %s" % row["status"])
-        res = self.pipeline.run(subject, sid, self.runner.by_exam(sid), self.runner.consistency_responses(sid))
-        self.db.x("UPDATE exam_session SET status = ?, finished_at = ?, consistency = ?, scored = ? WHERE id = ?",
-                  ("scored", now_iso(), dumps(res["consistency"]) if res["consistency"] else None,
-                   dumps({"modules": res["scored"], "errors": res["errors"]}), sid))
+        with self._finishing_lock:
+            if sid in self._finishing:
+                raise HTTPError(409, "this exam session is being finished")
+            row = self.runner.session(aid, sid)
+            if row["status"] == "open":
+                self.db.x("UPDATE exam_session SET status = 'finishing', finished_at = ? WHERE id = ? AND status = 'open'",
+                          (now_iso(), sid))
+                row = self.runner.session(aid, sid)
+            if row["status"] != "finishing":
+                raise HTTPError(409, "this exam session is already %s" % row["status"])
+            self._finishing.add(sid)
+        try:
+            at = row["finished_at"]
+            earlier = self.runner.earlier_answers(aid, sid, "borderline_pas", "ptarousal.", before=at)
+            res = self.pipeline.run(subject, sid, self.runner.by_exam(sid), self.runner.consistency_responses(sid),
+                                    at=at, earlier=earlier)
+            self.db.x("UPDATE exam_session SET status = ?, consistency = ?, scored = ? WHERE id = ? AND status = 'finishing'",
+                      ("scored", dumps(res["consistency"]) if res["consistency"] else None,
+                       dumps({"modules": res["scored"], "errors": res["errors"]}), sid))
+        finally:
+            with self._finishing_lock:
+                self._finishing.discard(sid)
         st = self.runner.state(aid, sid)
         st["scored_modules"] = res["scored"]
         st["not_scored"] = res["errors"]
@@ -376,6 +435,8 @@ class App:
             res = self.pipeline.explain(req.account["subject_uid"], sid, check, req.body.get("id"), text[:2000], n)
         except KeyError as e:
             raise HTTPError(404, str(e))
+        except IngestError as e:
+            raise HTTPError(409, str(e))
         self.db.x("UPDATE exam_session SET consistency = ? WHERE id = ?", (dumps(res), sid))
         return 200, self.runner.state(aid, sid)
 
@@ -440,12 +501,12 @@ class App:
     def _sphere(self, account_id):
         """The chart sphere for the account's birth data (cached per birth), or None: no birth time, no
         Astrolog (MC_ASTROLOG), or a failed run, which is logged; the scene never fails on it."""
-        from visualizer.astrofait import sphere
+        from visualizer.astrofait import chart_sphere
         row = self.db.one("SELECT date, time, tz, lat, lon, utc FROM birth WHERE account_id = ?", (account_id,))
         if row is None:
             return None
-        return sphere.for_birth(dict(row), astrolog=self.cfg.astrolog or "", ephe=self.cfg.astrolog_ephe,
-                                cache_dir=self.cfg.sphere_cache)
+        return chart_sphere.for_birth(dict(row), astrolog=self.cfg.astrolog or "", ephe=self.cfg.astrolog_ephe,
+                                      cache_dir=self.cfg.sphere_cache)
 
     # ---- static files (the UI and the renderer, same origin) -------------------------------------
     def static(self, path):

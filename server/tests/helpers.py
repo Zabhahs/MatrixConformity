@@ -23,6 +23,7 @@ ASTROLOG = os.environ.get("MC_ASTROLOG") or (_BUILT if os.path.isfile(_BUILT) el
 NO_ASTROLOG = ("headless Astrolog not built: run modules/visualizer/astrofait/build.sh (or set MC_ASTROLOG) "
                "to check the real chart sphere in the scene")
 SPHERE_SAMPLE = os.path.join(REPO, "modules", "visualizer", "astrofait", "sphere.sample.json")
+BAB_STUB_DRV = os.path.join(REPO, "modules", "babylonian", "stub", "drv_stub.py")
 GOOGLE_JWKS = "https://keys.test/google"
 APPLE_JWKS = "https://keys.test/apple"
 
@@ -76,7 +77,7 @@ def apple_private_pem():
                            serialization.NoEncryption()).decode()
 
 
-def config(tmp, dev_login=True, jyotish=True):
+def config(tmp, dev_login=True, jyotish=True, babylonian=True):
     c = Config(db_path=os.path.join(tmp, "runner.sqlite"), profile_db_path=os.path.join(tmp, "profile.sqlite"),
                dev_login=dev_login, geocoder="static", timezone_provider="static", static_places_file=PLACES,
                public_url="http://test.local")
@@ -84,6 +85,8 @@ def config(tmp, dev_login=True, jyotish=True):
         c.jyotish_drv, c.jyotish_ephe = STUB_DRV, "unused"
     c.astrolog = ASTROLOG  # None: scene.armillary is null
     c.sphere_cache = os.path.join(tmp, "spheres")
+    if babylonian:  # replays the driver calls recorded for Seattle 1990-01-01, Sydney 1985-07-13, Mumbai 2001-03-21
+        c.babylonian_drv, c.babylonian_ephe = BAB_STUB_DRV, "unused"
     c.providers["google"] = Provider(
         id="google", name="Google", client_id="google-client", client_secret="google-secret",
         issuer=("https://accounts.google.com", "accounts.google.com"), jwks_uri=GOOGLE_JWKS,

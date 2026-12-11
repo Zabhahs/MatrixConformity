@@ -1,0 +1,61 @@
+{
+ "_about": "The seven bodies in the horoscopes' order (Moon, Sun, Jupiter, Venus, Mercury, Saturn, Mars) with their gods, the writing in the horoscopes, the Akkadian name and the valence. Source: docs/research/babylonian-sky/horoscopes.md 4 (Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), pp. 9-10, 28; Kasak & Veede, Folklore 16).",
+ "bodies": [
+  {
+   "body": "Moon",
+   "god": "Sîn",
+   "horoscope": "30 (read sin)",
+   "akkadian": "Sîn",
+   "valence": null,
+   "status": "sourced"
+  },
+  {
+   "body": "Sun",
+   "god": "Šamaš",
+   "horoscope": "20, ᵈUTU",
+   "akkadian": "Šamaš",
+   "valence": null,
+   "status": "sourced"
+  },
+  {
+   "body": "Jupiter",
+   "god": "Marduk",
+   "horoscope": "MUL.BABBAR",
+   "akkadian": null,
+   "valence": "benefic",
+   "status": "sourced"
+  },
+  {
+   "body": "Venus",
+   "god": "Ištar",
+   "horoscope": "Dele-bat",
+   "akkadian": "Delebat",
+   "valence": "benefic",
+   "status": "sourced"
+  },
+  {
+   "body": "Mercury",
+   "god": "Nabû",
+   "horoscope": "GU₄.UD",
+   "akkadian": "Šiḫṭu",
+   "valence": "sometimes benefic, sometimes ambiguous",
+   "status": "sourced"
+  },
+  {
+   "body": "Saturn",
+   "god": "Ninurta",
+   "horoscope": "GENNA",
+   "akkadian": "Kayyamānu",
+   "valence": "malefic",
+   "status": "sourced"
+  },
+  {
+   "body": "Mars",
+   "god": "Nergal",
+   "horoscope": "AN",
+   "akkadian": "Ṣalbatānu",
+   "valence": "malefic",
+   "status": "sourced"
+  }
+ ]
+}

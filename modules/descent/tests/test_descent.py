@@ -158,7 +158,11 @@ class Refusals(unittest.TestCase):
         self.assertEqual(g.route("jyotish.extra.ayanamsa_deg"), (14, 9, 10))
         self.assertFalse(hasattr(g, "extra"))
         self.assertFalse(any(k.startswith("extra") for k in g.keys))
-        self.assertFalse(any(".extra." in k and not k.startswith("jyotish.extra.") for k in g.keys))
+        # sample_full carries a Babylonian reading too, whose extra relays as well (Chokhmah, like Jyotish)
+        self.assertTrue(g.has("babylonian.extra.*"))
+        self.assertEqual(g.get("babylonian.extra.frame.frame_known"), "full")
+        self.assertFalse(any(".extra." in k and not k.startswith(("jyotish.extra.", "babylonian.extra."))
+                             for k in g.keys))
 
 
 class ProvenanceView(unittest.TestCase):
@@ -221,6 +225,78 @@ class Steps(unittest.TestCase):
         self.assertEqual(s, before)
 
 
+BABYLONIAN_ONLY = os.path.join(SAMPLES, "sample_babylonian_only.json")
+BABYLONIAN_PLACE = os.path.join(SAMPLES, "sample_babylonian_place.json")
+
+
+def without_babylonian(s):
+    s = copy.deepcopy(s)
+    s["modules"].pop("babylonian", None)
+    return s
+
+
+def full_with_babylonian():
+    """sample_full (a Jyotish reading with a lagna) with its own full Babylonian reading replaced by the
+    date-only Babylonian reading stored before it. The two complement each other (implementation_plan.md
+    D7): both are gathered."""
+    s = load(FULL)
+    b = copy.deepcopy(load(BABYLONIAN_ONLY)["modules"]["babylonian"])
+    b["observation"]["observed_at"] = "2026-01-01T00:00:00Z"
+    s["modules"]["babylonian"] = b
+    return s
+
+
+class Babylonian(unittest.TestCase):
+    """The Babylonian reading (babylonian.*, Chokhmah), gathered beside a Jyotish reading (D7: complement)."""
+
+    def test_relayed_with_its_route_and_extra(self):
+        g = descend(load(BABYLONIAN_ONLY))
+        self.assertEqual(g.get("babylonian.sun_sign"), "Pabilsag")
+        self.assertTrue(g.get("babylonian.moon_sign_uncertain"))
+        self.assertEqual(g.route("babylonian.moon_sign"), (14, 9, 10))
+        self.assertEqual(g.keys["babylonian.moon_sign"].station, "chokhmah")
+        self.assertEqual(g.get("babylonian.extra.zodiac.sid_mode"), 38)
+        self.assertEqual(g.get("babylonian.extra.frame.frame_known"), "date")
+        self.assertEqual(g.get("babylonian.extra.positions.Moon.signs"), ["GoatFish", "GreatOne"])
+        self.assertEqual(g.route("babylonian.extra.frame.frame_known"), (14, 9, 10))
+        self.assertEqual(g.measure["babylonian"]["input_level"], "date")
+        self.assertEqual(g.provenance().of("babylonian")["confidence"], 0.4)
+        self.assertEqual(g.unresolved, [])
+        p = descend(load(BABYLONIAN_PLACE))
+        self.assertEqual(p.get("babylonian.extra.frame.frame_known"), "place")
+        self.assertEqual(p.measure["babylonian"]["input_level"], "date_place")
+
+    def test_complements_a_jyotish_reading(self):
+        """A Jyotish reading with a lagna and a Babylonian reading: both namespaces relay."""
+        s = full_with_babylonian()
+        g = descend(s)
+        self.assertEqual(g.get("jyotish.lagna"), "Meena")
+        self.assertEqual(g.get("babylonian.sun_sign"), "Pabilsag")
+        self.assertTrue(g.has("babylonian.*"))
+        self.assertTrue(g.has("babylonian.extra.*"))
+        self.assertEqual(g.keys["babylonian.moon_sign"].station, "chokhmah")
+        self.assertIn("babylonian", g.measure)
+        self.assertIn("babylonian", g.provenance().namespaces())
+        self.assertFalse(any("supersed" in n for n in g.notes))
+        # the Jyotish keys gather as without the Babylonian block
+        base = descend(without_babylonian(load(FULL)))
+        jy = {k: v for k, v in g.values().items() if not k.startswith("babylonian.")}
+        self.assertEqual(jy, base.values())
+        self.assertEqual({k: v for k, v in g.measure.items() if k != "babylonian"}, base.measure)
+
+    def test_closed_gate_still_closes_it(self):
+        g = descend(full_with_babylonian(), daat={"clarity.gate.babylonian": False})
+        self.assertIn("babylonian", g.closed)
+        self.assertFalse(any(k.startswith("babylonian.") for k in g.keys))
+        self.assertEqual(g.get("jyotish.lagna"), "Meena")
+
+    def test_complement_survives_json_round_trip(self):
+        g = descend(full_with_babylonian())
+        h = Gather.from_json(json.loads(json.dumps(g.to_json(), default=str)))
+        self.assertEqual(h.values(), g.values())
+        self.assertEqual(h.measure, g.measure)
+        self.assertNotIn("superseded", g.to_json())
+
 def summary(g):
     return {"as_of": str(g.as_of), "closed": g.closed, "unresolved": g.unresolved,
             "measure": g.measure, "notes": g.notes,
@@ -264,6 +340,87 @@ class StoreExport(unittest.TestCase):
         self.assertTrue(g.has("qcae.cognitive"))
         self.assertEqual(g.route("pas.formula"), (16, 9, 10))
         self.assertEqual(g.unresolved, [])
+
+    def _store(self):
+        try:
+            import sys
+            sys.path.insert(0, os.path.join(MODULES, "profile"))
+            from uprofile import db, export, ingest
+            from uprofile.registry import Registry
+        except Exception as e:
+            self.skipTest("profile store not importable: %s" % e)
+        d = tempfile.mkdtemp()
+        self.addCleanup(lambda: __import__("shutil").rmtree(d))
+        conn = db.open_store(os.path.join(d, "p.sqlite"))
+        self.addCleanup(conn.close)
+        return conn, Registry(conn), export, ingest
+
+    @staticmethod
+    def _obs(oid, day, instrument="PAS", rater="self"):
+        return {"observation_id": oid, "instrument": instrument, "observed_at": "2026-01-%02dT00:00:00Z" % day,
+                "confidence": 0.8, "retake_count": 0, "rater": rater, "source": "in_app"}
+
+    def _take(self, conn, reg, ingest, oid, day, values):
+        ingest.ingest(conn, reg, {"observation": self._obs(oid, day), "values": values}, "observation", "K",
+                      module="pas")
+
+    def _key(self, conn, reg, ingest, oid, day, key, value):
+        ing = ingest.Ingestor(conn, reg)
+        ing.store("K", "pas", self._obs(oid, day, "pasqbs"), {key: value}, role="key")
+        conn.commit()
+
+    def _export(self, export, conn, as_of="2026-01-31"):
+        """The store's export, undated so the gather may read it at an earlier as-of (as it reads a
+        snapshot whose observations postdate its as_of)."""
+        snap, report = export.export(conn, "K", as_of)
+        self.assertEqual(report["schema_errors"], [])
+        del snap["as_of"]
+        return snap
+
+    def test_key_observation_after_as_of_restores_the_take_value(self):
+        """Finding 5: a PAS take on day 1, a pasqbs key observation on day 5; descend at day 3."""
+        conn, reg, export, ingest = self._store()
+        self._take(conn, reg, ingest, "obs-pas-d1", 1, {"pas.ei.primitive": "E", "pas.normal_level": 15})
+        self._key(conn, reg, ingest, "obs-pasqbs-d5", 5, "pas.ei.primitive", "I")
+        snap = self._export(export, conn)
+        self.assertEqual(descend(snap).get("pas.ei.primitive"), "I")
+        g = descend(snap, as_of="2026-01-03")
+        self.assertEqual(g.get("pas.ei.primitive"), "E")
+        self.assertEqual(g.keys["pas.ei.primitive"].observation_id, "obs-pas-d1")
+        self.assertEqual(g.get("pas.normal_level"), 15)
+        self.assertNotIn("pas.ei.primitive", g.provenance_data["pas"]["key_meta"])
+
+    def test_earlier_key_observation_restored(self):
+        conn, reg, export, ingest = self._store()
+        self._take(conn, reg, ingest, "obs-pas-d1", 1, {"pas.ei.primitive": "E"})
+        self._key(conn, reg, ingest, "obs-pasqbs-d3", 3, "pas.ei.primitive", "I")
+        self._key(conn, reg, ingest, "obs-pasqbs-d5", 5, "pas.ei.primitive", "X")
+        snap = self._export(export, conn)
+        for day, want, oid in ((2, "E", "obs-pas-d1"), (4, "I", "obs-pasqbs-d3"), (6, "X", "obs-pasqbs-d5")):
+            g = descend(snap, as_of="2026-01-%02d" % day)
+            self.assertEqual(g.get("pas.ei.primitive"), want, day)
+            self.assertEqual(g.keys["pas.ei.primitive"].observation_id, oid, day)
+
+    def test_key_observation_between_takes(self):
+        """A key observation the latest take overrides still stands between the two takes."""
+        conn, reg, export, ingest = self._store()
+        self._take(conn, reg, ingest, "obs-pas-d1", 1, {"pas.ei.primitive": "E"})
+        self._key(conn, reg, ingest, "obs-pasqbs-d3", 3, "pas.ei.primitive", "I")
+        self._take(conn, reg, ingest, "obs-pas-d5", 5, {"pas.ei.primitive": "X"})
+        snap = self._export(export, conn)
+        for day, want in ((2, "E"), (4, "I"), (6, "X")):
+            self.assertEqual(descend(snap, as_of="2026-01-%02d" % day).get("pas.ei.primitive"), want, day)
+
+    def test_history_take_after_key_observation_wins(self):
+        """A key observation older than the take that is main at the as-of does not override it."""
+        conn, reg, export, ingest = self._store()
+        self._key(conn, reg, ingest, "obs-pasqbs-d1", 1, "pas.ei.primitive", "I")
+        self._take(conn, reg, ingest, "obs-pas-d3", 3, {"pas.ei.primitive": "E"})
+        self._take(conn, reg, ingest, "obs-pas-d5", 5, {"pas.normal_level": 15})
+        snap = self._export(export, conn)
+        self.assertEqual(descend(snap).get("pas.ei.primitive"), "I")
+        self.assertEqual(descend(snap, as_of="2026-01-04").get("pas.ei.primitive"), "E")
+        self.assertEqual(descend(snap, as_of="2026-01-02").get("pas.ei.primitive"), "I")
 
 
 def write_golden():

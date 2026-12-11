@@ -1,0 +1,656 @@
+{
+ "_about": "Nativity omens: protasis and apodosis verbatim from the published translations as quoted and checked in docs/research/babylonian-sky/horoscopes.md (rev. 2), sections 1.3(d) and 2. Broken text is kept as in the source. condition: what reading.py tests; status 'proposed' marks a record whose condition is not attested (see note).",
+ "omens": [
+  {
+   "id": "TCL6-14-OBV27-MOON",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 27",
+    "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
+    "page": "Sachs, JCS 6, p. 68, as quoted in Astrology and Judaism in Late Antiquity",
+    "url": "http://www.smoe.org/arcana/diss1.html"
+   },
+   "protasis": "If a child is born when the moon has come forth,",
+   "apodosis": "(his life? will be) bright, excellent, regular and long.",
+   "status": "sourced",
+   "condition": {
+    "type": "moon_come_forth"
+   },
+   "note": "'Has come forth' is read as the body's first visibility (heliacal rising, or first appearance in the evening); an interpretation, horoscopes.md 9."
+  },
+  {
+   "id": "TCL6-14-OBV28-SUN",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 28",
+    "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
+    "page": "Sachs, JCS 6, p. 68, as quoted in Astrology and Judaism in Late Antiquity",
+    "url": "http://www.smoe.org/arcana/diss1.html"
+   },
+   "protasis": "If a child is born when the sun has come forth,",
+   "apodosis": "(then) <……> [broken]",
+   "status": "sourced",
+   "condition": {
+    "type": "sun_come_forth"
+   },
+   "note": "'Has come forth' is read as the body's first visibility (heliacal rising, or first appearance in the evening); an interpretation, horoscopes.md 9."
+  },
+  {
+   "id": "TCL6-14-OBV29-JUPITER",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 29",
+    "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
+    "page": "Sachs, JCS 6, p. 68, as quoted in Astrology and Judaism in Late Antiquity",
+    "url": "http://www.smoe.org/arcana/diss1.html"
+   },
+   "protasis": "If a child is born when Jupiter has come forth,",
+   "apodosis": "(then his life? will be) regular, well; he will become rich, he will grow old, (his) day(s) will be long.",
+   "status": "sourced",
+   "condition": {
+    "type": "come_forth",
+    "body": "Jupiter"
+   },
+   "note": "'Has come forth' is read as the body's first visibility (heliacal rising, or first appearance in the evening); an interpretation, horoscopes.md 9."
+  },
+  {
+   "id": "TCL6-14-OBV30-VENUS",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 30",
+    "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
+    "page": "Sachs, JCS 6, p. 68, as quoted in Astrology and Judaism in Late Antiquity",
+    "url": "http://www.smoe.org/arcana/diss1.html"
+   },
+   "protasis": "If a child is born when Venus has come forth,",
+   "apodosis": "(then his life? will be) exceptionally (?) calm; wherever he may go, it will be favorable; (his) days will be long.",
+   "status": "sourced",
+   "condition": {
+    "type": "come_forth",
+    "body": "Venus"
+   },
+   "note": "'Has come forth' is read as the body's first visibility (heliacal rising, or first appearance in the evening); an interpretation, horoscopes.md 9."
+  },
+  {
+   "id": "TCL6-14-OBV31-MERCURY",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 31",
+    "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
+    "page": "Sachs, JCS 6, p. 68, as quoted in Astrology and Judaism in Late Antiquity",
+    "url": "http://www.smoe.org/arcana/diss1.html"
+   },
+   "protasis": "If a child is born when Mercury has come forth,",
+   "apodosis": "(then his life? will be) brave, lordly …………",
+   "status": "sourced",
+   "condition": {
+    "type": "come_forth",
+    "body": "Mercury"
+   },
+   "note": "'Has come forth' is read as the body's first visibility (heliacal rising, or first appearance in the evening); an interpretation, horoscopes.md 9."
+  },
+  {
+   "id": "TCL6-14-OBV32-MARS",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 32",
+    "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
+    "page": "Sachs, JCS 6, p. 68, as quoted in Astrology and Judaism in Late Antiquity",
+    "url": "http://www.smoe.org/arcana/diss1.html"
+   },
+   "protasis": "If a child is born when Mars has come forth,",
+   "apodosis": "(then) ……, hot (?) temper (?).",
+   "status": "sourced",
+   "condition": {
+    "type": "come_forth",
+    "body": "Mars"
+   },
+   "note": "'Has come forth' is read as the body's first visibility (heliacal rising, or first appearance in the evening); an interpretation, horoscopes.md 9."
+  },
+  {
+   "id": "TCL6-14-OBV33-SATURN",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 33",
+    "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
+    "page": "Sachs, JCS 6, p. 68, as quoted in Astrology and Judaism in Late Antiquity",
+    "url": "http://www.smoe.org/arcana/diss1.html"
+   },
+   "protasis": "If a child is born when Saturn has come forth,",
+   "apodosis": "(then his life? will be) dark, obscure, sick, and constrained.",
+   "status": "sourced",
+   "condition": {
+    "type": "come_forth",
+    "body": "Saturn"
+   },
+   "note": "'Has come forth' is read as the body's first visibility (heliacal rising, or first appearance in the evening); an interpretation, horoscopes.md 9."
+  },
+  {
+   "id": "TCL6-14-REV7-JUPITER-VENUS",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "rev. 7",
+    "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
+    "page": "Sachs, JCS 6, p. 69, as quoted in Astrology and Judaism in Late Antiquity",
+    "url": "http://www.smoe.org/arcana/diss1.html"
+   },
+   "protasis": "If a child is born when Jupiter comes forth and Venus (had?) set,",
+   "apodosis": "it will go exceptionally well with that man; his wife will leave and <……>. (Variant:) wife will reach (?).",
+   "status": "sourced",
+   "condition": {
+    "type": "come_forth_and_set",
+    "body": "Jupiter",
+    "set": "Venus"
+   },
+   "note": "'Has come forth' is read as the body's first visibility (heliacal rising, or first appearance in the evening); an interpretation, horoscopes.md 9."
+  },
+  {
+   "id": "TCL6-14-REV8-JUPITER-MERCURY",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "rev. 8",
+    "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
+    "page": "Sachs, JCS 6, p. 69, as quoted in Astrology and Judaism in Late Antiquity",
+    "url": "http://www.smoe.org/arcana/diss1.html"
+   },
+   "protasis": "If a child is born when Jupiter had come forth and Mercury (had?) set,",
+   "apodosis": "it will go excellently with that man; his oldest son will die.",
+   "status": "sourced",
+   "condition": {
+    "type": "come_forth_and_set",
+    "body": "Jupiter",
+    "set": "Mercury"
+   },
+   "note": "'Has come forth' is read as the body's first visibility (heliacal rising, or first appearance in the evening); an interpretation, horoscopes.md 9."
+  },
+  {
+   "id": "TCL6-14-REV9-JUPITER-SATURN",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "rev. 9",
+    "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
+    "page": "Sachs, JCS 6, p. 69, as quoted in Astrology and Judaism in Late Antiquity",
+    "url": "http://www.smoe.org/arcana/diss1.html"
+   },
+   "protasis": "If a child is born when Jupiter has come forth and Saturn (had?) set,",
+   "apodosis": "it will go excellently with that man; his personal enemy will die.",
+   "status": "sourced",
+   "condition": {
+    "type": "come_forth_and_set",
+    "body": "Jupiter",
+    "set": "Saturn"
+   },
+   "note": "'Has come forth' is read as the body's first visibility (heliacal rising, or first appearance in the evening); an interpretation, horoscopes.md 9."
+  },
+  {
+   "id": "TCL6-14-PLACE-HIREDMAN",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Aries:",
+   "apodosis": "death of his family",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "HiredMan"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-STARS",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Taurus:",
+   "apodosis": "death in battle",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Stars"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-TWINS",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Gemini:",
+   "apodosis": "death in prison",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Twins"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-CRAB",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Cancer:",
+   "apodosis": "death in the ocean; longevity",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Crab"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-LION",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Leo:",
+   "apodosis": "he will grow old, he will be wealthy; secondly, capture of his personal enemy",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Lion"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-FURROW",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Virgo:",
+   "apodosis": "he will be wealthy; anger",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Furrow"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-SCALES",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Libra:",
+   "apodosis": "good days; he will die at 40 years",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Scales"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-SCORPION",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Scorpius:",
+   "apodosis": "death by rage, his death by fate",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Scorpion"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-PABILSAG",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Sagittarius:",
+   "apodosis": "death in the ocean",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Pabilsag"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-GOATFISH",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Capricorn:",
+   "apodosis": "he will be poor, he will be hysterical, he will grow sick and die",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "GoatFish"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-GREATONE",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Aquarius:",
+   "apodosis": "at 30 he will have sons; death by water",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "GreatOne"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "TCL6-14-PLACE-TAILS",
+   "source": {
+    "text": "TCL 6 14 (AO 6483), Uruk",
+    "line": "obv. 22-25",
+    "translator": "M. W. Monroe 2019, after Sachs 1952",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "The place of Pisces:",
+   "apodosis": "at 40 he will die; distant days",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Tails"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "LBAT1593-REGION-TWINS",
+   "source": {
+    "text": "LBAT 1593 (BM 35402)",
+    "line": "rev. 3'-11'",
+    "translator": "M. W. Monroe 2019, after E. Reiner 2000",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Reiner, 'Early Zodiologia and Related Matters' (2000), pp. 421-27",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "[Born in the region of Gemini …]",
+   "apodosis": "will speak the truth; justice, collecting accounts",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Twins"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "LBAT1593-REGION-CRAB",
+   "source": {
+    "text": "LBAT 1593 (BM 35402)",
+    "line": "rev. 3'-11'",
+    "translator": "M. W. Monroe 2019, after E. Reiner 2000",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Reiner, 'Early Zodiologia and Related Matters' (2000), pp. 421-27",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "[Born in the region of Cancer …]",
+   "apodosis": "mercy; will die a death of sin.",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Crab"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "LBAT1593-REGION-LION",
+   "source": {
+    "text": "LBAT 1593 (BM 35402)",
+    "line": "rev. 3'-11'",
+    "translator": "M. W. Monroe 2019, after E. Reiner 2000",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Reiner, 'Early Zodiologia and Related Matters' (2000), pp. 421-27",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "Born in the region of Leo:",
+   "apodosis": "… will beat him down, […] domestics, will … he will arrange the cultivated land.",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Lion"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "LBAT1593-REGION-SCALES",
+   "source": {
+    "text": "LBAT 1593 (BM 35402)",
+    "line": "rev. 3'-11'",
+    "translator": "M. W. Monroe 2019, after E. Reiner 2000",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Reiner, 'Early Zodiologia and Related Matters' (2000), pp. 421-27",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "Born in the region of Libra:",
+   "apodosis": "true or untrue, Šamaš will treat him evilly.",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Scales"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "LBAT1593-REGION-SCORPION",
+   "source": {
+    "text": "LBAT 1593 (BM 35402)",
+    "line": "rev. 3'-11'",
+    "translator": "M. W. Monroe 2019, after E. Reiner 2000",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Reiner, 'Early Zodiologia and Related Matters' (2000), pp. 421-27",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "[Born in] the region of Scorpius:",
+   "apodosis": "… she will be sorceress, she will be joyous, …, …, a widow and will die by scorpion, a giant.",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Scorpion"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "LBAT1593-REGION-PABILSAG",
+   "source": {
+    "text": "LBAT 1593 (BM 35402)",
+    "line": "rev. 3'-11'",
+    "translator": "M. W. Monroe 2019, after E. Reiner 2000",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Reiner, 'Early Zodiologia and Related Matters' (2000), pp. 421-27",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "Born in the region of Sagittarius:",
+   "apodosis": "(they will be an expert in) shooting the bow, riding horses, submerging himself in the river, collecting accounts.",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Pabilsag"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "LBAT1593-REGION-GOATFISH",
+   "source": {
+    "text": "LBAT 1593 (BM 35402)",
+    "line": "rev. 3'-11'",
+    "translator": "M. W. Monroe 2019, after E. Reiner 2000",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Reiner, 'Early Zodiologia and Related Matters' (2000), pp. 421-27",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "Born in the region of Capricorn:",
+   "apodosis": "the bennu, lillaenna, headache will seize him.",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "GoatFish"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "LBAT1593-REGION-GREATONE",
+   "source": {
+    "text": "LBAT 1593 (BM 35402)",
+    "line": "rev. 3'-11'",
+    "translator": "M. W. Monroe 2019, after E. Reiner 2000",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Reiner, 'Early Zodiologia and Related Matters' (2000), pp. 421-27",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "Born in the region of Aquarius:",
+   "apodosis": "… death of (their) destiny,",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "GreatOne"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "LBAT1593-REGION-TAILS",
+   "source": {
+    "text": "LBAT 1593 (BM 35402)",
+    "line": "rev. 3'-11'",
+    "translator": "M. W. Monroe 2019, after E. Reiner 2000",
+    "page": "Monroe, 'Babylonian Horoscopes' (2019); Reiner, 'Early Zodiologia and Related Matters' (2000), pp. 421-27",
+    "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
+   },
+   "protasis": "Region of Pisces:",
+   "apodosis": "… fear of heart.",
+   "status": "proposed",
+   "condition": {
+    "type": "sign",
+    "body": "Moon",
+    "sign": "Tails"
+   },
+   "note": "Which body's sign is meant is not stated in the texts; Monroe reads it as the Sun's sign, an interpretation (horoscopes.md 2.2 and 9). Applied to the Moon's sign, and only when the Moon's sign is certain (one sign over the birth window)."
+  },
+  {
+   "id": "MLC2190-MOON-LATITUDE",
+   "source": {
+    "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
+    "line": "obv. 5-6",
+    "translator": "F. Rochberg 1998",
+    "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
+    "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
+   },
+   "protasis": "If (the moon) sets its face from the middle toward positive latitude,",
+   "apodosis": "prosperity (and) greatness.",
+   "status": "sourced",
+   "condition": {
+    "type": "moon_latitude_rising"
+   },
+   "note": "Applied when the Moon's ecliptic latitude is zero or north and increasing at the reading moment (moving from the node toward positive latitude; Rochberg p. 42, 85)."
+  },
+  {
+   "id": "MLC2190-PLACE-JUPITER",
+   "source": {
+    "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
+    "line": "obv. 7-8",
+    "translator": "F. Rochberg 1998",
+    "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
+    "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
+   },
+   "protasis": "The place of Jupiter:",
+   "apodosis": "(the native's life[?] will be) prosperous, at peace(?); his wealth will be long-lasting, long days (i.e., life).",
+   "status": "sourced",
+   "condition": {
+    "type": "place",
+    "body": "Jupiter"
+   },
+   "note": "The Uruk practice of MLC 2190: each body's position is followed by its prediction; applied for every chart. No Saturn or Mars 'place' line is attested."
+  },
+  {
+   "id": "MLC2190-PLACE-VENUS",
+   "source": {
+    "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
+    "line": "obv. 9-10",
+    "translator": "F. Rochberg 1998",
+    "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
+    "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
+   },
+   "protasis": "The place of Venus:",
+   "apodosis": "he will find favor wherever he goes; he will have sons and daughters.",
+   "status": "sourced",
+   "condition": {
+    "type": "place",
+    "body": "Venus"
+   },
+   "note": "The Uruk practice of MLC 2190: each body's position is followed by its prediction; applied for every chart. No Saturn or Mars 'place' line is attested."
+  },
+  {
+   "id": "MLC2190-PLACE-MERCURY",
+   "source": {
+    "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
+    "line": "rev. 1-3",
+    "translator": "F. Rochberg 1998",
+    "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
+    "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
+   },
+   "protasis": "The place of Mercury:",
+   "apodosis": "the brave one will be first in rank; he will be more important than his brothers; he will take over his father's house.",
+   "status": "sourced",
+   "condition": {
+    "type": "place",
+    "body": "Mercury"
+   },
+   "note": "The Uruk practice of MLC 2190: each body's position is followed by its prediction; applied for every chart. No Saturn or Mars 'place' line is attested."
+  }
+ ]
+}

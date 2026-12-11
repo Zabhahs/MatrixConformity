@@ -8,6 +8,7 @@
   "description": "Fidelity metric, clarity gating and the emergence struggle. Main-phase rules read only profile values and observation metadata; every other namespace reads clarity.*. Body-plan rules read form.* parts and therefore run in the compose phase with the struggle manner. Rules marked \"phase\": \"compose\" run after motion and shape the struggle by motion.demeanour.*. Design: docs/visualizer/clarity-and-scene.md. Expression grammar and builtins: same document, section 6.3.",
   "inputs": [
     "jyotish.*",
+    "babylonian.*",
     "pas.*",
     "qcae.*",
     "raadsr.*",
@@ -53,7 +54,7 @@
         1
       ],
       "default": 0,
-      "meaning": "Total profile fidelity: importance-weighted sum of the module fidelities. Absent modules count as 0."
+      "meaning": "Total profile fidelity: importance-weighted sum of the module fidelities. Absent modules count as 0. The Jyotish and Babylonian readings complement each other: the birth-chart weight multiplies 1 - (1 - f_j)(1 - f_b) (tables.shared_weight)."
     },
     {
       "name": "clarity.jyotish",
@@ -64,6 +65,16 @@
       ],
       "default": 0,
       "meaning": "Fidelity of the Jyotish module."
+    },
+    {
+      "name": "clarity.babylonian",
+      "type": "number",
+      "range": [
+        0,
+        1
+      ],
+      "default": 0,
+      "meaning": "Fidelity of the Babylonian reading. It complements the Jyotish reading: the birth chart's fidelity is 1 - (1 - f_j)(1 - f_b) (tables.shared_weight)."
     },
     {
       "name": "clarity.pas",
@@ -331,7 +342,7 @@
       "type": "boolean",
       "range": null,
       "default": false,
-      "meaning": "One per module (jyotish, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing."
+      "meaning": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing."
     },
     {
       "name": "clarity.components.<module>.coverage",
@@ -535,7 +546,7 @@
         1
       ],
       "default": 0,
-      "meaning": "Detail of the Jyotish skybox: 0.8 x clarity.jyotish + 0.2 x curve."
+      "meaning": "Detail of the skybox: 0.8 x the fidelity of the reading that draws the sky (clarity.jyotish, or clarity.babylonian when the Babylonian reading has the higher fidelity: chart_lead()) + 0.2 x curve; 0.2 x curve with neither."
     },
     {
       "name": "clarity.star_count",
@@ -1081,10 +1092,10 @@
     {
       "when": "true",
       "set": {
-        "clarity.total": "0.18*clarity.pas + 0.14*clarity.jyotish + 0.14*clarity.borderline + 0.14*clarity.anima_animus + 0.11*clarity.qcae + 0.11*clarity.raadsr + 0.10*clarity.soir + 0.08*clarity.journal"
+        "clarity.total": "0.18*clarity.pas + 0.14*chart_fidelity() + 0.14*clarity.borderline + 0.14*clarity.anima_animus + 0.11*clarity.qcae + 0.11*clarity.raadsr + 0.10*clarity.soir + 0.08*clarity.journal"
       },
       "status": "proposed",
-      "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4."
+      "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Jyotish and Babylonian readings complement each other (tables.shared_weight): the birth-chart weight (0.14) multiplies chart_fidelity() = 1 - (1 - f_j)(1 - f_b), so a profile with both readings has a higher birth-chart fidelity than either alone, and a single reading keeps its own."
     },
     {
       "when": "true",
@@ -1172,7 +1183,7 @@
       "basis": "The sheen lives on the whole figure's edges (global fidelity); which metal shows comes from the dasha lords (Jyotish fidelity)."
     },
     {
-      "when": "clarity.gate.jyotish",
+      "when": "clarity.gate.jyotish and chart_lead() == 'jyotish'",
       "set": {
         "clarity.sky_detail": "0.8*clarity.jyotish + 0.2*clarity.curve",
         "clarity.star_count": "round(300 + 9700*pow(clarity.sky_detail, 2))",
@@ -1183,13 +1194,13 @@
       "basis": "The ascendant moves through 360 deg per sidereal day (1436 min): 0.2507 deg/min; the Moon's mean motion is 13.18 deg/day: 0.00915 deg/min. Sky detail weights are proposed."
     },
     {
-      "when": "not clarity.gate.jyotish",
+      "when": "not clarity.gate.jyotish and not clarity.gate.babylonian",
       "set": {
         "clarity.sky_detail": "0.2*clarity.curve",
         "clarity.star_count": "round(300 + 9700*pow(clarity.sky_detail, 2))"
       },
       "status": "proposed",
-      "basis": "Without birth data the sky has no chart: only a generic star field whose density follows the rest of the profile."
+      "basis": "Without a birth-chart reading the sky has no chart: only a generic star field whose density follows the rest of the profile."
     },
     {
       "when": "true",
@@ -1281,11 +1292,34 @@
       },
       "status": "proposed",
       "basis": "Owner: a personable avatar; the way this person struggles out follows their profile (impatient and forceful vs hesitant, frantic vs methodical, a jolt vs a slow gathering). Demeanour shapes the manner; fidelity alone sets the odds of holding, melting and recovering."
+    },
+    {
+      "when": "true",
+      "set": {
+        "clarity.components.babylonian.coverage": "coverage('babylonian')",
+        "clarity.components.babylonian.retakes": "retakes('babylonian')",
+        "clarity.components.babylonian.consistency": "consistency('babylonian')",
+        "clarity.components.babylonian.confidence": "confidence('babylonian')",
+        "clarity.babylonian": "fidelity('babylonian')",
+        "clarity.gate.babylonian": "coverage('babylonian') > 0"
+      },
+      "status": "proposed",
+      "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight."
+    },
+    {
+      "when": "clarity.gate.babylonian and chart_lead() == 'babylonian'",
+      "set": {
+        "clarity.sky_detail": "0.8*clarity.babylonian + 0.2*clarity.curve",
+        "clarity.star_count": "round(300 + 9700*pow(clarity.sky_detail, 2))"
+      },
+      "status": "proposed",
+      "basis": "When the Babylonian reading has the higher fidelity (always so without a Jyotish chart) it draws the sky (skybox.md, 'The Babylonian sky'), so its fidelity sets the sky's detail as Jyotish does in rule 16."
     }
   ],
   "tables": {
     "module_order": [
       "jyotish",
+      "babylonian",
       "pas",
       "qcae",
       "raadsr",
@@ -1303,6 +1337,15 @@
       "raadsr": 0.11,
       "soir": 0.1,
       "journal": 0.08
+    },
+    "shared_weight": {
+      "modules": [
+        "jyotish",
+        "babylonian"
+      ],
+      "weight_of": "jyotish",
+      "status": "proposed",
+      "basis": "implementation_plan.md D7: the Babylonian reading complements the Jyotish one rather than replacing it, and both read the same birth. The owner's ruling: complement, higher fidelity. The birth chart's fidelity is the complementary combination 1 - (1 - f_j)(1 - f_b): with one reading it is that reading's fidelity, with both it is higher than either. The birth-chart (Chokhmah) weight of importance_weights.jyotish multiplies it in clarity.total; in Da'at's consistency sum the two readings split that weight in proportion to their fidelity."
     },
     "ingredient_weights": {
       "retakes": 0.3,
@@ -1346,6 +1389,7 @@
       "journal": 730
     },
     "reliability": {
+      "babylonian": 0.4,
       "pas": 0.8,
       "qcae": 0.8,
       "raadsr": 0.88,
@@ -1355,6 +1399,7 @@
       "journal": 0.7
     },
     "reliability_basis": {
+      "babylonian": "ruled by the Babylonian council: the date-level confidence, 0.40, used only when an observation has neither a confidence nor a known input_level (docs/audit/babylonian-council/resolution.md 2.4).",
       "pas": "proposed; Couchon: NL29 is less effective for individual profile analysis (docs/modules/pas.md). The .89 in the same document is Saunders' formula, not NL29.",
       "qcae": "proposed; no reliability figure in docs/modules/qcae.md.",
       "raadsr": "mean of the subscale alphas .923, .905, .903, .789 (docs/modules/raads-r.md).",
@@ -1384,6 +1429,15 @@
       "uncertainty_weight": 0.6,
       "default_uncertainty_min": 15
     },
+    "babylonian": {
+      "confidence_by_input_level": {
+        "date": 0.4,
+        "date_place": 0.45,
+        "full": 0.55
+      },
+      "status": "ruled",
+      "basis": "implementation_plan.md D3, values ruled by the Babylonian council (docs/audit/babylonian-council/resolution.md 2.4; the medians of the councilors' votes): used when the observation carries no confidence; the engine supplies one. Coverage is items_answered / items_total over date, place and time (3). The reading complements Jyotish (implementation_plan.md D7): together they carry the birth-chart weight times 1 - (1 - f_j)(1 - f_b) (tables.shared_weight), and the Jyotish body row takes the higher of the two fidelities (body.row_stand_in)."
+    },
     "journal": {
       "words_scale": 20000,
       "word_count_key": "journal.words",
@@ -1392,6 +1446,7 @@
     },
     "items_total": {
       "jyotish": 5,
+      "babylonian": 3,
       "pas": 10,
       "qcae": 31,
       "raadsr": 80,
@@ -1579,6 +1634,7 @@
         "jyotish.janma_nakshatra",
         "jyotish.mahadasha"
       ],
+      "babylonian": [],
       "pas": [
         "pas.ei.primitive",
         "pas.ei.compensation",
@@ -1877,6 +1933,11 @@
         "borderline",
         "daat"
       ],
+      "row_stand_in": {
+        "jyotish": [
+          "babylonian"
+        ]
+      },
       "zone_defs": {
         "crown": {
           "dir": [

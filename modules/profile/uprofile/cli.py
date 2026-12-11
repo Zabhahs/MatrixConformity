@@ -1,7 +1,7 @@
 """Command line: python3 -m uprofile <command> ...   (run from modules/profile/)
 
   init       create or migrate the store and sync the axis registry
-  ingest     store scorer observations, snapshots, jyotish.py output, journal stats, intake manifests, responses
+  ingest     store scorer observations, snapshots, jyotish.py and babylonian output, journal stats, intake manifests, responses
   export     write the profile snapshot JSON the insights engine and the visualizer read
   axes       list the axis registry (Markdown or JSON)
   series     one key's values over time for a subject
@@ -34,14 +34,14 @@ def build_parser():
     p = sub.add_parser("ingest", help="store one or more JSON documents")
     p.add_argument("files", nargs="+", help="JSON files ('-' for stdin)")
     p.add_argument("--kind", default="auto",
-                   choices=["auto", "observation", "snapshot", "jyotish", "journal", "intake", "responses"])
+                   choices=["auto", "observation", "snapshot", "jyotish", "babylonian", "journal", "intake", "responses"])
     p.add_argument("--subject", help="subject id (required unless the document names one)")
     p.add_argument("--module", help="observation: module, when the values do not show it")
-    p.add_argument("--observed-at", help="jyotish / journal / intake / responses: observation time (ISO)")
+    p.add_argument("--observed-at", help="jyotish / babylonian / journal / intake / responses: observation time (ISO)")
     p.add_argument("--writer", help="journal: the writer to take from stats --journal output")
     p.add_argument("--birth-time-uncertainty-min", type=float, help="jyotish: birth clock uncertainty in minutes")
     p.add_argument("--birth-time-sources", type=int, help="jyotish: independent sources that agree on the birth time")
-    p.add_argument("--instrument-version", help="jyotish: engine version")
+    p.add_argument("--instrument-version", help="jyotish / babylonian: engine version")
     p = sub.add_parser("export", help="write a profile snapshot")
     p.add_argument("--subject", help="subject id")
     p.add_argument("--as-of", help="YYYY-MM-DD (default today, UTC)")

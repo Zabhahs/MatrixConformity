@@ -19,7 +19,7 @@ def main(argv=None):
                    help="motion.emotion.input: a name from motion.json tables.emotions or mixed_states, "
                         "or JSON (a list of {name, weight} or {v, a, d})")
     r.add_argument("--armillary", default=None,
-                   help="the subject's chart sphere for scene.armillary (visualizer/astrofait/sphere.py output; "
+                   help="the subject's chart sphere for scene.armillary (visualizer/astrofait/chart_sphere.py output; "
                         "default: null)")
     r.add_argument("--observer", default=None, metavar="LAT,LON[,TZ]",
                    help="sky.observer in place of the profile's birth place, e.g. 47.6,-122.3,America/Los_Angeles")

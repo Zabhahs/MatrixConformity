@@ -76,7 +76,8 @@ class RegistryData(unittest.TestCase):
                 self.assertTrue(known(k), "rule %s requires %s, not in the registry" % (r["id"], k))
 
     def test_every_sample_key_registered(self):
-        for name in ("sample_full.json", "sample_jyotish_only.json"):
+        for name in ("sample_full.json", "sample_jyotish_only.json", "sample_babylonian_only.json",
+                     "sample_babylonian_place.json"):
             for block in sample(name)["modules"].values():
                 for k in list(block.get("values") or {}) + [k for t in block.get("history") or [] for k in t["values"]]:
                     self.assertTrue(known(k), "%s: %s" % (name, k))

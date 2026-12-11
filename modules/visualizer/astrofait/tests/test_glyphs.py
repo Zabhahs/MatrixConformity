@@ -13,7 +13,7 @@ import sys
 import tempfile
 import unittest
 
-from visualizer.astrofait import glyphs, sphere
+from visualizer.astrofait import chart_sphere, glyphs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODULES = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -93,7 +93,7 @@ class SourceTables(unittest.TestCase):
             self.assertEqual(ln.split("//")[1].strip(), comment, name)
 
     def test_every_sphere_object_has_a_glyph(self):
-        self.assertEqual(list(glyphs.OBJECTS), sphere.NAMES)
+        self.assertEqual(list(glyphs.OBJECTS), chart_sphere.NAMES)
 
 
 class HandTraced(unittest.TestCase):
@@ -146,7 +146,7 @@ class GlyphSet(unittest.TestCase):
     def test_contract_shape(self):
         self.assertEqual(self.g["units"], glyphs.UNITS)
         self.assertEqual(sorted(self.g["signs"], key=int), [str(s) for s in range(1, 13)])
-        self.assertEqual(sorted(self.g["objects"]), sorted(sphere.NAMES))
+        self.assertEqual(sorted(self.g["objects"]), sorted(chart_sphere.NAMES))
         for d in (self.g["signs"], self.g["objects"]):
             for name, lines in d.items():
                 self.assertTrue(lines, name)

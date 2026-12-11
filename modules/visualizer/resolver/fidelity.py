@@ -11,7 +11,11 @@ from datetime import date
 from .expr import clamp
 from .norm import normalise
 
-MODULES = ("jyotish", "pas", "qcae", "raadsr", "soir", "anima_animus", "journal", "borderline")
+MODULES = ("jyotish", "babylonian", "pas", "qcae", "raadsr", "soir", "anima_animus", "journal", "borderline")
+# The two birth-chart readings (Chokhmah). They complement each other (implementation_plan.md D7):
+# both count and complement each other: the chart's fidelity is 1 - prod(1 - F) (tables.shared_weight),
+# and where only one can be shown the one with the higher fidelity leads (chart_lead), Jyotish on a tie.
+CHART_READINGS = ("jyotish", "babylonian")
 
 
 def _date(s):
@@ -139,6 +143,8 @@ class Daat:
     def n_eff(self, m):
         if m == "jyotish":
             return float(self.obs(m).get("birth_time_sources") or 1)
+        if m == "babylonian":
+            return 1.0  # one engine run from the inputs given; a later run with more inputs refines it
         if m == "journal":
             v = self.values("journal")
             j = self.t["journal"]
@@ -309,6 +315,8 @@ class Daat:
             if m == "jyotish":
                 j = self.t["jyotish"]
                 q = 1 - j["uncertainty_weight"] * min(1, self.birth_time_uncertainty() / j["uncertainty_full_scale_min"])
+            elif m == "babylonian" and o.get("input_level") in self.t["babylonian"]["confidence_by_input_level"]:
+                q = self.t["babylonian"]["confidence_by_input_level"][o["input_level"]]
             else:
                 q = self.t["reliability"].get(m, 0.7)
                 q *= self.t["source_factor"].get(o.get("source") or "in_app", 1.0)
@@ -339,8 +347,48 @@ class Daat:
     def gate(self, m):
         return self.coverage(m) > 0
 
+    def weight(self, m):
+        """The module's importance weight. The readings of tables.shared_weight (Jyotish and Babylonian)
+        split the birth-chart weight in proportion to their fidelity (Da'at's consistency sum); a single
+        reading keeps the whole weight. total() counts them together through chart_fidelity()."""
+        sw = self.t.get("shared_weight") or {}
+        group = sw.get("modules") or []
+        if m not in group:
+            return self.t["importance_weights"][m]
+        W = self.t["importance_weights"][sw["weight_of"]]
+        f = {x: self.fidelity(x) for x in group}
+        tot = sum(f.values())
+        return W * (f[m] / tot if tot > 0 else 1.0 / len(group))
+
+    def chart_fidelity(self):
+        """The fidelity of the birth chart as a whole: the readings complement each other, so it is the
+        complementary combination 1 - prod(1 - F_m) over the readings present. It equals the single
+        reading's fidelity when only one is present and is higher than either when both are (no
+        reading: 0)."""
+        sw = self.t.get("shared_weight") or {}
+        miss = 1.0
+        for m in sw.get("modules") or []:
+            miss *= 1.0 - self.fidelity(m)
+        return 1.0 - miss
+
+    def chart_lead(self):
+        """The birth-chart reading with the higher fidelity (Jyotish on a tie); None when neither has data."""
+        best = None
+        for m in CHART_READINGS:
+            f = self.fidelity(m)
+            if f > 0 and (best is None or f > self.fidelity(best)):
+                best = m
+        return best
+
     def total(self):
-        return sum(self.t["importance_weights"][m] * self.fidelity(m) for m in MODULES)
+        """Importance-weighted sum of the module fidelities; the birth-chart readings complement each
+        other, so together they count as the birth-chart weight times chart_fidelity()."""
+        sw = self.t.get("shared_weight") or {}
+        group = sw.get("modules") or []
+        t = sum(self.weight(m) * self.fidelity(m) for m in MODULES if m not in group)
+        if group:
+            t += self.t["importance_weights"][sw["weight_of"]] * self.chart_fidelity()
+        return t
 
     # ---- 3.1 helpers ----------------------------------------------------------------------------
     def curve(self):
@@ -352,11 +400,14 @@ class Daat:
 
     # ---- 3.7 zones -----------------------------------------------------------------------------
     def daat(self):
-        return sum(self.t["importance_weights"][m] * (1 if self.gate(m) else 0) * self.consistency(m)
-                   for m in MODULES)
+        return sum(self.weight(m) * (1 if self.gate(m) else 0) * self.consistency(m) for m in MODULES)
 
     def row_fidelity(self, row):
-        return self.daat() if row == "daat" else self.fidelity(row)
+        if row == "daat":
+            return self.daat()
+        # the row takes the higher fidelity of its own module and the modules listed for it
+        # (tables.body.row_stand_in: the Babylonian reading fills the Jyotish row while Jyotish is absent)
+        return max([self.fidelity(row)] + [self.fidelity(m) for m in self.t["body"].get("row_stand_in", {}).get(row, [])])
 
     def _sign_names(self):
         return list(self.t["body"]["kalapurusha"]["signs"].keys())

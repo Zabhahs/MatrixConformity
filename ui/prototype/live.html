@@ -54,6 +54,10 @@
         <p>Your answers, birth data and profile are kept under your account.</p></div></div>
       <div class="glass pad" style="max-width:560px">
         <div class="stack" id="providerList"></div>
+        <div class="live-hidden" id="guestBox" style="margin-top:18px">
+          <button class="btn aqua" type="button" id="guestGo">Continue as guest</button>
+          <p class="small muted" style="margin:6px 0 0">No name or password. Your answers stay private to this browser's guest account.</p>
+        </div>
         <form class="live-hidden" id="ownerForm" onsubmit="return false" style="margin-top:18px">
           <div class="field"><label for="ownerPass">Owner access passphrase</label>
             <input class="input" id="ownerPass" type="password" autocomplete="current-password"></div>
@@ -70,7 +74,7 @@
 
     <section class="screen" data-route="birth" aria-labelledby="h-birth">
       <div class="screen-head"><div><p class="caption">Begin</p><h1 id="h-birth">Birth data</h1>
-        <p>The Jyotish engine computes your sidereal chart and dasha timeline from these.</p></div></div>
+        <p>The Jyotish engine computes your sidereal chart and dasha timeline from these. With the date alone, or without the time, a Babylonian reading is computed from what you give.</p></div></div>
       <div class="grid c2">
         <form class="glass pad" id="birthForm" onsubmit="return false">
           <div class="grid c2" style="gap:0 16px">
@@ -84,6 +88,7 @@
           <div class="field"><label for="bPlace">Birth place</label>
             <input class="input input-pill" id="bPlace" autocomplete="off" placeholder="City, region or country">
             <span class="hint" id="bPlaceHint">Type a few letters, then choose the place.</span></div>
+          <div class="field"><label><input type="checkbox" id="bNoPlace"> I don't know the place</label></div>
           <div class="stack" id="bCands" role="listbox" aria-label="Places"></div>
           <div class="stack" id="bFold"></div>
           <div class="row" style="margin-top:12px"><button class="btn leaf" type="submit" id="bSave">Save</button>

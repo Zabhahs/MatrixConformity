@@ -10,6 +10,10 @@ data files in AstroFAIT (Astrolog 7.80), kept as a system module at `modules/ast
 
 Birth date, local clock time, IANA time zone of the birth place, latitude and longitude.
 
+The Babylonian engine runs on every birth, with or without the time and place, and complements
+this reading ([`babylonian.md`](babylonian.md), "Beside Jyotish"); where only one chart can be shown,
+the one with the higher fidelity leads, which with full data is this one.
+
 ## Chart
 
 - Sidereal zodiac, **Lahiri** ayanamsa.

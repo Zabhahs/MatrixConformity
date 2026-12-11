@@ -7,31 +7,19 @@ Ephemeris driver, built during setup). Nothing needs to be installed on your com
 Setup files: `.devcontainer/devcontainer.json`, `.devcontainer/post-create.sh` (packages,
 GeoNames, Jyotish driver) and `.devcontainer/start.sh` (starts `server/run.sh` on port 8750).
 
-## 1. Your sign-in passphrase (once)
+The full guide to launching and using the live edition (every screen, your data, stopping and
+restarting, troubleshooting) is [LIVE.md](LIVE.md). This page is the alpha test and how to report
+what you find.
 
-Sign-in is owner access: a passphrase. Its hash is read from a Codespaces secret named
-`MC_OWNER_PASS_HASH`; the passphrase itself is never stored in the repository or in the codespace.
+## 1. Sign-in
 
-1. Make the hash. In any terminal that has the repository (the codespace terminal works too):
+Two ways, both on the **Sign in** screen ([LIVE.md](LIVE.md) §1):
 
-   ```sh
-   cd server
-   python -m examrunner owner-hash
-   ```
+- **Continue as guest**: no name or password; a fresh private account for that browser.
+- **Owner access**: the owner passphrase (the default one, or your own set through the
+  `MC_OWNER_PASS_HASH` Codespaces secret).
 
-   Type a passphrase of 12 characters or more, twice. It prints one line starting with
-   `pbkdf2_sha256$600000$`. Copy that whole line.
-2. Add the secret: GitHub → your profile picture → **Settings** → **Codespaces** → **Secrets** →
-   **New secret**. Name: `MC_OWNER_PASS_HASH`. Value: the line you copied. **Repository access**:
-   choose this repository. **Add secret**.
-3. If the codespace is already open, GitHub offers to reload it to pick up the secret; accept, or
-   stop and restart the codespace.
-
-Without the secret the app still starts: on its first start it prints a one-time passphrase in the
-terminal, between two lines of `=` signs, and keeps only its hash in
-`server/data/owner_pass_hash`. To get a new one, delete that file and restart the server
-(`Ctrl+C` in its terminal, then `bash .devcontainer/start.sh`). The development login stays off in
-the codespace either way.
+The development login stays off in the codespace.
 
 ## 2. Open the codespace
 
@@ -52,8 +40,8 @@ so. Your data stays in `server/data/` for as long as the codespace exists.
 
 ## 3. Take the whole test
 
-1. **Sign in**: enter the passphrase under **Owner access passphrase**, then **Sign in with owner
-   access**.
+1. **Sign in**: **Continue as guest**, or enter the passphrase under **Owner access passphrase**,
+   then **Sign in with owner access**.
 2. **Birth data**: date, time (and how sure you are of it, in minutes), and the birth place: type a
    few letters and pick it from the list. **Save** computes the Jyotish chart.
 3. **Exams**: tick every exam (nine), then **Start**. Answer each question; **Skip** is there for

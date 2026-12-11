@@ -1,0 +1,47 @@
+{
+  "about": "Babylonian council rulings, 2026-12-10. Machine-readable companion to docs/audit/babylonian-council/resolution.md. The owner delegated these choices to the council, so they are ruled.",
+  "status": "ruled",
+  "date": "2026-12-10",
+  "councilors": {
+    "assyriology": "docs/audit/babylonian-council/assyriology.md",
+    "measurement": "docs/audit/babylonian-council/measurement.md",
+    "design": "docs/audit/babylonian-council/design.md"
+  },
+  "sign_colours": {
+    "ruling": "by land (Enuma Anu Enlil month-to-land scheme, signs in groups of three)",
+    "lands": {
+      "Akkad": {"signs": ["HiredMan", "Lion", "Pabilsag"], "skybox": "#d9a441", "armillary_label": "#e2bb70"},
+      "Elam": {"signs": ["Stars", "Furrow", "GoatFish"], "skybox": "#6a90d4", "armillary_label": "#8facdf"},
+      "Amurru": {"signs": ["Twins", "Scales", "GreatOne"], "skybox": "#e3d6b8", "armillary_label": "#eae0ca"},
+      "Subartu": {"signs": ["Crab", "Scorpion", "Tails"], "skybox": "#b9714f", "armillary_label": "#ca947b"}
+    },
+    "sun_moon_marking": "sign_opacity used directly as the band's fill weight"
+  },
+  "familiar_creatures": {
+    "HiredMan": "ram", "Twins": "lion", "Furrow": "crow", "Scales": "scorpion",
+    "Pabilsag": "horse", "GreatOne": "fish", "Tails": "fish"
+  },
+  "familiar_without_anima_animus": {
+    "ruling": "when Babylonian leads and there is no Anima/Animus data",
+    "creature": "the Moon's sign creature, else the Sun's; the first sign when uncertain",
+    "sex": "unsexed",
+    "stage": 1,
+    "visibility": "0.25 * local('babylonian')",
+    "lord": null
+  },
+  "date_frame": {
+    "ruling": "keep (ecliptic pole up, Sun at the east point, no horizon; conventional)",
+    "default_pitch_rad": 0.45,
+    "moon_opacity_when_sign_uncertain": 0.45,
+    "hud": "the zodiac laid flat (ecliptic pole up)"
+  },
+  "date_only_precision": {
+    "moon_two_signs_share": "about 92 % of dates with the date only (50-hour window); about 44 % with a zone or place",
+    "day_and_month": "shown as the window's range",
+    "omens_over_window": ["day-1", "Moon latitude"],
+    "armillary_hover": "range over the window (or whole degrees) at the date and date_place levels",
+    "skybox_below_horizon_dimming_date_place": 1.0
+  },
+  "confidence": {"date": 0.40, "date_place": 0.45, "full": 0.55, "fallback_reliability": 0.40},
+  "open": ["fantastic forms per sign", "the swallow-fish for Tails", "sign stone and wood lists (Heeßel 2005)"]
+}

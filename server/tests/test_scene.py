@@ -59,7 +59,7 @@ class Attached(SceneServer):
     def test_sphere_and_observer_in_the_scene(self):
         self.birth()
         sample = load(H.SPHERE_SAMPLE)
-        with mock.patch("visualizer.astrofait.sphere.for_birth", return_value=sample) as fb:
+        with mock.patch("visualizer.astrofait.chart_sphere.for_birth", return_value=sample) as fb:
             sc = self.scene()
         self.assertEqual(sc["armillary"], sample)
         self.assertEqual(sc["sky"]["observer"], SEATTLE)

@@ -11,8 +11,9 @@ from . import expr
 from .engine import load_lexicon, load_rules
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-NAMESPACES = {"pas", "qcae", "raadsr", "soir", "anima_animus", "borderline", "jyotish"}
-MODULE_DOCS = ["pas.md", "qcae.md", "raads-r.md", "soi-r.md", "anima-animus.md", "borderline.md", "jyotish.md"]
+NAMESPACES = {"pas", "qcae", "raadsr", "soir", "anima_animus", "borderline", "jyotish", "babylonian"}
+MODULE_DOCS = ["pas.md", "qcae.md", "raads-r.md", "soi-r.md", "anima-animus.md", "borderline.md", "jyotish.md",
+               "babylonian.md"]
 
 # Namespaces without a module document. Each key is named where stated.
 OPEN_KEYS = {
@@ -212,9 +213,10 @@ CATEGORICAL_KEYS = {"jyotish.mahadasha", "jyotish.antardasha", "jyotish.pratyant
                     "journal.content.themes", "intake.content.pattern", "pas.indirect.pattern"}
 # Functions whose output is words, names or table text (never a score).
 WORD_FUNCS = {"lookup", "agree", "raads", "polarity_dir", "pas_basic", "pas_cluster", "pas_appear", "pas_dims",
-              "best_exam_name", "count_words", "div_text", "freq", "names", "feed_names", "window_next", "cap"}
+              "best_exam_name", "count_words", "div_text", "freq", "names", "feed_names", "window_next", "cap",
+              "and_list", "bab_sky", "bab_hidden", "bab_month", "bab_omen_lines"}
 # Time: dates, spans and dasha lengths are shown exactly.
-TIME_FUNCS = {"dur", "date", "minutes", "lord_years"}
+TIME_FUNCS = {"dur", "date", "minutes", "lord_years", "bab_date", "bab_eclipse"}
 SLOT = re.compile(r"\{([^{}]+)\}")
 USER_FIELDS = ("title", "says", "do", "timing")
 
