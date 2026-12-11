@@ -73,7 +73,7 @@
 
     <section class="screen" data-route="birth" aria-labelledby="h-birth">
       <div class="screen-head"><div><p class="caption">Begin</p><h1 id="h-birth">Birth data</h1>
-        <p>The Jyotish engine computes your sidereal chart and dasha timeline from these.</p></div></div>
+        <p>The Jyotish engine computes your sidereal chart and dasha timeline from these. With the date alone, or without the time, a Babylonian reading is computed from what you give.</p></div></div>
       <div class="grid c2">
         <form class="glass pad" id="birthForm" onsubmit="return false">
           <div class="grid c2" style="gap:0 16px">
@@ -87,6 +87,7 @@
           <div class="field"><label for="bPlace">Birth place</label>
             <input class="input input-pill" id="bPlace" autocomplete="off" placeholder="City, region or country">
             <span class="hint" id="bPlaceHint">Type a few letters, then choose the place.</span></div>
+          <div class="field"><label><input type="checkbox" id="bNoPlace"> I don't know the place</label></div>
           <div class="stack" id="bCands" role="listbox" aria-label="Places"></div>
           <div class="stack" id="bFold"></div>
           <div class="row" style="margin-top:12px"><button class="btn leaf" type="submit" id="bSave">Save</button>

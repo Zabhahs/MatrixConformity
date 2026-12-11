@@ -118,6 +118,63 @@ class AsOfAndRetakes(StoreCase):
         self.assertEqual(c["previous_snapshot_id"], b["snapshot_id"])
 
 
+class Superseded(StoreCase):
+    """A key observation overriding a take's own value: the export keeps the take's value (finding 5)."""
+
+    def _obs(self, oid, day, instrument="PAS"):
+        return {"observation_id": oid, "instrument": instrument, "observed_at": "2026-01-%02dT00:00:00Z" % day,
+                "confidence": 0.8, "retake_count": 0, "rater": "self", "source": "in_app"}
+
+    def _fill(self, conn=None):
+        st = Store(self.path)
+        try:
+            st.append("K", "pas", {"observation": self._obs("obs-pas-d1", 1),
+                                   "values": {"pas.ei.primitive": "E", "pas.normal_level": 15}})
+            st.append_keys("K", "pas", [("pas.ei.primitive", "I", self._obs("obs-pasqbs-d3", 3, "pasqbs")),
+                                        ("pas.ei.primitive", "X", self._obs("obs-pasqbs-d5", 5, "pasqbs"))])
+        finally:
+            st.close()
+
+    def test_take_value_and_earlier_key_observations_kept(self):
+        self._fill()
+        snap, report = export.export(self.conn, "K", "2026-01-31")
+        self.assertEqual(report["schema_errors"], [])
+        pas = snap["modules"]["pas"]
+        self.assertEqual(pas["values"]["pas.ei.primitive"], "X")
+        self.assertEqual(pas["key_meta"]["pas.ei.primitive"]["observation_id"], "obs-pasqbs-d5")
+        sup = pas["observation"][export.SUPERSEDED]["pas.ei.primitive"]
+        self.assertEqual(sup[0], {"role": "take", "value": "E"})
+        self.assertEqual([(e["role"], e["observation"]["observation_id"], e["value"]) for e in sup[1:]],
+                         [("key", "obs-pasqbs-d3", "I")])
+
+    def test_superseded_values_round_trip(self):
+        self._fill()
+        snap, _ = export.export(self.conn, "K", "2026-01-31")
+        self.ingest(copy.deepcopy(snap), subject="K")
+        self.assertEqual({x[0] for x in self.ingest(copy.deepcopy(snap), subject="K").log}, {"unchanged"})
+        st = Store(os.path.join(self.tmp, "q.sqlite"))
+        try:
+            st.ingest(copy.deepcopy(snap))
+            again = st.snapshot("K", "2026-01-31")
+        finally:
+            st.close()
+        self.assertEqual(again["modules"], snap["modules"])
+
+    def test_take_later_than_key_observation_keeps_it(self):
+        self._fill()
+        st = Store(self.path)
+        try:
+            st.append("K", "pas", {"observation": self._obs("obs-pas-d7", 7), "values": {"pas.ei.primitive": "E+"}})
+        finally:
+            st.close()
+        snap, report = export.export(self.conn, "K", "2026-01-31")
+        self.assertEqual(report["schema_errors"], [])
+        pas = snap["modules"]["pas"]
+        self.assertEqual(pas["values"]["pas.ei.primitive"], "E+")
+        self.assertNotIn("key_meta", pas)
+        self.assertEqual([e["value"] for e in pas["observation"][export.SUPERSEDED]["pas.ei.primitive"]], ["I", "X"])
+
+
 class Sources(StoreCase):
     def test_jyotish_engine_output(self):
         doc = fixture("jyotish_engine_synthetic.json")

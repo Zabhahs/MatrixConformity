@@ -1,0 +1,123 @@
+{
+ "_about": "The 12 months (key: the profile value) with the display spelling, logogram and approximate Julian months (Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 35, via docs/research/babylonian-sky/horoscopes.md 6), and the land each month concerns in the eclipse omens (data/lands.json). Intercalary months: Ululu II (KIN.2) and Addaru II (ŠE.DIRI); they take the index and land of Ululu and Addaru.",
+ "months": [
+  {
+   "index": 1,
+   "key": "Nisannu",
+   "display": "Nisannu",
+   "logogram": "BARA₂",
+   "approx": "Mar/Apr",
+   "land": "Akkad",
+   "status": "sourced"
+  },
+  {
+   "index": 2,
+   "key": "Ayyaru",
+   "display": "Ajjāru",
+   "logogram": "GU₄",
+   "approx": "Apr/May",
+   "land": "Elam",
+   "status": "sourced"
+  },
+  {
+   "index": 3,
+   "key": "Simanu",
+   "display": "Simānu",
+   "logogram": "SIG",
+   "approx": "May/Jun",
+   "land": "Amurru",
+   "status": "sourced"
+  },
+  {
+   "index": 4,
+   "key": "Duzu",
+   "display": "Duʾūzu",
+   "logogram": "ŠU",
+   "approx": "Jun/Jul",
+   "land": "Subartu",
+   "status": "sourced"
+  },
+  {
+   "index": 5,
+   "key": "Abu",
+   "display": "Abu",
+   "logogram": "NE",
+   "approx": "Jul/Aug",
+   "land": "Akkad",
+   "status": "sourced"
+  },
+  {
+   "index": 6,
+   "key": "Ululu",
+   "display": "Ulūlu",
+   "logogram": "KIN",
+   "approx": "Aug/Sep",
+   "land": "Elam",
+   "status": "sourced"
+  },
+  {
+   "index": 7,
+   "key": "Tashritu",
+   "display": "Tašrītu",
+   "logogram": "DU₆",
+   "approx": "Sep/Oct",
+   "land": "Amurru",
+   "status": "sourced"
+  },
+  {
+   "index": 8,
+   "key": "Arahsamnu",
+   "display": "Araḫsamna",
+   "logogram": "APIN",
+   "approx": "Oct/Nov",
+   "land": "Subartu",
+   "status": "sourced"
+  },
+  {
+   "index": 9,
+   "key": "Kislimu",
+   "display": "Kislīmu",
+   "logogram": "GAN",
+   "approx": "Nov/Dec",
+   "land": "Akkad",
+   "status": "sourced"
+  },
+  {
+   "index": 10,
+   "key": "Tebetu",
+   "display": "Ṭebētu",
+   "logogram": "AB",
+   "approx": "Dec/Jan",
+   "land": "Elam",
+   "status": "sourced"
+  },
+  {
+   "index": 11,
+   "key": "Shabatu",
+   "display": "Šabāṭu",
+   "logogram": "ZIZ",
+   "approx": "Jan/Feb",
+   "land": "Amurru",
+   "status": "sourced"
+  },
+  {
+   "index": 12,
+   "key": "Addaru",
+   "display": "Addaru",
+   "logogram": "ŠE",
+   "approx": "Feb/Mar",
+   "land": "Subartu",
+   "status": "sourced"
+  }
+ ],
+ "intercalary": {
+  "Ululu": {
+   "display": "Ulūlu II",
+   "logogram": "KIN.2"
+  },
+  "Addaru": {
+   "display": "Addaru II",
+   "logogram": "ŠE.DIRI"
+  }
+ }
+}

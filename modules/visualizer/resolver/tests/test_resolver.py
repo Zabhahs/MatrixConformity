@@ -41,11 +41,28 @@ def chart_a(snapshot):
     return s
 
 
+def without_babylonian(snapshot):
+    """snapshot with its Babylonian reading taken out (sample_full as the worked examples of
+    docs/visualizer/clarity-and-scene.md 2.9 case 3 and docs/visualizer/familiar.md compute it)."""
+    s = copy.deepcopy(snapshot)
+    s["modules"].pop("babylonian", None)
+    return s
+
+
 class Samples(unittest.TestCase):
+    _full = None
+
+    @classmethod
+    def full_scene(cls):
+        if Samples._full is None:
+            Samples._full = resolve(sample("sample_full.json"))
+        return Samples._full
+
     @classmethod
     def setUpClass(cls):
-        cls.full = resolve(sample("sample_full.json"))
+        cls.full = cls.full_scene()
         cls.jy = resolve(sample("sample_jyotish_only.json"))
+        cls.case3 = resolve(without_babylonian(sample("sample_full.json")))
 
     def test_validate(self):
         validate_scene(self.full)
@@ -81,8 +98,9 @@ class Samples(unittest.TestCase):
         self.assertGreater(jy["right_leg"], jy["belly"])
 
     def test_clarity_case_3(self):
-        """docs/visualizer/clarity-and-scene.md 2.9 case 3, amended values (cross-checks counted once)."""
-        c = self.full["clarity"]
+        """docs/visualizer/clarity-and-scene.md 2.9 case 3, amended values (cross-checks counted once): the
+        full sample without its Babylonian reading."""
+        c = self.case3["clarity"]
         self.assertAlmostEqual(c["total"], 0.755, delta=0.0015)
         for m, v in (("jyotish", 0.847), ("pas", 0.761), ("qcae", 0.795), ("raadsr", 0.840), ("soir", 0.813),
                      ("anima_animus", 0.772), ("journal", 0.662), ("borderline", 0.553)):
@@ -90,6 +108,24 @@ class Samples(unittest.TestCase):
         self.assertEqual(c["emergence_name"], "figure")
         for z in ZONES:
             self.assertGreater(c["zone"][z], 0.6)
+
+    def test_full_sample_with_its_babylonian_reading(self):
+        """sample_full carries a full Babylonian reading beside Jyotish (the real engine run, confidence
+        0.55): the two complement each other (tables.shared_weight), Jyotish keeps the higher fidelity and
+        draws the sky, and the total rises from case 3's 0.755 to 0.765."""
+        c, c3 = self.full["clarity"], self.case3["clarity"]
+        self.assertAlmostEqual(c["babylonian"], 0.488, delta=0.0015)
+        self.assertAlmostEqual(c["jyotish"], c3["jyotish"], places=6)
+        chart = 1 - (1 - c["jyotish"]) * (1 - c["babylonian"])
+        self.assertAlmostEqual(c["total"] - c3["total"], 0.14 * (chart - c["jyotish"]), places=5)
+        self.assertAlmostEqual(c["total"], 0.765, delta=0.0015)
+        self.assertEqual(c["emergence_name"], "figure")
+        self.assertEqual(self.full["sky"]["tradition"], "jyotish")
+        self.assertEqual(self.full["sky"]["mode"], "chart")
+        f = self.full["familiar"]
+        self.assertEqual((f["tier"], f["species"], f["tradition"]), ("yoni", "tiger", "jyotish"))
+        self.assertAlmostEqual(f["clarity"], 0.873, delta=0.001)
+        self.assertAlmostEqual(f["visibility"], 0.911, delta=0.002)
 
     def test_six_stages(self):
         rows = load(os.path.join(MODULES, "visualizer", "maps", "clarity.json"))["tables"]["emergence_stages"]
@@ -115,7 +151,7 @@ class Samples(unittest.TestCase):
         self.assertGreater(len(self.full["clarity"]["body_plan"]), len(self.jy["clarity"]["body_plan"]))
 
     def test_familiar_worked_example(self):
-        f = self.full["familiar"]
+        f = self.case3["familiar"]
         want = {"tier": "yoni", "mode": "single", "figure": "anima", "route": "compensatory", "species": "tiger",
                 "sex": "female", "yoni_sex": "female", "concord": 1, "fantastic_form": "shardula", "stage_mean": 0.45,
                 "fantastic": 0.1, "habitat": "upright", "coat": "albedo", "menace": 0, "dimorphism": 0.56,
@@ -222,6 +258,198 @@ class Metals(unittest.TestCase):
         self.assertEqual(g["Venus"]["retro_trail_deg"], 6)
 
 
+BAB_BODIES = {"Moon", "Sun", "Jupiter", "Venus", "Mercury", "Saturn", "Mars"}
+
+
+def with_babylonian(snapshot, name="sample_babylonian_only.json"):
+    """snapshot with the Babylonian sample's babylonian and subject blocks added (name: a sample file
+    or a snapshot)."""
+    s = copy.deepcopy(snapshot)
+    b = (sample(name) if isinstance(name, str) else name)["modules"]
+    s["modules"]["babylonian"] = copy.deepcopy(b["babylonian"])
+    s["modules"].setdefault("subject", copy.deepcopy(b["subject"]))
+    return s
+
+
+def babylonian_full():
+    """The date + place sample turned into a full-input reading (time known: the true frame)."""
+    s = sample("sample_babylonian_place.json")
+    b = s["modules"]["babylonian"]
+    b["observation"]["items_answered"] = 3
+    b["observation"]["input_level"] = "full"
+    b["observation"]["confidence"] = 0.55
+    b["values"]["babylonian.input_level"] = "full"
+    b["extra"]["input_level"] = "full"
+    b["extra"]["frame"] = {"frame_known": "full", "ramc_deg": 341.5, "obliquity_deg": 23.4408, "lat": 47.6,
+                           "conventional": False}
+    return s
+
+
+class Babylonian(unittest.TestCase):
+    """No Jyotish chart, a Babylonian reading: sky.mode babylonian, the frame per input level."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.date = resolve(sample("sample_babylonian_only.json"), validate=True)
+        cls.place = resolve(sample("sample_babylonian_place.json"), validate=True)
+        cls.full = resolve(babylonian_full(), validate=True)
+
+    def test_mode_and_bodies(self):
+        for sc in (self.date, self.place, self.full):
+            sky = sc["sky"]
+            self.assertEqual(sky["mode"], "babylonian")
+            self.assertEqual(set(sky["graha"]), BAB_BODIES)  # 7 bodies, no nodes, no Asc
+            self.assertIsNone(sky["band"]["nakshatra_colour"])
+            cols = sky["band"]["sign_colour"]
+            self.assertEqual(len(cols), 12)
+            # coloured by land (Babylonian council, resolution.md 2.1): four colours, neighbours always differ
+            self.assertEqual(len(set(cols)), 4)
+            self.assertTrue(all(cols[i] != cols[(i + 1) % 12] for i in range(12)))
+            self.assertEqual(cols[0], "#d9a441")  # HiredMan: Akkad
+            for h in ("md_halo", "ad_halo", "pd_halo"):
+                self.assertFalse(sky["dasha"][h].get("visible"))
+            self.assertEqual(sky["saturn"]["veil"], 0.0)
+            self.assertFalse(sky["saturn"]["ghost"]["visible"])
+            self.assertEqual(sky["graha"]["Mars"]["disc_colour"], "#c2261c")  # the red star
+            self.assertEqual(sky["graha"]["Jupiter"]["name"], "MUL.BABBAR")  # the White Star
+            self.assertEqual(sky["graha"]["Moon"]["god"], "Sîn")
+            self.assertTrue(sc["clarity"]["gate"]["babylonian"])
+            self.assertFalse(sc["clarity"]["gate"]["jyotish"])
+            self.assertEqual(sc["explain"]["sky.mode"]["rule"], 43)
+        g = self.date["sky"]["graha"]
+        self.assertFalse(g["Mercury"]["visible"])  # babylonian.visibility.Mercury: invisible
+        self.assertLess(g["Mercury"]["brightness"], g["Venus"]["brightness"])
+
+    def test_frame_date(self):
+        sky = self.date["sky"]
+        fr = sky["frame"]
+        self.assertEqual(fr["frame_known"], "date")
+        self.assertTrue(fr["conventional"])
+        self.assertEqual(fr["asc_lon"], sky["graha"]["Sun"]["lon"])  # the Sun at the east point
+        self.assertEqual(sky["graha"]["Sun"]["theta"], 0.0)
+        self.assertAlmostEqual(fr["culmination_alt"], 57.46, places=2)  # mean frame at Babylon
+        self.assertEqual(sky["below_horizon_dim"], 1.0)  # no horizon
+        m = sky["graha"]["Moon"]
+        self.assertTrue(m["uncertain"])
+        self.assertEqual(m["uncertain_arc"]["signs"], ["GoatFish", "GreatOne"])
+        self.assertAlmostEqual(m["uncertain_arc_deg"], 322.36 - 294.31, places=2)
+
+    def test_frame_place(self):
+        sky = self.place["sky"]
+        fr = sky["frame"]
+        self.assertEqual(fr["frame_known"], "place")
+        self.assertTrue(fr["conventional"])
+        self.assertEqual(sky["below_horizon_dim"], 1.0)  # the noon sky does not turn (Babylonian council)
+        self.assertTrue(60 < fr["asc_azimuth"] < 120)
+        self.assertTrue(60 < sky["graha"]["Sun"]["theta"] < 120)  # conventional local noon: the Sun high
+        self.assertFalse(sky["graha"]["Moon"]["uncertain"])
+        self.assertNotIn("uncertain_arc", sky["graha"]["Moon"])
+
+    def test_frame_full(self):
+        from visualizer.resolver import jy
+        sky = self.full["sky"]
+        fr = sky["frame"]
+        self.assertEqual(fr["frame_known"], "full")
+        self.assertFalse(fr["conventional"])
+        want = jy.horizon_frame(341.5, 23.4408, 47.6, 24.4727)
+        self.assertAlmostEqual(fr["asc_lon"], want["asc_lon"], places=3)
+        self.assertAlmostEqual(fr["culmination_alt"], want["culmination_alt"], places=3)
+        self.assertIn("day_birth", sky)
+        self.assertEqual(sky["below_horizon_dim"], 0.35)
+        self.assertEqual(self.full["explain"]["sky.frame.asc_lon"]["rule"], 44)
+
+    def test_horizon_frame_matches_jyotish_engine(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("jyotish_engine", os.path.join(MODULES, "jyotish", "jyotish.py"))
+        J = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(J)
+        from visualizer.resolver import jy
+        for ramc, lat in ((281.2, 47.6), (10.0, -33.9), (150.0, 32.54)):
+            f = jy.horizon_frame(ramc, 23.44, lat, 24.47)
+            alt, az = J.horizon(f["asc_lon"], 0.0, 24.47, 23.44, ramc, lat)
+            ref = J.frame(f["asc_lon"], 0.0, ramc, 23.44, 24.47, lat)
+            self.assertAlmostEqual(alt, 0.0, places=3)
+            self.assertAlmostEqual(f["asc_azimuth"], ref["asc_azimuth_deg"], places=2)
+            self.assertAlmostEqual(f["culmination_alt"], ref["ecliptic_tilt_deg"], places=2)
+
+    def test_no_figure_unrouted_familiar(self):
+        """No Anima/Animus data and the Babylonian reading leading: the creature of the Moon's sign, else the
+        Sun's, unsexed, stage 1, visibility 0.25 x local('babylonian'), no lord (rule 9; Babylonian council,
+        docs/audit/babylonian-council/resolution.md 2.2, item 2d), as rule 8 does for Jyotish."""
+        from visualizer.resolver import clarity as C
+        want = {"date": ("babylonian_sun", "Pabilsag", "horse"), "place": ("babylonian_moon", "GreatOne", "fish")}
+        for name, sc in (("date", self.date), ("place", self.place)):
+            f = sc["familiar"]
+            self.assertTrue(f["present"], name)
+            self.assertEqual((f["tier"], f["figure"], f["sex"], f["mode"]), ("babylonian", "none", "none", "single"), name)
+            self.assertEqual((f["unit"]["kind"], f["unit"]["sign"], f["species"]), want[name])
+            self.assertEqual(f["stage_spread"], [1, 0, 0, 0])
+            self.assertIsNone(f["lord"])
+            self.assertEqual(f["lord_bond"], 0)
+            self.assertEqual(f["tradition"], "babylonian")
+            self.assertEqual(sc["explain"]["familiar.tier"]["rule"], 9)
+            self.assertEqual(sc["explain"]["familiar.tier"]["status"], "ruled")
+            local = 0.6 * sc["clarity"]["babylonian"] + 0.4 * sc["clarity"]["curve"]  # clarity-and-scene.md 3.1
+            self.assertAlmostEqual(f["visibility"], 0.25 * local, places=4)
+            self.assertLess(f["visibility"], 0.06)  # faint: the creature waiting to be claimed
+
+    def test_unrouted_familiar_first_sign_when_uncertain(self):
+        """The Sun's sign uncertain too (an ingress inside the window): the first sign of its range."""
+        s = sample("sample_babylonian_only.json")
+        ex = s["modules"]["babylonian"]["extra"]["positions"]["Sun"]
+        ex.update(sign_uncertain=True, signs=["Scorpion", "Pabilsag"], lon_range=[239.0, 241.0])
+        s["modules"]["babylonian"]["values"]["babylonian.positions.Sun"]["sign_uncertain"] = True
+        f = resolve(s, validate=True)["familiar"]
+        self.assertEqual((f["unit"]["kind"], f["unit"]["sign"], f["species"]), ("babylonian_sun", "Scorpion", "scorpion"))
+        self.assertEqual([c["name"] for c in f["candidates"]], ["Scorpion", "Pabilsag"])
+
+    def test_sky_tradition_without_jyotish(self):
+        for sc in (self.date, self.place, self.full):
+            self.assertEqual(sc["sky"]["tradition"], "babylonian")
+
+    def test_complement_jyotish_leads(self):
+        """A full Jyotish reading and a full Babylonian one: both are gathered and both count; Jyotish has
+        the higher fidelity, so it draws the sky (implementation_plan.md D7)."""
+        sc = resolve(with_babylonian(sample("sample_full.json"), babylonian_full()), validate=True)
+        c = sc["clarity"]
+        self.assertTrue(c["gate"]["babylonian"])
+        self.assertTrue(c["gate"]["jyotish"])
+        self.assertGreater(c["babylonian"], 0)
+        self.assertGreater(c["jyotish"], c["babylonian"])
+        self.assertEqual(sc["sky"]["mode"], "chart")
+        self.assertEqual(sc["sky"]["tradition"], "jyotish")
+        self.assertEqual(sc["explain"]["sky.tradition"]["rule"], 54)
+        self.assertIn("Ketu", sc["sky"]["graha"])
+        self.assertEqual(sc["familiar"]["tier"], "yoni")
+        self.assertEqual(sc["familiar"]["tradition"], "jyotish")
+
+    def test_complement_raises_the_chart_fidelity(self):
+        """The two readings complement each other (tables.shared_weight): the birth chart's fidelity is
+        1 - (1 - f_j)(1 - f_b), so adding the Babylonian reading raises the total."""
+        jo = resolve(without_babylonian(sample("sample_full.json")))["clarity"]
+        both = resolve(with_babylonian(sample("sample_full.json"), babylonian_full()))["clarity"]
+        fj, fb = both["jyotish"], both["babylonian"]
+        self.assertAlmostEqual(jo["jyotish"], fj, places=6)
+        chart = 1 - (1 - fj) * (1 - fb)
+        self.assertAlmostEqual(both["total"] - jo["total"], 0.14 * (chart - fj), places=5)
+        self.assertGreater(both["total"], jo["total"])
+
+    def test_higher_fidelity_leads(self):
+        """A Jyotish reading of lower fidelity than the Babylonian one: the Babylonian reading draws the sky."""
+        snap = with_babylonian(sample("sample_full.json"), babylonian_full())
+        snap["modules"]["jyotish"]["observation"]["items_answered"] = 2  # coverage 0.4
+        sc = resolve(snap, validate=True)
+        self.assertGreater(sc["clarity"]["babylonian"], sc["clarity"]["jyotish"])
+        self.assertTrue(sc["clarity"]["gate"]["jyotish"])
+        self.assertEqual(sc["sky"]["tradition"], "babylonian")
+        self.assertEqual(sc["sky"]["mode"], "babylonian")
+        self.assertEqual(set(sc["sky"]["graha"]), BAB_BODIES)
+
+    def test_determinism(self):
+        for name in ("sample_babylonian_only.json", "sample_babylonian_place.json"):
+            self.assertEqual(dumps(resolve(sample(name))), dumps(resolve(copy.deepcopy(sample(name)))), name)
+
+
 def _store():
     sys.path.insert(0, os.path.join(MODULES, "profile"))
     from uprofile.store import Store
@@ -304,6 +532,54 @@ class FromScorerFixtures(unittest.TestCase):
         self.assertEqual(f["species"], "goat")  # tropical Sun 281 deg, Capricorn
         self.assertAlmostEqual(f["unit"]["lon"], 281.15, delta=0.1)
 
+    def test_babylonian_tier(self):
+        """No Jyotish, a figure and a Babylonian reading: the Babylonian sign figure replaces the western tier (D4).
+        Date only: the Moon's sign is uncertain, so the Sun's sign gives the creature."""
+        snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=False))
+        sc = resolve(snap, validate=True)
+        f = sc["familiar"]
+        self.assertEqual(f["tier"], "babylonian")
+        self.assertEqual(f["unit"]["kind"], "babylonian_sun")
+        self.assertEqual(f["unit"]["sign"], "Pabilsag")
+        self.assertEqual(f["species"], "horse")
+        self.assertEqual(f["fantastic_form"], "centaur")
+        self.assertEqual(f["candidates"], [{"name": "Pabilsag", "weight": 1.0}])
+        self.assertIsNotNone(f["home_theta"])  # the Babylonian frame places it on the dome
+        self.assertEqual(f["lord_bond"], 0)  # no dasha lords
+        self.assertEqual(sc["explain"]["familiar.tier"]["rule"], 6)
+
+    def test_babylonian_tier_moon(self):
+        """Date and place: the Moon's sign is certain and gives the creature (the Great One: Ea's fish, as the
+        Babylonian council ruled, docs/audit/babylonian-council/resolution.md 2.2)."""
+        snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=False), "sample_babylonian_place.json")
+        f = resolve(snap, validate=True)["familiar"]
+        self.assertEqual(f["tier"], "babylonian")
+        self.assertEqual((f["unit"]["kind"], f["unit"]["sign"]), ("babylonian_moon", "GreatOne"))
+        self.assertEqual(f["species"], "fish")
+        self.assertIsNone(f["fantastic_form"])
+        self.assertEqual(f["symbol"], "fish")
+
+    def test_babylonian_tier_tradition(self):
+        snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=False))
+        self.assertEqual(resolve(snap)["familiar"]["tradition"], "babylonian")
+
+    def test_complement_jyotish_familiar(self):
+        """A full Jyotish reading as well: both readings are gathered; Jyotish has the higher fidelity, so
+        the familiar is the Jyotish one."""
+        snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=True), babylonian_full())
+        sc = resolve(snap, validate=True)
+        self.assertEqual(sc["sky"]["mode"], "chart")
+        self.assertTrue(sc["clarity"]["gate"]["babylonian"])
+        self.assertIn(sc["familiar"]["tier"], ("yoni", "rashi"))
+        self.assertEqual(sc["familiar"]["tradition"], "jyotish")
+
+    def test_babylonian_familiar_when_it_leads(self):
+        snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=True), babylonian_full())
+        snap["modules"]["jyotish"]["observation"]["items_answered"] = 1
+        sc = resolve(snap, validate=True)
+        self.assertGreater(sc["clarity"]["babylonian"], sc["clarity"]["jyotish"])
+        self.assertEqual(sc["familiar"]["tradition"], "babylonian")
+        self.assertEqual(sc["familiar"]["tier"], "babylonian")
 
 if __name__ == "__main__":
     unittest.main()

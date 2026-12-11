@@ -30,7 +30,7 @@ jobs:
       - name: Resolve the sample scenes
         working-directory: modules
         run: |
-          for s in sample_full sample_jyotish_only; do
+          for s in sample_full sample_jyotish_only sample_babylonian_only sample_babylonian_place; do
             python -m visualizer.resolver resolve --profile visualizer/samples/$s.json \
               -o visualizer/renderer/scenes/$s.scene.json --validate
           done

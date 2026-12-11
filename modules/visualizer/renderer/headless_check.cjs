@@ -1,4 +1,4 @@
-// headless_check.cjs -- render both sample scenes in headless Chromium (SwiftShader WebGL2),
+// headless_check.cjs -- render the sample scenes in headless Chromium (SwiftShader WebGL2),
 // fail on any console error or page error, and save screenshots to ./screens/.
 //
 //   NODE_PATH=$(npm root -g) node modules/visualizer/renderer/headless_check.cjs [--gl=swiftshader|angle]
@@ -25,6 +25,10 @@ const SHOTS0 = [
   ["sample_full", "manifest", 5.5, 3],
   ["sample_jyotish_only", "own", null, 3],
   ["sample_jyotish_only", "figure", 4.5, 3],
+  ["sample_babylonian_only", "own", null, 3],
+  ["sample_babylonian_only", "figure", 4.5, 3],
+  ["sample_babylonian_place", "own", null, 3],
+  ["sample_babylonian_place", "figure", 4.5, 3],
 ];
 const SHOTS = process.env.ONLY ? SHOTS0.filter((s) => (s[0] + "-" + s[1]).includes(process.env.ONLY)) : SHOTS0;
 

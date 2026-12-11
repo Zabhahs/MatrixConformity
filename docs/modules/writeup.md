@@ -44,24 +44,31 @@ paragraph is an insights rule cut down to what a paragraph needs:
 | `status`, `basis` | `sourced`, `proposed` or `owner`; the document behind it |
 
 `templates/tables.json` holds the write-up's word tables (bands, PAS level words, sign and
-nakshatra names, stage names, Bollas names, counts). They are merged over the insights tables
+nakshatra names, stage names, Bollas names, counts, and what a Babylonian reading was given and
+lacks: `bab_level_given`, `bab_level_missing`, `bab_day_place`). They are merged over the insights tables
 (`modules/insights/rules/tables.json`), which are reused for the PAS, Jyotish, stage, figure,
-type and Borderline texts.
+type and Borderline texts, and the Babylonian names and omen lines (`bab_*`; docs/modules/insights.md
+11.5). The Babylonian section says what the insights rules say, in prose: the date, the seven
+bodies by god and sign, the planets not seen, the birth-month eclipse, the omen lines as list items
+(verbatim), and, while there is no Jyotish reading, what adds it (it will stand beside this one).
+A Babylonian date ("3 Ṭebētu, year 2300 of the Seleucid Era", or the window's days without a time,
+"2, 3 or 4 Ṭebētu") counts as an exact date.
 
 | Order | Section | File |
 |---|---|---|
 | 1 | The whole profile (synthesis) | `synthesis.json` |
 | 2 | Timing: dasha and Sade Sati | `timing.json` |
-| 3 | PAS | `pas.json` |
-| 4 | Empathy (QCAE) | `qcae.json` |
-| 5 | RAADS-R | `raadsr.json` |
-| 6 | Sociosexual orientation (SOI-R) | `soir.json` |
-| 7 | Anima / Animus | `anima_animus.json` |
-| 8 | Borderline composite | `borderline.json` |
-| 9 | Where your answers disagreed | `consistency.json` |
-| 10 | Your writing | `writing.json` |
-| 11 | What the insights point to | built in `engine.py`: the top six fired insights, the engine's own title, text and timing |
-| 12 | Changes since the last take | `changes.json` (needs an earlier take; words only: rose, fell, held) |
+| 3 | The Babylonian sky of your birth (beside Timing when both readings exist: they complement each other, implementation_plan.md D7) | `babylonian.json` |
+| 4 | PAS | `pas.json` |
+| 5 | Empathy (QCAE) | `qcae.json` |
+| 6 | RAADS-R | `raadsr.json` |
+| 7 | Sociosexual orientation (SOI-R) | `soir.json` |
+| 8 | Anima / Animus | `anima_animus.json` |
+| 9 | Borderline composite | `borderline.json` |
+| 10 | Where your answers disagreed | `consistency.json` |
+| 11 | Your writing | `writing.json` |
+| 12 | What the insights point to | built in `engine.py`: the top six fired insights, the engine's own title, text and timing |
+| 13 | Changes since the last take | `changes.json` (needs an earlier take; words only: rose, fell, held) |
 | | Vocabulary | the lexicon names and first sentences of `symbol.active` |
 
 The tone follows the UI prototype's write-up section (`ui/prototype/js/app.js`, `renders.writeup`):

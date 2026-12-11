@@ -2,6 +2,10 @@
 import os
 from dataclasses import dataclass, field
 
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# the Babylonian driver as modules/babylonian/build.sh leaves it (the default when it exists)
+BABYLONIAN_DRV = os.path.join(REPO, "modules", "babylonian", "build", "drv_bab")
+
 
 def _flag(name, default=False):
     v = os.environ.get(name)
@@ -61,6 +65,8 @@ class Config:
     static_places_file: str = None
     jyotish_drv: str = None
     jyotish_ephe: str = None
+    babylonian_drv: str = None
+    babylonian_ephe: str = None
     consistency_decisions: str = None
     borderline_auto: bool = True
     data_dir: str = None
@@ -97,6 +103,8 @@ class Config:
             static_places_file=os.environ.get("MC_STATIC_PLACES") or None,
             jyotish_drv=os.environ.get("MC_JYOTISH_DRV") or None,
             jyotish_ephe=os.environ.get("MC_JYOTISH_EPHE") or None,
+            babylonian_drv=os.environ.get("MC_BABYLONIAN_DRV") or (BABYLONIAN_DRV if os.path.isfile(BABYLONIAN_DRV) else None),
+            babylonian_ephe=os.environ.get("MC_BABYLONIAN_EPHE") or os.environ.get("MC_JYOTISH_EPHE") or None,
             consistency_decisions=os.environ.get("MC_CONSISTENCY_DECISIONS") or None,
             borderline_auto=_flag("MC_BORDERLINE_AUTO", True),
             data_dir=data,

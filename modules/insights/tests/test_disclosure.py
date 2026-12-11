@@ -9,11 +9,14 @@ from datetime import date
 from descent import DescentError
 from insights import engine, keys, profile
 
-from .helpers import CROSS, MANIFEST, SAMPLE_FULL, SAMPLE_JYOTISH, fired, load_json, rules, run
+from .helpers import (BAB_DATE as BAB_FIX_DATE, BAB_ECLIPSE, BAB_PLACE, CROSS, MANIFEST, SAMPLE_BAB, SAMPLE_BAB_PLACE,
+                      SAMPLE_FULL, SAMPLE_JYOTISH, fired, load_json, rules, run)
 
 DATE = re.compile(r"\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|"
                   r"December) \d{4}\b")
 SPAN = re.compile(r"\b\d+[ -](day|days|month|months|year|years|minute|minutes)\b")
+# A Babylonian date ("3 Ṭebētu, year 2300 of the Seleucid Era"; docs/modules/babylonian.md, Calendar).
+BAB_DATE = re.compile(r"\b(?:\d{1,2}, )*(?:\d{1,2} or )?\d{1,2} (?:%s)(?: II)?(?:, year \d+ of the Seleucid Era)?" % "|".join(rules()[1]["bab_month"].values()))
 
 
 def rendered(path, asof=None):
@@ -67,13 +70,14 @@ class TestNoScoresShown(unittest.TestCase):
     def test_rendered_text_has_no_score(self):
         """Digits the subject reads are dates, exact spans, instrument names or a declared threshold."""
         for path, asof in ((CROSS, None), (CROSS, "2027-04-10"), (CROSS, "2033-01-01"), (SAMPLE_FULL, None),
-                           (SAMPLE_JYOTISH, None)):
+                           (SAMPLE_JYOTISH, None), (SAMPLE_BAB, None), (SAMPLE_BAB_PLACE, None), (BAB_FIX_DATE, None),
+                           (BAB_PLACE, None), (BAB_ECLIPSE, None)):
             for a, strings in rendered(path, asof):
                 rule = self.by_id[a["id"]]
                 allowed = {str(engine.fmt(self.thresholds[d["threshold"]]["value"]))
                            for d in rule.get("threshold_disclosure", [])}
                 for t in strings:
-                    u = keys.NAME_DIGITS.sub("", SPAN.sub("", DATE.sub("", t)))
+                    u = keys.NAME_DIGITS.sub("", SPAN.sub("", DATE.sub("", BAB_DATE.sub("", t))))
                     for n in re.findall(r"\d+(?:\.\d+)?", u):
                         self.assertIn(n, allowed, "%s: %r" % (a["id"], t))
 

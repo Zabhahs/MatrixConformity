@@ -1,0 +1,113 @@
+{
+ "_about": "The 12 signs of the Babylonian sidereal zodiac, 30 degrees each from 0 degrees of Swiss Ephemeris mode 38 (Britton 2010). key: the profile value; akkadian: the constellation name as written in MUL.APIN (Tails, Stars and Scorpion: the horoscope writing); horoscope: the writing in the horoscopes; translation and western equivalent. Source: docs/research/babylonian-sky/horoscopes.md 3.1 (Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 29; MUL.APIN names after Wikipedia, Babylonian star catalogues, and the CDLI wiki).",
+ "signs": [
+  {
+   "index": 0,
+   "key": "HiredMan",
+   "akkadian": "LÚ.ḪUN.GÁ",
+   "horoscope": "ḪUN, LÚ",
+   "translation": "The Hireling",
+   "western": "Aries",
+   "status": "sourced"
+  },
+  {
+   "index": 1,
+   "key": "Stars",
+   "akkadian": "MUL.MUL",
+   "horoscope": "GU₄.AN, MUL.MUL",
+   "translation": "The Stars (also GU₄.AN, Bull of Heaven)",
+   "western": "Taurus",
+   "status": "sourced"
+  },
+  {
+   "index": 2,
+   "key": "Twins",
+   "akkadian": "MAŠ.TAB.BA.GAL.GAL",
+   "horoscope": "MAŠ.MAŠ",
+   "translation": "The Great Twins",
+   "western": "Gemini",
+   "status": "sourced"
+  },
+  {
+   "index": 3,
+   "key": "Crab",
+   "akkadian": "AL.LUL",
+   "horoscope": "ALLA",
+   "translation": "The Crab",
+   "western": "Cancer",
+   "status": "sourced"
+  },
+  {
+   "index": 4,
+   "key": "Lion",
+   "akkadian": "UR.GU.LA",
+   "horoscope": "A, UR.A",
+   "translation": "The Lion",
+   "western": "Leo",
+   "status": "sourced"
+  },
+  {
+   "index": 5,
+   "key": "Furrow",
+   "akkadian": "AB.SÍN",
+   "horoscope": "ABSIN",
+   "translation": "The Furrow",
+   "western": "Virgo",
+   "status": "sourced"
+  },
+  {
+   "index": 6,
+   "key": "Scales",
+   "akkadian": "ZI.BA.AN.NA",
+   "horoscope": "RÍN",
+   "translation": "The Scales",
+   "western": "Libra",
+   "status": "sourced"
+  },
+  {
+   "index": 7,
+   "key": "Scorpion",
+   "akkadian": "GÍR.TAB",
+   "horoscope": "GÍR.TAB",
+   "translation": "The Scorpion",
+   "western": "Scorpius",
+   "status": "sourced"
+  },
+  {
+   "index": 8,
+   "key": "Pabilsag",
+   "akkadian": "PA.BIL.SAG",
+   "horoscope": "PA",
+   "translation": "Pabilsag",
+   "western": "Sagittarius",
+   "status": "sourced"
+  },
+  {
+   "index": 9,
+   "key": "GoatFish",
+   "akkadian": "SUḪUR.MÁŠ",
+   "horoscope": "MÁŠ",
+   "translation": "The Goat-fish",
+   "western": "Capricorn",
+   "status": "sourced"
+  },
+  {
+   "index": 10,
+   "key": "GreatOne",
+   "akkadian": "GU.LA",
+   "horoscope": "GU",
+   "translation": "The Great One",
+   "western": "Aquarius",
+   "status": "sourced"
+  },
+  {
+   "index": 11,
+   "key": "Tails",
+   "akkadian": "KUN.MEŠ",
+   "horoscope": "KUN, KUN.MEŠ, ZIB.ME",
+   "translation": "The Tails",
+   "western": "Pisces",
+   "status": "sourced"
+  }
+ ]
+}

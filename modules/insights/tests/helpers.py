@@ -13,6 +13,14 @@ INTAKE = os.path.join(FIX, "intake_observation.json")
 MANIFEST = INTAKE  # the intake.* observation that replaced the export manifest
 SAMPLE_FULL = os.path.join(SAMPLES, "sample_full.json")
 SAMPLE_JYOTISH = os.path.join(SAMPLES, "sample_jyotish_only.json")
+SAMPLE_BAB = os.path.join(SAMPLES, "sample_babylonian_only.json")
+SAMPLE_BAB_PLACE = os.path.join(SAMPLES, "sample_babylonian_place.json")
+# Babylonian engine output (python -m babylonian chart, real driver) ingested and exported by the profile
+# store (python -m uprofile ingest --kind babylonian; export --as-of 2026-12-10): Seattle 1990-01-01 by date
+# only and with the place, and 1990-02-10 by date only (a lunar eclipse with Jupiter present).
+BAB_DATE = os.path.join(FIX, "babylonian_date.json")
+BAB_PLACE = os.path.join(FIX, "babylonian_place.json")
+BAB_ECLIPSE = os.path.join(FIX, "babylonian_eclipse.json")
 
 _RULES = None
 

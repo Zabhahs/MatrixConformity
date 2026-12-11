@@ -194,6 +194,8 @@ class Runner:
         t = rf["type"]
         if options:
             allowed = [o["value"] for o in options]
+            if isinstance(value, bool):  # JSON true / false are not the options 1 / 0
+                raise RunnerError("answer %r is not one of %s" % (value, allowed))
             for a in allowed:
                 if value == a or (isinstance(a, (int, float)) and isinstance(value, str) and value.strip() == str(a)):
                     return a
@@ -266,6 +268,20 @@ class Runner:
             if not a["skipped"]:
                 out.setdefault(e, {})[i] = a
         return out
+
+    def earlier_answers(self, account_id, sid, exam, prefix, before=None):
+        """{exam: {item: {answer}}}: the answered (not skipped) `exam` items whose ids start with
+        `prefix`, from the account's other session that answered one of them most recently (up to
+        `before`, an ISO time), or {}."""
+        rows = [r for r in self.db.q("SELECT a.session_id, a.item, a.answer, a.answered_at FROM answer a "
+                                     "JOIN exam_session s ON s.id = a.session_id WHERE s.account_id = ? "
+                                     "AND a.session_id <> ? AND a.exam = ? AND a.skipped = 0 "
+                                     "ORDER BY a.answered_at DESC", (account_id, sid, exam))
+                if r["item"].startswith(prefix) and (before is None or r["answered_at"] <= before)]
+        if not rows:
+            return {}
+        latest = rows[0]["session_id"]
+        return {exam: {r["item"]: {"answer": loads(r["answer"])} for r in rows if r["session_id"] == latest}}
 
     def consistency_responses(self, sid):
         """exam -> item -> {answer, at, before_16} under the consistency registry's ids."""

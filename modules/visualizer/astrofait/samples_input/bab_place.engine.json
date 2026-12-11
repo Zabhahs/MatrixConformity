@@ -1,0 +1,416 @@
+{
+ "_about": "Contract-shaped input (implementation_plan.md 4.2) for modules/visualizer/astrofait/sphere.py, built before the Babylonian engine's Python CLI existed, from the engine's driver modules/babylonian/build/drv_bab (Swiss Ephemeris mode 38, Britton; .se1 files of modules/astrofait): drv_bab pos 2447893.333333 38 47.6 -122.3; window 2447892.519145 2447893.519803 38; stars 2447893.333333 38. Window: sunset to sunset at the place around local noon (drv_bab rise). Sign keys and Akkadian names from modules/babylonian/data/signs.json; Normal Star names and glosses from data/normal_stars.json. Contract fields the armillary does not use (calendar, lunar_three, solstice_equinox, eclipses, visibility, moon_star, watch, omens, profile) are omitted. Regenerate from the engine with python -m babylonian chart once it exists.",
+ "tradition": "babylonian",
+ "name": "A",
+ "input_level": "date_place",
+ "birth": {
+  "date": "1990-01-01",
+  "time": null,
+  "tz": "America/Los_Angeles",
+  "lat": 47.6,
+  "lon": -122.3,
+  "utc": null
+ },
+ "zodiac": {
+  "sid_mode": 38,
+  "name": "Babylonian sidereal (Britton 2010)",
+  "ayanamsa_deg": 24.479386
+ },
+ "reading_utc": "1990-01-01T19:59:59Z",
+ "window": {
+  "start_utc": "1990-01-01T00:27:34Z",
+  "end_utc": "1990-01-02T00:28:30Z"
+ },
+ "positions": {
+  "Moon": {
+   "lon": 313.289391,
+   "lat": 1.858208,
+   "speed": 13.536763,
+   "retro": false,
+   "sign": "GreatOne",
+   "akkadian": "GU.LA",
+   "deg": 13.2894,
+   "sign_uncertain": false,
+   "signs": [
+    "GreatOne"
+   ],
+   "lon_range": [
+    302.334008,
+    315.81709
+   ]
+  },
+  "Sun": {
+   "lon": 256.674697,
+   "lat": 2.5e-05,
+   "speed": 1.019426,
+   "retro": false,
+   "sign": "Pabilsag",
+   "akkadian": "PA.BIL.SAG",
+   "deg": 16.6747,
+   "sign_uncertain": false,
+   "signs": [
+    "Pabilsag"
+   ],
+   "lon_range": [
+    255.844676,
+    256.864788
+   ]
+  },
+  "Jupiter": {
+   "lon": 70.624613,
+   "lat": -0.11618,
+   "speed": -0.134322,
+   "retro": true,
+   "sign": "Twins",
+   "akkadian": "MAŠ.TAB.BA.GAL.GAL",
+   "deg": 10.6246,
+   "sign_uncertain": false,
+   "signs": [
+    "Twins"
+   ],
+   "lon_range": [
+    70.734163,
+    70.599576
+   ]
+  },
+  "Venus": {
+   "lon": 281.696809,
+   "lat": 1.983378,
+   "speed": -0.14434,
+   "retro": true,
+   "sign": "GoatFish",
+   "akkadian": "SUḪUR.MÁŠ",
+   "deg": 11.6968,
+   "sign_uncertain": false,
+   "signs": [
+    "GoatFish"
+   ],
+   "lon_range": [
+    281.800389,
+    281.669163
+   ]
+  },
+  "Mercury": {
+   "lon": 271.084236,
+   "lat": 0.735324,
+   "speed": -0.360711,
+   "retro": true,
+   "sign": "GoatFish",
+   "akkadian": "SUḪUR.MÁŠ",
+   "deg": 1.0842,
+   "sign_uncertain": false,
+   "signs": [
+    "GoatFish"
+   ],
+   "lon_range": [
+    271.312302,
+    271.013521
+   ]
+  },
+  "Saturn": {
+   "lon": 261.217541,
+   "lat": 0.292903,
+   "speed": 0.118272,
+   "retro": false,
+   "sign": "Pabilsag",
+   "akkadian": "PA.BIL.SAG",
+   "deg": 21.2175,
+   "sign_uncertain": false,
+   "signs": [
+    "Pabilsag"
+   ],
+   "lon_range": [
+    261.121279,
+    261.239597
+   ]
+  },
+  "Mars": {
+   "lon": 225.755316,
+   "lat": -0.036601,
+   "speed": 0.703911,
+   "retro": false,
+   "sign": "Scorpion",
+   "akkadian": "GÍR.TAB",
+   "deg": 15.7553,
+   "sign_uncertain": false,
+   "signs": [
+    "Scorpion"
+   ],
+   "lon_range": [
+    225.182385,
+    225.886584
+   ]
+  }
+ },
+ "moon": {
+  "elongation_deg": 56.6345,
+  "illuminated": 0.2259,
+  "waxing": true,
+  "age_days": null
+ },
+ "normal_stars": [
+  {
+   "id": "etPsc",
+   "name": "MUL₂ KUR ša₂ DUR nu-nu",
+   "gloss": "The shiny star of the Pisces ribbon",
+   "lon": 2.20179,
+   "lat": 5.37753,
+   "mag": 3.62
+  },
+  {
+   "id": "beAri",
+   "name": "MUL₂ IGI ša₂ SAG ḪUN",
+   "gloss": "The front star of the Hired Man's head",
+   "lon": 9.3565,
+   "lat": 8.4876,
+   "mag": 2.65
+  },
+  {
+   "id": "alAri",
+   "name": "MUL₂ ar₂ ša₂ SAG ḪUN",
+   "gloss": "Rear star of the Hired Man's head",
+   "lon": 13.04913,
+   "lat": 9.96569,
+   "mag": 2.01
+  },
+  {
+   "id": "etTau",
+   "name": "MUL₂.MUL₂",
+   "gloss": "Star Cluster",
+   "lon": 35.38101,
+   "lat": 4.05017,
+   "mag": 2.87
+  },
+  {
+   "id": "alTau",
+   "name": "is le₁₀",
+   "gloss": "Jaw of the Bull",
+   "lon": 45.17825,
+   "lat": -5.46833,
+   "mag": 0.86
+  },
+  {
+   "id": "beTau",
+   "name": "ŠUR GIGIR ša₂ SI",
+   "gloss": "The northern reins of the Chariot",
+   "lon": 57.96466,
+   "lat": 5.38447,
+   "mag": 1.65
+  },
+  {
+   "id": "zeTau",
+   "name": "ŠUR GIGIR ša₂ ULU₃",
+   "gloss": "Southern reins of the Chariot",
+   "lon": 60.17443,
+   "lat": -2.19693,
+   "mag": 3.03
+  },
+  {
+   "id": "etGem",
+   "name": "MUL₂ IGI ša₂ še-pit MAŠ.MAŠ",
+   "gloss": "The front star of the feet of the Gemini",
+   "lon": 68.82633,
+   "lat": -0.8894,
+   "mag": 3.28
+  },
+  {
+   "id": "muGem",
+   "name": "MUL₂ ar₂ ša₂ še-pit MAŠ.MAŠ",
+   "gloss": "Rear star of the feet of Gemini",
+   "lon": 70.69173,
+   "lat": -0.82111,
+   "mag": 2.87
+  },
+  {
+   "id": "gaGem",
+   "name": "MAŠ.MAŠ ša₂ SIPA",
+   "gloss": "(The) star of the Gemini near the Shepherd",
+   "lon": 74.49468,
+   "lat": -6.74367,
+   "mag": 1.92
+  },
+  {
+   "id": "alGem",
+   "name": "MAŠ.MAŠ IGI",
+   "gloss": "(The) foremost star of the Twins",
+   "lon": 85.63063,
+   "lat": 10.09491,
+   "mag": 1.58
+  },
+  {
+   "id": "beGem",
+   "name": "MAŠ.MAŠ ar₂",
+   "gloss": "Rear star of the Twins",
+   "lon": 88.60723,
+   "lat": 6.68335,
+   "mag": 1.14
+  },
+  {
+   "id": "etCnc",
+   "name": "MUL₂ IGI ša₂ ALLA ša₂ SI",
+   "gloss": "The front star of the Crab to the north",
+   "lon": 100.79734,
+   "lat": 1.57046,
+   "mag": 5.33
+  },
+  {
+   "id": "thCnc",
+   "name": "MUL₂ IGI ša₂ ALLA ša₂ ULU₃",
+   "gloss": "Crab's front star to the south",
+   "lon": 101.11808,
+   "lat": -0.76891,
+   "mag": 5.32
+  },
+  {
+   "id": "gaCnc",
+   "name": "MUL₂ ar₂ ša₂ ALLA ša₂ SI",
+   "gloss": "Crab's back star to the north",
+   "lon": 102.9281,
+   "lat": 3.18959,
+   "mag": 4.65
+  },
+  {
+   "id": "deCnc",
+   "name": "MUL₂ ar₂ ša₂ ALLA ša₂ ULU₃",
+   "gloss": "Crab's back star to the south",
+   "lon": 104.11126,
+   "lat": 0.07685,
+   "mag": 3.94
+  },
+  {
+   "id": "epLeo",
+   "name": "SAG A",
+   "gloss": "Head of the Lion",
+   "lon": 116.09358,
+   "lat": 9.71411,
+   "mag": 2.98
+  },
+  {
+   "id": "alLeo",
+   "name": "LUGAL",
+   "gloss": "King",
+   "lon": 125.21787,
+   "lat": 0.46449,
+   "mag": 1.4
+  },
+  {
+   "id": "rhLeo",
+   "name": "MUL₂ TUR ša₂ 4 KUŠ₃ ar₂ LUGAL",
+   "gloss": "A small star 4 cubits behind the King",
+   "lon": 131.7765,
+   "lat": 0.14933,
+   "mag": 3.87
+  },
+  {
+   "id": "thLeo",
+   "name": "GIŠ.KUN A",
+   "gloss": "The thigh of the Lion",
+   "lon": 138.80987,
+   "lat": 9.67346,
+   "mag": 3.35
+  },
+  {
+   "id": "beVir",
+   "name": "GIR₃ ar₂ ša₂ A",
+   "gloss": "Lion's hind paw",
+   "lon": 152.54764,
+   "lat": 0.69412,
+   "mag": 3.6
+  },
+  {
+   "id": "gaVir",
+   "name": "DELE ša₂ IGI ABSIN",
+   "gloss": "Separate (star) in front of the Furrow",
+   "lon": 165.52743,
+   "lat": 2.79087,
+   "mag": 2.74
+  },
+  {
+   "id": "alVir",
+   "name": "SA₄ ša₂ ABSIN",
+   "gloss": "Brilliant (star) of the Furrow",
+   "lon": 179.22447,
+   "lat": -2.05353,
+   "mag": 0.97
+  },
+  {
+   "id": "al-2Lib",
+   "name": "ERIN₂ ša₂ ULU₃",
+   "gloss": "Southern part of Libra",
+   "lon": 200.46393,
+   "lat": 0.33431,
+   "mag": 2.75
+  },
+  {
+   "id": "beLib",
+   "name": "ERIN₂ ša₂ SI",
+   "gloss": "Northern part of Libra",
+   "lon": 204.75247,
+   "lat": 8.49645,
+   "mag": 2.62
+  },
+  {
+   "id": "deSco",
+   "name": "MUL₂ MURUB₄ ša₂ SAG GIR₂.TAB",
+   "gloss": "The middle star of the head of Scorpius",
+   "lon": 217.95099,
+   "lat": -1.98462,
+   "mag": 2.32
+  },
+  {
+   "id": "be-1Sco",
+   "name": "MUL₂ e ša₂ SAG GIR₂.TAB",
+   "gloss": "Upper star of the head of Scorpius",
+   "lon": 218.56971,
+   "lat": 1.00898,
+   "mag": 2.62
+  },
+  {
+   "id": "alSco",
+   "name": "SI₄",
+   "gloss": "\"Lisi\"",
+   "lon": 225.14164,
+   "lat": -4.56838,
+   "mag": 0.91
+  },
+  {
+   "id": "thOph",
+   "name": "MUL₂ KUR ša₂ KIR₄ šil PA",
+   "gloss": "Brilliant star at the end of the arrow of Pabilsag",
+   "lon": 236.77366,
+   "lat": -1.84209,
+   "mag": 3.26
+  },
+  {
+   "id": "beCap",
+   "name": "SI MAŠ₂",
+   "gloss": "Horn of the Goat-Fish",
+   "lon": 279.42624,
+   "lat": 4.58985,
+   "mag": 3.08
+  },
+  {
+   "id": "gaCap",
+   "name": "MUL₂ IGI ša₂ SUḪUR.MAŠ₂",
+   "gloss": "The front star of the Goat-Fish",
+   "lon": 297.1701,
+   "lat": -2.55652,
+   "mag": 3.67
+  },
+  {
+   "id": "deCap",
+   "name": "MUL₂ ar₂ ša₂ SUḪUR.MAŠ₂",
+   "gloss": "Hind star of the Goat-Fish",
+   "lon": 298.92203,
+   "lat": -2.60016,
+   "mag": 2.83
+  }
+ ],
+ "frame": {
+  "frame_known": "place",
+  "ramc_deg": 278.907895,
+  "obliquity_deg": 23.44237,
+  "lat": 47.6,
+  "conventional": true
+ }
+}

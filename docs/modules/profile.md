@@ -46,7 +46,7 @@ path for SQLite, or a `postgresql://` URL for PostgreSQL (needs `pip install 'ps
 
 ## 2. The axes
 
-Every dimension the system measures is one row of the registry, 258 in all (the twelve `subject.birth.*` keys the exam runner writes included). Source:
+Every dimension the system measures is one row of the registry, 280 in all (the twelve `subject.birth.*` keys the exam runner writes included). Source:
 `uprofile/registry/axes.json`; full listing: `python3 -m uprofile axes`. Each axis records:
 
 - **type**: `integer`, `number`, `boolean`, `ordinal` (ordered levels), `categorical`,
@@ -76,6 +76,7 @@ A module's station and route are read from `modules/structure/tree.json` (`rulin
 |---|---|---|---|---|---|---|
 | `subject` | Keter | 4 9 10 | family `subject.*` | | | |
 | `jyotish` | Chokhmah | 14 9 10 | 19 | sources | 1 − 0.6 · min(1, u / 120); 0.925 at u = 15 | none |
+| `babylonian` | Chokhmah | 14 9 10 | 22 | | the engine's, by input level: 0.40 date, 0.45 date and place, 0.55 full (ruled by the Babylonian council, `docs/audit/babylonian-council/resolution.md`) | none |
 | `pas` | Binah | 16 9 10 | 16 | 180 | 0.80 | 3650 |
 | `consistency` | Da'at | 4 9 10 | 14 | | (supplied by the check) | |
 | `clarity` | Da'at | 4 9 10 | family `clarity.*` (resolver not built) | | | |
@@ -99,6 +100,14 @@ A module's station and route are read from `modules/structure/tree.json` (`rulin
 | `jyotish.mahadasha` | categorical, time window | 9 lords | period holding the engine's as-of; dated list in `time_window` | sources |
 | `jyotish.antardasha`, `.pratyantardasha` | categorical, time window | 9 lords | as above | none |
 | `jyotish.sade_sati_phase`, `.dhaiya` | categorical, time window | 4 / 3 phases | `saturn_status_now`; Saturn transits in `time_window` | none |
+| `babylonian.input_level` | categorical | `date`, `date_place`, `full` | what the engine was given | none |
+| `babylonian.sun_sign`, `.moon_sign` | categorical | 12 Babylonian signs | engine: sign in the Babylonian sidereal zodiac (Britton 2010) | none |
+| `babylonian.moon_sign_uncertain` | boolean | | the Moon changes sign within the span the birth can fall in | none |
+| `babylonian.positions.<7 bodies>` | vector | lon 0-360 | `{lon, sign, akkadian, deg, retro, sign_uncertain}` | none |
+| `babylonian.month`, `.day` | categorical, integer | 12 months; 1-30 | reconstructed Babylonian calendar (proposed) | none |
+| `babylonian.eclipse.kind`, `.land`, `.jupiter_present` | categorical, boolean | lunar / solar / none; Akkad, Elam, Amurru, Subartu, none | the eclipse within a month of the birth | none |
+| `babylonian.visibility.<5 planets>` | categorical | visible, invisible | heliacal status on the birth date | none |
+| `babylonian.omens` | list | | omen ids the reading selected | none |
 | `pas.{ei,rf,au}.primitive` | ordinal | E+ E I I+ (X tie); R+ R F F+ (Y); A+ A U U+ (Z) | chart reading of the primitive subtest against NL | ladder |
 | `pas.{ei,rf,au}.compensation`, `.modification` | ordinal | u+ u o c c+ | chart reading | ladder |
 | `pas.digit_symbol` | ordinal | l+ l m h h+ | chart notation (proposed by ruling) | ladder |
@@ -207,7 +216,7 @@ reorder levels stops with an error naming the axis.
 
 ### 3.2 Why narrow and typed
 
-- The axes are many (258, with open families under Borderline, intake and journal) and every
+- The axes are many (280, with open families under Borderline, intake and journal) and every
   module and every key is optional. Each take carries a subset; key-level observations and
   history are per key.
 - New keys arrive as data, not DDL: a scorer adding a key needs a registry row, not a migration.
@@ -404,6 +413,7 @@ module also needs `profile.schema.json` to name it before a strict export includ
 | `observation` | `observation` or `values` | One take of the module its keys belong to (`--module` when there are none). `history` takes are stored as earlier takes; `key_meta` keys as key observations; `responses` / `items` as responses. This is the output of every scorer (`python3 -m pas|qcae|raadsr|soir|anima_animus|borderline score`) and of `python3 -m consistency check`. |
 | `snapshot` | `modules` and `as_of` | Every module block as above, then a saved snapshot pinned to those observations when it has `snapshot_id` (its notes kept). |
 | `jyotish` | `profile` with `positions` or `mahadashas` | `jyotish.py --out`: values from `profile`, plus every point of the `positions` table the profile block does not already hold, as `jyotish.positions.<point>` (`lon`, `sign_pos`, `nakshatra`, `pada`, `retro`; schema `$defs/position`), so the resolver's metals and sky read Mars through Saturn and the nodes through the gather; `extra` from the rest except the point table and the subject's name; dated lists to `time_window`. Observation: `jyotish.py`, `engine`, `computed`, items 5 of 5, `as_of` and `ayanamsa` from the output, `--observed-at` (default now), `--birth-time-uncertainty-min` (sets confidence by `clarity-and-scene.md` §2.5), `--birth-time-sources`. |
+| `babylonian` | `tradition` `babylonian` (tested before `jyotish`, whose shape it shares) | `python -m babylonian chart --out`: values from `profile`, plus every body of `positions` the profile block does not hold, as `babylonian.positions.<Body>` (`lon`, `sign`, `akkadian`, `deg`, `retro`, `sign_uncertain`; schema `$defs/babylonian_position`); `extra` from the rest of the document, `positions` included, except `profile`, `observation` and the subject's name. Observation: `babylonian`, `engine`, `computed`, with confidence and items answered of 3 from the engine's `observation` object (else by `input_level`: 0.35, 0.45, 0.55 and 1, 2, 3), `input_level`, `--observed-at` (default now). A later Jyotish reading does not replace the stored take; the gather leaves it out (`modules/descent`). |
 | `journal` | `namespace` `journal` and `profiles` | One writer's block of `intake stats --journal` (`--writer` when there are several). Observed at `journal.last` unless `--observed-at`. |
 | `intake` | `format` `analysis-reader`, or `chunks` and `messages` | The chat intake manifest as `intake.messages`, `.coverage`, `.chunks_total`, `.actors`, `.first_day`, `.last_day`, `.span_days`. |
 | `responses` | `--kind responses` only | Consistency-format answers (`exam → item → answer`); one `responses` observation per exam. A part beside the answer (`before_16`) is stored as item `<item>.<part>`. |
