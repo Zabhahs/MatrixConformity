@@ -203,3 +203,5 @@ After the data-chain fixes were merged to main:
 > one or many people...this is important to me as a tool, and because we can later do a weekly
 > print of that 3D scatterplot to use as the star mapping for the skybox of the app, once we get
 > enough users.
+
+> *these are internal asks and i want docs written for these for my consumption
