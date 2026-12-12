@@ -63,7 +63,7 @@ class TestEvaluate(unittest.TestCase):
 
     def test_null_threshold_raises_undefined(self):
         with self.assertRaises(expr.Undefined):
-            ev("soir.global >= T.soir_norm", snap({"soir.global": 5}))
+            ev("T.pas_indirect", snap({}))
 
     def test_short_circuit_skips_missing(self):
         s = snap({"qcae.total": 50})
@@ -102,7 +102,13 @@ class TestEvaluate(unittest.TestCase):
         self.assertAlmostEqual(ev("soir_frac(soir.desire)", s), 5 / 8)
 
     def test_family_functions(self):
-        s = snap({"borderline.states.anxiety": 0.4, "borderline.states.depressive": 0.6})
+        # A Borderline take with no feed on has no coverage, so Da'at closes its gate (as in the scene);
+        # the functions are read here on the plain gather.
+        from descent import descend
+        data = {"as_of": "2027-01-01", "modules": {"borderline": {"observation": {}, "values": {
+            "borderline.states.anxiety": 0.4, "borderline.states.depressive": 0.6}}}}
+        self.assertNotIn("borderline.states.anxiety", snap({"borderline.states.anxiety": 0.4}).values)
+        s = profile.Snapshot(gather=descend(data))
         self.assertEqual(ev("top_key(borderline.states.*)", s), "depressive")
         self.assertEqual(ev("top_value(borderline.states.*)", s), 0.6)
         self.assertEqual(ev("second_value(borderline.states.*)", s), 0.4)

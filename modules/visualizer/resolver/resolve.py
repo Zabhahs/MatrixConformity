@@ -3,6 +3,9 @@
     letters (symbol binding) -> Da'at (clarity main phase) -> descend() (relay + Yesod gather)
     -> sky -> metal -> form -> motion -> familiar -> clarity compose -> style
 
+The first three steps are `gather()`, which the insights and the write-up call too: every output reads
+the same clarity.* (one fidelity formula, Da'at's) and the same symbol.active.
+
 Every profile value the passes read comes from the gather returned by modules/descent descend();
 the Da'at step reads the as-of view (the vessel metadata it measures) and nothing else.
 """
@@ -26,6 +29,24 @@ MAP_FILES = {"clarity": "clarity.json", "sky": "skybox.json", "metal": "metals.j
              "motion": "motion.json", "familiar": "familiar.json", "style": "style.json"}
 
 
+def scorer_tables(clarity_map):
+    """Fill the clarity tables' QCAE and RAADS-R ranges and the RAADS-R cut points from the scorers
+    that define them (qcae/scoring.py RANGES, raadsr/key.py MAX and CUT), so the map holds no second
+    copy (docs/audit/data-chain/review.md 12). Idempotent; returns the map."""
+    from qcae import scoring as qcae_scoring
+    from raadsr import key as raadsr_key
+    t = clarity_map["tables"]
+    kr = t.setdefault("key_ranges", {})
+    for k, (lo, hi) in qcae_scoring.RANGES.items():
+        kr[k] = [lo, hi]
+    for k in raadsr_key.KEYS:
+        lo, hi, _ = raadsr_key.score_range(k)
+        kr[k] = [lo, hi]
+    cp = t.setdefault("cut_points", {})
+    cp.update(raadsr_key.CUT)
+    return clarity_map
+
+
 def load_maps(path=MAPS_DIR):
     out, hashes = {}, {}
     for ns, fn in MAP_FILES.items():
@@ -36,6 +57,7 @@ def load_maps(path=MAPS_DIR):
         m["_file"] = "modules/visualizer/maps/" + fn
         out[ns] = m
         hashes[m["_file"]] = hashlib.sha256(raw).hexdigest()
+    scorer_tables(out["clarity"])
     return out, hashes
 
 
@@ -80,6 +102,48 @@ def _observer(obs):
     return {"lat": lat, "lon": lon, "tz": str(tz) if tz else None}
 
 
+_DEFAULTS = {}
+
+
+def _default_maps_and_lexicon():
+    if not _DEFAULTS:
+        _DEFAULTS["maps"], _DEFAULTS["hashes"] = load_maps()
+        _DEFAULTS["lexicon"] = load_lexicon()
+    return _DEFAULTS["maps"], _DEFAULTS["hashes"], _DEFAULTS["lexicon"]
+
+
+def daat_phase(snapshot, as_of=None, maps=None, lexicon=None, previous_scene=None):
+    """letters (symbol binding) then Da'at (the clarity main phase), once, for every output.
+
+    -> {"view", "active", "bind_unresolved", "daat", "pre", "flat"}: `flat` is Da'at's clarity.* keys as the
+    relay forwards them and `active` is symbol.active; both go into descend(), so the scene, the insights
+    and the write-up read one fidelity, one set of gates and one set of letters
+    (docs/audit/data-chain/review.md 10)."""
+    if maps is None or lexicon is None:
+        dmaps, _, dlex = _default_maps_and_lexicon()
+        maps = dmaps if maps is None else maps
+        lexicon = dlex if lexicon is None else lexicon
+    lex_index = {e["id"]: e for e in lexicon}
+    ct = scorer_tables(maps["clarity"])["tables"]
+    view = as_of_view(snapshot, as_of)
+    # letters: symbol binding (borderline.flags.* is never read)
+    active, bind_unresolved = mclog.call("resolver.bind", bind, view, lexicon, ct["key_ranges"], ct["bands"])
+    # Da'at: the clarity main phase
+    daat = Daat(view, maps["clarity"], lex_index, active)
+    pre = engine.Context(_NoGather(), maps, previous=previous_scene or {}, daat=daat, lexicon=lexicon)
+    mclog.call("resolver.clarity_main", clarity.run_main, pre, daat, _after=lambda: pre.scene.get("clarity"))
+    return {"view": view, "active": active, "bind_unresolved": bind_unresolved, "daat": daat, "pre": pre,
+            "flat": clarity.daat_keys(pre.scene["clarity"])}
+
+
+def gather(snapshot, as_of=None, maps=None, lexicon=None, tree=None):
+    """The one gather every output reads (the scene, the insights, the write-up): letters -> Da'at ->
+    descend(), carrying Da'at's clarity.* (fidelity per module, gates) and symbol.active."""
+    p = daat_phase(snapshot, as_of, maps, lexicon)
+    return descend(snapshot, tree=tree or load_tree(), lexicon=lexicon, as_of=as_of, daat=p["flat"],
+                   bind=lambda v, l: p["active"])
+
+
 @mclog.traced("resolver.resolve")
 def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, lexicon=None, tree=None,
             validate=False, armillary=None, observer=None):
@@ -96,17 +160,10 @@ def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, 
     lexicon = lexicon if lexicon is not None else load_lexicon()
     lex_index = {e["id"]: e for e in lexicon}
     tree = tree or load_tree()
-    ct = maps["clarity"]["tables"]
-    view = as_of_view(snapshot, as_of)
 
-    # 1. letters: symbol binding (borderline.flags.* is never read)
-    active, bind_unresolved = mclog.call("resolver.bind", bind, view, lexicon, ct["key_ranges"], ct["bands"])
-
-    # 2. Da'at: the clarity main phase
-    daat = Daat(view, maps["clarity"], lex_index, active)
-    pre = engine.Context(_NoGather(), maps, previous=previous_scene or {}, daat=daat, lexicon=lexicon)
-    mclog.call("resolver.clarity_main", clarity.run_main, pre, daat, _after=lambda: pre.scene.get("clarity"))
-    flat = clarity.daat_keys(pre.scene["clarity"])
+    # 1-2. letters (symbol binding) and Da'at (the clarity main phase): the same step every output's gather runs
+    p = daat_phase(snapshot, as_of, maps, lexicon, previous_scene)
+    active, bind_unresolved, daat, pre, flat = p["active"], p["bind_unresolved"], p["daat"], p["pre"], p["flat"]
 
     # 3. relay and gather
     g = mclog.call("resolver.descend", descend, snapshot, tree=tree, lexicon=lexicon, as_of=as_of, daat=flat, bind=lambda v, l: active)

@@ -4695,12 +4695,12 @@
       "5",
       "6"
      ],
-     "label": "AACS self-rated polarity (6 items)"
+     "label": "AACS self form (6 items, modules/aacs)"
     }
    ],
    "comparator": "scale",
    "status": "proposed",
-   "basis": "presentation (1 very masculine ... 7 very feminine) and the AACS self-rating both place the subject on the masculine-feminine continuum (anima-animus.md lines 119-131). AACS item wordings, anchors and sign convention are not in the repository, so the direction is unset and the group is not compared until they are added.",
+   "basis": "presentation (1 very masculine ... 7 very feminine) and the AACS self form (0 extremely masculine ... 10 extremely feminine; modules/instruments/aacs.json) both place the subject on the masculine-feminine continuum (anima-animus.md section 2; docs/modules/aacs.md). Kept as ask_both, not compared (direction_confirmed false): the AACS is its own module beside the TMF (docs/audit/instrument-council/resolution.md C).",
    "decision": "ask_both",
    "canonical": 0,
    "direction_confirmed": false,

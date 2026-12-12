@@ -15,7 +15,8 @@ from exams.cli import main as cli
 from exams.loader import items_in_order
 from exams.validate import problems
 
-EXPECTED = ["anima_animus", "borderline_pas", "pas_wechsler", "pasq", "pasqb", "qcae", "raadsr", "soir", "type_modes"]
+EXPECTED = ["aacs", "anima_animus", "borderline_pas", "paibor", "pas_wechsler", "pasq", "pasqb", "qcae", "raadsr", "soir",
+            "type_modes"]
 
 
 class Definitions(unittest.TestCase):
@@ -23,6 +24,77 @@ class Definitions(unittest.TestCase):
     def setUpClass(cls):
         cls.defs = load_all()
         cls.reg = Registry()
+
+    def test_paibor(self):
+        """PAI-BOR from the Pittsburgh codebooks: 24 items 0-3, each with its source line and feature."""
+        d = self.defs["paibor"]
+        self.assertEqual((d["module"], d["registry_exam"], d["status"]), ("borderline", "paibor", "adopted"))
+        self.assertEqual([it["id"] for it in d["items"]], [str(n) for n in range(1, 25)])
+        fmt = d["response_formats"]["paibor4"]
+        self.assertEqual([(o["value"], o["label"]) for o in fmt["options"]],
+                         [(0, "False, Not at all true"), (1, "Slightly true"), (2, "Mainly true"), (3, "Very true")])
+        for it in d["items"]:
+            self.assertTrue(it["source"].startswith("docs/research/pai-bor/source.md:"), it["id"])
+            self.assertEqual(it["profile_key"], "borderline.features." + it["id"])
+            self.assertEqual(it["text_kind"], "item wording")
+        self.assertEqual(d["items"][0]["text"], "My mood can shift quite suddenly.")
+        self.assertEqual(Counter(it["subscale"] for it in d["items"]),
+                         {"Affective Instability": 6, "Identity Problems": 6, "Negative Relationships": 6, "Self-harm": 6})
+        self.assertEqual(problems(d), [])
+
+    def test_aacs(self):
+        """The AACS self form (docs/modules/aacs.md): six items 0-10, feminine high, its own module."""
+        d = self.defs["aacs"]
+        self.assertEqual((d["module"], d["registry_exam"], d["status"]), ("aacs", "aacs", "adopted"))
+        self.assertEqual([it["id"] for it in d["items"]], [str(n) for n in range(1, 7)])
+        self.assertEqual(d["items"][3]["text"], "How masculine or feminine do you feel?")
+        self.assertTrue(all(it["profile_key"] == "aacs.continuum" for it in d["items"]))
+        fmt = d["response_formats"]["aacs11"]
+        self.assertEqual((fmt["min"], fmt["max"]), (0, 10))
+        self.assertEqual({o["value"]: o["label"] for o in fmt["options"] if o["label"]},
+                         {0: "extremely masculine", 5: "equally masculine and feminine", 10: "extremely feminine"})
+        self.assertIn("0 = extremely masculine, 5 = equally masculine and feminine, 10 = extremely feminine",
+                      d["blocks"][0]["instructions"])
+        self.assertNotIn("not_included", self.defs["anima_animus"])
+
+    def test_profile_fill(self):
+        """Demographics are answered once: these items carry the profile key that fills them."""
+        fill = {(ex, it["id"]): it["profile_fill"] for ex in ("anima_animus", "raadsr")
+                for it in self.defs[ex]["items"] if it.get("profile_fill")}
+        self.assertEqual({k: (v["key"], v["answer"]) for k, v in fill.items()}, {
+            ("anima_animus", "sex_at_birth"): ("subject.sex_at_birth", True),
+            ("anima_animus", "gender_identity"): ("subject.gender_identity", True),
+            ("anima_animus", "sex_now"): ("subject.gender_identity", False),
+            ("raadsr", "cover.gender"): ("subject.gender_identity", False),
+            ("raadsr", "cover.age"): ("subject.birth.date", False)})
+        seq = administration(["anima_animus", "raadsr"], None)["sequence"]
+        carried = {(q["exam"], q["item"]) for q in seq if q.get("profile_fill")}
+        self.assertEqual(carried, set(fill))
+
+    def test_profile_fill_names_the_item_it_is_derived_from(self):
+        """data-chain review 11: an item that leaves the path with its answer derived elsewhere names, from the
+        registry's ask-once overlaps, the item the runner fills from the profile (one list, in the defs)."""
+        fill = {(ex, it["id"]): it["profile_fill"] for ex in ("anima_animus", "raadsr")
+                for it in self.defs[ex]["items"] if it.get("profile_fill")}
+        self.assertEqual(fill[("raadsr", "cover.gender")]["from"], {"exam": "anima_animus", "item": "gender_identity"})
+        self.assertEqual(fill[("raadsr", "cover.age")]["from"], {"exam": "jyotish", "item": "birth_date"})
+        self.assertNotIn("from", fill[("anima_animus", "sex_now")])  # routing answers it; nothing to derive
+        for k, pf in fill.items():
+            if pf["answer"]:
+                self.assertNotIn("from", pf, k)
+
+    def test_sequence_rows_carry_what_scoring_and_display_read(self):
+        """data-chain review 9: a session is shown and scored by the rows frozen at its creation."""
+        seq = administration(["pasqb", "borderline_pas", "anima_animus"], None)["sequence"]
+        defs = {e: {i["id"]: i for i in self.defs[e]["items"]} for e in ("pasqb", "borderline_pas", "anima_animus")}
+        for q in seq:
+            it = defs[q["exam"]][q["item"]]
+            self.assertEqual(q["order"], it["order"], q["item"])
+            self.assertEqual(q["exam_title"], self.defs[q["exam"]]["title"])
+            self.assertEqual(q.get("show_if"), it.get("show_if"))
+            self.assertEqual(q.get("prefill"), it.get("prefill"))
+            self.assertIn("block_title", q)
+            self.assertIn("instructions", q)
 
     def test_every_exam_is_present_and_valid(self):
         self.assertEqual(sorted(self.defs), EXPECTED)
@@ -35,7 +107,7 @@ class Definitions(unittest.TestCase):
         self.assertEqual({k: v for k, v in validate_all(built).items() if v}, {})
 
     def test_registry_items_carried_once_with_matching_ids(self):
-        for ex in ("qcae", "raadsr", "soir", "pasq", "anima_animus"):
+        for ex in ("qcae", "raadsr", "soir", "pasq", "anima_animus", "paibor", "aacs"):
             d = self.defs[ex]
             ids = [it["id"] for it in d["items"] if it["registry"]]
             want = [i for (e, i) in self.reg.order if e == ex]
@@ -47,8 +119,9 @@ class Definitions(unittest.TestCase):
     def test_counts_and_status(self):
         n = {k: len(d["items"]) for k, d in self.defs.items()}
         self.assertEqual(n, {"qcae": 31, "raadsr": 92, "soir": 9, "pasq": 70, "pasqb": 75, "pas_wechsler": 11,
-                             "anima_animus": 50, "type_modes": 24, "borderline_pas": 73})
-        for k in ("qcae", "raadsr", "soir", "pasq", "pasqb", "pas_wechsler"):
+                             "anima_animus": 50, "type_modes": 24, "borderline_pas": 73, "paibor": 24,
+                             "aacs": 6})
+        for k in ("qcae", "raadsr", "soir", "pasq", "pasqb", "pas_wechsler", "paibor", "aacs"):
             self.assertEqual(self.defs[k]["status"], "adopted", k)
         for k in ("type_modes", "borderline_pas"):
             self.assertEqual(self.defs[k]["status"], "draft", k)
@@ -68,6 +141,7 @@ class Definitions(unittest.TestCase):
         self.assertEqual(rev("soir"), ["6"])
         self.assertEqual(rev("raadsr"), ["1", "6", "11", "18", "23", "26", "33", "37", "43", "47", "48", "53", "58",
                                          "62", "68", "72", "77"])
+        self.assertEqual(rev("paibor"), ["7", "12", "14", "19", "20", "24"])  # docs/research/pai-bor/source.md
         self.assertEqual(rev("borderline_pas"), sorted(["bollas.2", "bollas.14", "pasqc.4", "pasqc.8", "pasqc.12",
                                                         "pasqc.15", "ptarousal.2", "ptarousal.5"], key=lambda x: (len(x), x)))
         for it in self.defs["pasq"]["items"]:  # PASQ keys per option, not by reversal

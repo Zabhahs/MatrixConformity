@@ -61,6 +61,11 @@ jobs:
         run: |
           python -m unittest discover -s anima_animus/tests -t . -v
           python -m anima_animus score anima_animus/tests/fixtures/straight_man.json --profile --validate > /dev/null
+      - name: AACS scorer tests
+        working-directory: modules
+        run: |
+          python -m unittest discover -s aacs/tests -t . -v
+          python -m aacs score aacs/tests/fixtures/responses_example.json --snapshot > /dev/null
       - name: PAS scorer tests
         working-directory: modules
         run: python -m unittest discover -s pas/tests -t . -v
@@ -153,7 +158,7 @@ jobs:
           MC_LOG_LEVEL: DEBUG
           MC_LOG_FILE: ${{ runner.temp }}/mc-log.jsonl
         run: |
-          (cd modules && for s in consistency qcae soir raadsr anima_animus pas borderline descent insights writeup visualizer/resolver visualizer/astrofait babylonian; do python -m unittest discover -s $s/tests -t . || exit 1; done)
+          (cd modules && for s in consistency qcae soir raadsr anima_animus aacs pas borderline descent insights writeup visualizer/resolver visualizer/astrofait babylonian; do python -m unittest discover -s $s/tests -t . || exit 1; done)
           (cd modules/profile && python -m unittest discover -s uprofile/tests -t .)
           (cd server && python -m unittest discover -s tests -t .)
           python -c "import json,sys; n=sum(1 for l in open(sys.argv[1]) if json.loads(l)['stage']); print(n, 'log records')" "$RUNNER_TEMP/mc-log.jsonl"

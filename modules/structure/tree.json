@@ -1455,6 +1455,23 @@
         "station": "malkhut",
         "station_as_found": null,
         "note": "added by resolution 2026-12-10; file untracked in git at resolution time"
+      },
+      {
+        "id": "about_you",
+        "label": "About you: birth data, sex at birth and gender identity, asked once (subject.* key observations)",
+        "type": "input",
+        "station": "keter",
+        "namespace": "subject",
+        "station_as_found": null,
+        "note": "added 2026-12-12 (docs/audit/data-chain/review.md 13): the part of Keter's input record the live intake asks once (PUT /api/me/birth, PUT /api/me/demographics) and every later stage reads from subject.*"
+      },
+      {
+        "id": "aacs",
+        "label": "AACS: masculine-feminine continuum, self form, beside the TMF (modules/aacs)",
+        "type": "module",
+        "station": "yesod",
+        "station_as_found": null,
+        "note": "added 2026-12-12 (docs/audit/data-chain/review.md 13); ruling.namespace_stations puts aacs at Yesod"
       }
     ],
     "edges": [
@@ -2420,6 +2437,98 @@
         "added": "resolution 2026-12-10",
         "kind": "write",
         "path": "vessel write (own namespace)"
+      },
+      {
+        "from": "about_you",
+        "to": "profile",
+        "value": "namespace subject.* (birth date, time, place, zone; sex at birth; gender identity), key observations",
+        "declared_at": "server/examrunner/app.py PUT /api/me/birth, PUT /api/me/demographics; modules/profile/uprofile/registry/axes.json (subject.*)",
+        "kind": "write",
+        "added": "2026-12-12, docs/audit/data-chain/review.md 13",
+        "path": "vessel write (own namespace)",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "about_you",
+        "to": "jyotish",
+        "value": "subject.birth.* (date, local time, zone, place)",
+        "declared_at": "server/examrunner/pipeline.py birth; docs/modules/jyotish.md, Inputs",
+        "added": "2026-12-12, docs/audit/data-chain/review.md 13",
+        "path": 11,
+        "gd_path": 11
+      },
+      {
+        "from": "about_you",
+        "to": "babylonian",
+        "value": "subject.birth.* (date; place and time when given)",
+        "declared_at": "server/examrunner/pipeline.py birth; docs/modules/babylonian.md, Inputs",
+        "added": "2026-12-12, docs/audit/data-chain/review.md 13",
+        "path": 11,
+        "gd_path": 11
+      },
+      {
+        "from": "about_you",
+        "to": "soir",
+        "value": "subject.gender_identity, subject.sex_at_birth, subject.birth.date: the norm row and the age at the take (extra.norm, computed once there)",
+        "declared_at": "modules/soir/norms.py reading; modules/soir/observe.py; docs/modules/soi-r.md, Norms",
+        "added": "2026-12-12, docs/audit/data-chain/review.md 6, 13",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "about_you",
+        "to": "raadsr",
+        "value": "the cover's gender and age, filled from subject.* (asked once)",
+        "declared_at": "modules/exams/build.py PROFILE_FILL; modules/raadsr/scorer.py",
+        "added": "2026-12-12, docs/audit/data-chain/review.md 13",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "about_you",
+        "to": "anima_animus",
+        "value": "routing: sex at birth and gender identity, filled from subject.* (asked once)",
+        "declared_at": "modules/exams/build.py PROFILE_FILL; modules/anima_animus/routing.py",
+        "added": "2026-12-12, docs/audit/data-chain/review.md 13",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "input",
+        "to": "aacs",
+        "value": "6 answers, 0-10",
+        "declared_at": "modules/instruments/aacs.json; docs/modules/aacs.md",
+        "added": "2026-12-12, docs/audit/data-chain/review.md 13",
+        "path": "off-path",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "aacs",
+        "to": "profile",
+        "value": "namespace aacs.* (aacs.continuum)",
+        "declared_at": "modules/aacs/scoring.py; docs/modules/aacs.md",
+        "added": "2026-12-12, docs/audit/data-chain/review.md 13",
+        "kind": "write",
+        "path": "vessel write (own namespace)",
+        "gd_path": "off-path"
+      },
+      {
+        "from": "aacs",
+        "to": "fidelity",
+        "value": "coverage, retakes, consistency (the registry's AACS overlaps), confidence: Da'at's aacs vessel",
+        "declared_at": "modules/visualizer/resolver/fidelity.py MODULES; modules/visualizer/maps/clarity.json",
+        "added": "2026-12-12, docs/audit/data-chain/review.md 13",
+        "path": "off-tree (Da'at is not one of the 22 channels; it sits on the Keter-Tiferet line)",
+        "gd_path": "off-tree"
+      },
+      {
+        "from": "aacs",
+        "to": "insights",
+        "value": "aacs.continuum (AACS-SIDE)",
+        "declared_at": "modules/insights/rules/aacs.json requires",
+        "added": "2026-12-12, docs/audit/data-chain/review.md 13",
+        "path": 10,
+        "gd_path": 32
       }
     ]
   },
@@ -3821,6 +3930,20 @@
         "kind": "line"
       },
       {
+        "from": "aacs",
+        "to": "yesod.gather",
+        "path": "internal",
+        "kind": "line",
+        "note": "aacs.* sits at Yesod beside anima_animus (ruling.namespace_stations); added 2026-12-12"
+      },
+      {
+        "from": "about_you",
+        "to": "tiferet.relay",
+        "path": 4,
+        "kind": "line",
+        "note": "subject.* (About you) descends Bet like the rest of Keter's record; added 2026-12-12"
+      },
+      {
         "from": "symbols",
         "to": "yesod.gather",
         "path": "letter layer, with the route of the binding's station",
@@ -3936,7 +4059,7 @@
         "to": "insights",
         "path": "vessel read",
         "kind": "provenance",
-        "note": "insight inputs and ranking fidelity: confidence, items_answered/items_total, retake_count"
+        "note": "attributions of insight inputs (observed_at, instrument, items_answered/items_total); the ranking fidelity is Da'at's clarity.<module>, which arrives with the gather (docs/audit/data-chain/review.md 10)"
       },
       {
         "from": "profile",
@@ -3979,6 +4102,7 @@
       "intake": "hod",
       "journal": "hod",
       "anima_animus": "yesod",
+      "aacs": "yesod",
       "symbol": "letters",
       "insights": "malkhut",
       "sky": "malkhut",

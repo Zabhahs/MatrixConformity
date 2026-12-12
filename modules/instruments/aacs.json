@@ -1,0 +1,30 @@
+{
+ "instrument": "Anima-Animus Continuum Scale (AACS), self form",
+ "module": "aacs",
+ "module_document": "docs/modules/aacs.md",
+ "version": "1",
+ "created": "2026-12-12",
+ "status": "adopted",
+ "basis": "The article's six item contents (Chow & Jeffery 2018; docs/research/aacs/paper.md), worded by the project and adopted by the owner's rulings (docs/VISION.md, eleventh and twelfth statements; docs/audit/instrument-council/resolution.md C).",
+ "instructions": "Place yourself on this line for each question. 0 = extremely masculine, 5 = equally masculine and feminine, 10 = extremely feminine.",
+ "response_scale": {
+  "id": "aacs11",
+  "points": 11,
+  "min": 0,
+  "max": 10,
+  "anchors": [[0, "extremely masculine"], [5, "equally masculine and feminine"], [10, "extremely feminine"]],
+  "direction": "10 = extremely feminine (feminine high, the project's polarity direction)"
+ },
+ "items": [
+  {"item": "1", "content": "where they thought P should be", "text": "Where do you think you should be?"},
+  {"item": "2", "content": "where they thought P would place themself", "text": "Where would you place yourself?"},
+  {"item": "3", "content": "how P looks", "text": "How do you look?"},
+  {"item": "4", "content": "how P feels", "text": "How masculine or feminine do you feel?"},
+  {"item": "5", "content": "what P does", "text": "What do you do (your activities and behaviour)?"},
+  {"item": "6", "content": "what P's interests are", "text": "What are your interests?"}
+ ],
+ "scoring": {
+  "aacs.continuum": "mean of the six answers / 10 (0 extremely masculine, 1 extremely feminine); computed when at least 5 of the 6 are answered",
+  "min_items": 5
+ }
+}

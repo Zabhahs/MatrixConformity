@@ -149,10 +149,20 @@ Sign-in with no name or password, beside owner access.
   or by map pin; zone from `MC_TIMEZONE`); absent, `null` or `{}` means the place is unknown. `tz`
   (an IANA zone or a UTC offset such as `UTC+05:30`) is read only when there is no place; with a
   place the zone is the place's.
-- The local time is read as UTC (§4.2) when a zone or `utc_offset` is known; the record is stored
-  (place fields null when there is no place), and a `subject.birth.*` observation is appended
-  (Keter) with the fields that were given. Then the readings are computed; they complement each
-  other (implementation_plan.md D7):
+- `date` may not be later than today anywhere on Earth (UTC+14), and a date and time read as UTC may
+  not be later than now: 400 otherwise, nothing stored (so no negative age reaches the SOI-R norms or
+  the RAADS-R cover).
+- The local time is read as UTC (§4.2) when a zone or `utc_offset` is known. The `subject.birth.*`
+  take (Keter) is written first, with the fields that were given: it is the one store of the birth
+  data (`pipeline.birth_subject`; a key an earlier version stored as a key observation and the entry
+  lacks gets a null key observation in the same transaction). When the profile store refuses it the
+  route is 503 and nothing else changes: the `birth` table, the readings and every reader keep the
+  earlier data. Then the `birth` table row is written as a record of the request (place fields null
+  when there is no place; it alone keeps `geocoder`, `country_code` and `updated_at`). `GET
+  /api/me/birth`, `GET /api/me` (`birth_data`), the export's `birth` and the scene's chart sphere read
+  the profile's `subject.birth.*`, as SOI-R, RAADS-R, insights and the resolver do; nothing reads the
+  table's copy of a profile field. Then the readings are computed; they complement each other
+  (implementation_plan.md D7):
   - **always**: the Babylonian engine (`docs/modules/babylonian.md`) runs on what is there and its
     output is ingested (`--kind babylonian`, `observed_at` as for Jyotish): `--date`; `--tz` when a
     zone is known; `--lat --lon` with a place; `--time` with a place or a zone. Date only, or date and
@@ -162,8 +172,16 @@ Sign-in with no name or password, beside owner access.
     (`--kind jyotish`, with the birth-time uncertainty).
 - Every submission adds a take of each reading it computes. A later full submission adds Jyotish
   beside the Babylonian reading; a later submission with less data adds a Babylonian take at that
-  level (the latest take is the main observation, the earlier ones history) and leaves Jyotish as it
-  was. The gather the outputs read holds both `jyotish.*` and `babylonian.*`.
+  level (the latest take is the main observation, the earlier ones history). A reading that was not
+  computed for this entry (not due, not set up, or failed) gets an empty take, Jyotish and the
+  Babylonian reading alike, so a reading of the earlier birth data is not shown as this one's. The
+  gather the outputs read holds both `jyotish.*` and `babylonian.*`.
+- The Jyotish engine runs with `--asof` the day of entry, and its take carries that date
+  (`observation.as_of`). The running periods (`jyotish.mahadasha`, `antardasha`, `pratyantardasha`,
+  `sade_sati_phase`, `dhaiya`) are re-read for the gather's date whenever it differs from the take's
+  own as-of (`modules/descent/asof.py`, called by `descent.gather.as_of_view`), also when the snapshot
+  and the gather share a date, as they do in the server. A mahadasha the engine's sub-period lists do
+  not cover has its antardashas and pratyantardashas laid out from it in Vimshottari proportion.
 - Stored and returned: `place_name`, `lat`, `lon`, `tz`, `geonameid`, `utc`, `utc_offset`,
   `offset_source` (`tzdb`, `tzdb_fold`, `manual`), `time_check` (`ok`, `ambiguous`,
   `nonexistent`, `manual`). Returned only:
@@ -179,6 +197,55 @@ Sign-in with no name or password, beside owner access.
   - `babylonian`: `computed`, `not run: <reason>` or `failed: <error>`.
 - Logged as `pipeline.birth` with `in: {time_known, place_known}` and `out: {chart, chart_level}`
   (the status word only, no error text).
+
+### Demographics (asked once)
+
+Two answers, asked once on the "About you" screen (the birth-data screen, before the first exam;
+docs/VISION.md eleventh statement; `docs/audit/instrument-council/resolution.md` B): "Sex at birth"
+(Male / Female / Intersex / Prefer not to say) and "What sex or gender do you identify with?" (Man /
+Woman / Non-binary / Prefer not to say). Age is not asked: it is whole years from
+`subject.birth.date`.
+
+- `PUT /api/me/demographics {sex_at_birth, gender_identity}`: both required, values from
+  `modules/anima_animus/routing.py` `ENUMS` (`male`, `female`, `intersex`, `unknown`; `man`,
+  `woman`, `non-binary`, `unknown`; "Prefer not to say" is `unknown`); anything else is 400. Writes
+  `subject.sex_at_birth` and `subject.gender_identity` as key observations of module `subject`
+  (instrument "about you"), in one transaction, so the birth take keeps its values and a later birth
+  take keeps these. These keys are the one store of the two answers. Returns the account as `GET
+  /api/me`.
+- `GET /api/me` adds `sex_at_birth`, `gender_identity` and `demographics` (true when both are
+  answered), read from the profile's `subject.*` keys: what the runner treats as given and what the
+  UI routes on are the same value.
+- The account columns `sex_at_birth`, `gender_identity` and `demographics_at` (migration
+  `0004_demographics.sql`, kept as it is) are no longer read or written. A store that holds answers
+  there from before has them moved once, at start (`App._demographic_columns_to_profile`): an answer
+  the profile lacks is written to it, then the columns are cleared, so no second copy is left.
+- `anima_animus.input.*` are what the Anima / Animus scorer used when the take was scored (a forward
+  derivation at scoring time); a later "About you" answer reaches the next take, not the stored one.
+  Readers of the subject's sex at birth or identity read `subject.*`.
+- **Filled, not asked again.** An exam item with `profile_fill: {key, answer, values?}` leaves the
+  session's path (`runner._path`, and the script) while it is unanswered and the profile holds a given
+  answer for the key ("unknown", prefer not to say, is not one; with `values`, only those):
+  `anima_animus.sex_at_birth` and `anima_animus.gender_identity` (`answer: true`: the profile value is
+  put in at finish by `runner.by_exam`), `anima_animus.sex_now` (key `subject.gender_identity`,
+  `answer: false`, `values` man and woman: routing step 4 answers first; for non-binary or unknown it
+  is still asked),
+  `raadsr.cover.gender` (key `subject.gender_identity`) and `raadsr.cover.age` (key
+  `subject.birth.date`), both `answer: false`, each with `from`, the registry item it is derived from
+  (`anima_animus.gender_identity`, `jyotish.birth_date`), which `modules/exams/build.py` reads from the
+  registry's ask-once overlaps. `runner.consistency_responses` reads the session's own frozen
+  `profile_fill` rows: an unanswered `answer: true` item gets the profile value under its registry id,
+  an unanswered item with `from` gets it under the `from` id, marked `profile`. The ask-once overlaps
+  derive the RAADS-R cover gender and age from them, and the check does not count their exams as taken
+  (not in its comparisons, `items_answered` or `items_total`). There is no second list of these items in
+  the server. A skipped row counts as not answered when `runner.by_exam` fills from the profile.
+- **Not given yet.** A field the profile lacks, or holds as "unknown", is asked in the session (the
+  routing form), and that answer is scored in that session. It is not written back to the profile:
+  "About you" is where the two answers are given once. Nothing of a session flows back into the
+  subject's intake.
+- Answers stored in an open session keep their place on the path and are the ones scored.
+- The SOI-R take carries its norm position (`extra.norm`: the row used and z per scale), read from
+  the profile's `subject.*` keys (`docs/modules/soi-r.md`, Norms).
 
 ### 4.1 Local GeoNames geocoder (default)
 
@@ -233,18 +300,64 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
 - `GET /api/exams`: every definition in `modules/exams/defs/`, with the subject's item count.
 - `POST /api/exam-sessions {exams: [...]}`: the sequence is `exams.sequence.administration()`,
   so ask-once suppression, merged wording and split responses (`part_b`) come from
-  `modules/consistency/plan.py` and the decisions file.
+  `modules/consistency/plan.py` and the decisions file. The session stores it at creation, and every
+  row carries what is later read for it: wording, options, `registry`, `fills`, `profile_fill`,
+  `show_if`, `order`, `prefill`, and the exam title, block title, instructions and display. The
+  screens and the scorers' adapters (PASQ Basic order and `show_if`, the Anima / Animus routing block)
+  read these rows, so a session is shown and scored by the definitions it was created with, whatever
+  is rebuilt meanwhile (a session stored before rows carried them falls back to the current files).
 - `GET …/next` gives one question: wording (merged wording when the planner merged it; the field
   label for fields), response type and options, block title and instructions, `part_b`,
   `prefill` (PASQ Basic poles from the primitive reading). Passed over: suppressed items,
   observer blocks, items whose `show_if` is not met, and `pasqbs` items until the subject has a
   primitive PAS reading (their `fills`).
-- `POST …/answers {exam, item, answer | skip: true, before_16?}`: checked against the options or
-  type; a merged answer is also stored for each `answers_for` item.
-- `POST …/finish`: runs the consistency check and the pipeline (§6). Each flagged divergence
+- `PUT …/answers/{exam}/{item} {answer | skip: true, before_16?, op_id, client_at}`: records or
+  changes one answer, checked against the options or type; a merged answer is also stored for each
+  `answers_for` item, in the same transaction. Any asked subject item of the session is accepted,
+  on the path or not; an unknown, observer or suppressed item is 404. The write is an upsert by
+  session, exam and item. An `op_id` the stored row already carries is a replay: 200 with the
+  stored row, nothing changed. Of two writes the later `client_at` wins; a write older than the
+  stored one changes nothing and comes back with `superseded: true` and the stored value. The
+  reply is `{saved: {exam, item, answer, before_16, skipped, revision, answered_at, client_at},
+  superseded, session: {status, updated_at, progress: {answered, remaining, total}, frontier}}`.
+  `revision` counts the changes of the stored value (a replay or an identical value does not
+  count); the earlier values are not kept. A session that is not `open` gives 409 `{error,
+  status}`. An item with `fills` (`pasqbs`) keeps with its answer the pole its wording was filled
+  from (`answer.shown`, migration `0005_answer_shown.sql`: `{by, pole}`), and the PAS scorer reads that
+  pole, not the profile's pole at finish.
+- `POST …/answers:batch {ops: [{exam, item, answer | skip, before_16?, op_id, client_at}]}`: the
+  ops in order, each on its own; the reply is `{results: [{op_id, ok, status, saved?, superseded?,
+  error?}], session}`. A failed op (400, 404) does not stop the others; a closed session is 409 for
+  the whole batch.
+- `POST …/answers {exam, item, answer | skip: true, before_16?}`: the earlier route, now the same
+  write (a revisit is allowed; `op_id` and `client_at` are optional, the server's time is used
+  without one). It answers with the next question plus `saved`. As before, a closed session or
+  an item that is not in the session is 400 here.
+- `GET …/script`: every subject item with `asked: true` whose `fills` resolve, in sequence order,
+  each as `next` presents it plus `show_if` and `state: {answered, skipped, answer, before_16,
+  revision}`; items hidden by `show_if` are included. With `status`, `updated_at`, `cursor` and
+  `frontier`. `GET /api/exam-sessions?status=open` lists the account's sessions (`all` for every
+  status): `{sessions: [{session_id, exams, short_titles, status, progress: {answered, total},
+  created_at, updated_at}]}`, newest `updated_at` first. `PUT …/cursor {exam, item, client_at}`
+  stores the item on screen (204); an older `client_at` than the stored one is ignored, and a
+  session that is not open ignores it.
+- **The path and what an answer change does.** The path is the items the subject sees: asked,
+  for the subject, `fills` resolvable, not filled from the profile (`profile_fill`, §4
+  Demographics), and `show_if` met by answers of items that are themselves on the path. It is worked out from the stored answers each time. Changing an answer that a
+  `show_if` reads (`orientation`; `pasqb` `primd1` to `primd3`) can hide answered items and show
+  unanswered ones. The hidden answers stay in the store, so changing back restores them. They are
+  not scored, not in `progress`, not given to the consistency check and not in
+  `GET /api/me/export`. The first unanswered item on the path is the `frontier`. A skipped item
+  counts as answered. `GET …/{sid}` gives `progress {answered, remaining, total}` on the path, and
+  `updated_at` and `cursor`.
+- **After Finish** the answers are locked.
+- `POST …/finish`: while items on the path are unanswered it is 409 `{error, remaining}` and
+  the session stays open. Otherwise it runs the consistency check and the pipeline (§6). Each flagged divergence
   with a ready prompt comes back in `follow_ups` (`id`, `text`), for the short text box; a
   scale-level prompt's percentage is given in words. `POST …/explanations {id, text}` stores the
-  explanation (`consistency.explain`) and appends the updated consistency observation.
+  explanation in the session's own result (`consistency.explain`) and appends the subject's
+  consistency combined again from every finished session in the order they finished (§6), so the
+  session keeps its place and a later session's comparisons stay current.
 - **dcs.5a / dcs.5b:** owner decision of 2026-12-10 (`rulings.json` `safety`, action `none`): no
   card, pause or interruption. The answer is recorded and scored like any other; the Borderline
   scorer raises `borderline.flags.self_harm_positive` and the write-up discusses it (writeup.md §4).
@@ -253,21 +366,52 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
 
 `examrunner/pipeline.py`, after `finish`:
 
-1. `consistency.check.run` on the registry-backed answers → `consistency` observation; its filled
-   responses carry the ask-once answers to the scorers.
+Data moves forward only: each step reads the session's answers, the earlier stages' stored values
+and the account's earlier finished sessions, and writes its own module. Nothing of a session is
+written back into the subject's intake (`subject.*`, the account).
+
+1. `consistency.check.run` on the registry-backed answers → this session's result, kept on the
+   session (its follow-ups). Its filled responses carry the ask-once answers to the scorers. The
+   profile's `consistency` take is the subject's, not the session's:
+   `consistency.check.combine` over the results of the account's finished sessions in the order they
+   finished, this one last. An overlap's comparison is the one from the latest session that compared
+   it, with its divergence entry and any explanation; the scores (`consistency.score.<exam>`,
+   `total`, `severity`) are computed again over those comparisons; the ask-once derivations are the
+   latest per item. So a session supersedes a score or a divergence only for what it compared itself.
+   The take's observation is this session's check's; `extra.sources` names the check each overlap was
+   read from. Overlaps whose members were answered in different sessions are still not compared.
+   When the check itself fails, `not_scored.consistency` says why, and the scorers run on the
+   session's own answers (no ask-once fill), so the session still reaches `scored`.
 2. Scorers, each through its Python entry point: `qcae.scoring.score` (with `ptarousal`),
-   `raadsr.scorer.score` (on the check result), `soir.observe.build`, `pas.observe.score`
-   (Wechsler, and PASQ Primitive and Basic in one input), `anima_animus.scorer.score` (routing,
-   TMF, stages, type modes), then `borderline.scorer.score` on the `dcs`, `icd11bp` and `bollas`
-   answers with the profile snapshot as its feeds. The Babylonian reading, and Jyotish when the
-   time and place are known, run at birth-data time (§4).
+   `raadsr.scorer.score` (on the check result), `soir.observe.build` (with the profile's values, for
+   the norm position in `extra.norm`), `pas.observe.score` (Wechsler, and PASQ Primitive and Basic in
+   one input), `anima_animus.scorer.score` (routing, TMF, stages, type modes), `aacs.scoring.score`
+   (the AACS self form, `docs/modules/aacs.md`), then `borderline.scorer.score` on the `dcs`, `icd11bp`
+   and `bollas` answers and the `paibor` exam's answers with the profile snapshot as its feeds. The
+   Babylonian reading, and Jyotish when the time and place are known, run at birth-data time (§4).
 3. Each output is appended to the profile store with observation id `<module>-<session>`; the
    store counts retakes. One scorer's error does not stop the others (`not_scored` in the reply).
+   A scorer with too little to compute a reading from stores nothing, so the earlier reading stays
+   current, and says so in `not_scored` (an AACS take with fewer than 5 of the 6 items: `not scored:
+   fewer than 5 of the 6 items answered; the earlier reading stays current`). No score is shown.
+
+**Earlier answers.** Borderline is re-scored after any session that scored a module once the profile
+has a Borderline take (`MC_BORDERLINE_AUTO`), and QCAE scores `ptarousal` with it. When the session
+lacks them, these read the account's earlier answers (`runner.earlier_answers`, groups in
+`pipeline.EARLIER_GROUPS`): `ptarousal`, the PAI-BOR items, and each of the `dcs`, `icd11bp` and
+`bollas` blocks, each group on its own. Only finished (`scored`) sessions are read, only answers
+visible on their path, and the group comes from the most recently finished session whose set is
+complete (every item of the group on its path answered); when none is, from the most recent one with
+any. An open or abandoned session is never read, and a newer partial set does not hide a complete
+older one. So a re-score from a session without these items computes the DSM, ICD-11, Bollas and
+PAI-BOR parts from the same answers as before; only the feeds move.
 
 `pasqbs` and `pasqc` (in `borderline_pas`) go to `pas.observe.score` with the profile's current
 PAS block: folded into the session's last PAS take, or, with no PAS take in the session, stored as
 key observations so the current take keeps its values (`docs/modules/pas-scorer.md`, PASQ
-supplements). The PAS scorer runs before the Borderline scorer, so its feeds see the new keys.
+supplements). The `pasqbs` poles are those stored with the answers (§5); answers stored before that
+was kept use the profile's current poles. The PAS scorer runs before the Borderline scorer, so its
+feeds see the new keys.
 
 ## 7. Outputs
 
@@ -298,6 +442,10 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   (fall-back ambiguity, spring-forward gap, manual offset, historic offsets in 1940s Europe and
   India 1945); the birth route over the fixture (geonameid, ambiguity → fold, gap, map pin,
   manual offset to the engine, the stored `subject.birth.*` keys).
+- `test_exam_flow.py`: changing and skipping answers, merged and `part_b` answers, branch changes
+  that hide answers (progress, scoring, export), replays, batches, older writes, the closed
+  session, Finish with items left, the open-session list, the cursor, the script, an expired
+  sign-in, migration 3 on an older store, concurrent writes.
 - `test_scene.py`: `GET /api/me/scene` with the chart sphere: attached from the birth record
   (birth moment in UTC, the cache directory), `sky.observer` from the birth place, null without
   Astrolog, without a birth time, with a failing or missing binary (logged, no 500); with the
@@ -312,6 +460,19 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   divergence follow-ups (no percentages) and an explanation → insights, write-up (JSON, Markdown),
   scene (no `explain`; `sky.observer`, `armillary`, `style.time_of_day`), profile, export → logout. Then the owner rate limit (429 even with the
   right passphrase, `Retry-After`) and the log file (stages present, run ids, no personal data).
+- `test_demographics.py`: `PUT /api/me/demographics` (validation, `GET /api/me` from the profile, no
+  account copy), the keys beside the birth take, the five items off the path, the filled
+  `anima_animus.input.*`, the RAADS-R cover gender and age derived, the SOI-R norm row from the identity
+  and from the sex at birth, an in-session answer scored and not written back, an open session keeping
+  its stored answers, the account columns of an earlier store moved to the profile once, a short AACS
+  take reported in `not_scored`, and a future birth date refused.
+- `test_data_chain.py` (docs/audit/data-chain/review.md): a Borderline re-score keeps the item-derived
+  parts (1); consistency combined across sessions, and an explanation of an earlier session keeping a
+  later one's scores (2); earlier answers only from finished sessions and complete sets (4); a failing
+  check not stopping the scorers (5); birth data written to the profile first, a refused write
+  changing nothing, every reader on the profile (8); the frozen sequence read instead of the current
+  definitions (9); the answers given once injected from the session's `profile_fill` rows (11);
+  `pasqbs` scored with the pole shown (14).
 - `test_logging.py`: the logging helper (docs/modules/logging.md).
 - `test_storage.py`: the runner's store (versioned migrations, views, WAL and foreign keys, a
   store from before migrations adopted), the generated owner passphrase (printed once, only the
@@ -324,7 +485,7 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   `full`, 0.55, `charts: ["jyotish", "babylonian"]`, both in the gather, `BAB-*` and `JY-*` insights);
   a full submission after a date-only one (both readings gathered, the latest Babylonian take full,
   the write-up's Babylonian section after Timing); a date-only submission after a full one (a
-  Babylonian take at `date`, Jyotish unchanged); the engine arguments; validation; the driver not
+  Babylonian take at `date`, the Jyotish chart cleared); the engine arguments; validation; the driver not
   configured; an unrecorded chart failing softly; the configuration.
 - `test_pipeline.py`: all nine exams scored into the store, ask-once, divergence follow-up and
   explanation, the self-harm items, answer checks, retakes, account isolation.
@@ -338,8 +499,8 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   The registry admits them through `subject.*`. The pipeline's birth take carries every key the
   entry has (a missing one is absent), so a new entry replaces the old one; a key that an earlier
   version stored as a key observation gets a null key observation when the new entry lacks it. An
-  entry without a computed chart (time unknown, engine not set up or failed) stores a Jyotish take
-  with no values over an earlier chart.
+  entry without a computed chart (time unknown, engine not set up or failed) stores a Jyotish take,
+  and without a computed Babylonian reading a Babylonian take, with no values over an earlier one.
 - The geocoder's first hit is used for a bare query; the UI should offer the candidates and send
   `{geonameid}`.
 - A non-existent local time is read with the offset before the change.

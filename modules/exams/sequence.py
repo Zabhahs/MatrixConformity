@@ -33,10 +33,16 @@ def administration(exam_ids, decisions=None, preview_relations=(), registry=None
         blocks = {b["id"]: b for b in x["blocks"]}
         for it in items_in_order(x):
             b = blocks[it["block"]]
-            q = {"exam": x["id"], "block": b["id"], "item": it["id"], "respondent": b["respondent"],
-                 "status": it["status"], "text": it["text"], "text_kind": it["text_kind"],
-                 "response_format": x["response_formats"][it["response_format"]], "asked": True}
-            for k in ("label", "options", "show_if", "fills", "allow_unknown", "reverse_keyed", "registry"):
+            # A session keeps its rows as they are here (the runner stores them at creation): the frame the item
+            # is shown in and what its scorer reads (order, block, show_if) travel with it, so a session is shown
+            # and scored by the definition it was created with.
+            q = {"exam": x["id"], "block": b["id"], "item": it["id"], "order": it.get("order"),
+                 "respondent": b["respondent"], "status": it["status"], "text": it["text"], "text_kind": it["text_kind"],
+                 "response_format": x["response_formats"][it["response_format"]], "asked": True,
+                 "exam_title": x["title"], "block_title": b.get("title"),
+                 "instructions": b.get("instructions") or x.get("instructions"), "display": b.get("display")}
+            for k in ("label", "options", "show_if", "fills", "allow_unknown", "reverse_keyed", "registry",
+                      "profile_fill", "prefill"):
                 if it.get(k) is not None:
                     q[k] = it[k]
             ref = it["registry"] and (it["registry"]["exam"], it["registry"]["item"])

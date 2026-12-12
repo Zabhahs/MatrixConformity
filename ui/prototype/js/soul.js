@@ -889,6 +889,21 @@
     return import(url).then(function (m) { return m.mountSoul(canvas, sceneOrUrl, opts); });
   }
 
+  // The renderer modules are fetched ahead when the Soul tab is pressed, so the screen opens on a warm cache.
+  var preloaded = {};
+  function preloadRenderer(base) {
+    var url = new URL((base || "../../modules/visualizer/renderer/") + "embed.js", document.baseURI).href;
+    if (preloaded[url] || !document.head) return;
+    preloaded[url] = true;
+    var l = document.createElement("link"); l.rel = "modulepreload"; l.href = url; document.head.appendChild(l);
+  }
+  ["pointerdown", "focusin"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href="#/soul"]');
+      if (a && hasWebGL2()) preloadRenderer();
+    }, true);
+  });
+
   // ---- one controller over both views
 
   // What lies under a point, asked of a view: a throw is logged once and read as nothing there, so
@@ -916,15 +931,67 @@
     return fetch(sceneOrUrl).then(function (r) { if (!r.ok) throw new Error("scene: HTTP " + r.status); return r.json(); });
   }
 
-  // The renderer, wrapped. Reduced motion runs its clock at a fifth of real time.
+  // A lost WebGL context (a phone returning from the background, a GPU reset): the last still stands
+  // over the canvas with a Redraw button until the context is back.
+  function lostCover(canvas, getStill, redraw) {
+    var box = null;
+    function place() {
+      box.style.left = canvas.offsetLeft + "px"; box.style.top = canvas.offsetTop + "px";
+      box.style.width = canvas.offsetWidth + "px"; box.style.height = canvas.offsetHeight + "px";
+    }
+    return {
+      show: function () {
+        if (box || !canvas.parentNode) return;
+        box = document.createElement("div");
+        box.className = "soul-lost";
+        var img = getStill();
+        box.style.cssText = "position:absolute;display:flex;align-items:flex-end;justify-content:center;padding:16px;box-sizing:border-box;" +
+          "background:#06070b center/cover no-repeat" + (img ? " url(" + img + ")" : "") + ";z-index:2";
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = "Redraw";
+        b.style.cssText = "min-width:44px;min-height:44px;padding:0 20px;font:inherit;cursor:pointer";
+        b.addEventListener("click", function () { redraw(); });
+        box.appendChild(b);
+        canvas.parentNode.insertBefore(box, canvas.nextSibling);
+        place();
+        b.focus({ preventScroll: true });
+      },
+      hide: function () { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
+    };
+  }
+
+  // The renderer, wrapped. Under reduced motion it mounts on a still frame (Play animates it, at a
+  // fifth of real time); it draws only while on screen (the renderer watches the canvas and the page).
   function glView(canvas, scene, opts) {
     var reduced = !!opts.reduced, ctl = null, observer = opts.observer || null, view = "dome";
+    var snap = null, snapAt = 0, snapTimer = 0, listeners = [];
     // fit "cover": fill the viewport and crop, rather than letterbox (asked of the renderer)
-    var mopts = { paused: !!opts.paused, fit: "cover", onFrame: function (dt, t) { if (reduced && ctl && ctl.playing) ctl.time = t - 0.8 * dt; } };
+    var mopts = {
+      paused: !!opts.paused || (reduced && !opts.play), reducedMotion: reduced, fit: "cover",
+      onFrame: function (dt, t) { if (reduced && ctl && ctl.playing) ctl.time = t - 0.8 * dt; },
+      onContextLost: function () { clearTimeout(snapTimer); cover.show(); emit("lost"); },
+      onContextRestored: function (c, err) { if (err) { emit("failed", err); return; } cover.hide(); emit("restored"); }
+    };
+    function emit(kind, err) {
+      if (kind === "lost" && opts.onContextLost) opts.onContextLost(ctl);
+      if (kind === "restored" && opts.onContextRestored) opts.onContextRestored(ctl);
+      listeners.forEach(function (f) { try { f(kind, err); } catch (e) { /* a listener must not stop the others */ } });
+    }
+    var cover = lostCover(canvas, function () { return snap; }, function () { if (ctl) ctl.redraw(); });
+    // the last good frame, kept for the cover (read in the frame after a draw, as still() does)
+    function keepStill() {
+      clearTimeout(snapTimer);
+      if (!ctl || ctl.contextLost) return;
+      if (ctl.drawing) requestAnimationFrame(function () {
+        try { if (ctl && !ctl.contextLost) { snap = canvas.toDataURL("image/jpeg", 0.85); snapAt = Date.now(); } } catch (e) { /* tainted or lost */ }
+      });
+      snapTimer = setTimeout(keepStill, 20000);
+    }
     if (opts.emergence !== undefined) mopts.emergence = opts.emergence;
-    ["observer", "clock", "rendererBase", "shaderBase", "view"].forEach(function (k) { if (opts[k] != null) mopts[k] = opts[k]; });
+    ["observer", "clock", "rendererBase", "shaderBase", "view", "maxFps", "visible"].forEach(function (k) { if (opts[k] != null) mopts[k] = opts[k]; });
     return embedRenderer(canvas, scene, mopts).then(function (c) {
       ctl = c;
+      snapTimer = setTimeout(keepStill, 2500);
       var setV = typeof c.setView === "function" ? c.setView.bind(c) : c.renderer && typeof c.renderer.setView === "function" ? c.renderer.setView.bind(c.renderer) : null;
       if (opts.view) { view = opts.view === "full" ? "full" : "dome"; if (setV) setV(view); }
       return {
@@ -935,7 +1002,14 @@
         stage: function () { return c.stage(); },
         play: function () { c.play(); }, pause: function () { c.pause(); },
         get playing() { return c.playing; },
-        setReduced: function (b) { reduced = !!b; },
+        setReduced: function (b) { b = !!b; if (b && !reduced) c.pause(); reduced = b; },
+        // the host's own visibility (a hidden tab, a collapsed panel): the loop stops while false
+        setVisible: function (b) { if (typeof c.setVisible === "function") c.setVisible(b); },
+        get contextLost() { return !!c.contextLost; },
+        // after a lost context: try to bring the renderer back now (the Redraw button calls this)
+        redraw: function () { return c.redraw(); },
+        // fn("lost" | "restored" | "failed", error), for an app that falls back or recovers itself
+        onContext: function (fn) { listeners.push(fn); },
         regionAt: function (x, y) { return typeof c.regionAt === "function" ? safeRegion(c.regionAt, x, y) : null; },
         timeOfDay: function () {
           if (typeof c.timeOfDay === "function") return c.timeOfDay();
@@ -951,9 +1025,12 @@
           if (typeof c.view === "function") return c.view();
           return c.renderer && typeof c.renderer.view === "function" ? c.renderer.view() : view;
         },
-        // the drawing buffer is read in the frame after the renderer has drawn into it
-        still: function () { return new Promise(function (ok) { requestAnimationFrame(function () { ok(canvas.toDataURL("image/png")); }); }); },
-        dispose: function () { c.dispose(); }
+        // the drawing buffer is read in the frame after the renderer has drawn into it; on a lost context the last kept frame
+        still: function () {
+          if (c.contextLost && snap) return Promise.resolve(snap);
+          return new Promise(function (ok) { requestAnimationFrame(function () { ok(canvas.toDataURL("image/png")); }); });
+        },
+        dispose: function () { clearTimeout(snapTimer); cover.hide(); c.dispose(); }
       };
     });
   }
@@ -962,7 +1039,7 @@
   function flatView(canvas, scene, opts) {
     var cur = opts.emergence != null ? opts.emergence : null;
     var v = create(canvas, { scene: scene, observer: opts.observer, clock: opts.clock, hero: opts.hero, reduced: opts.reduced, view: opts.view,
-      paused: opts.paused, familiar: opts.familiar, fidelity: cur != null ? fidelityFor(cur) : undefined });
+      paused: !!opts.paused || (!!opts.reduced && !opts.play), familiar: opts.familiar, fidelity: cur != null ? fidelityFor(cur) : undefined });
     function own() { var e = get(scene, "clarity.emergence", null); return e != null ? fidelityFor(e) : 0.757; }
     return {
       kind: "2d", canvas: canvas, view: v,
@@ -977,6 +1054,7 @@
       timeOfDay: function () { return v.timeOfDay(); },
       setObserver: function (o) { v.setObserver(o); },
       setView: function (x) { v.setView(x); },
+      setVisible: function () { },
       view: function () { return v.view(); },
       still: function () { return Promise.resolve(v.still()); },
       dispose: function () { v.stop(); }
@@ -990,8 +1068,12 @@
   //   clientY) -> 'form' | 'metal' | 'familiar' | 'sky' | 'armillary' | 'moon' | 'eye_moon' | 'base' |
   //   'shift' (2D only) | null, timeOfDay, setObserver, setView("dome" | "full") and view() (the
   //   armillary overhead, or the whole globe), still() -> Promise of a PNG data URL, dispose.
-  // opts: emergence, paused, reduced, observer {lat, lon}, clock, hero (2D layout), view ("dome" or
-  // "full"; the welcome porthole passes "dome"), rendererBase.
+  // opts: emergence, paused, reduced, play (start playing although reduced), observer {lat, lon}, clock,
+  // hero (2D layout), view ("dome" or "full"; the welcome porthole passes "dome"), rendererBase, maxFps,
+  // onContextLost(ctl), onContextRestored(ctl).
+  // Reduced motion mounts both views paused, on a still frame; play() starts them. The WebGL view stops
+  // drawing while off screen or in a hidden tab, and setVisible(false) holds it off for the host. A lost
+  // context shows the last frame with a Redraw button; ctl.onContext(fn) hears lost / restored / failed.
   // The renderer runs where WebGL2 is available and the scene and renderer load; the 2D view runs
   // otherwise, on the scene when it loaded and on the example chart when it did not.
   function mount(canvas, sceneOrUrl, opts) {
@@ -1017,7 +1099,7 @@
   };
 
   window.Soul = {
-    create: create, derive: derive, STAGES: STAGES, STAGE_TEXT: STAGE_TEXT, embedRenderer: embedRenderer, mount: mount,
+    create: create, derive: derive, STAGES: STAGES, STAGE_TEXT: STAGE_TEXT, embedRenderer: embedRenderer, preloadRenderer: preloadRenderer, mount: mount,
     hasWebGL2: hasWebGL2, timeOfDay: timeOfDay, phaseName: phaseName, sunAltitude: sunAltitude, moonSky: moonSky,
     emergenceFor: emergenceFor, fidelityFor: fidelityFor
   };

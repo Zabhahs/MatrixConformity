@@ -71,9 +71,32 @@ class TestKeyAgainstOtherModules(unittest.TestCase):
             self.assertEqual([a[0] for a in it["response_scale"]["anchors"]], list(key.OPTIONS))
 
     def test_insights_thresholds(self):
+        # docs/audit/data-chain/review.md 12: the cut points live in key.CUT only; the insights thresholds
+        # and the resolver's clarity tables read them from there
+        from unittest import mock
+        from insights import engine
+        from visualizer.resolver.resolve import load_maps
         t = _load(MODULES, "insights", "rules", "thresholds.json")
         for k, name in THRESHOLD_NAMES.items():
-            self.assertEqual(t[name]["value"], key.CUT[k], k)
+            self.assertIsNone(t[name]["value"], k)
+            self.assertEqual(t[name]["value_from"], "raadsr.key:CUT:%s" % k)
+        self.assertNotIn("raadsr.total", _load(MODULES, "visualizer", "maps", "clarity.json")["tables"]["cut_points"])
+        with mock.patch.dict(key.CUT, {"raadsr.language": 5}):
+            _, _, thr = engine.load_rules()
+            self.assertEqual(thr["raadsr_lang_cut"]["value"], 5)
+            maps, _ = load_maps()
+            self.assertEqual(maps["clarity"]["tables"]["cut_points"]["raadsr.language"], 5)
+        _, _, thr = engine.load_rules()
+        for k, name in THRESHOLD_NAMES.items():
+            self.assertEqual(thr[name]["value"], key.CUT[k], k)
+
+    def test_ranges_are_read_from_the_key(self):
+        from insights import engine
+        from visualizer.resolver.resolve import load_maps
+        maps, _ = load_maps()
+        for k in key.KEYS:
+            self.assertEqual(engine.RANGES[k], (0, key.MAX[k], key.ITEMS_IN[k]), k)
+            self.assertEqual(maps["clarity"]["tables"]["key_ranges"][k], [0, key.MAX[k]], k)
 
     def test_profile_schema(self):
         s = _load(MODULES, "visualizer", "schema", "profile.schema.json")

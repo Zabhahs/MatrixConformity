@@ -240,8 +240,11 @@ SCALES = {s.id: s for s in [
     Categorical("unspecified_choice", None),
     Free("text", "text"), Free("number", "number"), Free("date", "date"), Free("time", "time"),
     Free("unspecified", "unspecified"),
-    Unanchored("aacs11", 11, "masculine-feminine pole: sign convention not set (anima-animus.md)"),
-    Unanchored("paibor4", 4, "not in repo"),
+    Likert("aacs11", 0, 10, [(0, "extremely masculine"), (5, "equally masculine and feminine"),
+                             (10, "extremely feminine")],
+           "10 = extremely feminine (modules/instruments/aacs.json; ends and centre from Chow & Jeffery 2018)"),
+    Likert("paibor4", 0, 3, [(0, "False, Not at all true"), (1, "Slightly true"), (2, "Mainly true"),
+                             (3, "Very true")], "3 = very true (docs/research/pai-bor/source.md section 4)"),
 ]}
 
 SOIR_5PT = {"soir_count9": "soir_count5", "agree9": "agree5", "freq9": "freq5"}

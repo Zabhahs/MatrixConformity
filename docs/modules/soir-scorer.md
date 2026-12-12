@@ -109,3 +109,20 @@ otherwise 1.0), per `docs/visualizer/clarity-and-scene.md` section 2.5.
 
 No cut-off or category ("restricted" / "unrestricted") is produced: the author recommends
 analysing SOI-R dimensionally.
+
+## Norms
+
+`modules/soir/norms.json` holds the author's published norm tables (both forms, every table, as
+published; `docs/research/soir-norms/source.md`), and `modules/soir/norms.py` reads a score
+against them: `cell(form, sex, age, key)` gives the published row of the subject's age group,
+`to_item_mean(value, aggregation, key)` puts a sum on the tables' item-average basis, and
+`z(...)` is `(item average - M) / SD`. `observe.build` calls `reading(...)` when the caller passes
+the profile values (`inp["profile_values"]`: `subject.*`, as the server's pipeline does) and stores
+the result on the take as `extra.norm`, or the reason for none as `extra.norm_refused`. That is the
+only place the norm position is computed: the gather carries it with the SOI-R `measure` and
+`modules/insights` reads it from there (`docs/modules/insights.md` 11.4). The age is whole years by
+the shared helper `consistency.check.age_on` (`norms.age_at`).
+
+`soir/tests/test_norms.py` checks the transcription against what the source implies (eight rows
+per group, means inside the item range, age groups that add up to their parent table, the
+samples' sizes, Cohen's d against the means, Table 2 of the article) and the reading.

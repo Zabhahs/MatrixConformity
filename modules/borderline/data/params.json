@@ -224,7 +224,14 @@
       20,
       24
     ],
-    "high_group_total": 38
+    "high_group_total": 38,
+    "subscales": {
+      "affective_instability": [1, 4, 7, 10, 14, 18],
+      "identity_problems": [2, 5, 8, 11, 15, 19],
+      "negative_relationships": [3, 6, 9, 12, 16, 20],
+      "self_harm": [13, 17, 21, 22, 23, 24]
+    },
+    "source": "Items, reverse keys, subscales and total: docs/research/pai-bor/source.md section 5 (the Pittsburgh codebooks' scoring rows 29000-29004). high_group_total 38: Southward & Cheavens (2018), docs/modules/borderline.md section 6."
   },
   "features": {
     "labels": {

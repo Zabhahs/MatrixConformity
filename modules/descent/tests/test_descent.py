@@ -137,6 +137,26 @@ class AsOf(unittest.TestCase):
         self.assertEqual(v["jyotish.mahadasha"], "Saturn")
         self.assertEqual(notes, [])
 
+    def test_running_periods_read_for_the_gather_date_not_the_entry_date(self):
+        """data-chain review 3: the server exports and gathers on the same day, so the take's own as-of (the
+        day birth data was entered) decides whether the periods are re-read; the sub-periods of a mahadasha
+        the engine's lists do not cover are laid out from it."""
+        s = load(FULL)
+        s["as_of"] = "2026-12-12"
+        jy = s["modules"]["jyotish"]
+        jy["observation"]["as_of"] = "2025-01-01"
+        jy["values"].update({"jyotish.mahadasha": "Venus", "jyotish.antardasha": "Ketu",
+                             "jyotish.pratyantardasha": "Ketu"})
+        jy["extra"]["mahadashas"] = [{"lord": "Venus", "start": "2005-06-01", "end": "2025-06-01"},
+                                     {"lord": "Sun", "start": "2025-06-01", "end": "2031-06-02"}]
+        jy["extra"]["antardashas_in_current_md"] = [{"lord": "Ketu", "start": "2023-08-01", "end": "2025-06-01"}]
+        jy["extra"]["pratyantardashas_in_current_ad"] = [{"lord": "Ketu", "start": "2024-11-01", "end": "2025-01-10"}]
+        g = descend(s, as_of="2026-12-12")
+        self.assertEqual((g.get("jyotish.mahadasha"), g.get("jyotish.antardasha"), g.get("jyotish.pratyantardasha")),
+                         ("Sun", "Rahu", "Saturn"))
+        jy["observation"]["as_of"] = "2026-12-12"  # computed for the gather's day: read as stored
+        self.assertEqual(descend(s, as_of="2026-12-12").get("jyotish.mahadasha"), "Venus")
+
 
 class Refusals(unittest.TestCase):
     def test_malkhut_namespace_is_unresolved(self):

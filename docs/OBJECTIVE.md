@@ -196,8 +196,10 @@ schema and write-up generator.
     11-point scale, unidimensional, 86% of variance explained, internal consistency .964.
     Respondents rated someone they were close to, so it is an observer rating. It measures
     masculine ↔ feminine polarity, not developmental stage. Not adopted: the polarity read uses
-    the TMF 7-point rating in its place (decisions council §3); the AACS stays a convergent
-    target if the paper is obtained.
+    the TMF 7-point rating in its place (decisions council §3). The article is in hand: it
+    describes the six items (should be, would place themself, looks, feels, does, interests) and
+    the continuum (extremely masculine, equally masculine and feminine, extremely feminine), not
+    the verbatim wordings or the point numbers (`docs/research/aacs/paper.md`).
   - **Singer-Loomis Type Deployment Inventory** (Singer & Loomis; Moving Boundaries,
     1984–1997). It scores the eight Jungian type modes independently, with no forced choice.
     Arnau, Rosen & Thompson (2000) support its reliability and validity. The least-deployed

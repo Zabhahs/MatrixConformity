@@ -2235,7 +2235,7 @@
   {
    "when": "raadsr.sensory_motor",
    "set": {
-    "form.grain": "score / 60; frequency doubles above the cut (16)"
+    "form.grain": "score / maximum (tables.key_ranges, from raadsr/key.py); frequency doubles at or above the cut (tables.cut_points, from raadsr/key.py CUT)"
    },
    "status": "proposed",
    "basis": "OBJECTIVE section 4 gives the RAADS-R sensory subscale the texture channel.",
@@ -2244,7 +2244,7 @@
   {
    "when": "raadsr.circumscribed_interests",
    "set": {
-    "form.depth": "2 + round(3 * score / 42), capped by form.detail"
+    "form.depth": "2 + round(3 * score / maximum), capped by form.detail (maximum: tables.key_ranges, from raadsr/key.py)"
    },
    "status": "proposed",
    "basis": "OBJECTIVE section 4 gives the RAADS-R structure subscales the form channel; depth of ordered recursion.",
@@ -2271,10 +2271,10 @@
   {
    "when": "anima_animus.polarity.self",
    "set": {
-    "form.polarity": "AACS self rating rescaled to -1 (anima pole) .. +1 (animus pole)"
+    "form.polarity": "TMF self-rated polarity (tmf_1..6) rescaled to -1 (anima pole) .. +1 (animus pole); feminine high reads as -1"
    },
    "status": "proposed",
-   "basis": "The AACS is one continuum between the two poles.",
+   "basis": "The TMF polarity is one continuum between the two poles. The AACS is a separate module (aacs.continuum) and does not feed this channel.",
    "origin": "forms (direct)"
   },
   {

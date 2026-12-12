@@ -54,7 +54,7 @@ convention and the neutral band open until the item wording and norms are in han
 
 | Instrument | Items, format, subscales | Validation studies | Item text availability | Access |
 |---|---|---|---|---|
-| **Anima-Animus Continuum Scale (AACS)**, Chow & Jeffery 2018 | 6 items, 11-point scale; unidimensional | One study: Chow & Jeffery (2018), *Education* 138(3), 264–270. n = 245, each rating a person close to them (observer rating). One factor, 86% of variance; internal consistency .964. No test-retest or convergent validity reported in the abstract. | Item text not publicly released. ERIC holds the record only and links to the publisher. | `search result` (ERIC record) |
+| **Anima-Animus Continuum Scale (AACS)**, Chow & Jeffery 2018 | 6 items, 11-point continuum from extremely masculine, through equally masculine and feminine at the centre, to extremely feminine; unidimensional. Item contents: where the rater thinks P should be, where the rater thinks P would place themself, how P looks, how P feels, what P does, what P's interests are | One study: Chow & Jeffery (2018), *Education* 138(3), 264–270. n = 245 (of 301), each rating P, someone extremely close to them and known for at least three years (observer rating). One principal component, 86% of variance; α = .964; loadings .961–.974, interests .687. The factor score predicted P's biological sex (Nagelkerke R² = .93, 97.1% correct). No test-retest or convergent validity reported. | The article describes the six items but does not print their verbatim wording or the numbers on the 11 points (`docs/research/aacs/paper.md`). | `full text` (the article's text, supplied by the owner on 2026-12-12) |
 | **Traditional Masculinity-Femininity scale (TMF)**, Kachel, Steffens & Niedlich 2016 | 6 items, 7-point; bipolar form 1 "very masculine" to 7 "very feminine" (pilot and Study 2); a two-unipolar form (separate masculinity and femininity ratings, 1–7) in Study 1. Single factor. | Kachel et al. (2016), *Frontiers in Psychology* 7, 956. Pilot: n = 306 German students (188 women, 118 men), α = .94, one factor 77% of variance; means 2.56 (men) and 5.28 (women); gender classified with 97% accuracy. Study 1: 126 women (47 heterosexual, 32 bisexual, 47 lesbian), α = .90 (femininity) and .89 (masculinity), one factor 61%; TMF femininity lower in lesbian (3.20) than bisexual (4.47) and heterosexual women (5.13), where the BSRI showed no group difference; r = .71 with childhood gender-role behaviour, .42 with BSRI femininity, .41 with gender-role behaviour femininity; related to an IAT measure. Study 2: n ≈ 96 (lesbian, heterosexual women, gay, heterosexual men), α = .86 (women) and .89 (men), one factor 71%; distinguished all four groups (gender × orientation interaction); related to perceived straightness from faces and voices and to voice pitch in women; test-retest after one year in men r = .75. | The six item stems and the bipolar anchors are printed in the article (Pilot Study, Table 1). | `full text` |
 | **Bem Sex Role Inventory (BSRI)**, Bem 1974 | 60 items (20 masculine, 20 feminine, 20 filler), 7-point self-description; short form 30 items. Masculinity and femininity scored as two separate scales (androgyny model), not one continuum. | Bem (1974), *J. Consult. Clin. Psychol.* 42, 155–162 (`recall`); many later studies. In Kachel et al. 2016 Study 1 it did not separate lesbian, bisexual and heterosexual women (`full text`). | Published by Mind Garden; the short form is offered on Mind Garden's hosting. | `search result` (Mind Garden pages), `recall` |
 | **Personal Attributes Questionnaire (PAQ)**, Spence, Helmreich & Stapp 1974 | 24 bipolar trait items, 5-point; Masculinity (M+), Femininity (F+) and Masculinity-Femininity (M-F) subscales of 8 items each. Instrumental and expressive traits, two scales. | Spence, Helmreich & Stapp (1974), JSAS Catalog of Selected Documents; Spence & Helmreich (1978), *Masculinity and Femininity* (`recall`). A 1982 study of 1,007 male and 78 female West Point cadets reports high reliability (`search result`). | Item text availability not established. | `search result`, `recall` |
@@ -79,8 +79,9 @@ reports, not a self-report scale.
   it one to one.
 - **Supplement: a 6-item observer form** (below), adapted from the TMF,
   for `anima_animus.polarity.observer`. The TMF has no published observer form.
-- **The AACS is not adopted**: its item text is not available and it has one study. It is kept
-  as a convergent-validity target if the paper is obtained.
+- **The AACS is not adopted**: its verbatim item text is not printed in the article and it has
+  one study. The article, now in hand, describes the six items (section 1.6 compares them with the
+  TMF and lays out the owner's options); the choice is put to the owner (`TODO.md` §3).
 - BSRI measures two separate scales; PAQ also scores two scales. Neither gives the single continuum the module defines.
 
 **Sign convention fixed by this adoption:** 1 = very masculine, 7 = very feminine, the same
@@ -134,6 +135,93 @@ to be…", which asks for the respondent's own ideal and cannot be answered by a
   The self form includes an ideal item (`tmf_2`) that the observer form does not; the gap
   therefore mixes a small ideal-self component into the self side.
 
+### 1.6 The AACS's six items beside the TMF and the observer form
+
+The article (Chow & Jeffery 2018; `docs/research/aacs/paper.md`) describes the AACS's items:
+the rater places P on an 11-point continuum, from extremely masculine through equally masculine
+and feminine at the centre to extremely feminine, on six items. The table sets each beside the
+adopted TMF self form (1.3) and the drafted observer form (1.4).
+
+| AACS item (article's description; Table 1 name, loading) | TMF self form | Observer form |
+|---|---|---|
+| Where the rater thinks P should be (R_P, my reading; .961) | Partly: `tmf_2` "Ideally, I would like to be…" asks the subject's own ideal, not someone else's view of where they should be. If "should be" means where P should be placed on the continuum, the item is the rater's overall placement, and `tmf_1` is its self-form counterpart | Not covered as an ideal; if read as overall placement, `aa_pol_obs_1` "I consider this person as…" |
+| Where the rater thinks P would place themself (P_P, my reading; .963) | In a self form this is the subject's own placement: `tmf_1` "I consider myself as…" | Not covered. `aa_pol_obs_2` asks how people who know the subject would see them, not how the subject sees themself |
+| How P looks (PLOOK.S; .967) | `tmf_6` outer appearance | `aa_pol_obs_6` |
+| How P feels (PFEELS; .974) | Not covered. The nearest, `tmf_4` attitudes and beliefs, is a different content | Not covered (`aa_pol_obs_4` is attitudes and beliefs) |
+| What P does (PDOES; .961) | `tmf_5` behaviour | `aa_pol_obs_5` |
+| What P's interests are (PINTERES; .687) | `tmf_3` interests | `aa_pol_obs_3` |
+
+**Covered:** looks, does and interests in both forms; the placement items in part. **Not covered:**
+how P feels, in either form. **In the TMF and not the AACS:** attitudes and beliefs (`tmf_4`,
+`aa_pol_obs_4`) and, in the observer form, how others see the subject (`aa_pol_obs_2`).
+
+**What differs besides the contents:**
+
+- **Points.** AACS 11, TMF and observer form 7. The AACS labels its centre ("equally masculine
+  and feminine") as well as its ends ("extremely"); the TMF labels its ends ("very"). The AACS's
+  numbers and its low end are not given; the TMF's are 1 very masculine … 7 very feminine.
+- **Wording frame.** The TMF stems say "Traditionally, … would be considered as…", which asks
+  for the socially conventional reading; the AACS contents ask directly (how P looks, feels).
+- **Rater.** The AACS was published as an observer rating only, by someone extremely close to P
+  and known for at least three years. The TMF is a self form; the project's observer form sets
+  no length of acquaintance. The article itself calls for a self-report replication.
+- **Two perspective items.** The AACS's "should be" and "would place themself" items ask the
+  rater to take a normative and a second-person perspective; the TMF has an ideal-self item
+  (`tmf_2`) and the observer form a third-party item (`aa_pol_obs_2`).
+- **Loadings.** Five AACS items load .961–.974; interests loads .687. The TMF pilot is one
+  factor at 77%, α = .94.
+
+**What the slots are now.** The six `aacs` slots of the consistency registry are claimed
+twice. The registry labels them "AACS, self-rated", 11 points, text null; the anima / animus
+scorer reads `aacs` items 1–6 as `tmf_1`…`tmf_6`, the TMF self form on 7 points (1.2;
+`docs/modules/anima-animus-scorer.md` 3). The AACS article's contents are therefore recorded
+beside the slots (`aacs_article` in `modules/consistency/registry/items.json`), not in them, and
+the scorer is unchanged.
+
+**What the waiting comparisons would need.** The registry's one AACS group,
+`anima_presentation-aacs_self` (`presentation` against the six slots, scale level), is off
+because the slots' scale has no values (`values_in_repo` false) and the direction is not
+confirmed. To switch it on, whatever fills the slots:
+
+1. wording in the slots, with its source (published and attributed, or the project's own and
+   marked proposed);
+2. numbered points with feminine high, so the scale normalises: `(x − 1) / 6` for a 1–7 form,
+   `x / 10` for a 0–10 form;
+3. the group's `direction_confirmed` set true (feminine high on both sides, no flip);
+4. the slot order matching what the scorer reads, or the scorer's mapping changed with it.
+
+The convergent checks in 5.1 that name the AACS (the observer form against the AACS) would need
+an AACS-form observer block given by the same observers.
+
+**The open stand-in.** `docs/research/aacs/open-alternatives.md` finds the TMF itself to be the
+closest openly licensed instrument: the article is CC BY 4.0 (© 2016 Kachel, Steffens and
+Niedlich), which allows reproduction, adaptation and commercial use with credit, a licence link
+and a note of changes. Formal adoption would need that attribution line wherever the TMF text
+is reproduced, a change notice for the observer form and the project's instruction, a choice
+between the two end labels the article prints ("very" in Table 1, "totally" in Appendix A1),
+and `direction_confirmed` on `anima_presentation-aacs_self`. It also notes two optional CC BY
+items from Kraus et al. (2023), "How would other people generally describe you…" by appearance
+and by behaviour (7-point, every point labelled), the nearest open counterpart of the AACS's
+"would place themself".
+
+**The choice, side by side** (put to the owner in `TODO.md` §3; nothing is decided here):
+
+| | A. TMF in the slots, with attribution | B. AACS-form block, project wordings | C. Both |
+|---|---|---|---|
+| What fills the six `aacs` slots | The six TMF stems, 7 points, CC BY line; the slots relabelled as the TMF or kept as its alias | The slots stay as they are; the AACS form gets slots of its own (self and/or observer) | A in the slots; B in its own slots |
+| Points | 7 | 11, numbered 0–10, feminine high | both |
+| Contents | consider, ideal, interests, attitudes, behaviour, appearance | the article's six (should be, would place themself, looks, feels, does, interests) | both; "feels" only through B |
+| Evidence | three samples, one-year retest, later uses α .89–.94 | none for these wordings; the article's α .964 belongs to its own unprinted wording and observer frame | as each |
+| Scorer change | none (it already reads `aacs` 1–6 as `tmf_1`…`6`) | a new block to read; the TMF mapping untouched | as B |
+| `anima_presentation-aacs_self` | can be switched on at once | switched on only if the group is moved to the new slots | on through A |
+| Added length | none | 6 items per form | 6 items per form |
+
+**Recommendation: C, with the AACS form as a self form first.** A turns the waiting comparison on
+with a validated, openly licensed instrument at no cost in length; B adds what the TMF lacks (how
+the person feels, the labelled centre, 11 points) and is the self-report form the article calls
+for, and the observer AACS form can follow when the observer invite is built. Draft wordings for
+both AACS forms, for the owner to approve or change, are in `docs/research/aacs/proposed-form.md`.
+
 ---
 
 ## 2. Gap 2: the anima/animus stage item bank
@@ -149,7 +237,7 @@ silent obstinate ideas).
 
 | Instrument | What it measures | Validation | Item text availability | Access |
 |---|---|---|---|---|
-| AACS (Chow & Jeffery 2018) | Masculine ↔ feminine position of a person, observer-rated. Not developmental stage. | See 1.1. | Not publicly released. | `search result` |
+| AACS (Chow & Jeffery 2018) | Masculine ↔ feminine position of a person, observer-rated. Not developmental stage. | See 1.1. | Items described in the article, verbatim wording not printed. | `full text` |
 | TMF, BSRI, PAQ | Gender-role self-concept or traits. Not stage. | See 1.1. | See 1.1. | see 1.1 |
 | **Pearson-Marr Archetype Indicator (PMAI)**, Pearson & Marr | Twelve archetypes (Innocent, Orphan, Warrior and so on) from Pearson's hero's-journey model. Does not measure anima/animus or its stages. | Manual published by CAPT (2003); a 2020 re-release. No independent psychometric study was found; item count and reliability not confirmed. | Published by CAPT / StoryWell. | `search result` |
 | Dream-figure coding (Saiz et al. 2023; Dietze, Schredl & Gisch 2024) | Frequency of anima, animus and androgynous figures, or of male and female characters, in dream reports. | Saiz: 141 dreams of 9 dreamers; Dietze et al.: 55 homosexual and 64 heterosexual men. | Coding schemes, not self-report items. | `search result` (via the routing research) |
@@ -329,7 +417,7 @@ for their mode.
 
 | Gap | Extant candidates | Verdict | Drafted items |
 |---|---|---|---|
-| 1. Polarity | AACS (not released); TMF; BSRI (Mind Garden); PAQ | Adopt the TMF self form plus a 6-item observer supplement | 6 (observer form) + 6 adopted TMF items |
+| 1. Polarity | AACS (items described, wording not printed); TMF; BSRI (Mind Garden); PAQ | Adopt the TMF self form plus a 6-item observer supplement | 6 (observer form) + 6 adopted TMF items |
 | 2. Stage item bank | None measures stage. Adjacent: AACS, TMF, BSRI, PAQ (gender role); PMAI (CAPT; other archetypes); dream coding schemes | Generate new | 32: anima 16 (12 stage, 4 face), animus 16 (12 stage, 4 face) |
 | 3. Type modes | SL-TDI (Moving Boundaries, not released); SLIP (superseded, CPP); OEJTS (bipolar); GW/JTS (bipolar); MBTI (bipolar); PPSDQ (unpublished) | Generate new | 24 (3 per mode) |
 
@@ -346,7 +434,7 @@ inherit it.
 
 | Set | Internal consistency | Test-retest | Convergent correlation | Structure | Pilot size |
 |---|---|---|---|---|---|
-| Polarity observer form (6) | α or ω for the 6 items | Same observer, 2–4 weeks | With the TMF self form completed by the same subject (self–observer agreement), and with the AACS if the paper is obtained; with the `presentation` routing input | One factor, as in the TMF | 100 subject–observer pairs; 85 pairs detect r = .30 at 80% power (α = .05, two-tailed) |
+| Polarity observer form (6) | α or ω for the 6 items | Same observer, 2–4 weeks | With the TMF self form completed by the same subject (self–observer agreement), and with an AACS-form block if the owner adopts one (1.6); with the `presentation` routing input | One factor, as in the TMF | 100 subject–observer pairs; 85 pairs detect r = .30 at 80% power (α = .05, two-tailed) |
 | Anima block (16) and animus block (16) | α or ω per stage triplet and per face pair (a 3-item scale needs inter-item r ≈ .40 to reach α ≈ .67) | 2–4 weeks for the spread and face; the stage model predicts slow change, so later retakes test movement, not error | No stage instrument exists. Proposed: stage 1 with SOI-R Desire, stage 4 with the TMF and with ego development where measured; face with the borderline composite's affective-instability axes; the AACS and TMF for discriminant evidence (stage should not reduce to polarity) | 4-factor model per figure (CFA) against a 1-factor model | 200 minimum, 300 for an 8-factor CFA over both blocks |
 | Type modes (24) | α or ω per mode | 2–4 weeks | With the SL-TDI, per mode; failing that, at the function and attitude level with the OEJTS or the GW/JTS, and with NEO-FFI or BFI Extraversion and Openness as Arnau et al. (1997) did | 8 correlated factors (CFA); and the SL-TDI's three aggregation levels | 300 (8-factor CFA with 24 items) |
 
@@ -368,7 +456,7 @@ consistency module compares overlapping questions (`docs/OBJECTIVE.md` section 3
 4. **Convergent evidence inside the system.** Register these as overlap groups in
    `modules/consistency/registry/overlaps.json`, status `proposed`, for the owner to decide:
    - `presentation` (routing input) ↔ TMF self, scale level; this replaces the pending
-     `anima_presentation-aacs_self` group, which waits on AACS wording;
+     `anima_presentation-aacs_self` group, which waits on a numbered AACS-form block (1.6);
    - TMF self item 6 (outer appearance) ↔ `presentation`, item level;
    - observer form ↔ TMF self, scale level (the gap itself);
    - SOI-R Desire (items 7–9) ↔ anima and animus stage 1, scale level;

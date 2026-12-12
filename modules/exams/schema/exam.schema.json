@@ -135,6 +135,16 @@
     "allow_unknown": {"type": "boolean"},
     "fills": {"type": "object", "required": ["by", "values"]},
     "prefill": {"type": "object"},
+    "profile_fill": {
+     "type": "object",
+     "required": ["key", "answer"],
+     "properties": {"key": {"type": "string"}, "answer": {"type": "boolean"}, "note": {"type": "string"},
+                    "values": {"type": "array", "items": {"type": "string"}},
+                    "from": {"type": "object", "required": ["exam", "item"],
+                             "properties": {"exam": {"type": "string"}, "item": {"type": "string"}},
+                             "additionalProperties": false}},
+     "additionalProperties": false
+    },
     "required": {"type": "boolean"},
     "scored": {"type": "boolean"}
    },

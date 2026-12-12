@@ -7,6 +7,8 @@ Sources (nothing is written back to them):
   modules/instruments/pasq_key.json         PASQ option poles (Primitive) and the Basic level items
   modules/instruments/jungian.json          TMF, observer polarity, stage blocks, type modes
   modules/instruments/borderline_pas.json   the borderline-and-PAS draft blocks
+  modules/instruments/aacs.json             the AACS self form (instructions, scoring; wordings via the registry)
+  (PAI-BOR: from the registry, which reads docs/research/pai-bor/source.md)
   docs/modules/pas.md                       the Wechsler entry form (subtests, test forms)
 
 Run from modules/:  python -m exams build          (writes defs/*.json)
@@ -138,6 +140,46 @@ def _formats_for(items):
     return {fid: _registry_format(fid) for fid in sorted({i["response_format"] for i in items})}
 
 
+# Items answered once in the profile ("About you" screen, birth data) and not asked again once the key
+# holds a given value ("unknown", prefer not to say, is not one; with `values`, only those). answer: true =
+# the profile value is the item's answer (same values); false = the item leaves the path and its answer
+# is derived elsewhere: `from` names the registry item it is derived from, which the runner fills with the
+# profile value in the consistency responses (docs/modules/server.md, Demographics).
+PROFILE_FILL = {
+    "anima_animus": {
+        "sex_at_birth": {"key": "subject.sex_at_birth", "answer": True},
+        "gender_identity": {"key": "subject.gender_identity", "answer": True},
+        "sex_now": {"key": "subject.gender_identity", "answer": False, "values": ["man", "woman"],
+                    "note": "not asked once the identity is man or woman (routing step 4 answers first; step 5 "
+                            "reads unknown); still asked for non-binary or unknown"},
+    },
+    "raadsr": {
+        "cover.gender": {"key": "subject.gender_identity", "answer": False,
+                         "note": "derived from anima_animus.gender_identity (ask-once overlap)"},
+        "cover.age": {"key": "subject.birth.date", "answer": False,
+                      "note": "derived from jyotish.birth_date (ask-once overlap)"},
+    },
+}
+
+
+def _profile_fill(exam, item):
+    """The item's PROFILE_FILL entry, with `from` read from the registry's ask-once overlaps when its answer
+    is derived elsewhere (answer: false and an overlap derives it), or None."""
+    pf = PROFILE_FILL.get(exam, {}).get(item)
+    if not pf or pf["answer"]:
+        return pf
+    from consistency.registry import Registry
+    r = Registry()
+    for o in r.overlaps:
+        if o.get("decision") != "ask_once" or o.get("status") == "dropped":
+            continue
+        for e in r.ask_once_effects(o):
+            if e["member"] == "%s.%s" % (exam, item) and e.get("derivable"):
+                x, i = e["derived_from"].split(".", 1)
+                return dict(pf, **{"from": {"exam": x, "item": i}})
+    return pf
+
+
 # ---------------------------------------------------------------- the exams
 
 def qcae(reg):
@@ -159,6 +201,8 @@ def raadsr(reg):
             for n, ri in enumerate([r for r in ris if not r["item"].startswith("cover.")], 1)]
     for it in cover:
         it["label"] = it["text"][0].upper() + it["text"][1:]
+        if it["id"] in PROFILE_FILL["raadsr"]:
+            it["profile_fill"] = _profile_fill("raadsr", it["id"])
     blocks = [_block("cover", "Cover page", cover, 1, "adopted"),
               _block("items", "Some life experiences and personality characteristics that may apply to you",
                      main, 2, "adopted", instructions="Check only one column.")]
@@ -179,6 +223,25 @@ def soir(reg):
                         "9-point": {"response_formats": {}},
                         "5-point": {"response_formats": dict(cscales.SOIR_5PT),
                                     "note": "Responses carry _meta.form = \"5-point\" (consistency scales.scale_for)."}})
+
+
+PAIBOR_DOC = "docs/research/pai-bor/source.md"
+
+
+def paibor(reg):
+    """The 24 PAI-BOR items as the registry carries them from the Pittsburgh codebooks
+    (docs/research/pai-bor/source.md). profile_key: the feature each item scores."""
+    items = [_from_registry(ri, "paibor", n, "adopted", profile_key="borderline.features.%s" % ri["item"],
+                            construct=ri["label"])
+             for n, ri in enumerate(_registry_items(reg, "paibor"), 1)]
+    return _exam("paibor", "Personality Assessment Inventory - Borderline Features Scale (PAI-BOR)", "PAI-BOR",
+                 "borderline", "paibor", [PAIBOR_DOC, "docs/modules/borderline.md", REGISTRY],
+                 [_block("paibor", "PAI-BOR", items, 1, "adopted")], items, _formats_for(items),
+                 scoring_ref={"rule": PAIBOR_DOC + " section 5 (codebook scoring rows 29000-29004); features = "
+                                      "item / 3 after reversing the RS items (docs/modules/borderline-scorer.md section 3)",
+                              "status": "sourced"},
+                 order_basis="Codebook serial order 19400-19423 = items 1-24, checked label by label against the "
+                             "feature labels of docs/modules/borderline.md section 6 (source.md section 6).")
 
 
 def pasq(reg, key):
@@ -299,12 +362,15 @@ def _jungian_item(j, block, order):
 def anima_animus(reg, jg):
     fmts = {}
     routing_labels = {  # subject-facing labels (proposed), as in the UI prototype (ui/prototype/js/app.js)
-        "sex_at_birth": "Sex at birth", "sex_now": "Sex now", "gender_identity": "Gender identity",
+        "sex_at_birth": "Sex at birth", "sex_now": "Sex now",
+        "gender_identity": "What sex or gender do you identify with?",
         "orientation": "Orientation", "presentation": "How you present now",
         "partner_presentation": "The presentation you honestly prefer in a partner"}
     routing = []
     for n, ri in enumerate(_registry_items(reg, "anima_animus"), 1):
         it = _from_registry(ri, "routing", n, "adopted", label=routing_labels.get(ri["item"]), label_status="proposed")
+        if ri["item"] in PROFILE_FILL["anima_animus"]:
+            it["profile_fill"] = _profile_fill("anima_animus", ri["item"])
         if ri["item"] in ("presentation", "partner_presentation"):
             it["allow_unknown"] = True
         if ri["item"] == "partner_presentation":
@@ -338,10 +404,22 @@ def anima_animus(reg, jg):
     return _exam("anima_animus", "Anima / Animus: routing form, polarity (TMF) and stage blocks", "Anima / Animus",
                  "anima_animus", "anima_animus",
                  ["docs/modules/anima-animus.md", "docs/instruments/jungian.md", REGISTRY, JUNGIAN], blocks, items,
-                 {k: fmts[k] for k in sorted({i["response_format"] for i in items})},
-                 not_included=[{"instrument": "AACS (registry exam aacs)",
-                                "reason": "item wordings not in the repository; the TMF block is the polarity scale "
-                                          "drafted in its place (docs/instruments/jungian.md section 1)"}])
+                 {k: fmts[k] for k in sorted({i["response_format"] for i in items})})
+
+
+AACS = "modules/instruments/aacs.json"
+
+
+def aacs(reg, form):
+    """The AACS self form: six items from the registry (worded in modules/instruments/aacs.json), 0-10."""
+    items = [_from_registry(ri, "self", n, "adopted", profile_key="aacs.continuum")
+             for n, ri in enumerate(_registry_items(reg, "aacs"), 1)]
+    return _exam("aacs", reg["exams"]["aacs"]["label"], "AACS", "aacs", "aacs",
+                 ["docs/modules/aacs.md", AACS, REGISTRY],
+                 [_block("self", "Masculine and feminine (AACS, self form)", items, 1, "adopted",
+                         instructions=form["instructions"],
+                         scoring_ref={"rule": form["scoring"]["aacs.continuum"], "status": "sourced"})],
+                 items, _formats_for(items), instructions=form["instructions"])
 
 
 def type_modes(jg):
@@ -386,7 +464,7 @@ def borderline_pas(bp):
 def build_all():
     reg, key, jg, bp = _load(REGISTRY), _load(PASQ_KEY), _load(JUNGIAN), _load(BORDERLINE_PAS)
     return [qcae(reg), raadsr(reg), soir(reg), pasq(reg, key), pasqb(key), pas_wechsler(),
-            anima_animus(reg, jg), type_modes(jg), borderline_pas(bp)]
+            anima_animus(reg, jg), type_modes(jg), borderline_pas(bp), paibor(reg), aacs(reg, _load(AACS))]
 
 
 def dumps(d):

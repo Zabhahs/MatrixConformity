@@ -15,6 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import mclog
 import writeup
+from anima_animus.routing import ENUMS
 from uprofile.ingest import IngestError
 
 from . import birthtime
@@ -24,15 +25,13 @@ from . import owner
 from .config import Config
 from .db import DB, dumps, loads
 from .oidc import OIDC, AuthError
-from .pipeline import Pipeline, ProfileStore
+from .pipeline import BIRTH_KEY_FIELDS, EARLIER_GROUPS, Pipeline, ProfileStore
 from .runner import NotFound, Runner, RunnerError, catalogue, now_iso
 
 MAX_BODY = 256 * 1024
-# subject.birth.<key> -> the birth record's field
-BIRTH_KEY_FIELDS = {"subject.birth." + k: f for k, f in (
-    ("date", "date"), ("time", "time"), ("time_uncertainty_min", "time_uncertainty_min"), ("place", "place_name"),
-    ("lat", "lat"), ("lon", "lon"), ("tz", "tz"), ("geonameid", "geonameid"), ("utc", "utc"), ("utc_offset", "utc_offset"),
-    ("offset_source", "offset_source"), ("time_check", "time_check"))}
+DEMOGRAPHIC_FIELDS = ("sex_at_birth", "gender_identity")
+# fields of the birth record kept only in the runner's `birth` table (how the place was found, when)
+BIRTH_RECORD_ONLY = ("geocoder", "country_code", "updated_at")
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Served from the same origin as the API (MC_SERVE_UI): the prototype UI and the soul renderer. The
 # URL paths mirror the repository, so the prototype's relative path to the renderer holds.
@@ -71,6 +70,7 @@ class App:
             owner.parse(self.cfg.owner_pass_hash)  # refuse to start on a malformed hash
         self.owner_limit = owner.RateLimiter(*self.cfg.owner_rate)
         self._finishing, self._finishing_lock = set(), threading.Lock()  # sessions being finished here
+        self._demographic_columns_to_profile()
         self.routes = [
             ("GET", r"/healthz", self.healthz, False),
             ("GET", r"/api/health", self.health, False),
@@ -87,11 +87,17 @@ class App:
             ("GET", r"/api/geocode", self.geocode, True),
             ("GET", r"/api/me/birth", self.get_birth, True),
             ("PUT", r"/api/me/birth", self.put_birth, True),
+            ("PUT", r"/api/me/demographics", self.put_demographics, True),
             ("GET", r"/api/exams", self.exams, True),
             ("POST", r"/api/exam-sessions", self.create_session, True),
+            ("GET", r"/api/exam-sessions", self.list_sessions, True),
             ("GET", r"/api/exam-sessions/([\w-]+)", self.get_session, True),
             ("GET", r"/api/exam-sessions/([\w-]+)/next", self.next_q, True),
+            ("GET", r"/api/exam-sessions/([\w-]+)/script", self.script, True),
+            ("POST", r"/api/exam-sessions/([\w-]+)/answers:batch", self.post_batch, True),
+            ("PUT", r"/api/exam-sessions/([\w-]+)/answers/([\w.-]+)/([\w.-]+)", self.put_answer, True),
             ("POST", r"/api/exam-sessions/([\w-]+)/answers", self.post_answer, True),
+            ("PUT", r"/api/exam-sessions/([\w-]+)/cursor", self.put_cursor, True),
             ("POST", r"/api/exam-sessions/([\w-]+)/finish", self.finish, True),
             ("POST", r"/api/exam-sessions/([\w-]+)/explanations", self.explain, True),
             ("GET", r"/api/me/profile", self.profile, True),
@@ -137,10 +143,29 @@ class App:
         return {"token": self._new_session(aid), "account": self._me(aid)}
 
     def _me(self, aid):
+        """The account, with what the profile holds of the subject: the birth data and the two demographic
+        answers are read from the subject.* keys, their one store."""
         a = self.db.one("SELECT * FROM account WHERE id = ?", (aid,))
         ids = [r["provider"] for r in self.db.q("SELECT provider FROM identity WHERE account_id = ?", (aid,))]
+        prof = self._profile_values(aid)
+        demo = {f: prof.get("subject." + f) for f in DEMOGRAPHIC_FIELDS}
         return {"subject_id": a["subject_uid"], "email": a["email"], "providers": ids,
-                "birth_data": self.db.one("SELECT 1 FROM birth WHERE account_id = ?", (aid,)) is not None}
+                "birth_data": prof.get("subject.birth.date") is not None,
+                **demo, "demographics": all(v is not None for v in demo.values())}
+
+    def _demographic_columns_to_profile(self):
+        """The account columns of migration 0004 held a copy of the two demographic answers; the profile's
+        subject.* keys are their one store. A store from then is moved over once at start: an answer the
+        profile lacks is written to it, and the columns are cleared, so no second copy is left to disagree."""
+        rows = self.db.q("SELECT id, subject_uid, sex_at_birth, gender_identity FROM account "
+                         "WHERE sex_at_birth IS NOT NULL OR gender_identity IS NOT NULL")
+        for r in rows:
+            prof = self._profile_values(r["id"])
+            vals = {f: r[f] for f in DEMOGRAPHIC_FIELDS if r[f] in ENUMS[f] and prof.get("subject." + f) is None}
+            if vals:
+                self._store_demographics(r["subject_uid"], vals)
+            self.db.x("UPDATE account SET sex_at_birth = NULL, gender_identity = NULL, demographics_at = NULL "
+                      "WHERE id = ?", (r["id"],))
 
     # ---- handlers: (request) -> (status, body) -------------------------------------------------
     def health(self, req):
@@ -247,11 +272,22 @@ class App:
         except geo_mod.GeoError as e:
             raise HTTPError(502, str(e))
 
+    def _birth(self, aid):
+        """The birth data as the profile holds it (subject.birth.*, its one store), in the record's field
+        names, or None. The record-only fields (geocoder, country_code, updated_at) come from the table."""
+        prof = self._profile_values(aid)
+        if prof.get("subject.birth.date") is None:
+            return None
+        out = {f: prof.get(k) for k, f in BIRTH_KEY_FIELDS.items()}
+        row = self.db.one("SELECT * FROM birth WHERE account_id = ?", (aid,))
+        out.update({f: (row[f] if row is not None else None) for f in BIRTH_RECORD_ONLY})
+        return out
+
     def get_birth(self, req):
-        row = self.db.one("SELECT * FROM birth WHERE account_id = ?", (req.account["id"],))
-        if row is None:
+        b = self._birth(req.account["id"])
+        if b is None:
             raise HTTPError(404, "no birth data yet")
-        return 200, {k: row[k] for k in row.keys() if k != "account_id"}
+        return 200, b
 
     def _birth_place(self, place):
         """{geonameid} | {query} | {lat, lon, name?} -> a place with its IANA zone."""
@@ -284,9 +320,12 @@ class App:
     def put_birth(self, req):
         b = req.body
         try:
-            dt.date.fromisoformat(b.get("date") or "")
-        except ValueError:
+            born = dt.date.fromisoformat(b.get("date") or "")
+        except (TypeError, ValueError):
             raise HTTPError(400, "date: YYYY-MM-DD")
+        # the latest date it is anywhere on Earth now (UTC+14)
+        if born > (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=14)).date():
+            raise HTTPError(400, "date: a birth date cannot be in the future")
         t = b.get("time")
         if t is not None and not re.match(r"^\d{2}:\d{2}$", str(t)):
             raise HTTPError(400, "time: HH:MM (local clock at the birth place), or null when unknown")
@@ -322,34 +361,40 @@ class App:
                                 place=pl)
             except (birthtime.BirthTimeError, ValueError) as e:
                 raise HTTPError(400, str(e))
+            if conv.get("utc") and conv["utc"] > dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"):
+                raise HTTPError(400, "date and time: a birth cannot be in the future")
         pl = pl or {}
         rec = {"date": b["date"], "time": t, "time_uncertainty_min": unc, "place_name": pl.get("name"), "lat": pl.get("lat"),
                "lon": pl.get("lon"), "tz": tz, "geocoder": pl.get("source"), "country_code": pl.get("country_code"),
                "geonameid": pl.get("geonameid"), "utc": conv.get("utc"), "utc_offset": conv.get("utc_offset"),
                "offset_source": conv.get("offset_source"), "time_check": conv.get("time_check")}
+        subject = req.account["subject_uid"]
+        # The profile's subject.birth.* take is the one store of the birth data and goes first: when the store
+        # refuses it nothing is changed (the table, the readings and every reader keep the earlier data).
+        try:
+            at = self.pipeline.birth_subject(subject, rec)
+        except Exception as e:
+            raise HTTPError(503, "birth data not saved: %s" % type(e).__name__)
         cols = ("date", "time", "time_uncertainty_min", "place_name", "lat", "lon", "tz", "geocoder", "country_code",
                 "updated_at", "geonameid", "utc", "utc_offset", "offset_source", "time_check")
         self.db.x("INSERT INTO birth(account_id, %s) VALUES (?,%s) ON CONFLICT (account_id) DO UPDATE SET %s"
                   % (", ".join(cols), ",".join("?" * len(cols)), ", ".join("%s = excluded.%s" % (c, c) for c in cols)),
                   (req.account["id"], rec["date"], t, unc, rec["place_name"], rec["lat"], rec["lon"], tz,
-                   rec["geocoder"], rec["country_code"], now_iso(), rec["geonameid"], rec["utc"], rec["utc_offset"],
+                   rec["geocoder"], rec["country_code"], at, rec["geonameid"], rec["utc"], rec["utc_offset"],
                    rec["offset_source"], rec["time_check"]))
-        subject = req.account["subject_uid"]
         # the engines get the IANA zone for a plain reading, else the fixed offset that was applied
         try:
-            res = self.pipeline.birth(subject, rec, engine_tz=birthtime.engine_tz(tz, conv) if conv else None)
+            res = self.pipeline.birth(subject, rec, engine_tz=birthtime.engine_tz(tz, conv) if conv else None, at=at)
         except Exception as e:
             res = {"chart": "failed: %s: %s" % (type(e).__name__, e), "chart_level": None}
         except SystemExit as e:  # the engine's argument checks exit
             res = {"chart": "failed: %s" % e, "chart_level": None}
-        ran = set(res)  # after a Jyotish failure the Babylonian take of this entry is stored already
         res.setdefault("jyotish", res["chart"])
         res.setdefault("charts", [])
-        res.setdefault("babylonian", res["chart"])
+        res.setdefault("babylonian", res["chart"])  # a failure outside the engines: no reading of this entry
         for m in ("jyotish", "babylonian"):  # a reading of the earlier birth data no longer holds
-            if res[m] != "computed" and (m == "jyotish" or m in ran):
+            if res[m] != "computed":
                 self.pipeline.clear_chart(subject, m, res[m])
-        self._birth_keys(subject, rec)
         out = dict(rec, chart=res["chart"], chart_level=res["chart_level"], charts=res["charts"],
                    jyotish=res["jyotish"], babylonian=res["babylonian"])
         for k in ("shifted_time", "shifted_date", "candidates", "tzdata"):
@@ -357,22 +402,28 @@ class App:
                 out[k] = conv[k]
         return 200, out
 
-    def _birth_keys(self, subject, rec):
-        """The birth take carries every subject.birth.* key the entry has, so it replaces the values
-        of earlier birth data. Earlier versions also stored some of these keys as key observations,
-        which outlive a take that does not read them; a key the new entry lacks gets a null key
-        observation over such a value, so a geonameid or utc reading of earlier birth data does not
-        carry over."""
-        block = ((self.store.snapshot(subject, None, strict=False) or {}).get("modules") or {}).get("subject") or {}
-        stale = [k for k in (block.get("key_meta") or {})
-                 if k.startswith("subject.birth.") and block["values"].get(k) is not None
-                 and rec.get(BIRTH_KEY_FIELDS.get(k)) is None]
-        if not stale:
-            return
-        at, tag = now_iso(), secrets.token_hex(3)
+    # ---- demographics (asked once; docs/modules/server.md, Demographics) ----------------------
+    def put_demographics(self, req):
+        """PUT /api/me/demographics {sex_at_birth, gender_identity}: the two answers of the "About you"
+        screen, values as the Anima / Animus routing enums. Stored as subject.* keys, their one store."""
+        b, vals = req.body, {}
+        for f in DEMOGRAPHIC_FIELDS:
+            v = b.get(f)
+            if not isinstance(v, str) or v not in ENUMS[f]:
+                raise HTTPError(400, "%s: one of %s" % (f, ", ".join(ENUMS[f])))
+            vals[f] = v
+        self._store_demographics(req.account["subject_uid"], vals)
+        return 200, self._me(req.account["id"])
+
+    def _store_demographics(self, subject, vals):
+        """Write the given fields to the profile as subject.<field> key observations (no new subject take,
+        so the birth take keeps its values), in one transaction."""
+        at = now_iso()
+        tag = secrets.token_hex(3)
         self.store.append_keys(subject, "subject", [
-            (k, None, {"observation_id": "subject-birth-%s-%s-%s" % (k.rsplit(".", 1)[1], at, tag), "observed_at": at,
-                       "rater": "self", "source": "in_app", "instrument": "birth data"}) for k in stale])
+            ("subject." + f, v, {"observation_id": "subject-%s-%s-%s" % (f, at, tag), "observed_at": at,
+                                 "rater": "self", "source": "in_app", "instrument": "about you"})
+            for f, v in vals.items()])
 
     # ---- exams -------------------------------------------------------------------------------
     def exams(self, req):
@@ -390,6 +441,23 @@ class App:
     def post_answer(self, req, sid):
         return 200, self.runner.answer(req.account["id"], sid, req.body)
 
+    def list_sessions(self, req):
+        status = req.query.get("status", "open")
+        return 200, self.runner.open_sessions(req.account["id"], None if status == "all" else status)
+
+    def script(self, req, sid):
+        return 200, self.runner.script(req.account["id"], sid)
+
+    def put_answer(self, req, sid, exam, item):
+        return 200, self.runner.save_answer(req.account["id"], sid, exam, item, req.body)
+
+    def post_batch(self, req, sid):
+        return 200, self.runner.save_batch(req.account["id"], sid, req.body)
+
+    def put_cursor(self, req, sid):
+        self.runner.set_cursor(req.account["id"], sid, req.body)
+        return 204, {}
+
     def finish(self, req, sid):
         """open -> finishing -> scored. The first finish claims the session (one UPDATE ... WHERE
         status = 'open') and fixes its time in finished_at; a finish of a session left 'finishing' by
@@ -401,6 +469,9 @@ class App:
                 raise HTTPError(409, "this exam session is being finished")
             row = self.runner.session(aid, sid)
             if row["status"] == "open":
+                left = self.runner.remaining(aid, sid)
+                if left:
+                    raise HTTPError(409, "%d questions are still unanswered" % left, remaining=left)
                 self.db.x("UPDATE exam_session SET status = 'finishing', finished_at = ? WHERE id = ? AND status = 'open'",
                           (now_iso(), sid))
                 row = self.runner.session(aid, sid)
@@ -409,9 +480,12 @@ class App:
             self._finishing.add(sid)
         try:
             at = row["finished_at"]
-            earlier = self.runner.earlier_answers(aid, sid, "borderline_pas", "ptarousal.", before=at)
-            res = self.pipeline.run(subject, sid, self.runner.by_exam(sid), self.runner.consistency_responses(sid),
-                                    at=at, earlier=earlier)
+            # Forward only: the session's answers feed its scorers; nothing of it is written back to the subject's
+            # intake (an in-session demographic answer is scored in this session and nowhere else).
+            earlier = self.runner.earlier_answers(aid, sid, EARLIER_GROUPS, before=at)
+            before, _ = self._checks_around(aid, row)
+            res = self.pipeline.run(subject, sid, self.runner.by_exam(aid, sid), self.runner.consistency_responses(aid, sid),
+                                    at=at, earlier=earlier, seq=self.runner.sequence(row), prior_checks=before)
             self.db.x("UPDATE exam_session SET status = ?, consistency = ?, scored = ? WHERE id = ? AND status = 'finishing'",
                       ("scored", dumps(res["consistency"]) if res["consistency"] else None,
                        dumps({"modules": res["scored"], "errors": res["errors"]}), sid))
@@ -431,14 +505,27 @@ class App:
         if not check or not text:
             raise HTTPError(400, "give the divergence id and a short text")
         n = sum(1 for d in check["values"]["consistency.divergences"] if d.get("explanation")) + 1
+        before, after = self._checks_around(aid, row)
         try:
-            res = self.pipeline.explain(req.account["subject_uid"], sid, check, req.body.get("id"), text[:2000], n)
+            res = self.pipeline.explain(req.account["subject_uid"], sid, check, req.body.get("id"), text[:2000], n,
+                                        before=before, after=after)
         except KeyError as e:
             raise HTTPError(404, str(e))
         except IngestError as e:
             raise HTTPError(409, str(e))
         self.db.x("UPDATE exam_session SET consistency = ? WHERE id = ?", (dumps(res), sid))
         return 200, self.runner.state(aid, sid)
+
+    def _checks_around(self, aid, row):
+        """The consistency results of the account's other finished sessions, in the order they finished:
+        (those finished before `row`, those finished after it)."""
+        before, after = [], []
+        rows = self.db.q("SELECT id, finished_at, consistency FROM exam_session WHERE account_id = ? AND id <> ? "
+                         "AND status = 'scored' AND consistency IS NOT NULL", (aid, row["id"]))
+        for r in sorted(rows, key=lambda r: (r["finished_at"] or "", r["id"])):
+            (before if (r["finished_at"] or "", r["id"]) < (row["finished_at"] or "", row["id"]) else after).append(
+                loads(r["consistency"]))
+        return before, after
 
     # ---- outputs -----------------------------------------------------------------------------
     def _snapshot(self, req, strict=False):
@@ -477,14 +564,14 @@ class App:
         loose = self._snapshot(req)
         g = outputs.gathered(loose)
         ins = outputs.insights_full(g)
-        birth = self.db.one("SELECT * FROM birth WHERE account_id = ?", (aid,))
+        birth = self._birth(aid)
         sessions = []
         for s in self.db.q("SELECT * FROM exam_session WHERE account_id = ? ORDER BY created_at", (aid,)):
             sessions.append({"session_id": s["id"], "exams": loads(s["exams"]), "status": s["status"],
                              "created_at": s["created_at"], "finished_at": s["finished_at"],
-                             "answers": [{"exam": e, "item": i, **a} for (e, i), a in self.runner.answers(s["id"]).items()]})
+                             "answers": [{"exam": e, "item": i, **a} for (e, i), a in self.runner.visible_answers(aid, s).items()]})
         return 200, {"format": "matrixconformity-export/1", "exported_at": now_iso(),
-                     "account": self._me(aid), "birth": dict(birth) if birth else None,
+                     "account": self._me(aid), "birth": birth,
                      "profile": self.store.snapshot(req.account["subject_uid"], req.query.get("as_of"), strict=True),
                      "profile_loose": loose, "insights": ins, "writeup": outputs.writeup_doc(g, ins),
                      "exam_sessions": sessions}
@@ -502,10 +589,11 @@ class App:
         """The chart sphere for the account's birth data (cached per birth), or None: no birth time, no
         Astrolog (MC_ASTROLOG), or a failed run, which is logged; the scene never fails on it."""
         from visualizer.astrofait import chart_sphere
-        row = self.db.one("SELECT date, time, tz, lat, lon, utc FROM birth WHERE account_id = ?", (account_id,))
-        if row is None:
+        b = self._birth(account_id)  # the profile's subject.birth.*, as every other reader of the birth data
+        if b is None:
             return None
-        return chart_sphere.for_birth(dict(row), astrolog=self.cfg.astrolog or "", ephe=self.cfg.astrolog_ephe,
+        return chart_sphere.for_birth({k: b[k] for k in ("date", "time", "tz", "lat", "lon", "utc")},
+                                      astrolog=self.cfg.astrolog or "", ephe=self.cfg.astrolog_ephe,
                                       cache_dir=self.cfg.sphere_cache)
 
     # ---- static files (the UI and the renderer, same origin) -------------------------------------
@@ -576,7 +664,7 @@ class App:
         except HTTPError as e:
             return e.status, dict(e.extra, error=e.message), pat, req
         except RunnerError as e:
-            return e.status, {"error": str(e)}, pat, req
+            return e.status, dict(getattr(e, "extra", {}), error=str(e)), pat, req
         except Exception as e:  # keep the server up; the detail goes to stderr
             traceback.print_exc()
             return 500, {"error": "internal error: %s" % type(e).__name__}, pat, req
@@ -661,6 +749,12 @@ def make_handler(app):
                 self.send_response(status)
                 self.send_header("Location", body["_redirect"])
                 self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if status == 204:
+                self.send_response(204)
+                self.send_header("Cache-Control", "no-store")
+                self._cors()
                 self.end_headers()
                 return
             if "_text" in body:

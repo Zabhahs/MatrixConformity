@@ -71,6 +71,43 @@ There is no natural cut-off for a categorization of individuals as 'restricted' 
 
 Norms for both versions are published as PDFs on the author's page.
 
+## Norms
+
+The author's norm tables for both versions are in `modules/soir/norms.json`, transcribed as
+published; files, URLs, dates and terms in `docs/research/soir-norms/source.md`.
+
+- **What they give.** Mean (M), SD, alpha and N per scale (Behavior, Attitude, Desire, global) and
+  sex (male, female), with Cohen's d of the sex difference. Means and SDs, not percentiles.
+- **Samples.** 9-point: 2,708 German-speaking participants of an online study on PSYTESTS.de,
+  aged 18-50, heterosexual and sexually experienced (Study 1 of Penke & Asendorpf, 2008); tables
+  for all subjects, by education and by age (18-20, 21-25, 26-30, 31-35, 36-40, >40). 5-point:
+  8,549 participants of the same site, no age range given; tables for all subjects, by sexual
+  orientation, and, for heterosexual participants, by education and by age (18-20 to 36-40, 41-45,
+  >45).
+- **Basis.** Item averages: the files do not say so, but every mean lies inside the item range and
+  Behavior means below 3 cannot be sums. This is the repository's basis. A score stored as a sum is
+  divided by its item count before it is read (`modules/soir/norms.py`, `to_item_mean`); the
+  5-point form is read against its own tables.
+- **Reading a score** (`norms.z`): `(item average - M) / SD` in the age table of the form taken: a
+  position, with no cut-off (docs/VISION.md eleventh statement; `docs/audit/instrument-council/resolution.md`
+  A). No percentile is derived. Proposed (`norms.json`, `use`): the age table of each file; '>40'
+  read as 41-50 (the 9-point sample's age range), '>45' with no upper end (none is stated).
+- **The row** (`norms.row_sex`): `subject.gender_identity` (man → male, woman → female), else
+  `subject.sex_at_birth` if male or female, else the pooled row of both sexes for the age group,
+  exact from the published N, M and SD (`norms.pooled_row`): M = (n₁M₁ + n₂M₂)/N, SD² =
+  [(n₁−1)SD₁² + (n₂−1)SD₂² + n₁n₂/N·(M₁−M₂)²]/(N−1). Only the `subject.*` keys are read: they are
+  the one store of both answers; Anima / Animus session answers are not.
+- **Age**: whole years from `subject.birth.date` to the take. Outside a table's groups (under 18;
+  over 50 on the 9-point form) the nearest group is read and marked `age_outside_table`, and the
+  insight names that group in words. A negative age (a birth date after the take) is refused.
+- **Where it is stored.** The scorer writes the row used and z per scale on the observation,
+  `extra.norm` (`{row: {sex, sex_from, age, group, age_outside_table, table, page, file, form}, z,
+  m, sd}`), when the profile holds a birth date; nothing is added to the profile keys. A refusal
+  is kept as `extra.norm_refused`. This is the one computation of the norm position: the gather
+  carries `extra.norm` with the SOI-R `measure`, and the insight `SOIR-NORM-POSITION` reads that
+  stored block and says in words which facet sits furthest from its group's mean and on which side
+  (`docs/modules/insights.md` 11.4). It does not recompute it from the profile at read time.
+
 ## Profile dimensions
 
 `soir.behavior`, `soir.attitude`, `soir.desire`, `soir.global`, `soir.desire_behavior_gap` (desire minus behavior, the Borderline feed)

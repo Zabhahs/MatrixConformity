@@ -16,15 +16,17 @@ sources by `python -m exams build`. Do not edit them by hand.
 | `anima_animus` | Routing form, TMF self form, observer polarity form, anima and animus stage blocks | mixed | 6 + 6 + 6 + 16 + 16 | `anima_animus` |
 | `type_modes` | The eight type modes, 3 items each | draft | 24 | none |
 | `borderline_pas` | Draft blocks `dcs`, `icd11bp`, `bollas`, `pasqbs`, `pasqc`, `ptarousal` | draft | 73 | none |
+| `paibor` | PAI-BOR: 24 items, 0-3, from the Pittsburgh codebooks (`docs/research/pai-bor/source.md`) | adopted | 24 | `paibor` |
 
-Not included: the AACS (registry exam `aacs`; its wordings are not in the repository, and the
-TMF block takes its place) and the PAI-BOR (`paibor`; wordings not in the repository).
+Not included: the AACS (registry exam `aacs`; the article describes its six items but does not
+print their wordings or the numbers on its 11 points, and the TMF block takes its place; project
+wordings are proposed in `docs/research/aacs/proposed-form.md`, awaiting the owner).
 
 ## Sources
 
 | Source | Used for |
 |---|---|
-| `modules/consistency/registry/items.json` | QCAE, RAADS-R, SOI-R, PASQ Primitive and the routing form: item ids, wording, response scale, reverse keys, subscale, time frame, source line |
+| `modules/consistency/registry/items.json` | QCAE, RAADS-R, SOI-R, PASQ Primitive, PAI-BOR and the routing form: item ids, wording, response scale, reverse keys, subscale, time frame, source line (PAI-BOR: a line of `docs/research/pai-bor/source.md` section 5, whose table gives each item's codebook serial and page) |
 | `modules/consistency/scales.py` | the answer values each registry response format stores |
 | `modules/instruments/pasq_key.json` | PASQ option poles and dimensions (Primitive); the PASQ Basic items and their option readings |
 | `modules/instruments/jungian.json` | TMF (adopted), observer polarity, stage and type-mode items (drafts), their block instructions and scoring rules |
@@ -94,7 +96,8 @@ The schema is `modules/exams/schema/exam.schema.json`.
 
 Stored values match `modules/consistency` and the scorers: QCAE 1-4; RAADS-R `now_and_young`,
 `only_now`, `only_young`, `never`; SOI-R codes 1-9 (1-5 on the 5-point form); PASQ `a` / `b`;
-the routing form's category words and 1-7 presentation (or `unknown` where `allow_unknown`).
+the routing form's category words and 1-7 presentation (or `unknown` where `allow_unknown`); PAI-BOR 0-3
+as answered (the borderline scorer reverses the RS items).
 
 ### Block
 

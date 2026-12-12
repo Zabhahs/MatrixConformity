@@ -1068,6 +1068,19 @@
     {
       "when": "true",
       "set": {
+        "clarity.components.aacs.coverage": "coverage('aacs')",
+        "clarity.components.aacs.retakes": "retakes('aacs')",
+        "clarity.components.aacs.consistency": "consistency('aacs')",
+        "clarity.components.aacs.confidence": "confidence('aacs')",
+        "clarity.aacs": "fidelity('aacs')",
+        "clarity.gate.aacs": "coverage('aacs') > 0"
+      },
+      "status": "proposed",
+      "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. It has an importance weight of 0 in tables.importance_weights and is not in clarity.total until the owner gives it one, so adding it moves no other vessel's clarity."
+    },
+    {
+      "when": "true",
+      "set": {
         "clarity.components.journal.coverage": "coverage('journal')",
         "clarity.components.journal.retakes": "retakes('journal')",
         "clarity.components.journal.consistency": "consistency('journal')",
@@ -1325,6 +1338,7 @@
       "raadsr",
       "soir",
       "anima_animus",
+      "aacs",
       "journal",
       "borderline"
     ],
@@ -1336,7 +1350,8 @@
       "qcae": 0.11,
       "raadsr": 0.11,
       "soir": 0.1,
-      "journal": 0.08
+      "journal": 0.08,
+      "aacs": 0.0
     },
     "shared_weight": {
       "modules": [
@@ -1376,6 +1391,7 @@
         "raadsr": 30,
         "soir": 30,
         "anima_animus": 30,
+        "aacs": 30,
         "journal": 30
       }
     },
@@ -1386,7 +1402,8 @@
       "soir": 730,
       "anima_animus": 730,
       "borderline": 730,
-      "journal": 730
+      "journal": 730,
+      "aacs": 730
     },
     "reliability": {
       "babylonian": 0.4,
@@ -1396,7 +1413,8 @@
       "soir": 0.83,
       "anima_animus": 0.8,
       "borderline": 0.7,
-      "journal": 0.7
+      "journal": 0.7,
+      "aacs": 0.8
     },
     "reliability_basis": {
       "babylonian": "ruled by the Babylonian council: the date-level confidence, 0.40, used only when an observation has neither a confidence nor a known input_level (docs/audit/babylonian-council/resolution.md 2.4).",
@@ -1406,7 +1424,8 @@
       "soir": "global alpha .83 (docs/modules/soi-r.md).",
       "anima_animus": "proposed; AACS alpha is .964 but the stage read has no instrument and SL-TDI is not in hand. Use .964 for an observation that is AACS only.",
       "borderline": "proposed; composite without its own instrument.",
-      "journal": "proposed."
+      "journal": "proposed.",
+      "aacs": "proposed; the value modules/profile/uprofile/registry/axes.json gives the aacs module (default_confidence). Used only when an observation carries no confidence; the AACS scorer writes one (the share of the form answered times the source factor)."
     },
     "source_factor": {
       "in_app": 1.0,
@@ -1456,9 +1475,9 @@
       "inputs": {
         "weight": 0.2,
         "keys": [
-          "anima_animus.input.sex_at_birth",
+          "subject.sex_at_birth",
           "anima_animus.input.sex_now",
-          "anima_animus.input.gender_identity",
+          "subject.gender_identity",
           "anima_animus.input.orientation",
           "anima_animus.input.presentation",
           "anima_animus.input.partner_presentation"
@@ -1579,20 +1598,11 @@
         "norm_b": "presentation",
         "direction": 1,
         "weight": 0.5,
-        "basis": "Self-rated polarity and self-reported presentation describe the same masculine-feminine position.",
-        "consistency_group": "anima_presentation-aacs_self",
-        "consistency_exams": [
-          "anima_animus",
-          "aacs"
-        ]
+        "basis": "Self-rated polarity (TMF, tmf_1..6) and self-reported presentation describe the same masculine-feminine position. No consistency group compares the two (the registry's anima_presentation-aacs_self pairs presentation with the AACS, a separate module), so this check counts here."
       }
     ],
     "cut_points": {
-      "raadsr.social_relatedness": 31,
-      "raadsr.circumscribed_interests": 15,
-      "raadsr.language": 4,
-      "raadsr.sensory_motor": 16,
-      "raadsr.total": 65
+      "_note": "The RAADS-R cut points, read from raadsr/key.py CUT when the maps load (modules/visualizer/resolver/resolve.py scorer_tables)."
     },
     "ordinal_ladders": {
       "ei": [
@@ -1687,62 +1697,6 @@
       "journal": []
     },
     "key_ranges": {
-      "qcae.perspective_taking": [
-        10,
-        40
-      ],
-      "qcae.online_simulation": [
-        9,
-        36
-      ],
-      "qcae.cognitive": [
-        19,
-        76
-      ],
-      "qcae.emotion_contagion": [
-        4,
-        16
-      ],
-      "qcae.peripheral_responsivity": [
-        4,
-        16
-      ],
-      "qcae.proximal_responsivity": [
-        4,
-        16
-      ],
-      "qcae.affective": [
-        12,
-        48
-      ],
-      "qcae.total": [
-        31,
-        124
-      ],
-      "qcae.split": [
-        -1,
-        1
-      ],
-      "raadsr.social_relatedness": [
-        0,
-        117
-      ],
-      "raadsr.circumscribed_interests": [
-        0,
-        42
-      ],
-      "raadsr.language": [
-        0,
-        21
-      ],
-      "raadsr.sensory_motor": [
-        0,
-        60
-      ],
-      "raadsr.total": [
-        0,
-        240
-      ],
       "anima_animus.input.presentation": [
         1,
         7
@@ -1767,7 +1721,7 @@
         0,
         1
       ],
-      "_note": "soir.* from observation.aggregation and form; anima_animus.polarity.* from observation.polarity_range; anima_animus.type.* from observation.type_range; borderline.* from observation.value_range when given. Stage spreads, borderline 0-1 and journal are proposed ranges."
+      "_note": "qcae.* and raadsr.* are read from their scorers when the maps load (qcae/scoring.py RANGES, raadsr/key.py MAX; modules/visualizer/resolver/resolve.py scorer_tables); soir.* from observation.aggregation and form (soir/scoring.py facet_range); anima_animus.polarity.* from observation.polarity_range; anima_animus.type.* from observation.type_range; borderline.* from observation.value_range when given. Stage spreads, borderline 0-1 and journal are proposed ranges."
     },
     "bands": {
       "low": 0.33,

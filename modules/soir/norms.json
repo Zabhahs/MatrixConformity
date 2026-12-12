@@ -1,0 +1,2184 @@
+{
+ "instrument": "SOI-R",
+ "title": "Norms for the revised Sociosexual Orientation Inventory (SOI-R, Penke & Asendorpf, 2008), 9-point and 5-point response scale versions, as published by the author",
+ "doc": "docs/research/soir-norms/source.md",
+ "date": "2026-12-12",
+ "status": "published",
+ "status_note": "Every table of both norm files, transcribed as published (pdftotext -layout) and read a second time with an independent extractor (pdfplumber): 216 rows, no difference. The 9-point 'All subjects' table also equals Table 2, Study 1, of Penke & Asendorpf (2008). Nothing is converted or rounded. Fields under 'use' are the project's, not the author's.",
+ "author_page": "https://www.larspenke.eu/en/research/soi-r.html",
+ "terms_of_use": {
+  "quote": "On this site you can find the official English items of the SOI-R. Please feel free to use them in your research! In addition, you can find a short manual (incl. item keys) and norms for the SOI-R.",
+  "where": "https://www.larspenke.eu/en/research/soi-r.html, retrieved 2026-12-12",
+  "scoring_note": "A note on scoring the SOI-R: Sociosexuality is a dimensional construct and thus measured continuously with the SOI-R. There is no natural cut-off for a categorization of individuals as \"restricted\" vs. \"unrestricted\". I strongly recommend that you analyze SOI-R data dimensionally."
+ },
+ "columns": {
+  "alpha": "Alpha (Cronbach's alpha of the scale in the group)",
+  "n": "N",
+  "m": "M (mean)",
+  "sd": "SD",
+  "cohens_d": "Cohen's d, 'the effect size of the sex differences for each group'; printed once per scale, on the male row, and kept there"
+ },
+ "scales": {
+  "behavior": "SOI-R Behavior",
+  "attitude": "SOI-R Attitude",
+  "desire": "SOI-R Desire",
+  "global": "SOI-R"
+ },
+ "scoring_basis": {
+  "statistic": "average",
+  "stated_in_source": false,
+  "reading": "The norm files do not say whether a scale score is the sum or the average of its items. Every mean lies inside the item range (1-9 on the 9-point version, 1-5 on the 5-point version), and Behavior means below 3 (2.76 men, 2.65 women, 9-point; 1.61 men aged 18-20, 5-point) are impossible for a sum of three items coded from 1. The figures are item averages: facet = mean of its three coded items, global = mean of all nine, item 6 reversed (Short Manual). This is the basis the repository rules (average); a sum is divided by the item count before it is read against these tables (modules/soir/norms.py, to_item_mean)."
+ },
+ "forms": {
+  "9-point": {
+   "file": "SOI-R_norms_-_9-point_response_scale.pdf",
+   "url": "https://www.larspenke.eu/pdfs/SOI-R_norms_-_9-point_response_scale.pdf",
+   "link_text": "Norms for the 9-point response scale version of the SOI-R",
+   "last_modified": "2011-11-14T12:45:26Z",
+   "pdf_created": "2008-11-06T19:19:41Z",
+   "pages": 3,
+   "sha256": "b339bc191a405a389d5b9ff35b4e2517c2bae63055eafbb6f94aacaa721d0351",
+   "header": [
+    "Norms for the revised Sociosexual Orientation Inventory (SOI-R, Penke & Asendorpf, 2008)",
+    "9-point response scale version",
+    "Sample: 2,708 German-speaking participants of a online study hosted on www.PSYTESTS.de",
+    "This is the sample on which Study 1 in Penke and Asendorpf (2008) is based.",
+    "Age range 18-50. This sample did not include homosexual or sexually inexperienced individuals.",
+    "Cohen's d is the effect size of the sex differences for each group."
+   ],
+   "sample_size": 2708,
+   "sample_by_sex": {
+    "male": 1026,
+    "female": 1682
+   },
+   "sample_note": "Penke & Asendorpf (2008), Study 1: adults aged 18-50 who reported heterosexual orientation and prior sexual experience; 1,026 men, 1,682 women; mean age 24.2 (SD 7.1, median 22).",
+   "sections": [
+    {
+     "heading": "All subjects",
+     "groups": [
+      {
+       "label": "All subjects",
+       "page": 1,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 1026,
+         "m": 2.76,
+         "sd": 1.83,
+         "cohens_d": 0.06
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.84,
+         "n": 1682,
+         "m": 2.65,
+         "sd": 1.73
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.87,
+         "n": 1026,
+         "m": 6.42,
+         "sd": 2.33,
+         "cohens_d": 0.43
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 1682,
+         "m": 5.41,
+         "sd": 2.37
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 1026,
+         "m": 5.62,
+         "sd": 1.91,
+         "cohens_d": 0.86
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.85,
+         "n": 1682,
+         "m": 3.96,
+         "sd": 1.94
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.83,
+         "n": 1026,
+         "m": 4.93,
+         "sd": 1.5,
+         "cohens_d": 0.61
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 1682,
+         "m": 4.01,
+         "sd": 1.52
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Separated by highest educational degree",
+     "groups": [
+      {
+       "label": "none/German Hauptschule (<10 years)",
+       "page": 1,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.88,
+         "n": 80,
+         "m": 3.12,
+         "sd": 2.18,
+         "cohens_d": 0.07
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 106,
+         "m": 2.97,
+         "sd": 1.81
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.9,
+         "n": 80,
+         "m": 5.89,
+         "sd": 2.59,
+         "cohens_d": 0.35
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 106,
+         "m": 5.02,
+         "sd": 2.39
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.87,
+         "n": 80,
+         "m": 5.38,
+         "sd": 2.27,
+         "cohens_d": 0.74
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.87,
+         "n": 106,
+         "m": 3.78,
+         "sd": 2.05
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.87,
+         "n": 80,
+         "m": 4.8,
+         "sd": 1.84,
+         "cohens_d": 0.52
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 106,
+         "m": 3.92,
+         "sd": 1.53
+        }
+       ]
+      },
+      {
+       "label": "German Realschule (10 years)",
+       "page": 1,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.83,
+         "n": 223,
+         "m": 2.76,
+         "sd": 1.8,
+         "cohens_d": -0.01
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.85,
+         "n": 364,
+         "m": 2.78,
+         "sd": 1.82
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.89,
+         "n": 223,
+         "m": 6.5,
+         "sd": 2.48,
+         "cohens_d": 0.42
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 364,
+         "m": 5.49,
+         "sd": 2.36
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 223,
+         "m": 5.57,
+         "sd": 2.02,
+         "cohens_d": 0.75
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 364,
+         "m": 4.08,
+         "sd": 1.95
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 223,
+         "m": 4.94,
+         "sd": 1.59,
+         "cohens_d": 0.53
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 364,
+         "m": 4.12,
+         "sd": 1.52
+        }
+       ]
+      },
+      {
+       "label": "German Abitur (13 years)",
+       "page": 1,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 535,
+         "m": 2.54,
+         "sd": 1.72,
+         "cohens_d": 0.04
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.85,
+         "n": 950,
+         "m": 2.47,
+         "sd": 1.63
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 535,
+         "m": 6.42,
+         "sd": 2.25,
+         "cohens_d": 0.46
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.84,
+         "n": 950,
+         "m": 5.37,
+         "sd": 2.37
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 535,
+         "m": 5.73,
+         "sd": 1.81,
+         "cohens_d": 0.91
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.85,
+         "n": 950,
+         "m": 4.02,
+         "sd": 1.95
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 535,
+         "m": 4.9,
+         "sd": 1.38,
+         "cohens_d": 0.65
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.84,
+         "n": 950,
+         "m": 3.95,
+         "sd": 1.52
+        }
+       ]
+      },
+      {
+       "label": "completed university degree",
+       "page": 2,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 178,
+         "m": 3.26,
+         "sd": 1.94,
+         "cohens_d": 0.11
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.78,
+         "n": 219,
+         "m": 3.06,
+         "sd": 1.78
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 178,
+         "m": 6.58,
+         "sd": 2.22,
+         "cohens_d": 0.42
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 219,
+         "m": 5.64,
+         "sd": 2.33
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.87,
+         "n": 178,
+         "m": 5.46,
+         "sd": 1.89,
+         "cohens_d": 1.03
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 219,
+         "m": 3.58,
+         "sd": 1.78
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 178,
+         "m": 5.1,
+         "sd": 1.54,
+         "cohens_d": 0.67
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 219,
+         "m": 4.09,
+         "sd": 1.49
+        }
+       ]
+      }
+     ],
+     "note": "Years in brackets refer to years of formal education. The four groups hold 1,016 men and 1,639 women of the 1,026 and 1,682; the file does not say why."
+    },
+    {
+     "heading": "Separated by age in years",
+     "groups": [
+      {
+       "label": "18-20",
+       "page": 2,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.89,
+         "n": 295,
+         "m": 2.24,
+         "sd": 1.59,
+         "cohens_d": 0.05
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.91,
+         "n": 781,
+         "m": 2.15,
+         "sd": 1.51
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.89,
+         "n": 295,
+         "m": 6.26,
+         "sd": 2.46,
+         "cohens_d": 0.46
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 781,
+         "m": 5.14,
+         "sd": 2.38
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.87,
+         "n": 295,
+         "m": 5.82,
+         "sd": 1.95,
+         "cohens_d": 0.83
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.86,
+         "n": 781,
+         "m": 4.19,
+         "sd": 1.98
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 295,
+         "m": 4.77,
+         "sd": 1.44,
+         "cohens_d": 0.64
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.85,
+         "n": 781,
+         "m": 3.83,
+         "sd": 1.51
+        }
+       ]
+      },
+      {
+       "label": "21-25",
+       "page": 2,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.87,
+         "n": 341,
+         "m": 2.6,
+         "sd": 1.69,
+         "cohens_d": -0.2
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.86,
+         "n": 512,
+         "m": 2.94,
+         "sd": 1.8
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.88,
+         "n": 341,
+         "m": 6.5,
+         "sd": 2.27,
+         "cohens_d": 0.37
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.85,
+         "n": 512,
+         "m": 5.64,
+         "sd": 2.38
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.83,
+         "n": 341,
+         "m": 5.58,
+         "sd": 1.84,
+         "cohens_d": 0.89
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.84,
+         "n": 512,
+         "m": 3.92,
+         "sd": 1.89
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 341,
+         "m": 4.89,
+         "sd": 1.45,
+         "cohens_d": 0.48
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.85,
+         "n": 512,
+         "m": 4.17,
+         "sd": 1.56
+        }
+       ]
+      },
+      {
+       "label": "26-30",
+       "page": 2,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 158,
+         "m": 3.27,
+         "sd": 1.97,
+         "cohens_d": 0.12
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.79,
+         "n": 176,
+         "m": 3.05,
+         "sd": 1.76
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.87,
+         "n": 158,
+         "m": 6.48,
+         "sd": 2.38,
+         "cohens_d": 0.32
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 176,
+         "m": 5.72,
+         "sd": 2.36
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 158,
+         "m": 5.61,
+         "sd": 1.91,
+         "cohens_d": 1.12
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 176,
+         "m": 3.53,
+         "sd": 1.81
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 158,
+         "m": 5.12,
+         "sd": 1.59,
+         "cohens_d": 0.67
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.8,
+         "n": 176,
+         "m": 4.1,
+         "sd": 1.44
+        }
+       ]
+      },
+      {
+       "label": "31-35",
+       "page": 2,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 89,
+         "m": 2.91,
+         "sd": 1.87,
+         "cohens_d": -0.18
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.63,
+         "n": 101,
+         "m": 3.21,
+         "sd": 1.56
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 89,
+         "m": 6.54,
+         "sd": 2.06,
+         "cohens_d": 0.35
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.8,
+         "n": 101,
+         "m": 5.8,
+         "sd": 2.19
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 89,
+         "m": 5.4,
+         "sd": 1.94,
+         "cohens_d": 0.84
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 101,
+         "m": 3.79,
+         "sd": 1.92
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.83,
+         "n": 89,
+         "m": 4.95,
+         "sd": 1.44,
+         "cohens_d": 0.49
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.75,
+         "n": 101,
+         "m": 4.27,
+         "sd": 1.34
+        }
+       ]
+      },
+      {
+       "label": "36-40",
+       "page": 3,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 71,
+         "m": 3.52,
+         "sd": 2.09,
+         "cohens_d": -0.06
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.67,
+         "n": 54,
+         "m": 3.64,
+         "sd": 1.85
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 71,
+         "m": 6.49,
+         "sd": 2.48,
+         "cohens_d": 0.32
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.88,
+         "n": 54,
+         "m": 5.69,
+         "sd": 2.47
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.88,
+         "n": 71,
+         "m": 5.61,
+         "sd": 1.95,
+         "cohens_d": 1.02
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.84,
+         "n": 54,
+         "m": 3.59,
+         "sd": 2.02
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 71,
+         "m": 5.21,
+         "sd": 1.71,
+         "cohens_d": 0.55
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 54,
+         "m": 4.3,
+         "sd": 1.59
+        }
+       ]
+      },
+      {
+       "label": ">40",
+       "page": 3,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.76,
+         "n": 72,
+         "m": 3.64,
+         "sd": 2.01,
+         "cohens_d": 0.04
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.77,
+         "n": 58,
+         "m": 3.56,
+         "sd": 1.96
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 72,
+         "m": 6.4,
+         "sd": 2.11,
+         "cohens_d": 0.55
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.69,
+         "n": 58,
+         "m": 5.21,
+         "sd": 2.17
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.88,
+         "n": 72,
+         "m": 5.3,
+         "sd": 1.98,
+         "cohens_d": 1.06
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.86,
+         "n": 58,
+         "m": 3.25,
+         "sd": 1.89
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.83,
+         "n": 72,
+         "m": 5.11,
+         "sd": 1.54,
+         "cohens_d": 0.73
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.79,
+         "n": 58,
+         "m": 4.01,
+         "sd": 1.49
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "5-point": {
+   "file": "SOI-R_norms_-_5-point_response_scale.pdf",
+   "url": "https://www.larspenke.eu/pdfs/SOI-R_norms_-_5-point_response_scale.pdf",
+   "link_text": "Norms for the 5-point response scale version of the SOI-R",
+   "last_modified": "2011-11-14T12:45:25Z",
+   "pdf_created": "2008-11-06T19:20:12Z",
+   "pages": 4,
+   "sha256": "a6a46b129bd20abb219f9797e8c8d42beaeccbfa8a056a7483cc2484440f8dca",
+   "header": [
+    "Norms for the revised Sociosexual Orientation Inventory (SOI-R, Penke & Asendorpf, 2008)",
+    "5-point response scale version",
+    "Sample: 8,549 German-speaking participants of a online study hosted on www.PSYTESTS.de",
+    "Cohen's d is the effect size of the sex differences for each group."
+   ],
+   "sample_size": 8549,
+   "sample_by_sex": {
+    "male": 2728,
+    "female": 5821
+   },
+   "sample_note": "The file gives no age range. The Short Manual reports the same sample: 'In a large, heterogeneous online sample (N = 8,549), the SOI-R with five response alternatives per item achieved good internal consistencies'. The orientation groups hold 2,700 men and 5,801 women of the 2,728 and 5,821 (Behavior); the education and age tables are heterosexual participants only.",
+   "sections": [
+    {
+     "heading": "All subjects",
+     "groups": [
+      {
+       "label": "All subjects",
+       "page": 1,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 2728,
+         "m": 2.19,
+         "sd": 1.1,
+         "cohens_d": 0.0
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.78,
+         "n": 5821,
+         "m": 2.19,
+         "sd": 0.95
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 2706,
+         "m": 3.54,
+         "sd": 1.18,
+         "cohens_d": 0.45
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 5794,
+         "m": 3.01,
+         "sd": 1.2
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 2687,
+         "m": 3.45,
+         "sd": 1.01,
+         "cohens_d": 0.86
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 5748,
+         "m": 2.61,
+         "sd": 0.96
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 2647,
+         "m": 3.07,
+         "sd": 0.82,
+         "cohens_d": 0.57
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 5632,
+         "m": 2.6,
+         "sd": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Separated by self-reported sexual orientation",
+     "groups": [
+      {
+       "label": "Only heterosexual participants",
+       "page": 1,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 2456,
+         "m": 2.12,
+         "sd": 1.05,
+         "cohens_d": -0.05
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.78,
+         "n": 5378,
+         "m": 2.17,
+         "sd": 0.94
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 2431,
+         "m": 3.51,
+         "sd": 1.18,
+         "cohens_d": 0.44
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 5353,
+         "m": 2.98,
+         "sd": 1.2
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 2415,
+         "m": 3.43,
+         "sd": 1.01,
+         "cohens_d": 0.86
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 5311,
+         "m": 2.59,
+         "sd": 0.94
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 2378,
+         "m": 3.02,
+         "sd": 0.8,
+         "cohens_d": 0.55
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 5203,
+         "m": 2.58,
+         "sd": 0.79
+        }
+       ]
+      },
+      {
+       "label": "Only bisexual participants",
+       "page": 1,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 62,
+         "m": 2.44,
+         "sd": 1.11,
+         "cohens_d": -0.12
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.77,
+         "n": 251,
+         "m": 2.56,
+         "sd": 1.03
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.75,
+         "n": 62,
+         "m": 3.84,
+         "sd": 0.99,
+         "cohens_d": 0.23
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.75,
+         "n": 251,
+         "m": 3.61,
+         "sd": 1.1
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.77,
+         "n": 61,
+         "m": 3.81,
+         "sd": 0.83,
+         "cohens_d": 0.75
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.84,
+         "n": 250,
+         "m": 3.1,
+         "sd": 1.07
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.8,
+         "n": 61,
+         "m": 3.37,
+         "sd": 0.72,
+         "cohens_d": 0.37
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 247,
+         "m": 3.08,
+         "sd": 0.82
+        }
+       ]
+      },
+      {
+       "label": "Only homosexual participants",
+       "page": 1,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.89,
+         "n": 182,
+         "m": 3.11,
+         "sd": 1.39,
+         "cohens_d": 0.78
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.85,
+         "n": 172,
+         "m": 2.16,
+         "sd": 1.04
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 185,
+         "m": 3.89,
+         "sd": 1.14,
+         "cohens_d": 0.9
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.79,
+         "n": 170,
+         "m": 2.86,
+         "sd": 1.16
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 185,
+         "m": 3.65,
+         "sd": 1.06,
+         "cohens_d": 0.97
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.86,
+         "n": 166,
+         "m": 2.62,
+         "sd": 1.07
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 182,
+         "m": 3.56,
+         "sd": 0.93,
+         "cohens_d": 1.14
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 164,
+         "m": 2.56,
+         "sd": 0.83
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Separated by highest educational degree (only self-reported heterosexual participants)",
+     "groups": [
+      {
+       "label": "none/German Hauptschule (<10 years)",
+       "page": 2,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.83,
+         "n": 221,
+         "m": 2.09,
+         "sd": 1.04,
+         "cohens_d": -0.1
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.74,
+         "n": 429,
+         "m": 2.19,
+         "sd": 0.95
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.65,
+         "n": 218,
+         "m": 3.32,
+         "sd": 1.13,
+         "cohens_d": 0.49
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.72,
+         "n": 427,
+         "m": 2.76,
+         "sd": 1.14
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 217,
+         "m": 3.36,
+         "sd": 1.15,
+         "cohens_d": 0.75
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 425,
+         "m": 2.56,
+         "sd": 0.98
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.77,
+         "n": 214,
+         "m": 2.93,
+         "sd": 0.79,
+         "cohens_d": 0.54
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.8,
+         "n": 416,
+         "m": 2.51,
+         "sd": 0.77
+        }
+       ]
+      },
+      {
+       "label": "German Realschule (10 years)",
+       "page": 2,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 514,
+         "m": 2.04,
+         "sd": 1.06,
+         "cohens_d": -0.14
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.78,
+         "n": 1272,
+         "m": 2.18,
+         "sd": 0.95
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 513,
+         "m": 3.39,
+         "sd": 1.22,
+         "cohens_d": 0.43
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.8,
+         "n": 1273,
+         "m": 2.86,
+         "sd": 1.2
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 503,
+         "m": 3.36,
+         "sd": 1.08,
+         "cohens_d": 0.8
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 1260,
+         "m": 2.53,
+         "sd": 0.99
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 496,
+         "m": 2.93,
+         "sd": 0.83,
+         "cohens_d": 0.49
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 1235,
+         "m": 2.53,
+         "sd": 0.8
+        }
+       ]
+      },
+      {
+       "label": "German Abitur (13 years)",
+       "page": 2,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 667,
+         "m": 2.01,
+         "sd": 1.0,
+         "cohens_d": -0.08
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 1569,
+         "m": 2.09,
+         "sd": 0.94
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 655,
+         "m": 3.49,
+         "sd": 1.17,
+         "cohens_d": 0.44
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 1559,
+         "m": 2.97,
+         "sd": 1.2
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.8,
+         "n": 656,
+         "m": 3.51,
+         "sd": 0.97,
+         "cohens_d": 0.92
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 1549,
+         "m": 2.63,
+         "sd": 0.96
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.8,
+         "n": 638,
+         "m": 3.01,
+         "sd": 0.76,
+         "cohens_d": 0.57
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 1513,
+         "m": 2.57,
+         "sd": 0.8
+        }
+       ]
+      },
+      {
+       "label": "university students",
+       "page": 2,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 522,
+         "m": 2.07,
+         "sd": 1.05,
+         "cohens_d": -0.1
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.79,
+         "n": 1243,
+         "m": 2.17,
+         "sd": 0.92
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.83,
+         "n": 518,
+         "m": 3.65,
+         "sd": 1.13,
+         "cohens_d": 0.44
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 1229,
+         "m": 3.14,
+         "sd": 1.18
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.8,
+         "n": 514,
+         "m": 3.51,
+         "sd": 0.96,
+         "cohens_d": 0.92
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.79,
+         "n": 1220,
+         "m": 2.65,
+         "sd": 0.9
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 511,
+         "m": 3.08,
+         "sd": 0.76,
+         "cohens_d": 0.56
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 1203,
+         "m": 2.65,
+         "sd": 0.77
+        }
+       ]
+      },
+      {
+       "label": "completed university degree",
+       "page": 2,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.79,
+         "n": 513,
+         "m": 2.42,
+         "sd": 1.06,
+         "cohens_d": 0.08
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.71,
+         "n": 836,
+         "m": 2.33,
+         "sd": 0.93
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 507,
+         "m": 3.58,
+         "sd": 1.2,
+         "cohens_d": 0.42
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 836,
+         "m": 3.08,
+         "sd": 1.19
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 506,
+         "m": 3.34,
+         "sd": 0.97,
+         "cohens_d": 0.89
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 828,
+         "m": 2.51,
+         "sd": 0.87
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 501,
+         "m": 3.12,
+         "sd": 0.83,
+         "cohens_d": 0.59
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 807,
+         "m": 2.64,
+         "sd": 0.78
+        }
+       ]
+      }
+     ],
+     "note": "Years in brackets refer to years of formal education. The five groups hold fewer participants than the heterosexual total (Behavior: 2,437 of 2,456 men, 5,349 of 5,378 women); the file does not say why."
+    },
+    {
+     "heading": "Separated by age in years (only self-reported heterosexual participants)",
+     "groups": [
+      {
+       "label": "18-20",
+       "page": 3,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.88,
+         "n": 603,
+         "m": 1.61,
+         "sd": 0.85,
+         "cohens_d": -0.3
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.84,
+         "n": 1811,
+         "m": 1.87,
+         "sd": 0.86
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 591,
+         "m": 3.41,
+         "sd": 1.25,
+         "cohens_d": 0.46
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 1799,
+         "m": 2.85,
+         "sd": 1.19
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 580,
+         "m": 3.48,
+         "sd": 1.06,
+         "cohens_d": 0.81
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 1783,
+         "m": 2.64,
+         "sd": 0.99
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.8,
+         "n": 571,
+         "m": 2.84,
+         "sd": 0.76,
+         "cohens_d": 0.49
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 1738,
+         "m": 2.46,
+         "sd": 0.78
+        }
+       ]
+      },
+      {
+       "label": "21-25",
+       "page": 3,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.86,
+         "n": 763,
+         "m": 2.05,
+         "sd": 1.0,
+         "cohens_d": -0.19
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.8,
+         "n": 1727,
+         "m": 2.24,
+         "sd": 0.95
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 757,
+         "m": 3.49,
+         "sd": 1.16,
+         "cohens_d": 0.35
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 1716,
+         "m": 3.08,
+         "sd": 1.19
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 754,
+         "m": 3.5,
+         "sd": 0.99,
+         "cohens_d": 0.89
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 1709,
+         "m": 2.65,
+         "sd": 0.94
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 744,
+         "m": 3.01,
+         "sd": 0.78,
+         "cohens_d": 0.46
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.84,
+         "n": 1678,
+         "m": 2.65,
+         "sd": 0.8
+        }
+       ]
+      },
+      {
+       "label": "26-30",
+       "page": 3,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 400,
+         "m": 2.23,
+         "sd": 1.06,
+         "cohens_d": -0.2
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.72,
+         "n": 836,
+         "m": 2.43,
+         "sd": 0.93
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.8,
+         "n": 398,
+         "m": 3.67,
+         "sd": 1.14,
+         "cohens_d": 0.4
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 837,
+         "m": 3.22,
+         "sd": 1.16
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 396,
+         "m": 3.38,
+         "sd": 0.98,
+         "cohens_d": 0.85
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 831,
+         "m": 2.58,
+         "sd": 0.9
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 388,
+         "m": 3.09,
+         "sd": 0.79,
+         "cohens_d": 0.45
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 816,
+         "m": 2.74,
+         "sd": 0.76
+        }
+       ]
+      },
+      {
+       "label": "31-35",
+       "page": 3,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.78,
+         "n": 224,
+         "m": 2.45,
+         "sd": 1.04,
+         "cohens_d": -0.01
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.7,
+         "n": 358,
+         "m": 2.46,
+         "sd": 0.95
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.78,
+         "n": 224,
+         "m": 3.48,
+         "sd": 1.17,
+         "cohens_d": 0.29
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 359,
+         "m": 3.14,
+         "sd": 1.22
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.83,
+         "n": 225,
+         "m": 3.43,
+         "sd": 1.01,
+         "cohens_d": 0.98
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 354,
+         "m": 2.49,
+         "sd": 0.89
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.82,
+         "n": 220,
+         "m": 3.13,
+         "sd": 0.82,
+         "cohens_d": 0.52
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.83,
+         "n": 348,
+         "m": 2.71,
+         "sd": 0.8
+        }
+       ]
+      },
+      {
+       "label": "36-40",
+       "page": 3,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.76,
+         "n": 173,
+         "m": 2.57,
+         "sd": 1.07,
+         "cohens_d": 0.17
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.7,
+         "n": 263,
+         "m": 2.4,
+         "sd": 0.93
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.74,
+         "n": 168,
+         "m": 3.55,
+         "sd": 1.11,
+         "cohens_d": 0.72
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 262,
+         "m": 2.72,
+         "sd": 1.21
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 167,
+         "m": 3.43,
+         "sd": 1.03,
+         "cohens_d": 1.08
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.79,
+         "n": 258,
+         "m": 2.4,
+         "sd": 0.87
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 165,
+         "m": 3.2,
+         "sd": 0.81,
+         "cohens_d": 0.88
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 254,
+         "m": 2.5,
+         "sd": 0.78
+        }
+       ]
+      },
+      {
+       "label": "41-45",
+       "page": 4,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.72,
+         "n": 139,
+         "m": 2.67,
+         "sd": 1.04,
+         "cohens_d": 0.44
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.63,
+         "n": 207,
+         "m": 2.25,
+         "sd": 0.86
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.85,
+         "n": 141,
+         "m": 3.57,
+         "sd": 1.19,
+         "cohens_d": 0.76
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.8,
+         "n": 205,
+         "m": 2.67,
+         "sd": 1.17
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 140,
+         "m": 3.23,
+         "sd": 0.95,
+         "cohens_d": 1.05
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.78,
+         "n": 203,
+         "m": 2.3,
+         "sd": 0.83
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.84,
+         "n": 138,
+         "m": 3.16,
+         "sd": 0.84,
+         "cohens_d": 0.93
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.8,
+         "n": 197,
+         "m": 2.43,
+         "sd": 0.73
+        }
+       ]
+      },
+      {
+       "label": ">45",
+       "page": 4,
+       "rows": [
+        {
+         "scale": "behavior",
+         "sex": "male",
+         "alpha": 0.7,
+         "n": 154,
+         "m": 2.7,
+         "sd": 1.01,
+         "cohens_d": 0.23
+        },
+        {
+         "scale": "behavior",
+         "sex": "female",
+         "alpha": 0.63,
+         "n": 176,
+         "m": 2.48,
+         "sd": 0.93
+        },
+        {
+         "scale": "attitude",
+         "sex": "male",
+         "alpha": 0.75,
+         "n": 152,
+         "m": 3.48,
+         "sd": 1.09,
+         "cohens_d": 0.63
+        },
+        {
+         "scale": "attitude",
+         "sex": "female",
+         "alpha": 0.8,
+         "n": 175,
+         "m": 2.79,
+         "sd": 1.11
+        },
+        {
+         "scale": "desire",
+         "sex": "male",
+         "alpha": 0.83,
+         "n": 153,
+         "m": 3.15,
+         "sd": 0.99,
+         "cohens_d": 1.02
+        },
+        {
+         "scale": "desire",
+         "sex": "female",
+         "alpha": 0.81,
+         "n": 173,
+         "m": 2.25,
+         "sd": 0.77
+        },
+        {
+         "scale": "global",
+         "sex": "male",
+         "alpha": 0.81,
+         "n": 152,
+         "m": 3.11,
+         "sd": 0.79,
+         "cohens_d": 0.77
+        },
+        {
+         "scale": "global",
+         "sex": "female",
+         "alpha": 0.82,
+         "n": 172,
+         "m": 2.52,
+         "sd": 0.74
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "use": {
+  "status": "proposed",
+  "basis": "docs/modules/insights.md 11.4; docs/modules/soi-r.md Norms. Chosen by the project, not published; the owner may change any of it.",
+  "table": {
+   "9-point": "Separated by age in years",
+   "5-point": "Separated by age in years (only self-reported heterosexual participants)"
+  },
+  "age_bounds": {
+   "9-point": {
+    "18-20": [
+     18,
+     20
+    ],
+    "21-25": [
+     21,
+     25
+    ],
+    "26-30": [
+     26,
+     30
+    ],
+    "31-35": [
+     31,
+     35
+    ],
+    "36-40": [
+     36,
+     40
+    ],
+    ">40": [
+     41,
+     50
+    ]
+   },
+   "5-point": {
+    "18-20": [
+     18,
+     20
+    ],
+    "21-25": [
+     21,
+     25
+    ],
+    "26-30": [
+     26,
+     30
+    ],
+    "31-35": [
+     31,
+     35
+    ],
+    "36-40": [
+     36,
+     40
+    ],
+    "41-45": [
+     41,
+     45
+    ],
+    ">45": [
+     46,
+     null
+    ]
+   }
+  },
+  "age_bounds_basis": "The labels as printed, in whole years. '>40' (9-point) ends at 50, the sample's stated age range; '>45' (5-point) has no upper end, as the file states none. Below 18, and above 50 on the 9-point version, no group applies."
+ }
+}

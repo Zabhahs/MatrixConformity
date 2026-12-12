@@ -1,30 +1,35 @@
 {
  "raadsr_sr_cut": {
-  "value": 31,
+  "value": null,
+  "value_from": "raadsr.key:CUT:raadsr.social_relatedness",
   "kind": "documented",
   "meaning": "RAADS-R Social Relatedness cut point",
   "basis": "docs/modules/raads-r.md, Subscales: cut point 31 (sensitivity 96.0%, specificity 96.2%)"
  },
  "raadsr_ci_cut": {
-  "value": 15,
+  "value": null,
+  "value_from": "raadsr.key:CUT:raadsr.circumscribed_interests",
   "kind": "documented",
   "meaning": "RAADS-R Circumscribed Interests cut point",
   "basis": "docs/modules/raads-r.md, Subscales: cut point 15 (89.6% / 97.1%)"
  },
  "raadsr_lang_cut": {
-  "value": 4,
+  "value": null,
+  "value_from": "raadsr.key:CUT:raadsr.language",
   "kind": "documented",
   "meaning": "RAADS-R Language cut point",
   "basis": "docs/modules/raads-r.md, Subscales: cut point 4 (88.6% / 91.5%)"
  },
  "raadsr_sm_cut": {
-  "value": 16,
+  "value": null,
+  "value_from": "raadsr.key:CUT:raadsr.sensory_motor",
   "kind": "documented",
   "meaning": "RAADS-R Sensory Motor cut point",
   "basis": "docs/modules/raads-r.md, Subscales: cut point 16 (85.1% / 95.2%)"
  },
  "raadsr_total_cut": {
-  "value": 65,
+  "value": null,
+  "value_from": "raadsr.key:CUT:raadsr.total",
   "kind": "documented",
   "meaning": "RAADS-R total: 65 or greater is consistent with a clinical diagnosis of ASD",
   "basis": "docs/modules/raads-r.md, Published statistics"
@@ -158,14 +163,6 @@
   "meaning": "the inferior mode's score at or below 0.25: a mean item answer of 2 or less on the 1-5 scale",
   "basis": "docs/modules/anima-animus-scorer.md section 5: type = (mean - 1) / 4, range 0-1; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
   "status": "proposed"
- },
- "soir_norm": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "an SOI-R facet compared with the published norms",
-  "defined_by": "SOI-R: the published norms (Penke's norm tables, PDFs on the author's page) are not reproduced in the repository; aggregation is ruled (average, 9-point)",
-  "ref": "docs/index/dimensions.md section 6 item 27",
-  "basis": "docs/modules/soi-r.md, Interpretation"
  },
  "qcae_pt_instability": {
   "value": 3,

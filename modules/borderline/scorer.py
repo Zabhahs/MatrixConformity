@@ -251,7 +251,11 @@ def score_paibor(x, params):
     total = sum(vals.values()) if len(vals) == p["items"] else None
     if isinstance(x, dict) and isinstance(x.get("total"), (int, float)):
         total = x["total"]
+    # Subscale sums (codebook scoring rows), each only when all its items are answered.
+    subscales = {name: (sum(vals[i] for i in idx) if all(i in vals for i in idx) else None)
+                 for name, idx in p.get("subscales", {}).items()}
     return {"features": {i: (v - p["item_min"]) / span for i, v in vals.items()}, "total": total,
+            "subscales": subscales,
             "group": None if total is None else ("high" if total >= p["high_group_total"] else "low")}
 
 
@@ -479,6 +483,10 @@ def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None
             keys["borderline.%s.%s" % (g, name)] = v if name == "pattern.count" else scale(v)
     for i, v in feats.items():
         keys["borderline.features.%d" % i] = scale(v)
+    if pai:  # raw sums in the instrument's own units (0-72 total, 0-18 per subscale); not mapped onto the range
+        keys["borderline.paibor.total"] = pai["total"]
+        for name, v in pai["subscales"].items():
+            keys["borderline.paibor.%s" % name] = v
     keys["borderline.sexual_avoidance"] = scale(sig.get("sexual_avoidance"))
     for fid, f in feeds.items():
         keys["borderline.feeds.%s.state" % fid] = f["state"]
@@ -533,7 +541,8 @@ def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None
         "features": {"source": {str(i): feat_src[i] for i in sorted(feat_src)},
                      "labels": {str(i): feature_labels[str(i)] for i in sorted(feats)},
                      "centrality_group": group,
-                     "paibor_total": (pai or {}).get("total")},
+                     "paibor_total": (pai or {}).get("total"),
+                     "paibor_subscales": (pai or {}).get("subscales")},
         "core_deficits": {k: _r(v) for k, v in deficits.items()},
         "feed_signals": sig,
         "renames_applied": renames or None,

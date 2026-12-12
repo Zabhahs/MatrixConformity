@@ -1157,6 +1157,63 @@
             }
           }
         },
+        "aacs": {
+          "type": "object",
+          "description": "docs/modules/aacs.md, Profile dimensions. The AACS self form, its own module beside the TMF-based anima_animus polarity.",
+          "required": [
+            "observation",
+            "values"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/observation"
+            },
+            "values": {
+              "type": "object",
+              "properties": {
+                "aacs.continuum": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Mean of the six 0-10 answers / 10: 0 extremely masculine, 1 extremely feminine. Computed when at least 5 of 6 are answered."
+                }
+              },
+              "additionalProperties": false
+            },
+            "key_meta": {
+              "type": "object",
+              "description": "Per-key observation metadata, for a key observed separately from the module's main observation (for example an observer rating). Keys are full profile keys.",
+              "additionalProperties": {
+                "$ref": "#/$defs/key_observation"
+              }
+            },
+            "history": {
+              "type": "array",
+              "description": "Earlier observations of this module, oldest first. Each holds the values of that take. The main observation is the latest take.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "observation",
+                  "values"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "observation": {
+                    "$ref": "#/$defs/observation"
+                  },
+                  "values": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "extra": {
+              "type": "object",
+              "description": "Module output that is not a profile key (the responses, missing items, the scale)."
+            }
+          }
+        },
         "borderline": {
           "type": "object",
           "description": "docs/modules/borderline.md, Profile dimensions.",
@@ -1235,6 +1292,10 @@
                 "^borderline\\.features\\.([1-9]|1[0-9]|2[0-4])$": {
                   "type": "number",
                   "description": "Southward & Cheavens feature 1-24, numbered as in the module document. Range open."
+                },
+                "^borderline\\.paibor\\.(total|affective_instability|identity_problems|negative_relationships|self_harm)$": {
+                  "type": "number",
+                  "description": "PAI-BOR raw sums after reversing the RS items: total 0-72, subscales 0-18 (docs/research/pai-bor/source.md section 5)."
                 },
                 "^borderline\\.feeds\\.(pas\\.contact|pas\\.compensation|pas\\.digit_symbol|pas\\.regression|soir\\.behavior|soir\\.desire_behavior_gap|raadsr\\.social_relatedness|raadsr\\.sensory_motor|qcae\\.contagion_vs_perspective|anima_animus\\.projection|anima_animus\\.stage|jyotish\\.dasha|jyotish\\.sade_sati)\\.state$": {
                   "enum": [
@@ -1361,6 +1422,24 @@
                     "manual"
                   ],
                   "description": "The tz database's reading of the local time: ok, ambiguous (repeated hour), nonexistent (skipped hour), or manual offset."
+                },
+                "subject.sex_at_birth": {
+                  "enum": [
+                    "male",
+                    "female",
+                    "intersex",
+                    "unknown"
+                  ],
+                  "description": "Sex at birth, asked once on the About you screen (unknown: prefer not to say). server/examrunner (PUT /api/me/demographics; docs/modules/server.md)"
+                },
+                "subject.gender_identity": {
+                  "enum": [
+                    "man",
+                    "woman",
+                    "non-binary",
+                    "unknown"
+                  ],
+                  "description": "What sex or gender the subject identifies with, asked once on the About you screen (unknown: prefer not to say). server/examrunner (PUT /api/me/demographics; docs/modules/server.md)"
                 }
               }
             },

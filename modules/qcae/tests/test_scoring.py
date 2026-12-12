@@ -72,6 +72,20 @@ class Key(unittest.TestCase):
         for k, r in expected.items():
             self.assertEqual(scoring.RANGES[k], r, k)
 
+    def test_ranges_and_counts_are_read_from_here(self):
+        # docs/audit/data-chain/review.md 12: the insights engine and the resolver's clarity tables read
+        # the QCAE ranges and item counts from this module, not from copies of their own
+        from insights import engine
+        from visualizer.resolver.resolve import load_maps
+        self.assertEqual(scoring.ITEM_COUNT["qcae.cognitive"],
+                         len(scoring.SUBSCALES["qcae.perspective_taking"]) + len(scoring.SUBSCALES["qcae.online_simulation"]))
+        maps, _ = load_maps()
+        for k, n in scoring.ITEM_COUNT.items():
+            self.assertEqual(engine.RANGES[k], scoring.RANGES[k] + (n,), k)
+            self.assertEqual(maps["clarity"]["tables"]["key_ranges"][k], list(scoring.RANGES[k]), k)
+        clar = _json("modules/visualizer/maps/clarity.json")["tables"]["key_ranges"]
+        self.assertFalse([k for k in clar if k.startswith("qcae.") or k.startswith("raadsr.")])
+
     def test_ptarousal_key_matches_instrument_file(self):
         d = _json("modules/instruments/borderline_pas.json")
         items = {int(i["id"].split(".")[1]): i for i in d["items"] if i["block"] == "ptarousal"}
@@ -196,6 +210,9 @@ class Contract(unittest.TestCase):
                 if name.endswith(".json"):
                     with open(os.path.join(REPO, d, name), encoding="utf-8") as f:
                         keys |= set(re.findall(r"qcae\.[a-z_]+", f.read()))
+        # the clarity tables' ranges, which the resolver reads from this scorer when the maps load
+        from visualizer.resolver.resolve import load_maps
+        keys |= {k for k in load_maps()[0]["clarity"]["tables"]["key_ranges"] if k.startswith("qcae.")}
         return keys
 
     def test_consumer_keys_are_emitted(self):

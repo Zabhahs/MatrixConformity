@@ -101,7 +101,10 @@ How the UI applies it:
 ### 2.1 Colour tokens
 
 Light ("day") is the default; dark ("night aqua") is a full alternative. Text tokens are checked
-against WCAG 2.2 on the surfaces they sit on (ratios in brackets).
+against WCAG 2.2 on the surfaces they sit on: white, the glass cards, and the sky itself, where
+headings, captions and hints sit without a card. The brightest glass the text meets is
+`#e9f8ff`; the darkest sky is its top stop, `#bfe9ff`. Ratios in brackets are given as white /
+glass / sky.
 
 | Token | Day | Night | Use |
 |---|---|---|---|
@@ -111,16 +114,18 @@ against WCAG 2.2 on the surfaces they sit on (ratios in brackets).
 | `--sun-200/300/400` | `#fff3c4 #ffe27a #ffc94a` | same | Lens flare, divergence notes |
 | `--coral-500/700` | `#e0573f #a8321f` | same | Danger only |
 | `--bg-top / mid / bottom` | `#bfe9ff #e9f8ff #d9f4d0` | `#031726 #062a3d #06301f` | Page sky-to-grass gradient |
-| `--ink` | `#0c2a3d` (14.9 on white) | `#e9f7ff` (13.7 on `#062a3d`) | Body text |
-| `--ink-2` | `#2b5570` (8.0) | `#b9dcef` (8.9 on `#0b3550`) | Secondary text |
-| `--ink-3` | `#4a6f86` (5.4 on white, 4.95 on `#e9f8ff`) | `#8fbcd4` (7.3) | Captions, hints |
-| `--accent` | `#0b78b2` (4.8) | `#7fe6df` (10.2) | Links, focus ring |
+| `--ink` | `#0c2a3d` (14.9 / 13.7 / 11.5) | `#e9f7ff` (11.7 on `#0b3550`, 16.6 on `#031726`) | Body text |
+| `--ink-2` | `#2b5570` (8.0 / 7.3 / 6.2) | `#b9dcef` (8.9 on `#0b3550`) | Secondary text |
+| `--ink-3` | `#3f6479` (6.3 / 5.8 / 4.9) | `#8fbcd4` (6.3 on `#0b3550`, 8.9 on `#031726`) | Captions, hints. The earlier `#4a6f86` gave 4.2 on the sky |
+| `--accent` | `#086a9f` (5.9 / 5.4 / 4.6) | `#7fe6df` (8.7 on `#0b3550`) | Links. The earlier `#0b78b2` gave 3.8 on the sky |
+| `--field-border` | `#5f7e92` (4.3 on white, 3.9 on glass, 3.3 on sky) | `#5d8fae` (3.7 on `#0b3550`) | The edge of inputs, selects and toggle tracks, and the ring round pips and tube tracks: 3:1 for a control's boundary |
 | `--ok` | `#2d6a17` (6.6) | `#a9e57b` | Complete, positive deltas |
 | `--warn` | `#8f5b00` (5.7) | `#ffe27a` | In progress, attention |
 | `--danger` | `#a8321f` (6.7) | `#ff9a86` | Errors, negative deltas |
 | `--line`, `--line-strong` | `rgba(11,64,95,.14/.28)` | `rgba(170,225,255,.16/.30)` | Hairlines |
 | `--void-zenith / horizon / night` | `#0b1020 #1a2238 #06070b` | same | Viewport only |
 | `--void-ink`, `--void-ink-dim` | `#dfe8ff` (15.4 on zenith), `#9fb0d6` (8.7) | same | HUD text over the viewport |
+| `--hud-chip` | `rgba(6,7,11,.72)` | same | The chip behind HUD text: `--void-ink` on it keeps 8.4:1 even over the palest part of the Eye-moon |
 
 Gloss gradients (buttons, orbs, selected options). Every stop that lies under a white label is
 at least 4.7:1 against white; the bright cap is a separate layer above the letters:
@@ -146,8 +151,6 @@ for Saturn on the scrubber is the same blue-black that lights the soul.
 .glass {
   position: relative; isolation: isolate;
   background: linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.62) 100%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-          backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(255,255,255,.9);               /* bright rim */
   border-radius: 22px;
   box-shadow:
@@ -164,8 +167,14 @@ for Saturn on the scrubber is the same blue-black that lights the soul.
 }
 ```
 
+The frosted blur (`blur(18px) saturate(160%)`) belongs to fixed chrome only: the top bar, tab bar,
+rail, practice bar, sheets and the toast. Cards in scrolling content (`.glass`, `.glass--card`) keep
+the same fill, rim, shadow and highlight without it; over the smooth sky the difference is slight and
+a long page does not carry dozens of blurred layers. The sky itself is painted on a fixed layer
+behind the page, not with `background-attachment: fixed`.
+
 Night: fill `rgba(40,110,150,.52) → rgba(8,44,66,.62)`, rim `rgba(170,230,255,.28)`, band
-`rgba(190,240,255,.18) → 0`, shadows in black. Variants: `.glass.thin` (blur 10px, radius 14px,
+`rgba(190,240,255,.18) → 0`, shadows in black. Variants: `.glass.thin` (radius 14px,
 smaller shadow) for toolbars, side panels and inline cards.
 
 Text on glass is checked against the panel's worst case: the fill is at least 62% white over a
@@ -187,7 +196,7 @@ Numbers use tabular figures in tables and meters (`font-variant-numeric: tabular
 | Token | Weight / size / line | Use |
 |---|---|---|
 | `--t-display` | 300 / clamp(2.2rem … 3rem) / 1.08 | Welcome headline |
-| `--t-h1` | 300 / clamp(1.75rem … 2.125rem) / 1.15 | Screen titles, the exam item stem |
+| `--t-h1` | 300 / clamp(1.75rem … 2.125rem) / 1.15 | Screen titles |
 | `--t-h2` | 600 / 1.375rem / 1.25 | Panel titles |
 | `--t-h3` | 600 / 1.125rem / 1.3 | Card titles |
 | `--t-body` | 400 / 1rem / 1.55 | Body |
@@ -196,8 +205,9 @@ Numbers use tabular figures in tables and meters (`font-variant-numeric: tabular
 | `--t-num` | 300 / 2.25rem / 1 | Large stage names and big words (no scores, section 1.1) |
 
 Large type is light (300), small type is semibold: the airy look comes from big light headings,
-the legibility from heavier small text. Exam stems are set at h1 size in light weight so a single
-question fills the card.
+the legibility from heavier small text. On a phone (under 600px) h1 is set in 400, since 300 is thin
+in daylight on a small screen. Exam stems are set at h1 size in regular weight (400) so a single
+question fills the card. Only the 400 and 600 faces are preloaded.
 
 ### 2.4 Shape, space, elevation
 
@@ -243,7 +253,11 @@ manifest, filled up to the current stage with a pointer at the emergence positio
 
 **Response option** (`.opt`): a 56px pearl pill with a numbered key bubble; selected turns aqua
 gloss with white text. Layouts: four in a row (QCAE), a vertical list (RAADS-R, PASQ a/b), a 9-up
-grid (SOI-R counts and agreement), an auto-fit list (SOI-R frequency labels).
+row of numbered chips for a 1-9 agreement scale where the card is wide enough (up to five points always,
+six or seven from a 344px card, eight or nine from 460px) and a single column in order 1 to 9 where
+it is not, a vertical list (SOI-R partner counts and frequency labels). A scale is never set in
+two columns, and a count band is never a grid of small cells. The key bubble is not shown on touch
+screens, where there is no keyboard to use it.
 
 **Toggle** (`.toggle`): a pill switch with a pearl bead that slides on the bubble ease; on is leaf
 gloss.
@@ -290,11 +304,26 @@ otherwise, never a pictogram borrowed from an operating system.
 
 ### 2.8 Layout
 
-- **Desktop (≥ 980px).** A floating glass top bar (brand, clarity pill, day/night, settings) and a
-  floating glass rail on the left with grouped navigation; content to the right in a 24px gutter.
-- **Phone (< 980px).** The rail becomes a five-orb glass dock fixed at the bottom (Begin, Exams,
-  Soul, Insights, Profile); write-up and settings are reached from Insights, Profile and the top bar.
-  Grids collapse to one column; the viewport turns portrait (4:5).
+Exactly one navigation is visible at any width. Both the static prototype and the live app use
+the same markup: the rail (`.rail`) and a tab bar (`.tabbar`, five `.tab` links with an icon and a
+label: Begin, Exams, Soul, Insights, Profile in the prototype; Birth, Exams, Insights, Soul,
+Profile in the live app).
+
+| Width | Navigation | Layout |
+|---|---|---|
+| 960px and up | The glass rail on the left (248px) with grouped links | Floating glass top bar; content in a 24px gutter |
+| 600 to 959px | The tab bar as a 72px rail on the left, icon over label | One column of content beside it |
+| Under 600px | The tab bar fixed along the bottom edge, five equal tabs, 64px plus the safe area | One column; the top bar holds the brand mark, the clarity pill and the buttons, and the brand name is dropped |
+| Landscape phone (height 500px or less) | The 72px side rail, whatever the width | No sticky top bar; in the live app the question and its answers sit side by side in the runner |
+
+- Content never scrolls sideways at 320px. Grids use `minmax(0, 1fr)` columns, headings wrap,
+  and tables sit in their own scrolling box.
+- The safe-area insets pad the top bar, the tab bar, the toast and the content, so nothing sits
+  under a notch or a home bar. Full-height screens use `100dvh`.
+- The tab bar is hidden while a test runs in the live app (the test has its own bar and Exit)
+  and while signed out. Scroll padding keeps a focused control clear of the fixed bars.
+- On a phone the settings button stays in the top bar; the write-up is opened from Settings and
+  export, as the five tabs have no room for it.
 
 ---
 
@@ -413,7 +442,7 @@ when, how clear the module is in the image (a word), when a retake next counts i
 percentage; the nav shows how many exams are open.
 
 **Not yet available.** Instruments named in the documents whose items are not in the repository:
-AACS (wordings not in hand), PAI-BOR (not administered), SL-TDI (item set not in hand), the stage item bank,
+AACS (the article describes the items but does not print them; project wordings proposed, awaiting the owner), SL-TDI (item set not in hand), the stage item bank,
 PASQ basic and contact levels. They are listed, not hidden, so the profile's empty axes have a
 visible reason.
 
@@ -425,21 +454,24 @@ visible reason.
 person can move between exams. The card: "<exam> · item n of N", answered count, a sky tube for
 this exam, the exam's own heading where it has one (RAADS-R: "Some life experiences and
 personality characteristics that may apply to you"), the item stem in light h1, the response
-scale, Back / Answer later / Next. Keys: digits choose, a/b on PASQ, arrows move.
+scale, Back / Answer later / Next. Keys: digits choose, a/b on PASQ, Left and Right move between
+items while focus is outside the answer group (inside it they are left alone). The line that
+names the keys is not shown on touch screens. When the question changes, focus moves to the
+question, so a screen reader reads it first.
 
 **Response scales per exam** (from `modules/consistency/scales.py`):
 
 | Exam | Scale | Control |
 |---|---|---|
-| QCAE | 1 Strongly disagree · 2 Slightly disagree · 3 Slightly agree · 4 Strongly agree | four options in a row |
+| QCAE | 1 Strongly disagree · 2 Slightly disagree · 3 Slightly agree · 4 Strongly agree | four options in a row; one column under 600px |
 | RAADS-R | True now and when I was young · True only now · True only when I was younger than 16 · Never true | vertical list |
-| SOI-R 1-3 | 0, 1, 2, 3, 4, 5–6, 7–9, 10–19, 20 or more | 9-up grid |
-| SOI-R 4-6 | 1 strongly disagree … 9 strongly agree | 9-up grid with end labels |
-| SOI-R 7-9 | never · very seldom · about once every two or three months · about once a month · about once every two weeks · about once a week · several times per week · nearly every day · at least once a day | labelled list |
+| SOI-R 1-3 | 0, 1, 2, 3, 4, 5–6, 7–9, 10–19, 20 or more | vertical list |
+| SOI-R 4-6 | 1 strongly disagree … 9 strongly agree | numbered chips in one row with end labels where the card is 460px wide or more; otherwise one column, 1 to 9, the ends labelled |
+| SOI-R 7-9 | never · very seldom · about once every two or three months · about once a month · about once every two weeks · about once a week · several times per week · nearly every day · at least once a day | vertical list |
 | PASQ | (a) or (b), each a full sentence | two options |
 | Anima / Animus | sex at birth, sex now, gender identity, orientation (choices); presentation 1 very masculine … 7 very feminine (slider); preferred partner presentation, shown only for homosexual or bisexual orientation | a form, with the routing steps shown live beside it |
 | PAS | ten weighted subtest scores and the test form | a form that reads each subtest on the chart as you type and shows the PAS shape in letters and words (prefilled with PASF worked Case 1, shape EccFucAcc); the Normal Level and deviations are computed but not shown |
-| AACS | 11 points | slider, when the wordings are in hand |
+| AACS | 11 points, ends extremely masculine and extremely feminine, centre equally masculine and feminine | slider, if the owner adopts the proposed AACS-form block (`docs/research/aacs/proposed-form.md`) |
 
 **Asked once.** For an overlap whose decision is `ask_once` (`docs/modules/consistency.md`
 sections 3.4 and 6), the suppressed item still appears in sequence as an **already answered**
@@ -630,33 +662,42 @@ form. **Your data.** Sources and observations, with links to manage them.
 
 ## 5. Accessibility
 
-- **Contrast.** Text tokens meet 4.5:1 on their surfaces (section 2.1); white labels on glossy
-  buttons and selected options sit on gradient stops of at least 4.7:1, and the glossy cap is
-  limited to the top 36% so it stays above the letters. HUD text over the viewport is
-  `#dfe8ff` on a dark translucent chip (at least 8.7:1 against the void). Text set directly on the
-  sky background (screen titles and their eyebrows) uses `--ink-2` or darker: 6.2:1 on the lightest
-  sky stop, where `--ink-3` would give only 4.2:1.
+- **Contrast.** Text tokens meet 4.5:1 on white, on the glass and on the sky (section 2.1); the
+  weakest pair is `--ink-3` on the sky top, 4.9:1. White labels on glossy buttons and selected
+  options sit on gradient stops of at least 4.7:1, and the glossy cap is limited to the top 36% so
+  it stays above the letters. HUD text over the viewport is `#dfe8ff` on a dark translucent chip
+  (8.4:1 even over the palest part of the Eye-moon, 15 against the bare void). The edges of
+  inputs, selects and toggle tracks, and the rings round pips and tube tracks, are
+  `--field-border`, at least 3:1 on white and glass. The Sade Sati band on the timeline is a solid
+  `#2e3a7a` and `#3a4890` stripe under white text. Nothing is set smaller than 12px.
 - **Focus.** A two-ring focus indicator, 3px of the surface colour inside 3px of `--accent`,
   on every interactive element (`:focus-visible`), following the element's radius (pill on
-  pills, circle on snapshot bubbles). Headings that receive focus on route change show none.
-- **Structure.** Landmarks (banner, navigation, main), a skip link, one h1 per screen, focus moved
-  to the screen's h1 on navigation, `aria-current="page"` on the active nav item, radio groups for
+  pills, circle on snapshot bubbles) and on inputs as well as buttons. Headings that receive focus
+  on route change show none.
+- **Structure.** Landmarks (banner, one navigation, main), a skip link, one h1 per screen, focus moved
+  to the screen's h1 on every navigation (the prototype and the live app alike, on first load too),
+  the page title set to the heading, the scroll reset to the top, `aria-current="page"` on the active nav item, radio groups for
   answer options, `role="slider"` with `aria-valuetext` on the timeline, `aria-live` on the
   explanation and the toast. The canvas has a label and every part of it is reachable through the
   channel list, so nothing depends on pointing at the image.
-- **Keyboard.** Exam runner: digits, a/b, arrows. Timeline: arrows, Shift+arrows, Home, End.
-  Drop zones: Enter / Space.
+- **Keyboard.** Exam runner: digits, a/b, Left and Right between items (only while focus is outside
+  the answer group). Timeline: arrows, Shift+arrows, Home, End. Drop zones: Enter / Space.
 - **Reduced motion** (`prefers-reduced-motion` or the setting): no ambient bubbles, no ripples,
   no screen-entry animation, no auto-advance in the runner; the soul runs at a fifth of its speed
-  (the 2D view also without pushes or twinkle) and can be paused.
+  (the 2D view also without pushes or twinkle) and can be paused. Under reduced motion the soul
+  mounts paused on a still frame and Play starts it. It also stops drawing while it is off the
+  screen or the page is hidden, and a lost WebGL context shows the still with a way to redraw.
+- **Ambient motion** also stops when the page is hidden, and on a touch screen the bubbles run one
+  cycle and rest; the WebGL soul is capped at 30 frames a second on a touch screen.
 - **Reduced transparency** (`prefers-reduced-transparency` or the setting): glass becomes solid
   `#f4fbff` / `#0b3550`, no backdrop blur, no ambient layer, no reflections.
 - **Forced colours.** Glass, buttons, options and orbs fall back to system colours with a
   border; decorative caps are removed.
-- **Target size.** Controls are at least 44 × 44px (36px for small buttons, which always have
-  spacing around them).
+- **Target size.** Controls are at least 44 × 44px; small buttons are 36px on a mouse and 44px on a
+  touch screen; answer options in a list are 48px or more. Nothing a person must press is under
+  24 × 24px (timeline snapshots are 24px, the insight check circles 24px).
 - **Text size.** The layout holds from 87.5% to 125% text and at 200% browser zoom (the phone
-  layout takes over).
+  layout takes over). No screen scrolls sideways at 320px, in either orientation.
 
 ---
 
@@ -677,8 +718,8 @@ would read as settled.
   prototype's quoted-word, active-day and inferred-date counts are illustrative.
 - **Overlap decisions**: every overlap in the registry is `undecided`; the prototype treats
   QCAE 7 / RAADS-R 68 as `ask_once` and the rest as `ask_both` to show both behaviours.
-- **Missing instruments**: AACS wordings and sign convention, SL-TDI, the anima/animus stage item
-  bank, PAI-BOR wordings, PASQ basic and contact levels, and the PASQ scoring key.
+- **Missing instruments**: AACS verbatim wordings and point numbers (project wordings proposed), SL-TDI, the anima/animus stage item
+  bank, PASQ basic and contact levels, and the PASQ scoring key.
 - **Snapshot history**: only the latest total (0.755) and the Jyotish-only total (0.089) are
   worked in the documents; the totals at earlier snapshots on the scrubber (and so the stage
   shown for each, and the "up from shake off" change) are placeholders.

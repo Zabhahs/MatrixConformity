@@ -325,7 +325,16 @@
    "subscale": null,
    "time_frame": "at the time of answering",
    "scored": false,
-   "label": "Age"
+   "label": "Age",
+   "profile_fill": {
+    "key": "subject.birth.date",
+    "answer": false,
+    "note": "derived from jyotish.birth_date (ask-once overlap)",
+    "from": {
+     "exam": "jyotish",
+     "item": "birth_date"
+    }
+   }
   },
   {
    "id": "cover.gender",
@@ -344,7 +353,16 @@
    "subscale": null,
    "time_frame": "at the time of answering",
    "scored": false,
-   "label": "Gender"
+   "label": "Gender",
+   "profile_fill": {
+    "key": "subject.gender_identity",
+    "answer": false,
+    "note": "derived from anima_animus.gender_identity (ask-once overlap)",
+    "from": {
+     "exam": "anima_animus",
+     "item": "gender_identity"
+    }
+   }
   },
   {
    "id": "cover.marital_status",

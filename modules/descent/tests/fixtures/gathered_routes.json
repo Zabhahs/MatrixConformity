@@ -2701,6 +2701,22 @@
      10
     ]
    ],
+   "subject.gender_identity": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.sex_at_birth": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
    "symbol.active": [
     "letters",
     null
@@ -3714,6 +3730,8 @@
    "soir.behavior": 3.33,
    "soir.desire": 4.33,
    "soir.global": 4.44,
+   "subject.gender_identity": "man",
+   "subject.sex_at_birth": "male",
    "symbol.active": [
     {
      "id": "prima_materia",

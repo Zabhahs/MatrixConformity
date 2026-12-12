@@ -120,8 +120,13 @@ negative face is showing.
 
 **Instrument:** the TMF, 6 items, 7-point, 1 very masculine … 7 very feminine (Kachel et al. 2016;
 `docs/instruments/jungian.md`), self-rated, plus the drafted 6-item observer form. Not the AACS.
-- The AACS (Chow & Jeffery 2018), 6 items on an 11-point scale (.964), is not adopted; it stays
-  a convergent target if the paper is obtained. Decisions council §3 (`docs/audit/decisions-council/`).
+- The AACS (Chow & Jeffery 2018), 6 items on an 11-point scale (.964), is not adopted. Decisions
+  council §3 (`docs/audit/decisions-council/`). The article is now in hand
+  (`docs/research/aacs/paper.md`): it describes the six items (where the rater thinks P should be,
+  where P would place themself, how P looks, feels, what P does, P's interests), the continuum's
+  ends and centre and the loadings, but not the verbatim wordings or the numbers on the 11 points.
+  `docs/instruments/jungian.md` 1.6 compares it with the TMF; whether to keep the TMF in the AACS
+  slots with its CC BY attribution, add an AACS-form block, or both, is open (`TODO.md` §3).
 - Normalised `(mean − 1) / 6`, feminine high (`polarity_range` [1, 7], `polarity_feminine_high`).
 - Neutral band (proposed): raw mean 3.5-4.5 (0.417-0.583 normalised), parameter
   `anima_animus.polarity.neutral_band_raw`; it affects the compliance read and the write-up only.

@@ -78,6 +78,16 @@ def integrity(t):
     for f in t["findings"]:
         if not (f.get("item") and f.get("verdict") and f.get("evidence")): err.append(f"finding incomplete: {f.get('item')}")
     r = t.get("ruling", {})
+    # the module list and the graph agree: every namespace a sefirah holds has a graph node there
+    # (its id, or a node's "namespace"), so a module registered at a station is drawn (data-chain review 13)
+    for name, s in r.get("namespace_stations", {}).items():
+        if s not in ids or s == "malkhut":  # Malkhut's namespaces are the outputs' own records
+            continue
+        held = [n for n in nodes.values() if n["id"] == name or n.get("namespace") == name]
+        if not held:
+            err.append(f"namespace {name} ({s}) has no graph node")
+        elif not any(n["station"] == s for n in held):
+            err.append(f"namespace {name}: graph node at {held[0]['station']}, ruling.namespace_stations says {s}")
     if len(r.get("placements", [])) != 13: err.append("ruling.placements: expected 13 rows")
     if r.get("malkhut_inlet", {}).get("station") != "yesod": err.append("ruling.malkhut_inlet is not Yesod")
     return err

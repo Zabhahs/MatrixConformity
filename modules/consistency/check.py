@@ -57,6 +57,8 @@ def load_responses(raw):
                 continue
             if isinstance(v, dict) and "answer" in v:
                 rec = {"answer": v["answer"], "at": v.get("at", default_at), "derived": bool(v.get("derived"))}
+                if v.get("profile"):  # given once in the profile, not in this session: derives, is not counted
+                    rec["profile"] = True
                 b16 = parse_yes_no(v.get(SPLIT_PART_B["key"]))
                 if b16 is not None:
                     rec[SPLIT_PART_B["key"]] = b16
@@ -74,6 +76,8 @@ def dump_responses(answers):
         r = {"answer": rec["answer"], "at": rec["at"]}
         if SPLIT_PART_B["key"] in rec:
             r[SPLIT_PART_B["key"]] = rec[SPLIT_PART_B["key"]]
+        if rec.get("profile"):
+            r["profile"] = True
         if rec.get("derived"):
             r["derived"] = True
             r["derived_from"] = rec["derived_from"]
@@ -177,6 +181,8 @@ class Checker:
             self.answers[(m["exam"], m["item"])] = {
                 "answer": ans, "at": srec["at"], "derived": True,
                 "derived_from": {"exam": s["exam"], "item": s["item"]}, "overlap": o["id"]}
+            if srec.get("profile"):  # derived from a profile answer alone: not an exam the session took
+                self.answers[(m["exam"], m["item"])]["profile"] = True
             src_info = {"exam": s["exam"], "item": s["item"], "answer": srec["answer"]}
             if SPLIT_PART_B["key"] in srec:
                 src_info[SPLIT_PART_B["key"]] = srec[SPLIT_PART_B["key"]]
@@ -410,7 +416,7 @@ def run(registry, raw_responses, now=None):
         if o.get("decision") == "ask_once" and o.get("status") != "dropped":
             asked_once += ck.derive(o, registry.ask_once_effects(o))
     comparisons, skipped = [], []
-    present = {e for e, _ in answers}
+    present = {e for (e, _), r in answers.items() if not r.get("profile")}
     for o in registry.overlaps:
         if o.get("status") == "dropped" or not {m["exam"] for m in o["members"]} <= present:
             continue
@@ -432,7 +438,7 @@ def run(registry, raw_responses, now=None):
     observation = {"instrument": "consistency", "instrument_version": VERSION, "observed_at": ck.now,
                    "confidence": round(len(comparisons) / eligible, config.DECIMALS) if eligible else 0.0,
                    "retake_count": 0, "rater": "computed", "source": "computed",
-                   "items_answered": sum(1 for r in answers.values() if not r.get("derived")),
+                   "items_answered": sum(1 for r in answers.values() if not r.get("derived") and not r.get("profile")),
                    "items_total": sum(1 for e, _ in registry.order if e in exams_seen)}
     return {"observation": observation, "values": values,
             "extra": {"comparisons": comparisons, "skipped": skipped,
@@ -456,6 +462,46 @@ def scores(comparisons, registry):
         w = sum(c["weight"] for c in cs)
         v[f"consistency.score.{e}"] = round(1 - sum(c["weight"] * c["magnitude"] for c in cs) / w, config.DECIMALS)
     return v
+
+
+def combine(results, registry=None):
+    """The subject's current consistency from the checks of their sessions, oldest first.
+
+    Each check sees one session. An overlap's current comparison is the one from the latest check that
+    compared it, so a later session supersedes a score or a divergence only for what it compared itself;
+    its divergence entry (with any explanation given for it) comes from that same check. The ask-once
+    derivations are the latest per item. The scores are computed again over those comparisons. The
+    observation and `extra` are the latest check's (the session that produced this reading), except
+    `extra.comparisons`, the combined comparisons, and `extra.sources`, naming the check each overlap was
+    read from (its observation_id, else its position in `results`).
+    -> a result in the format of run()."""
+    if not results:
+        raise ValueError("no consistency results to combine")
+    comps, divs, derived, src = {}, {}, {}, {}
+    for n, r in enumerate(results):
+        ex = r.get("extra") or {}
+        own = {d["id"]: d for d in r["values"].get("consistency.divergences") or []}
+        for c in ex.get("comparisons") or []:
+            comps[c["id"]] = c
+            src[c["id"]] = (r.get("observation") or {}).get("observation_id") or n
+            divs.pop(c["id"], None)
+            if c["flagged"] and c["id"] in own:
+                divs[c["id"]] = own[c["id"]]
+        for a in r["values"].get("consistency.asked_once") or []:
+            derived[(a.get("exam"), a.get("item"))] = a
+    comparisons = list(comps.values())
+    last = results[-1]
+    values = scores(comparisons, registry)
+    flagged = sorted([c for c in comparisons if c["flagged"] and c["id"] in divs],
+                     key=lambda c: -c["magnitude"] * c["weight"])
+    dl = [divs[c["id"]] for c in flagged]
+    values.update({"consistency.divergences": dl, "consistency.count": len(dl),
+                   "consistency.unexplained": sum(1 for d in dl if not d.get("explanation")),
+                   "consistency.asked_once": list(derived.values()), "consistency.compared": len(comparisons)})
+    extra = copy.deepcopy(last.get("extra") or {})
+    extra["comparisons"] = copy.deepcopy(comparisons)  # the comparisons the scores above are computed from
+    extra["sources"] = src
+    return {"observation": copy.deepcopy(last["observation"]), "values": values, "extra": extra}
 
 
 @mclog.traced("consistency.explain", arg=None, inp=lambda a, k: {"overlap": a[1] if len(a) > 1 else k.get("overlap_id")})

@@ -8,6 +8,7 @@ from .config import Config
 from .scoring import FIGURES, MODES, OBS, TMF
 
 NS = "anima_animus."
+OTHER_MODULES = ("aacs",)  # exams scored by another module (modules/aacs), skipped in the exam form
 INSTRUMENT = "anima_animus (TMF self, TMF observer form, Jungian stage bank, Jungian type modes)"
 ROUND = 6
 
@@ -34,13 +35,13 @@ def _answer(v):
 
 def from_exam_form(raw):
     """The responses format of modules/consistency (exam -> item -> answer) to this module's
-    input document. Exams: `anima_animus` (routing inputs), `aacs` (items 1-6 = tmf_1..6, the
-    one-to-one mapping of docs/instruments/jungian.md 1.2), any exam whose items are Jungian
-    item ids (self form), and observer exams whose items are aa_pol_obs_1..6 (one per exam).
+    input document. Exams: `anima_animus` (routing inputs), any exam whose items are Jungian
+    item ids (self form: tmf_1..6, the stage and type items), and observer exams whose items are
+    aa_pol_obs_1..6 (one per exam). The AACS is its own module (modules/aacs).
     Exam-level `_at` / `_meta.at` give the timestamps."""
     doc = {"inputs": {}, "responses": {}, "observers": []}
     for exam, block in raw.items():
-        if exam.startswith("_") or not isinstance(block, dict):
+        if exam.startswith("_") or not isinstance(block, dict) or exam in OTHER_MODULES:
             continue
         meta = block.get("_meta", {})
         at = block.get("_at") or meta.get("at") or meta.get("observed_at")
@@ -53,7 +54,7 @@ def from_exam_form(raw):
                                      "answers": items})
         else:
             for k, v in items.items():
-                doc["responses"]["tmf_" + k if exam == "aacs" else k] = v
+                doc["responses"][k] = v
             if at and not doc.get("observed_at"):
                 doc["observed_at"] = at
         for k in ("source", "retake_count", "observation_id", "subject_id"):

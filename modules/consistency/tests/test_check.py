@@ -317,3 +317,58 @@ class Observation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProfileAnswers(unittest.TestCase):
+    """Answers given once in the profile (marked "profile") derive, but do not make their exam present."""
+
+    def test_profile_answers_are_not_counted(self):
+        base = {"qcae": {str(n): 3 for n in range(1, 32)}}
+        plain_res = check.run(registry(), base, NOW)
+        withp = copy.deepcopy(base)
+        withp["anima_animus"] = {"gender_identity": {"answer": "woman", "profile": True}}
+        withp["jyotish"] = {"birth_date": {"answer": "1995-03-01", "profile": True}}
+        res = check.run(registry(), withp, NOW)
+        for k in ("confidence", "items_answered", "items_total"):
+            self.assertEqual(res["observation"][k], plain_res["observation"][k], k)
+        self.assertEqual(len(res["extra"]["skipped"]), len(plain_res["extra"]["skipped"]))
+        self.assertTrue(res["extra"]["filled_responses"]["jyotish"]["birth_date"]["profile"])
+
+    def test_profile_answers_still_derive(self):
+        res = check.run(registry(), {"raadsr": {"1": "never"},
+                                     "anima_animus": {"gender_identity": {"answer": "woman", "profile": True}},
+                                     "jyotish": {"birth_date": {"answer": "1995-03-01", "profile": True}}}, NOW)
+        got = asked(res)
+        self.assertIn(("raadsr", "cover.gender"), got)
+        self.assertIn(("raadsr", "cover.age"), got)
+
+
+class Combine(unittest.TestCase):
+    """The subject's consistency from several sessions' checks (data-chain review 2): a later session
+    supersedes only what it compared; an explanation stays with its session's divergence."""
+
+    def test_a_later_session_supersedes_only_what_it_compared(self):
+        g = [group("qcae14-18"), group("qcae30-31")]
+        a = check.run(registry(overlaps=g), {"qcae": {"14": 4, "18": 1, "30": 3, "31": 3}}, NOW)
+        b = check.run(registry(overlaps=g), {"qcae": {"30": 4, "31": 1}}, "2026-12-06T00:00:00+00:00")
+        a = check.explain(a, "qcae14-18", "It depends on the day.")
+        c = check.combine([a, b])
+        self.assertEqual({x["id"] for x in c["extra"]["comparisons"]}, {"qcae14-18", "qcae30-31"})
+        divs = {d["id"]: d for d in c["values"]["consistency.divergences"]}
+        self.assertEqual(set(divs), {"qcae14-18", "qcae30-31"})  # a's divergence is not hidden by b
+        self.assertEqual(divs["qcae14-18"]["explanation"], "It depends on the day.")
+        self.assertEqual(c["values"]["consistency.unexplained"], 1)
+        self.assertEqual(c["observation"], b["observation"])
+        self.assertEqual(c["values"]["consistency.compared"], 2)
+        whole = check.scores([comp(a, "qcae14-18"), comp(b, "qcae30-31")], None)
+        self.assertEqual(c["values"]["consistency.score.qcae"], whole["consistency.score.qcae"])
+        # a later check that compares the same overlap again and agrees removes the divergence
+        d = check.run(registry(overlaps=g), {"qcae": {"14": 3, "18": 3}}, "2026-12-07T00:00:00+00:00")
+        e = check.combine([a, b, d])
+        self.assertEqual({x["id"] for x in e["values"]["consistency.divergences"]}, {"qcae30-31"})
+
+    def test_one_session_combines_to_itself(self):
+        a = run({"qcae": {"14": 4, "18": 1}}, overlaps=[group("qcae14-18")])
+        c = check.combine([a])
+        for k in ("consistency.score.qcae", "consistency.score.total", "consistency.severity", "consistency.count"):
+            self.assertEqual(c["values"][k], a["values"][k], k)

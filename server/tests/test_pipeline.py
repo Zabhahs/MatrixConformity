@@ -8,7 +8,7 @@ from tests import helpers as H
 from tests.test_e2e import pick
 from examrunner.app import App
 
-ALL = ["anima_animus", "type_modes", "qcae", "raadsr", "soir", "pasq", "pasqb", "pas_wechsler", "borderline_pas"]
+ALL = ["anima_animus", "type_modes", "qcae", "raadsr", "soir", "pasq", "pasqb", "pas_wechsler", "borderline_pas", "aacs"]
 
 
 class Battery(unittest.TestCase):
@@ -48,14 +48,22 @@ class Battery(unittest.TestCase):
     def test_all_exams_scored(self):
         sid, seen, fin = self.run_session(ALL)
         self.assertEqual(fin["not_scored"], {})
-        for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "borderline"):
+        for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "borderline", "aacs"):
             self.assertIn(m, fin["scored_modules"])
+        # an account with no demographics yet: the routing form asks them in the session
+        items = [(q["exam"], q["item"]) for q in seen]
+        for it in ("sex_at_birth", "sex_now", "gender_identity"):
+            self.assertIn(("anima_animus", it), items)
+        # the AACS is asked whole, beside the TMF (two separate readings)
+        self.assertEqual([i for e, i in items if e == "aacs"], ["1", "2", "3", "4", "5", "6"])
+        self.assertTrue(any(i.startswith("tmf_") for e, i in items if e == "anima_animus"))
         # ask-once: the RAADS-R cover gender is answered by the routing form's gender identity
         self.assertNotIn(("raadsr", "cover.gender"), [(q["exam"], q["item"]) for q in seen])
         st, ex = self.call("GET", "/api/me/export")
         mods = ex["profile"]["modules"]
-        for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "borderline", "consistency"):
+        for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "borderline", "consistency", "aacs"):
             self.assertIn(m, mods)
+        self.assertIn("aacs.continuum", mods["aacs"]["values"])
         answers = {(a["exam"], a["item"]): a for a in ex["exam_sessions"][0]["answers"]}
         self.assertEqual(answers[("raadsr", "cover.gender")]["via"], "anima_animus.gender_identity")
         # observer items are not put to the subject
@@ -77,6 +85,40 @@ class Battery(unittest.TestCase):
         self.assertIn("ending your life", wu["_text"])
         for word in ("988", "Samaritans", "helpline", "hotline"):
             self.assertNotIn(word, wu["_text"])
+
+    def test_paibor_taken_scored_into_profile(self):
+        """The PAI-BOR exam is listed, taken, never scored on screen, and fills all 24 features, the total
+        and the subscales in the profile; a later re-score keeps them (earlier answers)."""
+        st, ex = self.call("GET", "/api/exams")
+        pai = next(x for x in ex["exams"] if x["id"] == "paibor")
+        self.assertEqual((pai["items"], pai["module"]), (24, "borderline"))
+        raw = lambda item: int(item) % 4
+        sid, seen, fin = self.run_session(["paibor"], lambda q, n: raw(q["item"]))
+        self.assertEqual([q["item"] for q in seen], [str(n) for n in range(1, 25)])
+        self.assertEqual(seen[0]["text"], "My mood can shift quite suddenly.")
+        self.assertEqual([o["label"] for o in seen[0]["response"]["options"]],
+                         ["False, Not at all true", "Slightly true", "Mainly true", "Very true"])
+        for q in seen:
+            self.assertFalse({"score", "total", "values"} & set(q), q)
+        self.assertEqual(fin["not_scored"], {})
+        self.assertIn("borderline", fin["scored_modules"])
+        rs = {7, 12, 14, 19, 20, 24}
+        scored = {n: (3 - raw(n) if n in rs else raw(n)) for n in range(1, 25)}
+        st, ex = self.call("GET", "/api/me/export")
+        v = ex["profile"]["modules"]["borderline"]["values"]
+        for n in range(1, 25):
+            self.assertAlmostEqual(v["borderline.features.%d" % n], round(scored[n] / 3, 4), places=4)
+        self.assertEqual(v["borderline.paibor.total"], sum(scored.values()))
+        self.assertEqual(v["borderline.paibor.self_harm"], sum(scored[i] for i in (13, 17, 21, 22, 23, 24)))
+        self.assertIsNotNone(v.get("borderline.coordinate"))
+        # A later session with another exam re-scores the borderline module; the PAI-BOR take is kept.
+        sid2, _, fin2 = self.run_session(["soir"])
+        self.assertIn("borderline", fin2["scored_modules"])
+        st, ex = self.call("GET", "/api/me/export")
+        self.assertEqual(ex["profile"]["modules"]["borderline"]["observation"]["observation_id"], "borderline-" + sid2)
+        v2 = ex["profile"]["modules"]["borderline"]["values"]
+        self.assertEqual(v2["borderline.paibor.total"], sum(scored.values()))
+        self.assertEqual(v2["borderline.features.24"], v["borderline.features.24"])
 
     def test_divergence_follow_up_and_explanation(self):
         # contradictory answers on items the registry compares

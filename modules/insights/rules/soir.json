@@ -123,96 +123,28 @@
   "basis": "docs/modules/soi-r.md items 1-6; sign comparison only"
  },
  {
-  "id": "SOIR-BEHAVIOR-NORM",
-  "title": "SOI-R Behavior against the published norms",
+  "id": "SOIR-NORM-POSITION",
+  "title": "Where your SOI-R facets sit among your peers",
   "group": "relationship",
   "modules": [
    "soir"
   ],
   "requires": [
-   "soir.behavior"
-  ],
-  "when": "soir_frac(soir.behavior) >= T.soir_norm",
-  "when_text": "Behavior above the norm (norms not reproduced)",
-  "strength": "soir_frac(soir.behavior)",
-  "says": "Your SOI-R Behavior lies above the published norm for your form and sample.",
-  "do": [
-   "Read the facet against the norm table for your sex and age group.",
-   "Compare with Desire and Attitude before acting on it."
-  ],
-  "symbols": [
-   "green_lion"
-  ],
-  "status": "proposed",
-  "basis": "docs/modules/soi-r.md Interpretation (norms as PDFs on the author's page)"
- },
- {
-  "id": "SOIR-ATTITUDE-NORM",
-  "title": "SOI-R Attitude against the published norms",
-  "group": "relationship",
-  "modules": [
-   "soir"
-  ],
-  "requires": [
-   "soir.attitude"
-  ],
-  "when": "soir_frac(soir.attitude) >= T.soir_norm",
-  "when_text": "Attitude above the norm (norms not reproduced)",
-  "strength": "soir_frac(soir.attitude)",
-  "says": "Your SOI-R Attitude lies above the published norm for your form and sample.",
-  "do": [
-   "Read the facet against the norm table for your sex and age group.",
-   "Compare with Behavior and Desire before acting on it."
-  ],
-  "symbols": [],
-  "status": "proposed",
-  "basis": "docs/modules/soi-r.md Interpretation"
- },
- {
-  "id": "SOIR-DESIRE-NORM",
-  "title": "SOI-R Desire against the published norms",
-  "group": "relationship",
-  "modules": [
-   "soir"
-  ],
-  "requires": [
+   "soir.behavior",
+   "soir.attitude",
    "soir.desire"
   ],
-  "when": "soir_frac(soir.desire) >= T.soir_norm",
-  "when_text": "Desire above the norm (norms not reproduced)",
-  "strength": "soir_frac(soir.desire)",
-  "says": "Your SOI-R Desire lies above the published norm for your form and sample.",
+  "when": "true",
+  "when_text": "always: a position against the published norms, with no cut-off",
+  "strength": "clamp(soir_norm_gap(), 0, 1) * 0.8 + 0.2",
+  "says": "Read against the author's published norms for {=soir_norm_group()}, your SOI-R {=soir_norm_far()} sits furthest from the group, {=soir_norm_side()} its mean.",
   "do": [
-   "Read the facet against the norm table for your sex and age group.",
-   "Compare with Behavior and Attitude before acting on it."
-  ],
-  "symbols": [
-   "sulphur"
-  ],
-  "status": "proposed",
-  "basis": "docs/modules/soi-r.md Interpretation"
- },
- {
-  "id": "SOIR-GLOBAL-NORM",
-  "title": "Global sociosexuality against the published norms",
-  "group": "relationship",
-  "modules": [
-   "soir"
-  ],
-  "requires": [
-   "soir.global"
-  ],
-  "when": "soir_frac(soir.global) >= T.soir_norm",
-  "when_text": "Global above the norm (norms not reproduced)",
-  "strength": "soir_frac(soir.global)",
-  "says": "Your global SOI-R lies above the published norm for your form and sample.",
-  "do": [
-   "Read the three facets before the global score; the author built the SOI-R to separate them.",
-   "Read the global score against the norm table for your sex and age group."
+   "Read that facet beside the other two before acting on it.",
+   "Ask whether the place it holds among your peers is the one you want."
   ],
   "symbols": [],
   "status": "proposed",
-  "basis": "docs/modules/soi-r.md Interpretation"
+  "basis": "docs/modules/soi-r.md Norms; modules/soir/norms.json (the author's norm tables by sex and age group); a position with no cut-off (docs/VISION.md eleventh statement; docs/audit/instrument-council/resolution.md A)"
  },
  {
   "id": "SOIR-RECORD-SCORING",

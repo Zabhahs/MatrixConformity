@@ -24,6 +24,8 @@ NOT_OUTPUT = {"anima_animus.anima.stage", "anima_animus.animus.stage", "anima_an
               "anima_animus.stage", "anima_animus.confidence", "anima_animus.consistency",
               "anima_animus.coverage", "anima_animus.retakes",
               "anima_animus.K", "anima_animus.Q"}  # app.js: fidelity parts FID.anima_animus.K / .Q
+# Emitted as the record of what this take was scored with; downstream reads subject.* instead.
+RECORD_OF_INPUT = {"anima_animus.input.sex_at_birth", "anima_animus.input.gender_identity"}
 CONSUMERS = (glob.glob(os.path.join(REPO, "modules", "insights", "rules", "*.json"))
              + glob.glob(os.path.join(REPO, "modules", "visualizer", "maps", "*.json"))
              + [os.path.join(REPO, "ui", "prototype", "js", "app.js")])
@@ -51,7 +53,8 @@ class Output(unittest.TestCase):
         self.block = scorer.score(full_input(), cfg())
 
     def test_emits_exactly_the_consumed_keys(self):
-        self.assertEqual(set(self.block["values"]), consumer_keys())
+        self.assertEqual(set(self.block["values"]) - RECORD_OF_INPUT, consumer_keys())
+        self.assertLessEqual(RECORD_OF_INPUT, set(self.block["values"]))
 
     def test_familiar_keys_present(self):
         with open(os.path.join(REPO, "modules", "visualizer", "maps", "familiar.json"), encoding="utf-8") as f:
@@ -117,6 +120,10 @@ class ExamForm(unittest.TestCase):
         self.assertTrue(b["extra"]["routing"]["same_sex_figure"])
         self.assertAlmostEqual(v["anima_animus.polarity.self"], 0.25)
         self.assertNotIn("anima_animus.type.inferior", v)  # ranking needs all eight modes
+        # an aacs exam in the same document belongs to modules/aacs and is not read here
+        with_aacs = dict(raw, aacs={"1": 3, "2": 4, "3": 5, "4": 6, "5": 7, "6": 8})
+        self.assertEqual(scorer.as_document(with_aacs)["responses"], doc["responses"])
+        self.assertEqual(scorer.score(with_aacs, cfg())["values"], v)
         snap = scorer.snapshot(b, doc)
         self.assertEqual((snap["as_of"], snap["subject_id"]), ("2026-12-04", "synthetic-gay-man"))
         if jsonschema is not None:

@@ -22,11 +22,32 @@ from .runner import load_decisions, now_iso
 
 WECHSLER_FORMS = {"WAIS": "WAIS", "WAIS-R": "WAIS-R", "WB": "Wechsler-Bellevue", "WB/G": "WB/G"}
 BORDERLINE_BLOCKS = ("dcs", "icd11bp", "bollas")
+# subject.birth.<key> -> the birth record's field
+BIRTH_KEY_FIELDS = {"subject.birth." + k: f for k, f in (
+    ("date", "date"), ("time", "time"), ("time_uncertainty_min", "time_uncertainty_min"), ("place", "place_name"),
+    ("lat", "lat"), ("lon", "lon"), ("tz", "tz"), ("geonameid", "geonameid"), ("utc", "utc"), ("utc_offset", "utc_offset"),
+    ("offset_source", "offset_source"), ("time_check", "time_check"))}
 PAS_SUPPLEMENT_BLOCKS = ("pasqbs", "pasqc")  # scored by modules/pas (supplement.py)
+# Answers a scorer reads from the account's earlier finished sessions when this session has none of them
+# (runner.earlier_answers; each group from its own latest complete set): ptarousal (scored with QCAE), the
+# PAI-BOR items and each Borderline item block (scored with Borderline, which every session may re-score).
+EARLIER_GROUPS = (("borderline_pas", ("ptarousal.",)), ("paibor", ("",))) + tuple(
+    ("borderline_pas", (b + ".",)) for b in BORDERLINE_BLOCKS)
+
+
+class NotScored(Exception):
+    """A scorer had too little to compute a reading from; the earlier reading stays current."""
 
 
 def _plain(block):
     return {i: a["answer"] for i, a in block.items()}
+
+
+def _rows(seq, exam):
+    """The session's frozen sequence rows of `exam`, {item id: row}; None when there is no sequence."""
+    if seq is None:
+        return None
+    return {q["item"]: q for q in seq if q["exam"] == exam}
 
 
 class ProfileStore:
@@ -119,10 +140,22 @@ def score_raadsr(check_result, at):
     return scorer.score(check_result, Registry(), now=at, source="in_app")
 
 
-def score_soir(filled, at):
+def score_soir(filled, at, profile_values=None):
+    """profile_values: the profile's current values (subject.* keys), read for the norm position that the
+    observation carries in extra.norm."""
     from soir import observe
     return observe.build({"responses": {i: (a["answer"] if isinstance(a, dict) else a) for i, a in filled["soir"].items()},
-                          "observed_at": at, "source": "in_app"})
+                          "observed_at": at, "source": "in_app", "profile_values": profile_values or {}})
+
+
+def score_aacs(ans, at):
+    """The AACS take. Raises NotScored when aacs.continuum cannot be computed (fewer than 5 of 6
+    answered): no take is stored, so the earlier reading stays current, and the finish reports it."""
+    from aacs import scoring
+    entry = scoring.score({"aacs": dict(_plain(ans["aacs"]), _at=at)}, observed_at=at, source="in_app")
+    if not entry["values"]:
+        raise NotScored("fewer than %d of the 6 items answered; the earlier reading stays current" % scoring.MIN_ITEMS)
+    return entry
 
 
 def pas_supplement_answers(ans):
@@ -135,11 +168,35 @@ def pas_supplement_answers(ans):
     return out
 
 
-def score_pas(ans, filled, at, prior=None):
-    """-> list of modules.pas entries. prior: the profile's current modules.pas block. pasqbs and pasqc
-    (docs/modules/pas-scorer.md, PASQ supplements) are folded into the last entry, which becomes the
-    current take; with no PAS take in the session they come back as one entry marked `_keys_only`,
-    to be stored as key observations so the current take keeps its values."""
+def _met(cond, values):
+    """Whether an item's show_if holds for the answers {item: value} of its exam."""
+    if not cond:
+        return True
+    v = values.get(cond["item"])
+    return v == cond["equals"] if "equals" in cond else v in cond["in"]
+
+
+def pasqbs_poles(ans, prior=None):
+    """The primitive pole each pasqbs dimension was worded from: the pole stored with the answers when they
+    were given (runner `shown`), else (answers stored before that was kept) the profile's current pole."""
+    poles = {}
+    for i, a in (ans.get("borderline_pas") or {}).items():
+        sh = a.get("shown") if i.startswith("pasqbs.") else None
+        if sh and sh.get("pole") and str(sh.get("by", "")).startswith("pas."):
+            poles.setdefault(sh["by"].split(".")[1], sh["pole"])
+    pv = (prior or {}).get("values") or {}
+    for d in ("ei", "rf", "au"):
+        if d not in poles and pv.get("pas.%s.primitive" % d):
+            poles[d] = pv["pas.%s.primitive" % d]
+    return poles
+
+
+def score_pas(ans, filled, at, prior=None, seq=None):
+    """-> list of modules.pas entries. prior: the profile's current modules.pas block; seq: the session's
+    frozen sequence (item order and show_if are read from it, so a session is scored by the definition it
+    was asked with). pasqbs and pasqc (docs/modules/pas-scorer.md, PASQ supplements) are folded into the
+    last entry, which becomes the current take; with no PAS take in the session they come back as one entry
+    marked `_keys_only`, to be stored as key observations so the current take keeps its values."""
     from pas import observe
     sup = pas_supplement_answers(ans)
     inps = []
@@ -147,10 +204,14 @@ def score_pas(ans, filled, at, prior=None):
     if filled.get("pasq"):
         inp["primitive"] = {"answers": {i: (a["answer"] if isinstance(a, dict) else a) for i, a in filled["pasq"].items()}}
     if "pasqb" in ans:
-        from exams import load
-        x = load("pasqb")
-        order = {i["id"]: i["order"] for i in x["items"]}
+        rows = _rows(seq, "pasqb")
+        if not rows or any(r.get("order") is None for r in rows.values()):  # a session from before rows had order
+            from exams import load
+            rows = {i["id"]: i for i in load("pasqb")["items"]}
+        order = {i: r["order"] for i, r in rows.items()}
         b = _plain(ans["pasqb"])
+        shown = {i for i, r in rows.items() if _met(r.get("show_if"), b)}  # a variant of another pole is not scored
+        b = {i: v for i, v in b.items() if i in shown}
         poles = {d: b[k] for d, k in (("ei", "primd1"), ("rf", "primd2"), ("au", "primd3")) if b.get(k)}
         inp["basic"] = {"answers": {str(order[i]): v for i, v in b.items() if not i.startswith("primd")},
                         "primitive_poles": poles}
@@ -174,11 +235,8 @@ def score_pas(ans, filled, at, prior=None):
     if "pasqc" in sup:
         last["pasqc"] = {"answers": sup["pasqc"]}
     if "pasqbs" in sup:
-        # the items were worded from the profile's primitive poles when they were shown (runner `fills`)
-        pv = (prior or {}).get("values") or {}
-        last["pasqbs"] = {"answers": sup["pasqbs"],
-                          "primitive_poles": {d: pv["pas.%s.primitive" % d] for d in ("ei", "rf", "au")
-                                              if pv.get("pas.%s.primitive" % d)}}
+        # the items were worded from the primitive poles the subject saw (runner `fills`, kept as `shown`)
+        last["pasqbs"] = {"answers": sup["pasqbs"], "primitive_poles": pasqbs_poles(ans, prior)}
     out = [observe.score(i) for i in inps]
     if keys_only:
         if out[0] is None:
@@ -187,10 +245,14 @@ def score_pas(ans, filled, at, prior=None):
     return [e for e in out if e is not None]  # observe.score gives None for an input with nothing to score
 
 
-def score_anima_animus(ans, at):
+def score_anima_animus(ans, at, seq=None):
+    """seq: the session's frozen sequence; the routing block's membership is read from it."""
     from anima_animus.scorer import score
-    from exams import load
-    routing = {i["id"] for i in load("anima_animus")["items"] if i["block"] == "routing"}
+    rows = _rows(seq, "anima_animus")
+    if not rows:  # no sequence given, or no anima_animus exam in it (type_modes alone)
+        from exams import load
+        rows = {i["id"]: i for i in load("anima_animus")["items"]}
+    routing = {i for i, r in rows.items() if r["block"] == "routing"}
     raw = {"anima_animus": {"_at": at}, "jungian": {"_at": at}}
     for exam in ("anima_animus", "type_modes"):
         for i, a in (ans.get(exam) or {}).items():
@@ -201,13 +263,38 @@ def score_anima_animus(ans, at):
     return block
 
 
-def score_borderline(ans, snapshot, at):
+def paibor_answers(ans):
+    """The paibor exam's answers as the scorer's `paibor` input (docs/modules/borderline-scorer.md section 2):
+    raw 0-3 answers keyed "1".."24", RS items not yet reversed (the scorer reverses them). Skipped items are
+    left out; the total and a subscale are computed only when all their items are answered."""
+    raw = {i: a["answer"] for i, a in (ans.get("paibor") or {}).items()}
+    return {"items": raw, "reverse_applied": False} if raw else None
+
+
+def borderline_items(ans, earlier=None):
+    """The dcs, icd11bp and bollas answers for the scorer: each block from this session when it answered
+    it, else from the account's earlier finished sessions (`earlier`), so a re-score from a session without
+    these blocks computes the DSM, ICD-11 and Bollas parts from the same answers as before, not from none."""
+    def block(src, b):
+        return {i: a["answer"] for i, a in ((src or {}).get("borderline_pas") or {}).items() if i.split(".", 1)[0] == b}
+    items = {}
+    for b in BORDERLINE_BLOCKS:
+        items.update(block(ans, b) or block(earlier, b))
+    return items
+
+
+def score_borderline(ans, snapshot, at, earlier=None):
+    """earlier: as for score_qcae; the earlier PAI-BOR answers and Borderline item blocks are read when this
+    session has none, so a re-score keeps the features and the item-derived parts."""
     from borderline import scorer
     # The scorer reads the dcs, icd11bp and bollas blocks; ptarousal goes to QCAE; pasqbs and pasqc go
     # to the PAS scorer (score_pas), which runs first, so the feeds see their keys.
-    items = {i: a["answer"] for i, a in (ans.get("borderline_pas") or {}).items()
-             if i.split(".", 1)[0] in BORDERLINE_BLOCKS}
-    mod = scorer.score({"items": items, "observed_at": at} if items else {}, snapshot, observed_at=at)
+    items = borderline_items(ans, earlier)
+    inp = {"items": items, "observed_at": at} if items else {}
+    pai = paibor_answers(ans) or paibor_answers(earlier or {})
+    if pai:
+        inp["paibor"] = pai
+    mod = scorer.score(inp, snapshot, observed_at=at)
     ex = mod.get("extra") or {}
     # Keys the profile schema does not admit yet stay in extra; the store's registry has them, so
     # they are stored as values (docs/modules/borderline-scorer.md 6-7).
@@ -233,50 +320,77 @@ class Pipeline:
     def consistency(self, responses, at):
         return ccheck.run(self.registry(), responses, at)
 
-    def run(self, subject, sid, ans, responses, at=None, earlier=None):
+    def run(self, subject, sid, ans, responses, at=None, earlier=None, seq=None, prior_checks=None):
         """ans: {exam: {item: {answer, ...}}} (runner ids); responses: consistency format; earlier:
-        answers from the account's earlier sessions that a scorer reads when this session lacks them.
-        -> {"consistency": result or None, "scored": [modules], "errors": {module: message}}
+        answers from the account's earlier finished sessions that a scorer reads when this session lacks
+        them; seq: the session's frozen sequence; prior_checks: the consistency results of the account's
+        earlier finished sessions, oldest first (the subject's current consistency combines them with this
+        session's: consistency.check.combine).
+        -> {"consistency": this session's result or None, "scored": [modules], "errors": {module: message}}
         Idempotent per session for a given `at`: a stage whose observations are already stored (a
         finish that was interrupted and is retried) is not scored again."""
         with mclog.run(sid), mclog.stage("pipeline.run", inp=ans, subject=subject) as st:
-            res = self._run(subject, sid, ans, responses, at, earlier)
+            res = self._run(subject, sid, ans, responses, at, earlier, seq, prior_checks)
             st.set(out={"scored": res["scored"], "not_scored": sorted(res["errors"])})
             for m, e in sorted(res["errors"].items()):
                 st.warn("%s: %s" % (m, e))
             return res
 
-    def _run(self, subject, sid, ans, responses, at=None, earlier=None):
+    def store_consistency(self, subject, checks, oid_tail, at):
+        """Append the subject's current consistency: the combination of the session checks `checks` (oldest
+        first) as one take with id consistency-<oid_tail>. Never a copy of one session's take, so neither a
+        later session nor an explanation of an earlier one hides what another session compared."""
+        doc = ccheck.combine(json.loads(json.dumps(checks)), self.registry())
+        doc["observation"]["observed_at"] = at
+        self.store.append(subject, "consistency", _finish(doc, "consistency", oid_tail, at))
+        return doc
+
+    def _run(self, subject, sid, ans, responses, at=None, earlier=None, seq=None, prior_checks=None):
         at = at or now_iso()
         scored, errors, check = [], {}, None
+        filled = {}
         if responses:
-            check = mclog.call("pipeline.consistency", self.consistency, responses, at)
-            check["observation"]["observation_id"] = "consistency-%s" % sid
             try:
-                if not self.store.stored(subject, "consistency", "consistency-%s" % sid):
-                    self.store.append(subject, "consistency", _finish(json.loads(json.dumps(check)), "consistency", sid, at))
-            except Exception as e:
+                check = mclog.call("pipeline.consistency", self.consistency, responses, at)
+                check["observation"]["observation_id"] = "consistency-%s" % sid
+                filled = check.get("extra", {}).get("filled_responses", {})
+            except Exception as e:  # the scorers still run, on the session's own answers
                 errors["consistency"] = "%s: %s" % (type(e).__name__, e)
-        filled = (check or {}).get("extra", {}).get("filled_responses", {})
+                check, filled = None, json.loads(json.dumps(responses))
+            if check is not None:
+                try:
+                    if not self.store.stored(subject, "consistency", "consistency-%s" % sid):
+                        self.store_consistency(subject, list(prior_checks or []) + [check], sid, at)
+                except Exception as e:
+                    errors["consistency"] = "%s: %s" % (type(e).__name__, e)
+        raadsr_in = check or {"extra": {"filled_responses": filled}}
         jobs = []
         if filled.get("qcae"):
             jobs.append(("qcae", lambda: [score_qcae(ans, filled, at, earlier)]))
         if filled.get("raadsr") and any(k.isdigit() for k in filled["raadsr"]):
-            jobs.append(("raadsr", lambda: [score_raadsr(check, at)]))
+            jobs.append(("raadsr", lambda: [score_raadsr(raadsr_in, at)]))
         if filled.get("soir"):
-            jobs.append(("soir", lambda: [score_soir(filled, at)]))
+            jobs.append(("soir", lambda: [score_soir(filled, at, self._values(subject))]))
         if filled.get("pasq") or "pasqb" in ans or "pas_wechsler" in ans or pas_supplement_answers(ans):
-            jobs.append(("pas", lambda: score_pas(ans, filled, at, self._block(subject, "pas"))))
+            jobs.append(("pas", lambda: score_pas(ans, filled, at, self._block(subject, "pas"), seq)))
         if "anima_animus" in ans or "type_modes" in ans:
-            jobs.append(("anima_animus", lambda: [score_anima_animus(ans, at)]))
+            jobs.append(("anima_animus", lambda: [score_anima_animus(ans, at, seq)]))
+        if "aacs" in ans:
+            jobs.append(("aacs", lambda: [score_aacs(ans, at)]))
         for module, job in jobs:
             if self.store.stored(subject, module, "%s-%s" % (module, sid)):
                 scored.append(module)  # stored by an earlier, interrupted finish of this session
                 continue
             try:
                 entries = [e for e in mclog.call("pipeline.score." + module, job) if e is not None]
+            except NotScored as e:
+                errors[module] = "not scored: %s" % e
+                continue
             except Exception as e:  # one scorer's refusal does not lose the others
                 errors[module] = "%s: %s" % (type(e).__name__, e)
+                continue
+            if not entries:
+                errors[module] = "not scored: nothing in this session's answers to compute a reading from"
                 continue
             try:  # a scorer's takes are stored together or not at all
                 with self.store.batch() as b:
@@ -290,13 +404,13 @@ class Pipeline:
                 continue
             if entries:
                 scored.append(module)
-        bl_taken = "borderline_pas" in ans
+        bl_taken = "borderline_pas" in ans or "paibor" in ans
         if self.store.stored(subject, "borderline", "borderline-%s" % sid):
             scored.append("borderline")
         elif bl_taken or (self.cfg.borderline_auto and scored and self._has(subject, "borderline")):
             try:
                 snap = self.store.snapshot(subject, None, strict=False) or {"as_of": at[:10], "modules": {}}
-                mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at)
+                mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at, earlier)
                 self.store.append(subject, "borderline", _finish(mod, "borderline", sid, at))
                 scored.append("borderline")
             except Exception as e:
@@ -317,18 +431,29 @@ class Pipeline:
             items.append((k, v, meta))
         return (store or self.store).append_keys(subject, module, items)
 
+    def _values(self, subject):
+        """Every current profile value of the subject, {key: value}."""
+        snap = self.store.snapshot(subject, None, strict=False)
+        out = {}
+        for b in ((snap or {}).get("modules") or {}).values():
+            out.update(b.get("values") or {})
+        return out
+
     def _has(self, subject, module):
         snap = self.store.snapshot(subject, None, strict=False)
         return bool(snap and module in snap.get("modules", {}))
 
     @mclog.traced("pipeline.explain", arg=None, inp=lambda a, k: {"divergence": a[4] if len(a) > 4 else None})
-    def explain(self, subject, sid, check, div_id, text, n):
+    def explain(self, subject, sid, check, div_id, text, n, before=(), after=()):
+        """The explanation goes into the session's own result (returned, for the runner to keep); the
+        subject's current consistency is then combined again from every finished session's result in their
+        order (before: the earlier sessions', after: the later ones'), so the session keeps its place and a
+        later session's comparisons stay current."""
         res = ccheck.explain(check, div_id, text)
-        doc = json.loads(json.dumps(res))
-        doc["observation"]["observed_at"] = now_iso()
+        at = now_iso()
         # a random tag: a divergence explained again is a new observation, not the n-th one again
         xid = "%s-x%d-%s" % (sid, n, uuid.uuid4().hex[:8])
-        self.store.append(subject, "consistency", _finish(doc, "consistency", xid, doc["observation"]["observed_at"]))
+        self.store_consistency(subject, list(before) + [res] + list(after), xid, at)
         return res
 
     # ---- birth data -> subject.*, then the Babylonian reading and, with time and place, Jyotish ---
@@ -336,39 +461,53 @@ class Pipeline:
                   inp=lambda a, k: {"time_known": bool(a[2].get("time")), "place_known": a[2].get("lat") is not None}
                   if len(a) > 2 else None,
                   out=lambda r: {"chart": r["chart"].split(":", 1)[0], "chart_level": r["chart_level"]})
-    def birth(self, subject, b, engine_tz=None):
-        """Stores the subject.birth.* take, then computes the readings: the Babylonian reading from
-        whatever is given (date; date and zone; date and place; date, time and place), and Jyotish as
-        well when the time and the place are known. The two complement each other (implementation_plan.md
-        D7). -> {"chart": the leading reading, "jyotish" when computed, else "babylonian", else the
-                  status of the one that was due ("not run: ..." | "failed: ..."),
+    def birth_subject(self, subject, b):
+        """Store the birth record b as the subject.birth.* take, the one store of the birth data (the runner's
+        `birth` table is a record of the request, read by nothing downstream). The take carries every
+        subject.birth.* key the record has, so it replaces earlier birth data; a key the record lacks that an
+        earlier version stored as a key observation gets a null key observation over it, in the same
+        transaction. Raises when the store refuses; then nothing is written. -> the time of the take."""
+        at = now_iso()
+        vals = {k: b[f] for k, f in BIRTH_KEY_FIELDS.items() if b.get(f) not in (None, "")}
+        tag = uuid.uuid4().hex[:8]
+        meta = {"rater": "self", "source": "in_app", "instrument": "birth data"}
+        with self.store.batch() as s:
+            s.append(subject, "subject", {"observation": dict(meta, observation_id="subject-birth-%s-%s" % (at, tag),
+                                                               observed_at=at), "values": vals})
+            # read inside the transaction: the key observations that still outlive the new take
+            block = ((s.snapshot(subject, None, strict=False) or {}).get("modules") or {}).get("subject") or {}
+            stale = [k for k in (block.get("key_meta") or {})
+                     if k.startswith("subject.birth.") and block["values"].get(k) is not None and k not in vals]
+            if stale:
+                s.append_keys(subject, "subject", [
+                    (k, None, dict(meta, observation_id="subject-birth-%s-%s-%s" % (k.rsplit(".", 1)[1], at, tag),
+                                   observed_at=at)) for k in stale])
+        return at
+
+    def birth(self, subject, b, engine_tz=None, at=None):
+        """Computes the readings of the birth record b (stored first with birth_subject): the Babylonian
+        reading from whatever is given (date; date and zone; date and place; date, time and place), and
+        Jyotish as well when the time and the place are known. The two complement each other
+        (implementation_plan.md D7). -> {"chart": the leading reading, "jyotish" when computed, else
+                  "babylonian", else the status of the one that was due ("not run: ..." | "failed: ..."),
                  "chart_level": "full" | "date" | "date_place" | None (the leading reading's input level),
                  "charts": the readings computed, leading first (e.g. ["jyotish", "babylonian"]),
                  "jyotish": "computed" | "not run: ...", "babylonian": "computed" | "not run: ..." | "failed: ..."}
-        A Jyotish failure raises (the caller reports it; the Babylonian take is stored before it); a
-        Babylonian failure is returned in `babylonian`. b: the birth record (app.py put_birth); the
-        subject take carries every subject.birth.* key the record has, so it replaces earlier birth
-        data. engine_tz: the --tz for the engines when it differs from the IANA zone
-        (birthtime.engine_tz)."""
-        at = now_iso()
-        vals = {"subject.birth.date": b["date"]}
-        for key, f in (("place", "place_name"), ("lat", "lat"), ("lon", "lon"), ("tz", "tz")):
-            if b.get(f) is not None:
-                vals["subject.birth." + key] = b[f]
-        if b.get("time"):
-            vals["subject.birth.time"] = b["time"]
-        for k in ("time_uncertainty_min", "geonameid", "utc", "utc_offset", "offset_source", "time_check"):
-            if b.get(k) is not None:
-                vals["subject.birth." + k] = b[k]
-        self.store.append(subject, "subject", {"observation": {"observation_id": "subject-birth-%s-%s" % (at, uuid.uuid4().hex[:8]), "observed_at": at,
-                                                               "rater": "self", "source": "in_app", "instrument": "birth data"},
-                                               "values": vals})
+        A Jyotish failure is returned in `jyotish` (the Babylonian take is stored before it), a Babylonian
+        failure in `babylonian`. engine_tz: the --tz for the engines when it differs
+        from the IANA zone (birthtime.engine_tz). at: the time of the subject take."""
+        at = at or now_iso()
         place = b.get("lat") is not None and b.get("lon") is not None
         bab, level = self._babylonian(subject, b, at, engine_tz)
         bab_ok = bab == "babylonian"
         bab_status = "computed" if bab_ok else bab
         if b.get("time") and place:
-            jy = self._jyotish(subject, b, at, engine_tz)
+            try:
+                jy = self._jyotish(subject, b, at, engine_tz)
+            except Exception as e:  # reported; the Babylonian take of this entry is stored already
+                jy = "failed: %s: %s" % (type(e).__name__, e)
+            except SystemExit as e:  # the engine's argument checks exit
+                jy = "failed: %s" % e
             ok = jy == "computed"
             charts = (["jyotish"] if ok else []) + (["babylonian"] if bab_ok else [])
             chart = charts[0] if charts else jy

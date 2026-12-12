@@ -17,9 +17,7 @@ RULES_DIR = os.path.join(HERE, "rules")
 LEXICON_DIR = os.path.join(HERE, "..", "symbols", "lexicon")
 
 # ---- tuning (docs/modules/insights.md, Tuning) ---------------------------------------------
-DEFAULT_CONFIDENCE = 0.7     # key fidelity when an observation carries no confidence value
-RETAKE_BASE = 0.8            # retake factor of a first take
-RETAKE_STEP = 0.1            # added per earlier take, capped at 1.0
+DEFAULT_CONFIDENCE = 0.7     # conf(); and the fidelity of a rule none of whose keys Da'at measures
 STATUS_WEIGHT = {"sourced": 1.0, "proposed": 0.85}
 GROUPS = ["now", "pattern", "relationship", "timing", "next_step"]
 GROUP_TITLES = {"now": "Now", "pattern": "Pattern", "relationship": "Relationship",
@@ -29,26 +27,32 @@ NAKSHATRA_DEG = 360.0 / 27            # docs/modules/jyotish.md, Chart
 # The seven bodies in the order of the cuneiform horoscopes (docs/modules/babylonian.md, Method).
 BAB_BODIES = ("Moon", "Sun", "Jupiter", "Venus", "Mercury", "Saturn", "Mars")
 
-# Documented score ranges (min, max, items); docs/modules/qcae.md Scoring, docs/modules/raads-r.md Subscales.
-RANGES = {
-    "qcae.perspective_taking": (10, 40, 10), "qcae.online_simulation": (9, 36, 9),
-    "qcae.cognitive": (19, 76, 19), "qcae.emotion_contagion": (4, 16, 4),
-    "qcae.peripheral_responsivity": (4, 16, 4), "qcae.proximal_responsivity": (4, 16, 4),
-    "qcae.affective": (12, 48, 12), "qcae.total": (31, 124, 31),
-    "raadsr.social_relatedness": (0, 117, 39), "raadsr.circumscribed_interests": (0, 42, 14),
-    "raadsr.language": (0, 21, 7), "raadsr.sensory_motor": (0, 60, 20), "raadsr.total": (0, 240, 80),
-}
-SOIR_ITEMS = {"soir.behavior": 3, "soir.attitude": 3, "soir.desire": 3, "soir.global": 9}
+
+
+def _scorer_ranges():
+    """Score ranges (min, max, items), read from the scorers that define them (qcae.scoring,
+    raadsr.key; docs/audit/data-chain/review.md 12). SOI-R ranges follow the take's aggregation and
+    form (soir.scoring.facet_range)."""
+    from qcae import scoring as qcae_scoring
+    from raadsr import key as raadsr_key
+    out = {k: qcae_scoring.score_range(k) for k in qcae_scoring.ITEM_COUNT}
+    out.update({k: raadsr_key.score_range(k) for k in raadsr_key.KEYS})
+    return out
+
+
+RANGES = _scorer_ranges()
 
 # Which exam supplies a key (for "skipped: unlocked by ...").
 EXAMS = [
-    ("anima_animus.polarity.observer", "AACS polarity, rated by an observer"),
-    ("anima_animus.polarity.gap", "AACS polarity, rated by an observer"),
-    ("anima_animus.polarity.", "AACS polarity, self-rated"),
+    ("anima_animus.polarity.observer", "TMF polarity, rated by an observer"),
+    ("anima_animus.polarity.gap", "TMF polarity, rated by an observer"),
+    ("anima_animus.polarity.", "TMF polarity, self-rated"),
     ("anima_animus.type.", "SL-TDI type read"),
     ("anima_animus.anima.", "Anima / Animus stage read"),
     ("anima_animus.animus.", "Anima / Animus stage read"),
-    ("anima_animus.", "Anima / Animus intake questions (sex, identity, orientation, presentation)"),
+    ("anima_animus.", "Anima / Animus intake questions (orientation, presentation)"),
+    ("aacs.", "AACS (masculine and feminine, self form)"),
+    ("subject.", "About you: sex at birth, identity, birth data"),
     ("pas.", "PAS (weighted Wechsler subtest scores)"),
     ("qcae.", "QCAE (empathy questionnaire)"),
     ("raadsr.", "RAADS-R (autism-spectrum questionnaire)"),
@@ -91,7 +95,18 @@ def load_rules(rules_dir=RULES_DIR):
     dup = sorted({i for i in ids if ids.count(i) > 1})
     if dup:
         raise ValueError("duplicate rule ids: %s" % ", ".join(dup))
+    for th in thresholds.values():
+        if th.get("value_from"):
+            th["value"] = threshold_from(th["value_from"])
     return rules, tables, thresholds
+
+
+def threshold_from(ref):
+    """A threshold's value read from the module that defines it: "module:TABLE:key", for example
+    "raadsr.key:CUT:raadsr.total" (docs/audit/data-chain/review.md 12: one place per cut point)."""
+    import importlib
+    mod, table, key = ref.split(":", 2)
+    return getattr(importlib.import_module(mod), table)[key]
 
 
 def load_lexicon(lex_dir=LEXICON_DIR):
@@ -108,7 +123,7 @@ def first_sentence(text):
     return (m.group(1) if m else text or "").strip()
 
 
-EXAM_MODULE = {"pasq": "pas", "pasqb": "pas", "pas_wechsler": "pas", "aacs": "anima_animus", "tmf": "anima_animus",
+EXAM_MODULE = {"pasq": "pas", "pasqb": "pas", "pas_wechsler": "pas", "aacs": "aacs", "tmf": "anima_animus",
                "type_modes": "anima_animus", "borderline_pas": "borderline"}
 
 
@@ -150,7 +165,7 @@ class Context:
 
     # functions whose arguments are key names, not values
     RAW = {"has", "frac", "item_mean", "prev", "delta", "conf", "retakes", "age_days", "soir_frac",
-           "soir_item", "pfrac", "top_key", "top_value", "second_value", "span", "agree", "raads"}
+           "soir_item", "soir_norm_z", "soir_norm_frac", "pfrac", "top_key", "top_value", "second_value", "span", "agree", "raads"}
 
     def call(self, name, args):
         fn = getattr(self, "f_" + name, None)
@@ -193,25 +208,96 @@ class Context:
         raise Undefined("range of %s is not defined" % key)
 
     def _soir_scale(self):
+        from soir.scoring import AGGREGATIONS, FORMS, TOP
         m = self.s.module_meta("soir")
         agg, form = m.get("aggregation"), m.get("form")
-        if agg not in ("sum", "average") or form not in ("9-point", "5-point"):
+        if agg not in AGGREGATIONS or form not in FORMS:
             raise Undefined("SOI-R observation does not record aggregation (sum/average) and form (9-point/5-point)")
-        return agg, 9 if form == "9-point" else 5
+        return agg, TOP[form]
 
     def _soir_range(self, key):
-        agg, top = self._soir_scale()
-        n = SOIR_ITEMS[key]
-        return (1, top) if agg == "average" else (n, n * top)
+        from soir.scoring import facet_range
+        m = self.s.module_meta("soir")
+        self._soir_scale()
+        return facet_range(key, m["aggregation"], m["form"])
 
     def f_soir_item(self, key):
+        from soir.norms import to_item_mean
         agg, top = self._soir_scale()
-        v = self.get(key)
-        return v if agg == "average" else v / float(SOIR_ITEMS[key])
+        return to_item_mean(self.get(key), agg, key)
 
     def f_soir_frac(self, key):
         agg, top = self._soir_scale()
         return (self.f_soir_item(key) - 1) / float(top - 1)
+
+    # SOI-R against the author's norm tables (modules/soir/norms.json; docs/modules/insights.md 11.4):
+    # a position, no cut-off. The position is computed once, at the SOI-R take (soir.observe ->
+    # soir.norms.reading, stored as the take's extra.norm), and reaches this engine through the gather's
+    # SOI-R measure. Nothing here recomputes the row, the age or z (docs/audit/data-chain/review.md 6).
+    SOIR_NORM_BIRTH = "subject.birth.date"
+    SOIR_NORM_FACETS = ("soir.behavior", "soir.attitude", "soir.desire")
+    SOIR_FACET_NAMES = {"soir.behavior": "Behavior", "soir.attitude": "Attitude", "soir.desire": "Desire"}
+
+    def _soir_norm(self):
+        """The stored norm block of the SOI-R take (extra.norm, carried with the gather's measure)."""
+        self._soir_scale()
+        m = self.s.module_meta("soir")
+        nr = m.get("norm")
+        if isinstance(nr, dict) and nr.get("row"):
+            return nr
+        if m.get("norm_refused"):
+            raise Undefined("SOI-R norms: %s" % m["norm_refused"])
+        if not self.s.has(self.SOIR_NORM_BIRTH):
+            raise Missing(self.SOIR_NORM_BIRTH)
+        # a birth date is given, but the SOI-R take was scored before it was: the next take reads it
+        raise Missing("soir.extra.norm")
+
+    def _soir_norm_sex(self):
+        return self._soir_norm()["row"]["sex"]
+
+    def f_soir_norm_z(self, key):
+        """(item average - M) / SD for the subject's norm row and age group on the form taken, as stored."""
+        z = (self._soir_norm().get("z") or {}).get(key)
+        if z is None:
+            raise Missing("soir.extra.norm (%s)" % key)
+        return z
+
+    def f_soir_norm_frac(self, key):
+        """The group's mean on the facet's 0-1 range: (M - 1) / (top - 1)."""
+        agg, top = self._soir_scale()
+        mean = (self._soir_norm().get("m") or {}).get(key)
+        if mean is None:
+            raise Missing("soir.extra.norm (%s)" % key)
+        return (mean - 1) / float(top - 1)
+
+    def _soir_norm_far(self):
+        """The facet furthest from its group mean (largest |z|; the facet order breaks a tie) and its z."""
+        zs = [(k, self.f_soir_norm_z(k)) for k in self.SOIR_NORM_FACETS]
+        return max(zs, key=lambda kz: abs(kz[1]))
+
+    def f_soir_norm_far(self):
+        return self.SOIR_FACET_NAMES[self._soir_norm_far()[0]]
+
+    def f_soir_norm_side(self):
+        zv = self._soir_norm_far()[1]
+        return "above" if zv > 0 else "below" if zv < 0 else "at"
+
+    def f_soir_norm_group(self):
+        """Who the row describes, in words; outside the tables, the age group actually read."""
+        row = self._soir_norm()["row"]
+        pooled = row["sex"] == "pooled"
+        label, outside = row["group"], bool(row.get("age_outside_table"))
+        if not outside:
+            return "people of your age group, men and women together" if pooled else "people of your sex and age group"
+        ages = ("over " + number_words(int(label[1:]))) if label.startswith(">") else \
+            " to ".join(number_words(int(x)) for x in label.split("-"))
+        who = "people aged %s, men and women together" % ages if pooled else "people of your sex aged %s" % ages
+        return who + ", the nearest age group in the tables"
+
+    def f_soir_norm_gap(self):
+        """|soir_frac(k) - soir_norm_frac(k)| for the furthest facet k."""
+        k = self._soir_norm_far()[0]
+        return abs(self.f_soir_frac(k) - self.f_soir_norm_frac(k))
 
     def f_span(self, key):
         """Width of the key's documented or recorded range."""
@@ -400,6 +486,11 @@ class Context:
             raise Undefined("polarity scale not recorded (anima_animus observation polarity_range)")
         return float(r[1] - r[0])
 
+    # -- AACS (docs/modules/aacs.md): the side of the line's centre, in words
+    def f_aacs_side(self):
+        c = self.get("aacs.continuum")
+        return "on the feminine side of" if c > 0.5 else "on the masculine side of" if c < 0.5 else "at the centre of"
+
     # -- Borderline
     def f_feeds_with_state(self, state):
         out = []
@@ -454,7 +545,7 @@ class Context:
                 out.append(mod)
         return out
 
-    SELF_REPORT = ("qcae", "raadsr", "soir", "anima_animus", "pas")
+    SELF_REPORT = ("qcae", "raadsr", "soir", "anima_animus", "aacs", "pas")
 
     # -- words for the subject (scores stay in the machine fields; docs/modules/insights.md 10.1)
     def f_words(self, n):
@@ -788,6 +879,7 @@ class Context:
 
 # ---- words for the subject ---------------------------------------------------------------
 MODULE_NAMES = {"pas": "PAS", "qcae": "QCAE", "raadsr": "RAADS-R", "soir": "SOI-R", "anima_animus": "Anima / Animus",
+                "aacs": "AACS",
                 "borderline": "Borderline", "jyotish": "Jyotish", "babylonian": "Babylonian sky", "journal": "journal",
                 "intake": "chat intake",
                 "consistency": "consistency check"}
@@ -895,13 +987,13 @@ def fill(template, ctx, window=None):
 
 # ---- the run -----------------------------------------------------------------------------
 def key_fidelity(snap, key):
-    m = snap.meta(key)
-    c = m.get("confidence")
-    c = DEFAULT_CONFIDENCE if c is None else c
-    a, t = m.get("items_answered"), m.get("items_total")
-    comp = (a / float(t)) if (a is not None and t) else 1.0
-    rf = min(1.0, RETAKE_BASE + RETAKE_STEP * (m.get("retake_count") or 0))
-    return c * comp * rf
+    """Da'at's fidelity of the key's module, clarity.<module>, as the gather carries it (one formula,
+    modules/visualizer/resolver/fidelity.py; docs/audit/data-chain/review.md 10). None for a key whose
+    namespace Da'at does not measure (subject.*, consistency.*, intake.*): it does not weigh the rank."""
+    f = snap.values.get("clarity." + key.split(".", 1)[0])
+    if isinstance(f, bool) or not isinstance(f, (int, float)):
+        return None
+    return float(f)
 
 
 def static_block(rule, thresholds):
@@ -986,7 +1078,7 @@ def run(snap, rules=None, tables=None, thresholds=None, lexicon=None, top=None):
             for kk in snap.matching(k):
                 inputs[kk] = snap.values[kk]
                 routes[kk] = snap.route(kk)
-        fids = [key_fidelity(snap, k) for k in inputs] or [DEFAULT_CONFIDENCE]
+        fids = [f for f in (key_fidelity(snap, k) for k in inputs) if f is not None] or [DEFAULT_CONFIDENCE]
         fidelity = math.exp(sum(math.log(max(f, 1e-6)) for f in fids) / len(fids))
         rank = strength * fidelity * STATUS_WEIGHT.get(r.get("status"), 0.85)
         syms = list(r.get("symbols", []))

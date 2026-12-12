@@ -163,3 +163,36 @@ class CLI(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NormBlock(unittest.TestCase):
+    """extra.norm: the norm row and z per scale, from the profile values the caller passes."""
+
+    def test_norm_on_the_observation(self):
+        inp = dict(load(), observed_at="2026-06-01T10:00:00Z",
+                   profile_values={"subject.birth.date": "2000-01-01", "subject.sex_at_birth": "female"})
+        b = observe.build(inp, rulings_path=NO_RULINGS)
+        n = b["extra"]["norm"]
+        self.assertEqual((n["row"]["sex"], n["row"]["sex_from"], n["row"]["age"]), ("female", "subject.sex_at_birth", 26))
+        self.assertEqual(set(n["z"]), {"soir.behavior", "soir.attitude", "soir.desire", "soir.global"})
+        self.assertFalse(any(k.startswith("soir.norm") for k in b["values"]))
+        jsonschema.validate(observe.snapshot(b), SCHEMA)
+
+    def test_no_birth_date_no_norm(self):
+        b = observe.build(dict(load(), profile_values={}), rulings_path=NO_RULINGS)
+        self.assertNotIn("norm", b["extra"])
+        self.assertNotIn("norm_refused", b["extra"])
+
+    def test_a_refusal_is_kept_with_its_reason(self):
+        # docs/audit/data-chain/review.md 6: the take is the one computation, so the outputs read its
+        # refusal too instead of recomputing one
+        inp = dict(load(), observed_at="2026-06-01T10:00:00Z", profile_values={"subject.birth.date": "2027-01-01"})
+        b = observe.build(inp, rulings_path=NO_RULINGS)
+        self.assertNotIn("norm", b["extra"])
+        self.assertIn("negative", b["extra"]["norm_refused"])
+        jsonschema.validate(observe.snapshot(b), SCHEMA)
+
+    def test_item_counts_come_from_the_facets(self):
+        from soir import scoring
+        b = observe.build(load(), rulings_path=NO_RULINGS)
+        self.assertEqual(b["observation"]["items_total"], len(scoring.FACETS["soir.global"]))

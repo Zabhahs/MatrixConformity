@@ -293,8 +293,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -331,10 +331,9 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "low",
-    "source": "modules/instruments/pasq_key.json",
-    "flag": "Neither option clearly reads as the I left as it is: 'Socially independent' against 'Self-sufficient, but avoiding independence'."
+    "status": "probed",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
    }
   },
   {
@@ -370,8 +369,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -408,8 +407,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -446,8 +445,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -484,8 +483,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -522,8 +521,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -560,8 +559,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -598,8 +597,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -636,8 +635,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -674,8 +673,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -712,8 +711,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -750,8 +749,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -788,8 +787,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -826,8 +825,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -864,8 +863,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -902,8 +901,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -940,8 +939,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -978,8 +977,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1016,8 +1015,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1054,8 +1053,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1092,10 +1091,9 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "low",
-    "source": "modules/instruments/pasq_key.json",
-    "flag": "'Become moody' against 'become anxious': which one is the compensated U is not clear from the wording."
+    "status": "probed",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
    }
   },
   {
@@ -1131,8 +1129,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1169,8 +1167,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1207,8 +1205,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1245,8 +1243,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1283,8 +1281,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1321,8 +1319,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1359,8 +1357,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1397,8 +1395,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1435,8 +1433,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1473,8 +1471,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1511,10 +1509,9 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "low",
-    "source": "modules/instruments/pasq_key.json",
-    "flag": "'Unreasonable expectations of you: Yes/No': (a) matches the uncompensated A of Primitive item 20, but the item is weak evidence either way."
+    "status": "probed",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
    }
   },
   {
@@ -1550,8 +1547,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1588,8 +1585,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1626,8 +1623,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1664,8 +1661,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1702,8 +1699,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1740,8 +1737,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1778,8 +1775,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1816,8 +1813,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1854,8 +1851,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1892,8 +1889,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1930,8 +1927,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -1968,8 +1965,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2006,10 +2003,9 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "low",
-    "source": "modules/instruments/pasq_key.json",
-    "flag": "'Retreat to daydreams' against 'feel treated unjustly': direction not clear from the wording."
+    "status": "probed",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
    }
   },
   {
@@ -2045,8 +2041,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2083,8 +2079,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2121,8 +2117,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2159,8 +2155,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2197,8 +2193,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2235,8 +2231,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2273,8 +2269,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2311,8 +2307,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2349,8 +2345,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2387,8 +2383,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2425,8 +2421,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2463,10 +2459,9 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "low",
-    "source": "modules/instruments/pasq_key.json",
-    "flag": "'Retreat into your own world' against 'become hostile and suspicious': direction not clear from the wording."
+    "status": "probed",
+    "confidence": "high",
+    "source": "modules/instruments/pasq_key.json"
    }
   },
   {
@@ -2502,8 +2497,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2540,8 +2535,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2578,8 +2573,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2616,8 +2611,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2654,8 +2649,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2692,8 +2687,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2730,8 +2725,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2768,8 +2763,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2806,8 +2801,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2844,8 +2839,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2882,8 +2877,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2920,8 +2915,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2958,8 +2953,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   },
@@ -2996,8 +2991,8 @@
      "a": "u",
      "b": "c"
     },
-    "status": "inferred",
-    "confidence": "medium",
+    "status": "probed",
+    "confidence": "high",
     "source": "modules/instruments/pasq_key.json"
    }
   }

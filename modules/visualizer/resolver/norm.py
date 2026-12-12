@@ -10,12 +10,12 @@ def key_range(key, measure, key_ranges):
     measure = measure or {}
     ns = key.split(".", 1)[0]
     if ns == "soir":
+        # item counts and scale tops from the scorer (soir/scoring.py FACETS, TOP; review.md 12)
+        from soir.scoring import FACETS, facet_range
         agg = measure.get("aggregation") or "average"
-        five = str(measure.get("form") or "9-point").startswith("5")
-        top = 5 if five else 9
-        if agg == "sum":
-            return (9, 9 * top) if key.endswith(".global") else (3, 3 * top)
-        return (1, top)
+        form = "5-point" if str(measure.get("form") or "9-point").startswith("5") else "9-point"
+        lo, hi = facet_range(key if key in FACETS else "soir.behavior", agg, form)
+        return (lo, hi)
     if key in ("anima_animus.polarity.self", "anima_animus.polarity.observer"):
         r = measure.get("polarity_range") or [1, 7]
         return (r[0], r[1])

@@ -148,7 +148,7 @@ Cross-check pairs:
 | a | b | Direction | Normalisation | Weight | `consistency_group` | Basis |
 |---|---|---|---|---|---|---|
 | `qcae.cognitive` | `raadsr.social_relatedness` | −1 | a: (x − 19) / 57; b: x / (2 · 31), so the cut point sits at 0.5 | 1.0 | `qcae_cognitive-raadsr_social_relatedness` (exams qcae, raadsr) | OBJECTIVE 2.7: low cognitive empathy is the autistic signature and cross-checks RAADS-R |
-| `anima_animus.polarity.self` | `anima_animus.input.presentation` | +1 | a: polarity range, feminine high; b: (p − 1) / 6 | 0.5 | `anima_presentation-aacs_self` (exams anima_animus, aacs) | both are the self's masculine-feminine position |
+| `anima_animus.polarity.self` | `anima_animus.input.presentation` | +1 | a: polarity range, feminine high; b: (p − 1) / 6 | 0.5 | none (the registry's `anima_presentation-aacs_self` pairs presentation with the AACS, its own module) | both are the self's masculine-feminine position (TMF self form) |
 
 With no agreement available, `K_m` = 0.5.
 

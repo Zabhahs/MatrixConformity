@@ -96,6 +96,8 @@ class SelfHarm(unittest.TestCase):
         return {"as_of": "2026-12-10", "values": {"borderline.coordinate": 0.4, "borderline.flags.self_harm_positive": flag}}
 
     def test_raised_when_true(self):
+        # no feed on: Da'at closes the Borderline gate, and the answer is raised all the same
+        self.assertIn("borderline", source.gather(self.flat(True)).closed)
         doc = writeup.build(self.flat(True))
         ids = [b["id"] for s in doc["sections"] for b in s["blocks"]]
         self.assertIn("BL-SELFHARM", ids)
@@ -116,6 +118,17 @@ class Gather(unittest.TestCase):
         with mock.patch.object(source, "gather", side_effect=real) as spy:
             writeup.build(load(SAMPLE))
         spy.assert_called_once()
+
+    def test_the_gather_carries_daat_and_the_letters_the_scene_gets(self):
+        # docs/audit/data-chain/review.md 10: the write-up and the insights read the gather the scene reads
+        from visualizer.resolver.resolve import resolve
+        data = load(SAMPLE)
+        g = source.gather(data)
+        scene = resolve(data)
+        self.assertAlmostEqual(g.get("clarity.qcae"), scene["clarity"]["qcae"], places=6)
+        self.assertAlmostEqual(g.get("clarity.total"), scene["clarity"]["total"], places=6)
+        self.assertEqual(sorted(s["id"] for s in g.get("symbol.active") or []),
+                         sorted(s["id"] for s in scene["symbols"]))
 
     def test_cli(self):
         from writeup.cli import main
