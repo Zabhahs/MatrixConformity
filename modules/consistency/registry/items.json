@@ -51,11 +51,11 @@
   },
   "aacs": {
    "label": "Anima-Animus Continuum Scale (AACS), self-rated",
-   "module": "anima_animus",
-   "source": "docs/modules/anima-animus.md",
-   "item_text_in_repo": false,
+   "module": "aacs",
+   "source": "modules/instruments/aacs.json",
+   "item_text_in_repo": true,
    "administered": true,
-   "note": "6 slots on an 11-point scale; item wordings, point numbers and sign convention not in hand (anima-animus.md section 2). The anima_animus scorer reads aacs items 1-6 as tmf_1..tmf_6 (TMF self form, 7-point; docs/instruments/jungian.md 1.2). The AACS article's item contents are recorded separately under aacs_article, not in these slots."
+   "note": "6 items, 0-10 (0 extremely masculine, 5 equally masculine and feminine, 10 extremely feminine). The project's wordings of the article's six item contents (aacs_article), adopted by the owner (docs/modules/aacs.md). Scored by the aacs module."
   },
   "paibor": {
    "label": "PAI-BOR",
@@ -122,7 +122,7 @@
    "alpha": 0.964,
    "one_component_variance": 0.86
   },
-  "slots": "not the aacs exam slots, which the anima_animus scorer reads as tmf_1..tmf_6",
+  "slots": "worded by the aacs exam items 1-6, in this order (modules/instruments/aacs.json)",
   "items": [
    {
     "item": "1",
@@ -9161,25 +9161,37 @@
   {
    "exam": "aacs",
    "item": "1",
-   "text": null,
-   "text_kind": "not in repository",
-   "source": "docs/modules/anima-animus.md:123",
+   "text": "Where do you think you should be?",
+   "text_kind": "item wording",
+   "source": "modules/instruments/aacs.json:19",
    "response_scale": {
     "id": "aacs11",
     "points": 11,
-    "anchors": null,
-    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "extremely masculine"
+     ],
+     [
+      5,
+      "equally masculine and feminine"
+     ],
+     [
+      10,
+      "extremely feminine"
+     ]
+    ],
+    "direction": "10 = extremely feminine (modules/instruments/aacs.json; ends and centre from Chow & Jeffery 2018)",
+    "values_in_repo": true
    },
-   "reverse_keyed": null,
+   "reverse_keyed": false,
    "scoring": {
-    "subscale": "polarity (unidimensional)"
+    "subscale": "continuum (unidimensional)"
    },
-   "time_frame": "not in repository",
-   "scorer_reads_as": "tmf_1",
+   "time_frame": "now (present tense)",
    "construct_tags": {
     "sourced": [
-     "polarity (unidimensional)"
+     "continuum (unidimensional)"
     ],
     "proposed": [
      "masculine_feminine_polarity"
@@ -9189,25 +9201,37 @@
   {
    "exam": "aacs",
    "item": "2",
-   "text": null,
-   "text_kind": "not in repository",
-   "source": "docs/modules/anima-animus.md:123",
+   "text": "Where would you place yourself?",
+   "text_kind": "item wording",
+   "source": "modules/instruments/aacs.json:20",
    "response_scale": {
     "id": "aacs11",
     "points": 11,
-    "anchors": null,
-    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "extremely masculine"
+     ],
+     [
+      5,
+      "equally masculine and feminine"
+     ],
+     [
+      10,
+      "extremely feminine"
+     ]
+    ],
+    "direction": "10 = extremely feminine (modules/instruments/aacs.json; ends and centre from Chow & Jeffery 2018)",
+    "values_in_repo": true
    },
-   "reverse_keyed": null,
+   "reverse_keyed": false,
    "scoring": {
-    "subscale": "polarity (unidimensional)"
+    "subscale": "continuum (unidimensional)"
    },
-   "time_frame": "not in repository",
-   "scorer_reads_as": "tmf_2",
+   "time_frame": "now (present tense)",
    "construct_tags": {
     "sourced": [
-     "polarity (unidimensional)"
+     "continuum (unidimensional)"
     ],
     "proposed": [
      "masculine_feminine_polarity"
@@ -9217,25 +9241,37 @@
   {
    "exam": "aacs",
    "item": "3",
-   "text": null,
-   "text_kind": "not in repository",
-   "source": "docs/modules/anima-animus.md:123",
+   "text": "How do you look?",
+   "text_kind": "item wording",
+   "source": "modules/instruments/aacs.json:21",
    "response_scale": {
     "id": "aacs11",
     "points": 11,
-    "anchors": null,
-    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "extremely masculine"
+     ],
+     [
+      5,
+      "equally masculine and feminine"
+     ],
+     [
+      10,
+      "extremely feminine"
+     ]
+    ],
+    "direction": "10 = extremely feminine (modules/instruments/aacs.json; ends and centre from Chow & Jeffery 2018)",
+    "values_in_repo": true
    },
-   "reverse_keyed": null,
+   "reverse_keyed": false,
    "scoring": {
-    "subscale": "polarity (unidimensional)"
+    "subscale": "continuum (unidimensional)"
    },
-   "time_frame": "not in repository",
-   "scorer_reads_as": "tmf_3",
+   "time_frame": "now (present tense)",
    "construct_tags": {
     "sourced": [
-     "polarity (unidimensional)"
+     "continuum (unidimensional)"
     ],
     "proposed": [
      "masculine_feminine_polarity"
@@ -9245,25 +9281,37 @@
   {
    "exam": "aacs",
    "item": "4",
-   "text": null,
-   "text_kind": "not in repository",
-   "source": "docs/modules/anima-animus.md:123",
+   "text": "How masculine or feminine do you feel?",
+   "text_kind": "item wording",
+   "source": "modules/instruments/aacs.json:22",
    "response_scale": {
     "id": "aacs11",
     "points": 11,
-    "anchors": null,
-    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "extremely masculine"
+     ],
+     [
+      5,
+      "equally masculine and feminine"
+     ],
+     [
+      10,
+      "extremely feminine"
+     ]
+    ],
+    "direction": "10 = extremely feminine (modules/instruments/aacs.json; ends and centre from Chow & Jeffery 2018)",
+    "values_in_repo": true
    },
-   "reverse_keyed": null,
+   "reverse_keyed": false,
    "scoring": {
-    "subscale": "polarity (unidimensional)"
+    "subscale": "continuum (unidimensional)"
    },
-   "time_frame": "not in repository",
-   "scorer_reads_as": "tmf_4",
+   "time_frame": "now (present tense)",
    "construct_tags": {
     "sourced": [
-     "polarity (unidimensional)"
+     "continuum (unidimensional)"
     ],
     "proposed": [
      "masculine_feminine_polarity"
@@ -9273,25 +9321,37 @@
   {
    "exam": "aacs",
    "item": "5",
-   "text": null,
-   "text_kind": "not in repository",
-   "source": "docs/modules/anima-animus.md:123",
+   "text": "What do you do (your activities and behaviour)?",
+   "text_kind": "item wording",
+   "source": "modules/instruments/aacs.json:23",
    "response_scale": {
     "id": "aacs11",
     "points": 11,
-    "anchors": null,
-    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "extremely masculine"
+     ],
+     [
+      5,
+      "equally masculine and feminine"
+     ],
+     [
+      10,
+      "extremely feminine"
+     ]
+    ],
+    "direction": "10 = extremely feminine (modules/instruments/aacs.json; ends and centre from Chow & Jeffery 2018)",
+    "values_in_repo": true
    },
-   "reverse_keyed": null,
+   "reverse_keyed": false,
    "scoring": {
-    "subscale": "polarity (unidimensional)"
+    "subscale": "continuum (unidimensional)"
    },
-   "time_frame": "not in repository",
-   "scorer_reads_as": "tmf_5",
+   "time_frame": "now (present tense)",
    "construct_tags": {
     "sourced": [
-     "polarity (unidimensional)"
+     "continuum (unidimensional)"
     ],
     "proposed": [
      "masculine_feminine_polarity"
@@ -9301,25 +9361,37 @@
   {
    "exam": "aacs",
    "item": "6",
-   "text": null,
-   "text_kind": "not in repository",
-   "source": "docs/modules/anima-animus.md:123",
+   "text": "What are your interests?",
+   "text_kind": "item wording",
+   "source": "modules/instruments/aacs.json:24",
    "response_scale": {
     "id": "aacs11",
     "points": 11,
-    "anchors": null,
-    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "extremely masculine"
+     ],
+     [
+      5,
+      "equally masculine and feminine"
+     ],
+     [
+      10,
+      "extremely feminine"
+     ]
+    ],
+    "direction": "10 = extremely feminine (modules/instruments/aacs.json; ends and centre from Chow & Jeffery 2018)",
+    "values_in_repo": true
    },
-   "reverse_keyed": null,
+   "reverse_keyed": false,
    "scoring": {
-    "subscale": "polarity (unidimensional)"
+    "subscale": "continuum (unidimensional)"
    },
-   "time_frame": "not in repository",
-   "scorer_reads_as": "tmf_6",
+   "time_frame": "now (present tense)",
    "construct_tags": {
     "sourced": [
-     "polarity (unidimensional)"
+     "continuum (unidimensional)"
     ],
     "proposed": [
      "masculine_feminine_polarity"

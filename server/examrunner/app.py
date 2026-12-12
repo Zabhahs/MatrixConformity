@@ -15,6 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import mclog
 import writeup
+from anima_animus.routing import ENUMS
 from uprofile.ingest import IngestError
 
 from . import birthtime
@@ -28,6 +29,7 @@ from .pipeline import Pipeline, ProfileStore
 from .runner import NotFound, Runner, RunnerError, catalogue, now_iso
 
 MAX_BODY = 256 * 1024
+DEMOGRAPHIC_FIELDS = ("sex_at_birth", "gender_identity")
 # subject.birth.<key> -> the birth record's field
 BIRTH_KEY_FIELDS = {"subject.birth." + k: f for k, f in (
     ("date", "date"), ("time", "time"), ("time_uncertainty_min", "time_uncertainty_min"), ("place", "place_name"),
@@ -87,6 +89,7 @@ class App:
             ("GET", r"/api/geocode", self.geocode, True),
             ("GET", r"/api/me/birth", self.get_birth, True),
             ("PUT", r"/api/me/birth", self.put_birth, True),
+            ("PUT", r"/api/me/demographics", self.put_demographics, True),
             ("GET", r"/api/exams", self.exams, True),
             ("POST", r"/api/exam-sessions", self.create_session, True),
             ("GET", r"/api/exam-sessions", self.list_sessions, True),
@@ -145,7 +148,9 @@ class App:
         a = self.db.one("SELECT * FROM account WHERE id = ?", (aid,))
         ids = [r["provider"] for r in self.db.q("SELECT provider FROM identity WHERE account_id = ?", (aid,))]
         return {"subject_id": a["subject_uid"], "email": a["email"], "providers": ids,
-                "birth_data": self.db.one("SELECT 1 FROM birth WHERE account_id = ?", (aid,)) is not None}
+                "birth_data": self.db.one("SELECT 1 FROM birth WHERE account_id = ?", (aid,)) is not None,
+                "sex_at_birth": a["sex_at_birth"], "gender_identity": a["gender_identity"],
+                "demographics": a["sex_at_birth"] is not None and a["gender_identity"] is not None}
 
     # ---- handlers: (request) -> (status, body) -------------------------------------------------
     def health(self, req):
@@ -379,6 +384,52 @@ class App:
             (k, None, {"observation_id": "subject-birth-%s-%s-%s" % (k.rsplit(".", 1)[1], at, tag), "observed_at": at,
                        "rater": "self", "source": "in_app", "instrument": "birth data"}) for k in stale])
 
+    # ---- demographics (asked once; docs/modules/server.md, Demographics) ----------------------
+    def put_demographics(self, req):
+        """PUT /api/me/demographics {sex_at_birth, gender_identity}: the two answers of the "About you"
+        screen, values as the Anima / Animus routing enums. Stored on the account and as subject.* keys."""
+        b, vals = req.body, {}
+        for f in DEMOGRAPHIC_FIELDS:
+            v = b.get(f)
+            if not isinstance(v, str) or v not in ENUMS[f]:
+                raise HTTPError(400, "%s: one of %s" % (f, ", ".join(ENUMS[f])))
+            vals[f] = v
+        self._store_demographics(req.account["id"], req.account["subject_uid"], vals)
+        return 200, self._me(req.account["id"])
+
+    def _store_demographics(self, aid, subject, vals, account=True):
+        """Write the given fields to the profile as subject.<field> key observations (no new subject take,
+        so the birth take keeps its values), then to the account. The profile goes first: when it fails,
+        the account is unchanged and the answers are asked again; account=False writes the profile only."""
+        at = now_iso()
+        tag = secrets.token_hex(3)
+        self.store.append_keys(subject, "subject", [
+            ("subject." + f, v, {"observation_id": "subject-%s-%s-%s" % (f, at, tag), "observed_at": at,
+                                 "rater": "self", "source": "in_app", "instrument": "about you"})
+            for f, v in vals.items()])
+        if account:
+            sets = ", ".join("%s = ?" % f for f in vals)
+            self.db.x("UPDATE account SET %s, demographics_at = ? WHERE id = ?" % sets, tuple(vals.values()) + (at, aid))
+
+    def _demographics_from_session(self, aid, subject, sid):
+        """At finish: an answer given in the session to a field the account lacks (or holds as "unknown",
+        prefer not to say) is written back, so it is not asked again; an account answer whose profile key is
+        missing (an earlier write that did not reach the profile) is written to the profile."""
+        a = self.db.one("SELECT sex_at_birth, gender_identity FROM account WHERE id = ?", (aid,))
+        prof = self._profile_values(aid)
+        ans = self.runner.by_exam(aid, sid).get("anima_animus") or {}
+        back, repair = {}, {}
+        for f in DEMOGRAPHIC_FIELDS:
+            v = (ans.get(f) or {}).get("answer")
+            if (a[f] is None or a[f] == "unknown") and v in ENUMS[f] and not (a[f] == "unknown" and v == "unknown"):
+                back[f] = v
+            elif a[f] is not None and prof.get("subject." + f) is None:
+                repair[f] = a[f]
+        if back:
+            self._store_demographics(aid, subject, back)
+        if repair:
+            self._store_demographics(aid, subject, repair, account=False)
+
     # ---- exams -------------------------------------------------------------------------------
     def exams(self, req):
         return 200, {"exams": catalogue()}
@@ -434,7 +485,8 @@ class App:
             self._finishing.add(sid)
         try:
             at = row["finished_at"]
-            earlier = self.runner.earlier_answers(aid, sid, "borderline_pas", "ptarousal.", before=at)
+            self._demographics_from_session(aid, subject, sid)
+            earlier =self.runner.earlier_answers(aid, sid, "borderline_pas", "ptarousal.", before=at)
             earlier.update(self.runner.earlier_answers(aid, sid, "paibor", "", before=at))
             res = self.pipeline.run(subject, sid, self.runner.by_exam(aid, sid), self.runner.consistency_responses(aid, sid),
                                     at=at, earlier=earlier)

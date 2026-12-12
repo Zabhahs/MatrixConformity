@@ -495,17 +495,14 @@ fraction of its range; `docs/OBJECTIVE.md:229-230`).
 
 ## 10. Instruments whose item text is not in the repository
 
-- **AACS** (6 items, 11-point). The six `aacs` slots are claimed twice: the registry labels
-  them an 11-point self-rated AACS, and the anima / animus scorer reads `aacs` items 1–6 as
-  `tmf_1`…`tmf_6`, the TMF self form on 7 points (each slot carries `scorer_reads_as`). So the
-  slots stay as they were, text null, and the AACS article is recorded beside them, in the
-  top-level `aacs_article` record of `items.json`: each item's content as the article describes
-  it (in the article's order: should be, would place themself, looks, feels, does, interests),
-  the Table 1 variable names and loadings (four names certain, R_P and P_P read by the project),
-  the ends and centre of the continuum, the observer frame, α and variance. Not given by the
-  article: the verbatim wordings, the numbers on the 11 points and which end is low
-  (`docs/research/aacs/paper.md`). The one overlap (`anima_presentation-aacs_self`) waits until
-  the owner decides what fills the slots (`docs/instruments/jungian.md` 1.6, `TODO.md` §3).
+- **AACS**: no longer without text. Exam `aacs` (module `aacs`) holds the six adopted wordings from
+  `modules/instruments/aacs.json` on 0–10 (`aacs11`: 0 extremely masculine, 5 equally masculine and
+  feminine, 10 extremely feminine), ruled by the owner (docs/VISION.md, eleventh to thirteenth
+  statements; `docs/modules/aacs.md`). The article's own record stays beside them in the top-level
+  `aacs_article` of `items.json`: each item's content as the article describes it, the Table 1
+  variable names and loadings, the ends and centre of the continuum, the observer frame, α and
+  variance. The TMF keeps its own ids (`tmf_1`…`tmf_6`) in the anima_animus exam; no ask-once or merge
+  overlap joins the AACS to the TMF or to the BPD exams (`paibor`, `borderline_pas`).
 - **SL-TDI**: item set not in hand; not registered.
 - **Anima / Animus stage item bank**: not specified; not registered.
 - **PASQ basic level**: questions not in the knowledgebase (`pasqbques.js` skipped); not

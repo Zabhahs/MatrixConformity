@@ -89,6 +89,17 @@ def build(inp, aggregation=None, form=None, rulings_path=config.RULINGS_PATH, sc
     extra["ranges"]["soir.desire_behavior_gap"] = scoring.gap_range(cfg["aggregation"], cfg["form"])
     if res["readings"]:
         extra["desire_behavior_gap"] = res["readings"]
+    # The norm position (docs/modules/soi-r.md, Norms): the row used and z per scale, from the profile
+    # values the caller passes in inp["profile_values"] (subject.* keys); stored here, not as profile keys.
+    pv = inp.get("profile_values")
+    if isinstance(pv, dict):
+        from . import norms
+        try:
+            nr = norms.reading(res["values"], cfg["aggregation"], cfg["form"], pv, obs["observed_at"])
+        except (norms.NormError, ValueError):
+            nr = None
+        if nr:
+            extra["norm"] = nr
     if held:
         extra["held_values"] = held
         extra["held_values_reason"] = ("The profile schema does not yet admit these keys under "

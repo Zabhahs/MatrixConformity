@@ -1579,12 +1579,7 @@
         "norm_b": "presentation",
         "direction": 1,
         "weight": 0.5,
-        "basis": "Self-rated polarity and self-reported presentation describe the same masculine-feminine position.",
-        "consistency_group": "anima_presentation-aacs_self",
-        "consistency_exams": [
-          "anima_animus",
-          "aacs"
-        ]
+        "basis": "Self-rated polarity (TMF, tmf_1..6) and self-reported presentation describe the same masculine-feminine position. No consistency group compares the two (the registry's anima_presentation-aacs_self pairs presentation with the AACS, a separate module), so this check counts here."
       }
     ],
     "cut_points": {

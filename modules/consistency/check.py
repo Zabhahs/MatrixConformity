@@ -57,6 +57,8 @@ def load_responses(raw):
                 continue
             if isinstance(v, dict) and "answer" in v:
                 rec = {"answer": v["answer"], "at": v.get("at", default_at), "derived": bool(v.get("derived"))}
+                if v.get("profile"):  # given once in the profile, not in this session: derives, is not counted
+                    rec["profile"] = True
                 b16 = parse_yes_no(v.get(SPLIT_PART_B["key"]))
                 if b16 is not None:
                     rec[SPLIT_PART_B["key"]] = b16
@@ -74,6 +76,8 @@ def dump_responses(answers):
         r = {"answer": rec["answer"], "at": rec["at"]}
         if SPLIT_PART_B["key"] in rec:
             r[SPLIT_PART_B["key"]] = rec[SPLIT_PART_B["key"]]
+        if rec.get("profile"):
+            r["profile"] = True
         if rec.get("derived"):
             r["derived"] = True
             r["derived_from"] = rec["derived_from"]
@@ -177,6 +181,8 @@ class Checker:
             self.answers[(m["exam"], m["item"])] = {
                 "answer": ans, "at": srec["at"], "derived": True,
                 "derived_from": {"exam": s["exam"], "item": s["item"]}, "overlap": o["id"]}
+            if srec.get("profile"):  # derived from a profile answer alone: not an exam the session took
+                self.answers[(m["exam"], m["item"])]["profile"] = True
             src_info = {"exam": s["exam"], "item": s["item"], "answer": srec["answer"]}
             if SPLIT_PART_B["key"] in srec:
                 src_info[SPLIT_PART_B["key"]] = srec[SPLIT_PART_B["key"]]
@@ -410,7 +416,7 @@ def run(registry, raw_responses, now=None):
         if o.get("decision") == "ask_once" and o.get("status") != "dropped":
             asked_once += ck.derive(o, registry.ask_once_effects(o))
     comparisons, skipped = [], []
-    present = {e for e, _ in answers}
+    present = {e for (e, _), r in answers.items() if not r.get("profile")}
     for o in registry.overlaps:
         if o.get("status") == "dropped" or not {m["exam"] for m in o["members"]} <= present:
             continue
@@ -432,7 +438,7 @@ def run(registry, raw_responses, now=None):
     observation = {"instrument": "consistency", "instrument_version": VERSION, "observed_at": ck.now,
                    "confidence": round(len(comparisons) / eligible, config.DECIMALS) if eligible else 0.0,
                    "retake_count": 0, "rater": "computed", "source": "computed",
-                   "items_answered": sum(1 for r in answers.values() if not r.get("derived")),
+                   "items_answered": sum(1 for r in answers.values() if not r.get("derived") and not r.get("profile")),
                    "items_total": sum(1 for e, _ in registry.order if e in exams_seen)}
     return {"observation": observation, "values": values,
             "extra": {"comparisons": comparisons, "skipped": skipped,

@@ -60,6 +60,7 @@ Code without a CI step:
 - [x] **Accounts: Google OAuth and Apple OAuth.** (`server/examrunner/oidc.py`, `docs/modules/server.md`)
 - [x] **Birth place: local GeoNames cities1000** geocoder; Nominatim and Google remain as fallbacks.
 - [x] **RAADS-R gender** is the gender the subject identifies with (the merged Anima / Animus field).
+- [x] **Demographics asked once** (**ruled**, docs/VISION.md eleventh statement): sex at birth and "What sex or gender do you identify with?" on the About you screen, stored as `subject.sex_at_birth` and `subject.gender_identity`; no instrument asks them again (`docs/modules/server.md` §4, Demographics).
 - [x] **AstroFAIT widget dropped.**
 - [x] **Tree of Life: the Lurianic (Ari) tree.** Decisions 1-3 (station table, derived path
   letters, the four worlds as pipeline stages) ruled by the second council
@@ -96,11 +97,11 @@ Code without a CI step:
 - [ ] Anima / Animus: stage flat 0.3, polarity gap large two TMF points and small one point, inferior mode low 0.25.
 - [ ] Borderline: coordinate high 0.5, criterion high 0.75 and low 0.25, Bollas high 0.75, feature high 2/3, state high 0.5, axis high 0.5.
 - [ ] QCAE perspective-taking instability: 3 points between takes. Observation confidence low: 0.5.
-- [ ] SOI-R norms (set 2026-12-12): a facet or the global score counts as above the norm at one SD above its sex and age group's published mean; sex from `sex_now`, then `sex_at_birth`; age in whole years at the SOI-R take; the age table of each file; '>40' (9-point) read as 41-50, '>45' (5-point) open.
+- [x] SOI-R norms: **ruled** (docs/VISION.md, eleventh statement: no cut-off). A position, not a threshold: one insight, SOIR-NORM-POSITION, names the facet furthest from its group's mean and its side. Row from `subject.gender_identity`, else `subject.sex_at_birth`, else both sexes pooled; age from `subject.birth.date`, the nearest group outside a table (`docs/audit/instrument-council/resolution.md` A).
 
 ### Scorers and store
 - [ ] Anima / Animus: the integration axis (keep in `extra`, give it a key, or drop it); type-ranking ties; per-observation confidence. (`docs/modules/anima-animus-scorer.md` 8)
-- [ ] AACS: what fills the six `aacs` slots (the registry calls them the AACS; the scorer reads them as `tmf_1`…`6`)? *Recommendation: C, both.* **A.** Keep the TMF in the slots, formally: the six stems with the CC BY 4.0 attribution line (Kachel, Steffens & Niedlich 2016), a change notice for the observer form, "very" or "totally" as end labels, `direction_confirmed` on `anima_presentation-aacs_self`; no scorer change, no added length, and the comparison switches on. Optional: the two CC BY "how would other people describe you" items (Kraus et al. 2023). **B.** Add an AACS-form block in slots of its own: 11 points numbered 0 extremely masculine … 5 equally masculine and feminine … 10 extremely feminine (feminine high), the article's six contents, the project's own wordings marked proposed, as a self form (the one the article calls for) and/or an observer form; adds "feels", which the TMF lacks; six items per form; no evidence for these wordings. **C.** A in the slots and B beside it, the AACS self form first and its observer form when the observer invite is built (Product, below). Comparison: `docs/instruments/jungian.md` 1.6; drafts: `docs/research/aacs/proposed-form.md`; open stand-ins: `docs/research/aacs/open-alternatives.md`. Nothing goes into the exams, scorer or runner until you rule.
+- [x] AACS: **ruled** (docs/VISION.md, eleventh, twelfth and thirteenth statements). A new module, `aacs`, beside the TMF-based Anima / Animus form, which stays as it is; the six adopted wordings on 0–10, self form; not redundant with the BPD questions; the AACS and the TMF are separate readings, both asked (`docs/modules/aacs.md`; `docs/audit/instrument-council/resolution.md` C).
 - [ ] Borderline: 0-1 readings for `anima_animus.projection` and `.stage` as coordinate feeds; the signal rules, feature-to-deficit grouping, QCAE blend weight and SOI-R weight; check the LPFS-BF, PID-5-BF and ITQ groupings, written from recall, against the scoring sheets. (`docs/modules/borderline-scorer.md` 9)
 - [ ] PAS: note b's replacement symbol, note a's "3 points below"; PASQ `+` threshold, partial-answer scaling, the `?` formula mark, confidence base; the 10 self-rated-intelligence items; the `pasqbs` / `pasqc` scoring. (`docs/modules/pas-scorer.md`)
 - [ ] RAADS-R: `extra.cover` copies the cover fields (name, address, phone) into the profile; keep or drop them. (`docs/modules/raadsr-scorer.md` 2.2)
@@ -155,7 +156,7 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
 ## 6. Still to build
 
 - [ ] **The Hod analyser** (`intake.*` and `intake.content.*`, architecture council §5).
-- [ ] **Instrument item banks** without wordings in the repository: AACS (the article describes its six items but does not print them; project wordings proposed, `docs/research/aacs/proposed-form.md`, §3). The PAI-BOR is built: exam `paibor`, from the
+- [x] **Instrument item banks**: the AACS bank is **ruled** (docs/VISION.md, eleventh and twelfth statements): the six adopted wordings, exam `aacs` (`modules/instruments/aacs.json`). The PAI-BOR is built: exam `paibor`, from the
   Pittsburgh codebooks (`docs/research/pai-bor/source.md`).
 - [x] **Babylonian sky backup for Jyotish** (owner, 2026-12-10). Built: `modules/babylonian/`
   (engine and driver), `babylonian.*` at Chokhmah (schema, registry, gather), the server's

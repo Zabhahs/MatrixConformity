@@ -44,8 +44,8 @@ Codespaces launch.
 | The branch is not merged | The Codespace from `main` does not have Back / Next and saving | Merge PR #7, or open the Codespace on this branch |
 | No journal upload in the server | Your journals cannot be loaded through the app | Run the intake command line on your export, or build phase 13 first |
 | Nothing reads what the writing says | The intake gives statistics about the writing (volume, timing), not its content. The comparison against your journals is yours to make by reading | The Hod analyser (`TODO.md` §6), unbuilt |
-| The AACS has no wordings in the repository | The AACS cannot be taken (the PAI-BOR can: exam `paibor`, wordings from the Pittsburgh codebooks, `docs/research/pai-bor/source.md`) | The item texts (`TODO.md` §6). The article describes the six items but does not print them; project wordings are drafted for your approval (§4, Instruments) |
-| SOI-R norm tables are missing | Four SOI-R insights cannot fire | The norm tables (`TODO.md` §5) |
+| ~~The AACS has no wordings in the repository~~ | Closed: ruled (docs/VISION.md, eleventh and twelfth statements); exam `aacs`, `docs/modules/aacs.md` | — |
+| ~~SOI-R norm tables are missing~~ | Closed: the tables are in `modules/soir/norms.json`, read as a position with no cut-off (eleventh statement) | — |
 
 **Decision A1. Should the full-battery sitting stay in the product, for you only?** You ruled that
 no user is asked to fill out the whole thing at once. *Recommendation: keep the Exams screen behind
@@ -134,16 +134,13 @@ otherwise.
   judgement, untested.
 
 ### Instruments
-- **AACS** What fills the six AACS slots? Recommended: C, both. A: keep the TMF there, with its
-  CC BY attribution (it is openly licensed and validated; the AACS comparison switches on, no
-  added length). B: an AACS-form block in slots of its own, 11 points numbered 0 extremely
-  masculine, 5 equally masculine and feminine, 10 extremely feminine (feminine high, as the
-  polarity convention in `docs/OBJECTIVE.md`), the six contents the article describes, in the
-  project's own wordings marked proposed, as a self form and/or an observer form. C: A, and B
-  beside it, the self form first and the observer form when the observer invite is built (L12).
-  The article (now in hand) describes the AACS items but does not print them. Drafts of both
-  forms for you to approve or change: `docs/research/aacs/proposed-form.md`; the options side by
-  side: `docs/instruments/jungian.md` 1.6; `TODO.md` §3.
+- **AACS**: **ruled** (docs/VISION.md, eleventh, twelfth and thirteenth statements). A new module beside
+  the TMF-based Anima / Animus form, which stays as it is; the six adopted wordings, self form
+  (`docs/modules/aacs.md`; `docs/audit/instrument-council/resolution.md` C).
+- **Demographics**: **ruled** (eleventh statement). Sex at birth and identity asked once, on the About
+  you screen; no instrument asks them again (`docs/modules/server.md` §4).
+- **SOI-R norm reading**: **ruled** (eleventh statement): no cut-off; a position
+  (`docs/modules/soi-r.md`, Norms).
 
 ### Older open decisions, still open
 `TODO.md` §3 lists them: Tree of Life decisions 4–9, the architecture council's items, the
@@ -159,8 +156,8 @@ and store questions. None blocks the phases above, but L1 and L4 touch the score
   sentence, and the support services the referral card names, per country.
 - **The level names and rewards** of the cultivation ladder.
 - **Approval of the concept art** for the dwarf in the flask, the garden's plants and its animals.
-- **Item wordings** for AACS, and the SOI-R norm tables, if they are to be used. For
-  the AACS: approval or change of the project's drafted wordings (§4, Instruments).
+- ~~**Item wordings** for AACS, and the SOI-R norm tables~~: ruled (docs/VISION.md, eleventh and
+  twelfth statements; §4, Instruments).
 
 ---
 

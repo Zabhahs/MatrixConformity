@@ -4695,12 +4695,12 @@
       "5",
       "6"
      ],
-     "label": "AACS self-rated polarity (6 items)"
+     "label": "AACS self form (6 items, modules/aacs)"
     }
    ],
    "comparator": "scale",
    "status": "proposed",
-   "basis": "presentation (1 very masculine ... 7 very feminine) and the AACS self-rating both place the subject on the masculine-feminine continuum (anima-animus.md section 2). The article (Chow & Jeffery 2018, docs/research/aacs/paper.md) gives the six item contents, the ends (extremely masculine, extremely feminine) and centre (equally masculine and feminine) of the 11-point continuum and the loadings, but not the verbatim wordings, the numbers on the 11 points or which end is low, so the direction is unset and the group is not compared until the aacs slots have wording, numbered points and a confirmed direction (docs/instruments/jungian.md 1.6). The anima_animus scorer reads the slots as tmf_1..tmf_6.",
+   "basis": "presentation (1 very masculine ... 7 very feminine) and the AACS self form (0 extremely masculine ... 10 extremely feminine; modules/instruments/aacs.json) both place the subject on the masculine-feminine continuum (anima-animus.md section 2; docs/modules/aacs.md). Kept as ask_both, not compared (direction_confirmed false): the AACS is its own module beside the TMF (docs/audit/instrument-council/resolution.md C).",
    "decision": "ask_both",
    "canonical": 0,
    "direction_confirmed": false,

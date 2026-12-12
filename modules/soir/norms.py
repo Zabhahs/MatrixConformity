@@ -9,14 +9,29 @@ is read as its distance from M in units of SD:
 
 A score stored as a sum is first divided by its item count (to_item_mean); nothing else is
 converted. Which table and age bounds are used is recorded in norms.json under "use" (proposed).
+
+The reading is a position with no cut-off (docs/VISION.md, eleventh statement; resolution in
+docs/audit/instrument-council/resolution.md). The row: the subject's gender identity (man -> male,
+woman -> female), else the sex at birth if male or female, else the pooled row of both sexes for the
+age group, computed exactly from the published N, M and SD (pooled_row). An age outside a table's
+groups takes the nearest group and is marked age_outside_table.
 """
 import json
+import math
 import os
 
-from .scoring import AGGREGATIONS, FACETS, FORMS
+from .scoring import AGGREGATIONS, FACETS, FORMS, TOP
 
 NORMS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "norms.json")
 SEXES = ("male", "female")
+ROWS = SEXES + ("pooled",)
+# Where the norm row's sex is read, in order (profile keys). The anima_animus inputs are read only
+# when neither subject key is recorded: sessions that predate the profile fields.
+SUBJECT_KEYS = ("subject.gender_identity", "subject.sex_at_birth")
+LEGACY_KEYS = ("anima_animus.input.gender_identity", "anima_animus.input.sex_now",
+               "anima_animus.input.sex_at_birth")
+IDENTITY_ROW = {"man": "male", "woman": "female", "male": "male", "female": "female"}
+SCALES = ("soir.behavior", "soir.attitude", "soir.desire", "soir.global")
 
 _cache = {}
 
@@ -63,13 +78,23 @@ def age_group(form, age, norms=None):
     raise NormError("age %s is outside the age groups of the %s SOI-R norms" % (age, form))
 
 
-def cell(form, sex, age, key, norms=None):
-    """The published row (alpha, n, m, sd) for this form, sex, age and scale."""
+def nearest_group(form, age, norms=None):
+    """(label, outside): the age group holding this age, or, outside the table, the nearest group
+    (under the first group: the first; over the last: the last) with outside = True."""
     n = norms or load()
-    if sex not in SEXES:
-        raise NormError("the SOI-R norm tables give male and female only, not %r" % (sex,))
-    label = age_group(form, age, n)
-    scale = scale_of(key)
+    if age < 0:
+        raise NormError("age %s is negative (birth date after the take)" % (age,))
+    try:
+        return age_group(form, age, n), False
+    except NormError:
+        if form not in FORMS:
+            raise
+    bounds = list(n["use"]["age_bounds"][form].items())
+    first, last = bounds[0], bounds[-1]
+    return (first[0] if age < first[1][0] else last[0]), True
+
+
+def _published(n, form, label, sex, scale):
     want = n["use"]["table"][form]
     for sec in n["forms"][form]["sections"]:
         if sec["heading"] != want:
@@ -79,12 +104,90 @@ def cell(form, sex, age, key, norms=None):
                 continue
             for r in g["rows"]:
                 if r["scale"] == scale and r["sex"] == sex:
-                    return dict(r, group=label, page=g["page"], table=want,
-                                file=n["forms"][form]["file"])
+                    return dict(r, group=label, page=g["page"], table=want, file=n["forms"][form]["file"])
     raise NormError("no %s %s %s row in the %s norms" % (label, sex, scale, form))
 
 
+def pooled_row(male, female):
+    """The row of both sexes together, exact from the two published rows:
+    M = (n1 M1 + n2 M2) / N;  SD^2 = [(n1 - 1) SD1^2 + (n2 - 1) SD2^2 + n1 n2 / N (M1 - M2)^2] / (N - 1)."""
+    n1, n2 = male["n"], female["n"]
+    N = n1 + n2
+    m = (n1 * male["m"] + n2 * female["m"]) / N
+    var = ((n1 - 1) * male["sd"] ** 2 + (n2 - 1) * female["sd"] ** 2
+           + n1 * n2 / N * (male["m"] - female["m"]) ** 2) / (N - 1)
+    return {"scale": male["scale"], "sex": "pooled", "n": N, "m": m, "sd": math.sqrt(var)}
+
+
+def cell(form, sex, age, key, norms=None):
+    """The row (n, m, sd; alpha for a published row) for this form, row sex (male, female or pooled),
+    age and scale. An age outside the table reads the nearest group (age_outside_table)."""
+    n = norms or load()
+    if sex not in ROWS:
+        raise NormError("the SOI-R norm row is male, female or pooled, not %r" % (sex,))
+    label, outside = nearest_group(form, age, n)
+    scale = scale_of(key)
+    if sex == "pooled":
+        mr, fr = _published(n, form, label, "male", scale), _published(n, form, label, "female", scale)
+        r = dict(pooled_row(mr, fr), group=label, page=mr["page"], table=mr["table"], file=mr["file"])
+    else:
+        r = _published(n, form, label, sex, scale)
+    r["age_outside_table"] = outside
+    return r
+
+
 def z(value, aggregation, form, sex, age, key, norms=None):
-    """Distance of a score from its sex and age group's published mean, in SDs."""
+    """Distance of a score from its group's mean, in SDs."""
     r = cell(form, sex, age, key, norms)
     return (to_item_mean(value, aggregation, key) - r["m"]) / r["sd"]
+
+
+def mean_frac(form, sex, age, key, norms=None):
+    """The group's mean as a fraction of the form's item range: (M - 1) / (top - 1)."""
+    return (cell(form, sex, age, key, norms)["m"] - 1) / float(TOP[form] - 1)
+
+
+def row_sex(values):
+    """(row, key that chose it or None) from profile values {key: value}: subject.gender_identity
+    (man -> male, woman -> female), else subject.sex_at_birth if male or female, else pooled. The
+    anima_animus inputs are read in the same way only when neither subject key is recorded."""
+    keys = SUBJECT_KEYS
+    if all(values.get(k) is None for k in SUBJECT_KEYS):
+        keys = LEGACY_KEYS
+    for k in keys:
+        r = IDENTITY_ROW.get(values.get(k))
+        if r:
+            return r, k
+    return "pooled", None
+
+
+def age_at(birth, when):
+    """Whole years from a birth date to a date (both datetime.date)."""
+    return when.year - birth.year - ((when.month, when.day) < (birth.month, birth.day))
+
+
+def reading(scores, aggregation, form, values, when, norms=None):
+    """The SOI-R observation's norm block (extra.norm): the row used and z per scale, or None when no
+    birth date is recorded. scores: {soir.* key: value}; values: profile values (the subject.* keys,
+    and the anima_animus inputs for older sessions); when: the date of the take."""
+    import datetime as dt
+    birth = values.get("subject.birth.date")
+    if not birth:
+        return None
+    b = dt.date.fromisoformat(str(birth)[:10])
+    w = when if isinstance(when, dt.date) else dt.date.fromisoformat(str(when)[:10])
+    age = age_at(b, w)
+    sex, src = row_sex(values)
+    out = {"row": None, "z": {}}
+    for k in SCALES:
+        if scores.get(k) is None:
+            continue
+        r = cell(form, sex, age, k, norms)
+        out["z"][k] = round((to_item_mean(scores[k], aggregation, k) - r["m"]) / r["sd"], 4)
+        if out["row"] is None:
+            out["row"] = {"sex": sex, "sex_from": src, "age": age, "group": r["group"],
+                          "age_outside_table": r["age_outside_table"], "table": r["table"], "page": r["page"],
+                          "file": r["file"], "form": form}
+        out.setdefault("m", {})[k] = round(r["m"], 4)
+        out.setdefault("sd", {})[k] = round(r["sd"], 4)
+    return out if out["row"] else None

@@ -54,8 +54,16 @@ class Normalisation(unittest.TestCase):
         self.assertIsNone(S["presentation7"].norm("unknown"))
 
     def test_unanchored_scales_refuse(self):
+        from consistency.scales import Unanchored
         with self.assertRaises(ValueError):
-            S["aacs11"].norm(3)
+            Unanchored("x11", 11, "not given").norm(3)
+
+    def test_aacs_scale(self):
+        self.assertEqual(S["aacs11"].norm(0), 0.0)
+        self.assertEqual(S["aacs11"].norm(5), 0.5)
+        self.assertEqual(S["aacs11"].norm("extremely feminine"), 1.0)
+        with self.assertRaises(ValueError):
+            S["aacs11"].norm(11)
 
 
 class Inverse(unittest.TestCase):

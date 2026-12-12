@@ -47,3 +47,14 @@ is in `docs/VISION.md`. `[ ]` to do, `[/]` in progress, `[x]` done.
 - [x] PAI-BOR: 24 items from the owner's codebooks, takeable exam, feature network fed (`docs/research/pai-bor/source.md`)
 - [x] SOI-R norm tables reproduced (`modules/soir/norms.json`); the four norm insights run; the cut is proposed
 - [ ] The project's own matrix (late stage; `TODO.md` §7)
+
+## Instrument council (owner's eleventh, twelfth and thirteenth statements)
+
+Resolution: `docs/audit/instrument-council/resolution.md`.
+
+- [x] SOI-R norms read as a position with no cut-off: `T.soir_norm` deleted, the four norm rules replaced by SOIR-NORM-POSITION (words only); row from identity, else sex at birth, else both sexes pooled; nearest age group outside a table; z and the row stored on the SOI-R observation (`extra.norm`)
+- [x] Demographics asked once: account columns (migration 0004), `PUT /api/me/demographics`, `subject.sex_at_birth` and `subject.gender_identity`, `profile_fill` on the Anima / Animus routing items and the RAADS-R cover items, write-back of in-session answers, "About you" selects in the live UI
+- [x] AACS as a new module beside the TMF (`modules/aacs`, exam `aacs`, `aacs.continuum`, insight AACS-SIDE, `docs/modules/aacs.md`); the `aacs` → `tmf_` remap removed; a separate reading from the TMF, both asked
+- [x] AACS questions checked against the BPD questions (`modules/aacs/tests/test_non_redundancy.py`); the AACS does not feed the Borderline composite
+- [x] Docs and open lists updated (`TODO.md`, `docs/design/open-points.md`, `implementation_plan.md`)
+- [x] Code review findings fixed, each with a regression test

@@ -117,6 +117,10 @@ class ExamForm(unittest.TestCase):
         self.assertTrue(b["extra"]["routing"]["same_sex_figure"])
         self.assertAlmostEqual(v["anima_animus.polarity.self"], 0.25)
         self.assertNotIn("anima_animus.type.inferior", v)  # ranking needs all eight modes
+        # an aacs exam in the same document belongs to modules/aacs and is not read here
+        with_aacs = dict(raw, aacs={"1": 3, "2": 4, "3": 5, "4": 6, "5": 7, "6": 8})
+        self.assertEqual(scorer.as_document(with_aacs)["responses"], doc["responses"])
+        self.assertEqual(scorer.score(with_aacs, cfg())["values"], v)
         snap = scorer.snapshot(b, doc)
         self.assertEqual((snap["as_of"], snap["subject_id"]), ("2026-12-04", "synthetic-gay-man"))
         if jsonschema is not None:

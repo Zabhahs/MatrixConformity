@@ -476,7 +476,7 @@ class Lifecycle(Base):
         conn.close()
         db = DB(path)
         self.addCleanup(db.close)
-        self.assertEqual(db.one("SELECT max(version) FROM %s" % VERSION_TABLE)[0], 3)
+        self.assertEqual(db.one("SELECT max(version) FROM %s" % VERSION_TABLE)[0], 4)
         old = db.one("SELECT * FROM answer WHERE session_id = 'xs-old'")
         self.assertEqual((old["revision"], old["client_at"], old["op_id"]), (1, None, None))
         self.assertIsNotNone(db.one("SELECT updated_at FROM exam_session")[0])

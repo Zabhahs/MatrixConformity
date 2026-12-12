@@ -1,0 +1,211 @@
+{
+ "format": "exam-definition/1",
+ "id": "aacs",
+ "title": "Anima-Animus Continuum Scale (AACS), self-rated",
+ "short_title": "AACS",
+ "module": "aacs",
+ "registry_exam": "aacs",
+ "status": "adopted",
+ "sources": [
+  "docs/modules/aacs.md",
+  "modules/instruments/aacs.json",
+  "modules/consistency/registry/items.json"
+ ],
+ "generated_by": "python -m exams build (modules/exams/build.py)",
+ "instructions": "Place yourself on this line for each question. 0 = extremely masculine, 5 = equally masculine and feminine, 10 = extremely feminine.",
+ "kind": "questionnaire",
+ "ask_once": {
+  "planner": "modules/consistency/plan.py",
+  "registry_exam": "aacs",
+  "note": "Ask-once suppression, merged wordings and split responses come from the consistency planner at run time (exams.sequence.administration); they are not copied into this file."
+ },
+ "response_formats": {
+  "aacs11": {
+   "consistency_scale": "aacs11",
+   "direction": "10 = extremely feminine (modules/instruments/aacs.json; ends and centre from Chow & Jeffery 2018)",
+   "values_in_repo": true,
+   "type": "likert",
+   "points": 11,
+   "min": 0,
+   "max": 10,
+   "options": [
+    {
+     "value": 0,
+     "label": "extremely masculine"
+    },
+    {
+     "value": 1,
+     "label": null
+    },
+    {
+     "value": 2,
+     "label": null
+    },
+    {
+     "value": 3,
+     "label": null
+    },
+    {
+     "value": 4,
+     "label": null
+    },
+    {
+     "value": 5,
+     "label": "equally masculine and feminine"
+    },
+    {
+     "value": 6,
+     "label": null
+    },
+    {
+     "value": 7,
+     "label": null
+    },
+    {
+     "value": 8,
+     "label": null
+    },
+    {
+     "value": 9,
+     "label": null
+    },
+    {
+     "value": 10,
+     "label": "extremely feminine"
+    }
+   ]
+  }
+ },
+ "blocks": [
+  {
+   "id": "self",
+   "title": "Masculine and feminine (AACS, self form)",
+   "order": 1,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": "Place yourself on this line for each question. 0 = extremely masculine, 5 = equally masculine and feminine, 10 = extremely feminine.",
+   "items": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "scoring_ref": {
+    "rule": "mean of the six answers / 10 (0 extremely masculine, 1 extremely feminine); computed when at least 5 of the 6 are answered",
+    "status": "sourced"
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "1",
+   "block": "self",
+   "order": 1,
+   "text": "Where do you think you should be?",
+   "text_kind": "item wording",
+   "response_format": "aacs11",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "aacs",
+    "item": "1"
+   },
+   "source": "modules/instruments/aacs.json:19",
+   "subscale": "continuum (unidimensional)",
+   "time_frame": "now (present tense)",
+   "profile_key": "aacs.continuum"
+  },
+  {
+   "id": "2",
+   "block": "self",
+   "order": 2,
+   "text": "Where would you place yourself?",
+   "text_kind": "item wording",
+   "response_format": "aacs11",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "aacs",
+    "item": "2"
+   },
+   "source": "modules/instruments/aacs.json:20",
+   "subscale": "continuum (unidimensional)",
+   "time_frame": "now (present tense)",
+   "profile_key": "aacs.continuum"
+  },
+  {
+   "id": "3",
+   "block": "self",
+   "order": 3,
+   "text": "How do you look?",
+   "text_kind": "item wording",
+   "response_format": "aacs11",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "aacs",
+    "item": "3"
+   },
+   "source": "modules/instruments/aacs.json:21",
+   "subscale": "continuum (unidimensional)",
+   "time_frame": "now (present tense)",
+   "profile_key": "aacs.continuum"
+  },
+  {
+   "id": "4",
+   "block": "self",
+   "order": 4,
+   "text": "How masculine or feminine do you feel?",
+   "text_kind": "item wording",
+   "response_format": "aacs11",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "aacs",
+    "item": "4"
+   },
+   "source": "modules/instruments/aacs.json:22",
+   "subscale": "continuum (unidimensional)",
+   "time_frame": "now (present tense)",
+   "profile_key": "aacs.continuum"
+  },
+  {
+   "id": "5",
+   "block": "self",
+   "order": 5,
+   "text": "What do you do (your activities and behaviour)?",
+   "text_kind": "item wording",
+   "response_format": "aacs11",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "aacs",
+    "item": "5"
+   },
+   "source": "modules/instruments/aacs.json:23",
+   "subscale": "continuum (unidimensional)",
+   "time_frame": "now (present tense)",
+   "profile_key": "aacs.continuum"
+  },
+  {
+   "id": "6",
+   "block": "self",
+   "order": 6,
+   "text": "What are your interests?",
+   "text_kind": "item wording",
+   "response_format": "aacs11",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "aacs",
+    "item": "6"
+   },
+   "source": "modules/instruments/aacs.json:24",
+   "subscale": "continuum (unidimensional)",
+   "time_frame": "now (present tense)",
+   "profile_key": "aacs.continuum"
+  }
+ ]
+}

@@ -52,7 +52,7 @@
     <nav>
       <div class="caption group">Begin</div>
       <a class="navlink" href="#/signin">Sign in</a>
-      <a class="navlink" href="#/birth">Birth data</a>
+      <a class="navlink" href="#/birth">About you</a>
       <div class="caption group">Measure</div>
       <a class="navlink" href="#/exams">Exams</a>
       <div class="caption group">See</div>
@@ -97,8 +97,23 @@
     </section>
 
     <section class="screen" data-route="birth" aria-labelledby="h-birth">
-      <div class="screen-head"><div><p class="caption">Begin</p><h1 id="h-birth">Birth data</h1>
-        <p>The Jyotish engine computes your sidereal chart and dasha timeline from these. With the date alone, or without the time, a Babylonian reading is computed from what you give.</p></div></div>
+      <div class="screen-head"><div><p class="caption">Begin</p><h1 id="h-birth">About you</h1>
+        <p>Asked once, here; no exam asks these again. The Jyotish engine computes your sidereal chart and dasha timeline from your birth data. With the date alone, or without the time, a Babylonian reading is computed from what you give.</p></div></div>
+      <form class="glass pad" id="aboutForm" onsubmit="return false" style="margin-bottom:16px">
+        <div class="grid c2" style="gap:0 16px">
+          <div class="field"><label for="aSex">Sex at birth</label>
+            <select class="input" id="aSex" required><option value="" selected disabled>Choose</option>
+              <option value="male">Male</option><option value="female">Female</option>
+              <option value="intersex">Intersex</option><option value="unknown">Prefer not to say</option></select></div>
+          <div class="field"><label for="aGender">What sex or gender do you identify with?</label>
+            <select class="input" id="aGender" required><option value="" selected disabled>Choose</option>
+              <option value="man">Man</option><option value="woman">Woman</option>
+              <option value="non-binary">Non-binary</option><option value="unknown">Prefer not to say</option></select></div>
+        </div>
+        <div class="row"><button class="btn leaf" type="submit" id="aSave">Save</button></div>
+        <p class="small err" id="aboutErr" role="alert"></p>
+        <p class="small ok" id="aboutOk" role="status"></p>
+      </form>
       <div class="grid c2">
         <form class="glass pad" id="birthForm" onsubmit="return false">
           <div class="grid c2" style="gap:0 16px">

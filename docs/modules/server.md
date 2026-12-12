@@ -180,6 +180,47 @@ Sign-in with no name or password, beside owner access.
 - Logged as `pipeline.birth` with `in: {time_known, place_known}` and `out: {chart, chart_level}`
   (the status word only, no error text).
 
+### Demographics (asked once)
+
+Two answers, asked once on the "About you" screen (the birth-data screen, before the first exam;
+docs/VISION.md eleventh statement; `docs/audit/instrument-council/resolution.md` B): "Sex at birth"
+(Male / Female / Intersex / Prefer not to say) and "What sex or gender do you identify with?" (Man /
+Woman / Non-binary / Prefer not to say). Age is not asked: it is whole years from
+`subject.birth.date`.
+
+- `PUT /api/me/demographics {sex_at_birth, gender_identity}`: both required, values from
+  `modules/anima_animus/routing.py` `ENUMS` (`male`, `female`, `intersex`, `unknown`; `man`,
+  `woman`, `non-binary`, `unknown`; "Prefer not to say" is `unknown`); anything else is 400. Writes
+  `subject.sex_at_birth` and `subject.gender_identity` as key observations of module `subject`
+  (instrument "about you"), so the birth take keeps its values and a later birth take keeps these;
+  then the account columns `sex_at_birth`, `gender_identity` and `demographics_at` (migration
+  `0004_demographics.sql`). The profile is written first: when that fails the account is unchanged.
+  Returns the account as `GET /api/me`.
+- `GET /api/me` adds `sex_at_birth`, `gender_identity` and `demographics` (true when both are
+  answered).
+- **Filled, not asked again.** An exam item with `profile_fill: {key, answer, values?}` leaves the
+  session's path (`runner._path`, and the script) while it is unanswered and the profile holds a given
+  answer for the key ("unknown", prefer not to say, is not one; with `values`, only those):
+  `anima_animus.sex_at_birth` and `anima_animus.gender_identity` (`answer: true`: the profile value is
+  put in at finish by `runner.by_exam`), `anima_animus.sex_now` (key `subject.gender_identity`,
+  `answer: false`, `values` man and woman: routing step 4 answers first; for non-binary or unknown it
+  is still asked),
+  `raadsr.cover.gender` (key `subject.gender_identity`) and `raadsr.cover.age` (key
+  `subject.birth.date`), both `answer: false`. `runner.consistency_responses` adds
+  `anima_animus.gender_identity` (for a session with `anima_animus` or `raadsr`),
+  `anima_animus.sex_at_birth` (with `anima_animus`) and `jyotish.birth_date` (with `raadsr`) from the
+  profile when the session did not answer them, marked `profile`: the existing ask-once overlaps
+  derive the RAADS-R cover gender and age from them, and the check does not count their exams as
+  taken (not in its comparisons, `items_answered` or `items_total`). A skipped row counts as not
+  answered when `runner.by_exam` fills from the profile.
+- **Fallback.** A field the account lacks, or holds as "unknown", is asked in the session as before;
+  at finish (`app._demographics_from_session`) the session's answer is written to the profile and the
+  account, so it is not asked again. An account answer whose profile key is missing is written to the
+  profile then. A given account answer is not replaced from a session.
+- Answers stored in an open session keep their place on the path and are the ones scored.
+- The SOI-R take carries its norm position (`extra.norm`: the row used and z per scale), read from
+  the profile's `subject.*` keys (`docs/modules/soi-r.md`, Norms).
+
 ### 4.1 Local GeoNames geocoder (default)
 
 `examrunner/geo.py` `GeoNamesLocal`, over a SQLite file built from GeoNames `cities1000` (every
@@ -268,8 +309,8 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
   stores the item on screen (204); an older `client_at` than the stored one is ignored, and a
   session that is not open ignores it.
 - **The path and what an answer change does.** The path is the items the subject sees: asked,
-  for the subject, `fills` resolvable, and `show_if` met by answers of items that are themselves
-  on the path. It is worked out from the stored answers each time. Changing an answer that a
+  for the subject, `fills` resolvable, not filled from the profile (`profile_fill`, §4
+  Demographics), and `show_if` met by answers of items that are themselves on the path. It is worked out from the stored answers each time. Changing an answer that a
   `show_if` reads (`orientation`; `pasqb` `primd1` to `primd3`) can hide answered items and show
   unanswered ones. The hidden answers stay in the store, so changing back restores them. They are
   not scored, not in `progress`, not given to the consistency check and not in
@@ -290,12 +331,15 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
 
 `examrunner/pipeline.py`, after `finish`:
 
+0. A demographic answer given in the session to a field the account lacks is written back (§4,
+   Demographics).
 1. `consistency.check.run` on the registry-backed answers → `consistency` observation; its filled
    responses carry the ask-once answers to the scorers.
 2. Scorers, each through its Python entry point: `qcae.scoring.score` (with `ptarousal`),
-   `raadsr.scorer.score` (on the check result), `soir.observe.build`, `pas.observe.score`
-   (Wechsler, and PASQ Primitive and Basic in one input), `anima_animus.scorer.score` (routing,
-   TMF, stages, type modes), then `borderline.scorer.score` on the `dcs`, `icd11bp` and `bollas`
+   `raadsr.scorer.score` (on the check result), `soir.observe.build` (with the profile's values, for
+   the norm position in `extra.norm`), `pas.observe.score` (Wechsler, and PASQ Primitive and Basic in
+   one input), `anima_animus.scorer.score` (routing, TMF, stages, type modes), `aacs.scoring.score`
+   (the AACS self form, `docs/modules/aacs.md`), then `borderline.scorer.score` on the `dcs`, `icd11bp` and `bollas`
    answers and the `paibor` exam's answers (or the account's latest earlier PAI-BOR take) with the
    profile snapshot as its feeds. The Babylonian reading, and Jyotish when the
    time and place are known, run at birth-data time (§4).
@@ -354,6 +398,10 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   divergence follow-ups (no percentages) and an explanation → insights, write-up (JSON, Markdown),
   scene (no `explain`; `sky.observer`, `armillary`, `style.time_of_day`), profile, export → logout. Then the owner rate limit (429 even with the
   right passphrase, `Retry-After`) and the log file (stages present, run ids, no personal data).
+- `test_demographics.py`: `PUT /api/me/demographics` (validation, `GET /api/me`), the keys beside the
+  birth take, the five items off the path, the filled `anima_animus.input.*`, the RAADS-R cover gender
+  and age derived, the SOI-R norm row from the identity and from the sex at birth, the in-session
+  fallback with write-back, and an open session keeping its stored answers.
 - `test_logging.py`: the logging helper (docs/modules/logging.md).
 - `test_storage.py`: the runner's store (versioned migrations, views, WAL and foreign keys, a
   store from before migrations adopted), the generated owner passphrase (printed once, only the

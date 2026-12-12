@@ -88,11 +88,23 @@ published; files, URLs, dates and terms in `docs/research/soir-norms/source.md`.
   Behavior means below 3 cannot be sums. This is the repository's basis. A score stored as a sum is
   divided by its item count before it is read (`modules/soir/norms.py`, `to_item_mean`); the
   5-point form is read against its own tables.
-- **Reading a score** (`norms.z`): `(item average - M) / SD` in the age table of the form taken,
-  for the subject's sex and age group. Proposed (`norms.json`, `use`): the age table of each file;
-  '>40' read as 41-50 (the 9-point sample's age range), '>45' with no upper end (none is stated).
-  No group applies below 18 or, on the 9-point form, above 50; nor to a sex other than male or
-  female. The insights rules SOIR-*-NORM read this (`docs/modules/insights.md` 11.4).
+- **Reading a score** (`norms.z`): `(item average - M) / SD` in the age table of the form taken: a
+  position, with no cut-off (docs/VISION.md eleventh statement; `docs/audit/instrument-council/resolution.md`
+  A). No percentile is derived. Proposed (`norms.json`, `use`): the age table of each file; '>40'
+  read as 41-50 (the 9-point sample's age range), '>45' with no upper end (none is stated).
+- **The row** (`norms.row_sex`): `subject.gender_identity` (man → male, woman → female), else
+  `subject.sex_at_birth` if male or female, else the pooled row of both sexes for the age group,
+  exact from the published N, M and SD (`norms.pooled_row`): M = (n₁M₁ + n₂M₂)/N, SD² =
+  [(n₁−1)SD₁² + (n₂−1)SD₂² + n₁n₂/N·(M₁−M₂)²]/(N−1). The `anima_animus.input.*` answers are read the
+  same way only when neither subject key is recorded (sessions that predate them).
+- **Age**: whole years from `subject.birth.date` to the take. Outside a table's groups (under 18;
+  over 50 on the 9-point form) the nearest group is read and marked `age_outside_table`, and the
+  insight names that group in words. A negative age (a birth date after the take) is refused.
+- **Where it is stored.** The scorer writes the row used and z per scale on the observation,
+  `extra.norm` (`{row: {sex, sex_from, age, group, age_outside_table, table, page, file, form}, z,
+  m, sd}`), when the profile holds a birth date; nothing is added to the profile keys. The insight
+  `SOIR-NORM-POSITION` reads the same row from the profile and says in words which facet sits
+  furthest from its group's mean and on which side (`docs/modules/insights.md` 11.4).
 
 ## Profile dimensions
 

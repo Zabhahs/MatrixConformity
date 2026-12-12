@@ -42,13 +42,15 @@ SOIR_ITEMS = {"soir.behavior": 3, "soir.attitude": 3, "soir.desire": 3, "soir.gl
 
 # Which exam supplies a key (for "skipped: unlocked by ...").
 EXAMS = [
-    ("anima_animus.polarity.observer", "AACS polarity, rated by an observer"),
-    ("anima_animus.polarity.gap", "AACS polarity, rated by an observer"),
-    ("anima_animus.polarity.", "AACS polarity, self-rated"),
+    ("anima_animus.polarity.observer", "TMF polarity, rated by an observer"),
+    ("anima_animus.polarity.gap", "TMF polarity, rated by an observer"),
+    ("anima_animus.polarity.", "TMF polarity, self-rated"),
     ("anima_animus.type.", "SL-TDI type read"),
     ("anima_animus.anima.", "Anima / Animus stage read"),
     ("anima_animus.animus.", "Anima / Animus stage read"),
-    ("anima_animus.", "Anima / Animus intake questions (sex, identity, orientation, presentation)"),
+    ("anima_animus.", "Anima / Animus intake questions (orientation, presentation)"),
+    ("aacs.", "AACS (masculine and feminine, self form)"),
+    ("subject.", "About you: sex at birth, identity, birth data"),
     ("pas.", "PAS (weighted Wechsler subtest scores)"),
     ("qcae.", "QCAE (empathy questionnaire)"),
     ("raadsr.", "RAADS-R (autism-spectrum questionnaire)"),
@@ -108,7 +110,7 @@ def first_sentence(text):
     return (m.group(1) if m else text or "").strip()
 
 
-EXAM_MODULE = {"pasq": "pas", "pasqb": "pas", "pas_wechsler": "pas", "aacs": "anima_animus", "tmf": "anima_animus",
+EXAM_MODULE = {"pasq": "pas", "pasqb": "pas", "pas_wechsler": "pas", "aacs": "aacs", "tmf": "anima_animus",
                "type_modes": "anima_animus", "borderline_pas": "borderline"}
 
 
@@ -150,7 +152,7 @@ class Context:
 
     # functions whose arguments are key names, not values
     RAW = {"has", "frac", "item_mean", "prev", "delta", "conf", "retakes", "age_days", "soir_frac",
-           "soir_item", "soir_norm_z", "pfrac", "top_key", "top_value", "second_value", "span", "agree", "raads"}
+           "soir_item", "soir_norm_z", "soir_norm_frac", "pfrac", "top_key", "top_value", "second_value", "span", "agree", "raads"}
 
     def call(self, name, args):
         fn = getattr(self, "f_" + name, None)
@@ -213,19 +215,16 @@ class Context:
         agg, top = self._soir_scale()
         return (self.f_soir_item(key) - 1) / float(top - 1)
 
-    # SOI-R against the author's norm tables (modules/soir/norms.json; docs/modules/insights.md 11.4).
-    # Sex: the first of these that is male or female (proposed). Age: whole years at the SOI-R take.
-    SOIR_NORM_SEX = ("anima_animus.input.sex_now", "anima_animus.input.sex_at_birth")
+    # SOI-R against the author's norm tables (modules/soir/norms.json; docs/modules/insights.md 11.4):
+    # a position, no cut-off. Row: subject.gender_identity, else subject.sex_at_birth, else both sexes
+    # pooled (soir.norms.row_sex). Age: whole years at the SOI-R take; outside a table, the nearest group.
     SOIR_NORM_BIRTH = "subject.birth.date"
+    SOIR_NORM_FACETS = ("soir.behavior", "soir.attitude", "soir.desire")
+    SOIR_FACET_NAMES = {"soir.behavior": "Behavior", "soir.attitude": "Attitude", "soir.desire": "Desire"}
 
     def _soir_norm_sex(self):
-        given = [self.s.values.get(k) for k in self.SOIR_NORM_SEX if self.s.values.get(k) is not None]
-        if not given:
-            raise Missing(self.SOIR_NORM_SEX[0])
-        for v in given:
-            if v in ("male", "female"):
-                return v
-        raise Undefined("SOI-R norms: the tables give male and female only; sex recorded as %s" % "/".join(given))
+        from soir import norms
+        return norms.row_sex(self.s.values)[0]
 
     def _soir_norm_age(self):
         from .profile import to_date
@@ -237,7 +236,7 @@ class Context:
         return d.year - b.year - ((d.month, d.day) < (b.month, b.day))
 
     def f_soir_norm_z(self, key):
-        """(item average - M) / SD for the subject's sex and age group on the form taken."""
+        """(item average - M) / SD for the subject's norm row and age group on the form taken."""
         from soir import norms
         agg, top = self._soir_scale()
         v = self.get(key)
@@ -247,6 +246,48 @@ class Context:
             return norms.z(v, agg, form, sex, age, key)
         except norms.NormError as e:
             raise Undefined("SOI-R norms: %s" % e)
+
+    def f_soir_norm_frac(self, key):
+        """The group's mean on the facet's 0-1 range: (M - 1) / (top - 1)."""
+        from soir import norms
+        self._soir_scale()
+        try:
+            return norms.mean_frac(self.s.module_meta("soir").get("form"), self._soir_norm_sex(),
+                                   self._soir_norm_age(), key)
+        except norms.NormError as e:
+            raise Undefined("SOI-R norms: %s" % e)
+
+    def _soir_norm_far(self):
+        """The facet furthest from its group mean (largest |z|; the facet order breaks a tie) and its z."""
+        zs = [(k, self.f_soir_norm_z(k)) for k in self.SOIR_NORM_FACETS]
+        return max(zs, key=lambda kz: abs(kz[1]))
+
+    def f_soir_norm_far(self):
+        return self.SOIR_FACET_NAMES[self._soir_norm_far()[0]]
+
+    def f_soir_norm_side(self):
+        zv = self._soir_norm_far()[1]
+        return "above" if zv > 0 else "below" if zv < 0 else "at"
+
+    def f_soir_norm_group(self):
+        """Who the row describes, in words; outside the tables, the age group actually read."""
+        from soir import norms
+        pooled = self._soir_norm_sex() == "pooled"
+        try:
+            label, outside = norms.nearest_group(self.s.module_meta("soir").get("form"), self._soir_norm_age())
+        except norms.NormError as e:
+            raise Undefined("SOI-R norms: %s" % e)
+        if not outside:
+            return "people of your age group, men and women together" if pooled else "people of your sex and age group"
+        ages = ("over " + number_words(int(label[1:]))) if label.startswith(">") else \
+            " to ".join(number_words(int(x)) for x in label.split("-"))
+        who = "people aged %s, men and women together" % ages if pooled else "people of your sex aged %s" % ages
+        return who + ", the nearest age group in the tables"
+
+    def f_soir_norm_gap(self):
+        """|soir_frac(k) - soir_norm_frac(k)| for the furthest facet k."""
+        k = self._soir_norm_far()[0]
+        return abs(self.f_soir_frac(k) - self.f_soir_norm_frac(k))
 
     def f_span(self, key):
         """Width of the key's documented or recorded range."""
@@ -435,6 +476,11 @@ class Context:
             raise Undefined("polarity scale not recorded (anima_animus observation polarity_range)")
         return float(r[1] - r[0])
 
+    # -- AACS (docs/modules/aacs.md): the side of the line's centre, in words
+    def f_aacs_side(self):
+        c = self.get("aacs.continuum")
+        return "on the feminine side of" if c > 0.5 else "on the masculine side of" if c < 0.5 else "at the centre of"
+
     # -- Borderline
     def f_feeds_with_state(self, state):
         out = []
@@ -489,7 +535,7 @@ class Context:
                 out.append(mod)
         return out
 
-    SELF_REPORT = ("qcae", "raadsr", "soir", "anima_animus", "pas")
+    SELF_REPORT = ("qcae", "raadsr", "soir", "anima_animus", "aacs", "pas")
 
     # -- words for the subject (scores stay in the machine fields; docs/modules/insights.md 10.1)
     def f_words(self, n):
@@ -823,6 +869,7 @@ class Context:
 
 # ---- words for the subject ---------------------------------------------------------------
 MODULE_NAMES = {"pas": "PAS", "qcae": "QCAE", "raadsr": "RAADS-R", "soir": "SOI-R", "anima_animus": "Anima / Animus",
+                "aacs": "AACS",
                 "borderline": "Borderline", "jyotish": "Jyotish", "babylonian": "Babylonian sky", "journal": "journal",
                 "intake": "chat intake",
                 "consistency": "consistency check"}

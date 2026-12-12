@@ -13,12 +13,6 @@
   "modules/instruments/jungian.json"
  ],
  "generated_by": "python -m exams build (modules/exams/build.py)",
- "not_included": [
-  {
-   "instrument": "AACS (registry exam aacs)",
-   "reason": "the article describes the six items but does not print their wordings or the numbers on the 11 points; the TMF block is the polarity scale drafted in its place (docs/instruments/jungian.md section 1); project wordings proposed in docs/research/aacs/proposed-form.md, awaiting the owner"
-  }
- ],
  "kind": "questionnaire",
  "instructions": null,
  "ask_once": {
@@ -366,7 +360,11 @@
    "subscale": "routing input",
    "time_frame": "at birth",
    "label": "Sex at birth",
-   "label_status": "proposed"
+   "label_status": "proposed",
+   "profile_fill": {
+    "key": "subject.sex_at_birth",
+    "answer": true
+   }
   },
   {
    "id": "sex_now",
@@ -385,7 +383,16 @@
    "subscale": "routing input",
    "time_frame": "now",
    "label": "Sex now",
-   "label_status": "proposed"
+   "label_status": "proposed",
+   "profile_fill": {
+    "key": "subject.gender_identity",
+    "answer": false,
+    "values": [
+     "man",
+     "woman"
+    ],
+    "note": "not asked once the identity is man or woman (routing step 4 answers first; step 5 reads unknown); still asked for non-binary or unknown"
+   }
   },
   {
    "id": "gender_identity",
@@ -403,8 +410,12 @@
    "source": "docs/modules/anima-animus.md:32",
    "subscale": "routing input",
    "time_frame": "none stated",
-   "label": "Gender identity",
-   "label_status": "proposed"
+   "label": "What sex or gender do you identify with?",
+   "label_status": "proposed",
+   "profile_fill": {
+    "key": "subject.gender_identity",
+    "answer": true
+   }
   },
   {
    "id": "orientation",

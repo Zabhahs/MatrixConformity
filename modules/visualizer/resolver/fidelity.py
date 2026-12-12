@@ -225,7 +225,7 @@ class Daat:
             return exam
         if exam.startswith("pas"):
             return "pas"
-        if exam in ("aacs", "sltdi", "tmf"):
+        if exam in ("sltdi", "tmf"):
             return "anima_animus"
         return exam
 

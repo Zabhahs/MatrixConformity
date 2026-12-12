@@ -75,7 +75,7 @@
   function routeParts() { return location.hash.replace(/^#\/?/, "").split("/"); }
   function route() {
     var parts = routeParts(), name = parts[0] || (token ? "home" : "signin");
-    if (name === "home") name = me && !me.birth_data ? "birth" : "exams";
+    if (name === "home") name = me && (!me.birth_data || !me.demographics) ? "birth" : "exams";
     if (!token && name !== "signin") { if (name !== "signin" && location.hash.length > 2) store(RETURN_KEY, location.hash); name = "signin"; }
     var changed = name !== lastRoute; lastRoute = name;
     document.body.setAttribute("data-route", name);
@@ -229,6 +229,8 @@
   }
   renders.birth = function () {
     $("#birthErr").textContent = ""; $("#birthOk").textContent = "";
+    $("#aboutErr").textContent = ""; $("#aboutOk").textContent = "";
+    if (me) { $("#aSex").value = me.sex_at_birth || ""; $("#aGender").value = me.gender_identity || ""; }
     if (me && !me.birth_data) return;
     api("GET", "/api/me/birth").then(function (r) {
       if (!r.ok) return;
@@ -239,6 +241,17 @@
       placePick = b.geonameid ? { geonameid: b.geonameid } : (b.lat != null ? { lat: b.lat, lon: b.lon, name: b.place_name } : null);
     });
   };
+  // "About you": sex at birth and identity, asked once (PUT /api/me/demographics)
+  $("#aboutForm").addEventListener("submit", function () {
+    var body = { sex_at_birth: $("#aSex").value, gender_identity: $("#aGender").value };
+    $("#aboutErr").textContent = ""; $("#aboutOk").textContent = "";
+    if (!body.sex_at_birth || !body.gender_identity) { $("#aboutErr").textContent = "Choose an answer for both questions."; return; }
+    api("PUT", "/api/me/demographics", body).then(function (r) {
+      if (!r.ok) { $("#aboutErr").textContent = errText(r); return; }
+      setMe(r.data);
+      $("#aboutOk").textContent = "Saved.";
+    });
+  });
   // "I don't know the time": the time field and the uncertainty are switched off and the uncertainty is folded away
   function syncNoTime() {
     var off = $("#bNoTime").checked;

@@ -8,7 +8,7 @@ from tests import helpers as H
 from tests.test_e2e import pick
 from examrunner.app import App
 
-ALL = ["anima_animus", "type_modes", "qcae", "raadsr", "soir", "pasq", "pasqb", "pas_wechsler", "borderline_pas"]
+ALL = ["anima_animus", "type_modes", "qcae", "raadsr", "soir", "pasq", "pasqb", "pas_wechsler", "borderline_pas", "aacs"]
 
 
 class Battery(unittest.TestCase):
@@ -48,14 +48,22 @@ class Battery(unittest.TestCase):
     def test_all_exams_scored(self):
         sid, seen, fin = self.run_session(ALL)
         self.assertEqual(fin["not_scored"], {})
-        for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "borderline"):
+        for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "borderline", "aacs"):
             self.assertIn(m, fin["scored_modules"])
+        # an account with no demographics yet: the routing form asks them in the session
+        items = [(q["exam"], q["item"]) for q in seen]
+        for it in ("sex_at_birth", "sex_now", "gender_identity"):
+            self.assertIn(("anima_animus", it), items)
+        # the AACS is asked whole, beside the TMF (two separate readings)
+        self.assertEqual([i for e, i in items if e == "aacs"], ["1", "2", "3", "4", "5", "6"])
+        self.assertTrue(any(i.startswith("tmf_") for e, i in items if e == "anima_animus"))
         # ask-once: the RAADS-R cover gender is answered by the routing form's gender identity
         self.assertNotIn(("raadsr", "cover.gender"), [(q["exam"], q["item"]) for q in seen])
         st, ex = self.call("GET", "/api/me/export")
         mods = ex["profile"]["modules"]
-        for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "borderline", "consistency"):
+        for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "borderline", "consistency", "aacs"):
             self.assertIn(m, mods)
+        self.assertIn("aacs.continuum", mods["aacs"]["values"])
         answers = {(a["exam"], a["item"]): a for a in ex["exam_sessions"][0]["answers"]}
         self.assertEqual(answers[("raadsr", "cover.gender")]["via"], "anima_animus.gender_identity")
         # observer items are not put to the subject

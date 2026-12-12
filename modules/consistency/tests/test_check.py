@@ -317,3 +317,27 @@ class Observation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProfileAnswers(unittest.TestCase):
+    """Answers given once in the profile (marked "profile") derive, but do not make their exam present."""
+
+    def test_profile_answers_are_not_counted(self):
+        base = {"qcae": {str(n): 3 for n in range(1, 32)}}
+        plain_res = check.run(registry(), base, NOW)
+        withp = copy.deepcopy(base)
+        withp["anima_animus"] = {"gender_identity": {"answer": "woman", "profile": True}}
+        withp["jyotish"] = {"birth_date": {"answer": "1995-03-01", "profile": True}}
+        res = check.run(registry(), withp, NOW)
+        for k in ("confidence", "items_answered", "items_total"):
+            self.assertEqual(res["observation"][k], plain_res["observation"][k], k)
+        self.assertEqual(len(res["extra"]["skipped"]), len(plain_res["extra"]["skipped"]))
+        self.assertTrue(res["extra"]["filled_responses"]["jyotish"]["birth_date"]["profile"])
+
+    def test_profile_answers_still_derive(self):
+        res = check.run(registry(), {"raadsr": {"1": "never"},
+                                     "anima_animus": {"gender_identity": {"answer": "woman", "profile": True}},
+                                     "jyotish": {"birth_date": {"answer": "1995-03-01", "profile": True}}}, NOW)
+        got = asked(res)
+        self.assertIn(("raadsr", "cover.gender"), got)
+        self.assertIn(("raadsr", "cover.age"), got)

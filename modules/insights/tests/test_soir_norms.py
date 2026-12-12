@@ -1,143 +1,167 @@
-"""The four SOI-R norm rules (docs/modules/insights.md 11.4): each facet and the global score read
-against the author's norm table for the subject's sex and age group (modules/soir/norms.json),
-firing at T.soir_norm SDs above the group mean and not below it."""
+"""The SOI-R norm position (docs/modules/insights.md 11.4; docs/audit/instrument-council/resolution.md A):
+one rule, SOIR-NORM-POSITION, with no cut-off. It names, in words, the facet furthest from its group's
+mean (modules/soir/norms.json) and on which side. Row: subject.gender_identity, else
+subject.sex_at_birth, else both sexes pooled; the anima_animus inputs only when neither subject key is
+recorded. Age: whole years at the take; outside a table, the nearest group."""
+import re
 import unittest
 
 from insights import engine, profile
+from soir import norms
 
 from .helpers import rules
 
-NORM = {"behavior": "SOIR-BEHAVIOR-NORM", "attitude": "SOIR-ATTITUDE-NORM", "desire": "SOIR-DESIRE-NORM",
-        "global": "SOIR-GLOBAL-NORM"}
-# Men aged 26-30, 9-point (norms.json, page 2): M + 1 SD is Behavior 3.27 + 1.97 = 5.24,
-# Attitude 6.48 + 2.38 = 8.86, Desire 5.61 + 1.91 = 7.52, global 5.12 + 1.59 = 6.71.
-ABOVE = {"behavior": 5.3333, "attitude": 9.0, "desire": 7.6667, "global": 7.0}
-BELOW = {"behavior": 5.0, "attitude": 8.6667, "desire": 7.3333, "global": 6.5556}
+RID = "SOIR-NORM-POSITION"
+# Men aged 26-30, 9-point (norms.json, page 2): Behavior M 3.27 SD 1.97, Attitude 6.48 SD 2.38,
+# Desire 5.61 SD 1.91.
+AT_MEAN = {"behavior": 3.27, "attitude": 6.48, "desire": 5.61, "global": 5.12}
 
 
-def build(values, sex_now="male", sex_at_birth=None, birth="2000-06-01", observed="2026-11-22T19:00:00Z",
+def build(values, subject=None, legacy=None, birth="2000-06-01", observed="2026-11-22T19:00:00Z",
           form="9-point", aggregation="average"):
     obs = {"instrument": "SOI-R", "observed_at": observed, "confidence": 0.83, "retake_count": 0,
            "items_answered": 9, "items_total": 9, "aggregation": aggregation, "form": form}
     data = {"as_of": "2026-12-10", "modules": {
         "soir": {"observation": obs, "values": {"soir." + k: v for k, v in values.items()}}}}
-    aa = {}
-    if sex_now is not None:
-        aa["anima_animus.input.sex_now"] = sex_now
-    if sex_at_birth is not None:
-        aa["anima_animus.input.sex_at_birth"] = sex_at_birth
-    if aa:
-        data["modules"]["anima_animus"] = {"observation": {}, "values": aa}
+    sv = dict(subject if subject is not None else {"subject.gender_identity": "man"})
     if birth is not None:
-        data["modules"]["subject"] = {"observation": {}, "values": {"subject.birth.date": birth}}
+        sv["subject.birth.date"] = birth
+    if sv:
+        data["modules"]["subject"] = {"observation": {}, "values": sv}
+    if legacy:
+        data["modules"]["anima_animus"] = {"observation": {}, "values": {"anima_animus.input." + k: v
+                                                                         for k, v in legacy.items()}}
     return data
 
 
-def outcome(data):
+def run(data):
     res = engine.run(profile.Snapshot(data), *rules())
     fired = {a["id"]: a for g in engine.GROUPS for a in res["groups"][g]}
     skipped = {s["id"]: s for s in res["skipped"]}
     blocked = {b["id"]: b for b in res["blocked"]}
-    out = {}
-    for scale, rid in NORM.items():
-        out[scale] = ("fired" if rid in fired else "skipped" if rid in skipped else
-                      "blocked" if rid in blocked else "false")
-    return out, fired, skipped, blocked
+    return fired, skipped, blocked
 
 
-class EitherSideOfTheNorm(unittest.TestCase):
-    def test_threshold_is_defined_and_proposed(self):
-        thr = rules()[2]["soir_norm"]
-        self.assertEqual(thr["value"], 1.0)
-        self.assertEqual(thr["status"], "proposed")
-        for r in rules()[0]:
-            if r["id"] in NORM.values():
-                self.assertIsNone(engine.static_block(r, rules()[2]), r["id"])
+def ctx(data):
+    rs, tables, thr = rules()
+    return engine.Context(profile.Snapshot(data), tables, thr, [])
 
-    def test_above_fires_all_four(self):
-        out, fired, _, _ = outcome(build(ABOVE))
-        self.assertEqual(set(out.values()), {"fired"})
-        for rid in NORM.values():
-            rule = next(r for r in rules()[0] if r["id"] == rid)
-            self.assertEqual(fired[rid]["text"], rule["says"])  # no wording added
-            self.assertEqual(fired[rid]["actions"], rule["do"])
 
-    def test_below_fires_none(self):
-        out, _, _, _ = outcome(build(BELOW))
-        self.assertEqual(set(out.values()), {"false"})
+class OneRuleNoCut(unittest.TestCase):
+    def test_threshold_and_cut_rules_are_gone(self):
+        rs, _, thr = rules()
+        self.assertNotIn("soir_norm", thr)
+        ids = {r["id"] for r in rs}
+        for old in ("SOIR-BEHAVIOR-NORM", "SOIR-ATTITUDE-NORM", "SOIR-DESIRE-NORM", "SOIR-GLOBAL-NORM"):
+            self.assertNotIn(old, ids)
+        rule = next(r for r in rs if r["id"] == RID)
+        self.assertEqual(rule["when"], "true")
+        self.assertNotIn("T.", rule["when"] + rule["strength"])
 
-    def test_sex_changes_the_norm(self):
-        # women aged 26-30: Behavior M + 1 SD = 3.05 + 1.76 = 4.81, so 5.0 is above for her, not for him
-        self.assertEqual(outcome(build({"behavior": 5.0}, sex_now="female"))[0]["behavior"], "fired")
-        self.assertEqual(outcome(build({"behavior": 5.0}, sex_now="male"))[0]["behavior"], "false")
+    def test_fires_at_the_mean_too(self):
+        fired, _, _ = run(build(AT_MEAN))
+        self.assertIn(RID, fired)
 
-    def test_age_group_changes_the_norm(self):
-        # men 18-20: 2.24 + 1.59 = 3.83; men 36-40: 3.52 + 2.09 = 5.61
-        self.assertEqual(outcome(build({"behavior": 4.0}, birth="2007-01-01"))[0]["behavior"], "fired")
-        self.assertEqual(outcome(build({"behavior": 4.0}, birth="1990-01-01"))[0]["behavior"], "false")
+    def test_names_the_furthest_facet_and_side_in_words(self):
+        fired, _, _ = run(build(dict(AT_MEAN, behavior=7.0)))
+        t = fired[RID]["text"]
+        self.assertIn("Behavior", t)
+        self.assertIn("above its mean", t)
+        self.assertIn("people of your sex and age group", t)
+        self.assertIsNone(re.search(r"\d", t + fired[RID]["title"] + " ".join(fired[RID]["actions"])))
+        fired, _, _ = run(build(dict(AT_MEAN, desire=2.0)))
+        self.assertIn("Desire", fired[RID]["text"])
+        self.assertIn("below its mean", fired[RID]["text"])
 
-    def test_age_is_taken_at_the_soir_take(self):
-        # born 2000-12-01: 25 at the take (2026-11-22), 26 on the as-of date (2026-12-10).
-        # men 21-25: 2.60 + 1.69 = 4.29; men 26-30: 5.24. 4.5 is above at 25.
-        self.assertEqual(outcome(build({"behavior": 4.5}, birth="2000-12-01"))[0]["behavior"], "fired")
-        self.assertEqual(outcome(build({"behavior": 4.5}, birth="2000-12-01",
-                                       observed="2026-12-05T10:00:00Z"))[0]["behavior"], "false")
-
-    def test_five_point_form_uses_its_own_table(self):
-        # 5-point, men 21-25 (heterosexual participants, page 3): 2.05 + 1.00 = 3.05
-        kw = dict(form="5-point", birth="2003-01-01")
-        self.assertEqual(outcome(build({"behavior": 3.3333}, **kw))[0]["behavior"], "fired")
-        self.assertEqual(outcome(build({"behavior": 3.0}, **kw))[0]["behavior"], "false")
+    def test_strength_follows_the_distance(self):
+        near = run(build(dict(AT_MEAN, behavior=3.5)))[0][RID]["strength"]
+        far = run(build(dict(AT_MEAN, behavior=8.0)))[0][RID]["strength"]
+        self.assertLess(near, far)
+        # Behavior 8.0 on 9 points: soir_frac 7/8; men 26-30 mean frac (3.27 - 1) / 8
+        self.assertAlmostEqual(far, round(min(1, abs(7 / 8 - 2.27 / 8)) * 0.8 + 0.2, 3), places=3)
 
     def test_sum_is_divided_by_the_item_count(self):
-        self.assertEqual(outcome(build({"behavior": 16}, aggregation="sum"))[0]["behavior"], "fired")  # 5.33
-        self.assertEqual(outcome(build({"behavior": 15}, aggregation="sum"))[0]["behavior"], "false")  # 5.0
-        self.assertEqual(outcome(build({"global": 63}, aggregation="sum"))[0]["global"], "fired")      # 7.0
-        self.assertEqual(outcome(build({"global": 59}, aggregation="sum"))[0]["global"], "false")      # 6.56
+        c = ctx(build({"behavior": 15, "attitude": 18, "desire": 15, "global": 48}, aggregation="sum"))
+        self.assertAlmostEqual(c.f_soir_norm_z("soir.behavior"), (5.0 - 3.27) / 1.97)
+
+
+class TheRow(unittest.TestCase):
+    def z(self, data, key="soir.behavior"):
+        return ctx(data).f_soir_norm_z(key)
+
+    def test_identity_first(self):
+        d = build(AT_MEAN, subject={"subject.gender_identity": "woman", "subject.sex_at_birth": "male"})
+        self.assertAlmostEqual(self.z(d), norms.z(3.27, "average", "9-point", "female", 26, "soir.behavior"))
+
+    def test_sex_at_birth_when_identity_is_not_man_or_woman(self):
+        d = build(AT_MEAN, subject={"subject.gender_identity": "non-binary", "subject.sex_at_birth": "female"})
+        self.assertAlmostEqual(self.z(d), norms.z(3.27, "average", "9-point", "female", 26, "soir.behavior"))
+
+    def test_pooled_when_neither_says_male_or_female(self):
+        for sub in ({"subject.gender_identity": "non-binary", "subject.sex_at_birth": "intersex"},
+                    {"subject.gender_identity": "unknown", "subject.sex_at_birth": "unknown"}, {}):
+            d = build(AT_MEAN, subject=sub)
+            m = norms.cell("9-point", "male", 26, "soir.behavior")
+            f = norms.cell("9-point", "female", 26, "soir.behavior")
+            N = m["n"] + f["n"]
+            M = (m["n"] * m["m"] + f["n"] * f["m"]) / N
+            sd = (((m["n"] - 1) * m["sd"] ** 2 + (f["n"] - 1) * f["sd"] ** 2
+                   + m["n"] * f["n"] / N * (m["m"] - f["m"]) ** 2) / (N - 1)) ** 0.5
+            self.assertAlmostEqual(self.z(d), (3.27 - M) / sd, msg=sub)
+            fired, _, _ = run(d)
+            self.assertIn("men and women together", fired[RID]["text"])
+
+    def test_anima_inputs_only_for_older_sessions(self):
+        d = build(AT_MEAN, subject={}, legacy={"sex_now": "female"})
+        self.assertAlmostEqual(self.z(d), norms.z(3.27, "average", "9-point", "female", 26, "soir.behavior"))
+        # once a subject key is recorded, the in-session inputs are not read
+        d = build(AT_MEAN, subject={"subject.sex_at_birth": "intersex"}, legacy={"sex_now": "female"})
+        self.assertEqual(ctx(d)._soir_norm_sex(), "pooled")
+
+    def test_age_is_taken_at_the_soir_take(self):
+        # born 2000-12-01: 25 at the take (21-25), 26 on a later take (26-30)
+        a = self.z(build(AT_MEAN, birth="2000-12-01"))
+        b = self.z(build(AT_MEAN, birth="2000-12-01", observed="2026-12-05T10:00:00Z"))
+        self.assertAlmostEqual(a, norms.z(3.27, "average", "9-point", "male", 25, "soir.behavior"))
+        self.assertAlmostEqual(b, norms.z(3.27, "average", "9-point", "male", 26, "soir.behavior"))
+
+    def test_age_outside_the_table_takes_the_nearest_group(self):
+        for birth, form, label in (("2009-06-01", "9-point", "18-20"), ("1960-06-01", "9-point", ">40"),
+                                   ("2009-06-01", "5-point", "18-20")):
+            d = build(AT_MEAN, birth=birth, form=form)
+            fired, _, blocked = run(d)
+            self.assertIn(RID, fired, (birth, form))
+            age = ctx(d)._soir_norm_age()
+            self.assertEqual(norms.cell(form, "male", age, "soir.behavior")["group"], label)
+            self.assertTrue(norms.cell(form, "male", age, "soir.behavior")["age_outside_table"])
+
+
+class OutsideTheTables(unittest.TestCase):
+    def test_the_group_read_is_named_in_words(self):
+        fired, _, _ = run(build(AT_MEAN, birth="2009-06-01"))  # 17 at the take: the 18-20 group
+        t = fired[RID]["text"]
+        self.assertIn("people of your sex aged eighteen to twenty, the nearest age group in the tables", t)
+        self.assertNotIn("your sex and age group", t)
+        self.assertIsNone(re.search(r"\d", t))
+        fired, _, _ = run(build(AT_MEAN, subject={}, birth="1960-06-01"))  # 66, 9-point: '>40', pooled
+        self.assertIn("people aged over forty, men and women together, the nearest age group", fired[RID]["text"])
+
+    def test_negative_age_is_refused(self):
+        _, _, blocked = run(build(AT_MEAN, birth="2027-01-01"))
+        self.assertEqual(blocked[RID]["kind"], "runtime")
+        self.assertIn("negative", blocked[RID]["what"])
 
 
 class CasesTheDataForces(unittest.TestCase):
     def test_no_birth_date_is_skipped(self):
-        out, _, skipped, _ = outcome(build(ABOVE, birth=None))
-        self.assertEqual(set(out.values()), {"skipped"})
-        self.assertEqual(skipped["SOIR-GLOBAL-NORM"]["missing"], ["subject.birth.date"])
-
-    def test_no_sex_is_skipped(self):
-        out, _, skipped, _ = outcome(build(ABOVE, sex_now=None))
-        self.assertEqual(set(out.values()), {"skipped"})
-        self.assertEqual(skipped["SOIR-GLOBAL-NORM"]["missing"], ["anima_animus.input.sex_now"])
-
-    def test_sex_at_birth_when_sex_now_is_not_male_or_female(self):
-        out, _, _, _ = outcome(build({"behavior": 5.0}, sex_now="unknown", sex_at_birth="female"))
-        self.assertEqual(out["behavior"], "fired")
-        out, _, _, _ = outcome(build({"behavior": 5.0}, sex_now=None, sex_at_birth="female"))
-        self.assertEqual(out["behavior"], "fired")
-
-    def test_sex_the_tables_do_not_cover_blocks_at_run_time(self):
-        for now, birth in (("intersex", None), ("unknown", "unknown"), ("intersex", "intersex")):
-            out, _, _, blocked = outcome(build(ABOVE, sex_now=now, sex_at_birth=birth))
-            self.assertEqual(set(out.values()), {"blocked"}, (now, birth))
-            self.assertEqual(blocked["SOIR-BEHAVIOR-NORM"]["kind"], "runtime")
-            self.assertIn("male and female only", blocked["SOIR-BEHAVIOR-NORM"]["what"])
-
-    def test_age_outside_the_tables_blocks_at_run_time(self):
-        for birth, form in (("2009-06-01", "9-point"), ("1975-06-01", "9-point"), ("2009-06-01", "5-point")):
-            out, _, _, blocked = outcome(build(ABOVE, birth=birth, form=form))
-            self.assertEqual(set(out.values()), {"blocked"}, (birth, form))
-            self.assertIn("outside the age groups", blocked["SOIR-DESIRE-NORM"]["what"])
-
-    def test_open_top_group_of_the_five_point_table(self):
-        # '>45' has no upper end in the 5-point file: a 66-year-old is read against it
-        # (men >45: Behavior 2.70 + 1.01 = 3.71)
-        out, _, _, _ = outcome(build({"behavior": 4.0}, birth="1960-01-01", form="5-point"))
-        self.assertEqual(out["behavior"], "fired")
+        _, skipped, _ = run(build(AT_MEAN, birth=None))
+        self.assertEqual(skipped[RID]["missing"], ["subject.birth.date"])
 
     def test_scoring_metadata_still_needed(self):
-        data = build(ABOVE)
+        data = build(AT_MEAN)
         del data["modules"]["soir"]["observation"]["form"]
-        out, _, _, blocked = outcome(data)
-        self.assertEqual(set(out.values()), {"blocked"})
-        self.assertIn("aggregation", blocked["SOIR-GLOBAL-NORM"]["what"])
+        _, _, blocked = run(data)
+        self.assertIn("aggregation", blocked[RID]["what"])
 
 
 if __name__ == "__main__":

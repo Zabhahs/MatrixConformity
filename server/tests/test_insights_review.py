@@ -10,7 +10,7 @@ from tests.test_pipeline import ALL
 from examrunner import outputs
 
 STILL_BLOCKED = {"JOURNAL-CONTENT", "INTAKE-CONTENT", "PAS-INDIRECT"}
-SOIR_NORM = ("SOIR-BEHAVIOR-NORM", "SOIR-ATTITUDE-NORM", "SOIR-DESIRE-NORM", "SOIR-GLOBAL-NORM")
+SOIR_NORM = "SOIR-NORM-POSITION"
 
 
 def high(q, n):
@@ -34,10 +34,15 @@ class Review(unittest.TestCase):
         snap = ex["profile"]
         res = outputs.insights_full(outputs.gathered(snap))
         self.assertEqual({x["id"] for x in res["blocked"] if x["kind"] == "until_defined"}, STILL_BLOCKED)
-        # the top answer of the Anima / Animus sex questions is "unknown": the SOI-R norm tables give
-        # male and female only, so the four norm rules are blocked at run time for this subject
-        self.assertEqual({x["id"] for x in res["blocked"] if x["kind"] == "runtime"}, set(SOIR_NORM))
+        # the top answer of the Anima / Animus sex questions is "unknown" (prefer not to say), written back
+        # to the account as subject.*: the SOI-R norm position reads the pooled row of both sexes, with
+        # no cut-off, so nothing is blocked at run time
+        self.assertEqual({x["id"] for x in res["blocked"] if x["kind"] == "runtime"}, set())
+        self.assertEqual(snap["modules"]["subject"]["values"]["subject.gender_identity"], "unknown")
         fired = {a["id"]: a for g in res["groups"].values() for a in g}
+        self.assertIn("men and women together", fired[SOIR_NORM]["text"])
+        norm = snap["modules"]["soir"]["extra"]["norm"]
+        self.assertEqual((norm["row"]["sex"], norm["row"]["group"]), ("pooled", "36-40"))
         # the self-harm flag is raised in the analysis, in words, with nothing added
         sh = fired["BL-SELF-HARM-MARKED"]
         self.assertIn("ending your life", sh["text"])
@@ -48,16 +53,12 @@ class Review(unittest.TestCase):
         # thresholds set in the review (proposed) now evaluate on the scorers' ranges
         for rid in ("BL-COORDINATE-HIGH", "BL-DSM-1-HIGH", "BL-FEATURE-4", "BL-STATE-TOP"):
             self.assertIn(rid, fired)
-        # the SOI-R norms (modules/soir/norms.json): with a sex recorded, the top answers lie above
-        # the norm for the subject's sex and age group (born 1990, aged 36 at the take: 36-40)
-        snap["modules"]["anima_animus"]["values"]["anima_animus.input.sex_now"] = "male"
+        # with an identity recorded, the row is that sex's (born 1990, aged 36 at the take: 36-40)
+        snap["modules"]["subject"]["values"]["subject.gender_identity"] = "man"
         res = outputs.insights_full(outputs.gathered(snap))
-        fired_norm = {a["id"] for g in res["groups"].values() for a in g}
-        for rid in ("SOIR-BEHAVIOR-NORM", "SOIR-DESIRE-NORM", "SOIR-GLOBAL-NORM"):
-            self.assertIn(rid, fired_norm)
-        # Attitude is 6.33 (item 6 reversed), below the men's 36-40 mean of 6.49: evaluated, not fired
-        self.assertNotIn("SOIR-ATTITUDE-NORM", fired_norm)
-        self.assertNotIn("SOIR-ATTITUDE-NORM", {x["id"] for x in res["blocked"]})
+        fired_norm = {a["id"]: a for g in res["groups"].values() for a in g}
+        self.assertIn("people of your sex and age group", fired_norm[SOIR_NORM]["text"])
+        self.assertRegex(fired_norm[SOIR_NORM]["text"], r"(Behavior|Attitude|Desire) sits furthest from the group, (above|below)")
         # the Jyotish positions are profile values, for the visualizer's metals and sky
         jv = snap["modules"]["jyotish"]["values"]
         for p in ("Mars", "Jupiter", "Saturn", "RahuMean", "KetuMean"):

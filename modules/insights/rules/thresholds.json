@@ -159,14 +159,6 @@
   "basis": "docs/modules/anima-animus-scorer.md section 5: type = (mean - 1) / 4, range 0-1; set 2026-12-10 in the integration pass once the scorer fixed the range (proposed; the owner may change it)",
   "status": "proposed"
  },
- "soir_norm": {
-  "value": 1.0,
-  "kind": "proposed",
-  "meaning": "an SOI-R facet or the global score at least one SD above the published mean (M) for the subject's sex and age group on the form taken: soir_norm_z = (item average - M) / SD",
-  "basis": "modules/soir/norms.json (Penke's norm tables, larspenke.eu, transcribed as published; docs/research/soir-norms/source.md); docs/modules/soi-r.md Norms; the tables give M and SD, not percentiles, and the author names no cut-off, so one SD is chosen; set 2026-12-12 (proposed; the owner may change it)",
-  "ref": "docs/index/dimensions.md section 6 item 27",
-  "status": "proposed"
- },
  "qcae_pt_instability": {
   "value": 3,
   "kind": "proposed",

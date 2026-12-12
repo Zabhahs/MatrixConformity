@@ -1,0 +1,24 @@
+[
+ {
+  "id": "AACS-SIDE",
+  "title": "Where you place yourself between masculine and feminine",
+  "group": "now",
+  "modules": [
+   "aacs"
+  ],
+  "requires": [
+   "aacs.continuum"
+  ],
+  "when": "true",
+  "when_text": "always: the side of the line's centre, in words",
+  "strength": "0.3 + 0.6 * clamp(abs(aacs.continuum - 0.5) * 2, 0, 1)",
+  "says": "Across the six AACS questions (where you think you should be, where you place yourself, how you look, how masculine or feminine you feel, what you do and what interests you) your answers sit {=aacs_side()} the line between masculine and feminine.",
+  "do": [
+   "Notice which of the six questions you answered furthest from the rest.",
+   "Set this beside how the people closest to you would place you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/aacs.md (self form, 0 extremely masculine to 10 extremely feminine; aacs.continuum = mean / 10); a separate reading from the TMF polarity (docs/VISION.md thirteenth statement)"
+ }
+]

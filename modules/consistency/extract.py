@@ -26,6 +26,7 @@ BORD_DOC = "docs/modules/borderline.md"
 PAIBOR_DOC = "docs/research/pai-bor/source.md"
 JYOTISH_DOC = "docs/modules/jyotish.md"
 AACS_DOC = "docs/research/aacs/paper.md"
+AACS_FORM = "modules/instruments/aacs.json"
 PASQ_DOC = "knowledgebase/pasf/pasq/pasq.js.md"
 
 EXAMS = {
@@ -49,12 +50,11 @@ EXAMS = {
     "jyotish": {"label": "Jyotish birth data", "module": "jyotish", "source": JYOTISH_DOC,
                 "item_text_in_repo": True, "administered": True,
                 "note": "Field definitions (text_kind field description)."},
-    "aacs": {"label": "Anima-Animus Continuum Scale (AACS), self-rated", "module": "anima_animus",
-             "source": ANIMA_DOC, "item_text_in_repo": False, "administered": True,
-             "note": "6 slots on an 11-point scale; item wordings, point numbers and sign convention not in "
-                     "hand (anima-animus.md section 2). The anima_animus scorer reads aacs items 1-6 as "
-                     "tmf_1..tmf_6 (TMF self form, 7-point; docs/instruments/jungian.md 1.2). The AACS "
-                     "article's item contents are recorded separately under aacs_article, not in these slots."},
+    "aacs": {"label": "Anima-Animus Continuum Scale (AACS), self-rated", "module": "aacs",
+             "source": AACS_FORM, "item_text_in_repo": True, "administered": True,
+             "note": "6 items, 0-10 (0 extremely masculine, 5 equally masculine and feminine, 10 extremely "
+                     "feminine). The project's wordings of the article's six item contents (aacs_article), "
+                     "adopted by the owner (docs/modules/aacs.md). Scored by the aacs module."},
     "paibor": {"label": "PAI-BOR", "module": "borderline", "source": PAIBOR_DOC, "item_text_in_repo": True,
                "administered": True,
                "note": "24 items, 0-3. Wordings, anchors, subscales and reverse keys from the Pittsburgh "
@@ -267,21 +267,24 @@ AACS_CONTINUUM = {
 
 
 def aacs_items():
-    """The six aacs slots. Their wording is not in hand; the scorer reads them as tmf_1..6."""
-    lines = _read(ANIMA_DOC)
-    ln = next(i for i, l in enumerate(lines, 1) if "6 items on an 11-point scale" in l)
+    """The six AACS items, worded in modules/instruments/aacs.json (scored by modules/aacs)."""
+    lines = _read(AACS_FORM)
+    with open(os.path.join(ROOT, AACS_FORM), encoding="utf-8") as f:
+        form = json.load(f)
     sc = scales.SCALES["aacs11"].describe()
-    return [{"exam": "aacs", "item": str(n), "text": None, "text_kind": "not in repository",
-             "source": f"{ANIMA_DOC}:{ln}", "response_scale": sc, "reverse_keyed": None,
-             "scoring": {"subscale": "polarity (unidimensional)"}, "time_frame": "not in repository",
-             "scorer_reads_as": f"tmf_{n}"}
-            for n in range(1, 7)]
+    out = []
+    for it in form["items"]:
+        ln = next(i for i, l in enumerate(lines, 1) if json.dumps(it["text"]) in l)
+        out.append({"exam": "aacs", "item": it["item"], "text": it["text"], "text_kind": "item wording",
+                    "source": f"{AACS_FORM}:{ln}", "response_scale": sc, "reverse_keyed": False,
+                    "scoring": {"subscale": "continuum (unidimensional)"}, "time_frame": "now (present tense)"})
+    return out
 
 
 def aacs_article():
     """The AACS as the article describes it (Chow & Jeffery 2018, quoted in docs/research/aacs/paper.md):
     item contents, Table 1 variable names and loadings, the continuum, the rater. A record beside the
-    aacs slots, not exam items: the verbatim wordings are not published."""
+    aacs exam items, which word these contents (modules/instruments/aacs.json)."""
     lines = _read(AACS_DOC)
     ln = next(i for i, l in enumerate(lines, 1) if l.startswith("> The Anima-Animus Continuum Scale: A 6-item"))
     loads = {}
@@ -303,7 +306,7 @@ def aacs_article():
                      "least three years",
             "points": 11, "continuum": AACS_CONTINUUM,
             "reliability": {"alpha": 0.964, "one_component_variance": 0.86},
-            "slots": "not the aacs exam slots, which the anima_animus scorer reads as tmf_1..tmf_6",
+            "slots": "worded by the aacs exam items 1-6, in this order (modules/instruments/aacs.json)",
             "items": items}
 
 

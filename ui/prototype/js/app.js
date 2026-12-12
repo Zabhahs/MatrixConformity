@@ -298,7 +298,7 @@
     { id: "raadsr", name: "RAADS-R", full: "Ritvo Autism Asperger Diagnostic Scale, Revised", module: "raadsr", scale: "4 options, by time of life", minutes: 60 },
     { id: "soir", name: "SOI-R", full: "Revised Sociosexual Orientation Inventory", module: "soir", scale: "partner counts, 1-9 agreement, 1-9 frequency", minutes: 4 },
     { id: "pasq", name: "PASQ", full: "PAS Indirect Assessment Inventory, primitive level", module: "pas", scale: "choose (a) or (b)", minutes: 20 },
-    { id: "anima", name: "Anima / Animus", full: "Routing questions: sex, identity, orientation, presentation", module: "anima_animus", scale: "choices and a 1-7 presentation scale", minutes: 2, form: true },
+    { id: "anima", name: "Anima / Animus", full: "Routing questions: orientation, presentation (sex at birth and identity from About you)", module: "anima_animus", scale: "choices and a 1-7 presentation scale", minutes: 2, form: true },
     { id: "pas", name: "PAS scores", full: "Weighted Wechsler subtest scores (WAIS, WAIS-R, Wechsler-Bellevue)", module: "pas", scale: "10 scores from an existing assessment", minutes: 3, form: true }
   ];
   // answers for the demo: QCAE, SOI-R, anima complete; RAADS-R retake at item 44; PASQ at item 13
@@ -546,7 +546,7 @@
   }
 
   // Anima / Animus routing questions with the routing order from docs/OBJECTIVE.md 2.6
-  var AA = { sex_at_birth: "male", sex_now: "male", gender_identity: "man", orientation: "heterosexual", presentation: 3, partner_presentation: 4 };
+  var AA = { sex_at_birth: "male", sex_now: "unknown", gender_identity: "man", orientation: "heterosexual", presentation: 3, partner_presentation: 4 };
   function route6(a) {
     var steps = [];
     var asks = a.orientation === "homosexual" || a.orientation === "bisexual";
@@ -572,8 +572,8 @@
     };
     var STEP = ["Preferred partner presentation", "Own presentation", "Gender of desired partners", "Gender identity", "Sex now", "Sex at birth"];
     $("#runner").innerHTML = runnerHead(e) + '<div class="grid c2"><div class="glass pad"><p class="caption">Anima / Animus</p><h1 id="h-run">About you</h1>' +
-      sel("sex_at_birth", ["male", "female", "intersex", "unknown"], "Sex at birth") + sel("sex_now", ["male", "female", "intersex", "unknown"], "Sex now") +
-      sel("gender_identity", ["man", "woman", "non-binary", "unknown"], "Gender identity") + sel("orientation", ["heterosexual", "homosexual", "bisexual", "asexual", "other", "unknown"], "Orientation") +
+      '<dl class="kv"><dt>Sex at birth</dt><dd>' + AA.sex_at_birth + '</dd><dt>What sex or gender you identify with</dt><dd>' + AA.gender_identity +
+      '</dd></dl><p class="small muted">Answered once on the About you screen; not asked again here.</p>' + sel("orientation", ["heterosexual", "homosexual", "bisexual", "asexual", "other", "unknown"], "Orientation") +
       '<div class="field"><label for="aa-presentation">How you present now</label><input class="slider" type="range" id="aa-presentation" data-k="presentation" min="1" max="7" step="1" value="' + AA.presentation + '"><div class="slider-labels"><span>1 very masculine</span><span>4 neither</span><span>7 very feminine</span></div></div>' +
       '<div class="field" id="pp"><label for="aa-partner_presentation">The presentation you honestly prefer in a partner</label><input class="slider" type="range" id="aa-partner_presentation" data-k="partner_presentation" min="1" max="7" step="1" value="' + AA.partner_presentation + '"><div class="slider-labels"><span>1 very masculine</span><span>4 neither</span><span>7 very feminine</span></div></div>' +
       '</div><div class="glass pad"><h2>Which figure</h2><p class="small muted">The rules are tried in order and the first that answers gives the operative figure. Every step is kept.</p><ol class="list" id="aaSteps" style="counter-reset:none"></ol><div id="aaOut" style="margin-top:12px"></div></div></div>';

@@ -58,14 +58,14 @@ class ItemRegistry(unittest.TestCase):
                          [7, 12, 14, 19, 20, 24])
 
     def test_missing_text_instruments(self):
-        self.assertTrue(all(it["text"] is None for it in ITEMS["items"] if it["exam"] == "aacs"))
+        self.assertTrue(all(it["text"] for it in ITEMS["items"] if it["exam"] == "aacs"))
         names = " ".join(i["instrument"] for i in ITEMS["instruments_without_items"])
         for n in ("SL-TDI", "stage item bank", "PASQ basic level"):
             self.assertIn(n, names)
 
     def test_aacs_from_the_article(self):
         """docs/research/aacs/paper.md: item contents as the article describes them and the Table 1
-        loadings, kept beside the aacs slots (which the scorer reads as tmf_1..6), not in them."""
+        loadings, kept beside the aacs items (modules/instruments/aacs.json words them), not in them."""
         art = ITEMS["aacs_article"]
         path, ln = art["source"].rsplit(":", 1)
         with open(os.path.join(extract.ROOT, path), encoding="utf-8") as f:
@@ -81,8 +81,12 @@ class ItemRegistry(unittest.TestCase):
         self.assertEqual([it["variable_match"].startswith("certain") for it in art["items"]],
                          [False, False, True, True, True, True])
         slots = [it for it in ITEMS["items"] if it["exam"] == "aacs"]
-        self.assertEqual([it["scorer_reads_as"] for it in slots], [f"tmf_{n}" for n in range(1, 7)])
-        self.assertTrue(all("content" not in it for it in slots))
+        self.assertEqual([it["text"] for it in slots],
+                         ["Where do you think you should be?", "Where would you place yourself?", "How do you look?",
+                          "How masculine or feminine do you feel?", "What do you do (your activities and behaviour)?",
+                          "What are your interests?"])
+        self.assertTrue(all("content" not in it and "scorer_reads_as" not in it for it in slots))
+        self.assertEqual(ITEMS["exams"]["aacs"]["module"], "aacs")
 
     def test_paibor_from_the_codebooks(self):
         """docs/research/pai-bor/source.md section 5: 24 wordings, serials 19400-19423, six items per subscale."""
@@ -164,7 +168,7 @@ class OverlapRegistry(unittest.TestCase):
         reg = registry()
         self.assertEqual(reg.level(reg.by_id["qcae7-raadsr68"]), "wording")
         self.assertEqual(reg.level(reg.by_id["paibor1-7"]), "wording")
-        self.assertEqual(reg.level(reg.by_id["anima_presentation-aacs_self"]), "construct")
+        self.assertEqual(reg.level(reg.by_id["anima_presentation-aacs_self"]), "wording")
         self.assertEqual(reg.level(reg.by_id["qcae_cognitive-raadsr_social_relatedness"]), "scale")
 
     def test_not_comparable(self):

@@ -204,6 +204,16 @@
    "items_total": null
   },
   {
+   "code": "aacs",
+   "station": "yesod",
+   "route": "10",
+   "doc": "docs/modules/aacs.md",
+   "retest_interval_days": 30,
+   "default_confidence": 0.8,
+   "half_life_days": 730,
+   "items_total": 6
+  },
+  {
    "code": "symbol",
    "station": "letters",
    "route": "with the station of the binding's key",
@@ -1752,6 +1762,17 @@
    "retest": "equal",
    "status": "sourced",
    "source": "docs/modules/anima-animus.md, Profile dimensions"
+  },
+  {
+   "key": "aacs.continuum",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0 extremely masculine ... 1 extremely feminine (feminine high)",
+   "aggregation": "AACS self form: mean of the six 0-10 answers / 10, at least 5 of 6 answered",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/modules/aacs.md; modules/instruments/aacs.json"
   },
   {
    "key": "borderline.coordinate",
@@ -3417,6 +3438,36 @@
    "retest": "none",
    "status": "proposed",
    "source": "server/examrunner (pipeline.py birth, app.py _birth_keys); docs/modules/server.md; modules/visualizer/schema/profile.schema.json"
+  },
+  {
+   "key": "subject.sex_at_birth",
+   "type": "categorical",
+   "levels": [
+    "male",
+    "female",
+    "intersex",
+    "unknown"
+   ],
+   "unit": "field (unknown: prefer not to say)",
+   "aggregation": "as entered once on the About you screen",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/VISION.md eleventh statement; server/examrunner (app.py put_demographics); docs/modules/server.md; modules/anima_animus/routing.py ENUMS"
+  },
+  {
+   "key": "subject.gender_identity",
+   "type": "categorical",
+   "levels": [
+    "man",
+    "woman",
+    "non-binary",
+    "unknown"
+   ],
+   "unit": "field (unknown: prefer not to say)",
+   "aggregation": "as entered once on the About you screen",
+   "retest": "none",
+   "status": "sourced",
+   "source": "docs/VISION.md eleventh statement; server/examrunner (app.py put_demographics); docs/modules/server.md; modules/anima_animus/routing.py ENUMS"
   }
  ],
  "families": [

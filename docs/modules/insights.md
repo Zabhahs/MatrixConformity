@@ -160,7 +160,7 @@ defines it, filling in `value` turns the rule on.
 | documented | RAADS-R subscale cuts 31 / 15 / 4 / 16, total 65; ASD-group means; DSM five-or-more rule |
 | anchor | QCAE mean item 3 ("slightly agree") and 2 ("slightly disagree") as high and low |
 | engine | "ends soon" 30 days, retake after 180 days, 50,000 journal words as a full corpus (section 12) |
-| proposed | set in the 2026-12-10 review once the scorers fixed their ranges (`status: proposed`; section 11.4): Borderline coordinate, criterion, Bollas, feature, state and axis highs and the criterion low; Anima / Animus stage flatness, polarity gap sizes, SL-TDI low; QCAE perspective-taking instability; observation confidence low. Set 2026-12-12 with the SOI-R norm tables: the SOI-R norm cut (one SD above the group mean) |
+| proposed | set in the 2026-12-10 review once the scorers fixed their ranges (`status: proposed`; section 11.4): Borderline coordinate, criterion, Bollas, feature, state and axis highs and the criterion low; Anima / Animus stage flatness, polarity gap sizes, SL-TDI low; QCAE perspective-taking instability; observation confidence low. |
 | undefined | PAS indirect scoring |
 
 ### 5.3 Functions
@@ -174,7 +174,11 @@ Functions marked *key* take key names, not values.
 | `span(k)` *key* | Width of that range. |
 | `item_mean(k)` *key* | Score divided by the documented item count (QCAE, RAADS-R). |
 | `soir_item(k)`, `soir_frac(k)` *key* | SOI-R facet on the item scale; as a fraction of it. Undefined without `aggregation` and `form`. |
-| `soir_norm_z(k)` *key* | SOI-R facet or global score against the author's norm table for the subject's sex and age group on the form taken: `(item average - M) / SD` (`modules/soir/norms.py`; section 11.4). Missing without a sex or a birth date; undefined for a sex other than male or female, an age outside the tables, or without `aggregation` and `form`. |
+| `soir_norm_z(k)` *key* | SOI-R facet or global score against the author's norm table for the subject's row (identity, else sex at birth, else both sexes pooled) and age group on the form taken: `(item average - M) / SD` (`modules/soir/norms.py`; section 11.4). Missing without a birth date; an age outside the tables reads the nearest group; undefined without `aggregation` and `form`. |
+| `soir_norm_frac(k)` *key* | The group's mean on the facet's 0-1 range: `(M - 1) / (top - 1)`. |
+| `soir_norm_far()`, `soir_norm_side()`, `soir_norm_group()` | Words: the facet (Behavior, Attitude, Desire) furthest from its group's mean by `abs(z)`; `above`, `below` or `at` its mean; who the row describes. |
+| `soir_norm_gap()` | `abs(soir_frac(k) - soir_norm_frac(k))` for that facet: the strength of SOIR-NORM-POSITION. |
+| `aacs_side()` | Words: on which side of the AACS line's centre `aacs.continuum` sits. |
 | `prev(k)`, `delta(k)` *key* | Value in the latest earlier take; current minus that. Missing without history. |
 | `conf(k)`, `retakes(k)`, `age_days(k)` *key* | Observation confidence, retake count, days since `observed_at`. |
 | `top_key(f.*)`, `top_value(f.*)`, `second_value(f.*)` *key* | Name and value of the highest key in a family; the second-highest value. |
@@ -355,13 +359,13 @@ How the insights layer carries it out:
 
 ### 11.1 Counts
 
-184 rules: 80 sourced, 104 proposed.
+182 rules: 80 sourced, 102 proposed.
 
 | Group | Rules |
 |---|---|
-| now | 24 |
+| now | 25 |
 | pattern | 65 |
-| relationship | 57 |
+| relationship | 54 |
 | timing | 15 |
 | next_step | 23 |
 
@@ -370,7 +374,8 @@ How the insights layer carries it out:
 | `pas.json` | 29 | Each primitive pole; compensation, non-compensation and modification per dimension; repression, late surface, unmodified-plus, no / full compensation; Basic type and convergent cluster; undisciplined A; the five Digit Symbol bands; primitive changed between takes; later Wechsler form. |
 | `qcae.json` | 18 | High and low on each of the five subscales; the cognitive-affective split both ways; both high, both low; contagion over perspective taking; change between takes. |
 | `raadsr.json` | 9 | Total and each subscale against its cut; subscale-only; sensory without social; crossing the cut between takes; retest due. |
-| `soir.json` | 10 | Each facet gap by sign; each facet and the global score against the norm for sex and age group; record the scoring. |
+| `soir.json` | 7 | Each facet gap by sign; the norm position (the facet furthest from its group's mean, and its side, no cut-off); record the scoring. |
+| `aacs.json` | 1 | The side of the line's centre where the AACS self form places the subject. |
 | `anima_animus.json` | 15 | Anima and animus stage; both; divergent routing; negative and positive faces; stage moved up; flat stages, polarity gap sizes, low carrier mode; polarity direction; carrier function; observer missing. |
 | `borderline.json` | 33 | DSM five-or-more and below; the self-harm flag raised (BL-SELF-HARM-MARKED); strongest criterion; coordinate high and moved; each criterion high and identity low; eight Bollas constructs, four central features, depressive state, Antagonism, all-three CPTSD; the heaviest related state; feeds off or fixed. |
 | `jyotish.json` | 12 | Running mahadasha, antardasha, pratyantardasha; same lord; each ending soon; Sade Sati phase; next Sade Sati; Dhaiya; Saturn period inside Sade Sati; birth-time shift. |
@@ -411,6 +416,7 @@ Generated by `python3 -m insights catalogue`. Status "(blocked)" marks a rule li
 | AA-TYPE-CARRIER | pattern | anima_animus | `anima_animus.type.inferior`, `anima_animus.type.dominant`, `anima_animus.figure.operative` | type.inferior and type.dominant present | sourced |
 | AA-TYPE-CARRIER-LOW | pattern | anima_animus | `anima_animus.type.inferior`, `anima_animus.type.IS`, `anima_animus.type.ES`, `anima_animus.type.IN`, `anima_animus.type.EN`, `anima_animus.type.IT`, `anima_animus.type.ET`, `anima_animus.type.IF`, `anima_animus.type.EF` | score of the inferior mode at or below T.aa_type_low (0.25, mean item 2 of 1-5; proposed) | proposed |
 | AA-OBSERVER-MISSING | next_step | anima_animus | `anima_animus.polarity.self` | polarity.self present and polarity.observer absent | sourced |
+| AACS-SIDE | now | aacs | `aacs.continuum` | always: the side of the line's centre, in words | proposed |
 | BAB-SKY | pattern | babylonian | `babylonian.positions.*` | always, when the Babylonian positions are known; the Moon's two signs when babylonian.moon_sign_uncertain | sourced |
 | BAB-MONTH | pattern | babylonian | `babylonian.month`, `babylonian.day`, `babylonian.input_level` | always, when the Babylonian month and day are known | proposed |
 | BAB-VISIBILITY | pattern | babylonian | `babylonian.visibility.*` | at least one planet's babylonian.visibility is invisible | proposed |
@@ -466,7 +472,7 @@ Generated by `python3 -m insights catalogue`. Status "(blocked)" marks a rule li
 | X-BEHAVIOR-AHEAD-DS-EXTREME | now | soir, pas | `soir.desire`, `soir.behavior`, `pas.digit_symbol` | SOI-R Behavior above Desire and PAS Digit Symbol extreme (u+/l+ or c+/h+) | sourced |
 | X-BEHAVIOR-AHEAD-CONTAGION | relationship | soir, qcae | `soir.desire`, `soir.behavior`, `qcae.emotion_contagion` | SOI-R Behavior above Desire and QCAE Emotion Contagion high | proposed |
 | X-BEHAVIOR-AHEAD-CRITERION-4 | now | soir, borderline | `soir.desire`, `soir.behavior`, `borderline.dsm.1`, `borderline.dsm.2`, `borderline.dsm.3`, `borderline.dsm.4`, `borderline.dsm.5`, `borderline.dsm.6`, `borderline.dsm.7`, `borderline.dsm.8`, `borderline.dsm.9` | SOI-R Behavior above Desire and DSM criterion 4 (impulsivity) the highest of the nine | sourced |
-| X-POLARITY-GAP-DIVERGENCES | next_step | anima_animus, consistency | `anima_animus.polarity.gap`, `consistency.divergences` | AACS self and observer ratings differ and at least one cross-exam divergence has no explanation | proposed |
+| X-POLARITY-GAP-DIVERGENCES | next_step | anima_animus, consistency | `anima_animus.polarity.gap`, `consistency.divergences` | TMF self and observer ratings differ and at least one cross-exam divergence has no explanation | proposed |
 | X-NEGATIVE-FACE-CRITERIA | relationship | anima_animus, borderline | `anima_animus.figure.operative`, `anima_animus.anima.face`, `anima_animus.animus.face`, `borderline.dsm.count` | operative figure shows its negative face, and DSM criterion count 5 or more | sourced |
 | X-DIVERGENT-FIGURE-RELATIONSHIPS | relationship | anima_animus, borderline | `anima_animus.figure.divergent`, `borderline.dsm.1`, `borderline.dsm.2`, `borderline.dsm.3`, `borderline.dsm.4`, `borderline.dsm.5`, `borderline.dsm.6`, `borderline.dsm.7`, `borderline.dsm.8`, `borderline.dsm.9` | figure answers diverge across steps, and DSM criterion 2 or 3 is the highest of the nine | proposed |
 | X-SLTDI-PAS-EI | pattern | anima_animus, pas | `anima_animus.type.dominant`, `pas.ei.primitive`, `pas.ei.compensation` | SL-TDI dominant attitude differs from PAS E-I as it appears (primitive, or its opposite if compensated) | proposed |
@@ -563,10 +569,7 @@ Generated by `python3 -m insights catalogue`. Status "(blocked)" marks a rule li
 | SOIR-DESIRE-OVER-ATTITUDE | relationship | soir | `soir.desire`, `soir.attitude` | soir.desire > soir.attitude | proposed |
 | SOIR-BEHAVIOR-OVER-ATTITUDE | relationship | soir | `soir.behavior`, `soir.attitude` | soir.behavior > soir.attitude | proposed |
 | SOIR-ATTITUDE-OVER-BEHAVIOR | relationship | soir | `soir.behavior`, `soir.attitude` | soir.attitude > soir.behavior | proposed |
-| SOIR-BEHAVIOR-NORM | relationship | soir | `soir.behavior` | Behavior at least T.soir_norm (one SD, proposed) above the published mean for sex and age group | proposed |
-| SOIR-ATTITUDE-NORM | relationship | soir | `soir.attitude` | Attitude at least T.soir_norm (one SD, proposed) above the published mean for sex and age group | proposed |
-| SOIR-DESIRE-NORM | relationship | soir | `soir.desire` | Desire at least T.soir_norm (one SD, proposed) above the published mean for sex and age group | proposed |
-| SOIR-GLOBAL-NORM | relationship | soir | `soir.global` | Global at least T.soir_norm (one SD, proposed) above the published mean for sex and age group | proposed |
+| SOIR-NORM-POSITION | relationship | soir | `soir.behavior`, `soir.attitude`, `soir.desire` | always: a position against the published norms, with no cut-off | proposed |
 | SOIR-RECORD-SCORING | next_step | soir | `soir.desire` | the SOI-R observation lacks aggregation or form | sourced |
 | JOURNAL-VOLUME | pattern | journal | `journal.words`, `journal.entries_count`, `journal.span_days` | journal word count above zero | proposed |
 | JOURNAL-RHYTHM | pattern | journal | `journal.words`, `journal.entries_count`, `journal.span_days` | at least one entry a week on average over the span | proposed |
@@ -597,8 +600,7 @@ section 6.
 Rules can also be blocked at run time (`kind: runtime`) when an observation does not record a
 field the reading needs: SOI-R `aggregation` and `form` (all `soir_frac` strengths), Anima /
 Animus `polarity_feminine_high` (polarity direction) and `polarity_range`, Borderline
-`value_range` (coordinate change); and the SOI-R norm rules when the recorded sex is not male or
-female, or the age is outside the norm tables (section 11.4).
+`value_range` (coordinate change).
 
 ### 11.4 Module values still missing
 
@@ -613,10 +615,10 @@ the Yesod gather (`modules/descent`) into the engine. The fixture `tests/fixture
 **Result.** 175 rules. 134 fire on at least one of the seven profiles (92 on the end-to-end
 profiles alone). 7 were blocked until a value is defined. The other 34 evaluate false on these
 answers (a Dhaiya, a next Sade Sati inside two years, a negative animus face) or need a value the
-in-app battery does not produce (below). Since 2026-12-12 the four SOI-R norm rules are defined
-(below, SOI-R norms), so 3 remain blocked. On the end-to-end all-top profile the four are blocked at
-run time, because its Anima / Animus sex answers are "unknown"; with a sex recorded, Behavior,
-Desire and global fire and Attitude evaluates false (`server/tests/test_insights_review.py`).
+in-app battery does not produce (below). Since 2026-12-12 the SOI-R norm reading is defined
+(below, SOI-R norms), so 3 remain blocked. On the end-to-end all-top profile the sex answers are
+"unknown", so SOIR-NORM-POSITION reads the pooled row; with an identity recorded it reads that sex's
+row (`server/tests/test_insights_review.py`).
 
 **Still blocked (3).**
 
@@ -648,30 +650,23 @@ its range; `rules/thresholds.json` holds the basis of each.
 **SOI-R norms (2026-12-12).** The author's published norm tables are in `modules/soir/norms.json`,
 transcribed as published (`docs/research/soir-norms/source.md`). They give the mean (M) and SD of
 each facet and of the global score per sex and age group, as item averages, for the 9-point and
-the 5-point form; no percentiles. SOIR-BEHAVIOR-NORM, -ATTITUDE-NORM, -DESIRE-NORM and
--GLOBAL-NORM now read `soir_norm_z(soir.<scale>) >= T.soir_norm`: the subject's item average minus
-the mean of their sex and age group, over that group's SD, in the table of the form they took.
-Their texts are unchanged, and neither the score nor the norm is shown (`TODO.md` §2).
+the 5-point form; no percentiles. The reading is a position with no cut-off (docs/VISION.md eleventh
+statement; `docs/audit/instrument-council/resolution.md` A). One rule, SOIR-NORM-POSITION, always
+fires and names in words the facet furthest from its group's mean (by `abs(soir_norm_z)`) and on
+which side; strength `clamp(soir_norm_gap(), 0, 1) * 0.8 + 0.2`. Neither the score nor the norm is
+shown (`TODO.md` §2). There is no second Desire-minus-Behavior gap from the norms
+(`soir.desire_behavior_gap` reads that).
 
-Choices for the owner, all `proposed`:
+| Part | Reading |
+|---|---|
+| Row | `subject.gender_identity` (man → male, woman → female), else `subject.sex_at_birth` if male or female, else both sexes pooled exactly from N, M and SD (`docs/modules/soi-r.md`, Norms); the `anima_animus.input.*` answers only when neither subject key is recorded |
+| Age | whole years on the SOI-R take's `observed_at` (the as-of date if absent), from `subject.birth.date`; outside a table, the nearest group |
+| Table | the age table of each file (9-point: the whole sample; 5-point: heterosexual participants) |
+| Age bounds | '>40' (9-point) read as 41-50, the sample's age range; '>45' (5-point) with no upper end, as the file gives none |
 
-| Choice | Proposed | Other readings |
-|---|---|---|
-| `T.soir_norm` | 1.0: at least one SD above the group mean (about the top sixth, were the scores normal). The tables give no percentiles, and the author names no cut-off. | 0 (above the mean); 0.5; 1.5 |
-| Sex | `anima_animus.input.sex_now`, then `.sex_at_birth`: the first that is male or female | sex at birth first; gender identity (man, woman) |
-| Age | whole years on the SOI-R take's `observed_at` (the as-of date if absent), from `subject.birth.date` | age on the as-of date |
-| Table | the age table of each file (9-point: the whole sample; 5-point: heterosexual participants) | the all-subjects table; the 5-point orientation tables |
-| Age bounds | '>40' (9-point) read as 41-50, the sample's age range; '>45' (5-point) with no upper end, as the file gives none | the top group for any older age on the 9-point form |
+What the rule does when the data does not fit:
 
-What the rules do when the data does not fit:
-
-- **No sex or no birth date in the profile** (neither Anima / Animus sex field; no
-  `subject.birth.date`): skipped, missing `anima_animus.input.sex_now` or `subject.birth.date`.
-  They are not counted under "What more exams would add", which counts `requires` only.
-- **Sex recorded, but not male or female** (intersex, unknown, in both fields): blocked at run
-  time ("the tables give male and female only").
-- **Age outside the tables** (under 18; over 50 on the 9-point form): blocked at run time. On the
-  5-point form '>45' applies to any age from 46.
+- **No birth date in the profile**: skipped, missing `subject.birth.date`.
 - **Sum aggregation**: the score is divided by its item count first (`norms.to_item_mean`).
   **No `aggregation` or `form`**: blocked at run time, as the other SOI-R rules.
 
@@ -757,7 +752,6 @@ computed on every birth and complements Jyotish (implementation_plan.md D7).
 | qcae_item_high | modules/insights/rules/thresholds.json:74 | 3.0 | QCAE mean item counted as high ("slightly agree"). |
 | qcae_item_low | modules/insights/rules/thresholds.json:80 | 2.0 | QCAE mean item counted as low ("slightly disagree"). |
 | proposed thresholds | modules/insights/rules/thresholds.json, `kind: proposed` | section 11.4 | The Anima / Animus, Borderline, QCAE instability and confidence cuts set in the 2026-12-10 review. |
-| soir_norm | modules/insights/rules/thresholds.json:162 | 1.0 | SDs above the sex and age group's published mean at which the SOIR-*-NORM rules fire (proposed; section 11.4). |
 | rule strengths | modules/insights/rules/*.json, `strength` | per rule | Order of insights inside a group. |
 
 Documented values (RAADS-R cuts and means, the DSM five-or-more rule) are in the same file with
@@ -775,7 +769,7 @@ cd modules && python3 -m unittest discover -s insights/tests -t .
 | `test_engine.py` | Skipping with the unlocking exam, the unlock map and NEXT-EXAM, until-defined and runtime blocks; rank = strength × fidelity × status, fidelity from confidence / completeness / retakes, `--top`; template slots and number formatting, no open slots in any fired text; timing windows from period lists and fallbacks, `--asof` re-reading the dasha and Saturn status, window rules by date, birth-time shift; cross-module rules on the fixture; the intake observation; observation shape, lexicon symbols, CLI JSON / Markdown / observation file; gathered snapshot: routes beside `inputs` and in the observation, `jyotish.extra.*` read from values, measure and provenance, the route check, `--gathered`, an earlier `--asof` refused. |
 | `test_disclosure.py` | Section 10.1: the rule files pass; score slots, literal numbers and undeclared thresholds are refused; rendered text on the fixtures and samples carries no score; machine fields keep the numbers; timing titles match the time left; exact spans and dates. |
 | `test_babylonian.py` | Section 11.5: the rules fire on the Babylonian samples and fixtures; the sky in the horoscopes' order with the Moon's two signs; the Babylonian date; the eclipse's land, with and without Jupiter (the omen as quoted in SAA 10 90); the invisible planets; the omen table verbatim against `modules/babylonian/data/omens.json`; placeholder omen ids ignored; the rules fire beside the Jyotish rules, which outrank them on a full profile, and the next step is left out once a Jyotish chart exists; no Calanus; no digit but dates. |
-| `test_soir_norms.py` | Section 11.4, SOI-R norms: the four norm rules fire above T.soir_norm and not below, with their texts unchanged; sex and age group change the norm; age at the SOI-R take; the 5-point table; sums divided by the item count; skipped without a sex or a birth date, sex at birth when the present sex is not male or female, blocked at run time for a sex the tables do not cover or an age outside them; the open top group of the 5-point table. |
+| `test_soir_norms.py` | Section 11.4, SOI-R norms: no threshold and one rule, SOIR-NORM-POSITION, firing at the mean too; the furthest facet and its side in words, no digits; strength follows the distance; sums divided by the item count; the row from the identity, the sex at birth, both sexes pooled, the anima inputs only for older sessions; age at the take; the nearest age group outside a table; skipped without a birth date; blocked without `aggregation` and `form`. |
 | `test_rules.py` | `check` clean; at least 60 rules, unique ids; every `requires` key in a module document's key list; every symbol id in the lexicon; parseable conditions with a basis; keys read are declared; undefined thresholds name their module; cross-module share; all groups used. |
 
 Fixtures: `tests/fixtures/profile_cross.json` (every exam module, Jyotish period lists and Saturn

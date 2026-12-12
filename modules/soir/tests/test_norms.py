@@ -140,9 +140,51 @@ class Reading(unittest.TestCase):
 
     def test_outside_the_tables(self):
         for args in (("9-point", "intersex", 30, "soir.desire"), ("9-point", "male", 30, "soir.desire_behavior_gap"),
-                     ("7-point", "male", 30, "soir.desire"), ("9-point", "male", 16, "soir.desire")):
+                     ("7-point", "male", 30, "soir.desire")):
             with self.assertRaises(NormError, msg=args):
                 norms.cell(*args)
+
+    def test_nearest_group_outside_the_ages(self):
+        for form, age, label in (("9-point", 16, "18-20"), ("9-point", 51, ">40"), ("5-point", 17, "18-20")):
+            c = norms.cell(form, "male", age, "soir.desire")
+            self.assertEqual(c["group"], label, (form, age))
+            self.assertTrue(c["age_outside_table"])
+        self.assertFalse(norms.cell("9-point", "male", 30, "soir.desire")["age_outside_table"])
+        with self.assertRaises(NormError):
+            norms.nearest_group("9-point", -1)
+
+    def test_pooled_row_is_exact(self):
+        m = norms.cell("9-point", "male", 23, "soir.desire")
+        f = norms.cell("9-point", "female", 23, "soir.desire")
+        p = norms.cell("9-point", "pooled", 23, "soir.desire")
+        N = m["n"] + f["n"]
+        self.assertEqual(p["n"], N)
+        self.assertAlmostEqual(p["m"], (m["n"] * m["m"] + f["n"] * f["m"]) / N)
+        var = ((m["n"] - 1) * m["sd"] ** 2 + (f["n"] - 1) * f["sd"] ** 2
+               + m["n"] * f["n"] / N * (m["m"] - f["m"]) ** 2) / (N - 1)
+        self.assertAlmostEqual(p["sd"], math.sqrt(var))
+        # wider than the plain mean of the two SDs when the means differ
+        self.assertGreater(p["sd"], min(m["sd"], f["sd"]))
+
+    def test_row_sex(self):
+        self.assertEqual(norms.row_sex({"subject.gender_identity": "woman", "subject.sex_at_birth": "male"}),
+                         ("female", "subject.gender_identity"))
+        self.assertEqual(norms.row_sex({"subject.gender_identity": "non-binary", "subject.sex_at_birth": "male"}),
+                         ("male", "subject.sex_at_birth"))
+        self.assertEqual(norms.row_sex({"subject.gender_identity": "unknown", "subject.sex_at_birth": "intersex"}),
+                         ("pooled", None))
+        self.assertEqual(norms.row_sex({"anima_animus.input.sex_now": "female"}),
+                         ("female", "anima_animus.input.sex_now"))
+        self.assertEqual(norms.row_sex({"subject.sex_at_birth": "unknown", "anima_animus.input.sex_now": "female"}),
+                         ("pooled", None))
+        self.assertEqual(norms.row_sex({}), ("pooled", None))
+
+    def test_reading_block(self):
+        r = norms.reading({"soir.behavior": 3.92, "soir.desire": 3.92 + 1.89}, "average", "9-point",
+                          {"subject.birth.date": "2003-01-01", "subject.gender_identity": "woman"}, "2026-06-01")
+        self.assertEqual((r["row"]["sex"], r["row"]["group"], r["row"]["age"]), ("female", "21-25", 23))
+        self.assertAlmostEqual(r["z"]["soir.desire"], 1.0, places=3)
+        self.assertIsNone(norms.reading({"soir.desire": 4}, "average", "9-point", {}, "2026-06-01"))
 
 
 if __name__ == "__main__":

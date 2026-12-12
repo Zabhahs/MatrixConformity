@@ -89,6 +89,22 @@ class RegistryData(unittest.TestCase):
                 if it.get("profile_key"):
                     self.assertTrue(known(it["profile_key"]), "%s: %s" % (f, it["profile_key"]))
 
+    def test_aacs_module_and_demographic_keys(self):
+        """docs/audit/instrument-council/resolution.md B and C: the AACS module at Yesod and the two
+        demographic subject keys, with the Anima / Animus routing enums as their levels."""
+        sys.path.insert(0, MODULES)
+        try:
+            from anima_animus.routing import ENUMS
+        finally:
+            sys.path.remove(MODULES)
+        mods = {m["code"]: m for m in DATA["modules"]}
+        self.assertEqual((mods["aacs"]["station"], mods["aacs"]["items_total"]), ("yesod", 6))
+        by = {a["key"]: a for a in DATA["axes"]}
+        self.assertEqual((by["aacs.continuum"]["min"], by["aacs.continuum"]["max"]), (0, 1))
+        for f in ("sex_at_birth", "gender_identity"):
+            a = by["subject." + f]
+            self.assertEqual((a["type"], tuple(a["levels"])), ("categorical", ENUMS[f]))
+
     def test_module_parameters_match_clarity_tables(self):
         t = load(os.path.join(MODULES, "visualizer", "maps", "clarity.json"))["tables"]
         for m in DATA["modules"]:

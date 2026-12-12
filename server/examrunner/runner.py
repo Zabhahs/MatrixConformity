@@ -20,6 +20,16 @@ TIME_RE = re.compile(r"^\d{2}:\d{2}$")
 # Scale-level prompts (modules/consistency/check.py) place the subject as a percentage of a scale's
 # range; a screen gets the place in words (scores are never shown on screen).
 PCT_RE = re.compile(r"your answers place you at (\d+)% of that scale's range")
+# Registry items whose answer the profile holds once given (demographics and birth date): put into
+# the consistency responses of a session that did not answer them (docs/modules/server.md, Demographics).
+PROFILE_RESPONSES = (("anima_animus", "gender_identity", "subject.gender_identity", {"anima_animus", "raadsr"}),
+                     ("anima_animus", "sex_at_birth", "subject.sex_at_birth", {"anima_animus"}),
+                     ("jyotish", "birth_date", "subject.birth.date", {"raadsr"}))
+
+
+def given(v):
+    """A profile answer that counts as given: present and not "unknown" (prefer not to say)."""
+    return v is not None and v != "unknown"
 
 
 def _pct_words(m):
@@ -130,6 +140,16 @@ class Runner:
         pole = prof.get(q["fills"]["by"])
         return pole is not None and str(pole).rstrip("+") in q["fills"]["values"]
 
+    @staticmethod
+    def _profile_filled(q, prof):
+        """An item with `profile_fill` whose profile key holds a given answer (not "unknown", prefer not to
+        say), and one of the item's `values` when it names some: asked once elsewhere, not here."""
+        pf = q.get("profile_fill")
+        if not pf:
+            return False
+        v = prof.get(pf["key"])
+        return given(v) and (not pf.get("values") or v in pf["values"])
+
     def _path(self, account_id, row, ans=None):
         """The items the subject sees in this session, in order: asked, for the subject, with `fills`
         resolvable and `show_if` met by the answers of items that are themselves on the path. Computed
@@ -158,6 +178,11 @@ class Runner:
                     prof = self.profile_values(account_id)
                 if not self._fills_ok(account_id, q, prof):
                     continue  # needs the subject's primitive PAS reading first
+            if q.get("profile_fill") and key not in ans:
+                if prof is None:
+                    prof = self.profile_values(account_id)
+                if self._profile_filled(q, prof):
+                    continue  # answered once on the "About you" screen (or the birth data)
             shown.add(key)
             out.append(q)
         return out
@@ -234,6 +259,11 @@ class Runner:
                 if prof is None:
                     prof = self.profile_values(account_id)
                 if not self._fills_ok(account_id, q, prof):
+                    continue
+            if q.get("profile_fill") and key not in ans:
+                if prof is None:
+                    prof = self.profile_values(account_id)
+                if self._profile_filled(q, prof):
                     continue
             it = self.present(account_id, q)
             if q.get("show_if"):
@@ -471,10 +501,25 @@ class Runner:
     # ---- answers in the formats downstream reads ---------------------------------------------
     def by_exam(self, account_id, sid):
         """{exam id: {item: answer}} of the visible answered (not skipped) items, by exam definition ids."""
+        row = self.session(account_id, sid)
+        ans = self.answers(sid)
         out = {}
-        for (e, i), a in self.visible_answers(account_id, self.session(account_id, sid)).items():
+        for (e, i), a in self.visible_answers(account_id, row, ans).items():
             if not a["skipped"]:
                 out.setdefault(e, {})[i] = a
+        # items filled from the profile (profile_fill with answer: true) and not answered in the session
+        prof = None
+        for q in loads(row["sequence"]):
+            pf = q.get("profile_fill")
+            a = ans.get((q["exam"], q["item"]))
+            if not (pf and pf.get("answer")) or (a is not None and not a["skipped"]):
+                continue  # answered in the session (a skipped row counts as not answered)
+            if prof is None:
+                prof = self.profile_values(account_id)
+            v = prof.get(pf["key"])
+            if self._profile_filled(q, prof):
+                out.setdefault(q["exam"], {})[q["item"]] = {"answer": v, "before_16": None, "skipped": False,
+                                                            "via": "profile:" + pf["key"], "at": row["finished_at"]}
         return out
 
     def earlier_answers(self, account_id, sid, exam, prefix, before=None):
@@ -504,4 +549,18 @@ class Runner:
             if a["before_16"] is not None:
                 rec["before_16"] = a["before_16"]
             out.setdefault(r["exam"], {})[r["item"]] = rec
+        # the answers given once (profile), for the session exams that read them: the RAADS-R cover (derived
+        # through the ask-once overlaps) and the Anima / Animus routing items filled from the profile. Marked
+        # "profile", so the check derives from them but does not count their exams as taken.
+        exams = {r["exam"] for r in reg.values()}
+        if out:
+            prof = None
+            at = row["finished_at"] or now_iso()
+            for exam, item, key, needed_by in PROFILE_RESPONSES:
+                if not exams & needed_by or item in out.get(exam, {}):
+                    continue
+                if prof is None:
+                    prof = self.profile_values(account_id)
+                if given(prof.get(key)):
+                    out.setdefault(exam, {})[item] = {"answer": prof[key], "at": at, "profile": True}
         return out

@@ -119,10 +119,20 @@ def score_raadsr(check_result, at):
     return scorer.score(check_result, Registry(), now=at, source="in_app")
 
 
-def score_soir(filled, at):
+def score_soir(filled, at, profile_values=None):
+    """profile_values: the profile's current values (subject.* keys), read for the norm position that the
+    observation carries in extra.norm."""
     from soir import observe
     return observe.build({"responses": {i: (a["answer"] if isinstance(a, dict) else a) for i, a in filled["soir"].items()},
-                          "observed_at": at, "source": "in_app"})
+                          "observed_at": at, "source": "in_app", "profile_values": profile_values or {}})
+
+
+def score_aacs(ans, at):
+    """The AACS take, or None when aacs.continuum cannot be computed (fewer than 5 of 6 answered): no
+    take is stored, so the earlier reading stays current."""
+    from aacs import scoring
+    entry = scoring.score({"aacs": dict(_plain(ans["aacs"]), _at=at)}, observed_at=at, source="in_app")
+    return entry if entry["values"] else None
 
 
 def pas_supplement_answers(ans):
@@ -288,11 +298,13 @@ class Pipeline:
         if filled.get("raadsr") and any(k.isdigit() for k in filled["raadsr"]):
             jobs.append(("raadsr", lambda: [score_raadsr(check, at)]))
         if filled.get("soir"):
-            jobs.append(("soir", lambda: [score_soir(filled, at)]))
+            jobs.append(("soir", lambda: [score_soir(filled, at, self._values(subject))]))
         if filled.get("pasq") or "pasqb" in ans or "pas_wechsler" in ans or pas_supplement_answers(ans):
             jobs.append(("pas", lambda: score_pas(ans, filled, at, self._block(subject, "pas"))))
         if "anima_animus" in ans or "type_modes" in ans:
             jobs.append(("anima_animus", lambda: [score_anima_animus(ans, at)]))
+        if "aacs" in ans:
+            jobs.append(("aacs", lambda: [score_aacs(ans, at)]))
         for module, job in jobs:
             if self.store.stored(subject, module, "%s-%s" % (module, sid)):
                 scored.append(module)  # stored by an earlier, interrupted finish of this session
@@ -340,6 +352,14 @@ class Pipeline:
             meta.setdefault("observed_at", at)
             items.append((k, v, meta))
         return (store or self.store).append_keys(subject, module, items)
+
+    def _values(self, subject):
+        """Every current profile value of the subject, {key: value}."""
+        snap = self.store.snapshot(subject, None, strict=False)
+        out = {}
+        for b in ((snap or {}).get("modules") or {}).values():
+            out.update(b.get("values") or {})
+        return out
 
     def _has(self, subject, module):
         snap = self.store.snapshot(subject, None, strict=False)

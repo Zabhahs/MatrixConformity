@@ -36,7 +36,8 @@ def administration(exam_ids, decisions=None, preview_relations=(), registry=None
             q = {"exam": x["id"], "block": b["id"], "item": it["id"], "respondent": b["respondent"],
                  "status": it["status"], "text": it["text"], "text_kind": it["text_kind"],
                  "response_format": x["response_formats"][it["response_format"]], "asked": True}
-            for k in ("label", "options", "show_if", "fills", "allow_unknown", "reverse_keyed", "registry"):
+            for k in ("label", "options", "show_if", "fills", "allow_unknown", "reverse_keyed", "registry",
+                      "profile_fill"):
                 if it.get(k) is not None:
                     q[k] = it[k]
             ref = it["registry"] and (it["registry"]["exam"], it["registry"]["item"])
