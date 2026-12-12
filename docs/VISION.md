@@ -126,3 +126,13 @@ Sent with two reference images (kept out of the repository; described in words i
 `implementation_plan.md`, decision H8):
 
 > concept for the dwarf in the flask.
+
+## 2026-12-12 (ninth statement)
+
+> what open points await my review? what gaps? assemble them into a design doc and email it to me.
+>
+> my thoughts on the subscales and scales themselves will be clearer when i can sit down and take
+> the entire test in one sitting & review the results against my last 15 months of intense
+> journaling and introspection
+
+The document is `docs/design/open-points.md`.
