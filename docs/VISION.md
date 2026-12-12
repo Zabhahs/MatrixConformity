@@ -146,3 +146,22 @@ On the three instrument gaps (AACS, PAI-BOR, the SOI-R norm tables):
 > scrape apply this & infill; SOI-R pull the published files & reproduce them in the repo - all
 > three we will resolve by developing them into our own "matrix " - hence "matrix conformity" -
 > based on my own psychometric tuning - mark that as an open item late-stage
+
+## 2026-12-12 (eleventh statement)
+
+In reply to the proposed choices on the three instruments (the SOI-R norm reading's cut, sex and
+age; the AACS options A, B and C; the stale PASQ and PASQB definitions) and the offer to keep the
+source files:
+
+> put the files in the knowledge base. choices for proposal - 1) i dont get it, have opus 5.5
+> council read my vision and figure it our 2) the user profile should request sex at birth & then
+> prompt "what sex or gender do you identify with" so that we dont ask this like a million times)
+> demographic info should be filled once
+>
+> A) No attributes because we havent gone commercial, stop fucking pushing it
+> B)Dont duplicate any extant modules
+> C)I like that but do not duplicate extant dimensional reading and dont fucking license shit,
+> until we reimagine the dimensionality and axis testing from my own mouthnot a single license is
+> produced or in this project
+> soi-r no cut offs then IDC
+> PAS-Q and PASQB : look into it damn you
