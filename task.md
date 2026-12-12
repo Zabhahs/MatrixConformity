@@ -29,7 +29,8 @@ is in `docs/VISION.md`. `[ ]` to do, `[/]` in progress, `[x]` done.
 - [x] Phase 1: answer changes, saving, resume (server) — Sonnet (25 new tests; server suite 139 OK, 3 skipped)
 - [x] Phase 2a: Back / Next, outbox, resume, phone shell and test screen (`live.js`, `live.html`, `aero.css`) — Opus (14 headless checks OK)
 - [x] Phase 2b: renderer and armillary on phones (`soul.js`, `renderer.js`, `embed.js`, `armillary.html`) — Sonnet
-- [/] Phase 2c: the static prototype brought to match (`index.html`, `app.js`), `docs/ui/frutiger-aero.md` — Sonnet
+- [x] Phase 2c: the static prototype brought to match (`index.html`, `app.js`), `docs/ui/frutiger-aero.md` — Sonnet (240 page states checked, 0 failures)
+- [/] Phase 2c, remainder: the plan's 2c items in the live app (`live.js`, `live.html`, `aero.css`, `soul.js`, `renderer.js`) — Sonnet
 - [ ] Integration: server and browser suites green together; commit and push
 - [ ] Phases 3–19: revised to the vision, awaiting the owner's approval (`implementation_plan.md`, third plan)
 
