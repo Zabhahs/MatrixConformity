@@ -263,3 +263,13 @@ On reading the rewritten `docs/design/axes.md` (every scale in plain English, gr
 > dimensionality as measured.
 >
 > Generate a solution to this problem
+
+## 2026-12-12 (nineteenth statement)
+
+On the answer that the derived keys come from keeping each questionnaire's own scoring tree
+(sub-scores, totals, gaps, counts, second readings):
+
+> If it is possible to reduce derivatives except upon transformation sphere to sphere, do so. we
+> should maintain the original essence except where it necessitates contact with other data for
+> transformations upon the descent. Adam Kadmon emanates to man and there will be corruption in
+> the world, but we do not need to enable excessive corruption
