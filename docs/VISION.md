@@ -136,3 +136,13 @@ Sent with two reference images (kept out of the repository; described in words i
 > journaling and introspection
 
 The document is `docs/design/open-points.md`.
+
+## 2026-12-12 (tenth statement)
+
+On the three instrument gaps (AACS, PAI-BOR, the SOI-R norm tables):
+
+> Assign a net of opus 5.5 agents to find the AACS or an open source version. PAI-BOR
+> https://d-scholarship.pitt.edu/concern/generic_works/809b0828-91bc-484c-a21c-26d77a5cad84 pull,
+> scrape apply this & infill; SOI-R pull the published files & reproduce them in the repo - all
+> three we will resolve by developing them into our own "matrix " - hence "matrix conformity" -
+> based on my own psychometric tuning - mark that as an open item late-stage

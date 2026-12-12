@@ -196,6 +196,10 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
   Later, the person's own profile data is distilled into its weights, so they can "speak to their
   soul". To do only; nothing is built yet.
 
+- [ ] **The project's own matrix** (owner, 2026-12-12, `docs/VISION.md`, tenth statement; late
+  stage). The AACS, the PAI-BOR and the SOI-R norms are filled in from their published sources for
+  now. All three are to be resolved by developing them into the project's own "matrix" — hence
+  "matrix conformity" — based on the owner's own psychometric tuning. Open; nothing is built yet.
 - [ ] **The seven chakras as a mirror of the Tree of Life view** (owner, 2026-12-12,
   `docs/VISION.md`): tapping the soul brings the sefirot forward to show what each has revealed;
   the same view with the 7 chakras, to explore blockages. To do only; nothing is built yet.
