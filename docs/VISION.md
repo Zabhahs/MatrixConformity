@@ -233,3 +233,19 @@ reply (registering the values held outside the registry):
 
 > drop copied feeds. reading dimensionality now. re 3: those values need to go with the correct
 > module to comply with the sefira
+
+## 2026-12-12 (seventeenth statement)
+
+On Borderline at Tiferet:
+
+> again - should that sefira borderlien resides in ever read from others?
+
+> my question becomes - is borderline in the right place then?
+
+To the recommendation that Borderline stays at Tiferet with its two jobs separated (its own
+questions give pure readings that nothing else touches; the coordinate is the only place mixing
+happens and reads only what descends to Tiferet: its own readings plus PAS, QCAE, RAADS-R and
+Jyotish; the two rising feeds from SOI-R and Anima/Animus leave the coordinate, and what they say
+alongside Borderline is expressed after the gather, in the insights):
+
+> l agree with your three recommendations on tiferet.
