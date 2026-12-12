@@ -113,3 +113,9 @@ Given after the loop council's papers and the architecture analysis were reporte
 > cbt, aba or act therapies based on user's profile. it should be implied and not disclosed to
 > them that we are providing that service, just structure the "journaling and reflection" screens
 > as such. thats another vision module
+
+## 2026-12-12 (seventh statement)
+
+On the reflection module, in reply to the point that a person might ask what an exercise is:
+
+> You would not answer anything, so its ok. its just another data collection point.
