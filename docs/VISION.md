@@ -81,3 +81,18 @@ Given after the loop council's papers and the architecture analysis were reporte
 > he/she/they makes something of him/her/themself!" (based on gender: this was my grandfathers
 > dying statement!), then terminate the conversation with a referral card to support services.
 > That is my liability and thats how i want it
+
+## 2026-12-12 (fourth statement)
+
+> One more idea - each day you login adds one plant to the landscape ("thoughts grow like weeds
+> in the garden of my mind" - i have 1001 maxims to share that can be quote-of-the-days) and
+> 3-day, 5-day, and 7 day multiples add specialties like a rosebush, or one of the "endemic life"
+> animals from MH world.  I liked how that game had a player house where the more you engaged the
+> more your personal garden grew. I do believe in the garden of the mind and I want it to be
+> visualized for the user, never overwhelming, but visible that each day is slowly raising a
+> cultivation score that unlocks certain levels over a 1-year period of login streaks / total
+> login counts (two meters so streak users get special bonuses like sending a wish that can be
+> seen by one random user whose profile suggests theyd benefit from it, or sharing a prayer or
+> dream that other players can access through a "shrine" function where maybe they tap an incense
+> stick and the smoke swirls, revealing a message , and once you read it and choose to exit (are
+> you sure prompt) it's ephemerally gone. Get it?
