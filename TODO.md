@@ -54,6 +54,9 @@ Code without a CI step:
 - [x] **Self-harm is handled in the analysis only.** No support card, no hotline text, no
   disclaimer: once the subject marks `dcs.5a` or `dcs.5b`, `borderline.flags.self_harm_positive`
   is raised in the analysis (insight BL-SELF-HARM-MARKED; write-up BL-SELFHARM, WHOLE-SELFHARM).
+  Amended by the owner on 2026-12-12 for the Homunculus's conversation only (`docs/VISION.md`,
+  third statement): there the Homunculus answers as the owner wrote, and ends the conversation
+  with a referral card to support services. Not built yet.
 - [x] **Accounts: Google OAuth and Apple OAuth.** (`server/examrunner/oidc.py`, `docs/modules/server.md`)
 - [x] **Birth place: local GeoNames cities1000** geocoder; Nominatim and Google remain as fallbacks.
 - [x] **RAADS-R gender** is the gender the subject identifies with (the merged Anima / Animus field).

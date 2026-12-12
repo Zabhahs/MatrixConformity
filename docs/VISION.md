@@ -60,3 +60,24 @@ ports are to be decided later.
 > proceed with the backend (supabase?) webview (vercel?) and mobile ports later.
 >
 > use opus 5.5 and sonnet 5 agents where needed as per their station
+
+## 2026-12-12 (third statement)
+
+Given after the loop council's papers and the architecture analysis were reported.
+
+> hands of 7 - the idea here is to subdivide subscales along the lines of "what ideas can we
+> reasonably group together to extract insight?" and then do that to subscales to create
+> granularity.
+>
+> I dont condone asking the user to fill out the entire thing all at once.
+>
+> if they answer conflicting, they may still be prompted to explain the difference and why.
+>
+> Licensure: build first, billing is far away and i want to see a POC webapp hosted on vercel
+> exactly as i like it before we ship to iOS and android.
+>
+> Re self harm: the homunculus can laugh at the user, provide them resources, spite them for
+> internalizing (he should say word for word "he / she/one who lashes out at the world,
+> he/she/they makes something of him/her/themself!" (based on gender: this was my grandfathers
+> dying statement!), then terminate the conversation with a referral card to support services.
+> That is my liability and thats how i want it
