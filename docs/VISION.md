@@ -224,3 +224,12 @@ On reading `docs/design/axes.md` and `docs/design/dimensionality.md`:
 >
 > First address my question about axes , then data outside registry, then the rest. my thoughts on
 > dimensionality coming soon.
+
+## 2026-12-12 (sixteenth statement)
+
+Asked whether to change Borderline as recommended (pure readings from its own questions,
+cross-module influence only in the coordinate, the copied feed keys dropped), and on point 3 of the
+reply (registering the values held outside the registry):
+
+> drop copied feeds. reading dimensionality now. re 3: those values need to go with the correct
+> module to comply with the sefira
