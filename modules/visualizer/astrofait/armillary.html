@@ -2,19 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chart sphere as an armillary around the soul (Jyotish and Babylonian; prototype)</title>
 <style>
   html, body { margin: 0; height: 100%; background: #06070b; overflow: hidden; font: 12px/1.3 system-ui, sans-serif; color: #c9cfdc; }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
   #hud { position: absolute; left: 12px; bottom: 10px; opacity: .75; pointer-events: none; white-space: pre; }
   #err { position: absolute; left: 12px; top: 10px; color: #e2531f; }
   #tip { position: absolute; display: none; pointer-events: none; padding: 4px 7px; border-radius: 4px;
          background: rgba(8,10,16,.86); border: 1px solid rgba(160,170,200,.25); white-space: pre; font-size: 12px; }
+  #ctl { position: absolute; right: max(8px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); display: flex; flex-wrap: wrap;
+         justify-content: flex-end; gap: 6px; max-width: calc(100% - 16px); }
+  #ctl button { min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 8px; font: inherit; font-size: 13px; color: #c9cfdc;
+                background: rgba(8,10,16,.72); border: 1px solid rgba(160,170,200,.35); cursor: pointer; touch-action: manipulation; }
+  #ctl button[aria-pressed="true"] { background: rgba(120,140,200,.38); border-color: rgba(190,200,230,.7); color: #fff; }
+  #ctl button:focus-visible { outline: 2px solid #9db4ff; outline-offset: 2px; }
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <canvas id="ui"></canvas>
+<div id="ctl" role="toolbar" aria-label="Armillary controls"></div>
 <div id="hud"></div>
 <div id="err"></div>
 <div id="tip"></div>
@@ -168,6 +176,7 @@ function use(i) { // show reading i: tradition, frame and buffers from its data
   state.pitch = BAB && FRAME === "date" ? DATE_PITCH : PITCH;
   labels3d = []; hoverables = [];
   build();
+  buildControls();
 }
 
 function build() {
@@ -342,7 +351,7 @@ function frame(now) {
     tip.style.left = (state.mouse[0] + 14) + "px"; tip.style.top = (state.mouse[1] + 10) + "px"; }
   else tip.style.display = "none";
 
-  document.getElementById("hud").textContent = hudText();
+  document.getElementById("hud").textContent = hudText(); syncControls();
   requestAnimationFrame(frame);
 }
 
@@ -397,16 +406,64 @@ function hudBody() { // built from the data only
   return `${head}\n${lag}  |  ${keys.join("  ")}`;
 }
 
-addEventListener("keydown", e => { const k = e.key.toLowerCase();
-  if (k === "d") state.diurnal = !state.diurnal; if (k === "a") state.astrolog = !state.astrolog;
-  if (k === "h") state.houses = !state.houses; if (k === "x") state.aspects = !state.aspects;
-  if (k === "p") state.paths = !state.paths; if (k === "n") state.starLabels = !state.starLabels;
-  if (k === "t" && readings.length > 1) use((current + 1) % readings.length); });
-addEventListener("pointerdown", e => state.drag = [e.clientX, e.clientY, state.yaw, state.pitch]);
-addEventListener("pointerup", () => state.drag = null);
-addEventListener("pointermove", e => { state.mouse = [e.clientX, e.clientY]; if (!state.drag) return; const [x0, y0, yw, pt] = state.drag;
+// The letter keys, as functions the on-screen buttons share.
+const zoom = f => { state.dist = Math.max(0.6, Math.min(6, state.dist * f)); };
+const TOGGLES = {
+  d: () => { state.diurnal = !state.diurnal; }, a: () => { state.astrolog = !state.astrolog; },
+  h: () => { state.houses = !state.houses; }, x: () => { state.aspects = !state.aspects; },
+  p: () => { state.paths = !state.paths; }, n: () => { state.starLabels = !state.starLabels; },
+  t: () => { if (readings.length > 1) use((current + 1) % readings.length); },
+};
+addEventListener("keydown", e => { const k = e.key.toLowerCase(); if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (TOGGLES[k]) TOGGLES[k](); syncControls(); });
+
+// On-screen buttons for what the keys do (the ones this reading has), 44 px each.
+const ctlBox = document.getElementById("ctl");
+function buildControls() {
+  const defs = [];
+  if (FRAME !== "date") defs.push(["d", "Turn", "diurnal"]);
+  defs.push(["a", "Colours", "astrolog"]);
+  if (BAB) defs.push(["p", "Paths", "paths"], ["n", "Names", "starLabels"]);
+  else defs.push(["h", "Houses", "houses"], ["x", "Aspects", "aspects"]);
+  if (readings.length > 1) defs.push(["t", "Reading " + (current + 1) + "/" + readings.length, null]);
+  ctlBox.textContent = "";
+  for (const [k, label, flag] of defs) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.dataset.key = k;
+    if (flag) { b.dataset.flag = flag; b.setAttribute("aria-pressed", String(!!state[flag])); }
+    b.title = label + " (key " + k + ")";
+    b.addEventListener("click", () => { TOGGLES[k](); syncControls(); });
+    ctlBox.appendChild(b);
+  }
+  for (const [label, name, f] of [["+", "Zoom in", 1 / 1.25], ["\u2212", "Zoom out", 1.25]]) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.setAttribute("aria-label", name);
+    b.addEventListener("click", () => zoom(f)); ctlBox.appendChild(b);
+  }
+}
+function syncControls() { for (const b of ctlBox.querySelectorAll("button[data-flag]")) {
+  const on = String(!!state[b.dataset.flag]); if (b.getAttribute("aria-pressed") !== on) b.setAttribute("aria-pressed", on); } }
+
+// Pointers: one finger or the mouse turns the sphere; two fingers pinch to zoom.
+const ptrs = new Map(); let pinch = null;
+const onControls = e => e.target.closest && e.target.closest("#ctl");
+addEventListener("pointerdown", e => { if (onControls(e)) return;
+  ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (e.pointerType === "touch") state.mouse = null;
+  if (ptrs.size === 1) state.drag = [e.clientX, e.clientY, state.yaw, state.pitch, e.pointerType === "touch"];
+  else if (ptrs.size === 2) { state.drag = null; const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), dist: state.dist }; } });
+const endPtr = e => { if (!ptrs.has(e.pointerId)) return;
+  const moved = state.drag && e.type === "pointerup" && Math.hypot(e.clientX - state.drag[0], e.clientY - state.drag[1]) < 6;
+  ptrs.delete(e.pointerId); pinch = null;
+  if (ptrs.size === 1) { const [x, y] = [...ptrs.values()][0]; state.drag = [x, y, state.yaw, state.pitch, true]; }   // the remaining finger turns on
+  else { state.drag = null; if (moved && e.pointerType === "touch") state.mouse = [e.clientX, e.clientY]; } };   // a tap shows the hover label
+addEventListener("pointerup", endPtr); addEventListener("pointercancel", endPtr);
+addEventListener("pointermove", e => {
+  if (e.pointerType !== "touch") state.mouse = [e.clientX, e.clientY];
+  if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (d > 1) state.dist = Math.max(0.6, Math.min(6, pinch.dist * pinch.d / d)); return; }
+  if (!state.drag) return; const [x0, y0, yw, pt] = state.drag;
   state.yaw = yw - (e.clientX - x0) * 0.006; state.pitch = Math.max(-1.2, Math.min(1.4, pt + (e.clientY - y0) * 0.005)); });
-addEventListener("wheel", e => state.dist = Math.max(0.6, Math.min(6, state.dist * (1 + e.deltaY * 0.001))));
+addEventListener("wheel", e => zoom(1 + e.deltaY * 0.001), { passive: true });
 
 (async () => {
   try {
