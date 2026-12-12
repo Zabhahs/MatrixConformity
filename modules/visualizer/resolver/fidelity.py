@@ -11,7 +11,7 @@ from datetime import date
 from .expr import clamp
 from .norm import normalise
 
-MODULES = ("jyotish", "babylonian", "pas", "qcae", "raadsr", "soir", "anima_animus", "journal", "borderline")
+MODULES = ("jyotish", "babylonian", "pas", "qcae", "raadsr", "soir", "anima_animus", "aacs", "journal", "borderline")
 # The two birth-chart readings (Chokhmah). They complement each other (implementation_plan.md D7):
 # both count and complement each other: the chart's fidelity is 1 - prod(1 - F) (tables.shared_weight),
 # and where only one can be shown the one with the higher fidelity leads (chart_lead), Jyotish on a tie.
@@ -95,12 +95,14 @@ class Daat:
         if not self.has_data(m):
             return 0.0
         if m == "anima_animus":
-            vals = self.values(m)
             c = 0.0
             for part in self.t["anima_animus_coverage_parts"].values():
                 keys = part["keys"]
                 n = 0
                 for k in keys:
+                    # each key from its own vessel: sex at birth and gender identity are subject.* (Keter),
+                    # their one store (docs/audit/data-chain/review.md 7)
+                    vals = self.values(k.split(".", 1)[0])
                     if k.endswith("partner_presentation") and k not in vals:
                         n += 1  # not asked counts as present (proposed)
                     elif vals.get(k) is not None:

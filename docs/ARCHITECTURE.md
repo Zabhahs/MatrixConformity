@@ -19,26 +19,28 @@ locally as of 2026-12-10.
 | --- | --- | --- | --- |
 | Chat and journal intake | Hod | `modules/intake/` | Code, tested: 83 tests in CI. `stats --journal` gives the `journal.*` keys, which the profile store ingests. |
 | Consistency checker | Da'at | `modules/consistency/` | Code, tested: 70 tests in CI. Registries are data; the overlap and decisions councils' rulings are applied. |
-| Fidelity metric | Da'at | `modules/visualizer/resolver/fidelity.py`, `maps/clarity.json` | Code, tested: computed by the resolver (resolver tests in CI). Formula proposed. |
+| "About you" intake | Keter | `server/examrunner/app.py` (`PUT /api/me/birth`, `PUT /api/me/demographics`), `ui/prototype/live.html` | Code, tested end to end: birth data and the two demographic answers (sex at birth, gender identity), asked once and stored as `subject.*` key observations, their only store (no account copy, no write-back from a session); every later stage reads them from there, the chart engines from `subject.birth.*`. The store's migrations are at version 5. |
+| Fidelity metric (with the letters) | Da'at | `modules/visualizer/resolver/fidelity.py`, `resolve.py` (`daat_phase`, `gather`), `maps/clarity.json` | Code, tested: one formula, run once per gather by `visualizer.resolver.resolve.gather()` (symbol binding, then Da'at); the scene, the insights and the write-up all read its `clarity.*` and `symbol.active`. Formula proposed. |
 | Jyotish engine | Chokhmah | `modules/jyotish/` | Code, tested: 12 tests in CI on the stub driver (recorded output of a real build). A real build uses the AstroFAIT source and ephemeris kept as a system module in `modules/astrofait/`. |
 | Babylonian sky backup | Chokhmah | `modules/babylonian/` | Code, tested in CI on a stub driver (recorded output of a real build): the Babylonian nativity reading from date only, date and place, or full data (Britton zodiac, Normal Stars, eclipses with their lands, crescent months, verbatim omens). Runs on every birth and complements Jyotish: both readings are gathered; where only one can be shown (sky, familiar) the one with the higher fidelity leads. Details: [`modules/babylonian.md`](modules/babylonian.md). |
 | PAS scorer (Wechsler, PASQ, PASQ supplements) | Binah | `modules/pas/` | Code, tested: 48 tests in CI. PASQ key probed against PASF. |
 | QCAE scorer | Chesed | `modules/qcae/` | Code, tested: 24 tests in CI. |
 | RAADS-R scorer | Gevurah | `modules/raadsr/` | Code, tested: 35 tests in CI. |
-| SOI-R scorer | Netzach | `modules/soir/` | Code, tested: 30 tests in CI. |
+| SOI-R scorer | Netzach | `modules/soir/` | Code, tested: 51 tests in CI. The norm position (row, age group, z) is computed once, at the take, from `subject.*` (`extra.norm`); the gather carries it with the SOI-R `measure` and the insights read it from there. |
 | Anima / Animus scorer | Yesod | `modules/anima_animus/` | Code, tested: 57 tests in CI, plus a scored fixture validated against the schema. |
+| AACS scorer | Yesod | `modules/aacs/` | Code, tested in CI, plus a scored fixture. Six 0-10 answers give `aacs.continuum`, a separate reading beside the TMF; Da'at gives it a vessel (coverage, consistency, fidelity, gate) with importance weight 0 until the owner sets one. |
 | Borderline composite | Tiferet | `modules/borderline/` | Code, tested: 33 tests in CI, plus a scored fixture validated against the schema. |
 | Draft instruments | feed Binah, Tiferet, Yesod | `modules/instruments/`, `docs/instruments/*.md` | Data: drafts without validation. |
 | Exam definitions | | `modules/exams/` | Code and data, tested: `exams validate` and 23 tests in CI. |
 | Universal Profile store | the vessels | `modules/profile/` | Code, tested: 37 tests in CI, plus ingest, export and insights on the export. |
 | Tiferet relay, Yesod gather, provenance | Tiferet, Yesod | `modules/descent/` | Code, tested: 19 tests in CI, plus a gather of the full sample. |
-| Tree of Life structure | all | `modules/structure/tree.json`, `audit.py` | `tree.json` is data; `audit.py` is code, run in CI with 17 tests. |
+| Tree of Life structure | all | `modules/structure/tree.json`, `audit.py` | `tree.json` is data; `audit.py` is code, run in CI with 20 tests. It checks that every namespace a sefirah holds is drawn in the graph (AACS at Yesod, About you at Keter). |
 | Symbol lexicon | the letters | `modules/symbols/` | Data. |
 | Visualizer resolver | Malkhut | `modules/visualizer/resolver/` | Code, tested: 52 tests in CI, plus the four samples resolved to a valid `scene.json`. |
 | WebGL renderer | Malkhut | `modules/visualizer/renderer/` | Code, not tested in CI: `headless_check.cjs` renders both sample scenes in headless Chromium by hand. |
 | Visualizer maps, schemas, samples, shaders | Malkhut | `modules/visualizer/{maps,schema,samples,shaders}/` | Data / spec. CI validates the samples against the profile schema; the renderer compiles the shaders. |
 | AstroFAIT armillary (chart sphere per subject) | Malkhut (surround) | `modules/visualizer/astrofait/` | Code, tested: CI builds the headless Astrolog (`build.sh`) and runs 42 tests (the sphere and Astrolog's glyphs) against it; the server computes each subject's sphere, with Astrolog's own sign and graha glyphs (`glyphs.py`, `glyphs.json`), into `scene.armillary`, cached per birth. `render.sh` and `armillary.html` remain the catalogue renders and the first prototype page; `sphere.py` (route (c)) builds the sphere straight from the Babylonian or Jyotish engine JSON for that page, with 14 tests (`test_sphere.py`) in CI. |
-| Insights engine | Malkhut | `modules/insights/` | Code, tested: 70 tests and `insights check` in CI. 175 rules, 7 blocked. |
+| Insights engine | Malkhut | `modules/insights/` | Code, tested: 112 tests and `insights check` in CI. Ranks by Da'at's `clarity.<module>` from the gather; score ranges and cut points are read from the scorers (`qcae/scoring.py`, `raadsr/key.py`, `soir/scoring.py`). |
 | Write-up engine | Malkhut | `modules/writeup/` | Code, tested: `writeup check`, 12 tests and an HTML run in CI. |
 | Exam runner backend | all (runs the pipeline) | `server/` | Code, tested in CI end to end over HTTP: Google and Apple sign-in, dev login, birth data and the local GeoNames geocoder, every exam, the scorers, the store, insights, write-up, export, and the scene with the subject's chart sphere. |
 | GeoNames place database | | `server/examrunner/geonames_import.py` | Code, run in CI: the full cities1000 build (cached monthly) and a search smoke test. |
@@ -59,7 +61,7 @@ flowchart TD
     X0(["Chat exports"])
     X1(["Journal entries, blog posts"])
     A0(["Answers and test scores"])
-    B0(["Birth data"])
+    B0(["About you: birth data, sex at birth, gender identity (asked once)"])
   end
 
   subgraph HOD["Hod: text intake (code, 83 tests)"]
@@ -87,7 +89,7 @@ flowchart TD
   subgraph RUN["Exam runner backend (server/, code, tested end to end)"]
     direction TB
     XA["XA Google / Apple sign-in"]
-    XG["XG Birth data: local GeoNames, time zone, local time to UTC"]
+    XG["XG About you: local GeoNames, time zone, local time to UTC; sex at birth, gender identity"]
     XR["XR Exams: ask-once, divergence text boxes"]
     XP["XP Pipeline: consistency, scorers, profile store"]
     XA --> XR --> XP
@@ -111,9 +113,10 @@ flowchart TD
     M1["M1 PAS · Binah"]
     M2["M2 QCAE · Chesed"]
     M3["M3 RAADS-R · Gevurah"]
-    M4["M4 SOI-R · Netzach"]
+    M4["M4 SOI-R · Netzach (norm position at the take)"]
     M5["M5 Anima / Animus · Yesod"]
-    M6["M6 Borderline composite · Tiferet"]
+    M7["M7 AACS · Yesod"]
+    M6["M6 Borderline composite (with PAI-BOR) · Tiferet"]
     M1 & M2 & M3 & M4 & M5 --> M6
   end
 
@@ -135,36 +138,41 @@ flowchart TD
   DI --> XR
   C1 --> XR
   XP -->|"answers"| C2
-  XP --> M1 & M2 & M3 & M4 & M5
+  XP --> M1 & M2 & M3 & M4 & M5 & M7
+  XG -->|"subject.*"| P
   XG --> J1
   J6 --> M6
 
-  P[("P Universal Profile store: the vessels, one namespace per station")]
+  P[("P Universal Profile store: the vessels, one namespace per station (subject.* at Keter)")]
   E2 -->|"CLI ingest"| P
   AT -.->|"intake.*"| P
   C4 --> P
-  M1 & M2 & M3 & M4 & M5 & M6 --> P
+  M1 & M2 & M3 & M4 & M5 & M6 & M7 --> P
   J6 --> P
 
   LX["L Symbol lexicon: the letters"]
+  F["F Letters and Da'at, once per gather: symbol binding, fidelity, gates (resolve.gather)"]
   R["R Tiferet relay"]
   G["G Yesod gather: Malkhut's only inlet"]
+  P --> F
+  LX --> F
+  F -->|"clarity.* (Bet)"| R
+  F -->|"symbol.active"| G
   P -->|"Keter, Da'at, Chokhmah, Binah, Chesed, Gevurah"| R
   R -->|"Resh"| G
   P -->|"Hod: Qof"| G
   P -->|"Netzach: Tzadi"| G
-  LX --> G
 
   subgraph MALKHUT["Malkhut: outputs"]
     direction TB
     subgraph VIS["O1 Soul-image: resolver to scene.json (code, tested)"]
       direction LR
-      V1["clarity"] --> V2["sky"] --> V3["metal"] --> V4["form"] --> V5["motion"] --> V6["familiar"] --> V7["clarity compose"] --> V8["style"]
+      V1["clarity (Da'at's, from the gather)"] --> V2["sky"] --> V3["metal"] --> V4["form"] --> V5["motion"] --> V6["familiar"] --> V7["clarity compose"] --> V8["style"]
     end
     RN["Renderer: WebGL, PS1 / Valheim style"]
     SH["Shaders, maps and schemas"]
     A1["A1 AstroFAIT chart sphere: scene.armillary (code, tested)"]
-    O3["O3 Insights engine: 175 rules"]
+    O3["O3 Insights engine: ranked by Da'at's fidelity"]
     O2["O2 Write-up engine"]
     V8 -->|"scene.json"| RN
     A1 -->|"scene.armillary"| RN
@@ -187,7 +195,7 @@ flowchart TD
   classDef spec fill:#ffffff,stroke:#5d6282,stroke-dasharray:6 4
   classDef todo fill:#ffffff,stroke:#b4530f,stroke-dasharray:2 4
   class X0,X1,A0,B0 io
-  class I1,I2,E1,I3,I4,I5,I6,I7,I8,E2,C1,C2,C3,C4,XA,XG,XR,XP,M1,M2,M3,M4,M5,M6,J1,J2,J3,J4,J5,J6,P,R,G,V1,V2,V3,V4,V5,V6,V7,V8,O3,O2,A1 code
+  class I1,I2,E1,I3,I4,I5,I6,I7,I8,E2,C1,C2,C3,C4,XA,XG,XR,XP,M1,M2,M3,M4,M5,M6,M7,J1,J2,J3,J4,J5,J6,P,F,R,G,V1,V2,V3,V4,V5,V6,V7,V8,O3,O2,A1 code
   class RN,U codent
   class REG,DI,LX,SH spec
   class AT todo
@@ -247,9 +255,13 @@ of overlapping questions, each with its relation, direction and the overlap coun
 3. **Prompt and explain** (C3). Each flagged divergence carries a prompt that shows both questions
    and both answers, for a short text box; `explain` stores the answer with the divergence.
 4. **Observation** (C4). `consistency.*`: the divergences, severity, total and per-exam scores in
-   0–1, and the answers derived under `ask_once`.
+   0–1, and the answers derived under `ask_once`. It is one subject-level take, combined across the
+   finished sessions (`extra.sources`, `extra.comparisons`), so a later session does not hide an
+   earlier one's checks.
 5. **Fidelity** (C5, proposed). F_m = C·(0.30R + 0.30K + 0.40Q) per module, with K read from the
-   consistency scores; it sets `clarity.*` and the soul-image's emergence stage.
+   consistency scores; it sets `clarity.*` and the soul-image's emergence stage. It is computed in
+   one place (`visualizer.resolver.resolve.gather`, with the symbol binding) and travels in the
+   gather, so the insights rank by the same `clarity.<module>` the scene draws with.
 
 Details: [`modules/consistency.md`](modules/consistency.md),
 [`audit/overlap-council/resolution.md`](audit/overlap-council/resolution.md),
@@ -267,7 +279,14 @@ insights read module values only from it. An output may read a vessel directly o
 provenance (station, route, `observed_at`, confidence and the like). Clarity, gates and the sky
 pass as surrounding light and set no figure-shaping parameter. `modules/descent` implements the
 relay and the gather (`descend()`); the insights engine, the write-up and the resolver read values
-only through it.
+only through it, and all three call it the same way: `visualizer.resolver.resolve.gather()` runs the
+symbol binding and Da'at once and hands their `symbol.active` and `clarity.*` to `descend()`.
+
+Data moves forward only. Each fact has one place it is computed, at the stage where its inputs are
+settled, and later stages read it: `subject.*` is written once by "About you" (Keter); the SOI-R norm
+position is computed at the take (Netzach) and carried in the gather's `measure`; score ranges and
+cut points are defined by the scorers and read by the insights and the clarity tables; fidelity is
+Da'at's. Details: [`audit/data-chain/review.md`](audit/data-chain/review.md).
 
 Details: [`audit/council/resolution.md`](audit/council/resolution.md) §4.4 and §5;
 `python3 modules/structure/audit.py`.
@@ -301,12 +320,13 @@ merged; `export --as-of` gives a snapshot in the profile format. Details:
 [`modules/profile.md`](modules/profile.md).
 
 **Descent.** `descend(snapshot)` gives the gathered view every output reads: values after the
-as-of step and the gates, each with its station and route, the `measure` scale fields, earlier
-takes and provenance. Details: [`audit/architecture-council/resolution.md`](audit/architecture-council/resolution.md) §2.
+as-of step and the gates, each with its station and route, the `measure` scale fields (with the
+SOI-R take's `norm`), earlier takes and provenance. The outputs call it through
+`visualizer.resolver.resolve.gather()`, which adds Da'at's `clarity.*` and `symbol.active`. Details: [`audit/architecture-council/resolution.md`](audit/architecture-council/resolution.md) §2.
 
 **Insights.** JSON for the UI and Markdown for the write-up: 175 rules (77 sourced, 98 proposed)
 in five groups (now, pattern, relationship, timing, next step), each fired insight with its
-inputs, routes, strength, fidelity and rank. The subject's text shows no scores; a threshold is
+inputs, routes, strength, fidelity (Da'at's, from the gather) and rank. The subject's text shows no scores; a threshold is
 named only where crossing it matters; dates, periods and dasha lords are exact. A marked
 self-harm item is raised in the analysis, with no card. 7 rules wait on values no module
 produces (`modules/insights.md` 11.4). It writes `insights.*` back to the profile.
@@ -380,7 +400,7 @@ The highest-effect points per stage. The full tables are in the index and module
 | A1 | Chart conventions; cache; glyphs; dome look | `modules/visualizer/astrofait/chart_sphere.py` (`CHART_FLAGS`, `OBJECTS`, `FORMAT`); `MC_SPHERE_CACHE`; `glyphs.py` (`OBJECTS`, the hi-res tables first); `maps/style.json` `style.armillary`, `style.sky_bodies` | sidereal Lahiri, whole signs, grahas, mean nodes, Asc, MC; one file per birth; Astrolog's szDrawSign2 / szDrawObjectDef2 glyphs; red #b3261e by day, gold #e8b44a by night, dome radius 3000, opacity 0.32 by day and 0.6 at night |
 | M1 | Normal Level formula; threshold charts; PASQ key | `docs/modules/pas.md`, `modules/pas/`, `modules/instruments/pasq_key.json` | NL29; deviations -6 to +3; PASQ cut n ≥ 8 of 20, Basic u 0-5 / o 6 / c 7-12 (probed) |
 | M2 | Reverse-scored items; split definition | `docs/modules/qcae.md` | 17, 24, 25, 27; two definitions |
-| M3 | Cut points; normative item list | `docs/modules/raads-r.md` | total 65; 31 / 15 / 4 / 16 |
+| M3 | Cut points; normative item list | `modules/raadsr/key.py` (`CUT`, read by the insights thresholds and the clarity tables); `docs/modules/raads-r.md` | total 65; 31 / 15 / 4 / 16 |
 | M4 | Sum or average; 9- or 5-point version | `modules/soir/config.py`, `rulings.json` | average, 9-point (council, proposed) |
 | M5 | Routing order; polarity scale and neutral band | `modules/anima_animus/config.py`, `rulings.json` | C1 attitude, C2 eros first; TMF 7-point, band 3.5-4.5 (council, proposed) |
 | M6 | Feed switches; coordinate formula and weights | `modules/borderline/data/`, `rulings.json` | 13 feeds on / fixed / off; weighted mean 0-1 (council, proposed) |
@@ -388,7 +408,7 @@ The highest-effect points per stage. The full tables are in the index and module
 | R, G | Routes per station; gates and as-of date | `modules/structure/tree.json` `ruling.routes`; `audit/council/resolution.md` §4.4 | relay via Bet, Chet, Yod, Lamed, Nun, then Resh; Tzadi; Qof |
 | O1 | Resolver order | `docs/visualizer/clarity-and-scene.md` §6.1 | clarity, sky, metal, form, motion, familiar, compose, style |
 | O1 | Map parameters and tables; emergence bands | `modules/visualizer/maps/*.json`; `maps/clarity.json` | every number proposed; stages from 0, 0.10, 0.25, 0.45, 0.65, 0.85 |
-| O3 | Ranking | `modules/insights/engine.py:20-23` | confidence 0.7 when unrecorded; retakes 0.8 + 0.1 each; proposed 0.85 |
+| O3 | Ranking | `modules/insights/engine.py` `key_fidelity`, `STATUS_WEIGHT` | rank = strength × Da'at's fidelity (geometric mean over the keys read; 0.7 when none is measured) × status; proposed 0.85 |
 | O3 | Named thresholds; disclosure | `modules/insights/rules/thresholds.json`; `threshold_disclosure` | documented cuts; 13 proposed cuts (insights.md 11.4); windows 30 / 730 days; 21 rules may name a threshold |
 | P | Axes, retest intervals, default confidence per module | `modules/profile/uprofile/registry/axes.json` | 258 axes; narrow typed rows |
 | X | Geocoder; time zone provider | `server/examrunner/config.py`, `MC_GEOCODER`, `MC_TIMEZONE` | local GeoNames cities1000; Nominatim and Google as fallbacks |
@@ -405,7 +425,9 @@ From [`TODO.md`](../TODO.md), where each line points to its detail.
 - **Scorers and store:** the points each scorer document lists for the owner; the observer
   polarity invite; RAADS-R cover fields in `extra`; `qcae.perspective_taking_stability` and the
   Jyotish frame as profile keys.
-- **Module values still missing:** SOI-R norms, PAS indirect assessment, journal and chat content
+- **AACS weight:** `aacs` has a Da'at vessel with importance weight 0, so it is not yet in
+  `clarity.total`; its weight is the owner's to set.
+- **Module values still missing:** PAS indirect assessment, journal and chat content
   analysis (the Hod analyser); instruments the runner does not administer (LPFS-BF, PID-5-BF, ITQ,
   the state screeners).
 - **GitHub:** Pages is off until switched on in the repository settings; `pages.yml` runs on
@@ -426,7 +448,7 @@ From [`TODO.md`](../TODO.md), where each line points to its detail.
 | [`modules/server.md`](modules/server.md) | The exam runner backend: accounts, birth data and geocoding, exams, pipeline, outputs |
 | [`modules/writeup.md`](modules/writeup.md) | The write-up engine and its templates |
 | [`modules/exams.md`](modules/exams.md) | Exam definitions built from the registries and instruments |
-| [`modules/*-scorer.md`](modules/) | One page per scorer: PAS, QCAE, RAADS-R, SOI-R, Anima / Animus, Borderline |
+| [`modules/*-scorer.md`](modules/) | One page per scorer: PAS, QCAE, RAADS-R, SOI-R, Anima / Animus, AACS (`aacs.md`), Borderline |
 | [`visualizer/resolver.md`](visualizer/resolver.md) | The resolver and the WebGL renderer |
 | [`audit/architecture-council/resolution.md`](audit/architecture-council/resolution.md) | The relay and the gather as software; the Hod analyser |
 | [`audit/decisions-council/resolution.md`](audit/decisions-council/resolution.md) | Formulas, polarity, key names; all proposed |

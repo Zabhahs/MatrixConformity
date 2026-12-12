@@ -56,8 +56,8 @@ def build(inp, aggregation=None, form=None, rulings_path=config.RULINGS_PATH, sc
         "retake_count": int(inp.get("retake_count", 0)),
         "rater": "self",
         "source": source,
-        "items_answered": 9 - len(res["missing"]),
-        "items_total": 9,
+        "items_answered": len(scoring.FACETS["soir.global"]) - len(res["missing"]),
+        "items_total": len(scoring.FACETS["soir.global"]),
         "aggregation": cfg["aggregation"],
         "form": cfg["form"],
         "scoring": {
@@ -91,13 +91,17 @@ def build(inp, aggregation=None, form=None, rulings_path=config.RULINGS_PATH, sc
         extra["desire_behavior_gap"] = res["readings"]
     # The norm position (docs/modules/soi-r.md, Norms): the row used and z per scale, from the profile
     # values the caller passes in inp["profile_values"] (subject.* keys); stored here, not as profile keys.
+    # This is the one computation of it: the gather carries extra.norm with the SOI-R measure and the
+    # insights read it from there (docs/audit/data-chain/review.md 6). A refusal (for example a birth
+    # date after the take) is kept as extra.norm_refused, so the outputs can say why there is none.
     pv = inp.get("profile_values")
     if isinstance(pv, dict):
         from . import norms
         try:
             nr = norms.reading(res["values"], cfg["aggregation"], cfg["form"], pv, obs["observed_at"])
-        except (norms.NormError, ValueError):
+        except (norms.NormError, ValueError) as e:
             nr = None
+            extra["norm_refused"] = str(e)
         if nr:
             extra["norm"] = nr
     if held:

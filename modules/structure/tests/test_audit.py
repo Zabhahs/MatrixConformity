@@ -34,6 +34,30 @@ class RealTree(unittest.TestCase):
         self.assertIsNone(audit.route_for_key(TREE, "nosuch.key"))
 
 
+class ModuleListAndGraph(unittest.TestCase):
+    """docs/audit/data-chain/review.md 13: a namespace registered at a station is drawn in the graph."""
+
+    def test_aacs_and_about_you_are_drawn(self):
+        nodes = {n["id"]: n for n in TREE["graph"]["nodes"]}
+        self.assertEqual(nodes["aacs"]["station"], "yesod")
+        self.assertEqual((nodes["about_you"]["station"], nodes["about_you"]["namespace"]), ("keter", "subject"))
+        froms = {(e["from"], e["to"]) for e in TREE["graph"]["edges"]}
+        for e in (("aacs", "profile"), ("aacs", "insights"), ("aacs", "fidelity"), ("about_you", "soir")):
+            self.assertIn(e, froms)
+        self.assertIn(("aacs", "yesod.gather"), {(e["from"], e["to"]) for e in TREE["ruling"]["design_edges"]})
+
+    def test_a_registered_module_without_a_node_fails(self):
+        t = copy.deepcopy(TREE)
+        t["graph"]["nodes"] = [n for n in t["graph"]["nodes"] if n["id"] != "aacs"]
+        t["graph"]["edges"] = [e for e in t["graph"]["edges"] if "aacs" not in (e["from"], e["to"])]
+        self.assertIn("namespace aacs (yesod) has no graph node", audit.integrity(t))
+
+    def test_a_node_at_the_wrong_station_fails(self):
+        t = copy.deepcopy(TREE)
+        next(n for n in t["graph"]["nodes"] if n["id"] == "aacs")["station"] = "hod"
+        self.assertTrue(any(x.startswith("namespace aacs: graph node at hod") for x in audit.integrity(t)))
+
+
 class Worlds(unittest.TestCase):
     def test_worlds_out_of_order_fail(self):
         t = copy.deepcopy(TREE)

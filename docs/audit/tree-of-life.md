@@ -231,6 +231,12 @@ not a graph edge.
 | borderline | anima_animus, jyotish, pas, qcae, raadsr, soir | symbols |
 | symbols | anima_animus, borderline, jyotish, pas, qcae, soir (bindings) | none (feeds only channels and write-up) |
 
+Added 2026-12-12 (`docs/audit/data-chain/review.md` 13): `tree.json` now draws `aacs` at Yesod (fed by
+none, feeds no module; writes `aacs.*`, read by Da'at and one insight) and `about_you` at Keter (the
+`subject.*` part of the input record, asked once, read by Jyotish, the Babylonian reading, SOI-R norms,
+the RAADS-R cover and the Anima / Animus routing). `audit.py` checks that every namespace a sefirah holds
+in `ruling.namespace_stations` has a graph node there. The counts above are those of 2026-12-10.
+
 - **No feed in or out.** Chat intake has no feed to or from any other module. Its one out-edge goes
   to the "analysis tool" (`docs/modules/intake.md:13`), which has no specification and no
   consumer (`docs/ARCHITECTURE.md:61-62`). It joins the rest of the graph only through the shared

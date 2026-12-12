@@ -174,8 +174,8 @@ Functions marked *key* take key names, not values.
 | `span(k)` *key* | Width of that range. |
 | `item_mean(k)` *key* | Score divided by the documented item count (QCAE, RAADS-R). |
 | `soir_item(k)`, `soir_frac(k)` *key* | SOI-R facet on the item scale; as a fraction of it. Undefined without `aggregation` and `form`. |
-| `soir_norm_z(k)` *key* | SOI-R facet or global score against the author's norm table for the subject's row (identity, else sex at birth, else both sexes pooled) and age group on the form taken: `(item average - M) / SD` (`modules/soir/norms.py`; section 11.4). Missing without a birth date; an age outside the tables reads the nearest group; undefined without `aggregation` and `form`. |
-| `soir_norm_frac(k)` *key* | The group's mean on the facet's 0-1 range: `(M - 1) / (top - 1)`. |
+| `soir_norm_z(k)` *key* | SOI-R facet or global score against the author's norm table for the subject's row (identity, else sex at birth, else both sexes pooled) and age group on the form taken: `(item average - M) / SD`, as the SOI-R take stored it (`extra.norm`, from `modules/soir/norms.py`; section 11.4). Missing without a birth date, or when the take predates it; an age outside the tables reads the nearest group; undefined without `aggregation` and `form`. |
+| `soir_norm_frac(k)` *key* | The group's mean (stored on the take) on the facet's 0-1 range: `(M - 1) / (top - 1)`. |
 | `soir_norm_far()`, `soir_norm_side()`, `soir_norm_group()` | Words: the facet (Behavior, Attitude, Desire) furthest from its group's mean by `abs(z)`; `above`, `below` or `at` its mean; who the row describes. |
 | `soir_norm_gap()` | `abs(soir_frac(k) - soir_norm_frac(k))` for that facet: the strength of SOIR-NORM-POSITION. |
 | `aacs_side()` | Words: on which side of the AACS line's centre `aacs.continuum` sits. |
@@ -234,13 +234,19 @@ For each rule, in order:
 ## 7. Ranking and groups
 
 ```
-fidelity(key) = confidence × completeness × retake factor
-                confidence   = observation confidence (0.7 when not recorded)
-                completeness = items_answered / items_total (1 when not recorded)
-                retake factor = min(1, 0.8 + 0.1 × retake_count)
-fidelity      = geometric mean of fidelity(key) over the keys the rule read
+fidelity(key) = clarity.<module of the key>, Da'at's fidelity F_m as the gather carries it
+                (modules/visualizer/resolver/fidelity.py; none for subject.*, consistency.*, intake.*)
+fidelity      = geometric mean of fidelity(key) over the keys the rule read that Da'at measures
+                (0.7 when it measures none of them)
 rank          = strength × fidelity × status weight (sourced 1.0, proposed 0.85)
 ```
+
+There is one fidelity formula, Da'at's. The engine reads the gather that
+`visualizer.resolver.resolve.gather()` makes (`profile.outputs_gather`): the symbol binding and Da'at
+run once, and their `symbol.active`, `clarity.*` and gates reach the insights, the write-up and the
+scene alike (`docs/audit/data-chain/review.md` 10). A vessel Da'at closes (no coverage) contributes
+no key here either; `borderline.flags.self_harm_positive` passes a closed gate (owner's decision of
+2026-12-10, `descent/gather.py` `RAISED_THROUGH_GATES`).
 
 Items are sorted by rank (then id) and placed in their group. `--top N` keeps the N
 highest-ranked across groups.
@@ -659,14 +665,24 @@ shown (`TODO.md` §2). There is no second Desire-minus-Behavior gap from the nor
 
 | Part | Reading |
 |---|---|
-| Row | `subject.gender_identity` (man → male, woman → female), else `subject.sex_at_birth` if male or female, else both sexes pooled exactly from N, M and SD (`docs/modules/soi-r.md`, Norms); the `anima_animus.input.*` answers only when neither subject key is recorded |
+| Row | `subject.gender_identity` (man → male, woman → female), else `subject.sex_at_birth` if male or female, else both sexes pooled exactly from N, M and SD (`docs/modules/soi-r.md`, Norms); only `subject.*` is read, the one store of both answers |
 | Age | whole years on the SOI-R take's `observed_at` (the as-of date if absent), from `subject.birth.date`; outside a table, the nearest group |
 | Table | the age table of each file (9-point: the whole sample; 5-point: heterosexual participants) |
 | Age bounds | '>40' (9-point) read as 41-50, the sample's age range; '>45' (5-point) with no upper end, as the file gives none |
 
+Where it is computed: once, at the SOI-R take (`soir.observe` calls `soir.norms.reading` with the
+`subject.*` values the pipeline passes), stored on the take as `extra.norm`. The gather carries it
+with the SOI-R `measure` (`descent/gather.py` `MEASURE_EXTRA`) and the `soir_norm_*` functions read
+that block; the engine does not recompute the row, the age or z (`docs/audit/data-chain/review.md`
+6). An answer to "About you" given or changed after the take reaches the norm at the next take.
+
 What the rule does when the data does not fit:
 
 - **No birth date in the profile**: skipped, missing `subject.birth.date`.
+- **A birth date, but the take was scored before it was given**: skipped, missing `soir.extra.norm`
+  (unlocked by the next SOI-R take).
+- **The take refused a norm** (a birth date after the take): blocked at run time with the take's
+  reason (`extra.norm_refused`).
 - **Sum aggregation**: the score is divided by its item count first (`norms.to_item_mean`).
   **No `aggregation` or `form`**: blocked at run time, as the other SOI-R rules.
 
@@ -732,10 +748,8 @@ computed on every birth and complements Jyotish (implementation_plan.md D7).
 
 | Name | File:line | Current value | Effect |
 |---|---|---|---|
-| DEFAULT_CONFIDENCE | modules/insights/engine.py:20 | 0.7 | Key fidelity when an observation records no confidence. |
-| RETAKE_BASE | modules/insights/engine.py:21 | 0.8 | Retake factor of a first take; lower favours retaken exams more. |
-| RETAKE_STEP | modules/insights/engine.py:22 | 0.1 | Added per earlier take (capped at 1). |
-| STATUS_WEIGHT | modules/insights/engine.py:23 | sourced 1.0, proposed 0.85 | How much a proposed reading ranks below a sourced one of equal strength. |
+| DEFAULT_CONFIDENCE | modules/insights/engine.py:20 | 0.7 | `conf()` when an observation records no confidence; the fidelity of a rule none of whose keys Da'at measures. Key fidelity itself is Da'at's (`maps/clarity.json` tables). |
+| STATUS_WEIGHT | modules/insights/engine.py:21 | sourced 1.0, proposed 0.85 | How much a proposed reading ranks below a sourced one of equal strength. |
 | MOON_DEG_PER_MIN | modules/insights/engine.py:27 | 13.176 / 1440 | Lunar motion used for the birth-time shift. |
 | unlock list length | modules/insights/engine.py:1117 | 6 | Exams listed under "What more exams would add" in Markdown. |
 | window_soon_days | modules/insights/rules/thresholds.json:192 | 30 | A sub-period "ends soon" (JY-AD-ENDS-SOON, JY-PD-ENDS-SOON, X-RETAKE-AFTER-PERIOD-CHANGE). |
@@ -766,10 +780,10 @@ cd modules && python3 -m unittest discover -s insights/tests -t .
 | File | Covers |
 |---|---|
 | `test_expr.py` | Precedence, `in`, parse errors, unknown functions, key and threshold discovery; missing keys, null thresholds, short-circuiting, item means and fractions, PAS, SOI-R and family functions. |
-| `test_engine.py` | Skipping with the unlocking exam, the unlock map and NEXT-EXAM, until-defined and runtime blocks; rank = strength × fidelity × status, fidelity from confidence / completeness / retakes, `--top`; template slots and number formatting, no open slots in any fired text; timing windows from period lists and fallbacks, `--asof` re-reading the dasha and Saturn status, window rules by date, birth-time shift; cross-module rules on the fixture; the intake observation; observation shape, lexicon symbols, CLI JSON / Markdown / observation file; gathered snapshot: routes beside `inputs` and in the observation, `jyotish.extra.*` read from values, measure and provenance, the route check, `--gathered`, an earlier `--asof` refused. |
+| `test_engine.py` | Skipping with the unlocking exam, the unlock map and NEXT-EXAM, until-defined and runtime blocks; rank = strength × fidelity × status, fidelity equal to the scene's `clarity.<module>` and lowered by an unexplained divergence, `--top`; template slots and number formatting, no open slots in any fired text; timing windows from period lists and fallbacks, `--asof` re-reading the dasha and Saturn status, window rules by date, birth-time shift; cross-module rules on the fixture; the intake observation; observation shape, lexicon symbols, CLI JSON / Markdown / observation file; gathered snapshot: routes beside `inputs` and in the observation, `jyotish.extra.*` read from values, measure and provenance, the route check, `--gathered`, an earlier `--asof` refused. |
 | `test_disclosure.py` | Section 10.1: the rule files pass; score slots, literal numbers and undeclared thresholds are refused; rendered text on the fixtures and samples carries no score; machine fields keep the numbers; timing titles match the time left; exact spans and dates. |
 | `test_babylonian.py` | Section 11.5: the rules fire on the Babylonian samples and fixtures; the sky in the horoscopes' order with the Moon's two signs; the Babylonian date; the eclipse's land, with and without Jupiter (the omen as quoted in SAA 10 90); the invisible planets; the omen table verbatim against `modules/babylonian/data/omens.json`; placeholder omen ids ignored; the rules fire beside the Jyotish rules, which outrank them on a full profile, and the next step is left out once a Jyotish chart exists; no Calanus; no digit but dates. |
-| `test_soir_norms.py` | Section 11.4, SOI-R norms: no threshold and one rule, SOIR-NORM-POSITION, firing at the mean too; the furthest facet and its side in words, no digits; strength follows the distance; sums divided by the item count; the row from the identity, the sex at birth, both sexes pooled, the anima inputs only for older sessions; age at the take; the nearest age group outside a table; skipped without a birth date; blocked without `aggregation` and `form`. |
+| `test_soir_norms.py` | Section 11.4, SOI-R norms: no threshold and one rule, SOIR-NORM-POSITION, firing at the mean too; the furthest facet and its side in words, no digits; strength follows the distance; sums divided by the item count; the row from the identity, the sex at birth, both sexes pooled, never from the Anima / Animus inputs; age at the take; the nearest age group outside a table; skipped without a birth date; blocked without `aggregation` and `form`; the take is the source: the gather carries the stored `extra.norm`, and an identity or birth date saved after the take does not change the insight. |
 | `test_rules.py` | `check` clean; at least 60 rules, unique ids; every `requires` key in a module document's key list; every symbol id in the lexicon; parseable conditions with a basis; keys read are declared; undefined thresholds name their module; cross-module share; all groups used. |
 
 Fixtures: `tests/fixtures/profile_cross.json` (every exam module, Jyotish period lists and Saturn

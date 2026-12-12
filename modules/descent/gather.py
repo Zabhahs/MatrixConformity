@@ -24,6 +24,10 @@ TREE = os.path.join(MODULES, "structure", "tree.json")
 MEASURE_FIELDS = ("aggregation", "form", "polarity_range", "polarity_feminine_high", "type_range", "value_range",
                   "test_form", "chart", "birth_time_uncertainty_min", "birth_time_sources", "ayanamsa", "as_of",
                   "model", "codebook_version", "lexicon_version", "coverage", "input_level")
+# Fields of a take's `extra` that are its scale's reference frame, carried with `measure` like the scale
+# fields above: the SOI-R norm position, computed once at the take (soir.observe; soir.norms.reading)
+# and read from here by the outputs, never recomputed downstream (docs/audit/data-chain/review.md 6).
+MEASURE_EXTRA = {"soir": ("norm", "norm_refused")}
 # Engine blocks the relay forwards as <namespace>.extra.* (part of their station's vessel).
 ENGINE_EXTRA = ("jyotish", "babylonian")
 # The Babylonian and Jyotish readings complement each other: both namespaces relay whenever both
@@ -31,6 +35,12 @@ ENGINE_EXTRA = ("jyotish", "babylonian")
 # one with the higher fidelity (modules/visualizer/resolver/fidelity.py).
 # Stations below Tiferet whose namespaces the gather adds itself (resolution section 2.3, step 3).
 LOWER = ("netzach", "hod", "yesod")
+# Keys a closed gate does not hold back. The owner's decision of 2026-12-10 (writeup/tests/test_writeup.py
+# SelfHarm): a positive self-harm answer is raised in the analysis, plainly. The insights and the write-up
+# read the gather with Da'at's gates, as the scene does (docs/audit/data-chain/review.md 10); a Borderline
+# take with no feed on has no coverage, and its gate would otherwise hide that answer. The scene never
+# reads borderline.flags.* (resolver binder).
+RAISED_THROUGH_GATES = ("borderline.flags.self_harm_positive",)
 PREPARED = "_descent_as_of_view"
 SUPERSEDED = "superseded_values"  # the store export's record of overridden dated values (uprofile/export.py)
 
@@ -235,11 +245,14 @@ def as_of_view(snapshot, as_of=None):
     view = {PREPARED: True, "source": snapshot, "as_of": want, "snapshot_as_of": snap_as_of,
             "snapshot_id": data.get("snapshot_id"), "subject_id": data.get("subject_id"),
             "notes": notes, "blocks": blocks}
-    # stations' as-of readers: values descend already dated
-    if snap_as_of and want != snap_as_of:
-        for mod, reader in asof_mod.READERS.items():
-            b = blocks.get(mod)
-            if b and b["extra"]:
+    # stations' as-of readers: values descend already dated. A take is re-read whenever the date its values
+    # were computed for (the engine's own as-of, carried on the observation) is not the gather's date, so a
+    # running period stored on the day of entry is not shown as current later.
+    for mod, reader in asof_mod.READERS.items():
+        b = blocks.get(mod)
+        if b and b["extra"]:
+            ref = asof_mod.reference_date(b["observation"], b["extra"]) or snap_as_of
+            if ref != want:
                 b["values"], n = reader(b["values"], b["extra"], want)
                 view["notes"] += n
     return view
@@ -309,8 +322,12 @@ def _flatten(prefix, obj, out):
     return out
 
 
-def _measure(obs):
-    return {f: obs[f] for f in MEASURE_FIELDS if obs and obs.get(f) is not None}
+def _measure(obs, ns=None, extra=None):
+    m = {f: obs[f] for f in MEASURE_FIELDS if obs and obs.get(f) is not None}
+    for f in MEASURE_EXTRA.get(ns, ()):
+        if extra and extra.get(f) is not None:
+            m[f] = copy.deepcopy(extra[f])
+    return m
 
 
 def _provenance_fields(tree):
@@ -371,7 +388,7 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
                     if daat.get("clarity.gate." + m) is False)
     keys, unresolved = {}, []
     for k, g in relay.items():
-        if g.namespace in closed and not g.surround:
+        if g.namespace in closed and not g.surround and k not in RAISED_THROUGH_GATES:
             continue
         keys[k] = g
     notes = list(view["notes"])
@@ -414,7 +431,7 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
         st = ns_st.get(ns)
         if st is None or st in ("malkhut", "vessels"):
             continue
-        m = _measure(b["observation"])
+        m = _measure(b["observation"], ns, b.get("extra"))
         if m:
             measure[ns] = m
         if b["observation"]:

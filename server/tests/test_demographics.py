@@ -3,6 +3,7 @@ B): PUT /api/me/demographics, the account columns and the subject.* keys, the it
 (profile_fill), the filled Anima / Animus inputs, the RAADS-R cover derived through the ask-once overlaps,
 the SOI-R norm row, the in-session fallback with write-back, and open sessions keeping their answers.
 Run from server/: python -m unittest discover -s tests -t . -v"""
+import json
 import unittest
 
 from tests import test_pipeline
@@ -37,8 +38,11 @@ class Demographics(unittest.TestCase):
         st, me = self.call("PUT", "/api/me/demographics", {"sex_at_birth": "unknown", "gender_identity": "non-binary"})
         self.assertEqual(st, 200, me)
         self.assertEqual((me["sex_at_birth"], me["gender_identity"], me["demographics"]), ("unknown", "non-binary", True))
-        row = self.app.db.one("SELECT demographics_at FROM account")
-        self.assertIsNotNone(row["demographics_at"])
+        # one store: the profile's subject.* keys; the account holds no second copy
+        v = self.export()["profile"]["modules"]["subject"]["values"]
+        self.assertEqual((v["subject.sex_at_birth"], v["subject.gender_identity"]), ("unknown", "non-binary"))
+        row = self.app.db.one("SELECT sex_at_birth, gender_identity, demographics_at FROM account")
+        self.assertEqual(tuple(row), (None, None, None))
 
     def test_keys_beside_the_birth_take(self):
         self.birth()
@@ -80,17 +84,23 @@ class Demographics(unittest.TestCase):
         norm = self.export()["profile"]["modules"]["soir"]["extra"]["norm"]
         self.assertEqual((norm["row"]["sex"], norm["row"]["sex_from"]), ("male", "subject.sex_at_birth"))
 
-    def test_fallback_in_session_then_written_back(self):
+    def test_in_session_answer_is_scored_forward_only(self):
+        """Without "About you", the routing form asks in the session; the answer feeds that session's scoring
+        and is not written back into the subject's intake (account or subject.*)."""
         def ans(q, n):
             return {"sex_at_birth": "male", "gender_identity": "man"}.get(q["item"], pick(q, n)) \
                 if q["exam"] == "anima_animus" else pick(q, n)
         sid, seen, fin = self.run_session(["anima_animus"], ans)
         asked = {(q["exam"], q["item"]) for q in seen}
         self.assertTrue({("anima_animus", "sex_at_birth"), ("anima_animus", "gender_identity")} <= asked)
+        aa = self.export()["profile"]["modules"]["anima_animus"]["values"]
+        self.assertEqual((aa["anima_animus.input.sex_at_birth"], aa["anima_animus.input.gender_identity"]), ("male", "man"))
         st, me = self.call("GET", "/api/me")
-        self.assertEqual((me["sex_at_birth"], me["gender_identity"], me["demographics"]), ("male", "man", True))
-        sid2, seen2, _ = self.run_session(["anima_animus", "raadsr"])
-        self.assertFalse({(q["exam"], q["item"]) for q in seen2} & (FILLED - {("raadsr", "cover.age")}))
+        self.assertEqual((me["sex_at_birth"], me["gender_identity"], me["demographics"]), (None, None, False))
+        self.assertNotIn("subject", self.export()["profile"]["modules"])
+        sid2, seen2, _ = self.run_session(["anima_animus"])
+        self.assertTrue({("anima_animus", "sex_at_birth"), ("anima_animus", "gender_identity")}
+                        <= {(q["exam"], q["item"]) for q in seen2})  # still asked: About you is the place
 
     def test_open_session_keeps_its_answers(self):
         st, xs = self.call("POST", "/api/exam-sessions", {"exams": ["anima_animus"]})
@@ -156,6 +166,10 @@ class ReviewFindings(unittest.TestCase):
         st, fin = self.call("POST", "/api/exam-sessions/%s/finish" % sid)
         self.assertEqual(st, 200, fin)
         self.assertNotIn("aacs", fin["scored_modules"])
+        # not dropped without a trace: the finish says why it was not scored (no score shown)
+        self.assertIn("fewer than 5 of the 6 items", fin["not_scored"]["aacs"])
+        row = self.app.db.one("SELECT scored FROM exam_session WHERE id = ?", (sid,))
+        self.assertIn("aacs", json.loads(row["scored"])["errors"])
         cur = self.export()["profile"]["modules"]["aacs"]
         self.assertEqual(cur["values"]["aacs.continuum"], 0.2)  # the whole take before, not wiped
         self.assertNotEqual(cur["observation"]["observation_id"], "aacs-" + sid)
@@ -174,20 +188,46 @@ class ReviewFindings(unittest.TestCase):
         items = {i["item"] for i in script["items"]}
         self.assertFalse({"sex_at_birth", "sex_now", "gender_identity"} & items)
 
-    def test_profile_written_first_and_repaired_at_finish(self):  # 6
+    def test_one_store_so_me_and_runner_agree(self):  # 6, data-chain review 7
         from unittest import mock
         with mock.patch.object(self.app.store, "append_keys", side_effect=RuntimeError("profile down")):
             st, out = self.call("PUT", "/api/me/demographics", ABOUT)
         self.assertEqual(st, 500)
         st, me = self.call("GET", "/api/me")
-        self.assertEqual((me["sex_at_birth"], me["demographics"]), (None, False))  # account unchanged
-        # an account that holds the answers while the profile lacks them (a store from before the fix)
-        self.app.db.x("UPDATE account SET sex_at_birth = 'female', gender_identity = 'woman' WHERE id = ?", (self.aid(),))
-        self.run_session(["anima_animus"])
+        self.assertEqual((me["sex_at_birth"], me["demographics"]), (None, False))
+        st, xs = self.call("POST", "/api/exam-sessions", {"exams": ["anima_animus"]})
+        st, script = self.call("GET", "/api/exam-sessions/%s/script" % xs["session_id"])
+        self.assertIn("sex_at_birth", {i["item"] for i in script["items"]})  # the runner agrees: not given
+        # a value that reaches the profile by any route is what /api/me shows (no account copy to repair)
+        self.app.store.append_keys(self.app.db.one("SELECT subject_uid FROM account")[0], "subject", [
+            ("subject." + f, v, {"observation_id": "t-" + f, "observed_at": "2026-12-12T00:00:00Z", "rater": "self",
+                                 "source": "in_app", "instrument": "about you"}) for f, v in ABOUT.items()])
+        st, me = self.call("GET", "/api/me")
+        self.assertEqual((me["sex_at_birth"], me["gender_identity"], me["demographics"]), ("female", "woman", True))
+        st, script = self.call("GET", "/api/exam-sessions/%s/script" % xs["session_id"])
+        self.assertNotIn("sex_at_birth", {i["item"] for i in script["items"]})
+
+    def test_columns_of_an_earlier_store_move_to_the_profile_once(self):
+        from examrunner.app import App
+        from tests import helpers as H
+        self.app.db.x("UPDATE account SET sex_at_birth = 'female', gender_identity = 'woman', demographics_at = 'x' "
+                      "WHERE id = ?", (self.aid(),))
+        app2 = App(self.app.cfg, http=H.FakeHTTP())
+        self.addCleanup(app2.db.close)
+        self.assertEqual(tuple(app2.db.one("SELECT sex_at_birth, gender_identity, demographics_at FROM account")),
+                         (None, None, None))
         v = self.export()["profile"]["modules"]["subject"]["values"]
         self.assertEqual((v["subject.sex_at_birth"], v["subject.gender_identity"]), ("female", "woman"))
-        st, me = self.call("GET", "/api/me")
-        self.assertEqual((me["sex_at_birth"], me["gender_identity"]), ("female", "woman"))
+
+    def test_put_birth_rejects_a_future_date(self):  # follow-up 7: a negative age cannot arise
+        import datetime as dt
+        future = (dt.date.today() + dt.timedelta(days=3)).isoformat()
+        st, out = self.call("PUT", "/api/me/birth", {"date": future, "time": None, "place": None})
+        self.assertEqual(st, 400, out)
+        st, out = self.call("GET", "/api/me/birth")
+        self.assertEqual(st, 404, out)
+        st, out = self.call("PUT", "/api/me/birth", {"date": dt.date.today().isoformat(), "time": None, "place": None})
+        self.assertEqual(st, 200, out)
 
 
 if __name__ == "__main__":

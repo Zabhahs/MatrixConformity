@@ -20,9 +20,11 @@ writeup.markdown(doc); writeup.html_document(doc); writeup.html_fragment(doc)
 
 ## 1. Where it reads
 
-`writeup/source.py` `gather(snapshot, as_of)` calls `descent.descend()` and is the only read path
-(`docs/audit/architecture-council/resolution.md` §2). `modules/descent/` existed when this was
-built, so `descend()` is used directly; `source.py` stays the one place to change if its entry
+`writeup/source.py` `gather(snapshot, as_of)` is the only read path
+(`docs/audit/architecture-council/resolution.md` §2). It calls `visualizer.resolver.resolve.gather()`,
+which runs the symbol binding and Da'at once and passes their `symbol.active` and `clarity.*` to
+`descent.descend()`, so the write-up reads the fidelity, gates and letters the scene reads
+(`docs/audit/data-chain/review.md` 10); `source.py` stays the one place to change if that entry
 point changes. The gathered view goes into the insights engine's `Snapshot.from_gather()` and
 evaluation `Context`, so templates and insight rules see the same values, measures and timing
 windows.

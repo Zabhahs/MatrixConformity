@@ -38,8 +38,15 @@ CUT = {
 # Profile keys (raads-r.md, Profile dimensions) and their maxima.
 KEYS = ("raadsr.social_relatedness", "raadsr.circumscribed_interests", "raadsr.language",
         "raadsr.sensory_motor", "raadsr.total")
-MAX = {"raadsr." + s: 3 * len(items) for s, items in SUBSCALES.items()}
-MAX["raadsr.total"] = 3 * ITEM_COUNT
+ITEMS_IN = {"raadsr." + s: len(items) for s, items in SUBSCALES.items()}
+ITEMS_IN["raadsr.total"] = ITEM_COUNT
+MAX = {k: 3 * n for k, n in ITEMS_IN.items()}
+
+
+def score_range(key):
+    """(min, max, items) of a profile key: the one definition the insights engine and the resolver's
+    clarity tables read (docs/audit/data-chain/review.md 12)."""
+    return (0, MAX[key], ITEMS_IN[key])
 
 SUBSCALE_OF = {i: s for s, items in SUBSCALES.items() for i in items}
 

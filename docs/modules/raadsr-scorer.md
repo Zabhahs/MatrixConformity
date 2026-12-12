@@ -7,7 +7,7 @@ writes the `raadsr` entry of the Universal Profile
 
 | File | Role |
 |---|---|
-| `key.py` | The scoring key: options, symptom and normative points, the 17 normative items, the four subscales, cut points, maxima, profile keys |
+| `key.py` | The scoring key: options, symptom and normative points, the 17 normative items, the four subscales, cut points, maxima, profile keys. `CUT` and `score_range()` are the one place these are defined: the insights thresholds (`value_from`), the insights `RANGES` and the resolver's clarity tables (`resolve.scorer_tables`) read them from here |
 | `scorer.py` | Reads responses, fills in answers derived by `modules/consistency`, scores, builds the observation |
 | `cli.py` | `python3 -m raadsr score FILE` |
 | `tests/` | `test_key.py` (the key against its sources), `test_scorer.py` (scoring, cover fields, derived answers, output, CLI) |

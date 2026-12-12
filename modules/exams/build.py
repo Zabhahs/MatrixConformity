@@ -143,7 +143,8 @@ def _formats_for(items):
 # Items answered once in the profile ("About you" screen, birth data) and not asked again once the key
 # holds a given value ("unknown", prefer not to say, is not one; with `values`, only those). answer: true =
 # the profile value is the item's answer (same values); false = the item leaves the path and its answer
-# is derived elsewhere (docs/modules/server.md, Demographics).
+# is derived elsewhere: `from` names the registry item it is derived from, which the runner fills with the
+# profile value in the consistency responses (docs/modules/server.md, Demographics).
 PROFILE_FILL = {
     "anima_animus": {
         "sex_at_birth": {"key": "subject.sex_at_birth", "answer": True},
@@ -159,6 +160,24 @@ PROFILE_FILL = {
                       "note": "derived from jyotish.birth_date (ask-once overlap)"},
     },
 }
+
+
+def _profile_fill(exam, item):
+    """The item's PROFILE_FILL entry, with `from` read from the registry's ask-once overlaps when its answer
+    is derived elsewhere (answer: false and an overlap derives it), or None."""
+    pf = PROFILE_FILL.get(exam, {}).get(item)
+    if not pf or pf["answer"]:
+        return pf
+    from consistency.registry import Registry
+    r = Registry()
+    for o in r.overlaps:
+        if o.get("decision") != "ask_once" or o.get("status") == "dropped":
+            continue
+        for e in r.ask_once_effects(o):
+            if e["member"] == "%s.%s" % (exam, item) and e.get("derivable"):
+                x, i = e["derived_from"].split(".", 1)
+                return dict(pf, **{"from": {"exam": x, "item": i}})
+    return pf
 
 
 # ---------------------------------------------------------------- the exams
@@ -183,7 +202,7 @@ def raadsr(reg):
     for it in cover:
         it["label"] = it["text"][0].upper() + it["text"][1:]
         if it["id"] in PROFILE_FILL["raadsr"]:
-            it["profile_fill"] = PROFILE_FILL["raadsr"][it["id"]]
+            it["profile_fill"] = _profile_fill("raadsr", it["id"])
     blocks = [_block("cover", "Cover page", cover, 1, "adopted"),
               _block("items", "Some life experiences and personality characteristics that may apply to you",
                      main, 2, "adopted", instructions="Check only one column.")]
@@ -351,7 +370,7 @@ def anima_animus(reg, jg):
     for n, ri in enumerate(_registry_items(reg, "anima_animus"), 1):
         it = _from_registry(ri, "routing", n, "adopted", label=routing_labels.get(ri["item"]), label_status="proposed")
         if ri["item"] in PROFILE_FILL["anima_animus"]:
-            it["profile_fill"] = PROFILE_FILL["anima_animus"][ri["item"]]
+            it["profile_fill"] = _profile_fill("anima_animus", ri["item"])
         if ri["item"] in ("presentation", "partner_presentation"):
             it["allow_unknown"] = True
         if ri["item"] == "partner_presentation":

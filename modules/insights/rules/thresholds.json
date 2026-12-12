@@ -1,30 +1,35 @@
 {
  "raadsr_sr_cut": {
-  "value": 31,
+  "value": null,
+  "value_from": "raadsr.key:CUT:raadsr.social_relatedness",
   "kind": "documented",
   "meaning": "RAADS-R Social Relatedness cut point",
   "basis": "docs/modules/raads-r.md, Subscales: cut point 31 (sensitivity 96.0%, specificity 96.2%)"
  },
  "raadsr_ci_cut": {
-  "value": 15,
+  "value": null,
+  "value_from": "raadsr.key:CUT:raadsr.circumscribed_interests",
   "kind": "documented",
   "meaning": "RAADS-R Circumscribed Interests cut point",
   "basis": "docs/modules/raads-r.md, Subscales: cut point 15 (89.6% / 97.1%)"
  },
  "raadsr_lang_cut": {
-  "value": 4,
+  "value": null,
+  "value_from": "raadsr.key:CUT:raadsr.language",
   "kind": "documented",
   "meaning": "RAADS-R Language cut point",
   "basis": "docs/modules/raads-r.md, Subscales: cut point 4 (88.6% / 91.5%)"
  },
  "raadsr_sm_cut": {
-  "value": 16,
+  "value": null,
+  "value_from": "raadsr.key:CUT:raadsr.sensory_motor",
   "kind": "documented",
   "meaning": "RAADS-R Sensory Motor cut point",
   "basis": "docs/modules/raads-r.md, Subscales: cut point 16 (85.1% / 95.2%)"
  },
  "raadsr_total_cut": {
-  "value": 65,
+  "value": null,
+  "value_from": "raadsr.key:CUT:raadsr.total",
   "kind": "documented",
   "meaning": "RAADS-R total: 65 or greater is consistent with a clinical diagnosis of ASD",
   "basis": "docs/modules/raads-r.md, Published statistics"

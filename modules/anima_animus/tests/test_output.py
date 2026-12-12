@@ -24,6 +24,8 @@ NOT_OUTPUT = {"anima_animus.anima.stage", "anima_animus.animus.stage", "anima_an
               "anima_animus.stage", "anima_animus.confidence", "anima_animus.consistency",
               "anima_animus.coverage", "anima_animus.retakes",
               "anima_animus.K", "anima_animus.Q"}  # app.js: fidelity parts FID.anima_animus.K / .Q
+# Emitted as the record of what this take was scored with; downstream reads subject.* instead.
+RECORD_OF_INPUT = {"anima_animus.input.sex_at_birth", "anima_animus.input.gender_identity"}
 CONSUMERS = (glob.glob(os.path.join(REPO, "modules", "insights", "rules", "*.json"))
              + glob.glob(os.path.join(REPO, "modules", "visualizer", "maps", "*.json"))
              + [os.path.join(REPO, "ui", "prototype", "js", "app.js")])
@@ -51,7 +53,8 @@ class Output(unittest.TestCase):
         self.block = scorer.score(full_input(), cfg())
 
     def test_emits_exactly_the_consumed_keys(self):
-        self.assertEqual(set(self.block["values"]), consumer_keys())
+        self.assertEqual(set(self.block["values"]) - RECORD_OF_INPUT, consumer_keys())
+        self.assertLessEqual(RECORD_OF_INPUT, set(self.block["values"]))
 
     def test_familiar_keys_present(self):
         with open(os.path.join(REPO, "modules", "visualizer", "maps", "familiar.json"), encoding="utf-8") as f:

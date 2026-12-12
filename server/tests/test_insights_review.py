@@ -34,11 +34,11 @@ class Review(unittest.TestCase):
         snap = ex["profile"]
         res = outputs.insights_full(outputs.gathered(snap))
         self.assertEqual({x["id"] for x in res["blocked"] if x["kind"] == "until_defined"}, STILL_BLOCKED)
-        # the top answer of the Anima / Animus sex questions is "unknown" (prefer not to say), written back
-        # to the account as subject.*: the SOI-R norm position reads the pooled row of both sexes, with
-        # no cut-off, so nothing is blocked at run time
+        # "About you" was not answered (the session's own routing answers are not written back to
+        # subject.*): the SOI-R norm position reads the pooled row of both sexes, with no cut-off, so
+        # nothing is blocked at run time
         self.assertEqual({x["id"] for x in res["blocked"] if x["kind"] == "runtime"}, set())
-        self.assertEqual(snap["modules"]["subject"]["values"]["subject.gender_identity"], "unknown")
+        self.assertNotIn("subject.gender_identity", snap["modules"]["subject"]["values"])
         fired = {a["id"]: a for g in res["groups"].values() for a in g}
         self.assertIn("men and women together", fired[SOIR_NORM]["text"])
         norm = snap["modules"]["soir"]["extra"]["norm"]
@@ -53,9 +53,12 @@ class Review(unittest.TestCase):
         # thresholds set in the review (proposed) now evaluate on the scorers' ranges
         for rid in ("BL-COORDINATE-HIGH", "BL-DSM-1-HIGH", "BL-FEATURE-4", "BL-STATE-TOP"):
             self.assertIn(rid, fired)
-        # with an identity recorded, the row is that sex's (born 1990, aged 36 at the take: 36-40)
-        snap["modules"]["subject"]["values"]["subject.gender_identity"] = "man"
-        res = outputs.insights_full(outputs.gathered(snap))
+        # with an identity recorded before a SOI-R take, its row is that sex's (born 1990, aged 36 at the take:
+        # 36-40); the norm position is the take's (extra.norm), so it moves forward with the next take
+        self.call("PUT", "/api/me/demographics", {"sex_at_birth": "male", "gender_identity": "man"})
+        self.run_session(["soir"], high)
+        st, ex = self.call("GET", "/api/me/export")
+        res = outputs.insights_full(outputs.gathered(ex["profile"]))
         fired_norm = {a["id"]: a for g in res["groups"].values() for a in g}
         self.assertIn("people of your sex and age group", fired_norm[SOIR_NORM]["text"])
         self.assertRegex(fired_norm[SOIR_NORM]["text"], r"(Behavior|Attitude|Desire) sits furthest from the group, (above|below)")

@@ -116,9 +116,12 @@ analysing SOI-R dimensionally.
 published; `docs/research/soir-norms/source.md`), and `modules/soir/norms.py` reads a score
 against them: `cell(form, sex, age, key)` gives the published row of the subject's age group,
 `to_item_mean(value, aggregation, key)` puts a sum on the tables' item-average basis, and
-`z(...)` is `(item average - M) / SD`. The scorer does not call them: it has no sex or age input,
-and its output is unchanged. `modules/insights` reads them with the sex and birth date from the
-profile (`docs/modules/insights.md` 11.4).
+`z(...)` is `(item average - M) / SD`. `observe.build` calls `reading(...)` when the caller passes
+the profile values (`inp["profile_values"]`: `subject.*`, as the server's pipeline does) and stores
+the result on the take as `extra.norm`, or the reason for none as `extra.norm_refused`. That is the
+only place the norm position is computed: the gather carries it with the SOI-R `measure` and
+`modules/insights` reads it from there (`docs/modules/insights.md` 11.4). The age is whole years by
+the shared helper `consistency.check.age_on` (`norms.age_at`).
 
 `soir/tests/test_norms.py` checks the transcription against what the source implies (eight rows
 per group, means inside the item range, age groups that add up to their parent table, the

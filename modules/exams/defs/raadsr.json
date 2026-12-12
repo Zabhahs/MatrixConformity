@@ -329,7 +329,11 @@
    "profile_fill": {
     "key": "subject.birth.date",
     "answer": false,
-    "note": "derived from jyotish.birth_date (ask-once overlap)"
+    "note": "derived from jyotish.birth_date (ask-once overlap)",
+    "from": {
+     "exam": "jyotish",
+     "item": "birth_date"
+    }
    }
   },
   {
@@ -353,7 +357,11 @@
    "profile_fill": {
     "key": "subject.gender_identity",
     "answer": false,
-    "note": "derived from anima_animus.gender_identity (ask-once overlap)"
+    "note": "derived from anima_animus.gender_identity (ask-once overlap)",
+    "from": {
+     "exam": "anima_animus",
+     "item": "gender_identity"
+    }
    }
   },
   {

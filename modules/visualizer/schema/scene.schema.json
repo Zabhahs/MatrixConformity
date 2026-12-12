@@ -270,6 +270,12 @@
           "minimum": 0,
           "maximum": 1
         },
+        "aacs": {
+          "description": "Fidelity of the AACS module (Yesod, a separate reading beside the TMF). Importance weight 0 until the owner sets one: not in clarity.total.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
         "journal": {
           "description": "Fidelity of the subject's own writing (journal intake): volume, span, confidence.",
           "type": "number",
@@ -467,6 +473,10 @@
               "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
               "type": "boolean"
             },
+            "aacs": {
+              "description": "The AACS vessel (Yesod, beside the TMF): true when the module has data (coverage > 0). A closed gate contributes nothing.",
+              "type": "boolean"
+            },
             "journal": {
               "description": "One per module (jyotish, babylonian, pas, qcae, raadsr, soir, anima_animus, journal, borderline): true when the module has data (coverage > 0). A namespace applies a rule that reads a module only when its gate is true; a closed gate contributes nothing.",
               "type": "boolean"
@@ -662,6 +672,36 @@
               }
             },
             "anima_animus": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "coverage": {
+                  "description": "Coverage ingredient of the module, for the explain view.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "retakes": {
+                  "description": "Retake ingredient: 1 - exp(-n_eff / tau).",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "consistency": {
+                  "description": "Consistency ingredient: prior-shrunk weighted mean of retest, self-observer, cross-module and cross-exam divergence agreement.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "confidence": {
+                  "description": "Confidence ingredient: latest observation's confidence x recency factor.",
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "aacs": {
               "type": "object",
               "additionalProperties": false,
               "properties": {

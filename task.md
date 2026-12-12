@@ -58,3 +58,36 @@ Resolution: `docs/audit/instrument-council/resolution.md`.
 - [x] AACS questions checked against the BPD questions (`modules/aacs/tests/test_non_redundancy.py`); the AACS does not feed the Borderline composite
 - [x] Docs and open lists updated (`TODO.md`, `docs/design/open-points.md`, `implementation_plan.md`)
 - [x] Code review findings fixed, each with a regression test
+
+## Data chain, resolver A (server, exams, consistency, borderline, pas, aacs, Jyotish re-dating)
+
+From `docs/audit/data-chain/review.md`; owner's direction: one source per fact, no back-pollution, data
+moving forward through the stations. Each fix has a regression test that fails on the tree before it.
+
+- [x] 1. Borderline re-score keeps the DSM, ICD-11 and Bollas parts (earlier item blocks, per block)
+- [x] 2. Consistency is the subject's: `consistency.check.combine` over every finished session; an explanation no longer re-dates a session's take
+- [x] 3. Jyotish running periods re-read for the gather's date whenever the take's own as-of differs (`descent/asof.py`, `gather.as_of_view`); sub-periods laid out from the mahadasha when the lists do not cover the date
+- [x] 4. Earlier answers only from finished sessions, visible answers, latest complete set per group
+- [x] 5. A failing consistency check records `not_scored.consistency`; the scorers run on the raw answers; the session reaches `scored`
+- [x] 7. Sex at birth and gender identity: `subject.*` the one store; `/api/me` reads it; no session write-back; account columns moved once and cleared
+- [x] 8. Birth data: `subject.birth.*` written first (atomic with the stale-key nulls); a refusal is 503 and changes nothing; every reader reads the profile; both readings cleared when not computed
+- [x] 9. Sequence rows carry order, prefill and the display frame; scorers' adapters and `present` read them
+- [x] 11. `PROFILE_RESPONSES` removed; injection from the session's `profile_fill` rows (`from` derived from the registry at build)
+- [x] 14. `pasqbs` pole stored with the answer (`answer.shown`, migration 0005) and read by the PAS scorer
+- [x] Follow-up: a short AACS take is reported in `not_scored`
+- [x] Follow-up: no account copy of the demographics left to repair
+- [x] Follow-up: `PUT /api/me/birth` refuses a future birth date (and a future UTC instant)
+- [x] `docs/modules/server.md` updated
+- [x] Resolver B: `insights.profile.window()` to read the gathered (re-dated) Jyotish values; SOI-R `LEGACY_KEYS` and the clarity coverage to read `subject.*`, not `anima_animus.input.*` (done in resolver B's section below)
+
+## Data chain, resolver B (SOI-R, insights, visualizer, structure, profile, QCAE, RAADS-R, docs, workflow graphic)
+
+- [x] 6. SOI-R norm position computed once, at the take (`soir.observe` → `extra.norm`, or `extra.norm_refused`); the gather carries it with the SOI-R `measure` (`descent/gather.py` `MEASURE_EXTRA`); the insights read it and no longer recompute row, age or z
+- [x] 10. One fidelity formula: `visualizer.resolver.resolve.gather()` runs the symbol binding and Da'at once; the resolver, the insights (`profile.Snapshot`) and the write-up (`writeup/source.py`) read the same `clarity.*`, gates and `symbol.active`; `insights.key_fidelity` reads `clarity.<module>`; `descent gather` makes the same gather by default; `borderline.flags.self_harm_positive` passes a closed gate (owner's decision of 2026-12-10)
+- [x] 12. Ranges, item counts and cut points read from the scorers: `qcae/scoring.py` (`ITEM_COUNT`, `score_range`), `raadsr/key.py` (`CUT`, `ITEMS_IN`, `score_range`), `soir/scoring.py` (`facet_range`); insights `RANGES`, thresholds (`value_from`), clarity tables (`resolve.scorer_tables`), `form.py` and `norm.py` no longer hold copies; one age helper (`soir.norms.age_at` → `consistency.check.age_on`); `form.grain_frequency` now doubles at the cut, as the scorer counts it
+- [x] 13. AACS: `tree.json` graph node, edges and design edge; `about_you` (`subject.*`) node at Keter; `audit.py` checks every station's namespaces are drawn; Da'at vessel (`fidelity.MODULES`, `clarity.json`, scene schema; importance weight 0 until the owner sets one); `forms.json` polarity text corrected; `docs/ARCHITECTURE.md`, `docs/modules/aacs.md`
+- [x] 3 (B's side). `insights.profile.window()` reads the gathered running period and the dates from `descent.asof.period_lists`, the gather's own lists
+- [x] 7 (B's side). SOI-R norms read only `subject.*` (`LEGACY_KEYS` removed); Da'at's Anima / Animus coverage reads `subject.sex_at_birth` and `subject.gender_identity`; `sample_full.json` carries a `subject` block
+- [x] Workflow graphic `docs/system-map.html`: About you (asked once) → answers store → exam definitions → scorers (AACS, PAI-BOR, SOI-R norm at the take) → profile (`subject.*`) → letters and Da'at once → relay → gather → resolver, insights, write-up → renderer; the fidelity box no longer drawn above the profile; headless check clean at 1280 and 390 px
+- [x] Docs: `docs/ARCHITECTURE.md`, `docs/modules/insights.md`, `soi-r.md`, `soir-scorer.md`, `writeup.md`, `raadsr-scorer.md`, `aacs.md`; a dated note in `docs/audit/tree-of-life.md`
+- [ ] Owner: the AACS importance weight in `clarity.total` (0 for now)

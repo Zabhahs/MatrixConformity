@@ -31,11 +31,19 @@ def _range(n):
     return (n, 4 * n)
 
 
-RANGES = {k: _range(len(v)) for k, v in SUBSCALES.items()}
-RANGES["qcae.cognitive"] = _range(19)
-RANGES["qcae.affective"] = _range(12)
-RANGES["qcae.total"] = _range(31)
+# Items per summed score, from the item lists above: the one place the counts and ranges are defined
+# (the insights engine and the resolver's clarity tables read them from here).
+ITEM_COUNT = {k: len(v) for k, v in SUBSCALES.items()}
+ITEM_COUNT.update({s: sum(ITEM_COUNT[p] for p in parts) for s, parts in SCALES.items()})
+ITEM_COUNT["qcae.total"] = len(ITEMS)
+RANGES = {k: _range(n) for k, n in ITEM_COUNT.items()}
 RANGES["qcae.split"] = (-1.0, 1.0)
+
+
+def score_range(key):
+    """(min, max, items) of a summed score (docs/audit/data-chain/review.md 12)."""
+    lo, hi = RANGES[key]
+    return (lo, hi, ITEM_COUNT[key])
 
 # Order of the values object (docs/modules/qcae.md, Profile dimensions).
 VALUE_KEYS = (

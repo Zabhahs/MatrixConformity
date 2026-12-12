@@ -2,7 +2,8 @@
 Jyotish timing windows.
 
 Every value the engine reads comes through the Yesod gather (descent.descend(); docs/audit/
-architecture-council/resolution.md section 2 and 3.2). Accepted inputs:
+architecture-council/resolution.md section 2 and 3.2), run with the letters and Da'at as the scene runs it
+(outputs_gather). Accepted inputs:
 
 - a snapshot in the profile format (modules/visualizer/schema/profile.schema.json), as the
   Universal Profile store exports it ({"as_of", "modules": {<module>: {"observation", "values",
@@ -18,8 +19,16 @@ writes; they descend like any other vessel.
 """
 from datetime import date, datetime
 
-from descent import descend, load_gathered as _load_gathered
+from descent import load_gathered as _load_gathered
 from descent.asof import containing as _containing_rows
+
+
+def outputs_gather(data, asof=None):
+    """The gather every output reads: letters -> Da'at -> descend() (visualizer.resolver.resolve.gather),
+    so key fidelity is Da'at's clarity.<module> and the gates and letters are the scene's
+    (docs/audit/data-chain/review.md 10)."""
+    from visualizer.resolver.resolve import gather
+    return gather(data, as_of=asof)
 
 LORD_YEARS = {"Ketu": 7, "Venus": 20, "Sun": 6, "Moon": 10, "Mars": 7, "Rahu": 18,
               "Jupiter": 16, "Saturn": 19, "Mercury": 17}  # docs/modules/jyotish.md, Vimshottari Dasha
@@ -47,7 +56,7 @@ class Snapshot:
     """The engine's view of one gathered snapshot."""
 
     def __init__(self, data=None, asof=None, gather=None):
-        g = gather if gather is not None else descend(data, as_of=asof)
+        g = gather if gather is not None else outputs_gather(data, asof)
         self.gather = g
         prov = g.provenance()
         self.values = g.values()
@@ -120,15 +129,19 @@ class Snapshot:
         """Timing window holding the as-of date: dict(kind, label, start, end, days_left, next, next_start) or None."""
         d, x = self.asof, self._x
         if kind in ("mahadasha", "antardasha", "pratyantardasha"):
-            rows = {"mahadasha": x("mahadashas"), "antardasha": x("antardashas_in_current_md"),
-                    "pratyantardasha": x("pratyantardashas_in_current_ad")}[kind]
+            # The running period is the gathered value (re-dated once, in the gather: descent/asof.py); its
+            # dates come from the same lists the gather read (period_lists), not from a second re-dating.
+            from descent.asof import period_lists
+            rows = period_lists({"mahadashas": x("mahadashas"), "antardashas_in_current_md": x("antardashas_in_current_md"),
+                                 "pratyantardashas_in_current_ad": x("pratyantardashas_in_current_ad")}, d)[kind]
             i, r = self._containing(rows, d)
-            if r:
+            lord = self.values.get("jyotish." + kind)
+            if r and (lord is None or r.get("lord") == lord):
                 nxt = rows[i + 1] if i + 1 < len(rows) else None
                 if nxt is None:  # next sub-period follows the fixed order
                     k = LORD_ORDER.index(r["lord"]) if r.get("lord") in LORD_ORDER else None
                     nxt = {"lord": LORD_ORDER[(k + 1) % 9], "start": r.get("end")} if k is not None else None
-                return self._win(kind, r.get("lord"), r.get("start"), r.get("end"), nxt and nxt.get("lord"),
+                return self._win(kind, lord or r.get("lord"), r.get("start"), r.get("end"), nxt and nxt.get("lord"),
                                  nxt and nxt.get("start"))
             if kind == "pratyantardasha" and x("current.pratyantardasha_window"):
                 s, e = x("current.pratyantardasha_window")

@@ -71,6 +71,31 @@ class Definitions(unittest.TestCase):
         carried = {(q["exam"], q["item"]) for q in seq if q.get("profile_fill")}
         self.assertEqual(carried, set(fill))
 
+    def test_profile_fill_names_the_item_it_is_derived_from(self):
+        """data-chain review 11: an item that leaves the path with its answer derived elsewhere names, from the
+        registry's ask-once overlaps, the item the runner fills from the profile (one list, in the defs)."""
+        fill = {(ex, it["id"]): it["profile_fill"] for ex in ("anima_animus", "raadsr")
+                for it in self.defs[ex]["items"] if it.get("profile_fill")}
+        self.assertEqual(fill[("raadsr", "cover.gender")]["from"], {"exam": "anima_animus", "item": "gender_identity"})
+        self.assertEqual(fill[("raadsr", "cover.age")]["from"], {"exam": "jyotish", "item": "birth_date"})
+        self.assertNotIn("from", fill[("anima_animus", "sex_now")])  # routing answers it; nothing to derive
+        for k, pf in fill.items():
+            if pf["answer"]:
+                self.assertNotIn("from", pf, k)
+
+    def test_sequence_rows_carry_what_scoring_and_display_read(self):
+        """data-chain review 9: a session is shown and scored by the rows frozen at its creation."""
+        seq = administration(["pasqb", "borderline_pas", "anima_animus"], None)["sequence"]
+        defs = {e: {i["id"]: i for i in self.defs[e]["items"]} for e in ("pasqb", "borderline_pas", "anima_animus")}
+        for q in seq:
+            it = defs[q["exam"]][q["item"]]
+            self.assertEqual(q["order"], it["order"], q["item"])
+            self.assertEqual(q["exam_title"], self.defs[q["exam"]]["title"])
+            self.assertEqual(q.get("show_if"), it.get("show_if"))
+            self.assertEqual(q.get("prefill"), it.get("prefill"))
+            self.assertIn("block_title", q)
+            self.assertIn("instructions", q)
+
     def test_every_exam_is_present_and_valid(self):
         self.assertEqual(sorted(self.defs), EXPECTED)
         res = validate_all(self.defs)

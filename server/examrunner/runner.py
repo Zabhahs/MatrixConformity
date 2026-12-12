@@ -20,11 +20,6 @@ TIME_RE = re.compile(r"^\d{2}:\d{2}$")
 # Scale-level prompts (modules/consistency/check.py) place the subject as a percentage of a scale's
 # range; a screen gets the place in words (scores are never shown on screen).
 PCT_RE = re.compile(r"your answers place you at (\d+)% of that scale's range")
-# Registry items whose answer the profile holds once given (demographics and birth date): put into
-# the consistency responses of a session that did not answer them (docs/modules/server.md, Demographics).
-PROFILE_RESPONSES = (("anima_animus", "gender_identity", "subject.gender_identity", {"anima_animus", "raadsr"}),
-                     ("anima_animus", "sex_at_birth", "subject.sex_at_birth", {"anima_animus"}),
-                     ("jyotish", "birth_date", "subject.birth.date", {"raadsr"}))
 
 
 def given(v):
@@ -133,8 +128,14 @@ class Runner:
         for r in self.db.q("SELECT * FROM answer WHERE session_id = ?", (sid,)):
             out[(r["exam"], r["item"])] = {"answer": loads(r["answer"]), "before_16": loads(r["before_16"]),
                                           "skipped": bool(r["skipped"]), "via": r["via"], "at": r["answered_at"],
-                                          "revision": r["revision"], "client_at": r["client_at"], "op_id": r["op_id"]}
+                                          "revision": r["revision"], "client_at": r["client_at"], "op_id": r["op_id"],
+                                          "shown": loads(r["shown"])}
         return out
+
+    @staticmethod
+    def sequence(row):
+        """The session's frozen sequence: every item as it was when the session was created."""
+        return loads(row["sequence"])
 
     def _fills_ok(self, account_id, q, prof):
         pole = prof.get(q["fills"]["by"])
@@ -315,9 +316,22 @@ class Runner:
         q = pending[0]
         return {"done": False, "question": self.present(account_id, q), "remaining": len(pending)}
 
-    def present(self, account_id, q):
+    @staticmethod
+    def _frame(q):
+        """Exam title, block title, instructions, display and prefill of a sequence row: frozen in the row
+        (exams.sequence), or read from the current definition for a session created before rows carried
+        them."""
+        if "exam_title" in q:
+            return q
         x = load(q["exam"])
         block = next(b for b in x["blocks"] if b["id"] == q["block"])
+        it = next((i for i in x["items"] if i["id"] == q["item"]), {})
+        return {"exam_title": x["title"], "block_title": block.get("title"),
+                "instructions": block.get("instructions") or x.get("instructions"), "display": block.get("display"),
+                "prefill": it.get("prefill")}
+
+    def present(self, account_id, q):
+        f = self._frame(q)
         rf = q["response_format"]
         m = q.get("merged") or {}
         text = m.get("text") or (q.get("label") if q["text_kind"] in ("field description", "field label") else None) or q["text"]
@@ -332,16 +346,15 @@ class Runner:
                 resp[k] = rf[k]
         if q.get("allow_unknown"):
             resp["allow_unknown"] = True
-        out = {"exam": q["exam"], "item": q["item"], "exam_title": x["title"], "block": q["block"],
-               "block_title": block.get("title"), "instructions": block.get("instructions") or x.get("instructions"),
-               "text": text, "response": resp, "display": block.get("display")}
+        out = {"exam": q["exam"], "item": q["item"], "exam_title": f["exam_title"], "block": q["block"],
+               "block_title": f.get("block_title"), "instructions": f.get("instructions"),
+               "text": text, "response": resp, "display": f.get("display")}
         if m.get("part_b"):
             out["part_b"] = m["part_b"]
         if m.get("answers_for"):
             out["answers_for"] = m["answers_for"]
-        it = next((i for i in x["items"] if i["id"] == q["item"]), {})
-        if it.get("prefill"):
-            v = self.profile_values(account_id).get(it["prefill"]["profile_key"])
+        if f.get("prefill"):
+            v = self.profile_values(account_id).get(f["prefill"]["profile_key"])
             if v is not None:
                 out["prefill"] = str(v).rstrip("+")[:1]
         return out
@@ -417,6 +430,11 @@ class Runner:
                 okv = [o["value"] if isinstance(o, dict) else o for o in pb.get("options", [])] or ["yes", "no"]
                 if b16 is not None and b16 not in okv:
                     raise RunnerError("%s must be one of %s" % (pb.get("key"), okv))
+        shown = None
+        if q.get("fills") and not skipped:
+            # the pole the wording was filled from, kept with the answer: the scorer reads this one, not the
+            # profile's pole at finish (which a later PAS take can change)
+            shown = dumps({"by": q["fills"]["by"], "pole": self.profile_values(account_id).get(q["fills"]["by"])})
         targets = [(exam, item, None)]
         for other in (q.get("merged") or {}).get("answers_for", []):
             oe, oi = other.split(".", 1)
@@ -443,11 +461,12 @@ class Runner:
                     at = now if changed else prev["answered_at"]
                     self.db.conn.execute(
                         "INSERT INTO answer(session_id, exam, item, answer, before_16, skipped, via, answered_at, revision, "
-                        "client_at, op_id) VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT (session_id, exam, item) DO UPDATE SET "
+                        "client_at, op_id, shown) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT (session_id, exam, item) DO UPDATE SET "
                         "answer = excluded.answer, before_16 = excluded.before_16, skipped = excluded.skipped, "
                         "via = excluded.via, answered_at = excluded.answered_at, revision = excluded.revision, "
-                        "client_at = excluded.client_at, op_id = excluded.op_id",
-                        (sid, te, ti, dumps(val), dumps(b16), skipped, via, at, rev, client_at, op_id))
+                        "client_at = excluded.client_at, op_id = excluded.op_id, shown = excluded.shown",
+                        (sid, te, ti, dumps(val), dumps(b16), skipped, via, at, rev, client_at, op_id,
+                         shown if via is None else None))
                 self.db.conn.execute("UPDATE exam_session SET updated_at = ? WHERE id = ?", (now, sid))
             stored = self.db.conn.execute("SELECT * FROM answer WHERE session_id = ? AND exam = ? AND item = ?",
                                           (sid, exam, item)).fetchone()
@@ -522,24 +541,52 @@ class Runner:
                                                             "via": "profile:" + pf["key"], "at": row["finished_at"]}
         return out
 
-    def earlier_answers(self, account_id, sid, exam, prefix, before=None):
-        """{exam: {item: {answer}}}: the answered (not skipped) `exam` items whose ids start with
-        `prefix`, from the account's other session that answered one of them most recently (up to
-        `before`, an ISO time), or {}."""
-        rows = [r for r in self.db.q("SELECT a.session_id, a.item, a.answer, a.answered_at FROM answer a "
-                                     "JOIN exam_session s ON s.id = a.session_id WHERE s.account_id = ? "
-                                     "AND a.session_id <> ? AND a.exam = ? AND a.skipped = 0 "
-                                     "ORDER BY a.answered_at DESC", (account_id, sid, exam))
-                if r["item"].startswith(prefix) and (before is None or r["answered_at"] <= before)]
-        if not rows:
-            return {}
-        latest = rows[0]["session_id"]
-        return {exam: {r["item"]: {"answer": loads(r["answer"])} for r in rows if r["session_id"] == latest}}
+    def earlier_answers(self, account_id, sid, groups, before=None):
+        """Answers of the account's earlier finished sessions that a scorer of this session reads when the
+        session lacks them. groups: [(exam, prefixes)]; for each group, the visible answered (not skipped)
+        `exam` items whose ids start with one of `prefixes` (a tuple), from the most recently finished
+        session (status scored, finished up to `before`, an ISO time) whose set is complete: every such
+        item on that session's path answered. When no finished session has a complete set, the most
+        recent one with any answer of the group. Open, abandoned and unfinished sessions are never read,
+        and a newer partial set does not hide a complete older one. -> {exam: {item: {answer}}}"""
+        rows = [r for r in self.db.q("SELECT * FROM exam_session WHERE account_id = ? AND id <> ? AND status = 'scored'",
+                                     (account_id, sid))
+                if r["finished_at"] and (before is None or r["finished_at"] <= before)]
+        rows.sort(key=lambda r: r["finished_at"], reverse=True)
+        seen = {}  # session id -> (path keys, visible answers)
+
+        def of(row):
+            if row["id"] not in seen:
+                ans = self.answers(row["id"])
+                seen[row["id"]] = ({(q["exam"], q["item"]) for q in self._path(account_id, row, ans)},
+                                   self.visible_answers(account_id, row, ans))
+            return seen[row["id"]]
+        out = {}
+        for exam, prefixes in groups:
+            fallback = None
+            for row in rows:
+                if exam not in loads(row["exams"]):
+                    continue
+                path, vis = of(row)
+                want = {i for e, i in path if e == exam and i.startswith(prefixes)}
+                got = {i: {"answer": a["answer"]} for (e, i), a in vis.items()
+                       if e == exam and i.startswith(prefixes) and not a["skipped"]}
+                if not got:
+                    continue
+                if want <= set(got):
+                    out.setdefault(exam, {}).update(got)
+                    break
+                fallback = fallback or got
+            else:
+                if fallback:
+                    out.setdefault(exam, {}).update(fallback)
+        return out
 
     def consistency_responses(self, account_id, sid):
         """exam -> item -> {answer, at, before_16} of the visible answers, under the consistency registry's ids."""
         row = self.session(account_id, sid)
-        reg = {(q["exam"], q["item"]): q["registry"] for q in loads(row["sequence"]) if q.get("registry")}
+        seq = loads(row["sequence"])
+        reg = {(q["exam"], q["item"]): q["registry"] for q in seq if q.get("registry")}
         out = {}
         for (e, i), a in self.visible_answers(account_id, row).items():
             r = reg.get((e, i))
@@ -549,18 +596,25 @@ class Runner:
             if a["before_16"] is not None:
                 rec["before_16"] = a["before_16"]
             out.setdefault(r["exam"], {})[r["item"]] = rec
-        # the answers given once (profile), for the session exams that read them: the RAADS-R cover (derived
-        # through the ask-once overlaps) and the Anima / Animus routing items filled from the profile. Marked
-        # "profile", so the check derives from them but does not count their exams as taken.
-        exams = {r["exam"] for r in reg.values()}
+        # the answers given once (profile), read from the session's own `profile_fill` rows: an `answer: true`
+        # item unanswered here gets the profile value under its registry id (the Anima / Animus routing items);
+        # an item whose answer is derived elsewhere gets it under the registry id it is derived from (`from`:
+        # the RAADS-R cover, through the ask-once overlaps). Marked "profile", so the check derives from them
+        # but does not count their exams as taken.
         if out:
             prof = None
             at = row["finished_at"] or now_iso()
-            for exam, item, key, needed_by in PROFILE_RESPONSES:
-                if not exams & needed_by or item in out.get(exam, {}):
+            for q in seq:
+                pf = q.get("profile_fill")
+                own = q.get("registry")
+                if not pf or (own and own["item"] in out.get(own["exam"], {})):
+                    continue  # answered in the session: its own answer stands
+                target = own if pf.get("answer") else pf.get("from")
+                if not target or target["item"] in out.get(target["exam"], {}):
                     continue
                 if prof is None:
                     prof = self.profile_values(account_id)
-                if given(prof.get(key)):
-                    out.setdefault(exam, {})[item] = {"answer": prof[key], "at": at, "profile": True}
+                if self._profile_filled(q, prof):
+                    out.setdefault(target["exam"], {})[target["item"]] = {"answer": prof[pf["key"]], "at": at,
+                                                                          "profile": True}
         return out

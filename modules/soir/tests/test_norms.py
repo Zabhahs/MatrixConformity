@@ -173,8 +173,10 @@ class Reading(unittest.TestCase):
                          ("male", "subject.sex_at_birth"))
         self.assertEqual(norms.row_sex({"subject.gender_identity": "unknown", "subject.sex_at_birth": "intersex"}),
                          ("pooled", None))
-        self.assertEqual(norms.row_sex({"anima_animus.input.sex_now": "female"}),
-                         ("female", "anima_animus.input.sex_now"))
+        # subject.* is the one store: an Anima / Animus session answer is not read (review.md 7)
+        self.assertEqual(norms.row_sex({"anima_animus.input.sex_now": "female",
+                                        "anima_animus.input.gender_identity": "woman"}), ("pooled", None))
+        self.assertFalse(hasattr(norms, "LEGACY_KEYS"))
         self.assertEqual(norms.row_sex({"subject.sex_at_birth": "unknown", "anima_animus.input.sex_now": "female"}),
                          ("pooled", None))
         self.assertEqual(norms.row_sex({}), ("pooled", None))
@@ -185,6 +187,15 @@ class Reading(unittest.TestCase):
         self.assertEqual((r["row"]["sex"], r["row"]["group"], r["row"]["age"]), ("female", "21-25", 23))
         self.assertAlmostEqual(r["z"]["soir.desire"], 1.0, places=3)
         self.assertIsNone(norms.reading({"soir.desire": 4}, "average", "9-point", {}, "2026-06-01"))
+
+    def test_age_is_the_shared_helper(self):
+        # docs/audit/data-chain/review.md 12: one whole-years helper (consistency.check.age_on), not a copy
+        import datetime as dt
+        from unittest import mock
+        self.assertEqual(norms.age_at(dt.date(2000, 12, 1), dt.date(2026, 11, 30)), 25)
+        self.assertEqual(norms.age_at(dt.date(2000, 12, 1), dt.date(2026, 12, 1)), 26)
+        with mock.patch("consistency.check.age_on", return_value=99):
+            self.assertEqual(norms.age_at(dt.date(2000, 1, 1), dt.date(2026, 1, 1)), 99)
 
 
 if __name__ == "__main__":

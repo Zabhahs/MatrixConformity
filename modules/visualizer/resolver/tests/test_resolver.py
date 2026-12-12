@@ -777,5 +777,80 @@ class FromScorerFixtures(unittest.TestCase):
         self.assertEqual(sc["familiar"]["tradition"], "babylonian")
         self.assertEqual(sc["familiar"]["tier"], "babylonian")
 
+
+class DataChain(unittest.TestCase):
+    """docs/audit/data-chain/review.md 10, 12 and 13."""
+
+    def aacs_snapshot(self):
+        from aacs import scoring as aacs_scoring
+        s = sample("sample_full.json")
+        ans = load(os.path.join(MODULES, "aacs", "tests", "fixtures", "responses_example.json"))
+        s["modules"]["aacs"] = aacs_scoring.score(ans, observed_at="2026-12-01T10:00:00Z")
+        return s
+
+    def test_aacs_has_a_vessel_in_daat(self):
+        from visualizer.resolver import fidelity
+        self.assertIn("aacs", fidelity.MODULES)
+        sc = resolve(self.aacs_snapshot(), validate=True)
+        self.assertTrue(sc["clarity"]["gate"]["aacs"])
+        self.assertGreater(sc["clarity"]["aacs"], 0)
+        self.assertEqual(set(sc["clarity"]["components"]["aacs"]), {"coverage", "retakes", "consistency", "confidence"})
+        # weight 0 until the owner sets one: adding the vessel moves no other clarity
+        self.assertEqual(sc["clarity"]["total"], resolve(sample("sample_full.json"))["clarity"]["total"])
+
+    def test_module_lists_agree(self):
+        from visualizer.resolver import fidelity
+        from visualizer.resolver.resolve import load_maps
+        t = load_maps()[0]["clarity"]["tables"]
+        self.assertEqual(list(fidelity.MODULES), t["module_order"])
+        tree = load(os.path.join(MODULES, "structure", "tree.json"))
+        self.assertLessEqual(set(fidelity.MODULES), set(tree["ruling"]["namespace_stations"]))
+
+    def test_grain_and_depth_read_the_raadsr_key(self):
+        from raadsr import key
+        s = sample("sample_full.json")
+        cut = key.CUT["raadsr.sensory_motor"]
+        s["modules"]["raadsr"]["values"]["raadsr.sensory_motor"] = cut
+        s["modules"]["raadsr"]["values"]["raadsr.circumscribed_interests"] = key.MAX["raadsr.circumscribed_interests"]
+        sc = resolve(s)
+        self.assertEqual(sc["form"]["grain_frequency"], 2)  # at the cut has crossed it (key.CUT)
+        self.assertAlmostEqual(sc["form"]["grain"], round(cut / float(key.MAX["raadsr.sensory_motor"]), 4))
+        s["modules"]["raadsr"]["values"]["raadsr.sensory_motor"] = cut - 1
+        self.assertEqual(resolve(s)["form"]["grain_frequency"], 1)
+
+    def test_soir_range_from_the_scorer(self):
+        from soir.scoring import facet_range
+        from visualizer.resolver.norm import key_range
+        for agg in ("sum", "average"):
+            for form in ("9-point", "5-point"):
+                for k in ("soir.behavior", "soir.global"):
+                    self.assertEqual(list(key_range(k, {"aggregation": agg, "form": form}, {})),
+                                     facet_range(k, agg, form))
+
+    def test_anima_coverage_reads_subject_keys(self):
+        # sex at birth and gender identity count from subject.*, their one store (review.md 7)
+        from descent.gather import as_of_view
+        from visualizer.resolver.fidelity import Daat
+        from visualizer.resolver.resolve import load_maps
+        t = load_maps()[0]["clarity"]
+        base = {"as_of": "2026-12-10", "modules": {"anima_animus": {"observation": {}, "values": {
+            "anima_animus.polarity.self": 4.0}}}}
+        with_subject = copy.deepcopy(base)
+        with_subject["modules"]["subject"] = {"observation": {}, "values": {
+            "subject.sex_at_birth": "male", "subject.gender_identity": "man"}}
+        a = Daat(as_of_view(base), t).coverage("anima_animus")
+        b = Daat(as_of_view(with_subject), t).coverage("anima_animus")
+        self.assertAlmostEqual(b - a, 0.2 * 2 / 6, places=6)
+
+    def test_one_daat_step_for_every_output(self):
+        from visualizer.resolver.resolve import gather
+        s = sample("sample_full.json")
+        g = gather(s)
+        sc = resolve(s)
+        for m in ("pas", "qcae", "raadsr", "soir", "borderline"):
+            self.assertAlmostEqual(g.get("clarity." + m), sc["clarity"][m], places=6, msg=m)
+        self.assertEqual(sorted(a["id"] for a in g.get("symbol.active")), sorted(a["id"] for a in sc["symbols"]))
+
+
 if __name__ == "__main__":
     unittest.main()

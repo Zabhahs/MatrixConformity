@@ -464,6 +464,46 @@ def scores(comparisons, registry):
     return v
 
 
+def combine(results, registry=None):
+    """The subject's current consistency from the checks of their sessions, oldest first.
+
+    Each check sees one session. An overlap's current comparison is the one from the latest check that
+    compared it, so a later session supersedes a score or a divergence only for what it compared itself;
+    its divergence entry (with any explanation given for it) comes from that same check. The ask-once
+    derivations are the latest per item. The scores are computed again over those comparisons. The
+    observation and `extra` are the latest check's (the session that produced this reading), except
+    `extra.comparisons`, the combined comparisons, and `extra.sources`, naming the check each overlap was
+    read from (its observation_id, else its position in `results`).
+    -> a result in the format of run()."""
+    if not results:
+        raise ValueError("no consistency results to combine")
+    comps, divs, derived, src = {}, {}, {}, {}
+    for n, r in enumerate(results):
+        ex = r.get("extra") or {}
+        own = {d["id"]: d for d in r["values"].get("consistency.divergences") or []}
+        for c in ex.get("comparisons") or []:
+            comps[c["id"]] = c
+            src[c["id"]] = (r.get("observation") or {}).get("observation_id") or n
+            divs.pop(c["id"], None)
+            if c["flagged"] and c["id"] in own:
+                divs[c["id"]] = own[c["id"]]
+        for a in r["values"].get("consistency.asked_once") or []:
+            derived[(a.get("exam"), a.get("item"))] = a
+    comparisons = list(comps.values())
+    last = results[-1]
+    values = scores(comparisons, registry)
+    flagged = sorted([c for c in comparisons if c["flagged"] and c["id"] in divs],
+                     key=lambda c: -c["magnitude"] * c["weight"])
+    dl = [divs[c["id"]] for c in flagged]
+    values.update({"consistency.divergences": dl, "consistency.count": len(dl),
+                   "consistency.unexplained": sum(1 for d in dl if not d.get("explanation")),
+                   "consistency.asked_once": list(derived.values()), "consistency.compared": len(comparisons)})
+    extra = copy.deepcopy(last.get("extra") or {})
+    extra["comparisons"] = copy.deepcopy(comparisons)  # the comparisons the scores above are computed from
+    extra["sources"] = src
+    return {"observation": copy.deepcopy(last["observation"]), "values": values, "extra": extra}
+
+
 @mclog.traced("consistency.explain", arg=None, inp=lambda a, k: {"overlap": a[1] if len(a) > 1 else k.get("overlap_id")})
 def explain(result, overlap_id, text, at=None):
     result = copy.deepcopy(result)

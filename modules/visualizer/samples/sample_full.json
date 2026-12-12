@@ -1397,6 +1397,21 @@
         "borderline.feeds.jyotish.sade_sati.value": "setting (2nd)"
       }
     },
+    "subject": {
+      "observation": {
+        "observation_id": "obs-subject-1",
+        "instrument": "about you",
+        "observed_at": "2026-12-01T00:00:00Z",
+        "confidence": 1.0,
+        "retake_count": 0,
+        "rater": "self",
+        "source": "synthetic"
+      },
+      "values": {
+        "subject.sex_at_birth": "male",
+        "subject.gender_identity": "man"
+      }
+    },
     "journal": {
       "observation": {
         "observation_id": "obs-journal-1",

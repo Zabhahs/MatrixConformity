@@ -74,12 +74,31 @@ class TestRanking(unittest.TestCase):
             ranks = [a["rank"] for a in self.res["groups"][g]]
             self.assertEqual(ranks, sorted(ranks, reverse=True), g)
 
-    def test_fidelity_uses_confidence_completeness_and_retakes(self):
-        snap = profile.load(CROSS)
-        # raadsr: confidence 0.8, 78 of 80 items, no retake
-        self.assertAlmostEqual(engine.key_fidelity(snap, "raadsr.total"), 0.8 * 78 / 80 * 0.8)
-        # qcae: confidence 0.9, complete, one retake
-        self.assertAlmostEqual(engine.key_fidelity(snap, "qcae.cognitive"), 0.9 * 1.0 * 0.9)
+    def test_fidelity_is_daats_the_scene_reads(self):
+        # docs/audit/data-chain/review.md 10: one fidelity formula (Da'at), read by the insights from the
+        # gather; the scene shows the same number for the same vessel
+        from visualizer.resolver.resolve import resolve
+        data = load_json(CROSS)
+        snap = profile.Snapshot(data)
+        scene = resolve(data)
+        for k in ("raadsr.total", "qcae.cognitive", "soir.desire", "pas.ei.primitive"):
+            m = k.split(".")[0]
+            if m not in scene["clarity"]:
+                continue
+            self.assertAlmostEqual(engine.key_fidelity(snap, k), scene["clarity"][m], places=6, msg=k)
+        self.assertIsNone(engine.key_fidelity(snap, "subject.birth.date"))
+
+    def test_an_unexplained_divergence_lowers_the_rank_as_it_dims_the_scene(self):
+        data = load_json(CROSS)
+        before = engine.key_fidelity(profile.Snapshot(data), "raadsr.total")
+        data["modules"]["consistency"] = {
+            "observation": {"instrument": "consistency", "observed_at": "2026-12-01T00:00:00Z"},
+            "values": {"consistency.score.raadsr": 0.2, "consistency.score.total": 0.2,
+                       "consistency.divergences": [{"items": [{"exam": "raadsr", "item": "1"},
+                                                              {"exam": "raadsr", "item": "2"}],
+                                                    "magnitude": 6.0, "severity": 1.0}]}}
+        after = engine.key_fidelity(profile.Snapshot(data), "raadsr.total")
+        self.assertLess(after, before)
 
     def test_same_strength_higher_fidelity_ranks_higher(self):
         data = load_json(CROSS)
@@ -326,3 +345,27 @@ class TestGathered(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WindowReadsTheGather(unittest.TestCase):
+    """docs/audit/data-chain/review.md 3: the running period is re-dated once, in the gather
+    (descent/asof.py); the timing window reads that value and the same period lists."""
+
+    def data(self):
+        extra = {"current": {"as_of": "2025-01-01"},
+                 "mahadashas": [{"lord": "Venus", "start": "2005-06-01", "end": "2025-06-01"},
+                                {"lord": "Sun", "start": "2025-06-01", "end": "2031-06-01"}],
+                 "antardashas_in_current_md": [{"lord": "Ketu", "start": "2023-06-01", "end": "2025-06-01"}]}
+        obs = {"instrument": "jyotish", "observed_at": "2025-01-01T00:00:00Z", "as_of": "2025-01-01"}
+        return {"as_of": "2026-12-10", "modules": {"jyotish": {"observation": obs, "extra": extra, "values": {
+            "jyotish.mahadasha": "Venus", "jyotish.antardasha": "Ketu"}}}}
+
+    def test_window_and_value_agree_after_the_entry_date(self):
+        snap = profile.Snapshot(self.data())
+        self.assertEqual(snap.values["jyotish.mahadasha"], "Sun")
+        for kind in ("mahadasha", "antardasha"):
+            w = snap.window(kind)
+            self.assertIsNotNone(w, kind)
+            self.assertEqual(w["label"], snap.values["jyotish." + kind], kind)
+            self.assertLessEqual(w["start"], "2026-12-10")
+            self.assertGreater(w["end"], "2026-12-10")

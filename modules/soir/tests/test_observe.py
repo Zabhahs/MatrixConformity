@@ -181,3 +181,18 @@ class NormBlock(unittest.TestCase):
     def test_no_birth_date_no_norm(self):
         b = observe.build(dict(load(), profile_values={}), rulings_path=NO_RULINGS)
         self.assertNotIn("norm", b["extra"])
+        self.assertNotIn("norm_refused", b["extra"])
+
+    def test_a_refusal_is_kept_with_its_reason(self):
+        # docs/audit/data-chain/review.md 6: the take is the one computation, so the outputs read its
+        # refusal too instead of recomputing one
+        inp = dict(load(), observed_at="2026-06-01T10:00:00Z", profile_values={"subject.birth.date": "2027-01-01"})
+        b = observe.build(inp, rulings_path=NO_RULINGS)
+        self.assertNotIn("norm", b["extra"])
+        self.assertIn("negative", b["extra"]["norm_refused"])
+        jsonschema.validate(observe.snapshot(b), SCHEMA)
+
+    def test_item_counts_come_from_the_facets(self):
+        from soir import scoring
+        b = observe.build(load(), rulings_path=NO_RULINGS)
+        self.assertEqual(b["observation"]["items_total"], len(scoring.FACETS["soir.global"]))

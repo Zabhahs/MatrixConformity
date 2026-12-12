@@ -399,14 +399,21 @@ def run(ctx):
                                                for f in ("primitive", "compensation", "modification")] + ["pas.digit_symbol"])
     detail = ctx.param("clarity.form_resolution", 0.5)
     s("form.detail", round(detail, 4), rule=223, inputs=["clarity.form_resolution"])
+    # Ranges and the cut point come from the clarity tables, which read them from raadsr/key.py
+    # (resolve.scorer_tables): no second copy here. A score at or above the cut has crossed it (key.CUT).
+    ct = ctx.maps["clarity"]["tables"]
     sm = ctx.gv("raadsr.sensory_motor")
     if sm is not None:
-        s("form.grain", round(clamp(sm / 60.0, 0, 1), 4), rule=208, inputs=["raadsr.sensory_motor"])
-        s("form.grain_frequency", 2 if sm > 16 else 1, rule=208, inputs=["raadsr.sensory_motor"])
+        lo, hi = ct["key_ranges"]["raadsr.sensory_motor"]
+        s("form.grain", round(clamp((sm - lo) / float(hi - lo), 0, 1), 4), rule=208, inputs=["raadsr.sensory_motor"])
+        s("form.grain_frequency", 2 if sm >= ct["cut_points"]["raadsr.sensory_motor"] else 1, rule=208,
+          inputs=["raadsr.sensory_motor"])
     ci = ctx.gv("raadsr.circumscribed_interests")
     if ci is not None:
         lod = ctx.param("clarity.geometry_lod", 5)
-        s("form.depth", int(min(2 + round(3 * ci / 42.0), lod)), rule=209, inputs=["raadsr.circumscribed_interests"])
+        lo, hi = ct["key_ranges"]["raadsr.circumscribed_interests"]
+        s("form.depth", int(min(2 + round(3 * (ci - lo) / float(hi - lo)), lod)), rule=209,
+          inputs=["raadsr.circumscribed_interests"])
     bc = ctx.gv("borderline.coordinate")
     if bc is not None:
         s("form.cohesion", round(1 - 0.7 * clamp(bc, 0, 1), 4), rule=211, inputs=["borderline.coordinate"])

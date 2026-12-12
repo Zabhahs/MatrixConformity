@@ -25,11 +25,8 @@ from .scoring import AGGREGATIONS, FACETS, FORMS, TOP
 NORMS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "norms.json")
 SEXES = ("male", "female")
 ROWS = SEXES + ("pooled",)
-# Where the norm row's sex is read, in order (profile keys). The anima_animus inputs are read only
-# when neither subject key is recorded: sessions that predate the profile fields.
+# Where the norm row's sex is read, in order (profile keys): subject.*, the one store of both answers.
 SUBJECT_KEYS = ("subject.gender_identity", "subject.sex_at_birth")
-LEGACY_KEYS = ("anima_animus.input.gender_identity", "anima_animus.input.sex_now",
-               "anima_animus.input.sex_at_birth")
 IDENTITY_ROW = {"man": "male", "woman": "female", "male": "male", "female": "female"}
 SCALES = ("soir.behavior", "soir.attitude", "soir.desire", "soir.global")
 
@@ -149,12 +146,9 @@ def mean_frac(form, sex, age, key, norms=None):
 
 def row_sex(values):
     """(row, key that chose it or None) from profile values {key: value}: subject.gender_identity
-    (man -> male, woman -> female), else subject.sex_at_birth if male or female, else pooled. The
-    anima_animus inputs are read in the same way only when neither subject key is recorded."""
-    keys = SUBJECT_KEYS
-    if all(values.get(k) is None for k in SUBJECT_KEYS):
-        keys = LEGACY_KEYS
-    for k in keys:
+    (man -> male, woman -> female), else subject.sex_at_birth if male or female, else pooled. Only the
+    subject.* keys are read: they are the one store of both answers (docs/audit/data-chain/review.md 7)."""
+    for k in SUBJECT_KEYS:
         r = IDENTITY_ROW.get(values.get(k))
         if r:
             return r, k
@@ -162,14 +156,16 @@ def row_sex(values):
 
 
 def age_at(birth, when):
-    """Whole years from a birth date to a date (both datetime.date)."""
-    return when.year - birth.year - ((when.month, when.day) < (birth.month, birth.day))
+    """Whole years from a birth date to a date (dates or ISO strings). The one age helper the scorers
+    share, consistency.check.age_on (the RAADS-R cover age uses it too; docs/audit/data-chain/review.md 12)."""
+    from consistency.check import age_on
+    return age_on(birth, when)
 
 
 def reading(scores, aggregation, form, values, when, norms=None):
     """The SOI-R observation's norm block (extra.norm): the row used and z per scale, or None when no
-    birth date is recorded. scores: {soir.* key: value}; values: profile values (the subject.* keys,
-    and the anima_animus inputs for older sessions); when: the date of the take."""
+    birth date is recorded. scores: {soir.* key: value}; values: profile values (the subject.* keys);
+    when: the date of the take."""
     import datetime as dt
     birth = values.get("subject.birth.date")
     if not birth:
