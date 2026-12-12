@@ -205,3 +205,22 @@ After the data-chain fixes were merged to main:
 > enough users.
 
 > *these are internal asks and i want docs written for these for my consumption
+
+## 2026-12-12 (fifteenth statement)
+
+On reading `docs/design/axes.md` and `docs/design/dimensionality.md`:
+
+> re axes: why is borderline feeding on other modules directly? is this inline with our best
+> practices for data architecture?
+>
+> re axes: i want you to list in simple,  clear, concise english each individual axis-scale and
+> what it measures. this is not difficult.
+>
+> the axes are things that matter to people, not to you. you sorted very mechanistically.
+>
+> Lastly, why is there tested data "outside" of the registry? should be no values outside.
+>
+> Use those values to inform the engine.
+>
+> First address my question about axes , then data outside registry, then the rest. my thoughts on
+> dimensionality coming soon.
