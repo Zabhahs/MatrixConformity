@@ -30,8 +30,8 @@ is in `docs/VISION.md`. `[ ]` to do, `[/]` in progress, `[x]` done.
 - [x] Phase 2a: Back / Next, outbox, resume, phone shell and test screen (`live.js`, `live.html`, `aero.css`) — Opus (14 headless checks OK)
 - [x] Phase 2b: renderer and armillary on phones (`soul.js`, `renderer.js`, `embed.js`, `armillary.html`) — Sonnet
 - [x] Phase 2c: the static prototype brought to match (`index.html`, `app.js`), `docs/ui/frutiger-aero.md` — Sonnet (240 page states checked, 0 failures)
-- [/] Phase 2c, remainder: the plan's 2c items in the live app (`live.js`, `live.html`, `aero.css`, `soul.js`, `renderer.js`) — Sonnet
-- [ ] Integration: server and browser suites green together; commit and push
+- [x] Phase 2c, remainder: the plan's 2c items in the live app (`live.js`, `live.html`, `aero.css`, `soul.js`, `renderer.js`) — Sonnet
+- [x] Integration: server suite 139 OK (3 skipped) and browser checks OK; committed and pushed
 - [ ] Phases 3–19: revised to the vision, awaiting the owner's approval (`implementation_plan.md`, third plan)
 
 ## Vision (owner's second statement)
@@ -40,3 +40,9 @@ is in `docs/VISION.md`. `[ ]` to do, `[/]` in progress, `[x]` done.
 - [x] Architectural requirements: `docs/research/product/architecture.md` — Opus
 - [x] Loop council (three Opus councillors, mobile monetization): `docs/audit/loop-council/`
 - [x] Council resolution (`docs/audit/loop-council/resolution.md`), and the plan revised from the UX findings, the council and the owner's five statements — Opus
+
+## Instrument gaps (owner's tenth statement)
+- [/] AACS: three Opus searches (`docs/research/aacs/`); item text not found so far; the article is probably on The Free Library, which needs a browser
+- [/] PAI-BOR: the owner supplied the two codebooks; infill in progress — Opus
+- [/] SOI-R norm tables: pull and reproduce — Opus
+- [ ] The project's own matrix (late stage; `TODO.md` §7)

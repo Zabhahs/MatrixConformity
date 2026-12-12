@@ -86,7 +86,7 @@
     });
     if (name !== "soul") disposeSoul();
     if (name !== "run") leaveRun();
-    if (changed && name !== "run") {  // a new screen: to the top, its heading focused and named in the title
+    if (changed) {  // a new screen: to the top, its heading focused and named in the title (the runner moves focus to its own heading when it has drawn)
       window.scrollTo(0, 0);
       var h = $('.screen[data-route="' + name + '"] h1');
       if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); document.title = h.textContent + " · MatrixConformity"; }
@@ -228,41 +228,87 @@
       .map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
   }
   renders.birth = function () {
-    $("#birthErr").textContent = "";
+    $("#birthErr").textContent = ""; $("#birthOk").textContent = "";
     if (me && !me.birth_data) return;
     api("GET", "/api/me/birth").then(function (r) {
       if (!r.ok) return;
       var b = r.data; birthKv(b);
-      $("#bDate").value = b.date || ""; $("#bTime").value = b.time || ""; $("#bNoTime").checked = !b.time;
+      $("#bDate").value = b.date || ""; $("#bTime").value = b.time || ""; $("#bNoTime").checked = !b.time; syncNoTime();
       if (b.time_uncertainty_min != null) $("#bUnc").value = String(b.time_uncertainty_min);
-      $("#bPlace").value = b.place_name || ""; $("#bNoPlace").checked = b.lat == null && !b.place_name;
+      $("#bPlace").value = b.place_name || ""; $("#bNoPlace").checked = b.lat == null && !b.place_name; $("#bPlace").disabled = $("#bNoPlace").checked;
       placePick = b.geonameid ? { geonameid: b.geonameid } : (b.lat != null ? { lat: b.lat, lon: b.lon, name: b.place_name } : null);
     });
   };
-  var geoTimer;
+  // "I don't know the time": the time field and the uncertainty are switched off and the uncertainty is folded away
+  function syncNoTime() {
+    var off = $("#bNoTime").checked;
+    $("#bTime").disabled = off; $("#bUncField").hidden = off;
+    if (off) $("#bTime").value = "";
+  }
+  $("#bNoTime").addEventListener("change", syncNoTime);
+  $("#bNoPlace").addEventListener("change", function () {
+    var off = this.checked; $("#bPlace").disabled = off;
+    if (off) { $("#bPlace").value = ""; placePick = null; closeCands(); }
+  });
+
+  // The place picker is a combobox (the APG list-autocomplete pattern): the field owns the listbox under it,
+  // Up / Down move through the options, Enter chooses, Escape closes, and the count is announced.
+  var geoTimer, cands = [], candAt = -1;
+  function closeCands() {
+    cands = []; candAt = -1;
+    var f = $("#bPlace"), box = $("#bCands");
+    box.hidden = true; box.innerHTML = ""; f.setAttribute("aria-expanded", "false"); f.removeAttribute("aria-activedescendant");
+  }
+  function candMsg(text, isErr) { var m = $("#bCandMsg"); m.hidden = !text; m.textContent = text || ""; m.className = "small " + (isErr ? "err" : "muted"); }
+  function activeCand(i) {
+    candAt = i;
+    $$("#bCands [role=option]").forEach(function (o, k) { o.setAttribute("aria-selected", String(k === i)); });
+    if (i >= 0) {
+      $("#bPlace").setAttribute("aria-activedescendant", "bOpt" + i);
+      var o = $("#bOpt" + i); if (o && o.scrollIntoView) o.scrollIntoView({ block: "nearest" });
+    } else $("#bPlace").removeAttribute("aria-activedescendant");
+  }
+  function pickCand(c) {
+    placePick = c.geonameid != null ? { geonameid: c.geonameid } : { query: c.name };  // a vendor geocoder's hit: looked up again by its full name
+    $("#bPlace").value = c.name; closeCands(); candMsg("");
+    $("#bPlaceHint").textContent = "Chosen: " + c.name + (c.tz ? " (" + c.tz + ")" : "");
+    $("#bCount").textContent = "Chosen: " + c.name;
+  }
   $("#bPlace").addEventListener("input", function () {
-    placePick = null; foldPick = null; $("#bFold").innerHTML = "";
+    placePick = null; foldPick = null; $("#bFold").innerHTML = ""; flagField(this, false, "birthErr");
     clearTimeout(geoTimer);
     var q = this.value.trim();
-    if (q.length < 2) { $("#bCands").innerHTML = ""; return; }
+    closeCands(); candMsg("");
+    if (q.length < 2) { $("#bCount").textContent = ""; return; }
     geoTimer = setTimeout(function () {
       api("GET", "/api/geocode?limit=8&q=" + encodeURIComponent(q)).then(function (r) {
-        if (!r.ok) { $("#bCands").innerHTML = '<p class="small err">' + esc(errText(r)) + "</p>"; return; }
-        var list = r.data.results || [];
-        $("#bCands").innerHTML = list.length ? list.map(function (c, i) {
-          return '<button class="opt cand" type="button" role="option" aria-checked="false" data-i="' + i + '"><span>' + esc(c.name) + "<small>" + esc(c.tz || "") + "</small></span></button>";
-        }).join("") : '<p class="small muted">No place found.</p>';
-        $$("#bCands [data-i]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var c = list[+b.getAttribute("data-i")];
-            placePick = c.geonameid != null ? { geonameid: c.geonameid } : { query: c.name };  // a vendor geocoder's hit: looked up again by its full name
-            $("#bPlace").value = c.name; $("#bCands").innerHTML = "";
-            $("#bPlaceHint").textContent = "Chosen: " + c.name + (c.tz ? " (" + c.tz + ")" : "");
-          });
+        if ($("#bPlace").value.trim() !== q) return;  // the field moved on
+        if (!r.ok) { candMsg(errText(r), true); $("#bCount").textContent = ""; return; }
+        cands = r.data.results || [];
+        if (!cands.length) { candMsg("No place found."); $("#bCount").textContent = "No place found"; return; }
+        $("#bCands").innerHTML = cands.map(function (c, i) {
+          return '<div class="opt cand" role="option" id="bOpt' + i + '" aria-selected="false" data-i="' + i + '"><span>' + esc(c.name) + "<small>" + esc(c.tz || "") + "</small></span></div>";
+        }).join("");
+        $("#bCands").hidden = false; $("#bPlace").setAttribute("aria-expanded", "true");
+        $("#bCount").textContent = cands.length + (cands.length === 1 ? " place found" : " places found") + ". Use the up and down arrow keys, then Enter.";
+        $$("#bCands [data-i]").forEach(function (o) {
+          o.addEventListener("mousedown", function (e) { e.preventDefault(); });  // keep focus in the field
+          o.addEventListener("click", function () { pickCand(cands[+o.getAttribute("data-i")]); $("#bPlace").focus(); });
         });
       });
     }, 250);
   });
+  $("#bPlace").addEventListener("keydown", function (e) {
+    var open = !$("#bCands").hidden && cands.length;
+    if (e.key === "ArrowDown" && open) { e.preventDefault(); activeCand((candAt + 1) % cands.length); }
+    else if (e.key === "ArrowUp" && open) { e.preventDefault(); activeCand((candAt - 1 + cands.length) % cands.length); }
+    else if (e.key === "Home" && open && candAt >= 0) { e.preventDefault(); activeCand(0); }
+    else if (e.key === "End" && open && candAt >= 0) { e.preventDefault(); activeCand(cands.length - 1); }
+    else if (e.key === "Enter" && open && candAt >= 0) { e.preventDefault(); pickCand(cands[candAt]); }
+    else if (e.key === "Escape" && open) { e.preventDefault(); closeCands(); }
+  });
+  $("#bPlace").addEventListener("blur", function () { setTimeout(function () { if (document.activeElement !== $("#bPlace")) closeCands(); }, 120); });
+  ["bDate", "bTime"].forEach(function (id) { $("#" + id).addEventListener("input", function () { flagField(this, false, "birthErr"); }); });
   $("#birthForm").addEventListener("submit", function () {
     var noTime = $("#bNoTime").checked, placeText = $("#bPlace").value.trim(), body = {
       date: $("#bDate").value, time: noTime || !$("#bTime").value ? null : $("#bTime").value,
@@ -271,7 +317,8 @@
     };
     if (body.time) body.time_uncertainty_min = +$("#bUnc").value;
     if (foldPick != null) body.fold = foldPick;
-    $("#birthErr").textContent = ""; $("#bSave").setAttribute("aria-disabled", "true");
+    $("#birthErr").textContent = ""; $("#birthOk").textContent = ""; ["bDate", "bTime", "bPlace"].forEach(function (id) { flagField($("#" + id), false, "birthErr"); });
+    $("#bSave").setAttribute("aria-disabled", "true");
     api("PUT", "/api/me/birth", body).then(function (r) {
       $("#bSave").removeAttribute("aria-disabled");
       if (r.status === 409 && r.data.reason === "ambiguous_local_time") {
@@ -280,9 +327,15 @@
         $$("#bFold [data-f]").forEach(function (b) { b.addEventListener("click", function () { foldPick = +b.getAttribute("data-f"); $("#bFold").innerHTML = ""; $("#birthForm").requestSubmit(); }); });
         return;
       }
-      if (!r.ok) { $("#birthErr").textContent = errText(r); return; }
+      if (!r.ok) {
+        var msg = errText(r); $("#birthErr").textContent = msg;
+        // the error is tied to the field it concerns
+        var f = /date/i.test(msg) ? "bDate" : /time/i.test(msg) ? "bTime" : /place|geocod|location/i.test(msg) ? "bPlace" : null;
+        if (f) { flagField($("#" + f), true, "birthErr"); $("#" + f).focus(); }
+        return;
+      }
       foldPick = null; birthKv(r.data); if (me) { me.birth_data = true; setMe(me); }
-      toast("Birth data saved. Chart: " + chartLabel(r.data) + ".");
+      $("#birthOk").textContent = "Saved. Chart: " + chartLabel(r.data) + ".";  // in place, where it stays
     });
   });
 
@@ -314,8 +367,9 @@
       } else box.innerHTML = continueLinks(list);
       box.classList.toggle("live-hidden", !box.innerHTML);
     });
+    busy($("#examList"), 5);
     api("GET", "/api/exams").then(function (r) {
-      if (!r.ok) { $("#examErr").textContent = errText(r); return; }
+      idle($("#examList")); if (!r.ok) { $("#examList").innerHTML = ""; $("#examErr").textContent = errText(r); return; }
       rememberTitles(r.data.exams);
       $("#examList").innerHTML = r.data.exams.map(function (x) {
         return '<label class="exam-pick"><input type="checkbox" value="' + esc(x.id) + '"><span><b>' + esc(x.short_title || x.title) + "</b>" +
@@ -629,6 +683,7 @@
   window.addEventListener("online", function () { sync.attempt = 0; sync.lastNet = false; clearTimeout(sync.timer); flushAll(); syncState(); });
   window.addEventListener("offline", syncState);
   document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") document.documentElement.setAttribute("data-page", "hidden"); else document.documentElement.removeAttribute("data-page");
     if (document.visibilityState === "hidden") { flushKeepalive(); cursorNow(true); saveCache(); }
     else { flushAll(); refreshScript(); }
   });
@@ -710,7 +765,26 @@
   }
 
   function runEl() { return $("#runner"); }
-  function card(html) { runEl().innerHTML = '<div class="glass pad run-msg">' + html + "</div>"; var h = $("#h-run"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }
+  // a field the error beside it concerns: aria-invalid, and the error among its descriptions
+  function flagField(el, bad, errId) {
+    if (!el) return;
+    if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+    if (errId) {
+      var d = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (x) { return x && x !== errId; });
+      if (bad) d.push(errId);
+      if (d.length) el.setAttribute("aria-describedby", d.join(" ")); else el.removeAttribute("aria-describedby");
+    }
+  }
+  // a skeleton while a region loads, marked busy for assistive technology
+  function busy(el, rows) {
+    el.setAttribute("aria-busy", "true");
+    el.innerHTML = '<div class="glass pad skel" aria-hidden="true">' + new Array((rows || 4) + 1).join("<i></i>") + "</div>";
+  }
+  function idle(el) { el.removeAttribute("aria-busy"); }
+  function card(html) {
+    runEl().innerHTML = '<div class="glass pad run-msg">' + html + "</div>";
+    var h = $("#h-run"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); document.title = h.textContent + " · MatrixConformity"; }
+  }
   function leaveRun() { clearTimeout(advanceT); if (R) { cursorNow(false); saveCache(); } document.body.classList.remove("kb-open"); }
 
   renders.run = function (parts) {
@@ -887,6 +961,7 @@
       draftT = setTimeout(function () { if (R) store(draftKey(key), text); }, 500);
     }
     if ($("#runErr") && R && !R.errors[R.cursor]) $("#runErr").textContent = "";
+    flagField($("#ans"), false);
     updateNext();
   }
   function sameAsStored(key, r) {
@@ -910,7 +985,7 @@
     if (!R || R.view !== "item") return;
     clearTimeout(advanceT);
     var key = R.cursor, r = ctl.read();
-    if (r.msg) { $("#runErr").textContent = r.msg; return; }
+    if (r.msg) { $("#runErr").textContent = r.msg; flagField($("#ans"), true); return; }
     if (r.ok) save(key, r);
     else if (!isDone(key)) { $("#runErr").textContent = ctl.kind === "input" ? "Give an answer, or skip." : "Choose an answer, or skip."; return; }
     move(key);
@@ -1003,7 +1078,7 @@
         }).join("") : "") +
       '<div class="row" style="margin-top:20px"><a class="btn leaf" href="#/insights">See insights</a><a class="btn pearl" href="#/writeup">Read the write-up</a>' +
       '<a class="btn pearl" href="#/soul">See the soul</a><button class="btn ghost" type="button" id="newSession">Take more exams</button></div></div>';
-    $("#h-run").focus({ preventScroll: true }); window.scrollTo(0, 0);
+    $("#h-run").focus({ preventScroll: true }); window.scrollTo(0, 0); document.title = "Session finished · MatrixConformity";
     $$("#runner [data-save]").forEach(function (b) {
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-save"), text = $('#runner [data-fu="' + id + '"]').value.trim();
@@ -1035,7 +1110,8 @@
     if (e.key === "ArrowLeft") { e.preventDefault(); back(); return; }
     if (e.key === "ArrowRight") { e.preventDefault(); if (R.view === "item") next(); return; }
     if (e.key === "Enter" && !/BUTTON|A/.test(tag)) { e.preventDefault(); R.view === "review" ? finish() : next(); return; }
-    if (/^[1-9]$/.test(e.key) && finePointer() && R.view === "item" && ctl && ctl.pickNth(+e.key - 1)) e.preventDefault();
+    // the digit keys act only while focus is in the question (its heading or its options), never elsewhere on the page (2.1.4)
+    if (/^[1-9]$/.test(e.key) && finePointer() && R.view === "item" && ctl && a.closest && a.closest("#runCard") && ctl.pickNth(+e.key - 1)) e.preventDefault();
   });
 
   // the phone keyboard: where the browser does not resize the page for it (iOS), the sticky bar would sit under it;
@@ -1058,8 +1134,9 @@
   // ---- outputs -----------------------------------------------------------------------------------
   function emptyProfile(el) { el.innerHTML = '<div class="glass pad"><p>Nothing to show yet. Add <a href="#/birth">birth data</a> or take <a href="#/exams">an exam</a> first.</p></div>'; }
   renders.insights = function () {
-    var el = $("#insightList"); el.innerHTML = '<p class="small muted">Loading…</p>';
+    var el = $("#insightList"); busy(el, 6);
     api("GET", "/api/me/insights").then(function (r) {
+      idle(el);
       if (r.status === 404) return emptyProfile(el);
       if (!r.ok) { el.textContent = errText(r); return; }
       var d = r.data, html = "";
@@ -1079,8 +1156,9 @@
     });
   };
   renders.writeup = function () {
-    var el = $("#writeup"); el.innerHTML = '<p class="small muted">Loading…</p>';
+    var el = $("#writeup"); busy(el, 8);
     api("GET", "/api/me/writeup").then(function (r) {
+      idle(el);
       if (r.status === 404) { el.innerHTML = "<p>Nothing to write up yet.</p>"; return; }
       if (!r.ok) { el.textContent = errText(r); return; }
       el.innerHTML = r.data.sections.map(function (s) {
@@ -1202,15 +1280,29 @@
     $("#fidStage").textContent = words(name);
     $("#stages").innerHTML = window.Soul.STAGES.map(function (s, i) {
       var x = i === st ? Math.max(6, Math.min(94, (e - i) * 100)) : 50;
-      return '<span class="' + (i < st ? "on" : i === st ? "on here" : "") + '" style="--x:' + x + '%">' + words(s.name) + "</span>";
+      return '<li class="' + (i < st ? "on" : i === st ? "on here" : "") + '" style="--x:' + x + '%"' + (i === st ? ' aria-current="step"' : "") + ">" + words(s.name) + "</li>";
     }).join("");
     $("#stageText").textContent = window.Soul.STAGE_TEXT[name] || "";
+    showWords();
   }
   function showSky() {
     var ph = skyPhase();
     $("#hudSky").textContent = PHASE[ph] || ""; $("#hudSky").hidden = !ph;
     $("#hudSky").title = "The sky follows the real time of day over " + (observerSource === "device" ? "where you are" : "your birth place");
     if (channel === "sky" || channel === "armillary") explain(channel);
+    showWords();
+  }
+  // "In words": the facts the HUD chips show (two of them are hidden on a phone), as a description list
+  function showWords() {
+    if (!soulScene) return;
+    var sc = soulScene, d = g(sc, "sky.dasha") || {}, fam = sc.familiar || {}, ph = skyPhase();
+    var lords = [g(d, "md_halo.lord"), g(d, "ad_halo.lord"), g(d, "pd_halo.lord")].filter(Boolean);
+    var rows = [["As of", sc.as_of], ["Stage", soulCtl ? words(window.Soul.STAGES[Math.max(0, Math.min(5, Math.floor(soulCtl.emergence())))].name) : ""],
+      ["Sky", ph ? PHASE[ph] + " over " + (observerSource === "device" ? "where you are" : "your birth place") : ""],
+      ["Running periods", lords.length ? lords.join(", then ") : ""], ["Familiar", fam.species && fam.present !== false ? words(fam.species) : ""],
+      ["At your birth", sc.sky && sc.sky.moon ? moonWords(sc.sky.moon) : ""]];
+    $("#wordsKv").innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
+    $("#inWords").classList.remove("live-hidden");
   }
   function showHud(sc) {
     var d = g(sc, "sky.dasha") || {}, lords = [g(d, "md_halo.lord"), g(d, "ad_halo.lord"), g(d, "pd_halo.lord")].filter(Boolean);
@@ -1227,6 +1319,7 @@
     explain(channel);
   }
   function disposeSoul() {
+    closeExplainSheet();
     soulTok++; clearInterval(soulSkyTimer);
     if (soulCtl) { soulCtl.dispose(); soulCtl = null; }
     showArmView();
@@ -1235,7 +1328,7 @@
   function showArmView() {
     var b = $("#soulArmillary"), full = armView === "full", next = full ? "Back to the dome overhead" : "See the whole sphere";
     b.disabled = !soulCtl;
-    b.setAttribute("aria-pressed", String(full)); b.setAttribute("aria-label", "Armillary: " + next.toLowerCase()); b.title = next;
+    b.setAttribute("aria-pressed", String(full)); b.title = next;  // the name stays "Armillary: whole sphere"; pressed says which
   }
   $("#soulArmillary").addEventListener("click", function () {
     if (!soulCtl) return;
@@ -1277,12 +1370,18 @@
     if (reg === "moon" || reg === "eye_moon") reg = "sky";
     if (!CHANNELS.some(function (c) { return c[0] === reg; })) return;
     explain(reg);
-    if (window.innerWidth < 1180) $("#explain").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+    if (mq("(max-width: 599px)")) openExplainSheet();  // a phone: a sheet over the lower third of the tank, the page stays where it is
+    else if (window.innerWidth < 1180) $("#explain").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
   });
+  function openExplainSheet() { var x = $("#explain"); x.classList.add("as-sheet"); }
+  function closeExplainSheet() { $("#explain").classList.remove("as-sheet"); }
+  $("#explainClose").addEventListener("click", function () { closeExplainSheet(); $("#soulPause").focus({ preventScroll: true }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("#explain").classList.contains("as-sheet")) closeExplainSheet(); });
+  window.addEventListener("resize", function () { if (!mq("(max-width: 599px)")) closeExplainSheet(); });
   $("#soulPause").addEventListener("click", function () {
     soulPaused = !soulPaused;
     if (soulCtl) { if (soulPaused) soulCtl.pause(); else soulCtl.play(); }
-    this.textContent = soulPaused ? "Play" : "Pause"; this.setAttribute("aria-pressed", String(soulPaused));
+    this.setAttribute("aria-pressed", String(soulPaused));  // the name stays "Pause animation"; pressed says it is paused
   });
   function soulFile(ext) { return "soul-" + ((soulScene && soulScene.as_of) || new Date().toISOString().slice(0, 10)) + ext; }
   $("#btnStill").addEventListener("click", function () {

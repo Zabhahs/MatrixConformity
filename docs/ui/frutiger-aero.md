@@ -151,8 +151,6 @@ for Saturn on the scrubber is the same blue-black that lights the soul.
 .glass {
   position: relative; isolation: isolate;
   background: linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.62) 100%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-          backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid rgba(255,255,255,.9);               /* bright rim */
   border-radius: 22px;
   box-shadow:
@@ -169,8 +167,14 @@ for Saturn on the scrubber is the same blue-black that lights the soul.
 }
 ```
 
+The frosted blur (`blur(18px) saturate(160%)`) belongs to fixed chrome only: the top bar, tab bar,
+rail, practice bar, sheets and the toast. Cards in scrolling content (`.glass`, `.glass--card`) keep
+the same fill, rim, shadow and highlight without it; over the smooth sky the difference is slight and
+a long page does not carry dozens of blurred layers. The sky itself is painted on a fixed layer
+behind the page, not with `background-attachment: fixed`.
+
 Night: fill `rgba(40,110,150,.52) → rgba(8,44,66,.62)`, rim `rgba(170,230,255,.28)`, band
-`rgba(190,240,255,.18) → 0`, shadows in black. Variants: `.glass.thin` (blur 10px, radius 14px,
+`rgba(190,240,255,.18) → 0`, shadows in black. Variants: `.glass.thin` (radius 14px,
 smaller shadow) for toolbars, side panels and inline cards.
 
 Text on glass is checked against the panel's worst case: the fill is at least 62% white over a
@@ -192,7 +196,7 @@ Numbers use tabular figures in tables and meters (`font-variant-numeric: tabular
 | Token | Weight / size / line | Use |
 |---|---|---|
 | `--t-display` | 300 / clamp(2.2rem … 3rem) / 1.08 | Welcome headline |
-| `--t-h1` | 300 / clamp(1.75rem … 2.125rem) / 1.15 | Screen titles, the exam item stem |
+| `--t-h1` | 300 / clamp(1.75rem … 2.125rem) / 1.15 | Screen titles |
 | `--t-h2` | 600 / 1.375rem / 1.25 | Panel titles |
 | `--t-h3` | 600 / 1.125rem / 1.3 | Card titles |
 | `--t-body` | 400 / 1rem / 1.55 | Body |
@@ -201,8 +205,9 @@ Numbers use tabular figures in tables and meters (`font-variant-numeric: tabular
 | `--t-num` | 300 / 2.25rem / 1 | Large stage names and big words (no scores, section 1.1) |
 
 Large type is light (300), small type is semibold: the airy look comes from big light headings,
-the legibility from heavier small text. Exam stems are set at h1 size in light weight so a single
-question fills the card.
+the legibility from heavier small text. On a phone (under 600px) h1 is set in 400, since 300 is thin
+in daylight on a small screen. Exam stems are set at h1 size in regular weight (400) so a single
+question fills the card. Only the 400 and 600 faces are preloaded.
 
 ### 2.4 Shape, space, elevation
 
@@ -682,6 +687,8 @@ form. **Your data.** Sources and observations, with links to manage them.
   (the 2D view also without pushes or twinkle) and can be paused. Under reduced motion the soul
   mounts paused on a still frame and Play starts it. It also stops drawing while it is off the
   screen or the page is hidden, and a lost WebGL context shows the still with a way to redraw.
+- **Ambient motion** also stops when the page is hidden, and on a touch screen the bubbles run one
+  cycle and rest; the WebGL soul is capped at 30 frames a second on a touch screen.
 - **Reduced transparency** (`prefers-reduced-transparency` or the setting): glass becomes solid
   `#f4fbff` / `#0b3550`, no backdrop blur, no ambient layer, no reflections.
 - **Forced colours.** Glass, buttons, options and orbs fall back to system colours with a

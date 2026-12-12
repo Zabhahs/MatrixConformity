@@ -889,6 +889,21 @@
     return import(url).then(function (m) { return m.mountSoul(canvas, sceneOrUrl, opts); });
   }
 
+  // The renderer modules are fetched ahead when the Soul tab is pressed, so the screen opens on a warm cache.
+  var preloaded = {};
+  function preloadRenderer(base) {
+    var url = new URL((base || "../../modules/visualizer/renderer/") + "embed.js", document.baseURI).href;
+    if (preloaded[url] || !document.head) return;
+    preloaded[url] = true;
+    var l = document.createElement("link"); l.rel = "modulepreload"; l.href = url; document.head.appendChild(l);
+  }
+  ["pointerdown", "focusin"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href="#/soul"]');
+      if (a && hasWebGL2()) preloadRenderer();
+    }, true);
+  });
+
   // ---- one controller over both views
 
   // What lies under a point, asked of a view: a throw is logged once and read as nothing there, so
@@ -1084,7 +1099,7 @@
   };
 
   window.Soul = {
-    create: create, derive: derive, STAGES: STAGES, STAGE_TEXT: STAGE_TEXT, embedRenderer: embedRenderer, mount: mount,
+    create: create, derive: derive, STAGES: STAGES, STAGE_TEXT: STAGE_TEXT, embedRenderer: embedRenderer, preloadRenderer: preloadRenderer, mount: mount,
     hasWebGL2: hasWebGL2, timeOfDay: timeOfDay, phaseName: phaseName, sunAltitude: sunAltitude, moonSky: moonSky,
     emergenceFor: emergenceFor, fidelityFor: fidelityFor
   };

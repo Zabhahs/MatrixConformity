@@ -2272,7 +2272,8 @@ export async function fetchScene(url) {
 }
 
 // Animation loop with resize handling. Returns a controller.
-//   opts.maxFps          cap the frame rate (default: the display's)
+//   opts.maxFps          cap the frame rate (default: the display's; 30 on a coarse pointer, a phone or tablet;
+//                        0 lifts the cap)
 //   opts.reducedMotion   true / false; default: the page's prefers-reduced-motion. When true the loop
 //                        mounts paused (unless opts.paused === false) and draws a still frame, then idles
 //   opts.visible         false holds the loop off until loop.setVisible(true)
@@ -2287,7 +2288,9 @@ export function run(renderer, opts = {}) {
   const reducedMotion = opts.reducedMotion !== undefined ? !!opts.reducedMotion
     : typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const still = reducedMotion && opts.paused !== false;       // mounted on a still frame
-  const minGap = opts.maxFps > 0 ? 1000 / opts.maxFps - 1 : 0;
+  const maxFps = opts.maxFps !== undefined ? opts.maxFps
+    : typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches ? 30 : 0;
+  const minGap = maxFps > 0 ? 1000 / maxFps - 1 : 0;
   let inView = true, tabShown = typeof document === "undefined" || !document.hidden, hostVisible = opts.visible !== false;
   let lost = renderer.gl.isContextLost(), settle = 0, restoring = false;
   const resize = () => {

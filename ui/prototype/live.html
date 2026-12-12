@@ -7,11 +7,23 @@
 <meta name="theme-color" content="#031726" media="(prefers-color-scheme: dark)">
 <title>MatrixConformity · live</title>
 <meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mukta-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/aero.css">
 <style>
   /* live mode: a few additions to aero.css */
   .live-hidden { display: none !important; }
   .cand { width: 100%; text-align: left; }
+  .combo { position: relative; }
+  .combo .cands { margin-top: 8px; }
+  .cand[aria-selected="true"] { background: var(--gloss-pearl); border-color: var(--line-strong); box-shadow: var(--shadow-1), var(--focus-ring); }
+  .cands[hidden] { display: none; }
+  .skel { display: grid; gap: 10px; }
+  .skel i { display: block; height: 16px; border-radius: 8px; background: linear-gradient(90deg, rgba(11,64,95,.07), rgba(11,64,95,.14), rgba(11,64,95,.07)); background-size: 200% 100%; animation: skel 1.4s linear infinite; }
+  .skel i:nth-child(3n+1) { width: 60%; } .skel i:nth-child(3n+2) { width: 92%; } .skel i:nth-child(3n) { width: 78%; }
+  @keyframes skel { to { background-position: -200% 0; } }
+  .ok { color: var(--ok); }
+  .explain-close { display: none; }
   .cand small { display: block; opacity: .75; }
   .ins-card h3 { margin: 0 0 6px; }
   .ins-card .timing { margin-top: 6px; }
@@ -94,18 +106,22 @@
             <div class="field"><label for="bTime">Local clock time</label><input class="input" id="bTime" type="time"></div>
           </div>
           <div class="field"><label class="check-row"><input type="checkbox" id="bNoTime"> I don't know the time</label></div>
-          <div class="field"><label for="bUnc">How exact is the time?</label>
+          <div class="field" id="bUncField"><label for="bUnc">How exact is the time?</label>
             <select class="input" id="bUnc"><option value="0">Documented</option><option value="5">± 5 min</option>
               <option value="15" selected>± 15 min</option><option value="30">± 30 min</option><option value="120">± 2 hours</option></select></div>
-          <div class="field"><label for="bPlace">Birth place</label>
-            <input class="input input-pill" id="bPlace" autocomplete="off" placeholder="City, region or country">
-            <span class="hint" id="bPlaceHint">Type a few letters, then choose the place.</span></div>
+          <div class="field combo"><label for="bPlace">Birth place</label>
+            <input class="input input-pill" id="bPlace" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bCands"
+              aria-describedby="bPlaceHint" autocomplete="off" placeholder="City, region or country">
+            <div class="stack cands" id="bCands" role="listbox" aria-label="Places" hidden></div>
+            <p class="small muted" id="bCandMsg" hidden></p>
+            <span class="hint" id="bPlaceHint">Type a few letters, then choose the place.</span>
+            <span class="sr-only" id="bCount" role="status" aria-live="polite"></span></div>
           <div class="field"><label class="check-row"><input type="checkbox" id="bNoPlace"> I don't know the place</label></div>
-          <div class="stack" id="bCands" role="listbox" aria-label="Places"></div>
           <div class="stack" id="bFold"></div>
           <div class="row" style="margin-top:12px"><button class="btn leaf" type="submit" id="bSave">Save</button>
             <a class="btn ghost" href="#/exams">Skip for now</a></div>
           <p class="small err" id="birthErr" role="alert"></p>
+          <p class="small ok" id="birthOk" role="status"></p>
         </form>
         <div class="glass pad"><h2 style="margin-top:0">Stored</h2><dl class="kv" id="birthKv"><dt>Nothing yet</dt><dd></dd></dl></div>
       </div>
@@ -148,25 +164,30 @@
         <div>
           <div class="viewport glass">
             <div class="tank" id="tank">
-              <canvas id="liveSoul" role="img" aria-label="Soul-image. Use the channel list to explain each part."></canvas>
+              <canvas id="liveSoul" role="img" aria-label="Soul image" aria-describedby="wordsKv"></canvas>
               <div class="probe" id="probe"></div>
               <div class="hud tl"><span class="void-chip" id="hudDate" hidden></span><span class="void-chip opt-s" id="hudDasha" hidden></span></div>
-              <div class="hud tr"><button class="void-chip" type="button" id="soulPause" aria-pressed="false">Pause</button></div>
+              <div class="hud tr"><button class="void-chip" type="button" id="soulPause" aria-pressed="false" aria-label="Pause animation">Pause</button></div>
               <div class="hud bl"><span class="void-chip" id="soulStage" hidden></span><span class="void-chip" id="hudSky" hidden></span></div>
               <div class="hud br"><span class="void-chip opt-s" id="hudFamiliar" hidden></span>
-                <button class="void-chip" type="button" id="soulArmillary" aria-pressed="false" aria-label="Armillary: see the whole sphere" title="See the whole sphere" disabled>Armillary</button></div>
+                <button class="void-chip" type="button" id="soulArmillary" aria-pressed="false" aria-label="Armillary: whole sphere" title="Show the whole armillary sphere" disabled>Armillary</button></div>
             </div>
           </div>
           <p class="small muted" id="soulMsg" role="status"></p>
           <div class="glass pad emergence live-hidden" id="emergence">
             <div><span class="caption">Emergence</span> <strong class="num" style="font-size:1.6rem" id="fidStage"></strong></div>
-            <div class="stages" id="stages" aria-hidden="true" style="margin-top:18px"></div>
+            <ol class="stages" id="stages" aria-label="Emergence stages" style="margin-top:18px"></ol>
             <p class="small muted" style="margin:14px 0 0" id="stageText"></p>
           </div>
         </div>
         <div class="stack">
-          <div class="glass pad explain live-hidden" id="explain">
-            <h2 style="margin-bottom:6px">Explain this</h2>
+          <div class="glass pad in-words live-hidden" id="inWords" role="region" aria-labelledby="h-words">
+            <h2 id="h-words" style="margin-bottom:8px">In words</h2>
+            <dl class="kv" id="wordsKv"></dl>
+          </div>
+          <div class="glass glass--card pad explain live-hidden" id="explain" role="region" aria-label="Explain this">
+            <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin-bottom:6px">Explain this</h2>
+              <button class="btn pearl small explain-close" type="button" id="explainClose">Done</button></div>
             <p class="small muted">Pick a channel, or tap the image.</p>
             <div class="channel-list" id="channelList"></div>
             <div id="explainBody" aria-live="polite"></div>

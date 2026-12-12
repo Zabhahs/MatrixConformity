@@ -118,14 +118,18 @@ html, body { margin: 0; }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 body {
   font: var(--t-body); color: var(--ink); min-height: 100vh; min-height: 100dvh;
+  overflow-x: hidden;
+}
+/* the sky: painted once on a fixed layer behind the page, not with background-attachment (ignored on iOS, repainted on every scroll frame elsewhere) */
+html { background: var(--bg-mid); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(1200px 520px at 78% -8%, rgba(255,255,255,.95), rgba(255,255,255,0) 60%),
     radial-gradient(800px 380px at 12% 108%, rgba(124,207,70,.40), rgba(124,207,70,0) 70%),
     linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
-  background-attachment: fixed;
-  overflow-x: hidden;
 }
-:root[data-theme="dark"] body {
+:root[data-theme="dark"] body::before {
   background:
     radial-gradient(1000px 500px at 80% -10%, rgba(54,208,200,.22), rgba(54,208,200,0) 60%),
     radial-gradient(800px 380px at 10% 110%, rgba(80,176,42,.22), rgba(80,176,42,0) 70%),
@@ -181,12 +185,18 @@ small, .small { font: var(--t-small); }
 .glass {
   position: relative; isolation: isolate;
   background: var(--glass-fill);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
   border: 1px solid var(--glass-border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-2), var(--inset-hi), 0 0 0 1px var(--glass-edge);
 }
+/* Frosted blur belongs to fixed chrome only (bar, tab bar, rail, practice bar, sheets, toast), where it has something moving
+   under it. A card in scrolling content (.glass--card, and every other .glass) keeps the same fill, border, shadow and
+   highlight without it: about 70 blurred layers on a long page cost far more than they show over the smooth sky. */
+.explain.glass.as-sheet, .topbar.glass, .tabbar.glass, .rail.glass, .dock.glass, .run-bar.glass, .sheet.glass, .toast.glass {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+.glass--card { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .glass::before { /* specular top highlight: a bright band across the upper third */
   content: ""; position: absolute; inset: 1px 1px auto 1px; height: min(64px, 45%);
   border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 40% 40% / calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 14px 14px;
@@ -493,11 +503,11 @@ table.data td.n { text-align: right; font-variant-numeric: tabular-nums; }
 .probe { position: absolute; z-index: 3; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
   border: 1.5px solid rgba(223,232,255,.9); box-shadow: 0 0 0 4px rgba(127,230,223,.25), 0 0 18px rgba(127,230,223,.6); display: none; }
 .emergence { margin-top: 12px; }
-.stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 8px; }
-.stages span { position: relative; padding: 8px 4px 6px; text-align: center; font: var(--t-micro); color: var(--ink-3); border-radius: var(--r-sm); background: rgba(255,255,255,.4); border: 1px solid var(--line); }
-:root[data-theme="dark"] .stages span { background: rgba(255,255,255,.04); }
-.stages span.on { color: #fff; background: var(--gloss-aqua); border-color: rgba(6,105,100,.5); text-shadow: 0 1px 1px rgba(0,60,60,.5); }
-.stages span.here::after { content: ""; position: absolute; left: var(--x, 50%); bottom: -9px; width: 0; height: 0; border: 6px solid transparent; border-bottom-color: var(--aqua-600); transform: translateX(-50%) rotate(180deg); top: -12px; }
+.stages { list-style: none; padding: 0; margin-left: 0; margin-right: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 8px; }
+.stages span, .stages li { position: relative; padding: 8px 4px 6px; text-align: center; font: var(--t-micro); color: var(--ink-3); border-radius: var(--r-sm); background: rgba(255,255,255,.4); border: 1px solid var(--line); }
+:root[data-theme="dark"] .stages span, :root[data-theme="dark"] .stages li { background: rgba(255,255,255,.04); }
+.stages span.on, .stages li.on { color: #fff; background: var(--gloss-aqua); border-color: rgba(6,105,100,.5); text-shadow: 0 1px 1px rgba(0,60,60,.5); }
+.stages span.here::after, .stages li.here::after { content: ""; position: absolute; left: var(--x, 50%); bottom: -9px; width: 0; height: 0; border: 6px solid transparent; border-bottom-color: var(--aqua-600); transform: translateX(-50%) rotate(180deg); top: -12px; }
 
 /* timeline scrubber */
 .scrubber { margin-top: var(--s-4); }
@@ -602,10 +612,20 @@ table.data td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .writeup-layout .toc { position: static; display: none; }
   .doc { padding: var(--s-5) var(--s-4); }
 }
+@media (max-width: 599px) {
+  h1 { font-weight: 400; }  /* 300 is thin on a small screen in daylight */
+  /* the explanation as a bottom sheet over the lower third of the tank: the tapped part stays in view, the page does not scroll */
+  .explain.as-sheet { position: fixed; left: max(8px, var(--sa-l)); right: max(8px, var(--sa-r)); bottom: calc(var(--tab-h) + var(--sa-b) + 8px);
+    z-index: 40; background: var(--glass-fill-solid); max-height: 34dvh; overflow-y: auto; margin: 0; padding: var(--s-4); border-radius: var(--r-xl); }
+  .explain.as-sheet .explain-close { display: inline-flex; }
+  .explain.as-sheet .channel-list { display: flex; overflow-x: auto; gap: 6px; scrollbar-width: none; }
+  .explain.as-sheet .channel-list button { width: auto; flex: none; white-space: nowrap; }
+}
 @media (max-width: 600px) {
   .topbar { margin: 8px 8px 0; gap: 8px; padding: 6px 8px 6px 12px; }
   .brand span { display: none; }
-  .clarity-pill .tube { width: 64px; }
+  .clarity-pill { min-width: 0; gap: 6px; padding-right: 10px; }
+  .clarity-pill .tube { width: 64px; flex: 0 1 64px; min-width: 16px; }
   .topbar .hide-s { display: none; }
   .grid.c4 { grid-template-columns: 1fr 1fr; gap: 12px; }
   .grid { gap: 14px; }
@@ -618,7 +638,7 @@ table.data td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .viewport { padding: 6px; }
   .viewport .tank { aspect-ratio: 4 / 5; }
   .stages { overflow-x: auto; grid-template-columns: repeat(6, minmax(64px, 1fr)); padding-top: 14px; }
-  .stages span { padding: 6px 2px; }
+  .stages span, .stages li { padding: 6px 2px; }
   .flow { grid-template-columns: 1fr; }
   .flow .arrow { display: none; }
   .bars .b { grid-template-columns: 1fr 1.2fr 40px; }
@@ -693,7 +713,19 @@ body[data-route="signin"] .has-tabbar .tabbar, body[data-route="run"] .has-tabba
   .has-tabbar .tab { min-height: var(--tap-lg); gap: 1px; padding: 2px; }
   .has-tabbar .tab-ico { width: 28px; height: 28px; }
 }
-@media (pointer: coarse) { .btn.small { min-height: var(--tap); } }
+@media (pointer: coarse) {
+  .btn.small { min-height: var(--tap); }
+  /* 44 px hit areas around chips and timeline bubbles that stay their drawn size */
+  .hud button.void-chip { position: relative; }
+  .hud button.void-chip::after { content: ""; position: absolute; inset: -7px -4px; }
+  .track-row { overflow: visible; }
+  .snap::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
+  /* ambient motion runs one cycle and stops; the tube fizz stays still */
+  .ambient .bubble { animation-iteration-count: 1; animation-fill-mode: forwards; }
+  .tube .bubbles { animation: none; }
+}
+/* a hidden page keeps no animation running (live.js sets the attribute on visibilitychange) */
+:root[data-page="hidden"] *, :root[data-page="hidden"] *::before, :root[data-page="hidden"] *::after { animation-play-state: paused !important; }
 .open-list { margin-bottom: var(--s-4); }
 .continue { width: 100%; justify-content: flex-start; min-height: var(--tap-lg); padding: 8px 22px; line-height: 1.25; text-align: left; flex-wrap: wrap; }
 .cont-count { font-weight: 400; }
