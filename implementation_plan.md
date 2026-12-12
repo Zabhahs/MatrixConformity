@@ -1242,6 +1242,16 @@ The full reasoning is in the sources: `exam-flow.md` §6, `progression.md` §8, 
 - **H8 Look and name.** *Recommend the original design of the companion paper §2.2, distinct from the
   series' figure and from the soul's `homunculus` form, with concept art for approval; he asks to be
   named at the end of the first week.*
+  **Direction from the owner, 2026-12-12 (eighth statement):** two reference images as the concept
+  (kept out of the repository; described here in words, as with the Eye-moon frames). A round glass
+  flask on a small black iron stand, among an alchemist's bench things (an hourglass, jars, a
+  mortar, papers). Inside it a being of black soot or smoke with no fixed body: at rest a small dark
+  ball low in the flask; roused, it swells to fill the glass and shows a face. The drawn reference
+  has stubby arms and hands pressed to the inside of the glass, and corked necks on the flask. The
+  mood is the point: a contained, watchful, mocking presence. This replaces the companion paper's
+  pale mandrake-root figure as the direction. His figure is drawn originally for this project in the
+  valheim-PS1 style: the face, eye, mouth and flask shape are our own design and are not copied from
+  the references. Concept art comes to the owner for approval before phase 15 builds him.
 
 ### Journal
 

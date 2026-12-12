@@ -119,3 +119,10 @@ Given after the loop council's papers and the architecture analysis were reporte
 On the reflection module, in reply to the point that a person might ask what an exercise is:
 
 > You would not answer anything, so its ok. its just another data collection point.
+
+## 2026-12-12 (eighth statement)
+
+Sent with two reference images (kept out of the repository; described in words in
+`implementation_plan.md`, decision H8):
+
+> concept for the dwarf in the flask.
