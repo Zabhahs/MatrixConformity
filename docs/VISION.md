@@ -249,3 +249,17 @@ Jyotish; the two rising feeds from SOI-R and Anima/Animus leave the coordinate, 
 alongside Borderline is expressed after the gather, in the insights):
 
 > l agree with your three recommendations on tiferet.
+
+## 2026-12-12 (eighteenth statement)
+
+On reading the rewritten `docs/design/axes.md` (every scale in plain English, grouped by topic):
+
+> What i want to know is why we have so many derived keys when we directly ask at least 250
+> questions.
+>
+> furthermore, these axes need to be polar scales; you again have grouped types of questions.
+>
+> you understand my requirement, right? a 3d visualization like a scatterplot supporting higher
+> dimensionality as measured.
+>
+> Generate a solution to this problem
