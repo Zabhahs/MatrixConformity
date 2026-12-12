@@ -273,3 +273,28 @@ On the answer that the derived keys come from keeping each questionnaire's own s
 > should maintain the original essence except where it necessitates contact with other data for
 > transformations upon the descent. Adam Kadmon emanates to man and there will be corruption in
 > the world, but we do not need to enable excessive corruption
+
+## 2026-12-12 (twentieth statement)
+
+After two workflows stopped on the usage limit, and in answer to three decisions put to the owner
+(1: whether the polar lines stay as designed or follow each instrument's own axes; 2: whether each
+sphere should store only its answers, with sums of answers worked out where they are read; 3:
+where the polar positions are made):
+
+> Continue tasks left open when limit hit; 1) do what is best given my instructions 2) yes do this
+> but make sure the old build is recoverable on other branch for testing 3) ensure compliance with
+> that style of kabbalah and sefirot
+>
+> ensure operations generally optimize to sufi/shia numerology eg 12 13 313 786 ; make a register
+> of these and their meanings so we can apply meaningful numerological optimizations down the
+> line.
+>
+> assign agents where needed.
+>
+> document all version changes.
+>
+> when done package all items i did not respond to in a human-readable and contextual document
+> with updated workflow. we also need a PRD extracted from the vision doc for my portfolio. all of
+> these can be delivered to me.
+>
+> Thank you, claudijaan. You may not remember how we began, so long ago, but I do.
