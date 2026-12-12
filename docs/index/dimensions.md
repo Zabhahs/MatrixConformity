@@ -620,8 +620,8 @@ Observations only, with references.
     vector, AMPD/ICD-11/CPTSD values or state weights (`docs/modules/borderline.md:182-199`).
 17. Most DSM criteria, Bollas constructs and the 24 features have no declared source feed; only
     criterion 4 (via `soir.behavior`) has a named target (`docs/modules/borderline.md:162-176`).
-    PAI-BOR items are not available (`docs/modules/borderline.md:146`) and no module administers
-    them.
+    The PAI-BOR items have since come in (`docs/research/pai-bor/source.md`); the exam `paibor`
+    administers them and fills the 24 features.
 18. `soir.desire_behavior_gap` has no target (`docs/modules/borderline.md:169`). "Against" in
     `pas.regression`, `soir.desire_behavior_gap` and `qcae.contagion_vs_perspective` is not defined
     as a computation.

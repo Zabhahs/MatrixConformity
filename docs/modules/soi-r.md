@@ -71,6 +71,29 @@ There is no natural cut-off for a categorization of individuals as 'restricted' 
 
 Norms for both versions are published as PDFs on the author's page.
 
+## Norms
+
+The author's norm tables for both versions are in `modules/soir/norms.json`, transcribed as
+published; files, URLs, dates and terms in `docs/research/soir-norms/source.md`.
+
+- **What they give.** Mean (M), SD, alpha and N per scale (Behavior, Attitude, Desire, global) and
+  sex (male, female), with Cohen's d of the sex difference. Means and SDs, not percentiles.
+- **Samples.** 9-point: 2,708 German-speaking participants of an online study on PSYTESTS.de,
+  aged 18-50, heterosexual and sexually experienced (Study 1 of Penke & Asendorpf, 2008); tables
+  for all subjects, by education and by age (18-20, 21-25, 26-30, 31-35, 36-40, >40). 5-point:
+  8,549 participants of the same site, no age range given; tables for all subjects, by sexual
+  orientation, and, for heterosexual participants, by education and by age (18-20 to 36-40, 41-45,
+  >45).
+- **Basis.** Item averages: the files do not say so, but every mean lies inside the item range and
+  Behavior means below 3 cannot be sums. This is the repository's basis. A score stored as a sum is
+  divided by its item count before it is read (`modules/soir/norms.py`, `to_item_mean`); the
+  5-point form is read against its own tables.
+- **Reading a score** (`norms.z`): `(item average - M) / SD` in the age table of the form taken,
+  for the subject's sex and age group. Proposed (`norms.json`, `use`): the age table of each file;
+  '>40' read as 41-50 (the 9-point sample's age range), '>45' with no upper end (none is stated).
+  No group applies below 18 or, on the 9-point form, above 50; nor to a sex other than male or
+  female. The insights rules SOIR-*-NORM read this (`docs/modules/insights.md` 11.4).
+
 ## Profile dimensions
 
 `soir.behavior`, `soir.attitude`, `soir.desire`, `soir.global`, `soir.desire_behavior_gap` (desire minus behavior, the Borderline feed)

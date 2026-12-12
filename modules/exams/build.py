@@ -7,6 +7,7 @@ Sources (nothing is written back to them):
   modules/instruments/pasq_key.json         PASQ option poles (Primitive) and the Basic level items
   modules/instruments/jungian.json          TMF, observer polarity, stage blocks, type modes
   modules/instruments/borderline_pas.json   the borderline-and-PAS draft blocks
+  (PAI-BOR: from the registry, which reads docs/research/pai-bor/source.md)
   docs/modules/pas.md                       the Wechsler entry form (subtests, test forms)
 
 Run from modules/:  python -m exams build          (writes defs/*.json)
@@ -181,6 +182,25 @@ def soir(reg):
                                     "note": "Responses carry _meta.form = \"5-point\" (consistency scales.scale_for)."}})
 
 
+PAIBOR_DOC = "docs/research/pai-bor/source.md"
+
+
+def paibor(reg):
+    """The 24 PAI-BOR items as the registry carries them from the Pittsburgh codebooks
+    (docs/research/pai-bor/source.md). profile_key: the feature each item scores."""
+    items = [_from_registry(ri, "paibor", n, "adopted", profile_key="borderline.features.%s" % ri["item"],
+                            construct=ri["label"])
+             for n, ri in enumerate(_registry_items(reg, "paibor"), 1)]
+    return _exam("paibor", "Personality Assessment Inventory - Borderline Features Scale (PAI-BOR)", "PAI-BOR",
+                 "borderline", "paibor", [PAIBOR_DOC, "docs/modules/borderline.md", REGISTRY],
+                 [_block("paibor", "PAI-BOR", items, 1, "adopted")], items, _formats_for(items),
+                 scoring_ref={"rule": PAIBOR_DOC + " section 5 (codebook scoring rows 29000-29004); features = "
+                                      "item / 3 after reversing the RS items (docs/modules/borderline-scorer.md section 3)",
+                              "status": "sourced"},
+                 order_basis="Codebook serial order 19400-19423 = items 1-24, checked label by label against the "
+                             "feature labels of docs/modules/borderline.md section 6 (source.md section 6).")
+
+
 def pasq(reg, key):
     by_no = {str(i["item"]): i for i in key["primitive"]["items"]}
     items = []
@@ -340,8 +360,10 @@ def anima_animus(reg, jg):
                  ["docs/modules/anima-animus.md", "docs/instruments/jungian.md", REGISTRY, JUNGIAN], blocks, items,
                  {k: fmts[k] for k in sorted({i["response_format"] for i in items})},
                  not_included=[{"instrument": "AACS (registry exam aacs)",
-                                "reason": "item wordings not in the repository; the TMF block is the polarity scale "
-                                          "drafted in its place (docs/instruments/jungian.md section 1)"}])
+                                "reason": "the article describes the six items but does not print their wordings or "
+                                          "the numbers on the 11 points; the TMF block is the polarity scale "
+                                          "drafted in its place (docs/instruments/jungian.md section 1); project "
+                                          "wordings proposed in docs/research/aacs/proposed-form.md, awaiting the owner"}])
 
 
 def type_modes(jg):
@@ -386,7 +408,7 @@ def borderline_pas(bp):
 def build_all():
     reg, key, jg, bp = _load(REGISTRY), _load(PASQ_KEY), _load(JUNGIAN), _load(BORDERLINE_PAS)
     return [qcae(reg), raadsr(reg), soir(reg), pasq(reg, key), pasqb(key), pas_wechsler(),
-            anima_animus(reg, jg), type_modes(jg), borderline_pas(bp)]
+            anima_animus(reg, jg), type_modes(jg), borderline_pas(bp), paibor(reg)]
 
 
 def dumps(d):

@@ -84,6 +84,9 @@ The exam form of `modules/consistency` (exam → item → answer, with `_at` and
 read: exam `anima_animus` gives the inputs, exam `aacs` items 1–6 are `tmf_1`…`tmf_6` (the
 one-to-one mapping of jungian.md 1.2), an exam whose items are all `aa_pol_obs_*` is one
 observer (`_meta.observer_id`), and any other exam's items are self-form items by id.
+The consistency registry keeps the AACS article's item contents beside these slots
+(`aacs_article`), not in them, so this mapping is unchanged; what fills the slots is open
+(`docs/instruments/jungian.md` 1.6).
 
 Fixtures: `modules/anima_animus/tests/fixtures/straight_man.json` (native form, synthetic),
 `exam_form.json` (exam form, synthetic).

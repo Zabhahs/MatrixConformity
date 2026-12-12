@@ -296,7 +296,8 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
    `raadsr.scorer.score` (on the check result), `soir.observe.build`, `pas.observe.score`
    (Wechsler, and PASQ Primitive and Basic in one input), `anima_animus.scorer.score` (routing,
    TMF, stages, type modes), then `borderline.scorer.score` on the `dcs`, `icd11bp` and `bollas`
-   answers with the profile snapshot as its feeds. The Babylonian reading, and Jyotish when the
+   answers and the `paibor` exam's answers (or the account's latest earlier PAI-BOR take) with the
+   profile snapshot as its feeds. The Babylonian reading, and Jyotish when the
    time and place are known, run at birth-data time (§4).
 3. Each output is appended to the profile store with observation id `<module>-<session>`; the
    store counts retakes. One scorer's error does not stop the others (`not_scored` in the reply).

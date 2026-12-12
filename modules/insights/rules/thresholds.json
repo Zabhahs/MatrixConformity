@@ -160,12 +160,12 @@
   "status": "proposed"
  },
  "soir_norm": {
-  "value": null,
-  "kind": "undefined",
-  "meaning": "an SOI-R facet compared with the published norms",
-  "defined_by": "SOI-R: the published norms (Penke's norm tables, PDFs on the author's page) are not reproduced in the repository; aggregation is ruled (average, 9-point)",
+  "value": 1.0,
+  "kind": "proposed",
+  "meaning": "an SOI-R facet or the global score at least one SD above the published mean (M) for the subject's sex and age group on the form taken: soir_norm_z = (item average - M) / SD",
+  "basis": "modules/soir/norms.json (Penke's norm tables, larspenke.eu, transcribed as published; docs/research/soir-norms/source.md); docs/modules/soi-r.md Norms; the tables give M and SD, not percentiles, and the author names no cut-off, so one SD is chosen; set 2026-12-12 (proposed; the owner may change it)",
   "ref": "docs/index/dimensions.md section 6 item 27",
-  "basis": "docs/modules/soi-r.md, Interpretation"
+  "status": "proposed"
  },
  "qcae_pt_instability": {
   "value": 3,

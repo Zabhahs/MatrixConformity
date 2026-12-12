@@ -63,7 +63,7 @@ class TestEvaluate(unittest.TestCase):
 
     def test_null_threshold_raises_undefined(self):
         with self.assertRaises(expr.Undefined):
-            ev("soir.global >= T.soir_norm", snap({"soir.global": 5}))
+            ev("T.pas_indirect", snap({}))
 
     def test_short_circuit_skips_missing(self):
         s = snap({"qcae.total": 50})

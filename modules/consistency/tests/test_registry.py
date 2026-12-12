@@ -58,10 +58,50 @@ class ItemRegistry(unittest.TestCase):
                          [7, 12, 14, 19, 20, 24])
 
     def test_missing_text_instruments(self):
-        self.assertTrue(all(it["text"] is None for it in ITEMS["items"] if it["exam"] in ("aacs", "paibor")))
+        self.assertTrue(all(it["text"] is None for it in ITEMS["items"] if it["exam"] == "aacs"))
         names = " ".join(i["instrument"] for i in ITEMS["instruments_without_items"])
         for n in ("SL-TDI", "stage item bank", "PASQ basic level"):
             self.assertIn(n, names)
+
+    def test_aacs_from_the_article(self):
+        """docs/research/aacs/paper.md: item contents as the article describes them and the Table 1
+        loadings, kept beside the aacs slots (which the scorer reads as tmf_1..6), not in them."""
+        art = ITEMS["aacs_article"]
+        path, ln = art["source"].rsplit(":", 1)
+        with open(os.path.join(extract.ROOT, path), encoding="utf-8") as f:
+            lines = f.read().splitlines()
+        para = squash(" ".join(l.lstrip("> ") for l in lines[int(ln) - 1:int(ln) + 7]))
+        for it in art["items"]:
+            self.assertIn(it["content"], para, it["item"])
+        self.assertIsNone(art["continuum"]["numeric_range"])
+        self.assertIsNone(art["continuum"]["low_end"])
+        self.assertEqual({it["variable"]: it["factor_loading"] for it in art["items"]},
+                         {"R_P": .961, "P_P": .963, "PLOOK.S": .967, "PFEELS": .974, "PDOES": .961,
+                          "PINTERES": .687})
+        self.assertEqual([it["variable_match"].startswith("certain") for it in art["items"]],
+                         [False, False, True, True, True, True])
+        slots = [it for it in ITEMS["items"] if it["exam"] == "aacs"]
+        self.assertEqual([it["scorer_reads_as"] for it in slots], [f"tmf_{n}" for n in range(1, 7)])
+        self.assertTrue(all("content" not in it for it in slots))
+
+    def test_paibor_from_the_codebooks(self):
+        """docs/research/pai-bor/source.md section 5: 24 wordings, serials 19400-19423, six items per subscale."""
+        pai = [it for it in ITEMS["items"] if it["exam"] == "paibor"]
+        self.assertEqual([it["item"] for it in pai], [str(n) for n in range(1, 25)])
+        self.assertTrue(all(it["text"] and it["text_kind"] == "item wording" for it in pai))
+        self.assertTrue(all(it["source"].startswith("docs/research/pai-bor/source.md:") for it in pai))
+        self.assertEqual([it["origin"]["serial"] for it in pai], [str(19399 + n) for n in range(1, 25)])
+        subs = {}
+        for it in pai:
+            subs.setdefault(it["scoring"]["subscale"], []).append(int(it["item"]))
+        self.assertEqual(subs, {"Affective Instability": [1, 4, 7, 10, 14, 18],
+                                "Identity Problems": [2, 5, 8, 11, 15, 19],
+                                "Negative Relationships": [3, 6, 9, 12, 16, 20],
+                                "Self-harm": [13, 17, 21, 22, 23, 24]})
+        self.assertEqual(pai[23]["text"], "I\u2019m carefully about how I spend my money.")  # as printed
+        self.assertEqual(pai[0]["label"], "Sudden mood shifts")
+        self.assertEqual(pai[0]["response_scale"]["anchors"][0], [0, "False, Not at all true"])
+        self.assertTrue(ITEMS["exams"]["paibor"]["administered"])
 
 
 class OverlapRegistry(unittest.TestCase):
@@ -123,13 +163,13 @@ class OverlapRegistry(unittest.TestCase):
     def test_levels(self):
         reg = registry()
         self.assertEqual(reg.level(reg.by_id["qcae7-raadsr68"]), "wording")
-        self.assertEqual(reg.level(reg.by_id["paibor1-7"]), "construct")
+        self.assertEqual(reg.level(reg.by_id["paibor1-7"]), "wording")
         self.assertEqual(reg.level(reg.by_id["anima_presentation-aacs_self"]), "construct")
         self.assertEqual(reg.level(reg.by_id["qcae_cognitive-raadsr_social_relatedness"]), "scale")
 
     def test_not_comparable(self):
         reg = registry()
-        self.assertIn("not administered", reg.not_comparable_reason(reg.by_id["paibor13-21"]))
+        self.assertIsNone(reg.not_comparable_reason(reg.by_id["paibor13-21"]))
         self.assertIsNotNone(reg.not_comparable_reason(reg.by_id["anima_presentation-aacs_self"]))
         self.assertIsNone(reg.not_comparable_reason(reg.by_id["qcae7-raadsr68"]))
 

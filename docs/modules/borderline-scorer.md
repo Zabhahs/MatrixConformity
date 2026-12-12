@@ -48,7 +48,7 @@ Python: `from borderline import score, merge_into_snapshot`.
 | `pid5bf` | 25 items 0-3 | AMPD Criterion B |
 | `pds_icd11` | `{"score", "min", "max"}` as its authors score it | `icd11.severity` = (score − min) / (max − min) |
 | `itq` | `{"P1".."P9", "C1".."C9": 0-4}` | CPTSD axes, `states.ptsd`, `states.cptsd` |
-| `paibor` | `{"items": 24 scores 0-3, "reverse_applied": true, "total"?}` | The 24 features, externally scored |
+| `paibor` | `{"items": 24 scores 0-3 (list, or `{"1": ...}`), "reverse_applied": true, "total"?}` | The 24 features, the total and the four subscales. In the app the `paibor` exam fills it (raw answers, `reverse_applied` false) |
 | `gad7`, `phq9`, `desb`, `bpni` | items, or `{"total"}`, or `{"score", "min", "max"}` | `states.anxiety`, `.depressive`, `.dissociative`, `.narcissistic` |
 | `observed_at`, `retake_count` | | Observation metadata |
 
@@ -78,7 +78,9 @@ All results are 0-1, higher = more of the construct.
 | CPTSD affect, self-concept, relationships | ITQ (C1 + C2) / 8, (C3 + C4) / 8, (C5 + C6) / 8 | ITQ labels recalled |
 | CPTSD ptsd, impairment | sum P1-P6 / 24; mean of P7-P9 and C7-C9 / 4. ITQ diagnostic reading (item endorsed at ≥ 2) in `extra.cptsd` | recalled |
 | Bollas constructs | reverse `bollas.2`, `.14` (6 − x); (mean of the two items − 1) / 4; total = mean of nine | instruments doc §2.5 |
-| Features 1-24 | PAI-BOR score / 3 (RS items reversed if `reverse_applied` is false) | |
+| Features 1-24 | PAI-BOR score / 3 (RS items 7, 12, 14, 19, 20, 24 reversed as 3 − x if `reverse_applied` is false) | items, RS marks: `docs/research/pai-bor/source.md` |
+| `borderline.paibor.total` | sum of the 24 scores after reversal (0-72), when all 24 are answered or a total is given; also sets the centrality group (≥ 38 high) | codebook row 29004; 38 from Southward & Cheavens |
+| `borderline.paibor.affective_instability`, `.identity_problems`, `.negative_relationships`, `.self_harm` | sum of each subscale's six scores after reversal (0-18), when all six are answered: 1, 4, 7, 10, 14, 18; 2, 5, 8, 11, 15, 19; 3, 6, 9, 12, 16, 20; 13, 17, 21, 22, 23, 24 | codebook rows 29000-29003 |
 | Features without PAI-BOR | only the overlap groups of the instruments doc §6.3: 1 and 4 ← `dcs.6a`; 5 ← `dcs.7a`, `.7b`, `bollas.9`; 10 ← `dcs.8a`, `.8b`. Source recorded in `extra.features.source` | proposed |
 | Core deficits | means of the features grouped: emotion dysregulation 1, 4, 7, 10, 13, 14, 17, 18, 21-24; interpersonal 3, 6, 8, 9, 12, 15, 16, 20 (plus sexual avoidance, then × (1 − 0.25 · autistic overlap)); self-identity 2, 5, 11, 19. In `extra.core_deficits` | grouping proposed |
 | States | GAD-7 /21, PHQ-9 /27, DES-B mean /4, B-PNI mean /5, ITQ for ptsd and cptsd ((P1-P6 + C1-C6) / 48), autistic overlap from RAADS-R (§4) | scale maxima recalled |
@@ -151,6 +153,15 @@ Default names are the proposals of `docs/visualizer/clarity-and-scene.md` §4.3.
 `.affect_dysregulation`, `.negative_self_concept`, `.disturbed_relationships`, `.impairment`;
 the nine Bollas slugs and `bollas.total`; the seven AMPD axes and seven states as in §4.3.
 
+`borderline.paibor.total` and the four `borderline.paibor.<subscale>` keys are raw sums in the
+instrument's units. Like counts, they are not mapped when the coordinate's range is not 0-1. The
+profile schema and the store's axis registry admit them.
+
+In the app, finishing a session with the `paibor` exam scores the borderline module
+(`server/examrunner/pipeline.py`, `paibor_answers`). A later automatic re-score reads the
+account's latest earlier PAI-BOR take when the session has none, so the features stay. The results
+go to the profile and the export, as for the other instruments; the runner never shows a score.
+
 A key goes in `values` when the profile schema accepts it; otherwise it goes in
 `extra.keys_outside_schema`, under the same name. Today that is `borderline.icd11.pattern.*`
 (the schema allows no dot below `icd11`), `borderline.sexual_avoidance` and
@@ -170,7 +181,7 @@ app does with it is for the exam runner. The answers are scored into `dsm.5` as 
 `extra` carries what is not a profile key: the formula and its coverage, every component, the
 feed signals, the DSM count threshold and the dcs-only criterion values, the MSI-BPD count, the
 ICD-11 descriptors and count, the ITQ diagnostic reading, PID-5-BF domains, Bollas total, feature
-sources and labels, the centrality group, the PAI-BOR total, core deficits, the flags, and the
+sources and labels, the centrality group, the PAI-BOR total and subscales, core deficits, the flags, and the
 rulings file read.
 
 ## 9. Open points for the owner

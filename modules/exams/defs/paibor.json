@@ -1,0 +1,550 @@
+{
+ "format": "exam-definition/1",
+ "id": "paibor",
+ "title": "Personality Assessment Inventory - Borderline Features Scale (PAI-BOR)",
+ "short_title": "PAI-BOR",
+ "module": "borderline",
+ "registry_exam": "paibor",
+ "status": "adopted",
+ "sources": [
+  "docs/research/pai-bor/source.md",
+  "docs/modules/borderline.md",
+  "modules/consistency/registry/items.json"
+ ],
+ "generated_by": "python -m exams build (modules/exams/build.py)",
+ "scoring_ref": {
+  "rule": "docs/research/pai-bor/source.md section 5 (codebook scoring rows 29000-29004); features = item / 3 after reversing the RS items (docs/modules/borderline-scorer.md section 3)",
+  "status": "sourced"
+ },
+ "order_basis": "Codebook serial order 19400-19423 = items 1-24, checked label by label against the feature labels of docs/modules/borderline.md section 6 (source.md section 6).",
+ "kind": "questionnaire",
+ "instructions": null,
+ "ask_once": {
+  "planner": "modules/consistency/plan.py",
+  "registry_exam": "paibor",
+  "note": "Ask-once suppression, merged wordings and split responses come from the consistency planner at run time (exams.sequence.administration); they are not copied into this file."
+ },
+ "response_formats": {
+  "paibor4": {
+   "consistency_scale": "paibor4",
+   "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+   "values_in_repo": true,
+   "type": "likert",
+   "points": 4,
+   "min": 0,
+   "max": 3,
+   "options": [
+    {
+     "value": 0,
+     "label": "False, Not at all true"
+    },
+    {
+     "value": 1,
+     "label": "Slightly true"
+    },
+    {
+     "value": 2,
+     "label": "Mainly true"
+    },
+    {
+     "value": 3,
+     "label": "Very true"
+    }
+   ]
+  }
+ },
+ "blocks": [
+  {
+   "id": "paibor",
+   "title": "PAI-BOR",
+   "order": 1,
+   "respondent": "subject",
+   "status": "adopted",
+   "instructions": null,
+   "items": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "1",
+   "block": "paibor",
+   "order": 1,
+   "text": "My mood can shift quite suddenly.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "1"
+   },
+   "source": "docs/research/pai-bor/source.md:104",
+   "subscale": "Affective Instability",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.1",
+   "construct": "Sudden mood shifts"
+  },
+  {
+   "id": "2",
+   "block": "paibor",
+   "order": 2,
+   "text": "My attitude about myself changes a lot.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "2"
+   },
+   "source": "docs/research/pai-bor/source.md:105",
+   "subscale": "Identity Problems",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.2",
+   "construct": "Attitude about self changes"
+  },
+  {
+   "id": "3",
+   "block": "paibor",
+   "order": 3,
+   "text": "My relationships have been stormy.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "3"
+   },
+   "source": "docs/research/pai-bor/source.md:106",
+   "subscale": "Negative Relationships",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.3",
+   "construct": "Stormy relationships"
+  },
+  {
+   "id": "4",
+   "block": "paibor",
+   "order": 4,
+   "text": "My moods get quite intense.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "4"
+   },
+   "source": "docs/research/pai-bor/source.md:107",
+   "subscale": "Affective Instability",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.4",
+   "construct": "Intense moods"
+  },
+  {
+   "id": "5",
+   "block": "paibor",
+   "order": 5,
+   "text": "Sometimes I feel terribly empty inside.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "5"
+   },
+   "source": "docs/research/pai-bor/source.md:108",
+   "subscale": "Identity Problems",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.5",
+   "construct": "Chronic emptiness"
+  },
+  {
+   "id": "6",
+   "block": "paibor",
+   "order": 6,
+   "text": "I want to let certain people know how much they’ve hurt me.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "6"
+   },
+   "source": "docs/research/pai-bor/source.md:109",
+   "subscale": "Negative Relationships",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.6",
+   "construct": "Let people know they've hurt me"
+  },
+  {
+   "id": "7",
+   "block": "paibor",
+   "order": 7,
+   "text": "My mood is very steady.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "7"
+   },
+   "source": "docs/research/pai-bor/source.md:110",
+   "subscale": "Affective Instability",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.7",
+   "construct": "Steady mood"
+  },
+  {
+   "id": "8",
+   "block": "paibor",
+   "order": 8,
+   "text": "I worry a lot about other people leaving me.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "8"
+   },
+   "source": "docs/research/pai-bor/source.md:111",
+   "subscale": "Identity Problems",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.8",
+   "construct": "Worry about people leaving"
+  },
+  {
+   "id": "9",
+   "block": "paibor",
+   "order": 9,
+   "text": "People once close to me have let me down.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "9"
+   },
+   "source": "docs/research/pai-bor/source.md:112",
+   "subscale": "Negative Relationships",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.9",
+   "construct": "People let me down"
+  },
+  {
+   "id": "10",
+   "block": "paibor",
+   "order": 10,
+   "text": "I have little control over my anger.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "10"
+   },
+   "source": "docs/research/pai-bor/source.md:113",
+   "subscale": "Affective Instability",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.10",
+   "construct": "Little control over anger"
+  },
+  {
+   "id": "11",
+   "block": "paibor",
+   "order": 11,
+   "text": "I often wonder what I should do with my life.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "11"
+   },
+   "source": "docs/research/pai-bor/source.md:114",
+   "subscale": "Identity Problems",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.11",
+   "construct": "Wonder about life"
+  },
+  {
+   "id": "12",
+   "block": "paibor",
+   "order": 12,
+   "text": "I rarely feel very lonely.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "12"
+   },
+   "source": "docs/research/pai-bor/source.md:115",
+   "subscale": "Negative Relationships",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.12",
+   "construct": "Rarely lonely"
+  },
+  {
+   "id": "13",
+   "block": "paibor",
+   "order": 13,
+   "text": "I sometimes do things so impulsively that I get into trouble.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "13"
+   },
+   "source": "docs/research/pai-bor/source.md:116",
+   "subscale": "Self-harm",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.13",
+   "construct": "Do things impulsively"
+  },
+  {
+   "id": "14",
+   "block": "paibor",
+   "order": 14,
+   "text": "I’ve always been a pretty happy person.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "14"
+   },
+   "source": "docs/research/pai-bor/source.md:117",
+   "subscale": "Affective Instability",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.14",
+   "construct": "Happy person"
+  },
+  {
+   "id": "15",
+   "block": "paibor",
+   "order": 15,
+   "text": "I can’t handle separation from those close to me very well.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "15"
+   },
+   "source": "docs/research/pai-bor/source.md:118",
+   "subscale": "Identity Problems",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.15",
+   "construct": "Can't handle separation"
+  },
+  {
+   "id": "16",
+   "block": "paibor",
+   "order": 16,
+   "text": "I’ve made some real mistakes in the people I’ve picked as friends.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "16"
+   },
+   "source": "docs/research/pai-bor/source.md:119",
+   "subscale": "Negative Relationships",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.16",
+   "construct": "Mistakes in picking friends"
+  },
+  {
+   "id": "17",
+   "block": "paibor",
+   "order": 17,
+   "text": "When I’m upset, I typically do something to hurt myself.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "17"
+   },
+   "source": "docs/research/pai-bor/source.md:120",
+   "subscale": "Self-harm",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.17",
+   "construct": "Hurt self when upset"
+  },
+  {
+   "id": "18",
+   "block": "paibor",
+   "order": 18,
+   "text": "I’ve had times when I was so mad I couldn’t do enough to express all my anger.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "18"
+   },
+   "source": "docs/research/pai-bor/source.md:121",
+   "subscale": "Affective Instability",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.18",
+   "construct": "Can't express all of anger"
+  },
+  {
+   "id": "19",
+   "block": "paibor",
+   "order": 19,
+   "text": "I don’t get bored very easily.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "19"
+   },
+   "source": "docs/research/pai-bor/source.md:122",
+   "subscale": "Identity Problems",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.19",
+   "construct": "Don't get bored"
+  },
+  {
+   "id": "20",
+   "block": "paibor",
+   "order": 20,
+   "text": "Once someone is my friend, we stay friends.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "20"
+   },
+   "source": "docs/research/pai-bor/source.md:123",
+   "subscale": "Negative Relationships",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.20",
+   "construct": "Stay friends with people"
+  },
+  {
+   "id": "21",
+   "block": "paibor",
+   "order": 21,
+   "text": "I’m too impulsive for my own good.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "21"
+   },
+   "source": "docs/research/pai-bor/source.md:124",
+   "subscale": "Self-harm",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.21",
+   "construct": "Too impulsive"
+  },
+  {
+   "id": "22",
+   "block": "paibor",
+   "order": 22,
+   "text": "I spend money too easily.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "22"
+   },
+   "source": "docs/research/pai-bor/source.md:125",
+   "subscale": "Self-harm",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.22",
+   "construct": "Spend money easily"
+  },
+  {
+   "id": "23",
+   "block": "paibor",
+   "order": 23,
+   "text": "I’m a reckless person.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": false,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "23"
+   },
+   "source": "docs/research/pai-bor/source.md:126",
+   "subscale": "Self-harm",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.23",
+   "construct": "Reckless person"
+  },
+  {
+   "id": "24",
+   "block": "paibor",
+   "order": 24,
+   "text": "I’m carefully about how I spend my money.",
+   "text_kind": "item wording",
+   "response_format": "paibor4",
+   "reverse_keyed": true,
+   "status": "adopted",
+   "registry": {
+    "exam": "paibor",
+    "item": "24"
+   },
+   "source": "docs/research/pai-bor/source.md:127",
+   "subscale": "Self-harm",
+   "time_frame": "none stated in the source",
+   "profile_key": "borderline.features.24",
+   "construct": "Careful about money"
+  }
+ ]
+}

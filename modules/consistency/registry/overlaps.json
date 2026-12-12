@@ -4700,7 +4700,7 @@
    ],
    "comparator": "scale",
    "status": "proposed",
-   "basis": "presentation (1 very masculine ... 7 very feminine) and the AACS self-rating both place the subject on the masculine-feminine continuum (anima-animus.md lines 119-131). AACS item wordings, anchors and sign convention are not in the repository, so the direction is unset and the group is not compared until they are added.",
+   "basis": "presentation (1 very masculine ... 7 very feminine) and the AACS self-rating both place the subject on the masculine-feminine continuum (anima-animus.md section 2). The article (Chow & Jeffery 2018, docs/research/aacs/paper.md) gives the six item contents, the ends (extremely masculine, extremely feminine) and centre (equally masculine and feminine) of the 11-point continuum and the loadings, but not the verbatim wordings, the numbers on the 11 points or which end is low, so the direction is unset and the group is not compared until the aacs slots have wording, numbered points and a confirmed direction (docs/instruments/jungian.md 1.6). The anima_animus scorer reads the slots as tmf_1..tmf_6.",
    "decision": "ask_both",
    "canonical": 0,
    "direction_confirmed": false,

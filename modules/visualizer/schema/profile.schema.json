@@ -1236,6 +1236,10 @@
                   "type": "number",
                   "description": "Southward & Cheavens feature 1-24, numbered as in the module document. Range open."
                 },
+                "^borderline\\.paibor\\.(total|affective_instability|identity_problems|negative_relationships|self_harm)$": {
+                  "type": "number",
+                  "description": "PAI-BOR raw sums after reversing the RS items: total 0-72, subscales 0-18 (docs/research/pai-bor/source.md section 5)."
+                },
                 "^borderline\\.feeds\\.(pas\\.contact|pas\\.compensation|pas\\.digit_symbol|pas\\.regression|soir\\.behavior|soir\\.desire_behavior_gap|raadsr\\.social_relatedness|raadsr\\.sensory_motor|qcae\\.contagion_vs_perspective|anima_animus\\.projection|anima_animus\\.stage|jyotish\\.dasha|jyotish\\.sade_sati)\\.state$": {
                   "enum": [
                     "on",

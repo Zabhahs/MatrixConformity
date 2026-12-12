@@ -407,7 +407,7 @@ From [`TODO.md`](../TODO.md), where each line points to its detail.
   Jyotish frame as profile keys.
 - **Module values still missing:** SOI-R norms, PAS indirect assessment, journal and chat content
   analysis (the Hod analyser); instruments the runner does not administer (LPFS-BF, PID-5-BF, ITQ,
-  PAI-BOR, the state screeners).
+  the state screeners).
 - **GitHub:** Pages is off until switched on in the repository settings; `pages.yml` runs on
   `workflow_dispatch`. The renderer's headless check is not a CI step.
 

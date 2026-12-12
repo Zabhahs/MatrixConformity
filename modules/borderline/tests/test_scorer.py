@@ -128,6 +128,44 @@ class TestFeatures(unittest.TestCase):
         self.assertEqual(mod["values"]["borderline.features.12"], 0.0)
         self.assertEqual(mod["values"]["borderline.features.13"], 1.0)
 
+    def test_paibor_exam_answers_give_all_24_features(self):
+        """A full synthetic take of the paibor exam (raw 0-3, RS items as answered): every feature, reversal
+        of the RS items, the total, the subscales and the centrality-weighted features term."""
+        exam = load(os.path.join(MODULES, "exams", "defs", "paibor.json"))
+        rs = {int(it["id"]) for it in exam["items"] if it["reverse_keyed"]}
+        self.assertEqual(rs, {7, 12, 14, 19, 20, 24})
+        raw = {it["id"]: (int(it["id"]) % 4) for it in exam["items"]}  # 1, 2, 3, 0, 1, ...
+        a = load(ANSWERS)
+        a["paibor"] = {"items": raw, "reverse_applied": False}
+        mod = run(a, {}, rulings_path=COUNCIL)
+        k = allkeys(mod)
+        scored = {n: (3 - raw[str(n)] if n in rs else raw[str(n)]) for n in range(1, 25)}
+        for n in range(1, 25):
+            self.assertAlmostEqual(k["borderline.features.%d" % n], scored[n] / 3, places=4, msg=n)
+            self.assertEqual(mod["extra"]["features"]["source"][str(n)], "paibor")
+        total = sum(scored.values())
+        self.assertEqual(k["borderline.paibor.total"], total)
+        self.assertEqual(mod["extra"]["features"]["paibor_total"], total)
+        subs = {"affective_instability": [1, 4, 7, 10, 14, 18], "identity_problems": [2, 5, 8, 11, 15, 19],
+                "negative_relationships": [3, 6, 9, 12, 16, 20], "self_harm": [13, 17, 21, 22, 23, 24]}
+        for name, idx in subs.items():
+            self.assertEqual(k["borderline.paibor.%s" % name], sum(scored[i] for i in idx), name)
+        self.assertEqual(sum(k["borderline.paibor.%s" % s] for s in subs), total)
+        self.assertEqual(mod["extra"]["features"]["centrality_group"], "high" if total >= 38 else "low")
+        central = {1, 4, 5, 12, 14, 21, 23}
+        want = sum((2.0 if n in central else 1.0) * scored[n] / 3 for n in scored) / (24 + len(central))
+        self.assertAlmostEqual(mod["extra"]["components"]["features_weighted_paibor"], want, places=4)
+        self.assertIn("features_weighted_paibor", mod["extra"]["formula"]["used"])
+        self.assertIn("borderline.paibor.total", mod["values"])  # the profile schema admits it
+
+    def test_paibor_partial_take(self):
+        a = load(ANSWERS)
+        a["paibor"] = {"items": {"1": 3, "4": 2, "7": 0, "10": 1, "14": 0, "18": 2}, "reverse_applied": False}
+        k = allkeys(run(a, {}))
+        self.assertEqual(k["borderline.paibor.affective_instability"], 3 + 2 + 3 + 1 + 3 + 2)
+        self.assertNotIn("borderline.paibor.total", k)
+        self.assertNotIn("borderline.paibor.self_harm", k)
+
     def test_council_features_component_needs_paibor(self):
         mod = run(rulings_path=COUNCIL)
         self.assertIsNone(mod["extra"]["components"]["features_weighted_paibor"])

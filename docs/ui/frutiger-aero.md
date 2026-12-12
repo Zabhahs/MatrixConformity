@@ -442,7 +442,7 @@ when, how clear the module is in the image (a word), when a retake next counts i
 percentage; the nav shows how many exams are open.
 
 **Not yet available.** Instruments named in the documents whose items are not in the repository:
-AACS (wordings not in hand), PAI-BOR (not administered), SL-TDI (item set not in hand), the stage item bank,
+AACS (the article describes the items but does not print them; project wordings proposed, awaiting the owner), SL-TDI (item set not in hand), the stage item bank,
 PASQ basic and contact levels. They are listed, not hidden, so the profile's empty axes have a
 visible reason.
 
@@ -471,7 +471,7 @@ question, so a screen reader reads it first.
 | PASQ | (a) or (b), each a full sentence | two options |
 | Anima / Animus | sex at birth, sex now, gender identity, orientation (choices); presentation 1 very masculine … 7 very feminine (slider); preferred partner presentation, shown only for homosexual or bisexual orientation | a form, with the routing steps shown live beside it |
 | PAS | ten weighted subtest scores and the test form | a form that reads each subtest on the chart as you type and shows the PAS shape in letters and words (prefilled with PASF worked Case 1, shape EccFucAcc); the Normal Level and deviations are computed but not shown |
-| AACS | 11 points | slider, when the wordings are in hand |
+| AACS | 11 points, ends extremely masculine and extremely feminine, centre equally masculine and feminine | slider, if the owner adopts the proposed AACS-form block (`docs/research/aacs/proposed-form.md`) |
 
 **Asked once.** For an overlap whose decision is `ask_once` (`docs/modules/consistency.md`
 sections 3.4 and 6), the suppressed item still appears in sequence as an **already answered**
@@ -718,8 +718,8 @@ would read as settled.
   prototype's quoted-word, active-day and inferred-date counts are illustrative.
 - **Overlap decisions**: every overlap in the registry is `undecided`; the prototype treats
   QCAE 7 / RAADS-R 68 as `ask_once` and the rest as `ask_both` to show both behaviours.
-- **Missing instruments**: AACS wordings and sign convention, SL-TDI, the anima/animus stage item
-  bank, PAI-BOR wordings, PASQ basic and contact levels, and the PASQ scoring key.
+- **Missing instruments**: AACS verbatim wordings and point numbers (project wordings proposed), SL-TDI, the anima/animus stage item
+  bank, PASQ basic and contact levels, and the PASQ scoring key.
 - **Snapshot history**: only the latest total (0.755) and the Jyotish-only total (0.089) are
   worked in the documents; the totals at earlier snapshots on the scrubber (and so the stage
   shown for each, and the "up from shake off" change) are placeholders.

@@ -6,7 +6,79 @@ Search for the item content of the Anima-Animus Continuum Scale (AACS): Chow, P.
 
 Date of search: 2026-12-12.
 
-## Result
+## Found: the article's text (owner-supplied, 2026-12-12)
+
+The owner supplied the article's text on 2026-12-12, copied from its page on The Free Library
+(Gale record A531709944). The passages below are quoted exactly from the owner's excerpts; the
+rest of the article (introduction, discussion, references) is not reproduced here.
+
+**Authors and affiliations, as printed:** Peter Chow, Nipissing University; **Mikayla Jeffery,
+University of Western Ontario**. This corrects the guess further down that she was a Nipissing
+student.
+
+**Instrument paragraph (Method), complete:**
+
+> The Anima-Animus Continuum Scale: A 6-item, 11-point survey scale was constructed to measure the
+> participant's rating of another individual referred to as P, who was defined as someone whom the
+> participant was extremely close to, such as a spouse, partner, family member, roommate, or close
+> friend, and that they had known each other for at least three years. The participant was asked to
+> place P along this 11-point continuum based on six items: where they thought P should be, where they
+> thought P would place themself, how P looks, how P feels, what P does, and what P's interests are.
+> The continuum varied from extremely masculine to equally masculine and feminine in the center, to
+> extremely feminine.
+
+**Sample (Subjects), in short:** 301 took part; 245 remained after multivariate outliers were
+removed (99 from Nipissing University's Research Participation System, 146 from social media).
+Raters: mean age 23.70 (SD 9.807), 217 female, 28 male. P: mean age 28.36 (SD 13.266), 155
+female, 90 male.
+
+**Reliability and structure (Results, first paragraph):**
+
+> The responses to these 6 items were item-analyzed and all of the items appeared to fit the scale very
+> well. Cronbach's Coefficient alpha was found to be 0.964, indicating very strong internal consistency.
+> A principal component analysis extracted one factor which accounted for 86% of the variance. The
+> factor loadings can be found in Table I. This factor was named accordingly as the anima-animus
+> continuum and its factor score, the distribution of which is shown in Figure 1, was saved for further
+> analysis. Since this single factor accounts for more than 70% of the variance, this scale is
+> considered to be unidimensional (Green, Bock, Humphreys, Linn, & Reckase, 1984), measuring a single
+> trait.
+
+**Validity (Results, second paragraph):** a logistic regression with the factor score predicting
+P's biological sex gave Nagelkerke R² = 0.93 and 97.1% correct prediction.
+
+**Limitations:** the authors name the observer frame as the main limitation and write: "Future
+research should replicate this study using self-reports rather than the ratings of other."
+
+**Table 1. Factor loadings of the anima-animus continuum scale** (variable names as printed,
+including what look like OCR artefacts):
+
+| Variable | Factor 1 |
+|---|---|
+| PFEELS | .974 |
+| PLOOK.S | .967 |
+| P_P | .963 |
+| R_P | .961 |
+| PDOES | .961 |
+| PINTERES | .687 |
+
+**Variable names matched to the six items.** Certain from the names: PFEELS = how P feels;
+PLOOK.S (PLOOKS) = how P looks; PDOES = what P does; PINTERES (truncated "interests") = what P's
+interests are. My reading, not stated in the article: R_P = the rater's placement of P, that is
+"where they thought P should be", and P_P = P's own placement, "where they thought P would place
+themself". The article does not say which is which.
+
+**Still unknown after the article:**
+
+- the verbatim wording of the six items as shown to participants;
+- the numbers on the 11 points (1–11, 0–10 or −5 to +5) and which end carries the low number;
+- labels for the points between the two ends and the centre (only the ends, "extremely
+  masculine" and "extremely feminine", and the centre, "equally masculine and feminine", are
+  given);
+- the order in which the items were presented (the article lists them in the order above);
+- anything beyond the caption of Figure 1 ("The distribution of the anima-animus continuum
+  factor score").
+
+## Result of the searches (before the owner supplied the text)
 
 **Not found.** No item wording, no anchors of the 11-point scale, no numeric range and no sign
 convention were found in any source this session could reach. No lawful open full text of the
@@ -23,8 +95,9 @@ paper was found. Nothing below is item text; no wording has been reconstructed.
   Nipissing page describes a Chow as a statistics and measurement specialist working on the
   assessment of cognitive dissonance, under the Psychological Measurement Lab. All seen only in
   search extracts. His current status (active, retired, emeritus) was not confirmed.
-- **Second author.** No profile, thesis or contact found for Mikayla Jeffery. Probably a student
-  co-author at Nipissing (unconfirmed inference from Chow's pattern of student co-authors).
+- **Second author.** No profile, thesis or contact found for Mikayla Jeffery. The guess made
+  here, a student co-author at Nipissing, was wrong: the article prints her affiliation as the
+  University of Western Ontario (see the section above).
 - **ERIC holds no full text.** `https://files.eric.ed.gov/fulltext/EJ1171602.pdf` returned
   HTTP 404 (checked directly).
 - **Gale record ID** A531709944 (Academic OneFile; abstract open, full text by subscription).
@@ -140,13 +213,20 @@ No conference posters, slides or other restatements of the AACS were found.
 
 ## What remains unknown
 
-- The six item wordings.
-- The anchors of the 11-point scale and its numeric range (0–10, 1–11 or −5 to +5).
-- The sign convention (which end is masculine).
+Updated after the owner supplied the article: the item contents, the ends and centre of the
+continuum, the observer frame and the loadings are now known (section above). Still unknown:
+
+- The six verbatim item wordings.
+- The numbers on the 11 points (0–10, 1–11 or −5 to +5) and the labels between the ends and
+  the centre.
+- The sign convention (which end carries the low number).
 - Whether the scale is the authors' own or adapted from an earlier instrument (e.g. the 1987 MSU
   "Anima-Animus Scale").
 
 ## Best next steps
+
+Steps 1 and 3 are done: the owner supplied the article's text on 2026-12-12. The article does
+not print the verbatim items or the point numbers, so step 2 is the remaining route to them.
 
 1. **Library copy.** *Education* 138(3) is in Gale Academic OneFile (A531709944) and EBSCO
    databases; a public or university library login, or interlibrary loan of pp. 264–270, gives

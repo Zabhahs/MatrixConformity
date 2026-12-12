@@ -132,8 +132,8 @@
   "requires": [
    "soir.behavior"
   ],
-  "when": "soir_frac(soir.behavior) >= T.soir_norm",
-  "when_text": "Behavior above the norm (norms not reproduced)",
+  "when": "soir_norm_z(soir.behavior) >= T.soir_norm",
+  "when_text": "Behavior at least T.soir_norm (one SD, proposed) above the published mean for sex and age group",
   "strength": "soir_frac(soir.behavior)",
   "says": "Your SOI-R Behavior lies above the published norm for your form and sample.",
   "do": [
@@ -144,7 +144,7 @@
    "green_lion"
   ],
   "status": "proposed",
-  "basis": "docs/modules/soi-r.md Interpretation (norms as PDFs on the author's page)"
+  "basis": "docs/modules/soi-r.md Norms; modules/soir/norms.json (the author's norm tables by sex and age group); cut T.soir_norm proposed (docs/modules/insights.md 11.4)"
  },
  {
   "id": "SOIR-ATTITUDE-NORM",
@@ -156,8 +156,8 @@
   "requires": [
    "soir.attitude"
   ],
-  "when": "soir_frac(soir.attitude) >= T.soir_norm",
-  "when_text": "Attitude above the norm (norms not reproduced)",
+  "when": "soir_norm_z(soir.attitude) >= T.soir_norm",
+  "when_text": "Attitude at least T.soir_norm (one SD, proposed) above the published mean for sex and age group",
   "strength": "soir_frac(soir.attitude)",
   "says": "Your SOI-R Attitude lies above the published norm for your form and sample.",
   "do": [
@@ -166,7 +166,7 @@
   ],
   "symbols": [],
   "status": "proposed",
-  "basis": "docs/modules/soi-r.md Interpretation"
+  "basis": "docs/modules/soi-r.md Norms; modules/soir/norms.json (the author's norm tables by sex and age group); cut T.soir_norm proposed (docs/modules/insights.md 11.4)"
  },
  {
   "id": "SOIR-DESIRE-NORM",
@@ -178,8 +178,8 @@
   "requires": [
    "soir.desire"
   ],
-  "when": "soir_frac(soir.desire) >= T.soir_norm",
-  "when_text": "Desire above the norm (norms not reproduced)",
+  "when": "soir_norm_z(soir.desire) >= T.soir_norm",
+  "when_text": "Desire at least T.soir_norm (one SD, proposed) above the published mean for sex and age group",
   "strength": "soir_frac(soir.desire)",
   "says": "Your SOI-R Desire lies above the published norm for your form and sample.",
   "do": [
@@ -190,7 +190,7 @@
    "sulphur"
   ],
   "status": "proposed",
-  "basis": "docs/modules/soi-r.md Interpretation"
+  "basis": "docs/modules/soi-r.md Norms; modules/soir/norms.json (the author's norm tables by sex and age group); cut T.soir_norm proposed (docs/modules/insights.md 11.4)"
  },
  {
   "id": "SOIR-GLOBAL-NORM",
@@ -202,8 +202,8 @@
   "requires": [
    "soir.global"
   ],
-  "when": "soir_frac(soir.global) >= T.soir_norm",
-  "when_text": "Global above the norm (norms not reproduced)",
+  "when": "soir_norm_z(soir.global) >= T.soir_norm",
+  "when_text": "Global at least T.soir_norm (one SD, proposed) above the published mean for sex and age group",
   "strength": "soir_frac(soir.global)",
   "says": "Your global SOI-R lies above the published norm for your form and sample.",
   "do": [
@@ -212,7 +212,7 @@
   ],
   "symbols": [],
   "status": "proposed",
-  "basis": "docs/modules/soi-r.md Interpretation"
+  "basis": "docs/modules/soi-r.md Norms; modules/soir/norms.json (the author's norm tables by sex and age group); cut T.soir_norm proposed (docs/modules/insights.md 11.4)"
  },
  {
   "id": "SOIR-RECORD-SCORING",

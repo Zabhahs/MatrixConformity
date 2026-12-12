@@ -55,15 +55,15 @@
    "source": "docs/modules/anima-animus.md",
    "item_text_in_repo": false,
    "administered": true,
-   "note": "6 items on an 11-point scale; item wordings, anchors and sign convention not in hand (anima-animus.md lines 121-133)."
+   "note": "6 slots on an 11-point scale; item wordings, point numbers and sign convention not in hand (anima-animus.md section 2). The anima_animus scorer reads aacs items 1-6 as tmf_1..tmf_6 (TMF self form, 7-point; docs/instruments/jungian.md 1.2). The AACS article's item contents are recorded separately under aacs_article, not in these slots."
   },
   "paibor": {
    "label": "PAI-BOR",
    "module": "borderline",
-   "source": "docs/modules/borderline.md",
-   "item_text_in_repo": false,
-   "administered": false,
-   "note": "24 items, 4-point scale. The repository has the paper's feature labels and reverse-scored marks, not the item wordings (borderline.md line 146). No module administers it."
+   "source": "docs/research/pai-bor/source.md",
+   "item_text_in_repo": true,
+   "administered": true,
+   "note": "24 items, 0-3. Wordings, anchors, subscales and reverse keys from the Pittsburgh codebooks (docs/research/pai-bor/source.md); feature labels from borderline.md section 6. Exam paibor; scored by the borderline module."
   }
  },
  "instruments_without_items": [
@@ -103,6 +103,77 @@
    "ref": "docs/modules/pas.md:35-47"
   }
  ],
+ "aacs_article": {
+  "source": "docs/research/aacs/paper.md:21",
+  "content_kind": "the article's description of each item (Instrument paragraph), in the article's order; not the verbatim instrument text, which the article does not print",
+  "rater": "observer: the rater places P, someone they are extremely close to and have known for at least three years",
+  "points": 11,
+  "continuum": {
+   "ends": {
+    "masculine": "extremely masculine",
+    "feminine": "extremely feminine"
+   },
+   "centre": "equally masculine and feminine",
+   "numeric_range": null,
+   "low_end": null,
+   "note": "The article gives the two ends and the centre only. The numbers on the 11 points (1-11, 0-10 or -5..+5), which end carries the low number and the labels between are unknown."
+  },
+  "reliability": {
+   "alpha": 0.964,
+   "one_component_variance": 0.86
+  },
+  "slots": "not the aacs exam slots, which the anima_animus scorer reads as tmf_1..tmf_6",
+  "items": [
+   {
+    "item": "1",
+    "content": "where they thought P should be",
+    "variable": "R_P",
+    "variable_match": "reading of the name, not stated in the article",
+    "factor_loading": 0.961,
+    "table_source": "docs/research/aacs/paper.md:60"
+   },
+   {
+    "item": "2",
+    "content": "where they thought P would place themself",
+    "variable": "P_P",
+    "variable_match": "reading of the name, not stated in the article",
+    "factor_loading": 0.963,
+    "table_source": "docs/research/aacs/paper.md:59"
+   },
+   {
+    "item": "3",
+    "content": "how P looks",
+    "variable": "PLOOK.S",
+    "variable_match": "certain from the name",
+    "factor_loading": 0.967,
+    "table_source": "docs/research/aacs/paper.md:58"
+   },
+   {
+    "item": "4",
+    "content": "how P feels",
+    "variable": "PFEELS",
+    "variable_match": "certain from the name",
+    "factor_loading": 0.974,
+    "table_source": "docs/research/aacs/paper.md:57"
+   },
+   {
+    "item": "5",
+    "content": "what P does",
+    "variable": "PDOES",
+    "variable_match": "certain from the name",
+    "factor_loading": 0.961,
+    "table_source": "docs/research/aacs/paper.md:61"
+   },
+   {
+    "item": "6",
+    "content": "what P's interests are",
+    "variable": "PINTERES",
+    "variable_match": "certain from the name",
+    "factor_loading": 0.687,
+    "table_source": "docs/research/aacs/paper.md:62"
+   }
+  ]
+ },
  "items": [
   {
    "exam": "qcae",
@@ -9097,7 +9168,7 @@
     "id": "aacs11",
     "points": 11,
     "anchors": null,
-    "direction": "masculine-feminine pole: sign convention not set (anima-animus.md)",
+    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
     "values_in_repo": false
    },
    "reverse_keyed": null,
@@ -9105,6 +9176,7 @@
     "subscale": "polarity (unidimensional)"
    },
    "time_frame": "not in repository",
+   "scorer_reads_as": "tmf_1",
    "construct_tags": {
     "sourced": [
      "polarity (unidimensional)"
@@ -9124,7 +9196,7 @@
     "id": "aacs11",
     "points": 11,
     "anchors": null,
-    "direction": "masculine-feminine pole: sign convention not set (anima-animus.md)",
+    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
     "values_in_repo": false
    },
    "reverse_keyed": null,
@@ -9132,6 +9204,7 @@
     "subscale": "polarity (unidimensional)"
    },
    "time_frame": "not in repository",
+   "scorer_reads_as": "tmf_2",
    "construct_tags": {
     "sourced": [
      "polarity (unidimensional)"
@@ -9151,7 +9224,7 @@
     "id": "aacs11",
     "points": 11,
     "anchors": null,
-    "direction": "masculine-feminine pole: sign convention not set (anima-animus.md)",
+    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
     "values_in_repo": false
    },
    "reverse_keyed": null,
@@ -9159,6 +9232,7 @@
     "subscale": "polarity (unidimensional)"
    },
    "time_frame": "not in repository",
+   "scorer_reads_as": "tmf_3",
    "construct_tags": {
     "sourced": [
      "polarity (unidimensional)"
@@ -9178,7 +9252,7 @@
     "id": "aacs11",
     "points": 11,
     "anchors": null,
-    "direction": "masculine-feminine pole: sign convention not set (anima-animus.md)",
+    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
     "values_in_repo": false
    },
    "reverse_keyed": null,
@@ -9186,6 +9260,7 @@
     "subscale": "polarity (unidimensional)"
    },
    "time_frame": "not in repository",
+   "scorer_reads_as": "tmf_4",
    "construct_tags": {
     "sourced": [
      "polarity (unidimensional)"
@@ -9205,7 +9280,7 @@
     "id": "aacs11",
     "points": 11,
     "anchors": null,
-    "direction": "masculine-feminine pole: sign convention not set (anima-animus.md)",
+    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
     "values_in_repo": false
    },
    "reverse_keyed": null,
@@ -9213,6 +9288,7 @@
     "subscale": "polarity (unidimensional)"
    },
    "time_frame": "not in repository",
+   "scorer_reads_as": "tmf_5",
    "construct_tags": {
     "sourced": [
      "polarity (unidimensional)"
@@ -9232,7 +9308,7 @@
     "id": "aacs11",
     "points": 11,
     "anchors": null,
-    "direction": "masculine-feminine pole: sign convention not set (anima-animus.md)",
+    "direction": "extremely masculine ... equally masculine and feminine (centre) ... extremely feminine (Chow & Jeffery 2018); numbers and which end is low not given",
     "values_in_repo": false
    },
    "reverse_keyed": null,
@@ -9240,6 +9316,7 @@
     "subscale": "polarity (unidimensional)"
    },
    "time_frame": "not in repository",
+   "scorer_reads_as": "tmf_6",
    "construct_tags": {
     "sourced": [
      "polarity (unidimensional)"
@@ -9252,24 +9329,48 @@
   {
    "exam": "paibor",
    "item": "1",
-   "text": null,
+   "text": "My mood can shift quite suddenly.",
    "label": "Sudden mood shifts",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:150",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:104",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19400",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Affective Instability"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Affective Instability"
+    ],
     "proposed": [
      "mood_instability"
     ]
@@ -9278,144 +9379,288 @@
   {
    "exam": "paibor",
    "item": "2",
-   "text": null,
+   "text": "My attitude about myself changes a lot.",
    "label": "Attitude about self changes",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:151",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:105",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19401",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Identity Problems"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Identity Problems"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "3",
-   "text": null,
+   "text": "My relationships have been stormy.",
    "label": "Stormy relationships",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:152",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:106",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19402",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Negative Relationships"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Negative Relationships"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "4",
-   "text": null,
+   "text": "My moods get quite intense.",
    "label": "Intense moods",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:153",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:107",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19403",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Affective Instability"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Affective Instability"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "5",
-   "text": null,
+   "text": "Sometimes I feel terribly empty inside.",
    "label": "Chronic emptiness",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:154",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:108",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19404",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Identity Problems"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Identity Problems"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "6",
-   "text": null,
+   "text": "I want to let certain people know how much they’ve hurt me.",
    "label": "Let people know they've hurt me",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:155",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:109",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19405",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Negative Relationships"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Negative Relationships"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "7",
-   "text": null,
+   "text": "My mood is very steady.",
    "label": "Steady mood",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:150",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:110",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19406",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": true,
    "scoring": {
-    "subscale": null
+    "subscale": "Affective Instability"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Affective Instability"
+    ],
     "proposed": [
      "mood_instability"
     ]
@@ -9424,72 +9669,144 @@
   {
    "exam": "paibor",
    "item": "8",
-   "text": null,
+   "text": "I worry a lot about other people leaving me.",
    "label": "Worry about people leaving",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:151",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:111",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19407",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Identity Problems"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Identity Problems"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "9",
-   "text": null,
+   "text": "People once close to me have let me down.",
    "label": "People let me down",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:152",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:112",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19408",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Negative Relationships"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Negative Relationships"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "10",
-   "text": null,
+   "text": "I have little control over my anger.",
    "label": "Little control over anger",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:153",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:113",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19409",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Affective Instability"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Affective Instability"
+    ],
     "proposed": [
      "anger_arousal"
     ]
@@ -9498,72 +9815,144 @@
   {
    "exam": "paibor",
    "item": "11",
-   "text": null,
+   "text": "I often wonder what I should do with my life.",
    "label": "Wonder about life",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:154",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:114",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19410",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Identity Problems"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Identity Problems"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "12",
-   "text": null,
+   "text": "I rarely feel very lonely.",
    "label": "Rarely lonely",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:155",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:115",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19411",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": true,
    "scoring": {
-    "subscale": null
+    "subscale": "Negative Relationships"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Negative Relationships"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "13",
-   "text": null,
+   "text": "I sometimes do things so impulsively that I get into trouble.",
    "label": "Do things impulsively",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:150",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:116",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19412",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Self-harm"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Self-harm"
+    ],
     "proposed": [
      "impulsivity"
     ]
@@ -9572,192 +9961,384 @@
   {
    "exam": "paibor",
    "item": "14",
-   "text": null,
+   "text": "I’ve always been a pretty happy person.",
    "label": "Happy person",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:151",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:117",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19413",
+    "page": "1"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": true,
    "scoring": {
-    "subscale": null
+    "subscale": "Affective Instability"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Affective Instability"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "15",
-   "text": null,
+   "text": "I can’t handle separation from those close to me very well.",
    "label": "Can't handle separation",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:152",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:118",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19414",
+    "page": "1-2"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Identity Problems"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Identity Problems"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "16",
-   "text": null,
+   "text": "I’ve made some real mistakes in the people I’ve picked as friends.",
    "label": "Mistakes in picking friends",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:153",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:119",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19415",
+    "page": "2"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Negative Relationships"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Negative Relationships"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "17",
-   "text": null,
+   "text": "When I’m upset, I typically do something to hurt myself.",
    "label": "Hurt self when upset",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:154",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:120",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19416",
+    "page": "2"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Self-harm"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Self-harm"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "18",
-   "text": null,
+   "text": "I’ve had times when I was so mad I couldn’t do enough to express all my anger.",
    "label": "Can't express all of anger",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:155",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:121",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19417",
+    "page": "2"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Affective Instability"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Affective Instability"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "19",
-   "text": null,
+   "text": "I don’t get bored very easily.",
    "label": "Don't get bored",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:150",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:122",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19418",
+    "page": "2"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": true,
    "scoring": {
-    "subscale": null
+    "subscale": "Identity Problems"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Identity Problems"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "20",
-   "text": null,
+   "text": "Once someone is my friend, we stay friends.",
    "label": "Stay friends with people",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:151",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:123",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19419",
+    "page": "2"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": true,
    "scoring": {
-    "subscale": null
+    "subscale": "Negative Relationships"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Negative Relationships"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "21",
-   "text": null,
+   "text": "I’m too impulsive for my own good.",
    "label": "Too impulsive",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:152",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:124",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19420",
+    "page": "2"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Self-harm"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Self-harm"
+    ],
     "proposed": [
      "impulsivity"
     ]
@@ -9766,24 +10347,48 @@
   {
    "exam": "paibor",
    "item": "22",
-   "text": null,
+   "text": "I spend money too easily.",
    "label": "Spend money easily",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:153",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:125",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19421",
+    "page": "2"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Self-harm"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Self-harm"
+    ],
     "proposed": [
      "spending_control"
     ]
@@ -9792,48 +10397,96 @@
   {
    "exam": "paibor",
    "item": "23",
-   "text": null,
+   "text": "I’m a reckless person.",
    "label": "Reckless person",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:154",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:126",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19422",
+    "page": "2"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": false,
    "scoring": {
-    "subscale": null
+    "subscale": "Self-harm"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Self-harm"
+    ],
     "proposed": []
    }
   },
   {
    "exam": "paibor",
    "item": "24",
-   "text": null,
+   "text": "I’m carefully about how I spend my money.",
    "label": "Careful about money",
-   "text_kind": "not in repository (paper's feature label only)",
-   "source": "docs/modules/borderline.md:155",
+   "text_kind": "item wording",
+   "source": "docs/research/pai-bor/source.md:127",
+   "origin": {
+    "document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+    "serial": "19423",
+    "page": "2"
+   },
    "response_scale": {
     "id": "paibor4",
     "points": 4,
-    "anchors": null,
-    "direction": "not in repo",
-    "values_in_repo": false
+    "anchors": [
+     [
+      0,
+      "False, Not at all true"
+     ],
+     [
+      1,
+      "Slightly true"
+     ],
+     [
+      2,
+      "Mainly true"
+     ],
+     [
+      3,
+      "Very true"
+     ]
+    ],
+    "direction": "3 = very true (docs/research/pai-bor/source.md section 4)",
+    "values_in_repo": true
    },
    "reverse_keyed": true,
    "scoring": {
-    "subscale": null
+    "subscale": "Self-harm"
    },
-   "time_frame": "not in repository",
+   "time_frame": "none stated in the source",
    "construct_tags": {
-    "sourced": [],
+    "sourced": [
+     "Self-harm"
+    ],
     "proposed": [
      "spending_control"
     ]

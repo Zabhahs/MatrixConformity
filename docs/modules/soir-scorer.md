@@ -109,3 +109,17 @@ otherwise 1.0), per `docs/visualizer/clarity-and-scene.md` section 2.5.
 
 No cut-off or category ("restricted" / "unrestricted") is produced: the author recommends
 analysing SOI-R dimensionally.
+
+## Norms
+
+`modules/soir/norms.json` holds the author's published norm tables (both forms, every table, as
+published; `docs/research/soir-norms/source.md`), and `modules/soir/norms.py` reads a score
+against them: `cell(form, sex, age, key)` gives the published row of the subject's age group,
+`to_item_mean(value, aggregation, key)` puts a sum on the tables' item-average basis, and
+`z(...)` is `(item average - M) / SD`. The scorer does not call them: it has no sex or age input,
+and its output is unchanged. `modules/insights` reads them with the sex and birth date from the
+profile (`docs/modules/insights.md` 11.4).
+
+`soir/tests/test_norms.py` checks the transcription against what the source implies (eight rows
+per group, means inside the item range, age groups that add up to their parent table, the
+samples' sizes, Cohen's d against the means, Table 2 of the article) and the reading.

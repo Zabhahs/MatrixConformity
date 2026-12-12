@@ -42,7 +42,8 @@ is in `docs/VISION.md`. `[ ]` to do, `[/]` in progress, `[x]` done.
 - [x] Council resolution (`docs/audit/loop-council/resolution.md`), and the plan revised from the UX findings, the council and the owner's five statements — Opus
 
 ## Instrument gaps (owner's tenth statement)
-- [/] AACS: three Opus searches (`docs/research/aacs/`); item text not found so far; the article is probably on The Free Library, which needs a browser
-- [/] PAI-BOR: the owner supplied the two codebooks; infill in progress — Opus
-- [/] SOI-R norm tables: pull and reproduce — Opus
+- [x] AACS: the article's text supplied by the owner and recorded (`docs/research/aacs/`); the six slots serve the TMF in the scorer and were left as they are; proposed wordings for an AACS form in `proposed-form.md`
+- [ ] AACS: the owner's choice of A (TMF with attribution), B (an AACS-form block) or C (both) — `TODO.md` §3
+- [x] PAI-BOR: 24 items from the owner's codebooks, takeable exam, feature network fed (`docs/research/pai-bor/source.md`)
+- [x] SOI-R norm tables reproduced (`modules/soir/norms.json`); the four norm insights run; the cut is proposed
 - [ ] The project's own matrix (late stage; `TODO.md` §7)

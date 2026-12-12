@@ -23,7 +23,9 @@ RAADS_DOC = "docs/modules/raads-r.md"
 SOIR_DOC = "docs/modules/soi-r.md"
 ANIMA_DOC = "docs/modules/anima-animus.md"
 BORD_DOC = "docs/modules/borderline.md"
+PAIBOR_DOC = "docs/research/pai-bor/source.md"
 JYOTISH_DOC = "docs/modules/jyotish.md"
+AACS_DOC = "docs/research/aacs/paper.md"
 PASQ_DOC = "knowledgebase/pasf/pasq/pasq.js.md"
 
 EXAMS = {
@@ -49,13 +51,15 @@ EXAMS = {
                 "note": "Field definitions (text_kind field description)."},
     "aacs": {"label": "Anima-Animus Continuum Scale (AACS), self-rated", "module": "anima_animus",
              "source": ANIMA_DOC, "item_text_in_repo": False, "administered": True,
-             "note": "6 items on an 11-point scale; item wordings, anchors and sign convention not in "
-                     "hand (anima-animus.md lines 121-133)."},
-    "paibor": {"label": "PAI-BOR", "module": "borderline", "source": BORD_DOC, "item_text_in_repo": False,
-               "administered": False,
-               "note": "24 items, 4-point scale. The repository has the paper's feature labels and "
-                       "reverse-scored marks, not the item wordings (borderline.md line 146). No module "
-                       "administers it."},
+             "note": "6 slots on an 11-point scale; item wordings, point numbers and sign convention not in "
+                     "hand (anima-animus.md section 2). The anima_animus scorer reads aacs items 1-6 as "
+                     "tmf_1..tmf_6 (TMF self form, 7-point; docs/instruments/jungian.md 1.2). The AACS "
+                     "article's item contents are recorded separately under aacs_article, not in these slots."},
+    "paibor": {"label": "PAI-BOR", "module": "borderline", "source": PAIBOR_DOC, "item_text_in_repo": True,
+               "administered": True,
+               "note": "24 items, 0-3. Wordings, anchors, subscales and reverse keys from the Pittsburgh "
+                       "codebooks (docs/research/pai-bor/source.md); feature labels from borderline.md "
+                       "section 6. Exam paibor; scored by the borderline module."},
 }
 
 INSTRUMENTS_WITHOUT_ITEMS = [
@@ -244,34 +248,95 @@ def anima_items():
     return out
 
 
+# The six items in the order the article lists them: (content as the article describes it,
+# Table 1 variable name as printed, whether the name-to-item match is certain).
+AACS_CONTENT = [
+    ("where they thought P should be", "R_P", False),
+    ("where they thought P would place themself", "P_P", False),
+    ("how P looks", "PLOOK.S", True),
+    ("how P feels", "PFEELS", True),
+    ("what P does", "PDOES", True),
+    ("what P's interests are", "PINTERES", True),
+]
+AACS_CONTINUUM = {
+    "ends": {"masculine": "extremely masculine", "feminine": "extremely feminine"},
+    "centre": "equally masculine and feminine",
+    "numeric_range": None, "low_end": None,
+    "note": "The article gives the two ends and the centre only. The numbers on the 11 points "
+            "(1-11, 0-10 or -5..+5), which end carries the low number and the labels between are unknown."}
+
+
 def aacs_items():
+    """The six aacs slots. Their wording is not in hand; the scorer reads them as tmf_1..6."""
     lines = _read(ANIMA_DOC)
     ln = next(i for i, l in enumerate(lines, 1) if "6 items on an 11-point scale" in l)
     sc = scales.SCALES["aacs11"].describe()
     return [{"exam": "aacs", "item": str(n), "text": None, "text_kind": "not in repository",
              "source": f"{ANIMA_DOC}:{ln}", "response_scale": sc, "reverse_keyed": None,
-             "scoring": {"subscale": "polarity (unidimensional)"}, "time_frame": "not in repository"}
+             "scoring": {"subscale": "polarity (unidimensional)"}, "time_frame": "not in repository",
+             "scorer_reads_as": f"tmf_{n}"}
             for n in range(1, 7)]
 
 
+def aacs_article():
+    """The AACS as the article describes it (Chow & Jeffery 2018, quoted in docs/research/aacs/paper.md):
+    item contents, Table 1 variable names and loadings, the continuum, the rater. A record beside the
+    aacs slots, not exam items: the verbatim wordings are not published."""
+    lines = _read(AACS_DOC)
+    ln = next(i for i, l in enumerate(lines, 1) if l.startswith("> The Anima-Animus Continuum Scale: A 6-item"))
+    loads = {}
+    for i, l in enumerate(lines, 1):
+        m = re.match(r"^\| (PFEELS|PLOOK\.S|P_P|R_P|PDOES|PINTERES) \| (\.\d+) \|$", l)
+        if m:
+            loads[m.group(1)] = (float(m.group(2)), i)
+    if len(loads) != 6:
+        raise ValueError(f"aacs: Table 1 of {AACS_DOC} gives {sorted(loads)}, not six loadings")
+    items = [{"item": str(n), "content": content,
+              "variable": var,
+              "variable_match": "certain from the name" if certain else "reading of the name, not stated in the article",
+              "factor_loading": loads[var][0], "table_source": f"{AACS_DOC}:{loads[var][1]}"}
+             for n, (content, var, certain) in enumerate(AACS_CONTENT, 1)]
+    return {"source": f"{AACS_DOC}:{ln}",
+            "content_kind": "the article's description of each item (Instrument paragraph), in the article's "
+                            "order; not the verbatim instrument text, which the article does not print",
+            "rater": "observer: the rater places P, someone they are extremely close to and have known for at "
+                     "least three years",
+            "points": 11, "continuum": AACS_CONTINUUM,
+            "reliability": {"alpha": 0.964, "one_component_variance": 0.86},
+            "slots": "not the aacs exam slots, which the anima_animus scorer reads as tmf_1..tmf_6",
+            "items": items}
+
+
 def paibor_items():
-    lines = _read(BORD_DOC)
-    out = {}
-    for i, ln in enumerate(lines, 1):
+    """Labels and RS marks from borderline.md section 6; wording, codebook serial, RS mark, subscale and
+    page from the item table of docs/research/pai-bor/source.md section 5. The two RS marks must agree."""
+    labels = {}
+    for i, ln in enumerate(_read(BORD_DOC), 1):
         if not re.match(r"^\| \d+ [A-Z]", ln):
             continue
         for cell in ln.strip("|").split("|"):
             m = re.match(r"^\s*(\d+) (.+?)\s*$", cell)
             if m:
-                lab = m.group(2)
-                rs = lab.endswith("(RS)")
-                out[int(m.group(1))] = {"exam": "paibor", "item": m.group(1), "text": None,
-                                        "label": lab.replace("(RS)", "").strip(),
-                                        "text_kind": "not in repository (paper's feature label only)",
-                                        "source": f"{BORD_DOC}:{i}",
-                                        "response_scale": scales.SCALES["paibor4"].describe(),
-                                        "reverse_keyed": rs, "scoring": {"subscale": None},
-                                        "time_frame": "not in repository"}
+                labels[int(m.group(1))] = (m.group(2).replace("(RS)", "").strip(), m.group(2).endswith("(RS)"))
+    row = re.compile(r"^\| (\d+) \| (194\d\d) \| (.+?) \| (RS|) *\| (.+?) \| ([\d-]+) \| .+ \|$")
+    out = {}
+    for i, ln in enumerate(_read(PAIBOR_DOC), 1):
+        m = row.match(ln)
+        if not m:
+            continue
+        n = int(m.group(1))
+        lab, rs = labels[n]
+        if rs != (m.group(4) == "RS"):
+            raise ValueError(f"paibor {n}: reverse key differs between {BORD_DOC} and {PAIBOR_DOC}")
+        out[n] = {"exam": "paibor", "item": str(n), "text": m.group(3), "label": lab,
+                  "text_kind": "item wording", "source": f"{PAIBOR_DOC}:{i}",
+                  "origin": {"document": "35408 PAI-BOR codebooks (EIFB and Couples), D-Scholarship@Pitt",
+                             "serial": m.group(2), "page": m.group(6)},
+                  "response_scale": scales.SCALES["paibor4"].describe(),
+                  "reverse_keyed": rs, "scoring": {"subscale": m.group(5)},
+                  "time_frame": "none stated in the source"}
+    if sorted(out) != sorted(labels) or len(out) != 24:
+        raise ValueError(f"paibor: {PAIBOR_DOC} items {sorted(out)} do not match the 24 labels of {BORD_DOC}")
     return [out[k] for k in sorted(out)]
 
 
@@ -303,7 +368,8 @@ def build():
         proposed = list(dict.fromkeys(it.pop("_proposed", []) + constructs.get((it["exam"], it["item"]), [])))
         it["construct_tags"] = {"sourced": sourced, "proposed": proposed}
     return {"generated_by": "python3 -m consistency build (modules/consistency/extract.py)",
-            "exams": EXAMS, "instruments_without_items": INSTRUMENTS_WITHOUT_ITEMS, "items": items}
+            "exams": EXAMS, "instruments_without_items": INSTRUMENTS_WITHOUT_ITEMS,
+            "aacs_article": aacs_article(), "items": items}
 
 
 def write(path=ITEMS_PATH):

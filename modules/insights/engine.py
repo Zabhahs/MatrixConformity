@@ -150,7 +150,7 @@ class Context:
 
     # functions whose arguments are key names, not values
     RAW = {"has", "frac", "item_mean", "prev", "delta", "conf", "retakes", "age_days", "soir_frac",
-           "soir_item", "pfrac", "top_key", "top_value", "second_value", "span", "agree", "raads"}
+           "soir_item", "soir_norm_z", "pfrac", "top_key", "top_value", "second_value", "span", "agree", "raads"}
 
     def call(self, name, args):
         fn = getattr(self, "f_" + name, None)
@@ -212,6 +212,41 @@ class Context:
     def f_soir_frac(self, key):
         agg, top = self._soir_scale()
         return (self.f_soir_item(key) - 1) / float(top - 1)
+
+    # SOI-R against the author's norm tables (modules/soir/norms.json; docs/modules/insights.md 11.4).
+    # Sex: the first of these that is male or female (proposed). Age: whole years at the SOI-R take.
+    SOIR_NORM_SEX = ("anima_animus.input.sex_now", "anima_animus.input.sex_at_birth")
+    SOIR_NORM_BIRTH = "subject.birth.date"
+
+    def _soir_norm_sex(self):
+        given = [self.s.values.get(k) for k in self.SOIR_NORM_SEX if self.s.values.get(k) is not None]
+        if not given:
+            raise Missing(self.SOIR_NORM_SEX[0])
+        for v in given:
+            if v in ("male", "female"):
+                return v
+        raise Undefined("SOI-R norms: the tables give male and female only; sex recorded as %s" % "/".join(given))
+
+    def _soir_norm_age(self):
+        from .profile import to_date
+        birth = self.s.values.get(self.SOIR_NORM_BIRTH)
+        if birth is None:
+            raise Missing(self.SOIR_NORM_BIRTH)
+        b = to_date(birth)
+        d = to_date(self.s.module_meta("soir").get("observed_at")) or self.s.asof
+        return d.year - b.year - ((d.month, d.day) < (b.month, b.day))
+
+    def f_soir_norm_z(self, key):
+        """(item average - M) / SD for the subject's sex and age group on the form taken."""
+        from soir import norms
+        agg, top = self._soir_scale()
+        v = self.get(key)
+        sex, age = self._soir_norm_sex(), self._soir_norm_age()
+        form = self.s.module_meta("soir").get("form")
+        try:
+            return norms.z(v, agg, form, sex, age, key)
+        except norms.NormError as e:
+            raise Undefined("SOI-R norms: %s" % e)
 
     def f_span(self, key):
         """Width of the key's documented or recorded range."""

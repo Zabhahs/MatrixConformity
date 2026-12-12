@@ -435,6 +435,7 @@ class App:
         try:
             at = row["finished_at"]
             earlier = self.runner.earlier_answers(aid, sid, "borderline_pas", "ptarousal.", before=at)
+            earlier.update(self.runner.earlier_answers(aid, sid, "paibor", "", before=at))
             res = self.pipeline.run(subject, sid, self.runner.by_exam(aid, sid), self.runner.consistency_responses(aid, sid),
                                     at=at, earlier=earlier)
             self.db.x("UPDATE exam_session SET status = ?, consistency = ?, scored = ? WHERE id = ? AND status = 'finishing'",
