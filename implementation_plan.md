@@ -559,57 +559,113 @@ of the engraving), `day_fade` 0.6. The `earth_*` keys go. `regionAt` returns `ey
 
 ---
 
-# Daily practice: test navigation and saving, phone layout, daily loop, verified birth time
+# Daily practice: the soul loop, toward a proof-of-concept web app on Vercel
 
-The third plan in this file (branch `claude/inspiring-babbage-4cqxng`). Status: **awaiting the
-owner's approval; no code changed.** Research and design, by three Opus agents, is in
-`docs/research/daily-practice/`:
+The third plan in this file. Status: **approved by the owner on 2026-12-12 with the recommended
+decisions P1–P11. Phase 1 is built (tests reported passing); phases 2a and 2b are being built;
+phase 2c follows. Phases 3–19 are revised to the owner's second to fifth statements
+(`docs/VISION.md`) and await the owner's approval. The near-term target is a proof-of-concept web
+app hosted on Vercel, as the owner likes it, before iOS and Android. Tiers and payments are later
+work (after phase 19).**
 
-- `exam-flow.md`: Back / Next, save-as-you-go, resume, the phone test screen (checked against a
-  running server in headless Chromium).
-- `progression.md`: lessons, the daily set, the daily sky, verified birth time, data model and API.
-- `ux-audit.md` and `shots/`: the audit (WCAG 2.2 AA, touch, performance, platforms), 360 px
-  wireframes of every screen, tokens and components.
+Sources (this plan points to them rather than repeating them):
+
+- `docs/VISION.md`: the owner's words, the source of truth.
+- `docs/research/daily-practice/`: `exam-flow.md` (Back / Next, saving, resume), `progression.md`
+  (lessons, the daily sky, verified birth time, data model and API), `ux-audit.md` (the UI/UX
+  audit, 360 px screens, tokens and components).
+- `docs/research/product/architecture.md`: the Homunculus, tiers, journaling, backend and ports.
+- `docs/audit/loop-council/resolution.md`: the user loop the council proposes, its reconciled
+  numbers, what the owner's third statement settled (§1a), and the decisions left to the owner.
+
+**Terms.** A *card* is one questionnaire item shown as a tarot card. A *hand* is 7 cards; the owner
+allows one hand and up to 2 extra hands a day. A *thematic group* is a set of items inside one
+subscale that share an idea and can together yield an insight; the owner ruled that hands are made
+of these. A *scoring unit* is the smallest part of an instrument the scorers turn into a normed
+value today (a subscale, facet, criterion pair or block). A *station* is the sefirah a module sits
+at (`modules/structure/tree.json`). A *path* is the relation between two stations: the cross-module
+readings. The *garden* is the plants and small animals that grow in the soul scene's landscape, one
+plant per day of login; the *cultivation meters* are the owner's two counts of days (streak and
+total). The *Homunculus* is the "dwarf in the flask" character. The *proof of concept* (POC) is the
+web app hosted on Vercel that the owner reviews before any phone port.
 
 ## 0. What the owner asked for
 
-1. Back and Forward buttons in the test.
-2. A UI that works better on phones (a fuller mobile refactor comes later).
-3. Each answer saved as the user goes, so a disconnect loses nothing.
-4. Daily login: Duolingo-like progression, a few questions a day, with the Babylonian horoscope
-   and the Jyotish breakdown to consult each day.
-5. Entry of a birth-certificate-verified time, and Jyotish recalculated from it.
+First statement: (1) Back and Forward in the test; (2) a UI that works better on phones; (3) each
+answer saved as the user goes; (4) daily login with a Duolingo-like progression, a few questions a
+day, and the Babylonian and Jyotish readings to consult; (5) a birth-certificate-verified time, with
+Jyotish recalculated.
+
+Second statement: (6) daily engagement builds the soul render; paid tiers open deeper analysis and
+conversation with the Homunculus; (7) the loop: login → a daily horoscope from the sky and the
+personality data to date, cross-referenced for synchronicities → 7 questions as tarot cards swiped
+left or right → up to 2 extra hands a day → the soul render with clickable anima / animus → guidance
+to insights or to the Homunculus → tapping the soul raises it, arms out, an alchemical circle glows,
+the Tree of Life spheres come forward, each showing what has been revealed → a journal written in the
+app or imported from the notes app; (8) the valheim-PS1 styling is kept, the chakra mirror is a to-do;
+(9) backend, web view and ports decided later.
+
+Third statement: (10) hands of 7 are built by subdividing subscales into groups of ideas that can
+reasonably be grouped together to extract insight; (11) the user is never asked to fill out a whole
+instrument at once; (12) conflicting answers may be followed by a prompt to explain the difference
+and why; (13) build first, billing is far away; a POC web app on Vercel before iOS and Android;
+(14) self-harm in the Homunculus's conversation, ruled in the owner's words (see phase 16).
+
+Fourth and fifth statements: (15) each day of login adds a plant to the landscape, with specialties
+on multiples of 3, 5 and 7 days, never overwhelming; (16) a cultivation score on two meters, login
+streak and total login count, unlocking levels over a year; (17) a quote of the day from the owner's
+1001 maxims; (18) streak bonuses: a wish shown to one person whose profile suggests they would
+benefit, arriving in their sky as a burning comet that, tapped, falls into their wishing-well to be
+read again; and prayers or dreams left at a shrine, read through incense smoke and gone for that
+reader after exit.
 
 ## 1. Findings that shape the plan
 
-- Answers are already committed one by one (`runner.py:251-260`), but an answer given offline is
-  lost without a message, and a 401 or failed state request deletes the only copy of the session
-  id (`live.js:31`, `:63`, `:215`). No route lists a user's open sessions.
-- The server refuses a second answer to an item (`runner.py:233-236`); the storage allows it.
-- Going back is unsafe on the branching items (`pasqb.primd1-3`, `anima_animus.orientation`):
-  answers to items that become hidden would still be scored (`pipeline.py:149-156`).
-- Nothing is timed. The Wechsler form is entry of printed scores and must stay whole
-  (`modules/pas/wechsler.py:77-79`).
-- On phones the live app has no navigation at all below 980 px and scrolls sideways at 360 and
-  320 px; 7-point scales wrap into two columns; focus is lost after every question.
-- The instruments (about 382 items) cut into about 50 lessons at subscale ends. QCAE, SOI-R and
-  RAADS-R already score complete subscales only. PASQ must be complete before `pasqb` / `pasqbs`.
-- Consistency compares answers inside one session, so the course is one long-lived session.
-- The profile's dasha keys are frozen at the day of birth entry and go stale within weeks
-  (`descent/asof.py:40`).
-- The birth row is overwritten on each submission: no history, no source of the time.
-- Sign-in tokens last 30 days and are never renewed; no user time zone is stored.
-- Daily content with a source today: the Babylonian sky of any date; the Jyotish running periods
-  and Saturn status. No sourced text exists for transits or panchanga, and the 35 Babylonian
-  omens are birth omens.
+From the first research wave:
+
+- Answers were committed one by one but an offline answer was lost; the server refused a second
+  answer to an item; going back on branching items could score hidden answers. Phase 1 fixed these.
+- On phones the live app had no navigation below 980 px, scrolled sideways at 360 and 320 px, and
+  lost focus after every question (`ux-audit.md` §1). Phase 2 fixes these.
+- Consistency compares answers only inside one session, so the course is one long-lived session
+  (`progression.md` §3.1). Divergence follow-ups and an explanations route already exist
+  (`runner.py` `follow_ups`, `POST /api/exam-sessions/{sid}/explanations`).
+- The profile's dasha keys go stale within weeks (`descent/asof.py:40`); the birth row keeps no
+  history or time source; sign-in tokens are never renewed; no user time zone is stored.
+- Daily content with a source exists for the Babylonian sky of any date and the Jyotish running
+  periods and Saturn status; none for transits, panchanga or daily omens (P4, P5).
+
+From the second wave and the third statement:
+
+- **361 cards, about 52 hands, make one full cycle**; 106 are forced-choice and 255 are 4- to 9-point
+  scales (resolution §4). The first cycle takes about 18, 26 or 52 days at three, two or one hands.
+- **Scoring credits only complete scoring units**: `fidelity.py` gives coverage 0 to a module with no
+  values and no scorer prorates. Thematic groups smaller than a subscale therefore need their own
+  reading (in words) if a hand is to yield insight; the normed value still needs the whole subscale.
+- Grouping by idea changes the published item order of instruments whose subscales are interleaved
+  (RAADS-R above all); the card comparison (decision L3) covers it.
+- The renderer can already pick the familiar, form, armillary, moon and sky (`renderer.js`
+  `regionAt`); the figure is built from limb endpoints, so the soul's rise is a pose layer. A `/tree`
+  endpoint and sphere meshes do not exist.
+- The server has no journal upload (`TODO.md` §5); the intake adapters exist. The Homunculus does not
+  exist. Entitlements and payments do not exist and are later work.
+- **For the POC:** the UI already reads its API origin from `window.MC_API_BASE` (`live.js`) and the
+  server honours `MC_CORS_ORIGINS`; `server/Dockerfile` builds Astrolog but neither ephemeris driver
+  (`TODO.md` §6), so a hosted server today cannot compute Jyotish or the Babylonian sky.
 
 ## 2. Phases and files
 
-Each phase is one commit with its tests green. Phases 1 and 2 are items 1–3 of §0 and ship first.
-Phases 3–6 are the daily model. Opus agents build in parallel on disjoint files once the contract
-of each phase (the routes in the research reports) is fixed.
+Each phase is one commit with its tests green. Migrations are numbered in landing order; the names
+assume the order listed. Where a phase depends on an owner decision (§4), it names it and is built
+with the recommended answer, switchable by data or settings.
 
-### Phase 1: answer changes, saving, resume (server)
+**The POC milestone** is phases 2c to 18, each deployed to the POC as it lands, so the owner sees the
+loop take shape. Build order: 3 → 4 → 6 → 7 → 8 → 9 → 11a → 11b is the spine. Phase 5 can run beside
+any of them after 4; phases 13 and 17 after 4; phase 10 after 9; phase 12 after 9; phase 14 after 7 and 13; phase 15
+after 8; phase 16 after 13 and 15; phase 18 closes the POC. Phase 19 (the wish and the shrine) follows
+the core loop and joins the POC only if the owner wants it there. Later work follows.
+
+### Phase 1: answer changes, saving, resume (server) — **built**, tests reported passing
 - [NEW] `server/examrunner/migrations/0003_answer_edits.sql`: revision, client time, operation id
   and cursor columns (SQLite and PostgreSQL).
 - [MODIFY] `server/examrunner/runner.py`: `save_answer` as an idempotent upsert by session and
@@ -622,7 +678,8 @@ of each phase (the routes in the research reports) is fixed.
 - [NEW] `server/tests/test_exam_flow.py` (25 cases, `exam-flow.md` §5.1).
 - [MODIFY] `docs/modules/server.md` §5.
 
-### Phase 2: Back / Next and phone conformance (client)
+### Phase 2: Back / Next and phone conformance (client) — **2a and 2b being built; 2c next**
+2a (Opus, being built):
 - [MODIFY] `ui/prototype/js/live.js`: the runner rewritten: Back / Next, the local outbox with
   retry, resume on load, the save state ("Saved", "Saving…", "Offline · will sync"), focus to the
   question, re-sign-in that keeps the outbox.
@@ -631,83 +688,592 @@ of each phase (the routes in the research reports) is fixed.
 - [MODIFY] `ui/prototype/css/aero.css`: sticky practice bar with safe-area insets, `100dvh`,
   44 px targets, scales in one row or stacked in order, hover only where the device hovers, the
   contrast tokens (`--ink-3`, `--accent`, `--field-border`, HUD chip), nothing under 12 px.
-- [MODIFY] `ui/prototype/index.html`, `js/app.js`: the same tab bar, focus and scale fixes in the
-  static prototype.
+- [NEW] `server/tests/browser/exam_flow.js`, `server/tests/test_exam_flow_browser.py`: the
+  headless checks (`exam-flow.md` §5.2; `ux-audit.md` §7.2 row 24), skipped without Playwright.
+
+2b (Sonnet, being built):
 - [MODIFY] `ui/prototype/js/soul.js`, `modules/visualizer/renderer/renderer.js`: pause when
   off-screen or hidden, a still under reduced motion, recovery from a lost WebGL context.
 - [MODIFY] `modules/visualizer/astrofait/armillary.html`: viewport meta, pinch zoom, on-screen
   buttons for the letter toggles.
-- [NEW] `server/tests/browser/exam_flow.js`, `server/tests/test_exam_flow_browser.py`: the
-  headless checks (`exam-flow.md` §5.2; `ux-audit.md` §7.2 row 24), skipped without Playwright.
-- [MODIFY] `docs/ui/frutiger-aero.md`.
 
-### Phase 3: Today and the daily sky
-- [NEW] `server/examrunner/migrations/0004_daily.sql`: account time zone, daily plan, sky cache,
-  birth history and time source, push subscriptions (`progression.md` §6; numbered after 0003).
-- [MODIFY] `server/examrunner/db.py`: the new tables in the export / import bundle.
-- [NEW] `modules/babylonian/daily.py`: `sky_of_day` (the engine run for today's date).
-- [NEW] `modules/jyotish/daily.py`; [MODIFY] `modules/descent/asof.py`: running periods for any
-  date, which also fixes the stale period.
-- [NEW] `server/examrunner/sky.py`, `server/examrunner/daily.py`: the two cards, cached per user
-  per local day; "today" from the account's time zone.
-- [MODIFY] `server/examrunner/app.py`, `oidc.py`: the Today and sky routes; token renewal on use.
-- [NEW] `ui/prototype/js/live/{shell,today,sky}.js`; [MODIFY] `live.html`, `css/aero.css`: Today
-  as the landing screen, the Sky tab, the five-tab navigation (Today · Path · Sky · Soul · You).
-- [NEW] `server/tests/test_sky.py`, `test_daily.py`.
+2c (Sonnet, after 2a and 2b land): the static prototype brought to match, and every remaining
+"now (mobile conformance)" finding of `ux-audit.md` §2 and §7.1. The agent checks each item against
+what 2a and 2b delivered and completes what is missing.
+- [MODIFY] `ui/prototype/index.html`, `js/app.js`: the same tab bar and top-bar compaction; focus
+  always to the h1 after a route change; the "Keys:" hint hidden on coarse pointers; ArrowLeft /
+  Right only outside radio groups; SOI-R count bands as a vertical list (§2.4, §7.1 rows 4-5).
+- [MODIFY] `ui/prototype/js/live.js`: on every route, focus the h1, reset the scroll and set
+  `document.title`; the radio group named by the question and described by its position; roving
+  tab index with arrow keys; unlabelled scale points named "2 of 7" with the endpoint labels
+  attached; no auto-focus of text fields on coarse pointers; `api()` catches network errors and
+  shows an offline or error state with Retry, and engine reasons are mapped to plain words (no
+  `MC_JYOTISH_DRV` text on screen); the display name or "Guest" in place of the subject id; the
+  place picker as an accessible combobox with candidates directly under the field and the count
+  announced; "I don't know the time" disables the time and uncertainty fields; errors tied to their
+  fields; single-key shortcuts behind a setting (off on touch) or scoped to the option group; an
+  inline "Saved" state in place of the 2.8 s toast; skeletons with `aria-busy`; internal status words
+  and the "Exam runner" nav item removed; `short_title` in the runner caption; on the soul screen,
+  the explanation as a bottom sheet over the lower third (no page scroll), an "In words" region with
+  the HUD facts as a description list, the stage track as an ordered list, and toggles that keep a
+  constant name (§2.1, §2.4, §2.6, §7.1 row 3).
+- [MODIFY] `ui/prototype/live.html`: candidate list under the place field, 48 px toggle rows, the
+  "In words" region and stage list markup, `interactive-widget=resizes-content`.
+- [MODIFY] `ui/prototype/css/aero.css`: `.app{grid-template-columns:minmax(0,1fr)}` below 980 px;
+  `scroll-padding` for the bar and tab bar; the landscape-phone query (side rail, no sticky bar, the
+  soul tank sized by `dvh`); safe-area padding on `.main` and the toast; module headings that wrap;
+  tab labels that hold at 200 % text; the sky on a fixed layer instead of
+  `background-attachment:fixed`; blur on fixed chrome only (`.glass--card` for scrolling cards);
+  the two-ring focus on inputs; rings on toggle tracks and pips and a border on the tube track; a
+  solid Sade Sati band; 44 px hit areas for HUD chips, `.btn.small`, timeline bubbles and the brand
+  link on coarse pointers; `:active` states and no tap highlight; `overscroll-behavior` on the
+  runner; the type, space and breakpoint tokens of `ux-audit.md` §5.2-5.4 in place of the 980 /
+  1180 / 600 px queries; the dark-theme field border; ambient animations paused when hidden and run
+  once on coarse pointers; question stems in weight 400 and the 400 / 600 fonts preloaded (§2.1-2.5,
+  §7.1 row 2).
+- [MODIFY] `modules/visualizer/renderer/renderer.js`: an optional `maxFps`, 30 on coarse pointers
+  (§2.5, §7.1 row 7); [MODIFY] `ui/prototype/js/soul.js`: `modulepreload` of the renderer when the
+  Soul tab is pressed.
+- [MODIFY] `server/tests/browser/exam_flow.js`: the overflow, single-nav, focus and target checks
+  run on every screen, not only the runner.
+- [MODIFY] `docs/ui/frutiger-aero.md`: §2.1 ratios on glass and sky, §2.8 breakpoints and the tab
+  bar, §5 corrected claims (§7.1 row 9).
 
-### Phase 4: verified birth time
-- [MODIFY] `server/examrunner/app.py` (`put_birth`), `pipeline.py` (`birth()`), `birthtime.py`:
-  the time's source on the birth record, each submission kept in the history, the sources count
-  passed to ingest, the before / after of chart facts returned.
+### Phase 3: the POC hosting: web UI on Vercel, API in a container — Sonnet
+Architecture §6.1-6.2. Vercel serves the static UI and the renderer; the Python server, scorers and
+ephemeris drivers run in the existing container on a host of the owner's choosing (decision B1).
+- [NEW] `vercel.json`: a static deployment of `ui/prototype/` and `modules/visualizer/renderer/`
+  (with the shaders and sample scenes) at repo-relative paths, as `.github/workflows/pages.yml`
+  publishes them, `live.html` as the entry, and cache headers for hashed assets.
+- [NEW] `tools/vercel_build.sh`: the build step: resolve the sample scenes as `pages.yml` does, and
+  write `ui/prototype/js/config.js` with `MC_API_BASE` from a Vercel environment variable.
+- [MODIFY] `ui/prototype/live.html`: load `js/config.js` before `live.js`.
+- [MODIFY] `server/Dockerfile`: build the Jyotish driver (`modules/jyotish/build.sh`) and the
+  Babylonian driver (`modules/babylonian/build.sh`) in the build stage, and set `MC_JYOTISH_DRV`,
+  `MC_JYOTISH_EPHE` and `MC_BABYLONIAN_DRV` (closes the `TODO.md` §6 Docker item).
+- [MODIFY] `server/examrunner/config.py`, `app.py`, `oidc.py`: the UI origin as a setting, so the
+  Google and Apple sign-in returns to the Vercel origin; CORS preflight for the bearer-token API.
+- [NEW] `server/tests/test_cross_origin.py`; [MODIFY] `docs/LIVE.md` (deploying the POC).
+
+### Phase 4: Today, the local date and the daily sky (facts) — Sonnet
+The smallest daily reason to return, with no exam changes (`progression.md` §4, §7 phase 1).
+- [NEW] `server/examrunner/migrations/0004_daily.sql`: account `tz` and home place; `activity`;
+  `sky_cache`; `daily_card` (`progression.md` §6). [MODIFY] `server/examrunner/db.py`.
+- [NEW] `modules/jyotish/daily.py`: `periods_at`, `grahas_at`, `counts_from` (facts only, P4);
+  [MODIFY] `modules/descent/asof.py`: `periods_at` for dates outside the stored lists, which ends
+  the stale period; [NEW] `modules/jyotish/tests/test_daily.py`.
+- [NEW] `modules/babylonian/daily.py`: `sky_of_day` with the omens dropped (P5) and the comparison
+  with the nativity added; [NEW] `modules/babylonian/tests/test_daily.py`.
+- [NEW] `server/examrunner/sky.py` (the two day cards and their caches), `server/examrunner/daily.py`
+  (local date from `account.tz`, the `today` payload).
+- [MODIFY] `server/examrunner/app.py`: `GET /api/me/today`, `GET /api/me/sky/babylonian`,
+  `GET /api/me/sky/jyotish`, `PUT /api/me/settings`; `as_of` from the local date for insights,
+  write-up and scene; sliding token renewal in `authenticate`.
+- [NEW] `ui/prototype/js/live/shell.js`, `today.js`, `sky.js`; [MODIFY] `ui/prototype/live.html`,
+  `css/aero.css`: Today as the landing screen with the two sky cards and the soul's daily still
+  (`ux-audit.md` O8).
+- [NEW] `server/tests/test_sky.py`, `server/tests/test_daily.py`.
+
+### Phase 5: verified birth time — Sonnet
+Small and isolated (`progression.md` §5).
+- [NEW] `server/examrunner/migrations/0005_birth_history.sql`: time source, attestation time,
+  sources count and version on `birth`; `birth_history`. [MODIFY] `server/examrunner/db.py`.
+- [MODIFY] `server/examrunner/app.py` (`put_birth`, `POST /api/me/birth/time`,
+  `GET /api/me/birth/history`), `pipeline.py` (`birth(..., sources=)`), `birthtime.py`: the source
+  kept, each submission in the history, the before / after of chart facts returned.
 - [NEW] `ui/prototype/js/live/birth.js` (split from `live.js`): "How do you know the time?", the
-  recalculation, the What changed table.
+  recalculation, the What changed table (P8).
 - [NEW] `server/tests/test_birth_time.py`.
 
-### Phase 5: course, lessons, path, continuity
-- [NEW] `modules/exams/lessons.json`; [MODIFY] `modules/exams/{loader,validate}.py` and tests:
-  every subject item in exactly one lesson.
-- [NEW] `server/examrunner/course.py`; [MODIFY] `runner.py`, `pipeline.py`, `daily.py`: one
-  session per course, lessons as views onto it, the daily set (two lessons, one long-instrument
-  track and one short), an instrument scored when it completes.
-- [MODIFY] `modules/profile/uprofile/{store,export}.py`,
-  `modules/visualizer/schema/profile.schema.json`: the `provisional` observation role (decision
-  P1).
-- [NEW] `ui/prototype/js/live/{practice,controls,path,soul-sheet}.js`; [MODIFY] `css/aero.css`.
-- [NEW] `server/tests/test_course.py`.
+### Phase 6: the thematic groups and what each can yield — Opus
+The owner's ruling on hands (resolution §1a, 1); decision L1. Design-heavy: it decides what a hand
+means. The groups are drafted from the item wordings and each instrument's own literature (the
+module docs in `docs/modules/` and `docs/instruments/`), each marked sourced or proposed, and brought
+to the owner as a set.
+- [NEW] `modules/exams/groups.json`: per instrument and subscale, the thematic groups (item ids, the
+  idea they share, the insight they can yield, the minimum answered to read it, sourced or proposed);
+  routing, the RAADS-R cover, the primitive poles and the Wechsler form marked as givens, not cards.
+- [MODIFY] `modules/exams/loader.py`, `validate.py`, `modules/exams/tests/`: every card in exactly one
+  group, groups inside one subscale and one block, the card counts (361 dealt, 106 forced-choice)
+  computed from the definitions and asserted.
+- [NEW] `modules/exams/groups.py`: a group's reading from its answers, as a band in words (no normed
+  score), with the item order it was answered in.
+- [MODIFY] `modules/visualizer/schema/profile.schema.json`, `modules/profile/uprofile/registry/`:
+  group readings as `<module>.groups.<group_id>` keys, provisional only, never a take.
+- [NEW] `modules/insights/rules/groups.json`: one insight rule per group reading, in words, sourced or
+  marked proposed; [MODIFY] `modules/insights/tests/test_rules.py`, `test_disclosure.py`.
+- [MODIFY] `docs/modules/exams.md`: the groups and how they relate to scoring (a group reading is
+  not the instrument's normed value; that still needs the whole subscale).
 
-### Phase 6: install and reminders
-- [NEW] `ui/prototype/manifest.webmanifest`, `sw.js`, `icons/`; [MODIFY] `app.py` to serve them.
-- [NEW] `server/examrunner/push.py`; [MODIFY] `__main__.py`, `config.py`: an opt-in daily
-  reminder by Web Push (PyJWT and `cryptography` are already pinned), and a calendar `.ics`.
+### Phase 7: the course and the dealer of hands (server) — Opus
+Hands over the Phase 1 saving API (resolution §3, row 2).
+- [NEW] `server/examrunner/migrations/0006_course.sql`: `exam_session` kind and course number;
+  `answer.meta` (group, hand, local date, shown pole, time on card, changes, card or list mode);
+  `group_state`; `exam_progress`; `daily_plan` holding hands (number 1–3, the cards, dealt and done
+  times); an owner query view for the card-against-list comparison. [MODIFY] `db.py`.
+- [NEW] `server/examrunner/course.py`: one course session holding every instrument; group and
+  instrument completion; scoring when an instrument completes; retake availability from
+  `modules/visualizer/maps/clarity.json` `tables.retake`; the consistency check run on the course's
+  answers after each hand, so divergences surface as they arise.
+- [NEW] `server/examrunner/hands.py`: the dealer: whole thematic groups packed into 7 cards, at most
+  two runs, carry-over first, a hook for the station of the day (phase 10), and the daily cap of 3
+  hands read from one setting. No route deals a whole instrument.
+- [MODIFY] `server/examrunner/runner.py`: `next_question(..., group=)`, `_pending(..., exam=)`; the
+  shown pole and card metadata recorded. Answers use Phase 1's `PUT` and batch routes unchanged.
+- [MODIFY] `server/examrunner/pipeline.py`: completion runs with run ids `<sid>.<n>`.
+- [MODIFY] `server/examrunner/app.py`: `POST /api/me/course`, `GET /api/me/hand` (today's hand with
+  its instruction cards, in the question shape of `runner.present`), `POST /api/me/hand` (deal the
+  next; refused past the cap), `GET /api/me/path`. [MODIFY] `daily.py`: hands in the `today` payload.
+- [NEW] `server/tests/test_course.py`, `server/tests/test_hands.py`.
 
-### Phase 7: docs and housekeeping
-- [NEW] `docs/modules/daily.md`; [MODIFY] `docs/modules/{server,exams,jyotish,babylonian,profile}.md`,
-  `docs/ARCHITECTURE.md`, `TODO.md`; rerun `python3 -m consistency build` if doc lines move.
+### Phase 8: the card hand (client) — Opus
+Depends on decision L2 (the card format): every face is built and a per-format table chooses which
+is shown, so the owner's ruling is a data change.
+- [NEW] `ui/prototype/js/live/controls.js`: item controls per response format, which also make up the
+  plain list.
+- [NEW] `ui/prototype/js/live/cards.js`: the faces of the retention paper §2.2 (two-halved, pole,
+  pole with crown, turning, dial, ladder, seal, and the block's instruction card); the gesture (the
+  label past which the card is released is what is saved; flick speed ignored; release before the
+  first mark springs back; swipes start 24 px from screen edges); the per-format face table.
+- [NEW] `ui/prototype/js/live/hand.js`: dealing, the discard pile as Back and the deck's edge as
+  Forward, one history entry per card (P9), set aside, the end-of-hand spread, time on card, the
+  phase 2 outbox for every answer, random assignment to cards or the plain list (decision L3).
+- [MODIFY] `ui/prototype/live.html`, `js/live.js`, `css/aero.css`: the deck; settings for plain cards
+  and keyboard shortcuts; the whole-instrument runner and its multi-select list taken off the
+  person's paths (resolution §1a, 2; it stays reachable to the owner for testing).
+- [NEW] `server/tests/browser/hand.js`, `server/tests/test_hand_browser.py`: a hand at 360 px with
+  touch, keyboard and plain-list runs; saved values equal across modes.
 
-## 3. Decisions for the owner (recommendation first)
+### Phase 9: rescoring after a hand, and what the soul shows — Opus
+Depends on decision L4. Valheim-PS1 constraint applies.
+- [MODIFY] `modules/profile/uprofile/store.py`, `export.py`, `modules/profile/uprofile/tests/`: the
+  `provisional` role (P1): newest provisional values shown when newer than the latest take, never a
+  take. [MODIFY] `modules/visualizer/schema/profile.schema.json`.
+- [MODIFY] `server/examrunner/pipeline.py` (a `role` argument), `course.py` (after every hand, the
+  group readings it closed; a provisional normed run when a hand completes a subscale), `hands.py`
+  (the end-of-hand result: stations fed, groups closed, stage before and after, in words).
+- [MODIFY] `server/examrunner/app.py`: `GET /api/me/scene?previous=<snapshot>` using the resolver's
+  existing `previous_scene` for `clarity.delta`.
+- [MODIFY] `modules/visualizer/renderer/renderer.js`, `embed.js`: cards drawn into the soul as motes
+  at their stations' body zones, `clarity.delta` played as condensation there, the stage name carved
+  when a threshold is crossed; the daily still regenerated.
+- [MODIFY] `ui/prototype/js/live/hand.js`: the end-of-hand sequence; [MODIFY]
+  `modules/visualizer/renderer/headless_check.cjs`: a delta screenshot on the sample scenes.
+- [NEW] `server/tests/test_rescoring.py`.
 
-The full lists are in the reports (`exam-flow.md` §6, `progression.md` §8, `ux-audit.md` §8).
-Those that change what is built:
+### Phase 10: the daily horoscope with cross-references — Opus
+Synchronicities as rules (resolution §3, row 4; decision L6). Facts and authored rule text only.
+- [NEW] `modules/insights/rules/synchronicity.json`: rules that fire on a fact of today's sky together
+  with a profile fact (the Moon today in the natal Moon's sign; a period boundary within the week of
+  a recorded divergence; the running lord named by a pattern rule), sourced or marked proposed,
+  checked by `insights check`.
+- [MODIFY] `modules/insights/profile.py`, `keys.py`: a `today.*` context built from the two day cards
+  and passed with `as_of`; profile values are still read only through the gather.
+- [MODIFY] `server/examrunner/sky.py`, `daily.py`: the horoscope tablet (the day cards' facts, the
+  top synchronicity, the station of the day, "while you were away" after a lapse); [MODIFY]
+  `hands.py`: the station of the day breaks ties in the deal.
+- [MODIFY] `ui/prototype/js/live/today.js`: the tablet.
+- [MODIFY] `modules/insights/tests/test_rules.py`; [NEW] `server/tests/test_horoscope.py`;
+  [MODIFY] `docs/modules/insights.md`.
 
-- **P1 Partial instruments.** Complete subscales give provisional profile values, replaced when
-  the instrument is final; PASQ gives none until complete. The alternative: nothing reaches the
-  profile until an instrument is finished.
-- **P2 Answers after Finish.** Locked. The alternative, reopening, changes how the pipeline
-  stores takes.
-- **P3 Answers hidden by a branch change.** Kept, not scored, left out of the export.
-- **P4 Daily Jyotish content.** Running periods with dates and Saturn status, with the existing
-  timing insight texts; transits and panchanga as facts only, with no interpretation until a
-  sourced text is ruled in.
-- **P5 Babylonian omens on the daily card.** Not shown: they are birth omens. The card shows the
-  day's sky.
-- **P6 Continuity marker.** Week dots, not a streak counter that drops to zero. The alternative:
-  a streak with grace days.
-- **P7 Size of the daily set.** Two lessons, with "Another 5" offered after it; the person may
-  also pick any unlocked instrument.
-- **P8 Certificate time.** Ask only how the time is known; store no scan. Default precision
-  5 minutes.
-- **P9 Phone back gesture.** One history entry per question in daily sessions, so the system
-  Back goes to the previous question.
-- **P10 Guests.** Offer linking a guest account to Google or Apple, since a guest's only key is
-  a token.
-- **P11 Reminders.** Opt-in, by Web Push (on an iPhone, the installed app only) and `.ics`.
+### Phase 11a: the Tree of Life endpoint and scene data — Sonnet
+- [NEW] `server/examrunner/tree.py`: per station of `modules/structure/tree.json`, its modules, its
+  state (dark, kindled, revealed, whole, deepened), its stage in words, the insights routed through it
+  including group insights (screen-safe, as `outputs.insights_screen`), its write-up section, the
+  cards laid and what would reveal more; Da'at hidden until the first cross-instrument comparison,
+  then holding the divergence prompts (phase 14); the paths between stations.
+- [MODIFY] `server/examrunner/app.py`: `GET /api/me/tree`, `GET /api/me/tree/{station}`.
+- [MODIFY] `modules/visualizer/resolver/resolve.py`, `style.py`: `scene.tree` (sphere positions from
+  the tree's layout, and states) and `style.circle` (palette and glyph set from `modules/symbols/`);
+  the operative anima or animus figure named in the scene. [MODIFY]
+  `modules/visualizer/maps/style.json`, `modules/visualizer/schema/scene.schema.json`,
+  `modules/visualizer/resolver/tests/test_resolver.py`; the sample scenes re-resolved.
+- [NEW] `server/tests/test_tree.py`.
+
+### Phase 11b: the soul's rise, the alchemical circle, the spheres, clickable anima / animus — Opus
+Valheim-PS1 constraint applies. Reduced motion turns the rise into a cross-fade.
+- [MODIFY] `modules/visualizer/renderer/renderer.js`: an interaction state machine (idle, rising,
+  open, returning); `setMode("tree")`; a pose layer (rest, raised, arms out) interpolating limb
+  endpoints; sphere meshes; `regionAt` returning `sefirah:<id>`, `path:<a>-<b>`, and `anima` or
+  `animus` for the familiar and for the figure when its form is the anima or animus figure.
+- [MODIFY] `modules/visualizer/renderer/geometry.js`: posable limb endpoints; the circle mesh on the
+  ground plane with its glyphs (the armillary glyph path), the day glyphs and this week's planetary
+  days (P6).
+- [MODIFY] `modules/visualizer/renderer/embed.js`, `ui/prototype/js/soul.js`: taps and sheets.
+- [NEW] `ui/prototype/js/live/tree-sheet.js`: the station sheet (the reading in words, insight cards
+  verbatim, the write-up section, what would reveal more); "In words" extended to the spheres and the
+  familiar.
+- [MODIFY] `modules/visualizer/renderer/headless_check.cjs`: rest, raised and open on the sample
+  scenes, with frame time measured.
+
+### Phase 12: the garden of the mind, the cultivation meters, the maxim of the day — Opus
+The owner's fourth statement (resolution §1b). Valheim-PS1 constraint applies; the plants and the
+small ambient animals are designed originally for this project, copying no existing game's
+creatures; the garden stays visible but never overwhelming. Depends on decisions G1-G3.
+- [NEW] `server/examrunner/migrations/0007_garden.sql`: `login_day` (account, local date, first
+  sign-in time; one row per local day). [MODIFY] `db.py`.
+- [NEW] `modules/garden/__init__.py`, `cultivation.py` (pure functions: the total login count, which
+  never falls; the streak of consecutive local days, which carries the bonuses; the cultivation score
+  and its level on a one-year ladder read from data), `maxims.json` (the owner's maxims, which the
+  owner fills; it ships with a schema and no text), `tests/test_cultivation.py`.
+- [NEW] `modules/visualizer/maps/garden.json`: plant kinds, the specialties on multiples of 3, 5 and 7
+  days (a rosebush, small animals), placement rings round the plinth, the density cap, the level
+  ladder (placeholder until the owner sets it).
+- [NEW] `modules/visualizer/resolver/garden.py`: `scene.garden` from the login counts: one plant per
+  day, the specialties, positions seeded by account and day number so a plant never moves once
+  placed, and above the density cap older plants grow and merge rather than more being added.
+  [MODIFY] `modules/visualizer/resolver/resolve.py` (a `garden` input beside `armillary`),
+  `modules/visualizer/schema/scene.schema.json` (`scene.garden`),
+  `modules/visualizer/resolver/tests/test_resolver.py`.
+- [NEW] `server/examrunner/garden.py`: the login day recorded on the first signed-in request of a local
+  day; the two meters, the level and the day's maxim. [MODIFY] `server/examrunner/app.py`: the garden
+  input passed to the scene; meters and maxim in the `today` payload; `GET /api/me/garden`.
+- [NEW] `modules/visualizer/renderer/garden.js`: low-poly plant and creature geometry with idle
+  motion; [MODIFY] `modules/visualizer/renderer/renderer.js`: the garden drawn in the landscape from
+  `scene.garden`, the newest plant marked on the day it appears.
+- [MODIFY] `ui/prototype/js/live/today.js`: the maxim of the day and the two meters (words and a
+  quiet gauge; the cultivation score is the owner's meter of days, not an instrument score).
+- [NEW] `server/tests/test_garden.py`; [MODIFY] `modules/visualizer/renderer/headless_check.cjs`:
+  gardens at day 1, 30 and 365 on a sample scene, to check the cap.
+
+### Phase 13: the in-app journal and import — Sonnet
+Architecture §5. The Hod analyser, which reads the content, stays its own item (`TODO.md` §6).
+- [NEW] `server/examrunner/migrations/0008_journal.sql`: the intake records in the main database
+  (entries with a source kind, a full-text index on SQLite FTS5 and PostgreSQL), and revocable import
+  tokens scoped to journal import. [MODIFY] `db.py`.
+- [MODIFY] `modules/intake/store.py`: a store backed by the server's storage adapter.
+- [NEW] `modules/intake/adapters/keep.py` (Google Keep Takeout JSON), `enex.py` (Evernote); [MODIFY]
+  `modules/intake/adapters/__init__.py`, `modules/intake/tests/test_adapters.py`.
+- [NEW] `server/examrunner/journal.py`: entries written with the writer fixed to the account and the
+  zone from `account.tz`; `journal.*` statistics appended to the profile; a search function.
+- [MODIFY] `server/examrunner/app.py`: `POST`, `GET` and `DELETE /api/me/journal`,
+  `POST /api/me/journal/import` (files, including a Takeout ZIP, or a JSON body from an Apple
+  Shortcut with an import token), import-token routes; entries in the export and account deletion.
+- [NEW] `ui/prototype/js/live/journal.js`: the book beside the flask, the one-line prompt, entries
+  through the outbox; [MODIFY] `live.html`, `css/aero.css`.
+- [NEW] `server/tests/test_journal.py`.
+
+### Phase 14: conflicting answers: prompts to explain — Sonnet
+The owner's ruling (resolution §1a, 3); answers the open item in `TODO.md` §3. The consistency module
+is the source; the explanation feeds the journal and intake side.
+- [MODIFY] `server/examrunner/course.py`, `hands.py`: after a hand, divergences new since the last
+  hand become prompts ("two answers point different ways: explain the difference and why"), from the
+  consistency check's divergence texts and the existing `follow_ups`.
+- [MODIFY] `server/examrunner/app.py`, `pipeline.py`: the existing explanations route served for the
+  course session; each explanation also written as a journal entry with source kind `explanation`
+  through `journal.py`, so the Hod side and the Homunculus read it.
+- [NEW] `ui/prototype/js/live/reflect.js`: the prompt after the hand and in the Da'at sheet, optional,
+  through the outbox.
+- [NEW] `server/tests/test_divergence_prompts.py`.
+
+### Phase 15: the Homunculus as the guide (no model calls) — Opus
+Depends on decision H8 (his look and name). Valheim-PS1 constraint applies to his figure.
+- [NEW] `modules/homunculus/__init__.py`, `character/homunculus.md` (the character sheet, the owner's
+  to change), `lines/guide.json` (interface lines and loop lines as authored frames around engine
+  text, placeholders naming the insight id or key), `lines.py` (today's lines, idle state, and an
+  invitation with its reason), `tests/test_lines.py` (every placeholder resolves; no score reaches a
+  line).
+- [MODIFY] `server/examrunner/app.py`: `GET /api/me/homunculus/today`.
+- [NEW] `modules/visualizer/renderer/homunculus.js`: the corner figure in its flask, a separate
+  low-poly asset (not the soul's `homunculus` form); [NEW] `ui/prototype/js/live/homunculus.js`: the
+  corner, idle states, lines, "what is this?", the reaction to the hand from time on card.
+
+### Phase 16: the Homunculus conversation — Opus
+Depends on decisions H2 and X1. Architecture §1-2.
+- [NEW] `modules/homunculus/context.py` (the context builder, words layer only), `stance.json` and
+  `schema/stance.schema.json` (moves and triggers), `examples.jsonl`, `provider.py` (a
+  provider-neutral adapter with one implementation; refusals handled; replies as structured output
+  with sources), `grounding.py` (cited ids exist; no score numbers; dates and lords match),
+  `memory.py` (session summaries, commitments, folios), `eval/` (scenarios and recorded responses),
+  `cli.py` (`python -m homunculus eval`).
+- [NEW] `modules/homunculus/scripted/self_harm.json` and its trigger in `stance.json`: **self-harm in
+  conversation follows the owner's ruling in `docs/VISION.md`, third statement**, which ends the
+  conversation with a referral card to support services. Engineering point: the owner's fixed wording
+  is a scripted response in the character service, chosen by the person's gender as the owner wrote
+  it, not generated by the model; the referral card is a UI element shown when the scripted response
+  ends the conversation.
+- [NEW] `server/examrunner/migrations/0009_homunculus.sql`: `conversation`, `conversation_message`,
+  `conversation_memory`, `usage_ledger`. [MODIFY] `db.py`.
+- [NEW] `server/examrunner/homunculus.py`: the daily draught with its top-ups, the quota checked
+  before a call, refused turns not counted, cost written to the ledger.
+- [MODIFY] `server/examrunner/app.py`: `POST /api/me/homunculus/messages` (streamed),
+  `GET /api/me/homunculus/conversations`, `DELETE` of a conversation and of memory items;
+  conversations in the export and deletion. [MODIFY] `config.py`: provider and model per route.
+- [MODIFY] `ui/prototype/js/live/homunculus.js`: the conversation sheet, streamed text, source chips,
+  the flask level, the folio shelf, the referral card.
+- [MODIFY] `.github/workflows/ci.yml`: the evaluation on recorded responses and the stance schema.
+- [NEW] `server/tests/test_homunculus.py` (with a fake provider; the scripted response is returned
+  verbatim and ends the conversation).
+
+### Phase 17: install and reminders — Sonnet
+Can be built any time after phase 4. P11 and decision L13.
+- [NEW] `ui/prototype/manifest.webmanifest` (with an Android share target for journal text),
+  `ui/prototype/sw.js` (shell precache, network-first API, outbox replay, per-day caches),
+  `ui/prototype/icons/`; [MODIFY] `vercel.json` to serve them with their types and scope.
+- [NEW] `server/examrunner/migrations/0010_push.sql`: `push_subscription` with a `channel` column
+  (`webpush`, `apns`, `fcm`) and the account's reminder time. [MODIFY] `db.py`.
+- [NEW] `server/examrunner/push.py`; [MODIFY] `__main__.py` (`remind`, with the cadence thinning
+  after a lapse), `config.py` (VAPID keys); `GET /api/me/reminder.ics` in `app.py`.
+- [MODIFY] `modules/homunculus/lines/guide.json`, `ui/prototype/js/live/homunculus.js`: he asks for
+  the reminder after the first reveal.
+- [NEW] `server/tests/test_push.py`.
+
+### Phase 18: docs and housekeeping — Sonnet
+- [NEW] `docs/modules/daily.md`, `docs/modules/homunculus.md`; [MODIFY]
+  `docs/modules/{server,exams,jyotish,babylonian,profile,insights,intake,consistency}.md`,
+  `docs/ARCHITECTURE.md`, `docs/LIVE.md`, `docs/visualizer/{clarity-and-scene,style}.md`, `TODO.md`,
+  `task.md`; rerun `python3 -m consistency build` if doc lines move.
+
+### Phase 19: the wish, the comet, the wishing-well and the shrine — Opus
+The streak bonuses of the owner's fourth and fifth statements (resolution §1b). After the core loop;
+it joins the POC only if the owner wants it there. Valheim-PS1 constraint applies. Depends on G4 and
+outside fact X4.
+- [NEW] `server/examrunner/migrations/0011_shrine.sql`: `offering` (author, kind wish / prayer /
+  dream, text, created time); `wish_delivery` (offering, the one recipient, the themes it was matched
+  on, delivered, tapped and fallen times; **kept**: the recipient's wishing-well is a permanent
+  collection); `shrine_read` (offering, reader, opened and closed times; **one reading**: once closed
+  the offering is not served to that reader again). [MODIFY] `db.py`.
+- [NEW] `server/examrunner/shrine.py`: who may send (the streak levels of G4); wish matching: one
+  recipient chosen at random among accounts whose screen-safe insight themes match the wish (no raw
+  scores; the author is never shown); the shrine serving one unread prayer or dream per incense
+  stick; closing after confirmation marks it gone for that reader; offerings in the export and deleted
+  with the author's account.
+- [MODIFY] `server/examrunner/app.py`: `POST /api/me/offerings`, `GET /api/me/wishes` (the comets
+  waiting and the wishing-well), `POST /api/me/wishes/{id}/fall`, `GET /api/me/shrine/next`,
+  `POST /api/me/shrine/{id}/close`; [MODIFY] `garden.py`: the streak level gates the bonuses.
+- [MODIFY] `modules/visualizer/resolver/sky.py`, `garden.py`, `scene.schema.json`: `scene.sky.comets`
+  (one per waiting wish) and `scene.garden.well` and `scene.garden.shrine` placed in the landscape.
+- [MODIFY] `modules/visualizer/renderer/renderer.js`, `garden.js`: a burning comet in the sky layer;
+  `regionAt` returning `comet:<id>`, `well` and `shrine`; the fall from the sky into the wishing-well;
+  the well and the shrine with its incense sticks; smoke that swirls and reveals the message (reduced
+  motion: a fade).
+- [NEW] `ui/prototype/js/live/shrine.js`: sending a wish or an offering; the well's sheet listing the
+  kept wishes to read again; the shrine message with the "are you sure" prompt on exit.
+- [NEW] `server/tests/test_shrine.py` (matching, one recipient, kept wishes, one-time shrine reads).
+
+### Later work, after the POC: entitlements, tiers and payments — Sonnet (server), Opus (the exchange)
+Billing is far away (resolution §1a, 4). Recorded so the POC keeps the door open; built only when the
+owner calls for it, with decisions T1-T7 and the licence item X2.
+- [NEW] `server/examrunner/migrations/00NN_entitlements.sql` (`product`, `entitlement`,
+  `store_event`); `server/examrunner/entitlements.py` (`entitlements(account)`, `require(feature)`,
+  depth features only); `server/examrunner/billing.py` (web checkout and signed webhooks).
+- [MODIFY] `server/examrunner/app.py` (`GET /api/me/entitlements`, checkout and webhook routes),
+  `outputs.py`, `tree.py`, `sky.py`, `homunculus.py` (depth gating), `__main__.py` (reconciliation).
+- [NEW] `ui/prototype/js/live/exchange.js`; [MODIFY] `renderer.js` (the athanor lit, sealed paths).
+- [NEW] `server/tests/test_entitlements.py`, `server/tests/test_billing.py`.
+- Then the store wrapper (decision B3) with in-app purchase through the same `store_event` table.
+
+## 3. Constraints on every phase
+
+- **Valheim-PS1 styling** on every renderer phase (2b, 2c, 9, 11b, 12, 15, 19, and the later exchange): the
+  two registers of `docs/visualizer/style.md` (a grounded low-poly world under a modern lighting
+  stack; the soul as a PS1 hologram), with the existing shaders' vertex snapping and affine textures.
+- **No scores on screen** (`TODO.md` §2): every new surface, group readings and the Homunculus read
+  the words layer.
+- **No whole instrument at once** (resolution §1a, 2): the person reaches items only through hands.
+- **The backend, web host and phone ports stay open** (architecture §6.5). Every phase keeps every
+  screen to one JSON call with all state on the server; opens new tables through the existing SQLite /
+  PostgreSQL storage adapter, with each migration written for both; puts file blobs behind a
+  two-method `put` / `get` interface; reads the account only through `authenticate()`; keeps the
+  scorers and ephemeris drivers on the Python side, never in the client; keeps the API origin a
+  setting (`MC_API_BASE`, `MC_CORS_ORIGINS`), so the UI on Vercel and the API elsewhere is one
+  configuration among several; keeps the model provider behind one adapter; and keeps the push
+  `channel` column. Nothing is built that only one host, one auth provider or one phone shell can serve.
+
+## 4. Decisions (recommendation first)
+
+The full reasoning is in the sources: `exam-flow.md` §6, `progression.md` §8, `ux-audit.md` §8,
+`architecture.md` §8, and the loop council's resolution §1a, §3 and §7.
+
+### Approved on 2026-12-12 (P1–P11)
+
+- **P1 Partial instruments.** Approved: complete subscales give provisional values, replaced when the
+  instrument is final; PASQ gives none until complete. Decision L4 asks how often they are written.
+- **P2 Answers after Finish.** Approved: locked.
+- **P3 Answers hidden by a branch change.** Approved: kept, not scored, left out of the export.
+- **P4 Daily Jyotish content.** Approved: running periods with dates and Saturn status with the
+  existing timing texts; transits and panchanga as facts only.
+- **P5 Babylonian omens on the daily card.** Approved: not shown; the card shows the day's sky.
+- **P6 Continuity marker.** Approved: week dots, drawn in the scene in the alchemical circle as this
+  week's planetary days. Its "no streak counter" part is **superseded** by the fourth statement ("a
+  cultivation score ... over a 1-year period of login streaks / total login counts (two meters...)"):
+  the streak meter exists and carries the bonuses; the total count never falls.
+- **P7 Size of the daily set.** **Superseded** by the second statement ("answer 7 questions presented
+  as "tarot cards" … up 2 extra hands a day") and the third ("I dont condone asking the user to fill
+  out the entire thing all at once"). The day is one hand of 7, with two more on offer.
+- **P8 Certificate time.** Approved: ask only how the time is known; store no scan; 5 minutes default.
+- **P9 Phone back gesture.** Approved: one history entry per question; in a hand, per card.
+- **P10 Guests.** Approved: offer linking a guest account to Google or Apple.
+- **P11 Reminders.** Approved: opt-in, Web Push and `.ics`. Decision L13 proposes when and how.
+
+### Ruled by the owner on 2026-12-12 (third, fourth and fifth statements)
+
+- **R1 Hands of 7** are made by subdividing subscales into groups of ideas that can be grouped to
+  extract insight (phase 6). This replaces lesson-aligned hands.
+- **R2 No whole instrument at once**: no path in the product asks for it (phase 8).
+- **R3 Conflicting answers** may be followed by a prompt to explain the difference and why (phase 14);
+  this closes the `TODO.md` §3 architecture item on showing divergences as prompts.
+- **R4 Build first; billing is far away**: tiers and payments are later work; the licence question
+  blocks nothing now.
+- **R5 A POC web app on Vercel**, as the owner likes it, before iOS and Android (phase 3 onward).
+- **R6 Self-harm in the Homunculus's conversation**: as the owner wrote in `docs/VISION.md`, third
+  statement, ending with a referral card to support services (phase 16; `TODO.md` §2 amended).
+- **R7 The garden of the mind** (fourth statement): a plant per day of login, specialties on
+  multiples of 3, 5 and 7 days, never overwhelming; a cultivation score on two meters, streak and
+  total, unlocking levels over a year; a maxim of the day from the owner's collection (phase 12). The
+  cultivation score is the owner's meter of days, not a psychometric score, so `TODO.md` §2 on scores
+  is untouched.
+- **R8 Streak bonuses** (fourth and fifth statements): a wish to one person whose profile suggests
+  they would benefit, arriving as a burning comet that falls into their wishing-well and is kept to be
+  read again; prayers and dreams at the shrine, read once through the incense smoke (phase 19).
+
+### Loop and cards
+
+- **L1 The thematic groups.** *Recommend drafting the groups per instrument and subscale from the item
+  wordings and each instrument's literature, each with the insight it can yield, marked sourced or
+  proposed, and approving them as a set.* A group reading is not a normed score, and grouping
+  RAADS-R by idea changes its published order; the card comparison (L3) covers that.
+- **L2 The card format.** *Recommend direction for the pole, drag marks for strength, swipe up for a
+  midpoint, the two-step RAADS-R card, and tap faces for 7- and 9-point scales.* Alternative: swipe
+  only the 106 forced-choice cards and a chip scale on the card for the rest.
+- **L3 Cards against a plain list before launch.** *Recommend the comparison* (means, variances,
+  internal consistency per subscale, skips, time), *the plain list kept as a setting, and a tap scale
+  for any format where the comparison shows a difference.*
+- **L4 Rescoring after every hand.** *Recommend writing, after every hand, a provisional reading for
+  each group it closed, and a provisional normed run whenever a hand completes a subscale*, so the
+  soul and the spheres change after every hand. Alternative: only when an instrument completes.
+- **L5 How hands are packed.** *Recommend whole groups packed into 7 cards, at most two runs, carry-over
+  first, the station of the day breaking ties* (the retention paper's rules, kept where they fit R1).
+- **L6 The horoscope.** *Recommend computed facts plus synchronicity rules written as insight-rule
+  data and an authored line from the Homunculus.* Alternative: a model composes the prose nightly from
+  the same facts (about $0.02-0.66 per user a month by model class).
+- **L7 The Wechsler entry.** *Recommend treating it as entry of scores from a printed report (one short
+  form of ten numbers), not as filling out an instrument*, since its scorer needs all ten together.
+  Alternative: leave it out of the product.
+- **L8 Navigation.** *Recommend the scene as the primary navigation once its objects exist (deck, sky,
+  soul, flask, book, a rune for settings), a labelled plain menu always reachable, and the phase 2 tab
+  bar shown by default until then and afterwards behind a "plain navigation" setting.*
+- **L9 Back and Forward in a hand.** *Recommend the discard pile and the deck's edge as taps; the swipe
+  is an answer, never navigation*, which reconciles the owner's swipe with `exam-flow.md` D3.
+- **L10 The journal moment.** *Recommend it at the end of the loop, prompted by the card the person
+  hesitated on or by today's sky*; the book is open from the flask at any time.
+- **L11 Hand data.** *Recommend recording time on card, changes and skips per card*, for the
+  Homunculus's reaction and the card comparison.
+- **L12 Retakes and the observer.** *Recommend retake hands at the fidelity table's intervals, a
+  retake interval set for the `borderline_pas` blocks, and the observer invite built* (`TODO.md` §3).
+- **L13 Notifications.** *Recommend one opt-in reminder a day, asked for by the Homunculus after the
+  first reveal, carrying a sky fact or an open unit, thinning after a lapse.* The retention paper also
+  proposes no result content on a lock screen, citing Apple guideline 4.5.4.
+
+### Garden and shrine
+
+- **G1 Meters.** *Recommend plants and specialties keyed to the total login count, so the garden never
+  shrinks, and the streak meter counting consecutive local days with a login and carrying the
+  bonuses.* The owner sets the levels and their thresholds across the year; a placeholder ladder at
+  7, 30, 90, 180 and 365 days stands until then.
+- **G2 Density.** *Recommend a cap on visible plants, above which older plants grow and merge rather
+  than more being added*, with creatures few and quiet, so the garden is never overwhelming.
+- **G3 The maxims.** *Recommend one maxim a day from the owner's file, in the file's order per account
+  from the person's first day.* Alternative: the same maxim for everyone on a given date.
+- **G4 The wish and the shrine.** *Recommend anonymous wishes and offerings, a wish matched to its one
+  recipient by screen-safe insight themes chosen at random among the matches, and the owner setting
+  which streak levels unlock each bonus.*
+
+### Soul and tree
+
+- **S1 Sphere states.** *Recommend five states tied to data at each station (dark, kindled, revealed,
+  whole, deepened), with Da'at hidden until the first cross-instrument comparison.*
+- **S2 What a sphere opens.** *Recommend every single-module reading in full, including its group
+  insights and write-up section, free for good.* The paths and the synthesis are the depth a later
+  tier would sell.
+- **S3 The clickable anima / animus.** *Recommend the familiar beside the soul, and the figure itself
+  when its form is the anima or animus figure*, both opening the Yesod reading in words.
+- **S4 The chakra mirror.** Stays a to-do (`TODO.md` §7).
+
+### Homunculus
+
+- **H1 Architecture.** *Recommend a server-side character service calling a hosted model through a
+  provider-neutral adapter, with the stance as versioned data and context from the gather, insights,
+  the sky, journal retrieval and memory.* No on-device model in the first version (architecture §1.3).
+- **H2 Model per route.** *Recommend choosing it on an evaluation set: the small class for free turns
+  and the guide, a stronger class for depth, batch runs for nightly work.*
+- **H3 His allowance.** *Recommend him free as the guide with a daily draught of about 6 replies,
+  topped up by journal entries and extra hands, shown as the liquid in his flask; when it runs out the
+  corked flask turns into the journal box.* Larger draughts and longer memory wait for tiers.
+- **H4 Grounding.** *Recommend every challenge citing an insight, a journal entry or an earlier
+  conversation as a chip that opens it, from the words layer only, checked before the reply is stored.*
+- **H5 Stance.** *Recommend ground, press, credit, step (companion paper §2.4), an intensity the person
+  can change, a gentle first week, silence during the hand and one reaction at its end.*
+- **H6 Per-user weights.** *Recommend none; a "soul voice" mode later as a second character over the
+  same cached context* (architecture §1.10).
+- **H7 Visible memory.** *Recommend the shelf of folios, each openable and removable by the person.*
+- **H8 Look and name.** *Recommend the original design of the companion paper §2.2, distinct from the
+  series' figure and from the soul's `homunculus` form, with concept art for approval; he asks to be
+  named at the end of the first week.*
+
+### Journal
+
+- **J1 Import paths.** *Recommend the in-app journal and file import first (Markdown, text, HTML, Day
+  One, and new Keep Takeout and Evernote adapters), an Apple Shortcut for Apple Notes, and a native
+  share extension with the store wrapper.*
+- **J2 Storage.** *Recommend the intake records in the main database behind the storage adapter*, in
+  the export and deleted with the account; the import token separate and revocable; explanations of
+  conflicting answers stored there as entries of their own kind.
+
+### Outside facts (the owner's)
+
+Reported by the papers and the architecture analysis; not verified by the council (resolution §7).
+
+- **X1 The store consent rule and AI disclosure.** Apple guideline 5.1.2(i) requires disclosure and
+  explicit permission before personal data is shared with third-party AI; the GDPR, Article 9,
+  requires explicit consent for health and sexual-orientation data; companion-chatbot laws (California
+  SB 243, New York GBL Article 47) and the EU AI Act, Article 50, require telling users they are
+  talking to an AI. *Recommend deciding with counsel how permission and disclosure are given before
+  the conversation goes beyond the POC.*
+- **X2 Licences (a noted later item, blocking nothing now).** The Swiss Ephemeris is AGPL or a paid
+  professional licence; Astrolog is GPL v2. *Recommend settling it when billing comes: buy the
+  professional licence, or accept AGPL terms and publish the service's source.*
+- **X3 Facts to re-check before a store launch.** Apple 4.3(b) (fortune telling as a saturated
+  category), changing store commissions and link-out terms, payment processors' high-risk
+  categories, automatic-renewal laws.
+- **X4 User-written content shown to other users.** App stores have requirements for apps that show
+  user-written content to other users (for example ways to report content and block users). The wish
+  and the shrine are the product's first such content. *Recommend checking these when the store ports
+  are planned.*
+
+### Backend and ports
+
+- **B1 Where the POC's server runs (the owner's choice).** Vercel hosts the static UI and renderer.
+  *Recommend the existing server container on a container host of the owner's choosing, the API on a
+  subdomain, and the stores on a volume (SQLite) or a managed PostgreSQL (Supabase's is one).* Python
+  on Vercel functions is not recommended: the ephemeris drivers are native binaries, and size and
+  duration limits apply (architecture §6.1).
+- **B2 Backend after the POC.** *Recommend the Python server with both stores on managed PostgreSQL
+  before the first paying user; Supabase's auth or storage only if wanted, with the engines in a
+  container beside it*, since its edge functions cannot run Python or the ephemeris binaries.
+- **B3 Phones, after the POC.** *Recommend the installed web app first, then a Capacitor-style
+  wrapper for the stores*; native shells would mean porting the WebGL renderer.
+- **B4 Streaming.** *Recommend chunked responses on the current server for the conversation in the
+  POC, and the Starlette / uvicorn step (`docs/modules/server.md` §1) when load needs it*; handlers
+  keep their `(request) -> (status, body)` shape so either works.
+
+### Tiers and payments (later work)
+
+Proposed by the loop council for when billing comes (resolution §7, O11); not built in the POC.
+
+- **T1 The daily loop is free for good**, with nothing in it sold and the same cap of 3 hands for
+  every tier.
+- **T2 Paid begins at the paths:** cross-module readings, the Da'at reading (its prompts stay free),
+  the full write-up, the soul's history, the Homunculus's depth, memory and initiative, and the
+  journal's content reading.
+- **T3 Free plus one paid tier ($9.99 a month, $69.99 a year)**, a deep tier designed ($19.99,
+  $129.99) and opened on evidence; names are the owner's.
+- **T4 At most one unprompted offer a week**, none in a hand, onboarding, notifications, the journal,
+  the soul's rise, the first session after a lapse, or the first reveal of Tiferet or Gevurah; the
+  Homunculus raises it only when asked or on a tap.
+- **T5 The exchange** drawn as a transmutation circle round the flask; the subscription as the lit
+  athanor; the annual plan the default.
+- **T6 A 14-day trial** with notice two days before renewal; the first path given free once.
+- **T7 Web checkout first** into a store-independent entitlement table; in-app purchase with the
+  store wrapper; model cost kept under a share of net revenue the owner sets.
+
