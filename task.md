@@ -17,3 +17,25 @@
 - [x] Integration: armillary keys in map and schema, gzip on server responses, scenes re-resolved, day/golden/night screenshots, resolver 32 OK, server 85 OK (1 skipped)
 - [ ] Retake `desktop-01-welcome.png` / `phone-01-welcome.png` (hero now runs the renderer)
 - [ ] Docker image build (not verifiable here)
+
+---
+
+# Tasks: daily practice (third plan in `implementation_plan.md`)
+
+Approved by the owner on 2026-12-12 with the recommended decisions P1–P11. The owner's direction
+is in `docs/VISION.md`. `[ ]` to do, `[/]` in progress, `[x]` done.
+
+## Build (approved phases)
+- [/] Phase 1: answer changes, saving, resume (server) — Sonnet
+- [/] Phase 2a: Back / Next, outbox, resume, phone shell and test screen (`live.js`, `live.html`, `aero.css`) — Opus
+- [/] Phase 2b: renderer and armillary on phones (`soul.js`, `renderer.js`, `armillary.html`) — Sonnet
+- [ ] Phase 2c: the static prototype brought to match (`index.html`, `app.js`), `docs/ui/frutiger-aero.md` — Sonnet
+- [ ] Integration: server and browser suites green together; commit and push
+- [ ] Phases 3–7: after the plan is revised to the vision (below)
+
+## Vision (owner's second statement)
+- [x] The owner's words on file: `docs/VISION.md`
+- [x] Chakra mirror marked as to do: `TODO.md` §7
+- [/] Architectural requirements (the Homunculus: local SLM or LLM calls; tiers; journal; backend and ports) — Opus
+- [/] Loop council (three Opus councillors, mobile monetization): `docs/audit/loop-council/`
+- [ ] Council resolution, and the plan revised from the UX findings, the council and the vision — Opus
