@@ -1,17 +1,34 @@
 /* MatrixConformity prototype, live mode: drives the exam runner API (server/, docs/modules/server.md)
    from the same origin. Plain JS, no build step. index.html and js/app.js show the same screens on the sample profile.
-   Screens get words only: no score reaches this page except inside the JSON export download. */
+   Screens get words only: no score reaches this page except inside the JSON export download.
+
+   The test runner (docs/research/daily-practice/exam-flow.md §3) is in three parts that know nothing of one another's insides:
+     Controls  draws one question and its answer formats, and reads the answer back (replaceable presentation);
+     Outbox    keeps every answer on this device first and sends it, in order, with retry (localStorage);
+     the runner  Back / Next, the path through the session, the cursor, resume, the save state and Finish. */
 (function () {
   "use strict";
   var API = (window.MC_API_BASE || "").replace(/\/$/, "");
-  var TOKEN_KEY = "mc-live-token", SESSION_KEY = "mc-live-session";
+  var TOKEN_KEY = "mc-live-token", ME_KEY = "mc-live-me", RETURN_KEY = "mc-live-return", DEV_KEY = "mc-live-dev", TITLES_KEY = "mc-live-titles";
   var token = null, me = null, soulCtl = null, placePick = null, foldPick = null;
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private mode or full */ } }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function loadJSON(k, dflt) { try { var v = JSON.parse(load(k)); return v == null ? dflt : v; } catch (e) { return dflt; } }
+  function keysWith(prefix) {
+    var out = [];
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(prefix) === 0) out.push(k); } } catch (e) { /* none */ }
+    return out;
+  }
+  function mq(q) { return !!(window.matchMedia && window.matchMedia(q).matches); }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach(function (_, i) { b[i] = Math.random() * 256; });
+    return Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+  }
   var toastTimer;
   function toast(msg) { var t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2800); }
   function download(name, data, type) {
@@ -19,96 +36,181 @@
     var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
+  var reducedMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function reducedMotion() { return !!(reducedMq && reducedMq.matches) || document.documentElement.getAttribute("data-motion") === "reduced"; }
+  function finePointer() { return mq("(pointer: fine)") && !mq("(hover: none)"); }
 
   // ---- API ---------------------------------------------------------------------------------------
-  function api(method, path, body, raw) {
+  // req never rejects: a network failure or a timeout is {status: 0, network: true}.
+  function req(method, path, body, opts) {
+    opts = opts || {};
     var h = { "Content-Type": "application/json" };
     if (token) h.Authorization = "Bearer " + token;
-    return fetch(API + path, { method: method, headers: h, body: body == null ? undefined : JSON.stringify(body) })
-      .then(function (r) {
-        return (raw ? r.text() : r.text().then(function (t) { try { return JSON.parse(t); } catch (e) { return { error: t }; } }))
-          .then(function (data) {
-            if (r.status === 401 && path.indexOf("/api/auth/") !== 0) { signOut(true); }
-            return { status: r.status, data: data, ok: r.ok };
-          });
-      });
+    var ctl = window.AbortController && opts.timeout ? new AbortController() : null, timer = 0;
+    var init = { method: method, headers: h, body: body == null ? undefined : JSON.stringify(body) };
+    if (ctl) { init.signal = ctl.signal; timer = setTimeout(function () { ctl.abort(); }, opts.timeout); }
+    if (opts.keepalive) init.keepalive = true;
+    return fetch(API + path, init).then(function (r) {
+      return (opts.raw ? r.text() : r.text().then(function (t) { try { return t ? JSON.parse(t) : {}; } catch (e) { return { error: t }; } }))
+        .then(function (data) { clearTimeout(timer); return { status: r.status, data: data, ok: r.ok, headers: r.headers }; });
+    }).catch(function () {
+      clearTimeout(timer);
+      return { status: 0, network: true, ok: false, data: { error: "No connection. Check your network and try again." } };
+    });
   }
-  function errText(res) { return (res.data && res.data.error) || ("request failed (" + res.status + ")"); }
+  function api(method, path, body, raw) {
+    return req(method, path, body, { raw: raw, timeout: 20000 }).then(function (res) {
+      if (res.status === 401 && path.indexOf("/api/auth/") !== 0) unauthorized();
+      return res;
+    });
+  }
+  function errText(res) {
+    if (res.network) return res.data.error;
+    if (res.status >= 500) return "Something went wrong on the server. Try again in a moment.";
+    return (res.data && res.data.error) || ("request failed (" + res.status + ")");
+  }
 
   // ---- routing -----------------------------------------------------------------------------------
-  var renders = {};
+  var renders = {}, lastRoute = null;
+  function routeParts() { return location.hash.replace(/^#\/?/, "").split("/"); }
   function route() {
-    var name = (location.hash.replace(/^#\/?/, "").split("/")[0]) || (token ? "home" : "signin");
+    var parts = routeParts(), name = parts[0] || (token ? "home" : "signin");
     if (name === "home") name = me && !me.birth_data ? "birth" : "exams";
-    if (!token && name !== "signin") name = "signin";
+    if (!token && name !== "signin") { if (name !== "signin" && location.hash.length > 2) store(RETURN_KEY, location.hash); name = "signin"; }
+    var changed = name !== lastRoute; lastRoute = name;
+    document.body.setAttribute("data-route", name);
     $$(".screen").forEach(function (s) { s.classList.toggle("active", s.getAttribute("data-route") === name); });
-    $$(".navlink").forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#/" + name ? "page" : "false"); });
+    var navName = name === "run" ? "exams" : name;
+    $$(".navlink, .tab").forEach(function (a) {
+      if (a.getAttribute("href") === "#/" + navName) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
     if (name !== "soul") disposeSoul();
-    if (renders[name]) renders[name]();
+    if (name !== "run") leaveRun();
+    if (changed && name !== "run") {  // a new screen: to the top, its heading focused and named in the title
+      window.scrollTo(0, 0);
+      var h = $('.screen[data-route="' + name + '"] h1');
+      if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); document.title = h.textContent + " · MatrixConformity"; }
+    }
+    if (renders[name]) renders[name](parts);
   }
   window.addEventListener("hashchange", route);
   function go(name) { if (location.hash === "#/" + name) route(); else location.hash = "#/" + name; }
 
   // ---- sign-in -----------------------------------------------------------------------------------
-  function signedIn(out) {
-    token = out.token; store(TOKEN_KEY, token); me = out.account;
-    showWho(); go("home");
+  function subject() { return me && me.subject_id; }
+  function setMe(m) { me = m; store(ME_KEY, m ? JSON.stringify(m) : null); showWho(); }
+  function signedIn(out, stay) {
+    token = out.token; store(TOKEN_KEY, token);
+    setMe(out.account);
+    sync.paused = false; syncState();
+    if (stay) return;
+    var back = load(RETURN_KEY); store(RETURN_KEY, null);
+    if (back && back !== location.hash) location.hash = back; else go("home");
+    flushAll();
   }
   function showWho() {
-    $("#who").textContent = me ? (me.email || ((me.providers || []).indexOf("guest") >= 0 ? "Guest" : me.subject_id)) : "";
+    // a name or an email, "Guest", or nothing: the subject id is an internal key, not a name
+    $("#who").textContent = me ? (me.email || ((me.providers || []).indexOf("guest") >= 0 ? "Guest" : "")) : "";
     $("#btnSignOut").classList.toggle("live-hidden", !token);
   }
-  function signOut(expired) {
-    if (token && !expired) api("POST", "/api/auth/logout");
-    token = null; me = null; store(TOKEN_KEY, null); store(SESSION_KEY, null); showWho();
-    if (expired) toast("Your sign-in has ended. Please sign in again.");
+  // A 401: the sign-in has ended. The session ids, cursors and the outbox stay on this device, under the subject.
+  function unauthorized() {
+    if (!token) return;
+    token = null; store(TOKEN_KEY, null); showWho();
+    sync.paused = true; syncState();
+    if (R && lastRoute === "run") { openAuthSheet(); return; }
+    toast("Your sign-in has ended. Please sign in again.");
+    if (location.hash.length > 2) store(RETURN_KEY, location.hash);
     go("signin");
   }
-  $("#btnSignOut").addEventListener("click", function () { signOut(false); });
+  function signOut() {
+    var n = pendingCount(subject());
+    if (n && !window.confirm(n + (n === 1 ? " answer is" : " answers are") + " not saved yet. Sign out anyway?")) return;
+    if (token) api("POST", "/api/auth/logout");
+    token = null; store(TOKEN_KEY, null); store(RETURN_KEY, null); setMe(null); R = null;
+    go("signin");
+  }
+  $("#btnSignOut").addEventListener("click", signOut);
 
-  renders.signin = function () {
-    $("#signinErr").textContent = "";
-    api("GET", "/api/auth/providers").then(function (res) {
-      var ps = (res.data && res.data.providers) || [], html = "";
+  // The sign-in controls, drawn into the sign-in screen and into the sheet a 401 opens during a test.
+  function fillSignin(box, pre, done) {
+    var err = $("[data-err]", box);
+    err.textContent = "";
+    $("[data-providers]", box).innerHTML = "";
+    return req("GET", "/api/auth/providers").then(function (res) {
+      if (!res.ok) { err.textContent = errText(res); return; }
+      var ps = (res.data && res.data.providers) || [], has = function (id) { return ps.some(function (p) { return p.id === id; }); }, html = "";
       ps.forEach(function (p) {
         if (p.id === "google" || p.id === "apple") html += '<button class="btn ' + (p.id === "google" ? "aqua" : "pearl") + '" type="button" data-p="' + p.id + '">Continue with ' + esc(p.name) + "</button>";
       });
-      $("#providerList").innerHTML = html;
-      $("#guestBox").classList.toggle("live-hidden", !ps.some(function (p) { return p.id === "guest"; }));
-      $("#ownerForm").classList.toggle("live-hidden", !ps.some(function (p) { return p.id === "owner"; }));
-      $("#devForm").classList.toggle("live-hidden", !ps.some(function (p) { return p.id === "dev"; }));
-      $$("#providerList [data-p]").forEach(function (b) {
+      $("[data-providers]", box).innerHTML = html;
+      $("[data-guest]", box).classList.toggle("live-hidden", !has("guest"));
+      $("[data-owner]", box).classList.toggle("live-hidden", !has("owner"));
+      $("[data-dev]", box).classList.toggle("live-hidden", !has("dev"));
+      var dev = $("#" + pre + "devSubject"); if (dev && load(DEV_KEY)) dev.value = load(DEV_KEY);
+      $$("[data-p]", box).forEach(function (b) {
         b.addEventListener("click", function () {
-          api("POST", "/api/auth/" + b.getAttribute("data-p") + "/start", {}).then(function (r) {
-            if (r.ok) location.href = r.data.authorization_url; else $("#signinErr").textContent = errText(r);
+          if (location.hash.length > 2 && !/^#\/signin/.test(location.hash)) store(RETURN_KEY, location.hash);
+          req("POST", "/api/auth/" + b.getAttribute("data-p") + "/start", {}).then(function (r) {
+            if (r.ok) location.href = r.data.authorization_url; else err.textContent = errText(r);
           });
         });
       });
     });
-  };
-  $("#ownerForm").addEventListener("submit", function () {
-    var p = $("#ownerPass").value; $("#ownerPass").value = "";
-    api("POST", "/api/auth/owner", { passphrase: p }).then(function (r) {
-      if (r.ok) signedIn(r.data); else $("#signinErr").textContent = r.status === 429 ? "Too many attempts. Wait a while, then try again." : errText(r);
+  }
+  function wireSignin(box, pre, done) {
+    var err = $("[data-err]", box);
+    $("[data-owner]", box).addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = $("#" + pre + "ownerPass"), p = f.value; f.value = "";
+      req("POST", "/api/auth/owner", { passphrase: p }).then(function (r) {
+        if (r.ok) done(r.data); else err.textContent = r.status === 429 ? "Too many attempts. Wait a while, then try again." : errText(r);
+      });
     });
-  });
-  $("#guestGo").addEventListener("click", function () {
-    api("POST", "/api/auth/guest", {}).then(function (r) {
-      if (r.ok) signedIn(r.data); else $("#signinErr").textContent = errText(r);
+    $("[data-guest] button", box).addEventListener("click", function () {
+      req("POST", "/api/auth/guest", {}).then(function (r) { if (r.ok) done(r.data); else err.textContent = errText(r); });
     });
-  });
-  $("#devForm").addEventListener("submit", function () {
-    api("POST", "/api/auth/dev", { subject: $("#devSubject").value.trim() || "tester" }).then(function (r) {
-      if (r.ok) signedIn(r.data); else $("#signinErr").textContent = errText(r);
+    $("[data-dev]", box).addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("#" + pre + "devSubject").value.trim() || "tester"; store(DEV_KEY, name);
+      req("POST", "/api/auth/dev", { subject: name }).then(function (r) { if (r.ok) done(r.data); else err.textContent = errText(r); });
     });
+  }
+  wireSignin($("#signinBox"), "", function (out) { signedIn(out); });
+  renders.signin = function () { fillSignin($("#signinBox"), ""); };
+
+  // the sheet over a question when the sign-in ends during a test
+  wireSignin($("#authSheet"), "s-", function (out) {
+    var same = R && out.account && out.account.subject_id === R.subject;
+    closeAuthSheet();
+    signedIn(out, same);
+    if (same) { flushAll(); refreshScript(); } else { R = null; }
   });
+  function openAuthSheet() {
+    var sh = $("#authSheet");
+    if (!sh.hidden) return;
+    sh.hidden = false; document.body.classList.add("sheet-open");
+    fillSignin(sh, "s-");
+    $("#h-sheet").focus({ preventScroll: true });
+  }
+  function closeAuthSheet() { $("#authSheet").hidden = true; document.body.classList.remove("sheet-open"); }
+  $("#sheetLater").addEventListener("click", function () { closeAuthSheet(); focusQuestion(); });
 
   // ---- birth data --------------------------------------------------------------------------------
   var CHART_LEVEL = { date: "date only", date_place: "date and place", full: "date, time and place" };
+  // Engine and environment reasons ("not run: …", "failed: …") are kept in the console; the screen gets plain words.
+  function plainStatus(s) {
+    if (s == null || s === "" || s === "computed" || !/^(not run|failed)/.test(String(s))) return s;
+    if (window.console) console.info("chart status:", s);
+    var m = /^not run: (birth time and place unknown|birth time unknown|birth place unknown)/.exec(s);
+    if (m) return { "birth time and place unknown": "waiting for a birth time and place", "birth time unknown": "waiting for a birth time",
+      "birth place unknown": "waiting for a birth place" }[m[1]];
+    return "could not be computed today; try again later";
+  }
   function chartLabel(b) {  // the PUT response: charts ["jyotish", "babylonian"] computed, leading first;
     // chart the leading one, or "not run: …" | "failed: …" when none was computed
     var charts = b.charts || (b.chart === "jyotish" || b.chart === "babylonian" ? [b.chart] : []);
-    if (!charts.length) return b.chart || b.jyotish;
+    if (!charts.length) return plainStatus(b.chart || b.jyotish);
     var names = charts.map(function (c) {
       return c === "jyotish" ? "Jyotish" : "Babylonian (" + (CHART_LEVEL[b.chart_level] || b.chart_level) + ")";
     });
@@ -119,8 +221,8 @@
     var charts = b.charts || [];
     var rows = [["Date", b.date], ["Time", b.time || "unknown"], ["Place", b.place_name || (b.date ? "unknown" : null)], ["Time zone", b.tz],
       ["UTC", b.utc], ["Clock check", b.time_check], [charts.length > 1 ? "Charts" : "Chart", chartLabel(b)]];
-    if (b.chart && charts.indexOf("jyotish") < 0) rows.push(["Jyotish", b.jyotish]);
-    if (b.babylonian && b.babylonian !== "computed" && charts.length) rows.push(["Babylonian", b.babylonian]);
+    if (b.chart && charts.indexOf("jyotish") < 0) rows.push(["Jyotish chart", plainStatus(b.jyotish)]);
+    if (b.babylonian && b.babylonian !== "computed" && charts.length) rows.push(["Babylonian reading", plainStatus(b.babylonian)]);
     if (b.shifted_time) rows.push(["Read as", b.shifted_time]);
     $("#birthKv").innerHTML = rows.filter(function (r) { return r[1] != null && r[1] !== ""; })
       .map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
@@ -179,20 +281,45 @@
         return;
       }
       if (!r.ok) { $("#birthErr").textContent = errText(r); return; }
-      foldPick = null; birthKv(r.data); if (me) me.birth_data = true;
+      foldPick = null; birthKv(r.data); if (me) { me.birth_data = true; setMe(me); }
       toast("Birth data saved. Chart: " + chartLabel(r.data) + ".");
     });
   });
 
   // ---- exams -------------------------------------------------------------------------------------
+  function sessionKey(subj) { return "mc-live-session:" + subj; }
+  function titles() { return loadJSON(TITLES_KEY, {}); }
+  function rememberTitles(list) {
+    var t = {}; list.forEach(function (x) { t[x.id] = x.short_title || x.title; }); store(TITLES_KEY, JSON.stringify(t));
+  }
+  function openSessions() {
+    return api("GET", "/api/exam-sessions?status=open").then(function (r) { return r.ok && r.data && r.data.sessions ? r.data.sessions : null; });
+  }
+  function continueLinks(list) {
+    var t = titles();
+    return list.map(function (s) {
+      var names = (s.short_titles && s.short_titles.length ? s.short_titles : (s.exams || []).map(function (e) { return t[e] || e; })).join(" + ");
+      var p = s.progress || {};
+      return '<a class="btn leaf continue" href="#/run/' + esc(s.session_id) + '">Continue: ' + esc(names) +
+        (p.total ? ' <span class="cont-count">· ' + (p.answered || 0) + " of " + p.total + "</span>" : "") + "</a>";
+    }).join("");
+  }
   renders.exams = function () {
     $("#examErr").textContent = "";
-    $("#examResume").classList.toggle("live-hidden", !load(SESSION_KEY));
+    var box = $("#examOpen"); box.innerHTML = "";
+    openSessions().then(function (list) {
+      if (list == null) {  // the list is not available: offer the session this device knows
+        var s = subject() && load(sessionKey(subject()));
+        box.innerHTML = s ? '<a class="btn leaf continue" href="#/run/' + esc(s) + '">Continue the open session</a>' : "";
+      } else box.innerHTML = continueLinks(list);
+      box.classList.toggle("live-hidden", !box.innerHTML);
+    });
     api("GET", "/api/exams").then(function (r) {
       if (!r.ok) { $("#examErr").textContent = errText(r); return; }
+      rememberTitles(r.data.exams);
       $("#examList").innerHTML = r.data.exams.map(function (x) {
         return '<label class="exam-pick"><input type="checkbox" value="' + esc(x.id) + '"><span><b>' + esc(x.short_title || x.title) + "</b>" +
-          '<br><span class="small dim">' + esc(x.title) + " · " + x.items + " questions" + (x.status === "adopted" ? "" : " · " + esc(x.status)) + "</span></span></label>";
+          '<br><span class="small dim">' + esc(x.title) + " · " + x.items + " questions</span></span></label>";
       }).join("");
     });
   };
@@ -201,133 +328,732 @@
     if (!ids.length) { $("#examErr").textContent = "Choose at least one exam."; return; }
     api("POST", "/api/exam-sessions", { exams: ids }).then(function (r) {
       if (!r.ok) { $("#examErr").textContent = errText(r); return; }
-      store(SESSION_KEY, r.data.session_id); go("run");
+      if (subject()) store(sessionKey(subject()), r.data.session_id);
+      go("run/" + r.data.session_id);
     });
   });
-  $("#examResume").addEventListener("click", function () { go("run"); });
 
-  // ---- the runner --------------------------------------------------------------------------------
-  function sid() { return load(SESSION_KEY); }
-  renders.run = function () {
-    var s = sid();
-    if (!s) { $("#runner").innerHTML = '<div class="glass pad"><h1 id="h-run">No exam open</h1><p><a href="#/exams">Choose exams</a> to begin.</p></div>'; return; }
-    api("GET", "/api/exam-sessions/" + s).then(function (r) {
-      if (!r.ok) { store(SESSION_KEY, null); renders.run(); return; }
-      if (r.data.status !== "open") return showFollowUps(r.data);
-      api("GET", "/api/exam-sessions/" + s + "/next").then(function (n) { showQuestion(n.data); });
+  // ==== Controls: one question and its answer formats ==============================================
+  // render(root, item, current, on) draws the item into root and returns {kind, read(), focusField(), hasField}.
+  // current: {answer, before_16, draft}. on.pick(value, via) when an option is chosen; on.change() on any edit;
+  // on.enter() for Enter in a single-line field. Nothing here knows about saving or navigation.
+  var Controls = (function () {
+    function kindOf(it) {
+      var r = it.response || {}, o = r.options || [];
+      if (!o.length) return "input";
+      // a scale with unlabelled points (1 … 7, ends named) is a row of numbered chips; fully labelled options are a list
+      if (r.type === "likert" && o.some(function (x) { return x.label == null || x.label === ""; })) return "scale";
+      return "list";
+    }
+    function same(a, b) { return a != null && b != null && String(a) === String(b); }
+    function val(v) { return esc(JSON.stringify(v)); }
+    function radio(cls, v, checked, inner, label) {
+      return '<button class="' + cls + '" type="button" role="radio" tabindex="-1" aria-checked="' + !!checked + '" data-v="' + val(v) + '"' +
+        (label ? ' aria-label="' + esc(label) + '"' : "") + ">" + inner + "</button>";
+    }
+    var CHECK = '<svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function listHtml(it, cur) {
+      var o = it.response.options;
+      return '<div class="options opt-list" role="radiogroup" aria-labelledby="h-run" aria-describedby="runCap" data-group="main">' +
+        o.map(function (x, i) {
+          var lab = x.label != null && x.label !== "" ? x.label : String(x.value);
+          return radio("opt", x.value, same(cur, x.value), (o.length <= 9 ? '<span class="key" aria-hidden="true">' + (i + 1) + "</span>" : "") +
+            "<span>" + esc(lab) + "</span>" + CHECK);
+        }).join("") + unknownHtml(it, cur) + "</div>";
+    }
+    function scaleHtml(it, cur) {
+      var o = it.response.options, n = o.length, size = n <= 5 ? "n-s" : n <= 7 ? "n-m" : "n-l";
+      var first = o[0].label, last = o[n - 1].label;
+      return '<div class="scale-wrap"><div class="scale ' + size + '" style="--n:' + n + '" role="radiogroup" aria-labelledby="h-run" aria-describedby="runCap" data-group="main">' +
+        o.map(function (x, i) {
+          var lab = x.label != null && x.label !== "" ? x.label : "";
+          var name = lab ? (i + 1) + ", " + lab : (i + 1) + " of " + n;
+          return radio("opt pt", x.value, same(cur, x.value), '<span class="pt-n" aria-hidden="true">' + (i + 1) + "</span>" +
+            (lab ? '<span class="pt-l" aria-hidden="true">' + esc(lab) + "</span>" : ""), name);
+        }).join("") + "</div>" +
+        '<div class="scale-ends" aria-hidden="true"><span>' + esc(first || "") + "</span><span>" + esc(last || "") + "</span></div>" +
+        (it.response.allow_unknown ? '<div class="options opt-list" role="radiogroup" aria-label="Or" data-group="main">' + unknownHtml(it, cur) + "</div>" : "") + "</div>";
+    }
+    function unknownHtml(it, cur) {
+      if (!it.response.allow_unknown || (it.response.options || []).some(function (x) { return x.value === "unknown"; })) return "";
+      return radio("opt opt-unknown", "unknown", cur === "unknown", "<span>I don't know</span>" + CHECK);
+    }
+    function partBHtml(it, b16) {
+      var pb = it.part_b, opts = (pb.options && pb.options.length ? pb.options : ["yes", "no"]).map(function (x) {
+        return typeof x === "object" ? x : { value: x, label: String(x).charAt(0).toUpperCase() + String(x).slice(1) };
+      });
+      return '<div class="field part-b"><span class="label" id="pbLabel">' + esc(pb.text || pb.label || "Was this also true before you were 16?") + "</span>" +
+        '<div class="options opt-list two" role="radiogroup" aria-labelledby="pbLabel" data-group="b">' +
+        opts.map(function (x) { return radio("opt", x.value, same(b16, x.value), "<span>" + esc(x.label || x.value) + "</span>" + CHECK); }).join("") + "</div></div>";
+    }
+    function inputHtml(it, cur, last) {
+      var r = it.response, t = r.type, v = cur.draft != null ? cur.draft : (cur.answer != null && cur.answer !== "unknown" ? cur.answer : "");
+      var common = ' class="input" id="ans" aria-labelledby="h-run" aria-describedby="runCap runErr" autocomplete="off" enterkeyhint="' + (last ? "done" : "next") + '"';
+      if (t === "integer" || t === "number" || t === "unanchored")
+        return '<input' + common + ' type="number" inputmode="' + (t === "integer" ? "numeric" : "decimal") + '"' + (r.min != null ? ' min="' + r.min + '"' : "") +
+          (r.max != null ? ' max="' + r.max + '"' : "") + (t === "integer" ? ' step="1"' : ' step="any"') + ' value="' + esc(v) + '">';
+      if (t === "date") return '<input' + common + ' type="date" value="' + esc(v) + '">';
+      if (t === "time") return '<input' + common + ' type="time" value="' + esc(v) + '">';
+      return '<textarea' + common + ' maxlength="4000" rows="3">' + esc(v) + "</textarea>";
+    }
+    function roving(group) {
+      var bs = $$('[role="radio"]', group), on = bs.filter(function (b) { return b.getAttribute("aria-checked") === "true"; })[0] || bs[0];
+      bs.forEach(function (b) { b.tabIndex = b === on ? 0 : -1; });
+    }
+    function render(root, it, cur, on, opt) {
+      var kind = kindOf(it), chosen = cur.answer != null ? cur.answer : (it.prefill != null ? it.prefill : null), b16 = cur.before_16;
+      root.innerHTML = (kind === "input" ? '<div class="field">' + inputHtml(it, cur, opt && opt.last) + "</div>" + (it.response.allow_unknown ? '<div class="options opt-list" role="radiogroup" aria-label="Or" data-group="main">' + unknownHtml(it, cur.answer) + "</div>" : "")
+        : kind === "scale" ? scaleHtml(it, chosen) : listHtml(it, chosen)) + (it.part_b ? partBHtml(it, b16) : "");
+      $$('[role="radiogroup"]', root).forEach(roving);
+      // in the main group(s), one choice across the scale and "I don't know"
+      function mark(groupName, btn) {
+        $$('[data-group="' + groupName + '"] [role="radio"]', root).forEach(function (x) { x.setAttribute("aria-checked", String(x === btn)); });
+        $$('[data-group="' + groupName + '"]', root).forEach(roving);
+      }
+      function choose(btn, via) {
+        var g = btn.closest("[data-group]").getAttribute("data-group"), v = JSON.parse(btn.getAttribute("data-v"));
+        mark(g, btn);
+        if (g === "main") {
+          chosen = v;
+          var inp = $("#ans", root); if (inp && v === "unknown") inp.value = "";
+          on.pick(v, via);
+        } else { b16 = v; on.pick(null, via); }
+        on.change();
+      }
+      $$('[role="radio"]', root).forEach(function (b) {
+        b.addEventListener("click", function () { choose(b, "tap"); });
+      });
+      // radio group keys: Up / Down move and select; Home / End (the APG pattern, roving tabindex)
+      $$('[role="radiogroup"]', root).forEach(function (grp) {
+        grp.addEventListener("keydown", function (e) {
+          if (["ArrowUp", "ArrowDown", "Home", "End"].indexOf(e.key) < 0) return;
+          var g = grp.getAttribute("data-group"), bs = $$('[data-group="' + g + '"] [role="radio"]', root), i = bs.indexOf(document.activeElement);
+          if (i < 0) return;
+          e.preventDefault(); e.stopPropagation();
+          var j = e.key === "Home" ? 0 : e.key === "End" ? bs.length - 1 : (i + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length;
+          bs[j].focus(); choose(bs[j], "arrow");
+        });
+      });
+      var inp = $("#ans", root);
+      if (inp) {
+        var grow = function () { if (inp.tagName === "TEXTAREA") { inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight + 2, window.innerHeight * 0.4) + "px"; } };
+        inp.addEventListener("input", function () {
+          if (inp.value !== "" && chosen === "unknown") { chosen = null; mark("main", null); }
+          grow(); on.change(inp.value);
+        });
+        inp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" && inp.tagName !== "TEXTAREA" && !e.isComposing) { e.preventDefault(); on.enter(); }
+        });
+        setTimeout(grow, 0);
+      }
+      return {
+        kind: kind, hasField: !!inp,
+        focusField: function () { if (inp) inp.focus({ preventScroll: true }); },
+        // -> {ok, answer, before_16} | {ok: false, empty: true} | {ok: false, msg}
+        read: function () {
+          var out;
+          if (inp && chosen !== "unknown") {
+            var t = it.response.type, s = inp.value.trim();
+            if (s === "") return { ok: false, empty: true };
+            if (t === "integer" || t === "number" || t === "unanchored") {
+              var n = Number(s), r = it.response;
+              if (s === "" || isNaN(n)) return { ok: false, msg: "Enter a number." };
+              if (t === "integer" && Math.round(n) !== n) return { ok: false, msg: "Enter a whole number." };
+              if ((r.min != null && n < r.min) || (r.max != null && n > r.max)) return { ok: false, msg: "Enter a number from " + r.min + " to " + r.max + "." };
+              out = { ok: true, answer: n };
+            } else out = { ok: true, answer: s };
+          } else {
+            if (chosen == null) return { ok: false, empty: true };
+            out = { ok: true, answer: chosen };
+          }
+          if (it.part_b && b16 != null) out.before_16 = b16;
+          return out;
+        },
+        // the shortcut keys 1-9 pick the n-th option of the main group
+        pickNth: function (n) { var b = $$('[data-group="main"] [role="radio"]', root)[n]; if (b) { b.focus({ preventScroll: true }); choose(b, "key"); return true; } return false; }
+      };
+    }
+    return { render: render, kindOf: kindOf };
+  })();
+
+  // ==== Outbox: every answer goes to this device first, then to the server in order ==================
+  // localStorage "mc-outbox:<subject>:<session>" = [{op_id, exam, item, answer | skip, before_16?, client_at}]
+  var BACKOFF = [1, 2, 4, 8, 16, 30];
+  var sync = { inflight: {}, stopped: {}, timer: 0, attempt: 0, paused: false, lastNet: false, since: 0, shown: "saved", recheck: 0 };
+  function obKey(subj, sid) { return "mc-outbox:" + subj + ":" + sid; }
+  function obLoad(subj, sid) { var q = loadJSON(obKey(subj, sid), []); return Array.isArray(q) ? q : []; }
+  function obSave(subj, sid, q) { store(obKey(subj, sid), q.length ? JSON.stringify(q) : null); }
+  function obSids(subj) { var p = "mc-outbox:" + subj + ":"; return keysWith(p).map(function (k) { return k.slice(p.length); }); }
+  function pendingCount(subj, sid) {
+    if (!subj) return 0;
+    return (sid ? [sid] : obSids(subj)).reduce(function (n, s) { return n + obLoad(subj, s).length; }, 0);
+  }
+  function enqueue(subj, sid, op) {
+    op.op_id = uuid(); op.client_at = new Date().toISOString();
+    // a newer answer to the same item replaces an unsent one and goes to the end of the queue
+    var q = obLoad(subj, sid).filter(function (o) { return !(o.exam === op.exam && o.item === op.item); });
+    q.push(op); obSave(subj, sid, q);
+    syncState(); flushOne(subj, sid);
+    return op;
+  }
+  function opBody(op) {
+    var b = { op_id: op.op_id, client_at: op.client_at };
+    if (op.skip) b.skip = true; else b.answer = op.answer;
+    if (op.before_16 != null) b.before_16 = op.before_16;
+    return b;
+  }
+  function sessPath(sid) { return "/api/exam-sessions/" + encodeURIComponent(sid); }
+  function itemPath(sid, op) { return sessPath(sid) + "/answers/" + encodeURIComponent(op.exam) + "/" + encodeURIComponent(op.item); }
+  function batchOps(q) {  // ops for one request, kept under the 64 KB keepalive body limit
+    var out = [], size = 20;
+    for (var i = 0; i < q.length && out.length < 100; i++) {
+      var o = { exam: q[i].exam, item: q[i].item }, b = opBody(q[i]); for (var k in b) o[k] = b[k];
+      size += JSON.stringify(o).length + 1; if (size > 60000 && out.length) break;
+      out.push(o);
+    }
+    return out;
+  }
+  function flushAll() {
+    var subj = subject();
+    if (!subj || !token || sync.paused) return;
+    obSids(subj).forEach(function (s) { flushOne(subj, s); });
+    syncState();
+  }
+  function ack(subj, sid, ids) {
+    var q = obLoad(subj, sid).filter(function (o) { return ids.indexOf(o.op_id) < 0; });
+    obSave(subj, sid, q);
+  }
+  function backoff(res) {
+    clearTimeout(sync.timer);
+    var d = BACKOFF[Math.min(sync.attempt, BACKOFF.length - 1)] * (0.8 + Math.random() * 0.4);
+    var ra = res && res.headers && +res.headers.get("Retry-After");
+    if (ra > 0) d = Math.max(d, ra);
+    sync.attempt++;
+    sync.timer = setTimeout(flushAll, d * 1000);
+  }
+  function flushOne(subj, sid) {
+    if (!subj || subj !== subject() || !token || sync.paused || sync.inflight[sid] || sync.stopped[sid]) return;
+    var q = obLoad(subj, sid);
+    if (!q.length) { syncState(); return; }
+    sync.inflight[sid] = true; syncState();
+    var single = q.length === 1, ops = single ? [q[0]] : batchOps(q);
+    var p = single ? req("PUT", itemPath(sid, q[0]), opBody(q[0]), { timeout: 10000 })
+      : req("POST", sessPath(sid) + "/answers:batch", { ops: ops }, { timeout: 10000 });
+    p.then(function (res) {
+      sync.inflight[sid] = false;
+      if (subj !== subject()) return;  // another account signed in meanwhile: this queue waits for its own subject
+      if (res.network || res.status >= 500 || res.status === 429) {
+        sync.lastNet = !!res.network; backoff(res); syncState(); return;
+      }
+      sync.lastNet = false;
+      if (res.status === 401) { unauthorized(); return; }
+      if (res.status === 409) { return closed(subj, sid); }
+      if (res.status === 404 && !single) { return gone(subj, sid); }
+      if (single && res.status === 404) {
+        // the session or the item: ask about the session
+        return req("GET", sessPath(sid), null, { timeout: 10000 }).then(function (st) {
+          if (st.status === 404) return gone(subj, sid);
+          ack(subj, sid, [q[0].op_id]); notSaved(sid, q[0], (res.data && res.data.error) || "this question is not in the session");
+          after();
+        });
+      }
+      if (single) {
+        if (res.ok) { ack(subj, sid, [q[0].op_id]); saved(sid, res.data); }
+        else { ack(subj, sid, [q[0].op_id]); notSaved(sid, q[0], (res.data && res.data.error) || "not accepted"); }
+        return after();
+      }
+      if (!res.ok) { ack(subj, sid, ops.map(function (o) { return o.op_id; })); ops.forEach(function (o) { notSaved(sid, o, res.data && res.data.error); }); return after(); }
+      var done = [], retry = false, stop = false;
+      (res.data.results || []).forEach(function (r) {
+        var o = ops.filter(function (x) { return x.op_id === r.op_id; })[0];
+        if (!o) return;
+        if (r.ok) { done.push(r.op_id); saved(sid, { saved: r.saved, superseded: r.superseded }); }
+        else if (r.status === 409) stop = true;
+        else if (r.status === 400 || r.status === 404) { done.push(r.op_id); notSaved(sid, o, r.error); }
+        else retry = true;
+      });
+      ack(subj, sid, done);
+      if (res.data.session) summary(sid, res.data.session);
+      if (stop) return closed(subj, sid);
+      if (retry) { backoff(res); syncState(); return; }
+      after();
+    });
+    function after() { sync.attempt = 0; clearTimeout(sync.timer); syncState(); if (obLoad(subj, sid).length) flushOne(subj, sid); else onDrained(sid); }
+  }
+  function gone(subj, sid) { sync.stopped[sid] = "gone"; syncState(); if (R && R.sid === sid) showGone(); }
+  function closed(subj, sid) {  // 409: the session is not open any more; its queue can never be sent
+    obSave(subj, sid, []); sync.stopped[sid] = "closed"; syncState();
+    if (R && R.sid === sid) api("GET", sessPath(sid)).then(function (r) { if (r.ok) showFollowUps(r.data); });
+  }
+  // the outbox flushed with keepalive as the page goes away (sendBeacon cannot carry the Authorization header);
+  // an answer that did land and is sent again on the next load is a no-op, thanks to its op_id
+  function flushKeepalive() {
+    var subj = subject();
+    if (!subj || !token) return;
+    obSids(subj).forEach(function (sid) {
+      var q = obLoad(subj, sid);
+      if (!q.length || sync.stopped[sid]) return;
+      if (q.length === 1) req("PUT", itemPath(sid, q[0]), opBody(q[0]), { keepalive: true });
+      else req("POST", sessPath(sid) + "/answers:batch", { ops: batchOps(q) }, { keepalive: true });
+    });
+  }
+
+  // the save state in the run bar: Saved · Saving… (only after 600 ms) · Offline · will sync · Sign in to keep saving
+  var SAVE_ICON = {
+    saved: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    saving: '<svg class="spin" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3a7 7 0 1 1-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    offline: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 15h8.5a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5.6 7.6 3.7 3.7 0 0 0 6 15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 3l14 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    auth: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+  };
+  var SAVE_TEXT = { saved: "Saved", saving: "Saving…", offline: "Offline · will sync", auth: "Sign in to keep saving" };
+  function syncState() {
+    var subj = R ? R.subject : subject(), n = R ? pendingCount(subj, R.sid) : pendingCount(subj);
+    var s = sync.paused ? "auth" : !n ? "saved" : (navigator.onLine === false || sync.lastNet) ? "offline" : "saving";
+    clearTimeout(sync.recheck);
+    if (s === "saving") {
+      if (!sync.since) sync.since = Date.now();
+      var wait = 600 - (Date.now() - sync.since);
+      if (wait > 0) { sync.recheck = setTimeout(syncState, wait + 10); s = sync.shown === "offline" || sync.shown === "auth" ? sync.shown : "saved"; }
+    } else if (s === "saved") sync.since = 0;
+    var el = $("#saveState");
+    if (el && (el.getAttribute("data-state") !== s)) {
+      el.setAttribute("data-state", s);
+      el.innerHTML = SAVE_ICON[s] + "<span>" + SAVE_TEXT[s] + "</span>";
+      // announced only into offline or sign-in, and back to saved from them
+      var live = $("#saveLive");
+      if (live && (s === "offline" || s === "auth" || (s === "saved" && (sync.shown === "offline" || sync.shown === "auth")))) live.textContent = SAVE_TEXT[s];
+    }
+    sync.shown = s;
+    if (R && R.view === "review") updateFinish();
+  }
+  window.addEventListener("online", function () { sync.attempt = 0; sync.lastNet = false; clearTimeout(sync.timer); flushAll(); syncState(); });
+  window.addEventListener("offline", syncState);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { flushKeepalive(); cursorNow(true); saveCache(); }
+    else { flushAll(); refreshScript(); }
+  });
+  window.addEventListener("pagehide", function () { flushKeepalive(); cursorNow(true); saveCache(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { flushAll(); refreshScript(); } });
+
+  // ==== the runner: path, cursor, Back / Next, resume, Finish =========================================
+  // R: {subject, sid, status, updated_at, items, byKey, st: {key: state}, errors: {key: msg}, cursor, view, summary}
+  var R = null, ctl = null, shownDone = false, advanceT = 0, cursorT = 0, draftT = 0, cacheT = 0;
+  function K(it) { return it.exam + "." + it.item; }
+  function scriptKey() { return "mc-script:" + R.subject + ":" + R.sid; }
+  function cursorKey() { return "mc-cursor:" + R.subject + ":" + R.sid; }
+  function draftKey(key) { return "mc-draft:" + R.subject + ":" + R.sid + ":" + key; }
+  function isDone(key) { var s = R.st[key]; return !!(s && (s.answered || s.skipped)); }
+  function shown(it) {  // show_if, by the same rule as runner.py
+    var c = it.show_if; if (!c) return true;
+    var s = R.st[it.exam + "." + c.item], v = s && s.answered && !s.skipped ? s.answer : null;
+    if ("equals" in c && v !== c.equals) return false;
+    if ("in" in c && (c["in"] || []).indexOf(v) < 0) return false;
+    return true;
+  }
+  function path() { return R.items.filter(shown); }
+  function pathSig(p) { return p.map(K).join("|"); }
+  function frontier(p) { p = p || path(); for (var i = 0; i < p.length; i++) if (!isDone(K(p[i]))) return p[i]; return null; }
+  function indexOf(p, key) { for (var i = 0; i < p.length; i++) if (K(p[i]) === key) return i; return -1; }
+  function applyOp(op) {
+    var key = op.exam + "." + op.item, old = R.st[key] || {};
+    R.st[key] = { answered: !op.skip, skipped: !!op.skip, answer: op.skip ? null : op.answer, before_16: op.before_16 != null ? op.before_16 : null, revision: old.revision || 0 };
+    delete R.errors[key];
+  }
+  // a saved row from the server: a superseded write brings the newer value made elsewhere
+  function saved(sid, data) {
+    if (!data) return;
+    if (data.session) summary(sid, data.session);
+    if (!R || R.sid !== sid || !data.saved) return;
+    var sv = data.saved, key = sv.exam + "." + sv.item;
+    var pending = obLoad(R.subject, sid).some(function (o) { return o.exam === sv.exam && o.item === sv.item; });
+    if (pending) return;
+    var before = JSON.stringify(R.st[key] || null);
+    R.st[key] = { answered: !sv.skipped, skipped: !!sv.skipped, answer: sv.skipped ? null : sv.answer, before_16: sv.before_16 != null ? sv.before_16 : null, revision: sv.revision };
+    scheduleCache();
+    if (data.superseded && before !== JSON.stringify(R.st[key]) && R.view === "item" && R.cursor === key) showItem(key, { keepFocus: true });
+  }
+  function notSaved(sid, op, msg) {
+    if (!R || R.sid !== sid) return;
+    var key = op.exam + "." + op.item;
+    R.errors[key] = "Not saved: " + (msg || "the server did not accept this answer");
+    delete R.st[key];
+    scheduleCache();
+    if (R.view === "item" && R.cursor === key) showItem(key, { keepFocus: true });
+  }
+  function summary(sid, s) {
+    if (!R || R.sid !== sid || !s) return;
+    R.summary = s; if (s.updated_at) R.updated_at = s.updated_at;
+    if (s.status && s.status !== "open") closed(R.subject, sid);
+  }
+  function onDrained(sid) { if (R && R.sid === sid && R.view === "review") updateFinish(); }
+
+  // the device copy of the session (the script with the states as this device knows them), so a reload offline resumes
+  function scheduleCache() { clearTimeout(cacheT); cacheT = setTimeout(saveCache, 300); }
+  function saveCache() {
+    if (!R || !R.items) return;
+    clearTimeout(cacheT);
+    var items = R.items.map(function (it) { var o = {}; for (var k in it) o[k] = it[k]; o.state = R.st[K(it)] || null; return o; });
+    store(scriptKey(), JSON.stringify({ session_id: R.sid, status: R.status, updated_at: R.updated_at, items: items }));
+  }
+  function setCursor(key) {
+    R.cursor = key;
+    store(cursorKey(), JSON.stringify({ key: key, at: new Date().toISOString() }));
+    clearTimeout(cursorT); cursorT = setTimeout(function () { cursorNow(false); }, 1500);
+  }
+  function cursorNow(keepalive) {
+    clearTimeout(cursorT);
+    if (!R || !R.cursor || !token || R.cursorSent === R.cursor) return;
+    var it = R.byKey[R.cursor]; if (!it) return;
+    var c = loadJSON(cursorKey(), {}), sentFor = R.cursor;
+    req("PUT", sessPath(R.sid) + "/cursor", { exam: it.exam, item: it.item, client_at: c.at || new Date().toISOString() }, { keepalive: !!keepalive, timeout: 10000 })
+      .then(function (r) { if (r.ok && R && R.cursor === sentFor) R.cursorSent = sentFor; });
+  }
+
+  function runEl() { return $("#runner"); }
+  function card(html) { runEl().innerHTML = '<div class="glass pad run-msg">' + html + "</div>"; var h = $("#h-run"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }
+  function leaveRun() { clearTimeout(advanceT); if (R) { cursorNow(false); saveCache(); } document.body.classList.remove("kb-open"); }
+
+  renders.run = function (parts) {
+    var subj = subject(), sid = parts && parts[1];
+    clearTimeout(advanceT);
+    if (!subj) { card('<h1 id="h-run">Sign in to continue</h1>'); return; }
+    if (sid) { store(sessionKey(subj), sid); return startRun(subj, sid); }
+    var known = load(sessionKey(subj));
+    if (known) { history.replaceState(null, "", "#/run/" + known); return startRun(subj, known); }
+    card('<h1 id="h-run">Looking for your open session…</h1>');
+    openSessions().then(function (list) {
+      if (lastRoute !== "run" || routeParts()[1]) return;
+      if (list && list.length === 1) { history.replaceState(null, "", "#/run/" + list[0].session_id); store(sessionKey(subj), list[0].session_id); return startRun(subj, list[0].session_id); }
+      if (list && list.length) { card('<h1 id="h-run">Continue a session</h1><div class="stack">' + continueLinks(list) + "</div>"); return; }
+      card('<h1 id="h-run">No exam open</h1><p><a href="#/exams">Choose exams</a> to begin.</p>');
     });
   };
 
-  function optionButtons(q, cur) {
-    var opts = q.response.options || [];
-    return '<div class="options" role="radiogroup" aria-label="Your answer" style="grid-template-columns:repeat(auto-fit,minmax(' + (opts.length > 6 ? 120 : 200) + 'px,1fr))">' +
-      opts.map(function (o, i) {
-        return '<button class="opt" type="button" role="radio" aria-checked="' + (cur != null && String(cur) === String(o.value)) + '" data-v="' + esc(JSON.stringify(o.value)) + '">' +
-          (opts.length <= 9 ? '<span class="key" aria-hidden="true">' + (i + 1) + "</span>" : "") + "<span>" + esc(o.label != null ? o.label : o.value) + "</span></button>";
-      }).join("") + "</div>";
+  function startRun(subj, sid) {
+    if (R && R.sid === sid && R.subject === subj && R.items) { resumeAt(); refreshScript(); return; }
+    R = { subject: subj, sid: sid, items: null, byKey: {}, st: {}, errors: {}, cursor: null, view: "loading", summary: null };
+    delete sync.stopped[sid];
+    var cached = loadJSON(scriptKey(), null);
+    if (cached && cached.items && cached.status === "open") { useScript(cached); resumeAt(); }
+    else card('<h1 id="h-run">Opening your session…</h1>');
+    if (!titlesKnown()) api("GET", "/api/exams").then(function (r) { if (r.ok) { rememberTitles(r.data.exams); if (R && R.view === "item") updateHead(); } });
+    fetchScript(sid, !!R.items);
   }
-  function inputFor(q) {
-    var t = q.response.type, r = q.response;
-    if (t === "integer" || t === "number" || t === "unanchored")
-      return '<input class="input" id="ans" type="number"' + (r.min != null ? ' min="' + r.min + '"' : "") + (r.max != null ? ' max="' + r.max + '"' : "") + (t === "integer" ? ' step="1"' : ' step="any"') + ">";
-    if (t === "date") return '<input class="input" id="ans" type="date">';
-    if (t === "time") return '<input class="input" id="ans" type="time">';
-    return '<textarea class="input" id="ans" maxlength="4000" rows="3"></textarea>';
-  }
-  function showQuestion(n) {
-    if (n.done) {
-      $("#runner").innerHTML = '<div class="glass pad"><h1 id="h-run">All questions answered</h1><p>Finish to score this session into your profile.</p>' +
-        '<button class="btn leaf" type="button" id="finish">Finish</button> <span class="small muted" id="finishMsg"></span></div>';
-      $("#finish").addEventListener("click", finish);
-      return;
-    }
-    var q = n.question, chosen = q.prefill != null ? q.prefill : null, partB = null;
-    $("#runner").innerHTML = '<div class="glass pad" style="padding:clamp(20px,4vw,40px)">' +
-      '<div class="row between"><span class="caption">' + esc(q.exam_title) + (q.block_title ? " · " + esc(q.block_title) : "") + "</span>" +
-      '<span class="small dim">' + n.remaining + " to go</span></div>" +
-      (q.instructions ? '<p class="small dim" style="margin:14px 0 0">' + esc(q.instructions) + "</p>" : "") +
-      '<h1 class="stem" id="h-run">' + esc(q.text) + "</h1>" +
-      (q.response.options ? optionButtons(q, chosen) : '<div class="field">' + inputFor(q) + "</div>") +
-      (q.response.allow_unknown ? '<button class="btn ghost small" type="button" id="unknown">I don\'t know</button>' : "") +
-      (q.part_b ? '<div class="field" id="partB" style="margin-top:18px"><span class="label">' + esc(q.part_b.text || q.part_b.label || "Was this also true before you were 16?") + "</span>" +
-        '<div class="options" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">' + ((q.part_b.options && q.part_b.options.length ? q.part_b.options : ["Yes", "No"])
-          .map(function (o) { return typeof o === "object" ? o : { value: o, label: o }; })
-          .map(function (o) { return '<button class="opt" type="button" role="radio" aria-checked="false" data-b="' + esc(JSON.stringify(o.value)) + '"><span>' + esc(o.label || o.value) + "</span></button>"; }).join("")) + "</div></div>" : "") +
-      '<div class="row between" style="margin-top:26px"><button class="btn ghost" type="button" id="skip">Skip</button>' +
-      '<button class="btn aqua" type="button" id="next">Next</button></div>' +
-      '<p class="small err" id="runErr" role="alert"></p></div>';
-    $$("#runner [data-v]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        chosen = JSON.parse(b.getAttribute("data-v"));
-        $$("#runner [data-v]").forEach(function (x) { x.setAttribute("aria-checked", x === b); });
-        if (!q.part_b) submit();
-      });
-    });
-    $$("#runner [data-b]").forEach(function (b) {
-      b.addEventListener("click", function () { partB = JSON.parse(b.getAttribute("data-b")); $$("#runner [data-b]").forEach(function (x) { x.setAttribute("aria-checked", x === b); }); });
-    });
-    var unk = $("#unknown"); if (unk) unk.addEventListener("click", function () { chosen = "unknown"; submit(); });
-    $("#skip").addEventListener("click", function () { send({ exam: q.exam, item: q.item, skip: true }); });
-    $("#next").addEventListener("click", submit);
-    var inp = $("#ans"); if (inp) { inp.focus(); inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && inp.tagName !== "TEXTAREA") submit(); }); }
-    function submit() {
-      var v = chosen;
-      if (inp && chosen !== "unknown") {
-        v = inp.value.trim();
-        if (v === "") { $("#runErr").textContent = "Give an answer, or skip."; return; }
-        if (inp.type === "number") v = +v;
+  function titlesKnown() { var t = titles(); for (var k in t) return true; return false; }
+  function fetchScript(sid, quiet) {
+    return api("GET", sessPath(sid) + "/script").then(function (r) {
+      if (!R || R.sid !== sid) return;
+      if (r.status === 401) return;  // the sign-in sheet is open; the device copy (if any) keeps the test going
+      if (r.status === 404) { gone(R.subject, sid); return; }
+      if (!r.ok) {
+        if (!quiet) card('<h1 id="h-run">Your session could not be opened</h1><p>' + esc(errText(r)) + '</p><p>Your answers are kept. <button class="btn pearl" type="button" id="runRetry">Try again</button></p>');
+        var b = $("#runRetry"); if (b) b.addEventListener("click", function () { fetchScript(sid, false); });
+        return;
       }
-      if (v == null) { $("#runErr").textContent = "Choose an answer, or skip."; return; }
-      var body = { exam: q.exam, item: q.item, answer: v };
-      if (q.part_b && partB != null) body[q.part_b.key || "before_16"] = partB;
-      send(body);
+      if (r.data.status && r.data.status !== "open") {
+        R.status = r.data.status; store(scriptKey(), null);
+        return api("GET", sessPath(sid)).then(function (st) { if (st.ok) showFollowUps(st.data); });
+      }
+      var hadItems = !!R.items, before = R.cursor;
+      useScript(r.data);
+      saveCache();
+      if (!hadItems || R.view === "loading") resumeAt(r.data.cursor);
+      else if (R.view === "item" && R.cursor === before && !(ctl && ctl.hasField && document.activeElement && document.activeElement.id === "ans")) showItem(R.cursor, { keepFocus: true });
+      else if (R.view === "review") showReview();
+      flushAll();
+    });
+  }
+  // the server copy, with this device's unsent answers laid over it (they are newer)
+  function useScript(data) {
+    R.items = data.items || []; R.byKey = {}; R.st = {}; R.status = data.status || "open"; R.updated_at = data.updated_at;
+    R.items.forEach(function (it) {
+      var k = K(it), s = it.state;
+      R.byKey[k] = it;
+      if (s && (s.answered || s.skipped)) R.st[k] = { answered: !!s.answered && !s.skipped, skipped: !!s.skipped, answer: s.answer, before_16: s.before_16, revision: s.revision };
+    });
+    obLoad(R.subject, R.sid).forEach(applyOp);
+  }
+  // resume: the device cursor if it is newer than the server's, then the server's, then the frontier
+  function resumeAt(serverCursor) {
+    var p = path(), dev = loadJSON(cursorKey(), null), key = null;
+    var sc = serverCursor && serverCursor.exam ? serverCursor.exam + "." + serverCursor.item : null;
+    var scAt = serverCursor && (serverCursor.client_at || serverCursor.at);
+    if (dev && dev.key && indexOf(p, dev.key) >= 0 && (!sc || !scAt || !dev.at || dev.at >= scAt)) key = dev.key;
+    else if (sc && indexOf(p, sc) >= 0) key = sc;
+    else if (R.cursor && indexOf(p, R.cursor) >= 0) key = R.cursor;
+    var f = frontier(p);
+    if (key && f && indexOf(p, key) > indexOf(p, K(f))) key = K(f);  // never past the frontier
+    if (!key) key = f ? K(f) : null;
+    if (!key) return p.length ? showReview() : card('<h1 id="h-run">Nothing to ask</h1><p>This session has no questions for you.</p>');
+    showItem(key);
+  }
+  function refreshScript() {
+    if (!R || !R.items || lastRoute !== "run" || !token || pendingCount(R.subject, R.sid)) return;
+    fetchScript(R.sid, true);
+  }
+
+  // ---- the run screen ----
+  var ARROW_L = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ARROW_R = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function frame() {
+    if ($("#runCard")) return;
+    runEl().innerHTML =
+      '<div class="glass run-card" id="runCard">' +
+        '<div class="run-head"><div class="run-meta"><span class="caption" id="runCap"></span>' +
+          '<a class="btn ghost small run-exit" href="#/exams">Exit test</a></div>' +
+          '<span class="tube thin run-tube" aria-hidden="true"><i id="runTube"></i></span>' +
+          '<p class="run-block" id="runBlock"></p></div>' +
+        '<div class="run-q" id="runQ"></div>' +
+      "</div>" +
+      '<div class="run-bar glass" id="runBar">' +
+        '<button class="btn pearl run-back" type="button" id="runBack">' + ARROW_L + "<span>Back</span></button>" +
+        '<span class="save-state" id="saveState"></span>' +
+        '<button class="btn aqua run-next" type="button" id="runNext"><span>Next</span>' + ARROW_R + "</button>" +
+      "</div>" +
+      '<p class="sr-only" role="status" aria-live="polite" id="saveLive"></p>';
+    $("#runBack").addEventListener("click", back);
+    $("#runNext").addEventListener("click", function () { R.view === "review" ? finish() : next(); });
+    sync.shown = "saved"; syncState();
+  }
+  function shortTitle(it) { return titles()[it.exam] || it.short_title || it.exam_short_title || it.exam_title; }
+  function updateHead() {
+    var p = path(), it = R.byKey[R.cursor], i = indexOf(p, R.cursor), done = p.filter(function (x) { return isDone(K(x)); }).length;
+    if (R.view === "review") $("#runCap").textContent = "All " + p.length + " questions";
+    else if (it) $("#runCap").textContent = shortTitle(it) + " · Question " + (i + 1) + " of " + p.length;
+    $("#runTube").style.setProperty("--v", (p.length ? Math.round(done / p.length * 100) : 0) + "%");
+    var bt = R.view === "review" ? "" : (it && it.block_title) || "";
+    $("#runBlock").textContent = it && bt.toLowerCase() === String(shortTitle(it)).toLowerCase() ? "" : bt;
+    $("#runBlock").hidden = !$("#runBlock").textContent;
+  }
+  function focusQuestion() {
+    var h = $("#h-run"); if (!h || !$("#authSheet").hidden) return;
+    // text fields take focus only where there is a fine pointer, so the phone keyboard does not cover the question
+    if (ctl && ctl.hasField && finePointer() && R.view === "item") ctl.focusField(); else h.focus({ preventScroll: true });
+  }
+  function showItem(key, opt) {
+    opt = opt || {};
+    clearTimeout(advanceT);
+    var it = R.byKey[key]; if (!it) return resumeAt();
+    var changed = R.view !== "item" || R.cursor !== key;
+    R.view = "item"; setCursor(key); frame();
+    var p = path(), i = indexOf(p, key), st = R.st[key] || {};
+    shownDone = isDone(key); R.pathSig = pathSig(p);
+    $("#runQ").innerHTML =
+      '<div class="run-ask">' + (it.instructions ? '<p class="run-instr" id="runInstr">' + esc(it.instructions) + "</p>" : "") +
+        '<h1 class="stem" id="h-run" tabindex="-1">' + esc(it.text) + "</h1></div>" +
+      '<div class="run-ans"><div id="runCtl"></div>' +
+        '<p class="small err run-err" id="runErr" role="alert">' + esc(R.errors[key] || "") + "</p>" +
+        '<button class="btn ghost run-skip" type="button" id="runSkip">Skip this question</button>' +
+        '<div class="kb-next"><button class="btn aqua" type="button" id="kbNext"><span>' + (i === p.length - 1 ? "Review and finish" : "Next") + "</span>" + ARROW_R + "</button></div>" +
+      "</div>";
+    if (it.instructions) $("#runCap").setAttribute("aria-describedby", "runInstr");
+    var draft = load(draftKey(key));
+    ctl = Controls.render($("#runCtl"), it, { answer: st.answered ? st.answer : null, before_16: st.before_16, draft: draft }, {
+      pick: onPick, change: onChange, enter: next
+    }, { last: i === p.length - 1 });
+    $("#runSkip").addEventListener("click", skip);
+    $("#kbNext").addEventListener("click", next);
+    $("#runBack").disabled = i <= 0;
+    $("#runNext").querySelector("span").textContent = i === p.length - 1 ? "Review and finish" : "Next";
+    $("#runNext").classList.remove("leaf"); $("#runNext").classList.add("aqua");
+    updateHead(); updateNext();
+    if (changed || !opt.keepFocus) {
+      var top = $("#runCard").getBoundingClientRect().top + window.pageYOffset - 12;
+      if (window.pageYOffset > top) window.scrollTo(0, Math.max(0, top));
+      focusQuestion();
     }
-    function send(body) {
-      api("POST", "/api/exam-sessions/" + sid() + "/answers", body).then(function (r) {
-        if (!r.ok) { $("#runErr").textContent = errText(r); return; }
-        showQuestion(r.data);
-      });
+    document.title = shortTitle(it) + " · Question " + (i + 1) + " · MatrixConformity";
+  }
+  var lastPick = { key: null, v: null, t: 0 };
+  function onPick(v, via) {
+    var key = R.cursor, now = Date.now();
+    if (v != null && lastPick.key === key && String(lastPick.v) === String(v) && now - lastPick.t < 400) return;  // a double tap
+    if (v != null) lastPick = { key: key, v: v, t: now };
+    $("#runErr").textContent = "";
+    var r = ctl.read();
+    if (r.ok && ctl.kind !== "input") save(key, r);
+    // auto-advance: a first answer to a choice or scale item, after a visible moment; never on revisits,
+    // never with a second part, never for typed answers or arrow-key moves, never under reduced motion
+    var it = R.byKey[key];
+    if (v != null && !shownDone && ctl.kind !== "input" && !it.part_b && via !== "arrow" && !reducedMotion()) {
+      clearTimeout(advanceT);
+      advanceT = setTimeout(function () { if (R && R.view === "item" && R.cursor === key) move(key); }, 250);
     }
+    updateNext();
+  }
+  function onChange(text) {
+    if (text != null && R) {  // a typed answer is a draft on this device until Next
+      var key = R.cursor; clearTimeout(draftT);
+      draftT = setTimeout(function () { if (R) store(draftKey(key), text); }, 500);
+    }
+    if ($("#runErr") && R && !R.errors[R.cursor]) $("#runErr").textContent = "";
+    updateNext();
+  }
+  function sameAsStored(key, r) {
+    var s = R.st[key]; if (!s || !s.answered) return false;
+    return String(s.answer) === String(r.answer) && String(s.before_16 == null ? "" : s.before_16) === String(r.before_16 == null ? "" : r.before_16);
+  }
+  function save(key, r) {
+    if (sameAsStored(key, r)) return;
+    var it = R.byKey[key], op = { exam: it.exam, item: it.item, answer: r.answer };
+    if (r.before_16 != null) op.before_16 = r.before_16;
+    applyOp(op); enqueue(R.subject, R.sid, op); scheduleCache();
+    store(draftKey(key), null);
+  }
+  function updateNext() {
+    if (!ctl || R.view !== "item") return;
+    var r = ctl.read(), can = isDone(R.cursor) || r.ok || !!r.msg;
+    $("#runNext").setAttribute("aria-disabled", String(!can));
+    $("#kbNext").setAttribute("aria-disabled", String(!can));
+  }
+  function next() {
+    if (!R || R.view !== "item") return;
+    clearTimeout(advanceT);
+    var key = R.cursor, r = ctl.read();
+    if (r.msg) { $("#runErr").textContent = r.msg; return; }
+    if (r.ok) save(key, r);
+    else if (!isDone(key)) { $("#runErr").textContent = ctl.kind === "input" ? "Give an answer, or skip." : "Choose an answer, or skip."; return; }
+    move(key);
+  }
+  function skip() {
+    clearTimeout(advanceT);
+    var key = R.cursor, it = R.byKey[key], s = R.st[key];
+    if (!(s && s.skipped)) { var op = { exam: it.exam, item: it.item, skip: true }; applyOp(op); enqueue(R.subject, R.sid, op); scheduleCache(); }
+    store(draftKey(key), null);
+    move(key);
+  }
+  // to the next item on the path, never past the frontier; an answer the server refused takes the cursor back to it
+  function move(fromKey) {
+    var p = path(), i = indexOf(p, fromKey), f = frontier(p), fi = f ? indexOf(p, K(f)) : p.length;
+    for (var j = 0; j <= Math.min(i + 1, p.length - 1); j++) if (R.errors[K(p[j])] && K(p[j]) !== fromKey) return showItem(K(p[j]));
+    if (i < 0) return resumeAt();
+    // a changed answer that revealed new questions leads straight into them (exam-flow.md §3.2)
+    if (f && fi > i && R.pathSig && R.pathSig !== pathSig(p)) return showItem(K(f));
+    if (i >= p.length - 1) return f ? showItem(K(f)) : showReview();
+    showItem(K(p[Math.min(i + 1, fi)]));
+  }
+  function back() {
+    if (!R) return;
+    clearTimeout(advanceT);
+    var p = path();
+    if (R.view === "review") return p.length && showItem(K(p[p.length - 1]));
+    var i = indexOf(p, R.cursor);
+    if (i > 0) showItem(K(p[i - 1]));
+  }
+
+  // ---- review and finish ----
+  function showReview() {
+    clearTimeout(advanceT);
+    frame(); R.view = "review"; ctl = null;
+    var p = path(), f = frontier(p);
+    $("#runQ").innerHTML = '<div class="run-ask"><h1 class="stem" id="h-run" tabindex="-1">' + (f ? "Some questions still need an answer" : "All questions answered") + "</h1>" +
+      '<p id="finishText">' + (f ? "Answer or skip them, then finish." : "Finish to score this session into your profile.") + "</p>" +
+      (f ? '<button class="btn pearl" type="button" id="toFrontier">Go to the first one</button>' : "") +
+      '<p class="small run-err err" id="finishMsg" role="alert"></p></div>';
+    if (f) $("#toFrontier").addEventListener("click", function () { showItem(K(f)); });
+    $("#runBack").disabled = !p.length;
+    var nb = $("#runNext"); nb.querySelector("span").textContent = "Finish"; nb.classList.remove("aqua"); nb.classList.add("leaf");
+    updateHead(); updateFinish();
+    window.scrollTo(0, 0); $("#h-run").focus({ preventScroll: true });
+    document.title = "Finish · MatrixConformity";
+    if (!f) flushAll();
+  }
+  // Finish waits for an empty outbox, and for no question left on the path
+  function updateFinish() {
+    var nb = $("#runNext"); if (!nb || !R || R.view !== "review") return;
+    var n = pendingCount(R.subject, R.sid), f = frontier(), srv = R.summary && R.summary.progress ? R.summary.progress.remaining : 0;
+    nb.setAttribute("aria-disabled", String(!!(n || f || srv > 0)));
+    var t = $("#finishText");
+    if (t && !f) t.textContent = n ? (sync.shown === "offline" ? "Your last answers are kept on this device and will be sent when you are back online. Finish then." :
+      sync.shown === "auth" ? "Sign in again to send your last answers, then finish." : "Saving your last answers…") : "Finish to score this session into your profile.";
   }
   function finish() {
-    $("#finish").setAttribute("aria-disabled", "true"); $("#finishMsg").textContent = "Scoring…";
-    api("POST", "/api/exam-sessions/" + sid() + "/finish").then(function (r) {
-      if (!r.ok) { $("#finishMsg").textContent = errText(r); return; }
-      showFollowUps(r.data);
+    if (!R || R.view !== "review" || $("#runNext").getAttribute("aria-disabled") === "true") { flushAll(); return; }
+    $("#runNext").setAttribute("aria-disabled", "true"); $("#finishMsg").textContent = "Scoring…";
+    var sid = R.sid;
+    api("POST", sessPath(sid) + "/finish").then(function (r) {
+      if (!R || R.sid !== sid) return;
+      if (r.ok) { store(sessionKey(R.subject), null); store(scriptKey(), null); store(cursorKey(), null); showFollowUps(r.data); return; }
+      if (r.status === 409 && r.data && r.data.remaining != null) {
+        $("#finishMsg").textContent = r.data.remaining + (r.data.remaining === 1 ? " question still needs" : " questions still need") + " an answer.";
+        R.summary = { progress: { remaining: r.data.remaining } };
+        return fetchScript(sid, true).then(function () { if (R && R.view === "review") showReview(); });
+      }
+      if (r.status === 409) return api("GET", sessPath(sid)).then(function (st) { if (st.ok) showFollowUps(st.data); });
+      $("#finishMsg").textContent = errText(r); updateFinish();
     });
   }
+  function showGone() {
+    R.view = "gone";
+    card('<h1 id="h-run">This session is no longer available.</h1><p><a href="#/exams">Go to Exams</a></p>');
+  }
   function showFollowUps(st) {
+    var sid = st.session_id || (R && R.sid);
+    if (R && R.sid === sid) { R.view = "finished"; R.status = st.status; }
+    if (subject() && load(sessionKey(subject())) === sid) store(sessionKey(subject()), null);
     var fu = st.follow_ups || [];
-    var notScored = Object.keys(st.not_scored || {});
-    $("#runner").innerHTML = '<div class="glass pad"><h1 id="h-run">Session finished</h1>' +
-      (notScored.length ? '<p class="small muted">Not scored this time: ' + esc(notScored.join(", ")) + ".</p>" : "") +
+    var notScored = Object.keys(st.not_scored || {}), t = titles();
+    runEl().innerHTML = '<div class="glass pad run-msg"><h1 id="h-run" tabindex="-1">Session finished</h1>' +
+      (notScored.length ? '<p class="small muted">Not scored this time: ' + esc(notScored.map(function (e) { return t[e] || e; }).join(", ")) + ".</p>" : "") +
       (fu.length ? "<p>Some of your answers point different ways. Both answers are kept as given; if you like, say in a few words how they fit together.</p>" +
         fu.map(function (f) {
           return '<div class="diverge" style="margin-top:14px"><b>' + esc(f.text) + "</b>" +
-            '<div class="field" style="margin:8px 0 0"><textarea class="input" maxlength="2000" rows="2" data-fu="' + esc(f.id) + '">' + esc(f.explanation || "") + "</textarea></div>" +
+            '<div class="field" style="margin:8px 0 0"><textarea class="input" maxlength="2000" rows="2" aria-label="How they fit together" data-fu="' + esc(f.id) + '">' + esc(f.explanation || "") + "</textarea></div>" +
             '<button class="btn pearl small" type="button" data-save="' + esc(f.id) + '">' + (f.explanation ? "Saved" : "Save") + "</button></div>";
         }).join("") : "") +
       '<div class="row" style="margin-top:20px"><a class="btn leaf" href="#/insights">See insights</a><a class="btn pearl" href="#/writeup">Read the write-up</a>' +
       '<a class="btn pearl" href="#/soul">See the soul</a><button class="btn ghost" type="button" id="newSession">Take more exams</button></div></div>';
+    $("#h-run").focus({ preventScroll: true }); window.scrollTo(0, 0);
     $$("#runner [data-save]").forEach(function (b) {
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-save"), text = $('#runner [data-fu="' + id + '"]').value.trim();
         if (!text) return;
-        api("POST", "/api/exam-sessions/" + sid() + "/explanations", { id: id, text: text }).then(function (r) {
+        api("POST", sessPath(sid) + "/explanations", { id: id, text: text }).then(function (r) {
           if (r.ok) { b.textContent = "Saved"; toast("Saved."); } else toast(errText(r));
         });
       });
     });
-    $("#newSession").addEventListener("click", function () { store(SESSION_KEY, null); go("exams"); });
+    $("#newSession").addEventListener("click", function () { if (subject()) store(sessionKey(subject()), null); R = null; go("exams"); });
   }
 
-  // number keys choose an answer in the runner (not while typing)
-  document.addEventListener("keydown", function (e) {
-    if (!/^[1-9]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) return;
-    var b = $$('section[data-route="run"].active #runner [data-v]')[+e.key - 1];
-    if (b) { e.preventDefault(); b.click(); }
+  // another tab of this browser changed this session's outbox or cursor: lay its answers over ours
+  window.addEventListener("storage", function (e) {
+    if (!R || !R.items || !e.key) return;
+    if (e.key === obKey(R.subject, R.sid)) {
+      obLoad(R.subject, R.sid).forEach(applyOp); syncState(); flushOne(R.subject, R.sid);
+      if (R.view === "item" && !(ctl && ctl.hasField)) showItem(R.cursor, { keepFocus: true });
+    }
   });
+
+  // ---- keys in the runner: 1-9 choose (fine pointers only), Up / Down within the options, Left / Right and Enter move ----
+  document.addEventListener("keydown", function (e) {
+    if (lastRoute !== "run" || !R || (R.view !== "item" && R.view !== "review") || !$("#authSheet").hidden) return;
+    var a = document.activeElement || {}, tag = a.tagName || "", inField = /INPUT|TEXTAREA|SELECT/.test(tag);
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); R.view === "review" ? finish() : next(); return; }
+    if (inField) { if (e.key === "Escape") { a.blur(); $("#h-run").focus({ preventScroll: true }); } return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); back(); return; }
+    if (e.key === "ArrowRight") { e.preventDefault(); if (R.view === "item") next(); return; }
+    if (e.key === "Enter" && !/BUTTON|A/.test(tag)) { e.preventDefault(); R.view === "review" ? finish() : next(); return; }
+    if (/^[1-9]$/.test(e.key) && finePointer() && R.view === "item" && ctl && ctl.pickNth(+e.key - 1)) e.preventDefault();
+  });
+
+  // the phone keyboard: where the browser does not resize the page for it (iOS), the sticky bar would sit under it;
+  // with a text field focused and the visual viewport under 75 % of the full height, an in-flow Next shows instead
+  var fullH = window.innerHeight;
+  function kbCheck() {
+    var a = document.activeElement, field = a && /INPUT|TEXTAREA/.test(a.tagName) && a.closest && a.closest("#runner");
+    var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    if (!field) fullH = Math.max(window.innerHeight, h);
+    var open = !!field && lastRoute === "run" && h < fullH * 0.75, was = document.body.classList.contains("kb-open");
+    document.body.classList.toggle("kb-open", open);
+    if (open && !was) { var kb = $("#kbNext"); if (kb) setTimeout(function () { kb.scrollIntoView({ block: "nearest" }); }, 0); }
+  }
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", kbCheck);
+  window.addEventListener("resize", kbCheck);
+  window.addEventListener("orientationchange", function () { fullH = 0; setTimeout(kbCheck, 300); });
+  document.addEventListener("focusin", kbCheck);
+  document.addEventListener("focusout", function () { setTimeout(kbCheck, 50); });
 
   // ---- outputs -----------------------------------------------------------------------------------
   function emptyProfile(el) { el.innerHTML = '<div class="glass pad"><p>Nothing to show yet. Add <a href="#/birth">birth data</a> or take <a href="#/exams">an exam</a> first.</p></div>'; }
@@ -376,8 +1102,6 @@
   // where WebGL2 is missing. The sky is real time at the birth place (scene.sky.observer), or where
   // the device is when this site already holds the location permission: it is never asked for.
   var soulScene = null, soulTok = 0, soulPaused = false, soulSkyTimer = 0, observerSource = "birth", channel = "form", armView = "dome";
-  var reducedMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-  function reducedMotion() { return !!(reducedMq && reducedMq.matches); }
   if (reducedMq && reducedMq.addEventListener) reducedMq.addEventListener("change", function () { if (soulCtl) soulCtl.setReduced(reducedMotion()); });
 
   function deviceObserver() {
@@ -590,9 +1314,18 @@
 
   // ---- start -------------------------------------------------------------------------------------
   var m = /[#&]token=([^&]+)/.exec(location.hash);
-  if (m) { token = decodeURIComponent(m[1]); store(TOKEN_KEY, token); history.replaceState(null, "", location.pathname + location.search + "#/home"); }
-  else token = load(TOKEN_KEY);
+  me = loadJSON(ME_KEY, null);  // the last account known here: keys the outbox and the open session when offline
+  if (m) {
+    token = decodeURIComponent(m[1]); store(TOKEN_KEY, token);
+    var back = load(RETURN_KEY); store(RETURN_KEY, null);
+    history.replaceState(null, "", location.pathname + location.search + (back || "#/home"));
+  } else token = load(TOKEN_KEY);
+  showWho();
   if (token) {
-    api("GET", "/api/me").then(function (r) { if (r.ok) { me = r.data; showWho(); } route(); });
+    req("GET", "/api/me", null, { timeout: 10000 }).then(function (r) {
+      if (r.ok) setMe(r.data);
+      else if (r.status === 401) { token = null; store(TOKEN_KEY, null); showWho(); if (location.hash.length > 2) store(RETURN_KEY, location.hash); }
+      route(); flushAll();
+    });
   } else route();
 })();
