@@ -173,3 +173,14 @@ no extant reading anywhere already covers"):
 
 > WRONG - i wanted the AACS new module q's to not be redundant with extant BPD testing  modules /
 > q's - thats is all
+
+## 2026-12-12 (thirteenth statement)
+
+Asked whether the AACS overlaps the TMF, and shown five of the six AACS questions beside the TMF
+items on the same contents:
+
+> AACS doesn't overlap the TMF EITHER?
+>
+> If all good then push to main
+
+> they dont seem like overlaps to me. AACS is direct. they expose different surfaces
