@@ -165,3 +165,11 @@ source files:
 > produced or in this project
 > soi-r no cut offs then IDC
 > PAS-Q and PASQB : look into it damn you
+
+## 2026-12-12 (twelfth statement)
+
+Correcting how the eleventh statement's B and C were read (they had been read as "add only what
+no extant reading anywhere already covers"):
+
+> WRONG - i wanted the AACS new module q's to not be redundant with extant BPD testing  modules /
+> q's - thats is all
