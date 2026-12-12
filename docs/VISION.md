@@ -96,3 +96,9 @@ Given after the loop council's papers and the architecture analysis were reporte
 > dream that other players can access through a "shrine" function where maybe they tap an incense
 > stick and the smoke swirls, revealing a message , and once you read it and choose to exit (are
 > you sure prompt) it's ephemerally gone. Get it?
+
+## 2026-12-12 (fifth statement)
+
+> notice: wishes must appear in other players skies as a burning comet, that when tapped falls
+> down & remains in the wishing-well to be read in the future, a reminder of other people's good
+> will.
