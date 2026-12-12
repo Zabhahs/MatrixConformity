@@ -135,6 +135,14 @@ def pas_supplement_answers(ans):
     return out
 
 
+def _met(cond, values):
+    """Whether an item's show_if holds for the answers {item: value} of its exam."""
+    if not cond:
+        return True
+    v = values.get(cond["item"])
+    return v == cond["equals"] if "equals" in cond else v in cond["in"]
+
+
 def score_pas(ans, filled, at, prior=None):
     """-> list of modules.pas entries. prior: the profile's current modules.pas block. pasqbs and pasqc
     (docs/modules/pas-scorer.md, PASQ supplements) are folded into the last entry, which becomes the
@@ -151,6 +159,8 @@ def score_pas(ans, filled, at, prior=None):
         x = load("pasqb")
         order = {i["id"]: i["order"] for i in x["items"]}
         b = _plain(ans["pasqb"])
+        shown = {i["id"] for i in x["items"] if _met(i.get("show_if"), b)}  # a variant of another pole is not scored
+        b = {i: v for i, v in b.items() if i in shown}
         poles = {d: b[k] for d, k in (("ei", "primd1"), ("rf", "primd2"), ("au", "primd3")) if b.get(k)}
         inp["basic"] = {"answers": {str(order[i]): v for i, v in b.items() if not i.startswith("primd")},
                         "primitive_poles": poles}

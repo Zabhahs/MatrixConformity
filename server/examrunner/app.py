@@ -89,9 +89,14 @@ class App:
             ("PUT", r"/api/me/birth", self.put_birth, True),
             ("GET", r"/api/exams", self.exams, True),
             ("POST", r"/api/exam-sessions", self.create_session, True),
+            ("GET", r"/api/exam-sessions", self.list_sessions, True),
             ("GET", r"/api/exam-sessions/([\w-]+)", self.get_session, True),
             ("GET", r"/api/exam-sessions/([\w-]+)/next", self.next_q, True),
+            ("GET", r"/api/exam-sessions/([\w-]+)/script", self.script, True),
+            ("POST", r"/api/exam-sessions/([\w-]+)/answers:batch", self.post_batch, True),
+            ("PUT", r"/api/exam-sessions/([\w-]+)/answers/([\w.-]+)/([\w.-]+)", self.put_answer, True),
             ("POST", r"/api/exam-sessions/([\w-]+)/answers", self.post_answer, True),
+            ("PUT", r"/api/exam-sessions/([\w-]+)/cursor", self.put_cursor, True),
             ("POST", r"/api/exam-sessions/([\w-]+)/finish", self.finish, True),
             ("POST", r"/api/exam-sessions/([\w-]+)/explanations", self.explain, True),
             ("GET", r"/api/me/profile", self.profile, True),
@@ -390,6 +395,23 @@ class App:
     def post_answer(self, req, sid):
         return 200, self.runner.answer(req.account["id"], sid, req.body)
 
+    def list_sessions(self, req):
+        status = req.query.get("status", "open")
+        return 200, self.runner.open_sessions(req.account["id"], None if status == "all" else status)
+
+    def script(self, req, sid):
+        return 200, self.runner.script(req.account["id"], sid)
+
+    def put_answer(self, req, sid, exam, item):
+        return 200, self.runner.save_answer(req.account["id"], sid, exam, item, req.body)
+
+    def post_batch(self, req, sid):
+        return 200, self.runner.save_batch(req.account["id"], sid, req.body)
+
+    def put_cursor(self, req, sid):
+        self.runner.set_cursor(req.account["id"], sid, req.body)
+        return 204, {}
+
     def finish(self, req, sid):
         """open -> finishing -> scored. The first finish claims the session (one UPDATE ... WHERE
         status = 'open') and fixes its time in finished_at; a finish of a session left 'finishing' by
@@ -401,6 +423,9 @@ class App:
                 raise HTTPError(409, "this exam session is being finished")
             row = self.runner.session(aid, sid)
             if row["status"] == "open":
+                left = self.runner.remaining(aid, sid)
+                if left:
+                    raise HTTPError(409, "%d questions are still unanswered" % left, remaining=left)
                 self.db.x("UPDATE exam_session SET status = 'finishing', finished_at = ? WHERE id = ? AND status = 'open'",
                           (now_iso(), sid))
                 row = self.runner.session(aid, sid)
@@ -410,7 +435,7 @@ class App:
         try:
             at = row["finished_at"]
             earlier = self.runner.earlier_answers(aid, sid, "borderline_pas", "ptarousal.", before=at)
-            res = self.pipeline.run(subject, sid, self.runner.by_exam(sid), self.runner.consistency_responses(sid),
+            res = self.pipeline.run(subject, sid, self.runner.by_exam(aid, sid), self.runner.consistency_responses(aid, sid),
                                     at=at, earlier=earlier)
             self.db.x("UPDATE exam_session SET status = ?, consistency = ?, scored = ? WHERE id = ? AND status = 'finishing'",
                       ("scored", dumps(res["consistency"]) if res["consistency"] else None,
@@ -482,7 +507,7 @@ class App:
         for s in self.db.q("SELECT * FROM exam_session WHERE account_id = ? ORDER BY created_at", (aid,)):
             sessions.append({"session_id": s["id"], "exams": loads(s["exams"]), "status": s["status"],
                              "created_at": s["created_at"], "finished_at": s["finished_at"],
-                             "answers": [{"exam": e, "item": i, **a} for (e, i), a in self.runner.answers(s["id"]).items()]})
+                             "answers": [{"exam": e, "item": i, **a} for (e, i), a in self.runner.visible_answers(aid, s).items()]})
         return 200, {"format": "matrixconformity-export/1", "exported_at": now_iso(),
                      "account": self._me(aid), "birth": dict(birth) if birth else None,
                      "profile": self.store.snapshot(req.account["subject_uid"], req.query.get("as_of"), strict=True),
@@ -576,7 +601,7 @@ class App:
         except HTTPError as e:
             return e.status, dict(e.extra, error=e.message), pat, req
         except RunnerError as e:
-            return e.status, {"error": str(e)}, pat, req
+            return e.status, dict(getattr(e, "extra", {}), error=str(e)), pat, req
         except Exception as e:  # keep the server up; the detail goes to stderr
             traceback.print_exc()
             return 500, {"error": "internal error: %s" % type(e).__name__}, pat, req
@@ -661,6 +686,12 @@ def make_handler(app):
                 self.send_response(status)
                 self.send_header("Location", body["_redirect"])
                 self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if status == 204:
+                self.send_response(204)
+                self.send_header("Cache-Control", "no-store")
+                self._cors()
                 self.end_headers()
                 return
             if "_text" in body:
