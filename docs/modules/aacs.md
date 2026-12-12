@@ -87,8 +87,8 @@ the design edge into the gather). Da'at gives it a vessel like the other modules
 (`modules/visualizer/resolver/fidelity.py` `MODULES`, `maps/clarity.json`): coverage from
 `items_answered / items_total`, the observation's own confidence, retakes, and the cross-exam
 divergences of the registry's AACS overlaps; `clarity.aacs` and `clarity.gate.aacs` travel in the
-gather, so the AACS insight is ranked by it. Its importance weight is 0, so it is not part of
-`clarity.total` until the owner sets one. No map reads `aacs.continuum`, and it does not feed the
+gather, so the AACS insight is ranked by it. Its importance weight is 0.04 (set on 2026-12-12 on the
+owner's instruction, VISION statement 14), so it counts in `clarity.total`. No map reads `aacs.continuum`, and it does not feed the
 Borderline composite.
 
 ## In the server

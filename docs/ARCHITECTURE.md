@@ -28,7 +28,7 @@ locally as of 2026-12-10.
 | RAADS-R scorer | Gevurah | `modules/raadsr/` | Code, tested: 35 tests in CI. |
 | SOI-R scorer | Netzach | `modules/soir/` | Code, tested: 51 tests in CI. The norm position (row, age group, z) is computed once, at the take, from `subject.*` (`extra.norm`); the gather carries it with the SOI-R `measure` and the insights read it from there. |
 | Anima / Animus scorer | Yesod | `modules/anima_animus/` | Code, tested: 57 tests in CI, plus a scored fixture validated against the schema. |
-| AACS scorer | Yesod | `modules/aacs/` | Code, tested in CI, plus a scored fixture. Six 0-10 answers give `aacs.continuum`, a separate reading beside the TMF; Da'at gives it a vessel (coverage, consistency, fidelity, gate) with importance weight 0 until the owner sets one. |
+| AACS scorer | Yesod | `modules/aacs/` | Code, tested in CI, plus a scored fixture. Six 0-10 answers give `aacs.continuum`, a separate reading beside the TMF; Da'at gives it a vessel (coverage, consistency, fidelity, gate) with importance weight 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14). |
 | Borderline composite | Tiferet | `modules/borderline/` | Code, tested: 33 tests in CI, plus a scored fixture validated against the schema. |
 | Draft instruments | feed Binah, Tiferet, Yesod | `modules/instruments/`, `docs/instruments/*.md` | Data: drafts without validation. |
 | Exam definitions | | `modules/exams/` | Code and data, tested: `exams validate` and 23 tests in CI. |
@@ -391,7 +391,7 @@ The highest-effect points per stage. The full tables are in the index and module
 | C2 | Flag thresholds; relation weights | `modules/consistency/config.py:6-17` | 0.5, same construct 0.67; weights 1.0 / 0.5 |
 | C2 | RAADS-R footings | `config.py:25-36` | now, young, both, lifetime, scored |
 | C1 | Overlap groups and decisions | `modules/consistency/registry/overlaps.json` | 98 groups: 2 ask_once, 92 ask_both, 4 dropped |
-| C5 | Fidelity formula; importance weights | `docs/visualizer/clarity-and-scene.md` §2; `maps/clarity.json` tables | F_m = C·(0.30R + 0.30K + 0.40Q); PAS 0.18 … journal 0.08; cross-checks counted once |
+| C5 | Fidelity formula; importance weights | `docs/visualizer/clarity-and-scene.md` §2; `maps/clarity.json` tables | F_m = C·(0.30R + 0.30K + 0.40Q); PAS 0.173 … journal 0.077, AACS 0.04; cross-checks counted once |
 | J1 | Zone and DST handling; time resolution | `modules/jyotish/jyotish.py` `parse_tz`, `resolve_local` | IANA zone or UTC±HH:MM; gaps and overlaps refused unless an offset is given; minutes |
 | J2 | Ayanamsa; house system; ephemeris range | `drv.cpp:26`, `drv.cpp:38`, `--ephe` | Lahiri; whole sign; 1800-2399 |
 | J3 | Node choice | `jyotish.py:50` | Ketu = mean node + 180 |
@@ -425,8 +425,8 @@ From [`TODO.md`](../TODO.md), where each line points to its detail.
 - **Scorers and store:** the points each scorer document lists for the owner; the observer
   polarity invite; RAADS-R cover fields in `extra`; `qcae.perspective_taking_stability` and the
   Jyotish frame as profile keys.
-- **AACS weight:** `aacs` has a Da'at vessel with importance weight 0, so it is not yet in
-  `clarity.total`; its weight is the owner's to set.
+- **AACS weight:** `aacs` has a Da'at vessel with importance weight 0.04, set on 2026-12-12 on
+  the owner's instruction (VISION statement 14).
 - **Module values still missing:** PAS indirect assessment, journal and chat content
   analysis (the Hod analyser); instruments the runner does not administer (LPFS-BF, PID-5-BF, ITQ,
   the state screeners).
