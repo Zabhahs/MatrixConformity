@@ -1,5 +1,16 @@
 # Anima / Animus scorer (modules/anima_animus)
 
+> **2026-12-12, readings as keys** (docs/VISION.md, fifteenth and nineteenth statements). The direct
+> readings that were in `extra` are keys: `anima_animus.<figure>.stage_mean.1..4` (raw 1–5 means),
+> `anima_animus.<figure>.face_score` (F) and `anima_animus.polarity.observer_scores`. The integration
+> value and its components, the routing summaries (eros, compensatory and classical figure and their
+> steps, own gender, same-sex, plural) and the type ties are made from other values of the module and
+> are no longer stored (`extra.integration`, `extra.stage`, `extra.type`, and those `extra.routing`
+> fields removed). `extra` keeps `item_status`, `routing.step_order` and `routing.step_notes`,
+> `polarity.observers` and `config` (provenance). Anima / Animus is not a Borderline feed any more
+> (seventeenth statement). Where this page says `extra.stage`, `extra.type.ties` or
+> `extra.integration`, read the above.
+
 Code: `modules/anima_animus/` (Python 3 standard library; `jsonschema` only for `--validate`).
 Tests: `modules/anima_animus/tests/`. The module document [`anima-animus.md`](anima-animus.md)
 is the source of record. Items and scoring rules come from

@@ -13,8 +13,8 @@ architecture-council/resolution.md section 2 and 3.2), run with the letters and 
 
 Observation metadata (confidence, observed_at, retake_count, items_answered / items_total, rater,
 source) comes from the provenance view; scale fields (aggregation, form, polarity_range,
-type_range, value_range, ...) from the gather's `measure`. The Jyotish engine block is read as
-`jyotish.extra.*`. Chat intake keys (`intake.*`) are an `intake` observation the Hod analyser
+type_range, value_range, ...) from the gather's `measure`. The Jyotish engine's lists are keys
+(`jyotish.periods.*`, `jyotish.saturn.*`). Chat intake keys (`intake.*`) are an `intake` observation the Hod analyser
 writes; they descend like any other vessel.
 """
 from datetime import date, datetime
@@ -35,7 +35,6 @@ LORD_YEARS = {"Ketu": 7, "Venus": 20, "Sun": 6, "Moon": 10, "Mars": 7, "Rahu": 1
 LORD_ORDER = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"]
 SADE_SATI = ("rising (12th)", "peak (1st)", "setting (2nd)")
 DHAIYA = ("dhaiya (4th)", "dhaiya (8th)")
-EXTRA = "jyotish.extra."
 
 
 def to_date(s):
@@ -118,8 +117,12 @@ class Snapshot:
 
     # ---- Jyotish timing ------------------------------------------------------------------
     def _x(self, name):
-        """jyotish.extra.<name>, the Jyotish engine block as the gather carries it."""
-        return self.values.get(EXTRA + name)
+        """An engine list by the engine's field name, read from its key (jyotish.periods.*, jyotish.saturn.*,
+        jyotish.pratyantardasha_window)."""
+        from descent.asof import LIST_KEYS
+        if name == "current.pratyantardasha_window":
+            return self.values.get("jyotish.pratyantardasha_window")
+        return self.values.get(LIST_KEYS[name])
 
     @staticmethod
     def _containing(rows, d):

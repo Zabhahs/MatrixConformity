@@ -42,8 +42,6 @@
   "borderline.dsm.8",
   "borderline.dsm.9",
   "borderline.features.*",
-  "borderline.feeds.anima_animus.projection.value",
-  "borderline.feeds.pas.regression.value",
   "borderline.states.*",
   "borderline.states.anxiety",
   "borderline.states.dissociative",
@@ -70,6 +68,7 @@
   "pas.ei.compensation",
   "pas.ei.modification",
   "pas.ei.primitive",
+  "pas.regression",
   "pas.rf.compensation",
   "pas.rf.modification",
   "pas.rf.primitive",
@@ -559,7 +558,7 @@
    "origin": "lexicon"
   },
   {
-   "when": "borderline.feeds.pas.regression.value = high",
+   "when": "pas.regression = high",
    "set": {
     "form.candidates": "+solutio"
    },
@@ -1474,15 +1473,6 @@
    },
    "status": "proposed",
    "basis": "The anima/animus module reads the self-observer polarity gap as projection, the concept Jung found in alchemy.",
-   "origin": "lexicon"
-  },
-  {
-   "when": "borderline.feeds.anima_animus.projection.value = high",
-   "set": {
-    "form.candidates": "+projection_alchemical"
-   },
-   "status": "proposed",
-   "basis": "The borderline feed of projection onto partners (idealisation and devaluation) is read as the projection Jung found in alchemy.",
    "origin": "lexicon"
   },
   {

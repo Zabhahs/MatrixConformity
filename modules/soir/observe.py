@@ -14,9 +14,6 @@ SCHEMA_PATH = os.path.join(config.REPO_ROOT, "modules", "visualizer", "schema", 
 RELIABILITY = 0.83
 SOURCE_FACTOR = {"in_app": 1.0, "transcribed": 0.95, "engine": 1.0, "computed": 1.0, "synthetic": 1.0}
 
-PROFILE_KEYS = ("soir.behavior", "soir.attitude", "soir.desire", "soir.global", "soir.desire_behavior_gap")
-
-
 def schema_value_keys(path=SCHEMA_PATH):
     """The soir.* keys the profile schema admits under modules.soir.values (None if unreadable)."""
     try:
@@ -71,15 +68,31 @@ def build(inp, aggregation=None, form=None, rulings_path=config.RULINGS_PATH, sc
     if inp.get("observation_id"):
         obs["observation_id"] = str(inp["observation_id"])
 
+    readings = dict(res["values"])
+    # The norm position (docs/modules/soi-r.md, Norms): the row used and z per scale, from the profile
+    # values the caller passes in inp["profile_values"] (subject.* keys). This is the one computation of
+    # it, stored as soir.norm.* keys (docs/VISION.md, fifteenth statement); the insights read the keys.
+    # A refusal (for example a birth date after the take) is the key soir.norm.refused.
+    pv = inp.get("profile_values")
+    norm_source = None
+    if isinstance(pv, dict):
+        from . import norms
+        try:
+            nr = norms.reading(res["values"], cfg["aggregation"], cfg["form"], pv, obs["observed_at"])
+        except (norms.NormError, ValueError) as e:
+            nr = None
+            readings["soir.norm.refused"] = str(e)
+        if nr:
+            readings.update(norm_keys(nr))
+            norm_source = norm_provenance(nr)
+
     admitted = schema_value_keys(schema_path)
     values, held = {}, {}
-    for k in PROFILE_KEYS:
-        if k not in res["values"]:
-            continue
+    for k, v in readings.items():
         if admitted is None or k in admitted:
-            values[k] = res["values"][k]
+            values[k] = v
         else:
-            held[k] = res["values"][k]
+            held[k] = v
 
     extra = {
         "item_codes": res["codes"],
@@ -87,28 +100,54 @@ def build(inp, aggregation=None, form=None, rulings_path=config.RULINGS_PATH, sc
         "ranges": {k: scoring.facet_range(k, cfg["aggregation"], cfg["form"]) for k in scoring.FACETS},
     }
     extra["ranges"]["soir.desire_behavior_gap"] = scoring.gap_range(cfg["aggregation"], cfg["form"])
-    if res["readings"]:
-        extra["desire_behavior_gap"] = res["readings"]
-    # The norm position (docs/modules/soi-r.md, Norms): the row used and z per scale, from the profile
-    # values the caller passes in inp["profile_values"] (subject.* keys); stored here, not as profile keys.
-    # This is the one computation of it: the gather carries extra.norm with the SOI-R measure and the
-    # insights read it from there (docs/audit/data-chain/review.md 6). A refusal (for example a birth
-    # date after the take) is kept as extra.norm_refused, so the outputs can say why there is none.
-    pv = inp.get("profile_values")
-    if isinstance(pv, dict):
-        from . import norms
-        try:
-            nr = norms.reading(res["values"], cfg["aggregation"], cfg["form"], pv, obs["observed_at"])
-        except (norms.NormError, ValueError) as e:
-            nr = None
-            extra["norm_refused"] = str(e)
-        if nr:
-            extra["norm"] = nr
+    if norm_source:
+        extra["norm_source"] = norm_source
     if held:
         extra["held_values"] = held
         extra["held_values_reason"] = ("The profile schema does not yet admit these keys under "
                                        "modules.soir.values; they move there once it does.")
     return {"observation": obs, "values": values, "extra": extra}
+
+
+# The norm row's group (sex, age group, whether outside the tables), z per scale and the group's mean per
+# scale are keys: the insights read them. Where the row was found (table, page, file, form), the age and the
+# key that chose the sex, and the group's SD are provenance (extra.norm_source).
+NORM_ROW_KEYS = ("sex", "group", "age_outside_table")
+NORM_SCALE_KEYS = {"z": "z", "m": "mean"}
+NORM_PROVENANCE = ("sex_from", "age", "table", "page", "file", "form")
+
+
+def norm_provenance(nr):
+    out = {f: nr["row"].get(f) for f in NORM_PROVENANCE if (nr.get("row") or {}).get(f) is not None}
+    if nr.get("sd"):
+        out["sd"] = nr["sd"]
+    return out
+
+
+def norm_keys(nr):
+    """The profile keys of a norm block (norms.reading): soir.norm.<row field>, soir.norm.z|mean.<scale>.
+    Also reads forward a block stored in a take's extra before the norm was a key (descent.legacy)."""
+    out = {}
+    row = nr.get("row") or {}
+    for f in NORM_ROW_KEYS:
+        if row.get(f) is not None:
+            out["soir.norm." + f] = row[f]
+    for f, name in NORM_SCALE_KEYS.items():
+        for k, v in (nr.get(f) or {}).items():
+            out["soir.norm.%s.%s" % (name, k.split(".", 1)[1])] = v
+    return out
+
+
+def norm_block(values):
+    """The norm block (row, z, m, sd) back from soir.norm.* keys, or None (the insights read it so)."""
+    row = {f: values["soir.norm." + f] for f in NORM_ROW_KEYS if values.get("soir.norm." + f) is not None}
+    if "sex" not in row:
+        return None
+    out = {"row": row}
+    for f, name in NORM_SCALE_KEYS.items():
+        out[f] = {"soir." + s: values["soir.norm.%s.%s" % (name, s)] for s in ("behavior", "attitude", "desire", "global")
+                  if values.get("soir.norm.%s.%s" % (name, s)) is not None}
+    return out
 
 
 def snapshot(block, as_of=None, snapshot_id="soir-score", subject_id=None):

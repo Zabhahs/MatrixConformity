@@ -110,7 +110,20 @@ published; files, URLs, dates and terms in `docs/research/soir-norms/source.md`.
 
 ## Profile dimensions
 
-`soir.behavior`, `soir.attitude`, `soir.desire`, `soir.global`, `soir.desire_behavior_gap` (desire minus behavior, the Borderline feed)
+`soir.behavior`, `soir.attitude`, `soir.desire`, `soir.global`, `soir.desire_behavior_gap` (behaviour minus desire)
+
+The norm position, computed once at the take (see Norms), is a set of keys since 2026-12-12 (docs/VISION.md,
+fifteenth statement; before, the take's `extra.norm`): `soir.norm.sex` (male, female or pooled: the row
+read), `soir.norm.group` (its age group), `soir.norm.age_outside_table`, `soir.norm.z.behavior`,
+`soir.norm.z.attitude`, `soir.norm.z.desire`, `soir.norm.z.global` (standard deviations from the group's
+mean), `soir.norm.mean.behavior`, `soir.norm.mean.attitude`, `soir.norm.mean.desire`,
+`soir.norm.mean.global` (the group's published means), and `soir.norm.refused` (why no position could be
+read). Where the row was found (table, page, file, form, the age and the key that chose the sex) and the
+group's SDs are provenance, in `extra.norm_source`.
+
+SOI-R is no longer a Borderline feed (seventeenth statement: it lies below Tiferet). The 0-1 sex-area and
+avoidance readings that Borderline derived from the gap are not stored (nineteenth statement); the insights
+that read SOI-R beside Borderline compute them from `soir.behavior` and `soir.desire`.
 
 ## Decisions council rulings (proposed)
 

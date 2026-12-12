@@ -176,3 +176,18 @@ The engine writes these under the `profile` key of its JSON output, taken from t
 | `jyotish.pratyantardasha` | `current.pratyantardasha` |
 | `jyotish.sade_sati_phase` | `saturn_status_now` when it is `rising (12th)`, `peak (1st)` or `setting (2nd)`, otherwise `none` |
 | `jyotish.dhaiya` | `saturn_status_now` when it is `dhaiya (4th)` or `dhaiya (8th)`, otherwise `none` |
+| `jyotish.frame.ramc`, `jyotish.frame.mc`, `jyotish.frame.obliquity`, `jyotish.frame.asc_azimuth`, `jyotish.frame.ecliptic_tilt` | `frame.ramc_deg`, `.mc_lon`, `.obliquity_deg`, `.asc_azimuth_deg`, `.ecliptic_tilt_deg` |
+| `jyotish.ayanamsa_deg` | `ayanamsa_deg` |
+| `jyotish.periods.mahadasha`, `jyotish.periods.antardasha`, `jyotish.periods.pratyantardasha` | `mahadashas`, `antardashas_in_current_md`, `pratyantardashas_in_current_ad` |
+| `jyotish.pratyantardasha_window` | `current.pratyantardasha_window` |
+| `jyotish.saturn.transits`, `jyotish.saturn.sade_sati_cycles` | `saturn_transits`, `sade_sati_cycles` |
+
+Since 2026-12-12 every reading of the chart is a key (docs/VISION.md, fifteenth statement): the rows above
+from `jyotish.frame.ramc` down, and the ecliptic latitude as the `lat` field of each `jyotish.positions.<point>`
+(was `ecliptic_lat`). One function maps the engine document to keys (`profile_keys` in
+modules/jyotish/jyotish.py); the
+ingest stores them and keeps in `extra` only the birth input the engine ran on (`birth_local`, `birth_utc`,
+`lat`, `lon`: `subject.birth.*` is their one store). The gather reads a take stored before this forward
+(`modules/descent/legacy.py`); nothing in the gather is named `extra`. The MC's altitude and azimuth, the
+nonagesimal and the dasha balance at birth are not stored (nineteenth statement: made from the values above,
+read by nothing).

@@ -1,5 +1,12 @@
 # Exam runner backend (server/)
 
+> **2026-12-12** (docs/VISION.md, fifteenth to seventeenth statements): the SOI-R take carries its norm
+> position as `soir.norm.*` keys (not `extra.norm`); the engines' readings are stored as keys by the
+> ingest. Borderline is re-scored only when a module that descends to Tiferet changed in the session
+> (`pipeline.BORDERLINE_SOURCES`: PAS, QCAE, RAADS-R, Jyotish), never because of SOI-R or Anima / Animus;
+> its self-harm flag is a value of the take (no copy from `extra.flags`). Where this page says
+> `extra.norm`, read the keys.
+
 An HTTP API that the UI prototype (`ui/prototype`) can drive: sign-in, birth data, exams with
 ask-once and split responses, scoring into the Universal Profile, and the outputs (insights,
 write-up, JSON export). It also serves the prototype's live mode and the soul renderer from the

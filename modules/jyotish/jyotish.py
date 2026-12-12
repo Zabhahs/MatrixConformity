@@ -121,15 +121,57 @@ def chart(name, utc, lat, lon, local, run, now):
     act = [s for s in segs if s["end"] and s["start"] <= d(NOW) < s["end"]]
     out["saturn_status_now"] = act[0]["phase"] if act else "none"
     st = out["saturn_status_now"]
-    out["profile"] = {  # profile dimensions (docs/modules/jyotish.md) -> values from the keys above
-        "jyotish.lagna": out["lagna"], "jyotish.moon_sign": out["moon_sign"],
-        "jyotish.janma_nakshatra": out["janma_nakshatra"],
-        **{f"jyotish.positions.{n}": v for n, v in out["positions"].items()},
-        "jyotish.mahadasha": out["current"]["mahadasha"], "jyotish.antardasha": out["current"]["antardasha"],
-        "jyotish.pratyantardasha": out["current"]["pratyantardasha"],
-        "jyotish.sade_sati_phase": st if st in ("rising (12th)", "peak (1st)", "setting (2nd)") else "none",
-        "jyotish.dhaiya": st if "dhaiya" in st else "none"}
+    out["profile"] = profile_keys(out)
     return out
+# Engine fields that become profile keys in the namespace's own names (docs/modules/jyotish.md, Profile
+# dimensions). Every reading of the chart is a key; what is left of the engine document (the birth input it
+# ran on, the name) is provenance.
+# The MC's altitude and azimuth, the nonagesimal's longitude and the dasha balance at birth are made from the
+# values above and read by nothing downstream: not stored (docs/VISION.md, nineteenth statement).
+FRAME_KEYS = {"ramc_deg": "ramc", "mc_lon": "mc", "obliquity_deg": "obliquity", "asc_azimuth_deg": "asc_azimuth",
+              "ecliptic_tilt_deg": "ecliptic_tilt"}
+LIST_KEYS = {"mahadashas": "jyotish.periods.mahadasha", "antardashas_in_current_md": "jyotish.periods.antardasha",
+             "pratyantardashas_in_current_ad": "jyotish.periods.pratyantardasha",
+             "saturn_transits": "jyotish.saturn.transits", "sade_sati_cycles": "jyotish.saturn.sade_sati_cycles"}
+POSITION_FIELDS = ("lon", "sign_pos", "nakshatra", "pada", "retro")
+# Engine fields held in no key: the birth input the engine ran on (subject.birth.* is its one store), the
+# subject's name, and fields the keys above already hold (current, saturn_status_now, the plain ayanamsa name,
+# which the observation records).
+CONSUMED = ("profile", "positions", "lagna", "moon_sign", "janma_nakshatra", "name", "frame", "ecliptic_lat",
+            "ayanamsa_deg", "dasha_balance_at_birth", "current", "saturn_status_now", "ayanamsa") + tuple(LIST_KEYS)
+def profile_keys(out):
+    """The profile keys of one engine document (also of one stored before every reading was a key; the
+    descent reads such a take forward with this). Keys a document cannot give are left out."""
+    st = out.get("saturn_status_now")
+    cur = out.get("current") or {}
+    p = {}
+    for k, f in (("jyotish.lagna", "lagna"), ("jyotish.moon_sign", "moon_sign"), ("jyotish.janma_nakshatra", "janma_nakshatra")):
+        if out.get(f) is not None:
+            p[k] = out[f]
+    lat = out.get("ecliptic_lat") or {}
+    for n, v in (out.get("positions") or {}).items():
+        if isinstance(v, dict):
+            pos = {f: v[f] for f in POSITION_FIELDS if f in v}
+            if v.get("lat") is not None or lat.get(n) is not None:
+                pos["lat"] = v["lat"] if v.get("lat") is not None else lat[n]
+            p[f"jyotish.positions.{n}"] = pos
+    for k in ("mahadasha", "antardasha", "pratyantardasha"):
+        if cur.get(k):
+            p["jyotish." + k] = cur[k]
+    if cur.get("pratyantardasha_window"):  # [start, end] of the pratyantardasha running on the engine's as-of
+        p["jyotish.pratyantardasha_window"] = cur["pratyantardasha_window"]
+    if st is not None:
+        p["jyotish.sade_sati_phase"] = st if st in ("rising (12th)", "peak (1st)", "setting (2nd)") else "none"
+        p["jyotish.dhaiya"] = st if "dhaiya" in st else "none"
+    for f, name in FRAME_KEYS.items():
+        if (out.get("frame") or {}).get(f) is not None:
+            p["jyotish.frame." + name] = out["frame"][f]
+    if out.get("ayanamsa_deg") is not None:
+        p["jyotish.ayanamsa_deg"] = out["ayanamsa_deg"]
+    for f, key in LIST_KEYS.items():
+        if isinstance(out.get(f), list):
+            p[key] = out[f]
+    return p
 UTC = ZoneInfo("UTC")
 def parse_tz(name):
     """An IANA zone name, or a fixed UTC offset written UTC+05:30, UTC-8 or +05:30."""

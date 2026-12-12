@@ -113,7 +113,7 @@ def aggregate(codes, items, aggregation):
 def score(responses, aggregation, form, behavior_format="coded"):
     """Score one administration.
 
-    Returns {"values": {...}, "codes": {...}, "missing": [...], "readings": {...}}.
+    Returns {"values": {...}, "codes": {...}, "missing": [...]}.
     A facet is scored only when all its items are answered (a partial sum would not be on
     the facet's scale); soir.global needs all nine.
     """
@@ -124,16 +124,12 @@ def score(responses, aggregation, form, behavior_format="coded"):
     for key, items in FACETS.items():
         if all(i in codes for i in items):
             values[key] = aggregate(codes, items, aggregation)
-    readings = {}
     if "soir.behavior" in values and "soir.desire" in values:
-        gap = round(values["soir.behavior"] - values["soir.desire"], 4)
-        values["soir.desire_behavior_gap"] = gap
-        readings = gap_readings(gap, aggregation, form)
+        values["soir.desire_behavior_gap"] = round(values["soir.behavior"] - values["soir.desire"], 4)
     return {
         "values": values,
         "codes": {str(k): codes[k] for k in sorted(codes)},
         "missing": [i for i in range(1, 10) if i not in codes],
-        "readings": readings,
     }
 
 
@@ -148,27 +144,3 @@ def gap_range(aggregation, form):
     if aggregation == "sum":
         span *= 3
     return [-span, span]
-
-
-def gap_readings(gap, aggregation, form):
-    """The two directions docs/modules/borderline.md section 7 reads from the gap
-    (behaviour minus desire). Both magnitudes are fractions of the widest possible gap
-    (0..1). The fraction is proposed; the module documents give no normalisation."""
-    span = float(gap_range(aggregation, form)[1])
-    if gap > 0:
-        direction = "behavior_above_desire"
-    elif gap < 0:
-        direction = "desire_above_behavior"
-    else:
-        direction = "equal"
-    return {
-        "direction": direction,
-        "gap_range": gap_range(aggregation, form),
-        "behavior_above_desire": round(max(0.0, gap) / span, 4),
-        "sexual_avoidance": round(max(0.0, -gap) / span, 4),
-        "status": "proposed",
-        "basis": "docs/modules/borderline.md section 7, feed soir.desire_behavior_gap: behaviour "
-                 "above desire (DSM criterion 4, sex area); behaviour below desire, i.e. desire "
-                 "above behaviour (avoidance of sex, stored by Borderline as "
-                 "borderline.sexual_avoidance). Normalisation to 0-1 is proposed.",
-    }

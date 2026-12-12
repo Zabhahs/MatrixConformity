@@ -324,6 +324,21 @@ For each of `pas.ei`, `pas.rf`, `pas.au`: `primitive` (pole and strength), `comp
 (u+, u, c, c+), `modification` (u+, u, c, c+). Plus `pas.digit_symbol`, `pas.normal_level`
 and the full PAS formula string.
 
+Since 2026-12-12 (docs/VISION.md, fifteenth and sixteenth statements) the PAS take also carries:
+
+- the direct readings that were in its `extra`: `pas.ei.first_pole_share`, `pas.rf.first_pole_share`,
+  `pas.au.first_pole_share`, `pas.hl.first_pole_share` (PASQ Primitive), `pas.ei.compensation_scaled`,
+  `pas.rf.compensation_scaled`, `pas.au.compensation_scaled` (PASQ Basic, 0–12),
+  `pas.ei.modification_score`, `pas.rf.modification_score`, `pas.au.modification_score` (pasqc, 0–1),
+  `pas.ei.awareness`, `pas.rf.awareness`, `pas.au.awareness`, `pas.ei.defended_tension`,
+  `pas.rf.defended_tension`, `pas.au.defended_tension` (pasqbs, 0–1);
+- the 0–1 readings Borderline's coordinate reads as its PAS feeds, computed here at Binah
+  (`modules/pas/signals.py`, proposed weights): `pas.contact_instability`, `pas.repression`,
+  `pas.episodic`, `pas.regression`, `pas.stress`.
+
+The NL formula's working and each subtest's deviation from the rounded NL are not stored (nineteenth
+statement: steps inside the module that nothing downstream reads).
+
 ## Decisions council rulings (proposed)
 
 `docs/audit/decisions-council/resolution.md` §6 and `rulings.json` `keys.pas`; proposed until the owner ratifies them.

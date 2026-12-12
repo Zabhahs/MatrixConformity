@@ -101,34 +101,19 @@ class Missing(unittest.TestCase):
         self.assertNotIn("soir.desire_behavior_gap", res["values"])
         self.assertIn("soir.behavior", res["values"])
         self.assertEqual(res["missing"], [8])
-        self.assertEqual(res["readings"], {})
 
 
-class GapReadings(unittest.TestCase):
-    def test_desire_above_behavior_is_sexual_avoidance(self):
+class GapNotRestated(unittest.TestCase):
+    """The gap's 0-1 restatements (direction, sex area, sexual avoidance) are not stored: they are made from
+    soir.behavior and soir.desire inside the module (docs/VISION.md, nineteenth statement); an insight that
+    needs one computes it from the keys at Malkhut."""
+    def test_score_returns_only_the_facets_and_the_gap(self):
         r = {"1": 1, "2": 1, "3": 1, "4": 5, "5": 5, "6": 5, "7": 9, "8": 9, "9": 9}
         res = score(r, "average", "9-point")
         self.assertEqual(res["values"]["soir.desire_behavior_gap"], -8.0)
-        rd = res["readings"]
-        self.assertEqual(rd["direction"], "desire_above_behavior")
-        self.assertEqual(rd["sexual_avoidance"], 1.0)
-        self.assertEqual(rd["behavior_above_desire"], 0.0)
-
-    def test_behavior_above_desire(self):
-        r = {"1": 5, "2": 5, "3": 5, "4": 3, "5": 3, "6": 3, "7": 1, "8": 1, "9": 1}
-        rd = score(r, "sum", "5-point")["readings"]
-        self.assertEqual(rd["direction"], "behavior_above_desire")
-        self.assertEqual(rd["behavior_above_desire"], 1.0)
-        self.assertEqual(rd["sexual_avoidance"], 0.0)
-
-    def test_same_fraction_under_either_aggregation(self):
-        r = {"1": 2, "2": 2, "3": 2, "4": 3, "5": 3, "6": 3, "7": 4, "8": 5, "9": 6}
-        a = score(r, "average", "9-point")["readings"]["sexual_avoidance"]
-        s = score(r, "sum", "9-point")["readings"]["sexual_avoidance"]
-        self.assertAlmostEqual(a, s, places=3)
-
-    def test_equal(self):
-        self.assertEqual(score(ALL5, "average", "9-point")["readings"]["direction"], "equal")
+        self.assertEqual(set(res), {"values", "codes", "missing"})
+        self.assertEqual(set(res["values"]), {"soir.behavior", "soir.attitude", "soir.desire", "soir.global",
+                                              "soir.desire_behavior_gap"})
 
 
 if __name__ == "__main__":

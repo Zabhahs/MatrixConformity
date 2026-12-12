@@ -2,75 +2,76 @@
  "armillary": null,
  "as_of": "2026-12-10",
  "clarity": {
-  "afterimage_persistence": 0.895092,
+  "aacs": 0.0,
+  "afterimage_persistence": 0.895988,
   "anima_animus": 0.0,
-  "attempt_floor": 0.232135,
+  "attempt_floor": 0.232901,
   "attempt_limit": 2,
   "babylonian": 0.0,
   "body_plan": [
    {
-    "definition": 0.2325,
+    "definition": 0.2324,
     "dir": [
      0.0,
      1.0,
      0.0
     ],
     "form": null,
-    "held": 0.1726,
+    "held": 0.1725,
     "key": "head",
     "melt_order": 11,
     "part": "head",
     "prominence": 1.0,
     "push_affinity": 0.4,
-    "resolve": 0.3236,
-    "sharpness": 0.1918,
+    "resolve": 0.3235,
+    "sharpness": 0.1917,
     "zones": {
      "head_left": 0.5,
      "head_right": 0.5
     }
    },
    {
-    "definition": 0.0585,
+    "definition": 0.0583,
     "dir": [
      0.0,
      0.7557,
      0.6549
     ],
     "form": null,
-    "held": 0.0218,
+    "held": 0.0217,
     "key": "face",
     "melt_order": 6,
     "part": "face",
     "prominence": 1.0,
     "push_affinity": 0.5,
-    "resolve": 0.163,
-    "sharpness": 0.0483,
+    "resolve": 0.1629,
+    "sharpness": 0.0481,
     "zones": {
      "face": 1
     }
    },
    {
-    "definition": 0.0731,
+    "definition": 0.0711,
     "dir": [
      0.0,
      0.9104,
      0.4138
     ],
     "form": null,
-    "held": 0.0304,
+    "held": 0.0292,
     "key": "neck",
     "melt_order": 7,
     "part": "neck",
     "prominence": 1.0,
     "push_affinity": 0.1,
-    "resolve": 0.17,
-    "sharpness": 0.0603,
+    "resolve": 0.1689,
+    "sharpness": 0.0586,
     "zones": {
      "throat": 1
     }
    },
    {
-    "definition": 0.039,
+    "definition": 0.0389,
     "dir": [
      0.0,
      0.8321,
@@ -83,15 +84,15 @@
     "part": "torso",
     "prominence": 1.0,
     "push_affinity": 0.3,
-    "resolve": 0.1559,
-    "sharpness": 0.0322,
+    "resolve": 0.1558,
+    "sharpness": 0.0321,
     "zones": {
      "back": 0.4,
      "chest": 0.6
     }
    },
    {
-    "definition": 0.0283,
+    "definition": 0.0282,
     "dir": [
      0.9806,
      0.1961,
@@ -105,13 +106,13 @@
     "prominence": 1.0,
     "push_affinity": 0.5,
     "resolve": 0.1531,
-    "sharpness": 0.0234,
+    "sharpness": 0.0233,
     "zones": {
      "right_arm": 1
     }
    },
    {
-    "definition": 0.0283,
+    "definition": 0.0282,
     "dir": [
      -0.9806,
      0.1961,
@@ -125,13 +126,13 @@
     "prominence": 1.0,
     "push_affinity": 0.5,
     "resolve": 0.1531,
-    "sharpness": 0.0234,
+    "sharpness": 0.0233,
     "zones": {
      "left_arm": 1
     }
    },
    {
-    "definition": 0.0283,
+    "definition": 0.0282,
     "dir": [
      0.0,
      1.0,
@@ -145,14 +146,14 @@
     "prominence": 1.0,
     "push_affinity": 1.0,
     "resolve": 0.1531,
-    "sharpness": 0.0234,
+    "sharpness": 0.0233,
     "zones": {
      "left_arm": 0.5,
      "right_arm": 0.5
     }
    },
    {
-    "definition": 0.0283,
+    "definition": 0.0282,
     "dir": [
      0.0,
      -0.0995,
@@ -166,13 +167,13 @@
     "prominence": 1.0,
     "push_affinity": 0.2,
     "resolve": 0.1531,
-    "sharpness": 0.0234,
+    "sharpness": 0.0233,
     "zones": {
      "belly": 1
     }
    },
    {
-    "definition": 0.0283,
+    "definition": 0.0282,
     "dir": [
      0.0,
      -0.3624,
@@ -186,67 +187,67 @@
     "prominence": 1.0,
     "push_affinity": 0.1,
     "resolve": 0.1531,
-    "sharpness": 0.0234,
+    "sharpness": 0.0233,
     "zones": {
      "loins": 1
     }
    },
    {
-    "definition": 0.0787,
+    "definition": 0.0786,
     "dir": [
      0.4258,
      -0.9048,
      0.0
     ],
     "form": null,
-    "held": 0.034,
+    "held": 0.0339,
     "key": "right_leg",
     "melt_order": 9,
     "part": "right_leg",
     "prominence": 1.0,
     "push_affinity": 0.35,
     "resolve": 0.173,
-    "sharpness": 0.0649,
+    "sharpness": 0.0648,
     "zones": {
      "right_leg": 1
     }
    },
    {
-    "definition": 0.0787,
+    "definition": 0.0786,
     "dir": [
      -0.4258,
      -0.9048,
      0.0
     ],
     "form": null,
-    "held": 0.034,
+    "held": 0.0339,
     "key": "left_leg",
     "melt_order": 8,
     "part": "left_leg",
     "prominence": 1.0,
     "push_affinity": 0.35,
     "resolve": 0.173,
-    "sharpness": 0.0649,
+    "sharpness": 0.0648,
     "zones": {
      "left_leg": 1
     }
    },
    {
-    "definition": 0.1206,
+    "definition": 0.1204,
     "dir": [
      0.0,
      -1.0,
      0.0
     ],
     "form": null,
-    "held": 0.0645,
+    "held": 0.0643,
     "key": "feet",
     "melt_order": 10,
     "part": "feet",
     "prominence": 1.0,
     "push_affinity": 0.3,
-    "resolve": 0.2021,
-    "sharpness": 0.0995,
+    "resolve": 0.202,
+    "sharpness": 0.0993,
     "zones": {
      "feet": 1
     }
@@ -259,14 +260,14 @@
      0.2823
     ],
     "form": "senex",
-    "held": 0.2624,
+    "held": 0.2623,
     "key": "glyph_inscribed@senex",
     "melt_order": 14,
     "part": "glyph_inscribed",
     "prominence": 0.4,
     "push_affinity": 0.2,
-    "resolve": 0.4301,
-    "sharpness": 0.2921,
+    "resolve": 0.43,
+    "sharpness": 0.292,
     "zones": {
      "back": 0.3,
      "belly": 0.4,
@@ -274,20 +275,20 @@
     }
    },
    {
-    "definition": 0.3457,
+    "definition": 0.3456,
     "dir": [
      0.4234,
      0.8609,
      0.2823
     ],
     "form": "metal_lead",
-    "held": 0.313,
+    "held": 0.3129,
     "key": "glyph_inscribed@metal_lead",
     "melt_order": 15,
     "part": "glyph_inscribed",
     "prominence": 0.2313,
     "push_affinity": 0.2,
-    "resolve": 0.489,
+    "resolve": 0.4889,
     "sharpness": 0.2852,
     "zones": {
      "back": 0.3,
@@ -296,21 +297,21 @@
     }
    },
    {
-    "definition": 0.2758,
+    "definition": 0.2757,
     "dir": [
      -0.2604,
      0.1693,
      0.9505
     ],
     "form": "luna",
-    "held": 0.223,
+    "held": 0.2229,
     "key": "glyph_inscribed@luna",
     "melt_order": 13,
     "part": "glyph_inscribed",
     "prominence": 0.2084,
     "push_affinity": 0.2,
-    "resolve": 0.3835,
-    "sharpness": 0.2,
+    "resolve": 0.3833,
+    "sharpness": 0.1999,
     "zones": {
      "belly": 0.6,
      "face": 0.2,
@@ -318,21 +319,21 @@
     }
    },
    {
-    "definition": 0.2722,
+    "definition": 0.2721,
     "dir": [
      -0.5747,
      0.7854,
      0.2299
     ],
     "form": "metal_iron",
-    "held": 0.2187,
+    "held": 0.2186,
     "key": "glyph_inscribed@metal_iron",
     "melt_order": 12,
     "part": "glyph_inscribed",
     "prominence": 0.1603,
     "push_affinity": 0.2,
-    "resolve": 0.3783,
-    "sharpness": 0.2246,
+    "resolve": 0.3782,
+    "sharpness": 0.2245,
     "zones": {
      "back": 0.3,
      "head_left": 0.3,
@@ -342,6 +343,12 @@
   ],
   "borderline": 0.0,
   "components": {
+   "aacs": {
+    "confidence": 0.0,
+    "consistency": 0.5,
+    "coverage": 0.0,
+    "retakes": 0.0
+   },
    "anima_animus": {
     "confidence": 0.0,
     "consistency": 0.5,
@@ -358,7 +365,7 @@
     "confidence": 0.0,
     "consistency": 0.5,
     "coverage": 0.0,
-    "retakes": 0
+    "retakes": 0.0
    },
    "journal": {
     "confidence": 0.0,
@@ -397,15 +404,16 @@
     "retakes": 0.0
    }
   },
-  "curve": 0.007012,
-  "daat": 0.07,
+  "curve": 0.005732,
+  "daat": 0.067,
   "delta": null,
-  "detune_cents": 24.824707,
-  "emergence": 0.893257,
+  "detune_cents": 24.856704,
+  "emergence": 0.854975,
   "emergence_name": "membrane",
   "emergence_stage": 0,
-  "form_resolution": 0.15596,
+  "form_resolution": 0.154872,
   "gate": {
+   "aacs": false,
    "anima_animus": false,
    "babylonian": false,
    "borderline": false,
@@ -417,52 +425,52 @@
    "soir": false
   },
   "geometry_lod": 1,
-  "haze": 0.84404,
-  "hold": 0.155259,
+  "haze": 0.845128,
+  "hold": 0.154299,
   "journal": 0.0,
   "jyotish": 0.638041,
-  "lowpass_hz": 307.97766,
+  "lowpass_hz": 306.505831,
   "manner": {
-   "emerge_rate": 0.012223,
+   "emerge_rate": 0.012217,
    "interval_jitter": 0.31,
    "location_persistence": 0.72,
-   "push_force_mean": 0.240528,
-   "push_rate": 0.309837,
+   "push_force_mean": 0.240179,
+   "push_rate": 0.309444,
    "shake_amplitude": 0.2139,
-   "shake_s": 0.970804
+   "shake_s": 0.971741
   },
   "metal_identity": 0.638041,
   "pas": 0.0,
-  "pulse_jitter_ms": 148.948244,
+  "pulse_jitter_ms": 149.140222,
   "qcae": 0.0,
   "raadsr": 0.0,
-  "saturation": 0.205609,
+  "saturation": 0.204585,
   "sheen_sharpness": 0.1,
-  "sky_detail": 0.511835,
+  "sky_detail": 0.511579,
   "sky_jitter_deg": {
    "asc": 3.7605,
    "moon": 0.13725
   },
   "soir": 0.0,
-  "sound_focus": 0.007012,
-  "star_count": 2841,
+  "sound_focus": 0.005732,
+  "star_count": 2839,
   "struggle": {
-   "emerge_rate": 0.020029,
-   "form_s": 2.489482,
-   "hold_mean_s": 0.500004,
-   "imprint_sharpness": 0.205609,
-   "melt_depth": 0.996494,
-   "melt_prob": 0.962012,
-   "melt_s": 1.207012,
+   "emerge_rate": 0.02002,
+   "form_s": 2.491402,
+   "hold_mean_s": 0.500002,
+   "imprint_sharpness": 0.204585,
+   "melt_depth": 0.997134,
+   "melt_prob": 0.963469,
+   "melt_s": 1.205732,
    "membrane": 1.0,
-   "membrane_stiffness": 0.995793,
-   "push_force_mean": 0.352805,
+   "membrane_stiffness": 0.996561,
+   "push_force_mean": 0.352293,
    "push_force_sd": 0.25,
-   "push_form_prob": 0.007012,
+   "push_form_prob": 0.005732,
    "push_hold_s": 0.5,
-   "push_rate": 0.604207,
+   "push_rate": 0.603439,
    "push_rise_s": 0.25,
-   "push_sink_s": 1.195793,
+   "push_sink_s": 1.196561,
    "push_stretch": 0.35,
    "push_targets": {
     "belly": 0.0417,
@@ -482,15 +490,15 @@
     "right_leg": 0.0729,
     "torso": 0.0625
    },
-   "rebound_damping": 0.252104,
-   "recover_prob": 0.150042,
-   "shake_s": 1.193689,
-   "slump_s": 1.992988,
+   "rebound_damping": 0.25172,
+   "recover_prob": 0.150028,
+   "shake_s": 1.194841,
+   "slump_s": 1.994268,
    "tear_glimpse_s": 0.4,
    "tear_heal_s": 1.5,
-   "tear_threshold": 0.946494,
-   "waver_amplitude": 0.089439,
-   "waver_rate": 0.516494
+   "tear_threshold": 0.947134,
+   "waver_amplitude": 0.089541,
+   "waver_rate": 0.517134
   },
   "symbol": {
    "albedo": {
@@ -572,27 +580,27 @@
     "value": 0.638041
    }
   },
-  "total": 0.089326,
-  "translucency": 0.99404,
+  "total": 0.085497,
+  "translucency": 0.995128,
   "vertex_snap": 65,
   "voice_count": 1,
   "zone": {
-   "back": 0.028322,
-   "belly": 0.028322,
-   "chest": 0.04608,
-   "crown": 0.078671,
-   "envelope": 0.058537,
-   "face": 0.058537,
-   "feet": 0.12061,
-   "head_left": 0.028322,
-   "head_right": 0.436668,
-   "left_arm": 0.028322,
-   "left_leg": 0.078665,
-   "loins": 0.028322,
-   "right_arm": 0.028322,
-   "right_leg": 0.078665,
-   "tail": 0.048449,
-   "throat": 0.073122
+   "back": 0.028202,
+   "belly": 0.028202,
+   "chest": 0.045964,
+   "crown": 0.078338,
+   "envelope": 0.058289,
+   "face": 0.058289,
+   "feet": 0.120389,
+   "head_left": 0.028202,
+   "head_right": 0.436548,
+   "left_arm": 0.028202,
+   "left_leg": 0.078555,
+   "loins": 0.028202,
+   "right_arm": 0.028202,
+   "right_leg": 0.078555,
+   "tail": 0.048244,
+   "throat": 0.071082
   },
   "zone_matrix": {
    "anima_animus": {
@@ -760,6 +768,14 @@
   }
  },
  "explain": {
+  "clarity.aacs": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
+   "status": "proposed",
+   "value": 0.0
+  },
   "clarity.afterimage_persistence": {
    "basis": "OBJECTIVE section 4: Clarity / resolution is driven by the fidelity metric.",
    "inputs": [
@@ -768,9 +784,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
-   "value": 0.895092
+   "value": 0.895988
   },
   "clarity.anima_animus": {
    "basis": "Coverage by parts (tables.anima_animus_coverage_parts); self-observer polarity gap enters consistency (docs/modules/anima-animus.md, Polarity read).",
@@ -788,9 +804,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 14,
+   "rule": 15,
    "status": "proposed",
-   "value": 0.232135
+   "value": 0.232901
   },
   "clarity.attempt_limit": {
    "basis": "More evidence lets the soul show more attempted forms and hold each one longer.",
@@ -800,7 +816,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 14,
+   "rule": 15,
    "status": "proposed",
    "value": 2
   },
@@ -808,7 +824,7 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": 0.0
   },
@@ -816,72 +832,72 @@
    "basis": "Owner: the body plan comes from the active symbols' forms and features (wings, horns, a second head, a tail, a glyph on the chest); each part's clarity reads the owners of its zones and the module that called the symbol up.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 10,
+   "rule": 11,
    "status": "proposed",
    "value": [
     {
-     "definition": 0.2325,
+     "definition": 0.2324,
      "dir": [
       0.0,
       1.0,
       0.0
      ],
      "form": null,
-     "held": 0.1726,
+     "held": 0.1725,
      "key": "head",
      "melt_order": 11,
      "part": "head",
      "prominence": 1.0,
      "push_affinity": 0.4,
-     "resolve": 0.3236,
-     "sharpness": 0.1918,
+     "resolve": 0.3235,
+     "sharpness": 0.1917,
      "zones": {
       "head_left": 0.5,
       "head_right": 0.5
      }
     },
     {
-     "definition": 0.0585,
+     "definition": 0.0583,
      "dir": [
       0.0,
       0.7557,
       0.6549
      ],
      "form": null,
-     "held": 0.0218,
+     "held": 0.0217,
      "key": "face",
      "melt_order": 6,
      "part": "face",
      "prominence": 1.0,
      "push_affinity": 0.5,
-     "resolve": 0.163,
-     "sharpness": 0.0483,
+     "resolve": 0.1629,
+     "sharpness": 0.0481,
      "zones": {
       "face": 1
      }
     },
     {
-     "definition": 0.0731,
+     "definition": 0.0711,
      "dir": [
       0.0,
       0.9104,
       0.4138
      ],
      "form": null,
-     "held": 0.0304,
+     "held": 0.0292,
      "key": "neck",
      "melt_order": 7,
      "part": "neck",
      "prominence": 1.0,
      "push_affinity": 0.1,
-     "resolve": 0.17,
-     "sharpness": 0.0603,
+     "resolve": 0.1689,
+     "sharpness": 0.0586,
      "zones": {
       "throat": 1
      }
     },
     {
-     "definition": 0.039,
+     "definition": 0.0389,
      "dir": [
       0.0,
       0.8321,
@@ -894,15 +910,15 @@
      "part": "torso",
      "prominence": 1.0,
      "push_affinity": 0.3,
-     "resolve": 0.1559,
-     "sharpness": 0.0322,
+     "resolve": 0.1558,
+     "sharpness": 0.0321,
      "zones": {
       "back": 0.4,
       "chest": 0.6
      }
     },
     {
-     "definition": 0.0283,
+     "definition": 0.0282,
      "dir": [
       0.9806,
       0.1961,
@@ -916,13 +932,13 @@
      "prominence": 1.0,
      "push_affinity": 0.5,
      "resolve": 0.1531,
-     "sharpness": 0.0234,
+     "sharpness": 0.0233,
      "zones": {
       "right_arm": 1
      }
     },
     {
-     "definition": 0.0283,
+     "definition": 0.0282,
      "dir": [
       -0.9806,
       0.1961,
@@ -936,13 +952,13 @@
      "prominence": 1.0,
      "push_affinity": 0.5,
      "resolve": 0.1531,
-     "sharpness": 0.0234,
+     "sharpness": 0.0233,
      "zones": {
       "left_arm": 1
      }
     },
     {
-     "definition": 0.0283,
+     "definition": 0.0282,
      "dir": [
       0.0,
       1.0,
@@ -956,14 +972,14 @@
      "prominence": 1.0,
      "push_affinity": 1.0,
      "resolve": 0.1531,
-     "sharpness": 0.0234,
+     "sharpness": 0.0233,
      "zones": {
       "left_arm": 0.5,
       "right_arm": 0.5
      }
     },
     {
-     "definition": 0.0283,
+     "definition": 0.0282,
      "dir": [
       0.0,
       -0.0995,
@@ -977,13 +993,13 @@
      "prominence": 1.0,
      "push_affinity": 0.2,
      "resolve": 0.1531,
-     "sharpness": 0.0234,
+     "sharpness": 0.0233,
      "zones": {
       "belly": 1
      }
     },
     {
-     "definition": 0.0283,
+     "definition": 0.0282,
      "dir": [
       0.0,
       -0.3624,
@@ -997,67 +1013,67 @@
      "prominence": 1.0,
      "push_affinity": 0.1,
      "resolve": 0.1531,
-     "sharpness": 0.0234,
+     "sharpness": 0.0233,
      "zones": {
       "loins": 1
      }
     },
     {
-     "definition": 0.0787,
+     "definition": 0.0786,
      "dir": [
       0.4258,
       -0.9048,
       0.0
      ],
      "form": null,
-     "held": 0.034,
+     "held": 0.0339,
      "key": "right_leg",
      "melt_order": 9,
      "part": "right_leg",
      "prominence": 1.0,
      "push_affinity": 0.35,
      "resolve": 0.173,
-     "sharpness": 0.0649,
+     "sharpness": 0.0648,
      "zones": {
       "right_leg": 1
      }
     },
     {
-     "definition": 0.0787,
+     "definition": 0.0786,
      "dir": [
       -0.4258,
       -0.9048,
       0.0
      ],
      "form": null,
-     "held": 0.034,
+     "held": 0.0339,
      "key": "left_leg",
      "melt_order": 8,
      "part": "left_leg",
      "prominence": 1.0,
      "push_affinity": 0.35,
      "resolve": 0.173,
-     "sharpness": 0.0649,
+     "sharpness": 0.0648,
      "zones": {
       "left_leg": 1
      }
     },
     {
-     "definition": 0.1206,
+     "definition": 0.1204,
      "dir": [
       0.0,
       -1.0,
       0.0
      ],
      "form": null,
-     "held": 0.0645,
+     "held": 0.0643,
      "key": "feet",
      "melt_order": 10,
      "part": "feet",
      "prominence": 1.0,
      "push_affinity": 0.3,
-     "resolve": 0.2021,
-     "sharpness": 0.0995,
+     "resolve": 0.202,
+     "sharpness": 0.0993,
      "zones": {
       "feet": 1
      }
@@ -1070,14 +1086,14 @@
       0.2823
      ],
      "form": "senex",
-     "held": 0.2624,
+     "held": 0.2623,
      "key": "glyph_inscribed@senex",
      "melt_order": 14,
      "part": "glyph_inscribed",
      "prominence": 0.4,
      "push_affinity": 0.2,
-     "resolve": 0.4301,
-     "sharpness": 0.2921,
+     "resolve": 0.43,
+     "sharpness": 0.292,
      "zones": {
       "back": 0.3,
       "belly": 0.4,
@@ -1085,20 +1101,20 @@
      }
     },
     {
-     "definition": 0.3457,
+     "definition": 0.3456,
      "dir": [
       0.4234,
       0.8609,
       0.2823
      ],
      "form": "metal_lead",
-     "held": 0.313,
+     "held": 0.3129,
      "key": "glyph_inscribed@metal_lead",
      "melt_order": 15,
      "part": "glyph_inscribed",
      "prominence": 0.2313,
      "push_affinity": 0.2,
-     "resolve": 0.489,
+     "resolve": 0.4889,
      "sharpness": 0.2852,
      "zones": {
       "back": 0.3,
@@ -1107,21 +1123,21 @@
      }
     },
     {
-     "definition": 0.2758,
+     "definition": 0.2757,
      "dir": [
       -0.2604,
       0.1693,
       0.9505
      ],
      "form": "luna",
-     "held": 0.223,
+     "held": 0.2229,
      "key": "glyph_inscribed@luna",
      "melt_order": 13,
      "part": "glyph_inscribed",
      "prominence": 0.2084,
      "push_affinity": 0.2,
-     "resolve": 0.3835,
-     "sharpness": 0.2,
+     "resolve": 0.3833,
+     "sharpness": 0.1999,
      "zones": {
       "belly": 0.6,
       "face": 0.2,
@@ -1129,21 +1145,21 @@
      }
     },
     {
-     "definition": 0.2722,
+     "definition": 0.2721,
      "dir": [
       -0.5747,
       0.7854,
       0.2299
      ],
      "form": "metal_iron",
-     "held": 0.2187,
+     "held": 0.2186,
      "key": "glyph_inscribed@metal_iron",
      "melt_order": 12,
      "part": "glyph_inscribed",
      "prominence": 0.1603,
      "push_affinity": 0.2,
-     "resolve": 0.3783,
-     "sharpness": 0.2246,
+     "resolve": 0.3782,
+     "sharpness": 0.2245,
      "zones": {
       "back": 0.3,
       "head_left": 0.3,
@@ -1153,10 +1169,42 @@
    ]
   },
   "clarity.borderline": {
-   "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate.",
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 7,
+   "rule": 8,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "clarity.components.aacs.confidence": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "clarity.components.aacs.consistency": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
+   "status": "proposed",
+   "value": 0.5
+  },
+  "clarity.components.aacs.coverage": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "clarity.components.aacs.retakes": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
    "status": "proposed",
    "value": 0.0
   },
@@ -1196,7 +1244,7 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": 0.0
   },
@@ -1204,7 +1252,7 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": 0.5
   },
@@ -1212,7 +1260,7 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": 0.0
   },
@@ -1220,23 +1268,39 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": 0.0
   },
   "clarity.components.borderline.confidence": {
-   "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate.",
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": 0.0
   },
-  "clarity.components.borderline.coverage": {
-   "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate.",
+  "clarity.components.borderline.consistency": {
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 7,
+   "rule": 8,
+   "status": "proposed",
+   "value": 0.5
+  },
+  "clarity.components.borderline.coverage": {
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 8,
+   "status": "proposed",
+   "value": 0.0
+  },
+  "clarity.components.borderline.retakes": {
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 8,
    "status": "proposed",
    "value": 0.0
   },
@@ -1244,7 +1308,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": 0.0
   },
@@ -1252,7 +1316,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": 0.5
   },
@@ -1260,7 +1324,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": 0.0
   },
@@ -1268,7 +1332,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": 0.0
   },
@@ -1440,17 +1504,17 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 11,
+   "rule": 12,
    "status": "proposed",
-   "value": 0.007012
+   "value": 0.005732
   },
   "clarity.daat": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.07
+   "value": 0.067
   },
   "clarity.detune_cents": {
    "basis": "Sound goes from a filtered drone to focused, pitched voices as the profile resolves.",
@@ -1460,9 +1524,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
-   "value": 24.824707
+   "value": 24.856704
   },
   "clarity.emergence": {
    "basis": "Owner: emergence is a struggle, not a fade-in: an amorphous blob with a person inside punching to get out; with more clarity it takes shape, melts halfway, shakes off the melt and regains focus. Thresholds in tables.emergence_stages; behaviour in clarity.struggle.*.",
@@ -1472,9 +1536,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 12,
+   "rule": 13,
    "status": "proposed",
-   "value": 0.893257
+   "value": 0.854975
   },
   "clarity.emergence_name": {
    "basis": "Owner: emergence is a struggle, not a fade-in: an amorphous blob with a person inside punching to get out; with more clarity it takes shape, melts halfway, shakes off the melt and regains focus. Thresholds in tables.emergence_stages; behaviour in clarity.struggle.*.",
@@ -1484,7 +1548,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 12,
+   "rule": 13,
    "status": "proposed",
    "value": "membrane"
   },
@@ -1496,7 +1560,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 12,
+   "rule": 13,
    "status": "proposed",
    "value": 0
   },
@@ -1508,9 +1572,17 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
-   "value": 0.15596
+   "value": 0.154872
+  },
+  "clarity.gate.aacs": {
+   "basis": "AACS (docs/modules/aacs.md), a separate module at Yesod beside the TMF: coverage items_answered / items_total, the observation's own confidence, retakes and the cross-exam divergences of the registry's AACS overlaps. Its importance weight in tables.importance_weights is 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14: a weight fair to what it reveals). The AACS yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's. The other eight weights were each scaled by 0.96 so the total stays 1 and their proportions to one another are unchanged.",
+   "inputs": [],
+   "map": "modules/visualizer/maps/clarity.json",
+   "rule": 6,
+   "status": "proposed",
+   "value": false
   },
   "clarity.gate.anima_animus": {
    "basis": "Coverage by parts (tables.anima_animus_coverage_parts); self-observer polarity gap enters consistency (docs/modules/anima-animus.md, Polarity read).",
@@ -1524,15 +1596,15 @@
    "basis": "As for Jyotish (rule 0). Coverage = items_answered / 3 (date, place, time); confidence by input level (tables.babylonian, implementation_plan.md D3). The reading complements Jyotish (implementation_plan.md D7): both gates open when both readings exist, and rule 8 counts them through the shared birth-chart weight.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 25,
+   "rule": 26,
    "status": "proposed",
    "value": false
   },
   "clarity.gate.borderline": {
-   "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate.",
+   "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 7,
+   "rule": 8,
    "status": "proposed",
    "value": false
   },
@@ -1540,7 +1612,7 @@
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": false
   },
@@ -1592,7 +1664,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
    "value": 1
   },
@@ -1604,9 +1676,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
-   "value": 0.84404
+   "value": 0.845128
   },
   "clarity.hold": {
    "basis": "More evidence lets the soul show more attempted forms and hold each one longer.",
@@ -1616,15 +1688,15 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 14,
+   "rule": 15,
    "status": "proposed",
-   "value": 0.155259
+   "value": 0.154299
   },
   "clarity.journal": {
    "basis": "Owner addition: the subject's own writing is a coverage ingredient. Coverage = 1 - exp(-words / 20000); retakes from the span of writing.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 6,
+   "rule": 7,
    "status": "proposed",
    "value": 0.0
   },
@@ -1644,9 +1716,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
-   "value": 307.97766
+   "value": 306.505831
   },
   "clarity.manner.emerge_rate": {
    "basis": "Owner: a personable avatar; the way this person struggles out follows their profile (impatient and forceful vs hesitant, frantic vs methodical, a jolt vs a slow gathering). Demeanour shapes the manner; fidelity alone sets the odds of holding, melting and recovering.",
@@ -1659,9 +1731,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
-   "value": 0.012223
+   "value": 0.012217
   },
   "clarity.manner.interval_jitter": {
    "basis": "Owner: a personable avatar; the way this person struggles out follows their profile (impatient and forceful vs hesitant, frantic vs methodical, a jolt vs a slow gathering). Demeanour shapes the manner; fidelity alone sets the odds of holding, melting and recovering.",
@@ -1671,7 +1743,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
    "value": 0.31
   },
@@ -1683,7 +1755,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
    "value": 0.72
   },
@@ -1698,9 +1770,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
-   "value": 0.240528
+   "value": 0.240179
   },
   "clarity.manner.push_rate": {
    "basis": "Owner: a personable avatar; the way this person struggles out follows their profile (impatient and forceful vs hesitant, frantic vs methodical, a jolt vs a slow gathering). Demeanour shapes the manner; fidelity alone sets the odds of holding, melting and recovering.",
@@ -1713,9 +1785,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
-   "value": 0.309837
+   "value": 0.309444
   },
   "clarity.manner.shake_amplitude": {
    "basis": "Owner: a personable avatar; the way this person struggles out follows their profile (impatient and forceful vs hesitant, frantic vs methodical, a jolt vs a slow gathering). Demeanour shapes the manner; fidelity alone sets the odds of holding, melting and recovering.",
@@ -1725,7 +1797,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
    "value": 0.2139
   },
@@ -1740,9 +1812,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 24,
+   "rule": 25,
    "status": "proposed",
-   "value": 0.970804
+   "value": 0.971741
   },
   "clarity.metal_identity": {
    "basis": "The sheen lives on the whole figure's edges (global fidelity); which metal shows comes from the dasha lords (Jyotish fidelity).",
@@ -1752,7 +1824,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 15,
+   "rule": 16,
    "status": "proposed",
    "value": 0.638041
   },
@@ -1772,9 +1844,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
-   "value": 148.948244
+   "value": 149.140222
   },
   "clarity.qcae": {
    "basis": "QCAE coverage = items answered / 31; cross-checked with RAADS-R (OBJECTIVE section 2.7).",
@@ -1800,9 +1872,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 18,
+   "rule": 19,
    "status": "proposed",
-   "value": 0.205609
+   "value": 0.204585
   },
   "clarity.sheen_sharpness": {
    "basis": "The sheen lives on the whole figure's edges (global fidelity); which metal shows comes from the dasha lords (Jyotish fidelity).",
@@ -1812,7 +1884,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 15,
+   "rule": 16,
    "status": "proposed",
    "value": 0.1
   },
@@ -1830,9 +1902,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 16,
+   "rule": 17,
    "status": "sourced",
-   "value": 0.511835
+   "value": 0.511579
   },
   "clarity.sky_jitter_deg.asc": {
    "basis": "The ascendant moves through 360 deg per sidereal day (1436 min): 0.2507 deg/min; the Moon's mean motion is 13.18 deg/day: 0.00915 deg/min. Sky detail weights are proposed.",
@@ -1842,7 +1914,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 16,
+   "rule": 17,
    "status": "sourced",
    "value": 3.7605
   },
@@ -1854,7 +1926,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 16,
+   "rule": 17,
    "status": "sourced",
    "value": 0.13725
   },
@@ -1874,9 +1946,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
-   "value": 0.007012
+   "value": 0.005732
   },
   "clarity.star_count": {
    "basis": "The ascendant moves through 360 deg per sidereal day (1436 min): 0.2507 deg/min; the Moon's mean motion is 13.18 deg/day: 0.00915 deg/min. Sky detail weights are proposed.",
@@ -1889,9 +1961,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 16,
+   "rule": 17,
    "status": "sourced",
-   "value": 2841
+   "value": 2839
   },
   "clarity.struggle.emerge_rate": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -1901,9 +1973,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 0.020029
+   "value": 0.02002
   },
   "clarity.struggle.form_s": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -1913,9 +1985,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 2.489482
+   "value": 2.491402
   },
   "clarity.struggle.hold_mean_s": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -1925,9 +1997,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 0.500004
+   "value": 0.500002
   },
   "clarity.struggle.imprint_sharpness": {
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
@@ -1937,9 +2009,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
-   "value": 0.205609
+   "value": 0.204585
   },
   "clarity.struggle.melt_depth": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -1949,9 +2021,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 0.996494
+   "value": 0.997134
   },
   "clarity.struggle.melt_prob": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -1961,9 +2033,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 0.962012
+   "value": 0.963469
   },
   "clarity.struggle.melt_s": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -1973,9 +2045,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 1.207012
+   "value": 1.205732
   },
   "clarity.struggle.membrane": {
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
@@ -1985,7 +2057,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 1.0
   },
@@ -1997,9 +2069,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
-   "value": 0.995793
+   "value": 0.996561
   },
   "clarity.struggle.push_force_mean": {
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
@@ -2009,15 +2081,15 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
-   "value": 0.352805
+   "value": 0.352293
   },
   "clarity.struggle.push_force_sd": {
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.25
   },
@@ -2029,15 +2101,15 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
-   "value": 0.007012
+   "value": 0.005732
   },
   "clarity.struggle.push_hold_s": {
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.5
   },
@@ -2049,15 +2121,15 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
-   "value": 0.604207
+   "value": 0.603439
   },
   "clarity.struggle.push_rise_s": {
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.25
   },
@@ -2069,15 +2141,15 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
-   "value": 1.195793
+   "value": 1.196561
   },
   "clarity.struggle.push_stretch": {
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.35
   },
@@ -2085,7 +2157,7 @@
    "basis": "Owner: the body plan comes from the active symbols' forms and features (wings, horns, a second head, a tail, a glyph on the chest); each part's clarity reads the owners of its zones and the module that called the symbol up.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 10,
+   "rule": 11,
    "status": "proposed",
    "value": {
     "belly": 0.0417,
@@ -2114,9 +2186,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
-   "value": 0.252104
+   "value": 0.25172
   },
   "clarity.struggle.recover_prob": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -2126,9 +2198,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 0.150042
+   "value": 0.150028
   },
   "clarity.struggle.shake_s": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -2138,9 +2210,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 1.193689
+   "value": 1.194841
   },
   "clarity.struggle.slump_s": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -2150,15 +2222,15 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 1.992988
+   "value": 1.994268
   },
   "clarity.struggle.tear_glimpse_s": {
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 0.4
   },
@@ -2166,7 +2238,7 @@
    "basis": "Owner: an amorphous blob that struggles, as if a human being inside is punching to get out. Push events while in the blob state.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
    "value": 1.5
   },
@@ -2178,9 +2250,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 22,
+   "rule": 23,
    "status": "proposed",
-   "value": 0.946494
+   "value": 0.947134
   },
   "clarity.struggle.waver_amplitude": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -2190,9 +2262,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 0.089439
+   "value": 0.089541
   },
   "clarity.struggle.waver_rate": {
    "basis": "Owner: more clarity means it begins taking shape, or manifests inconsistently, melts away halfway, then shakes off the melt to regain focus. Fidelity sets the odds and durations of the cycle.",
@@ -2202,15 +2274,15 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 23,
+   "rule": 24,
    "status": "proposed",
-   "value": 0.516494
+   "value": 0.517134
   },
   "clarity.symbol": {
    "basis": "docs/modules/symbols.md section 5: active symbols add their stored clarity value; their evidence is the fidelity of the module that called them up.",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 20,
+   "rule": 21,
    "status": "proposed",
    "value": {
     "albedo": {
@@ -2294,7 +2366,7 @@
    }
   },
   "clarity.total": {
-   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The Jyotish and Babylonian readings complement each other (tables.shared_weight): the birth-chart weight (0.14) multiplies chart_fidelity() = 1 - (1 - f_j)(1 - f_b), so a profile with both readings has a higher birth-chart fidelity than either alone, and a single reading keeps its own.",
+   "basis": "Importance weights (tables.importance_weights) follow how many visualizer channels each module drives in OBJECTIVE section 4. The AACS has weight 0.04 (set on 2026-12-12 on the owner's instruction, VISION statement 14): it yields one dimension (aacs.continuum) from six direct questions, a single, direct surface on the masculine-feminine line, where the other modules drive several channels each; 0.04 is about half the journal's weight and under a third of the Anima/Animus form's, and the other eight weights are each scaled by 0.96 so the total stays 1 with their proportions unchanged. The Jyotish and Babylonian readings complement each other (tables.shared_weight): the birth-chart weight (0.134) multiplies chart_fidelity() = 1 - (1 - f_j)(1 - f_b), so a profile with both readings has a higher birth-chart fidelity than either alone, and a single reading keeps its own.",
    "inputs": [
     {
      "key": "clarity.pas"
@@ -2316,12 +2388,15 @@
     },
     {
      "key": "clarity.journal"
+    },
+    {
+     "key": "clarity.aacs"
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 8,
+   "rule": 9,
    "status": "proposed",
-   "value": 0.089326
+   "value": 0.085497
   },
   "clarity.translucency": {
    "basis": "OBJECTIVE section 4: Clarity / resolution is driven by the fidelity metric.",
@@ -2331,9 +2406,9 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
-   "value": 0.99404
+   "value": 0.995128
   },
   "clarity.vertex_snap": {
    "basis": "OBJECTIVE section 4: Clarity / resolution is driven by the fidelity metric.",
@@ -2343,7 +2418,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 13,
+   "rule": 14,
    "status": "proposed",
    "value": 65
   },
@@ -2355,7 +2430,7 @@
     }
    ],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 19,
+   "rule": 20,
    "status": "proposed",
    "value": 1
   },
@@ -2363,135 +2438,135 @@
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.028322
+   "value": 0.028202
   },
   "clarity.zone.belly": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.028322
+   "value": 0.028202
   },
   "clarity.zone.chest": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.04608
+   "value": 0.045964
   },
   "clarity.zone.crown": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.078671
+   "value": 0.078338
   },
   "clarity.zone.envelope": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.058537
+   "value": 0.058289
   },
   "clarity.zone.face": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.058537
+   "value": 0.058289
   },
   "clarity.zone.feet": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.12061
+   "value": 0.120389
   },
   "clarity.zone.head_left": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.028322
+   "value": 0.028202
   },
   "clarity.zone.head_right": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.436668
+   "value": 0.436548
   },
   "clarity.zone.left_arm": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.028322
+   "value": 0.028202
   },
   "clarity.zone.left_leg": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.078665
+   "value": 0.078555
   },
   "clarity.zone.loins": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.028322
+   "value": 0.028202
   },
   "clarity.zone.right_arm": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.028322
+   "value": 0.028202
   },
   "clarity.zone.right_leg": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.078665
+   "value": 0.078555
   },
   "clarity.zone.tail": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.048449
+   "value": 0.048244
   },
   "clarity.zone.throat": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
-   "value": 0.073122
+   "value": 0.071082
   },
   "clarity.zone_matrix": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
    "inputs": [],
    "map": "modules/visualizer/maps/clarity.json",
-   "rule": 9,
+   "rule": 10,
    "status": "proposed",
    "value": {
     "anima_animus": {
@@ -2718,7 +2793,7 @@
    "map": "modules/visualizer/maps/familiar.json",
    "rule": 36,
    "status": "proposed",
-   "value": 0.096407
+   "value": 0.096279
   },
   "familiar.coat": {
    "basis": "The familiar wears the soul's colour stage as its coat, after the alchemical birds of each colour (raven, swan, peacock, phoenix) and the Chymical Wedding's bird whose feathers go black, white, many-coloured (lexicon cw_bird).",
@@ -2898,7 +2973,7 @@
    "map": "modules/visualizer/maps/familiar.json",
    "rule": 36,
    "status": "proposed",
-   "value": 0.231946
+   "value": 0.231837
   },
   "familiar.response": {
    "basis": "The figure exists to compensate the conscious attitude (anima-animus.md; CW 9ii).",
@@ -3130,10 +3205,10 @@
    "map": "modules/visualizer/maps/familiar.json",
    "rule": 36,
    "status": "proposed",
-   "value": 0.096407
+   "value": 0.096279
   },
   "form.attempts": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [
     {
      "key": "jyotish.antardasha",
@@ -3247,7 +3322,7 @@
    ]
   },
   "form.attributes": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [
     {
      "key": "jyotish.mahadasha",
@@ -3284,7 +3359,7 @@
    "value": []
   },
   "form.base.primitive": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [
     {
      "key": "jyotish.mahadasha",
@@ -3321,7 +3396,7 @@
    "value": "solid"
   },
   "form.base.solid": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [
     {
      "key": "jyotish.mahadasha",
@@ -3358,7 +3433,7 @@
    "value": "cube"
   },
   "form.candidates": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [
     {
      "key": "jyotish.antardasha",
@@ -3472,7 +3547,7 @@
      "kind": "place",
      "role": "setting",
      "rules": [
-      151
+      150
      ],
      "score": 1.1775,
      "status": "proposed"
@@ -3487,8 +3562,8 @@
      "kind": "figure",
      "role": "base",
      "rules": [
-      126,
-      127
+      125,
+      126
      ],
      "score": 1.16,
      "status": "proposed"
@@ -3520,7 +3595,7 @@
      "rules": [
       61,
       63,
-      190
+      189
      ],
      "score": 1.0,
      "status": "sourced"
@@ -3578,7 +3653,7 @@
      "kind": "place",
      "role": "setting",
      "rules": [
-      148
+      147
      ],
      "score": 0.7,
      "status": "proposed"
@@ -3614,7 +3689,7 @@
    ]
   },
   "form.companions": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -3622,7 +3697,7 @@
    "value": []
   },
   "form.deformations": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -3636,7 +3711,6 @@
    ]
   },
   "form.detail": {
-   "basis": "OBJECTIVE section 4 gives clarity/resolution to the fidelity metric; form reads it for geometric resolution.",
    "inputs": [
     {
      "key": "clarity.form_resolution"
@@ -3645,10 +3719,10 @@
    "map": "modules/visualizer/maps/forms.json",
    "rule": 223,
    "status": "proposed",
-   "value": 0.156
+   "value": 0.1549
   },
   "form.glyphs": {
-   "basis": "Grammar: a sign that is not the primary is carried on the primary.",
+   "basis": "OBJECTIVE section 4 gives clarity/resolution to the fidelity metric; form reads it for geometric resolution.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 222,
@@ -3681,7 +3755,7 @@
    ]
   },
   "form.layers": {
-   "basis": "The lexicon binds Compensation to coagulatio: an acquired fixed layer set over the Primitive.",
+   "basis": "The lexicon binds Modification to a second, less stable coagulation, the adult surface.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 204,
@@ -3695,7 +3769,7 @@
    }
   },
   "form.library": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 199,
@@ -3733,7 +3807,7 @@
    }
   },
   "form.primary": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [
     {
      "key": "jyotish.mahadasha",
@@ -3770,7 +3844,7 @@
    "value": "senex"
   },
   "form.setting": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [
     {
      "key": "jyotish.mahadasha",
@@ -3796,7 +3870,7 @@
    }
   },
   "form.shadow": {
-   "basis": "The lexicon binds a large gap to shadow and projection and a small gap to coniunctio.",
+   "basis": "von Franz's four stages as four constructions blended by the stored spread.",
    "inputs": [],
    "map": "modules/visualizer/maps/forms.json",
    "rule": 213,
@@ -3804,7 +3878,7 @@
    "value": 0.0
   },
   "form.surface": {
-   "basis": "Follows the lexicon's Sade Sati bindings: rising and peak to nigredo, setting to albedo.",
+   "basis": "Follows the lexicon's sourced planet-metal bindings and proposed heaven bindings.",
    "inputs": [
     {
      "key": "jyotish.sade_sati_phase",
@@ -3831,7 +3905,7 @@
    }
   },
   "form.symmetry": {
-   "basis": "OBJECTIVE section 4: active symbols contribute to the channels; this is the entry point for symbols called up by bindings.",
+   "basis": "OBJECTIVE section 4 gives PAS levels the texture/form channel; E is turned outward, I inward, so lobes push out or the surface cups in.",
    "inputs": [
     {
      "key": "jyotish.mahadasha",
@@ -3871,7 +3945,7 @@
    }
   },
   "form.track": {
-   "basis": "Follows the lexicon's Sade Sati bindings: rising and peak to nigredo, setting to albedo.",
+   "basis": "Follows the lexicon's sourced planet-metal bindings and proposed heaven bindings.",
    "inputs": [
     {
      "key": "jyotish.sade_sati_phase",
@@ -7050,7 +7124,7 @@
    "basis": "The colour shift OBJECTIVE assigns to pratyantardasha transitions, as a crossfade over the last 15% of the period.",
    "inputs": [
     {
-     "key": "jyotish.extra.current.pratyantardasha_window",
+     "key": "jyotish.pratyantardasha_window",
      "letters": [
       "Chet",
       "Resh",
@@ -7157,7 +7231,7 @@
    "basis": "Shows the tropical zero point drifting against the sidereal zodiac: the gap between the two zodiacs on the birth date.",
    "inputs": [
     {
-     "key": "jyotish.extra.ayanamsa_deg",
+     "key": "jyotish.ayanamsa_deg",
      "letters": [
       "Chet",
       "Resh",
@@ -7219,18 +7293,18 @@
    "basis": "The ecliptic culminates at 90 - latitude +/- 23.44 deg; the mean value is the fallback when the engine JSON has no frame (an engine run from before the frame was added).",
    "inputs": [
     {
-     "key": "jyotish.extra.lat",
+     "key": "subject.birth.lat",
      "letters": [
-      "Chet",
+      "Bet",
       "Resh",
       "Tav"
      ],
      "route": [
-      14,
+      4,
       9,
       10
      ],
-     "station": "chokhmah"
+     "station": "keter"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7242,18 +7316,18 @@
    "basis": "The ecliptic culminates at 90 - latitude +/- 23.44 deg; the mean value is the fallback when the engine JSON has no frame (an engine run from before the frame was added).",
    "inputs": [
     {
-     "key": "jyotish.extra.lat",
+     "key": "subject.birth.lat",
      "letters": [
-      "Chet",
+      "Bet",
       "Resh",
       "Tav"
      ],
      "route": [
-      14,
+      4,
       9,
       10
      ],
-     "station": "chokhmah"
+     "station": "keter"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7791,7 +7865,7 @@
    "value": 0.0
   },
   "sky.graha.Sun.brightness": {
-   "basis": "Dig bala (BPHS ch. 27): Jupiter and Mercury strongest in the 1st (east), Sun and Mars in the 10th (culmination), Saturn in the 7th (west), Moon and Venus in the 4th (below), falling linearly to zero at the opposite point. The 0.7-1.3 brightness scale is proposed. With jyotish.extra.frame the 10th and 4th points are the MC and IC; without it theta 90 stands in for the MC.",
+   "basis": "Dig bala (BPHS ch. 27): Jupiter and Mercury strongest in the 1st (east), Sun and Mars in the 10th (culmination), Saturn in the 7th (west), Moon and Venus in the 4th (below), falling linearly to zero at the opposite point. The 0.7-1.3 brightness scale is proposed. With jyotish.frame.* the 10th and 4th points are the MC and IC; without it theta 90 stands in for the MC.",
    "inputs": [
     {
      "key": "jyotish.positions.Sun",
@@ -8388,49 +8462,49 @@
    "value": true
   },
   "sky.observer": {
-   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life, from the real Sun's altitude for the viewer's place; the place is the subject's birth place unless the app has the device's. The Jyotish engine's own place is the same birth place, for profiles without the subject.* record.",
+   "basis": "Owner, 2026-12-10 (implementation_plan.md): the time of day matches real life, from the real Sun's altitude for the viewer's place; the place is the subject's birth place unless the app has the device's. subject.birth.* is the one store of the birth place; the engines' copies of their input are provenance and do not pass the gather (docs/VISION.md, fifteenth statement).",
    "inputs": [
     {
-     "key": "jyotish.extra.lat",
+     "key": "subject.birth.lat",
      "letters": [
-      "Chet",
+      "Bet",
       "Resh",
       "Tav"
      ],
      "route": [
-      14,
+      4,
       9,
       10
      ],
-     "station": "chokhmah"
+     "station": "keter"
     },
     {
-     "key": "jyotish.extra.lon",
+     "key": "subject.birth.lon",
      "letters": [
-      "Chet",
+      "Bet",
       "Resh",
       "Tav"
      ],
      "route": [
-      14,
+      4,
       9,
       10
      ],
-     "station": "chokhmah"
+     "station": "keter"
     },
     {
-     "key": "jyotish.extra.birth_local",
+     "key": "subject.birth.tz",
      "letters": [
-      "Chet",
+      "Bet",
       "Resh",
       "Tav"
      ],
      "route": [
-      14,
+      4,
       9,
       10
      ],
-     "station": "chokhmah"
+     "station": "keter"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -8653,30 +8727,30 @@
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 41,
    "status": "proposed",
-   "value": 1442
+   "value": 1436
   },
   "sky.stars.seed": {
    "basis": "Star density reads the clarity namespace's 0-1 resolution value: a sparser sky for a thinner profile. The seed keeps one person's sky the same across sessions.",
    "inputs": [
     {
-     "key": "jyotish.extra.birth_utc",
+     "key": "subject.birth.utc",
      "letters": [
-      "Chet",
+      "Bet",
       "Resh",
       "Tav"
      ],
      "route": [
-      14,
+      4,
       9,
       10
      ],
-     "station": "chokhmah"
+     "station": "keter"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
    "rule": 41,
    "status": "proposed",
-   "value": 1377580296
+   "value": 1321015940
   },
   "sky.tradition": {
    "basis": "implementation_plan.md D7 (owner's ruling): the Babylonian reading complements Jyotish, and where only one reading can be shown the one with the higher fidelity leads. The sky shows one chart, so it takes the leading reading; with full birth data that is Jyotish (confidence 0.55 for the full Babylonian reading against Jyotish's own).",
@@ -8756,7 +8830,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 35,
    "status": "proposed",
-   "value": 0.08419
+   "value": 0.08421
   },
   "style.atmo_fog_height_falloff": {
    "basis": "skybox.md 8: sky.saturn.veil darkens and desaturates the dome under Sade Sati and Dhaiya (peak strongest); the world below takes it as overcast and mist.",
@@ -8816,7 +8890,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 6,
    "status": "sourced",
-   "value": 307.98
+   "value": 306.51
   },
   "style.band_amp": {
    "basis": "motion.md section 1 hand-off table: style reads velocity, definition, seam, affect_intensity, detach, flicker_hz, emo.smooth, seam_glow.",
@@ -8828,7 +8902,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 17,
    "status": "proposed",
-   "value": 0.7261
+   "value": 0.73
   },
   "style.demeanour_presets": {
    "basis": "motion.json tables.demeanour_regions (22 names).",
@@ -8938,7 +9012,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 13,
    "status": "proposed",
-   "value": 0.5107
+   "value": 0.5145
   },
   "style.flicker_hz": {
    "basis": "motion.md section 1 hand-off table: style reads velocity, definition, seam, affect_intensity, detach, flicker_hz, emo.smooth, seam_glow.",
@@ -9040,7 +9114,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 14,
    "status": "proposed",
-   "value": 0.1892
+   "value": 0.1882
   },
   "style.halo_colour": {
    "basis": "The figure's own light is its metal's colour, not the sky's.",
@@ -9130,7 +9204,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 2,
    "status": "sourced",
-   "value": 0.046
+   "value": 0.0449
   },
   "style.palette": {
    "basis": "OBJECTIVE 2.8 and 4: symbols carry colour into the visualizer channels; docs/modules/symbols.md section 5.",
@@ -9182,7 +9256,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 40,
    "status": "proposed",
-   "value": 0.7008
+   "value": 0.6939
   },
   "style.pulse_kick": {
    "basis": "motion.md section 1 hand-off table: style reads velocity, definition, seam, affect_intensity, detach, flicker_hz, emo.smooth, seam_glow.",
@@ -9206,7 +9280,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 22,
    "status": "proposed",
-   "value": 0.5779
+   "value": 0.5783
   },
   "style.rim_tint": {
    "basis": "skybox.md 7: the lagna dawn lights the soul from behind.",
@@ -9316,7 +9390,7 @@
    "map": "modules/visualizer/maps/style.json",
    "rule": 17,
    "status": "proposed",
-   "value": 4.9599
+   "value": 4.9281
   },
   "style.stage": {
    "basis": "OBJECTIVE section 4: clarity / resolution is driven by the profile fidelity metric; clarity-and-scene.md 3.2: clarity.emergence lets the style map cross-fade stage looks.",
@@ -9332,7 +9406,7 @@
    "rule": 0,
    "status": "sourced",
    "value": {
-    "fraction": 0.8933,
+    "fraction": 0.855,
     "index": 0,
     "look": "Dithered point haze in the shape of the primary form inside a membrane blob above the plinth, at 256x144 in thick mist; no polygons; the figure inside shows only as pressure on the membrane.",
     "name": "haze"
@@ -9873,7 +9947,7 @@
   },
   "candidates": [],
   "carrier": null,
-  "clarity": 0.096407,
+  "clarity": 0.096279,
   "coat": "albedo",
   "colour": "#f4f4f0",
   "concord": 1,
@@ -9939,7 +10013,7 @@
   "mode": "single",
   "operation": null,
   "present": true,
-  "resolution": 0.231946,
+  "resolution": 0.231837,
   "response": "compensate",
   "route": "none",
   "scale": 0.68,
@@ -9960,7 +10034,7 @@
   "tradition": "jyotish",
   "triangle_budget": 72,
   "unit": null,
-  "visibility": 0.096407,
+  "visibility": 0.096279,
   "yoni_sex": null
  },
  "form": {
@@ -10001,7 +10075,7 @@
     "kind": "place",
     "role": "setting",
     "rules": [
-     151
+     150
     ],
     "score": 1.1775,
     "status": "proposed"
@@ -10016,8 +10090,8 @@
     "kind": "figure",
     "role": "base",
     "rules": [
-     126,
-     127
+     125,
+     126
     ],
     "score": 1.16,
     "status": "proposed"
@@ -10049,7 +10123,7 @@
     "rules": [
      61,
      63,
-     190
+     189
     ],
     "score": 1.0,
     "status": "sourced"
@@ -10107,7 +10181,7 @@
     "kind": "place",
     "role": "setting",
     "rules": [
-     148
+     147
     ],
     "score": 0.7,
     "status": "proposed"
@@ -10152,7 +10226,7 @@
    }
   ],
   "depth": 2,
-  "detail": 0.156,
+  "detail": 0.1549,
   "extroversion": 0.0,
   "facet": 0.5,
   "figure_stage": {
@@ -10274,12 +10348,12 @@
   "vessel": null
  },
  "maps": {
-  "modules/visualizer/maps/clarity.json": "c876ff55b44ed6599a10e943f821a2fbd4d98d5f70ed2863a3b31b01b528d334",
-  "modules/visualizer/maps/familiar.json": "c1a5b15da4958b4f2d95fccfbeab2d62e8fe76f158d93c14de9973f8a8f72e61",
-  "modules/visualizer/maps/forms.json": "2afc71b0f930661d24cf0cd21677f3f374498abbfaf0778979e7ac5529f414de",
+  "modules/visualizer/maps/clarity.json": "27450d97b3afa83518e7c4d06127b22e54cbd70f716d67387216ac5a867b3f8f",
+  "modules/visualizer/maps/familiar.json": "56993eb97386b4a4f7ed28dfbfc8fdd0f29918d35c03719ceb6763800d4fd57d",
+  "modules/visualizer/maps/forms.json": "3849accb8f39d832b2d10dfb50de4bdec69219c93933cac3f2471ea90e40c5f2",
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
-  "modules/visualizer/maps/motion.json": "901bce524853ce2df52120b8aac27ab3e37fac69355c1edbd01e8597681f336e",
-  "modules/visualizer/maps/skybox.json": "74f755b7557b4b500a7c3310dfb97747445b860433b50bf89199609b94b484aa",
+  "modules/visualizer/maps/motion.json": "580401ef4a64144a67068434f9a09289c0ae36c12fc16e70e75cc372dd07efb6",
+  "modules/visualizer/maps/skybox.json": "11ecf90510afa709cdf2a5ab5fac5f41c6cb1b9b7563e442cacc3257ab1c8e70",
   "modules/visualizer/maps/style.json": "b96f275f1422c3594ee2836ec212344084f3d9d8bc7f6326f0479b0d0037505b"
  },
  "metal": {
@@ -11592,8 +11666,8 @@
    "veil": 0.2
   },
   "stars": {
-   "count": 1442,
-   "seed": 1377580296
+   "count": 1436,
+   "seed": 1321015940
   },
   "tradition": "jyotish",
   "yogatara": {
@@ -11634,7 +11708,7 @@
   "atmo_figure_scatter": 0.25,
   "atmo_figure_scatter_radius": 1.8,
   "atmo_fog_base_y": -1.6,
-  "atmo_fog_density": 0.08419,
+  "atmo_fog_density": 0.08421,
   "atmo_fog_far_colour": "#f2b060",
   "atmo_fog_far_dist": 45,
   "atmo_fog_height_falloff": 0.308,
@@ -11650,18 +11724,18 @@
   "audio_echo_feedback": 0.45,
   "audio_echo_ms": 280,
   "audio_interp": "zoh",
-  "audio_lowpass_hz": 307.98,
+  "audio_lowpass_hz": 306.51,
   "audio_predelay_ms": 60,
-  "audio_reverb_decay_s": 7.10674,
-  "audio_reverb_mix": 0.65534,
-  "audio_sample_rate": 10702,
-  "audio_wow_depth": 0.00621,
+  "audio_reverb_decay_s": 7.14503,
+  "audio_reverb_mix": 0.65725,
+  "audio_sample_rate": 10586,
+  "audio_wow_depth": 0.00629,
   "avatar_shadow": 0.25,
-  "band_amp": 0.6961,
+  "band_amp": 0.7,
   "band_speed": 0.08,
   "band_width": 0.06,
-  "blend_additive": 0.91067,
-  "bloom": 0.63448,
+  "blend_additive": 0.9145,
+  "bloom": 0.63831,
   "cam_angles": [
    "regard",
    "icon",
@@ -11670,14 +11744,14 @@
    "over"
   ],
   "cam_cut_interval_s": 0,
-  "cam_distance": 5.35407,
+  "cam_distance": 5.37321,
   "cam_drift_deg_s": 0.72161,
   "cam_fov_deg": 50,
   "cam_mode": "drift",
   "chroma_angle": 0.0,
   "chroma_px": 2.0,
   "chroma_red": 0.0,
-  "clut_size": 8,
+  "clut_size": 7,
   "colour_bits": 4,
   "cut_blackout_frames": 1,
   "demeanour_presets": [],
@@ -11685,7 +11759,7 @@
   "drip_density": 0.2,
   "drip_len": 0.5,
   "dropout_len_s": 0.12,
-  "dropout_rate": 0.10409,
+  "dropout_rate": 0.10488,
   "dropout_rows": 4,
   "emotion_presets": [
    "contentment",
@@ -11711,8 +11785,8 @@
   ],
   "familiar_trail_gain": 0.5,
   "figure_exposure": 0.5,
-  "figure_exposure_day": 0.45534,
-  "flicker": 0.15456,
+  "figure_exposure_day": 0.45725,
+  "flicker": 0.15571,
   "flicker_hz": 12.0,
   "floor_reflect": 0.06138,
   "fog_far": 9.0,
@@ -11737,10 +11811,10 @@
    30,
    31
   ],
-  "fresnel_power": 1.46798,
+  "fresnel_power": 1.45649,
   "gaze_lag_s": 2.5,
   "gaze_precut": 0.35,
-  "gaze_track": 0.40795,
+  "gaze_track": 0.40412,
   "ghost_count": 0,
   "ghost_gain": 0.35,
   "ghost_interval_s": 0.1272,
@@ -11759,19 +11833,19 @@
    0.017,
    0.042
   ],
-  "grade_saturation": 0.21984,
+  "grade_saturation": 0.21868,
   "grade_warmth": 0.07774,
   "halo_colour": "#e0c36c",
-  "halo_intensity": 0.48737,
+  "halo_intensity": 0.49196,
   "halo_kind": "rings",
-  "halo_radius": 1.79039,
+  "halo_radius": 1.79422,
   "hidden_complement": 1.0,
   "hidden_gain": 0.8,
   "hidden_present_threshold": 0.6,
   "inner_gain": 0.35,
   "internal_res": [
-   313,
-   176
+   311,
+   175
   ],
   "light_steps": 6,
   "melt": 0.0,
@@ -11779,7 +11853,7 @@
   "melt_linger": 0.8,
   "melt_sag": 0.5,
   "melt_spread": 0.3,
-  "membrane_budget": 151,
+  "membrane_budget": 148,
   "membrane_film": 4.8,
   "membrane_gain": 1.0,
   "membrane_inflate": 0.25,
@@ -11787,9 +11861,9 @@
   "membrane_sss": 0.5,
   "membrane_sss_colour": "#e6a0b4",
   "membrane_thinning": 0.6,
-  "obj_quant": 93,
-  "opacity_face": 0.046,
-  "opacity_rim": 0.58933,
+  "obj_quant": 91,
+  "opacity_face": 0.0449,
+  "opacity_rim": 0.5855,
   "palette": [
    "#f2b705",
    "#4a4a50",
@@ -11808,8 +11882,8 @@
    "#f6cf58",
    "#fbe7aa"
   ],
-  "point_count": 575,
-  "poly_budget": 71,
+  "point_count": 602,
+  "poly_budget": 68,
   "post_bloom_knee": 0.4,
   "post_bloom_levels": 2,
   "post_bloom_strength": 0.55,
@@ -11833,19 +11907,19 @@
   "post_rays_density": 0.85,
   "post_rays_strength": 1.0,
   "post_rays_threshold": 0.9,
-  "post_rays_trail_catch": 0.7008,
+  "post_rays_trail_catch": 0.6939,
   "post_vignette": 0.3,
-  "present_gain": 0.18736,
+  "present_gain": 0.20076,
   "pulse_kick": 0.2436,
-  "push_width": 0.5779,
+  "push_width": 0.5783,
   "pushes": [],
   "rim_tint": "#2c4f95",
   "scan_density": 39,
-  "scan_depth": 0.55534,
+  "scan_depth": 0.55725,
   "scan_phase": 0.0,
   "scan_speed": 4,
-  "screen_door": 0.62135,
-  "secondary_opacity": 0.08933,
+  "screen_door": 0.62901,
+  "secondary_opacity": 0.0855,
   "secondary_register": {
    "additive": 1.0,
    "fresnel_power": 1.2,
@@ -11879,10 +11953,10 @@
    "moon_diameter_deg": 3.0,
    "moon_surface": "moon"
   },
-  "sky_veil": 0.55534,
-  "snap_px": 4.9599,
+  "sky_veil": 0.55725,
+  "snap_px": 4.9281,
   "stage": {
-   "fraction": 0.8933,
+   "fraction": 0.855,
    "index": 0,
    "look": "Dithered point haze in the shape of the primary form inside a membrane blob above the plinth, at 256x144 in thick mist; no polygons; the figure inside shows only as pressure on the membrane.",
    "name": "haze"
@@ -12227,7 +12301,7 @@
    "style.selflight",
    "style.texture_res"
   ],
-  "texture_mix": 0.17865,
+  "texture_mix": 0.17099,
   "texture_res": 13,
   "time_of_day": {
    "day": {
@@ -12289,7 +12363,7 @@
   "trail_break": 0.0,
   "trail_break_block": 8,
   "trail_chroma_px": 1.0,
-  "trail_complement": 0.3573,
+  "trail_complement": 0.34199,
   "trail_decay": 0.31954,
   "trail_drift": [
    0,
@@ -12298,7 +12372,7 @@
   "trail_entangle": 0.4,
   "trail_feed": 1.0,
   "trail_floor": 0.006,
-  "trail_gain": 1.16798,
+  "trail_gain": 1.15649,
   "trail_zoom": 1.003,
   "void_ambient": 0.06,
   "void_colour": "#07060c",
@@ -12325,7 +12399,7 @@
    "texture": "32x32 worn stone, 8 greys",
    "top_y": -1.25
   },
-  "world_terrain_grid": 28,
+  "world_terrain_grid": 27,
   "world_texel_density": 16
  },
  "symbols": [

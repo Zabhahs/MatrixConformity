@@ -237,6 +237,46 @@
      10
     ]
    ],
+   "babylonian.ayanamsa_deg": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.calendar.dates": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.calendar.day_uncertain": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.calendar.intercalary": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.calendar.se_year": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
    "babylonian.day": [
     "chokhmah",
     [
@@ -269,7 +309,7 @@
      10
     ]
    ],
-   "babylonian.extra.birth.date": [
+   "babylonian.eclipses": [
     "chokhmah",
     [
      14,
@@ -277,7 +317,7 @@
      10
     ]
    ],
-   "babylonian.extra.birth.lat": [
+   "babylonian.frame.known": [
     "chokhmah",
     [
      14,
@@ -285,7 +325,7 @@
      10
     ]
    ],
-   "babylonian.extra.birth.lon": [
+   "babylonian.frame.lat": [
     "chokhmah",
     [
      14,
@@ -293,7 +333,7 @@
      10
     ]
    ],
-   "babylonian.extra.birth.time": [
+   "babylonian.frame.obliquity": [
     "chokhmah",
     [
      14,
@@ -301,1095 +341,7 @@
      10
     ]
    ],
-   "babylonian.extra.birth.tz": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.birth.utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.computed_at": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.dates": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.day": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.day_range": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.day_starts": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.day_uncertain": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.intercalary": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.month": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.month_index": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.month_uncertain": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.calendar.se_year": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.eclipses": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.frame.conventional": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.frame.frame_known": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.frame.lat": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.frame.obliquity_deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.frame.ramc_deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.input_level": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.lunar_three.kur_day": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.lunar_three.na_day": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.lunar_three.prev_month_days": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.moon.age_days": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.moon.elongation_deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.moon.illuminated": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.moon.waxing": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.moon_star.cubits": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.moon_star.direction": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.moon_star.name": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.moon_star.star": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.normal_stars": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.omens": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Jupiter.akkadian": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Jupiter.deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Jupiter.lat": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Jupiter.lon": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Jupiter.lon_range": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Jupiter.retro": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Jupiter.sign": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Jupiter.sign_uncertain": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Jupiter.signs": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Jupiter.speed": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mars.akkadian": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mars.deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mars.lat": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mars.lon": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mars.lon_range": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mars.retro": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mars.sign": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mars.sign_uncertain": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mars.signs": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mars.speed": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mercury.akkadian": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mercury.deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mercury.lat": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mercury.lon": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mercury.lon_range": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mercury.retro": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mercury.sign": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mercury.sign_uncertain": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mercury.signs": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Mercury.speed": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Moon.akkadian": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Moon.deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Moon.lat": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Moon.lon": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Moon.lon_range": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Moon.retro": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Moon.sign": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Moon.sign_uncertain": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Moon.signs": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Moon.speed": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Saturn.akkadian": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Saturn.deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Saturn.lat": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Saturn.lon": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Saturn.lon_range": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Saturn.retro": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Saturn.sign": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Saturn.sign_uncertain": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Saturn.signs": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Saturn.speed": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Sun.akkadian": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Sun.deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Sun.lat": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Sun.lon": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Sun.lon_range": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Sun.retro": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Sun.sign": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Sun.sign_uncertain": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Sun.signs": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Sun.speed": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Venus.akkadian": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Venus.deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Venus.lat": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Venus.lon": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Venus.lon_range": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Venus.retro": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Venus.sign": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Venus.sign_uncertain": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Venus.signs": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.positions.Venus.speed": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.reading_utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.rise_set.moon_rise": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.rise_set.moon_set": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.rise_set.sun_rise": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.rise_set.sun_set": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.solstice_equinox.day": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.solstice_equinox.intercalary": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.solstice_equinox.kind": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.solstice_equinox.month": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.solstice_equinox.utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.tradition": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Jupiter.event": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Jupiter.event_utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Jupiter.status": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Mars.event": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Mars.event_utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Mars.status": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Mercury.event": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Mercury.event_utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Mercury.status": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Saturn.event": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Saturn.event_utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Saturn.status": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Venus.event": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Venus.event_utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility.Venus.status": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.visibility_computed_at": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.watch.part": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.watch.watch": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.window.end_utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.window.start_utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.zodiac.ayanamsa_deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.zodiac.name": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "babylonian.extra.zodiac.sid_mode": [
+   "babylonian.frame.ramc": [
     "chokhmah",
     [
      14,
@@ -1405,7 +357,55 @@
      10
     ]
    ],
+   "babylonian.lunar_three.kur_day": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.lunar_three.na_day": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.lunar_three.prev_month_days": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
    "babylonian.month": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.moon.age_days": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.moon.illuminated": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.moon.waxing": [
     "chokhmah",
     [
      14,
@@ -1422,6 +422,14 @@
     ]
    ],
    "babylonian.moon_sign_uncertain": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.normal_stars": [
     "chokhmah",
     [
      14,
@@ -1493,6 +501,30 @@
      10
     ]
    ],
+   "babylonian.reading_utc": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.rise_set": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.solstice_equinox": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
    "babylonian.sun_sign": [
     "chokhmah",
     [
@@ -1534,6 +566,54 @@
     ]
    ],
    "babylonian.visibility.Venus": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.visibility_event.Jupiter": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.visibility_event.Mars": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.visibility_event.Mercury": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.visibility_event.Saturn": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.visibility_event.Venus": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "babylonian.window": [
     "chokhmah",
     [
      14,
@@ -1919,42 +999,7 @@
      10
     ]
    ],
-   "borderline.feeds.anima_animus.projection.state": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.anima_animus.projection.value": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.anima_animus.stage.state": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.anima_animus.stage.value": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
    "borderline.feeds.jyotish.dasha.state": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.jyotish.dasha.value": [
     "tiferet",
     [
      9,
@@ -1968,21 +1013,7 @@
      10
     ]
    ],
-   "borderline.feeds.jyotish.sade_sati.value": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
    "borderline.feeds.pas.compensation.state": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.pas.compensation.value": [
     "tiferet",
     [
      9,
@@ -1996,21 +1027,7 @@
      10
     ]
    ],
-   "borderline.feeds.pas.contact.value": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
    "borderline.feeds.pas.digit_symbol.state": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.pas.digit_symbol.value": [
     "tiferet",
     [
      9,
@@ -2024,21 +1041,7 @@
      10
     ]
    ],
-   "borderline.feeds.pas.regression.value": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
    "borderline.feeds.qcae.contagion_vs_perspective.state": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.qcae.contagion_vs_perspective.value": [
     "tiferet",
     [
      9,
@@ -2052,49 +1055,7 @@
      10
     ]
    ],
-   "borderline.feeds.raadsr.sensory_motor.value": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
    "borderline.feeds.raadsr.social_relatedness.state": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.raadsr.social_relatedness.value": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.soir.behavior.state": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.soir.behavior.value": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.soir.desire_behavior_gap.state": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.feeds.soir.desire_behavior_gap.value": [
     "tiferet",
     [
      9,
@@ -2116,13 +1077,6 @@
     ]
    ],
    "borderline.states.anxiety": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.states.autistic_overlap": [
     "tiferet",
     [
      9,
@@ -2257,127 +1211,15 @@
      10
     ]
    ],
+   "jyotish.ayanamsa_deg": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
    "jyotish.dhaiya": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.ayanamsa": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.ayanamsa_deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.birth_local": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.birth_utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.antardasha": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.as_of": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.label": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.mahadasha": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.pratyantardasha": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.pratyantardasha_window": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.dasha_balance_at_birth": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.lat": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.lon": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.sade_sati_cycles": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.saturn_status_now": [
     "chokhmah",
     [
      14,
@@ -2457,7 +1299,23 @@
      10
     ]
    ],
+   "jyotish.pratyantardasha_window": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
    "jyotish.sade_sati_phase": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.saturn.sade_sati_cycles": [
     "chokhmah",
     [
      14,
@@ -2482,6 +1340,14 @@
     ]
    ],
    "pas.au.primitive": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.contact_instability": [
     "binah",
     [
      16,
@@ -2521,6 +1387,14 @@
      10
     ]
    ],
+   "pas.episodic": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
    "pas.formula": [
     "binah",
     [
@@ -2530,6 +1404,22 @@
     ]
    ],
    "pas.normal_level": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.regression": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
+   "pas.repression": [
     "binah",
     [
      16,
@@ -2561,6 +1451,14 @@
      10
     ]
    ],
+   "pas.stress": [
+    "binah",
+    [
+     16,
+     9,
+     10
+    ]
+   ],
    "qcae.affective": [
     "chesed",
     [
@@ -2570,6 +1468,14 @@
     ]
    ],
    "qcae.cognitive": [
+    "chesed",
+    [
+     17,
+     9,
+     10
+    ]
+   ],
+   "qcae.contagion_vs_perspective": [
     "chesed",
     [
      17,
@@ -2629,6 +1535,14 @@
     "chesed",
     [
      17,
+     9,
+     10
+    ]
+   ],
+   "raadsr.autistic_overlap": [
+    "gevurah",
+    [
+     18,
      9,
      10
     ]
@@ -2698,6 +1612,54 @@
     "netzach",
     [
      21,
+     10
+    ]
+   ],
+   "subject.birth.date": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.lat": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.lon": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.time": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.tz": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.utc": [
+    "keter",
+    [
+     4,
+     9,
      10
     ]
    ],
@@ -2800,18 +1762,8 @@
    "anima_animus.type.auxiliary": "IN",
    "anima_animus.type.dominant": "IT",
    "anima_animus.type.inferior": "IF",
-   "babylonian.day": 3,
-   "babylonian.eclipse.jupiter_present": false,
-   "babylonian.eclipse.kind": "solar",
-   "babylonian.eclipse.land": "Elam",
-   "babylonian.extra.birth.date": "1990-01-01",
-   "babylonian.extra.birth.lat": 47.6,
-   "babylonian.extra.birth.lon": -122.3,
-   "babylonian.extra.birth.time": "12:00",
-   "babylonian.extra.birth.tz": "America/Los_Angeles",
-   "babylonian.extra.birth.utc": "1990-01-01T20:00Z",
-   "babylonian.extra.calendar.computed_at": "birthplace",
-   "babylonian.extra.calendar.dates": [
+   "babylonian.ayanamsa_deg": 24.4794,
+   "babylonian.calendar.dates": [
     {
      "day": 3,
      "intercalary": false,
@@ -2820,19 +1772,14 @@
      "se_year": 2300
     }
    ],
-   "babylonian.extra.calendar.day": 3,
-   "babylonian.extra.calendar.day_range": [
-    3,
-    3
-   ],
-   "babylonian.extra.calendar.day_starts": "sunset",
-   "babylonian.extra.calendar.day_uncertain": false,
-   "babylonian.extra.calendar.intercalary": false,
-   "babylonian.extra.calendar.month": "Tebetu",
-   "babylonian.extra.calendar.month_index": 10,
-   "babylonian.extra.calendar.month_uncertain": false,
-   "babylonian.extra.calendar.se_year": 2300,
-   "babylonian.extra.eclipses": [
+   "babylonian.calendar.day_uncertain": false,
+   "babylonian.calendar.intercalary": false,
+   "babylonian.calendar.se_year": 2300,
+   "babylonian.day": 3,
+   "babylonian.eclipse.jupiter_present": false,
+   "babylonian.eclipse.kind": "solar",
+   "babylonian.eclipse.land": "Elam",
+   "babylonian.eclipses": [
     {
      "day": 14,
      "intercalary": false,
@@ -2886,24 +1833,21 @@
      "visible_babylon": true
     }
    ],
-   "babylonian.extra.frame.conventional": false,
-   "babylonian.extra.frame.frame_known": "full",
-   "babylonian.extra.frame.lat": 47.6,
-   "babylonian.extra.frame.obliquity_deg": 23.4424,
-   "babylonian.extra.frame.ramc_deg": 278.9079,
-   "babylonian.extra.input_level": "full",
-   "babylonian.extra.lunar_three.kur_day": 27,
-   "babylonian.extra.lunar_three.na_day": 13,
-   "babylonian.extra.lunar_three.prev_month_days": 29,
-   "babylonian.extra.moon.age_days": 4.69,
-   "babylonian.extra.moon.elongation_deg": 56.61,
-   "babylonian.extra.moon.illuminated": 0.2259,
-   "babylonian.extra.moon.waxing": true,
-   "babylonian.extra.moon_star.cubits": 7.18,
-   "babylonian.extra.moon_star.direction": "behind",
-   "babylonian.extra.moon_star.name": "MUL₂ ar₂ ša₂ SUḪUR.MAŠ₂",
-   "babylonian.extra.moon_star.star": "deCap",
-   "babylonian.extra.normal_stars": [
+   "babylonian.frame.known": "full",
+   "babylonian.frame.lat": 47.6,
+   "babylonian.frame.obliquity": 23.4424,
+   "babylonian.frame.ramc": 278.9079,
+   "babylonian.input_level": "full",
+   "babylonian.lunar_three.kur_day": 27,
+   "babylonian.lunar_three.na_day": 13,
+   "babylonian.lunar_three.prev_month_days": 29,
+   "babylonian.month": "Tebetu",
+   "babylonian.moon.age_days": 4.69,
+   "babylonian.moon.illuminated": 0.2259,
+   "babylonian.moon.waxing": true,
+   "babylonian.moon_sign": "GreatOne",
+   "babylonian.moon_sign_uncertain": false,
+   "babylonian.normal_stars": [
     {
      "gloss": "The shiny star of the Pisces ribbon",
      "id": "etPsc",
@@ -3161,242 +2105,6 @@
      "name": "MUL₂ ar₂ ša₂ SUḪUR.MAŠ₂"
     }
    ],
-   "babylonian.extra.omens": [
-    {
-     "apodosis": "(then) <……> [broken]",
-     "id": "TCL6-14-OBV28-SUN",
-     "protasis": "If a child is born when the sun has come forth,",
-     "source": {
-      "line": "obv. 28",
-      "page": "Sachs, JCS 6, p. 68, as quoted in Astrology and Judaism in Late Antiquity",
-      "text": "TCL 6 14 (AO 6483), Uruk",
-      "translator": "A. Sachs 1952 (JCS 6, Appendix II)",
-      "url": "http://www.smoe.org/arcana/diss1.html"
-     },
-     "status": "sourced"
-    },
-    {
-     "apodosis": "at 30 he will have sons; death by water",
-     "id": "TCL6-14-PLACE-GREATONE",
-     "protasis": "The place of Aquarius:",
-     "source": {
-      "line": "obv. 22-25",
-      "page": "Monroe, 'Babylonian Horoscopes' (2019); Rochberg 1998, p. 16 confirms the Leo line",
-      "text": "TCL 6 14 (AO 6483), Uruk",
-      "translator": "M. W. Monroe 2019, after Sachs 1952",
-      "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
-     },
-     "status": "proposed"
-    },
-    {
-     "apodosis": "… death of (their) destiny,",
-     "id": "LBAT1593-REGION-GREATONE",
-     "protasis": "Born in the region of Aquarius:",
-     "source": {
-      "line": "rev. 3'-11'",
-      "page": "Monroe, 'Babylonian Horoscopes' (2019); Reiner, 'Early Zodiologia and Related Matters' (2000), pp. 421-27",
-      "text": "LBAT 1593 (BM 35402)",
-      "translator": "M. W. Monroe 2019, after E. Reiner 2000",
-      "url": "https://willismonroe.com/posts/2019/11/babylonian-horoscopes/"
-     },
-     "status": "proposed"
-    },
-    {
-     "apodosis": "prosperity (and) greatness.",
-     "id": "MLC2190-MOON-LATITUDE",
-     "protasis": "If (the moon) sets its face from the middle toward positive latitude,",
-     "source": {
-      "line": "obv. 5-6",
-      "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
-      "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
-      "translator": "F. Rochberg 1998",
-      "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
-     },
-     "status": "sourced"
-    },
-    {
-     "apodosis": "(the native's life[?] will be) prosperous, at peace(?); his wealth will be long-lasting, long days (i.e., life).",
-     "id": "MLC2190-PLACE-JUPITER",
-     "protasis": "The place of Jupiter:",
-     "source": {
-      "line": "obv. 7-8",
-      "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
-      "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
-      "translator": "F. Rochberg 1998",
-      "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
-     },
-     "status": "sourced"
-    },
-    {
-     "apodosis": "he will find favor wherever he goes; he will have sons and daughters.",
-     "id": "MLC2190-PLACE-VENUS",
-     "protasis": "The place of Venus:",
-     "source": {
-      "line": "obv. 9-10",
-      "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
-      "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
-      "translator": "F. Rochberg 1998",
-      "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
-     },
-     "status": "sourced"
-    },
-    {
-     "apodosis": "the brave one will be first in rank; he will be more important than his brothers; he will take over his father's house.",
-     "id": "MLC2190-PLACE-MERCURY",
-     "protasis": "The place of Mercury:",
-     "source": {
-      "line": "rev. 1-3",
-      "page": "Rochberg, Babylonian Horoscopes (TAPS 88/1, 1998), p. 84",
-      "text": "MLC 2190 (Rochberg Text 10, 'Aristokrates'), Uruk, S.E. 77",
-      "translator": "F. Rochberg 1998",
-      "url": "https://archive.org/stream/bub_gb_dSELAAAAIAAJ/bub_gb_dSELAAAAIAAJ_djvu.txt"
-     },
-     "status": "sourced"
-    }
-   ],
-   "babylonian.extra.positions.Jupiter.akkadian": "MAŠ.TAB.BA.GAL.GAL",
-   "babylonian.extra.positions.Jupiter.deg": 10.6246,
-   "babylonian.extra.positions.Jupiter.lat": -0.1162,
-   "babylonian.extra.positions.Jupiter.lon": 70.6246,
-   "babylonian.extra.positions.Jupiter.lon_range": [
-    70.6246,
-    70.6246
-   ],
-   "babylonian.extra.positions.Jupiter.retro": true,
-   "babylonian.extra.positions.Jupiter.sign": "Twins",
-   "babylonian.extra.positions.Jupiter.sign_uncertain": false,
-   "babylonian.extra.positions.Jupiter.signs": [
-    "Twins"
-   ],
-   "babylonian.extra.positions.Jupiter.speed": -0.1343,
-   "babylonian.extra.positions.Mars.akkadian": "GÍR.TAB",
-   "babylonian.extra.positions.Mars.deg": 15.7553,
-   "babylonian.extra.positions.Mars.lat": -0.0366,
-   "babylonian.extra.positions.Mars.lon": 225.7553,
-   "babylonian.extra.positions.Mars.lon_range": [
-    225.7553,
-    225.7553
-   ],
-   "babylonian.extra.positions.Mars.retro": false,
-   "babylonian.extra.positions.Mars.sign": "Scorpion",
-   "babylonian.extra.positions.Mars.sign_uncertain": false,
-   "babylonian.extra.positions.Mars.signs": [
-    "Scorpion"
-   ],
-   "babylonian.extra.positions.Mars.speed": 0.7039,
-   "babylonian.extra.positions.Mercury.akkadian": "SUḪUR.MÁŠ",
-   "babylonian.extra.positions.Mercury.deg": 1.0842,
-   "babylonian.extra.positions.Mercury.lat": 0.7353,
-   "babylonian.extra.positions.Mercury.lon": 271.0842,
-   "babylonian.extra.positions.Mercury.lon_range": [
-    271.0842,
-    271.0842
-   ],
-   "babylonian.extra.positions.Mercury.retro": true,
-   "babylonian.extra.positions.Mercury.sign": "GoatFish",
-   "babylonian.extra.positions.Mercury.sign_uncertain": false,
-   "babylonian.extra.positions.Mercury.signs": [
-    "GoatFish"
-   ],
-   "babylonian.extra.positions.Mercury.speed": -0.3607,
-   "babylonian.extra.positions.Moon.akkadian": "GU.LA",
-   "babylonian.extra.positions.Moon.deg": 13.2894,
-   "babylonian.extra.positions.Moon.lat": 1.8582,
-   "babylonian.extra.positions.Moon.lon": 313.2894,
-   "babylonian.extra.positions.Moon.lon_range": [
-    313.2894,
-    313.2894
-   ],
-   "babylonian.extra.positions.Moon.retro": false,
-   "babylonian.extra.positions.Moon.sign": "GreatOne",
-   "babylonian.extra.positions.Moon.sign_uncertain": false,
-   "babylonian.extra.positions.Moon.signs": [
-    "GreatOne"
-   ],
-   "babylonian.extra.positions.Moon.speed": 13.5368,
-   "babylonian.extra.positions.Saturn.akkadian": "PA.BIL.SAG",
-   "babylonian.extra.positions.Saturn.deg": 21.2175,
-   "babylonian.extra.positions.Saturn.lat": 0.2929,
-   "babylonian.extra.positions.Saturn.lon": 261.2175,
-   "babylonian.extra.positions.Saturn.lon_range": [
-    261.2175,
-    261.2175
-   ],
-   "babylonian.extra.positions.Saturn.retro": false,
-   "babylonian.extra.positions.Saturn.sign": "Pabilsag",
-   "babylonian.extra.positions.Saturn.sign_uncertain": false,
-   "babylonian.extra.positions.Saturn.signs": [
-    "Pabilsag"
-   ],
-   "babylonian.extra.positions.Saturn.speed": 0.1183,
-   "babylonian.extra.positions.Sun.akkadian": "PA.BIL.SAG",
-   "babylonian.extra.positions.Sun.deg": 16.6747,
-   "babylonian.extra.positions.Sun.lat": 0.0,
-   "babylonian.extra.positions.Sun.lon": 256.6747,
-   "babylonian.extra.positions.Sun.lon_range": [
-    256.6747,
-    256.6747
-   ],
-   "babylonian.extra.positions.Sun.retro": false,
-   "babylonian.extra.positions.Sun.sign": "Pabilsag",
-   "babylonian.extra.positions.Sun.sign_uncertain": false,
-   "babylonian.extra.positions.Sun.signs": [
-    "Pabilsag"
-   ],
-   "babylonian.extra.positions.Sun.speed": 1.0194,
-   "babylonian.extra.positions.Venus.akkadian": "SUḪUR.MÁŠ",
-   "babylonian.extra.positions.Venus.deg": 11.6968,
-   "babylonian.extra.positions.Venus.lat": 1.9834,
-   "babylonian.extra.positions.Venus.lon": 281.6968,
-   "babylonian.extra.positions.Venus.lon_range": [
-    281.6968,
-    281.6968
-   ],
-   "babylonian.extra.positions.Venus.retro": true,
-   "babylonian.extra.positions.Venus.sign": "GoatFish",
-   "babylonian.extra.positions.Venus.sign_uncertain": false,
-   "babylonian.extra.positions.Venus.signs": [
-    "GoatFish"
-   ],
-   "babylonian.extra.positions.Venus.speed": -0.1443,
-   "babylonian.extra.reading_utc": "1990-01-01T20:00Z",
-   "babylonian.extra.rise_set.moon_rise": "1990-01-01T18:30Z",
-   "babylonian.extra.rise_set.moon_set": "1990-01-02T05:58Z",
-   "babylonian.extra.rise_set.sun_rise": "1990-01-01T15:57Z",
-   "babylonian.extra.rise_set.sun_set": "1990-01-02T00:29Z",
-   "babylonian.extra.solstice_equinox.day": 22,
-   "babylonian.extra.solstice_equinox.intercalary": false,
-   "babylonian.extra.solstice_equinox.kind": "winter_solstice",
-   "babylonian.extra.solstice_equinox.month": "Kislimu",
-   "babylonian.extra.solstice_equinox.utc": "1989-12-21T21:22Z",
-   "babylonian.extra.tradition": "babylonian",
-   "babylonian.extra.visibility.Jupiter.event": null,
-   "babylonian.extra.visibility.Jupiter.event_utc": null,
-   "babylonian.extra.visibility.Jupiter.status": "visible",
-   "babylonian.extra.visibility.Mars.event": null,
-   "babylonian.extra.visibility.Mars.event_utc": null,
-   "babylonian.extra.visibility.Mars.status": "visible",
-   "babylonian.extra.visibility.Mercury.event": null,
-   "babylonian.extra.visibility.Mercury.event_utc": null,
-   "babylonian.extra.visibility.Mercury.status": "invisible",
-   "babylonian.extra.visibility.Saturn.event": null,
-   "babylonian.extra.visibility.Saturn.event_utc": null,
-   "babylonian.extra.visibility.Saturn.status": "invisible",
-   "babylonian.extra.visibility.Venus.event": "evening_last",
-   "babylonian.extra.visibility.Venus.event_utc": "1990-01-14T01:00Z",
-   "babylonian.extra.visibility.Venus.status": "visible",
-   "babylonian.extra.visibility_computed_at": "birthplace",
-   "babylonian.extra.watch.part": "day",
-   "babylonian.extra.watch.watch": "middle",
-   "babylonian.extra.window.end_utc": "1990-01-01T20:00Z",
-   "babylonian.extra.window.start_utc": "1990-01-01T20:00Z",
-   "babylonian.extra.zodiac.ayanamsa_deg": 24.4794,
-   "babylonian.extra.zodiac.name": "Babylonian sidereal (Britton 2010)",
-   "babylonian.extra.zodiac.sid_mode": 38,
-   "babylonian.input_level": "full",
-   "babylonian.month": "Tebetu",
-   "babylonian.moon_sign": "GreatOne",
-   "babylonian.moon_sign_uncertain": false,
    "babylonian.omens": [
     "TCL6-14-OBV28-SUN",
     "TCL6-14-PLACE-GREATONE",
@@ -3409,58 +2117,135 @@
    "babylonian.positions.Jupiter": {
     "akkadian": "MAŠ.TAB.BA.GAL.GAL",
     "deg": 10.6246,
+    "lat": -0.1162,
     "lon": 70.6246,
+    "lon_range": [
+     70.6246,
+     70.6246
+    ],
     "retro": true,
     "sign": "Twins",
-    "sign_uncertain": false
+    "sign_uncertain": false,
+    "signs": [
+     "Twins"
+    ],
+    "speed": -0.1343
    },
    "babylonian.positions.Mars": {
     "akkadian": "GÍR.TAB",
     "deg": 15.7553,
+    "lat": -0.0366,
     "lon": 225.7553,
+    "lon_range": [
+     225.7553,
+     225.7553
+    ],
     "retro": false,
     "sign": "Scorpion",
-    "sign_uncertain": false
+    "sign_uncertain": false,
+    "signs": [
+     "Scorpion"
+    ],
+    "speed": 0.7039
    },
    "babylonian.positions.Mercury": {
     "akkadian": "SUḪUR.MÁŠ",
     "deg": 1.0842,
+    "lat": 0.7353,
     "lon": 271.0842,
+    "lon_range": [
+     271.0842,
+     271.0842
+    ],
     "retro": true,
     "sign": "GoatFish",
-    "sign_uncertain": false
+    "sign_uncertain": false,
+    "signs": [
+     "GoatFish"
+    ],
+    "speed": -0.3607
    },
    "babylonian.positions.Moon": {
     "akkadian": "GU.LA",
     "deg": 13.2894,
+    "lat": 1.8582,
     "lon": 313.2894,
+    "lon_range": [
+     313.2894,
+     313.2894
+    ],
     "retro": false,
     "sign": "GreatOne",
-    "sign_uncertain": false
+    "sign_uncertain": false,
+    "signs": [
+     "GreatOne"
+    ],
+    "speed": 13.5368
    },
    "babylonian.positions.Saturn": {
     "akkadian": "PA.BIL.SAG",
     "deg": 21.2175,
+    "lat": 0.2929,
     "lon": 261.2175,
+    "lon_range": [
+     261.2175,
+     261.2175
+    ],
     "retro": false,
     "sign": "Pabilsag",
-    "sign_uncertain": false
+    "sign_uncertain": false,
+    "signs": [
+     "Pabilsag"
+    ],
+    "speed": 0.1183
    },
    "babylonian.positions.Sun": {
     "akkadian": "PA.BIL.SAG",
     "deg": 16.6747,
+    "lat": 0.0,
     "lon": 256.6747,
+    "lon_range": [
+     256.6747,
+     256.6747
+    ],
     "retro": false,
     "sign": "Pabilsag",
-    "sign_uncertain": false
+    "sign_uncertain": false,
+    "signs": [
+     "Pabilsag"
+    ],
+    "speed": 1.0194
    },
    "babylonian.positions.Venus": {
     "akkadian": "SUḪUR.MÁŠ",
     "deg": 11.6968,
+    "lat": 1.9834,
     "lon": 281.6968,
+    "lon_range": [
+     281.6968,
+     281.6968
+    ],
     "retro": true,
     "sign": "GoatFish",
-    "sign_uncertain": false
+    "sign_uncertain": false,
+    "signs": [
+     "GoatFish"
+    ],
+    "speed": -0.1443
+   },
+   "babylonian.reading_utc": "1990-01-01T20:00Z",
+   "babylonian.rise_set": {
+    "moon_rise": "1990-01-01T18:30Z",
+    "moon_set": "1990-01-02T05:58Z",
+    "sun_rise": "1990-01-01T15:57Z",
+    "sun_set": "1990-01-02T00:29Z"
+   },
+   "babylonian.solstice_equinox": {
+    "day": 22,
+    "intercalary": false,
+    "kind": "winter_solstice",
+    "month": "Kislimu",
+    "utc": "1989-12-21T21:22Z"
    },
    "babylonian.sun_sign": "Pabilsag",
    "babylonian.visibility.Jupiter": "visible",
@@ -3468,6 +2253,30 @@
    "babylonian.visibility.Mercury": "invisible",
    "babylonian.visibility.Saturn": "invisible",
    "babylonian.visibility.Venus": "visible",
+   "babylonian.visibility_event.Jupiter": {
+    "event": null,
+    "event_utc": null
+   },
+   "babylonian.visibility_event.Mars": {
+    "event": null,
+    "event_utc": null
+   },
+   "babylonian.visibility_event.Mercury": {
+    "event": null,
+    "event_utc": null
+   },
+   "babylonian.visibility_event.Saturn": {
+    "event": null,
+    "event_utc": null
+   },
+   "babylonian.visibility_event.Venus": {
+    "event": "evening_last",
+    "event_utc": "1990-01-14T01:00Z"
+   },
+   "babylonian.window": {
+    "end_utc": "1990-01-01T20:00Z",
+    "start_utc": "1990-01-01T20:00Z"
+   },
    "borderline.ampd.antagonism": 0.15,
    "borderline.ampd.disinhibition": 0.3,
    "borderline.ampd.empathy": 0.2,
@@ -3522,68 +2331,18 @@
    "borderline.features.7": 0.4,
    "borderline.features.8": 0.35,
    "borderline.features.9": 0.3,
-   "borderline.feeds.anima_animus.projection.state": "on",
-   "borderline.feeds.anima_animus.projection.value": {
-    "anima.face": "positive",
-    "animus.face": "positive",
-    "operative": "anima"
-   },
-   "borderline.feeds.anima_animus.stage.state": "on",
-   "borderline.feeds.anima_animus.stage.value": {
-    "anima": [
-     0.15,
-     0.45,
-     0.3,
-     0.1
-    ],
-    "animus": [
-     0.3,
-     0.4,
-     0.2,
-     0.1
-    ]
-   },
    "borderline.feeds.jyotish.dasha.state": "on",
-   "borderline.feeds.jyotish.dasha.value": {
-    "antardasha": "Mars",
-    "mahadasha": "Saturn",
-    "pratyantardasha": "Saturn"
-   },
    "borderline.feeds.jyotish.sade_sati.state": "on",
-   "borderline.feeds.jyotish.sade_sati.value": "setting (2nd)",
    "borderline.feeds.pas.compensation.state": "on",
-   "borderline.feeds.pas.compensation.value": {
-    "au": "c",
-    "ei": "c",
-    "rf": "u"
-   },
    "borderline.feeds.pas.contact.state": "on",
-   "borderline.feeds.pas.contact.value": {
-    "au": "c",
-    "ei": "c",
-    "rf": "c"
-   },
    "borderline.feeds.pas.digit_symbol.state": "on",
-   "borderline.feeds.pas.digit_symbol.value": "m",
    "borderline.feeds.pas.regression.state": "on",
-   "borderline.feeds.pas.regression.value": 0.2,
    "borderline.feeds.qcae.contagion_vs_perspective.state": "on",
-   "borderline.feeds.qcae.contagion_vs_perspective.value": {
-    "emotion_contagion": 11,
-    "perspective_taking": 30
-   },
    "borderline.feeds.raadsr.sensory_motor.state": "on",
-   "borderline.feeds.raadsr.sensory_motor.value": 14,
    "borderline.feeds.raadsr.social_relatedness.state": "on",
-   "borderline.feeds.raadsr.social_relatedness.value": 24,
-   "borderline.feeds.soir.behavior.state": "on",
-   "borderline.feeds.soir.behavior.value": 3.33,
-   "borderline.feeds.soir.desire_behavior_gap.state": "on",
-   "borderline.feeds.soir.desire_behavior_gap.value": -1.0,
    "borderline.icd11.pattern.score": 0.3,
    "borderline.icd11.severity": 0.25,
    "borderline.states.anxiety": 0.4,
-   "borderline.states.autistic_overlap": 0.2,
    "borderline.states.cptsd": 0.15,
    "borderline.states.depressive": 0.3,
    "borderline.states.dissociative": 0.1,
@@ -3630,42 +2389,8 @@
    "journal.span_days": 900,
    "journal.words": 48000,
    "jyotish.antardasha": "Mars",
+   "jyotish.ayanamsa_deg": 23.7174,
    "jyotish.dhaiya": "none",
-   "jyotish.extra.ayanamsa": "Lahiri",
-   "jyotish.extra.ayanamsa_deg": 23.7174,
-   "jyotish.extra.birth_local": "1990-01-01 12:00 America/Los_Angeles",
-   "jyotish.extra.birth_utc": "1990-01-01T20:00:00",
-   "jyotish.extra.current.antardasha": "Mars",
-   "jyotish.extra.current.as_of": "2026-12-10",
-   "jyotish.extra.current.label": "Saturn–Mars–Saturn",
-   "jyotish.extra.current.mahadasha": "Saturn",
-   "jyotish.extra.current.pratyantardasha": "Saturn",
-   "jyotish.extra.current.pratyantardasha_window": [
-    "2026-12-04",
-    "2027-02-06"
-   ],
-   "jyotish.extra.dasha_balance_at_birth": "Rahu 8.035y",
-   "jyotish.extra.lat": 47.6,
-   "jyotish.extra.lon": -122.3,
-   "jyotish.extra.sade_sati_cycles": [
-    {
-     "end": "1998-04-17",
-     "start": "1990-03-21"
-    },
-    {
-     "end": "2028-02-23",
-     "start": "2020-01-24"
-    },
-    {
-     "end": "2057-04-07",
-     "start": "2049-03-06"
-    },
-    {
-     "end": null,
-     "start": "2079-01-14"
-    }
-   ],
-   "jyotish.extra.saturn_status_now": "setting (2nd)",
    "jyotish.janma_nakshatra": "Shatabhisha",
    "jyotish.lagna": "Meena",
    "jyotish.mahadasha": "Saturn",
@@ -3699,21 +2424,49 @@
     "sign_pos": "Dhanu 17°26'"
    },
    "jyotish.pratyantardasha": "Saturn",
+   "jyotish.pratyantardasha_window": [
+    "2026-12-04",
+    "2027-02-06"
+   ],
    "jyotish.sade_sati_phase": "setting (2nd)",
+   "jyotish.saturn.sade_sati_cycles": [
+    {
+     "end": "1998-04-17",
+     "start": "1990-03-21"
+    },
+    {
+     "end": "2028-02-23",
+     "start": "2020-01-24"
+    },
+    {
+     "end": "2057-04-07",
+     "start": "2049-03-06"
+    },
+    {
+     "end": null,
+     "start": "2079-01-14"
+    }
+   ],
    "pas.au.compensation": "c",
    "pas.au.modification": "c",
    "pas.au.primitive": "A",
+   "pas.contact_instability": 0.6667,
    "pas.digit_symbol": "m",
    "pas.ei.compensation": "c",
    "pas.ei.modification": "c",
    "pas.ei.primitive": "E",
+   "pas.episodic": 0.0,
    "pas.formula": "15(EccFucAcc)",
    "pas.normal_level": 15,
+   "pas.regression": 0.1667,
+   "pas.repression": 0.2778,
    "pas.rf.compensation": "u",
    "pas.rf.modification": "c",
    "pas.rf.primitive": "F",
+   "pas.stress": 0.2778,
    "qcae.affective": 33,
    "qcae.cognitive": 56,
+   "qcae.contagion_vs_perspective": 0.4583,
    "qcae.emotion_contagion": 11,
    "qcae.online_simulation": 26,
    "qcae.peripheral_responsivity": 10,
@@ -3721,6 +2474,7 @@
    "qcae.proximal_responsivity": 12,
    "qcae.split": 0.0658,
    "qcae.total": 89,
+   "raadsr.autistic_overlap": 0.4123,
    "raadsr.circumscribed_interests": 12,
    "raadsr.language": 3,
    "raadsr.sensory_motor": 14,
@@ -3730,6 +2484,12 @@
    "soir.behavior": 3.33,
    "soir.desire": 4.33,
    "soir.global": 4.44,
+   "subject.birth.date": "1990-01-01",
+   "subject.birth.lat": 47.6,
+   "subject.birth.lon": -122.3,
+   "subject.birth.time": "12:00",
+   "subject.birth.tz": "America/Los_Angeles",
+   "subject.birth.utc": "1990-01-01T20:00Z",
    "subject.gender_identity": "man",
    "subject.sex_at_birth": "male",
    "symbol.active": [
@@ -4044,127 +2804,15 @@
      10
     ]
    ],
+   "jyotish.ayanamsa_deg": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
    "jyotish.dhaiya": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.ayanamsa": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.ayanamsa_deg": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.birth_local": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.birth_utc": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.antardasha": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.as_of": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.label": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.mahadasha": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.pratyantardasha": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.current.pratyantardasha_window": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.dasha_balance_at_birth": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.lat": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.lon": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.sade_sati_cycles": [
-    "chokhmah",
-    [
-     14,
-     9,
-     10
-    ]
-   ],
-   "jyotish.extra.saturn_status_now": [
     "chokhmah",
     [
      14,
@@ -4244,10 +2892,74 @@
      10
     ]
    ],
+   "jyotish.pratyantardasha_window": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
    "jyotish.sade_sati_phase": [
     "chokhmah",
     [
      14,
+     9,
+     10
+    ]
+   ],
+   "jyotish.saturn.sade_sati_cycles": [
+    "chokhmah",
+    [
+     14,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.date": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.lat": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.lon": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.time": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.tz": [
+    "keter",
+    [
+     4,
+     9,
+     10
+    ]
+   ],
+   "subject.birth.utc": [
+    "keter",
+    [
+     4,
      9,
      10
     ]
@@ -4269,42 +2981,8 @@
   "unresolved": [],
   "values": {
    "jyotish.antardasha": "Mars",
+   "jyotish.ayanamsa_deg": 23.7174,
    "jyotish.dhaiya": "none",
-   "jyotish.extra.ayanamsa": "Lahiri",
-   "jyotish.extra.ayanamsa_deg": 23.7174,
-   "jyotish.extra.birth_local": "1990-01-01 12:00 America/Los_Angeles",
-   "jyotish.extra.birth_utc": "1990-01-01T20:00:00",
-   "jyotish.extra.current.antardasha": "Mars",
-   "jyotish.extra.current.as_of": "2026-12-10",
-   "jyotish.extra.current.label": "Saturn–Mars–Saturn",
-   "jyotish.extra.current.mahadasha": "Saturn",
-   "jyotish.extra.current.pratyantardasha": "Saturn",
-   "jyotish.extra.current.pratyantardasha_window": [
-    "2026-12-04",
-    "2027-02-06"
-   ],
-   "jyotish.extra.dasha_balance_at_birth": "Rahu 8.035y",
-   "jyotish.extra.lat": 47.6,
-   "jyotish.extra.lon": -122.3,
-   "jyotish.extra.sade_sati_cycles": [
-    {
-     "end": "1998-04-17",
-     "start": "1990-03-21"
-    },
-    {
-     "end": "2028-02-23",
-     "start": "2020-01-24"
-    },
-    {
-     "end": "2057-04-07",
-     "start": "2049-03-06"
-    },
-    {
-     "end": null,
-     "start": "2079-01-14"
-    }
-   ],
-   "jyotish.extra.saturn_status_now": "setting (2nd)",
    "jyotish.janma_nakshatra": "Shatabhisha",
    "jyotish.lagna": "Meena",
    "jyotish.mahadasha": "Saturn",
@@ -4338,7 +3016,35 @@
     "sign_pos": "Dhanu 17°26'"
    },
    "jyotish.pratyantardasha": "Saturn",
+   "jyotish.pratyantardasha_window": [
+    "2026-12-04",
+    "2027-02-06"
+   ],
    "jyotish.sade_sati_phase": "setting (2nd)",
+   "jyotish.saturn.sade_sati_cycles": [
+    {
+     "end": "1998-04-17",
+     "start": "1990-03-21"
+    },
+    {
+     "end": "2028-02-23",
+     "start": "2020-01-24"
+    },
+    {
+     "end": "2057-04-07",
+     "start": "2049-03-06"
+    },
+    {
+     "end": null,
+     "start": "2079-01-14"
+    }
+   ],
+   "subject.birth.date": "1990-01-01",
+   "subject.birth.lat": 47.6,
+   "subject.birth.lon": -122.3,
+   "subject.birth.time": "12:00",
+   "subject.birth.tz": "America/Los_Angeles",
+   "subject.birth.utc": "1990-01-01T20:00Z",
    "symbol.active": [
     {
      "id": "nigredo",

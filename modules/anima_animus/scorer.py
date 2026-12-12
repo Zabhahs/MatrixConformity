@@ -126,6 +126,7 @@ def score(data, cfg=None, bank=None, previous=None):
         for rank, modes in types["ranks"].items():
             if modes:
                 v[NS + "type." + rank] = modes[0]
+    v.update(reading_keys(rt, stages, pol, types, integ))
 
     observed_at = data.get("observed_at") or _now()
     source = data.get("source", "in_app")
@@ -171,32 +172,42 @@ def score(data, cfg=None, bank=None, previous=None):
         }
     if history:
         block["history"] = history
+    # Provenance only: the item bank's status, the routing rules' order and notes, how many observers rated,
+    # and the configuration. Every direct reading is a key; the integration value, the routing summaries and
+    # the type ties are made from other Anima / Animus values and are not stored (nineteenth statement).
     block["extra"] = {
         "item_status": "draft (docs/instruments/jungian.md section 5)",
         "routing": {
             "step_order": rt["order"],
             "step_notes": {str(k): n for k, n in rt["step_notes"].items()},
-            "eros_figure": rt["eros"], "eros_step": rt["eros_step"],
-            "compensatory_figure": rt["compensatory"], "compensatory_step": rt["compensatory_step"],
-            "classical_figure": rt["classical"],
-            "own_gender": rt["own_gender"],
-            "same_sex_figure": rt["same_sex_figure"],
-            "plural_both": rt["plural_both"],
         },
-        "stage": {f: {"raw_means": {str(k): _r(x) for k, x in stages[f]["raw_means"].items()},
-                      "face_score": _r(stages[f]["face_score"])} for f in FIGURES},
-        "polarity": {"observer_scores": [_r(x) for x in pol["observer_scores"]],
-                     "observers": len(observers)},
-        "type": {"ties": {r: m for r, m in (types["ranks"] or {}).items() if len(m) > 1}},
-        "integration": {
-            "value": _r(integ["value"]),
-            "components": {k: _r(x) for k, x in integ["components"].items()},
-            "figures": integ["figures"],
-            "status": "proposed",
-        },
+        "polarity": {"observers": len(observers)},
         "config": cfg.report(),
     }
     return block
+
+
+# (min, max, items) of the readings defined here, as the insights engine reads ranges: raw stage means on the
+# 1-5 items, face scores -4..4.
+RANGES = {NS + "%s.stage_mean.%d" % (f, k): (1.0, 5.0, None) for f in FIGURES for k in range(1, 5)}
+RANGES.update({NS + f + ".face_score": (-4.0, 4.0, None) for f in FIGURES})
+
+
+def reading_keys(rt, stages, pol, types, integ):
+    """The direct readings of the answers that were kept in extra until they became keys (docs/VISION.md,
+    fifteenth statement): each stage's raw mean, each figure's face score, each observer's polarity. Values
+    made inside the module from other values (the routing summaries, type ties, the integration value and its
+    components) are not stored (nineteenth statement)."""
+    v = {}
+    for f in FIGURES:
+        for k, x in (stages[f]["raw_means"] or {}).items():
+            if x is not None:
+                v[NS + "%s.stage_mean.%s" % (f, k)] = _r(x)
+        if stages[f]["face_score"] is not None:
+            v[NS + f + ".face_score"] = _r(stages[f]["face_score"])
+    if pol.get("observer_scores"):
+        v[NS + "polarity.observer_scores"] = [_r(x) for x in pol["observer_scores"]]
+    return v
 
 
 def snapshot(block, data):

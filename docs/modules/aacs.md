@@ -66,7 +66,10 @@ The self form only, for now; no observer form.
 computed when at least 5 of the 6 are answered. No item is reversed. A server take with fewer than 5
 answered stores nothing, so the earlier reading stays current. The observation records
 `items_answered`, `items_total` (6), `continuum_range` [0, 1] and `feminine_high` true;
-`extra.responses` keeps the answers.
+`extra.responses` keeps the answers. Since 2026-12-12 the profile store files them as response rows
+(`uprofile/ingest.py` `RESPONSE_MAPS`, as for the QCAE and SOI-R answers) and puts them back on export,
+so they are not held twice in the store; the scorer CLI used standalone still prints them (docs/VISION.md,
+fifteenth statement).
 
 Run from `modules/`: `python3 -m aacs score FILE` with `{"aacs": {"1": 4, …, "6": 5}}`.
 

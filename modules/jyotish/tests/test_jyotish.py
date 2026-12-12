@@ -118,7 +118,19 @@ class Unchanged(unittest.TestCase):
             for k, v in run(name)["profile"].items():
                 if k.startswith("jyotish.positions."):
                     self.assertEqual(set(v), set(position["properties"]), msg=k)
-            self.assertNotIn("jyotish.frame", " ".join(run(name)["profile"]))
+
+    def test_every_reading_is_a_profile_key(self):
+        """The frame, the ecliptic latitudes, the period lists and Saturn's transits are profile keys
+        (docs/VISION.md, fifteenth statement: no tested value outside the registry)."""
+        r = run("seattle"); p = r["profile"]
+        self.assertEqual(p["jyotish.frame.mc"], r["frame"]["mc_lon"])
+        self.assertEqual(p["jyotish.frame.ecliptic_tilt"], r["frame"]["ecliptic_tilt_deg"])
+        self.assertEqual(p["jyotish.positions.Moon"]["lat"], r["ecliptic_lat"]["Moon"])
+        self.assertEqual(p["jyotish.periods.mahadasha"], r["mahadashas"])
+        self.assertEqual(p["jyotish.saturn.transits"], r["saturn_transits"])
+        self.assertEqual(p["jyotish.ayanamsa_deg"], 23.7174)
+        registered = {a["key"] for a in load(os.path.join(JY, "..", "profile", "uprofile", "registry", "axes.json"))["axes"]}
+        self.assertEqual(sorted(k for k in p if k not in registered), [])
 
     def test_old_driver_format_is_refused(self):
         with tempfile.TemporaryDirectory() as d:

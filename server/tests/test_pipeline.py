@@ -111,8 +111,11 @@ class Battery(unittest.TestCase):
         self.assertEqual(v["borderline.paibor.total"], sum(scored.values()))
         self.assertEqual(v["borderline.paibor.self_harm"], sum(scored[i] for i in (13, 17, 21, 22, 23, 24)))
         self.assertIsNotNone(v.get("borderline.coordinate"))
-        # A later session with another exam re-scores the borderline module; the PAI-BOR take is kept.
-        sid2, _, fin2 = self.run_session(["soir"])
+        # SOI-R lies below Tiferet: a session with it alone does not re-score Borderline (docs/VISION.md,
+        # seventeenth statement); a module that descends to Tiferet (QCAE) does, and the PAI-BOR take is kept.
+        _, _, fin_soir = self.run_session(["soir"])
+        self.assertNotIn("borderline", fin_soir["scored_modules"])
+        sid2, _, fin2 = self.run_session(["qcae"])
         self.assertIn("borderline", fin2["scored_modules"])
         st, ex = self.call("GET", "/api/me/export")
         self.assertEqual(ex["profile"]["modules"]["borderline"]["observation"]["observation_id"], "borderline-" + sid2)

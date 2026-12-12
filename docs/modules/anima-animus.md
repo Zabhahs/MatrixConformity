@@ -189,6 +189,14 @@ was found under that name.
 - `anima_animus.polarity.self`, `anima_animus.polarity.observer`, `anima_animus.polarity.gap`
 - `anima_animus.type.IS`, `.ES`, `.IN`, `.EN`, `.IT`, `.ET`, `.IF`, `.EF`
 - `anima_animus.type.dominant`, `.auxiliary`, `.inferior`
+- Since 2026-12-12 (docs/VISION.md, fifteenth statement; before, the take's `extra`):
+  `anima_animus.anima.stage_mean.1` … `.stage_mean.4` and `anima_animus.animus.stage_mean.1` …
+  `.stage_mean.4` (the raw 1–5 mean of each stage's items), `anima_animus.anima.face_score` and
+  `anima_animus.animus.face_score` (positive-face mean less negative-face mean, −4…4), and
+  `anima_animus.polarity.observer_scores` (each observer's polarity). The integration value and its
+  components, the routing summaries (eros, compensatory and classical figure, own gender, same-sex,
+  plural) and the type ties are made from other values of the module and are not stored (nineteenth
+  statement). Anima / Animus is no longer a Borderline feed (seventeenth statement).
 
 ## Symbols
 

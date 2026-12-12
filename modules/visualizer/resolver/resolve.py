@@ -42,6 +42,15 @@ def scorer_tables(clarity_map):
     for k in raadsr_key.KEYS:
         lo, hi, _ = raadsr_key.score_range(k)
         kr[k] = [lo, hi]
+    # the readings that left extra and the 0-1 readings each home module computes (docs/VISION.md, fifteenth
+    # and sixteenth statements), from the module that defines them, as the insights engine reads them
+    from anima_animus import scorer as aa_scorer
+    from pas import signals as pas_signals
+    from qcae import signals as qcae_signals
+    from raadsr import signals as raadsr_signals
+    for m in (pas_signals, qcae_signals, raadsr_signals, aa_scorer):
+        for k, (lo, hi, _) in m.RANGES.items():
+            kr[k] = [lo, hi]
     cp = t.setdefault("cut_points", {})
     cp.update(raadsr_key.CUT)
     return clarity_map

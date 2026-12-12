@@ -237,6 +237,20 @@ none, feeds no module; writes `aacs.*`, read by Da'at and one insight) and `abou
 the RAADS-R cover and the Anima / Animus routing). `audit.py` checks that every namespace a sefirah holds
 in `ruling.namespace_stations` has a graph node there. The counts above are those of 2026-12-10.
 
+Added 2026-12-12 (docs/VISION.md, seventeenth statement: "l agree with your three recommendations on
+tiferet"; with the sixteenth, "drop copied feeds"): Tiferet now holds an instrument with its own questions
+(the `borderline_pas` and `paibor` exams, every Borderline reading computed from those answers only) and the
+balancing coordinate, separated: the coordinate is the one place where other spheres' readings meet, and it
+reads only what descends to Tiferet (PAS by Yod, QCAE by Lamed, RAADS-R by Nun, Jyotish by Chet), each from
+its home module's key. The two rising feeds are removed: SOI-R (Netzach, path 19 Samekh: `soir.behavior`,
+`soir.desire_behavior_gap`) and Anima / Animus (Yesod, path 9 Resh: `anima_animus.projection`,
+`anima_animus.stage`). `tree.json` drops their four graph edges (71 edges to 67 among the tracked
+documents) and their path feeds (occupied paths 10 / 22 to 8 / 22; paths 9 and 19 are listed with the
+verdict "removed" under `proposals.empty_paths`); Resh keeps the descent from the relay to the gather. The
+feed values are no longer copied into `borderline.*`. In the table above, soir and anima_animus now feed
+symbols only, and borderline is fed by jyotish, pas, qcae and raadsr. `audit.py`'s verdict line is unchanged
+("complies under a named arrangement: 7, complies: 3, deviates: 10").
+
 - **No feed in or out.** Chat intake has no feed to or from any other module. Its one out-edge goes
   to the "analysis tool" (`docs/modules/intake.md:13`), which has no specification and no
   consumer (`docs/ARCHITECTURE.md:61-62`). It joins the rest of the graph only through the shared

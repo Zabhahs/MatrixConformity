@@ -103,7 +103,9 @@ class Samples(unittest.TestCase):
         c = self.case3["clarity"]
         self.assertAlmostEqual(c["total"], 0.725, delta=0.0015)
         for m, v in (("jyotish", 0.847), ("pas", 0.761), ("qcae", 0.795), ("raadsr", 0.840), ("soir", 0.813),
-                     ("anima_animus", 0.772), ("journal", 0.662), ("borderline", 0.553)):
+                     # Borderline: the formula every instrument uses since docs/VISION.md, seventeenth statement
+                     # (was C x mean source fidelity x Q = 0.553)
+                     ("anima_animus", 0.772), ("journal", 0.662), ("borderline", 0.545)):
             self.assertAlmostEqual(c[m], v, delta=0.0015, msg=m)
         self.assertEqual(c["emergence_name"], "figure")
         for z in ZONES:
@@ -387,10 +389,12 @@ class RealSkyAndArmillary(unittest.TestCase):
         want = next(r["figure_exposure_day"] for r in rows.values() if r["index"] == k)
         self.assertAlmostEqual(sc["style"]["figure_exposure"], want)
 
-    def test_observer_from_the_engine_place(self):
+    def test_observer_from_the_birth_record(self):
+        """subject.birth.* is the one store of the birth place; the engine's copy of its input is provenance
+        and does not pass the gather (docs/VISION.md, fifteenth statement)."""
         self.assertEqual(self.full["sky"]["observer"], SEATTLE)
         keys = [i["key"] for i in self.full["explain"]["sky.observer"]["inputs"]]
-        self.assertEqual(keys, ["jyotish.extra.lat", "jyotish.extra.lon", "jyotish.extra.birth_local"])
+        self.assertEqual(keys, ["subject.birth.lat", "subject.birth.lon", "subject.birth.tz"])
 
     def test_observer_from_subject_birth(self):
         sc = resolve(with_birth(sample("sample_full.json"), -33.87, 151.21, "Australia/Sydney"), validate=True)
@@ -406,9 +410,9 @@ class RealSkyAndArmillary(unittest.TestCase):
 
     def test_observer_unknown(self):
         snap = copy.deepcopy(sample("sample_full.json"))
-        for k in ("lat", "lon", "birth_local"):
-            snap["modules"]["jyotish"]["extra"].pop(k)
-        sc = resolve(snap, validate=True)
+        for k in ("lat", "lon", "tz"):
+            snap["modules"]["subject"]["values"].pop("subject.birth." + k)
+        sc = resolve(snap, validate=True)  # the Jyotish engine's own place (its extra) is not read
         self.assertIsNone(sc["sky"]["observer"])
 
     def test_armillary_null_unless_given(self):

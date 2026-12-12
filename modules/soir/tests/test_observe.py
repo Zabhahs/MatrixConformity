@@ -166,31 +166,42 @@ if __name__ == "__main__":
 
 
 class NormBlock(unittest.TestCase):
-    """extra.norm: the norm row and z per scale, from the profile values the caller passes."""
+    """The norm position is a set of soir.norm.* keys of the take (docs/VISION.md, fifteenth statement): the row's
+    group, z and the group's mean per scale; where the row was found is provenance in extra.norm_source."""
 
-    def test_norm_on_the_observation(self):
+    def test_norm_keys_on_the_take(self):
         inp = dict(load(), observed_at="2026-06-01T10:00:00Z",
                    profile_values={"subject.birth.date": "2000-01-01", "subject.sex_at_birth": "female"})
         b = observe.build(inp, rulings_path=NO_RULINGS)
-        n = b["extra"]["norm"]
-        self.assertEqual((n["row"]["sex"], n["row"]["sex_from"], n["row"]["age"]), ("female", "subject.sex_at_birth", 26))
-        self.assertEqual(set(n["z"]), {"soir.behavior", "soir.attitude", "soir.desire", "soir.global"})
-        self.assertFalse(any(k.startswith("soir.norm") for k in b["values"]))
+        v = b["values"]
+        self.assertEqual(v["soir.norm.sex"], "female")
+        self.assertEqual({k for k in v if k.startswith("soir.norm.z.")},
+                         {"soir.norm.z.behavior", "soir.norm.z.attitude", "soir.norm.z.desire", "soir.norm.z.global"})
+        self.assertEqual((b["extra"]["norm_source"]["sex_from"], b["extra"]["norm_source"]["age"]),
+                         ("subject.sex_at_birth", 26))
+        self.assertNotIn("norm", b["extra"])
+        self.assertEqual(observe.norm_block(v)["row"]["sex"], "female")
         jsonschema.validate(observe.snapshot(b), SCHEMA)
 
     def test_no_birth_date_no_norm(self):
         b = observe.build(dict(load(), profile_values={}), rulings_path=NO_RULINGS)
-        self.assertNotIn("norm", b["extra"])
-        self.assertNotIn("norm_refused", b["extra"])
+        self.assertFalse([k for k in b["values"] if k.startswith("soir.norm.")])
+        self.assertNotIn("norm_source", b["extra"])
 
     def test_a_refusal_is_kept_with_its_reason(self):
         # docs/audit/data-chain/review.md 6: the take is the one computation, so the outputs read its
         # refusal too instead of recomputing one
         inp = dict(load(), observed_at="2026-06-01T10:00:00Z", profile_values={"subject.birth.date": "2027-01-01"})
         b = observe.build(inp, rulings_path=NO_RULINGS)
-        self.assertNotIn("norm", b["extra"])
-        self.assertIn("negative", b["extra"]["norm_refused"])
+        self.assertNotIn("soir.norm.sex", b["values"])
+        self.assertIn("negative", b["values"]["soir.norm.refused"])
         jsonschema.validate(observe.snapshot(b), SCHEMA)
+
+    def test_the_take_stores_no_gap_restatement(self):
+        """Statement 19: sex area, sexual avoidance and the gap's direction are not stored."""
+        b = observe.build(load(), rulings_path=NO_RULINGS)
+        self.assertFalse({"soir.sex_area", "soir.sexual_avoidance", "soir.gap_direction"} & set(b["values"]))
+        self.assertNotIn("desire_behavior_gap", b["extra"])
 
     def test_item_counts_come_from_the_facets(self):
         from soir import scoring

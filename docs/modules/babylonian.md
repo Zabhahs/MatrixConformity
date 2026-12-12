@@ -305,3 +305,21 @@ The engine writes these under the `profile` key of its JSON output; station Chok
 | `babylonian.eclipse.jupiter_present` | its `jupiter_present` (false with no eclipse) |
 | `babylonian.visibility.*` | each planet's `visible` or `invisible` (Jupiter, Venus, Mercury, Saturn, Mars) |
 | `babylonian.omens` | the ids of the selected omens |
+| `babylonian.ayanamsa_deg` | `zodiac.ayanamsa_deg` |
+| `babylonian.reading_utc`, `babylonian.window` | `reading_utc`, `window` |
+| `babylonian.calendar.se_year`, `.intercalary`, `.day_uncertain`, `.dates` | `calendar.*` |
+| `babylonian.lunar_three.na_day`, `.kur_day`, `.prev_month_days` | `lunar_three.*` |
+| `babylonian.moon.illuminated`, `.waxing`, `.age_days` | `moon.*` |
+| `babylonian.solstice_equinox`, `babylonian.eclipses`, `babylonian.normal_stars`, `babylonian.rise_set` | the blocks of the same names |
+| `babylonian.visibility_event.*` | each planet's `{event, event_utc}` (Jupiter, Venus, Mercury, Saturn, Mars) |
+| `babylonian.frame.known`, `.ramc`, `.obliquity`, `.lat` | `frame.frame_known`, `.ramc_deg`, `.obliquity_deg`, `.lat` |
+
+Since 2026-12-12 every reading of the sky is a key (docs/VISION.md, fifteenth statement): the rows above from
+`babylonian.ayanamsa_deg` down, and each position's `lat`, `speed`, `signs` and `lon_range` as fields of
+`babylonian.positions.<Body>`. The function `profile_keys` in modules/babylonian/engine.py maps the engine
+document to keys; `extra`
+keeps only provenance (`tradition`, the `birth` input, the zodiac's mode and name, where the calendar and the
+visibility were computed). The gather reads an older take forward (`modules/descent/legacy.py`). Not stored
+(nineteenth statement: made from other values of the reading, read by nothing): the Moon's elongation, the
+watch, the Normal Star nearest the Moon, the calendar's day range and month flag, and the omens' texts (the
+ids are the reading; the texts are in `data/omens.json`).

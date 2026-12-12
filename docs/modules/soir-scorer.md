@@ -1,5 +1,15 @@
 # SOI-R scorer
 
+> **2026-12-12, readings as keys** (docs/VISION.md, fifteenth to nineteenth statements). The norm
+> position is stored as the take's `soir.norm.*` keys (`sex`, `group`, `age_outside_table`,
+> `z.<scale>`, `mean.<scale>`, and `refused` when none could be read), not as `extra.norm` /
+> `extra.norm_refused`; where the row was found (table, page, file, form, the age, the key that chose
+> the sex) and the group's SDs are `extra.norm_source`. The 0–1 gap readings (`extra.desire_behavior_gap`)
+> are no longer computed (`scoring.gap_readings` removed): SOI-R is not a Borderline feed. `extra` keeps
+> `item_codes` (the answers; the profile store files them as response rows), `missing_items`, `ranges`
+> and `norm_source`. A take stored before this is read forward by the gather (`modules/descent/legacy.py`).
+> Where this page says `extra.norm`, read the keys.
+
 Code: `modules/soir/`. Scoring rules: `docs/modules/soi-r.md`. Output format:
 `modules/visualizer/schema/profile.schema.json` (`modules.soir`).
 

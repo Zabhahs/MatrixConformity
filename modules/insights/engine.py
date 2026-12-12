@@ -37,6 +37,14 @@ def _scorer_ranges():
     from raadsr import key as raadsr_key
     out = {k: qcae_scoring.score_range(k) for k in qcae_scoring.ITEM_COUNT}
     out.update({k: raadsr_key.score_range(k) for k in raadsr_key.KEYS})
+    # the readings that were in extra, and the 0-1 readings each home module computes (docs/VISION.md,
+    # fifteenth and sixteenth statements): ranges from the module that defines them
+    from anima_animus import scorer as aa_scorer
+    from pas import signals as pas_signals
+    from qcae import signals as qcae_signals
+    from raadsr import signals as raadsr_signals
+    for m in (pas_signals, qcae_signals, raadsr_signals, aa_scorer):
+        out.update(m.RANGES)
     return out
 
 
@@ -232,25 +240,25 @@ class Context:
 
     # SOI-R against the author's norm tables (modules/soir/norms.json; docs/modules/insights.md 11.4):
     # a position, no cut-off. The position is computed once, at the SOI-R take (soir.observe ->
-    # soir.norms.reading, stored as the take's extra.norm), and reaches this engine through the gather's
-    # SOI-R measure. Nothing here recomputes the row, the age or z (docs/audit/data-chain/review.md 6).
+    # soir.norms.reading), and stored as the take's soir.norm.* keys (docs/VISION.md, fifteenth statement).
+    # Nothing here recomputes the row, the age or z (docs/audit/data-chain/review.md 6).
     SOIR_NORM_BIRTH = "subject.birth.date"
     SOIR_NORM_FACETS = ("soir.behavior", "soir.attitude", "soir.desire")
     SOIR_FACET_NAMES = {"soir.behavior": "Behavior", "soir.attitude": "Attitude", "soir.desire": "Desire"}
 
     def _soir_norm(self):
-        """The stored norm block of the SOI-R take (extra.norm, carried with the gather's measure)."""
+        """The norm block of the SOI-R take, from its soir.norm.* keys."""
+        from soir.observe import norm_block
         self._soir_scale()
-        m = self.s.module_meta("soir")
-        nr = m.get("norm")
-        if isinstance(nr, dict) and nr.get("row"):
+        nr = norm_block(self.s.values)
+        if nr:
             return nr
-        if m.get("norm_refused"):
-            raise Undefined("SOI-R norms: %s" % m["norm_refused"])
+        if self.s.values.get("soir.norm.refused"):
+            raise Undefined("SOI-R norms: %s" % self.s.values["soir.norm.refused"])
         if not self.s.has(self.SOIR_NORM_BIRTH):
             raise Missing(self.SOIR_NORM_BIRTH)
         # a birth date is given, but the SOI-R take was scored before it was: the next take reads it
-        raise Missing("soir.extra.norm")
+        raise Missing("soir.norm.z.*")
 
     def _soir_norm_sex(self):
         return self._soir_norm()["row"]["sex"]
@@ -259,7 +267,7 @@ class Context:
         """(item average - M) / SD for the subject's norm row and age group on the form taken, as stored."""
         z = (self._soir_norm().get("z") or {}).get(key)
         if z is None:
-            raise Missing("soir.extra.norm (%s)" % key)
+            raise Missing("soir.norm (%s)" % key)
         return z
 
     def f_soir_norm_frac(self, key):
@@ -267,7 +275,7 @@ class Context:
         agg, top = self._soir_scale()
         mean = (self._soir_norm().get("m") or {}).get(key)
         if mean is None:
-            raise Missing("soir.extra.norm (%s)" % key)
+            raise Missing("soir.norm (%s)" % key)
         return (mean - 1) / float(top - 1)
 
     def _soir_norm_far(self):
@@ -740,8 +748,8 @@ class Context:
 
     # -- Babylonian sky (docs/modules/babylonian.md). Names and texts come from the bab_* tables.
     def _bab_x(self, name):
-        """babylonian.extra.<name>, the engine block as the gather carries it (None when absent)."""
-        return self.s.values.get("babylonian.extra." + name)
+        """babylonian.<name>, a key of the Babylonian reading (None when absent)."""
+        return self.s.values.get("babylonian." + name)
 
     def _bab_name(self, body):
         """'Sîn (the Moon)'."""
@@ -757,7 +765,7 @@ class Context:
     def f_bab_signs(self, body):
         """Every sign the body is in over the span the birth can fall in: one, or two when uncertain."""
         p = self.get("babylonian.positions." + body)
-        signs = self._bab_x("positions.%s.signs" % body)
+        signs = p.get("signs") if isinstance(p, dict) else None
         if isinstance(p, dict) and p.get("sign_uncertain") and signs:
             return list(signs)
         return [self.f_bab_sign(body)]
@@ -823,7 +831,7 @@ class Context:
         return out + (", year %d of the Seleucid Era" % next(iter(years)) if one_year else "")
 
     def _bab_birth_eclipse(self):
-        """The engine's record of the birth-month eclipse (babylonian.extra.eclipses), or None."""
+        """The engine's record of the birth-month eclipse (babylonian.eclipses), or None."""
         kind, month = self.get("babylonian.eclipse.kind"), self.get("babylonian.month")
         for e in self._bab_x("eclipses") or []:
             if isinstance(e, dict) and e.get("kind") == kind and e.get("month") == month and \
@@ -1050,7 +1058,7 @@ def run(snap, rules=None, tables=None, thresholds=None, lexicon=None, top=None):
             window = snap.window(r["timing"]["window"]) if r.get("timing") else None
             if r.get("timing", {}).get("required") and not window:
                 skipped.append({"id": r["id"], "missing": ["timing window " + r["timing"]["window"]],
-                                "unlocked_by": ["Jyotish engine period lists (jyotish.extra.*)"]})
+                                "unlocked_by": ["Jyotish engine period lists (jyotish.periods.*)"]})
                 continue
             title = fill(r["title"], ctx, window)
             text = fill(r["says"], ctx, window)

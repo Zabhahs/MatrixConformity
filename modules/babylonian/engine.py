@@ -194,15 +194,69 @@ def chart(b, run):
         "babylonian.input_level": lvl,
         "babylonian.sun_sign": positions["Sun"]["sign"], "babylonian.moon_sign": positions["Moon"]["sign"],
         "babylonian.moon_sign_uncertain": positions["Moon"]["sign_uncertain"],
-        **{f"babylonian.positions.{n}": {k: p[k] for k in ("lon", "sign", "akkadian", "deg", "retro", "sign_uncertain")}
-           for n, p in positions.items()},
         "babylonian.month": out["calendar"]["month"], "babylonian.day": out["calendar"]["day"],
         "babylonian.eclipse.kind": pe["kind"] if pe else "none",
         "babylonian.eclipse.land": pe["land"] if pe else "none",
         "babylonian.eclipse.jupiter_present": pe["jupiter_present"] if pe else False,
         **{f"babylonian.visibility.{n}": v["status"] for n, v in vis.items()},
         "babylonian.omens": [o["id"] for o in out["omens"]]}
+    out["profile"].update(profile_keys(out))
     return out
+
+
+# Every reading of the sky is a profile key in the namespace's own names (docs/modules/babylonian.md, Profile
+# dimensions). What is left of the engine document is provenance: the birth input it ran on (subject.birth.*
+# is its one store), the zodiac's mode number and name, where the calendar and the visibility were computed,
+# and the omens' texts (data/omens.json; the reading is babylonian.omens, their ids).
+POSITION_FIELDS = ("lon", "sign", "akkadian", "deg", "retro", "sign_uncertain", "lat", "speed", "signs", "lon_range")
+# day_range and month_uncertain restate calendar.dates and are not stored (docs/VISION.md, nineteenth
+# statement); day_uncertain is kept, the insights read it.
+CALENDAR_KEYS = ("se_year", "intercalary", "day_uncertain", "dates")
+# Not stored (docs/VISION.md, nineteenth statement): values made from other values of the reading that nothing
+# downstream reads: the Moon's elongation (Moon less Sun), the watch (the reading time against the day's rise
+# and set), the Normal Star nearest the Moon, and the calendar's day range and month flag.
+MOON_KEYS = {"illuminated": "illuminated", "waxing": "waxing", "age_days": "age_days"}
+FRAME_KEYS = {"frame_known": "known", "ramc_deg": "ramc", "obliquity_deg": "obliquity", "lat": "lat"}
+VECTOR_KEYS = ("window", "solstice_equinox", "rise_set")
+LIST_KEYS = ("eclipses", "normal_stars")
+CONSUMED = ("profile", "observation", "name", "positions", "calendar", "lunar_three", "moon", "frame", "zodiac",
+            "reading_utc", "visibility", "input_level", "omens", "moon_star", "watch") + VECTOR_KEYS + LIST_KEYS
+
+
+def profile_keys(out):
+    """The readings of one engine document as profile keys (also of one stored before they were keys; the
+    descent reads such a take forward with this). The engine's own profile keys are not repeated here."""
+    p = {}
+    for n, pos in (out.get("positions") or {}).items():
+        if isinstance(pos, dict):
+            p["babylonian.positions." + n] = {f: pos[f] for f in POSITION_FIELDS if f in pos}
+    cal = out.get("calendar") or {}
+    for f in CALENDAR_KEYS:
+        if f in cal:
+            p["babylonian.calendar." + f] = cal[f]
+    for f in ("na_day", "kur_day", "prev_month_days"):
+        if (out.get("lunar_three") or {}).get(f) is not None:
+            p["babylonian.lunar_three." + f] = out["lunar_three"][f]
+    for f, name in MOON_KEYS.items():
+        if (out.get("moon") or {}).get(f) is not None:
+            p["babylonian.moon." + name] = out["moon"][f]
+    for f, name in FRAME_KEYS.items():
+        if (out.get("frame") or {}).get(f) is not None:
+            p["babylonian.frame." + name] = out["frame"][f]
+    if (out.get("zodiac") or {}).get("ayanamsa_deg") is not None:
+        p["babylonian.ayanamsa_deg"] = out["zodiac"]["ayanamsa_deg"]
+    if out.get("reading_utc"):
+        p["babylonian.reading_utc"] = out["reading_utc"]
+    for n, v in (out.get("visibility") or {}).items():
+        if isinstance(v, dict):
+            p["babylonian.visibility_event." + n] = {"event": v.get("event"), "event_utc": v.get("event_utc")}
+    for f in VECTOR_KEYS:
+        if isinstance(out.get(f), dict):
+            p["babylonian." + f] = out[f]
+    for f in LIST_KEYS:
+        if isinstance(out.get(f), list):
+            p["babylonian." + f] = out[f]
+    return p
 
 
 def moon_star(moon, stars):

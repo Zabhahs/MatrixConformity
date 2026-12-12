@@ -14,6 +14,7 @@ from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timezone
 
 from . import asof as asof_mod
+from . import legacy
 from .asof import to_date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,12 +25,8 @@ TREE = os.path.join(MODULES, "structure", "tree.json")
 MEASURE_FIELDS = ("aggregation", "form", "polarity_range", "polarity_feminine_high", "type_range", "value_range",
                   "test_form", "chart", "birth_time_uncertainty_min", "birth_time_sources", "ayanamsa", "as_of",
                   "model", "codebook_version", "lexicon_version", "coverage", "input_level")
-# Fields of a take's `extra` that are its scale's reference frame, carried with `measure` like the scale
-# fields above: the SOI-R norm position, computed once at the take (soir.observe; soir.norms.reading)
-# and read from here by the outputs, never recomputed downstream (docs/audit/data-chain/review.md 6).
-MEASURE_EXTRA = {"soir": ("norm", "norm_refused")}
-# Engine blocks the relay forwards as <namespace>.extra.* (part of their station's vessel).
-ENGINE_EXTRA = ("jyotish", "babylonian")
+# Every reading is a key (docs/VISION.md, fifteenth statement): nothing of a take's `extra` passes the gather.
+# A take stored before its readings were keys is read forward by descent.legacy.lift, at read time.
 # The Babylonian and Jyotish readings complement each other: both namespaces relay whenever both
 # are stored (implementation_plan.md D7); where only one reading can be shown, the outputs pick the
 # one with the higher fidelity (modules/visualizer/resolver/fidelity.py).
@@ -232,6 +229,8 @@ def as_of_view(snapshot, as_of=None):
         else:
             earlier = []
         vals, key_meta = _key_values(takes, main, block, want, notes)
+        vals = legacy.lift(mod, vals, block.get("extra") if main is takes[-1] else None, main["observation"])
+        earlier = [dict(t, values=legacy.lift(mod, t["values"], None, t["observation"])) for t in earlier]
         if no_take and not key_meta:
             continue
         if no_take:  # as the export: the latest key observation is main
@@ -250,10 +249,10 @@ def as_of_view(snapshot, as_of=None):
     # running period stored on the day of entry is not shown as current later.
     for mod, reader in asof_mod.READERS.items():
         b = blocks.get(mod)
-        if b and b["extra"]:
+        if b and asof_mod.has_lists(b["values"]):
             ref = asof_mod.reference_date(b["observation"], b["extra"]) or snap_as_of
             if ref != want:
-                b["values"], n = reader(b["values"], b["extra"], want)
+                b["values"], n = reader(b["values"], want)
                 view["notes"] += n
     return view
 
@@ -313,21 +312,8 @@ def _key_values(takes, main, block, want, notes):
     return vals, key_meta
 
 
-def _flatten(prefix, obj, out):
-    if isinstance(obj, dict) and obj:
-        for k, v in obj.items():
-            _flatten(prefix + "." + str(k), v, out)
-    else:
-        out[prefix] = obj
-    return out
-
-
-def _measure(obs, ns=None, extra=None):
-    m = {f: obs[f] for f in MEASURE_FIELDS if obs and obs.get(f) is not None}
-    for f in MEASURE_EXTRA.get(ns, ()):
-        if extra and extra.get(f) is not None:
-            m[f] = copy.deepcopy(extra[f])
-    return m
+def _measure(obs):
+    return {f: obs[f] for f in MEASURE_FIELDS if obs and obs.get(f) is not None}
 
 
 def _provenance_fields(tree):
@@ -345,8 +331,8 @@ def _is_surround(key, modules):
 @mclog.traced("descent.relay")
 def tiferet_relay(snapshot, daat, tree=None):
     """Forward every namespace of Keter, Da'at, Chokhmah, Binah, Chesed, Gevurah and Tiferet intact,
-    each key tagged with its station and route. The Jyotish and Babylonian engine blocks become
-    jyotish.extra.* and babylonian.extra.*.
+    each key tagged with its station and route. Every reading is a key of its namespace (the engines'
+    frame, period lists and sky detail included); nothing is relayed from a take's extra.
     No gate, no merge, no arithmetic. -> {key: Gathered}"""
     tree = tree or load_tree()
     view = as_of_view(snapshot)
@@ -362,10 +348,6 @@ def tiferet_relay(snapshot, daat, tree=None):
             g = stamp(tree, k, v, ns, km.get("observation_id", oid))
             if g:
                 out[k] = g
-        if mod in ENGINE_EXTRA and mod in relayed and b["extra"]:
-            ex = {k: v for k, v in b["extra"].items() if k != "values_outside_schema"}
-            for k, v in _flatten(mod + ".extra", ex, {}).items():
-                out[k] = stamp(tree, k, v, mod, oid)
     modules = set(view["blocks"]) | set(tree["ruling"].get("namespace_stations", {}))
     for k, v in (daat or {}).items():
         if k.split(".", 1)[0] in relayed:
@@ -431,7 +413,7 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
         st = ns_st.get(ns)
         if st is None or st in ("malkhut", "vessels"):
             continue
-        m = _measure(b["observation"], ns, b.get("extra"))
+        m = _measure(b["observation"])
         if m:
             measure[ns] = m
         if b["observation"]:

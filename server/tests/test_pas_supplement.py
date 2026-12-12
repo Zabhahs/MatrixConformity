@@ -67,10 +67,13 @@ class PasSupplement(unittest.TestCase):
             self.assertEqual(km[k]["derived_from"], "PASQ", k)
             self.assertLess(km[k]["confidence"], 0.8)
         self.assertEqual(km["pas.ei.modification"]["block"], "pasqc")
-        # the Borderline feeds read the new keys in the same session
+        # the PAS readings Borderline's coordinate reads are PAS's own keys, from the new values in the same
+        # session; nothing of them is copied into borderline.* (docs/VISION.md, sixteenth statement)
         st, ex = self.call("GET", "/api/me/export")
+        self.assertEqual(ex["profile"]["modules"]["pas"]["values"]["pas.contact_instability"], 1.0)  # 1 - stability 0
         bv = ex["profile"]["modules"]["borderline"]["values"]
-        self.assertEqual(bv["borderline.feeds.pas.contact.value"]["contact_stability"], 0.0)
+        self.assertEqual(bv["borderline.feeds.pas.contact.state"], "on")
+        self.assertFalse([k for k in bv if k.endswith(".value")])
         # the write-up and insights read the gathered keys without showing a score
         st, wu = self.call("GET", "/api/me/writeup", query={"format": "md"})
         self.assertEqual(st, 200)

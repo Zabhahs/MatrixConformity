@@ -1,5 +1,14 @@
 # Universal Profile store (modules/profile)
 
+> **2026-12-12, readings as keys** (docs/VISION.md, fifteenth statement: "should be no values outside" the
+> registry). `registry/axes.json` holds 360 axes (288 before); every reading a scorer or engine makes is a
+> registered key, and the new rows carry `meaning` (plain words, direction) and `station`. The Jyotish and
+> Babylonian ingest store the engines' readings as values through the engines' own `profile_keys`
+> (frame, period lists, Saturn's transits, sky detail; positions with their latitude and range) and keep in
+> `extra` only provenance; the period lists are values, so new Jyotish takes write no `time_window` rows
+> (older takes' rows are still joined back on export). AACS answers join QCAE and SOI-R in `RESPONSE_MAPS`.
+> A take stored before keeps its `extra` and is read forward by the gather (`modules/descent/legacy.py`).
+
 The Universal Profile is the vessels of the tree (`docs/audit/council/resolution.md`). This
 module stores the scoring from every test as dimensional data in one SQL database, and gives the
 profile snapshot (`modules/visualizer/schema/profile.schema.json`) back as of any date. The

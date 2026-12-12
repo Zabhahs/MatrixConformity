@@ -85,11 +85,13 @@ def from_wechsler(inp):
     values["pas.digit_symbol"] = r["digit_symbol"]
     values["pas.normal_level"] = round(r["nl"]["unrounded"], 1)
     values["pas.formula"] = wechsler.formula(values["pas.normal_level"], r["symbols"])
+    # The NL formula's working (ranked scores, rounded NL) and each subtest's deviation from the rounded NL are
+    # steps from the subtest scores to the symbols, made inside the module and read by nothing downstream: not
+    # stored (docs/VISION.md, nineteenth statement). extra keeps the rules applied (provenance).
     extra = {
-        "nl29": r["nl"], "deviations": r["deviations"], "chart": r["chart"],
+        "chart": r["chart"],
         "notes_applied": r["notes_applied"], "vocabulary_omitted": r["vocabulary_omitted"],
         "nl_rounding": rounding,
-        "formula_letters": wechsler.formula(values["pas.normal_level"], r["symbols"], plus=False),
         "rulings": "pas.normal_level unrounded to one decimal, deviations against the rounded NL; "
                    "pas.formula '<NL>(...)' with plus marks (docs/audit/decisions-council/rulings.json)",
     }
@@ -167,6 +169,24 @@ def from_pasq(inp, key_path=None):
         for l in ("primitive", "compensation"):
             if symbols[d].get(l):
                 values[f"pas.{d}.{l}"] = symbols[d][l]
+    # The share of answers on each dimension's first pole, and the scaled compensation count, are readings,
+    # so keys with the observation of the part they come from (docs/VISION.md, fifteenth statement). The
+    # counts in extra keep only how many items were answered (provenance).
+    for part, field, name in (("primitive", "share_first_pole", "first_pole_share"),
+                              ("basic", "scaled", "compensation_scaled")):
+        res = extra.get(part)
+        if not res:
+            continue
+        for d, c in res["counts"].items():
+            if c.get(field) is not None:
+                k = f"pas.{d}.{name}"
+                values[k] = c[field]
+                if c.get("total"):
+                    conf = round(parts[part]["confidence_base"] * c["answered"] / c["total"], 4)
+                    key_meta[k] = km(part, d, c, conf)
+        res = dict(res, counts={d: {f: v for f, v in c.items() if f not in (field, "pasf_strength")}
+                                for d, c in res["counts"].items()})
+        extra[part] = res
     fsyms = {d: {"primitive": symbols[d].get("primitive") or symbols[d].get("primitive_given"),
                  "compensation": symbols[d].get("compensation")} for d in pasq.DIMS}
     values["pas.formula"] = wechsler.formula(None, fsyms)
@@ -193,7 +213,25 @@ def score(inp, key_path=None):
         entry = from_wechsler(inp) if kind == "wechsler" else from_pasq(inp, key_path)
     if supplement.wanted(inp):
         entry = supplement.apply(entry, inp, inp.get("prior"))
+    if entry is not None:
+        add_readings(entry, inp.get("prior"))
     return entry
+
+
+def add_readings(entry, prior=None):
+    """The 0-1 PAS readings (pas.signals: contact instability, repression, episodic, regression, stress) from
+    the values the profile will show once the entry is stored. They are keys of PAS at Binah, which
+    Borderline reads as its PAS feeds (docs/VISION.md, sixteenth statement). An entry made of key
+    observations gives them the entry's observation, so they are stored with it."""
+    from . import signals, supplement
+    new = signals.readings(supplement._after(entry, prior))
+    entry["values"].update(new)
+    if entry.get("key_meta"):
+        o = entry["observation"]
+        meta = {f: o[f] for f in ("observed_at", "confidence", "retake_count", "rater", "source", "instrument",
+                                  "items_answered", "items_total") if f in o}
+        for k in new:
+            entry["key_meta"].setdefault(k, dict(meta, derived_from="pas.signals"))
 
 
 def snapshot(entry, subject_id=None, snapshot_id=None, synthetic=None):

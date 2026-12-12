@@ -2,7 +2,7 @@
 
 Each station that can re-date its own values registers a reader here. Only Jyotish has one: the
 running periods and Saturn status for another date are read from the engine's own lists
-(`jyotish.extra.*`), so values descend already dated (docs/audit/architecture-council/resolution.md
+(`jyotish.periods.*`, `jyotish.saturn.*`), so values descend already dated (docs/audit/architecture-council/resolution.md
 section 2.3, gather step 1).
 
 The resolution places this reader on the station side (`modules/jyotish`, `at(values, extra,
@@ -85,15 +85,30 @@ def period_lists(extra, as_of, values=None):
     return {"mahadasha": extra.get("mahadashas"), "antardasha": ads, "pratyantardasha": pds}
 
 
-def jyotish_at(values, extra, as_of):
-    """Jyotish values re-read for as_of from the engine's period lists.
+LIST_KEYS = {"mahadashas": "jyotish.periods.mahadasha", "antardashas_in_current_md": "jyotish.periods.antardasha",
+             "pratyantardashas_in_current_ad": "jyotish.periods.pratyantardasha",
+             "saturn_transits": "jyotish.saturn.transits", "sade_sati_cycles": "jyotish.saturn.sade_sati_cycles"}
 
-    values: the jyotish.* keys; extra: the engine block (modules.jyotish.extra).
+
+def engine_lists(values):
+    """The engine's lists under its own field names, from the jyotish.periods.* and jyotish.saturn.* keys."""
+    return {f: values.get(k) for f, k in LIST_KEYS.items()}
+
+
+def has_lists(values):
+    return any(values.get(k) for k in LIST_KEYS.values())
+
+
+def jyotish_at(values, as_of):
+    """Jyotish values re-read for as_of from the engine's period lists (the jyotish.periods.* and
+    jyotish.saturn.* keys of the same take).
+
     The antardasha and pratyantardasha lists cover only the periods current on the engine's as-of; for a
     date outside them the sub-periods are laid out from the mahadasha (and antardasha) holding the date.
     Returns (new values, notes). Values the lists do not cover are left as they are."""
     d = to_date(as_of)
     out, notes = dict(values), []
+    extra = engine_lists(values)
     lists = period_lists(extra, d, values)
     for kind, rows in lists.items():
         _, r = containing(rows, d)
@@ -116,5 +131,5 @@ def jyotish_at(values, extra, as_of):
     return out, notes
 
 
-# namespace -> reader(values, extra, as_of) -> (values, notes)
+# namespace -> reader(values, as_of) -> (values, notes)
 READERS = {"jyotish": jyotish_at}

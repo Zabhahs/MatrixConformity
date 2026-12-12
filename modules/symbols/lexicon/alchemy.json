@@ -949,7 +949,7 @@
     },
     "bindings": [
       {
-        "dimension": "borderline.feeds.pas.regression.value",
+        "dimension": "pas.regression",
         "condition": "high",
         "status": "proposed",
         "basis": "Edinger's solutio is regression, the return of the dissolved state; the PAS return of the Primitive under stress is read as it."
@@ -4977,12 +4977,6 @@
         "condition": "large",
         "status": "proposed",
         "basis": "The anima/animus module reads the self-observer polarity gap as projection, the concept Jung found in alchemy."
-      },
-      {
-        "dimension": "borderline.feeds.anima_animus.projection.value",
-        "condition": "high",
-        "status": "proposed",
-        "basis": "The borderline feed of projection onto partners (idealisation and devaluation) is read as the projection Jung found in alchemy."
       },
       {
         "dimension": "borderline.dsm.2",

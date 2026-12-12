@@ -72,17 +72,20 @@ class Demographics(unittest.TestCase):
                    ex["profile"]["modules"]["consistency"]["values"]["consistency.asked_once"]}
         self.assertIn(("raadsr", "cover.gender"), derived)
         self.assertIn(("raadsr", "cover.age"), derived)
-        # SOI-R: the norm row from the identity, stored on the observation
-        norm = ex["profile"]["modules"]["soir"]["extra"]["norm"]
-        self.assertEqual((norm["row"]["sex"], norm["row"]["sex_from"]), ("female", "subject.gender_identity"))
-        self.assertNotIn("soir.norm", " ".join(ex["profile"]["modules"]["soir"]["values"]))
+        # SOI-R: the norm row from the identity, stored as keys of the take (docs/VISION.md, fifteenth
+        # statement); which key chose the row is provenance
+        soir = ex["profile"]["modules"]["soir"]
+        self.assertEqual(soir["values"]["soir.norm.sex"], "female")
+        self.assertEqual(soir["extra"]["norm_source"]["sex_from"], "subject.gender_identity")
+        self.assertNotIn("norm", soir["extra"])
 
     def test_norm_row_from_sex_at_birth(self):
         self.birth()
         self.call("PUT", "/api/me/demographics", {"sex_at_birth": "male", "gender_identity": "non-binary"})
         self.run_session(["soir"])
-        norm = self.export()["profile"]["modules"]["soir"]["extra"]["norm"]
-        self.assertEqual((norm["row"]["sex"], norm["row"]["sex_from"]), ("male", "subject.sex_at_birth"))
+        soir = self.export()["profile"]["modules"]["soir"]
+        self.assertEqual((soir["values"]["soir.norm.sex"], soir["extra"]["norm_source"]["sex_from"]),
+                         ("male", "subject.sex_at_birth"))
 
     def test_in_session_answer_is_scored_forward_only(self):
         """Without "About you", the routing form asks in the session; the answer feeds that session's scoring

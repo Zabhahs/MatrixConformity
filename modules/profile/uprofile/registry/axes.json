@@ -545,6 +545,156 @@
    "source": "docs/modules/jyotish.md, Profile dimensions; modules/jyotish/jyotish.py"
   },
   {
+   "key": "jyotish.frame.ramc",
+   "type": "number",
+   "min": 0,
+   "max": 360,
+   "unit": "degrees (right ascension of the meridian)",
+   "aggregation": "engine: driver angle RAMC at the birth instant and place",
+   "retest": "sources",
+   "status": "sourced",
+   "source": "modules/jyotish/jyotish.py frame() (was extra.frame.ramc_deg); docs/modules/jyotish.md, Frame",
+   "meaning": "Where the sky's meridian stood at birth, as an angle along the equator. It turns the whole birth sky.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.frame.mc",
+   "type": "number",
+   "min": 0,
+   "max": 360,
+   "unit": "sidereal ecliptic longitude, degrees",
+   "aggregation": "engine: driver angle MC at the birth instant and place",
+   "retest": "sources",
+   "status": "sourced",
+   "source": "modules/jyotish/jyotish.py frame() (was extra.frame.mc_lon)",
+   "meaning": "The point of the zodiac at the top of the sky (the midheaven) at birth.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.frame.obliquity",
+   "type": "number",
+   "min": 22,
+   "max": 25,
+   "unit": "degrees",
+   "aggregation": "engine: driver angle, true obliquity of the ecliptic on the birth date",
+   "retest": "sources",
+   "status": "sourced",
+   "source": "modules/jyotish/jyotish.py frame() (was extra.frame.obliquity_deg)",
+   "meaning": "The tilt of the Sun's path against the equator on the birth date.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.frame.asc_azimuth",
+   "type": "number",
+   "min": 0,
+   "max": 360,
+   "unit": "compass degrees (0 north, 90 east)",
+   "aggregation": "engine: horizon azimuth of the Asc for the birth sky (frame())",
+   "retest": "sources",
+   "status": "sourced",
+   "source": "modules/jyotish/jyotish.py frame() (was extra.frame.asc_azimuth_deg); read by the skybox (sky.frame.asc_azimuth)",
+   "meaning": "The compass direction in which the rising sign came up at birth.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.frame.ecliptic_tilt",
+   "type": "number",
+   "min": 0,
+   "max": 180,
+   "unit": "degrees above the horizon",
+   "aggregation": "engine: altitude of the nonagesimal, measured over the zenith (frame())",
+   "retest": "sources",
+   "status": "sourced",
+   "source": "modules/jyotish/jyotish.py frame() (was extra.frame.ecliptic_tilt_deg); read by the skybox (sky.frame.culmination_alt)",
+   "meaning": "How steeply the zodiac stood in the birth sky: low means it lay flat along the horizon, high means it rose upright.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.ayanamsa_deg",
+   "type": "number",
+   "min": 20,
+   "max": 30,
+   "unit": "degrees (Lahiri)",
+   "aggregation": "engine: Lahiri ayanamsa on the birth date",
+   "retest": "sources",
+   "status": "sourced",
+   "source": "modules/jyotish/jyotish.py (was extra.ayanamsa_deg)",
+   "meaning": "How far the sidereal zodiac stood from the tropical one on the birth date.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.periods.mahadasha",
+   "type": "list",
+   "unit": "[{lord, start, end}] dates",
+   "aggregation": "engine: Vimshottari mahadashas from the birth, laid out from the Moon's nakshatra, until the as-of date is covered",
+   "retest": "none",
+   "status": "sourced",
+   "window": "mahadasha",
+   "source": "modules/jyotish/jyotish.py (was extra.mahadashas); read by the gather's as-of reader (descent/asof.py), the insights' timing windows and the skybox",
+   "meaning": "The person's major planetary periods with their dates, in order.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.periods.antardasha",
+   "type": "list",
+   "unit": "[{lord, start, end}] dates",
+   "aggregation": "engine: the nine antardashas of the mahadasha running on the engine's as-of date",
+   "retest": "none",
+   "status": "sourced",
+   "window": "antardasha",
+   "source": "modules/jyotish/jyotish.py (was extra.antardashas_in_current_md)",
+   "meaning": "The sub-periods of the current major period, with their dates.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.periods.pratyantardasha",
+   "type": "list",
+   "unit": "[{lord, start, end}] dates",
+   "aggregation": "engine: the nine pratyantardashas of the antardasha running on the engine's as-of date",
+   "retest": "none",
+   "status": "sourced",
+   "window": "pratyantardasha",
+   "source": "modules/jyotish/jyotish.py (was extra.pratyantardashas_in_current_ad)",
+   "meaning": "The smaller periods within the current sub-period, with their dates.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.pratyantardasha_window",
+   "type": "list",
+   "unit": "[start, end] dates",
+   "aggregation": "engine: start and end of the pratyantardasha running on the engine's as-of date",
+   "retest": "none",
+   "status": "sourced",
+   "window": "pratyantardasha",
+   "source": "modules/jyotish/jyotish.py (was extra.current.pratyantardasha_window); read by the skybox (sky.dasha.pd_blend) and the insights' timing windows",
+   "meaning": "When the person's current smallest period began and when it ends.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.saturn.transits",
+   "type": "list",
+   "unit": "[{phase, start, end}] dates",
+   "aggregation": "engine: Saturn's stays in the signs 12th, 1st, 2nd, 4th and 8th from the natal Moon, scanned 90 years from birth",
+   "retest": "none",
+   "status": "sourced",
+   "window": "saturn_transit",
+   "source": "modules/jyotish/jyotish.py (was extra.saturn_transits); read by the as-of reader, the insights, the skybox and motion",
+   "meaning": "When Saturn passes through the signs around the person's natal Moon (Sade Sati and dhaiya phases), with dates.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "jyotish.saturn.sade_sati_cycles",
+   "type": "list",
+   "unit": "[{start, end}] dates",
+   "aggregation": "engine: Sade Sati phases joined into cycles (gaps under 400 days closed)",
+   "retest": "none",
+   "status": "sourced",
+   "window": "sade_sati_cycle",
+   "source": "modules/jyotish/jyotish.py (was extra.sade_sati_cycles); read by the insights' timing windows (sade_sati_cycle, next_sade_sati)",
+   "meaning": "The person's whole Sade Sati periods, about seven and a half years each, with dates.",
+   "station": "chokhmah"
+  },
+  {
    "key": "babylonian.input_level",
    "type": "categorical",
    "levels": [
@@ -838,6 +988,311 @@
    "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
   },
   {
+   "key": "babylonian.ayanamsa_deg",
+   "type": "number",
+   "min": 20,
+   "max": 30,
+   "unit": "degrees (Babylonian sidereal, Britton 2010, SE mode 38)",
+   "aggregation": "engine: ayanamsa on the reading date",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.zodiac.ayanamsa_deg); read by the skybox (rules 44, 52)",
+   "meaning": "How far the Babylonian zodiac stood from the tropical one on the birth date.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.reading_utc",
+   "type": "text",
+   "unit": "UTC instant",
+   "aggregation": "engine: the instant the sky was read for (the birth, or local noon without a time)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.reading_utc); read by the skybox (star seed)",
+   "meaning": "The moment the Babylonian sky was read for.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.window",
+   "type": "vector",
+   "unit": "{start_utc, end_utc}",
+   "aggregation": "engine: the span the birth can fall in, from what is known of its time and place",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.window)",
+   "meaning": "The stretch of time the birth may have fallen in; one instant when the time and place are known.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.calendar.se_year",
+   "type": "integer",
+   "unit": "year of the Seleucid Era",
+   "aggregation": "engine: reconstructed Babylonian calendar",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py (was extra.calendar.se_year); read by the insights (bab_date)",
+   "meaning": "The year of the birth in the Babylonian count of years.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.calendar.intercalary",
+   "type": "boolean",
+   "unit": "true / false",
+   "aggregation": "engine: the birth month is a repeated (intercalary) month",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py (was extra.calendar.intercalary); read by the insights (bab_month, bab_eclipse)",
+   "meaning": "Whether the birth fell in a leap month the Babylonian calendar added to keep step with the seasons.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.calendar.day_uncertain",
+   "type": "boolean",
+   "unit": "true / false",
+   "aggregation": "engine: the window covers more than one Babylonian day",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py (was extra.calendar.day_uncertain); read by the insights (bab_date)",
+   "meaning": "Whether the Babylonian day of birth cannot be told from what is known of the birth time.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.calendar.dates",
+   "type": "list",
+   "unit": "[{month, month_index, intercalary, day, se_year}]",
+   "aggregation": "engine: every Babylonian day the window covers",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py (was extra.calendar.dates); read by the insights (bab_date)",
+   "meaning": "The Babylonian date or dates the birth can fall on.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.lunar_three.na_day",
+   "type": "integer",
+   "unit": "day of the month",
+   "aggregation": "engine: the day of the month's NA (moonset after sunrise near full moon)",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py, babcal.lunar_three (was extra.lunar_three)",
+   "meaning": "The day of the birth month on which the Moon first set after sunrise, one of the Lunar Three the horoscopes record.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.lunar_three.kur_day",
+   "type": "integer",
+   "unit": "day of the month",
+   "aggregation": "engine: the day of the month's KUR (last visible crescent)",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py, babcal.lunar_three (was extra.lunar_three)",
+   "meaning": "The day of the birth month on which the old Moon was last seen before sunrise.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.lunar_three.prev_month_days",
+   "type": "integer",
+   "min": 29,
+   "max": 30,
+   "unit": "days",
+   "aggregation": "engine: length of the month before the birth month",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py, babcal.lunar_three (was extra.lunar_three)",
+   "meaning": "Whether the month before the birth month had 29 or 30 days.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.moon.illuminated",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "lit fraction",
+   "aggregation": "engine: the Moon's illuminated fraction at the reading time",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.moon.illuminated); read by the skybox (sky.moon.illumination)",
+   "meaning": "How much of the Moon was lit at birth: 0 new, 1 full.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.moon.waxing",
+   "type": "boolean",
+   "unit": "true / false",
+   "aggregation": "engine: Moon-Sun elongation under 180 degrees",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.moon.waxing); read by the skybox (sky.moon.waxing)",
+   "meaning": "Whether the Moon was growing (true) or shrinking at birth.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.moon.age_days",
+   "type": "number",
+   "min": 0,
+   "max": 30,
+   "unit": "days since the last conjunction",
+   "aggregation": "engine: reading time less the last new moon",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.moon.age_days)",
+   "meaning": "How many days old the Moon was at birth.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.solstice_equinox",
+   "type": "vector",
+   "unit": "{kind, utc, month, intercalary, day}",
+   "aggregation": "engine: the solstice or equinox nearest the reading, dated in the Babylonian calendar",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.solstice_equinox)",
+   "meaning": "The solstice or equinox nearest the birth and when it fell.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.eclipses",
+   "type": "list",
+   "unit": "[{kind, type, utc, month, intercalary, day, land, jupiter_present, visible_babylon, visible_at_place, magnitude}]",
+   "aggregation": "engine: eclipses within a month of the reading",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.eclipses); read by the insights (bab_eclipse)",
+   "meaning": "The eclipses around the birth, with their kind, date and where they were seen.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.normal_stars",
+   "type": "list",
+   "unit": "[{id, name, gloss, lon, lat, mag}]",
+   "aggregation": "engine: the Normal Stars' positions at the reading (Swiss Ephemeris fixed stars)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.normal_stars)",
+   "meaning": "Where the Babylonian reference stars stood in the birth sky.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.rise_set",
+   "type": "vector",
+   "unit": "{sun_rise, sun_set, moon_rise, moon_set} UTC instants",
+   "aggregation": "engine: Sun and Moon rise and set on the local civil day of birth (with a place)",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.rise_set)",
+   "meaning": "When the Sun and Moon rose and set on the birth day at the birth place.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.visibility_event.Jupiter",
+   "type": "vector",
+   "unit": "{event, event_utc}",
+   "aggregation": "engine: the heliacal event nearest the reading, within the event window",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py (was extra.visibility.Jupiter)",
+   "meaning": "Whether Jupiter was near its first or last appearance in the sky at birth, and when.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.visibility_event.Venus",
+   "type": "vector",
+   "unit": "{event, event_utc}",
+   "aggregation": "engine: the heliacal event nearest the reading, within the event window",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py (was extra.visibility.Venus)",
+   "meaning": "Whether Venus was near its first or last appearance in the sky at birth, and when.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.visibility_event.Mercury",
+   "type": "vector",
+   "unit": "{event, event_utc}",
+   "aggregation": "engine: the heliacal event nearest the reading, within the event window",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py (was extra.visibility.Mercury)",
+   "meaning": "Whether Mercury was near its first or last appearance in the sky at birth, and when.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.visibility_event.Saturn",
+   "type": "vector",
+   "unit": "{event, event_utc}",
+   "aggregation": "engine: the heliacal event nearest the reading, within the event window",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py (was extra.visibility.Saturn)",
+   "meaning": "Whether Saturn was near its first or last appearance in the sky at birth, and when.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.visibility_event.Mars",
+   "type": "vector",
+   "unit": "{event, event_utc}",
+   "aggregation": "engine: the heliacal event nearest the reading, within the event window",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/babylonian/engine.py (was extra.visibility.Mars)",
+   "meaning": "Whether Mars was near its first or last appearance in the sky at birth, and when.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.frame.known",
+   "type": "categorical",
+   "levels": [
+    "full",
+    "place",
+    "date"
+   ],
+   "unit": "frame basis",
+   "aggregation": "engine: full with time and place, place with a place only, date with neither",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.frame.frame_known); read by the skybox (rules 44-46, 53)",
+   "meaning": "What the drawn horizon rests on: the true birth sky, a conventional noon at the place, or no horizon.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.frame.ramc",
+   "type": "number",
+   "min": 0,
+   "max": 360,
+   "unit": "degrees",
+   "aggregation": "engine: right ascension of the meridian at the reading, with a place",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.frame.ramc_deg); read by the skybox",
+   "meaning": "Where the sky's meridian stood at the moment the sky was read.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.frame.obliquity",
+   "type": "number",
+   "min": 22,
+   "max": 25,
+   "unit": "degrees",
+   "aggregation": "engine: obliquity of the ecliptic on the reading date",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.frame.obliquity_deg); read by the skybox",
+   "meaning": "The tilt of the Sun's path against the equator on the birth date.",
+   "station": "chokhmah"
+  },
+  {
+   "key": "babylonian.frame.lat",
+   "type": "number",
+   "min": -90,
+   "max": 90,
+   "unit": "degrees north",
+   "aggregation": "engine: the latitude the frame was computed for (the birth place's), none for a date-only reading",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/babylonian/engine.py (was extra.frame.lat); read by the skybox",
+   "meaning": "The latitude the Babylonian horizon was drawn for.",
+   "station": "chokhmah"
+  },
+  {
    "key": "pas.ei.primitive",
    "type": "ordinal",
    "levels": [
@@ -1069,6 +1524,279 @@
    "source": "modules/instruments/borderline_pas.json (draft instrument)"
   },
   {
+   "key": "pas.ei.first_pole_share",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of answered items",
+   "aggregation": "PASQ Primitive: share of the dimension's answered items choosing E",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/pasq.py score_primitive (was extra.primitive.counts.ei.share_first_pole)",
+   "meaning": "How many of the person's PASQ answers on Externalizer-Internalizer chose the Externalizer side. Higher means more Externalizer answers.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.rf.first_pole_share",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of answered items",
+   "aggregation": "PASQ Primitive: share of the dimension's answered items choosing R",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/pasq.py score_primitive (was extra.primitive.counts.rf.share_first_pole)",
+   "meaning": "How many of the person's PASQ answers on Regulated-Flexible chose the regulated side. Higher means more regulated answers.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.au.first_pole_share",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of answered items",
+   "aggregation": "PASQ Primitive: share of the dimension's answered items choosing A",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/pasq.py score_primitive (was extra.primitive.counts.au.share_first_pole)",
+   "meaning": "How many of the person's PASQ answers on Attached-Unattached chose the attached side. Higher means more attached answers.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.hl.first_pole_share",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "share of answered items",
+   "aggregation": "PASQ Primitive: share of the H-L items' answers choosing the first pole (no key reads them)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/pasq.py score_primitive (was extra.primitive.counts.hl.share_first_pole)",
+   "meaning": "How many of the person's answers on the PASQ's ten H-L items chose the first pole.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.ei.compensation_scaled",
+   "type": "number",
+   "min": 0,
+   "max": 12,
+   "unit": "compensated answers on a 12-item footing",
+   "aggregation": "PASQ Basic: 12 x compensated / answered",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/pasq.py score_basic (was extra.basic.counts.ei.scaled)",
+   "meaning": "How many of the person's PASQ Basic answers on Externalizer-Internalizer chose the compensated side, out of twelve. Higher means more compensation.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.rf.compensation_scaled",
+   "type": "number",
+   "min": 0,
+   "max": 12,
+   "unit": "compensated answers on a 12-item footing",
+   "aggregation": "PASQ Basic: 12 x compensated / answered",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/pasq.py score_basic (was extra.basic.counts.rf.scaled)",
+   "meaning": "How many of the person's PASQ Basic answers on Regulated-Flexible chose the compensated side, out of twelve.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.au.compensation_scaled",
+   "type": "number",
+   "min": 0,
+   "max": 12,
+   "unit": "compensated answers on a 12-item footing",
+   "aggregation": "PASQ Basic: 12 x compensated / answered",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/pasq.py score_basic (was extra.basic.counts.au.scaled)",
+   "meaning": "How many of the person's PASQ Basic answers on Attached-Unattached chose the compensated side, out of twelve.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.ei.modification_score",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "pasqc: (mean of the dimension's items after reversal - 1) / 4",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/supplement.py score_pasqc (was extra.supplement.pasqc.modification.ei.m)",
+   "meaning": "How far the person reports having modified their Externalizer-Internalizer pole in contact with others. Higher means more.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.rf.modification_score",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "pasqc: (mean of the dimension's items after reversal - 1) / 4",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/supplement.py score_pasqc (was extra.supplement.pasqc.modification.rf.m)",
+   "meaning": "How far the person reports having modified their Regulated-Flexible pole in contact with others. Higher means more.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.au.modification_score",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "pasqc: (mean of the dimension's items after reversal - 1) / 4",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/supplement.py score_pasqc (was extra.supplement.pasqc.modification.au.m)",
+   "meaning": "How far the person reports having modified their Attached-Unattached pole in contact with others. Higher means more.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.ei.awareness",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "pasqbs: (mean of the awareness items - 1) / 4",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/supplement.py score_pasqbs (was extra.supplement.pasqbs.state.ei.awareness)",
+   "meaning": "How aware the person is of holding back their Externalizer-Internalizer pole. Higher means more aware.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.rf.awareness",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "pasqbs: (mean of the awareness items - 1) / 4",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/supplement.py score_pasqbs (was extra.supplement.pasqbs.state.rf.awareness)",
+   "meaning": "How aware the person is of holding back their Regulated-Flexible pole. Higher means more aware.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.au.awareness",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "pasqbs: (mean of the awareness items - 1) / 4",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/supplement.py score_pasqbs (was extra.supplement.pasqbs.state.au.awareness)",
+   "meaning": "How aware the person is of holding back their Attached-Unattached pole. Higher means more aware.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.ei.defended_tension",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "pasqbs: (mean of the defended-tension items - 1) / 4",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/supplement.py score_pasqbs (was extra.supplement.pasqbs.state.ei.defended_tension)",
+   "meaning": "How much strain the person feels in holding back their Externalizer-Internalizer pole. Higher means more strain.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.rf.defended_tension",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "pasqbs: (mean of the defended-tension items - 1) / 4",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/supplement.py score_pasqbs (was extra.supplement.pasqbs.state.rf.defended_tension)",
+   "meaning": "How much strain the person feels in holding back their Regulated-Flexible pole. Higher means more strain.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.au.defended_tension",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "pasqbs: (mean of the defended-tension items - 1) / 4",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/supplement.py score_pasqbs (was extra.supplement.pasqbs.state.au.defended_tension)",
+   "meaning": "How much strain the person feels in holding back their Attached-Unattached pole. Higher means more strain.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.contact_instability",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "1 - pas.contact_stability, else the mean level strength of the three modification readings (pas/signals.py, proposed weights)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/signals.py (was Borderline's feed signal pas_contact_instability, extra.feed_signals); read by the Borderline coordinate (feeds_mean)",
+   "meaning": "How unsteady the person's contact with others is, from their PAS readings. Higher means less steady.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.repression",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "mean over dimensions of the compensation state weight, else primitive strength x compensation level (pas/signals.py)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/signals.py (was Borderline's feed signal pas_repression); read by the Borderline coordinate (feeds_mean)",
+   "meaning": "How much of the person's own pole is held under, from their PAS readings. Higher means more held under.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.episodic",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0 or 1",
+   "aggregation": "1 at digit symbol l+ or h+, else 0 (pas/signals.py)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/signals.py (was Borderline's feed signal pas_episodic); read by the Borderline coordinate (feeds_mean)",
+   "meaning": "Whether the person's Digit Symbol reading is at either extreme, which PAS reads as episodic functioning.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.regression",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "mean over dimensions of primitive strength x (1 - modification level) (pas/signals.py)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/signals.py (was the Borderline feed value borderline.feeds.pas.regression.value); read by the Borderline coordinate, forms.json (solutio), motion.py (reg) and the lexicon (solutio)",
+   "meaning": "How strongly the person's primitive pole returns unmodified, from their PAS readings. Higher means more return to the primitive.",
+   "station": "binah"
+  },
+  {
+   "key": "pas.stress",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "mean of pas.contact_instability, pas.repression, pas.episodic and pas.regression present (pas/signals.py)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/pas/signals.py (was Borderline's component pas_stress); read by the Borderline coordinate when a ruling names the pas component",
+   "meaning": "The person's PAS stress readings taken together. Higher means more strain in the PAS picture.",
+   "station": "binah"
+  },
+  {
    "key": "qcae.perspective_taking",
    "type": "integer",
    "min": 10,
@@ -1176,7 +1904,22 @@
    "aggregation": "1 - (mean of six PT-arousal items - 1) / 3",
    "retest": "numeric",
    "status": "proposed",
-   "source": "modules/instruments/borderline_pas.json (draft instrument)"
+   "source": "modules/instruments/borderline_pas.json (draft instrument); modules/qcae/scoring.py score_ptarousal (written as a value since docs/VISION.md, fifteenth statement; was extra.proposed.ptarousal)",
+   "meaning": "How well the person's perspective taking holds when they are stirred up. Higher means it holds better.",
+   "station": "chesed"
+  },
+  {
+   "key": "qcae.contagion_vs_perspective",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1",
+   "aggregation": "mean of emotion contagion on its range and perspective-taking weakness (1 - stability when read, else 1 - perspective taking on its range) (qcae/signals.py, proposed)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/qcae/signals.py (was Borderline's feed signal qcae_signature, extra.feed_signals); read by the Borderline coordinate (feeds_mean)",
+   "meaning": "How much the person catches others' feelings while their own perspective taking is weak. Higher means more of both.",
+   "station": "chesed"
   },
   {
    "key": "raadsr.social_relatedness",
@@ -1234,6 +1977,19 @@
    "source": "docs/modules/raads-r.md, Subscales"
   },
   {
+   "key": "raadsr.autistic_overlap",
+   "type": "number",
+   "min": 0,
+   "max": 1,
+   "unit": "0-1 (0.5 at the published cut)",
+   "aggregation": "mean of social relatedness and sensory-motor, each 0.5 at its cut point and linear to its maximum (raadsr/signals.py, proposed)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/raadsr/signals.py (was Borderline's feed signal autistic_overlap and the key borderline.states.autistic_overlap; docs/VISION.md, sixteenth and seventeenth statements); read by the Borderline coordinate (default formula's autistic-overlap discount)",
+   "meaning": "How far the person's social and sensory RAADS-R scores reach toward and past the published cut points. Higher means more autistic traits on those two scales.",
+   "station": "gevurah"
+  },
+  {
    "key": "soir.behavior",
    "type": "number",
    "min": 1,
@@ -1287,6 +2043,159 @@
    "retest": "numeric",
    "status": "proposed",
    "source": "docs/modules/borderline.md 7; modules/soir scorer"
+  },
+  {
+   "key": "soir.norm.sex",
+   "type": "categorical",
+   "levels": [
+    "male",
+    "female",
+    "pooled"
+   ],
+   "unit": "norm table row",
+   "aggregation": "subject.gender_identity (man, woman), else subject.sex_at_birth, else both sexes pooled (soir/norms.py row_sex)",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.row.sex); read by the insights (SOIR-NORM-POSITION)",
+   "meaning": "Which of the author's norm groups the person was compared with: men, women, or both together.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.group",
+   "type": "text",
+   "unit": "age group label of the norm table",
+   "aggregation": "the age group holding the person's age on the take's date, else the nearest group (soir/norms.py)",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.row.group); read by the insights (SOIR-NORM-POSITION)",
+   "meaning": "Which age group of the norm tables the person was compared with.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.age_outside_table",
+   "type": "boolean",
+   "unit": "true / false",
+   "aggregation": "the person's age is outside every age group, so the nearest was read",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.row.age_outside_table); read by the insights (SOIR-NORM-POSITION)",
+   "meaning": "Whether the person's age fell outside the norm tables, so the nearest age group was used.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.refused",
+   "type": "text",
+   "unit": "reason",
+   "aggregation": "why no norm position could be read for the take (for example a birth date after the take)",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/soir/observe.py (was extra.norm_refused); read by the insights (SOIR-NORM-POSITION, as the reason it does not fire)",
+   "meaning": "Why the person's SOI-R could not be placed against the norms, when it could not.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.z.behavior",
+   "type": "number",
+   "min": -5,
+   "max": 5,
+   "unit": "standard deviations from the norm group's mean (item average)",
+   "aggregation": "(item average - M) / SD for the norm row (soir/norms.py reading)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.z); read by the insights (SOIR-NORM-POSITION)",
+   "meaning": "Where the person's uncommitted sexual behaviour sits among people of their sex and age: above zero more than the group's average, below zero less.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.z.attitude",
+   "type": "number",
+   "min": -5,
+   "max": 5,
+   "unit": "standard deviations from the norm group's mean (item average)",
+   "aggregation": "(item average - M) / SD for the norm row (soir/norms.py reading)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.z); read by the insights (SOIR-NORM-POSITION)",
+   "meaning": "Where the person's attitude to sex without commitment sits among people of their sex and age: above zero more accepting than the group's average.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.z.desire",
+   "type": "number",
+   "min": -5,
+   "max": 5,
+   "unit": "standard deviations from the norm group's mean (item average)",
+   "aggregation": "(item average - M) / SD for the norm row (soir/norms.py reading)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.z); read by the insights (SOIR-NORM-POSITION)",
+   "meaning": "Where the person's desire for uncommitted sex sits among people of their sex and age: above zero more than the group's average.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.z.global",
+   "type": "number",
+   "min": -5,
+   "max": 5,
+   "unit": "standard deviations from the norm group's mean (item average)",
+   "aggregation": "(item average - M) / SD for the norm row (soir/norms.py reading)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.z)",
+   "meaning": "Where the person's sociosexual orientation as a whole sits among people of their sex and age.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.mean.behavior",
+   "type": "number",
+   "min": 1,
+   "max": 9,
+   "unit": "item average of the norm group (the form's scale)",
+   "aggregation": "the published mean M of the norm row (modules/soir/norms.json)",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.m); read by the insights (soir_norm_frac in SOIR-NORM-POSITION)",
+   "meaning": "The average Behavior score of the person's norm group.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.mean.attitude",
+   "type": "number",
+   "min": 1,
+   "max": 9,
+   "unit": "item average of the norm group (the form's scale)",
+   "aggregation": "the published mean M of the norm row (modules/soir/norms.json)",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.m); read by the insights (soir_norm_frac)",
+   "meaning": "The average Attitude score of the person's norm group.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.mean.desire",
+   "type": "number",
+   "min": 1,
+   "max": 9,
+   "unit": "item average of the norm group (the form's scale)",
+   "aggregation": "the published mean M of the norm row (modules/soir/norms.json)",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.m); read by the insights (soir_norm_frac)",
+   "meaning": "The average Desire score of the person's norm group.",
+   "station": "netzach"
+  },
+  {
+   "key": "soir.norm.mean.global",
+   "type": "number",
+   "min": 1,
+   "max": 9,
+   "unit": "item average of the norm group (the form's scale)",
+   "aggregation": "the published mean M of the norm row (modules/soir/norms.json)",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/soir/norms.py reading (was extra.norm.m)",
+   "meaning": "The average global score of the person's norm group.",
+   "station": "netzach"
   },
   {
    "key": "anima_animus.input.sex_at_birth",
@@ -1705,6 +2614,147 @@
    "retest": "numeric",
    "status": "sourced",
    "source": "docs/modules/anima-animus.md; scoring in modules/instruments/jungian.json (draft)"
+  },
+  {
+   "key": "anima_animus.anima.stage_mean.1",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "unit": "mean of 1-5 answers",
+   "aggregation": "mean of the stage's anima items (at least 2 answered)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py stage_spread raw_means (was extra.stage.anima.raw_means)",
+   "meaning": "How strongly the person recognises the first anima stage (Eve: the figure as body and need) in themselves. Higher means more.",
+   "station": "yesod"
+  },
+  {
+   "key": "anima_animus.anima.stage_mean.2",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "unit": "mean of 1-5 answers",
+   "aggregation": "mean of the stage's anima items (at least 2 answered)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py stage_spread raw_means (was extra.stage.anima.raw_means)",
+   "meaning": "How strongly the person recognises the second anima stage (Helen: the figure as beauty and romance) in themselves. Higher means more.",
+   "station": "yesod"
+  },
+  {
+   "key": "anima_animus.anima.stage_mean.3",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "unit": "mean of 1-5 answers",
+   "aggregation": "mean of the stage's anima items (at least 2 answered)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py stage_spread raw_means (was extra.stage.anima.raw_means)",
+   "meaning": "How strongly the person recognises the third anima stage (Mary: the figure as devotion) in themselves. Higher means more.",
+   "station": "yesod"
+  },
+  {
+   "key": "anima_animus.anima.stage_mean.4",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "unit": "mean of 1-5 answers",
+   "aggregation": "mean of the stage's anima items (at least 2 answered)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py stage_spread raw_means (was extra.stage.anima.raw_means)",
+   "meaning": "How strongly the person recognises the fourth anima stage (Sophia: the figure as wisdom) in themselves. Higher means more.",
+   "station": "yesod"
+  },
+  {
+   "key": "anima_animus.animus.stage_mean.1",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "unit": "mean of 1-5 answers",
+   "aggregation": "mean of the stage's animus items (at least 2 answered)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py stage_spread raw_means (was extra.stage.animus.raw_means)",
+   "meaning": "How strongly the person recognises the first animus stage (the figure as physical power) in themselves. Higher means more.",
+   "station": "yesod"
+  },
+  {
+   "key": "anima_animus.animus.stage_mean.2",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "unit": "mean of 1-5 answers",
+   "aggregation": "mean of the stage's animus items (at least 2 answered)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py stage_spread raw_means (was extra.stage.animus.raw_means)",
+   "meaning": "How strongly the person recognises the second animus stage (the figure as initiative and action) in themselves. Higher means more.",
+   "station": "yesod"
+  },
+  {
+   "key": "anima_animus.animus.stage_mean.3",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "unit": "mean of 1-5 answers",
+   "aggregation": "mean of the stage's animus items (at least 2 answered)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py stage_spread raw_means (was extra.stage.animus.raw_means)",
+   "meaning": "How strongly the person recognises the third animus stage (the figure as the word and meaning) in themselves. Higher means more.",
+   "station": "yesod"
+  },
+  {
+   "key": "anima_animus.animus.stage_mean.4",
+   "type": "number",
+   "min": 1,
+   "max": 5,
+   "unit": "mean of 1-5 answers",
+   "aggregation": "mean of the stage's animus items (at least 2 answered)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py stage_spread raw_means (was extra.stage.animus.raw_means)",
+   "meaning": "How strongly the person recognises the fourth animus stage (the figure as spiritual guide) in themselves. Higher means more.",
+   "station": "yesod"
+  },
+  {
+   "key": "anima_animus.anima.face_score",
+   "type": "number",
+   "min": -4,
+   "max": 4,
+   "unit": "difference of 1-5 means",
+   "aggregation": "mean of the positive-face items - mean of the negative-face items (anima)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py stage_spread face_score (was extra.stage.anima.face_score)",
+   "meaning": "Whether the person's anima shows its helpful face (above zero) or its harmful face (below zero), and how far.",
+   "station": "yesod"
+  },
+  {
+   "key": "anima_animus.animus.face_score",
+   "type": "number",
+   "min": -4,
+   "max": 4,
+   "unit": "difference of 1-5 means",
+   "aggregation": "mean of the positive-face items - mean of the negative-face items (animus)",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py stage_spread face_score (was extra.stage.animus.face_score)",
+   "meaning": "Whether the person's animus shows its helpful face (above zero) or its harmful face (below zero), and how far.",
+   "station": "yesod"
+  },
+  {
+   "key": "anima_animus.polarity.observer_scores",
+   "type": "list",
+   "unit": "[0-1 per observer], feminine high",
+   "aggregation": "each observer's TMF polarity: (mean of aa_pol_obs_1..6 - 1) / 6",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/anima_animus/scoring.py polarity (was extra.polarity.observer_scores)",
+   "meaning": "How masculine or feminine each person who rated the subject sees them, one value per observer.",
+   "station": "yesod"
   },
   {
    "key": "anima_animus.type.dominant",
@@ -2541,15 +3591,6 @@
    "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
   },
   {
-   "key": "borderline.states.autistic_overlap",
-   "type": "number",
-   "unit": "observation.value_range, else 0-1",
-   "aggregation": "related-state weight",
-   "retest": "numeric",
-   "status": "proposed",
-   "source": "docs/visualizer/clarity-and-scene.md 4.3 (proposed names)"
-  },
-  {
    "key": "borderline.flags.self_harm_positive",
    "type": "boolean",
    "unit": "flag",
@@ -2559,13 +3600,72 @@
    "source": "modules/borderline scorer; docs/audit/decisions-council/rulings.json (proposed) safety"
   },
   {
-   "key": "borderline.sexual_avoidance",
+   "key": "borderline.pid5bf.detachment",
    "type": "number",
    "unit": "observation.value_range, else 0-1",
-   "aggregation": "soir.desire_behavior_gap feed, behaviour below desire",
+   "aggregation": "PID-5-BF domain: mean of its items on 0-1 (the domains negative affectivity, antagonism and disinhibition are borderline.ampd.*)",
    "retest": "numeric",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
+   "status": "proposed",
+   "source": "modules/borderline/scorer.py score_pid (was extra.pid5bf_domains)",
+   "meaning": "How much the person reports withdrawing from people and from pleasure (PID-5-BF). Higher means more. Not given by the app.",
+   "station": "tiferet"
+  },
+  {
+   "key": "borderline.pid5bf.psychoticism",
+   "type": "number",
+   "unit": "observation.value_range, else 0-1",
+   "aggregation": "PID-5-BF domain: mean of its items on 0-1",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/borderline/scorer.py score_pid (was extra.pid5bf_domains)",
+   "meaning": "How much the person reports odd or unusual experiences and beliefs (PID-5-BF). Higher means more. Not given by the app.",
+   "station": "tiferet"
+  },
+  {
+   "key": "borderline.msi_bpd.count",
+   "type": "integer",
+   "min": 0,
+   "max": 10,
+   "unit": "yes answers of 10",
+   "aggregation": "MSI-BPD: number of the ten yes/no items answered yes",
+   "retest": "numeric",
+   "status": "proposed",
+   "source": "modules/borderline/scorer.py score_msi (was extra.dsm.msi_bpd)",
+   "meaning": "How many of the ten MSI-BPD screening questions the person answered yes. Higher means more borderline features reported. Not given by the app.",
+   "station": "tiferet"
+  },
+  {
+   "key": "borderline.msi_bpd.criteria",
+   "type": "object",
+   "unit": "{DSM criterion: true / false}",
+   "aggregation": "MSI-BPD: per DSM criterion, any of its items answered yes",
+   "retest": "none",
+   "status": "proposed",
+   "source": "modules/borderline/scorer.py score_msi (was extra.dsm.msi_bpd)",
+   "meaning": "Which DSM criteria the person's MSI-BPD yes answers touch. Not given by the app.",
+   "station": "tiferet"
+  },
+  {
+   "key": "borderline.itq.ptsd_met",
+   "type": "boolean",
+   "unit": "true / false",
+   "aggregation": "ITQ diagnostic algorithm: PTSD clusters and impairment met, DSO not",
+   "retest": "equal",
+   "status": "proposed",
+   "source": "modules/borderline/scorer.py score_itq (was extra.cptsd)",
+   "meaning": "Whether the person's ITQ answers meet the ICD-11 pattern for PTSD without the disturbances of self-organisation. Not given by the app.",
+   "station": "tiferet"
+  },
+  {
+   "key": "borderline.itq.cptsd_met",
+   "type": "boolean",
+   "unit": "true / false",
+   "aggregation": "ITQ diagnostic algorithm: PTSD and DSO clusters and impairment met",
+   "retest": "equal",
+   "status": "proposed",
+   "source": "modules/borderline/scorer.py score_itq (was extra.cptsd)",
+   "meaning": "Whether the person's ITQ answers meet the ICD-11 pattern for complex PTSD. Not given by the app.",
+   "station": "tiferet"
   },
   {
    "key": "borderline.feeds.pas.contact.state",
@@ -2578,15 +3678,6 @@
    "unit": "feed state",
    "aggregation": "per scoring run",
    "retest": "equal",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.pas.contact.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
    "status": "sourced",
    "source": "docs/modules/borderline.md 7"
   },
@@ -2605,15 +3696,6 @@
    "source": "docs/modules/borderline.md 7"
   },
   {
-   "key": "borderline.feeds.pas.compensation.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
    "key": "borderline.feeds.pas.digit_symbol.state",
    "type": "categorical",
    "levels": [
@@ -2624,15 +3706,6 @@
    "unit": "feed state",
    "aggregation": "per scoring run",
    "retest": "equal",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.pas.digit_symbol.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
    "status": "sourced",
    "source": "docs/modules/borderline.md 7"
   },
@@ -2651,61 +3724,6 @@
    "source": "docs/modules/borderline.md 7"
   },
   {
-   "key": "borderline.feeds.pas.regression.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.soir.behavior.state",
-   "type": "categorical",
-   "levels": [
-    "on",
-    "fixed",
-    "off"
-   ],
-   "unit": "feed state",
-   "aggregation": "per scoring run",
-   "retest": "equal",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.soir.behavior.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.soir.desire_behavior_gap.state",
-   "type": "categorical",
-   "levels": [
-    "on",
-    "fixed",
-    "off"
-   ],
-   "unit": "feed state",
-   "aggregation": "per scoring run",
-   "retest": "equal",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.soir.desire_behavior_gap.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
    "key": "borderline.feeds.raadsr.social_relatedness.state",
    "type": "categorical",
    "levels": [
@@ -2716,15 +3734,6 @@
    "unit": "feed state",
    "aggregation": "per scoring run",
    "retest": "equal",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.raadsr.social_relatedness.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
    "status": "sourced",
    "source": "docs/modules/borderline.md 7"
   },
@@ -2743,15 +3752,6 @@
    "source": "docs/modules/borderline.md 7"
   },
   {
-   "key": "borderline.feeds.raadsr.sensory_motor.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
    "key": "borderline.feeds.qcae.contagion_vs_perspective.state",
    "type": "categorical",
    "levels": [
@@ -2762,61 +3762,6 @@
    "unit": "feed state",
    "aggregation": "per scoring run",
    "retest": "equal",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.qcae.contagion_vs_perspective.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.anima_animus.projection.state",
-   "type": "categorical",
-   "levels": [
-    "on",
-    "fixed",
-    "off"
-   ],
-   "unit": "feed state",
-   "aggregation": "per scoring run",
-   "retest": "equal",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.anima_animus.projection.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.anima_animus.stage.state",
-   "type": "categorical",
-   "levels": [
-    "on",
-    "fixed",
-    "off"
-   ],
-   "unit": "feed state",
-   "aggregation": "per scoring run",
-   "retest": "equal",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.anima_animus.stage.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
    "status": "sourced",
    "source": "docs/modules/borderline.md 7"
   },
@@ -2835,15 +3780,6 @@
    "source": "docs/modules/borderline.md 7"
   },
   {
-   "key": "borderline.feeds.jyotish.dasha.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
    "key": "borderline.feeds.jyotish.sade_sati.state",
    "type": "categorical",
    "levels": [
@@ -2854,15 +3790,6 @@
    "unit": "feed state",
    "aggregation": "per scoring run",
    "retest": "equal",
-   "status": "sourced",
-   "source": "docs/modules/borderline.md 7"
-  },
-  {
-   "key": "borderline.feeds.jyotish.sade_sati.value",
-   "type": "any",
-   "unit": "the source value, the fixed value, or null",
-   "aggregation": "value the feed passed",
-   "retest": "none",
    "status": "sourced",
    "source": "docs/modules/borderline.md 7"
   },
@@ -3047,6 +3974,17 @@
    "retest": "none",
    "status": "sourced",
    "source": "docs/modules/consistency.md 5; modules/consistency/check.py"
+  },
+  {
+   "key": "consistency.comparisons",
+   "type": "list",
+   "unit": "comparison records {id, relation, level, construct, items, magnitude, threshold, flagged, weight, ...}",
+   "aggregation": "every active overlap group whose exams were answered, each with its magnitude (max - min on a 0-1 footing) and flag",
+   "retest": "none",
+   "status": "sourced",
+   "source": "modules/consistency/check.py run / combine (was extra.comparisons); read by consistency.check.combine (the subject's current consistency) and the scores above",
+   "meaning": "Every place where two of the person's answers ask about the same thing, and how far apart the answers are.",
+   "station": "daat"
   },
   {
    "key": "consistency.count",
@@ -3510,11 +4448,6 @@
     "fixed",
     "off"
    ]
-  },
-  {
-   "pattern": "borderline.feeds.*.value",
-   "type": "any",
-   "unit": "feed value"
   },
   {
    "pattern": "consistency.score.*",

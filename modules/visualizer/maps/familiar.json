@@ -48,7 +48,7 @@
   "jyotish.mahadasha",
   "jyotish.antardasha",
   "measure: jyotish.birth_time_uncertainty_min",
-  "jyotish.extra.ayanamsa_deg",
+  "jyotish.ayanamsa_deg",
   "subject.birth.date (date of birth from intake, for the Western fallback when Jyotish was not run; proposed key; route Bet, Resh, Tav)",
   "symbol.active",
   "clarity.gate.anima_animus",
@@ -81,9 +81,7 @@
   "babylonian.sun_sign",
   "babylonian.moon_sign_uncertain",
   "babylonian.positions.Moon",
-  "babylonian.positions.Sun",
-  "babylonian.extra.positions.Moon.lon_range",
-  "babylonian.extra.positions.Sun.lon_range"
+  "babylonian.positions.Sun"
  ],
  "parameters": [
   {
@@ -5591,7 +5589,7 @@
    "mesh_triangles(f)": "tables.creatures[species].triangle_budget if 1 - fantastic >= 0.1, plus tables.creatures[fantastic_form].triangle_budget if fantastic >= 0.1, plus 8 for a makara hybrid (tail fan) and 8 for the element mark; for pair and shifting modes the second creature's mesh is added.",
    "has_wings(id)": "the creature's features include 'wing'.",
    "babylonian_candidates(unit)": "The Babylonian signs overlapped by unit.lon_range, each weighted by its share of it; one entry when the range lies in one sign or is absent.",
-   "babylonian_unit(moon, sun, moon_uncertain, first_when_uncertain)": "The Babylonian Moon {kind babylonian_moon, lon, sign, sign_deg, lon_range} from moon (babylonian.positions.Moon) when moon_uncertain (babylonian.moon_sign_uncertain) is false; else sun (kind babylonian_sun). lon_range is babylonian.extra.positions.<Body>.lon_range, the span over the window the birth can fall in. With first_when_uncertain (rule 9), a unit whose own sign is uncertain over the window takes the first sign of its range (babylonian.extra.positions.<Body>.signs[0])."
+   "babylonian_unit(moon, sun, moon_uncertain, first_when_uncertain)": "The Babylonian Moon {kind babylonian_moon, lon, sign, sign_deg, lon_range} from moon (babylonian.positions.Moon) when moon_uncertain (babylonian.moon_sign_uncertain) is false; else sun (kind babylonian_sun). lon_range is the lon_range field of babylonian.positions.<Body>, the span over the window the birth can fall in. With first_when_uncertain (rule 9), a unit whose own sign is uncertain over the window takes the first sign of its range (the position's signs[0])."
   },
   "worked_example": {
    "chart": "docs/index/jyotish-and-tools.md A5: 1990-01-01 12:00 America/Los_Angeles, 47.6 N 122.3 W; Asc 354.4883 (Meena, Revati 3), Moon 314.0481 (Kumbha, Shatabhisha 3), Venus Makara 12 27 (Shravana 1, R), Jupiter Mithuna 11 22 (Ardra 2, R); as of 2026-12-10 Saturn-Mars-Saturn, Sade Sati setting.",

@@ -52,7 +52,9 @@ class TestKeyAgainstDocument(unittest.TestCase):
 
     def test_profile_dimensions(self):
         sec = self.doc.split("## Profile dimensions", 1)[1]
-        self.assertEqual(tuple(re.findall(r"`(raadsr\.[a-z_]+)`", sec)), key.KEYS)
+        # the five scales, then the 0-1 reading of the take (raadsr.signals; docs/VISION.md, sixteenth statement)
+        from raadsr import signals
+        self.assertEqual(tuple(re.findall(r"`(raadsr\.[a-z_]+)`", sec)), key.KEYS + tuple(signals.RANGES))
 
     def test_option_scores(self):
         self.assertEqual([key.SYMPTOM_SCORE[o] for o in key.OPTIONS], [3, 2, 1, 0])
@@ -101,7 +103,7 @@ class TestKeyAgainstOtherModules(unittest.TestCase):
     def test_profile_schema(self):
         s = _load(MODULES, "visualizer", "schema", "profile.schema.json")
         vals = s["properties"]["modules"]["properties"]["raadsr"]["properties"]["values"]["properties"]
-        self.assertEqual(set(vals), set(key.KEYS))
+        self.assertEqual(set(vals), set(key.KEYS) | {"raadsr.autistic_overlap"})
         for k in key.KEYS:
             self.assertEqual((vals[k]["minimum"], vals[k]["maximum"]), (0, key.MAX[k]), k)
 

@@ -179,17 +179,43 @@ class Sources(StoreCase):
     def test_jyotish_engine_output(self):
         doc = fixture("jyotish_engine_synthetic.json")
         self.ingest(doc, subject="J", observed_at="2026-12-10T00:00:00Z", uncertainty_min=15)
-        self.assertEqual(self.count("SELECT count(*) FROM time_window"), 9 + 9 + 9 + 4 + 4)
+        # the period lists are profile values (docs/VISION.md, fifteenth statement), no longer window rows
+        self.assertEqual(self.count("SELECT count(*) FROM time_window"), 0)
         snap, report = export.export(self.conn, "J", "2026-12-10")
         self.assertEqual(report["schema_errors"], [])
         jy = snap["modules"]["jyotish"]
-        self.assertEqual(jy["values"], doc["profile"])
-        for k in ("mahadashas", "antardashas_in_current_md", "pratyantardashas_in_current_ad", "saturn_transits",
-                  "sade_sati_cycles", "current", "birth_local"):
-            self.assertEqual(jy["extra"][k], doc[k], k)
+        for k, v in doc["profile"].items():
+            self.assertEqual(jy["values"][k], v, k)
+        for f, k in (("mahadashas", "jyotish.periods.mahadasha"), ("antardashas_in_current_md", "jyotish.periods.antardasha"),
+                     ("pratyantardashas_in_current_ad", "jyotish.periods.pratyantardasha"),
+                     ("saturn_transits", "jyotish.saturn.transits"), ("sade_sati_cycles", "jyotish.saturn.sade_sati_cycles")):
+            self.assertEqual(jy["values"][k], doc[f], k)
+            self.assertNotIn(f, jy["extra"])
+        self.assertEqual(jy["values"]["jyotish.pratyantardasha_window"], doc["current"]["pratyantardasha_window"])
+        self.assertEqual(jy["extra"]["birth_local"], doc["birth_local"])  # the input it ran on: provenance
+        self.assertNotIn("current", jy["extra"])
         self.assertNotIn("name", jy["extra"])
         self.assertEqual(jy["observation"]["confidence"], 0.925)
         self.assertEqual(jy["observation"]["as_of"], "2026-12-10")
+
+    def test_jyotish_take_stored_with_window_rows_still_exports(self):
+        """Read-forward of the store: a Jyotish take ingested before the lists were keys kept them as window rows
+        and its extra; the export joins them back into extra, and the gather lifts them to keys."""
+        from uprofile import ingest as ing
+        doc = fixture("jyotish_engine_synthetic.json")
+        extra = {k: v for k, v in doc.items() if k not in ("profile", "positions", "lagna", "moon_sign",
+                                                            "janma_nakshatra", "name")}
+        rest, windows = ing.split_windows(extra)
+        self.assertEqual(len(windows), 9 + 9 + 9 + 4 + 4)
+        self.assertEqual(ing.join_windows(rest, windows)["mahadashas"], doc["mahadashas"])
+        sys.path.insert(0, MODULES)
+        try:
+            from descent.legacy import lift
+        finally:
+            sys.path.remove(MODULES)
+        v = lift("jyotish", dict(doc["profile"]), ing.join_windows(rest, windows))
+        self.assertEqual(v["jyotish.periods.mahadasha"], doc["mahadashas"])
+        self.assertEqual(v["jyotish.saturn.transits"], doc["saturn_transits"])
 
     def test_jyotish_positions_kept_as_values(self):
         """Points of the engine's positions table that its profile block lacks are kept as profile values."""
@@ -267,6 +293,20 @@ class Sources(StoreCase):
         self.assertEqual(stored["responses"], {"$responses": "QCAE"})
         snap, _ = export.export(self.conn, "Q", "2026-12-10")
         self.assertEqual(snap["modules"]["qcae"]["extra"], doc["extra"])
+
+    def test_aacs_answers_are_response_rows_not_a_second_copy(self):
+        """The AACS answers are filed as response rows like the QCAE and SOI-R answers, so the store does not
+        hold them twice (docs/VISION.md, fifteenth statement); the export puts them back."""
+        doc = {"observation": {"observation_id": "a1", "instrument": "AACS", "observed_at": "2026-12-01T10:00:00Z",
+                               "confidence": 1.0, "retake_count": 0},
+               "values": {"aacs.continuum": 0.55},
+               "extra": {"form": "self", "responses": {str(i): 5 + (i % 2) for i in range(1, 7)}, "missing_items": []}}
+        self.ingest(doc, subject="A")
+        self.assertEqual(self.count("SELECT count(*) FROM response"), 6)
+        stored = json.loads(self.conn.execute("SELECT extra FROM observation").fetchone()[0])
+        self.assertEqual(stored["responses"], {"$responses": "AACS"})
+        snap, _ = export.export(self.conn, "A", "2026-12-10")
+        self.assertEqual(snap["modules"]["aacs"]["extra"], doc["extra"])
 
     def test_key_outside_schema_moves_to_extra(self):
         self.ingest({"observation": {"instrument": "x", "observed_at": "2026-12-01", "confidence": 0.8, "retake_count": 0},

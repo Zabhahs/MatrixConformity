@@ -22,6 +22,9 @@ from .runner import load_decisions, now_iso
 
 WECHSLER_FORMS = {"WAIS": "WAIS", "WAIS-R": "WAIS-R", "WB": "Wechsler-Bellevue", "WB/G": "WB/G"}
 BORDERLINE_BLOCKS = ("dcs", "icd11bp", "bollas")
+# The modules whose readings descend to Tiferet and feed the Borderline coordinate (modules/borderline/feeds.py):
+# a new take of one of them re-scores an existing Borderline take; SOI-R and Anima / Animus do not.
+BORDERLINE_SOURCES = ("pas", "qcae", "raadsr", "jyotish")
 # subject.birth.<key> -> the birth record's field
 BIRTH_KEY_FIELDS = {"subject.birth." + k: f for k, f in (
     ("date", "date"), ("time", "time"), ("time_uncertainty_min", "time_uncertainty_min"), ("place", "place_name"),
@@ -142,7 +145,7 @@ def score_raadsr(check_result, at):
 
 def score_soir(filled, at, profile_values=None):
     """profile_values: the profile's current values (subject.* keys), read for the norm position that the
-    observation carries in extra.norm."""
+    take carries as its soir.norm.* keys."""
     from soir import observe
     return observe.build({"responses": {i: (a["answer"] if isinstance(a, dict) else a) for i, a in filled["soir"].items()},
                           "observed_at": at, "source": "in_app", "profile_values": profile_values or {}})
@@ -297,8 +300,8 @@ def score_borderline(ans, snapshot, at, earlier=None):
     mod = scorer.score(inp, snapshot, observed_at=at)
     ex = mod.get("extra") or {}
     # Keys the profile schema does not admit yet stay in extra; the store's registry has them, so
-    # they are stored as values (docs/modules/borderline-scorer.md 6-7).
-    for k, v in list((ex.get("flags") or {}).items()) + list((ex.get("keys_outside_schema") or {}).items()):
+    # they are stored as values (docs/modules/borderline-scorer.md 6-7). The flag is a value already.
+    for k, v in list((ex.get("keys_outside_schema") or {}).items()):
         if v is not None:
             mod["values"].setdefault(k, v)
     return mod
@@ -405,9 +408,12 @@ class Pipeline:
             if entries:
                 scored.append(module)
         bl_taken = "borderline_pas" in ans or "paibor" in ans
+        # Re-scored only when a module that descends to Tiferet changed (docs/VISION.md, seventeenth statement):
+        # never because of SOI-R or Anima / Animus, which lie below it.
+        descended = [m for m in scored if m in BORDERLINE_SOURCES]
         if self.store.stored(subject, "borderline", "borderline-%s" % sid):
             scored.append("borderline")
-        elif bl_taken or (self.cfg.borderline_auto and scored and self._has(subject, "borderline")):
+        elif bl_taken or (self.cfg.borderline_auto and descended and self._has(subject, "borderline")):
             try:
                 snap = self.store.snapshot(subject, None, strict=False) or {"as_of": at[:10], "modules": {}}
                 mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at, earlier)

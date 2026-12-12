@@ -43,18 +43,13 @@ WINDOW_LISTS = {
     "saturn_transits": ("saturn_transit", "phase"),
     "sade_sati_cycles": ("sade_sati_cycle", None),
 }
-JYOTISH_VALUE_FIELDS = ("profile", "positions", "lagna", "moon_sign", "janma_nakshatra", "name")
-POSITION_FIELDS = ("lon", "sign_pos", "nakshatra", "pada", "retro")
-# The Babylonian engine (implementation_plan.md 4.2-4.3): fields kept out of extra, position fields
-# of a babylonian.positions.<Body> value, and confidence by input level when the engine gives none (D3, ruled by
-# the Babylonian council: docs/audit/babylonian-council/resolution.md 2.4).
-BABYLONIAN_VALUE_FIELDS = ("profile", "observation", "name")
-BABYLONIAN_POSITION_FIELDS = ("lon", "sign", "akkadian", "deg", "retro", "sign_uncertain")
+# The Babylonian engine (implementation_plan.md 4.2-4.3): confidence by input level when the engine gives none
+# (D3, ruled by the Babylonian council: docs/audit/babylonian-council/resolution.md 2.4).
 BABYLONIAN_CONFIDENCE = {"date": 0.40, "date_place": 0.45, "full": 0.55}
 BABYLONIAN_ITEMS = {"date": 1, "date_place": 2, "full": 3}
 # Item answers that scorers put in extra as flat {item: answer} maps: module -> extra fields.
 # The first field's items are filed under the instrument, the others under "<instrument>:<field>".
-RESPONSE_MAPS = {"qcae": ("responses", "ptarousal_responses"), "soir": ("item_codes",)}
+RESPONSE_MAPS = {"qcae": ("responses", "ptarousal_responses"), "soir": ("item_codes",), "aacs": ("responses",)}
 RESPONSES_MARK = "$responses"
 
 
@@ -317,14 +312,13 @@ class Ingestor:
         if doc.get("ayanamsa"):
             obs["ayanamsa"] = doc["ayanamsa"]
         obs = {k: v for k, v in obs.items() if v is not None}
-        extra = {k: v for k, v in doc.items() if k not in JYOTISH_VALUE_FIELDS}
-        values = dict(doc["profile"])
-        # Every engine position is a profile value (jyotish.positions.<point>, schema $defs/position),
-        # also when an engine's profile block names only some of them: the visualizer's metals and
-        # sky read Mars through Saturn and the nodes through the gather.
-        for point, p in (doc.get("positions") or {}).items():
-            if isinstance(p, dict) and "jyotish.positions." + point not in values:
-                values["jyotish.positions." + point] = {f: p[f] for f in POSITION_FIELDS if f in p}
+        # Every reading of the chart is a profile value (the engine's profile_keys: positions with their
+        # ecliptic latitude, the frame, the period lists, Saturn's transits), also for an engine document
+        # written before its profile block named them all; extra keeps only the birth input it ran on.
+        from jyotish.jyotish import CONSUMED, profile_keys
+        values = dict(profile_keys(doc), **(doc.get("profile") or {}))
+        values.update({k: v for k, v in profile_keys(doc).items() if k.startswith("jyotish.positions.")})
+        extra = {k: v for k, v in doc.items() if k not in CONSUMED}
         return [self.store(subject_uid, "jyotish", obs, values, extra=extra)]
 
     def babylonian(self, doc, subject_uid, observed_at=None, version=None):
@@ -348,11 +342,18 @@ class Ingestor:
             if k not in obs and k not in ("observation_id", "retake_count"):
                 obs[k] = v
         obs = {k: v for k, v in obs.items() if v is not None}
-        extra = {k: v for k, v in doc.items() if k not in BABYLONIAN_VALUE_FIELDS}
+        # Every reading of the sky is a profile value (the engine's profile_keys), also for an engine document
+        # written before its profile block named them all; extra keeps the provenance (engine.CONSUMED).
+        from babylonian.engine import CONSUMED, profile_keys
         values = dict(doc.get("profile") or {})
-        for body, p in (doc.get("positions") or {}).items():
-            if isinstance(p, dict) and "babylonian.positions." + body not in values:
-                values["babylonian.positions." + body] = {f: p[f] for f in BABYLONIAN_POSITION_FIELDS if f in p}
+        values.update(profile_keys(doc))
+        extra = {k: v for k, v in doc.items() if k not in CONSUMED}
+        cal = {k: v for k, v in (doc.get("calendar") or {}).items() if k in ("day_starts", "computed_at")}
+        if cal:
+            extra["calendar"] = cal
+        zod = {k: v for k, v in (doc.get("zodiac") or {}).items() if k in ("sid_mode", "name")}
+        if zod:
+            extra["zodiac"] = zod
         return [self.store(subject_uid, "babylonian", obs, values, extra=extra)]
 
     def journal(self, doc, subject_uid=None, writer=None, observed_at=None):

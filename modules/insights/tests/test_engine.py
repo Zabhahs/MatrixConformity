@@ -298,11 +298,14 @@ class TestGathered(unittest.TestCase):
             for k, v in item["inputs"].items():
                 self.assertEqual(set(v), {"value", "route"}, (item["id"], k))
 
-    def test_jyotish_extra_read_from_values(self):
+    def test_jyotish_lists_read_as_keys(self):
+        """The engine's period lists are keys (docs/VISION.md, fifteenth statement); the fixture stores them
+        in the older extra form, read forward by the gather."""
         s = profile.load(CROSS)
-        self.assertTrue(s.has("jyotish.extra.*"))
+        self.assertTrue(s.has("jyotish.periods.*"))
+        self.assertFalse(s.has("jyotish.extra.*"))
         self.assertFalse(hasattr(s, "extra"))
-        self.assertEqual(s.route("jyotish.extra.mahadashas"), [14, 9, 10])
+        self.assertEqual(s.route("jyotish.periods.mahadasha"), [14, 9, 10])
 
     def test_scale_fields_from_measure_metadata_from_provenance(self):
         s = profile.load(SAMPLE_FULL)

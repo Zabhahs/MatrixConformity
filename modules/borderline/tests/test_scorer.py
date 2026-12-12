@@ -29,6 +29,13 @@ def run(answers=None, snapshot=None, overrides=None, rulings_path=NONE, **kw):
                         overrides, rulings_path=rulings_path, **kw)
 
 
+def comps(answers=None, snapshot=None, overrides=None, rulings_path=NONE, **kw):
+    """The coordinate's components (computed, not stored: docs/VISION.md, nineteenth statement)."""
+    return scorer.components(answers if answers is not None else load(ANSWERS),
+                             snapshot if snapshot is not None else load(SAMPLE_FULL),
+                             overrides, rulings_path=rulings_path, **kw)
+
+
 def allkeys(mod):
     return dict(mod["values"], **mod["extra"]["keys_outside_schema"])
 
@@ -46,7 +53,7 @@ class TestBlocks(unittest.TestCase):
         self.assertAlmostEqual(v["borderline.dsm.1"], (3 + 4) / 8)
         self.assertAlmostEqual(v["borderline.dsm.7"], (4 + 3) / 8)
         self.assertEqual(v["borderline.dsm.5"], 0.0)
-        # >= 0.5: criteria 1, 2, 6, 7 (dsm.4 = 0.5 is also counted without the SOI-R feed)
+        # >= 0.5: criteria 1, 2, 4, 6, 7 (dsm.4 = 0.5, the person's own answers)
         self.assertEqual(v["borderline.dsm.count"], 5)
 
     def test_one_item_answered(self):
@@ -54,14 +61,16 @@ class TestBlocks(unittest.TestCase):
         self.assertAlmostEqual(v["borderline.dsm.3"], 0.5)
         self.assertNotIn("borderline.dsm.2", v)
 
-    def test_soir_feed_blends_into_criterion_4(self):
-        on = run()["values"]["borderline.dsm.4"]
-        off = run(overrides={"soir.behavior": "off", "soir.desire_behavior_gap": "off"})["values"]["borderline.dsm.4"]
-        self.assertAlmostEqual(off, 0.5)
-        # sample: behaviour 3.33 below desire 4.33, so the sex area is 0 and pulls dsm.4 down
-        self.assertAlmostEqual(on, 0.8 * 0.5)
-        fixed = run(overrides={"soir.desire_behavior_gap": {"state": "fixed", "value": 4.0}})["values"]
-        self.assertAlmostEqual(fixed["borderline.dsm.4"], 0.8 * 0.5 + 0.2 * 0.5)
+    def test_criterion_4_is_what_the_person_answered(self):
+        """docs/VISION.md, seventeenth statement: no SOI-R blend; dsm.4 = (dcs.4a + dcs.4b) / 8 with or
+        without a SOI-R take (the sample's behaviour 3.33 below desire 4.33 used to pull it to 0.8 x 0.5)."""
+        with_soir = run()["values"]["borderline.dsm.4"]
+        snap = load(SAMPLE_FULL)
+        del snap["modules"]["soir"]
+        self.assertEqual(with_soir, 0.5)
+        self.assertEqual(run(snapshot=snap)["values"]["borderline.dsm.4"], 0.5)
+        with self.assertRaises(feeds.FeedError):  # SOI-R is no longer a feed
+            run(overrides={"soir.desire_behavior_gap": {"state": "fixed", "value": 4.0}})
 
     def test_bollas_reversed_items(self):
         mod = run({"items": {"bollas.1": 5, "bollas.2": 1}}, {}, rulings_path=COUNCIL)
@@ -93,11 +102,26 @@ class TestBlocks(unittest.TestCase):
         self.assertAlmostEqual(v["borderline.ampd.identity"], ((3 + 2 + 3) / 3 - 1) / 3, places=4)
         self.assertAlmostEqual(v["borderline.ampd.negative_affectivity"], (2 + 3 + 2 + 2 + 2) / 5 / 3, places=4)
 
-    def test_qcae_feed_informs_empathy_and_intimacy(self):
+    def test_ampd_empathy_and_intimacy_from_their_own_items_only(self):
+        """Seventeenth statement: the QCAE signature no longer fills or blends AMPD empathy and intimacy."""
         with_feed = run()["values"]["borderline.ampd.empathy"]
         without = run(overrides={"qcae.contagion_vs_perspective": "off"})["values"]["borderline.ampd.empathy"]
-        self.assertNotEqual(with_feed, without)
+        self.assertEqual(with_feed, without)
         self.assertAlmostEqual(without, ((2 + 2 + 1) / 3 - 1) / 3, places=4)
+        a = {k: v for k, v in load(ANSWERS).items() if k not in ("lpfs_bf", "pid5bf")}
+        v = run(a)["values"]  # the questionnaire not given: not produced, QCAE take or not
+        self.assertFalse([k for k in v if k.startswith("borderline.ampd.")])
+
+    def test_coordinate_renormalises_when_ampd_drops_out(self):
+        """With no AMPD answers the ampd component is absent and the council's weights are renormalised over
+        the components present (rulings.json borderline_coordinate, unchanged)."""
+        a = {k: v for k, v in load(ANSWERS).items() if k not in ("lpfs_bf", "pid5bf")}
+        mod, c = run(a, rulings_path=COUNCIL), comps(a, rulings_path=COUNCIL)
+        self.assertIsNone(c["ampd_mean"])
+        self.assertIn("ampd_mean", mod["extra"]["formula"]["absent"])
+        w = {"dsm_mean": 0.3, "icd11_severity": 0.1, "bollas_mean": 0.1, "feeds_mean": 0.1}
+        exp = sum(w[k] * c[k] for k in w) / sum(w.values())
+        self.assertAlmostEqual(mod["values"]["borderline.coordinate"], exp, places=3)
 
     def test_bad_input_rejected(self):
         for bad in ({"items": {"dcs.1a": 7}}, {"items": {"nope.1": 1}}, {"lpfs_bf": [1, 2]},
@@ -145,7 +169,7 @@ class TestFeatures(unittest.TestCase):
             self.assertEqual(mod["extra"]["features"]["source"][str(n)], "paibor")
         total = sum(scored.values())
         self.assertEqual(k["borderline.paibor.total"], total)
-        self.assertEqual(mod["extra"]["features"]["paibor_total"], total)
+        self.assertNotIn("paibor_total", mod["extra"]["features"])  # the key holds it once
         subs = {"affective_instability": [1, 4, 7, 10, 14, 18], "identity_problems": [2, 5, 8, 11, 15, 19],
                 "negative_relationships": [3, 6, 9, 12, 16, 20], "self_harm": [13, 17, 21, 22, 23, 24]}
         for name, idx in subs.items():
@@ -154,7 +178,7 @@ class TestFeatures(unittest.TestCase):
         self.assertEqual(mod["extra"]["features"]["centrality_group"], "high" if total >= 38 else "low")
         central = {1, 4, 5, 12, 14, 21, 23}
         want = sum((2.0 if n in central else 1.0) * scored[n] / 3 for n in scored) / (24 + len(central))
-        self.assertAlmostEqual(mod["extra"]["components"]["features_weighted_paibor"], want, places=4)
+        self.assertAlmostEqual(comps(a, {}, rulings_path=COUNCIL)["features_weighted_paibor"], want, places=4)
         self.assertIn("features_weighted_paibor", mod["extra"]["formula"]["used"])
         self.assertIn("borderline.paibor.total", mod["values"])  # the profile schema admits it
 
@@ -168,32 +192,46 @@ class TestFeatures(unittest.TestCase):
 
     def test_council_features_component_needs_paibor(self):
         mod = run(rulings_path=COUNCIL)
-        self.assertIsNone(mod["extra"]["components"]["features_weighted_paibor"])
+        self.assertIsNone(comps(rulings_path=COUNCIL)["features_weighted_paibor"])
         self.assertIn("features_weighted_paibor", mod["extra"]["formula"]["absent"])
         a = load(ANSWERS)
         a["paibor"] = {"items": [1] * 24}
         mod = run(a, rulings_path=COUNCIL)
-        self.assertAlmostEqual(mod["extra"]["components"]["features_weighted_paibor"], 1 / 3, places=4)
+        self.assertAlmostEqual(comps(a, rulings_path=COUNCIL)["features_weighted_paibor"], 1 / 3, places=4)
         self.assertEqual(mod["observation"]["confidence"], 1.0)
 
 
 class TestFeeds(unittest.TestCase):
-    def test_every_feed_recorded(self):
+    def test_every_feed_switch_recorded_and_no_value_copied(self):
+        """Sixteenth statement ("drop copied feeds"): the switches are the run's record; no feed value is
+        stored under borderline.*. Seventeenth: only the feeds that descend to Tiferet."""
         v = run()["values"]
         for fid in feeds.FEED_IDS:
             self.assertEqual(v["borderline.feeds.%s.state" % fid], "on")
-            self.assertIn("borderline.feeds.%s.value" % fid, v)
-        self.assertEqual(v["borderline.feeds.soir.desire_behavior_gap.value"], -1.0)
-        self.assertEqual(v["borderline.feeds.raadsr.social_relatedness.value"], 24)
+        self.assertFalse([k for k in v if k.endswith(".value")])
+        self.assertEqual(set(feeds.FEED_IDS), {"pas.contact", "pas.compensation", "pas.digit_symbol", "pas.regression",
+                                               "raadsr.social_relatedness", "raadsr.sensory_motor",
+                                               "qcae.contagion_vs_perspective", "jyotish.dasha", "jyotish.sade_sati"})
+        self.assertFalse([k for k in v if k.startswith(("borderline.feeds.soir.", "borderline.feeds.anima_animus."))])
 
     def test_off_and_fixed(self):
         mod = run(overrides={"pas.digit_symbol": {"state": "fixed", "value": "h+"}, "raadsr.sensory_motor": "off"})
         v = mod["values"]
         self.assertEqual(v["borderline.feeds.pas.digit_symbol.state"], "fixed")
-        self.assertEqual(v["borderline.feeds.pas.digit_symbol.value"], "h+")
-        self.assertEqual(mod["extra"]["feed_signals"]["pas_episodic"], 1.0)
+        fs, obs = feeds.resolve(load(SAMPLE_FULL), {"pas.digit_symbol": {"state": "fixed", "value": "h+"}}, {})
+        self.assertEqual(feeds.signals(fs, obs, {})["pas_episodic"], 1.0)  # PAS's own function on the fixed value
         self.assertEqual(v["borderline.feeds.raadsr.sensory_motor.state"], "off")
-        self.assertIsNone(v["borderline.feeds.raadsr.sensory_motor.value"])
+
+    def test_signal_is_the_home_key_when_its_feeds_are_on(self):
+        """Sixteenth statement: each signal is its home module's key (pas.*, raadsr.*, qcae.*), read from the
+        profile; Borderline computes it only for a fixed feed or a take stored before the key existed."""
+        snap = load(SAMPLE_FULL)
+        snap["modules"]["pas"]["values"]["pas.episodic"] = 0.25  # a value the home module wrote
+        fs, obs = feeds.resolve(snap, {}, {})
+        vals = feeds.flatten(snap)[0]
+        self.assertEqual(feeds.signals(fs, obs, {}, vals)["pas_episodic"], 0.25)
+        fs, obs = feeds.resolve(snap, {"pas.digit_symbol": {"state": "fixed", "value": "l+"}}, {})
+        self.assertEqual(feeds.signals(fs, obs, {}, vals)["pas_episodic"], 1.0)
 
     def test_switching_a_feed_changes_the_coordinate(self):
         base = run()["values"]["borderline.coordinate"]
@@ -206,18 +244,24 @@ class TestFeeds(unittest.TestCase):
         with self.assertRaises(feeds.FeedError):
             run(overrides={"pas.contact": {"state": "fixed"}})
 
-    def test_sexual_avoidance(self):
-        k = allkeys(run())
-        self.assertAlmostEqual(k["borderline.sexual_avoidance"], 1.0 / 8)
-        self.assertNotIn("borderline.sexual_avoidance", run(overrides={"soir.desire_behavior_gap": "off"})["extra"]
-                         ["keys_outside_schema"])
+    def test_moved_readings_are_not_borderline_keys(self):
+        """Seventeenth statement: sexual avoidance and the autistic overlap are not Borderline readings; no
+        feed or component is stored in extra either."""
+        mod = run()
+        k = allkeys(mod)
+        self.assertNotIn("borderline.sexual_avoidance", k)
+        self.assertNotIn("borderline.states.autistic_overlap", k)
+        for f in ("feed_signals", "components", "core_deficits", "flags", "bollas_total", "icd11_pattern", "cptsd"):
+            self.assertNotIn(f, mod["extra"], f)
 
-    def test_soir_sum_scale_from_observation(self):
+    def test_rising_modules_do_not_alter_any_reading(self):
+        """Seventeenth statement: neither SOI-R nor Anima / Animus changes any Borderline key or the coordinate."""
         snap = load(SAMPLE_FULL)
-        snap["modules"]["soir"]["observation"]["aggregation"] = "sum"
-        sig = run(snapshot=snap)["extra"]["feed_signals"]
-        self.assertEqual(sig["soir_scale"]["aggregation"], "sum")
-        self.assertAlmostEqual(sig["soir_gap"], -1.0 / 24, places=4)
+        base = run(snapshot=snap)["values"]
+        for m in ("soir", "anima_animus"):
+            s = load(SAMPLE_FULL)
+            del s["modules"][m]
+            self.assertEqual(run(snapshot=s)["values"], base, m)
 
 
 class TestFormula(unittest.TestCase):
@@ -233,7 +277,7 @@ class TestFormula(unittest.TestCase):
         self.assertEqual(f["source"], "ruling")
         self.assertEqual(f["used"], ["dsm_mean", "ampd_mean", "icd11_severity", "bollas_mean", "feeds_mean"])
         self.assertAlmostEqual(mod["observation"]["confidence"], 0.8)
-        c = mod["extra"]["components"]
+        c = comps(rulings_path=COUNCIL)
         exp = (0.3 * c["dsm_mean"] + 0.2 * c["ampd_mean"] + 0.1 * c["icd11_severity"] + 0.1 * c["bollas_mean"]
                + 0.1 * c["feeds_mean"]) / 0.8
         self.assertAlmostEqual(mod["values"]["borderline.coordinate"], exp, places=3)
@@ -245,10 +289,11 @@ class TestFormula(unittest.TestCase):
         mod = run(formula_path=p)
         self.assertEqual(mod["observation"]["value_range"], [0, 100])
         self.assertAlmostEqual(mod["values"]["borderline.coordinate"],
-                               100 * min(1, 2 * mod["extra"]["components"]["dsm_mean"]), places=2)
+                               100 * min(1, 2 * comps(formula_path=p)["dsm_mean"]), places=2)
         # every 0-1 value is mapped onto the declared range
         self.assertAlmostEqual(mod["values"]["borderline.dsm.1"], 87.5)
-        self.assertEqual(mod["values"]["borderline.dsm.count"], 4)  # counts stay counts
+        # counts stay counts; 5 since dsm.4 is the person's own answers (0.5, no SOI-R blend; seventeenth statement)
+        self.assertEqual(mod["values"]["borderline.dsm.count"], 5)
 
     def test_expression_missing_component(self):
         spec = formula.validate({"kind": "expression", "expression": "dsm_mean + get('nothing', 0)"})
@@ -270,7 +315,7 @@ class TestFormula(unittest.TestCase):
                                                         "terms": [{"component": "bollas_mean", "weight": 1}]}},
             {"id": "key renames", "borderline.states.anxiety": "borderline.states.anxious"}]})
         mod = run(rulings_path=p)
-        self.assertEqual(mod["values"]["borderline.coordinate"], mod["extra"]["components"]["bollas_mean"])
+        self.assertEqual(mod["values"]["borderline.coordinate"], comps(rulings_path=p)["bollas_mean"])
         self.assertIn("borderline.states.anxious", mod["values"])
         self.assertNotIn("borderline.states.anxiety", mod["values"])
 
@@ -285,9 +330,14 @@ class TestKeys(unittest.TestCase):
     def test_default_names_from_clarity_43(self):
         v = run()["values"]
         for k in ("borderline.icd11.borderline_pattern", "borderline.cptsd.affect_regulation",
-                  "borderline.cptsd.relationship_difficulty", "borderline.bollas.fullness_and_emptiness",
-                  "borderline.states.autistic_overlap"):
+                  "borderline.cptsd.relationship_difficulty", "borderline.bollas.fullness_and_emptiness"):
             self.assertIn(k, v)
+        self.assertNotIn("borderline.states.autistic_overlap", v)  # raadsr.autistic_overlap (seventeenth statement)
+
+    def test_a_ruling_naming_a_moved_key_is_reported(self):
+        mod = run(rulings_path=COUNCIL)
+        self.assertEqual(mod["extra"]["key_members"]["moved_home"],
+                         {"borderline.states.autistic_overlap": "raadsr.autistic_overlap"})
 
     def test_council_members(self):
         mod = run(rulings_path=COUNCIL)
@@ -305,20 +355,20 @@ class TestFlag(unittest.TestCase):
     KEY = "borderline.flags.self_harm_positive"
 
     def test_flag(self):
-        self.assertFalse(run()["extra"]["flags"][self.KEY])
+        self.assertFalse(run()["values"][self.KEY])
         a = load(ANSWERS)
         a["items"]["dcs.5b"] = 1
         mod = run(a)
-        self.assertTrue(mod["extra"]["flags"][self.KEY])
-        self.assertTrue(allkeys(mod)[self.KEY])
-        self.assertIsNone(run({"items": {"dcs.1a": 1}}, {})["extra"]["flags"][self.KEY])
+        self.assertTrue(mod["values"][self.KEY])
+        self.assertNotIn("flags", mod["extra"])  # the key holds it once (fifteenth statement)
+        self.assertNotIn(self.KEY, run({"items": {"dcs.1a": 1}}, {})["values"])  # not answered: no value
 
     def test_threshold_from_ruling(self):
         p = tmpjson({"safety": {"items": ["dcs.5a", "dcs.5b"], "parameters": {"safety.self_harm.threshold": 3}}})
         a = load(ANSWERS)
         a["items"]["dcs.5a"] = 2
-        self.assertFalse(run(a, rulings_path=p)["extra"]["flags"][self.KEY])
-        self.assertTrue(run(a)["extra"]["flags"][self.KEY])
+        self.assertFalse(run(a, rulings_path=p)["values"][self.KEY])
+        self.assertTrue(run(a)["values"][self.KEY])
         self.assertEqual(run(a, rulings_path=COUNCIL)["extra"]["flag_rules"]["self_harm_positive"]["basis"], "ruling")
 
 
@@ -345,11 +395,12 @@ class TestSchemaAndCli(unittest.TestCase):
         out, err = io.StringIO(), io.StringIO()
         with redirect_stdout(out), redirect_stderr(err):
             rc = cli.main(["score", "--answers", ANSWERS, "--profile", SAMPLE_FULL, "--rulings", NONE,
-                           "--feed", "pas.contact=off", "--feed", "soir.behavior=fixed:5", "--validate"])
+                           "--feed", "pas.contact=off", "--feed", "raadsr.sensory_motor=fixed:20", "--validate"])
         self.assertEqual(rc, 0)
         mod = json.loads(out.getvalue())
         self.assertEqual(mod["values"]["borderline.feeds.pas.contact.state"], "off")
-        self.assertEqual(mod["values"]["borderline.feeds.soir.behavior.value"], 5)
+        self.assertEqual(mod["values"]["borderline.feeds.raadsr.sensory_motor.state"], "fixed")
+        self.assertNotIn("borderline.feeds.raadsr.sensory_motor.value", mod["values"])
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
             bad = tmpjson({"items": {"dcs.1a": 9}})
             self.assertEqual(cli.main(["score", "--answers", bad, "--rulings", NONE]), 2)

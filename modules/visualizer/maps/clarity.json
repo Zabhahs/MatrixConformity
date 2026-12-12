@@ -1095,12 +1095,14 @@
       "when": "true",
       "set": {
         "clarity.components.borderline.coverage": "coverage('borderline')",
+        "clarity.components.borderline.retakes": "retakes('borderline')",
+        "clarity.components.borderline.consistency": "consistency('borderline')",
         "clarity.components.borderline.confidence": "confidence('borderline')",
         "clarity.borderline": "fidelity('borderline')",
         "clarity.gate.borderline": "coverage('borderline') > 0"
       },
       "status": "proposed",
-      "basis": "Borderline has no instrument (docs/modules/borderline.md): its fidelity is its feed coverage x the mean fidelity of the feeds' source modules x its confidence. Timing feeds alone (Jyotish) do not open the gate."
+      "basis": "Borderline is an instrument with its own questions (the borderline_pas and paibor exams; docs/VISION.md, seventeenth statement): coverage = its items answered / items total, and fidelity the formula every instrument uses. It no longer follows the share of feeds that are on, nor the mean fidelity of the feeds' source modules: the clarity rule has one fidelity per module, and the coordinate's sources keep their own."
     },
     {
       "when": "true",
@@ -1520,60 +1522,6 @@
           "anima_animus.type.IF",
           "anima_animus.type.EF"
         ]
-      }
-    },
-    "borderline_feeds": {
-      "pas.contact": {
-        "source": "pas",
-        "timing": false
-      },
-      "pas.compensation": {
-        "source": "pas",
-        "timing": false
-      },
-      "pas.digit_symbol": {
-        "source": "pas",
-        "timing": false
-      },
-      "pas.regression": {
-        "source": "pas",
-        "timing": false
-      },
-      "soir.behavior": {
-        "source": "soir",
-        "timing": false
-      },
-      "soir.desire_behavior_gap": {
-        "source": "soir",
-        "timing": false
-      },
-      "raadsr.social_relatedness": {
-        "source": "raadsr",
-        "timing": false
-      },
-      "raadsr.sensory_motor": {
-        "source": "raadsr",
-        "timing": false
-      },
-      "qcae.contagion_vs_perspective": {
-        "source": "qcae",
-        "timing": false
-      },
-      "anima_animus.projection": {
-        "source": "anima_animus",
-        "timing": false
-      },
-      "anima_animus.stage": {
-        "source": "anima_animus",
-        "timing": false
-      },
-      "jyotish.dasha": {
-        "source": "jyotish",
-        "timing": true
-      },
-      "jyotish.sade_sati": {
-        "source": "jyotish",
-        "timing": true
       }
     },
     "cross_checks": [

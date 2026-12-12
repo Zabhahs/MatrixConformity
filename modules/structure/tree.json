@@ -762,10 +762,8 @@
         "n": 25,
         "letter": "Samekh"
       },
-      "feed": [
-        "anima_animus -> borderline: feed anima_animus.projection (docs/modules/borderline.md:173)",
-        "anima_animus -> borderline: feed anima_animus.stage (docs/modules/borderline.md:174)"
-      ],
+      "feed": null,
+      "removed_feed": "anima_animus -> borderline (feeds anima_animus.projection and anima_animus.stage) removed 2026-12-12: a feed rising from Yesod to Tiferet against the descent (docs/VISION.md, seventeenth statement); what Anima / Animus says beside Borderline is said by the insights after the gather",
       "proposed_feed": "DESCENT: Tiferet relay -> Yesod gather: borderline.* and every upper namespace intact (jyotish, pas, qcae, raadsr, subject, consistency, clarity)"
     },
     {
@@ -1121,10 +1119,8 @@
         "n": 24,
         "letter": "Nun"
       },
-      "feed": [
-        "soir -> borderline: feed soir.behavior (docs/modules/borderline.md:168)",
-        "soir -> borderline: feed soir.desire_behavior_gap (docs/modules/borderline.md:169)"
-      ],
+      "feed": null,
+      "removed_feed": "soir -> borderline (feeds soir.behavior and soir.desire_behavior_gap) removed 2026-12-12: a feed rising from Netzach to Tiferet against the descent (docs/VISION.md, seventeenth statement); what SOI-R says beside Borderline is said by the insights after the gather",
       "proposed_feed": null
     },
     {
@@ -1601,24 +1597,6 @@
         "gd_path": 17
       },
       {
-        "from": "soir",
-        "to": "borderline",
-        "value": "feed soir.behavior",
-        "declared_at": "docs/modules/borderline.md:168",
-        "feed_id": "soir.behavior",
-        "path": 19,
-        "gd_path": 24
-      },
-      {
-        "from": "soir",
-        "to": "borderline",
-        "value": "feed soir.desire_behavior_gap",
-        "declared_at": "docs/modules/borderline.md:169",
-        "feed_id": "soir.desire_behavior_gap",
-        "path": 19,
-        "gd_path": 24
-      },
-      {
         "from": "raadsr",
         "to": "borderline",
         "value": "feed raadsr.social_relatedness",
@@ -1644,24 +1622,6 @@
         "feed_id": "qcae.contagion_vs_perspective",
         "path": 17,
         "gd_path": 20
-      },
-      {
-        "from": "anima_animus",
-        "to": "borderline",
-        "value": "feed anima_animus.projection",
-        "declared_at": "docs/modules/borderline.md:173",
-        "feed_id": "anima_animus.projection",
-        "path": 9,
-        "gd_path": 25
-      },
-      {
-        "from": "anima_animus",
-        "to": "borderline",
-        "value": "feed anima_animus.stage",
-        "declared_at": "docs/modules/borderline.md:174",
-        "feed_id": "anima_animus.stage",
-        "path": 9,
-        "gd_path": 25
       },
       {
         "from": "jyotish",
@@ -2469,7 +2429,7 @@
       {
         "from": "about_you",
         "to": "soir",
-        "value": "subject.gender_identity, subject.sex_at_birth, subject.birth.date: the norm row and the age at the take (extra.norm, computed once there)",
+        "value": "subject.gender_identity, subject.sex_at_birth, subject.birth.date: the norm row and the age at the take (the soir.norm.* keys, computed once there)",
         "declared_at": "modules/soir/norms.py reading; modules/soir/observe.py; docs/modules/soi-r.md, Norms",
         "added": "2026-12-12, docs/audit/data-chain/review.md 6, 13",
         "path": "off-path",
@@ -3096,12 +3056,9 @@
           "present": true,
           "class_by_geometry": "simple (diagonal)"
         },
-        "feed": [
-          "soir -> borderline: feed soir.behavior (docs/modules/borderline.md:168)",
-          "soir -> borderline: feed soir.desire_behavior_gap (docs/modules/borderline.md:169)"
-        ],
+        "feed": null,
         "proposed_feed": null,
-        "basis": "Kircher / Golden Dawn tree: path 24 joins tiferet and netzach. Present on the Ari tree as simple (diagonal). Occupied by an existing feed."
+        "basis": "Kircher / Golden Dawn tree: path 24 joins tiferet and netzach. Present on the Ari tree as simple (diagonal). The SOI-R feed that occupied it rose to Tiferet and was removed (docs/VISION.md, seventeenth statement)."
       },
       {
         "n": 25,
@@ -3129,12 +3086,9 @@
           "present": true,
           "class_by_geometry": "double (vertical)"
         },
-        "feed": [
-          "anima_animus -> borderline: feed anima_animus.projection (docs/modules/borderline.md:173)",
-          "anima_animus -> borderline: feed anima_animus.stage (docs/modules/borderline.md:174)"
-        ],
+        "feed": null,
         "proposed_feed": null,
-        "basis": "Kircher / Golden Dawn tree: path 25 joins tiferet and yesod. Present on the Ari tree as double (vertical). Occupied by an existing feed."
+        "basis": "Kircher / Golden Dawn tree: path 25 joins tiferet and yesod. Present on the Ari tree as double (vertical). The Anima / Animus feeds that occupied it rose to Tiferet and were removed (docs/VISION.md, seventeenth statement)."
       },
       {
         "n": 26,
@@ -4132,7 +4086,7 @@
         "GATES: applies clarity.gate.<module> once; a closed vessel contributes no key (listed under gather.closed)",
         "ROUTE: records on each key its station, route (path numbers ending in 10) and letters, from ruling.routes and ruling.namespace_stations",
         "MEASURE: carries each module's scale fields (aggregation, form, polarity_range, polarity_feminine_high, type_range, value_range, test_form, chart, birth_time_uncertainty_min, birth_time_sources, ayanamsa, as_of, input_level) with its values",
-        "EXTRA: renames the Jyotish engine block to jyotish.extra.* and the Babylonian engine block to babylonian.extra.* (part of Chokhmah's vessel)",
+        "NO EXTRA: every reading is a registered key of its namespace (the engines' frame, period lists and sky detail included); nothing of a take's extra passes; a take stored before its readings were keys is read forward at read time (descent/legacy.py; docs/VISION.md, fifteenth statement)",
         "BOTH CHARTS: jyotish.* and babylonian.* are both gathered when both are stored; the two readings complement each other (implementation_plan.md D7), and where only one can be shown the output takes the one with the higher fidelity (Da'at)",
         "LETTERS: symbol.active travels with the route of the station of each binding's key (via.key)",
         "REFUSE: a namespace with no station, and any Malkhut namespace (insights.*, scene) offered as a source, is a load error listed under gather.unresolved"
@@ -4175,7 +4129,7 @@
         "basis": "Etz Chaim 1:2 seg. 5 (the thin line 'passes and descends from circle to circle until the end of all of them, and through this line extends the light needed for each one'); Pardes 7:1 channel counts (Keter has only Chokhmah, Binah and Tiferet)"
       },
       "empty_paths": {
-        "question": "Adopt or reject the proposed feeds for the 12 empty paths (council resolution 7.4)",
+        "question": "Adopt or reject the proposed feeds for the 12 empty paths (council resolution 7.4); paths 9 and 19 emptied on the owner's ruling of 2026-12-12 (docs/VISION.md, seventeenth statement)",
         "rule": "adopt a feed only when a module document defines the computation that uses it; an empty channel is not a defect (Pardes 7:1: channels multiply as specific faces turn toward each other)",
         "verdicts": [
           {
@@ -4228,6 +4182,13 @@
             "why": "the analysis yields intake.evidence.raadsr.language; the agreement is read at Da'at"
           },
           {
+            "n": 9,
+            "letter": "Resh",
+            "feed": "Anima / Animus -> Borderline (projection, stage)",
+            "verdict": "removed (owner, 2026-12-12)",
+            "why": "the feed rose from Yesod to Tiferet against the descent (docs/VISION.md, seventeenth statement); Resh keeps the descent from the Tiferet relay to the Yesod gather, and what Anima / Animus says beside Borderline is said by the insights after the gather"
+          },
+          {
             "n": 13,
             "letter": "Zayin",
             "feed": "Jyotish timing -> RAADS-R retakes",
@@ -4240,6 +4201,13 @@
             "feed": "PAS Primitive -> QCAE context",
             "verdict": "defer",
             "why": "no computation defined in qcae.md"
+          },
+          {
+            "n": 19,
+            "letter": "Samekh",
+            "feed": "SOI-R -> Borderline (behaviour, desire-behaviour gap)",
+            "verdict": "removed (owner, 2026-12-12)",
+            "why": "the feed rose from Netzach to Tiferet against the descent (docs/VISION.md, seventeenth statement); what SOI-R says beside Borderline is said by the insights after the gather"
           },
           {
             "n": 20,

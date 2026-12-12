@@ -1,5 +1,11 @@
 # Consistency: overlapping questions across exams
 
+> **2026-12-12** (docs/VISION.md, fifteenth statement): every comparison of a check (magnitude, flag,
+> weight) is the key `consistency.comparisons`, no longer `extra.comparisons`; `combine` reads the key
+> and, for a result stored before, `extra.comparisons` (`check.comparisons_of`). `extra` keeps `skipped`
+> and `sources` (provenance) and `filled_responses` (the answers the scorers read; the RAADS-R scorer's
+> standalone CLI reads them from there).
+
 The subject answers several self-report instruments and routing forms. Some of their questions
 ask the same thing, or nearly the same thing, in different words, and sometimes in opposite
 directions. This module:
