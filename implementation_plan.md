@@ -953,6 +953,24 @@ Architecture §5. The Hod analyser, which reads the content, stays its own item 
   through the outbox; [MODIFY] `live.html`, `css/aero.css`.
 - [NEW] `server/tests/test_journal.py`.
 
+### Phase 13b: reflection (a vision module of its own) — Opus
+The owner's sixth statement (`docs/VISION.md`; ruling R10). Awaiting approval with the other later
+phases. The journaling and reflection screens are structured as guided exercises in the manner of
+DBT, CBT, ABA or ACT, chosen from the person's profile. The screens are named journaling and
+reflection and name no method, as the owner wrote.
+- [NEW] `docs/research/reflection/`: research first (Opus): which exercises of each method can be
+  done alone in writing, their published sources, and a proposed table from profile keys and insight
+  ids to exercises. Exercise wording comes from the sources or from the owner; none is invented. The
+  table is the owner's to approve (decision J-R1).
+- [NEW] `modules/reflection/` (`exercises.json`, `select.py`, tests): the exercises as data (steps,
+  prompts, the fields a person fills), and the selection from the profile, the day's hand and the
+  open conflicting-answer prompts (phase 14).
+- [MODIFY] `server/examrunner/journal.py`, `app.py`: `GET /api/me/reflection/today`; a completed
+  exercise is stored as a journal entry with its exercise id, so the analysis and the Homunculus
+  (phases 15–16) read it with the rest of the journal.
+- [MODIFY] `ui/prototype/js/live/journal.js`, `css/aero.css`: the exercise as pages of the book.
+- [NEW] `server/tests/test_reflection.py`.
+
 ### Phase 14: conflicting answers: prompts to explain — Sonnet
 The owner's ruling (resolution §1a, 3); answers the open item in `TODO.md` §3. The consistency module
 is the source; the explanation feeds the journal and intake side.
@@ -1126,6 +1144,20 @@ The full reasoning is in the sources: `exam-flow.md` §6, `progression.md` §8, 
 - **R8 Streak bonuses** (fourth and fifth statements): a wish to one person whose profile suggests
   they would benefit, arriving as a burning comet that falls into their wishing-well and is kept to be
   read again; prayers and dreams at the shrine, read once through the incense smoke (phase 19).
+
+### Stated by the owner on 2026-12-12 (sixth statement), phases awaiting approval
+
+- **R9 After the soul reaches better clarity**, tapping the soul also reveals an insight about the
+  day and the week from the Babylonian and Jyotish charts. This extends phase 10 (a week view beside
+  the day: the running Jyotish periods and the Babylonian sky across the next seven days, and the
+  synchronicity rules run over that span) and phase 11b (the reading shown in the soul's rise). It
+  is the loop's content once the instruments are complete, beside retakes, the garden and the
+  journal.
+- **R10 Reflection** is a vision module of its own (phase 13b): the journaling and reflection
+  screens are structured as self-administered DBT, CBT, ABA or ACT exercises chosen from the
+  person's profile, under the name of journaling and reflection.
+- **J-R1 (open, the owner's)**: the table from profile to exercises, and the exercise texts, after
+  the research of phase 13b.
 
 ### Loop and cards
 

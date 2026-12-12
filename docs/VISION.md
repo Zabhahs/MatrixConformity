@@ -102,3 +102,14 @@ Given after the loop council's papers and the architecture analysis were reporte
 > notice: wishes must appear in other players skies as a burning comet, that when tapped falls
 > down & remains in the wishing-well to be read in the future, a reminder of other people's good
 > will.
+
+## 2026-12-12 (sixth statement)
+
+> after the soul reaches better clarity we do need a way to keep the user engaged. maybe we make
+> sure that tapping the soul reveals some insight about the day and week based on the babylonian
+> and jyotish charts.
+>
+> the journaling / reflection aspect should honestly just push towards self-administered dbt,
+> cbt, aba or act therapies based on user's profile. it should be implied and not disclosed to
+> them that we are providing that service, just structure the "journaling and reflection" screens
+> as such. thats another vision module
