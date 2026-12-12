@@ -556,3 +556,158 @@ here in words). Everything is drawn originally; no frame is traced or copied.
 `style.sky_bodies` becomes: `moon_diameter_deg` 3.0, `eye_moon_diameter_deg` 16, `eye_moon_offset_deg`
 [-14, 6] (from the real Moon, +x right, +y up), `eye_moon_colour` #a8c4e6, `eye_moon_engraving` 0.12 (contrast
 of the engraving), `day_fade` 0.6. The `earth_*` keys go. `regionAt` returns `eye_moon` in place of `earth`.
+
+---
+
+# Daily practice: test navigation and saving, phone layout, daily loop, verified birth time
+
+The third plan in this file (branch `claude/inspiring-babbage-4cqxng`). Status: **awaiting the
+owner's approval; no code changed.** Research and design, by three Opus agents, is in
+`docs/research/daily-practice/`:
+
+- `exam-flow.md`: Back / Next, save-as-you-go, resume, the phone test screen (checked against a
+  running server in headless Chromium).
+- `progression.md`: lessons, the daily set, the daily sky, verified birth time, data model and API.
+- `ux-audit.md` and `shots/`: the audit (WCAG 2.2 AA, touch, performance, platforms), 360 px
+  wireframes of every screen, tokens and components.
+
+## 0. What the owner asked for
+
+1. Back and Forward buttons in the test.
+2. A UI that works better on phones (a fuller mobile refactor comes later).
+3. Each answer saved as the user goes, so a disconnect loses nothing.
+4. Daily login: Duolingo-like progression, a few questions a day, with the Babylonian horoscope
+   and the Jyotish breakdown to consult each day.
+5. Entry of a birth-certificate-verified time, and Jyotish recalculated from it.
+
+## 1. Findings that shape the plan
+
+- Answers are already committed one by one (`runner.py:251-260`), but an answer given offline is
+  lost without a message, and a 401 or failed state request deletes the only copy of the session
+  id (`live.js:31`, `:63`, `:215`). No route lists a user's open sessions.
+- The server refuses a second answer to an item (`runner.py:233-236`); the storage allows it.
+- Going back is unsafe on the branching items (`pasqb.primd1-3`, `anima_animus.orientation`):
+  answers to items that become hidden would still be scored (`pipeline.py:149-156`).
+- Nothing is timed. The Wechsler form is entry of printed scores and must stay whole
+  (`modules/pas/wechsler.py:77-79`).
+- On phones the live app has no navigation at all below 980 px and scrolls sideways at 360 and
+  320 px; 7-point scales wrap into two columns; focus is lost after every question.
+- The instruments (about 382 items) cut into about 50 lessons at subscale ends. QCAE, SOI-R and
+  RAADS-R already score complete subscales only. PASQ must be complete before `pasqb` / `pasqbs`.
+- Consistency compares answers inside one session, so the course is one long-lived session.
+- The profile's dasha keys are frozen at the day of birth entry and go stale within weeks
+  (`descent/asof.py:40`).
+- The birth row is overwritten on each submission: no history, no source of the time.
+- Sign-in tokens last 30 days and are never renewed; no user time zone is stored.
+- Daily content with a source today: the Babylonian sky of any date; the Jyotish running periods
+  and Saturn status. No sourced text exists for transits or panchanga, and the 35 Babylonian
+  omens are birth omens.
+
+## 2. Phases and files
+
+Each phase is one commit with its tests green. Phases 1 and 2 are items 1–3 of §0 and ship first.
+Phases 3–6 are the daily model. Opus agents build in parallel on disjoint files once the contract
+of each phase (the routes in the research reports) is fixed.
+
+### Phase 1: answer changes, saving, resume (server)
+- [NEW] `server/examrunner/migrations/0003_answer_edits.sql`: revision, client time, operation id
+  and cursor columns (SQLite and PostgreSQL).
+- [MODIFY] `server/examrunner/runner.py`: `save_answer` as an idempotent upsert by session and
+  item (later `client_at` wins); answers hidden by a branch change kept but left out of scoring
+  and progress; cursor; whole-session read; open-session list; Finish refused while items remain.
+- [MODIFY] `server/examrunner/app.py`: `GET /api/exam-sessions?status=open`, whole-session `GET`,
+  `PUT …/answers/{exam}/{item}`, `POST …/answers:batch`, `PUT …/cursor`; the existing answer,
+  state and finish routes changed as in `exam-flow.md` §4.1.
+- [MODIFY] `server/examrunner/pipeline.py`: score visible answers only.
+- [NEW] `server/tests/test_exam_flow.py` (25 cases, `exam-flow.md` §5.1).
+- [MODIFY] `docs/modules/server.md` §5.
+
+### Phase 2: Back / Next and phone conformance (client)
+- [MODIFY] `ui/prototype/js/live.js`: the runner rewritten: Back / Next, the local outbox with
+  retry, resume on load, the save state ("Saved", "Saving…", "Offline · will sync"), focus to the
+  question, re-sign-in that keeps the outbox.
+- [MODIFY] `ui/prototype/live.html`: bottom tab bar under 600 px, compact rail to 959 px and on
+  landscape phones, the top bar compacted, viewport meta, the `runner` class.
+- [MODIFY] `ui/prototype/css/aero.css`: sticky practice bar with safe-area insets, `100dvh`,
+  44 px targets, scales in one row or stacked in order, hover only where the device hovers, the
+  contrast tokens (`--ink-3`, `--accent`, `--field-border`, HUD chip), nothing under 12 px.
+- [MODIFY] `ui/prototype/index.html`, `js/app.js`: the same tab bar, focus and scale fixes in the
+  static prototype.
+- [MODIFY] `ui/prototype/js/soul.js`, `modules/visualizer/renderer/renderer.js`: pause when
+  off-screen or hidden, a still under reduced motion, recovery from a lost WebGL context.
+- [MODIFY] `modules/visualizer/astrofait/armillary.html`: viewport meta, pinch zoom, on-screen
+  buttons for the letter toggles.
+- [NEW] `server/tests/browser/exam_flow.js`, `server/tests/test_exam_flow_browser.py`: the
+  headless checks (`exam-flow.md` §5.2; `ux-audit.md` §7.2 row 24), skipped without Playwright.
+- [MODIFY] `docs/ui/frutiger-aero.md`.
+
+### Phase 3: Today and the daily sky
+- [NEW] `server/examrunner/migrations/0004_daily.sql`: account time zone, daily plan, sky cache,
+  birth history and time source, push subscriptions (`progression.md` §6; numbered after 0003).
+- [MODIFY] `server/examrunner/db.py`: the new tables in the export / import bundle.
+- [NEW] `modules/babylonian/daily.py`: `sky_of_day` (the engine run for today's date).
+- [NEW] `modules/jyotish/daily.py`; [MODIFY] `modules/descent/asof.py`: running periods for any
+  date, which also fixes the stale period.
+- [NEW] `server/examrunner/sky.py`, `server/examrunner/daily.py`: the two cards, cached per user
+  per local day; "today" from the account's time zone.
+- [MODIFY] `server/examrunner/app.py`, `oidc.py`: the Today and sky routes; token renewal on use.
+- [NEW] `ui/prototype/js/live/{shell,today,sky}.js`; [MODIFY] `live.html`, `css/aero.css`: Today
+  as the landing screen, the Sky tab, the five-tab navigation (Today · Path · Sky · Soul · You).
+- [NEW] `server/tests/test_sky.py`, `test_daily.py`.
+
+### Phase 4: verified birth time
+- [MODIFY] `server/examrunner/app.py` (`put_birth`), `pipeline.py` (`birth()`), `birthtime.py`:
+  the time's source on the birth record, each submission kept in the history, the sources count
+  passed to ingest, the before / after of chart facts returned.
+- [NEW] `ui/prototype/js/live/birth.js` (split from `live.js`): "How do you know the time?", the
+  recalculation, the What changed table.
+- [NEW] `server/tests/test_birth_time.py`.
+
+### Phase 5: course, lessons, path, continuity
+- [NEW] `modules/exams/lessons.json`; [MODIFY] `modules/exams/{loader,validate}.py` and tests:
+  every subject item in exactly one lesson.
+- [NEW] `server/examrunner/course.py`; [MODIFY] `runner.py`, `pipeline.py`, `daily.py`: one
+  session per course, lessons as views onto it, the daily set (two lessons, one long-instrument
+  track and one short), an instrument scored when it completes.
+- [MODIFY] `modules/profile/uprofile/{store,export}.py`,
+  `modules/visualizer/schema/profile.schema.json`: the `provisional` observation role (decision
+  P1).
+- [NEW] `ui/prototype/js/live/{practice,controls,path,soul-sheet}.js`; [MODIFY] `css/aero.css`.
+- [NEW] `server/tests/test_course.py`.
+
+### Phase 6: install and reminders
+- [NEW] `ui/prototype/manifest.webmanifest`, `sw.js`, `icons/`; [MODIFY] `app.py` to serve them.
+- [NEW] `server/examrunner/push.py`; [MODIFY] `__main__.py`, `config.py`: an opt-in daily
+  reminder by Web Push (PyJWT and `cryptography` are already pinned), and a calendar `.ics`.
+
+### Phase 7: docs and housekeeping
+- [NEW] `docs/modules/daily.md`; [MODIFY] `docs/modules/{server,exams,jyotish,babylonian,profile}.md`,
+  `docs/ARCHITECTURE.md`, `TODO.md`; rerun `python3 -m consistency build` if doc lines move.
+
+## 3. Decisions for the owner (recommendation first)
+
+The full lists are in the reports (`exam-flow.md` §6, `progression.md` §8, `ux-audit.md` §8).
+Those that change what is built:
+
+- **P1 Partial instruments.** Complete subscales give provisional profile values, replaced when
+  the instrument is final; PASQ gives none until complete. The alternative: nothing reaches the
+  profile until an instrument is finished.
+- **P2 Answers after Finish.** Locked. The alternative, reopening, changes how the pipeline
+  stores takes.
+- **P3 Answers hidden by a branch change.** Kept, not scored, left out of the export.
+- **P4 Daily Jyotish content.** Running periods with dates and Saturn status, with the existing
+  timing insight texts; transits and panchanga as facts only, with no interpretation until a
+  sourced text is ruled in.
+- **P5 Babylonian omens on the daily card.** Not shown: they are birth omens. The card shows the
+  day's sky.
+- **P6 Continuity marker.** Week dots, not a streak counter that drops to zero. The alternative:
+  a streak with grace days.
+- **P7 Size of the daily set.** Two lessons, with "Another 5" offered after it; the person may
+  also pick any unlocked instrument.
+- **P8 Certificate time.** Ask only how the time is known; store no scan. Default precision
+  5 minutes.
+- **P9 Phone back gesture.** One history entry per question in daily sessions, so the system
+  Back goes to the previous question.
+- **P10 Guests.** Offer linking a guest account to Google or Apple, since a guest's only key is
+  a token.
+- **P11 Reminders.** Opt-in, by Web Push (on an iPhone, the installed app only) and `.ics`.
