@@ -184,3 +184,22 @@ items on the same contents:
 > If all good then push to main
 
 > they dont seem like overlaps to me. AACS is direct. they expose different surfaces
+
+## 2026-12-12 (fourteenth statement)
+
+After the data-chain fixes were merged to main:
+
+> Assign a weight to AACS that is fair to what it reveals.
+>
+> Furthermore, at each stage of data transformation, detail what the data is structured as, how it
+> is transformed, and what the output is. Especially at yesod, where many intakes arrive. This is
+> essentially hidden layers no? I need to fully understand the dimensionality.
+>
+> We also need to explicitly list every axis we are testing for, and list all dimensions measured.
+> Then we can build an internal model (such as a 3-axis scatterplot with additional keys for color
+> (hue/gradient), marker size, and marker shape...brainstorm how many axes we test for and how to
+> represent, so that we have an internal tool we can interact with and click any given data, plot
+> trends, sort by birthdate/any given demographic filter and see how the total spread looks for
+> one or many people...this is important to me as a tool, and because we can later do a weekly
+> print of that 3D scatterplot to use as the star mapping for the skybox of the app, once we get
+> enough users.
