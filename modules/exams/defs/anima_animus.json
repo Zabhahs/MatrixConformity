@@ -16,7 +16,7 @@
  "not_included": [
   {
    "instrument": "AACS (registry exam aacs)",
-   "reason": "item wordings not in the repository; the TMF block is the polarity scale drafted in its place (docs/instruments/jungian.md section 1)"
+   "reason": "the article describes the six items but does not print their wordings or the numbers on the 11 points; the TMF block is the polarity scale drafted in its place (docs/instruments/jungian.md section 1); project wordings proposed in docs/research/aacs/proposed-form.md, awaiting the owner"
   }
  ],
  "kind": "questionnaire",

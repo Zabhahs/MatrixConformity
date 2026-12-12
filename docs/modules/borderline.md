@@ -156,6 +156,15 @@ between men and women.
 
 The full PAI-BOR item wordings belong to the PAI's publisher and are not in the paper.
 
+The wordings, the 0-3 anchors, the four subscales and the reverse keys are now in the repository,
+from the codebooks of a University of Pittsburgh dataset (Pilkonis, 2018, D-Scholarship@Pitt):
+`docs/research/pai-bor/source.md`, which also records the deposit's licence and rights statement.
+Their order (serials 19400-19423) matches features 1-24 above label by label, and the six items
+the codebook reverses are the six marked RS. The codebook names the subscales Affective
+Instability, Identity Problems, Negative Relationships and Self-harm, and gives no cut-off; the 38
+above is Southward & Cheavens'. The PAI-BOR is administered as the exam `paibor`
+(`docs/modules/exams.md`) and scored by this module (`docs/modules/borderline-scorer.md`).
+
 ## 7. What the other modules feed in
 
 This mapping is the project's own first pass and is meant to be tuned.
@@ -207,7 +216,7 @@ the value used (the source module's value, the fixed value, or none), under
 
 `borderline.coordinate`, `borderline.dsm.1` … `borderline.dsm.9`, `borderline.dsm.count`,
 `borderline.ampd.*`, `borderline.icd11.*`, `borderline.cptsd.*`, `borderline.bollas.*`, `borderline.features.*`,
-`borderline.states.*`, `borderline.sexual_avoidance`, `borderline.feeds.<feed ID>.state`, `borderline.feeds.<feed ID>.value`,
+`borderline.paibor.total` and `borderline.paibor.<subscale>` (raw sums), `borderline.states.*`, `borderline.sexual_avoidance`, `borderline.feeds.<feed ID>.state`, `borderline.feeds.<feed ID>.value`,
 `borderline.flags.self_harm_positive` (true when `dcs.5a` or `dcs.5b` is answered at or above the
 threshold; raised in the analysis phase, owner decision 2026-12-10; docs/modules/borderline-scorer.md section 7)
 

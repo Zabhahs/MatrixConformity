@@ -74,7 +74,7 @@
 
   // bubble ripple on glossy controls
   document.addEventListener("pointerdown", function (e) {
-    var t = e.target.closest(".btn, .opt, .navlink, .dock a");
+    var t = e.target.closest(".btn, .opt, .navlink, .tab");
     if (!t || reducedMotion()) return;
     var r = t.getBoundingClientRect(), s = Math.max(r.width, r.height) * 1.6, sp = document.createElement("span");
     sp.className = "ripple"; sp.style.width = sp.style.height = s + "px";
@@ -157,9 +157,9 @@
     if (!document.querySelector('[data-route="' + name + '"]')) name = "welcome";
     $$(".screen").forEach(function (s) { s.classList.toggle("active", s.getAttribute("data-route") === name); });
     var navName = name === "exam" ? "exams" : name;
-    $$(".navlink, .dock a").forEach(function (a) {
+    $$(".navlink, .tab").forEach(function (a) {
       var target = a.getAttribute("href").replace("#/", "");
-      var on = target === navName || (navName === "birth" || navName === "uploads") && a.closest(".dock") && target === "welcome";
+      var on = target === navName || (navName === "birth" || navName === "uploads") && a.closest(".tabbar") && target === "welcome";
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     if (renders[name]) renders[name](parts.slice(1), !rendered[name]);
@@ -169,7 +169,9 @@
     if (name !== "soul") stopSound();
     if (parts[1] === "data" && name === "welcome") { setTimeout(function () { $("#dataUse").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" }); }, 50); }
     else window.scrollTo(0, 0);
-    var h1 = $(".screen.active h1"); if (h1 && document.activeElement && document.activeElement !== document.body) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); }
+    // every screen change puts focus on the new screen's heading and names the page in the title
+    var h1 = $(".screen.active h1");
+    if (h1) { h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true }); document.title = h1.textContent.replace(/\s+/g, " ").trim() + " · MatrixConformity"; }
   }
   window.addEventListener("hashchange", route);
 
@@ -389,25 +391,32 @@
     var o = overall();
     return '<div class="row between" style="margin-bottom:14px"><a class="btn ghost small" href="#/exams">' + icon("i-arrow-l", 16) + ' Exams</a>' +
       '<div class="glass thin pad-s" style="min-width:220px;padding:8px 14px"><div class="row between small"><span class="caption">All exams</span><b>' + o.d + " of " + o.t + "</b></div>" + tube(o.d / o.t, "thin") + "</div></div>" +
-      '<nav class="exam-dots" aria-label="Exams" style="margin-bottom:16px">' + EXAMS.map(function (x) {
+      '<div class="exam-dots" role="group" aria-label="Exams" style="margin-bottom:16px">' + EXAMS.map(function (x) {
         var s = examStatus(x);
         return '<a href="#/exam/' + x.id + '"' + (x.id === e.id ? ' aria-current="true"' : "") + '><span class="orb s ' + (ORB[x.module] || "") + '" style="--size:24px">' + icon(ICON[x.module] || "i-exam") + "</span>" + esc(x.name) + '<span class="mini" aria-hidden="true"><i style="width:' + Math.round(s.done / s.total * 100) + '%"></i></span></a>';
-      }).join("") + "</nav>";
+      }).join("") + "</div>";
   }
   function optionsHtml(it, cur) {
     var sc = it.response_scale || {}, id = sc.id, a = sc.anchors || [];
-    function o(v, text, key, sub) {
-      return '<button class="opt" role="radio" type="button" aria-checked="' + (String(cur) === String(v)) + '" data-v="' + esc(v) + '"><span class="key" aria-hidden="true">' + key + "</span><span>" + esc(text) + (sub ? '<br><span class="sub">' + esc(sub) + "</span>" : "") + "</span></button>";
+    function o(v, text, key, sub, cls, label) {
+      return '<button class="opt' + (cls ? " " + cls : "") + '" role="radio" type="button" aria-checked="' + (String(cur) === String(v)) + '" data-v="' + esc(v) + '"' + (label ? ' aria-label="' + esc(label) + '"' : "") + ">" + key + "<span>" + esc(text) + (sub ? '<br><span class="sub">' + esc(sub) + "</span>" : "") + "</span></button>";
     }
-    if (id === "qcae4") return '<div class="options row" role="radiogroup" aria-label="Your answer" style="--n:4">' + a.map(function (x, i) { return o(x[0], x[1], i + 1); }).join("") + "</div>";
-    if (id === "raadsr4") return '<div class="options" role="radiogroup" aria-label="Your answer">' + a.map(function (x, i) { return o(x[0], x[1], i + 1); }).join("") + "</div>";
-    if (id === "soir_count9") return '<div class="options chips9" role="radiogroup" aria-label="Number of partners">' + a.map(function (x, i) { return o(x[0], x[1], i + 1); }).join("") + "</div>";
-    if (id === "agree9") {
-      var lab = { 1: "Strongly disagree", 9: "Strongly agree" };
-      return '<div class="options chips9" role="radiogroup" aria-label="Agreement, 1 to 9">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (v) { return o(v, String(v), v); }).join("") + '</div><div class="slider-labels" style="margin-top:8px"><span>1 strongly disagree</span><span>9 strongly agree</span></div>';
+    function k(n) { return '<span class="key" aria-hidden="true">' + n + "</span>"; }
+    // a scale is one row of numbered chips when it fits, else one column in order; never two columns
+    function scale(n, lo, hi) {
+      var size = n <= 5 ? "n-s" : n <= 7 ? "n-m" : "n-l", pts = [];
+      for (var v = 1; v <= n; v++) {
+        var lab = v === 1 ? lo : v === n ? hi : "";
+        pts.push('<button class="opt pt" role="radio" type="button" aria-checked="' + (String(cur) === String(v)) + '" data-v="' + v + '" aria-label="' + (lab ? v + ", " + lab.toLowerCase() : v + " of " + n) + '"><span class="pt-n" aria-hidden="true">' + v + "</span>" + (lab ? '<span class="pt-l" aria-hidden="true">' + esc(lab) + "</span>" : "") + "</button>");
+      }
+      return '<div class="scale-wrap"><div class="scale ' + size + '" style="--n:' + n + '" role="radiogroup" aria-label="Agreement, 1 to ' + n + '">' + pts.join("") + '</div><div class="scale-ends" aria-hidden="true"><span>' + esc(lo) + "</span><span>" + esc(hi) + "</span></div></div>";
     }
-    if (id === "freq9") return '<div class="options" role="radiogroup" aria-label="How often" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">' + a.map(function (x) { return o(x[0], x[1], x[0]); }).join("") + "</div>";
-    if (id === "pasq_ab") return '<div class="options" role="radiogroup" aria-label="Choose (a) or (b)">' + ["a", "b"].map(function (k) { return o(k, (it.options || {})[k] || k, k); }).join("") + "</div>";
+    if (id === "qcae4") return '<div class="options row" role="radiogroup" aria-label="Your answer" style="--n:4">' + a.map(function (x, i) { return o(x[0], x[1], k(i + 1)); }).join("") + "</div>";
+    if (id === "raadsr4") return '<div class="options" role="radiogroup" aria-label="Your answer">' + a.map(function (x, i) { return o(x[0], x[1], k(i + 1)); }).join("") + "</div>";
+    if (id === "soir_count9") return '<div class="options" role="radiogroup" aria-label="Number of partners">' + a.map(function (x, i) { return o(x[0], x[1], k(i + 1)); }).join("") + "</div>";
+    if (id === "agree9") return scale(9, "Strongly disagree", "Strongly agree");
+    if (id === "freq9") return '<div class="options" role="radiogroup" aria-label="How often">' + a.map(function (x) { return o(x[0], x[1], k(x[0])); }).join("") + "</div>";
+    if (id === "pasq_ab") return '<div class="options" role="radiogroup" aria-label="Choose (a) or (b)">' + ["a", "b"].map(function (c) { return o(c, (it.options || {})[c] || c, k(c)); }).join("") + "</div>";
     return "";
   }
   function overlapPanels(it, cur) {
@@ -447,7 +456,7 @@
     var done = answered(e.id) + (e.id === "raadsr" ? 1 : 0), total = items.length;
     var intro = e.id === "raadsr" ? "Some life experiences and personality characteristics that may apply to you" : e.id === "pasq" ? (it.text && it.options ? "Choose the one that fits you better" : "") : "";
     $("#runner").innerHTML = runnerHead(e) +
-      '<div class="glass pad" style="padding:clamp(20px,4vw,40px)">' +
+      '<div class="glass run-card">' +
       '<div class="progress-line"><span class="item-no">' + esc(e.name) + " · item " + it.item + " of " + total + '</span><span class="small dim">' + done + " answered</span>" + '<div style="grid-column:1/-1">' + tube(done / total, "sky") + "</div></div>" +
       (intro ? '<p class="small dim" style="margin:18px 0 0">' + esc(intro) + "</p>" : "") +
       '<h1 class="stem" id="h-run">' + esc(it.text) + "</h1>" +
@@ -455,7 +464,7 @@
       '<div id="ovl">' + overlapPanels(it, isCarried ? null : cur) + "</div>" +
       '<div class="row between" style="margin-top:26px"><button class="btn ghost" type="button" data-prev' + (i === 0 ? " disabled" : "") + ">" + icon("i-arrow-l") + ' Back</button>' +
       '<div class="row"><button class="btn ghost" type="button" data-skip>Answer later</button><button class="btn aqua" type="button" data-next' + (cur == null && !isCarried ? ' aria-disabled="true"' : "") + ">Next " + icon("i-arrow-r") + "</button></div></div></div>" +
-      '<p class="small dim" style="text-align:center;margin-top:12px">Keys: number keys choose an answer, arrow keys move between items.</p>';
+      '<p class="small dim keys-hint" style="text-align:center;margin-top:12px">Keys: number keys choose an answer, arrow keys move between items.</p>';
     wireRunner(it);
   }
   function wireRunner(it) {
@@ -473,7 +482,7 @@
     var p = $("#runner [data-prev]"); if (p) p.addEventListener("click", function () { go(-1); });
     var s = $("#runner [data-skip]"); if (s) s.addEventListener("click", function () { toast("Saved for later. You can come back to item " + it.item + "."); go(1); });
     var u = $("#runner [data-unlock]"); if (u) u.addEventListener("click", function () { DECIDE["qcae7-raadsr68"] = "ask_both"; renderItem(); });
-    var first = $("#runner .opt[aria-checked=true]") || $("#runner .opt"); if (first && document.activeElement === document.body) first.focus({ preventScroll: true });
+    var q = $("#h-run"); if (q) { q.setAttribute("tabindex", "-1"); q.focus({ preventScroll: true }); }  // each question: focus on the question itself
   }
   function go(d) {
     var e = runnerExam, n = examItems(e.id).length;
@@ -491,7 +500,7 @@
     var opts = $$("#runner .opt");
     if (/^[1-9]$/.test(ev.key) && opts[+ev.key - 1]) { opts[+ev.key - 1].click(); }
     else if ((ev.key === "a" || ev.key === "b") && runnerExam.id === "pasq") { var o = $('#runner .opt[data-v="' + ev.key + '"]'); if (o) o.click(); }
-    else if (ev.key === "ArrowRight") go(1); else if (ev.key === "ArrowLeft") go(-1);
+    else if ((ev.key === "ArrowRight" || ev.key === "ArrowLeft") && !ev.target.closest('[role="radiogroup"]') && !ev.ctrlKey && !ev.metaKey && !ev.altKey) go(ev.key === "ArrowRight" ? 1 : -1);
   });
 
   // PAS score entry with live NL29 and chart reading (docs/modules/pas.md; Table 2 WAIS, Table 1 WAIS-R rows)

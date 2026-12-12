@@ -43,12 +43,12 @@ class TestSkipAndUnlock(unittest.TestCase):
 
     def test_blocked_rules_are_reported_not_skipped(self):
         blocked = {b["id"]: b for b in self.res["blocked"]}
-        self.assertEqual(blocked["SOIR-GLOBAL-NORM"]["kind"], "until_defined")
-        self.assertIn("SOI-R", blocked["SOIR-GLOBAL-NORM"]["by"])
+        self.assertEqual(blocked["PAS-INDIRECT"]["kind"], "until_defined")
+        self.assertIn("PAS", blocked["PAS-INDIRECT"]["by"])
         self.assertEqual(blocked["JOURNAL-CONTENT"]["kind"], "until_defined")
         skipped_ids = {s["id"] for s in self.res["skipped"]}
-        self.assertNotIn("SOIR-GLOBAL-NORM", skipped_ids)
-        self.assertNotIn("SOIR-GLOBAL-NORM", {i for u in self.res["unlock"] for i in u["rules"]})
+        self.assertNotIn("PAS-INDIRECT", skipped_ids)
+        self.assertNotIn("PAS-INDIRECT", {i for u in self.res["unlock"] for i in u["rules"]})
 
     def test_runtime_block_when_metadata_absent(self):
         data = load_json(SAMPLE_FULL)
@@ -237,7 +237,7 @@ class TestOutput(unittest.TestCase):
             for f in ("id", "strength", "inputs", "text", "actions"):
                 self.assertIn(f, a)
         self.assertEqual(obs["observation"]["instrument"], "insights")
-        self.assertIn("SOIR-GLOBAL-NORM", obs["values"]["insights.blocked"])
+        self.assertIn("JOURNAL-CONTENT", obs["values"]["insights.blocked"])
 
     def test_symbols_resolved_from_lexicon(self):
         a = fired(run(CROSS))["JY-SS-PHASE"]

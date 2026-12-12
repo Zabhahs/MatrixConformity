@@ -2,32 +2,49 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0b78b2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#031726" media="(prefers-color-scheme: dark)">
 <title>MatrixConformity · live</title>
 <meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mukta-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/aero.css">
 <style>
   /* live mode: a few additions to aero.css */
   .live-hidden { display: none !important; }
   .cand { width: 100%; text-align: left; }
+  .combo { position: relative; }
+  .combo .cands { margin-top: 8px; }
+  .cand[aria-selected="true"] { background: var(--gloss-pearl); border-color: var(--line-strong); box-shadow: var(--shadow-1), var(--focus-ring); }
+  .cands[hidden] { display: none; }
+  .skel { display: grid; gap: 10px; }
+  .skel i { display: block; height: 16px; border-radius: 8px; background: linear-gradient(90deg, rgba(11,64,95,.07), rgba(11,64,95,.14), rgba(11,64,95,.07)); background-size: 200% 100%; animation: skel 1.4s linear infinite; }
+  .skel i:nth-child(3n+1) { width: 60%; } .skel i:nth-child(3n+2) { width: 92%; } .skel i:nth-child(3n) { width: 78%; }
+  @keyframes skel { to { background-position: -200% 0; } }
+  .ok { color: var(--ok); }
+  .explain-close { display: none; }
   .cand small { display: block; opacity: .75; }
   .ins-card h3 { margin: 0 0 6px; }
   .ins-card .timing { margin-top: 6px; }
   .wu-section { margin-bottom: 28px; }
-  .exam-pick { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .exam-pick { display: flex; gap: 12px; align-items: flex-start; min-height: 56px; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .exam-pick input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--accent); }
   .exam-pick:last-child { border-bottom: 0; }
   .err { color: var(--warn); }
+  .check-row { display: flex !important; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
+  .check-row input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
 </style>
 </head>
 <body>
 <a class="skip btn pearl small" href="#main">Skip to content</a>
-<div class="app">
+<div class="app has-tabbar">
   <header class="topbar glass" role="banner">
-    <a class="brand" href="#/home" aria-label="MatrixConformity, home"><span>Matrix<b>Conformity</b></span></a>
-    <span class="chip info"><span class="dot"></span>Live</span>
+    <a class="brand" href="#/home" aria-label="MatrixConformity, home"><span class="orb s brand-orb" aria-hidden="true"></span><span>Matrix<b>Conformity</b></span></a>
+    <span class="chip info hide-compact"><span class="dot"></span>Live</span>
     <div class="spacer"></div>
-    <span class="small dim" id="who"></span>
-    <a class="btn ghost small" href="index.html">Demo</a>
+    <span class="small dim who hide-compact" id="who"></span>
+    <a class="btn ghost small hide-compact" href="index.html">Demo</a>
     <button class="btn pearl small live-hidden" id="btnSignOut" type="button">Sign out</button>
   </header>
 
@@ -38,7 +55,6 @@
       <a class="navlink" href="#/birth">Birth data</a>
       <div class="caption group">Measure</div>
       <a class="navlink" href="#/exams">Exams</a>
-      <a class="navlink" href="#/run">Exam runner</a>
       <div class="caption group">See</div>
       <a class="navlink" href="#/insights">Insights</a>
       <a class="navlink" href="#/writeup">Write-up</a>
@@ -48,27 +64,35 @@
     </nav>
   </aside>
 
+  <nav class="tabbar glass" aria-label="Sections">
+    <a class="tab" href="#/birth"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Birth</span></a>
+    <a class="tab" href="#/exams"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 9l1.6 1.6L13 7.7M8.5 15h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Exams</span></a>
+    <a class="tab" href="#/insights"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.5h6M10 20.5h4M12 3.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Insights</span></a>
+    <a class="tab" href="#/soul"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3.5h4M10.5 3.5v5.2L5.6 17a2.4 2.4 0 0 0 2.1 3.5h8.6a2.4 2.4 0 0 0 2.1-3.5l-4.9-8.3V3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14.5h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Soul</span></a>
+    <a class="tab" href="#/profile"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 20.2a7.2 7.2 0 0 1 14.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tab-l">Profile</span></a>
+  </nav>
+
   <main class="main" id="main" tabindex="-1">
     <section class="screen" data-route="signin" aria-labelledby="h-signin">
       <div class="screen-head"><div><p class="caption">Begin</p><h1 id="h-signin">Sign in</h1>
         <p>Your answers, birth data and profile are kept under your account.</p></div></div>
-      <div class="glass pad" style="max-width:560px">
-        <div class="stack" id="providerList"></div>
-        <div class="live-hidden" id="guestBox" style="margin-top:18px">
-          <button class="btn aqua" type="button" id="guestGo">Continue as guest</button>
+      <div class="glass pad" id="signinBox" style="max-width:560px">
+        <div class="stack" data-providers></div>
+        <div class="live-hidden" data-guest style="margin-top:18px">
+          <button class="btn aqua" type="button">Continue as guest</button>
           <p class="small muted" style="margin:6px 0 0">No name or password. Your answers stay private to this browser's guest account.</p>
         </div>
-        <form class="live-hidden" id="ownerForm" onsubmit="return false" style="margin-top:18px">
+        <form class="live-hidden" data-owner style="margin-top:18px">
           <div class="field"><label for="ownerPass">Owner access passphrase</label>
             <input class="input" id="ownerPass" type="password" autocomplete="current-password"></div>
-          <button class="btn leaf" type="submit" id="ownerGo">Sign in with owner access</button>
+          <button class="btn leaf" type="submit">Sign in with owner access</button>
         </form>
-        <form class="live-hidden" id="devForm" onsubmit="return false" style="margin-top:18px">
+        <form class="live-hidden" data-dev style="margin-top:18px">
           <div class="field"><label for="devSubject">Development login: a name for this test account</label>
             <input class="input" id="devSubject" value="tester" autocomplete="off"></div>
           <button class="btn pearl" type="submit">Development login</button>
         </form>
-        <p class="small err" id="signinErr" role="alert"></p>
+        <p class="small err" data-err role="alert"></p>
       </div>
     </section>
 
@@ -81,19 +105,23 @@
             <div class="field"><label for="bDate">Birth date</label><input class="input" id="bDate" type="date" required></div>
             <div class="field"><label for="bTime">Local clock time</label><input class="input" id="bTime" type="time"></div>
           </div>
-          <div class="field"><label><input type="checkbox" id="bNoTime"> I don't know the time</label></div>
-          <div class="field"><label for="bUnc">How exact is the time?</label>
+          <div class="field"><label class="check-row"><input type="checkbox" id="bNoTime"> I don't know the time</label></div>
+          <div class="field" id="bUncField"><label for="bUnc">How exact is the time?</label>
             <select class="input" id="bUnc"><option value="0">Documented</option><option value="5">± 5 min</option>
               <option value="15" selected>± 15 min</option><option value="30">± 30 min</option><option value="120">± 2 hours</option></select></div>
-          <div class="field"><label for="bPlace">Birth place</label>
-            <input class="input input-pill" id="bPlace" autocomplete="off" placeholder="City, region or country">
-            <span class="hint" id="bPlaceHint">Type a few letters, then choose the place.</span></div>
-          <div class="field"><label><input type="checkbox" id="bNoPlace"> I don't know the place</label></div>
-          <div class="stack" id="bCands" role="listbox" aria-label="Places"></div>
+          <div class="field combo"><label for="bPlace">Birth place</label>
+            <input class="input input-pill" id="bPlace" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bCands"
+              aria-describedby="bPlaceHint" autocomplete="off" placeholder="City, region or country">
+            <div class="stack cands" id="bCands" role="listbox" aria-label="Places" hidden></div>
+            <p class="small muted" id="bCandMsg" hidden></p>
+            <span class="hint" id="bPlaceHint">Type a few letters, then choose the place.</span>
+            <span class="sr-only" id="bCount" role="status" aria-live="polite"></span></div>
+          <div class="field"><label class="check-row"><input type="checkbox" id="bNoPlace"> I don't know the place</label></div>
           <div class="stack" id="bFold"></div>
           <div class="row" style="margin-top:12px"><button class="btn leaf" type="submit" id="bSave">Save</button>
             <a class="btn ghost" href="#/exams">Skip for now</a></div>
           <p class="small err" id="birthErr" role="alert"></p>
+          <p class="small ok" id="birthOk" role="status"></p>
         </form>
         <div class="glass pad"><h2 style="margin-top:0">Stored</h2><dl class="kv" id="birthKv"><dt>Nothing yet</dt><dd></dd></dl></div>
       </div>
@@ -102,16 +130,16 @@
     <section class="screen" data-route="exams" aria-labelledby="h-exams">
       <div class="screen-head"><div><p class="caption">Measure</p><h1 id="h-exams">Exams</h1>
         <p>Choose one or more. Questions that several exams share are asked once.</p></div></div>
+      <div class="stack open-list live-hidden" id="examOpen"></div>
       <div class="glass pad">
         <div id="examList"></div>
-        <div class="row" style="margin-top:16px"><button class="btn aqua" type="button" id="examStart">Start</button>
-          <button class="btn ghost live-hidden" type="button" id="examResume">Resume the open session</button></div>
+        <div class="row" style="margin-top:16px"><button class="btn aqua" type="button" id="examStart">Start</button></div>
         <p class="small err" id="examErr" role="alert"></p>
       </div>
     </section>
 
-    <section class="screen" data-route="run" aria-labelledby="h-run">
-      <div id="runner"><div class="glass pad"><h1 id="h-run">No exam open</h1><p><a href="#/exams">Choose exams</a> to begin.</p></div></div>
+    <section class="screen run-screen" data-route="run" aria-labelledby="h-run">
+      <div id="runner" class="runner"><div class="glass pad"><h1 id="h-run">No exam open</h1><p><a href="#/exams">Choose exams</a> to begin.</p></div></div>
     </section>
 
     <section class="screen" data-route="insights" aria-labelledby="h-ins">
@@ -136,25 +164,30 @@
         <div>
           <div class="viewport glass">
             <div class="tank" id="tank">
-              <canvas id="liveSoul" role="img" aria-label="Soul-image. Use the channel list to explain each part."></canvas>
+              <canvas id="liveSoul" role="img" aria-label="Soul image" aria-describedby="wordsKv"></canvas>
               <div class="probe" id="probe"></div>
               <div class="hud tl"><span class="void-chip" id="hudDate" hidden></span><span class="void-chip opt-s" id="hudDasha" hidden></span></div>
-              <div class="hud tr"><button class="void-chip" type="button" id="soulPause" aria-pressed="false">Pause</button></div>
+              <div class="hud tr"><button class="void-chip" type="button" id="soulPause" aria-pressed="false" aria-label="Pause animation">Pause</button></div>
               <div class="hud bl"><span class="void-chip" id="soulStage" hidden></span><span class="void-chip" id="hudSky" hidden></span></div>
               <div class="hud br"><span class="void-chip opt-s" id="hudFamiliar" hidden></span>
-                <button class="void-chip" type="button" id="soulArmillary" aria-pressed="false" aria-label="Armillary: see the whole sphere" title="See the whole sphere" disabled>Armillary</button></div>
+                <button class="void-chip" type="button" id="soulArmillary" aria-pressed="false" aria-label="Armillary: whole sphere" title="Show the whole armillary sphere" disabled>Armillary</button></div>
             </div>
           </div>
           <p class="small muted" id="soulMsg" role="status"></p>
           <div class="glass pad emergence live-hidden" id="emergence">
             <div><span class="caption">Emergence</span> <strong class="num" style="font-size:1.6rem" id="fidStage"></strong></div>
-            <div class="stages" id="stages" aria-hidden="true" style="margin-top:18px"></div>
+            <ol class="stages" id="stages" aria-label="Emergence stages" style="margin-top:18px"></ol>
             <p class="small muted" style="margin:14px 0 0" id="stageText"></p>
           </div>
         </div>
         <div class="stack">
-          <div class="glass pad explain live-hidden" id="explain">
-            <h2 style="margin-bottom:6px">Explain this</h2>
+          <div class="glass pad in-words live-hidden" id="inWords" role="region" aria-labelledby="h-words">
+            <h2 id="h-words" style="margin-bottom:8px">In words</h2>
+            <dl class="kv" id="wordsKv"></dl>
+          </div>
+          <div class="glass glass--card pad explain live-hidden" id="explain" role="region" aria-label="Explain this">
+            <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin-bottom:6px">Explain this</h2>
+              <button class="btn pearl small explain-close" type="button" id="explainClose">Done</button></div>
             <p class="small muted">Pick a channel, or tap the image.</p>
             <div class="channel-list" id="channelList"></div>
             <div id="explainBody" aria-live="polite"></div>
@@ -166,10 +199,36 @@
     <section class="screen" data-route="profile" aria-labelledby="h-prof">
       <div class="screen-head"><div><p class="caption">Keep</p><h1 id="h-prof">Profile &amp; export</h1>
         <p>Which parts of your profile hold something, and since when.</p></div>
-        <div class="row"><button class="btn leaf small" type="button" id="btnExport">Export everything (JSON)</button></div></div>
+        <div class="row"><a class="btn pearl small" href="#/writeup">Write-up</a>
+          <button class="btn leaf small" type="button" id="btnExport">Export everything (JSON)</button></div></div>
       <div class="glass pad"><ul class="list" id="profileList"></ul></div>
     </section>
   </main>
+</div>
+<div class="sheet-wrap" id="authSheet" hidden>
+  <div class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="h-sheet">
+    <h2 id="h-sheet" tabindex="-1">Sign in again to keep saving</h2>
+    <p class="small muted">Your answers are kept on this device.</p>
+    <div class="sheet-body" >
+        <div class="stack" data-providers></div>
+        <div class="live-hidden" data-guest style="margin-top:18px">
+          <button class="btn aqua" type="button">Continue as guest</button>
+          <p class="small muted" style="margin:6px 0 0">No name or password. Your answers stay private to this browser's guest account.</p>
+        </div>
+        <form class="live-hidden" data-owner style="margin-top:18px">
+          <div class="field"><label for="s-ownerPass">Owner access passphrase</label>
+            <input class="input" id="s-ownerPass" type="password" autocomplete="current-password"></div>
+          <button class="btn leaf" type="submit">Sign in with owner access</button>
+        </form>
+        <form class="live-hidden" data-dev style="margin-top:18px">
+          <div class="field"><label for="s-devSubject">Development login: a name for this test account</label>
+            <input class="input" id="s-devSubject" value="tester" autocomplete="off"></div>
+          <button class="btn pearl" type="submit">Development login</button>
+        </form>
+        <p class="small err" data-err role="alert"></p>
+      </div>
+    <button class="btn ghost" type="button" id="sheetLater">Not now</button>
+  </div>
 </div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 <script src="js/soul.js"></script>

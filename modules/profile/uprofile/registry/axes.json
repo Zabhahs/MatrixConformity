@@ -2411,6 +2411,61 @@
    "source": "docs/modules/borderline.md 6"
   },
   {
+   "key": "borderline.paibor.total",
+   "type": "number",
+   "min": 0,
+   "max": 72,
+   "unit": "raw sum",
+   "aggregation": "PAI-BOR total: sum of the 24 items after reversing the RS items (codebook row 29004)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/research/pai-bor/source.md 5"
+  },
+  {
+   "key": "borderline.paibor.affective_instability",
+   "type": "number",
+   "min": 0,
+   "max": 18,
+   "unit": "raw sum",
+   "aggregation": "PAI-BOR Affective Instability subscale: sum of its six items after reversing the RS items (codebook rows 29000-29003)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/research/pai-bor/source.md 5"
+  },
+  {
+   "key": "borderline.paibor.identity_problems",
+   "type": "number",
+   "min": 0,
+   "max": 18,
+   "unit": "raw sum",
+   "aggregation": "PAI-BOR Identity Problems subscale: sum of its six items after reversing the RS items (codebook rows 29000-29003)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/research/pai-bor/source.md 5"
+  },
+  {
+   "key": "borderline.paibor.negative_relationships",
+   "type": "number",
+   "min": 0,
+   "max": 18,
+   "unit": "raw sum",
+   "aggregation": "PAI-BOR Negative Relationships subscale: sum of its six items after reversing the RS items (codebook rows 29000-29003)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/research/pai-bor/source.md 5"
+  },
+  {
+   "key": "borderline.paibor.self_harm",
+   "type": "number",
+   "min": 0,
+   "max": 18,
+   "unit": "raw sum",
+   "aggregation": "PAI-BOR Self-harm subscale: sum of its six items after reversing the RS items (codebook rows 29000-29003)",
+   "retest": "numeric",
+   "status": "sourced",
+   "source": "docs/research/pai-bor/source.md 5"
+  },
+  {
    "key": "borderline.states.anxiety",
    "type": "number",
    "unit": "observation.value_range, else 0-1",

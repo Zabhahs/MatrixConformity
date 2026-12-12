@@ -135,6 +135,14 @@ def pas_supplement_answers(ans):
     return out
 
 
+def _met(cond, values):
+    """Whether an item's show_if holds for the answers {item: value} of its exam."""
+    if not cond:
+        return True
+    v = values.get(cond["item"])
+    return v == cond["equals"] if "equals" in cond else v in cond["in"]
+
+
 def score_pas(ans, filled, at, prior=None):
     """-> list of modules.pas entries. prior: the profile's current modules.pas block. pasqbs and pasqc
     (docs/modules/pas-scorer.md, PASQ supplements) are folded into the last entry, which becomes the
@@ -151,6 +159,8 @@ def score_pas(ans, filled, at, prior=None):
         x = load("pasqb")
         order = {i["id"]: i["order"] for i in x["items"]}
         b = _plain(ans["pasqb"])
+        shown = {i["id"] for i in x["items"] if _met(i.get("show_if"), b)}  # a variant of another pole is not scored
+        b = {i: v for i, v in b.items() if i in shown}
         poles = {d: b[k] for d, k in (("ei", "primd1"), ("rf", "primd2"), ("au", "primd3")) if b.get(k)}
         inp["basic"] = {"answers": {str(order[i]): v for i, v in b.items() if not i.startswith("primd")},
                         "primitive_poles": poles}
@@ -201,13 +211,27 @@ def score_anima_animus(ans, at):
     return block
 
 
-def score_borderline(ans, snapshot, at):
+def paibor_answers(ans):
+    """The paibor exam's answers as the scorer's `paibor` input (docs/modules/borderline-scorer.md section 2):
+    raw 0-3 answers keyed "1".."24", RS items not yet reversed (the scorer reverses them). Skipped items are
+    left out; the total and a subscale are computed only when all their items are answered."""
+    raw = {i: a["answer"] for i, a in (ans.get("paibor") or {}).items()}
+    return {"items": raw, "reverse_applied": False} if raw else None
+
+
+def score_borderline(ans, snapshot, at, earlier=None):
+    """earlier: as for score_qcae; the latest earlier PAI-BOR take is read when this session has none, so a
+    re-score keeps the PAI-BOR features."""
     from borderline import scorer
     # The scorer reads the dcs, icd11bp and bollas blocks; ptarousal goes to QCAE; pasqbs and pasqc go
     # to the PAS scorer (score_pas), which runs first, so the feeds see their keys.
     items = {i: a["answer"] for i, a in (ans.get("borderline_pas") or {}).items()
              if i.split(".", 1)[0] in BORDERLINE_BLOCKS}
-    mod = scorer.score({"items": items, "observed_at": at} if items else {}, snapshot, observed_at=at)
+    inp = {"items": items, "observed_at": at} if items else {}
+    pai = paibor_answers(ans) or paibor_answers(earlier or {})
+    if pai:
+        inp["paibor"] = pai
+    mod = scorer.score(inp, snapshot, observed_at=at)
     ex = mod.get("extra") or {}
     # Keys the profile schema does not admit yet stay in extra; the store's registry has them, so
     # they are stored as values (docs/modules/borderline-scorer.md 6-7).
@@ -290,13 +314,13 @@ class Pipeline:
                 continue
             if entries:
                 scored.append(module)
-        bl_taken = "borderline_pas" in ans
+        bl_taken = "borderline_pas" in ans or "paibor" in ans
         if self.store.stored(subject, "borderline", "borderline-%s" % sid):
             scored.append("borderline")
         elif bl_taken or (self.cfg.borderline_auto and scored and self._has(subject, "borderline")):
             try:
                 snap = self.store.snapshot(subject, None, strict=False) or {"as_of": at[:10], "modules": {}}
-                mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at)
+                mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at, earlier)
                 self.store.append(subject, "borderline", _finish(mod, "borderline", sid, at))
                 scored.append("borderline")
             except Exception as e:

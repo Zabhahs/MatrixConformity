@@ -239,9 +239,46 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
   `prefill` (PASQ Basic poles from the primitive reading). Passed over: suppressed items,
   observer blocks, items whose `show_if` is not met, and `pasqbs` items until the subject has a
   primitive PAS reading (their `fills`).
-- `POST …/answers {exam, item, answer | skip: true, before_16?}`: checked against the options or
-  type; a merged answer is also stored for each `answers_for` item.
-- `POST …/finish`: runs the consistency check and the pipeline (§6). Each flagged divergence
+- `PUT …/answers/{exam}/{item} {answer | skip: true, before_16?, op_id, client_at}`: records or
+  changes one answer, checked against the options or type; a merged answer is also stored for each
+  `answers_for` item, in the same transaction. Any asked subject item of the session is accepted,
+  on the path or not; an unknown, observer or suppressed item is 404. The write is an upsert by
+  session, exam and item. An `op_id` the stored row already carries is a replay: 200 with the
+  stored row, nothing changed. Of two writes the later `client_at` wins; a write older than the
+  stored one changes nothing and comes back with `superseded: true` and the stored value. The
+  reply is `{saved: {exam, item, answer, before_16, skipped, revision, answered_at, client_at},
+  superseded, session: {status, updated_at, progress: {answered, remaining, total}, frontier}}`.
+  `revision` counts the changes of the stored value (a replay or an identical value does not
+  count); the earlier values are not kept. A session that is not `open` gives 409 `{error,
+  status}`.
+- `POST …/answers:batch {ops: [{exam, item, answer | skip, before_16?, op_id, client_at}]}`: the
+  ops in order, each on its own; the reply is `{results: [{op_id, ok, status, saved?, superseded?,
+  error?}], session}`. A failed op (400, 404) does not stop the others; a closed session is 409 for
+  the whole batch.
+- `POST …/answers {exam, item, answer | skip: true, before_16?}`: the earlier route, now the same
+  write (a revisit is allowed; `op_id` and `client_at` are optional, the server's time is used
+  without one). It answers with the next question plus `saved`. As before, a closed session or
+  an item that is not in the session is 400 here.
+- `GET …/script`: every subject item with `asked: true` whose `fills` resolve, in sequence order,
+  each as `next` presents it plus `show_if` and `state: {answered, skipped, answer, before_16,
+  revision}`; items hidden by `show_if` are included. With `status`, `updated_at`, `cursor` and
+  `frontier`. `GET /api/exam-sessions?status=open` lists the account's sessions (`all` for every
+  status): `{sessions: [{session_id, exams, short_titles, status, progress: {answered, total},
+  created_at, updated_at}]}`, newest `updated_at` first. `PUT …/cursor {exam, item, client_at}`
+  stores the item on screen (204); an older `client_at` than the stored one is ignored, and a
+  session that is not open ignores it.
+- **The path and what an answer change does.** The path is the items the subject sees: asked,
+  for the subject, `fills` resolvable, and `show_if` met by answers of items that are themselves
+  on the path. It is worked out from the stored answers each time. Changing an answer that a
+  `show_if` reads (`orientation`; `pasqb` `primd1` to `primd3`) can hide answered items and show
+  unanswered ones. The hidden answers stay in the store, so changing back restores them. They are
+  not scored, not in `progress`, not given to the consistency check and not in
+  `GET /api/me/export`. The first unanswered item on the path is the `frontier`. A skipped item
+  counts as answered. `GET …/{sid}` gives `progress {answered, remaining, total}` on the path, and
+  `updated_at` and `cursor`.
+- **After Finish** the answers are locked.
+- `POST …/finish`: while items on the path are unanswered it is 409 `{error, remaining}` and
+  the session stays open. Otherwise it runs the consistency check and the pipeline (§6). Each flagged divergence
   with a ready prompt comes back in `follow_ups` (`id`, `text`), for the short text box; a
   scale-level prompt's percentage is given in words. `POST …/explanations {id, text}` stores the
   explanation (`consistency.explain`) and appends the updated consistency observation.
@@ -259,7 +296,8 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
    `raadsr.scorer.score` (on the check result), `soir.observe.build`, `pas.observe.score`
    (Wechsler, and PASQ Primitive and Basic in one input), `anima_animus.scorer.score` (routing,
    TMF, stages, type modes), then `borderline.scorer.score` on the `dcs`, `icd11bp` and `bollas`
-   answers with the profile snapshot as its feeds. The Babylonian reading, and Jyotish when the
+   answers and the `paibor` exam's answers (or the account's latest earlier PAI-BOR take) with the
+   profile snapshot as its feeds. The Babylonian reading, and Jyotish when the
    time and place are known, run at birth-data time (§4).
 3. Each output is appended to the profile store with observation id `<module>-<session>`; the
    store counts retakes. One scorer's error does not stop the others (`not_scored` in the reply).
@@ -298,6 +336,10 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   (fall-back ambiguity, spring-forward gap, manual offset, historic offsets in 1940s Europe and
   India 1945); the birth route over the fixture (geonameid, ambiguity → fold, gap, map pin,
   manual offset to the engine, the stored `subject.birth.*` keys).
+- `test_exam_flow.py`: changing and skipping answers, merged and `part_b` answers, branch changes
+  that hide answers (progress, scoring, export), replays, batches, older writes, the closed
+  session, Finish with items left, the open-session list, the cursor, the script, an expired
+  sign-in, migration 3 on an older store, concurrent writes.
 - `test_scene.py`: `GET /api/me/scene` with the chart sphere: attached from the birth record
   (birth moment in UTC, the cache directory), `sky.observer` from the birth place, null without
   Astrolog, without a birth time, with a failing or missing binary (logged, no 500); with the

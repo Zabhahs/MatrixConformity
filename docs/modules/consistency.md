@@ -35,8 +35,8 @@ scale values and direction are added.
 | PASQ, primitive level (PAS indirect inventory) | `pasq` | Yes, all 70 stems and both options | 70 | `knowledgebase/pasf/pasq/pasq.js.md` |
 | Anima / Animus routing inputs | `anima_animus` | Field definitions (not subject-facing wording) | 6 | `docs/modules/anima-animus.md:28-35` |
 | Jyotish birth data | `jyotish` | Field definitions | 5 | `docs/modules/jyotish.md:11` |
-| AACS (self-rated polarity) | `aacs` | **No.** Count (6) and scale length (11 points) only; wordings, anchors and sign convention not in hand | 6, text null | `docs/modules/anima-animus.md:121-133` |
-| PAI-BOR | `paibor` | **No.** The paper's 24 feature labels and reverse-scored marks only; no module administers it | 24, text null, label kept | `docs/modules/borderline.md:117-146` |
+| AACS (self-rated polarity) | `aacs` | **No.** Six slots, 11 points, text null. The article's description of the items is kept beside them in `aacs_article` (below); the wordings, the numbers on the 11 points and which end is low are not printed in the article | 6, text null | `docs/modules/anima-animus.md` section 2; `docs/research/aacs/paper.md` |
+| PAI-BOR | `paibor` | Yes, all 24, with anchors, subscales and RS items, from the Pittsburgh codebooks; the paper's feature labels kept beside them. Administered as the exam `paibor` | 24, label kept | `docs/research/pai-bor/source.md` §5; labels `docs/modules/borderline.md` §6 |
 | SL-TDI | — | **No.** Item count and scale not in the repo | 0 | `docs/modules/anima-animus.md:135-158` |
 | Anima / Animus stage item bank | — | **No.** No items specified | 0 | `docs/modules/anima-animus.md:87-117` |
 | PASQ basic level | — | **No.** `pasq/pasqbques.js` was skipped by the knowledgebase builder | 0 | `knowledgebase/pasf/SKIPPED.md:22-23` |
@@ -62,6 +62,7 @@ One entry per question:
 | `text_kind` | `item wording`, `field description`, or `not in repository` |
 | `options` | PASQ only: the (a) and (b) option texts |
 | `label` | PAI-BOR only: the paper's feature label |
+| `origin` | PAI-BOR only: the codebook, the item's serial (19400-19423) and its page |
 | `source` | `file:line` of the text |
 | `response_scale` | `id`, `points`, `anchors`, `direction`, `values_in_repo` |
 | `reverse_keyed` | As the instrument's key states (QCAE 17, 24, 25, 27; RAADS-R's 17 normative items; SOI-R 6; PAI-BOR RS items); `null` where the key is not in the repo |
@@ -70,7 +71,7 @@ One entry per question:
 | `construct_tags` | `sourced` (documented subscale) and `proposed` (from wording and from the overlap groups the item is in) |
 
 Items registered: qcae 31, raadsr 92 (80 items + 12 cover fields), soir 9, pasq 70,
-anima_animus 6, jyotish 5, aacs 6 (text null), paibor 24 (text null); 243 in all, 213 with
+anima_animus 6, jyotish 5, aacs 6 (text null), paibor 24; 243 in all, 237 with
 text in the repository.
 
 ## 3. Overlap registry
@@ -111,7 +112,8 @@ endorsed, or the higher-coded option), then flipped (`1 − v`) if the member ha
 | Presentation 1–7 | (x − 1) / 6 (7 = very feminine) |
 | RAADS-R options | by footing, below |
 | Categorical fields | only through a member's `map` or the `equal` comparator |
-| AACS 11-point, PAI-BOR 4-point | not normalised: values and anchors not in the repository |
+| AACS 11-point | not normalised: the ends and centre are known, the numbers on the points and which end is low are not |
+| PAI-BOR 0–3 | x / 3 (3 = very true) |
 
 RAADS-R answers combine endorsement and period ("True now and when I was young", "True only
 now", "True only when I was younger than 16", "Never true"). The footing says which period is
@@ -335,21 +337,21 @@ Tests: `python3 -m unittest discover -s consistency/tests -t .` (from `modules/`
 
 ## 9. Overlaps found
 
-98 groups: 39 across exams, 59 within one exam. 92 wording-level, 5 construct-level, 1
+98 groups: 39 across exams, 59 within one exam. 96 wording-level, 1 construct-level, 1
 scale-level. 1 sourced (the QCAE–RAADS-R cross-check, `docs/OBJECTIVE.md:229-230`), 93
-proposed, 4 dropped by the overlap council. 90 can be compared now; 8 cannot (4 dropped; AACS:
-wording, anchors and sign convention not in the repository; PAI-BOR: not administered and
-wording not in the repository).
+proposed, 4 dropped by the overlap council. 93 can be compared now; 5 cannot (4 dropped; AACS:
+point numbers and sign convention not in the repository). The PAI-BOR groups became
+wording-level and comparable when the wordings came in (`docs/research/pai-bor/source.md`).
 
 **By relation** (after the council's five relation corrections, section 12.4)
 
 | Relation | Across exams: wording | Across exams: construct / scale | Within an exam: wording | Within an exam: construct | Total |
 |---|---|---|---|---|---|
 | identical | 1 | 0 | 0 | 0 | 1 |
-| near-identical | 5 | 0 | 14 | 1 | 20 |
-| opposite pole | 1 | 0 | 3 | 2 | 6 |
-| same construct | 29 | 2 construct + 1 scale | 39 | 0 | 71 |
-| **Total** | **36** | **3** | **56** | **3** | **98** |
+| near-identical | 5 | 0 | 15 | 0 | 20 |
+| opposite pole | 1 | 0 | 5 | 0 | 6 |
+| same construct | 30 | 1 construct + 1 scale | 39 | 0 | 71 |
+| **Total** | **37** | **2** | **59** | **0** | **98** |
 
 **By exam pair**
 
@@ -362,12 +364,12 @@ wording not in the repository).
 | raadsr (cover) ↔ jyotish | 1 | 0 | 0 | 1 |
 | anima_animus ↔ soir | 1 | 0 | 0 | 1 |
 | anima_animus ↔ aacs | 0 | 1 | 0 | 1 |
-| paibor ↔ pasq | 0 | 1 | 0 | 1 |
+| paibor ↔ pasq | 1 | 0 | 0 | 1 |
 | raadsr (within) | 27 | 0 | 0 | 27 |
 | pasq (within) | 15 | 0 | 0 | 15 |
 | qcae (within) | 10 | 0 | 0 | 10 |
 | soir (within) | 4 | 0 | 0 | 4 |
-| paibor (within) | 0 | 3 | 0 | 3 |
+| paibor (within) | 3 | 0 | 0 | 3 |
 
 **Questions saved** under the council's rulings: 2 (section 12.2).
 
@@ -381,7 +383,8 @@ wording not in the repository).
 - `anima_orientation-soir_desire`: `orientation` = asexual against SOI-R Desire items 7–9;
   compared only when orientation is asexual.
 - `anima_presentation-aacs_self`: `presentation` (1–7) against the AACS self-rating; not
-  compared until the AACS wording and sign convention are in the repository.
+  compared until the `aacs` slots have wording, numbered points and a confirmed direction
+  (`docs/instruments/jungian.md` 1.6).
 
 **Cross-check named by the documents:** `qcae_cognitive-raadsr_social_relatedness` (QCAE
 Cognitive Empathy as a fraction of its range against 1 − RAADS-R Social Relatedness as a
@@ -485,18 +488,24 @@ fraction of its range; `docs/OBJECTIVE.md:229-230`).
 | `anima_orientation-soir_desire` | same construct | wording | anima_animus.orientation, soir.[7..9] | sexual_desire_presence (dropped) |
 | `anima_presentation-aacs_self` | same construct | construct | anima_animus.presentation, aacs.[1..6] | masculine_feminine_polarity |
 | `qcae_cognitive-raadsr_social_relatedness` | same construct | scale | qcae.[1..19], raadsr.[1..80] (flipped) | cognitive_empathy_vs_autistic_social_traits |
-| `paibor1-7` | opposite pole | construct | paibor.1, paibor.7 (flipped) | mood_instability |
-| `paibor13-21` | near-identical | construct | paibor.13, paibor.21 | impulsivity |
-| `paibor22-24` | opposite pole | construct | paibor.22, paibor.24 (flipped) | spending_control |
-| `paibor10-pasq47` | same construct | construct | paibor.10, pasq.47(b) | anger_arousal (dropped) |
+| `paibor1-7` | opposite pole | wording | paibor.1, paibor.7 (flipped) | mood_instability |
+| `paibor13-21` | near-identical | wording | paibor.13, paibor.21 | impulsivity |
+| `paibor22-24` | opposite pole | wording | paibor.22, paibor.24 (flipped) | spending_control |
+| `paibor10-pasq47` | same construct | wording | paibor.10, pasq.47(b) | anger_arousal (dropped) |
 
 ## 10. Instruments whose item text is not in the repository
 
-- **AACS** (6 items, 11-point): wordings, anchors, numeric range and sign convention.
-  Registered with text null; its one overlap (`anima_presentation-aacs_self`) waits for them.
-- **PAI-BOR** (24 items, 4-point): wordings and anchors belong to the PAI's publisher; the
-  repository has the paper's feature labels. Registered with text null and the label; its four
-  overlaps are construct-level, from the labels. No module administers it.
+- **AACS** (6 items, 11-point). The six `aacs` slots are claimed twice: the registry labels
+  them an 11-point self-rated AACS, and the anima / animus scorer reads `aacs` items 1–6 as
+  `tmf_1`…`tmf_6`, the TMF self form on 7 points (each slot carries `scorer_reads_as`). So the
+  slots stay as they were, text null, and the AACS article is recorded beside them, in the
+  top-level `aacs_article` record of `items.json`: each item's content as the article describes
+  it (in the article's order: should be, would place themself, looks, feels, does, interests),
+  the Table 1 variable names and loadings (four names certain, R_P and P_P read by the project),
+  the ends and centre of the continuum, the observer frame, α and variance. Not given by the
+  article: the verbatim wordings, the numbers on the 11 points and which end is low
+  (`docs/research/aacs/paper.md`). The one overlap (`anima_presentation-aacs_self`) waits until
+  the owner decides what fills the slots (`docs/instruments/jungian.md` 1.6, `TODO.md` §3).
 - **SL-TDI**: item set not in hand; not registered.
 - **Anima / Animus stage item bank**: not specified; not registered.
 - **PASQ basic level**: questions not in the knowledgebase (`pasqbques.js` skipped); not
@@ -552,7 +561,7 @@ How the rulings were reached:
 - where all three differ, both items are kept (no group fell here).
 
 Gaps are the mean of the members' gaps. The construct member gave no lexical gap for the
-PAI-BOR groups, which have labels only, and no member gave one for the AACS and scale-level
+PAI-BOR groups, which had labels only when the council sat, and no member gave one for the AACS and scale-level
 groups. The combined rank orders the groups by the mean of the three members' ranks (each
 member ranked by how safely a group merges), with ties broken by the mean of the two gaps.
 1 is the safest merge.
@@ -687,7 +696,8 @@ merged item. Response format: Part A: Strongly disagree / Slightly disagree / Sl
   profile as inconsistent.
 
 **D. Dropped group with one member for keeping it.** `paibor10-pasq47` (linguistic: keep).
-PAI-BOR is not administered, so the group has no effect at present.
+The PAI-BOR is now administered (exam `paibor`); the group is dropped, so PAI-BOR 10 and PASQ 47
+are both asked and not compared.
 
 **E. The five relation corrections in 12.4** (ratified by the decisions council).
 

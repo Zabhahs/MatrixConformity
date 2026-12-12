@@ -2272,32 +2272,99 @@ export async function fetchScene(url) {
 }
 
 // Animation loop with resize handling. Returns a controller.
+//   opts.maxFps          cap the frame rate (default: the display's; 30 on a coarse pointer, a phone or tablet;
+//                        0 lifts the cap)
+//   opts.reducedMotion   true / false; default: the page's prefers-reduced-motion. When true the loop
+//                        mounts paused (unless opts.paused === false) and draws a still frame, then idles
+//   opts.visible         false holds the loop off until loop.setVisible(true)
+//   opts.onContextLost() / opts.onContextRestored(renderer)   the canvas lost / regained its WebGL
+//                        context. The loop stops drawing on loss; opts.rebuild(oldRenderer) -> Promise of a
+//                        new renderer is awaited on restore, and its result is drawn from then on
+// The loop does not draw while the canvas is scrolled out of view or the page is hidden.
 export function run(renderer, opts = {}) {
   const canvas = renderer.canvas;
-  let raf = 0, last = performance.now(), t = opts.startTime || 0, running = true;
+  let raf = 0, last = performance.now(), lastDraw = 0, t = opts.startTime || 0, running = true;
   const fixed = !!opts.fixedSize;
+  const reducedMotion = opts.reducedMotion !== undefined ? !!opts.reducedMotion
+    : typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = reducedMotion && opts.paused !== false;       // mounted on a still frame
+  const maxFps = opts.maxFps !== undefined ? opts.maxFps
+    : typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches ? 30 : 0;
+  const minGap = maxFps > 0 ? 1000 / maxFps - 1 : 0;
+  let inView = true, tabShown = typeof document === "undefined" || !document.hidden, hostVisible = opts.visible !== false;
+  let lost = renderer.gl.isContextLost(), settle = 0, restoring = false;
   const resize = () => {
     if (fixed) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; settle = SETTLE_FRAMES; wake(); }
   };
   const ro = typeof ResizeObserver !== "undefined" && !fixed ? new ResizeObserver(resize) : null;
   if (ro) ro.observe(canvas);
-  resize();
+  const active = () => running && inView && tabShown && hostVisible && !lost;
   const frame = (now) => {
+    raf = 0;
+    if (!active()) return;
+    if (minGap && now - lastDraw < minGap) { raf = requestAnimationFrame(frame); return; }
+    lastDraw = now;
     const dt = clamp((now - last) / 1000, 0, 0.1);
     last = now;
     if (renderer.playing) t += dt;
     if (opts.onFrame) opts.onFrame(dt, t);
     renderer.render(t, renderer.playing ? dt : 1 / 30);
-    if (running) raf = requestAnimationFrame(frame);
+    if (still && !renderer.playing) { if (--settle <= 0) return; }   // a still: draw until it settles, then idle
+    raf = requestAnimationFrame(frame);
   };
-  renderer.playing = opts.paused ? false : true;
-  raf = requestAnimationFrame(frame);
+  function wake() {
+    if (!raf && active()) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  const sleep = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+  let wasActive = false;
+  const sync = () => {                 // an idle still stays idle; only a return from hidden redraws it
+    const a = active();
+    if (a && !wasActive) { settle = Math.max(settle, SETTLE_FRAMES); wake(); } else if (!a) sleep();
+    wasActive = a;
+  };
+  const poke = (frames) => { settle = Math.max(settle, frames || SETTLE_FRAMES); wake(); };
+  const io = typeof IntersectionObserver !== "undefined"
+    ? new IntersectionObserver((es) => { inView = es[es.length - 1].isIntersecting; sync(); }) : null;
+  if (io) io.observe(canvas);
+  const onVis = () => { tabShown = !document.hidden; sync(); };
+  if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVis);
+  const onLost = (e) => { e.preventDefault(); lost = true; wasActive = false; sleep(); if (opts.onContextLost) opts.onContextLost(); };
+  const onRestored = async () => {
+    if (!lost || restoring) return;
+    restoring = true;
+    try {
+      if (opts.rebuild) renderer = await opts.rebuild(renderer);
+    } catch (err) { restoring = false; if (opts.onContextRestored) opts.onContextRestored(null, err); return; }
+    restoring = false; lost = false; settle = SETTLE_FRAMES; sync();
+    if (opts.onContextRestored) opts.onContextRestored(renderer);
+  };
+  canvas.addEventListener("webglcontextlost", onLost);
+  canvas.addEventListener("webglcontextrestored", onRestored);
+  resize();
+  renderer.playing = still ? false : opts.paused ? false : true;
+  settle = SETTLE_FRAMES;
+  sync();
   return {
     get time() { return t; },
     set time(v) { t = v; },
-    stop() { running = false; cancelAnimationFrame(raf); if (ro) ro.disconnect(); },
+    get renderer() { return renderer; },
+    get reducedMotion() { return reducedMotion; },
+    get active() { return active(); },
+    get drawing() { return !!raf; },
+    get lost() { return lost; },
+    setVisible(b) { hostVisible = !!b; sync(); },
+    maybeRestore: onRestored,
+    poke,
+    stop() {
+      running = false; sleep(); if (ro) ro.disconnect(); if (io) io.disconnect();
+      if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVis);
+      canvas.removeEventListener("webglcontextlost", onLost);
+      canvas.removeEventListener("webglcontextrestored", onRestored);
+    },
   };
 }
+
+const SETTLE_FRAMES = 45;   // frames a still keeps drawing after a change, so the temporal passes settle

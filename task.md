@@ -17,3 +17,33 @@
 - [x] Integration: armillary keys in map and schema, gzip on server responses, scenes re-resolved, day/golden/night screenshots, resolver 32 OK, server 85 OK (1 skipped)
 - [ ] Retake `desktop-01-welcome.png` / `phone-01-welcome.png` (hero now runs the renderer)
 - [ ] Docker image build (not verifiable here)
+
+---
+
+# Tasks: daily practice (third plan in `implementation_plan.md`)
+
+Approved by the owner on 2026-12-12 with the recommended decisions P1–P11. The owner's direction
+is in `docs/VISION.md`. `[ ]` to do, `[/]` in progress, `[x]` done.
+
+## Build (approved phases)
+- [x] Phase 1: answer changes, saving, resume (server) — Sonnet (25 new tests; server suite 139 OK, 3 skipped)
+- [x] Phase 2a: Back / Next, outbox, resume, phone shell and test screen (`live.js`, `live.html`, `aero.css`) — Opus (14 headless checks OK)
+- [x] Phase 2b: renderer and armillary on phones (`soul.js`, `renderer.js`, `embed.js`, `armillary.html`) — Sonnet
+- [x] Phase 2c: the static prototype brought to match (`index.html`, `app.js`), `docs/ui/frutiger-aero.md` — Sonnet (240 page states checked, 0 failures)
+- [x] Phase 2c, remainder: the plan's 2c items in the live app (`live.js`, `live.html`, `aero.css`, `soul.js`, `renderer.js`) — Sonnet
+- [x] Integration: server suite 139 OK (3 skipped) and browser checks OK; committed and pushed
+- [ ] Phases 3–19: revised to the vision, awaiting the owner's approval (`implementation_plan.md`, third plan)
+
+## Vision (owner's second statement)
+- [x] The owner's words on file: `docs/VISION.md`
+- [x] Chakra mirror marked as to do: `TODO.md` §7
+- [x] Architectural requirements: `docs/research/product/architecture.md` — Opus
+- [x] Loop council (three Opus councillors, mobile monetization): `docs/audit/loop-council/`
+- [x] Council resolution (`docs/audit/loop-council/resolution.md`), and the plan revised from the UX findings, the council and the owner's five statements — Opus
+
+## Instrument gaps (owner's tenth statement)
+- [x] AACS: the article's text supplied by the owner and recorded (`docs/research/aacs/`); the six slots serve the TMF in the scorer and were left as they are; proposed wordings for an AACS form in `proposed-form.md`
+- [ ] AACS: the owner's choice of A (TMF with attribution), B (an AACS-form block) or C (both) — `TODO.md` §3
+- [x] PAI-BOR: 24 items from the owner's codebooks, takeable exam, feature network fed (`docs/research/pai-bor/source.md`)
+- [x] SOI-R norm tables reproduced (`modules/soir/norms.json`); the four norm insights run; the cut is proposed
+- [ ] The project's own matrix (late stage; `TODO.md` §7)

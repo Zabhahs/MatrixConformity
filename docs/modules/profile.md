@@ -138,6 +138,7 @@ A module's station and route are read from `modules/structure/tree.json` (`rulin
 | `borderline.icd11.severity`, `.pattern.1-9`, `.pattern.count`, `.pattern.score` | number, integer | 0-1, 0-9 | ruling (proposed) | numeric |
 | `borderline.cptsd.{ptsd, affect_dysregulation, negative_self_concept, disturbed_relationships, impairment}` | number | 0-1 | ITQ names (ruling, proposed) | numeric |
 | `borderline.features.1-24` | number | 0-1 | Southward & Cheavens features | numeric |
+| `borderline.paibor.total`, `.affective_instability`, `.identity_problems`, `.negative_relationships`, `.self_harm` | number | 0-72, 0-18 | PAI-BOR raw sums after reversing the RS items (`docs/research/pai-bor/source.md`) | numeric |
 | `borderline.sexual_avoidance` | number | `value_range` | gap feed, behaviour below desire | numeric |
 | `borderline.flags.self_harm_positive` | boolean | | the Borderline scorer's flag | none |
 | `borderline.feeds.<13 feeds>.state`, `.value` | categorical (on, fixed, off), any | | the feed's state and the value it passed | equal, none |

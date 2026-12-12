@@ -45,13 +45,13 @@ class RunnerStore(unittest.TestCase):
         d = H.tempdir(self)
         db = DB(os.path.join(d, "r.sqlite"))
         versions = [r[0] for r in db.q("SELECT version FROM %s ORDER BY version" % VERSION_TABLE)]
-        self.assertEqual(versions, [1, 2])
+        self.assertEqual(versions, [1, 2, 3])
         self.assertEqual(db.one("PRAGMA journal_mode")[0], "wal")
         self.assertEqual(db.one("PRAGMA foreign_keys")[0], 1)
         self.assertEqual(set(db.conn.views()), {"v_answer", "v_exam_session"})
         db.close()
         db = DB(os.path.join(d, "r.sqlite"))  # reopening applies nothing
-        self.assertEqual(len(db.q("SELECT * FROM %s" % VERSION_TABLE)), 2)
+        self.assertEqual(len(db.q("SELECT * FROM %s" % VERSION_TABLE)), 3)
         db.close()
 
     def test_a_store_from_before_migrations_is_adopted(self):
@@ -63,7 +63,7 @@ class RunnerStore(unittest.TestCase):
         db = DB(p)
         self.assertEqual(db.one("SELECT subject_uid FROM account")[0], "u-old")
         self.assertIn("geonameid", db.conn.columns("birth"))
-        self.assertEqual(db.one("SELECT max(version) FROM %s" % VERSION_TABLE)[0], 2)
+        self.assertEqual(db.one("SELECT max(version) FROM %s" % VERSION_TABLE)[0], 3)
         db.close()
 
 
