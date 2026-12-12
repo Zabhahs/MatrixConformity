@@ -1,0 +1,602 @@
+{
+ "PEOPLE": {
+  "n": 22,
+  "per": [
+   17,
+   19
+  ],
+  "own_neg": 4,
+  "own_pos": 4,
+  "both": 14,
+  "both_per": [
+   9,
+   11
+  ],
+  "fmts": {
+   "raadsr4": 8,
+   "pasq_ab": 14
+  },
+  "exams": {
+   "raadsr": 8,
+   "pasq": 6,
+   "pasqb": 8
+  },
+  "spheres": [
+   "Binah",
+   "Gevurah"
+  ]
+ },
+ "EASE": {
+  "n": 23,
+  "per": [
+   19,
+   23
+  ],
+  "own_neg": 4,
+  "own_pos": 3,
+  "both": 16,
+  "both_per": [
+   12,
+   16
+  ],
+  "fmts": {
+   "raadsr4": 7,
+   "pasq_ab": 16
+  },
+  "exams": {
+   "raadsr": 7,
+   "pasq": 12,
+   "pasqb": 4
+  },
+  "spheres": [
+   "Binah",
+   "Gevurah"
+  ]
+ },
+ "OPEN": {
+  "n": 8,
+  "per": [
+   5,
+   8
+  ],
+  "own_neg": 1,
+  "own_pos": 2,
+  "both": 5,
+  "both_per": [
+   2,
+   5
+  ],
+  "fmts": {
+   "freq5": 2,
+   "raadsr4": 1,
+   "pasq_ab": 5
+  },
+  "exams": {
+   "type_modes": 2,
+   "raadsr": 1,
+   "pasq": 2,
+   "pasqb": 3
+  },
+  "spheres": [
+   "Binah",
+   "Gevurah",
+   "Yesod"
+  ]
+ },
+ "READ": {
+  "n": 40,
+  "per": [
+   40,
+   40
+  ],
+  "own_neg": 16,
+  "own_pos": 23,
+  "both": 1,
+  "both_per": [
+   1,
+   1
+  ],
+  "fmts": {
+   "freq5": 1,
+   "qcae4": 19,
+   "raadsr4": 17,
+   "agree5": 2,
+   "pasq_ab": 1
+  },
+  "exams": {
+   "type_modes": 1,
+   "qcae": 19,
+   "raadsr": 17,
+   "bp:pasqc": 2,
+   "pasq": 1
+  },
+  "spheres": [
+   "Binah",
+   "Chesed",
+   "Gevurah",
+   "Yesod"
+  ]
+ },
+ "FEEL": {
+  "n": 33,
+  "per": [
+   25,
+   27
+  ],
+  "own_neg": 5,
+  "own_pos": 13,
+  "both": 15,
+  "both_per": [
+   7,
+   9
+  ],
+  "fmts": {
+   "qcae4": 12,
+   "raadsr4": 5,
+   "agree5": 1,
+   "pasq_ab": 15
+  },
+  "exams": {
+   "qcae": 12,
+   "raadsr": 5,
+   "bp:bollas": 1,
+   "pasq": 1,
+   "pasqb": 14
+  },
+  "spheres": [
+   "Binah",
+   "Chesed",
+   "Gevurah",
+   "Tiferet"
+  ]
+ },
+ "BONDS": {
+  "n": 22,
+  "per": [
+   22,
+   22
+  ],
+  "own_neg": 3,
+  "own_pos": 18,
+  "both": 1,
+  "both_per": [
+   1,
+   1
+  ],
+  "fmts": {
+   "paibor4": 8,
+   "freq5_2y": 4,
+   "agree5": 9,
+   "pasq_ab": 1
+  },
+  "exams": {
+   "paibor": 8,
+   "bp:dcs": 4,
+   "bp:bollas": 9,
+   "pasq": 1
+  },
+  "spheres": [
+   "Binah",
+   "Tiferet"
+  ]
+ },
+ "MF": {
+  "n": 11,
+  "per": [
+   11,
+   11
+  ],
+  "own_neg": 0,
+  "own_pos": 0,
+  "both": 11,
+  "both_per": [
+   11,
+   11
+  ],
+  "fmts": {
+   "aacs11": 5,
+   "polarity7": 5,
+   "presentation7": 1
+  },
+  "exams": {
+   "aacs": 5,
+   "anima_animus": 6
+  },
+  "spheres": [
+   "Yesod"
+  ]
+ },
+ "FITS": {
+  "n": 16,
+  "per": [
+   14,
+   15
+  ],
+  "own_neg": 7,
+  "own_pos": 2,
+  "both": 7,
+  "both_per": [
+   5,
+   6
+  ],
+  "fmts": {
+   "freq5": 1,
+   "raadsr4": 4,
+   "agree5": 4,
+   "pasq_ab": 7
+  },
+  "exams": {
+   "type_modes": 1,
+   "raadsr": 4,
+   "bp:pasqc": 4,
+   "pasq": 4,
+   "pasqb": 3
+  },
+  "spheres": [
+   "Binah",
+   "Gevurah",
+   "Yesod"
+  ]
+ },
+ "MANNER": {
+  "n": 11,
+  "per": [
+   11,
+   11
+  ],
+  "own_neg": 2,
+  "own_pos": 9,
+  "both": 0,
+  "both_per": [
+   0,
+   0
+  ],
+  "fmts": {
+   "raadsr4": 11
+  },
+  "exams": {
+   "raadsr": 11
+  },
+  "spheres": [
+   "Gevurah"
+  ]
+ },
+ "SELF": {
+  "n": 10,
+  "per": [
+   8,
+   10
+  ],
+  "own_neg": 0,
+  "own_pos": 8,
+  "both": 2,
+  "both_per": [
+   0,
+   2
+  ],
+  "fmts": {
+   "paibor4": 3,
+   "freq5_2y": 4,
+   "agree5": 1,
+   "pasq_ab": 2
+  },
+  "exams": {
+   "paibor": 3,
+   "bp:dcs": 4,
+   "bp:bollas": 1,
+   "pasqb": 2
+  },
+  "spheres": [
+   "Binah",
+   "Tiferet"
+  ]
+ },
+ "MOOD": {
+  "n": 12,
+  "per": [
+   12,
+   12
+  ],
+  "own_neg": 2,
+  "own_pos": 9,
+  "both": 1,
+  "both_per": [
+   1,
+   1
+  ],
+  "fmts": {
+   "paibor4": 6,
+   "freq5_2y": 4,
+   "agree5": 1,
+   "pasq_ab": 1
+  },
+  "exams": {
+   "paibor": 6,
+   "bp:dcs": 4,
+   "bp:bollas": 1,
+   "pasq": 1
+  },
+  "spheres": [
+   "Binah",
+   "Tiferet"
+  ]
+ },
+ "STRESS": {
+  "n": 14,
+  "per": [
+   13,
+   14
+  ],
+  "own_neg": 3,
+  "own_pos": 10,
+  "both": 1,
+  "both_per": [
+   0,
+   1
+  ],
+  "fmts": {
+   "freq5_2y": 4,
+   "agree5": 3,
+   "qcae4": 6,
+   "pasq_ab": 1
+  },
+  "exams": {
+   "bp:dcs": 2,
+   "bp:icd11bp": 2,
+   "bp:pasqc": 3,
+   "bp:ptarousal": 6,
+   "pasqb": 1
+  },
+  "spheres": [
+   "Binah",
+   "Chesed",
+   "Tiferet"
+  ]
+ },
+ "MIND": {
+  "n": 26,
+  "per": [
+   21,
+   26
+  ],
+  "own_neg": 3,
+  "own_pos": 10,
+  "both": 13,
+  "both_per": [
+   8,
+   13
+  ],
+  "fmts": {
+   "freq5": 13,
+   "pasq_ab": 13
+  },
+  "exams": {
+   "type_modes": 13,
+   "pasq": 8,
+   "pasqb": 5
+  },
+  "spheres": [
+   "Binah",
+   "Yesod"
+  ]
+ },
+ "HEART": {
+  "n": 16,
+  "per": [
+   16,
+   16
+  ],
+  "own_neg": 5,
+  "own_pos": 2,
+  "both": 9,
+  "both_per": [
+   9,
+   9
+  ],
+  "fmts": {
+   "freq5": 5,
+   "agree5": 2,
+   "pasq_ab": 9
+  },
+  "exams": {
+   "type_modes": 5,
+   "bp:bollas": 1,
+   "bp:pasqc": 1,
+   "pasq": 9
+  },
+  "spheres": [
+   "Binah",
+   "Tiferet",
+   "Yesod"
+  ]
+ },
+ "FOCUS": {
+  "n": 24,
+  "per": [
+   20,
+   22
+  ],
+  "own_neg": 12,
+  "own_pos": 3,
+  "both": 9,
+  "both_per": [
+   5,
+   7
+  ],
+  "fmts": {
+   "raadsr4": 11,
+   "agree5": 4,
+   "pasq_ab": 9
+  },
+  "exams": {
+   "raadsr": 11,
+   "bp:pasqc": 4,
+   "pasq": 3,
+   "pasqb": 6
+  },
+  "spheres": [
+   "Binah",
+   "Gevurah"
+  ]
+ },
+ "CHANGE": {
+  "n": 12,
+  "per": [
+   11,
+   12
+  ],
+  "own_neg": 6,
+  "own_pos": 4,
+  "both": 2,
+  "both_per": [
+   1,
+   2
+  ],
+  "fmts": {
+   "freq5": 2,
+   "raadsr4": 3,
+   "paibor4": 1,
+   "agree5": 4,
+   "pasq_ab": 2
+  },
+  "exams": {
+   "type_modes": 2,
+   "raadsr": 3,
+   "paibor": 1,
+   "bp:bollas": 4,
+   "pasq": 1,
+   "pasqb": 1
+  },
+  "spheres": [
+   "Binah",
+   "Gevurah",
+   "Tiferet",
+   "Yesod"
+  ]
+ },
+ "CARE": {
+  "n": 14,
+  "per": [
+   14,
+   14
+  ],
+  "own_neg": 2,
+  "own_pos": 11,
+  "both": 1,
+  "both_per": [
+   1,
+   1
+  ],
+  "fmts": {
+   "paibor4": 6,
+   "freq5_2y": 6,
+   "agree5": 1,
+   "pasq_ab": 1
+  },
+  "exams": {
+   "paibor": 6,
+   "bp:dcs": 4,
+   "bp:icd11bp": 2,
+   "bp:pasqc": 1,
+   "pasq": 1
+  },
+  "spheres": [
+   "Binah",
+   "Tiferet"
+  ]
+ },
+ "SENSES": {
+  "n": 10,
+  "per": [
+   10,
+   10
+  ],
+  "own_neg": 1,
+  "own_pos": 9,
+  "both": 0,
+  "both_per": [
+   0,
+   0
+  ],
+  "fmts": {
+   "raadsr4": 10
+  },
+  "exams": {
+   "raadsr": 10
+  },
+  "spheres": [
+   "Gevurah"
+  ]
+ },
+ "SEX": {
+  "n": 9,
+  "per": [
+   9,
+   9
+  ],
+  "own_neg": 1,
+  "own_pos": 8,
+  "both": 0,
+  "both_per": [
+   0,
+   0
+  ],
+  "fmts": {
+   "soir_count9": 3,
+   "agree9": 3,
+   "freq9": 3
+  },
+  "exams": {
+   "soir": 9
+  },
+  "spheres": [
+   "Netzach"
+  ]
+ },
+ "DRAW": {
+  "n": 24,
+  "per": [
+   24,
+   24
+  ],
+  "own_neg": 12,
+  "own_pos": 12,
+  "both": 0,
+  "both_per": [
+   0,
+   0
+  ],
+  "fmts": {
+   "stage5": 24
+  },
+  "exams": {
+   "anima_animus": 24
+  },
+  "spheres": [
+   "Yesod"
+  ]
+ },
+ "FACE": {
+  "n": 8,
+  "per": [
+   8,
+   8
+  ],
+  "own_neg": 4,
+  "own_pos": 4,
+  "both": 0,
+  "both_per": [
+   0,
+   0
+  ],
+  "fmts": {
+   "stage5": 8
+  },
+  "exams": {
+   "anima_animus": 8
+  },
+  "spheres": [
+   "Yesod"
+  ]
+ }
+}

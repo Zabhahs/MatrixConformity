@@ -1,0 +1,887 @@
+# Polar axes: every line we measure, and one 3-D view that shows them all
+
+Internal document for the owner. It answers VISION statements 14, 15, 18 and 19: list every axis
+as a two-pole line that matters to people, say how a person's place on each line comes straight
+from their answers, design the 3-D tool and its weekly print for the sky, and say what becomes of
+the derived keys. Nothing here is built yet.
+
+Counts come from the 11 exam definitions (465 items) and from scripts kept beside the builders'
+spec (`fmap.py` holds the whole item-to-line key, `fstats.py` the counts, `frame.py` and
+`assign.py` the geometry, `examples.py` the worked examples). The builders' spec is
+`polar-spec.json`, written alongside this document. Where the files do not settle something, the
+text says so.
+
+---
+
+## (a) The answer in short
+
+- **21 two-pole lines.** Each runs between two opposite ways of being that a person would say about
+  themself or someone they know: "happy on my own ↔ wants people around me", "goes by rules and
+  logic ↔ goes by feeling", "holds together under pressure ↔ comes apart". Each line is built from
+  the questions whose wording speaks to it, from whichever questionnaire they come. No line is a
+  questionnaire, or a questionnaire's subscale, under a new name.
+- **365 of the 465 question definitions are on a line, each on exactly one.** One person who
+  takes everything has 339 to 344 answers on the lines (PASQB shows only the variants for the
+  person's own PAS poles). The other 100 definitions are fields, routing, an observer's answers,
+  entered test scores, or questions whose two options do not sit at two ends of one line; each is
+  named with its reason at the end of section (b).
+- **A position is worked out straight from the answers.** Each answer becomes a number from −1 to
+  +1 in the direction its wording points; the position on a line is their average. No subscale,
+  total, band or score sits in between. Section (c) has the rule and a worked example.
+- **One 3-D view shows all 21.** The 21 lines fall into **seven groups of three that stand at
+  exact right angles**. Each group of three is an ordinary 3-axis scatterplot, read off its axes.
+  The default view is one such group ("Meeting people": alone ↔ people, shy ↔ at ease, private ↔
+  open). Seven buttons swing the sphere to any other group. A "sphere view" places each person by
+  all 21 lines at once: the average of the seven scatterplots, each turned to its place. Every
+  point carries 21 spikes, a click opens every answer behind every line, and hue, size, shape and
+  opacity carry more. What is lost when 21 lines share three dimensions is measured for each point
+  and shown (section d).
+- **The weekly print** freezes the sphere view once a week as a star map for the sky: one star per
+  person, a direction from their leanings, never refitted, so a star moves only when that person's
+  answers change (section e).
+- **Derived keys, statement 19.** Each sphere keeps the person's answers as its essence. The 75
+  values made from other values drop to 6 by the existing reduction table (268 values per person
+  become 199). The recommended second step also stops storing the 69 sums of answers, which are
+  worked out where they are read: then only **20** stored values are made from other values (5 kept
+  passage values and 15 positions), against 144 today (section f).
+- **Where positions are made.** The 15 lines whose questions come from more than one sphere are
+  made once, at **Da'at**, from the answers, because that is the first place on the descent where
+  answers from several spheres meet. The 6 lines drawn from one sphere's answers alone meet no
+  other data, so (with the second step of section f) they are not stored at all: they are worked
+  out where they are read (section g).
+
+---
+
+## (b) The lines
+
+How to read each entry. "Own statements" are statements worded toward one pole: agreeing pulls
+toward it, disagreeing pulls the other way. "Choices" are forced choices (PASQ, PASQB) or scales with
+both ends named (masculine … feminine): each answer is a vote for one pole or the other. PASQB
+counts are definitions; one person sees only the variants of their own PAS poles, so the number they
+see is given in brackets. Quotes are the definitions' own wording, with the answer that pulls toward
+the pole. "(absence)" marks an example that reaches a pole only by denying the other.
+
+**No computed levels.** No line is made from other lines: a major line built from finer ones would
+be a total of totals, which statement 19 asks to reduce. The seven groups below are the right-angled
+groups of the picture. They are headings, not values.
+
+### Group 1. Meeting people
+
+**1. PEOPLE: Happy on my own ↔ Wants people around me**
+Whether you seek company and enjoy being with people, or are content on your own.
+22 questions (17 to 19 shown to one person). Own statements: 4 toward each pole (RAADS-R). Choices:
+6 PASQ and 8 PASQB (3 to 5 shown).
+- Toward "Happy on my own":
+  - RAADS-R 69 "I like to be by myself as much as I can." (true now and when I was young)
+  - PASQ 58, option (b) "am able to stay in my room for a long time, listening to my music alone, or just day-dreaming."
+  - PASQ 52 "When I am tired, I often", option (b) "withdraw and just want to be left alone."
+- Toward "Wants people around me":
+  - RAADS-R 77 "I like to have close friends." (true now and when I was young)
+  - PASQ 30 "After an active day with people I usually feel", option (a) "responsive to others, still enjoy being with people."
+  - PASQB E31, option (a) "You embrace the opportunity to have a close relationship"
+- Both poles have their own questions.
+
+**2. EASE: Shy, nervous with people ↔ At ease with people**
+Whether meeting people, groups and first impressions come easily, or bring nerves and fear of
+rejection.
+23 questions (19 to 23 shown). Own statements: 4 toward "shy", 3 toward "at ease" (RAADS-R).
+Choices: 12 PASQ and 4 PASQB (0 to 4 shown, to U-pole people).
+- Toward "Shy, nervous":
+  - RAADS-R 21 "It can be very intimidating for me to talk to more than one person at the same time."
+  - PASQ 62 "When speaking in front of a group, I", option (b) "would get nervous, before I got up to speak."
+  - PASQ 56, option (b) "afraid of rejection and often felt 'left out'."
+- Toward "At ease":
+  - RAADS-R 23 "Meeting new people is usually easy for me."
+  - PASQ 13 "As I was growing up, I usually", option (a) "felt at ease, even with people I didn't know very well."
+  - PASQB U35 "Some people are naturally charming", option (b) "I think that most of the time that includes me"
+- Both poles have their own questions.
+
+**3. OPEN: Keeps my feelings to myself ↔ Shows and shares my feelings**
+Whether what you feel shows and gets talked about, or stays inside.
+8 questions (5 to 8 shown). Own statements: 1 toward "keeps to myself" (type modes), 2 toward
+"shows" (type modes, RAADS-R). Choices: 2 PASQ and 3 PASQB (0 to 3 shown, to F-pole people).
+- Toward "Keeps my feelings to myself":
+  - Type mode IF_2 "I feel things intensely inside while showing little on the surface." (always)
+  - PASQ 17 "When I feel troubled, my feelings are", option (b) "kept to myself."
+  - PASQB F21 "When your emotions just flow out freely,", option (b) "You are a bit irritated at yourself for your lack of control"
+- Toward "Shows and shares":
+  - RAADS-R 43 "I like to talk things over with my friends."
+  - Type mode EF_3 "I express appreciation and sympathy to people openly."
+  - PASQ 44 "I usually", option (a) "want to talk to others about my feelings and thoughts."
+- Both poles have their own questions, but "keeps to myself" is thin: one statement and the (b)
+  options of 2 to 5 choices.
+
+### Group 2. Close to others
+
+**4. READ: People are a puzzle to me ↔ Reads people easily**
+Whether you can tell what others feel, mean and expect, and see things from their side.
+40 questions (40 shown). Own statements: 16 toward "puzzle" (QCAE 1, RAADS-R 14, PAS contact 1),
+23 toward "reads" (QCAE 18, RAADS-R 3, type modes 1, PAS contact 1). Choices: 1 PASQ.
+- Toward "People are a puzzle":
+  - RAADS-R 25 "It is difficult for me to understand how other people are feeling when we are talking."
+  - RAADS-R 66 "The phrase, 'He wears his heart on his sleeve,' does not make sense to me."
+  - QCAE 17 "I sometimes find it difficult to see things from the 'other guy's' point of view." (strongly agree)
+- Toward "Reads people easily":
+  - QCAE 7 "I can pick up quickly if someone says one thing but means another."
+  - QCAE 2 "I can tell if someone is masking their true emotion."
+  - Type mode EF_1 "I sense the mood of a group and act to keep things warm and harmonious."
+- Both poles have their own questions.
+
+**5. FEEL: Unmoved, hard-hearted ↔ Moved by others, tender-hearted**
+Whether other people's feelings and pain get into you and soften you, or leave you untouched or
+harsh.
+33 questions (25 to 27 shown). Own statements: 5 toward "unmoved" (QCAE 3, RAADS-R 1, Bollas 1), 13
+toward "moved" (QCAE 9, RAADS-R 4). Choices: 1 PASQ and 14 PASQB (6 to 8 shown).
+- Toward "Unmoved":
+  - QCAE 24 "I usually stay emotionally detached when watching a film."
+  - RAADS-R 38 "I do not connect with characters in movies and cannot feel what they feel."
+  - PASQB R10 "When you see (or are told about) an injustice done,", option (a) "You can hear it and just 'move on' with your business"
+- Toward "Moved":
+  - QCAE 31 "I get very upset when I see someone cry."
+  - RAADS-R 53 "I am considered a compassionate type of person."
+  - PASQB F16 "Are you better at", option (a) "Truly comforting someone who is hurting emotionally"
+- Both poles have their own questions.
+
+**6. BONDS: Steady, secure relationships ↔ Stormy, clinging relationships**
+Whether your close relationships are calm and lasting, or swing, storm, cling and leave you hurt.
+22 questions (22 shown). Own statements: 3 toward "steady" (PAI-BOR 2, Bollas 1), 18 toward
+"stormy" (PAI-BOR 6, DSM 4, Bollas 8). Choices: 1 PASQ.
+- Toward "Steady, secure":
+  - PAI-BOR 20 "Once someone is my friend, we stay friends." (very true)
+  - Bollas 2 "I am content when my relationships are quiet and uneventful."
+  - PASQ 38, option (a) "seldom been concerned with my own personal security, since I feel I can take care of myself."
+- Toward "Stormy, clinging":
+  - PAI-BOR 3 "My relationships have been stormy."
+  - DSM 1b "The thought of being left by someone I depend on filled me with panic." (very often)
+  - Bollas 7 "I feel closest to someone after we have been through an upset together."
+- Both poles have their own questions; "steady" is thin (3 statements and 1 option).
+
+### Group 3. How I come across
+
+**7. MF: Masculine ↔ Feminine**
+Where you place yourself, and are seen, between masculine and feminine in feeling, looks, interests
+and behaviour.
+11 questions, all scales with both ends named: AACS 5 (0 extremely masculine … 10 extremely
+feminine), TMF 5 (1 very masculine … 7 very feminine) and own presentation (1 … 7).
+- Toward "Masculine":
+  - AACS 4 "How masculine or feminine do you feel?" → 0
+  - TMF 1 "I consider myself as…" → 1
+  - TMF 6 "Traditionally, my outer appearance would be considered as…" → 1
+- Toward "Feminine":
+  - AACS 3 "How do you look?" → 10
+  - AACS 6 "What are your interests?" → 10
+  - Own presentation ("1 very masculine … 4 neither … 7 very feminine") → 7
+- Both poles in every question. AACS 1 ("Where do you think you should be?") and TMF 2 ("Ideally,
+  I would like to be…") ask where you would like to be, not where you are; they are kept out of
+  the position and drawn as an "ideal" ghost beside the person's point.
+
+**8. FITS: Changes myself to fit in ↔ Stays my own self**
+Whether you reshape how you come across to suit each group, or stay the same person wherever you
+are.
+16 questions (14 to 15 shown). Own statements: 7 toward "changes myself" (RAADS-R 3, PAS contact 3,
+type modes 1), 2 toward "stays" (RAADS-R 1, PAS contact 1). Choices: 4 PASQ and 3 PASQB (1 to 2
+shown).
+- Toward "Changes myself to fit in":
+  - RAADS-R 22 "I have to 'act normal' to please other people and make them like me."
+  - PAS contact 9 "As an adult I set out to change the way I come across to people."
+  - PASQ 69, option (a) "could easily behave like most of the others in any group I was in."
+- Toward "Stays my own self":
+  - PAS contact 12 "I am comfortable with the way I deal with people and see no need to change it."
+  - PASQ 21, option (b) "am more comfortable just being myself rather than trying to be someone other people accept."
+  - PASQB U17 "If you are not socially fitting in, which is your preferred response?", option (a) "Seek a new locale rather than change your social role"
+- Both poles have their own questions.
+
+**9. MANNER: Comes across like most people ↔ Comes across as odd**
+Whether your voice, movements and way of talking strike people as ordinary, or as unusual or
+blunt.
+11 questions, all RAADS-R. Own statements: 2 toward "like most people", 9 toward "odd".
+- Toward "Comes across like most people":
+  - RAADS-R 33 "I speak with a normal rhythm."
+  - RAADS-R 62 "I usually speak in a normal tone."
+  - RAADS-R 17 "Others consider me odd or different." → never true (absence)
+- Toward "Comes across as odd":
+  - RAADS-R 17 "Others consider me odd or different."
+  - RAADS-R 49 "I have been told that I have an unusual voice (for example flat, monotone, childish, or high-pitched)."
+  - RAADS-R 79 "I am often told that I ask embarrassing questions."
+- **One pole is mostly absence.** Only the two speech items speak for "like most people".
+
+### Group 4. Holding together
+
+**10. SELF: Sure of who I am ↔ Unsure of who I am, empty inside**
+Whether you have a steady sense of who you are and what you are worth, or feel changeable, inferior
+and hollow.
+10 questions (8 to 10 shown). Own statements: 8 toward "unsure" (PAI-BOR 3, DSM 4, Bollas 1), none
+toward "sure". Choices: 2 PASQB (0 to 2 shown, to E-pole and F-pole people).
+- Toward "Sure of who I am":
+  - PASQB E20 "Are you more", option (b) "Self-sufficient and self-confident"
+  - PASQB F27, option (b) "While have some inferiority, it is not a general issue with me" (wording as in the definition)
+  - DSM 3a "My sense of who I am changed sharply from one period to the next." → never (absence)
+- Toward "Unsure, empty":
+  - DSM 7b "I felt a hollowness that nothing seemed to fill."
+  - PAI-BOR 2 "My attitude about myself changes a lot."
+  - DSM 3b "I was unsure what I really valued or wanted from my life."
+- **One pole is mostly absence.** For a person whose poles are I and R, "sure of who I am" has no
+  question of its own at all. The ten PASQ "above average / about average intelligence" items are
+  no longer on this line (they were in an earlier draft); see the left-out list.
+
+**11. MOOD: Even-keeled ↔ Moods and temper swing**
+Whether your mood and temper stay level, or shift fast and flare.
+12 questions (12 shown). Own statements: 2 toward "even" (PAI-BOR), 9 toward "swing" (PAI-BOR 4,
+DSM 4, Bollas 1). Choices: 1 PASQ.
+- Toward "Even-keeled":
+  - PAI-BOR 7 "My mood is very steady."
+  - PAI-BOR 14 "I've always been a pretty happy person."
+  - PASQ 47 "As far back as I can remember, I have been", option (a) "slow to arouse to anger."
+- Toward "Swing":
+  - PAI-BOR 1 "My mood can shift quite suddenly."
+  - DSM 8b "I had trouble controlling my temper."
+  - Bollas 10 "I swing between being flooded with feeling and feeling nothing at all."
+- Both poles have their own questions; "even" is thin (2 statements and 1 option).
+
+**12. STRESS: Holds together under pressure ↔ Comes apart under pressure**
+Whether under strain you stay yourself and in touch, or lose your footing, your perspective or your
+sense of what is real.
+14 questions (13 to 14 shown). Own statements: 3 toward "holds" (PAS contact 1, perspective under
+arousal 2), 10 toward "comes apart" (DSM 2, ICD-11 2, PAS contact 2, perspective under arousal 4).
+Choices: 1 PASQB (shown to I-pole people).
+- Toward "Holds together":
+  - PAS contact 15 "Under stress I come across to people much the same as I usually do."
+  - Perspective under arousal 5 "Even when I am hurt, I can usually tell what someone meant."
+  - PASQB I14 "Under stress", option (b) "Usually maintain your emotional status"
+- Toward "Comes apart":
+  - DSM 9b "When I was under stress, I felt unreal, cut off from myself, or as if things around me were not real."
+  - ICD-11 4 "When my feelings were running very high, I became convinced of things about people that I later realised were not true."
+  - Perspective under arousal 3 "Once my feelings run high, I cannot imagine what the other person might be thinking."
+- Both poles have their own questions; "holds" is thin.
+
+### Group 5. How I think and choose
+
+**13. MIND: Down to earth, here and now ↔ Lives in ideas and possibilities**
+Whether your attention goes to the practical here and now and to doing, or to ideas, inner images
+and what could be.
+26 questions (21 to 26 shown). Own statements: 3 toward "down to earth", 10 toward "ideas" (type
+modes). Choices: 8 PASQ and 5 PASQB (0 to 5 shown).
+- Toward "Down to earth":
+  - Type mode ES_2 "I would rather do something hands-on right now than plan it or talk about it."
+  - Type mode ES_3 "I enjoy food, music, movement and surroundings for exactly what they are, without needing them to mean something."
+  - PASQ 2 "I am generally more", option (a) "realistic or practical in solving everyday problems."
+- Toward "Ideas and possibilities":
+  - Type mode IN_3 "My inner world of images and visions feels as real to me as the outer one."
+  - PASQ 16 "I respond more to", option (b) "my own ideas and day-dreams."
+  - Type mode EN_1 "When I meet a new person or situation, I see at once what it could turn into."
+- Both poles have their own questions.
+
+**14. HEART: Goes by rules and logic ↔ Goes by feeling**
+Whether rules, facts and logic decide what you do, or your own feelings and values do.
+16 questions (16 shown). Own statements: 5 toward "rules and logic" (type modes 3, Bollas 1, PAS
+contact 1), 2 toward "feeling" (type modes). Choices: 9 PASQ.
+- Toward "Rules and logic":
+  - Type mode ET_2 "I judge an idea by whether it works and can be checked against evidence."
+  - Bollas 11 "I prefer to settle things with people through clear agreements rather than through feelings."
+  - PASQ 40 "When the 'chips are down', I usually react", option (a) "by following the rules."
+- Toward "Feeling":
+  - Type mode IF_3 "I know at once whether something is right or wrong for me, even when I cannot give reasons."
+  - PASQ 18 "I see myself more often as", option (b) "guided by my own feelings."
+  - PASQ 39 "I prefer to be", option (b) "a poet."
+- Both poles have their own questions.
+
+**15. FOCUS: Deep in a few things ↔ Spread across many things, easily distracted**
+Whether your attention stays narrow, deep and detailed, or ranges widely and drifts.
+24 questions (20 to 22 shown). Own statements: 12 toward "deep" (RAADS-R 11, PAS contact 1), 3
+toward "spread" (PAS contact). Choices: 3 PASQ and 6 PASQB (2 to 4 shown).
+- Toward "Deep in a few things":
+  - RAADS-R 13 "I only like to think and talk about a few things that interest me."
+  - PASQ 67 "I normally have been able to", option (a) "focus on one subject until I completed it."
+  - PAS contact 4 "Outside my own interests, I pay little attention to news or general knowledge."
+- Toward "Spread, easily distracted":
+  - PAS contact 2 "Since leaving school I have built up a broad store of general knowledge."
+  - PASQ 61 "Even in school I", option (b) "had to try hard to keep from being distracted by what was going on around me."
+  - PASQB R22 "Would others say that you tend to", option (b) "Have a wide range of interests"
+- Both poles have their own questions.
+
+### Group 6. Stimulation and risk
+
+**16. CHANGE: Likes life calm and settled ↔ Craves change and intensity**
+Whether you want sameness, routine and calm, or novelty, risk and strong feeling.
+12 questions (11 to 12 shown). Own statements: 6 toward "calm" (RAADS-R 3, type modes 1, PAI-BOR 1,
+Bollas 1), 4 toward "craves" (type modes 1, Bollas 3). Choices: 1 PASQ and 1 PASQB (shown to F-pole
+people).
+- Toward "Calm and settled":
+  - RAADS-R 63 "I like things to be exactly the same day after day and even small changes in my routines upset me."
+  - Bollas 14 "I prefer a life that is calm and predictable."
+  - PASQ 32 "I am", option (a) "a person of habits or patterns."
+- Toward "Craves change and intensity":
+  - Type mode EN_2 "Once a project is settled, I grow restless and want to move on to the next possibility."
+  - Bollas 13 "I feel most alive when things are close to falling apart."
+  - Bollas 3 "There is a grievance or cause I can return to whenever I want to feel something strongly."
+- Both poles have their own questions.
+
+**17. CARE: Careful, keeps myself safe ↔ Impulsive, acts against myself**
+Whether you think before acting and keep yourself safe, or act on impulse in ways that harm you.
+14 questions (14 shown). Own statements: 2 toward "careful" (PAI-BOR 1, PAS contact 1), 11 toward
+"impulsive" (PAI-BOR 5, DSM 4, ICD-11 2). Choices: 1 PASQ.
+- Toward "Careful":
+  - PAI-BOR 24 "I'm carefully about how I spend my money." (wording as in the definition)
+  - PAS contact 5 "In everyday practical matters, I know the sensible thing to do and I do it."
+  - PASQ 5 "I choose things, such as clothing,", option (a) "very carefully."
+- Toward "Impulsive, acts against myself":
+  - PAI-BOR 23 "I'm a reckless person."
+  - DSM 4a "I acted on impulse in ways that harmed me, for example with money, sex, alcohol or drugs, driving, or eating."
+  - ICD-11 1 "When I was very upset, I acted before I thought."
+- Both poles have their own questions; "careful" is thin. The self-harm items (DSM 5a, 5b, PAI-BOR
+  17) are on this line; the existing self-harm alert still reads the answers themselves.
+
+**18. SENSES: Little bothers my senses ↔ My senses are easily overwhelmed**
+Whether sounds, textures, smells and lights pass you by, or get through too sharply and overwhelm
+you.
+10 questions, all RAADS-R. Own statements: 1 toward "little bothers", 9 toward "overwhelmed".
+- Toward "Little bothers my senses":
+  - RAADS-R 59 "Sometimes things that should feel painful are not (for instance when I hurt myself or burn my hand on a stove)."
+  - RAADS-R 57 "Sometimes I have to cover my ears to block out painful noises …" → never true (absence)
+  - RAADS-R 29 "Some ordinary textures that do not bother others feel very offensive when they touch my skin." → never true (absence)
+- Toward "Overwhelmed":
+  - RAADS-R 57 (as above), true now and when I was young
+  - RAADS-R 29 (as above), true now and when I was young
+  - RAADS-R 67 "If I am in a place where there are many smells, textures to feel, noises or bright lights, I feel anxious or frightened."
+- **One pole is mostly absence.**
+
+### Group 7. Desire and the other side of me
+
+**19. SEX: Sex only with commitment ↔ Sex without commitment**
+Whether sex for you belongs inside a committed relationship, or is wanted, approved of and had
+outside one.
+9 questions, all SOI-R. Own statements: 1 toward "only with commitment", 8 toward "without".
+- Toward "Only with commitment":
+  - SOI-R 6 "I do not want to have sex with a person until I am sure that we will have a long-term, serious relationship." → 9, strongly agree
+  - SOI-R 4 "Sex without love is OK." → 1, strongly disagree (absence)
+  - SOI-R 1 "With how many different partners have you had sex within the past 12 months?" → "0" (absence)
+- Toward "Without commitment":
+  - SOI-R 5 "I can imagine myself being comfortable and enjoying 'casual' sex with different partners." → 9
+  - SOI-R 4 "Sex without love is OK." → 9
+  - SOI-R 9 "In everyday life, how often do you have spontaneous fantasies about having sex with someone you have just met?" → "at least once a day"
+- **One pole is mostly absence.**
+
+**20. DRAW: Drawn by the body ↔ Drawn by meaning and spirit**
+What draws you in the feminine and masculine figures you meet or imagine: body and strength, or
+wisdom and meaning.
+24 questions (both figures, 12 each). Each stage has a place on the line: stage 1 (Eve) at the
+body end, stage 2 (Helen) a third of the way in, stage 3 (Mary) a third of the way from the other
+end, stage 4 (Sophia) at the meaning end. 12 questions lie on each half.
+- Toward "Drawn by the body":
+  - "What draws me to a woman or a feminine figure is mostly physical: her body, her closeness, her warmth." (completely true of me)
+  - "I admire masculine figures most when they are physically powerful: athletes, fighters, people who work with their bodies."
+  - "The feminine figures in my dreams and fantasies are mostly about bodily desire or physical comfort."
+- Toward "Drawn by meaning and spirit":
+  - "The feminine figures that matter most to me are those who carry wisdom: they see through to what is true."
+  - "The masculine figures that matter most to me are guides who open a spiritual path."
+  - "An inner masculine figure helps me find the meaning in what happens to me."
+- Both poles have their own questions.
+
+**21. FACE: My other side brings out my best ↔ My other side brings out my worst**
+Whether your feminine or masculine side, when it comes forward, makes you more alive and clear, or
+moody, harsh or self-harming.
+8 questions, 4 toward each pole (both figures).
+- Toward "Brings out my best":
+  - "Contact with the feminine figures that fascinate me leaves me more alive, creative and in touch with my feelings."
+  - "When a masculine side of me comes forward, it gives me courage, focus and the power to act."
+  - "When a feminine side of me comes forward, I become more open and related to other people."
+- Toward "Brings out my worst":
+  - "When a feminine side of me takes over, I become moody, touchy or resentful."
+  - "When a masculine side of me takes over, I become harsh, reckless or cutting."
+  - "A feminine figure I am drawn to lures me toward choices that harm me."
+- Both poles have their own questions.
+
+DRAW and FACE are the lines closest to Jung's own language. They pass the test only in the way a
+person speaks of "my softer side" or "what I fall for", which is why they are kept.
+
+### Direction check
+
+All 40 items the definitions flag as reverse-keyed sit at the pole their wording names, opposite
+their unreversed mates on the same line. Examples: QCAE 24, 25, 27 at "unmoved" while QCAE 20–23,
+26, 28–31 sit at "moved"; the 17 RAADS-R items worded toward the ordinary end ("I am a sympathetic
+person") sit at the ordinary pole of FEEL, READ, PEOPLE, EASE, OPEN and MANNER; PAI-BOR 7, 12, 14,
+19, 20, 24 at the steady end of MOOD, BONDS, CHANGE and CARE; PAS contact 4, 8, 12, 15 opposite
+contact 1–3, 6, 9–11, 13–14. The four negative-face items sit at "brings out my worst"; their flag
+stands for the minus in the old face score, not for reversing the answer.
+
+### Questions re-read against their wording for this design
+
+- **Moved:** RAADS-R 2 (phrases from films), 17 (others consider me odd), 79 (embarrassing
+  questions) and 80 (point out mistakes) to MANNER; RAADS-R 7, 35 and 66 (sayings that make no
+  sense) to READ, beside RAADS-R 27 ("I take things too literally"); type mode IF_2, EF_3, PASQ 17,
+  44, RAADS-R 43 and PASQB F21, F22, F28 to OPEN (they are about showing feeling or holding it in,
+  not about wanting company or deciding by feeling); Bollas 3 (a grievance to feel something
+  strongly) to CHANGE; RAADS-R 59 (pain not registering) to the "little bothers my senses" pole.
+- **Kept after re-reading:** PASQB I14, option (a) "become indifferent, apathetic, or inert" under
+  stress, against (b) "usually maintain your emotional status": (b) names holding steady, and going
+  inert is one way of not holding. Type mode EN_3 "I spot opportunities … that other people have
+  not noticed yet" on MIND, now named "ideas and possibilities". Type mode EF_2 ("what is fitting
+  for the people and the occasion") at "changes myself to fit in".
+
+### Questions left out: 100
+
+| What | Count | Why |
+|---|---:|---|
+| RAADS-R cover fields (name, address, phone, date, age, gender, marital status, children, driving, education, prior diagnoses, speech onset) | 12 | Fields, not readings. The six that describe a situation (marital status, children, driving, education, prior diagnoses, speech onset) become filters in the tool. |
+| Anima/Animus sex at birth, sex now, gender identity, orientation, partner presentation | 5 | Routing and About-you fields: filters and marker shape. Own presentation is on MF. |
+| Anima/Animus observer form | 6 | Answered by someone else: drawn as a hollow "observer twin" on MF, never part of the person's own position. |
+| AACS 1 and TMF 2 (ideal self) | 2 | Where you would like to be, not where you are: drawn as an "ideal" ghost on MF. |
+| PASQB pole entry | 3 | Routing: decides which PASQB variants are shown. |
+| PAS Wechsler form and 10 subtest scores | 11 | Entered test results, read in PAS only against the Normal Level, a value made from all ten. |
+| PAS supplement (pasqbs) 1–12 | 12 | Worded from the person's own PAS pole ("I know that I had to learn to be {acquired}"), so one answer means opposite things for opposite poles. |
+| PASQ self-rated intelligence: the 10 "above / about average" items and PASQ 23 | 11 | No opposite pole is offered ("about average" is the middle, not the far end); PASF itself gives the 10 weight 0. |
+| PASQ 3, 4, 11, 12, 25, 28, 60, 63, 70 | 9 | The two options do not sit at two ends of one line: 3 breadth against depth of friendship; 4 and 11 outside schedule against own time; 12 a learning style; 25 artistic talent; 28 "life of the party" against "being just myself"; 60 black-and-white judging; 63 getting people to do what I want (the only leading-and-influence item); 70 fitting in by acting against nervousness. |
+| PASQB variants | 25 | Same reason: I1, I2, R4, A5, I7, I8, A11, U11, E14, A17, A18, A23, U23, U24, E25, A29, U29, I32, F34, A36, plus E1 (tired by intellectual work: stamina), E7 (isolation against exposure), F10 (resenting control against using it to hold feelings in), I13 (outside direction against own control), R33 (devotion to moral or religious codes). |
+| RAADS-R 34, 46, 71 | 3 | Senses that swing between sharp and dull: not a place between the two poles of SENSES. |
+| Bollas 5 ("I go over it again and again in my head") | 1 | Dwelling on an upset: not coming apart and not a mood swing; no line holds it. |
+| **Total** | **100** | 465 − 100 = 365 on lines. |
+
+### Lines people use that the questions barely touch
+
+Trusting ↔ suspicious (DSM 9a, ICD-11 4 and three PASQB variants, spread thin); calm ↔ anxious in
+general (the battery asks only about nerves with people); leads ↔ follows (PASQ 63 alone); sees in
+black and white ↔ sees shades of grey (PASQ 60 alone); lets things go ↔ dwells on them (Bollas 5
+alone). None is made a line. Each would need new questions, and the daily seven cards, swiped left
+or right, are already a two-pole format.
+
+---
+
+## (c) How a position is worked out, straight from the answers
+
+**Step 1. Each answer becomes a number y from −1 to +1, in the direction of the item's own
+wording.** The middle of the answer range is 0.
+
+| Answer format | Used by | y |
+|---|---|---|
+| 1–4 agree | QCAE, perspective under arousal | 1 → −1, 2 → −1/3, 3 → +1/3, 4 → +1 |
+| 1–5 agree or frequency | Bollas, PAS contact, type modes | (x − 3) / 2 |
+| 0–4 frequency, past two years | DSM, ICD-11 | (x − 2) / 2 |
+| 0–3 truth | PAI-BOR (the raw answer, before any reversal) | 0 → −1, 1 → −1/3, 2 → +1/3, 3 → +1 |
+| RAADS-R time choice | RAADS-R | true now and when young +1; only now +1/3; only before 16 −1/3; never −1 (the published 3/2/1/0 order and spacing) |
+| 1–9 codes | SOI-R | (code − 5) / 4; on the 5-point form (code − 3) / 2 |
+| 0–10 | AACS | (x − 5) / 5 |
+| 1–7 | TMF, own presentation | (x − 4) / 3; "unknown" counts as unanswered |
+| forced choice | PASQ, PASQB | option (a) +1, option (b) −1 |
+
+**Step 2. Each item has a fixed direction d**, written once in the key: +1 if agreeing (or option
+(a), or the high end of the scale) pulls toward the second pole of its line, −1 if toward the first.
+Reverse-keyed items need no extra step: their d already comes from their wording.
+
+**Step 3. The position** on a line is the average pull: **P = (sum of d × y) / n**, over the n
+answered items on that line. P runs from −1 (fully at the first pole) to +1. Every answered question
+counts once; no weight is learned. A forced choice always pulls fully, a scale answer by degrees.
+
+**DRAW and FACE are read by endorsement.** Their statements are about figures, or a side of the
+person, that may simply not exist for someone; "not at all true" then means "does not apply", not
+"the opposite is true". So each answer counts only by how far it is endorsed, e = (x − 1) / 4 (0 for
+"not at all true", 1 for "completely true"), and the position is the endorsement-weighted average of
+the items' places on the line: stages at −1, −1/3, +1/3, +1; best face at −1, worst at +1. A person
+who endorses only stage-1 statements sits at exactly −1. A figure bank the person does not endorse
+at all carries no weight, so a man not drawn to masculine figures is not moved by the animus items.
+
+**The answers used** are, for each item, the latest answer on or before the "as of" date. Skipped
+or missing answers are left out, never filled in. Retakes and the daily cards move positions as they
+arrive.
+
+**When a line is placed.** At least half of the items this person can be shown on the line, and
+never fewer than 3, must be answered. Before that the line is "not yet placed", and the tool draws
+the partial position hollow and faint.
+
+**Confidence, per line.** Three plain figures, worked out from the same answers when shown:
+- coverage: answered out of shown;
+- a band ± h, h = 1.96 × (spread of the pulls) / √n: narrow when the answers agree with each other,
+  wide when they pull both ways (for DRAW and FACE the spread is endorsement-weighted and n is the
+  effective number);
+- a **one-sided flag** when every answered item on the line is a statement worded toward the same
+  pole: then agreeing with everything cannot be told from a real lean. It is most likely on
+  MANNER, SENSES, SEX and SELF, whose first pole has almost no statements of its own.
+
+A single confidence figure for opacity is coverage × (1 − h), floored at 0. No file holds
+reliability figures for these items, so the band says only how consistent this person's answers are,
+not how well the items measure the line.
+
+**What 0 means.** The answers pull equally both ways, measured on each scale's own middle. It is not
+the average person, and nobody else's answers move anyone's position. Two cautions. SOI-R's middle
+code is "4 partners" or "about once every two weeks", the middle of the code range rather than a
+natural midpoint. And PASF treats 8 of 20 first-pole answers (not 10) as its dividing line, which
+suggests option (a) of a PAS choice is picked less often than (b); on lines with many choices this
+may tilt people slightly toward whichever pole the (b) options sit at. How large that tilt is, the
+files do not say. No line here equals a PAS dimension, so PASF's line cannot be drawn as a tick on
+one of ours; the PAS reading itself can be shown in the person panel.
+
+**Worked example: OPEN, for a person whose PAS R-F pole is F** (so PASQB F21, F22 and F28 are
+shown). Items and wording from the definitions; answers invented for the illustration;
+`examples.py` reproduces it.
+
+| Item | Wording (short) | Answer | y | d | pull d × y |
+|---|---|---|---:|---:|---:|
+| PASQ 17 | when troubled, my feelings are (a) open and obvious / (b) kept to myself | (b) | −1 | +1 | −1 |
+| PASQ 44 | (a) want to talk to others about my feelings / (b) reluctant to share | (a) | +1 | +1 | +1 |
+| Type mode IF_2 | feel things intensely inside while showing little | 5 always | +1 | −1 | −1 |
+| Type mode EF_3 | express appreciation and sympathy openly | 4 often | +0.5 | +1 | +0.5 |
+| RAADS-R 43 | like to talk things over with my friends | true only now | +1/3 | +1 | +0.333 |
+| PASQB F21 | emotions flow freely: (a) truly myself / (b) irritated at my lack of control | (b) | −1 | +1 | −1 |
+| PASQB F22 | (a) allowed to be who I am / (b) forced to learn to control my emotions | (b) | −1 | +1 | −1 |
+| PASQB F28 | (a) comfort someone even in public / (b) control myself in public | (b) | −1 | +1 | −1 |
+
+Sum of pulls = −3.167; n = 8; **P = −3.167 / 8 = −0.40**: a lean toward "keeps my feelings to
+myself". The spread of the pulls is 0.80, so h = 1.96 × 0.80 / √8 = **0.55**: these answers disagree
+with each other (the person wants to talk about feelings and likes to talk things over, yet holds
+emotion in check), so the lean is not settled. Coverage 8 of 8; confidence 1 × (1 − 0.55) = 0.45.
+Reported: **OPEN −0.40 ± 0.55, from 8 of 8.** Clicking the line in the tool lists these eight rows.
+
+A short one for DRAW: a person answers the anima stage items 2, 2, 1 (stage 1), 4, 3, 4 (stage 2),
+4, 4, 3 (stage 3), 2, 3, 2 (stage 4), and every animus item "not at all true". Endorsements add to
+5.5; endorsement × place adds to 0.5; **DRAW = +0.09**, near the middle, drawn most by stages 2 and
+3; the animus bank adds nothing.
+
+---
+
+## (d) The picture: the Pole Sphere
+
+### What the owner sees
+
+A faint sphere. Through its centre run 21 thin lines, each with its two pole names at its two ends,
+in two colours (one for each end, the same pair on every line, grey at 0); names on the far side
+fade. People are points. The lines are fixed numbers in a versioned file, never moved by the data.
+
+**The 21 lines fall into seven groups of three at exact right angles.** Each group is an ordinary
+3-axis scatterplot:
+
+| Group | x | y | z |
+|---|---|---|---|
+| 1 Meeting people (the default) | PEOPLE | EASE | OPEN |
+| 2 Close to others | READ | FEEL | BONDS |
+| 3 How I come across | MF | FITS | MANNER |
+| 4 Holding together | SELF | MOOD | STRESS |
+| 5 How I think and choose | MIND | HEART | FOCUS |
+| 6 Stimulation and risk | CHANGE | CARE | SENSES |
+| 7 Desire and the other side of me | SEX | DRAW | FACE |
+
+Lines that may well go together (PEOPLE, EASE and OPEN; the two empathy lines with BONDS; the
+three "holding together" lines) are put in one group on purpose: at right angles, their relation
+shows in that group's scatter instead of being blended.
+
+### Three ways to place a point, one space
+
+1. **Group view (the default).** One group on x, y, z: the point sits at exactly the person's three
+   positions. **This is the plain 3-axis scatterplot, as a special case.** Seven buttons swing the
+   sphere to any group; points glide to their new places.
+2. **Sphere view.** Each point is placed by every line it has: the best-fitting point for its 21
+   positions. With all 21 placed it is simply the average of the seven group scatterplots, each
+   turned to its place. With some lines not yet placed, the point is the best fit over the lines
+   that are (least squares, at least 3 lines not all in one plane), so missing lines do not drag
+   anyone to the centre.
+3. **Free view.** Any three lines put on screen at right angles: again an exact scatter of those
+   three.
+
+### What each channel carries
+
+| Channel | Carries |
+|---|---|
+| Position | Three lines exactly (group or free view), or all placed lines (sphere view) |
+| 21 spikes per point | Every position exactly: spike k runs from the point along line k toward the pole leaned to, length = the size of the lean, in that pole's colour; dashed when not yet placed. Shown on hovered and selected points, and on everyone at close zoom. |
+| Hue | One chosen line as a two-colour gradient through grey at 0 (default MF); or birth date as a sequential gradient |
+| Size | How many answers stand behind the point |
+| Shape | One About-you category: sex at birth (default), gender identity or orientation |
+| Opacity | Confidence (group view) or fit (sphere view) |
+| Trails | One person over time: weekly points joined, coloured by date, older parts faint |
+| Hollow points | Lines still below the placing minimum, so the daily seven cards visibly fill a person in |
+| Ghosts | On MF: the observer twin (when an observer form exists) and the "ideal" ghost. On SENSES and MANNER, which are made only of RAADS-R items: a before-16 ghost from the same answers read as "true when young" |
+
+### Turning, clicking, trends, filters, one or many
+
+- **Turn and zoom** with the mouse. Double-click a line to look straight along it (that line points
+  at you; the other 20 spread around it).
+- **Hover** a point: id, birth date, its three strongest positions in words ("Reads people easily
+  +0.71"), confidence.
+- **Click** a point: a side panel with 21 pole bars, each a line from one pole name to the other with
+  the person's dot, the ± h band, "n of N", and the one-sided flag where it applies. **Click a bar:
+  every answer behind that line**, with the item's wording, the answer given, its date, y, d and the
+  pull, sorted by pull, reverse-keyed items marked. Every number in the view traces to the
+  questions that made it.
+- **The companion strip**: 21 horizontal "tug-of-war" lines from −1 to +1, pole words at the ends,
+  one dot and band per selected person. Brushing a range highlights those people in 3-D, and the
+  reverse.
+- **Trends**: an "as of" slider for the whole view, so the cloud can be played week by week; for one
+  person, the trail in 3-D and a small time series per line, each take marked.
+- **Filters and sorting**: birth date range; age at the as-of date (worked out on screen from birth
+  date and date); birth time known or uncertain; birth place region; sex at birth; gender identity;
+  orientation; sex now; own and partner presentation; the RAADS-R cover fields where given; take
+  date; number of answers; minimum confidence; any line's range by brushing its histogram. A list
+  panel sorts by any of these or any line; "sort by birth date" lays people along a timeline.
+- **One or many**: solo (one person: spikes, trail, companion); compare (2 to 5 people, two side by
+  side as large stars); cloud (everyone who passes the filters, spikes off, a density haze when
+  there are many). A **group marker** shows the mean of each line over a filtered group, worked out
+  on screen and not stored (for example people born in one decade against another). Beside the cloud,
+  21 small histograms show the spread of the current selection; brushing one filters the cloud. A
+  parallel-coordinates strip shows every selected person's 21 values side by side. "Isolate line"
+  recolours points by one line and hides the other spikes. Any filter field can split the view into
+  small panels.
+
+### What is honestly lost, and how the tool lets you resolve it
+
+- **21 numbers do not fit into 3.** In the sphere view different profiles can land on the same
+  point, and strong leans on lines that point apart cancel. For a profile with no pattern the point
+  keeps on average 3/21 = 14% of it. The tool shows, for each point, its **fit** (how much of the
+  person's 21 positions the point reproduces) and its **visible share** (near 1 when the pulls point
+  one way, near 0 when they cancel). Low fit means "read the spikes or a group view, not the place".
+- **Each line has two or three near neighbours, 27° to 30° away.** From a distance a lean on either
+  looks alike. The pairs are: PEOPLE with HEART, SELF and SENSES; EASE with MANNER, FACE and MIND;
+  OPEN with MOOD, CHANGE and DRAW; READ with MOOD, MIND and CARE; FEEL with HEART, MANNER and DRAW;
+  BONDS with STRESS, SENSES and FACE; MF with FOCUS and SEX; FITS with MOOD and SENSES; SELF with SEX
+  and HEART; STRESS with FACE and FOCUS; MIND with CARE; FOCUS with CHANGE; CHANGE with DRAW; CARE with
+  SEX. **Nearness of two lines carries no finding.** The placement follows one stated rule: lines that
+  draw on the same questionnaire are kept as far apart as the frame allows, so one questionnaire's
+  way of being answered does not make two spikes look alike (MANNER and SENSES, both all RAADS-R,
+  sit at 90°). The neighbour list is shown in the tool's legend.
+- **A point near the centre** may be balanced everywhere or strong and cancelling: the spikes, the
+  fit and the companion strip tell them apart.
+- **0 on a line** may mean torn between the poles or neither: the band tells them apart.
+- **Distance in 3-D is not distance between people.** The panel lists a person's **nearest people
+  over all 21 lines**, computed on screen, and lights them in 3-D; if they are scattered, the view
+  misleads there.
+- **Hue, size and shape** carry one thing each for everyone on screen.
+
+The tool also offers a **"fit to these people"** view: directions taken from the shown cloud's own
+correlations, which spread the cloud best. It moves whenever people join, so it is a view only,
+clearly labelled, and never the sky's frame. Lines can also be dragged to new directions to explore;
+"reset" restores the fixed frame.
+
+**A worked point** (invented positions, `examples.py`): a person at PEOPLE +0.40, EASE +0.10, OPEN
+−0.40 sits at exactly (0.40, 0.10, −0.40) in the default group view. In the sphere view, with all 21
+placed, the same person sits at (0.105, 0.285, −0.043), with fit 0.34 and visible share 0.38: the
+place says something, but most of the profile is in the spikes. With group 7 not yet answered, the
+point moves to (0.198, 0.316, −0.034), with fit 0.49 over the 18 placed lines, and nothing is filled
+with zeros.
+
+**The frame's numbers.** Six turned copies of the x, y, z group, found by search so that the
+smallest angle between any two lines is as large as found: 27.1° (not proven to be the best
+possible). Because every group is at right angles, the 21 lines together are perfectly even in
+every direction, which is what makes the sphere view the plain average of the seven scatters. No
+profile reaches further than 1.54 from the centre, so pole names sit just outside that.
+
+### How it is built
+
+A static page in plain WebGL2 with no libraries, reusing the renderer's helpers in
+`modules/visualizer/renderer/gl.js`: point sprites for people, line segments for lines and spikes,
+picking done on the processor in screen space, pole names and panels as an HTML or 2-D canvas layer.
+The page cannot query the runner's database or the profile store, so it loads **one dated export
+file**: the answers (the runner's answer table already keeps each answer's date and its before-16
+part), the About-you fields and the filter fields, the key and the frame. The scorer's positions at
+each take are in the file; for any other date (the slider, trails) the page works positions out from
+the same answers with the same rule, and checks it gets the scorer's numbers at the take dates. The
+store's existing `export --as-of` and `export-bundle --runner-db` commands are the starting point.
+
+---
+
+## (e) The weekly print as the sky's star map
+
+- **The print.** Once a week, at a fixed moment, the tool writes a dated file and keeps it: for each
+  person with at least three placed lines, a stable star id (a salted hash of the person id, never
+  the account id), the direction of their sphere-view point, how far they lean overall (the point's
+  distance from the centre over 1.54), a colour from one fixed line's two colours, a twinkle from
+  confidence, the fit, and the versions of the key, frame and rule.
+- **On the dome.** The 42 pole ends are fixed places on the sky sphere; a person's star lies toward
+  the poles they lean to. A fixed turn carries the pole sphere into the skybox's frame (east −z, up
+  +y, south +x). Which way that turn faces is a choice, not a finding.
+- **Orientation, two options.** (a) Set the population on the ecliptic sphere, so it turns with each
+  person's chart frame as the fixed stars would; the yogatara of `skybox.json` and
+  `resolver/sky.py` already define fixed stars in that frame, although the renderer does not draw
+  them yet. (b) Set it in the person's local frame, so the poles stand at the same place relative to
+  every horizon.
+- **Why stars keep their place.** The directions, the turn, the key and the rule are versioned
+  constants, never refitted to the population. A position comes from the person's own answers only,
+  centred on each scale's middle, so people joining or leaving move no one. A star moves only when
+  that person's answers change, and by as much as they changed. New people add stars. Between prints
+  the sky shows the last print. A change of frame, key or rule makes a new version; earlier prints
+  keep theirs.
+- **Near-centre stars.** A star near the centre has an unsteady direction: a small change of answers
+  can swing it far. Its brightness comes from its lean, so it is faint; and it keeps last week's
+  direction while its lean stays under a set radius (the radius is the owner's number).
+- **What the renderer needs.** `renderer.js` draws background stars as a per-pixel hash in the dome
+  shader (`u_starP`, `u_starSeed`); it has no path for a catalogue of stars, and the yogatara are not
+  drawn there. The print needs a new point-sprite pass, drawn over or instead of the procedural
+  field.
+- **How it enters the sky.** `skybox.json` reads every profile key from the Yesod gather. A
+  population file is not one person's gathered key, so how a `sky.population` parameter enters is an
+  owner decision. The print is surrounding light: it sets no figure-shaping parameter.
+- `docs/design/axes.md` (weekly print) already records a proposal about how many people each region
+  of the sky holds before a star stops pointing to one person, and the owner's "once we get enough
+  users". That remains the owner's call; this design adds nothing to it.
+
+---
+
+## (f) The derived keys under statement 19
+
+Starting point: `docs/design/derived-keys.md`. A person holds at most **268** values today: 103
+"essence" (34 single answers and 69 sums of answers), 57 first readings of other given material (32
+chart, 25 writing), 33 bookkeeping, and 75 values made from other values. About 400 answers sit
+outside the registry, in the runner's answer table.
+
+**Step 1, the reduction table (recommended).** Of the 75 values made from values, 35 are removed
+(they restate what is there and nothing reads them), 34 are worked out at the passage where they are
+read, 6 stay. 268 becomes **199**.
+- Removed: 11 copied Borderline feed values; the 7 ICD-11 descriptors that are DSM criteria under
+  another name, plus the ICD-11 count and mean; the PAI-BOR total and its 4 subscales; the QCAE total
+  and the Bollas mean; AMPD empathy and intimacy; sexual avoidance; the 2 copied Anima/Animus inputs;
+  the GeoNames id, universal time and UTC offset.
+- Worked out where read (almost all at Malkhut): QCAE cognitive, affective and split; RAADS-R total;
+  SOI-R global; DSM count; type ranking; the anima/animus routing steps and outcome; the Jyotish and
+  Babylonian signs, Ketu, omens and eclipse land; the PAS formula; autistic overlap; the 2 read feed
+  values. Also at Tiferet: the SOI-R behaviour–desire gap, the self–observer polarity gap and the
+  operative figure. The birth time zone at the Keter-to-Chokhmah call.
+- Kept: the Borderline coordinate, `insights.active`, `symbol.active` (each made where data meets
+  other data), the self-harm flag, birth latitude and longitude.
+
+**Step 2, answers as each sphere's essence (recommended).** The 69 sums of answers are themselves
+values made from values inside one sphere. With the answers registered, every one of them can be
+rebuilt exactly, so they stop being stored: 2 have no reader and go (ICD-11 descriptors 4 and 9),
+67 are worked out where they are read (the 9 DSM criteria and 9 Bollas constructs by the coordinate
+at Tiferet and by Malkhut; the PAS readings, QCAE, RAADS-R and SOI-R subscales, type modes, stage
+shares, faces, TMF polarity and the AACS continuum by their readers at Malkhut). The self-harm flag
+becomes the higher of the two self-harm answers, worked out at the gather, which already raises it.
+When PASQB is asked, the PAS pole that picks its variants is counted from the 20 PASQ answers at
+that moment. The answers themselves are registered once, in **Keter's input record**: the ratified
+station table names Keter's occupant as "subject.* input record: birth data, Wechsler scores, answer
+sheets, chat exports, journal / blog texts". That also ends "values outside the registry"
+(statement 15).
+
+**What each sphere then holds** (counts per person, someone who takes everything):
+
+| Sphere | Today | After step 1 | After step 2 | What it keeps as its essence; what is worked out at a passage |
+|---|---:|---:|---:|---|
+| Keter | 14 | 10 | 10 + the answers (393–398) | The answers, the six About-you answers, birth latitude and longitude, 2 birth-time records. Time zone worked out at the Keter-to-Chokhmah call. |
+| Chokhmah | 41 | 33 | 33 | The 32 chart positions and periods (first readings of the birth moment), 1 bookkeeping. Signs, nakshatra, Ketu, omens, eclipse land worked out at Malkhut. |
+| Binah (PAS) | 16 | 15 | 0 | Its answers in Keter's record. The 15 PAS readings and the formula worked out where read. |
+| Da'at | 14 | 14 | 29 | 14 consistency records, plus the **15 cross-sphere positions** (section g). |
+| Chesed (QCAE) | 10 | 6 | 0 | Its answers. Subscales, cognitive, affective, split worked out where read. |
+| Gevurah (RAADS-R) | 5 | 4 | 0 | Its answers. Subscales and total worked out where read (the total is where the published cut point is applied). |
+| Tiferet (Borderline) | 92 | 59 | 14 | Its answers (the 24 PAI-BOR items move into Keter's record with the rest). Keeps the coordinate (made at the Tiferet passage, where Borderline meets what descends to it) and 13 feed states. |
+| Netzach (SOI-R) | 5 | 3 | 0 | Its answers. Behaviour, attitude, desire, global and gap worked out where read. |
+| Hod | 26 | 26 | 26 | 25 writing statistics (first readings of the person's writing), 1 bookkeeping. |
+| Yesod | 41 | 25 | 0 | Its answers (the 4 routing answers move into Keter's record). Sums, routing, ranks and gaps worked out where read. |
+| The letters | 1 | 1 | 1 | `symbol.active`. |
+| Malkhut | 3 | 3 | 3 | `insights.active` and 2 insight records. |
+| **Total** | **268** | **199** | **116 + the answers** | |
+
+- **Values made from other values that are stored:** 144 today (the 75, plus the 69 sums); 75 after
+  step 1; **20 after step 2**: the coordinate, `insights.active`, `symbol.active`, latitude and
+  longitude, and the 15 positions, each made at a passage. Worked out where read instead: 108 (the
+  34, the self-harm flag, the 67 sums and the 6 one-sphere positions). Removed: 37.
+- **Registered values in all:** 509 to 514 (116 plus the 393–398 answers). The total rises because
+  the answers come into the registry; what shrinks is what statement 19 is about.
+- **Further reductions** that derived-keys.md names outside its table (5 writing statistics that
+  restate others, `consistency.count`) take 6 more off. On the 9-point form with all nine items
+  answered, SEX is a fixed rescaling of SOI-R global, so the readers of SOI-R global can read SEX and
+  one of the two quantities goes.
+- Step 2 changes what the scoring stage of the tree does: spheres compute on demand instead of
+  storing. That is part of the decision.
+
+---
+
+## (g) Where on the tree the positions are made
+
+**The 15 cross-sphere positions are made once, at Da'at, on the Bet path (path 4, Keter–Tiferet).**
+They are PEOPLE, EASE, OPEN, READ, FEEL, BONDS, FITS, SELF, MOOD, STRESS, MIND, HEART, FOCUS, CHANGE
+and CARE. Each draws on questions scored today in two to four spheres (for example READ: QCAE in
+Chesed, RAADS-R in Gevurah, PASQ and PAS contact in Binah, a type mode in Yesod).
+
+Why there:
+1. **The answers enter at Keter**, before any sphere scores them (Keter: "input (birth data,
+   Wechsler scores, questionnaire answers, chat exports)"; ratified as the subject's input record).
+   The essence of every sphere is first held there.
+2. **Da'at is the one station directly beneath Keter on the middle line, and the only one that
+   already reads answers, not scores, from every exam.** The consistency check loads each answer by
+   exam and item and compares answers across exams. Positions need exactly that: answers from several
+   questionnaires meeting in one place, which is the contact statement 19 allows only at a passage.
+3. **Da'at belongs to the composition world** (Yetzirah: "Da'at, letters, Tiferet relay, Yesod
+   gather"), and a line built across questionnaires is a composition. Its ratified basis: it "reads
+   every station and judges how they agree".
+4. **Once, on the descent.** Made at Da'at, the positions descend Da'at's route: Bet to Tiferet, where
+   the relay forwards them intact; Resh to the Yesod gather; Tav into Malkhut, where the tool and the
+   sky read them. Nothing Malkhut writes comes back as a source.
+
+Not elsewhere: not Tiferet (statement 17 keeps the coordinate as its only mixing, and the relay
+forwards intact); not Yesod ("it never combines two values into one"); not Malkhut (an output takes
+values only from the gather, and the explorer, the sky and the insights would each make them
+separately); not Keter (it holds the givens and no module).
+
+**What arrives at Da'at:** answers only, each with exam, item, value, date and, for PASQB, which
+variant was shown, for the 292 definitions on the 15 lines (266 to 271 answers for one person who
+takes everything); and the fixed key. No score, sum, reading or consistency result arrives.
+
+**What leaves Da'at:** 15 numbers, each with its as-of date, the key and rule versions, and its
+confidence. Whether the confidence travels in the existing provenance confidence field (per key or
+per take) is not settled by the files.
+
+**The 6 one-sphere positions are not stored.** MF and DRAW and FACE draw only on Yesod's answers,
+SEX only on Netzach's, SENSES and MANNER only on Gevurah's. They meet no other data, so under
+statement 19 they make no new stored value: like the sums of step 2, each reader works them out from
+that sphere's answers with the same rule and key. If step 2 is not taken, the answers do not descend
+through the gather, and these 6 are made instead in their own sphere at scoring, as that sphere's
+own reading. Either way the rule and key are the same, so a position reads the same wherever it is
+worked out.
+
+**Nothing derived sits between the answers and the positions.** Two things sit upstream of the
+answers and shape what is asked, not how it is read: which PASQB variant a person sees is chosen
+from their PAS pole, and (for the left-out supplement only) wording is filled from that pole.
+
+Making positions at Da'at widens its ratified assignment (consistency and fidelity), so it is an
+owner decision, as is what a closed Da'at gate does to them.
+
+---
+
+## (h) What the owner must decide
+
+1. **The 21 lines and their key.** Recommended as drafted. Alternative: fold OPEN back into PEOPLE
+   and HEART and MANNER back into SENSES (19 lines; the picture then has six right-angled groups and
+   one line on its own).
+2. **The frame.** Recommended: seven right-angled groups, placed by the shared-questionnaire rule,
+   group 1 "Meeting people" as the default view. Alternatives: group 5 "How I think and choose" as
+   the default (the best-evidenced group); or keep the groups but check the placement once against
+   the first real cloud and freeze it, with a version number, before the first sky print.
+3. **Register the answers in Keter's input record.** Recommended; it is what the ratified Keter
+   assignment names, and the tool's click-through and the Da'at positions both need it.
+4. **Statement 19, step 1 (the reduction table: 268 → 199).** Recommended.
+5. **Statement 19, step 2 (answers as essence, the 69 sums worked out where read: 20 stored values
+   made from values).** Recommended. It changes the scoring stage from storing to computing on
+   demand.
+6. **Where positions are made.** Recommended: the 15 cross-sphere positions at Da'at, once; the 6
+   one-sphere positions not stored, worked out where read. Alternative: the 6 made in their own
+   sphere (required if step 2 is not taken). Also: the name of Da'at's new record (for example
+   `polar`), and whether a closed Da'at gate withholds the positions.
+7. **Disagreeing with a one-sided statement.** Recommended: it pulls toward the other pole as far as
+   agreeing pulls toward its own, with the one-sided flag shown. Alternative, for MANNER, SENSES, SEX
+   and SELF only: disagreement pulls only to the centre (those lines then can hardly go below 0).
+8. **DRAW and FACE by endorsement, both figures counted.** Recommended. Alternative: only the figure
+   the routing chooses, which would put a routing result between the answers and the position.
+9. **The ideal-self items (AACS 1, TMF 2) kept off MF and drawn as a ghost.** Recommended.
+   Alternative: average them in.
+10. **Weights.** Recommended: every answered question counts once. Alternative: each questionnaire
+    counts equally on a line.
+11. **One question, one line.** Recommended (two lines sharing an answer would move together by
+    construction). Alternative: name chosen questions that also count on a second line.
+12. **When a line is placed.** Recommended: half the items the person can be shown, at least 3.
+13. **RAADS-R.** Recommended: the published spacing (+1, +1/3, −1/3, −1), with the before-16 ghost on
+    SENSES and MANNER as a display only.
+14. **The centre.** Recommended: the middle of each answer range, for every line, in the tool and the
+    sky. A population centre would move everyone as people join.
+15. **A "true to my nature ↔ made myself over" line.** Not recommended now. The PAS compensation idea
+    is real, but the PASQB answers already count on other lines by their wording, and the supplement
+    and contact items' wording does not say "made over". The PAS reading itself can be shown in the
+    person panel, worked out where read.
+16. **New questions.** Recommended: two-pole questions, suited to the daily cards, for the thin poles
+    ("sure of who I am", "comes across like most people", "little bothers my senses", "sex only with
+    commitment", "keeps my feelings to myself", and the steady ends of BONDS, MOOD, STRESS and CARE),
+    and for the missing lines (trusting ↔ suspicious, calm ↔ anxious, leads ↔ follows, black and white
+    ↔ shades of grey, lets go ↔ dwells).
+17. **The sky.** Recommended: orientation on the ecliptic (option a); brightness from overall lean;
+    a hold radius for near-centre stars (the number is yours); the fixed turn into the skybox frame
+    (for example group 1 on the skybox's south, up and west); the weekly moment. To decide with it:
+    how `sky.population` enters given the gather-only reading rule of `skybox.json`.
+18. **Colours and defaults.** The two pole colours (the draft uses teal and amber on every line, a
+    pair that carries no gender meaning), the default hue line (MF) and the default shape (sex at
+    birth).
+19. **SOI-R global and SEX.** Recommended: readers of SOI-R global read SEX instead, leaving one
+    quantity.
