@@ -2287,5 +2287,88 @@
  "meanwhile": "",
  "status": "to apply",
  "notes": "Raised by the 0a builder and both verifiers. Until group 2 the not_made mark keeps the key stored."
+},
+{
+ "id": "X14",
+ "merged": [
+  "essence change group 1: an earlier combined consistency take's counts and scores leave its values in the export"
+ ],
+ "area": "The tree and the data",
+ "question": "When the export is written, an earlier combined consistency take's counts and scores (consistency.count, consistency.unexplained, consistency.score.*) no longer appear among that take's values in the export's history; may that difference be allowed, though section 10's list of allowed differences does not name it?",
+ "class": "B",
+ "resolution": "Allowed. The readings block lists the current gather's readings only (section 9), so an earlier combined take's counts and scores leave the export; they are worked out again, equal, when the export is read back. Section 10's list of allowed differences names it.",
+ "reasoning": "Group 1 stops storing these readings, which is what each sphere storing only its answers means; the export then cannot carry them for earlier takes without a new block. The values are not lost: the read-back works them out again, equal (check 5). The strongest case against: an export reader that wants an earlier take's readings must work them out itself.",
+ "basis": "Statement 20, item 2, answering whether each sphere should store only its answers: “2) yes do this but make sure the old build is recoverable on other branch for testing”",
+ "to_apply": [
+  "docs/design/essence.md section 10, 'Allowed differences': the difference added, as X10 and X11 were (done 2026-12-13).",
+  "tools/compare/allowed.json: the entry 'group 1: an earlier combined take's counts and scores leave its values in the export' cites X14 in place of waiting for the owner (done 2026-12-13)."
+ ],
+ "undo": "Say 'the export lists earlier takes' readings': the readings block also lists earlier takes' readings, which makes it a move, and the allowed entry goes.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Raised by the group 1 builder; recorded in task.md's group 1 section."
+},
+{
+ "id": "X15",
+ "merged": [
+  "essence change group 1: Da'at's combined take kept, against the Build plan's line"
+ ],
+ "area": "The tree and the data",
+ "question": "The Build plan says the combined consistency take would no longer be stored and the gather would combine Da'at's session records. Keep the combined take, or put the records in the snapshot and stop storing it?",
+ "class": "B",
+ "resolution": "As built. Da'at's combined take stays stored, holding only its comparisons, disagreement records and ask-once record (consistency.comparisons, consistency.divergences, consistency.asked_once); its counts and scores are worked out when it is opened. Da'at's session records do not go to the gather. This holds until the owner answers Q4, which asks whether those meeting values are kept or worked out.",
+ "reasoning": "Q4 keeps Da'at's comparisons, disagreement records and ask-once record stored meanwhile, and dropping the combined take would also change the export's and the gather's consistency block and its earlier takes, which section 10 does not list. The strongest case against: the Build plan's line is not followed, and the combined take is a second form of what the session records hold.",
+ "basis": "docs/OPEN-ITEMS.md Q4 (meanwhile: all stay stored); docs/design/essence.md section 10",
+ "to_apply": [
+  "docs/design/essence.md Build plan, the server/examrunner/pipeline.py line: a note that the combined take stays stored until Q4 is answered (done 2026-12-13)."
+ ],
+ "undo": "Say 'stop storing the combined take'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "as built",
+ "notes": "Raised by the group 1 builder; recorded in essence.md's group 1 as-built note and task.md's group 1 section."
+},
+{
+ "id": "X16",
+ "merged": [
+  "essence change group 1: T11 applied in part (journal entries opt-in; chat messages not filed)"
+ ],
+ "area": "The tree and the data",
+ "question": "T11 made the journal's entries Hod's stored answers. As built, that happens only when 'intake stats --journal --entries' is used; without the option a journal take stores three counts. Does --entries become the default for a journal document meant for the profile, and what of the chat intake's counts?",
+ "class": "B",
+ "resolution": "--entries becomes the default for a journal document meant for the profile; a later build step does it (no code changes now). The chat intake's counts stay its stored answers until an export exists that carries the messages.",
+ "reasoning": "T11 decided the entries are Hod's essence; the default path should store them. The chat manifest the store reads carries counts and chunk files, not the messages, so there is nothing to file as entries yet. The strongest case against: a stats document with entries is larger and holds the writing itself.",
+ "basis": "T11 of docs/OPEN-ITEMS.md (decided by delegation)",
+ "to_apply": [
+  "modules/intake (intake stats --journal): --entries the default for a document meant for the profile. A later build step.",
+  "docs/design/essence.md group 1 as-built note: the two departures marked decided (done 2026-12-13)."
+ ],
+ "undo": "Say 'journal entries stay opt-in'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "For the owner to know: journal takes stored before this change now open with 3 counts (entries, words, span) instead of 19; the other 16 are no longer read by anything; nothing stored was changed."
+},
+{
+ "id": "P-49",
+ "merged": [
+  "P-49 (the explorer's bundled sample size)"
+ ],
+ "area": "The polar axes and the explorer",
+ "question": "Does the explorer's bundled sample stay at 12 generated people, seed 313, about 1.2 MB (over the 1 MB aim), or drop to 9 people?",
+ "class": "A",
+ "resolution": "It stays at 12 (1,208,027 bytes).",
+ "reasoning": "The owner answered the question outright.",
+ "basis": "Statement 24: “1.2 is fine. I dont care.”",
+ "to_apply": [
+  "docs/modules/polar.md, 'The explorer's bundled sample': the settled fact and the owner's words, in place of the sentence leaving the choice to the owner (done 2026-12-13).",
+  "task.md, polar lines and explorer, finished: the sample line marked settled (done 2026-12-13)."
+ ],
+ "undo": "Say 'drop the sample to 9 people'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Measured on 2026-12-13: 9 people with seed 313 come to 978,936 bytes."
 }
 ]

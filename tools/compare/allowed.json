@@ -318,7 +318,7 @@
     },
     {
       "name": "group 1: an earlier combined take's counts and scores leave its values in the export",
-      "group": "group 1, Da'at and Hod (consistency, journal, intake). NOT on section 10's list: waiting for the owner. These readings leave the earlier take's values and move nowhere in the export, because the readings block lists the current gather's readings only (section 9); they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Kept meanwhile so that the comparison shows every other difference. The owner's two courses: allow this difference (section 10 names it), or have the readings block also list earlier takes' readings, which makes it a move and this entry goes",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake): added to section 10's list on 2026-12-13, decided by delegation (X14 of docs/OPEN-ITEMS.md). These readings leave the earlier take's values and move nowhere in the export, because the readings block lists the current gather's readings only (section 9); they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Undo (X14): the readings block also lists earlier takes' readings, which makes it a move and this entry goes",
       "kind": "removed",
       "outputs": "*/export",
       "paths": [

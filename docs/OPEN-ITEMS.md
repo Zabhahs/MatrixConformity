@@ -1,9 +1,9 @@
 # Open items: everything that waited for you
 
 This is every point that waited for you, as you asked: "when done package all items i did not respond to in a human-readable and contextual document with updated workflow." (20), and "Ask the questions and auto resolve open points in line with my sensibilities" (21).
-There are 133 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Four of them (X10 to X13) came up while the storage change was being built.
+There are 137 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Seven of them (X10 to X16) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
 27 points are asked below, in 23 questions; the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
-106 are resolved: 14 settled outright by your own words, and 92 resolved in line with them.
+110 are resolved: 15 settled outright by your own words, and 95 resolved in line with them.
 Any resolution is undone by a word from you; each one says how.
 
 - **Still to come: the updated workflow** (the last part). It is added when the changes now being built have landed. It is meant to set out the order of work from there: what is built next, and which steps wait on which of your answers.
@@ -21,6 +21,7 @@ The web page goes on Vercel, as you said. The Python server and the chart progra
 Question 1: where should the server run, and on which database? A container host you choose, with SQLite on a volume; or the same with a managed PostgreSQL, such as Supabase's.
 Question 2: the page goes live only under a Vercel account. (a) You link this repository to your Vercel account when the hosting step (phase 3) is built, and say when it may go live; (b) not yet: it stays local until you say.
 Meanwhile: the server runs locally and in Codespaces, as today. Nothing is deployed. The Vercel files are not written yet.
+2026-12-13 (statement 24): you named Vercel and Supabase again: "I am curious to know when the tool is ready to go to vercel so I can set up that account, a supabase login, & take it myself." A Vercel team and a Supabase organisation already exist on your side. Where the Python server runs is still open.
 
 **Q2. Which copy of the app you sit the full test on (X5)**
 `main` already has Back / Next, saving and all eleven exams. It lacks the 18 newest commits. One of them is titled "Fix: the scene failed for every full-battery profile". I did not check whether `main` shows that fault.
@@ -397,6 +398,26 @@ Decided: stored. The omen list needs the dates the planets first rise, the Moon'
 What changes: the registry marks the omens as stored. Nothing on screen changes.
 Undo: say "keep the omen inputs and work the omens out".
 
+**X14. An earlier combined consistency take in the export: may its counts and scores be left out of its values?**
+Decided: yes. When the export is written, an earlier combined consistency take's counts and scores (`consistency.count`, `unexplained`, `score.*`) no longer appear among that take's values in the export's history. They are worked out again, equal, when the export is read back.
+Why it came up: the first group of the storage change stopped storing these readings. The export's block of readings lists the current ones only, so an earlier take's leave the export. The design's list of allowed differences did not name this.
+Your words: "2) yes do this but make sure the old build is recoverable on other branch for testing" (20), in answer to whether each sphere should store only its answers.
+What changes: the design's list of allowed differences names it, and the comparison tool's entry cites this point. Nothing on screen changes.
+Undo: say "the export lists earlier takes' readings".
+
+**X15. Da'at's combined take: is it still stored?**
+Decided: yes, as built, until you answer Q4. Da'at's combined take stays stored, holding only its comparisons, its disagreement records and its record of what a person was asked once; its counts and scores are worked out when it is opened. Da'at's session records do not go to the gather.
+Why it came up: the storage design's build plan said the combined take would no longer be stored. Q4 asks whether the values made where spheres meet are kept or worked out, and they stay stored until you answer.
+What changes: the build plan says so. Nothing on screen changes.
+Undo: say "stop storing the combined take".
+
+**X16. The journal's entries: kept only on request, or by default?**
+Decided: by default. T11 made the journal's entries Hod's stored answers. As built, that happens only when `intake stats --journal --entries` is used; without the option a journal take stores three counts. `--entries` becomes the default for a journal document meant for the profile. The chat intake's counts stay its stored answers until there is an export that carries the messages.
+Why it came up: the build of T11 left the entries as an option, and the chat intake's file carries counts, not messages.
+What changes: a later build step makes `--entries` the default. No code changes now.
+For you to know: journal takes stored before this change now open with 3 counts (entries, words, span) instead of 19. The other 16 are no longer read by anything. Nothing stored was changed.
+Undo: say "journal entries stay opt-in".
+
 ### The polar axes and the explorer
 
 **P-01. Are the 21 two-pole lines and the corrected key final?**
@@ -735,6 +756,7 @@ These were still listed as open somewhere. Your words close them.
 - **O30.** Paid tiers wait until you call for billing. "build first, billing is far away" (3)
 - **O42.** The AACS is its own module beside the TMF. "they dont seem like overlaps to me. AACS is direct. they expose different surfaces" (13)
 - **O50.** The derived values left inside a module are reduced too. "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19)
+- **P-49.** The explorer's bundled sample stays at 12 generated people, seed 313, about 1.2 MB (over the 1 MB aim), not 9. "1.2 is fine. I dont care." (24)
 - **X7.** The project's own "matrix" stays an open item for late in the project, waiting on your tuning; `TODO.md` and the PRD already hold it so. "based on my own psychometric tuning - mark that as an open item late-stage" (10)
 
 ---

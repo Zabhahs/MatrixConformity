@@ -99,8 +99,8 @@ smallest count, among the register's numbers, at which the sample shows every vi
 person has three or more takes), hollow points, one-sided flags, the observer twin, the ideal and
 before-16 ghosts and the PAS view. At 1,208,027 bytes it is above the aim of under 1 MB. Measured on
 2026-12-13: 9 people with seed 313 come to 978,936 bytes and pass the same data checks in
-`test_compact_sample.py` (the browser checks were not run on them). Keeping 12 or moving to 9 is the
-owner's choice; the sample stays at 12 until then. It has no intersex person (that value first appears much later in
+`test_compact_sample.py` (the browser checks were not run on them). The sample stays at 12: the owner
+settled it on 2026-12-13 (statement 24, P-49 of `docs/OPEN-ITEMS.md`): "1.2 is fine. I dont care." It has no intersex person (that value first appears much later in
 a population). Regenerate it whenever the data files or the generator change;
 `tools/explorer/tests/test_compact_sample.py` fails until it matches the command again.
 

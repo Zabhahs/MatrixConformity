@@ -1190,6 +1190,12 @@ the `readings` block; the chart takes' `birth_observation`; `readings_version` o
 take without `filled_responses`; and the observation fields `carried_over` and `unanswered`. Each is
 one entry of `tools/compare/allowed.json`, limited to the export.
 
+**Added to the list (2026-12-13, decided by delegation, X14 of `docs/OPEN-ITEMS.md`).** In the export, an
+earlier combined consistency take's counts and scores (`consistency.count`, `consistency.unexplained`,
+`consistency.score.*`) no longer appear among that take's values and move nowhere: the `readings` block lists
+the current gather's readings only (section 9). They are worked out again, equal, when the export is read
+back. One entry of `tools/compare/allowed.json`, limited to the export.
+
 **How it is proven.** The old build is `claude/pre-reduction-build`. Each check runs on both builds
 with a fixed clock. On that branch ee50738 is the build before the Babylonian reading moved to Hod;
 the commit compared is 747e637, the same build with that move (2026-12-13).
@@ -1521,6 +1527,10 @@ so; those parts are listed at the end. Machine copy:
   Tiferet, since tree-council-4, C4-10); `birth_subject` returns the
   observation id; the guards of section 9; `store_consistency` stores the session record, and the
   combined consistency is no longer stored.
+  **As built (2026-12-13, decided by delegation, X15 of `docs/OPEN-ITEMS.md`).** The combined take stays
+  stored, holding only Da'at's comparisons, disagreement records and ask-once record, and Da'at's session
+  records do not go to the gather, until the owner answers Q4 (whether those meeting values are kept or
+  worked out).
 - `server/examrunner/app.py` and `runner.py`: the finish, `explain` and `follow_ups` read Da'at's session
   records from the profile; `runner.earlier_answers` and its use go.
 - `modules/profile/uprofile/export.py` and `ingest.py`: answers, answer sets and `extra` on every take,
@@ -1638,20 +1648,22 @@ the line "the combined consistency is no longer stored" above says, for two reas
 keeps Da'at's comparisons and disagreement records stored meanwhile, and without the combined take the
 export's and the gather's consistency block and its earlier takes would change, which section 10 does not
 list. So the session records do not yet reach the gather (they stay out of the snapshot); the combined take
-the finish writes from them, in the same transaction, is what the opening reads. Hod: the journal keeps its
+the finish writes from them, in the same transaction, is what the opening reads. Decided by delegation on 2026-12-13 (X15 of `docs/OPEN-ITEMS.md`): so it stays until the owner answers Q4. Hod: the journal keeps its
 entries (T11, section 1.5); the chat intake's span is worked out. Journal and chat intake takes record the
 version of `modules/intake/readings.py` they were made under (`readings_version`, TC3-18), as the exam runner's
-takes do. T11 is applied only in part, and these two departures wait for the owner: the chat messages are not
+takes do. T11 is applied only in part, and these two departures were put to the owner: the chat messages are not
 filed as entries (the manifest the store reads carries no messages, so the 5 chat counts stay stored); and a
 journal stats document without its entries (`intake stats --journal` without `--entries`, the command's default)
 still stores the three counts that are read, `journal.entries_count`, `words` and `span_days`, as the only
-source of them. The comparison passes with the group's allowed differences in `tools/compare/allowed.json`
+source of them. Both were decided by delegation on 2026-12-13 (X16 of `docs/OPEN-ITEMS.md`): the chat counts stay
+its stored answers until an export exists that carries the messages; `--entries` becomes the default for a
+journal document meant for the profile, in a later build step. The comparison passes with the group's allowed differences in `tools/compare/allowed.json`
 (marked "group 1"); its scenario `journal_and_chat` ingests a journal and a chat manifest on both builds, and its
 `kept` outputs list any reading a new take still stores because its function does not give it back equal
-(`passage.disagreements`). One of those entries is not on section 10's list and waits for the owner: an earlier
+(`passage.disagreements`). One of those entries was not on section 10's list and was put to the owner: an earlier
 combined consistency take's counts and scores leave its values in the export and move nowhere, because the
 `readings` block lists the current gather's readings only (section 9); they are worked out again, equal, when
-the export is read back. Borderline comes after
+the export is read back. Section 10's list names it since 2026-12-13 (decided by delegation, X14 of `docs/OPEN-ITEMS.md`). Borderline comes after
 groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group
 6).
