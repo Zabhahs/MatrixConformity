@@ -1419,10 +1419,10 @@ first recommendation of each is kept in brackets.
   replaced.)
 - **E-D4 Data until there are people.** A generated population (313 people, seed 786; every file and
   person marked "generated") kept apart from the real store; the page bundles a compact sample of 12
-  of them (seed 313). (First: a few hundred synthetic profiles.)
+  generated people, made with seed 313. (First: a few hundred synthetic profiles.)
 - **E-D5 Star magnitude and colour for the print.** Brightness is the overall lean (magnitude =
   lean) and colour comes from the MF line. (First: magnitude = `clarity.total`, colour =
-  `aacs.continuum`, which are no longer read.)
+  `aacs.continuum`, which the print does not read; other readers still read them.)
 - **E-D6 Build order.** What is built (`modules/polar`, `tools/explorer`) is the explorer; the plan's
   `modules/explorer` layout is retired; the print into real skies (E5) waits on P-20. (First: E1 and
   E2 now; E3 and E4 after the owner has used E2; E5 with users.)

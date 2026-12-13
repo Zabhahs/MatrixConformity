@@ -408,6 +408,30 @@ class TestCli(unittest.TestCase):
             body = text.split("window.EXPLORER_SAMPLE = ", 1)[1].rstrip().rstrip(";")
             self.assertEqual(json.loads(body), doc)
 
+    def test_js_head_names_no_file_beside_it(self):
+        # the .js file is often kept apart from the JSON export (the bundled sample keeps no JSON)
+        with tempfile.TemporaryDirectory() as tmp:
+            js_path = os.path.join(tmp, "p.js")
+            code, _ = self.run_cli("synth", "-n", "2", "--behind", "none", "-o", os.path.join(tmp, "p.json"), "--js", js_path)
+            self.assertEqual(code, 0)
+            with open(js_path, encoding="utf-8") as f:
+                head = f.readline()
+            self.assertEqual(head, cli.JS_HEAD)
+            self.assertNotIn("beside", head)
+
+    def test_missing_output_folders_are_created(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "new", "deeper", "population.json")
+            js_path = os.path.join(tmp, "other", "sample.js")
+            code, _ = self.run_cli("synth", "-n", "2", "--behind", "none", "-o", out, "--js", js_path)
+            self.assertEqual(code, 0)
+            self.assertTrue(os.path.isfile(out) and os.path.isfile(js_path))
+            p = os.path.join(tmp, "prints", "week.json")
+            with contextlib.redirect_stderr(io.StringIO()):
+                code, _ = self.run_cli("starmap", "--table", out, "--at", "2026-12-12T23:59:59Z", "-o", p)
+            self.assertEqual(code, 0)
+            self.assertTrue(os.path.isfile(p))
+
 
 if __name__ == "__main__":
     unittest.main()

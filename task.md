@@ -205,7 +205,12 @@ moving forward through the stations. Each fix has a regression test that fails o
 - [x] Star-map print records lines and views versions, refuses a previous print of the same week, and says the turn is put to the owner (P-18t)
 - [x] Explorer: controls do nothing before a file is open; narrow windows (below 900 px) keep the scene; PAS poles by name
 - [x] Compact bundled sample (12 people, seed 313) committed; browser tests write the full 313 into a temporary folder; no test skips for a missing sample
-- [x] polar-axes.md, polar.md, polar-spec.json and implementation_plan.md brought in line with T1, T5, T6, T7, T10, X2, X3, X4, P-01 to P-26 and E
+- [x] OPEN test vector holds the exact figures (sd 0.799, band 0.5537, confidence 0.4463); rule.json kept rule-1 (rule-2 is the owner's choice)
+- [x] Scorer and page: with an as-of time, a row with no time is left out
+- [x] Generator: prior diagnoses answered by about 3 in 5 who took RAADS-R, from its own stream; no other answer moved
+- [x] synth and starmap -o create a missing folder; the sample's first line no longer names a JSON file beside it
+- [x] polar-axes.md, polar.md, polar-spec.json and implementation_plan.md: their parts of T1, T5, T6, T7, T10, X2, X3, X4 and E, and of P-01 to P-26 where those name these files
+- [ ] For the owner: the sample at 12 people (1.21 MB) or 9 (0.98 MB); rule-1 or rule-2 after the OPEN correction
 - [ ] POOL at the Yesod gather (T1), the six lines in their home modules (X4), real people's gathered positions (T7): later
 - [ ] Outside this area: docs/design/polar-scripts (fmap.py, build_spec.py), polar-key-review.md, essence.md, PRD.md, axes.md, export.py (X2)
 

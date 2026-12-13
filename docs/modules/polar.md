@@ -72,7 +72,9 @@ python3 -m unittest discover -s polar/tests -t .
   default now, for `synth` the end of its anchor day 2026-12-12), `--made-at`, `--salt` (for
   `star_id`, default `polar-786`), `--behind all|now|none` (which takes carry the answers behind each
   line; default `all`, the contract), `--indent`, `--js FILE` (the same data as
-  `window.EXPLORER_SAMPLE = …;`), `-o FILE`.
+  `window.EXPLORER_SAMPLE = …;`), `-o FILE`. A missing folder in the `-o` or `--js` path is created
+  (also for `starmap -o`). The `.js` file's first line says it holds the same data as the JSON export
+  the same command wrote; it names no file, because the two are often kept apart.
 - `starmap` writes the weekly star-map print for the last Monday 12:13 UTC on or before `--at`
   (default now), from the same sources as `table` or from an explorer export (`--table FILE`, its
   people's answers as written there). With `--dir DIR` it keeps the print as
@@ -95,7 +97,10 @@ seed 313 (both numbers from the owner's register), about 1.2 MB, written by the 
 above (the JSON written with `-o` is not kept; put it anywhere outside the repository). Twelve is the
 smallest count, among the register's numbers, at which the sample shows every view: trails (every
 person has three or more takes), hollow points, one-sided flags, the observer twin, the ideal and
-before-16 ghosts and the PAS view. It has no intersex person (that value first appears much later in
+before-16 ghosts and the PAS view. At 1,208,027 bytes it is above the aim of under 1 MB. Measured on
+2026-12-13: 9 people with seed 313 come to 978,936 bytes and pass the same data checks in
+`test_compact_sample.py` (the browser checks were not run on them). Keeping 12 or moving to 9 is the
+owner's choice; the sample stays at 12 until then. It has no intersex person (that value first appears much later in
 a population). Regenerate it whenever the data files or the generator change;
 `tools/explorer/tests/test_compact_sample.py` fails until it matches the command again.
 

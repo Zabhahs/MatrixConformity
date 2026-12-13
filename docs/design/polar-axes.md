@@ -31,10 +31,12 @@ data files are in `modules/polar/data/` (lines, key, rule, frame, views).
   themself or someone they know: "happy on my own ↔ wants people around me", "goes by rules and
   logic ↔ goes by feeling", "holds together under pressure ↔ comes apart". Each line is built from
   the questions whose wording speaks to it, from whichever questionnaire they come. Fifteen lines
-  draw on two to four questionnaires. The six one-sphere lines draw on one questionnaire each:
-  MANNER and SENSES on RAADS-R, DRAW and FACE on the Anima/Animus stage and face items, MF on AACS
-  and the Anima/Animus TMF and presentation items, and SEX on all nine SOI-R items. SEX is therefore the SOI-R
-  global score rescaled to −1 … +1 when all nine are answered (section f; item 19 of section h).
+  draw on questions from two to four spheres (two to six of the question sets in `key.json`). The
+  six one-sphere lines draw on one sphere each: MANNER and SENSES on RAADS-R (Gevurah), DRAW and
+  FACE on the Anima/Animus stage and face items, MF on the AACS and the Anima/Animus TMF and
+  presentation items (all three in Yesod), and SEX on all nine SOI-R items (Netzach). SEX is
+  therefore the SOI-R global score rescaled to −1 … +1 when all nine are answered (section f; item
+  19 of section h).
   Each line still runs between two named poles.
 - **358 of the 465 question definitions are on a line, each on exactly one.** One person who
   takes everything has 331 to 338 answers on the lines (PASQB shows only the variants for the
@@ -61,8 +63,9 @@ data files are in `modules/polar/data/` (lines, key, rule, frame, views).
 - **Derived keys, statement 19.** Each sphere keeps the person's answers as its essence. The 75
   values made from other values drop to 6 by the existing reduction table (268 values per person
   become 199). The recommended second step also stops storing the 69 sums of answers, which are
-  worked out where they are read: then only **20** stored values are made from other values (5 kept
-  passage values and 15 positions), against 144 today (section f).
+  worked out where they are read: then only **5** stored values are made from other values (the 5
+  kept passage values), against 144 today. The 15 cross-sphere positions are not among them: under
+  T1 they are worked out at the Yesod gather and not stored (section f).
 - **Where positions are made** (resolutions T1 and X4). The 15 lines whose questions come from more
   than one sphere are **pooled at the Yesod gather** at every descent and never stored: each sphere
   works out its own share of each line from its own answers, and the gather adds the shares up. The
@@ -1074,11 +1077,13 @@ were changed by the third tree council. Each item says which.
    `consistency.count`).* Correction from the third council: the three readings step 1 placed at
    Tiferet are worked out on Tzadi and inside Yesod (section f).
 5. **Statement 19, step 2 (answers as essence, the 69 sums worked out where read: 20 stored values
-   made from values).** Recommended. It changes the scoring stage from storing to computing on
+   made from values; 5 since T1, below).** Recommended. It changes the scoring stage from storing to computing on
    demand.
    *Decided by delegation on 2026-12-12:* as recommended.
    *Settled by statement 20, item 2 (X3):* the sums of one sphere's answers and the 6 one-sphere
    positions are worked out when read and not stored; the scoring stage computes on demand.
+   *Recounted on 2026-12-13 for T1:* the 15 cross-sphere positions are not stored either, so the
+   20 stored values made from values became 5 (section f).
 6. **Where positions are made.** Recommended: the 15 cross-sphere positions at Da'at, once; the 6
    one-sphere positions not stored, worked out where read. Alternative: the 6 made in their own
    sphere (required if step 2 is not taken). Also: the name of Da'at's new record (for example
