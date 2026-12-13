@@ -50,6 +50,19 @@ class AppCase(unittest.TestCase):
     """The app with a signed-in account, and the battery run through it."""
 
     def setUp(self):
+        # the combined consistency each finish made, every value included (Pipeline.store_consistency returns it;
+        # the take it stores keeps only what is not worked out, Build plan group 1)
+        from examrunner import pipeline as P
+        self.combined_docs = []
+        real = P.Pipeline.store_consistency
+
+        def spy(pl, *a, **kw):
+            doc = real(pl, *a, **kw)
+            self.combined_docs.append(copy.deepcopy(doc))
+            return doc
+        patch = mock.patch.object(P.Pipeline, "store_consistency", spy)
+        patch.start()
+        self.addCleanup(patch.stop)
         self.app = App(H.config(H.tempdir(self)), http=H.FakeHTTP())
         self.addCleanup(self.app.db.close)
         st, out = self.call("POST", "/api/auth/dev", {"subject": "passage"})
@@ -134,9 +147,31 @@ class AppCase(unittest.TestCase):
                 ess = passage.essence_of(module, take, values=self.essence_keys(block["values"]))
                 for inst, ans in rows.get(module, {}).items():
                     ess.answers.setdefault(inst, ans)
-            got = self.check(module, ess, block["values"], ex["profile_loose"]["as_of"])
+            stored = block["values"]
+            if module in passage.DROP_REMOVED:
+                # a module whose group is done stores no reading on a new take (Build plan group 1): the reading
+                # is then checked against the scorer's own computation, made again here from what it was made from
+                self.assertFalse([k for k in stored if HELD.get(k) in ("passage", "removed") and k not in NOT_MADE],
+                                 module)
+                stored = self.scorer_values(module)
+            got = self.check(module, ess, stored, ex["profile_loose"]["as_of"])
             checked.append((module, len(got)))
         return dict(checked)
+
+    def scorer_values(self, module):
+        """What the scorer computed for a module whose take no longer stores its readings. Da'at: the combined
+        consistency the last finish made (Pipeline.store_consistency's result, every value included, as the take
+        stored it before group 1), which must also equal the combination of the subject's session records made again
+        here (consistency.readings.combined, today's check.combine)."""
+        from consistency import readings as creadings
+        self.assertEqual(module, "consistency")
+        self.assertTrue(self.combined_docs)
+        made = self.combined_docs[-1]["values"]
+        subject = self.app.authenticate({"Authorization": "Bearer " + self.token})["subject_uid"]
+        recs = creadings.latest_per_session(self.app.store.records(subject, "consistency"))
+        self.assertTrue(recs)
+        self.assertEqual(creadings.combined(recs)["values"], made)
+        return made
 
 
 

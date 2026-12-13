@@ -108,11 +108,44 @@ class OldTakes(unittest.TestCase):
         take["values"]["journal.span_days"] = 1.0
         self.assertEqual(passage.open_take("journal", take)["journal.span_days"], 1.0)
 
-    def test_no_removed_key_is_dropped_yet(self):
-        self.assertEqual(passage.DROP_REMOVED, frozenset())
+    def test_a_reading_filled_into_an_old_take_keeps_the_functions_form(self):
+        """A take that records no version of the reading functions was stored with its readings: a reading it lacks
+        is filled as the function returns it, as before group 1 (310.0 stays a float). A take that records the
+        version may have been stored without its readings by a done group: the reading comes back in the form the
+        store reads a stored value back in (a whole number as an int, uprofile.registry number_as_read)."""
+        old = {"observation": {"observed_at": "2026-01-01"}, "values": {"journal.first": "2025-03-01T12:00:00Z",
+                                                                         "journal.last": "2026-01-05T12:00:00Z"}}
+        got = passage.open_take("journal", old)["journal.span_days"]
+        self.assertEqual((got, type(got)), (310.0, float))
+        new = copy.deepcopy(old)
+        new["observation"]["readings_version"] = "1"
+        got = passage.open_take("journal", new)["journal.span_days"]
+        self.assertEqual((got, type(got)), (310, int))
+
+    def test_an_old_journal_take_keeps_its_three_readings_and_drops_the_counts_nothing_reads(self):
+        """A journal take stored before T11 of docs/OPEN-ITEMS.md holds all 19 counts. Opened, it gives the three
+        that are read (registry held "passage"), as stored; the 16 the registry holds "removed" leave it (section
+        6). Nothing stored changes."""
+        p = load(os.path.join(FIX, "journal_stats.json"))["profiles"][0]
+        values = {k: v for k, v in p.items() if k.startswith("journal.")}
+        self.assertEqual(len(values), 19)
+        take = {"observation": {"observed_at": "2026-01-05T12:00:00Z"}, "values": values}
+        before = copy.deepcopy(take)
+        opened = passage.open_take("journal", take)
+        self.assertEqual(opened, {k: values[k] for k in ("journal.entries_count", "journal.words", "journal.span_days")})
+        self.assertEqual(type(opened["journal.span_days"]), type(values["journal.span_days"]))
+        self.assertEqual(take, before)
+
+    def test_removed_keys_dropped_only_for_the_groups_done(self):
+        """Group 1 is done (Da'at, the journal, the chat intake): their removed keys leave every take when it is
+        opened; a module of a later group keeps them as stored."""
+        self.assertEqual(passage.DROP_REMOVED, frozenset({"consistency", "journal", "intake"}))
         take = {"observation": {}, "values": {"qcae.total": 80}}
         self.assertEqual(passage.open_take("qcae", take)["qcae.total"], 80)
         self.assertIn("qcae.total", passage.removed_keys("qcae"))
+        for module, key in (("consistency", "consistency.severity"), ("journal", "journal.mean_words")):
+            self.assertIn(key, passage.removed_keys(module))
+            self.assertNotIn(key, passage.open_take(module, {"observation": {}, "values": {key: 1}}))
 
     def test_a_take_scored_under_another_version_keeps_its_readings(self):
         take = {"observation": {"readings_version": "0"}, "values": {"journal.first": "2025-03-01T12:00:00Z",
@@ -268,8 +301,20 @@ class WorkOutEqualsTheScorer(unittest.TestCase):
         self.check("consistency", take)
 
     def test_journal_and_intake(self):
-        p = load(os.path.join(FIX, "journal_stats.json"))["profiles"][0]
-        self.check("journal", {"observation": {}, "values": {k: v for k, v in p.items() if k.startswith("journal.")}})
+        """The journal's readings from its entries (T11 of docs/OPEN-ITEMS.md): the counts intake/readings.py
+        journal_counts makes, which `intake stats --journal` reports (intake/tests/test_journal.py checks them
+        through an intake store and the profile store). The chat intake's span from its days."""
+        from intake import readings as ir
+        entries = [{"text": "One two three.\n\n> quoted words here", "title": "A", "ts_utc": "2025-03-01T12:00:00Z",
+                    "local": "2025-03-01T07:00:00", "epoch": 1740830400.0, "time_inferred": 0, "source": "j",
+                    "conversation": "j", "quoted_paragraphs": 1},
+                   {"text": "Four five.", "ts_utc": "2026-01-05T12:00:00Z", "local": "2026-01-05T07:00:00",
+                    "epoch": 1767614400.0, "time_inferred": 1, "source": "j", "conversation": "j"}]
+        counts = ir.journal_counts(entries)
+        self.assertEqual((counts["journal.entries_count"], counts["journal.words"], counts["journal.span_days"]),
+                         (2, 5, 310.0))
+        self.check("journal", {"observation": {}, "values": counts}, answers={ir.ENTRIES: ir.entry_rows(entries)})
+        self.assertEqual(ir.entries_of(ir.entry_rows(entries)), entries)
         self.check("intake", {"observation": {}, "values": {"intake.first_day": "2026-01-01",
                                                             "intake.last_day": "2026-01-31", "intake.span_days": 31}})
 
@@ -434,6 +479,109 @@ class DaatSessionRecords(unittest.TestCase):
         e = Essence("consistency", take=old["observation"], values=old["values"], extra=old["extra"],
                     history=[r2])
         self.assertEqual(readings.work_out(e)["consistency.unexplained"], want["consistency.unexplained"])
+
+
+class GroupOneStoresTheEssence(unittest.TestCase):
+    """Group 1 of the Build plan: a new take of Da'at's combined consistency, the journal or the chat intake stores
+    only what is not worked out when its vessel is opened (passage.stored_part, the sets read from the registry),
+    and opening it gives back every value that is read, equal to what the scorer made."""
+
+    def combined(self, results):
+        from consistency import check
+        doc = check.combine(results)
+        doc["observation"] = dict(doc["observation"], observation_id="consistency-s", readings_version="1")
+        return doc
+
+    def assert_round_trip(self, module, take):
+        kept = passage.stored_part(module, take)
+        held = passage.registry_passages()["held"]
+        self.assertFalse([k for k in kept if held.get(k) == "removed"], module)
+        opened = passage.open_take(module, dict(take, values=kept))
+        want = {k: v for k, v in take["values"].items() if held.get(k) != "removed"}
+        self.assertEqual(opened, want, module)
+        return kept
+
+    def test_the_combined_consistency_keeps_the_meeting_values_only(self):
+        take = self.combined([load(os.path.join(FIX, "consistency_check.json"))])
+        kept = self.assert_round_trip("consistency", take)
+        self.assertEqual(set(kept), {"consistency.comparisons", "consistency.divergences", "consistency.asked_once"})
+
+    def test_nothing_compared_gives_back_a_none_total(self):
+        from consistency import check
+        res = check.combine([{"observation": {}, "values": {"consistency.comparisons": [], "consistency.divergences": [],
+                                                            "consistency.asked_once": []}}])
+        take = dict(res, observation={"observation_id": "consistency-s", "readings_version": "1"})
+        self.assertIsNone(take["values"]["consistency.score.total"])
+        kept = self.assert_round_trip("consistency", take)
+        self.assertNotIn("consistency.score.total", kept)
+
+    def test_every_exam_score_including_those_no_session_makes_today(self):
+        """consistency.score.jyotish and .aacs: no session of the battery compares those exams (the jyotish overlap
+        is ask-once, the AACS one is skipped), so they are proven here on comparisons that name them."""
+        from consistency import check
+        base = load(os.path.join(FIX, "consistency_check.json"))
+        comps = check.comparisons_of(base)
+        self.assertTrue(comps)
+        named = []
+        for n, exam in enumerate(("jyotish", "aacs", "paibor")):
+            c = copy.deepcopy(comps[n % len(comps)])
+            c["id"] = "synthetic-%s" % exam
+            c["items"] = [dict(c["items"][0], exam=exam)] + c["items"][1:]
+            named.append(c)
+        rec = copy.deepcopy(base)
+        rec["values"]["consistency.comparisons"] = comps + named
+        take = self.combined([rec])
+        for exam in ("jyotish", "aacs", "paibor"):
+            self.assertIsNotNone(take["values"].get("consistency.score." + exam), exam)
+        kept = self.assert_round_trip("consistency", take)
+        self.assertFalse([k for k in kept if k.startswith("consistency.score.")])
+
+    def test_a_journal_take_with_its_entries_stores_no_count(self):
+        from intake import readings as ir
+        entries = [{"text": "Alpha beta.", "ts_utc": "2025-03-01T12:00:00Z", "local": "2025-03-01T12:00:00",
+                    "epoch": 1740830400.0, "time_inferred": 0, "source": "j", "conversation": "j"},
+                   {"text": "Gamma.", "ts_utc": "2025-03-04T00:00:00Z", "local": "2025-03-04T00:00:00",
+                    "epoch": 1741046400.0, "time_inferred": 0, "source": "j", "conversation": "j"}]
+        take = {"observation": {}, "values": ir.journal_counts(entries), "answers": {ir.ENTRIES: ir.entry_rows(entries)}}
+        self.assertEqual(passage.stored_part("journal", take), {})
+        opened = passage.open_take("journal", dict(take, values={}))
+        self.assertEqual(opened, {"journal.entries_count": 2, "journal.words": 3, "journal.span_days": 2.5})
+
+    def test_a_journal_stats_document_without_entries_keeps_the_counts_that_are_read(self):
+        p = load(os.path.join(FIX, "journal_stats.json"))["profiles"][0]
+        take = {"observation": {}, "values": {k: v for k, v in p.items() if k.startswith("journal.")}}
+        kept = passage.stored_part("journal", take)
+        self.assertEqual(kept, {k: p[k] for k in ("journal.entries_count", "journal.words", "journal.span_days")})
+        self.assertEqual(passage.open_take("journal", dict(take, values=kept)), kept)
+
+    def test_the_chat_intake_works_out_its_span(self):
+        take = {"observation": {}, "values": {"intake.messages": 10, "intake.first_day": "2026-01-01",
+                                              "intake.last_day": "2026-01-31", "intake.span_days": 31}}
+        kept = self.assert_round_trip("intake", take)
+        self.assertNotIn("intake.span_days", kept)
+
+    def test_a_later_group_keeps_every_value(self):
+        take = {"observation": {}, "values": {"qcae.total": 80, "qcae.perspective_taking": 30}}
+        self.assertEqual(passage.stored_part("qcae", take), take["values"])
+
+    def test_a_reading_its_function_does_not_give_back_is_kept_and_listed(self):
+        """stored_part keeps a reading the home function does not give back equal, so nothing is lost; disagreements
+        lists it, so the before-and-after comparison (tools/compare, the `kept` outputs) shows the function moved.
+        A take whose readings it gives back equal, and a module whose group is not done, are not listed."""
+        take = self.combined([load(os.path.join(FIX, "consistency_check.json"))])
+        snap = {"modules": {"consistency": copy.deepcopy(take),
+                            "qcae": {"observation": {"observation_id": "q"}, "values": {"qcae.perspective_taking": -1}}}}
+        self.assertEqual(passage.disagreements(snap), {})
+        wrong = snap["modules"]["consistency"]["values"]
+        wrong["consistency.count"] += 1
+        self.assertEqual(passage.disagreements(snap), {"consistency": [
+            {"take": "consistency-s", "key": "consistency.count", "stored": wrong["consistency.count"],
+             "worked_out": wrong["consistency.count"] - 1}]})
+        self.assertEqual(passage.stored_part("consistency", dict(take, values=wrong))["consistency.count"],
+                         wrong["consistency.count"])
+        # an earlier take is read too
+        snap["modules"]["consistency"]["history"] = [copy.deepcopy(snap["modules"]["consistency"])]
+        self.assertEqual(len(passage.disagreements(snap)["consistency"]), 2)
 
 
 class PrototypeData(unittest.TestCase):

@@ -118,7 +118,9 @@ def records(essence):
 
 
 def work_out(essence, as_of=None):
-    """{key: value} of the combined consistency's counts and scores; a score with no comparison is left out."""
+    """{key: value} of the combined consistency's counts and scores. consistency.score.total is None when nothing
+    was compared, as the check stores it; the passage leaves a None out unless the take records the version of these
+    functions it was scored under (descent.passage.work_out, keep_none)."""
     rs = records(essence)
     if not rs:
         return {}
@@ -126,4 +128,4 @@ def work_out(essence, as_of=None):
         v = combined(rs)["values"]
     except (KeyError, TypeError, ValueError):  # a record in an older shape (divergences without ids): it stands
         return {}
-    return {k: x for k, x in v.items() if (k in READINGS or k.startswith("consistency.score.")) and x is not None}
+    return {k: x for k, x in v.items() if k in READINGS or k.startswith("consistency.score.")}

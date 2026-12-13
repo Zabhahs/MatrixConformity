@@ -16,6 +16,9 @@ Steps (dicts):
   seed_take {"module", "fixture", "observers": n, "id"}
                                               a take scored by the tree's own scorer, stored with
                                               ProfileStore.append (no server path exists for it)
+  writing  {"journal": path, "manifest": path} the journal fixture through the tree's intake store and
+                                              `intake stats --journal` (`--entries` where the tree has it),
+                                              and a chat export manifest, through the profile store's ingest
   read     {"label", "as_of", "http": bool, "module": bool, "readings": bool, "readback": bool}
 """
 
@@ -60,6 +63,16 @@ def battery(birth=SEATTLE_FULL, skip=None, about=False):
 # Output names: finish, explain, insights, writeup_json, writeup_md, writeup_html, scene, export, profile,
 # readings, gather, module (insights_full, write-up and resolve() with explain, in process), readback.
 C1 = {"readings": 1, "finish": 1, "module": 2, "gather": 2}
+# The person's writing (the journal and the chat intake): the fixture's entries and a chat export manifest,
+# read from the old build's tree.
+WRITING = {"do": "writing", "journal": "modules/intake/tests/fixtures/journal/text",
+           "manifest": "modules/profile/uprofile/tests/fixtures/intake_manifest.json"}
+# Its outputs: every reading (check 1), the gather and the outputs over its profile (check 2), the export and
+# the export read back (check 5).
+C125 = {"readings": 1, "finish": 1, "module": 2, "gather": 2, "insights": 2, "writeup_json": 2, "writeup_md": 2,
+        "writeup_html": 2, "scene": 2, "profile": 2, "export": 5,
+        **{"readback_" + n: 5 for n in ("readings", "gather", "insights", "writeup_json", "writeup_md",
+                                        "writeup_html", "scene", "fidelity")}}
 C3 = {"finish": 3, "insights": 3, "writeup_json": 3, "writeup_md": 3, "writeup_html": 3, "scene": 3, "export": 3,
       "profile": 3, "readings": 3}
 
@@ -150,11 +163,21 @@ SCENARIOS = {
                                    read("at_2028_06_01", as_of="2028-06-01"),
                                    read("at_2031_01_01", as_of="2031-01-01")]},
 
+    # ---- checks 1, 2 and 5: the journal and the chat intake, ingested by each tree (the working tree keeps the journal's entries)
+    "journal_and_chat": {"checks": C125, "steps": [c(D[0]), login("writer"), {"do": "birth", "body": SEATTLE_FULL},
+                                               c(D[1]), WRITING, c(READ_AT), read("end", readback=True)],
+                    "cross": [("end/" + a, "end/readback_" + b) for a, b in (
+                        ("readings", "readings"), ("gather", "gather"), ("module_insights", "insights"),
+                        ("module_writeup_json", "writeup_json"), ("module_writeup_md", "writeup_md"),
+                        ("module_writeup_html", "writeup_html"), ("module_scene", "scene"),
+                        ("module_fidelity", "fidelity"))]},
+
     # ---- check 5: an old store read by the tree; an export read back into an empty store ----
     "old_store": {"checks": "5",
                   "prefix": [c(D[0]), login(), {"do": "birth", "body": SEATTLE_FULL}, {"do": "about", "body": ABOUT},
                              c(D[1]), session(ALL, "s1"),
-                             c(D[3]), session(["qcae", "pasq", "borderline_pas"], "s2", answer="alt")],
+                             c(D[3]), session(["qcae", "pasq", "borderline_pas"], "s2", answer="alt"),
+                             c(D[4]), WRITING],
                   "steps": [c(READ_AT), login(), read("end")]},
     "export_read_back": {"checks": "5", "steps": [c(D[0]), login(), {"do": "birth", "body": SEATTLE_FULL},
                                                   c(D[1]), session(ALL, "s1"),

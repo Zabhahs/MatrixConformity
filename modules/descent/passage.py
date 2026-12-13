@@ -47,10 +47,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODULES = os.path.dirname(HERE)
 AXES = os.path.join(MODULES, "profile", "uprofile", "registry", "axes.json")
 
-# The modules whose removed keys (registry `held: "removed"`) open_take drops. Each group of the Build plan adds
-# its modules when its scorer stops writing them ("The groups, in order"); none has yet, so nothing is dropped
-# and no output moves.
-DROP_REMOVED = frozenset()
+# The modules whose group of the Build plan is done ("The groups, in order"): their scorer stores only the essence
+# on a new take (stored_part), and open_take drops their removed keys (registry `held: "removed"`) from every take,
+# old ones included. Group 1 (2026-12-13): consistency, journal and intake.
+DROP_REMOVED = frozenset({"consistency", "journal", "intake"})
 # The take field that records the version of its home module's reading functions it was scored under (TC3-18).
 # A take that records none was scored before versions were recorded: the module's current VERSION is used.
 VERSION_FIELD = "readings_version"
@@ -102,7 +102,8 @@ def registry_passages(path=None):
     with open(path or AXES, encoding="utf-8") as f:
         data = json.load(f)
     out = {"passages": data.get("passages") or [],
-           "held": {a["key"]: a.get("held") for a in data.get("axes") or []}}
+           "held": {a["key"]: a.get("held") for a in data.get("axes") or []},
+           "types": {a["key"]: a.get("type") for a in data.get("axes") or []}}
     if path is None:
         _REGISTRY = out
     return out
@@ -283,7 +284,36 @@ def work_out(module, essence, as_of=None, earlier=False, keep_none=False):
         return {}
     fn = getattr(rm, "work_out_earlier", None) if earlier else None
     out = (fn or rm.work_out)(essence, as_of) or {}
+    if module in DROP_REMOVED and want is not None:
+        # a take a done group's scorer may have stored without its readings (it records the version): each reading
+        # in the form the store would have read the stored value back in. A take that records no version was stored
+        # with its readings, and a reading filled into it is given as the function returns it, as before.
+        out = {k: as_stored(k, v) for k, v in out.items()}
     return {k: v for k, v in out.items() if keep_none or v is not None}
+
+
+def as_stored(key, value):
+    """A value in the form the profile store reads it back (uprofile.registry number_as_read, which Axis.decode
+    uses): a whole number held as a float in a key of type integer or number comes back as an int (1.0 is read as
+    1). Other values as they are."""
+    return _uregistry().number_as_read(registry_passages()["types"].get(key), value)
+
+
+def _same(key, worked_out, stored):
+    """Whether a reading worked out equals the value stored for it, both in the form the store reads them back."""
+    a, b = as_stored(key, worked_out), as_stored(key, stored)
+    return a == b and type(a) is type(b)
+
+
+def _uregistry():
+    """uprofile.registry (modules/profile put on the path when it is not)."""
+    try:
+        from uprofile import registry
+    except ImportError:  # modules/profile not on the path
+        import sys
+        sys.path.append(os.path.join(MODULES, "profile"))
+        from uprofile import registry
+    return registry
 
 
 def open_take(module, take, block=None, as_of=None, *, view=None, earlier=None, current=True, default_ref=None,
@@ -325,6 +355,70 @@ def open_take(module, take, block=None, as_of=None, *, view=None, earlier=None, 
     return vals
 
 
+def stored_part(module, take, view=None):
+    """The values a new take of `module` stores, once its group is done (Build plan, "The groups, in order"; the
+    module is in DROP_REMOVED): the take's values without each key of the module the registry holds `removed`, and
+    without each `passage` key the home module's function works out, equal, from the take's own essence (its
+    answers and the values that stay). A passage key its passages row marks `not_made`, or one the essence does not
+    give back equal, stays stored: it is then the one source of that value. A module whose group is not done keeps
+    every value. take: {"observation", "values", "extra", "answers"}. -> a new dict."""
+    vals = dict(take.get("values") or {})
+    if module not in DROP_REMOVED:
+        return vals
+    reg = registry_passages()
+    held = reg["held"]
+    unmade = {r["key"] for r in reg["passages"] if r.get("not_made")}
+    own = lambda k: k.split(".", 1)[0] == module
+    rest = {k: v for k, v in vals.items() if not (own(k) and held.get(k) in ("passage", "removed"))}
+    ess = essence_of(module, take, values=rest, view=view)
+    got = work_out(module, ess, keep_none=True)
+    out = {}
+    for k, v in vals.items():
+        if own(k) and held.get(k) == "removed":
+            continue
+        if own(k) and held.get(k) == "passage" and k not in unmade and k in got and _same(k, got[k], v):
+            continue
+        out[k] = v
+    return out
+
+
+def disagreements(snapshot, as_of=None):
+    """Every reading a take of a done group's module (DROP_REMOVED) stores although its home function, given the
+    take's essence, gives back another value: {module: [{"take", "key", "stored", "worked_out"}]}, the modules with
+    none left out. stored_part keeps such a reading on a new take, so that nothing is lost; this lists it, so that the
+    before-and-after comparison (tools/compare) shows a function that no longer gives back what the scorer made.
+    A take whose function gives nothing back (an older shape, a take stored before its answers) is not listed: its
+    stored readings stand (section 6). snapshot: the store's snapshot (`{"modules": {m: block}}`)."""
+    reg = registry_passages()
+    held = reg["held"]
+    unmade = {r["key"] for r in reg["passages"] if r.get("not_made")}
+    out = {}
+    for module in sorted(DROP_REMOVED):
+        block = ((snapshot or {}).get("modules") or {}).get(module)
+        if not isinstance(block, dict):
+            continue
+        takes = list(block.get("history") or []) + [{"observation": block.get("observation"),
+                                                     "values": block.get("values") or {},
+                                                     "answers": block.get("answers") or {},
+                                                     "extra": block.get("extra") or {}}]
+        rows = []
+        for t in takes:
+            vals = t.get("values") or {}
+            own = {k: v for k, v in vals.items() if k.split(".", 1)[0] == module and held.get(k) == "passage"
+                   and k not in unmade}
+            if not own:
+                continue
+            rest = {k: v for k, v in vals.items() if k not in own}  # what the opening reads beside the readings
+            got = work_out(module, essence_of(module, t, block, as_of, rest, view=snapshot), as_of, keep_none=True)
+            for k in sorted(own):
+                if k in got and not _same(k, got[k], own[k]):
+                    rows.append({"take": (t.get("observation") or {}).get("observation_id"), "key": k,
+                                 "stored": own[k], "worked_out": got[k]})
+        if rows:
+            out[module] = rows
+    return out
+
+
 def open_snapshot(snapshot, as_of=None, modules=None):
     """A snapshot-shaped document with every take opened, {"modules": {m: {"observation", "values", "key_meta",
     "history", "extra"}}}, for the readers that take a snapshot (the coordinate at a finish, M2; the query
@@ -349,12 +443,7 @@ def readings_block(gather, snapshot=None):
     registry (uprofile.registry.passages), the route from the gather's stamp. `worked_out` is true when the take
     in `snapshot` did not store the value and the opening made it. A copy for whoever reads the export: the
     snapshot stays the one source."""
-    try:
-        from uprofile import registry
-    except ImportError:  # modules/profile not on the path
-        import sys
-        sys.path.append(os.path.join(MODULES, "profile"))
-        from uprofile import registry
+    registry = _uregistry()
     data = registry.load_data()
     held = registry.held(data)
     rows = {r["key"]: r for r in registry.passages(data)}
@@ -375,4 +464,4 @@ def readings_block(gather, snapshot=None):
 
 
 __all__ = ["Essence", "readings_block", "open_take", "open_snapshot", "resolve_pointer", "essence_of", "work_out", "take_answers",
-           "readings_module", "DROP_REMOVED", "VERSION_FIELD"]
+           "readings_module", "stored_part", "disagreements", "DROP_REMOVED", "VERSION_FIELD"]

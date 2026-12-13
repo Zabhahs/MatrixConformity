@@ -263,10 +263,27 @@ class Sources(StoreCase):
         self.assertEqual(report["schema_errors"], [])
         j = snap["modules"]["journal"]
         self.assertEqual(j["values"]["journal.words"], 28)
-        self.assertEqual(j["values"]["journal.by_year"], {"2025": 2, "2026": 1})
+        # a stats document without its entries keeps the counts that are read; the counts nothing reads are not
+        # kept (T11 of docs/OPEN-ITEMS.md: the entries are the journal's essence, `stats --journal --entries`)
+        self.assertEqual(set(j["values"]), {"journal.entries_count", "journal.words", "journal.span_days"})
+        self.assertNotIn("journal.by_year", j["values"])
         self.assertEqual(j["observation"]["observed_at"], "2026-01-05T12:00:00Z")
         with self.assertRaises(IngestError):
             self.ingest(fixture("journal_stats.json"), subject="W", writer="nobody")
+
+    def test_journal_and_intake_takes_record_the_reading_version(self):
+        """A journal or chat intake take records the version of intake/readings.py it was made under (TC3-18), as
+        the exam runner's takes do, so a later version cannot move the readings worked out from it."""
+        sys.path.insert(0, MODULES)
+        try:
+            from intake import readings as ir
+        finally:
+            sys.path.remove(MODULES)
+        self.ingest(fixture("journal_stats.json"), subject="V")
+        self.ingest(fixture("intake_manifest.json"), subject="V")
+        snap, _ = export.export(self.conn, "V", "2026-12-10", strict=False, validate_output=False)
+        for module in ("journal", "intake"):
+            self.assertEqual(snap["modules"][module]["observation"].get("readings_version"), ir.VERSION, module)
 
     def test_consistency_check_output(self):
         doc = fixture("consistency_check.json")
@@ -279,12 +296,20 @@ class Sources(StoreCase):
 
     def test_intake_manifest(self):
         self.ingest(fixture("intake_manifest.json"), subject="I")
+        # six values: intake.span_days is worked out from the first and last day when the vessel is opened
+        # (group 1 of docs/design/essence.md's Build plan), not stored
         self.assertEqual(self.count("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id "
-                                    "WHERE a.module = 'intake'"), 7)
+                                    "WHERE a.module = 'intake'"), 6)
         snap, report = export.export(self.conn, "I", "2026-12-10")
         self.assertEqual(report["schema_errors"], [])
         if export.schema_allows(export.load_schema(), "intake", "intake.messages"):
-            self.assertEqual(snap["modules"]["intake"]["values"]["intake.span_days"], 365)
+            self.assertNotIn("intake.span_days", snap["modules"]["intake"]["values"])
+            sys.path.insert(0, MODULES)
+            try:
+                from descent import as_of_view
+                self.assertEqual(as_of_view(snap, "2026-12-10")["blocks"]["intake"]["values"]["intake.span_days"], 365)
+            finally:
+                sys.path.remove(MODULES)
         else:
             self.assertIn("intake", report["omitted_modules"])
 

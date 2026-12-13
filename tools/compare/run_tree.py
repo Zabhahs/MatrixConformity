@@ -114,6 +114,21 @@ def opened(snap, as_of=None):
     return plain(out)
 
 
+def kept(snap, as_of=None):
+    """Every reading a take of a module whose group is done still stores although its home function gives back
+    another value (descent/passage.py `disagreements`). The scorer keeps such a reading so that nothing is lost, and
+    the outputs then do not move; this output shows it. Empty when nothing differs, and in a tree that has no
+    `disagreements` (the old build: no group done, so every take stores its readings)."""
+    if not snap:
+        return None
+    try:
+        from descent import passage
+    except ImportError:  # a tree before the passage (the old build)
+        return {}
+    fn = getattr(passage, "disagreements", None)
+    return plain(fn(snap, as_of)) if fn else {}
+
+
 def take_id(b):
     o = b.get("observation") or {}
     return [o.get("observation_id"), o.get("observed_at")]
@@ -161,6 +176,8 @@ def module_outputs(loose, strict, as_of=None):
 def output_check(checks, name):
     if isinstance(checks, (str, int)):
         return int(checks)
+    if name.endswith("kept"):  # the readings a done group's take keeps although its function differs: with them
+        name = name[:-len("kept")] + "readings"
     if name.startswith("module_") or name == "gather":
         return checks.get("module", checks.get("gather"))
     return checks.get(name)
@@ -260,6 +277,8 @@ class Run:
             self.record("explain_" + s["session"], "explain", "text", self.wire(st, out))
         elif do == "seed_take":
             self.seed_take(s)
+        elif do == "writing":
+            self.writing(s)
         elif do == "read":
             self.read(s)
         else:
@@ -303,6 +322,29 @@ class Run:
         entry["observation"].pop("retake_count", None)
         self.app.store.append(self.subject(), s["module"], entry)
 
+    def writing(self, s):
+        """The person's writing, through the profile store's ingest (no server path exists for it): an intake store
+        made from the journal fixture, its `intake stats --journal` document (with each writer's entries, where the
+        tree's command gives them: `--entries`), and the chat export manifest."""
+        import contextlib
+        import inspect
+        import io
+        from intake import cli as icli
+        istore = os.path.join(self.dir, "intake_store")
+        with contextlib.redirect_stdout(io.StringIO()):
+            icli.main(["--store", istore, "ingest", os.path.join(INPUTS, s["journal"]), "--source", "journal",
+                       "--tz", "UTC"])
+        from intake.store import Store as IntakeStore
+        st = IntakeStore(istore)
+        try:
+            entries = "entries" in inspect.signature(icli.journal_stats).parameters
+            doc = icli.journal_stats(st, None, None, True) if entries else icli.journal_stats(st)
+        finally:
+            st.close()
+        subject = self.subject()
+        self.app.store.ingest(plain(doc), kind="journal", subject_id=subject)
+        self.app.store.ingest(load_input(s["manifest"]), kind="intake", subject_id=subject)
+
     def read(self, s):
         label, as_of = s["label"], s.get("as_of")
         q = {"as_of": as_of} if as_of else {}
@@ -320,6 +362,7 @@ class Run:
         strict = self.app.store.snapshot(subject, as_of, strict=True)
         if s.get("readings"):
             self.record(label, "readings", "json", opened(loose, as_of))
+            self.record(label, "kept", "json", kept(loose, as_of))
         if s.get("module") and loose is not None:
             for name, (kind, value) in module_outputs(loose, strict, as_of).items():
                 self.record(label, name, kind, value)
@@ -344,6 +387,7 @@ class Run:
         finally:
             store.close()
         self.record(label, "readback_readings", "json", opened(loose, as_of))
+        self.record(label, "readback_kept", "json", kept(loose, as_of))
         for name, (kind, value) in module_outputs(loose, strict, as_of).items():
             self.record(label, "readback_" + name.replace("module_", ""), kind, value)
 
@@ -380,6 +424,7 @@ def run_samples(task):
         try:
             res = module_outputs(snap, snap, as_of)
             res["readings"] = ("json", opened(snap, as_of))
+            res["kept"] = ("json", kept(snap, as_of))
         except Exception as e:
             res = {"error": ("text", "%s: %s" % (type(e).__name__, scrub(e)))}
         for name, (kind, value) in res.items():

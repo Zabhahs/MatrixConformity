@@ -1,11 +1,12 @@
 {
  "format": "profile-items/1",
  "generated_by": "modules/exams/build.py (python3 -m exams build)",
- "about": "Every answer the profile stores, generated from the exam definitions (modules/exams/defs) and the axis registry's passages rows; a hand edit is replaced at the next build. kind item: an answer row of the sphere it is filed under (module), under its instrument and code; observer: the same, on an observer's answer set; pointer: where a take points to an answer or observation kept in another record instead of copying it. stored false: not a measurement, with the reason. docs/design/essence.md section 4.3.",
+ "about": "Every answer the profile stores, generated from the exam definitions (modules/exams/defs) and the axis registry's passages rows; a hand edit is replaced at the next build. kind item: an answer row of the sphere it is filed under (module), under its instrument and code; observer: the same, on an observer's answer set; pointer: where a take points to an answer or observation kept in another record instead of copying it; entry: a field of a journal entry, kept as an answer row of the journal take (the journal's essence). stored false: not a measurement, with the reason. docs/design/essence.md section 4.3.",
  "counts": {
   "item": 459,
   "observer": 6,
-  "pointer": 7
+  "pointer": 7,
+  "entry": 9
  },
  "rows": [
   {
@@ -7098,6 +7099,116 @@
    },
    "via": "off the paths: no channel joins keter and hod; proposed label under decision 4: path 4, Bet, then path 20, Ayin",
    "basis": "essence.md section 1.4 (C3)"
+  },
+  {
+   "kind": "entry",
+   "module": "journal",
+   "instrument": "journal",
+   "code": "<n>.text",
+   "field": "text",
+   "stored": true,
+   "readings": [
+    "journal.entries_count",
+    "journal.words"
+   ],
+   "from": "python3 -m intake stats --journal --entries (modules/intake/cli.py), one writer's entries"
+  },
+  {
+   "kind": "entry",
+   "module": "journal",
+   "instrument": "journal",
+   "code": "<n>.title",
+   "field": "title",
+   "stored": true,
+   "readings": [
+    "journal.entries_count"
+   ],
+   "from": "python3 -m intake stats --journal --entries (modules/intake/cli.py), one writer's entries"
+  },
+  {
+   "kind": "entry",
+   "module": "journal",
+   "instrument": "journal",
+   "code": "<n>.ts_utc",
+   "field": "ts_utc",
+   "stored": true,
+   "readings": [
+    "journal.entries_count"
+   ],
+   "from": "python3 -m intake stats --journal --entries (modules/intake/cli.py), one writer's entries"
+  },
+  {
+   "kind": "entry",
+   "module": "journal",
+   "instrument": "journal",
+   "code": "<n>.local",
+   "field": "local",
+   "stored": true,
+   "readings": [
+    "journal.entries_count"
+   ],
+   "from": "python3 -m intake stats --journal --entries (modules/intake/cli.py), one writer's entries"
+  },
+  {
+   "kind": "entry",
+   "module": "journal",
+   "instrument": "journal",
+   "code": "<n>.epoch",
+   "field": "epoch",
+   "stored": true,
+   "readings": [
+    "journal.entries_count",
+    "journal.span_days"
+   ],
+   "from": "python3 -m intake stats --journal --entries (modules/intake/cli.py), one writer's entries"
+  },
+  {
+   "kind": "entry",
+   "module": "journal",
+   "instrument": "journal",
+   "code": "<n>.time_inferred",
+   "field": "time_inferred",
+   "stored": true,
+   "readings": [
+    "journal.entries_count"
+   ],
+   "from": "python3 -m intake stats --journal --entries (modules/intake/cli.py), one writer's entries"
+  },
+  {
+   "kind": "entry",
+   "module": "journal",
+   "instrument": "journal",
+   "code": "<n>.source",
+   "field": "source",
+   "stored": true,
+   "readings": [
+    "journal.entries_count"
+   ],
+   "from": "python3 -m intake stats --journal --entries (modules/intake/cli.py), one writer's entries"
+  },
+  {
+   "kind": "entry",
+   "module": "journal",
+   "instrument": "journal",
+   "code": "<n>.conversation",
+   "field": "conversation",
+   "stored": true,
+   "readings": [
+    "journal.entries_count"
+   ],
+   "from": "python3 -m intake stats --journal --entries (modules/intake/cli.py), one writer's entries"
+  },
+  {
+   "kind": "entry",
+   "module": "journal",
+   "instrument": "journal",
+   "code": "<n>.quoted_paragraphs",
+   "field": "quoted_paragraphs",
+   "stored": true,
+   "readings": [
+    "journal.entries_count"
+   ],
+   "from": "python3 -m intake stats --journal --entries (modules/intake/cli.py), one writer's entries"
   }
  ]
 }

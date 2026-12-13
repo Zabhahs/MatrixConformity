@@ -484,11 +484,19 @@ class Pipeline:
         first, in the order their sessions finished; consistency.readings.combined) as one take with id
         consistency-<oid_tail>. Never a copy of one session's take, so neither a later session nor an
         explanation of an earlier one hides what another session compared. The take keeps no copy of the
-        answers (TC3-12). store: the batch to write in (default: a transaction of its own)."""
+        answers (TC3-12), and only what is not worked out when the vessel is opened (group 1 of the Build plan):
+        the combined comparisons, divergences and ask-once record, which the owner's question Q4 keeps stored, with
+        the check's observation and side block. The counts and scores are worked out from them on opening
+        (consistency.readings.work_out); the keys nothing reads are not stored (descent.passage.stored_part reads
+        both sets from the registry). store: the batch to write in (default: a transaction of its own).
+        -> the combined result, every value included."""
         doc = creadings.combined(json.loads(json.dumps(checks)), self.registry())
         doc["observation"]["observed_at"] = at
         (doc.get("extra") or {}).pop("filled_responses", None)
-        (store or self.store).append(subject, "consistency", _finish(doc, "consistency", oid_tail, at))
+        doc = _finish(doc, "consistency", oid_tail, at)
+        take = json.loads(json.dumps(doc))
+        take["values"] = passage.stored_part("consistency", take)
+        (store or self.store).append(subject, "consistency", take)
         return doc
 
     def store_session_record(self, subject, record, ordered, oid_tail, at):

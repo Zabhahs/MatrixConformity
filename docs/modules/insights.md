@@ -85,9 +85,9 @@ namespaces that have no module document:
 
 | Key | Named in |
 |---|---|
-| `journal.words`, `journal.entries_count`, `journal.span_days` | the producer's names (`python3 -m intake stats --journal`, docs/modules/intake.md 9.7) |
+| `journal.words`, `journal.entries_count`, `journal.span_days` | the producer's names (`python3 -m intake stats --journal`, docs/modules/intake.md 9.7). Since 2026-12-13 (T11 of docs/OPEN-ITEMS.md) the journal take keeps the entries, and these three counts are worked out from them when the vessel is opened; the gather carries them as before |
 | `consistency.divergences` (items with `exam`, `magnitude`, explanation; a divergence's modules are those of `items[].exam`) | docs/modules/consistency.md 5 |
-| `intake.messages`, `intake.coverage`, `intake.chunks_total`, `intake.actors`, `intake.first_day`, `intake.last_day`, `intake.span_days` | docs/audit/architecture-council/resolution.md 5.4: the `intake.*` observation the Hod analyser writes; it descends by Qof (22) and Tav |
+| `intake.messages`, `intake.coverage`, `intake.chunks_total`, `intake.actors`, `intake.first_day`, `intake.last_day`, `intake.span_days` | docs/audit/architecture-council/resolution.md 5.4: the `intake.*` observation the Hod analyser writes; it descends by Qof (22) and Tav. Since 2026-12-13 `intake.span_days` is worked out from the first and last day when the vessel is opened |
 
 Keys that name inputs no module produces yet, usable only in rules marked `blocked_until`:
 `journal.content.*` (content analysis of the subject's writing), `intake.content.*` (the Hod

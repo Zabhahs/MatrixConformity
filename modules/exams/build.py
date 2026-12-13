@@ -522,6 +522,22 @@ def chart_pointers():
     return rows
 
 
+def entry_rows(passages):
+    """The journal entries, the journal's essence (decided by delegation, T11 of docs/OPEN-ITEMS.md): one row per field an
+    entry keeps as an answer row of the journal take, under instrument intake.readings.ENTRIES and code
+    "<n>.<field>" (n from 1, in the order the counts are made in), with the readings made from it (the passages rows
+    whose made_from names the instrument and the field, or every entry)."""
+    from intake.readings import ENTRIES, ENTRY_FIELDS
+    rows = []
+    for f in ENTRY_FIELDS + ("quoted_paragraphs",):
+        reads = [r["key"] for r in passages if r["home"] == "journal" and any(
+            m.get("answers") == ENTRIES and m.get("fields") in (f, "every entry") for m in r.get("made_from") or [])]
+        rows.append({"kind": "entry", "module": "journal", "instrument": ENTRIES, "code": "<n>.%s" % f,
+                     "field": f, "stored": True, "readings": reads,
+                     "from": "python3 -m intake stats --journal --entries (modules/intake/cli.py), one writer's entries"})
+    return rows
+
+
 def _code(exam, block, iid):
     return iid.split(".", 1)[1] if (exam, block) == ("borderline_pas", "ptarousal") else iid
 
@@ -607,14 +623,16 @@ def items_registry(defs):
                             "when": "the answer was given in that record and not asked here"})
             rows.append(row)
     rows += chart_pointers()
+    rows += entry_rows(passages)
     return {"format": ITEMS_FORMAT, "generated_by": "modules/exams/build.py (python3 -m exams build)",
             "about": "Every answer the profile stores, generated from the exam definitions (modules/exams/defs) and "
                      "the axis registry's passages rows; a hand edit is replaced at the next build. kind item: an answer row of the "
                      "sphere it is filed under (module), under its instrument and code; observer: the same, on "
                      "an observer's answer set; pointer: where a take points to an answer or observation kept in "
-                     "another record instead of copying it. stored false: not a measurement, with the reason. "
+                     "another record instead of copying it; entry: a field of a journal entry, kept as an answer row of the "
+                     "journal take (the journal's essence). stored false: not a measurement, with the reason. "
                      "docs/design/essence.md section 4.3.",
-            "counts": {k: sum(1 for r in rows if r["kind"] == k) for k in ("item", "observer", "pointer")},
+            "counts": {k: sum(1 for r in rows if r["kind"] == k) for k in ("item", "observer", "pointer", "entry")},
             "rows": rows}
 
 

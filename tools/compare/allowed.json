@@ -1,5 +1,5 @@
 {
-  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4.",
+  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13).",
   "allowed": [
     {
       "name": "snapshot ids",
@@ -116,6 +116,215 @@
       "paths": [
         "body/profile*/modules/*/observation/unanswered",
         "body/profile*/modules/*/history/*/observation/unanswered"
+      ]
+    },
+    {
+      "name": "group 1: the removed keys of Da'at, the journal and the chat intake leave the gather (section 6)",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake): essence.md section 10, 'in the gather's key set ... the removed keys of section 6' (the group's 8 keys, Build plan)",
+      "kind": "removed",
+      "outputs": "*gather",
+      "paths": [
+        "keys/journal.mean_words",
+        "keys/journal.first_local",
+        "keys/journal.last_local",
+        "keys/consistency.severity",
+        "keys/consistency.compared",
+        "keys/intake.reactions",
+        "keys/intake.subject",
+        "keys/intake.subject_share",
+        "history/*/*/journal.mean_words",
+        "history/*/*/journal.first_local",
+        "history/*/*/journal.last_local",
+        "history/*/*/consistency.severity",
+        "history/*/*/consistency.compared",
+        "history/*/*/intake.reactions",
+        "history/*/*/intake.subject",
+        "history/*/*/intake.subject_share"
+      ]
+    },
+    {
+      "name": "group 1: the removed keys leave every opened take (section 6)",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake): essence.md section 6, 'Removed keys in old takes are dropped when the vessel is opened'; section 10",
+      "kind": "removed",
+      "outputs": "*readings",
+      "paths": [
+        "*/values/journal.mean_words",
+        "*/values/journal.first_local",
+        "*/values/journal.last_local",
+        "*/values/consistency.severity",
+        "*/values/consistency.compared",
+        "*/values/intake.reactions",
+        "*/values/intake.subject",
+        "*/values/intake.subject_share",
+        "*/history/*/values/journal.mean_words",
+        "*/history/*/values/journal.first_local",
+        "*/history/*/values/journal.last_local",
+        "*/history/*/values/consistency.severity",
+        "*/history/*/values/consistency.compared",
+        "*/history/*/values/intake.reactions",
+        "*/history/*/values/intake.subject",
+        "*/history/*/values/intake.subject_share"
+      ]
+    },
+    {
+      "name": "group 1: the removed keys leave the export's profile (section 10)",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake): essence.md section 10, 'in the export, the removed keys of section 6'",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/*/values/journal.mean_words",
+        "body/profile*/modules/*/values/journal.first_local",
+        "body/profile*/modules/*/values/journal.last_local",
+        "body/profile*/modules/*/values/consistency.severity",
+        "body/profile*/modules/*/values/consistency.compared",
+        "body/profile*/modules/*/values/intake.reactions",
+        "body/profile*/modules/*/values/intake.subject",
+        "body/profile*/modules/*/values/intake.subject_share",
+        "body/profile*/modules/*/history/*/values/journal.mean_words",
+        "body/profile*/modules/*/history/*/values/journal.first_local",
+        "body/profile*/modules/*/history/*/values/journal.last_local",
+        "body/profile*/modules/*/history/*/values/consistency.severity",
+        "body/profile*/modules/*/history/*/values/consistency.compared",
+        "body/profile*/modules/*/history/*/values/intake.reactions",
+        "body/profile*/modules/*/history/*/values/intake.subject",
+        "body/profile*/modules/*/history/*/values/intake.subject_share"
+      ]
+    },
+    {
+      "name": "group 1: Da'at's counts and scores move from the combined take's values to the export's readings block",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/consistency/values/consistency.*",
+      "to": "body/readings/{1}/value"
+    },
+    {
+      "name": "group 1, T11: the journal counts nothing reads leave the gather",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake): decided by delegation, T11 of docs/OPEN-ITEMS.md (the journal entries are the essence; the counts nothing reads are removed, registry held 'removed'), and essence.md section 6, 'Removed keys in old takes are dropped when the vessel is opened'; section 10, the removed keys in the gather's key set",
+      "kind": "removed",
+      "outputs": "*gather",
+      "paths": [
+        "keys/journal.quoted_words",
+        "keys/journal.median_words",
+        "keys/journal.max_words",
+        "keys/journal.first",
+        "keys/journal.last",
+        "keys/journal.active_days",
+        "keys/journal.max_gap_days",
+        "keys/journal.titled",
+        "keys/journal.time_inferred",
+        "keys/journal.with_quotes",
+        "keys/journal.by_year",
+        "keys/journal.sources",
+        "keys/journal.conversations",
+        "history/*/*/journal.quoted_words",
+        "history/*/*/journal.median_words",
+        "history/*/*/journal.max_words",
+        "history/*/*/journal.first",
+        "history/*/*/journal.last",
+        "history/*/*/journal.active_days",
+        "history/*/*/journal.max_gap_days",
+        "history/*/*/journal.titled",
+        "history/*/*/journal.time_inferred",
+        "history/*/*/journal.with_quotes",
+        "history/*/*/journal.by_year",
+        "history/*/*/journal.sources",
+        "history/*/*/journal.conversations"
+      ]
+    },
+    {
+      "name": "group 1, T11: the journal counts nothing reads leave every opened take",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake): decided by delegation, T11 of docs/OPEN-ITEMS.md (the journal entries are the essence; the counts nothing reads are removed, registry held 'removed'), and essence.md section 6, 'Removed keys in old takes are dropped when the vessel is opened'",
+      "kind": "removed",
+      "outputs": "*readings",
+      "paths": [
+        "*/values/journal.quoted_words",
+        "*/values/journal.median_words",
+        "*/values/journal.max_words",
+        "*/values/journal.first",
+        "*/values/journal.last",
+        "*/values/journal.active_days",
+        "*/values/journal.max_gap_days",
+        "*/values/journal.titled",
+        "*/values/journal.time_inferred",
+        "*/values/journal.with_quotes",
+        "*/values/journal.by_year",
+        "*/values/journal.sources",
+        "*/values/journal.conversations",
+        "*/history/*/values/journal.quoted_words",
+        "*/history/*/values/journal.median_words",
+        "*/history/*/values/journal.max_words",
+        "*/history/*/values/journal.first",
+        "*/history/*/values/journal.last",
+        "*/history/*/values/journal.active_days",
+        "*/history/*/values/journal.max_gap_days",
+        "*/history/*/values/journal.titled",
+        "*/history/*/values/journal.time_inferred",
+        "*/history/*/values/journal.with_quotes",
+        "*/history/*/values/journal.by_year",
+        "*/history/*/values/journal.sources",
+        "*/history/*/values/journal.conversations"
+      ]
+    },
+    {
+      "name": "group 1, T11: the journal counts nothing reads leave the export's profile",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake): decided by delegation, T11 of docs/OPEN-ITEMS.md (the journal entries are the essence; the counts nothing reads are removed, registry held 'removed'), and essence.md section 6, 'Removed keys in old takes are dropped when the vessel is opened'; section 10, the removed keys in the export. A new journal take keeps the entries as answer rows instead (the 0a entry 'answers and answer sets on every take')",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/*/values/journal.quoted_words",
+        "body/profile*/modules/*/values/journal.median_words",
+        "body/profile*/modules/*/values/journal.max_words",
+        "body/profile*/modules/*/values/journal.first",
+        "body/profile*/modules/*/values/journal.last",
+        "body/profile*/modules/*/values/journal.active_days",
+        "body/profile*/modules/*/values/journal.max_gap_days",
+        "body/profile*/modules/*/values/journal.titled",
+        "body/profile*/modules/*/values/journal.time_inferred",
+        "body/profile*/modules/*/values/journal.with_quotes",
+        "body/profile*/modules/*/values/journal.by_year",
+        "body/profile*/modules/*/values/journal.sources",
+        "body/profile*/modules/*/values/journal.conversations",
+        "body/profile*/modules/*/history/*/values/journal.quoted_words",
+        "body/profile*/modules/*/history/*/values/journal.median_words",
+        "body/profile*/modules/*/history/*/values/journal.max_words",
+        "body/profile*/modules/*/history/*/values/journal.first",
+        "body/profile*/modules/*/history/*/values/journal.last",
+        "body/profile*/modules/*/history/*/values/journal.active_days",
+        "body/profile*/modules/*/history/*/values/journal.max_gap_days",
+        "body/profile*/modules/*/history/*/values/journal.titled",
+        "body/profile*/modules/*/history/*/values/journal.time_inferred",
+        "body/profile*/modules/*/history/*/values/journal.with_quotes",
+        "body/profile*/modules/*/history/*/values/journal.by_year",
+        "body/profile*/modules/*/history/*/values/journal.sources",
+        "body/profile*/modules/*/history/*/values/journal.conversations"
+      ]
+    },
+    {
+      "name": "group 1: the journal's readings move from the take's values to the export's readings block",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. The journal's readings are worked out from its entries (T11 of docs/OPEN-ITEMS.md), the chat intake's span from its first and last day",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/journal/values/journal.*",
+      "to": "body/readings/{1}/value"
+    },
+    {
+      "name": "group 1: the chat intake's span moves from the take's values to the export's readings block",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake): essence.md section 10, 'the moving of readings from values to readings'; the value must be equal",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/intake/values/intake.*",
+      "to": "body/readings/{1}/value"
+    },
+    {
+      "name": "group 1: an earlier combined take's counts and scores leave its values in the export",
+      "group": "group 1, Da'at and Hod (consistency, journal, intake). NOT on section 10's list: waiting for the owner. These readings leave the earlier take's values and move nowhere in the export, because the readings block lists the current gather's readings only (section 9); they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Kept meanwhile so that the comparison shows every other difference. The owner's two courses: allow this difference (section 10 names it), or have the readings block also list earlier takes' readings, which makes it a move and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/consistency/history/*/values/consistency.count",
+        "body/profile*/modules/consistency/history/*/values/consistency.unexplained",
+        "body/profile*/modules/consistency/history/*/values/consistency.score.*"
       ]
     }
   ]

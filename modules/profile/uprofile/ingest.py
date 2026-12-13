@@ -405,21 +405,29 @@ class Ingestor:
         values = {k: v for k, v in p.items() if k.startswith("journal.")}
         obs = {"instrument": "intake stats --journal", "observed_at": observed_at or p.get("journal.last") or now_iso(),
                "rater": "computed", "source": "computed"}
-        return [self.store(subject_uid or p.get("subject"), "journal", obs, values)]
+        # The entries themselves are the journal's essence (T11 of docs/OPEN-ITEMS.md; `intake stats --journal
+        # --entries`): kept as answer rows, and the counts are worked out from them when the vessel is opened. A
+        # stats document without its entries keeps the counts that are read (descent.passage.stored_part).
+        _versioned("journal", obs)
+        take = {"observation": obs, "values": values}
+        if p.get("entries"):
+            from intake.readings import ENTRIES, entry_rows
+            take["answers"] = {ENTRIES: entry_rows(p["entries"])}
+        values = _essence_only("journal", take)
+        return [self.store(subject_uid or p.get("subject"), "journal", obs, values, answers=take.get("answers"))]
 
     def intake_manifest(self, m, subject_uid, observed_at=None):
         chunks = m.get("chunks") or []
         days = sorted(d for c in chunks for d in (c.get("first_day"), c.get("last_day")) if d)
         vals = {"intake.messages": m.get("messages"), "intake.coverage": m.get("coverage"),
                 "intake.chunks_total": m.get("chunks_total"), "intake.actors": m.get("actors")}
-        if days:
+        if days:  # intake.span_days is worked out from these two when the vessel is opened (intake/readings.py)
             vals["intake.first_day"], vals["intake.last_day"] = days[0], days[-1]
-            from intake.readings import span_days_dates
-            vals["intake.span_days"] = span_days_dates(days[0], days[-1])
         vals = {k: v for k, v in vals.items() if v is not None}
         obs = {"instrument": "chat intake manifest", "observed_at": observed_at or (days[-1] if days else now_iso()),
                "rater": "computed", "source": "computed"}
-        return [self.store(subject_uid, "intake", obs, vals)]
+        _versioned("intake", obs)
+        return [self.store(subject_uid, "intake", obs, _essence_only("intake", {"observation": obs, "values": vals}))]
 
     def responses(self, doc, subject_uid, observed_at=None):
         """Consistency-format answers: one 'responses' observation per exam."""
@@ -481,6 +489,34 @@ def _responses(responses):
         yield (str(code),) + _num_txt(a) + (norm_time(at) if at else None,)
         for p, v in parts.items():
             yield ("%s.%s" % (code, p),) + _num_txt(v) + (None,)
+
+
+def _essence_only(module, take):
+    """The values a new take of `module` stores: descent.passage.stored_part (the keys the registry holds `removed`
+    left out, and the `passage` keys the home module's function works out equal from the take's own essence)."""
+    _modules_on_path()
+    from descent import passage
+    return passage.stored_part(module, take)
+
+
+def _versioned(module, obs):
+    """The take records the version of its home module's reading functions it was made under (descent.passage
+    VERSION_FIELD, TC3-18), as the exam runner's takes do: a later version then cannot move its readings."""
+    _modules_on_path()
+    from descent import passage
+    rm = passage.readings_module(module)
+    if rm is not None:
+        obs[passage.VERSION_FIELD] = str(rm.VERSION)
+    return obs
+
+
+def _modules_on_path():
+    """modules/ on the import path (descent, intake), as uprofile/query.py does when run from outside it."""
+    import importlib.util
+    import os
+    import sys
+    if importlib.util.find_spec("descent") is None:
+        sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
 
 def _num_txt(a):

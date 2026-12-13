@@ -40,6 +40,14 @@ class DataChain(unittest.TestCase):
         self.assertEqual(st, 200, ex)
         return ex["profile"]["modules"]
 
+    def opened(self, module):
+        """A module's values as its readers get them: the export's profile opened by the gather's as-of view
+        (descent/passage.py open_take works out the readings a take no longer stores, Build plan group 1)."""
+        from descent import as_of_view
+        st, ex = self.call("GET", "/api/me/export")
+        self.assertEqual(st, 200, ex)
+        return as_of_view(ex["profile_loose"])["blocks"][module]["values"]
+
     def answer_all(self, sid, answer=pick, skip=lambda q: False):
         st, nxt = self.call("GET", "/api/exam-sessions/%s/next" % sid)
         n = 0
@@ -75,11 +83,13 @@ class DataChain(unittest.TestCase):
                 return "now_and_young"
             return pick(q, n)
         sid_a, _, fin_a = self.run_session(["anima_animus", "raadsr"], contradict)
-        va = self.mods()["consistency"]["values"]
+        # since group 1 the combined take stores the comparisons, divergences and ask-once record; the scores and
+        # counts are worked out from them when the vessel is opened
+        va = self.opened("consistency")
         self.assertIsNotNone(va.get("consistency.score.raadsr"))
         self.assertIsNotNone(va.get("consistency.score.anima_animus"))
         self.run_session(["soir"])
-        vb = self.mods()["consistency"]["values"]
+        vb = self.opened("consistency")
         for e in ("raadsr", "anima_animus"):  # a later session that did not compare them leaves them
             self.assertEqual(vb.get("consistency.score." + e), va["consistency.score." + e], e)
         self.assertIsNotNone(vb.get("consistency.score.soir"))
@@ -90,7 +100,7 @@ class DataChain(unittest.TestCase):
         f = fin_a["follow_ups"][0]
         st, out = self.call("POST", "/api/exam-sessions/%s/explanations" % sid_a, {"id": f["id"], "text": "It changed."})
         self.assertEqual(st, 200, out)
-        vc = self.mods()["consistency"]["values"]
+        vc = self.opened("consistency")
         self.assertEqual(vc.get("consistency.score.soir"), vb["consistency.score.soir"])
         self.assertEqual(next(d for d in vc["consistency.divergences"] if d["id"] == f["id"])["explanation"],
                          "It changed.")

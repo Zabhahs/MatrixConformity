@@ -249,9 +249,16 @@ class Axis:
             return self.levels[int(num)]
         if self.type == "boolean":
             return bool(num)
-        if isinstance(num, float) and num.is_integer() and self.type in ("integer", "number"):
-            return int(num)
-        return num
+        return number_as_read(self.type, num)
+
+
+def number_as_read(value_type, num):
+    """A stored number as the store reads it back: a whole number held as a float in a key of type integer or
+    number comes back as an int (1.0 is read as 1). descent/passage.py gives a reading it works out in this form,
+    where the store would have given the stored value in it."""
+    if isinstance(num, float) and num.is_integer() and value_type in ("integer", "number"):
+        return int(num)
+    return num
 
 
 def _dumps(v):

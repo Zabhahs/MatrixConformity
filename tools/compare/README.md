@@ -9,5 +9,7 @@ Kind `changed` sets aside one exact change of value at a path (`old` to `new`), 
 `--after` must name a whole tree, `docs/` included: several scorers read their settings from `docs/audit/decisions-council/rulings.json` in the tree they run from. A tree with only `server/`, `modules/` and `tools/` gives false differences (for example in `borderline.coordinate`).
 `scenarios.py` holds the steps, `run_tree.py` runs one tree, `fixedclock.py` fixes the clock; the differ's tests: `python3 -m unittest discover -s tools/compare -p 'test_*.py'`.
 The server is driven through its own request entry (`App.dispatch`); each answer is written as its HTTP handler writes it.
+Beside every `readings` output there is a `kept` output: every reading a take of a module whose group is done still stores although its home function gives back another value (`descent/passage.py` `disagreements`). A new take keeps such a reading so nothing is lost, and the other outputs then do not move; `kept` is empty in the old build, so any entry there is a difference.
+The step `writing` puts the person's journal and chat intake into the profile store: the journal fixture through the tree's own intake store and `intake stats --journal` (with `--entries` where the tree has it), and a chat export manifest. Scenario `journal_and_chat` uses it; the `old_store` scenario's old build writes them too.
 Neither tree computes the chart sphere (`scene.armillary` is null in both), so Astrolog does not need to be built.
 This tool is not part of any test suite or CI.

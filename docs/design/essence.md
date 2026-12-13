@@ -249,6 +249,12 @@ of the 71 removed, 17 have none. A person who takes everything holds at most 333
 after (`derived-keys.md`, "The totals"; the 333 includes `consistency.score.paibor`, which a person holds
 when PAI-BOR answers are compared).
 
+**Since then (2026-12-13, decided by delegation, T11 of `docs/OPEN-ITEMS.md`).** The journal's essence is its
+entries, kept as answer rows, not its counts. Of the journal's 15 stored counts, 2 are now worked out
+(`journal.entries_count`, `journal.words`) and 13 removed. The journal row above then reads 0 stored, 3 worked
+out, 16 removed, and the totals 103 stored, 174 worked out, 84 removed (the registry's counts). The table keeps
+the audit's figures.
+
 What changed after verification: the engine's three period lists are essence, not worked out (C22);
 `pas.normal_level` is a reading the PAS function needs, not removed (C23); the 24 PAI-BOR features are
 worked out from PAI-BOR answer rows, not stored (C21); the self-harm flag is worked out once its answers
@@ -376,7 +382,7 @@ Two copies that this raises:
 | Tiferet, the meeting | `borderline.coordinate` | the formula record in the side block; the feed takes and reading versions it used (TC3-10) | |
 | Netzach (`soir`) | 9 answers | `soir.norm.sex`, `group`, `age_outside_table`, `refused` | 8 worked out on Tzadi, 2 removed |
 | Netzach meets Keter | `soir.norm.z.behavior`, `attitude`, `desire`, made at the take as today, until the owner chooses otherwise (C4, choice 8) | | |
-| Hod (`journal`, `intake`) | 15 journal counts and 5 chat counts (option b of 1.5) | `intake.coverage` | 2 spans worked out on Qof, 6 removed |
+| Hod (`journal`, `intake`) | the journal entries themselves, as answer rows (T11, 2026-12-13; it replaces the 15 journal counts of option b of 1.5); 5 chat counts | `intake.coverage` | 3 journal readings and 1 chat span worked out on Qof; 16 journal counts and 3 chat keys removed |
 | Yesod (`anima_animus`) | 4 routing answers (`anima_animus.input.*`; `sex_now` is a pointer when it was filled from "About you", TC3-11); 62 answers (self polarity 6, stage 32, type modes 24); each observer's 6 answers on an answer set whose `rater` is the observer, linked to the take of its session (TC3-22, C23) | the routing order, observer count, item status and scorer settings in the side block; pointers to the "About you" sex at birth and gender identity the routing reads (TC3-11) | 34 worked out inside Yesod, leaving by Tav, 13 removed |
 | Yesod (`aacs`) | 6 answers | provenance | `aacs.continuum` worked out inside Yesod, leaving by Tav |
 | Da'at (`consistency`) | none of its own: Da'at reads answers, it holds none | | 11 worked out on Bet (the combined consistency among them), 2 removed |
@@ -461,6 +467,20 @@ choosing where the essence begins. The owner may refuse it. The page still reach
 until decision 4 (under option A: Bet, then Ayin). The planned text analysis is made by a language
 model and cannot be rebuilt exactly; by the same test as the charts, its outputs will be stored as
 essence.
+
+**Refused by delegation (2026-12-13, T11 of `docs/OPEN-ITEMS.md`): (a) for the journal.** The journal entries
+are Hod's essence. `intake stats --journal --entries` gives each writer's entries; the journal take keeps them
+as answer rows (instrument `journal`, codes `<n>.<field>`: text, title, UTC and local time, epoch, whether the
+time was inferred, source, conversation, quoted paragraphs), named in `registry/items.json` as entry rows. The
+counts are worked out when the vessel is opened, by `modules/intake/readings.py` `journal_counts`, the same code
+`intake stats --journal` reports with: `journal.entries_count`, `journal.words` and `journal.span_days`, the
+three that are read. The other 16 counts are removed: nothing reads them. Built with group 1. A take stored
+before keeps its three read counts as stored; its other 16 leave it when it is opened (section 6). `--entries`
+is an option, off by default: a stats document without the entries still stores the three read counts, as the
+only source of them. **The chat counts stay as in (b).** The store reads the chat export's manifest, which
+gives counts and chunk files, not the messages, so there is nothing yet to work them out from; filing the chat
+messages as entries needs an export that carries them, which nothing writes today. Both are departures from
+T11, which names the journal and the chat entries; they wait for the owner (Build plan, group 1 as built).
 
 ---
 
@@ -548,10 +568,14 @@ before the comparison runs (section 10).
 | Gevurah (raadsr) | 18 Nun נ, Gevurah → Tiferet | 6 | 3 | 4 |
 | Tiferet (borderline) | 9 Resh ר, Tiferet → Yesod | 55 | 0 | 1 |
 | Netzach (soir) | 21 Tzadi צ, Netzach → Yesod | 8 | 0 | 3 |
-| Hod (babylonian, intake, journal) | 22 Qof ק, Hod → Yesod | 13 | 0 | 1 |
+| Hod (babylonian, intake, journal) | 22 Qof ק, Hod → Yesod | 15 | 0 | 3 |
 | Yesod (aacs, anima_animus) | 10 Tav ת, Yesod → Malkhut | 35 | 0 | 18 |
 | Da'at (consistency) | 4 Bet ב, the Keter–Tiferet line Da'at sits on | 11 | 0 | 9 |
-| **Total** | | **172** | **30** | **56** |
+| **Total** | | **174** | **30** | **58** |
+
+Since T11 of `docs/OPEN-ITEMS.md` (2026-12-13), Hod's row holds `journal.entries_count` and `journal.words`
+as well: they are worked out from the journal's entries, and Da'at's clarity map reads both. Before T11 the
+row read 13 and 1, and the totals 172 and 56.
 
 | Polar values under option B (not registry keys, C9) | Passage | Worked out at each descent |
 | --- | --- | ---: |
@@ -655,7 +679,10 @@ Cases that need a word:
   - Da'at: `consistency.check.combine` over the session records and `consistency.check.scores`;
   - Jyotish: the period code of `descent/asof.py` (`period_lists`, `jyotish_at`) and `jyotish.py frame()`;
   - Babylonian: the sign fields, the eclipse pick and the omen lookup used today;
-  - Hod: the two spans as `modules/intake/cli.py` and `ingest.py` compute them.
+  - Hod: the journal's counts by `modules/intake/readings.py` `journal_counts` over the take's entries (since
+    T11; `intake stats --journal`, `modules/intake/cli.py`, reports with the same function), and the spans by
+    `span_days_epochs` (the journal, for a take stored before its entries) and `span_days_dates` (the chat
+    intake), in the same file.
   The scorers keep calling the same code for anything they still store.
 - **Called only when a vessel is opened.** `descent/passage.py` `open_take()` is the one caller in the
   output descent (M1); the opened view is what `score_borderline` and the runner read (M2, M3). Readers
@@ -712,10 +739,13 @@ is written into the subsection it belongs to.
 
 Each entry in `axes[]` gains `held`:
 
-- `"stored"`: essence, made where spheres meet, bookkeeping, or doubtful (118 keys);
-- `"passage"`: worked out at the passage (172 keys);
-- `"removed"`: nothing reads it (71 keys). The entry stays so that values in old takes still decode;
-  the store keeps axis ids (`registry.py` `sync`);
+- `"stored"`: essence, made where spheres meet, bookkeeping, or doubtful (118 keys; 103 since T11);
+- `"passage"`: worked out at the passage (172 keys; 174 since T11);
+- `"removed"`: nothing reads it (71 keys; 84 since T11). The entry stays so that values in old takes still
+  decode; the store keeps axis ids (`registry.py` `sync`). In a take stored before its key was removed, the
+  reading made from it may still read it when the vessel is opened, before it is dropped: `journal.first` and
+  `journal.last` make `journal.span_days` for a journal take stored before its entries were kept (the
+  passages row names them, with that condition);
 - `"pooled"` (TC3-16): made at the Yesod gather from shares, not stored. Used only for the 15
   cross-sphere polar positions, and only if the owner ratifies the pooling step (section 8).
 
@@ -1148,6 +1178,11 @@ Markdown, HTML) and every scene parameter, for the same answers, birth data and 
 the export, the 10 removed keys of section 6 and the moving of readings from `values` to `readings`;
 the `jyotish.dasha` feed record in a Borderline side block written at M2 (C25).
 
+*Wording, 2026-12-13 (group 1).* "The 10 removed keys of section 6" are the keys that leave `sample_full`'s
+gather. Section 6's rule covers every removed key: each group's are listed in the Build plan, and group 1's
+include the 13 journal counts that T11 of `docs/OPEN-ITEMS.md` removed. The entries of
+`tools/compare/allowed.json` follow that rule and name the group and, for the 13, T11.
+
 **Added to the list (2026-12-13, decided by delegation, X10 and X11 of `docs/OPEN-ITEMS.md`).** Section 9
 plans these export changes and the first list did not name them: the export's format 2 and the
 snapshot's `schema_version` 2; `answers` and `answer_sets` on every take; each earlier take's `extra`;
@@ -1221,7 +1256,7 @@ corrections after verification and the choices left to the owner are in
 | 2. The passage is the home station's exit channel | TC3-2, C5 | complies; the one-place rule is amended by statement 20, item 2 | §0.6, §2.1, §2.3, §3.1 |
 | 3. Da'at reads opened vessels | TC3-3 | complies | §2.1, §7 |
 | 4. The chart engines' essence is the sky's first readings | TC3-4, C3, C22 | complies; a pointer to the birth observation; the period lists are essence | §1.3, §1.4, §2.3, §4.1 |
-| 5. Hod's essence is the counts of the page | TC3-5 | complies under a named arrangement | §1.5 |
+| 5. Hod's essence is the counts of the page | TC3-5 | complies under a named arrangement; refused by delegation for the journal on 2026-12-13 (T11): the entries are the essence | §1.5 |
 | 6. Where the 15 cross-sphere polar positions are made | TC3-6, TC3-7, C1, C6 to C9, C11, C12, C18 | B complies under a named arrangement, open only on choices 5a and 1; A, D and E deviate; C goes to the owner | §8 |
 | 7. The 6 one-sphere polar lines | TC3-8 | complies, named under the home namespace | §3.1, §8 |
 | 8. The SOI-R norm position | TC3-9, C4 | complies under a named arrangement; stored at the take, as today, until the owner's choice 8 | §1.3, §2.2 |
@@ -1255,14 +1290,15 @@ Rulings on matters the questions did not ask:
 
 ## Appendix A: every worked-out reading, with its passage
 
-172 keys. "Read at" names the reading places found by the audit's reader scan: Tiferet (the
+172 keys (174 since T11 added `journal.entries_count` and `journal.words`). "Read at" names the reading places found by the audit's reader scan: Tiferet (the
 coordinate), Da'at (clarity and fidelity), the letters (symbol bindings), the gather (today's as-of
 reader and the raised self-harm flag), insights, scene, write-up, the prototype screen, the next PAS take,
 and the PAS function itself. Eleven Borderline keys have no producer today; they hold no value now or
 after.
 
-The rows below are generated from the corrected table and were not edited by hand, except the 11
-`babylonian.*` rows: on 2026-12-13 their home and passage were changed from "Chokhmah, 14 Chet" to "Hod,
+The rows below are generated from the corrected table and were not edited by hand, except the
+`journal.*` rows (2026-12-13, T11 of `docs/OPEN-ITEMS.md`: `journal.entries_count` and `journal.words` added,
+`journal.span_days` made from the entries) and the 11 `babylonian.*` rows: on 2026-12-13 their home and passage were changed from "Chokhmah, 14 Chet" to "Hod,
 22 Qof", when the Babylonian reading moved to Hod (tree-council-4, TC4-3). Yesod's "10 Tav"
 means made inside Yesod and leaving by Tav. Where a row is made from the latitude
 (`jyotish.frame.*`, `babylonian.frame.lat`), it is the latitude of the birth observation the engine ran
@@ -1395,7 +1431,9 @@ birth and gender identity from "About you" by pointer.
 | `soir.norm.mean.behavior` | Netzach | 21 Tzadi | the published mean of the norm row (modules/soir/norms.json) | insights |
 | `soir.norm.mean.attitude` | Netzach | 21 Tzadi | the published mean of the norm row (modules/soir/norms.json) | insights |
 | `soir.norm.mean.desire` | Netzach | 21 Tzadi | the published mean of the norm row (modules/soir/norms.json) | insights |
-| `journal.span_days` | Hod | 22 Qof | (epoch of journal.last - epoch of journal.first) / 86400, rounded to 2 places (modules/intake/cli.py); not whole days + 1 as intake.span_days | Da'at, insights, prototype, write-up |
+| `journal.entries_count` | Hod | 22 Qof | the number of the journal's entries (T11, 2026-12-13; added by hand) | Da'at, insights, prototype |
+| `journal.words` | Hod | 22 Qof | own words over the entries, quoted paragraphs left out (T11, 2026-12-13; added by hand) | Da'at, insights, prototype |
+| `journal.span_days` | Hod | 22 Qof | (epoch of the last entry - epoch of the first) / 86400, rounded to 2 places (modules/intake/readings.py); in a take stored before its entries, from journal.first and journal.last; not whole days + 1 as intake.span_days | Da'at, insights, prototype, write-up |
 | `intake.span_days` | Hod | 22 Qof | intake.last_day - intake.first_day + 1 | insights |
 | `anima_animus.figure.step.1` | Yesod | 10 Tav | routing rule 1 applied to stored answers | scene |
 | `anima_animus.figure.step.2` | Yesod | 10 Tav | routing rule 2 applied to stored answers | scene |
@@ -1546,7 +1584,7 @@ to work out with their readers) and in Appendix A.
 
 | Order | Group | Modules | Removed | Worked out | Distinct readers | Needs |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| 1 | Da'at and Hod | `consistency`, `journal`, `intake` | 8 | 13 | 15 | 0a |
+| 1 | Da'at and Hod | `consistency`, `journal`, `intake` | 21 (8; 13 more since T11) | 15 (13; 2 more since T11) | 15 | 0a |
 | 2 | The chart engines | `jyotish`, `babylonian` | 0 | 24 | 90 | 0a (the birth pointer) |
 | 3 | Questionnaire sums | `qcae`, `raadsr`, `soir`, `aacs` | 3 | 25 | 95 | 0a; 0b for RAADS-R answer rows and the perspective-under-arousal sets |
 | 4 | Anima / Animus | `anima_animus` | 13 | 34 | 62 | 0b |
@@ -1563,7 +1601,12 @@ The keys each group removes (from `groups.json`):
 
 - **Group 1 (8):** `journal.mean_words`, `journal.first_local`, `journal.last_local`,
   `consistency.severity`, `consistency.compared` (the trace on `check.run` keeps reading it from the
-  in-memory result), `intake.reactions`, `intake.subject`, `intake.subject_share`.
+  in-memory result), `intake.reactions`, `intake.subject`, `intake.subject_share`. Since T11 of
+  `docs/OPEN-ITEMS.md` (2026-12-13), also the 13 journal counts nothing reads (21 in all):
+  `journal.quoted_words`, `median_words`, `max_words`, `first`, `last`, `active_days`, `max_gap_days`, `titled`,
+  `time_inferred`, `with_quotes`, `by_year`, `sources`, `conversations`. `journal.first` and `last` are still
+  read, in a journal take stored before its entries were kept, to make `journal.span_days` (section 4.1). The
+  readers column of the table above was counted before T11.
 - **Group 2:** none.
 - **Group 3 (3):** `qcae.total` (the store's tests move to a stored key), `soir.norm.z.global`,
   `soir.norm.mean.global`.
@@ -1584,7 +1627,31 @@ The keys each group removes (from `groups.json`):
   `borderline.itq.ptsd_met`, `cptsd_met`. The exam definitions name `borderline.icd11.pattern.4` and
   `.9` as the `profile_key` of `icd11bp.1`–`4`; `items.json` files those answers under their own items.
 
-Group 1 is small and sets the pattern; it carries Da'at's session records (C20). Borderline comes after
+Group 1 is small and sets the pattern; it carries Da'at's session records (C20).
+
+*Group 1, as built (2026-12-13).* A new take of `consistency`, `journal` or `intake` stores no `passage` and no
+`removed` key (`descent/passage.py` `stored_part`, which reads both sets from the registry and drops a reading
+only when the home function gives it back equal), and the opening drops these modules' `removed` keys from every
+take (`DROP_REMOVED`). Da'at: the combined take is still stored, with only `consistency.comparisons`,
+`divergences` and `asked_once`; its counts and scores are worked out from it on opening. It is not dropped as
+the line "the combined consistency is no longer stored" above says, for two reasons: the owner's question Q4
+keeps Da'at's comparisons and disagreement records stored meanwhile, and without the combined take the
+export's and the gather's consistency block and its earlier takes would change, which section 10 does not
+list. So the session records do not yet reach the gather (they stay out of the snapshot); the combined take
+the finish writes from them, in the same transaction, is what the opening reads. Hod: the journal keeps its
+entries (T11, section 1.5); the chat intake's span is worked out. Journal and chat intake takes record the
+version of `modules/intake/readings.py` they were made under (`readings_version`, TC3-18), as the exam runner's
+takes do. T11 is applied only in part, and these two departures wait for the owner: the chat messages are not
+filed as entries (the manifest the store reads carries no messages, so the 5 chat counts stay stored); and a
+journal stats document without its entries (`intake stats --journal` without `--entries`, the command's default)
+still stores the three counts that are read, `journal.entries_count`, `words` and `span_days`, as the only
+source of them. The comparison passes with the group's allowed differences in `tools/compare/allowed.json`
+(marked "group 1"); its scenario `journal_and_chat` ingests a journal and a chat manifest on both builds, and its
+`kept` outputs list any reading a new take still stores because its function does not give it back equal
+(`passage.disagreements`). One of those entries is not on section 10's list and waits for the owner: an earlier
+combined consistency take's counts and scores leave its values in the export and move nowhere, because the
+`readings` block lists the current gather's readings only (section 9); they are worked out again, equal, when
+the export is read back. Borderline comes after
 groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group
 6).
@@ -1605,7 +1672,8 @@ From the resolution's "For the owner" (corrected list):
 4. Decision 4, the inputs below Keter (labelled on Bet and a channel of Tiferet, or left off the paths).
 5. Three readings of your words: (a) the one mixing point at Tiferet; (b) one function per reading, never
    stored; (c) whether the values made where spheres meet stay stored.
-6. The named arrangements: TC3-1, TC3-5, TC3-9, TC3-21, C2, C15 (ratify or refuse each).
+6. The named arrangements: TC3-1, TC3-5, TC3-9, TC3-21, C2, C15 (ratify or refuse each). TC3-5 was refused by
+   delegation on 2026-12-13 (T11 of `docs/OPEN-ITEMS.md`): the journal entries are Hod's essence (section 1.5).
 7. Each check and refusal of section 4.4, the export's copies (`readings` dropped on read-back,
    `exam_sessions` answers), old functions kept callable, and whether the comparison stays in the tests.
 8. The SOI-R norm position: stored at the take, a pointer worked out on Tzadi, or worked out at the

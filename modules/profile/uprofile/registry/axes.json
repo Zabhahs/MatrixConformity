@@ -4008,7 +4008,7 @@
    "aggregation": "count of entries",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "passage",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7; docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
@@ -4019,7 +4019,7 @@
    "aggregation": "own words over all entries (quoted paragraphs excluded)",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "passage",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7; docs/audit/decisions-council/rulings.json (proposed)"
   },
   {
@@ -4029,7 +4029,7 @@
    "aggregation": "words in quoted paragraphs",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4049,7 +4049,7 @@
    "aggregation": "median own words",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4059,7 +4059,7 @@
    "aggregation": "largest entry",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4069,7 +4069,7 @@
    "aggregation": "time of the first entry",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4079,7 +4079,7 @@
    "aggregation": "time of the last entry",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4119,7 +4119,7 @@
    "aggregation": "distinct local dates with an entry",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4129,7 +4129,7 @@
    "aggregation": "largest gap between active dates",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4139,7 +4139,7 @@
    "aggregation": "entries with a title",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4149,7 +4149,7 @@
    "aggregation": "entries whose time is not from the source",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4159,7 +4159,7 @@
    "aggregation": "entries with quoted material",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4169,7 +4169,7 @@
    "aggregation": "{year: count}",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4179,7 +4179,7 @@
    "aggregation": "distinct sources",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -4189,7 +4189,7 @@
    "aggregation": "distinct conversations",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "removed",
    "source": "modules/intake/cli.py journal_stats (intake stats --journal); docs/modules/intake.md 9.7"
   },
   {
@@ -7130,17 +7130,49 @@
    "version": "1"
   },
   {
+   "key": "journal.entries_count",
+   "home": "journal",
+   "made_from": [
+    {
+     "answers": "journal",
+     "fields": "every entry"
+    }
+   ],
+   "basis": "the number of the writer's entries (intake/readings.py journal_counts, as intake stats --journal counts them); the entries are the journal's essence (T11 of docs/OPEN-ITEMS.md)",
+   "function": "intake.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "journal.words",
+   "home": "journal",
+   "made_from": [
+    {
+     "answers": "journal",
+     "fields": "text"
+    }
+   ],
+   "basis": "own words over all entries, quoted paragraphs left out (intake/adapters/entries.py word_counts, through intake/readings.py journal_counts)",
+   "function": "intake.readings.work_out",
+   "version": "1"
+  },
+  {
    "key": "journal.span_days",
    "home": "journal",
    "made_from": [
     {
-     "key": "journal.first"
+     "answers": "journal",
+     "fields": "epoch"
     },
     {
-     "key": "journal.last"
+     "key": "journal.first",
+     "when": "a take stored before its entries were kept"
+    },
+    {
+     "key": "journal.last",
+     "when": "a take stored before its entries were kept"
     }
    ],
-   "basis": "(epoch of journal.last - epoch of journal.first) / 86400, rounded to 2 places (modules/intake/cli.py); not whole days + 1 as intake.span_days",
+   "basis": "(epoch of the last entry - epoch of the first) / 86400, rounded to 2 places (intake/readings.py journal_counts); for a take stored before its entries were kept, from journal.first and journal.last; not whole days + 1 as intake.span_days",
    "function": "intake.readings.work_out",
    "version": "1"
   },

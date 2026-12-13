@@ -76,10 +76,14 @@ Every dimension the system measures is one row of the registry, 280 in all (the 
 - **source**: the document or code that names it;
 - **held** (added 2026-12-13, `docs/design/essence.md` section 4.1): what a sphere keeps of the key.
   `stored`: the essence (answers, first readings of a chart or a page), a value made where spheres meet, or
-  bookkeeping (118 keys). `passage`: a reading worked out each time its vessel is opened, by its home module's
-  `readings.py` (172 keys). `removed`: nothing reads it; the entry stays so values in old takes still decode
-  (71 keys). At this stage the scorers still store every `passage` and `removed` key; each group of the build
-  plan stops storing its own.
+  bookkeeping (103 keys). `passage`: a reading worked out each time its vessel is opened, by its home module's
+  `readings.py` (174 keys). `removed`: nothing reads it; the entry stays so values in old takes still decode
+  (84 keys). The audit's counts were 118, 172 and 71; on 2026-12-13 T11 of `docs/OPEN-ITEMS.md` (decided by
+  delegation) made the journal entries Hod's essence, so of the 15 journal counts held `stored`, 2 became
+  `passage` (`journal.entries_count`, `journal.words`) and 13 `removed`. Each group of the build plan stops
+  its scorer storing its own `passage` and `removed` keys. Done: group 1 (`consistency`, `journal`, `intake`):
+  a new take of these stores none of them, and the opening drops their `removed` keys from older takes too.
+  The later groups' scorers still store theirs.
 
 The registry also holds a list `passages`: one row per `passage` key, with its home, what it is made from,
 its function (`<module>.readings.work_out`) and that function's version. Each row's station and channel are
@@ -467,8 +471,8 @@ module also needs `profile.schema.json` to name it before a strict export includ
 | `snapshot` | `modules` and `as_of` | Every module block as above, then a saved snapshot pinned to those observations when it has `snapshot_id` (its notes kept). |
 | `jyotish` | `profile` with `positions` or `mahadashas` | `jyotish.py --out`: values from `profile`, plus every point of the `positions` table the profile block does not already hold, as `jyotish.positions.<point>` (`lon`, `sign_pos`, `nakshatra`, `pada`, `retro`; schema `$defs/position`), so the resolver's metals and sky read Mars through Saturn and the nodes through the gather; `extra` from the rest except the point table and the subject's name; dated lists to `time_window`. Observation: `jyotish.py`, `engine`, `computed`, items 5 of 5, `as_of` and `ayanamsa` from the output, `--observed-at` (default now), `--birth-time-uncertainty-min` (sets confidence by `clarity-and-scene.md` §2.5), `--birth-time-sources`. |
 | `babylonian` | `tradition` `babylonian` (tested before `jyotish`, whose shape it shares) | `python -m babylonian chart --out`: values from `profile`, plus every body of `positions` the profile block does not hold, as `babylonian.positions.<Body>` (`lon`, `sign`, `akkadian`, `deg`, `retro`, `sign_uncertain`; schema `$defs/babylonian_position`); `extra` from the rest of the document, `positions` included, except `profile`, `observation` and the subject's name. Observation: `babylonian`, `engine`, `computed`, with confidence and items answered of 3 from the engine's `observation` object (else by `input_level`: 0.35, 0.45, 0.55 and 1, 2, 3), `input_level`, `--observed-at` (default now). A later Jyotish reading does not replace the stored take; the gather leaves it out (`modules/descent`). |
-| `journal` | `namespace` `journal` and `profiles` | One writer's block of `intake stats --journal` (`--writer` when there are several). Observed at `journal.last` unless `--observed-at`. |
-| `intake` | `format` `analysis-reader`, or `chunks` and `messages` | The chat intake manifest as `intake.messages`, `.coverage`, `.chunks_total`, `.actors`, `.first_day`, `.last_day`, `.span_days`. |
+| `journal` | `namespace` `journal` and `profiles` | One writer's block of `intake stats --journal` (`--writer` when there are several). Observed at `journal.last` unless `--observed-at`. With `entries` (`--entries`), the entries are stored as answer rows (instrument `journal`, codes `<n>.<field>`) and no count is stored; the counts that are read are worked out when the vessel is opened. Without `entries`, `journal.entries_count`, `journal.words` and `journal.span_days` are stored (since 2026-12-13, T11 of docs/OPEN-ITEMS.md; the other counts were stored before). The observation records `readings_version`, the version of `modules/intake/readings.py`. |
+| `intake` | `format` `analysis-reader`, or `chunks` and `messages` | The chat intake manifest as `intake.messages`, `.coverage`, `.chunks_total`, `.actors`, `.first_day`, `.last_day`. `intake.span_days` was stored too until 2026-12-13; it is now worked out from the two days when the vessel is opened. The observation records `readings_version`, as for `journal`. |
 | `responses` | `--kind responses` only | Consistency-format answers (`exam → item → answer`); one `responses` observation per exam. A part beside the answer (`before_16`) is stored as item `<item>.<part>`. |
 
 - **Append-only.** An observation is identified per subject by its `observation_id`, or by a

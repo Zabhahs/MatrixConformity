@@ -223,7 +223,7 @@ class HeldAndPassages(unittest.TestCase):
         keys = [r["key"] for r in rows]
         self.assertEqual(len(keys), len(set(keys)))
         self.assertEqual(set(keys), {k for k, a in self.TABLE.items() if a == "WORK OUT AT THE PASSAGE"})
-        self.assertEqual(len(rows), 172)
+        self.assertEqual(len(rows), 174)  # 172, and journal.entries_count and journal.words (T11)
         tree = load(os.path.join(MODULES, "structure", "tree.json"))
         for r in rows:
             self.assertEqual(r["home"], r["key"].split(".", 1)[0], r["key"])
@@ -265,7 +265,9 @@ class HeldAndPassages(unittest.TestCase):
 
     def test_counts(self):
         from collections import Counter
-        self.assertEqual(Counter(registry.held(DATA).values()), {"stored": 118, "passage": 172, "removed": 71})
+        # the audit's 118 / 172 / 71, then T11 (docs/OPEN-ITEMS.md): of the 15 journal counts stored, 2 are worked
+        # out and 13 removed
+        self.assertEqual(Counter(registry.held(DATA).values()), {"stored": 103, "passage": 174, "removed": 84})
 
 
 class Postgres(unittest.TestCase):
