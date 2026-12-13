@@ -197,3 +197,15 @@ moving forward through the stations. Each fix has a regression test that fails o
 - [ ] Borderline's readings use the rulings file as it is now, not the version a take was scored under (TC3-18). Recording the rulings' identity on the take is left for group 6
 - [ ] Tree records for the later step: the gather contract has no step for opening each take; "NO EXTRA" is no longer exact (side-block answers and `extra.lat` / `extra.birth.lat` enter); no edge for Da'at's session records written to and read from the profile, nor for the carry-over read from the profile; the about_you → raadsr edge (the cover's gender now points first to the Anima / Animus take)
 - [ ] CHANGELOG "Versions now", row 31, still says 360 axes; the working copy has 361
+
+## 2026-12-13 · polar lines and explorer, finished
+
+- [x] FACE's poles renamed (P-24); made_at of the 15 cross-sphere lines is the Yesod gather (T1), the 6 name their home module and channel (X4); lines-3
+- [x] SOI-R form carried per answer and per take, read by the scorer and the page (X2, the polar side)
+- [x] Star-map print records lines and views versions, refuses a previous print of the same week, and says the turn is put to the owner (P-18t)
+- [x] Explorer: controls do nothing before a file is open; narrow windows (below 900 px) keep the scene; PAS poles by name
+- [x] Compact bundled sample (12 people, seed 313) committed; browser tests write the full 313 into a temporary folder; no test skips for a missing sample
+- [x] polar-axes.md, polar.md, polar-spec.json and implementation_plan.md brought in line with T1, T5, T6, T7, T10, X2, X3, X4, P-01 to P-26 and E
+- [ ] POOL at the Yesod gather (T1), the six lines in their home modules (X4), real people's gathered positions (T7): later
+- [ ] Outside this area: docs/design/polar-scripts (fmap.py, build_spec.py), polar-key-review.md, essence.md, PRD.md, axes.md, export.py (X2)
+

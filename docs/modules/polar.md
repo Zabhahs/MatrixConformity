@@ -11,13 +11,18 @@ view. It writes the explorer's data file. It writes nothing to the profile store
 other store: the databases are read from a private copy. Answers in, positions out: no step reads a
 profile key that holds a score, or a questionnaire score.
 
-Where on the tree the design would make these positions (the 15 cross-sphere lines at Da'at, the 6
-one-sphere lines worked out where read; `polar-axes.md` section g) is an open decision for the owner.
-This module does not make them there; it is the rule and the key, runnable on their own.
+**Where on the tree the positions are made** (`polar-axes.md` section g; resolutions T1 and X4). The
+15 cross-sphere lines are pooled at the Yesod gather at every descent and never stored: each sphere
+works out its share from its own answers, and the gather's POOL step adds the shares up. The 6
+one-sphere lines are worked out where read by their home modules (anima_animus for MF, DRAW and FACE,
+on Tav; soir for SEX, on Tzadi; raadsr for SENSES and MANNER, on Nun) and never stored. This module is
+the rule and the key those will call as a library. Not built yet: POOL (built with the storage
+change), the home modules' code (X4), and real people's positions read from their gather (T7). Until
+then this module works every position out from the answers, for generated and real people alike.
 
 | File | Role |
 |---|---|
-| `data/lines.json` | the 21 lines: poles, meaning, group, direction, colours, `one_sided`, `scoring_kind`, `made_at` (Da'at or read time), spheres |
+| `data/lines.json` | the 21 lines: poles, meaning, group, direction, colours, `one_sided`, `scoring_kind`, `made_at` ("Yesod gather" or "read time"), `namespace` and `channel` (where each is made: `polar` on Tav for the 15; the home module and its exit channel for the 6), spheres; `made_at_note` says what is built |
 | `data/key.json` | all 465 definitions: for each, its line and pull (d for a signed line, location for DRAW and FACE), or the reason it is left out |
 | `data/rule.json` | the scoring rule, word for word from the spec, with its test vectors |
 | `data/frame.json` | the frame: seven groups of three lines at right angles |
@@ -31,7 +36,12 @@ This module does not make them there; it is the rule and the key, runnable on th
 | `tests/` | `test_data.py` (the files), `test_score.py` (the rule), `test_table.py` (the export, the generator, the CLI), `test_starmap.py` (the print) |
 
 The data files are the single source: the code reads them and repeats none of their content. Their
-versions: lines-2 (lines-1 plus `made_at` and `spheres`), key-2, rule-1, frame-1, views-1.
+versions: lines-3, key-2, rule-1, frame-1, views-1. lines-3 (2026-12-13) is lines-2 with `made_at`
+"Yesod gather" instead of "Da'at" for the 15 cross-sphere lines (T1), `namespace`, `channel` and
+`made_at_note` added (X4), and FACE's poles renamed "My feminine or masculine side brings out my
+best / worst" (P-24). lines-2 was lines-1 plus `made_at` and `spheres`. rule.json kept rule-1 when
+the OPEN test vector's sd, band and confidence were corrected to the exact figures (0.799, 0.5537,
+0.4463) on 2026-12-13: no position changes with it.
 
 ## Commands
 
@@ -44,6 +54,7 @@ python3 -m polar table --runner-db ../server/data/runner.sqlite --profile-db ../
 python3 -m polar table --export me1.json me2.json -o table.json
 python3 -m polar table --synth 313 --seed 786 -o table.json
 python3 -m polar synth [-n 313] [--seed 786] -o population.json [--js sample.js]
+python3 -m polar synth -n 12 --seed 313 --behind none -o /tmp/polar-sample.json --js ../tools/explorer/sample/sample.js
 python3 -m polar starmap --runner-db ../server/data/runner.sqlite --dir ../prints
 python3 -m polar starmap --table table.json --at 2026-12-12T23:59:59Z -o print.json [--previous last.json]
 python3 -m unittest discover -s polar/tests -t .
@@ -71,17 +82,29 @@ python3 -m unittest discover -s polar/tests -t .
   (`-` for stdout) and takes last week's print from `--previous`. The numbers are the explorer's
   button's (polar-axes.md (h) 17; see the explorer's Exports); on the sample the two give the same
   stars (tools/explorer/tests compares them star by star).
-- **The run at the fixed weekly time is the owner's job, outside this module and the page:** a
-  scheduler on the machine that holds the runner's store (for example a cron line
+- `--previous` must be a print of an earlier week; a print of the same or a later week is refused
+  (the page's button refuses it too).
+- **The run at the fixed weekly time** is set up when the print goes live (P-20, put to the owner),
+  not before. Then a scheduler on the machine that holds the runner's store (for example a cron line
   `13 12 * * 1  cd …/modules && python3 -m polar starmap --runner-db … --profile-db … --dir …`, in
   UTC) runs the command once a week. Nothing in this repository sets that schedule up, and the static
   page has no timer: its button writes the print when pressed.
 
-`tools/explorer/sample/population.json` and `sample.js` are `python3 -m polar synth --behind now -o
-… --js …`: 313 generated people, seed 786, about 34 MB each. With `--behind all` the same file is
-about 65 MB; the answers behind the earlier takes are left out of the sample to keep it small, and the
-page rebuilds them from the answers in the file with the same rule (the spec's explorer step 2 has it
-recompute anyway). The file's `export.answers_behind` says which.
+**The explorer's bundled sample** is `tools/explorer/sample/sample.js` only: 12 generated people,
+seed 313 (both numbers from the owner's register), about 1.2 MB, written by the second `synth` line
+above (the JSON written with `-o` is not kept; put it anywhere outside the repository). Twelve is the
+smallest count, among the register's numbers, at which the sample shows every view: trails (every
+person has three or more takes), hollow points, one-sided flags, the observer twin, the ideal and
+before-16 ghosts and the PAS view. It has no intersex person (that value first appears much later in
+a population). Regenerate it whenever the data files or the generator change;
+`tools/explorer/tests/test_compact_sample.py` fails until it matches the command again.
+
+The full population is not kept in the repository. `python3 -m polar synth --behind now -o
+population.json --js sample.js` writes 313 generated people, seed 786, about 34 MB each; with
+`--behind all` about 65 MB. The answers behind the earlier takes are left out with `--behind now`, and
+the page rebuilds them from the answers in the file with the same rule (the spec's explorer step 2 has
+it recompute anyway). The file's `export.answers_behind` says which. To look at it, open the page and
+use **Open file…** on `population.json`.
 
 ## The export
 
@@ -93,10 +116,13 @@ reverse_keyed, show_if, and left_out for those on no line), `frame` (directions,
 time, time uncertainty, place with lat and lon, sex at birth, gender identity), `filters`
 (orientation, sex now, partner presentation, the RAADS-R cover fields), `pasqb_poles`, `sessions`
 (the finished ones), `answer_count`, `answers` (every row of the finished sessions, skipped ones
-included) and `takes`.
+included; a row given on another form of its exam, the SOI-R 5-point form, carries `_meta: {form}`)
+and `takes`. Each key item whose exam has other forms carries `formats_by_form` (SOI-R: `{"5-point":
+"soir_count5"}`), so the page reads a 5-point answer on the 5-point scale.
 
 A take is one row per day on which the person finished an exam session (as of the end of that day,
-UTC), plus the row for now. Each take has `age_at_take`, and for every line: placed, position,
+UTC), plus the row for now. Each take has `age_at_take`, `soir_form` (the form of the SOI-R answers it
+uses: "9-point", "5-point", "mixed", or null when it uses none; resolution X2), and for every line: placed, position,
 answered, shown, coverage, sd, half_width, confidence, one_sided, made_at and the answers behind it
 (exam, item, answer as stored, answered_at, y, d, contribution, reverse_keyed); DRAW and FACE add
 sum_e and n_eff, and there y is the endorsement e and d is the location l. Then `sphere` (x, fit,
@@ -192,15 +218,22 @@ What the design left to the code, and what the code found:
 - **The answers used** for each item are the latest given answer on or before the as-of time; a
   skipped row is not an answer, so an earlier answer stands; "unknown" is an answer that counts as
   unanswered.
+- **Two rows of an item with the same time:** the one later in the list counts. The stores list rows
+  in the order they were written, so this is the row written last. The page does the same.
+- **A row with no time,** when an as-of time is given, is left out: it cannot be shown to be on or
+  before that time. Without an as-of time every row counts. The stores always write a time; this
+  matters only for hand-made files given to `score --as-of`.
+- **The form of an answer** (resolution X2): a row's `_meta.form` (the SOI-R "5-point") picks that
+  form's scale; `--soir-form` (or `forms` in the code) names the form for rows that carry none.
 - **Forced choice and two-ended scales** for the one-sided flag: a format coded a / b, and the
   definitions' bipolar scales with both ends named (AACS 0–10, TMF and presentation 1–7). The flag is
   false for DRAW and FACE and when nothing is answered.
 - **The ghosts' items** are found from the key's own left-out reasons ("observer twin", "ideal
   ghost") and their lines from the rule's words; their d is MF's (every MF item pulls toward its
   second pole).
-- **The OPEN test vector** in the spec gives sd 0.7987, h 0.5535, confidence 0.4465; exact arithmetic
-  (and `docs/design/polar-scripts/examples.py`) gives 0.7990, 0.5537, 0.4463. The check accepts both
-  within 0.001; the tests hold the exact values.
+- **The OPEN test vector** in the spec gave sd 0.7987, h 0.5535, confidence 0.4465; exact arithmetic
+  (and `docs/design/polar-scripts/examples.py`) gives 0.7990, 0.5537, 0.4463. On 2026-12-13 the spec
+  and rule.json were corrected to the exact figures; the tests hold them.
 
 ## The generated population
 
@@ -216,8 +249,11 @@ exams, skip some questions or leave a session unfinished; about a third retake s
 drifting a little, so trails exist. Observer blocks are not answered by the person; about one in
 twelve of those who took Anima / Animus gets a later session (`respondent: "observer"`) holding the
 Anima / Animus observer form, its six items leaning like the person's own MF with an observer's own
-noise, so the observer twin can be seen (17 people in the sample). These forms are drawn from a
-separate random stream, so everyone else is the same as without them. Same seed, same file. Every
+noise, so the observer twin can be seen (17 of the 313). These forms are drawn from a
+separate random stream, so everyone else is the same as without them. The RAADS-R cover's prior
+diagnoses (a text field) is answered by about three in five of those who took RAADS-R, from a short
+list of generated answers ("none", "ADHD", "anxiety", "depression", "autism", "dyslexia"), from its
+own random stream too, so its filter has values and nothing else moves. Same seed, same file. Every
 generated file and person is marked `generated`, and person ids start with `gen-`. (The runner does
 not ask observer blocks today, so a real export holds no observer form yet.)
 
@@ -227,7 +263,9 @@ Code: `tools/explorer/` (plain JavaScript and WebGL2, classic scripts, no librar
 Design: `docs/design/polar-axes.md` sections d and e; the spec's `explorer` list, built in its order.
 
 **Opening it.** Open `tools/explorer/index.html` in a browser, straight from disk: it loads the bundled
-sample (`sample/sample.js`). **Open file…** (or dropping a file on the page) loads any export written by
+compact sample (`sample/sample.js`, 12 generated people; see Commands). For the full 313, write them
+with `python3 -m polar synth` and use **Open file…**. If the sample is not there, the page says no
+file is open, gives the command that makes it, and its controls do nothing until a file is opened. **Open file…** (or dropping a file on the page) loads any export written by
 `python3 -m polar table` or `python3 -m polar synth` (the JSON, or a `--js` file). A file is read 16 MB
 at a time and each person is parsed alone, so a file larger than a browser string (about 512 MB) still
 opens; the answers_behind lists in the file are not kept (the Person tab works them out from the
@@ -255,7 +293,8 @@ draw: the stage and the panels are cleared, the header reads "refused: <file>", 
 so, and the Check tab opens on the failures. Then the page works out every take in the file again with its own scorer and
 compares it with the export's numbers (placed, position, answered, shown, coverage, confidence,
 one-sided, the sphere point, the PAS view); the Check tab and the status line give the count. On the
-sample (1,125 takes, with the observer forms) and on 5,000 generated people (17,663 takes) none differ. Rounding follows Python's
+full generated population (313 people, 1,125 takes, with the observer forms), on the compact sample (12
+people, 59 takes) and on 5,000 generated people (17,663 takes) none differ. Rounding follows Python's
 `round(v, 4)` (ties to even), so 11/32 shows as 0.3438 in both.
 
 **What it shows.**
@@ -335,6 +374,9 @@ sample (1,125 takes, with the observer forms) and on 5,000 generated people (17,
   with Iran and Turkey, South Asia, Central Asia, East Asia, Southeast Asia, North Asia, Oceania,
   Northern America, Latin America and the Caribbean); a place near a border can land in the
   neighbouring region, and the field's label says it is coarse.
+- **Narrow windows.** Below 900 px wide (a phone, a small tablet) the header wraps onto two lines,
+  the side panels start hidden, and "Left panel" and "Right panel" open them over the scene, so the
+  scene keeps the window's width and nothing is off screen sideways.
 - **Small screens.** Below 1250 px wide the side panels are narrower; "Left panel" and "Right panel"
   in the header hide them, and the right panel's left edge can be dragged wider or narrower
   (double-click for its usual width). In the sphere view, the fit view and a group view with all 21
@@ -345,30 +387,48 @@ sample (1,125 takes, with the observer forms) and on 5,000 generated people (17,
 - **List tab.** Columns #, person, birth date, age, sex and the sort key; when the sort key is already
   a column (birth date, age, sex at birth) the arrow marks that column and the last column shows the
   answers.
-- **Legend tab.** The channels, and each line's three nearest lines with angles, worked out from the
-  export's directions.
+- **Legend tab.** The channels, each line's three nearest lines with angles, worked out from the
+  export's directions, and where each line's position is made (pooled at the Yesod gather, not built
+  yet; or worked out where read in its home module, on its channel).
 - **Time.** The as-of slider (a day per step; Play moves a week at a time) works everyone out again at
   that date with the in-page scorer; the export's date is the right end.
 - **Exports.** PNG of the current view (with its readout written in the corner); CSV of the selected
   people, or of everyone shown when none is selected (About-you, filters, every line's position,
   placed, band, confidence, n of N, one-sided, the sphere point and fit, the PAS view); the weekly
   star-map print in the spec's `starmap` shape at the last Monday 12:13 UTC on or before the as-of
-  date, with the decisions of polar-axes.md (h) 17 (taken by delegation on 2026-12-12; the print says
-  so in `orientation_decided`): orientation ecliptic, the turn putting group 1 on the skybox's south,
-  up and west, hold radius 0.12 of the full lean. R is worked out from the export's frame (its rows are
+  date, with the decisions of polar-axes.md (h) 17 (taken by delegation on 2026-12-12; the
+  ecliptic, brightness, radius and moment confirmed under P-18; the turn put to the owner under
+  P-18t and drafted meanwhile; the print says so in `orientation_decided`): orientation ecliptic, the
+  turn putting group 1 on the skybox's south, up and west, hold radius 0.12 of the full lean. The
+  print records the key, frame, rule, lines and views versions. R is worked out from the export's frame (its rows are
   the directions of PEOPLE, EASE and OPEN) rather than written in; with frame-1 it comes out as the
   identity, since those three lines lie on x, y and z. The print carries `rotation_rule` and
   `rotation_check` (the determinant, and R u for each of the three lines against south +x, up +y and
   west +z). Chosen where the spec names nothing: magnitude = lean; a star is
-  held only when last week's print is given to the writer (it asks), otherwise none is held. The print
-  is written when the button is pressed; nothing in a static page runs it at a fixed time. The fixed
-  weekly run is `python3 -m polar starmap --dir …` (see Commands), started by a scheduler the owner
-  sets up; it gives the same stars as the button.
+  held only when last week's print is given to the writer (it asks; a print of the same or a later
+  week is refused), otherwise none is held. The print is written when the button is pressed; nothing
+  in a static page runs it at a fixed time. The fixed weekly run is `python3 -m polar starmap --dir …`
+  (see Commands), set up when the print goes live (P-20); it gives the same stars as the button.
+- **Where the positions come from** (resolution T7). Real people's positions will come from their own
+  gather, once the pooling step exists; generated people are worked out with the same library
+  function, as now. Today the export and the page work every position out from the answers with
+  `modules/polar`'s rule, for real people too.
 
-**What the page cannot know.** The export carries no SOI-R form per person, so the page reads SOI-R
-answers on the 9-point form, as the scorer does when no form is given.
+**The SOI-R form** (resolution X2). The export carries each SOI-R answer's form (`_meta.form`) and each
+take's `soir_form`, and the key carries each item's format on the other form, so the page reads a
+5-point answer on the 5-point scale, as `score.py` does. Today no source fills the form: the runner
+asks the 9-point form, and `GET /api/me/export` (`modules/profile/uprofile/export.py`) does not yet
+write `_meta.form`; that change waits on the other workflow's edits to that file.
 
-**Tests.** From the repository root: `python3 -m unittest discover -s tools/explorer/tests -v`. It
+**Tests.** From the repository root: `python3 -m unittest discover -s tools/explorer/tests -v`.
+`test_compact_sample.py`: the bundled sample is what its command writes, is marked generated and is
+small; in Chromium (`compact_flow.js`) it opens with no console error and each of the seven groups,
+the PAS view, the sphere, free, timeline and fit views, Solo and Compare draw; a page with no file
+open does nothing and throws nothing when every control, the mouse and the keyboard are used, and Play
+starts no timer; at 420 x 820 the scene keeps the window's width, every header button is inside the
+window and the side panels open over the scene. `test_explorer_browser.py` writes the full generated
+population (313 people, seed 786, `--behind now`, about 4 s) into a copy of the page in a temporary
+folder and runs `explorer_flow.js` on it (`MC_EXPLORER` names the copy). It
 opens the page from disk with the sample (no console errors; test vectors; every take equal to the
 export), switches all seven groups and the PAS view (six pole names each, none overlapping), opens the
 sphere view (42 pole names at 1440x900, none overlapping; drags a line and resets; looks along MF), clicks a point
@@ -402,7 +462,8 @@ text in full, the group view's card open; looking along FACE in the sphere view 
 the foot, every other pole name at least a quarter of the stage's smaller side from the centre, all
 with the halo, none overlapping); the pole bars' flags on their own full-width line; and the page's
 print at the export's date equal to `python3 -m polar starmap --table` on the same file, star by
-star. No real export exists yet, so every check runs on generated people.
+star, with the same versions and wording; and the page's print refusing a previous print of the same
+week. No real export exists yet, so every check runs on generated people.
 
 **Large files.** With 5,000 generated people and `--behind now` (`python3 -m polar synth -n 5000
 --behind now`, 557 MB, not kept in the repository) the file loads in about 6.3 s in headless Chromium
