@@ -13,7 +13,9 @@ definitions (modules/exams/defs) the way the exam runner would ask them:
   finished PASQ session; the PAS Wechsler subtests are never answered; observer blocks are not answered
   by the person, but about one in twelve of those who took Anima / Animus gets a later session holding the
   Anima / Animus observer form, as if filled in by someone who knows them (so the observer twin can be seen);
-- text fields of the RAADS-R cover (name, address, phone, prior diagnoses) are skipped.
+- text fields of the RAADS-R cover (name, address, phone) are skipped; prior diagnoses is answered by about
+  three in five of those who took RAADS-R, from a short list of generated answers (drawn from a separate random
+  stream, so nothing else in the population moves), so its filter has values.
 
 The answers come from a few latent tendencies so the cloud has shape: each person belongs to one of three
 tendencies (a centre in the pole sphere's space, read onto each line through its direction), plus three shared factors and their own noise; MF leans with sex
@@ -43,6 +45,9 @@ CITIES = (("Karachi", 24.8607, 67.0011), ("Tehran", 35.6892, 51.389), ("Cairo", 
           ("Lahore", 31.5204, 74.3587), ("Dhaka", 23.8103, 90.4125))
 OBSERVER_SHARE = 0.08
 TEXT_SKIP = ("cover.name", "cover.address", "cover.phone", "cover.prior_diagnoses")
+# cover.prior_diagnoses is filled afterwards from its own random stream (fill_prior_diagnoses): generated answers
+PRIOR_DIAGNOSES = (("none", 50), ("ADHD", 12), ("anxiety", 14), ("depression", 14), ("autism", 6), ("dyslexia", 4))
+PRIOR_DIAGNOSES_SHARE = 0.6
 NOTE = ("Generated people for building and judging the explorer (modules/polar/synth.py): not real people and not "
         "real answers. Drawn from three latent tendencies (centres in the pole sphere's space), three shared factors and noise.")
 
@@ -290,6 +295,18 @@ class Person:
                             ("sessions", self.sessions)])
 
 
+def fill_prior_diagnoses(record, seed, i):
+    """Answer cover.prior_diagnoses (a text field the session skips) for about three in five people who took RAADS-R,
+    the same answer in each RAADS-R session. Its own random stream, so no other answer in the population moves."""
+    rows = [r for s in record["sessions"] for r in s["answers"] if r["exam"] == "raadsr" and r["item"] == "cover.prior_diagnoses"]
+    drng = random.Random("diagnoses-%d-%d" % (seed, i))
+    if not rows or drng.random() >= PRIOR_DIAGNOSES_SHARE:
+        return
+    v = _pick(drng, PRIOR_DIAGNOSES)
+    for r in rows:
+        r["answer"], r["skipped"] = v, False
+
+
 def _model(rng, data):
     centres = []
     for _ in range(3):  # three directions in the sphere, at radius 0.7
@@ -348,7 +365,9 @@ def population(n=DEFAULT_N, seed=DEFAULT_SEED, data=None, anchor=ANCHOR):
             oday = last + dt.timedelta(days=orng.randint(1, 30), hours=orng.randint(0, 6))
             if oday < end:
                 p.observer_form(orng, oday)
-        people.append(p.record())
+        rec = p.record()
+        fill_prior_diagnoses(rec, seed, i)
+        people.append(rec)
     return people
 
 

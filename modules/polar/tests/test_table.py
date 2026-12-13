@@ -21,6 +21,7 @@ PROFILE_MIGRATIONS = os.path.join(ROOT, "modules", "profile", "uprofile", "migra
 SPEC = os.path.join(ROOT, "docs", "design", "polar-spec.json")
 D = S.load()
 AS_OF = "2026-06-01T12:00:00Z"
+T = "2026-02-01T09:30:00Z"
 
 
 def _migrate(conn, directory):
@@ -142,7 +143,8 @@ class TestRunnerDb(unittest.TestCase):
         self.assertAlmostEqual(o1["position"], -0.3958, places=4)
         self.assertAlmostEqual(o2["position"], round((-19 / 6 + 2) / 8, 4), places=4)  # PASQ 17 changed to (a)
         self.assertEqual(t[2]["lines"]["OPEN"]["position"], o2["position"])  # open and abandoned sessions unread
-        self.assertEqual(o1["made_at"], "Da'at")
+        self.assertEqual(o1["made_at"], "Yesod gather")  # pooled at the Yesod gather (resolution T1); was "Da'at"
+        self.assertEqual(t[0]["lines"]["SEX"]["made_at"], "read time")
         behind = {(e["exam"], e["item"]): e for e in o1["answers_behind"]}
         self.assertNotIn(("pasqb", "R21"), behind)
         self.assertEqual(behind[("pasq", "17")]["answer"], "b")
@@ -235,6 +237,52 @@ class TestExportFile(unittest.TestCase):
         self.assertEqual(len(person["takes"]), 2)
 
 
+class TestSoirForm(unittest.TestCase):
+    """Resolution X2: each SOI-R take carries its form, and a 5-point answer is scaled as a 5-point answer."""
+
+    def person(self, meta=True):
+        rows = [{"exam": "soir", "item": k[1], "answer": 5, "before_16": None, "skipped": False, "via": None,
+                 "at": "2026-02-01T09:30:00Z"} for k in D.on_line["SEX"]]
+        if meta:
+            for r in rows:
+                r["_meta"] = {"form": "5-point"}
+        later = [dict(r, at="2026-05-01T09:30:00Z") for r in rows]
+        for r in later:
+            r.pop("_meta", None)  # a retake on the default (9-point) form
+        return {"format": "matrixconformity-export/1", "account": {"subject_id": "subj-f"},
+                "exam_sessions": [
+                    {"session_id": "f-1", "exams": ["soir"], "status": "scored", "created_at": "2026-02-01T09:00:00Z",
+                     "finished_at": "2026-02-01T10:00:00Z", "answers": rows},
+                    {"session_id": "f-2", "exams": ["soir"], "status": "scored", "created_at": "2026-05-01T09:00:00Z",
+                     "finished_at": "2026-05-01T10:00:00Z", "answers": later}]}
+
+    def test_each_take_carries_its_form(self):
+        doc = table.build([table.from_export(self.person())], as_of=AS_OF, made_at=AS_OF)
+        p = doc["people"][0]
+        t = p["takes"]
+        self.assertEqual([x["soir_form"] for x in t], ["5-point", "9-point", "9-point"])
+        # every answer 5: the middle of the 5-point scale (3) is 0, so 5 is the top: SEX +7/9 (one item worded the
+        # other way); on the 9-point scale 5 is the middle: 0
+        self.assertAlmostEqual(t[0]["lines"]["SEX"]["position"], 0.7778, places=4)
+        self.assertEqual(t[1]["lines"]["SEX"]["position"], 0.0)
+        self.assertEqual(p["answers"][0]["_meta"], {"form": "5-point"})
+        self.assertNotIn("_meta", p["answers"][-1])
+        same = S.score([a for a in p["answers"] if a["session_id"] == "f-1"], D)["lines"]["SEX"]["position"]
+        self.assertEqual(same, t[0]["lines"]["SEX"]["position"])
+
+    def test_no_soir_answers_no_form(self):
+        self.assertIsNone(table.soir_form([{"exam": "aacs", "item": "2", "answer": 3, "answered_at": T}], AS_OF))
+        self.assertEqual(table.soir_form([{"exam": "soir", "item": "1", "answer": 3, "answered_at": T},
+                                          {"exam": "soir", "item": "2", "answer": 3, "answered_at": T,
+                                           "_meta": {"form": "5-point"}}], AS_OF), "mixed")
+
+    def test_the_key_names_each_items_other_forms(self):
+        items = {(e["exam"], e["item"]): e for e in table.key_items(D)}
+        self.assertEqual(items[("soir", "1")]["formats_by_form"], {"5-point": "soir_count5"})
+        self.assertNotIn("formats_by_form", items[("aacs", "2")])
+        self.assertEqual(sum(1 for e in items.values() if "formats_by_form" in e), 9)
+
+
 class TestSynth(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -278,6 +326,25 @@ class TestSynth(unittest.TestCase):
                     self.assertLess(pasq_done[p["person_id"]], s["created_at"])
                 if "pasq" in s["exams"] and s["status"] == "scored" and p["person_id"] not in pasq_done:
                     pasq_done[p["person_id"]] = s["finished_at"]
+
+    def test_prior_diagnoses_filled_and_nothing_else_moves(self):
+        rows = [a for p in self.people for s in p["sessions"] for a in s["answers"]
+                if (a["exam"], a["item"]) == ("raadsr", "cover.prior_diagnoses")]
+        given = [a["answer"] for a in rows if not a["skipped"]]
+        self.assertTrue(given)
+        self.assertTrue(set(given) <= {v for v, _ in synth.PRIOR_DIAGNOSES})
+        self.assertTrue(any(a["skipped"] for a in rows))
+        was = synth.PRIOR_DIAGNOSES_SHARE
+        try:
+            synth.PRIOR_DIAGNOSES_SHARE = 0.0
+            plain = synth.population(24, seed=786)
+        finally:
+            synth.PRIOR_DIAGNOSES_SHARE = was
+        strip = lambda ps: json.dumps([[[(a["exam"], a["item"], a["answered_at"]) if a["item"] == "cover.prior_diagnoses"
+                                         else a for a in s["answers"]] for s in p["sessions"]] for p in ps])
+        self.assertEqual(strip(plain), strip(self.people))
+        doc = table.build(self.people, as_of=AS_OF, made_at=AS_OF, generated=synth.generator_info(24))
+        self.assertTrue(any(p["filters"]["raadsr_cover"]["prior_diagnoses"] for p in doc["people"]))
 
     def test_shape_of_the_population(self):
         doc = table.build(self.people, as_of=AS_OF, made_at=AS_OF, generated=synth.generator_info(24))
@@ -340,6 +407,30 @@ class TestCli(unittest.TestCase):
             self.assertEqual(doc["export"]["generator"]["seed"], 786)
             body = text.split("window.EXPLORER_SAMPLE = ", 1)[1].rstrip().rstrip(";")
             self.assertEqual(json.loads(body), doc)
+
+    def test_js_head_names_no_file_beside_it(self):
+        # the .js file is often kept apart from the JSON export (the bundled sample keeps no JSON)
+        with tempfile.TemporaryDirectory() as tmp:
+            js_path = os.path.join(tmp, "p.js")
+            code, _ = self.run_cli("synth", "-n", "2", "--behind", "none", "-o", os.path.join(tmp, "p.json"), "--js", js_path)
+            self.assertEqual(code, 0)
+            with open(js_path, encoding="utf-8") as f:
+                head = f.readline()
+            self.assertEqual(head, cli.JS_HEAD)
+            self.assertNotIn("beside", head)
+
+    def test_missing_output_folders_are_created(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "new", "deeper", "population.json")
+            js_path = os.path.join(tmp, "other", "sample.js")
+            code, _ = self.run_cli("synth", "-n", "2", "--behind", "none", "-o", out, "--js", js_path)
+            self.assertEqual(code, 0)
+            self.assertTrue(os.path.isfile(out) and os.path.isfile(js_path))
+            p = os.path.join(tmp, "prints", "week.json")
+            with contextlib.redirect_stderr(io.StringIO()):
+                code, _ = self.run_cli("starmap", "--table", out, "--at", "2026-12-12T23:59:59Z", "-o", p)
+            self.assertEqual(code, 0)
+            self.assertTrue(os.path.isfile(p))
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ How it was read: the clone is complete (not shallow, 129 commits). Main is e3d03
 
 ## Versions now
 
-State at the branch tip, 9aea7ce. Where main differs, the cell says so.
+State of the tree on branch claude/inspiring-babbage-4cqxng after polar-finish was merged into it (2026-12-13); every count below was checked against that tree's files. Where main differs, the cell says so.
 
 | # | Thing | Path | Now | Last moved |
 |---|---|---|---|---|
@@ -33,14 +33,14 @@ State at the branch tip, 9aea7ce. Where main differs, the cell says so.
 | 21 | Intake module | modules/intake/__init__.py | __version__ "1.0.0" | 19265db / dc39c60 |
 | 22 | Exam runner | server/examrunner/__init__.py, server/examrunner/app.py | __version__ "1"; server_version "examrunner/1" | f810407 |
 | 23 | GeoNames import | server/examrunner/geonames_import.py | SCHEMA_VERSION "1" | 78c52ae |
-| 24 | Profile snapshot | modules/visualizer/schema/profile.schema.json; written by the scorers, the profile export and the resolver | schema_version "1" (a fixed value in the schema). One test fixture, modules/insights/tests/fixtures/profile_cross.json, carries "1.0", which the schema's fixed value "1" does not accept | 28b7e85 (schema), 19cd2e2 (scorers) |
+| 24 | Profile snapshot | modules/visualizer/schema/profile.schema.json; written by the scorers, the profile export and the resolver | the schema accepts schema_version "1" or "2" (main: the fixed value "1"). The profile export (modules/profile/uprofile/export.py, SCHEMA_VERSION) writes "2" and reads "1" and "2"; the scorers still write "1". One test fixture, modules/insights/tests/fixtures/profile_cross.json, carries "1.0", which the schema does not accept | 7a9d3e2 (schema and export), 19cd2e2 (scorers) |
 | 25 | Scene | modules/visualizer/schema/scene.schema.json, modules/visualizer/resolver/resolve.py | schema_version "1" (fixed); test_resolver.py pins it | 28b7e85 (schema), 78c52ae (resolver) |
 | 26 | Profile data bundle | modules/profile/uprofile/bundle.py | format "matrixconformity-bundle", VERSION 1 | de03297 |
 | 27 | Runner backup | server/examrunner/__main__.py | format "matrixconformity-backup", version 1 | de03297 |
-| 28 | Runner data export | server/examrunner/app.py | format "matrixconformity-export/1" | f810407 |
+| 28 | Runner data export | server/examrunner/app.py | format "matrixconformity-export/2" (main: "matrixconformity-export/1"); a reader accepts /1 and /2 (EXPORT_FORMATS) | 7a9d3e2 |
 | 29 | Chart sphere cache | modules/visualizer/astrofait/chart_sphere.py | FORMAT 3 | 45d98ff |
 | 30 | API paths | server/examrunner/app.py | no version in any path (all start /api/ or /healthz); 33 routes (main: 33) | f5665c1 |
-| 31 | Profile key registry | modules/profile/uprofile/registry/axes.json | version 1; 360 axes (main: 288); 16 modules; 12 stations; 22 families (main: 23); 8 aliases | 46f85e9 |
+| 31 | Profile key registry | modules/profile/uprofile/registry/axes.json | version 1; 361 axes (main: 288); held 103 stored, 174 passage, 84 removed; 174 passages rows; 16 modules; 12 stations; 22 families (main: 23); 8 aliases | 7a9d3e2 (361 axes, held, passages), 1a444c1 (held 103 / 174 / 84, 174 passages rows) |
 | 32 | Consistency registry | modules/consistency/registry/items.json, overlaps.json | 243 items, 8 exams, 98 overlap groups | 28b7e85 (counts never moved) |
 | 33 | Insights rules | modules/insights/rules/ | 190 rules (main: 182) in 12 files: aacs 1, anima_animus 15, babylonian 9, borderline 36 (main 33), cross 34 (main 30), data 7, jyotish 12, pas 29, qcae 19 (main 18), raadsr 9, soir 7, writing 12. Also 41 thresholds and 48 tables (main: 46 tables). test_rules.py pins only a floor (at least 60 rules, at least 25 cross rules) | 46f85e9 |
 | 34 | Importance weights | modules/visualizer/maps/clarity.json, tables.importance_weights | 9 modules, sum 1.0: aacs 0.04, anima_animus 0.134, borderline 0.134, jyotish 0.134, pas 0.173, qcae 0.106, raadsr 0.106, soir 0.096, journal 0.077. Main has aacs 0.0 and the older set (0.14, 0.14, 0.14, 0.18, 0.11, 0.11, 0.10, 0.08). Pinned by test_resolver.py | 4b72496 |
@@ -52,10 +52,14 @@ State at the branch tip, 9aea7ce. Where main differs, the cell says so.
 | 40 | Tree of Life | modules/structure/tree.json | no version field; arrangement "ari"; 10 sefirot plus Da'at; 22 paths; 7 ratified decisions; 6 worlds | 66624ac (decisions 3 to 7) |
 | 41 | Symbol lexicons | modules/symbols/lexicon/ | no version field; alchemy 87, media 62, rosenkreutz_dante_descartes 103 entries | ca4086f |
 | 42 | SOI-R norm tables | modules/soir/norms.json | no version field; dated 2026-12-12, status published | cdfbddb |
-| 43 | Polar spec (branch only) | docs/design/polar-spec.json | versions key-1, frame-1, rule-1, as committed in 52c868b; 21 two-pole lines. The working copy is being edited now and was not read | 52c868b |
+| 43 | Polar spec (not on main) | docs/design/polar-spec.json | versions key-2, frame-1, rule-1, lines-3, views-1; 21 two-pole lines | 1aa1edb |
 | 44 | Vendored AstroFAIT | modules/astrofait/ | Astrolog 7.80 (README: released June 20, 2025); Swiss Ephemeris SE_VERSION "2.10.03" (sweph.h) | f0a1c75 |
 | 45 | Runtime pins | .github/workflows/ci.yml, .github/workflows/pages.yml, server/Dockerfile (both stages), server/requirements.txt | Python 3.12; PyJWT 2.15.0, cryptography 50.0.1, jsonschema 4.26.0, timezonefinder 8.2.5, tzdata 2026.6 | 78c52ae (tzdata) |
 | 46 | Sample data in the UI prototype | ui/prototype/js/data.js | a copy of one insights run: version "1", summary rules 182, insight_rule_count 184 (the registry now has 190, so this copy is out of date) | f5665c1 |
+| 47 | Polar data files (not on main) | modules/polar/data/ (written by modules/polar/build_data.py, VERSIONS) | lines "lines-3" (21 lines), key "key-2", rule "rule-1", frame "frame-1", views "views-1" | 1aa1edb |
+| 48 | Polar table export (not on main) | modules/polar/table.py | format "matrixconformity-polar-table/1" | 3e158b4 (never moved) |
+| 49 | Profile items registry (not on main) | modules/exams/build.py (ITEMS_FORMAT), modules/profile/uprofile/registry/items.json | format "profile-items/1"; 459 item, 6 observer, 7 pointer and 9 entry rows | 7a9d3e2 (format), 1a444c1 (entry rows) |
+| 50 | Reading functions (not on main) | readings.py in qcae, raadsr, soir, aacs, pas, anima_animus, borderline, consistency, jyotish, babylonian and intake | VERSION "1" in each; a take records it in its observation as `readings_version` | 7a9d3e2 (never moved) |
 
 ## History
 
@@ -233,6 +237,18 @@ Group 1 of docs/design/essence.md's build plan (Da'at and Hod: consistency, jour
 - Station names left code text: descent/passage.py's comment, intake/readings.py's docstring and the items.json `about` text (made again by `python3 -m exams build`) name modules, not spheres.
 - Tests: new descent `test_a_reading_filled_into_an_old_take_keeps_the_functions_form`, `test_an_old_journal_take_keeps_its_three_readings_and_drops_the_counts_nothing_reads`, `test_a_reading_its_function_does_not_give_back_is_kept_and_listed`; new uprofile `test_journal_and_intake_takes_record_the_reading_version`. Server `test_passage` now checks Da'at's worked-out readings against the combined consistency the finish itself made (Pipeline.store_consistency's result), which must also equal the combination made again from the session records.
 - Documents: essence.md section 1.5 (T11's two departures), 2.3 (Hod 15 worked out, 3 read at Da'at; totals 174 and 58), 3.1 (Hod's functions), 4.1 (a removed key read in an old take), 10 (the wording of "the 10 removed keys"), the group 1 row (21 removed, 15 worked out) and key list (the 13), and the as-built note; derived-keys.md rows `journal.first`, `last`, `span_days` and the writing counts' source.
+
+### 2026-12-13 · polar lines and explorer, finished
+- Polar data files (modules/polar/data/, written by modules/polar/build_data.py from docs/design/polar-spec.json): lines.json "lines-2" to "lines-3". made_at of the 15 cross-sphere lines "Da'at" to "Yesod gather" (pooled at the Yesod gather, not stored; resolution T1; the pooling code is not built yet); new fields `namespace` and `channel` on all 21 (`polar`, Tav for the 15; anima_animus Tav, soir Tzadi, raadsr Nun for the 6; X4) and `made_at_note`; FACE's poles "My other side brings out my best / worst" to "My feminine or masculine side brings out my best / worst" (P-24). key-2, frame-1 and views-1 did not move.
+- rule.json stays "rule-1": the OPEN test vector's sd 0.7987 to 0.799, half_width 0.5535 to 0.5537, confidence 0.4465 to 0.4463 (the exact figures). No position changes.
+- docs/design/polar-spec.json: versions gain lines "lines-3" and views "views-1" (key-2, frame-1, rule-1 unchanged); axes[].made_at "Da'at (cross-sphere)" to "Yesod (pooled at the gather, not stored)" for the 15, and the home module and channel for the 6, with new `namespace` and `channel`; new block `where_made`; the export schema gains lines_version, views_version, each take's `soir_form` and the key items' `formats_by_form`; starmap.shape gains lines_version and views_version, its as_of and orientation recorded as decided (P-18). The spec was key-1 (365 placed, 100 left out) at 52c868b and key-2 (358 placed, 107 left out) at 3e158b4.
+- Explorer export, format still "matrixconformity-polar-table/1": each take gains `soir_form`; a SOI-R answer given on the 5-point form keeps `_meta.form`; SOI-R key items gain `formats_by_form` (X2).
+- Star-map print (modules/polar/starmap.py and the page's button): gains lines_version and views_version; `orientation_decided` now says the turn is put to the owner (P-18t); a previous print of the same or a later week is refused.
+- Scorer (modules/polar/score.py and tools/explorer/js/scorer.js): with an as-of time, a row with no time is left out (it counted before). No version number moved.
+- Generated population (modules/polar/synth.py): RAADS-R cover prior diagnoses is now answered by about three in five of those who took RAADS-R, from its own random stream; no other answer moved. Defaults stay 313 people, seed 786.
+- Explorer bundled sample: tools/explorer/sample/sample.js, 12 generated people, seed 313 (`cd modules && python3 -m polar synth -n 12 --seed 313 --behind none -o <outside the repository> --js ../tools/explorer/sample/sample.js`), about 1.2 MB; now in the repository. The full 313-person sample is no longer expected there; the browser tests write it into a temporary folder.
+- Command line (modules/polar/cli.py): `-o` and `--js` create a missing folder (also `starmap -o`); the `.js` file's first line now says "the same data as the JSON export the same command wrote" (it said "the JSON file beside it"). sample.js was remade; only that line moved.
+- Tests: polar 69 to 81 (none skipped; two used to skip without the sample); explorer: new test_compact_sample.py (6 tests) and compact_flow.js; test_table.py's made_at expectation "Da'at" to "Yesod gather".
 
 ### 2026-12-13 · the Babylonian reading moves to Hod (fourth tree council)
 Decided by delegation (statement 21): `docs/audit/tree-council-4/resolution.md`, "The changes to make", applied on top of 7a9d3e2. No version number or format name moved. What moved:

@@ -181,10 +181,14 @@ def from_export(doc):
             ay[f] = acc[f]
     sessions = []
     for s in doc.get("exam_sessions") or []:
-        rows = [OrderedDict([("exam", a["exam"]), ("item", str(a["item"])), ("answer", a.get("answer")),
+        rows = []
+        for a in s.get("answers") or []:
+            r = OrderedDict([("exam", a["exam"]), ("item", str(a["item"])), ("answer", a.get("answer")),
                              ("before_16", a.get("before_16")), ("skipped", bool(a.get("skipped"))),
                              ("via", a.get("via")), ("answered_at", a.get("answered_at") or a.get("at"))])
-                for a in s.get("answers") or []]
+            if isinstance(a.get("_meta"), dict) and a["_meta"].get("form"):
+                r["_meta"] = OrderedDict([("form", a["_meta"]["form"])])  # the form it was asked on (X2)
+            rows.append(r)
         sessions.append(OrderedDict([("session_id", s["session_id"]), ("exams", s.get("exams")), ("status", s.get("status")),
                                      ("created_at", s.get("created_at")), ("finished_at", s.get("finished_at")),
                                      ("answers", rows)]))  # the export's answers are already the visible ones
@@ -239,9 +243,21 @@ def filters(rows):
                         ("partner_presentation", v("anima_animus", "partner_presentation")), ("raadsr_cover", cover)])
 
 
+def soir_form(rows, as_of, forms=None):
+    """The form of the SOI-R answers a take uses (resolution X2): '9-point', '5-point', 'mixed', or None when it
+    uses none. Each answer's own _meta.form counts; an answer without one was given on the default form (or on
+    the form the caller names for the exam)."""
+    default = (forms or {}).get("soir") or "9-point"
+    used = {S.row_form(a) or default for (e, _), a in S.latest_answers(rows, as_of).items() if e == "soir"}
+    if not used:
+        return None
+    return used.pop() if len(used) == 1 else "mixed"
+
+
 def _take(data, rows, as_of, birth_date, forms=None):
     r = S.score(rows, data, as_of=as_of, forms=forms)
     return OrderedDict([("as_of", as_of), ("age_at_take", _age(birth_date, as_of)),
+                        ("soir_form", soir_form(rows, as_of, forms)),
                         ("lines", r["lines"]), ("sphere", r["sphere"]), ("ghosts", r["ghosts"]), ("views", r["views"]),
                         ("pasqb_poles", r["pasqb_poles"])])
 
@@ -304,6 +320,11 @@ def key_items(data):
         else:
             e["d"] = r["pull"]
         e["format"] = it["response_format"]
+        by_form = OrderedDict((f, alt["response_formats"][it["response_format"]])
+                              for f, alt in (data.defs[exam].get("forms") or {}).items()
+                              if isinstance(alt, dict) and it["response_format"] in (alt.get("response_formats") or {}))
+        if by_form:
+            e["formats_by_form"] = by_form  # the item's format on another form of its exam (SOI-R 5-point), X2
         e["wording"] = wording
         e["options"] = it.get("options") or rf.get("options")
         e["reverse_keyed"] = bool(it.get("reverse_keyed"))

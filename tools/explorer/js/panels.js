@@ -64,7 +64,7 @@
       ["orientation", p.filters.orientation || "not given"], ["sex now", p.filters.sex_now || "not given"], ["own presentation", p.ownPresentation === null ? "not given" : p.ownPresentation],
       ["partner presentation", p.filters.partner_presentation === null || p.filters.partner_presentation === undefined ? "not given" : p.filters.partner_presentation],
       ["RAADS-R cover", Object.keys(p.cover).filter((k) => p.cover[k] !== null).map((k) => k.replace(/_/g, " ") + ": " + p.cover[k]).join("; ") || "none given"],
-      ["PAS poles entered", ["ei", "rf", "au"].map((k) => sc.pasqb_poles[k] || "–").join(" ")],
+      ["PAS poles entered", pasPoleNames(sc.pasqb_poles)],
       ["answers by as-of", p.nAns + " items (" + (p.raw.sessions || []).filter((x) => x.finished_at <= s.asOfIso).length + " finished sessions)"],
       ["sphere point", sc.sphere.x ? "(" + sc.sphere.x.map((v) => v.toFixed(2)).join(", ") + "), fit " + sc.sphere.fit.toFixed(2) + ", visible share " + sc.sphere.visible_share.toFixed(2) + ", hidden share " + sc.sphere.hidden_share.toFixed(2) + ", " + sc.sphere.lines_placed + " lines placed" : "none (" + sc.sphere.lines_placed + " lines placed; 3 needed)"]];
     h += "<dl class='kv'>" + kv.map(([k, v]) => "<dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd>").join("") + "</dl>";
@@ -577,7 +577,7 @@
         const c = G.dot(u, M.dirs[o]);
         return { o, ang: (Math.acos(Math.min(1, Math.abs(c))) * 180) / Math.PI, rel: c >= 0 ? "same sign" : "opposite sign" };
       }).sort((a, b) => a.ang - b.ang).slice(0, 3);
-      h += "<tr><td><b>" + l.id + "</b><div class='muted'>" + esc(l.group || "") + " · " + esc(l.made_at || "") + "</div></td><td><span style='color:" + A().lightText(l.colour_a) + "'>" + esc(l.pole_a) + "</span> ↔ <span style='color:" + A().lightText(l.colour_b) + "'>" + esc(l.pole_b) + "</span><div class='muted'>" + esc(l.meaning || "") + "</div></td><td>" +
+      h += "<tr><td><b>" + l.id + "</b><div class='muted'>" + esc(l.group || "") + " · " + esc(madeAt(l)) + "</div></td><td><span style='color:" + A().lightText(l.colour_a) + "'>" + esc(l.pole_a) + "</span> ↔ <span style='color:" + A().lightText(l.colour_b) + "'>" + esc(l.pole_b) + "</span><div class='muted'>" + esc(l.meaning || "") + "</div></td><td>" +
         nb.map((x) => x.o + " " + x.ang.toFixed(1) + "° <span class='muted'>" + x.rel + "</span>").join("<br>") + "</td></tr>";
     });
     h += "</table>";
@@ -585,6 +585,25 @@
       h += "<h3>" + esc(v.name) + "</h3><div class='callout'>" + esc(v.note) + "</div><table class='leg'>" + v.lines.map((l) => "<tr><td><b>" + esc(l.id) + "</b></td><td>" + esc(l.pole_a) + " ↔ " + esc(l.pole_b) + "<div class='muted'>" + esc(l.meaning || "") + "</div></td></tr>").join("") + "</table>";
     });
     el.innerHTML = h;
+  }
+
+  // the PAS poles a person entered for PASQB (primd1..3), by the names the PAS view gives them
+  // ("Externalizer, Flexible, Unacceptable"); a dimension with no pole entered reads "–"
+  function pasPoleNames(poles) {
+    const v = (S().model.views || [])[0];
+    return ["ei", "rf", "au"].map((k, n) => {
+      const c = poles[k], l = v && v.lines[n];
+      if (!c) return "–";
+      if (l && l.pole_a.charAt(0) === c) return l.pole_a;
+      if (l && l.pole_b.charAt(0) === c) return l.pole_b;
+      return c;
+    }).join(", ");
+  }
+  // where a line's position is made on the tree (lines.json made_at, namespace, channel; resolutions T1 and X4)
+  function madeAt(l) {
+    if (!l.made_at) return "";
+    if (l.made_at === "Yesod gather") return "pooled at the Yesod gather (not built yet), not stored";
+    return l.made_at + (l.namespace ? " in " + l.namespace + (l.channel ? ", on " + l.channel : "") : "") + ", not stored";
   }
 
   // ---------------------------------------------------------------- Check
@@ -615,5 +634,5 @@
     ({ person, lines: linesTab, list: listTab, parallel, legend, check }[s.tab] || person)();
   }
 
-  PX.panels = { all, person, lines: linesTab, list: listTab, parallel, legend, check, hoverChanged, answerLabel };
+  PX.panels = { all, person, lines: linesTab, list: listTab, parallel, legend, check, hoverChanged, answerLabel, pasPoleNames, madeAt };
 })(window);

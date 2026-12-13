@@ -139,10 +139,10 @@
     "pasqb.F28": -1
    },
    "position": -0.3958,
-   "sd": 0.7987,
-   "half_width": 0.5535,
+   "sd": 0.799,
+   "half_width": 0.5537,
    "coverage": 1.0,
-   "confidence": 0.4465
+   "confidence": 0.4463
   },
   {
    "line": "DRAW",

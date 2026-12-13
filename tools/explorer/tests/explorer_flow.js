@@ -2,8 +2,8 @@
    section d). Pattern of server/tests/browser/exam_flow.js: one JSON line {check, ok, detail} per check.
 
    node explorer_flow.js [--served <base_url>] [check ...]
-   Opens tools/explorer/index.html from disk (file://) with the bundled sample; with --served, also
-   loads it over http with ?data=sample/population.json. Chromium through require('playwright').
+   Opens index.html of MC_EXPLORER (default tools/explorer) from disk (file://) with its sample; with --served,
+   also loads it over http with ?data=sample/population.json. Chromium through require('playwright').
    MC_SHOTS=<dir> saves screenshots (1440x900, deviceScaleFactor 1). MC_BIG=<export.json> also loads a
    large export through the file picker and times it. */
 "use strict";
@@ -17,7 +17,11 @@ for (let i = 0; i < args.length; i++) {
   if (args[i] === "--served") SERVED = (args[++i] || "").replace(/\/$/, "");
   else ONLY.push(args[i]);
 }
-const PAGE = "file://" + path.resolve(__dirname, "..", "index.html");
+// MC_EXPLORER: the explorer directory to open (default the one above this file). The Python test points it
+// at a copy holding the full generated population (313 people, seed 786): the repository keeps only the compact
+// sample, and several checks here need more than 100 people on screen.
+const EXPLORER_DIR = process.env.MC_EXPLORER ? path.resolve(process.env.MC_EXPLORER) : path.resolve(__dirname, "..");
+const PAGE = "file://" + path.join(EXPLORER_DIR, "index.html");
 const SHOTS = process.env.MC_SHOTS || "";
 const BIG = process.env.MC_BIG || "";
 const DESK = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 };
@@ -335,7 +339,7 @@ checks.exports = async (browser) => {
 const fs = require("fs");
 const os = require("os");
 const TMP = process.env.MC_TMP || os.tmpdir();
-const SAMPLE_JSON = path.resolve(__dirname, "..", "sample", "population.json");
+const SAMPLE_JSON = path.join(EXPLORER_DIR, "sample", "population.json");
 function overlapsOf(boxes) {
   const over = [];
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
@@ -738,11 +742,16 @@ checks.starmap_orientation = async (browser) => {
       worst = Math.max(worst, Math.hypot(want[0] - st.dir[0], want[1] - st.dir[1], want[2] - st.dir[2]));
       n++;
     });
-    return { R, check: sm.rotation_check, rule: sm.rotation_rule, decided: sm.orientation_decided, orientation: sm.orientation, stars: sm.stars.length, n, worst };
+    // last week's print must be of an earlier week (as python3 -m polar starmap)
+    let sameWeek = null;
+    try { PX.app.starmap(sm); } catch (e) { sameWeek = e.message; }
+    return { R, check: sm.rotation_check, rule: sm.rotation_rule, decided: sm.orientation_decided, orientation: sm.orientation, stars: sm.stars.length, n, worst,
+      versions: [sm.key_version, sm.frame_version, sm.rule_version, sm.lines_version, sm.views_version], sameWeek };
   });
   await ctx.close();
   const ok = errors.length === 0 && d.check.determinant === 1 && d.check.poles.length === 3 && d.check.poles.every((c) => c.ok) &&
-    d.check.poles.map((c) => c.to).join() === "south,up,west" && d.n === d.stars && d.n > 0 && d.worst < 2e-5 && /delegation/.test(d.decided);
+    d.check.poles.map((c) => c.to).join() === "south,up,west" && d.n === d.stars && d.n > 0 && d.worst < 2e-5 && /delegation/.test(d.decided) &&
+    /P-18t/.test(d.decided) && d.versions.every(Boolean) && /earlier week/.test(d.sameWeek || "");
   return { ok, detail: Object.assign(d, { errors }) };
 };
 
@@ -1184,7 +1193,11 @@ checks.print_matches_cli = async (browser) => {
   const { ctx, page, errors } = await openDisk(browser);
   const sm = await page.evaluate(() => ({ as_of_export: window.EXPLORER.doc.export.as_of, print: PX.app.starmap(null) }));
   await ctx.close();
-  return { ok: errors.length === 0 && sm.print.stars.length > 0, detail: { as_of_export: sm.as_of_export, print_id: sm.print.print_id, as_of: sm.print.as_of, stars: sm.print.stars, errors } };
+  const P = sm.print;
+  const head = {};
+  ["key_version", "frame_version", "rule_version", "lines_version", "views_version", "orientation", "orientation_decided", "magnitude_rule", "hold_radius", "colour_line"]
+    .forEach((k) => { head[k] = P[k]; });
+  return { ok: errors.length === 0 && P.stars.length > 0, detail: { as_of_export: sm.as_of_export, print_id: P.print_id, as_of: P.as_of, head, stars: P.stars, errors } };
 };
 
 // served over http: ?data=URL loads the export

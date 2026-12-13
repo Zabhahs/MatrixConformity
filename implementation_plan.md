@@ -1326,9 +1326,15 @@ Proposed by the loop council for when billing comes (resolution §7, O11); not b
 
 # Internal explorer: the measured space as a 3-D scatterplot
 
-Plan for the internal tool of the fourteenth statement (`docs/VISION.md`). Status: **awaiting the
-owner's approval**; nothing here is built. Grounded in `docs/design/axes.md` (the inventory and the
-"Representation" brainstorm) and `docs/design/dimensionality.md`.
+Plan for the internal tool of the fourteenth statement (`docs/VISION.md`). Status, 2026-12-13:
+**built under statement 14 (commit 3e158b4)**, recorded as built without claiming the owner's
+approval (resolution E, under statement 21), and finished on 2026-12-13. What was built differs from
+the phases below: the polar lines (`docs/design/polar-axes.md`) replaced the registry keys, and the
+code is `modules/polar` (scorer, export, generated population, weekly print) and `tools/explorer`
+(the page); `docs/modules/polar.md` describes both. The plan's `modules/explorer` layout (E1, E4, E5)
+is retired. The print into real skies (E5) waits on P-20, put to the owner. Grounded at the time in
+`docs/design/axes.md` (the inventory and the "Representation" brainstorm) and
+`docs/design/dimensionality.md`.
 
 ## 0. What the owner asked for
 
@@ -1350,6 +1356,11 @@ mapping for the skybox of the app, once we get enough users."
 - The store today holds test and synthetic subjects only.
 
 ## 2. Phases and files
+
+*The phases as first planned. E2 and E3 were built in `tools/explorer` on the polar lines; E1 became
+`modules/polar/table.py`; E4's fitted projection became the page's "fit to these people" view (a view
+only, never the sky frame); E5's writer became `modules/polar/starmap.py` and the page's print button.
+The files named under `modules/explorer` were never made.*
 
 **E1. Wide table** (Sonnet)
 - [NEW] `modules/explorer/table.py`, `cli.py`, `__main__.py`, `tests/`: `python3 -m explorer table
@@ -1391,14 +1402,27 @@ mapping for the skybox of the app, once we get enough users."
 - [MODIFY] `modules/visualizer/maps/skybox.json`, `renderer/renderer.js`: a `sky.population`
   input drawn with or in place of the procedural star field.
 
-## 3. Decisions (recommendation first)
+## 3. Decisions, as built (resolution E, 2026-12-13)
 
-- **E-D1 Where it runs.** *A static page reading a file the CLI writes, on the owner's machine*; the
-  alternative is an operator page on the server, which needs sign-in and a host first.
-- **E-D2 What a point is by default.** *One person now, with a switch to takes-with-trails.*
-- **E-D3 Presets.** *The seven in `axes.md`*; the owner renames, drops or adds.
-- **E-D4 Data until there are people.** *A generated population (a few hundred synthetic profiles
-  through the real scorers) so the tool can be built and judged*, kept apart from the real store.
-- **E-D5 Star magnitude and colour for the print.** *Magnitude = `clarity.total`, colour =
-  `aacs.continuum`*; decided at E5.
-- **E-D6 Build order.** *E1 and E2 now; E3 and E4 after the owner has used E2; E5 with users.*
+Recorded as built under statement 14 (commit 3e158b4), without claiming the owner's approval. The
+first recommendation of each is kept in brackets.
+
+- **E-D1 Where it runs.** A static page on the owner's machine, reading a file the command line
+  writes (`python3 -m polar table` or `synth`). (First: the same; the alternative was an operator
+  page on the server, which needs sign-in and a host first.)
+- **E-D2 What a point is by default.** One person now: each point is a person at the export's date,
+  with the as-of slider and trails on request (trails are drawn for the people selected, and for
+  everyone shown when that box is ticked). (First: one person now, with a switch to
+  takes-with-trails.)
+- **E-D3 Presets.** The seven polar groups, group 1 "Meeting people" first, plus the PAS's own axes
+  as one extra view outside the frame. (First: the seven presets of `axes.md`, which the polar groups
+  replaced.)
+- **E-D4 Data until there are people.** A generated population (313 people, seed 786; every file and
+  person marked "generated") kept apart from the real store; the page bundles a compact sample of 12
+  generated people, made with seed 313. (First: a few hundred synthetic profiles.)
+- **E-D5 Star magnitude and colour for the print.** Brightness is the overall lean (magnitude =
+  lean) and colour comes from the MF line. (First: magnitude = `clarity.total`, colour =
+  `aacs.continuum`, which the print does not read; other readers still read them.)
+- **E-D6 Build order.** What is built (`modules/polar`, `tools/explorer`) is the explorer; the plan's
+  `modules/explorer` layout is retired; the print into real skies (E5) waits on P-20. (First: E1 and
+  E2 now; E3 and E4 after the owner has used E2; E5 with users.)

@@ -12,6 +12,7 @@
   const SHAPES = ["circle", "square", "triangle", "diamond", "plus", "triangle down"];
   const SEL_COLOURS = ["#ffffff", "#ff7a7a", "#5fb4ff", "#ffd84d", "#c39bff"];
   const BIRTH_RAMP = ["#4b2a86", "#3b5ba5", "#2a8c8c", "#6cbf5a", "#e8d84a"];
+  const NARROW = 900;  // px: below this the side panels start hidden and open over the scene (explorer.css)
   const SPHERE_MAX = 1.541;  // rule.sphere_view.max_radius, read from the export when present
 
   const S = (window.EXPLORER = {
@@ -92,7 +93,11 @@
     const s = document.createElement("script");
     s.src = "sample/sample.js";
     s.onload = () => { if (window.EXPLORER_SAMPLE) start(window.EXPLORER_SAMPLE, "bundled sample (sample/sample.js)"); };
-    s.onerror = () => showMsg("The bundled sample (sample/sample.js) is not there. Open an export with Open file… or drop one on the page.");
+    s.onerror = () => {
+      showMsg("The bundled sample (sample/sample.js) is not there. Open an export with Open file… or drop one on the page.\n" +
+        "To make it: cd modules && python3 -m polar synth -n 12 --seed 313 --behind none -o /tmp/polar-sample.json --js ../tools/explorer/sample/sample.js");
+      if (!S.ready) { $("source").textContent = "no file open"; status("no file open: the bundled sample (sample/sample.js) is not there"); }
+    };
     document.head.appendChild(s);
   }
   // read a picked or dropped file in pieces (data.js readFileChunked): no browser string limit on the file
@@ -1521,6 +1526,7 @@
     const pos = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     cv.addEventListener("contextmenu", (e) => e.preventDefault());
     cv.addEventListener("mousedown", (e) => {
+      if (!S.ready) return;
       const [x, y] = pos(e);
       let mode = e.button === 2 || e.button === 1 || e.ctrlKey || e.metaKey ? "pan" : "orbit";
       let lineEnd = null;
@@ -1545,6 +1551,7 @@
       idle = setTimeout(() => { S.interacting = false; requestDraw(); }, 140);
     };
     window.addEventListener("mousemove", (e) => {
+      if (!S.ready) return;
       const [x, y] = pos(e);
       if (drag) {
         const dx = x - drag.x, dy = y - drag.y;
@@ -1576,6 +1583,7 @@
     });
     window.addEventListener("mouseup", (e) => {
       if (!drag) return;
+      if (!S.ready) { drag = null; return; }
       const d = drag;
       drag = null;
       if (d.moved) interact(false);
@@ -1588,12 +1596,14 @@
     cv.addEventListener("mouseleave", () => { if (S.hover >= 0) { S.hover = -1; requestDraw(); } $("hover").hidden = true; });
     cv.addEventListener("wheel", (e) => {
       e.preventDefault();
+      if (!S.ready) return;
       const [x, y] = pos(e);
       zoomAt(x, y, Math.exp(e.deltaY * 0.0012));
       interact(true); interact(false);
       requestDraw();
     }, { passive: false });
     cv.addEventListener("dblclick", (e) => {
+      if (!S.ready) return;
       // on a point: turn about it; on a line: look along it; elsewhere: back to the centre
       const [x, y] = pos(e);
       const i = PX.Scene.pick(S.screen, x, y, 7);
@@ -1603,7 +1613,7 @@
     });
     window.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-      if (e.key === "Escape") { S.selected = []; S.nearSet = null; relayout(1); PX.panels.all(); }
+      if (e.key === "Escape" && S.ready) { S.selected = []; S.nearSet = null; relayout(1); PX.panels.all(); }
     });
   }
   // zoom by factor k toward the screen point (x, y): the place under the mouse stays under the mouse (on the
@@ -1762,7 +1772,9 @@
   // from the export's frame (its rows are those three directions), not written in, and checked against
   // the three skybox directions in the print itself. Hold radius 0.12 of the full lean. Magnitude: the
   // lean itself (chosen, the spec names no other rule).
-  const PRINT = { weekday: 1, hour: 12, minute: 13, hold: 0.12, decided: "polar-axes.md (h) 17, decided by delegation on 2026-12-12",
+  // decided: the same words as modules/polar/starmap.py DECIDED (the turn is put to the owner under P-18t)
+  const PRINT = { weekday: 1, hour: 12, minute: 13, hold: 0.12,
+    decided: "polar-axes.md (h) 17: orientation on the ecliptic, magnitude = lean, hold radius 0.12 and the moment Monday 12:13 UTC decided by delegation on 2026-12-12 and confirmed under P-18; the turn (group 1 on the skybox's south, up and west) is put to the owner under P-18t and stands as drafted meanwhile",
     turn: [["PEOPLE", "south", [1, 0, 0]], ["EASE", "up", [0, 1, 0]], ["OPEN", "west", [0, 0, 1]]] };
   function printRotation() {
     const M = S.model;
@@ -1787,6 +1799,8 @@
     const M = S.model;
     const at = printMoment(S.asOfMs >= S.maxMs ? D.msOf(S.doc.export.as_of) : S.asOfMs + DAY - 1000);
     const iso = D.isoOf(at);
+    // as python3 -m polar starmap: last week's print must be of an earlier week
+    if (prev && !(String(prev.print_id || "") < D.isoWeek(at))) throw new Error("last week's print must be of an earlier week than " + D.isoWeek(at) + "; the print given is " + prev.print_id);
     const maxR = (M.rule.sphere_view && M.rule.sphere_view.max_radius) || SPHERE_MAX;
     const colourLine = M.line.MF ? "MF" : M.lineIds[0];
     const rot = printRotation();
@@ -1809,7 +1823,7 @@
     });
     const e = S.doc.export;
     return { print_id: D.isoWeek(at), as_of: iso, made_at: D.isoOf(Date.now()), key_version: e.key_version, frame_version: e.frame_version,
-      rule_version: e.rule_version, orientation: "ecliptic", rotation_R: rot.R,
+      rule_version: e.rule_version, lines_version: e.lines_version, views_version: e.views_version, orientation: "ecliptic", rotation_R: rot.R,
       rotation_rule: "R's rows are the frame's directions of " + rot.check.map((c) => c.line).join(", ") + ", so their second poles go to the skybox's " + rot.check.map((c) => c.to + " (" + c.skybox.join(", ") + ")").join(", ") + "; skybox frame east -z, up +y, south +x",
       rotation_check: { determinant: rot.det, poles: rot.check.map((c) => ({ line: c.line, pole: c.pole, to: c.to, skybox: c.skybox, R_times_u: c.got, ok: c.ok })) },
       orientation_decided: PRINT.decided,
@@ -1819,7 +1833,8 @@
   PX.app.starmap = starmap;
   function savePrint() {
     const go = (prev) => {
-      const sm = starmap(prev);
+      let sm;
+      try { sm = starmap(prev); } catch (e) { showMsg("No print written: " + e.message); status("no print written: " + e.message); return; }
       download("starmap-" + sm.print_id + ".json", new Blob([JSON.stringify(sm, null, 1)], { type: "application/json" }));
       status("wrote starmap-" + sm.print_id + ".json: " + sm.stars.length + " stars at " + sm.as_of + (prev ? ", held directions from " + prev.print_id : ", no previous print given (no star held)"));
     };
@@ -1832,36 +1847,39 @@
   }
 
   // ---------------------------------------------------------------- static wiring
+  // a control does nothing until a file is open (a fresh page with no sample, or a refused file)
+  const live = (fn) => function () { if (!S.ready) return undefined; return fn.apply(this, arguments); };
   function wireStatic() {
     S.scene = new PX.Scene($("gl"), $("ov"));
     wireStage();
     window.addEventListener("resize", requestDraw);
     $("file").onchange = (e) => { if (e.target.files[0]) loadFile(e.target.files[0]); };
     $("btnSample").onclick = () => loadSample();
-    $("btnPng").onclick = savePNG;
-    $("btnCsv").onclick = saveCSV;
-    $("btnPrint").onclick = savePrint;
+    $("btnPng").onclick = live(savePNG);
+    $("btnCsv").onclick = live(saveCSV);
+    $("btnPrint").onclick = live(savePrint);
     const st = document.body;
     let dragDepth = 0;
     st.addEventListener("dragenter", (e) => { e.preventDefault(); dragDepth++; $("drop").hidden = false; });
     st.addEventListener("dragleave", () => { if (--dragDepth <= 0) { $("drop").hidden = true; dragDepth = 0; } });
     st.addEventListener("dragover", (e) => e.preventDefault());
     st.addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; $("drop").hidden = true; const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
-    document.querySelectorAll("#modeBtns button").forEach((b) => { b.onclick = () => setMode(b.dataset.mode); });
+    document.querySelectorAll("#modeBtns button").forEach((b) => { b.onclick = live(() => setMode(b.dataset.mode)); });
+    // the options keep their value before a file is open; the page reads them when it draws
     $("optAllLines").onchange = (e) => { S.allLines = e.target.checked; requestDraw(); };
-    $("btnReset").onclick = () => { S.dirsOverride = null; snapView(Object.assign({}, S.view)); };
-    $("selHue").onchange = (e) => { S.hue = e.target.value; requestDraw(); PX.panels.all(); };
-    $("selSize").onchange = (e) => { S.size = e.target.value; requestDraw(); PX.panels.legend(); };
-    $("selShape").onchange = (e) => { S.shape = e.target.value; computeShapeOrder(); requestDraw(); PX.panels.legend(); };
+    $("btnReset").onclick = live(() => { S.dirsOverride = null; snapView(Object.assign({}, S.view)); });
+    $("selHue").onchange = live((e) => { S.hue = e.target.value; requestDraw(); PX.panels.all(); });
+    $("selSize").onchange = (e) => { S.size = e.target.value; requestDraw(); if (S.ready) PX.panels.legend(); };
+    $("selShape").onchange = live((e) => { S.shape = e.target.value; computeShapeOrder(); requestDraw(); PX.panels.legend(); });
     $("selOpacity").onchange = (e) => { S.opacity = e.target.value; requestDraw(); };
-    $("selIsolate").onchange = (e) => { S.isolate = e.target.value; requestDraw(); PX.panels.all(); };
-    $("selSplit").onchange = (e) => { S.split = e.target.value; requestDraw(); };
+    $("selIsolate").onchange = live((e) => { S.isolate = e.target.value; requestDraw(); PX.panels.all(); });
+    $("selSplit").onchange = live((e) => { S.split = e.target.value; requestDraw(); });
     $("selHaze").onchange = (e) => { S.haze = e.target.value; requestDraw(); };
     $("optTrails").onchange = (e) => { S.trails = e.target.checked; requestDraw(); };
     $("optTrailsAll").onchange = (e) => { S.trailsAll = e.target.checked; requestDraw(); };
     $("optSpikesAll").onchange = (e) => { S.spikesAll = e.target.checked; requestDraw(); };
     $("optGhosts").onchange = (e) => { S.ghosts = e.target.checked; requestDraw(); };
-    $("optContext").onchange = (e) => { S.contextOn = e.target.checked; relayout(1); };
+    $("optContext").onchange = (e) => { S.contextOn = e.target.checked; if (S.ready) relayout(1); };
     const side = (btn, cls) => {
       $(btn).onclick = () => {
         document.body.classList.toggle(cls);
@@ -1872,6 +1890,12 @@
     };
     side("btnLeft", "noleft");
     side("btnRight", "noright");
+    // a narrow window (a phone, a small tablet): the side panels start hidden and open over the scene
+    // (explorer.css, max-width 900px), so the scene keeps the window's width
+    if (window.innerWidth < NARROW) {
+      document.body.classList.add("noleft", "noright");
+      $("btnLeft").classList.add("off"); $("btnRight").classList.add("off");
+    }
     // the left panel's jump bar; Channels opens when jumped to
     document.querySelectorAll("#jump button").forEach((b) => {
       b.onclick = () => {
@@ -1894,24 +1918,27 @@
     });
     window.addEventListener("mouseup", () => { if (!gripping) return; gripping = false; grip.classList.remove("on"); if (S.ready) PX.panels.all(); });
     grip.addEventListener("dblclick", () => { $("right").style.width = ""; $("right").style.flexBasis = ""; requestDraw(); if (S.ready) PX.panels.all(); });
-    $("btnMarkA").onclick = () => markGroup("A");
-    $("btnMarkB").onclick = () => markGroup("B");
-    $("btnMarkClear").onclick = () => { S.markers = []; showMarkers(); requestDraw(); PX.panels.lines(); };
-    $("btnClearFilters").onclick = () => { S.f = emptyFilters(); buildFilters(); filtersChanged(); };
+    $("btnMarkA").onclick = live(() => markGroup("A"));
+    $("btnMarkB").onclick = live(() => markGroup("B"));
+    $("btnMarkClear").onclick = live(() => { S.markers = []; showMarkers(); requestDraw(); PX.panels.lines(); });
+    $("btnClearFilters").onclick = live(() => { S.f = emptyFilters(); buildFilters(); filtersChanged(); });
     let asofTimer = null;
-    $("asof").oninput = () => {
+    $("asof").oninput = live(() => {
       const ms = S.minMs + (+$("asof").value) * DAY;
       $("asofLabel").textContent = D.endOfDayIso(Math.min(ms, S.maxMs)).slice(0, 10);
       clearTimeout(asofTimer);
-      asofTimer = setTimeout(() => setAsOf(ms >= S.maxMs - DAY / 2 ? S.maxMs : ms), 60);
-    };
-    $("btnNow").onclick = () => { $("asof").value = $("asof").max; setAsOf(S.maxMs); };
+      asofTimer = setTimeout(() => { if (S.ready) setAsOf(ms >= S.maxMs - DAY / 2 ? S.maxMs : ms); }, 60);
+    });
+    $("btnNow").onclick = live(() => { $("asof").value = $("asof").max; setAsOf(S.maxMs); });
     let playing = null;
+    const stopPlay = () => { clearInterval(playing); playing = null; $("btnPlay").textContent = "Play"; };
     $("btnPlay").onclick = () => {
-      if (playing) { clearInterval(playing); playing = null; $("btnPlay").textContent = "Play"; return; }
+      if (playing) { stopPlay(); return; }
+      if (!S.ready) return;  // nothing to play before a file is open
       if (+$("asof").value >= +$("asof").max) $("asof").value = "0";
       $("btnPlay").textContent = "Pause";
       playing = setInterval(() => {
+        if (!S.ready) { stopPlay(); return; }  // a refused file, or a file being replaced
         const v = Math.min(+$("asof").max, +$("asof").value + 7);
         $("asof").value = String(v);
         setAsOf(S.minMs + v * DAY >= S.maxMs - DAY / 2 ? S.maxMs : S.minMs + v * DAY);

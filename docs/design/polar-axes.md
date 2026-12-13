@@ -3,7 +3,14 @@
 Internal document for the owner. It answers VISION statements 14, 15, 18 and 19: list every axis
 as a two-pole line that matters to people, say how a person's place on each line comes straight
 from their answers, design the 3-D tool and its weekly print for the sky, and say what becomes of
-the derived keys. Nothing here is built yet.
+the derived keys.
+
+**Status, 2026-12-13.** Built (commit 3e158b4, finished 2026-12-13): the rule, the key and the scorer
+(`modules/polar`) and the explorer (`tools/explorer`), with a generated population. Not built yet, and
+waiting: the pooling of the 15 cross-sphere positions at the Yesod gather (resolution T1; it is built
+with the storage change); the six one-sphere lines' code in their home modules (X4); real people's
+positions read from their own gather (T7). Until then `modules/polar` works every position out from the
+answers. The open points of section (h) were resolved under statement 21; each item there says how.
 
 Counts come from the 11 exam definitions (465 items) and from scripts kept beside the builders'
 spec (`fmap.py` holds the whole item-to-line key, `fstats.py` the counts, `frame.py` and
@@ -23,8 +30,14 @@ data files are in `modules/polar/data/` (lines, key, rule, frame, views).
 - **21 two-pole lines.** Each runs between two opposite ways of being that a person would say about
   themself or someone they know: "happy on my own ↔ wants people around me", "goes by rules and
   logic ↔ goes by feeling", "holds together under pressure ↔ comes apart". Each line is built from
-  the questions whose wording speaks to it, from whichever questionnaire they come. No line is a
-  questionnaire, or a questionnaire's subscale, under a new name.
+  the questions whose wording speaks to it, from whichever questionnaire they come. Fifteen lines
+  draw on questions from two to four spheres (two to six of the question sets in `key.json`). The
+  six one-sphere lines draw on one sphere each: MANNER and SENSES on RAADS-R (Gevurah), DRAW and
+  FACE on the Anima/Animus stage and face items, MF on the AACS and the Anima/Animus TMF and
+  presentation items (all three in Yesod), and SEX on all nine SOI-R items (Netzach). SEX is
+  therefore the SOI-R global score rescaled to −1 … +1 when all nine are answered (section f; item
+  19 of section h).
+  Each line still runs between two named poles.
 - **358 of the 465 question definitions are on a line, each on exactly one.** One person who
   takes everything has 331 to 338 answers on the lines (PASQB shows only the variants for the
   person's own PAS poles). The other 107 definitions are fields, routing, an observer's answers,
@@ -50,13 +63,15 @@ data files are in `modules/polar/data/` (lines, key, rule, frame, views).
 - **Derived keys, statement 19.** Each sphere keeps the person's answers as its essence. The 75
   values made from other values drop to 6 by the existing reduction table (268 values per person
   become 199). The recommended second step also stops storing the 69 sums of answers, which are
-  worked out where they are read: then only **20** stored values are made from other values (5 kept
-  passage values and 15 positions), against 144 today (section f).
-- **Where positions are made.** The 15 lines whose questions come from more than one sphere are
-  made once, at **Da'at**, from the answers, because that is the first place on the descent where
-  answers from several spheres meet. The 6 lines drawn from one sphere's answers alone meet no
-  other data, so (with the second step of section f) they are not stored at all: they are worked
-  out where they are read (section g).
+  worked out where they are read: then only **5** stored values are made from other values (the 5
+  kept passage values), against 144 today. The 15 cross-sphere positions are not among them: under
+  T1 they are worked out at the Yesod gather and not stored (section f).
+- **Where positions are made** (resolutions T1 and X4). The 15 lines whose questions come from more
+  than one sphere are **pooled at the Yesod gather** at every descent and never stored: each sphere
+  works out its own share of each line from its own answers, and the gather adds the shares up. The
+  6 lines drawn from one sphere's answers alone are worked out where they are read, by their home
+  module, and never stored (section g). The pooling step is not built yet; it is built with the
+  storage change.
 
 ---
 
@@ -365,8 +380,8 @@ Whether you think before acting and keep yourself safe, or act on impulse in way
   items (DSM 5a, 5b, PAI-BOR 17) are on this line; the existing self-harm alert still reads the
   answers themselves. DSM 5b ("I thought about, threatened or attempted ending my life") reaches
   "acts against myself" fully only in its "threatened or attempted" parts: thoughts alone are not an
-  act. It stays on the line, as designed; whether it should count only for the alert is left to
-  the owner (key review).
+  act. It stays on the line, as designed (resolution P-25, under statement 21). The self-harm alert
+  keeps reading the answers themselves either way.
 
 **18. SENSES: Little bothers my senses ↔ My senses are easily overwhelmed**
 Whether sounds, textures, smells and lights pass you by, or get through too sharply and overwhelm
@@ -418,7 +433,7 @@ end, stage 4 (Sophia) at the meaning end. 12 questions lie on each half.
   care for me or comfort me more than I want to know her as a person", names no body: it sits at
   the body end because the instrument puts it at stage 1, a stretch kept.
 
-**21. FACE: My other side brings out my best ↔ My other side brings out my worst**
+**21. FACE: My feminine or masculine side brings out my best ↔ My feminine or masculine side brings out my worst**
 Whether your feminine or masculine side, when it comes forward, makes you more alive and clear, or
 moody, harsh or self-harming.
 7 questions, 4 toward "best" and 3 toward "worst" (both figures).
@@ -435,9 +450,11 @@ moody, harsh or self-harming.
   fascinate me", "a feminine figure I am drawn to"), not about the person's own side coming
   forward; they reach the line through the reading that such figures carry the person's other
   side. "I get caught in fixed opinions or cold thoughts …" is no longer on the line: it names no
-  side and no figure. Both figure banks count for everyone, so a man's own masculine side counts
-  here as well as his feminine side; the pole words "my other side" are narrower than the items
-  (the meaning, "your feminine or masculine side", is not). Renaming the poles is left to the owner.
+  side and no figure. Both figure banks count for everyone, so a person's own masculine side counts
+  here as well as their feminine side. The pole words were renamed on 2026-12-13 (resolution P-24)
+  from "My other side brings out my best / worst", which was narrower than the items, to "My
+  feminine or masculine side brings out my best / worst", which matches the meaning. The group name
+  "Desire and the other side of me" is unchanged.
 
 DRAW and FACE are the lines closest to Jung's own language. They pass the test only in the way a
 person speaks of "my softer side" or "what I fall for", which is why they are kept.
@@ -514,6 +531,12 @@ black and white ↔ sees shades of grey (PASQ 60 alone); lets things go ↔ dwel
 and 6); happy ↔ unhappy (PAI-BOR 14 alone). None is made a line. Each would need new questions,
 and the daily seven cards, swiped left or right, are already a two-pole format.
 
+*Resolved 2026-12-13 (P-17, under statement 21):* none of the six joins the frame now. Whether new
+questions are written for them is put to the owner (P-16); meanwhile none are written and the key
+stays key-2. If questions are written, whether each line joins is decided once its questions exist,
+as a new frame version (earlier prints keep theirs). Self-reliant or dependent, social skill as
+others see it, and unusual interests are not added: their answers already count on existing lines.
+
 ---
 
 ## (b2) The PAS's own axes: one extra view, outside the frame
@@ -540,7 +563,8 @@ view that line sits at +0.2. The key is in `modules/polar/data/views.json`.
 what is best given my instructions"). The 21 lines were kept as the only lines of the sphere,
 because each is built from the questions whose wording speaks to it, whatever questionnaire they
 come from, and because each PAS dimension bundles things a person would name apart: by their
-wording, E-I's 20 items fall on MIND (7), PEOPLE (6), OPEN (2) and four other lines; R-F's on HEART
+wording, E-I's 20 items fall on MIND (7), PEOPLE (6), OPEN (2), three other lines (FOCUS, BONDS and
+CARE, one each) and no line (2); R-F's on HEART
 (8), MOOD, FOCUS, CARE and CHANGE; A-U's on EASE (12), FITS (4) and READ. The PAS view is offered
 alongside because these are the instrument's own axes, drawn as the instrument draws them. It is
 not one of the 21 lines, takes no part in the sphere view, the fit, the weekly print or the sky,
@@ -801,7 +825,9 @@ store's existing `export --as-of` and `export-bundle --runner-db` commands are t
   person's chart frame as the fixed stars would; the yogatara of `skybox.json` and
   `resolver/sky.py` already define fixed stars in that frame, although the renderer does not draw
   them yet. (b) Set it in the person's local frame, so the poles stand at the same place relative to
-  every horizon.
+  every horizon. *Option (a), the ecliptic, was decided by delegation and confirmed under P-18.* The
+  turn itself is put to the owner (P-18t); meanwhile it stays as drafted (group 1 on the skybox's
+  south, up and west), with no print in any real sky.
 - **Why stars keep their place.** The directions, the turn, the key and the rule are versioned
   constants, never refitted to the population. A position comes from the person's own answers only,
   centred on each scale's middle, so people joining or leaving move no one. A star moves only when
@@ -810,14 +836,20 @@ store's existing `export --as-of` and `export-bundle --runner-db` commands are t
   keep theirs.
 - **Near-centre stars.** A star near the centre has an unsteady direction: a small change of answers
   can swing it far. Its brightness comes from its lean, so it is faint; and it keeps last week's
-  direction while its lean stays under a set radius (the radius is the owner's number).
+  direction while its lean stays under a set radius: 0.12 of the full lean (decided by delegation,
+  confirmed under P-18). A star is held only when last week's print is given to the writer.
 - **What the renderer needs.** `renderer.js` draws background stars as a per-pixel hash in the dome
   shader (`u_starP`, `u_starSeed`); it has no path for a catalogue of stars, and the yogatara are not
   drawn there. The print needs a new point-sprite pass, drawn over or instead of the procedural
   field.
 - **How it enters the sky.** `skybox.json` reads every profile key from the Yesod gather. A
-  population file is not one person's gathered key, so how a `sky.population` parameter enters is an
-  owner decision. The print is surrounding light: it sets no figure-shaping parameter.
+  population file is not one person's gathered key. Other people's positions do appear in the
+  weekly print and in each person's sky; that is what the print is for (resolution T6). How they
+  enter is put to a tree council as a proposal: through the Yesod gather, as one surround value (the
+  print's week and file), read like any other gathered value. Entering "beside the gather" was found
+  to deviate (TC3-23). Until the council's verdict, and until the print goes live (P-20, put to the
+  owner), a person's scene shows only that person's own positions. The print is surrounding light:
+  it sets no figure-shaping parameter.
 - `docs/design/axes.md` (weekly print) already records a proposal about how many people each region
   of the sky holds before a star stops pointing to one person, and the owner's "once we get enough
   users". That remains the owner's call; this design adds nothing to it.
@@ -841,10 +873,16 @@ read, 6 stay. 268 becomes **199**.
 - Worked out where read (almost all at Malkhut): QCAE cognitive, affective and split; RAADS-R total;
   SOI-R global; DSM count; type ranking; the anima/animus routing steps and outcome; the Jyotish and
   Babylonian signs, Ketu, omens and eclipse land; the PAS formula; autistic overlap; the 2 read feed
-  values. Also at Tiferet: the SOI-R behaviour–desire gap, the self–observer polarity gap and the
-  operative figure. The birth time zone at the Keter-to-Chokhmah call.
+  values. Also worked out where read, on Tzadi and inside Yesod (corrected by the third tree council,
+  TC3-24; this step first placed them at Tiferet): the SOI-R behaviour–desire gap, the self–observer
+  polarity gap and the operative figure. Which of the three goes to which is not split in the
+  ruling; by their home spheres, the SOI-R gap would be on Tzadi (Netzach's channel) and the two
+  Anima/Animus readings inside Yesod. The birth time zone at the Keter-to-Chokhmah call.
 - Kept: the Borderline coordinate, `insights.active`, `symbol.active` (each made where data meets
   other data), the self-harm flag, birth latitude and longitude.
+
+*Step 1 was confirmed under statement 19 (resolution P-03), with the further reductions named
+below (5 writing statistics and `consistency.count`).*
 
 **Step 2, answers as each sphere's essence (recommended).** The 69 sums of answers are themselves
 values made from values inside one sphere. With the answers registered, every one of them can be
@@ -859,98 +897,156 @@ station table names Keter's occupant as "subject.* input record: birth data, Wec
 sheets, chat exports, journal / blog texts". That also ends "values outside the registry"
 (statement 15).
 
+*Superseded in part by statement 20, item 2 (resolution T10; tree council 3, TC3-1).* Step 2 itself
+stands: the sums are worked out where read, not stored. But each sphere's answers are kept in that
+sphere's own vessel, filed under the sphere whose readings use them, not in Keter's input record.
+Keter keeps only the "About you" answers and the birth data. The self-harm flag is worked out on
+Resh from Borderline's own two answers, at every opening whatever the gates decide, and the gather
+keeps raising it (TC3-19, C13). The table below is read that way: "its answers" now means the
+answers kept in that sphere's vessel.
+
 **What each sphere then holds** (counts per person, someone who takes everything):
 
 | Sphere | Today | After step 1 | After step 2 | What it keeps as its essence; what is worked out at a passage |
 |---|---:|---:|---:|---|
-| Keter | 14 | 10 | 10 + the answers (393–398) | The answers, the six About-you answers, birth latitude and longitude, 2 birth-time records. Time zone worked out at the Keter-to-Chokhmah call. |
+| Keter | 14 | 10 | 10 | The six About-you answers, birth latitude and longitude, 2 birth-time records. Time zone worked out at the Keter-to-Chokhmah call. (Under T10 the other answers, 393–398 for someone who takes everything, are kept in each sphere's own vessel.) |
 | Chokhmah | 41 | 33 | 33 | The 32 chart positions and periods (first readings of the birth moment), 1 bookkeeping. Signs, nakshatra, Ketu, omens, eclipse land worked out at Malkhut. |
-| Binah (PAS) | 16 | 15 | 0 | Its answers in Keter's record. The 15 PAS readings and the formula worked out where read. |
-| Da'at | 14 | 14 | 29 | 14 consistency records, plus the **15 cross-sphere positions** (section g). |
+| Binah (PAS) | 16 | 15 | 0 | Its answers, in its own vessel. The 15 PAS readings and the formula worked out where read. |
+| Da'at | 14 | 14 | 14 | 14 consistency records. (This table first stored the 15 cross-sphere positions here, 29 in all; under T1 they are pooled at the Yesod gather and not stored: section g.) |
 | Chesed (QCAE) | 10 | 6 | 0 | Its answers. Subscales, cognitive, affective, split worked out where read. |
 | Gevurah (RAADS-R) | 5 | 4 | 0 | Its answers. Subscales and total worked out where read (the total is where the published cut point is applied). |
-| Tiferet (Borderline) | 92 | 59 | 14 | Its answers (the 24 PAI-BOR items move into Keter's record with the rest). Keeps the coordinate (made at the Tiferet passage, where Borderline meets what descends to it) and 13 feed states. |
+| Tiferet (Borderline) | 92 | 59 | 14 | Its answers (the 24 PAI-BOR items), in its own vessel. Keeps the coordinate (made at the Tiferet passage, where Borderline meets what descends to it) and 13 feed states. |
 | Netzach (SOI-R) | 5 | 3 | 0 | Its answers. Behaviour, attitude, desire, global and gap worked out where read. |
 | Hod | 26 | 26 | 26 | 25 writing statistics (first readings of the person's writing), 1 bookkeeping. |
-| Yesod | 41 | 25 | 0 | Its answers (the 4 routing answers move into Keter's record). Sums, routing, ranks and gaps worked out where read. |
+| Yesod | 41 | 25 | 0 | Its answers (the 4 routing answers with them), in its own vessel. Sums, routing, ranks and gaps worked out where read; the 15 pooled positions are worked out at its gather and not stored. |
 | The letters | 1 | 1 | 1 | `symbol.active`. |
 | Malkhut | 3 | 3 | 3 | `insights.active` and 2 insight records. |
-| **Total** | **268** | **199** | **116 + the answers** | |
+| **Total** | **268** | **199** | **101 + the answers** | |
 
 - **Values made from other values that are stored:** 144 today (the 75, plus the 69 sums); 75 after
-  step 1; **20 after step 2**: the coordinate, `insights.active`, `symbol.active`, latitude and
-  longitude, and the 15 positions, each made at a passage. Worked out where read instead: 108 (the
-  34, the self-harm flag, the 67 sums and the 6 one-sphere positions). Removed: 37.
-- **Registered values in all:** 509 to 514 (116 plus the 393–398 answers). The total rises because
+  step 1; **5 after step 2 and T1**: the coordinate, `insights.active`, `symbol.active`, latitude
+  and longitude. Worked out instead: 123 (the 34, the self-harm flag, the 67 sums and the 6
+  one-sphere positions where they are read; the 15 pooled positions at the Yesod gather, from 40
+  shares of six numbers worked out in their spheres). Removed: 37.
+- **Registered values in all:** 494 to 499 (101 plus the 393–398 answers). The total rises because
   the answers come into the registry; what shrinks is what statement 19 is about.
+- *These figures were recounted on 2026-12-13 for T1 (the 15 positions no longer stored: 20 became 5,
+  116 became 101, 509–514 became 494–499) and T10 (the answers kept in each sphere's vessel, which
+  moves them but does not change the count). The recount is arithmetic on this table's own numbers;
+  the essence build will count again from the registry.*
 - **Further reductions** that derived-keys.md names outside its table (5 writing statistics that
-  restate others, `consistency.count`) take 6 more off. On the 9-point form with all nine items
-  answered, SEX is a fixed rescaling of SOI-R global, so the readers of SOI-R global can read SEX and
-  one of the two quantities goes.
+  restate others, `consistency.count`) take 6 more off (confirmed with step 1, P-03). On the 9-point
+  form with all nine items answered, SEX is a fixed rescaling of SOI-R global, so the readers of SOI-R
+  global can read SEX and one of the two quantities goes (item 19 of section h, with its all-nine
+  condition).
 - Step 2 changes what the scoring stage of the tree does: spheres compute on demand instead of
-  storing. That is part of the decision.
+  storing. That is part of the decision. *Settled by statement 20, item 2 (resolution X3): the sums
+  of one sphere's answers and the 6 one-sphere positions are worked out when read and not stored.*
 
 ---
 
 ## (g) Where on the tree the positions are made
 
-**The 15 cross-sphere positions are made once, at Da'at, on the Bet path (path 4, Keter–Tiferet).**
+*Rewritten on 2026-12-13 for resolutions T1, T5 and X4 (statement 21), which follow the third tree
+council (TC3-6, TC3-7, TC3-8 and its corrections C6 to C9 and C18). This section first placed the 15
+cross-sphere positions at Da'at and stored them there (option A). That option stays recorded as found
+to deviate (TC3-6). Its basis (Da'at as composing station, and Da'at "reads every station and judges
+how they agree") was set aside by the council (TC3-24).*
+
+**What is built and what waits.** Built: the rule and the key (`modules/polar`), which the shares
+and the pool will call as a library, and the explorer. Not built yet: the POOL step in the gather
+(it is built with the storage change, T1); the home modules working out their shares and their
+one-sphere lines (X4); real people's positions read from their gather (T7). Until then
+`modules/polar` works every position out from the answers, for generated people and for real
+people alike.
+
+**The 15 cross-sphere positions are pooled at the Yesod gather at every descent, and never stored.**
 They are PEOPLE, EASE, OPEN, READ, FEEL, BONDS, FITS, SELF, MOOD, STRESS, MIND, HEART, FOCUS, CHANGE
-and CARE. Each draws on questions scored today in two to four spheres (for example READ: QCAE in
-Chesed, RAADS-R in Gevurah, PASQ and PAS contact in Binah, a type mode in Yesod).
+and CARE. Each draws on questions from two to four spheres (for example READ: QCAE in Chesed,
+RAADS-R in Gevurah, PASQ and PAS contact in Binah, a type mode in Yesod).
 
-Why there:
-1. **The answers enter at Keter**, before any sphere scores them (Keter: "input (birth data,
-   Wechsler scores, questionnaire answers, chat exports)"; ratified as the subject's input record).
-   The essence of every sphere is first held there.
-2. **Da'at is the one station directly beneath Keter on the middle line, and the only one that
-   already reads answers, not scores, from every exam.** The consistency check loads each answer by
-   exam and item and compares answers across exams. Positions need exactly that: answers from several
-   questionnaires meeting in one place, which is the contact statement 19 allows only at a passage.
-3. **Da'at belongs to the composition world** (Yetzirah: "Da'at, letters, Tiferet relay, Yesod
-   gather"), and a line built across questionnaires is a composition. Its ratified basis: it "reads
-   every station and judges how they agree".
-4. **Once, on the descent.** Made at Da'at, the positions descend Da'at's route: Bet to Tiferet, where
-   the relay forwards them intact; Resh to the Yesod gather; Tav into Malkhut, where the tool and the
-   sky read them. Nothing Malkhut writes comes back as a source.
+**What a share holds** (TC3-7). Each sphere works out its own share of each line it has questions
+on, from its own answers, in its own readings code, calling the polar rule and key as a library. A
+share is a reading of its home sphere, named in its namespace. For each line it carries six numbers:
+the sum of the pulls, the number answered, the number the person could be shown, the sum of the
+squared pulls, and the number of answered items worded toward each pole. These are what section (c)
+needs for the position, the placement rule, the band and the one-sided flag, so the gather never
+reads an answer. Yesod's own share is made inside Yesod when its vessel is opened. Tiferet's share
+comes from Borderline's own answers, leaves on Resh and is never added to the coordinate. Each answer
+counts once: a share skips an answer it holds only by pointer.
 
-Not elsewhere: not Tiferet (statement 17 keeps the coordinate as its only mixing, and the relay
-forwards intact); not Yesod ("it never combines two values into one"); not Malkhut (an output takes
-values only from the gather, and the explorer, the sky and the insights would each make them
-separately); not Keter (it holds the givens and no module).
+**How many shares** (C9). 40 shares of six numbers (240 numbers) and 15 pooled positions are worked
+out at every descent, and nothing is stored. Option A would have stored 15 positions and worked out
+no shares. The 6 one-sphere lines are worked out either way.
 
-**What arrives at Da'at:** answers only, each with exam, item, value, date and, for PASQB, which
-variant was shown, for the 285 definitions on the 15 lines (258 to 265 answers for one person who
-takes everything); and the fixed key. No score, sum, reading or consistency result arrives.
+**What the pool computes** (C8). The gather gains one step, POOL. For each line listed in the
+registry it computes: the sums across the shares; the position; the spread and band (1.96 × spread
+/ √n); the placement test (half the items the person can be shown, at least 3); the one-sided flag;
+coverage and confidence; and which shares it pooled. It does not reweight, fill in or change a share.
+The pooled positions take the namespace `polar` at the station Yesod, route Tav alone; Malkhut reads
+them on Tav like every other value. A pooled position replaces no namespace: every sphere's own
+readings still reach Malkhut intact, and the pooled shares are named (C18). Which field carries the
+confidence was left to the builders: it is a field named `confidence` beside `position`, recorded in
+`polar-spec.json` (`where_made`).
 
-**What leaves Da'at:** 15 numbers, each with its as-of date, the key and rule versions, and its
-confidence. Whether the confidence travels in the existing provenance confidence field (per key or
-per take) is not settled by the files.
+**Why Yesod** (TC3-6, as corrected). Six of the lines use Yesod's answers, and no channel rises from
+Yesod, so those six can meet the upper spheres nowhere above it. The other nine first meet at Tiferet
+on the ruled routes, and statement 17 keeps Tiferet's mixing for the coordinate (C7 weighed a meeting
+at Gevurah for four of the lines and found it deviates). So the Yesod gather is the one place on the
+descent where all 15 can be made by one rule. Option A deviates because what rose to Da'at would make
+a value, and Da'at's ruled work is measure (C6 withdrew the first reason, "it rises"). The council
+records this as a named arrangement, "the Yesod gather as the union where the routes meet", for the
+owner to ratify; it was resolved this way by delegation under statement 21 (resolution T1).
 
-**The 6 one-sphere positions are not stored.** MF and DRAW and FACE draw only on Yesod's answers,
-SEX only on Netzach's, SENSES and MANNER only on Gevurah's. They meet no other data, so under
-statement 19 they make no new stored value: like the sums of step 2, each reader works them out from
-that sphere's answers with the same rule and key. If step 2 is not taken, the answers do not descend
-through the gather, and these 6 are made instead in their own sphere at scoring, as that sphere's
-own reading. Either way the rule and key are the same, so a position reads the same wherever it is
-worked out.
+**A closed gate** (T5). A closed gate withholds that sphere's share. The position is placed if the
+shares that reach the gather meet the usual rule (at least half the items the person can be shown,
+never fewer than 3). Its record then carries a mark, "missing a sphere", beside the list of pooled
+shares. The explorer will show the mark in the person panel and the print data will carry it, once
+POOL exists. The person's own scene draws such a position like any placed position.
+
+**The 6 one-sphere positions** (X4, TC3-8). Each is a reading of its home sphere, named under its
+home namespace and worked out by the home `readings.py` on the home's exit channel, and not stored:
+
+| Line | Home module | Name | Leaves on |
+|---|---|---|---|
+| MF | anima_animus (inside Yesod) | `anima_animus.polar.mf` | Tav |
+| DRAW | anima_animus (inside Yesod) | `anima_animus.polar.draw` | Tav |
+| FACE | anima_animus (inside Yesod) | `anima_animus.polar.face` | Tav |
+| SEX | soir (Netzach) | `soir.polar.sex` | Tzadi |
+| SENSES | raadsr (Gevurah) | `raadsr.polar.senses` | Nun |
+| MANNER | raadsr (Gevurah) | `raadsr.polar.manner` | Nun |
+
+The ruling gives `anima_animus.polar.mf`, `soir.polar.sex` and `raadsr.polar.senses` as examples. The
+other three names follow its rule that a reading lives under the module whose data it comes from;
+they are not written in the ruling. The same home function gives the line and, for the pool, its
+share. The rule and key are the same everywhere, so a position reads the same wherever it is worked
+out.
 
 **Nothing derived sits between the answers and the positions.** Two things sit upstream of the
 answers and shape what is asked, not how it is read: which PASQB variant a person sees is chosen
 from their PAS pole, and (for the left-out supplement only) wording is filled from that pole.
 
-Making positions at Da'at widens its ratified assignment (consistency and fidelity), so it is an
-owner decision, as is what a closed Da'at gate does to them.
+**Where the explorer's positions come from** (T7). Real people's positions will come from their own
+gather, once POOL exists. Generated people (313, seed 786) have no store and no descent: the explorer
+works their positions out with the same library function. Today both are worked out by
+`modules/polar/score.py` (and the page's port of it).
 
 ---
 
 ## (h) What the owner must decide
 
-**All nineteen were decided by delegation on 2026-12-12.** The owner delegated the choice ("do what
-is best given my instructions") and asked that numbers left free be taken from the Sufi/Shia
+**All nineteen were first decided by delegation on 2026-12-12.** The owner delegated the choice ("do
+what is best given my instructions") and asked that numbers left free be taken from the Sufi/Shia
 number register (12, 13, 313, 786). Each item below keeps its options and adds the decision; where
 this document gave a recommendation, that is what was decided; where it gave none, the simplest
 choice was made and is marked "chosen".
+
+**Then resolved under statement 21 on 2026-12-13** ("auto resolve open points in line with my
+sensibilities"; `docs/OPEN-ITEMS.md`, machine copy `docs/audit/owner-delegation/resolutions.json`).
+Most were confirmed. Three parts were put back to the owner, because the statements pull two ways or
+say nothing: new questions (item 16, P-16), the turn of the star map (item 17, P-18t) and the colours
+(item 18, P-21c). When the print goes into real skies is also put to the owner (P-20). Items 3 and 6
+were changed by the third tree council. Each item says which.
 
 1. **The 21 lines and their key.** Recommended as drafted. Alternative: fold OPEN back into PEOPLE
    and HEART and MANNER back into SENSES (19 lines; the picture then has six right-angled groups and
@@ -958,56 +1054,92 @@ choice was made and is marked "chosen".
    *Decided by delegation on 2026-12-12:* the 21 lines as drafted, the only lines of the sphere
    frame; the key as corrected by the key review (key-2). In addition, the PAS's own three axes as
    one extra group view outside the frame (section b2).
+   *Confirmed on 2026-12-13 (P-01)* under statements 15, 18 and 20 item 1.
 2. **The frame.** Recommended: seven right-angled groups, placed by the shared-questionnaire rule,
    group 1 "Meeting people" as the default view. Alternatives: group 5 "How I think and choose" as
    the default (the best-evidenced group); or keep the groups but check the placement once against
    the first real cloud and freeze it, with a version number, before the first sky print.
    *Decided by delegation on 2026-12-12:* as recommended, frame-1, group 1 the default view.
+   *Confirmed on 2026-12-13 (P-02), with one addition:* re-run the placement search once before the
+   first sky print, on the key as it then stands, and freeze the frame with a version number (frame-1
+   if it still wins, otherwise frame-2). After that print, a new frame is a new version and earlier
+   prints keep theirs. Not done yet: it happens at the first print.
 3. **Register the answers in Keter's input record.** Recommended; it is what the ratified Keter
    assignment names, and the tool's click-through and the Da'at positions both need it.
    *Decided by delegation on 2026-12-12:* as recommended.
+   *Superseded on 2026-12-13 by statement 20, item 2 (T10; tree council 3, TC3-1 and TC3-24):* each
+   sphere's answers are kept in that sphere's own vessel; Keter keeps only the About-you answers and
+   the birth data. The click-through still reads every answer; the positions are pooled from shares
+   (section g).
 4. **Statement 19, step 1 (the reduction table: 268 → 199).** Recommended.
    *Decided by delegation on 2026-12-12:* as recommended.
+   *Settled by statement 19 (P-03), with the further reductions (5 writing statistics,
+   `consistency.count`).* Correction from the third council: the three readings step 1 placed at
+   Tiferet are worked out on Tzadi and inside Yesod (section f).
 5. **Statement 19, step 2 (answers as essence, the 69 sums worked out where read: 20 stored values
-   made from values).** Recommended. It changes the scoring stage from storing to computing on
+   made from values; 5 since T1, below).** Recommended. It changes the scoring stage from storing to computing on
    demand.
    *Decided by delegation on 2026-12-12:* as recommended.
+   *Settled by statement 20, item 2 (X3):* the sums of one sphere's answers and the 6 one-sphere
+   positions are worked out when read and not stored; the scoring stage computes on demand.
+   *Recounted on 2026-12-13 for T1:* the 15 cross-sphere positions are not stored either, so the
+   20 stored values made from values became 5 (section f).
 6. **Where positions are made.** Recommended: the 15 cross-sphere positions at Da'at, once; the 6
    one-sphere positions not stored, worked out where read. Alternative: the 6 made in their own
    sphere (required if step 2 is not taken). Also: the name of Da'at's new record (for example
    `polar`), and whether a closed Da'at gate withholds the positions.
    *Decided by delegation on 2026-12-12:* as recommended; the record is named `polar` (the example
    given); chosen: a closed Da'at gate treats the positions as it treats Da'at's other records.
+   *Changed on 2026-12-13 (T1 and T5, following the third tree council):* the 15 are pooled at the
+   Yesod gather at every descent and never stored; the record keeps the name `polar`, now at Yesod,
+   route Tav. Option A (made at Da'at and stored) stays recorded as found to deviate. A closed gate
+   withholds that sphere's share; the position is placed if the shares that reach the gather meet the
+   placement rule, and carries the mark "missing a sphere" (choice (b) of T5). The 6 one-sphere lines
+   are worked out by their home modules on their exit channels (X4). Section (g) has the whole of it.
+   Not built yet: POOL waits for the storage change; the home modules' code waits (X4).
 7. **Disagreeing with a one-sided statement.** Recommended: it pulls toward the other pole as far as
    agreeing pulls toward its own, with the one-sided flag shown. Alternative, for MANNER, SENSES, SEX
    and SELF only: disagreement pulls only to the centre (those lines then can hardly go below 0).
    *Decided by delegation on 2026-12-12:* as recommended.
+   *Confirmed on 2026-12-13 (P-07, under statement 21),* with the one-sided flag shown. No code
+   change.
 8. **DRAW and FACE by endorsement, both figures counted.** Recommended. Alternative: only the figure
    the routing chooses, which would put a routing result between the answers and the position.
    *Decided by delegation on 2026-12-12:* as recommended.
+   *Confirmed on 2026-12-13 (P-08, under statement 21).* No code change.
 9. **The ideal-self items (AACS 1, TMF 2) kept off MF and drawn as a ghost.** Recommended.
    Alternative: average them in.
    *Decided by delegation on 2026-12-12:* as recommended.
+   *Confirmed on 2026-12-13 (P-09, under statement 21).* No code change.
 10. **Weights.** Recommended: every answered question counts once. Alternative: each questionnaire
     counts equally on a line.
     *Decided by delegation on 2026-12-12:* as recommended.
+    *Confirmed on 2026-12-13 (P-10, under statement 21).* No code change.
 11. **One question, one line.** Recommended (two lines sharing an answer would move together by
     construction). Alternative: name chosen questions that also count on a second line.
     *Decided by delegation on 2026-12-12:* as recommended for the 21 lines. The PAS view (section
     b2), outside the frame, is the only place a question counts on a second line.
+    *Confirmed on 2026-12-13 (P-11, under statement 21).* No code change.
 12. **When a line is placed.** Recommended: half the items the person can be shown, at least 3.
     *Decided by delegation on 2026-12-12:* as recommended.
+    *Confirmed on 2026-12-13 (P-12, under statement 21):* at least half of the questions this person
+    can be shown on the line, never fewer than 3; below that the partial position is drawn hollow and
+    faint. No code change.
 13. **RAADS-R.** Recommended: the published spacing (+1, +1/3, −1/3, −1), with the before-16 ghost on
     SENSES and MANNER as a display only.
     *Decided by delegation on 2026-12-12:* as recommended.
+    *Confirmed on 2026-12-13 (P-13, under statement 21).* No code change.
 14. **The centre.** Recommended: the middle of each answer range, for every line, in the tool and the
     sky. A population centre would move everyone as people join.
     *Decided by delegation on 2026-12-12:* as recommended.
+    *Confirmed on 2026-12-13 (P-14, under statement 21),* in the tool and the sky. No code change.
 15. **A "true to my nature ↔ made myself over" line.** Not recommended now. The PAS compensation idea
     is real, but the PASQB answers already count on other lines by their wording, and the supplement
     and contact items' wording does not say "made over". The PAS reading itself can be shown in the
     person panel, worked out where read.
     *Decided by delegation on 2026-12-12:* no such line.
+    *Confirmed on 2026-12-13 (P-15, under statement 21).* The PAS reading can still be shown in the
+    person panel. No code change.
 16. **New questions.** Recommended: two-pole questions, suited to the daily cards, for the thin poles
     ("sure of who I am", "comes across like most people", "little bothers my senses", "sex only with
     commitment", "keeps my feelings to myself", and the steady ends of BONDS, MOOD, STRESS and CARE),
@@ -1016,6 +1148,9 @@ choice was made and is marked "chosen".
     *Decided by delegation on 2026-12-12:* as recommended. The key review adds "stays my own self"
     (FITS) to the thin poles, and happy ↔ unhappy (PAI-BOR 14) to the lines the questions barely
     touch.
+    *Put back to the owner on 2026-12-13 (P-16):* the owner's statements pull two ways on whether the
+    project writes new questions of its own. Meanwhile no new questions are written and the key stays
+    key-2. The six lines the questions barely touch wait on this answer (P-17).
 17. **The sky.** Recommended: orientation on the ecliptic (option a); brightness from overall lean;
     a hold radius for near-centre stars (the number is yours); the fixed turn into the skybox frame
     (for example group 1 on the skybox's south, up and west); the weekly moment. To decide with it:
@@ -1025,12 +1160,30 @@ choice was made and is marked "chosen".
     radius 0.12 of the full lean (from the register's 12); the weekly moment Monday 12:13 UTC (from
     12 and 13); the print enters the sky as one dated file the renderer reads directly as surrounding
     light, beside the gather rather than through it, since it shapes no figure.
+    *Resolved on 2026-12-13.* Confirmed (P-18): orientation on the ecliptic; brightness from the
+    overall lean (magnitude equals lean); the hold radius 0.12 of the full lean; the weekly moment
+    Monday 12:13 UTC; a star is held only when last week's print is supplied. The weekly run is set
+    up when the print goes live, not before. Put back to the owner: the turn (P-18t; meanwhile as
+    drafted, with no print in any real sky) and when the print goes into real skies (P-20; meanwhile
+    it exists only in the explorer). "Beside the gather" was found to deviate (TC3-23); entering
+    through the Yesod gather as one surround value is put to a tree council as a proposal (T6;
+    section e).
 18. **Colours and defaults.** The two pole colours (the draft uses teal and amber on every line, a
     pair that carries no gender meaning), the default hue line (MF) and the default shape (sex at
     birth).
     *Decided by delegation on 2026-12-12:* as drafted: teal (#1F8A8A) and amber (#D99A1E) with grey
     (#A0A0A0) at 0, hue by MF, shape by sex at birth. The generated population for the explorer
     defaults to 313 people with seed 786 (from the register).
+    *Resolved on 2026-12-13.* The channels are confirmed (P-21): hue by MF, shape by sex at birth.
+    The colours are put back to the owner (P-21c); meanwhile teal, amber and grey as above. Where the
+    positions come from (T7): real people's from their own gather, once POOL exists; generated
+    people's (313, seed 786) worked out in the explorer with the same library function. Today both
+    are worked out by `modules/polar`. The page bundles a compact sample of 12 generated people
+    (seed 313) so it opens with something to show; the full 313 are written by the command line.
 19. **SOI-R global and SEX.** Recommended: readers of SOI-R global read SEX instead, leaving one
     quantity.
     *Decided by delegation on 2026-12-12:* as recommended.
+    *Confirmed on 2026-12-13 (P-23), with a condition:* readers of SOI-R global read SEX only when all
+    nine SOI-R items are answered (the case where SEX is a fixed rescaling of it); with fewer answers
+    they get no global value, as today. `modules/soir/norms.py` keeps SOI-R global in its own units
+    for the norm position. The readers' code changes with the reduction build.

@@ -169,3 +169,21 @@ td .rev2 { color: #7fc8ff; font-size: 10.5px; white-space: nowrap; }
 .bar .meta > span { white-space: nowrap; }
 .bar .flags { grid-column: 1 / 4; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 10.5px; padding-left: 2px; margin-top: -1px; }
 .bar .flags .flag { color: #f0c766; }
+/* a narrow window (below 900 px; explorer.js NARROW): the header wraps, the side panels start hidden and open
+   over the scene instead of squeezing it, and the time bar wraps */
+@media (max-width: 900px) {
+  #top { flex-wrap: wrap; row-gap: 4px; }
+  #top .grow { display: none; }
+  #source { max-width: 100%; flex: 1 1 100%; order: 1; }
+  #genBadge { order: 1; }
+  h1 { font-size: 13px; }
+  #main { position: relative; }
+  #left, #right { position: absolute; top: 0; bottom: 0; z-index: 9; box-shadow: 0 0 18px rgba(0,0,0,.6); }
+  #left { left: 0; width: min(268px, 86vw); }
+  #right { right: 0; width: min(400px, 92vw); flex-basis: auto; }
+  #rightGrip { display: none; }
+  #time { flex-wrap: wrap; row-gap: 4px; }
+  #asof { min-width: 120px; }
+  #status { flex: 1 1 100%; margin-left: 0; }
+  #msg { inset: 12% 4% auto; }
+}

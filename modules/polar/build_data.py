@@ -26,7 +26,7 @@ FLEFT = os.path.join(ROOT, "docs", "design", "polar-scripts", "fleft.json")
 DEFS = os.path.join(ROOT, "modules", "exams", "defs")
 PASQ_INSTRUMENT_KEY = os.path.join(ROOT, "modules", "instruments", "pasq_key.json")
 
-VERSIONS = {"lines": "lines-2", "key": "key-2", "rule": "rule-1", "frame": "frame-1", "views": "views-1"}
+VERSIONS = {"lines": "lines-3", "key": "key-2", "rule": "rule-1", "frame": "frame-1", "views": "views-1"}
 
 
 def _read(path):
@@ -51,6 +51,24 @@ def definitions():
     return out
 
 
+MADE_AT_NOTE = (
+    "Where on the tree each position is made (resolutions T1 and X4). made_at 'Yesod gather': the 15 cross-sphere "
+    "lines are pooled at the Yesod gather at every descent and never stored; namespace 'polar', route Tav. made_at "
+    "'read time': the 6 one-sphere lines are worked out where read by their home module (namespace), leaving on "
+    "the channel named, and never stored. The pooling step at the gather is not built yet: it is built with the "
+    "storage change. The home modules do not yet work out their lines (X4). Until then modules/polar works every "
+    "position out from the answers.")
+
+
+def made_at_label(spec_made_at):
+    """The spec's made_at in words -> the short label the export and the page carry."""
+    if spec_made_at.startswith("Yesod (pooled at the gather"):
+        return "Yesod gather"
+    if spec_made_at.startswith("worked out where read"):
+        return "read time"
+    raise ValueError("made_at not known: %r" % spec_made_at)
+
+
 def build_lines(spec):
     groups = [OrderedDict([("id", t["id"]), ("name", t["name"]), ("lines", list(t["lines"]))])
               for t in spec["frame"]["triads"]]
@@ -62,13 +80,16 @@ def build_lines(spec):
             ("one_sided", not a["both_poles_evidenced"]), ("evidence_note", a["evidence_note"]),
             ("scoring_kind", a["scoring_kind"]), ("direction", list(a["direction"])),
             ("colour_a", a["colour_a"]), ("colour_b", a["colour_b"]), ("colour_centre", a["colour_centre"]),
-            # where the design makes the position (section g): "Da'at" for a cross-sphere line, "read time" for a
-            # line drawn from one sphere's answers only (worked out where read)
-            ("made_at", "Da'at" if a["made_at"].startswith("Da'at") else "read time"),
+            # where the design makes the position (polar-axes.md section g; resolutions T1 and X4): "Yesod gather" for
+            # a cross-sphere line (pooled at the gather, not stored), "read time" for a line drawn from one sphere's
+            # answers only (worked out where read by its home module, not stored)
+            ("made_at", made_at_label(a["made_at"])),
+            ("namespace", a["namespace"]), ("channel", a["channel"]),
             ("spheres", list(a["spheres"])),
         ]))
     return OrderedDict([("version", VERSIONS["lines"]),
                         ("frame_version", spec["frame"]["version"]),
+                        ("made_at_note", MADE_AT_NOTE),
                         ("lines", lines), ("groups", groups),
                         ("default_group", spec["frame"]["default_triad"])])
 
@@ -224,7 +245,8 @@ def check(data_dir=DATA):
 
 def main():
     spec = _read(SPEC)
-    assert spec["versions"]["key"] == VERSIONS["key"], spec["versions"]
+    for k in ("key", "rule", "frame", "lines", "views"):
+        assert spec["versions"].get(k, VERSIONS[k]) == VERSIONS[k], (k, spec["versions"])
     _write("lines.json", build_lines(spec))
     _write("key.json", build_key(spec))
     _write("rule.json", build_rule(spec))

@@ -40,12 +40,13 @@ class TestVectors(unittest.TestCase):
         self.assertEqual((r["answered"], r["shown"]), (8, 8))
         self.assertAlmostEqual(r["position"], -0.3958, places=4)
         # exact arithmetic (docs/design/polar-scripts/examples.py prints sd 0.799, h 0.554, conf 0.446); the
-        # spec's vector writes sd 0.7987, h 0.5535, conf 0.4465, within the 0.001 the vector check allows
+        # spec's vector now writes the same (it wrote sd 0.7987, h 0.5535, conf 0.4465 until 2026-12-13)
         self.assertAlmostEqual(r["sd"], 0.7990, places=4)
         self.assertAlmostEqual(r["half_width"], 0.5537, places=4)
         self.assertAlmostEqual(r["confidence"], 0.4463, places=4)
         self.assertTrue(r["placed"])
         self.assertFalse(r["one_sided"])
+        self.assertEqual((tv["sd"], tv["half_width"], tv["confidence"]), (0.799, 0.5537, 0.4463))
 
     def test_check_rule(self):
         out = S.check_rule(D)
@@ -87,6 +88,19 @@ class TestFormats(unittest.TestCase):
         self.assertAlmostEqual(self.y("soir", "1", 3, "5-point"), 0)
         self.assertAlmostEqual(self.y("soir", "4", 1, "5-point"), -1)
         self.assertIsNone(self.y("soir", "1", 9, "5-point"))  # not a code of the 5-point form
+
+    def test_a_row_carries_its_own_form(self):
+        # resolution X2: an answer given on the SOI-R 5-point form says so in _meta.form and is read on that scale
+        nine = [row("soir", k[1], 5) for k in D.on_line["SEX"]]
+        five = [dict(r, _meta={"form": "5-point"}) for r in nine]
+        self.assertEqual(S.score(nine, D)["lines"]["SEX"]["position"], line("SEX", nine)["position"])
+        p9 = S.score(nine, D)["lines"]["SEX"]["position"]
+        p5 = S.score(five, D)["lines"]["SEX"]["position"]
+        p5_caller = S.score(nine, D, forms={"soir": "5-point"})["lines"]["SEX"]["position"]
+        self.assertEqual(p5, p5_caller)
+        self.assertNotEqual(p5, p9)
+        self.assertEqual(S.row_form(five[0]), "5-point")
+        self.assertIsNone(S.row_form(nine[0]))
 
     def test_bad_codes_are_unanswered(self):
         for exam, item, v in (("qcae", "1", 0), ("qcae", "1", 5), ("qcae", "1", 2.5), ("pasq", "2", "c"),
@@ -148,6 +162,24 @@ class TestUnanswered(unittest.TestCase):
         self.assertEqual(line("MF", rows)["position"], 1)
         self.assertEqual(line("MF", rows, as_of="2026-01-15T00:00:00Z")["position"], -1)
         self.assertIsNone(line("MF", rows, as_of="2025-12-31T00:00:00Z")["position"])
+
+    def test_equal_times_the_later_row_in_the_list_counts(self):
+        # MF: five AACS answers of 10 and a second aacs 2 row of 0 at the same time. The row written later (later in
+        # the list) counts, as the stores list rows in the order they were written.
+        five = [row("aacs", i, 10) for i in ("2", "3", "4", "5", "6") if ("aacs", i) in D.on_line["MF"]]
+        zero = row("aacs", five[0]["item"], 0)
+        last = line("MF", five + [zero])
+        first = line("MF", [zero] + five)
+        self.assertEqual(contribution(last, "aacs", five[0]["item"]), -1.0)
+        self.assertEqual(contribution(first, "aacs", five[0]["item"]), 1.0)
+
+    def test_untimed_rows_are_left_out_when_an_as_of_is_given(self):
+        rows = [{"exam": "aacs", "item": k[1], "answer": 10} for k in D.on_line["MF"] if k[0] == "aacs"]
+        self.assertEqual(line("MF", rows, as_of="1900-01-01T00:00:00Z")["answered"], 0)
+        self.assertEqual(line("MF", rows)["answered"], len(rows))  # no as-of: every row counts
+        timed = [dict(r, answered_at=T0) for r in rows]
+        self.assertEqual(line("MF", timed, as_of="1900-01-01T00:00:00Z")["answered"], 0)
+        self.assertEqual(line("MF", timed, as_of="2026-12-31T00:00:00Z")["answered"], len(rows))
 
     def test_via_rows_count_once(self):
         r = line("MF", [row("aacs", "3", 10, via="anima_animus.tmf_1")])

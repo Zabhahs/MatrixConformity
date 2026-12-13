@@ -8,9 +8,12 @@ response format and show_if). Nothing here reads a profile key or a questionnair
     d = score.load()
     res = score.score(answers, d, as_of="2026-12-12T23:59:59Z")
 
-`answers` is a list of {exam, item, answer, before_16?, skipped?, via?, answered_at?}: every stored
-answer row of the person, in any order. For each item the latest given answer on or before as_of is
-used (rows with skipped true are not answers; "unknown" is an answer that counts as unanswered).
+`answers` is a list of {exam, item, answer, before_16?, skipped?, via?, answered_at?, _meta?}: every stored
+answer row of the person. For each item the latest given answer on or before as_of is used (rows with
+skipped true are not answers; "unknown" is an answer that counts as unanswered). When two rows of an item
+have the same answered_at, the one later in the list counts (the stores list rows in the order they were
+written). When as_of is given, a row with no answered_at is left out: it cannot be shown to be on or
+before as_of. A row with _meta.form (the SOI-R "5-point" form) is read on that form's scale.
 
 What the code settles where the rule is written in words (docs/modules/polar.md, "Settled in code"):
 - a row filled `via` another item (an ask-once copy) is not counted again: an answer counts once,
@@ -222,12 +225,19 @@ def latest_answers(answers, as_of=None):
         if a.get("skipped") or a.get("via"):
             continue
         t = _time(a)
-        if as_of is not None and t and t > as_of:
+        if as_of is not None and (not t or t > as_of):
             continue
         k = (a["exam"], str(a["item"]))
         if k not in out or _time(out[k]) <= t:
             out[k] = a
     return out
+
+
+def row_form(a):
+    """The form a row was answered on (its _meta.form, e.g. the SOI-R "5-point"), or None for the default."""
+    m = a.get("_meta")
+    f = m.get("form") if isinstance(m, dict) else None
+    return f or None
 
 
 def shown(data, key, latest):
@@ -290,7 +300,7 @@ def score_items(data, keys, pulls, kind, latest, forms=None, item_info=True):
         a = latest.get(k)
         if a is None:
             continue
-        y, why = data.fmt(k[0], k[1], forms.get(k[0])).read(a.get("answer"))
+        y, why = data.fmt(k[0], k[1], row_form(a) or forms.get(k[0])).read(a.get("answer"))
         if why:
             if why not in ("missing", "unknown"):
                 ignored.append({"exam": k[0], "item": k[1], "answer": a.get("answer"), "why": why})

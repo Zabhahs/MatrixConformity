@@ -1,10 +1,13 @@
 """The Pole Sphere explorer in headless Chromium (tools/explorer/tests/explorer_flow.js;
 docs/design/polar-axes.md section d).
 
-Runs `node explorer_flow.js --served <base_url>`: the page opened from disk (file://) with the bundled
-sample, and once over http (a static server on a free port, started here) with ?data=. Asserts on its
-JSON lines, one per check, and compares the page's star-map print with `python3 -m polar starmap` on the
-same export. Skipped when Node or its `playwright` package is not available.
+Runs `node explorer_flow.js --served <base_url>` on a copy of the page in a temporary folder whose sample is the
+full generated population (python3 -m polar synth: 313 people, seed 786, --behind now; about 4 s to write). The
+repository keeps only the compact sample (tests/test_compact_sample.py), and several checks here need more than
+100 people on screen. The page is opened from disk (file://), and once over http (a static server on a free
+port, started here) with ?data=. Asserts on its JSON lines, one per check, and compares the page's star-map
+print with `python3 -m polar starmap` on the same export. Skipped when Node or its `playwright` package is not
+available.
 MC_SHOTS=<dir> saves screenshots; MC_BIG=<export.json> also loads a large export and times it.
 Run: python3 -m unittest discover -s tools/explorer/tests -v   (from the repository root)"""
 import functools
@@ -51,17 +54,35 @@ class _Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+PAGE_FILES = ("index.html", "explorer.css", "explorer.js", "js")
+
+
+def page_with_full_sample(dst):
+    """Copy the page into dst and write the full generated population there as its sample (sample/population.json
+    and sample/sample.js), with the module's own command line."""
+    for f in PAGE_FILES:
+        src = os.path.join(EXPLORER, f)
+        (shutil.copytree if os.path.isdir(src) else shutil.copy)(src, os.path.join(dst, f))
+    os.makedirs(os.path.join(dst, "sample"))
+    r = subprocess.run([sys.executable, "-m", "polar", "synth", "--behind", "now", "-o", os.path.join(dst, "sample", "population.json"),
+                        "--js", os.path.join(dst, "sample", "sample.js")], capture_output=True, text=True, timeout=600, cwd=MODULES)
+    if r.returncode:
+        raise RuntimeError("python3 -m polar synth failed: " + r.stderr)
+
+
 @unittest.skipIf(NODE is None, WHY or "")
-@unittest.skipUnless(os.path.exists(os.path.join(EXPLORER, "sample", "sample.js")), "the bundled sample is missing")
 class ExplorerBrowser(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        handler = functools.partial(_Quiet, directory=EXPLORER)
+        cls.page_dir = tempfile.TemporaryDirectory(prefix="explorer-page-")
+        page_with_full_sample(cls.page_dir.name)
+        cls.sample = os.path.join(cls.page_dir.name, "sample", "population.json")
+        handler = functools.partial(_Quiet, directory=cls.page_dir.name)
         cls.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
         base = "http://127.0.0.1:%d" % cls.srv.server_address[1]
         with tempfile.TemporaryDirectory(prefix="explorer-") as tmp:  # the refused file is written here
-            env = dict(os.environ, PLAYWRIGHT_TRACES="0", MC_TMP=os.environ.get("MC_TMP", tmp))
+            env = dict(os.environ, PLAYWRIGHT_TRACES="0", MC_TMP=os.environ.get("MC_TMP", tmp), MC_EXPLORER=cls.page_dir.name)
             r = subprocess.run([NODE, SCRIPT, "--served", base], capture_output=True, text=True, timeout=2400, cwd=HERE, env=env)
         cls.out, cls.err = r.stdout, r.stderr
         cls.results = {}
@@ -76,6 +97,7 @@ class ExplorerBrowser(unittest.TestCase):
     def tearDownClass(cls):
         cls.srv.shutdown()
         cls.srv.server_close()
+        cls.page_dir.cleanup()
 
     def test_checks(self):
         self.assertTrue(self.results, "no results from explorer_flow.js:\n%s\n%s" % (self.out[-2000:], self.err[-2000:]))
@@ -91,11 +113,13 @@ class ExplorerBrowser(unittest.TestCase):
         if not rec or not rec["ok"]:
             self.skipTest("print_matches_cli did not run (see test_checks)")
         page = rec["detail"]
-        r = subprocess.run([sys.executable, "-m", "polar", "starmap", "--table", os.path.join(EXPLORER, "sample", "population.json"),
+        r = subprocess.run([sys.executable, "-m", "polar", "starmap", "--table", self.sample,
                             "--at", page["as_of_export"], "-o", "-"], capture_output=True, text=True, timeout=600, cwd=MODULES)
         self.assertEqual(r.returncode, 0, r.stderr)
         cli = json.loads(r.stdout)
         self.assertEqual((cli["print_id"], cli["as_of"]), (page["print_id"], page["as_of"]))
+        for k, v in page["head"].items():  # the versions (lines and views too) and the decided wording
+            self.assertEqual(cli[k], v, k)
         mine = {s["star_id"]: s for s in page["stars"]}
         self.assertEqual(set(mine), {s["star_id"] for s in cli["stars"]})
         for s in cli["stars"]:

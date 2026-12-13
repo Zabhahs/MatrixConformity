@@ -196,7 +196,7 @@ moving forward through the stations. Each fix has a regression test that fails o
 - [ ] PAS `work_out` reads the PASQB definitions at open time (named in `made_from` now). Pure would need the take to record its shown items or order codes
 - [ ] Borderline's readings use the rulings file as it is now, not the version a take was scored under (TC3-18). Recording the rulings' identity on the take is left for group 6
 - [ ] Tree records for the later step: the gather contract has no step for opening each take; "NO EXTRA" is no longer exact (side-block answers and `extra.lat` / `extra.birth.lat` enter); no edge for Da'at's session records written to and read from the profile, nor for the carry-over read from the profile; the about_you → raadsr edge (the cover's gender now points first to the Anima / Animus take)
-- [ ] CHANGELOG "Versions now", row 31, still says 360 axes; the working copy has 361
+- [x] CHANGELOG "Versions now", row 31, still says 360 axes; the working copy has 361 (row 31 says 361 since the merge of polar-finish, with the rest of the table checked against the merged tree)
 
 ## 2026-12-13 · the Babylonian reading moves to Hod (fourth tree council)
 
@@ -217,6 +217,22 @@ Undo on the owner's word "Babylonian back to Chokhmah": reverse each item below 
 - [x] The same move is on the old build: commit 747e637 on branch `claude/pre-reduction-build` (ee50738 is the build before the move), and the comparison now runs against 747e637. It passes: all six checks, 599 outputs, 0 with differences; `tools/compare/allowed.json` is not changed (12 entries)
 - [ ] Group 6's builder: M2 (`server/examrunner/pipeline.py` `score_borderline`) must open `["jyotish", "pas", "qcae", "raadsr", "borderline"]`, without `babylonian`, which now sits at Hod below Tiferet (C4-10; `essence.md` section 2.2 and the Build plan say so)
 - [ ] When owner-delegation T9 (decision 4's labels) is applied: label the two Babylonian birth edges Bet then Ayin [4, 20], like the intake's. When T24 (the `journal` row renamed `hod`) is applied: `row_stand_in` becomes `{"jyotish": ["babylonian"], "hod": ["babylonian"]}` (C4-2)
+
+## 2026-12-13 · polar lines and explorer, finished
+
+- [x] FACE's poles renamed (P-24); made_at of the 15 cross-sphere lines is the Yesod gather (T1), the 6 name their home module and channel (X4); lines-3
+- [x] SOI-R form carried per answer and per take, read by the scorer and the page (X2, the polar side)
+- [x] Star-map print records lines and views versions, refuses a previous print of the same week, and says the turn is put to the owner (P-18t)
+- [x] Explorer: controls do nothing before a file is open; narrow windows (below 900 px) keep the scene; PAS poles by name
+- [x] Compact bundled sample (12 people, seed 313) committed; browser tests write the full 313 into a temporary folder; no test skips for a missing sample
+- [x] OPEN test vector holds the exact figures (sd 0.799, band 0.5537, confidence 0.4463); rule.json kept rule-1 (rule-2 is the owner's choice)
+- [x] Scorer and page: with an as-of time, a row with no time is left out
+- [x] Generator: prior diagnoses answered by about 3 in 5 who took RAADS-R, from its own stream; no other answer moved
+- [x] synth and starmap -o create a missing folder; the sample's first line no longer names a JSON file beside it
+- [x] polar-axes.md, polar.md, polar-spec.json and implementation_plan.md: their parts of T1, T5, T6, T7, T10, X2, X3, X4 and E, and of P-01 to P-26 where those name these files
+- [ ] For the owner: the sample at 12 people (1.21 MB) or 9 (0.98 MB); rule-1 or rule-2 after the OPEN correction
+- [ ] POOL at the Yesod gather (T1), the six lines in their home modules (X4), real people's gathered positions (T7): later
+- [ ] Outside this area: docs/design/polar-scripts (fmap.py, build_spec.py), polar-key-review.md, essence.md, PRD.md, axes.md, export.py (X2)
 
 ## 2026-12-13 · the essence change, group 1
 
