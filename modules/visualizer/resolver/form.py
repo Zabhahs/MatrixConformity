@@ -146,6 +146,8 @@ class Forms:
                 keep["keys"] |= drop["keys"]
                 keep.setdefault("merged", []).append(drop["id"])
                 del c[drop["id"]]
+                if drop["id"] == sid:
+                    break
         pre = {k: (v["score"], v["base_score"]) for k, v in c.items()}
         for sid, v in c.items():
             nb = set(self.relations(sid, CONVERGE))
