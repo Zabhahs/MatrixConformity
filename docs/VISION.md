@@ -312,3 +312,29 @@ the essence groundwork was being built:
 > what sphere is doubled up on modules? hod cannot be empty
 >
 > Ask the questions and auto resolve open points in line with my sensibilities
+
+## 2026-12-13 (twenty-second statement)
+
+After the Babylonian reading moved to Hod, while agents were finishing the polar work and starting
+the storage change's first group:
+
+> continue ; dont do anything yourself manage opus 5.5 fleet
+
+## 2026-12-13 (twenty-third statement)
+
+After a report that passed up the size of the explorer's bundled sample without explaining it:
+
+> explain the sample - you are my PM, you need to communicate clearly to me with context for any
+> decisions passed upwards. this is a business - act like it
+
+## 2026-12-13 (twenty-fourth statement)
+
+After the sample was explained (12 generated people, 1.2 MB against a 1 MB aim):
+
+> Explain all left for me tasks and write that instruction - PM report to senior stakeholder with
+> full context, nothing withheld - as future instruct.
+>
+> 1.2 is fine. I dont care.
+>
+> I am curious to know when the tool is ready to go to vercel so I can set up that account, a
+> supabase login, & take it myself.
