@@ -69,6 +69,32 @@ class TestData(unittest.TestCase):
         kinds = {l["id"]: l["scoring_kind"] for l in L["lines"]}
         self.assertEqual(sorted(i for i, k in kinds.items() if k == "ideal_point"), ["DRAW", "FACE"])
 
+    def test_where_made_and_face_poles(self):
+        # resolutions T1 (the 15 pooled at the Yesod gather, namespace polar, route Tav), X4 (the 6 in their home
+        # modules, on their exit channels) and P-24 (FACE's pole words); lines-3
+        L = _read("lines.json")
+        self.assertEqual(L["version"], "lines-3")
+        self.assertIn("not built yet", L["made_at_note"])
+        by = {l["id"]: l for l in L["lines"]}
+        home = {"MF": ("anima_animus.polar", "Tav"), "DRAW": ("anima_animus.polar", "Tav"),
+                "FACE": ("anima_animus.polar", "Tav"), "SEX": ("soir.polar", "Tzadi"),
+                "SENSES": ("raadsr.polar", "Nun"), "MANNER": ("raadsr.polar", "Nun")}
+        for i, l in by.items():
+            if i in home:
+                self.assertEqual((l["made_at"], l["namespace"], l["channel"]), ("read time",) + home[i], i)
+            else:
+                self.assertEqual((l["made_at"], l["namespace"], l["channel"]), ("Yesod gather", "polar", "Tav"), i)
+        self.assertNotIn("Da'at", json.dumps(L))
+        self.assertEqual((by["FACE"]["pole_a"], by["FACE"]["pole_b"]),
+                         ("My feminine or masculine side brings out my best",
+                          "My feminine or masculine side brings out my worst"))
+        spec = B._read(B.SPEC)
+        made = {a["id"]: a["made_at"] for a in spec["axes"]}
+        self.assertEqual(sorted(i for i, m in made.items() if m == "Yesod (pooled at the gather, not stored)"),
+                         sorted(spec["counts"]["cross_sphere_lines"]))
+        with self.assertRaises(ValueError):
+            B.made_at_label("Da'at (cross-sphere)")
+
     def test_pas_view(self):
         V = _read("views.json")["views"]
         self.assertEqual(len(V), 1)

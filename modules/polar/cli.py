@@ -215,7 +215,7 @@ def build_parser():
     o = p.add_mutually_exclusive_group(required=True)
     o.add_argument("--dir", help="keep the print as DIR/starmap-<week>.json, last week's print read from DIR")
     o.add_argument("-o", "--out", help="output file ('-' for stdout)")
-    p.add_argument("--previous", help="with -o: last week's print, to hold near-centre stars")
+    p.add_argument("--previous", help="with -o: last week's print (of an earlier week), to hold near-centre stars")
     p.set_defaults(fn=cmd_starmap)
     return ap
 

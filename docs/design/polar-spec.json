@@ -4,7 +4,9 @@
  "versions": {
   "key": "key-2",
   "frame": "frame-1",
-  "rule": "rule-1"
+  "rule": "rule-1",
+  "lines": "lines-3",
+  "views": "views-1"
  },
  "counts": {
   "definitions": 465,
@@ -40,6 +42,13 @@
    "FACE"
   ]
  },
+ "where_made": {
+  "rule": "The 15 cross-sphere lines are pooled at the Yesod gather at every descent and never stored (resolution T1, tree council 3 TC3-6 and TC3-7). Each sphere works out its own share of each line from its own answers (40 shares of six numbers). The gather's POOL step adds up the shares of a line and works out the position, the spread and band (1.96 x spread / sqrt n), whether it is placed, the one-sided flag, coverage and confidence, and records which shares it pooled (C8). It does not reweight, fill in or change a share. The pooled lines take the namespace 'polar' at the station Yesod, route Tav alone. Option A (made at Da'at and stored) stays recorded as found to deviate.",
+  "one_sphere_lines": "The 6 one-sphere lines are worked out where read by their home module's readings.py, calling modules/polar as a library, and are not stored (resolution X4, TC3-8): MF, DRAW and FACE in anima_animus inside Yesod, leaving on Tav; SEX in soir, on Tzadi; SENSES and MANNER in raadsr, on Nun. TC3-8 gives anima_animus.polar.mf, soir.polar.sex and raadsr.polar.senses as examples; the names anima_animus.polar.draw, anima_animus.polar.face and raadsr.polar.manner follow the same rule (a reading lives under the module whose data it comes from) and are not named in the ruling.",
+  "missing_sphere": "When a share is withheld by a closed gate, the position is placed if the shares that reach the gather meet the placement rule, and its record carries the mark 'missing a sphere' beside the list of pooled shares (resolution T5). The explorer shows the mark in the person panel and the print data carries it, once POOL exists.",
+  "confidence_field": "Each pooled position carries its confidence in a field named 'confidence' beside 'position', as the explorer export's take lines do; the provenance confidence field is not used for it. T1 leaves this choice to the builders; it is recorded here.",
+  "built": "Built: modules/polar (the rule, the key and the scorer) and tools/explorer. modules/polar works every position out from the answers, for generated people and, for now, for real people too. Not built yet: the POOL step in the gather (built with the storage change, T1); the six one-sphere lines' code in their home modules (X4); real people's positions read from their gather (T7)."
+ },
  "axes": [
   {
    "id": "PEOPLE",
@@ -69,7 +78,9 @@
     "Binah",
     "Gevurah"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "HEART",
@@ -116,7 +127,9 @@
     "Binah",
     "Gevurah"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "MANNER",
@@ -164,7 +177,9 @@
     "Gevurah",
     "Yesod"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "MOOD",
@@ -213,7 +228,9 @@
     "Gevurah",
     "Yesod"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "MOOD",
@@ -261,7 +278,9 @@
     "Chesed",
     "Gevurah"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "HEART",
@@ -308,7 +327,9 @@
     "Binah",
     "Tiferet"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "STRESS",
@@ -354,7 +375,9 @@
    "spheres": [
     "Yesod"
    ],
-   "made_at": "worked out where read, from Yesod answers only",
+   "made_at": "worked out where read by its home module (anima_animus.polar.mf), inside Yesod, leaving on Tav; not stored",
+   "namespace": "anima_animus.polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "FOCUS",
@@ -403,7 +426,9 @@
     "Tiferet",
     "Yesod"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "MOOD",
@@ -449,7 +474,9 @@
    "spheres": [
     "Gevurah"
    ],
-   "made_at": "worked out where read, from Gevurah answers only",
+   "made_at": "worked out where read by its home module (raadsr.polar.manner), Gevurah, leaving on Nun; not stored",
+   "namespace": "raadsr.polar",
+   "channel": "Nun",
    "nearest_lines": [
     {
      "line": "EASE",
@@ -496,7 +523,9 @@
     "Binah",
     "Tiferet"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "PEOPLE",
@@ -543,7 +572,9 @@
     "Binah",
     "Tiferet"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "OPEN",
@@ -591,7 +622,9 @@
     "Chesed",
     "Tiferet"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "BONDS",
@@ -638,7 +671,9 @@
     "Binah",
     "Yesod"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "CARE",
@@ -686,7 +721,9 @@
     "Tiferet",
     "Yesod"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "PEOPLE",
@@ -733,7 +770,9 @@
     "Binah",
     "Gevurah"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "MF",
@@ -782,7 +821,9 @@
     "Tiferet",
     "Yesod"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "DRAW",
@@ -829,7 +870,9 @@
     "Binah",
     "Tiferet"
    ],
-   "made_at": "Da'at (cross-sphere)",
+   "made_at": "Yesod (pooled at the gather, not stored)",
+   "namespace": "polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "MIND",
@@ -875,7 +918,9 @@
    "spheres": [
     "Gevurah"
    ],
-   "made_at": "worked out where read, from Gevurah answers only",
+   "made_at": "worked out where read by its home module (raadsr.polar.senses), Gevurah, leaving on Nun; not stored",
+   "namespace": "raadsr.polar",
+   "channel": "Nun",
    "nearest_lines": [
     {
      "line": "BONDS",
@@ -921,7 +966,9 @@
    "spheres": [
     "Netzach"
    ],
-   "made_at": "worked out where read, from Netzach answers only",
+   "made_at": "worked out where read by its home module (soir.polar.sex), Netzach, leaving on Tzadi; not stored",
+   "namespace": "soir.polar",
+   "channel": "Tzadi",
    "nearest_lines": [
     {
      "line": "CARE",
@@ -967,7 +1014,9 @@
    "spheres": [
     "Yesod"
    ],
-   "made_at": "worked out where read, from Yesod answers only",
+   "made_at": "worked out where read by its home module (anima_animus.polar.draw), inside Yesod, leaving on Tav; not stored",
+   "namespace": "anima_animus.polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "CHANGE",
@@ -988,8 +1037,8 @@
   },
   {
    "id": "FACE",
-   "pole_a": "My other side brings out my best",
-   "pole_b": "My other side brings out my worst",
+   "pole_a": "My feminine or masculine side brings out my best",
+   "pole_b": "My feminine or masculine side brings out my worst",
    "meaning": "Whether your feminine or masculine side, when it comes forward, makes you more alive and clear, or moody, harsh or self-harming.",
    "parent": null,
    "triad": "T7",
@@ -1013,7 +1062,9 @@
    "spheres": [
     "Yesod"
    ],
-   "made_at": "worked out where read, from Yesod answers only",
+   "made_at": "worked out where read by its home module (anima_animus.polar.face), inside Yesod, leaving on Tav; not stored",
+   "namespace": "anima_animus.polar",
+   "channel": "Tav",
    "nearest_lines": [
     {
      "line": "STRESS",
@@ -1249,10 +1300,10 @@
      "pasqb.F28": -1
     },
     "position": -0.3958,
-    "sd": 0.7987,
-    "half_width": 0.5535,
+    "sd": 0.799,
+    "half_width": 0.5537,
     "coverage": 1.0,
-    "confidence": 0.4465
+    "confidence": 0.4463
    },
    {
     "line": "DRAW",
@@ -2182,18 +2233,20 @@
   }
  },
  "table_contract": {
-  "note": "One dated JSON file per export. The scorer computes positions with the rule above at each take; the page recomputes from the included answers for any other as-of date (time slider, trails) with the same rule and key, and checks that at a take date its result equals the scorer's.",
+  "note": "One dated JSON file per export. The scorer computes positions with the rule above at each take; the page recomputes from the included answers for any other as-of date (time slider, trails) with the same rule and key, and checks that at a take date its result equals the scorer's. An answer row may also carry _meta: {\"form\": \"5-point\"} when it was given on another form of its exam (the SOI-R 5-point form); a row without it was given on the exam's default form.",
   "shape": {
    "export": {
     "made_at": "ISO-8601",
     "as_of": "ISO-8601",
     "key_version": "string",
     "frame_version": "string",
-    "rule_version": "string"
+    "rule_version": "string",
+    "lines_version": "string",
+    "views_version": "string"
    },
    "key": {
     "lines": "[the axes array above, without nearest_lines]",
-    "items": "[{exam, item, line, d | location, format, wording, options, reverse_keyed}]"
+    "items": "[{exam, item, line, d | location, format, formats_by_form (only for an item whose exam has other forms, e.g. SOI-R: {\"5-point\": \"soir_count5\"}), wording, options, reverse_keyed}]"
    },
    "frame": {
     "directions": "{LINE: [x, y, z]}",
@@ -2247,8 +2300,9 @@
      ],
      "takes": [
       {
-       "as_of": "ISO-8601 (end of a day on which the person answered anything)",
+       "as_of": "ISO-8601 (end of a day on which the person finished an exam session; the last take is the export's as_of)",
        "age_at_take": "years, decimal, from birth_date and as_of; null if no birth date",
+       "soir_form": "'9-point' | '5-point' | 'mixed' | null: the form of the SOI-R answers this take uses (from each answer's _meta.form; none means 9-point); null when it uses none",
        "lines": {
         "LINE": {
          "placed": "bool",
@@ -2259,7 +2313,7 @@
          "half_width": "number",
          "confidence": "number",
          "one_sided": "bool",
-         "made_at": "Da'at | read time",
+         "made_at": "the line's made_at in lines.json: 'Yesod gather' (pooled at the gather, not stored) | 'read time' (its home module, not stored)",
          "answers_behind": [
           {
            "exam": "string",
@@ -2363,22 +2417,24 @@
   },
   {
    "step": 18,
-   "feature": "Weekly print writer (starmap format), run at a fixed time from a descent at that as-of date."
+   "feature": "Weekly print writer (starmap format). Built: the page's Star map print button and python3 -m polar starmap (one file per week with --dir). Waiting: the run at the fixed weekly time is set up when the print goes live (P-20); reading positions from each person's descent waits on the POOL step (T1) and on T7. Until then both score the answers with modules/polar's rule."
   }
  ],
  "starmap": {
   "file": "one JSON file per week, kept; never rewritten",
   "shape": {
    "print_id": "YYYY-Www",
-   "as_of": "ISO-8601 (fixed weekly moment, owner's choice)",
+   "as_of": "ISO-8601 (the weekly moment, Monday 12:13 UTC: decided by delegation, confirmed under P-18)",
    "made_at": "ISO-8601",
    "key_version": "string",
    "frame_version": "string",
    "rule_version": "string",
-   "orientation": "ecliptic | local (owner decision)",
+   "lines_version": "string",
+   "views_version": "string",
+   "orientation": "ecliptic (decided by delegation, confirmed under P-18). The turn into the skybox frame is put to the owner (P-18t); meanwhile as drafted: group 1 on the skybox's south, up and west",
    "rotation_R": "3x3 matrix from the pole-sphere frame to the skybox frame (east -z, up +y, south +x)",
-   "magnitude_rule": "lean = |x| / 1.541",
-   "hold_radius": "number: below this |x| a star keeps last print's direction",
+   "magnitude_rule": "lean = |x| / 1.541; magnitude = lean (decided by delegation, confirmed under P-18)",
+   "hold_radius": "number: 0.12 of the full lean (decided by delegation, confirmed under P-18). Below it a star keeps last print's direction, and only when last week's print is supplied",
    "colour_line": "line id used for colour (default MF)",
    "stars": [
     {
@@ -2397,7 +2453,7 @@
   },
   "stability": "Directions, R, key and rule are versioned constants, never refitted to the population. A star moves only when that person's answers changed; new people add stars and move no one. A change of frame, key or rule starts a new version; earlier prints keep theirs.",
   "renderer_gap": "renderer.js draws background stars as a per-pixel hash in the dome fragment shader (uniforms u_starP, u_starSeed); it has no star-catalogue path, and the yogatara of skybox.json and resolver/sky.py are not drawn there. Drawing the print needs a new point-sprite pass over or instead of the procedural field.",
-  "gather_rule_gap": "skybox.json reads every profile key from the Yesod gather; a population file is not one person's gathered key. How a sky.population parameter enters is an owner decision.",
+  "gather_rule_gap": "skybox.json reads every profile key from the Yesod gather; a population file is not one person's gathered key. Proposed to a tree council (resolution T6): the print enters through the Yesod gather as one surround value (the print's week and file), read like any other gathered value. Entering 'beside the gather' was found to deviate (TC3-23). Until the council's verdict, and until the print goes live (P-20), a person's scene shows only that person's own positions.",
   "surround": "The print is surrounding light: it sets no figure-shaping parameter."
  }
 }

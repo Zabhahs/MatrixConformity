@@ -15,7 +15,6 @@ from polar import cli, score as S, starmap, synth, table
 
 D = S.load()
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-SAMPLE = os.path.join(ROOT, "tools", "explorer", "sample", "population.json")
 
 
 class Moment(unittest.TestCase):
@@ -51,6 +50,12 @@ class Weekly(unittest.TestCase):
             self.assertFalse(s["held"])
             self.assertEqual(s["first_print"], "2026-W50")
             self.assertRegex(s["colour"], r"^#[0-9a-f]{6}$")
+        # every version the export records (key, frame, rule, lines, views)
+        self.assertEqual([doc[k] for k in ("key_version", "frame_version", "rule_version", "lines_version", "views_version")],
+                         [D.versions[k] for k in ("key", "frame", "rule", "lines", "views")])
+        # the ecliptic, brightness, radius and moment decided; the turn put to the owner (P-18t), as drafted meanwhile
+        self.assertIn("confirmed under P-18", doc["orientation_decided"])
+        self.assertIn("P-18t", doc["orientation_decided"])
         # every key of the spec's shape is there
         with open(os.path.join(ROOT, "docs", "design", "polar-spec.json"), encoding="utf-8") as f:
             spec = json.load(f)["starmap"]["shape"]
@@ -79,6 +84,15 @@ class Weekly(unittest.TestCase):
             with open(p1, encoding="utf-8") as f:
                 self.assertEqual(json.load(f)["made_at"], "x")  # the first week's file is untouched
 
+    def test_previous_must_be_an_earlier_week(self):
+        doc = starmap.build(self.people, "2026-12-12T23:59:59Z", made_at="z")  # 2026-W50
+        for prev in (doc, dict(doc, print_id="2026-W51")):
+            with self.assertRaises(ValueError) as e:
+                starmap.build(self.people, "2026-12-12T23:59:59Z", prev, made_at="z")
+            self.assertIn("earlier week", str(e.exception))
+        ok = starmap.build(self.people, "2026-12-12T23:59:59Z", dict(doc, print_id="2026-W49"), made_at="z")
+        self.assertEqual(ok["previous_print"], "2026-W49")
+
     def test_a_held_star(self):
         # a star under the hold radius keeps last print's direction
         doc = starmap.build(self.people, "2026-12-12T23:59:59Z", made_at="z")
@@ -96,9 +110,33 @@ class Weekly(unittest.TestCase):
         self.assertEqual(s2["first_print"], "2026-W40")
 
 
-@unittest.skipUnless(os.path.exists(SAMPLE), "the explorer's sample is missing")
 class Cli(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # the full generated population (313 people, seed 786), written here: the repository keeps only the compact
+        # sample of the explorer (tools/explorer/sample/sample.js)
+        cls.tmp = tempfile.TemporaryDirectory(prefix="polar-sample-")
+        cls.sample = os.path.join(cls.tmp.name, "population.json")
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert cli.main(["synth", "--behind", "none", "-o", cls.sample]) == 0
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_previous_of_the_same_week_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            p1 = os.path.join(d, "p1.json")
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(cli.main(["starmap", "--synth", "12", "--at", "2026-12-12T23:59:59Z", "-o", p1]), 0)
+            with contextlib.redirect_stderr(io.StringIO()) as e:
+                rc = cli.main(["starmap", "--synth", "12", "--at", "2026-12-12T23:59:59Z", "-o", os.path.join(d, "p2.json"),
+                               "--previous", p1])
+            self.assertEqual(rc, 2)
+            self.assertIn("earlier week", e.getvalue())
+
     def test_table_source_and_dir(self):
+        SAMPLE = self.sample
         with tempfile.TemporaryDirectory() as d:
             err = io.StringIO()
             with contextlib.redirect_stderr(err):

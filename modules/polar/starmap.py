@@ -25,7 +25,12 @@ from . import table
 
 WEEKDAY, HOUR, MINUTE = 0, 12, 13  # Monday (Python's weekday 0), 12:13 UTC
 HOLD = 0.12
-DECIDED = "polar-axes.md (h) 17, decided by delegation on 2026-12-12"
+# polar-axes.md (h) 17. The ecliptic, brightness = lean, the hold radius and the weekly moment were decided by delegation
+# and confirmed under P-18; the turn is put to the owner (P-18t) and stands as drafted meanwhile. The page writes the
+# same words (tools/explorer/explorer.js, PRINT.decided).
+DECIDED = ("polar-axes.md (h) 17: orientation on the ecliptic, magnitude = lean, hold radius 0.12 and the moment Monday "
+           "12:13 UTC decided by delegation on 2026-12-12 and confirmed under P-18; the turn (group 1 on the skybox's "
+           "south, up and west) is put to the owner under P-18t and stands as drafted meanwhile")
 TURN = (("PEOPLE", "south", [1, 0, 0]), ("EASE", "up", [0, 1, 0]), ("OPEN", "west", [0, 0, 1]))
 NAME = re.compile(r"^starmap-(\d{4}-W\d{2})\.json$")
 
@@ -102,6 +107,9 @@ def build(people, at, previous=None, data=None, generated=False, made_at=None):
     data = data or S.load()
     moment = print_moment(at)
     pid = iso_week(moment)
+    if previous is not None and not previous.get("print_id", "") < pid:
+        raise ValueError("last week's print must be of an earlier week than %s; the print given is %s"
+                         % (pid, previous.get("print_id")))
     max_r = (data.rule.get("sphere_view") or {}).get("max_radius") or 1.541
     colour_line = "MF" if "MF" in data.line else next(iter(data.line))
     R, check, det = rotation(data)
@@ -130,7 +138,8 @@ def build(people, at, previous=None, data=None, generated=False, made_at=None):
     return OrderedDict([
         ("print_id", pid), ("as_of", moment), ("made_at", made_at or table.now_iso()),
         ("key_version", data.versions["key"]), ("frame_version", data.versions["frame"]),
-        ("rule_version", data.versions["rule"]), ("orientation", "ecliptic"), ("rotation_R", R),
+        ("rule_version", data.versions["rule"]), ("lines_version", data.versions["lines"]),
+        ("views_version", data.versions["views"]), ("orientation", "ecliptic"), ("rotation_R", R),
         ("rotation_rule", "R's rows are the frame's directions of " + ", ".join(c["line"] for c in check)
          + ", so their second poles go to the skybox's "
          + ", ".join("%s (%s)" % (c["to"], ", ".join(str(v) for v in c["skybox"])) for c in check)
