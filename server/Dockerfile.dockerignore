@@ -2,6 +2,9 @@
 **/*.sqlite
 **/*.sqlite-*
 .git
+.vercel
+_site
+**/screens
 modules/intake/tests
 modules/jyotish/build
 modules/visualizer/astrofait/build
