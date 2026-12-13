@@ -12,8 +12,8 @@ from .expr import clamp
 from .norm import normalise
 
 MODULES = ("jyotish", "babylonian", "pas", "qcae", "raadsr", "soir", "anima_animus", "aacs", "journal", "borderline")
-# The two birth-chart readings (Chokhmah). They complement each other (implementation_plan.md D7):
-# both count and complement each other: the chart's fidelity is 1 - prod(1 - F) (tables.shared_weight),
+# The two birth-chart readings (Jyotish at Chokhmah, the Babylonian reading at Hod). They complement
+# each other (implementation_plan.md D7): both count and complement each other: the chart's fidelity is 1 - prod(1 - F) (tables.shared_weight),
 # and where only one can be shown the one with the higher fidelity leads (chart_lead), Jyotish on a tie.
 CHART_READINGS = ("jyotish", "babylonian")
 
@@ -377,7 +377,8 @@ class Daat:
         if row == "daat":
             return self.daat()
         # the row takes the higher fidelity of its own module and the modules listed for it
-        # (tables.body.row_stand_in: the Babylonian reading fills the Jyotish row while Jyotish is absent)
+        # (tables.body.row_stand_in: the Babylonian reading stands in for the Jyotish row and the
+        # journal row; each row takes the higher fidelity)
         return max([self.fidelity(row)] + [self.fidelity(m) for m in self.t["body"].get("row_stand_in", {}).get(row, [])])
 
     def _sign_names(self):

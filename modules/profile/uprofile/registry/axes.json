@@ -29,7 +29,7 @@
   {
    "code": "chokhmah",
    "name": "Chokhmah",
-   "occupant": "Jyotish, and the Babylonian sky reading that complements it"
+   "occupant": "Jyotish"
   },
   {
    "code": "binah",
@@ -64,12 +64,12 @@
   {
    "code": "hod",
    "name": "Hod",
-   "occupant": "intake: chat and journal"
+   "occupant": "the Babylonian sky reading; intake: chat and journal"
   },
   {
    "code": "yesod",
    "name": "Yesod",
-   "occupant": "Anima / Animus, and the Yesod gather"
+   "occupant": "Anima / Animus, the AACS, and the Yesod gather"
   },
   {
    "code": "malkhut",
@@ -105,8 +105,8 @@
   },
   {
    "code": "babylonian",
-   "station": "chokhmah",
-   "route": "14 9 10",
+   "station": "hod",
+   "route": "22 10",
    "doc": "docs/modules/babylonian.md",
    "retest_interval_days": null,
    "default_confidence": 0.4,
@@ -998,7 +998,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.zodiac.ayanamsa_deg); read by the skybox (rules 44, 52)",
    "meaning": "How far the Babylonian zodiac stood from the tropical one on the birth date.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.reading_utc",
@@ -1009,7 +1009,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.reading_utc); read by the skybox (star seed)",
    "meaning": "The moment the Babylonian sky was read for.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.window",
@@ -1020,7 +1020,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.window)",
    "meaning": "The stretch of time the birth may have fallen in; one instant when the time and place are known.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.calendar.se_year",
@@ -1031,7 +1031,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py (was extra.calendar.se_year); read by the insights (bab_date)",
    "meaning": "The year of the birth in the Babylonian count of years.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.calendar.intercalary",
@@ -1042,7 +1042,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py (was extra.calendar.intercalary); read by the insights (bab_month, bab_eclipse)",
    "meaning": "Whether the birth fell in a leap month the Babylonian calendar added to keep step with the seasons.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.calendar.day_uncertain",
@@ -1053,7 +1053,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py (was extra.calendar.day_uncertain); read by the insights (bab_date)",
    "meaning": "Whether the Babylonian day of birth cannot be told from what is known of the birth time.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.calendar.dates",
@@ -1064,7 +1064,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py (was extra.calendar.dates); read by the insights (bab_date)",
    "meaning": "The Babylonian date or dates the birth can fall on.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.lunar_three.na_day",
@@ -1075,7 +1075,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py, babcal.lunar_three (was extra.lunar_three)",
    "meaning": "The day of the birth month on which the Moon first set after sunrise, one of the Lunar Three the horoscopes record.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.lunar_three.kur_day",
@@ -1086,7 +1086,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py, babcal.lunar_three (was extra.lunar_three)",
    "meaning": "The day of the birth month on which the old Moon was last seen before sunrise.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.lunar_three.prev_month_days",
@@ -1099,7 +1099,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py, babcal.lunar_three (was extra.lunar_three)",
    "meaning": "Whether the month before the birth month had 29 or 30 days.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.moon.illuminated",
@@ -1112,7 +1112,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.moon.illuminated); read by the skybox (sky.moon.illumination)",
    "meaning": "How much of the Moon was lit at birth: 0 new, 1 full.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.moon.waxing",
@@ -1123,7 +1123,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.moon.waxing); read by the skybox (sky.moon.waxing)",
    "meaning": "Whether the Moon was growing (true) or shrinking at birth.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.moon.age_days",
@@ -1136,7 +1136,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.moon.age_days)",
    "meaning": "How many days old the Moon was at birth.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.solstice_equinox",
@@ -1147,7 +1147,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.solstice_equinox)",
    "meaning": "The solstice or equinox nearest the birth and when it fell.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.eclipses",
@@ -1158,7 +1158,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.eclipses); read by the insights (bab_eclipse)",
    "meaning": "The eclipses around the birth, with their kind, date and where they were seen.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.normal_stars",
@@ -1169,7 +1169,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.normal_stars)",
    "meaning": "Where the Babylonian reference stars stood in the birth sky.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.rise_set",
@@ -1180,7 +1180,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.rise_set)",
    "meaning": "When the Sun and Moon rose and set on the birth day at the birth place.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.visibility_event.Jupiter",
@@ -1191,7 +1191,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py (was extra.visibility.Jupiter)",
    "meaning": "Whether Jupiter was near its first or last appearance in the sky at birth, and when.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.visibility_event.Venus",
@@ -1202,7 +1202,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py (was extra.visibility.Venus)",
    "meaning": "Whether Venus was near its first or last appearance in the sky at birth, and when.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.visibility_event.Mercury",
@@ -1213,7 +1213,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py (was extra.visibility.Mercury)",
    "meaning": "Whether Mercury was near its first or last appearance in the sky at birth, and when.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.visibility_event.Saturn",
@@ -1224,7 +1224,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py (was extra.visibility.Saturn)",
    "meaning": "Whether Saturn was near its first or last appearance in the sky at birth, and when.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.visibility_event.Mars",
@@ -1235,7 +1235,7 @@
    "status": "proposed",
    "source": "modules/babylonian/engine.py (was extra.visibility.Mars)",
    "meaning": "Whether Mars was near its first or last appearance in the sky at birth, and when.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.frame.known",
@@ -1251,7 +1251,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.frame.frame_known); read by the skybox (rules 44-46, 53)",
    "meaning": "What the drawn horizon rests on: the true birth sky, a conventional noon at the place, or no horizon.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.frame.ramc",
@@ -1264,7 +1264,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.frame.ramc_deg); read by the skybox",
    "meaning": "Where the sky's meridian stood at the moment the sky was read.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.frame.obliquity",
@@ -1277,7 +1277,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.frame.obliquity_deg); read by the skybox",
    "meaning": "The tilt of the Sun's path against the equator on the birth date.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "babylonian.frame.lat",
@@ -1290,7 +1290,7 @@
    "status": "sourced",
    "source": "modules/babylonian/engine.py (was extra.frame.lat); read by the skybox",
    "meaning": "The latitude the Babylonian horizon was drawn for.",
-   "station": "chokhmah"
+   "station": "hod"
   },
   {
    "key": "pas.ei.primitive",

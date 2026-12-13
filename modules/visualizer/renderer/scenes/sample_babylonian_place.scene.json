@@ -10,264 +10,264 @@
   "babylonian": 0.298694,
   "body_plan": [
    {
-    "definition": 0.1102,
+    "definition": 0.1222,
     "dir": [
      0.0,
      1.0,
      0.0
     ],
     "form": null,
-    "held": 0.0563,
+    "held": 0.0657,
     "key": "head",
-    "melt_order": 12,
+    "melt_order": 10,
     "part": "head",
     "prominence": 1.0,
     "push_affinity": 0.4,
-    "resolve": 0.194,
-    "sharpness": 0.0909,
+    "resolve": 0.2034,
+    "sharpness": 0.1008,
     "zones": {
      "head_left": 0.5,
      "head_right": 0.5
     }
    },
    {
-    "definition": 0.0302,
+    "definition": 0.1314,
     "dir": [
      0.0,
      0.7557,
      0.6549
     ],
     "form": null,
-    "held": 0.0081,
+    "held": 0.0733,
     "key": "face",
-    "melt_order": 9,
+    "melt_order": 11,
     "part": "face",
     "prominence": 1.0,
     "push_affinity": 0.5,
-    "resolve": 0.1536,
-    "sharpness": 0.025,
+    "resolve": 0.2113,
+    "sharpness": 0.1084,
     "zones": {
      "face": 1
     }
    },
    {
-    "definition": 0.0575,
+    "definition": 0.0695,
     "dir": [
      0.0,
      0.9104,
      0.4138
     ],
     "form": null,
-    "held": 0.0212,
+    "held": 0.0282,
     "key": "neck",
-    "melt_order": 11,
+    "melt_order": 8,
     "part": "neck",
     "prominence": 1.0,
     "push_affinity": 0.1,
-    "resolve": 0.1625,
-    "sharpness": 0.0474,
+    "resolve": 0.1681,
+    "sharpness": 0.0573,
     "zones": {
      "throat": 1
     }
    },
    {
-    "definition": 0.0146,
+    "definition": 0.0266,
     "dir": [
      0.0,
      0.8321,
      0.5547
     ],
     "form": null,
-    "held": 0.0027,
+    "held": 0.0067,
     "key": "torso",
-    "melt_order": 8,
+    "melt_order": 7,
     "part": "torso",
     "prominence": 1.0,
     "push_affinity": 0.3,
-    "resolve": 0.1508,
-    "sharpness": 0.0121,
+    "resolve": 0.1528,
+    "sharpness": 0.0219,
     "zones": {
      "back": 0.4,
      "chest": 0.6
     }
    },
    {
-    "definition": 0.0146,
+    "definition": 0.0266,
     "dir": [
      0.9806,
      0.1961,
      0.0
     ],
     "form": null,
-    "held": 0.0027,
+    "held": 0.0067,
     "key": "right_arm",
-    "melt_order": 6,
+    "melt_order": 5,
     "part": "right_arm",
     "prominence": 1.0,
     "push_affinity": 0.5,
-    "resolve": 0.1508,
-    "sharpness": 0.0121,
+    "resolve": 0.1528,
+    "sharpness": 0.0219,
     "zones": {
      "right_arm": 1
     }
    },
    {
-    "definition": 0.0146,
+    "definition": 0.0266,
     "dir": [
      -0.9806,
      0.1961,
      0.0
     ],
     "form": null,
-    "held": 0.0027,
+    "held": 0.0067,
     "key": "left_arm",
     "melt_order": 3,
     "part": "left_arm",
     "prominence": 1.0,
     "push_affinity": 0.5,
-    "resolve": 0.1508,
-    "sharpness": 0.0121,
+    "resolve": 0.1528,
+    "sharpness": 0.0219,
     "zones": {
      "left_arm": 1
     }
    },
    {
-    "definition": 0.0146,
+    "definition": 0.0266,
     "dir": [
      0.0,
      1.0,
      0.0
     ],
     "form": null,
-    "held": 0.0027,
+    "held": 0.0067,
     "key": "hands",
     "melt_order": 2,
     "part": "hands",
     "prominence": 1.0,
     "push_affinity": 1.0,
-    "resolve": 0.1508,
-    "sharpness": 0.0121,
+    "resolve": 0.1528,
+    "sharpness": 0.0219,
     "zones": {
      "left_arm": 0.5,
      "right_arm": 0.5
     }
    },
    {
-    "definition": 0.0146,
+    "definition": 0.0266,
     "dir": [
      0.0,
      -0.0995,
      0.995
     ],
     "form": null,
-    "held": 0.0027,
+    "held": 0.0067,
     "key": "belly",
     "melt_order": 1,
     "part": "belly",
     "prominence": 1.0,
     "push_affinity": 0.2,
-    "resolve": 0.1508,
-    "sharpness": 0.0121,
+    "resolve": 0.1528,
+    "sharpness": 0.0219,
     "zones": {
      "belly": 1
     }
    },
    {
-    "definition": 0.0146,
+    "definition": 0.0266,
     "dir": [
      0.0,
      -0.3624,
      0.932
     ],
     "form": null,
-    "held": 0.0027,
+    "held": 0.0067,
     "key": "loins",
-    "melt_order": 5,
+    "melt_order": 4,
     "part": "loins",
     "prominence": 1.0,
     "push_affinity": 0.1,
-    "resolve": 0.1508,
-    "sharpness": 0.0121,
+    "resolve": 0.1528,
+    "sharpness": 0.0219,
     "zones": {
      "loins": 1
     }
    },
    {
-    "definition": 0.0146,
+    "definition": 0.0266,
     "dir": [
      0.4258,
      -0.9048,
      0.0
     ],
     "form": null,
-    "held": 0.0027,
+    "held": 0.0067,
     "key": "right_leg",
-    "melt_order": 7,
+    "melt_order": 6,
     "part": "right_leg",
     "prominence": 1.0,
     "push_affinity": 0.35,
-    "resolve": 0.1508,
-    "sharpness": 0.0121,
+    "resolve": 0.1528,
+    "sharpness": 0.0219,
     "zones": {
      "right_leg": 1
     }
    },
    {
-    "definition": 0.0146,
+    "definition": 0.2177,
     "dir": [
      -0.4258,
      -0.9048,
      0.0
     ],
     "form": null,
-    "held": 0.0027,
+    "held": 0.1564,
     "key": "left_leg",
-    "melt_order": 4,
+    "melt_order": 12,
     "part": "left_leg",
     "prominence": 1.0,
     "push_affinity": 0.35,
-    "resolve": 0.1508,
-    "sharpness": 0.0121,
+    "resolve": 0.3046,
+    "sharpness": 0.1796,
     "zones": {
      "left_leg": 1
     }
    },
    {
-    "definition": 0.0302,
+    "definition": 0.0932,
     "dir": [
      0.0,
      -1.0,
      0.0
     ],
     "form": null,
-    "held": 0.0081,
+    "held": 0.0438,
     "key": "feet",
-    "melt_order": 10,
+    "melt_order": 9,
     "part": "feet",
     "prominence": 1.0,
     "push_affinity": 0.3,
-    "resolve": 0.1536,
-    "sharpness": 0.025,
+    "resolve": 0.1819,
+    "sharpness": 0.0769,
     "zones": {
      "feet": 1
     }
    },
    {
-    "definition": 0.0088,
+    "definition": 0.0159,
     "dir": [
      0.0,
      -0.0995,
      0.995
     ],
     "form": "prima_materia",
-    "held": 0.0013,
+    "held": 0.0031,
     "key": "seed_core@prima_materia",
     "melt_order": 0,
     "part": "seed_core",
     "prominence": 1.0,
     "push_affinity": 0.2,
-    "resolve": 0.1503,
-    "sharpness": 0.0072,
+    "resolve": 0.151,
+    "sharpness": 0.0132,
     "zones": {
      "belly": 1
     }
@@ -435,22 +435,22 @@
   "vertex_snap": 64,
   "voice_count": 1,
   "zone": {
-   "back": 0.014628,
-   "belly": 0.014628,
-   "chest": 0.014628,
-   "crown": 0.040629,
-   "envelope": 0.030243,
-   "face": 0.030243,
-   "feet": 0.030243,
-   "head_left": 0.014628,
-   "head_right": 0.205792,
-   "left_arm": 0.014628,
-   "left_leg": 0.014628,
-   "loins": 0.014628,
-   "right_arm": 0.014628,
-   "right_leg": 0.014628,
-   "tail": 0.025013,
-   "throat": 0.057508
+   "back": 0.026576,
+   "belly": 0.026576,
+   "chest": 0.026576,
+   "crown": 0.073813,
+   "envelope": 0.054945,
+   "face": 0.13141,
+   "feet": 0.093178,
+   "head_left": 0.026576,
+   "head_right": 0.21774,
+   "left_arm": 0.026576,
+   "left_leg": 0.21774,
+   "loins": 0.026576,
+   "right_arm": 0.026576,
+   "right_leg": 0.026576,
+   "tail": 0.045444,
+   "throat": 0.069456
   },
   "zone_matrix": {
    "anima_animus": {
@@ -686,264 +686,264 @@
    "status": "proposed",
    "value": [
     {
-     "definition": 0.1102,
+     "definition": 0.1222,
      "dir": [
       0.0,
       1.0,
       0.0
      ],
      "form": null,
-     "held": 0.0563,
+     "held": 0.0657,
      "key": "head",
-     "melt_order": 12,
+     "melt_order": 10,
      "part": "head",
      "prominence": 1.0,
      "push_affinity": 0.4,
-     "resolve": 0.194,
-     "sharpness": 0.0909,
+     "resolve": 0.2034,
+     "sharpness": 0.1008,
      "zones": {
       "head_left": 0.5,
       "head_right": 0.5
      }
     },
     {
-     "definition": 0.0302,
+     "definition": 0.1314,
      "dir": [
       0.0,
       0.7557,
       0.6549
      ],
      "form": null,
-     "held": 0.0081,
+     "held": 0.0733,
      "key": "face",
-     "melt_order": 9,
+     "melt_order": 11,
      "part": "face",
      "prominence": 1.0,
      "push_affinity": 0.5,
-     "resolve": 0.1536,
-     "sharpness": 0.025,
+     "resolve": 0.2113,
+     "sharpness": 0.1084,
      "zones": {
       "face": 1
      }
     },
     {
-     "definition": 0.0575,
+     "definition": 0.0695,
      "dir": [
       0.0,
       0.9104,
       0.4138
      ],
      "form": null,
-     "held": 0.0212,
+     "held": 0.0282,
      "key": "neck",
-     "melt_order": 11,
+     "melt_order": 8,
      "part": "neck",
      "prominence": 1.0,
      "push_affinity": 0.1,
-     "resolve": 0.1625,
-     "sharpness": 0.0474,
+     "resolve": 0.1681,
+     "sharpness": 0.0573,
      "zones": {
       "throat": 1
      }
     },
     {
-     "definition": 0.0146,
+     "definition": 0.0266,
      "dir": [
       0.0,
       0.8321,
       0.5547
      ],
      "form": null,
-     "held": 0.0027,
+     "held": 0.0067,
      "key": "torso",
-     "melt_order": 8,
+     "melt_order": 7,
      "part": "torso",
      "prominence": 1.0,
      "push_affinity": 0.3,
-     "resolve": 0.1508,
-     "sharpness": 0.0121,
+     "resolve": 0.1528,
+     "sharpness": 0.0219,
      "zones": {
       "back": 0.4,
       "chest": 0.6
      }
     },
     {
-     "definition": 0.0146,
+     "definition": 0.0266,
      "dir": [
       0.9806,
       0.1961,
       0.0
      ],
      "form": null,
-     "held": 0.0027,
+     "held": 0.0067,
      "key": "right_arm",
-     "melt_order": 6,
+     "melt_order": 5,
      "part": "right_arm",
      "prominence": 1.0,
      "push_affinity": 0.5,
-     "resolve": 0.1508,
-     "sharpness": 0.0121,
+     "resolve": 0.1528,
+     "sharpness": 0.0219,
      "zones": {
       "right_arm": 1
      }
     },
     {
-     "definition": 0.0146,
+     "definition": 0.0266,
      "dir": [
       -0.9806,
       0.1961,
       0.0
      ],
      "form": null,
-     "held": 0.0027,
+     "held": 0.0067,
      "key": "left_arm",
      "melt_order": 3,
      "part": "left_arm",
      "prominence": 1.0,
      "push_affinity": 0.5,
-     "resolve": 0.1508,
-     "sharpness": 0.0121,
+     "resolve": 0.1528,
+     "sharpness": 0.0219,
      "zones": {
       "left_arm": 1
      }
     },
     {
-     "definition": 0.0146,
+     "definition": 0.0266,
      "dir": [
       0.0,
       1.0,
       0.0
      ],
      "form": null,
-     "held": 0.0027,
+     "held": 0.0067,
      "key": "hands",
      "melt_order": 2,
      "part": "hands",
      "prominence": 1.0,
      "push_affinity": 1.0,
-     "resolve": 0.1508,
-     "sharpness": 0.0121,
+     "resolve": 0.1528,
+     "sharpness": 0.0219,
      "zones": {
       "left_arm": 0.5,
       "right_arm": 0.5
      }
     },
     {
-     "definition": 0.0146,
+     "definition": 0.0266,
      "dir": [
       0.0,
       -0.0995,
       0.995
      ],
      "form": null,
-     "held": 0.0027,
+     "held": 0.0067,
      "key": "belly",
      "melt_order": 1,
      "part": "belly",
      "prominence": 1.0,
      "push_affinity": 0.2,
-     "resolve": 0.1508,
-     "sharpness": 0.0121,
+     "resolve": 0.1528,
+     "sharpness": 0.0219,
      "zones": {
       "belly": 1
      }
     },
     {
-     "definition": 0.0146,
+     "definition": 0.0266,
      "dir": [
       0.0,
       -0.3624,
       0.932
      ],
      "form": null,
-     "held": 0.0027,
+     "held": 0.0067,
      "key": "loins",
-     "melt_order": 5,
+     "melt_order": 4,
      "part": "loins",
      "prominence": 1.0,
      "push_affinity": 0.1,
-     "resolve": 0.1508,
-     "sharpness": 0.0121,
+     "resolve": 0.1528,
+     "sharpness": 0.0219,
      "zones": {
       "loins": 1
      }
     },
     {
-     "definition": 0.0146,
+     "definition": 0.0266,
      "dir": [
       0.4258,
       -0.9048,
       0.0
      ],
      "form": null,
-     "held": 0.0027,
+     "held": 0.0067,
      "key": "right_leg",
-     "melt_order": 7,
+     "melt_order": 6,
      "part": "right_leg",
      "prominence": 1.0,
      "push_affinity": 0.35,
-     "resolve": 0.1508,
-     "sharpness": 0.0121,
+     "resolve": 0.1528,
+     "sharpness": 0.0219,
      "zones": {
       "right_leg": 1
      }
     },
     {
-     "definition": 0.0146,
+     "definition": 0.2177,
      "dir": [
       -0.4258,
       -0.9048,
       0.0
      ],
      "form": null,
-     "held": 0.0027,
+     "held": 0.1564,
      "key": "left_leg",
-     "melt_order": 4,
+     "melt_order": 12,
      "part": "left_leg",
      "prominence": 1.0,
      "push_affinity": 0.35,
-     "resolve": 0.1508,
-     "sharpness": 0.0121,
+     "resolve": 0.3046,
+     "sharpness": 0.1796,
      "zones": {
       "left_leg": 1
      }
     },
     {
-     "definition": 0.0302,
+     "definition": 0.0932,
      "dir": [
       0.0,
       -1.0,
       0.0
      ],
      "form": null,
-     "held": 0.0081,
+     "held": 0.0438,
      "key": "feet",
-     "melt_order": 10,
+     "melt_order": 9,
      "part": "feet",
      "prominence": 1.0,
      "push_affinity": 0.3,
-     "resolve": 0.1536,
-     "sharpness": 0.025,
+     "resolve": 0.1819,
+     "sharpness": 0.0769,
      "zones": {
       "feet": 1
      }
     },
     {
-     "definition": 0.0088,
+     "definition": 0.0159,
      "dir": [
       0.0,
       -0.0995,
       0.995
      ],
      "form": "prima_materia",
-     "held": 0.0013,
+     "held": 0.0031,
      "key": "seed_core@prima_materia",
      "melt_order": 0,
      "part": "seed_core",
      "prominence": 1.0,
      "push_affinity": 0.2,
-     "resolve": 0.1503,
-     "sharpness": 0.0072,
+     "resolve": 0.151,
+     "sharpness": 0.0132,
      "zones": {
       "belly": 1
      }
@@ -2116,7 +2116,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.014628
+   "value": 0.026576
   },
   "clarity.zone.belly": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2124,7 +2124,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.014628
+   "value": 0.026576
   },
   "clarity.zone.chest": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2132,7 +2132,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.014628
+   "value": 0.026576
   },
   "clarity.zone.crown": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2140,7 +2140,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.040629
+   "value": 0.073813
   },
   "clarity.zone.envelope": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2148,7 +2148,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.030243
+   "value": 0.054945
   },
   "clarity.zone.face": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2156,7 +2156,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.030243
+   "value": 0.13141
   },
   "clarity.zone.feet": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2164,7 +2164,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.030243
+   "value": 0.093178
   },
   "clarity.zone.head_left": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2172,7 +2172,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.014628
+   "value": 0.026576
   },
   "clarity.zone.head_right": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2180,7 +2180,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.205792
+   "value": 0.21774
   },
   "clarity.zone.left_arm": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2188,7 +2188,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.014628
+   "value": 0.026576
   },
   "clarity.zone.left_leg": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2196,7 +2196,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.014628
+   "value": 0.21774
   },
   "clarity.zone.loins": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2204,7 +2204,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.014628
+   "value": 0.026576
   },
   "clarity.zone.right_arm": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2212,7 +2212,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.014628
+   "value": 0.026576
   },
   "clarity.zone.right_leg": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2220,7 +2220,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.014628
+   "value": 0.026576
   },
   "clarity.zone.tail": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2228,7 +2228,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.025013
+   "value": 0.045444
   },
   "clarity.zone.throat": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2236,7 +2236,7 @@
    "map": "modules/visualizer/maps/clarity.json",
    "rule": 10,
    "status": "proposed",
-   "value": 0.057508
+   "value": 0.069456
   },
   "clarity.zone_matrix": {
    "basis": "Owner: each intake module corresponds esoterically to body zones, and every module has at least a minor share in every zone. Zones and owners from the sefirot on Adam Kadmon and Patach Eliyahu, the module stations of docs/audit/tree-of-life.md, and the Jyotish kalapurusha (tables.body).",
@@ -2872,44 +2872,38 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.moon_sign_uncertain",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "clarity.gate.anima_animus"
@@ -4788,58 +4782,50 @@
     {
      "key": "babylonian.sun_sign",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.moon_sign",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.moon_sign_uncertain",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -4895,16 +4881,14 @@
     {
      "key": "babylonian.ayanamsa_deg",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -4934,72 +4918,62 @@
     {
      "key": "babylonian.frame.known",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.frame.ramc",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.frame.obliquity",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.frame.lat",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.ayanamsa_deg",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5013,72 +4987,62 @@
     {
      "key": "babylonian.frame.known",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.frame.ramc",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.frame.obliquity",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.frame.lat",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.ayanamsa_deg",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5092,16 +5056,14 @@
     {
      "key": "babylonian.frame.known",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5115,72 +5077,62 @@
     {
      "key": "babylonian.frame.known",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.frame.ramc",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.frame.obliquity",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.frame.lat",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.ayanamsa_deg",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5194,16 +5146,14 @@
     {
      "key": "babylonian.frame.known",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5225,16 +5175,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5248,16 +5196,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5271,16 +5217,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5294,16 +5238,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5317,16 +5259,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5340,16 +5280,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5363,16 +5301,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5386,16 +5322,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5409,16 +5343,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5432,16 +5364,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5459,16 +5389,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5482,16 +5410,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5505,16 +5431,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5528,16 +5452,14 @@
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5551,16 +5473,14 @@
     {
      "key": "babylonian.visibility.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5574,16 +5494,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5597,16 +5515,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5620,16 +5536,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5643,16 +5557,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5666,16 +5578,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5689,16 +5599,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5712,16 +5620,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5735,16 +5641,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5758,16 +5662,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5781,16 +5683,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5808,16 +5708,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5831,16 +5729,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5854,16 +5750,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5877,16 +5771,14 @@
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5900,16 +5792,14 @@
     {
      "key": "babylonian.visibility.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5923,16 +5813,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5946,16 +5834,14 @@
     {
      "key": "babylonian.visibility.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5969,16 +5855,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -5992,16 +5876,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6015,16 +5897,14 @@
     {
      "key": "babylonian.visibility.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6038,16 +5918,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6061,16 +5939,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6084,16 +5960,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6107,16 +5981,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6130,16 +6002,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6157,16 +6027,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6180,16 +6048,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6203,16 +6069,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6226,16 +6090,14 @@
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6249,16 +6111,14 @@
     {
      "key": "babylonian.visibility.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6272,16 +6132,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6295,16 +6153,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6318,16 +6174,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6341,16 +6195,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6364,16 +6216,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6387,16 +6237,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6410,16 +6258,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6433,16 +6279,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6456,16 +6300,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6479,16 +6321,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6506,16 +6346,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6529,16 +6367,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6552,16 +6388,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6575,16 +6409,14 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6598,16 +6430,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6621,16 +6451,14 @@
     {
      "key": "babylonian.visibility.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6644,16 +6472,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6667,16 +6493,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6690,16 +6514,14 @@
     {
      "key": "babylonian.visibility.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6713,16 +6535,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6736,16 +6556,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6759,16 +6577,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6782,16 +6598,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6805,16 +6619,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6832,16 +6644,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6855,16 +6665,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6878,16 +6686,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6901,16 +6707,14 @@
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6924,16 +6728,14 @@
     {
      "key": "babylonian.visibility.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6955,16 +6757,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -6978,16 +6778,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7001,16 +6799,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7024,16 +6820,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7047,16 +6841,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7070,16 +6862,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7093,16 +6883,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7116,16 +6904,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7139,16 +6925,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7166,16 +6950,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7189,16 +6971,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7212,16 +6992,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7235,16 +7013,14 @@
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7258,16 +7034,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7281,16 +7055,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7304,16 +7076,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7327,16 +7097,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7350,16 +7118,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7373,16 +7139,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7396,16 +7160,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7419,16 +7181,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7442,16 +7202,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7465,16 +7223,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7492,16 +7248,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7515,16 +7269,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7538,16 +7290,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7561,16 +7311,14 @@
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7584,16 +7332,14 @@
     {
      "key": "babylonian.visibility.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7651,100 +7397,86 @@
     {
      "key": "babylonian.positions.Moon",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Sun",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Jupiter",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Venus",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Mercury",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Saturn",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     },
     {
      "key": "babylonian.positions.Mars",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7758,16 +7490,14 @@
     {
      "key": "babylonian.moon.illuminated",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7781,16 +7511,14 @@
     {
      "key": "babylonian.moon.waxing",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -7879,16 +7607,14 @@
     {
      "key": "babylonian.reading_utc",
      "letters": [
-      "Chet",
-      "Resh",
+      "Qof",
       "Tav"
      ],
      "route": [
-      14,
-      9,
+      22,
       10
      ],
-     "station": "chokhmah"
+     "station": "hod"
     }
    ],
    "map": "modules/visualizer/maps/skybox.json",
@@ -9162,7 +8888,7 @@
   "vessel": null
  },
  "maps": {
-  "modules/visualizer/maps/clarity.json": "27450d97b3afa83518e7c4d06127b22e54cbd70f716d67387216ac5a867b3f8f",
+  "modules/visualizer/maps/clarity.json": "03e284362758c4c8e19f5202fb6f010337ec56acaf15cbd7e5a2c972ee8718d9",
   "modules/visualizer/maps/familiar.json": "56993eb97386b4a4f7ed28dfbfc8fdd0f29918d35c03719ceb6763800d4fd57d",
   "modules/visualizer/maps/forms.json": "3849accb8f39d832b2d10dfb50de4bdec69219c93933cac3f2471ea90e40c5f2",
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",

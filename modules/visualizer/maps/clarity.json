@@ -1362,7 +1362,7 @@
       ],
       "weight_of": "jyotish",
       "status": "proposed",
-      "basis": "implementation_plan.md D7: the Babylonian reading complements the Jyotish one rather than replacing it, and both read the same birth. The owner's ruling: complement, higher fidelity. The birth chart's fidelity is the complementary combination 1 - (1 - f_j)(1 - f_b): with one reading it is that reading's fidelity, with both it is higher than either. The birth-chart (Chokhmah) weight of importance_weights.jyotish multiplies it in clarity.total; in Da'at's consistency sum the two readings split that weight in proportion to their fidelity."
+      "basis": "implementation_plan.md D7: the Babylonian reading complements the Jyotish one rather than replacing it, and both read the same birth. The owner's ruling: complement, higher fidelity. The birth chart's fidelity is the complementary combination 1 - (1 - f_j)(1 - f_b): with one reading it is that reading's fidelity, with both it is higher than either. The birth-chart weight of importance_weights.jyotish multiplies it in clarity.total; in Da'at's consistency sum the two readings split that weight in proportion to their fidelity."
     },
     "ingredient_weights": {
       "retakes": 0.3,
@@ -1838,6 +1838,9 @@
       "row_stand_in": {
         "jyotish": [
           "babylonian"
+        ],
+        "journal": [
+          "babylonian"
         ]
       },
       "zone_defs": {
@@ -1865,7 +1868,7 @@
             "jyotish": 1.0
           },
           "status": "sourced",
-          "basis": "Chokhmah, right brain on the Adam Kadmon figure (access recall); Chokhmah = Jyotish in the audit."
+          "basis": "Chokhmah, right brain on the Adam Kadmon figure (access recall); Chokhmah = Jyotish in the audit. The Babylonian reading still stands in for the Jyotish row, as the backup chart (row_stand_in; tree-council-4, TC4-10 as corrected)."
         },
         "head_left": {
           "dir": [
@@ -2013,7 +2016,7 @@
             "journal": 1.0
           },
           "status": "sourced",
-          "basis": "Hod, left thigh (Patach Eliyahu; access recall); Hod = journal and chat intake."
+          "basis": "Hod, left thigh (Patach Eliyahu; access recall); Hod = journal and chat intake. The Babylonian reading stands in for the journal row (row_stand_in; tree-council-4, TC4-10)."
         },
         "tail": {
           "dir": [

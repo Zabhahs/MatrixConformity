@@ -908,11 +908,11 @@
     }).join("") + "</div>";
   }
   function tree() {
-    // stations as proposed in docs/audit/tree-of-life.md section 3.1 (as found); Hod also takes journal intake (section 4 proposal)
+    // stations as proposed in docs/audit/tree-of-life.md section 3.1 (as found); Hod also takes journal intake (section 4 proposal); Hod also holds the Babylonian reading (tree-council-4)
     var N = [
       ["Keter", 50, 6, "Inputs", null], ["Chokhmah", 82, 17, "Jyotish", "jyotish"], ["Binah", 18, 17, "PAS", "pas"],
       ["Chesed", 82, 40, "QCAE", "qcae"], ["Gevurah", 18, 40, "RAADS-R", "raadsr"], ["Tiferet", 50, 51, "Borderline", "borderline"],
-      ["Netzach", 82, 67, "SOI-R", "soir"], ["Hod", 18, 67, "Chat + journal", "journal"], ["Yesod", 50, 79, "Anima / Animus", "anima_animus"], ["Malkhut", 50, 94, "Profile, soul, write-up", null]
+      ["Netzach", 82, 67, "SOI-R", "soir"], ["Hod", 18, 67, "Babylonian sky; chat + journal", "journal"], ["Yesod", 50, 79, "Anima / Animus", "anima_animus"], ["Malkhut", 50, 94, "Profile, soul, write-up", null]
     ];
     var E = [[0, 1], [0, 2], [0, 5], [1, 2], [1, 3], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5], [3, 6], [4, 5], [4, 7], [5, 6], [5, 7], [5, 8], [6, 7], [6, 8], [6, 9], [7, 8], [7, 9], [8, 9]];
     var svg = '<svg viewBox="0 0 100 100" style="width:100%;max-height:640px" role="img" aria-label="Modules arranged on the Tree of Life with their clarity">' +

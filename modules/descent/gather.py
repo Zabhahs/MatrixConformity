@@ -27,8 +27,9 @@ MEASURE_FIELDS = ("aggregation", "form", "polarity_range", "polarity_feminine_hi
                   "model", "codebook_version", "lexicon_version", "coverage", "input_level")
 # Every reading is a key (docs/VISION.md, fifteenth statement): nothing of a take's `extra` passes the gather.
 # A take stored before its readings were keys is read forward by descent.legacy.lift, at read time.
-# The Babylonian and Jyotish readings complement each other: both namespaces relay whenever both
-# are stored (implementation_plan.md D7); where only one reading can be shown, the outputs pick the
+# The Babylonian and Jyotish readings complement each other: both namespaces are gathered whenever
+# both are stored (jyotish.* by the relay, babylonian.* with the lower stations)
+# (implementation_plan.md D7); where only one reading can be shown, the outputs pick the
 # one with the higher fidelity (modules/visualizer/resolver/fidelity.py).
 # Stations below Tiferet whose namespaces the gather adds itself (resolution section 2.3, step 3).
 LOWER = ("netzach", "hod", "yesod")
@@ -374,7 +375,7 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
             continue
         keys[k] = g
     notes = list(view["notes"])
-    # 3. lower stations: soir (Tzadi), intake and journal (Qof), anima_animus (at Yesod)
+    # 3. lower stations: soir (Tzadi), babylonian, intake and journal (Qof), anima_animus (at Yesod)
     for mod, b in view["blocks"].items():
         oid = (b["observation"] or {}).get("observation_id")
         for k, v in b["values"].items():

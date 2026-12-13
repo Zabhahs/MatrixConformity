@@ -329,18 +329,18 @@ def full_with_babylonian():
 
 
 class Babylonian(unittest.TestCase):
-    """The Babylonian reading (babylonian.*, Chokhmah), gathered beside a Jyotish reading (D7: complement)."""
+    """The Babylonian reading (babylonian.*, Hod), gathered beside a Jyotish reading (D7: complement)."""
 
     def test_relayed_with_its_route_and_extra(self):
         g = descend(load(BABYLONIAN_ONLY))
         self.assertEqual(g.get("babylonian.sun_sign"), "Pabilsag")
         self.assertTrue(g.get("babylonian.moon_sign_uncertain"))
-        self.assertEqual(g.route("babylonian.moon_sign"), (14, 9, 10))
-        self.assertEqual(g.keys["babylonian.moon_sign"].station, "chokhmah")
+        self.assertEqual(g.route("babylonian.moon_sign"), (22, 10))
+        self.assertEqual(g.keys["babylonian.moon_sign"].station, "hod")
         self.assertIsNone(g.get("babylonian.extra.zodiac.sid_mode"))  # provenance: not gathered
         self.assertEqual(g.get("babylonian.frame.known"), "date")
         self.assertEqual(g.get("babylonian.positions.Moon")["signs"], ["GoatFish", "GreatOne"])
-        self.assertEqual(g.route("babylonian.frame.known"), (14, 9, 10))
+        self.assertEqual(g.route("babylonian.frame.known"), (22, 10))
         self.assertEqual(g.measure["babylonian"]["input_level"], "date")
         self.assertEqual(g.provenance().of("babylonian")["confidence"], 0.4)
         self.assertEqual(g.unresolved, [])
@@ -356,7 +356,7 @@ class Babylonian(unittest.TestCase):
         self.assertEqual(g.get("babylonian.sun_sign"), "Pabilsag")
         self.assertTrue(g.has("babylonian.*"))
         self.assertTrue(g.has("babylonian.frame.*"))
-        self.assertEqual(g.keys["babylonian.moon_sign"].station, "chokhmah")
+        self.assertEqual(g.keys["babylonian.moon_sign"].station, "hod")
         self.assertIn("babylonian", g.measure)
         self.assertIn("babylonian", g.provenance().namespaces())
         self.assertFalse(any("supersed" in n for n in g.notes))
