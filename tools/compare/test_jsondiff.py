@@ -46,6 +46,12 @@ class Rules(unittest.TestCase):
         self.assertEqual(J.compare_output(out({}), out({"readings": {"k": 1}}), r)[0], [])
         self.assertEqual(len(J.compare_output(out({"readings": 1}), out({}), r)[0]), 1)
 
+    def test_changed_only_from_the_old_value_to_the_new(self):
+        r = [{"name": "format 2", "kind": "changed", "paths": ["body/format"], "old": "x/1", "new": "x/2"}]
+        self.assertEqual(J.compare_output(out({"body": {"format": "x/1"}}), out({"body": {"format": "x/2"}}), r)[0], [])
+        self.assertEqual(len(J.compare_output(out({"body": {"format": "x/1"}}), out({"body": {"format": "x/3"}}), r)[0]), 1)
+        self.assertEqual(len(J.compare_output(out({"body": {"format": "x/1"}}), out({"body": {}}), r)[0]), 1)
+
     def test_moved_needs_the_same_value(self):
         r = [{"name": "to readings", "kind": "moved", "from": "modules/*/values/*", "to": "readings/{1}"}]
         old = {"modules": {"qcae": {"values": {"qcae.cognitive": 40}}}}

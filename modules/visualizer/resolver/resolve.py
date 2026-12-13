@@ -149,7 +149,9 @@ def gather(snapshot, as_of=None, maps=None, lexicon=None, tree=None):
     """The one gather every output reads (the scene, the insights, the write-up): letters -> Da'at ->
     descend(), carrying Da'at's clarity.* (fidelity per module, gates) and symbol.active."""
     p = daat_phase(snapshot, as_of, maps, lexicon)
-    return descend(snapshot, tree=tree or load_tree(), lexicon=lexicon, as_of=as_of, daat=p["flat"],
+    # one opening per descent (docs/design/essence.md section 2.2): the view daat_phase() opened is the one
+    # the relay and the gather read
+    return descend(p["view"], tree=tree or load_tree(), lexicon=lexicon, as_of=as_of, daat=p["flat"],
                    bind=lambda v, l: p["active"])
 
 
@@ -175,7 +177,8 @@ def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, 
     active, bind_unresolved, daat, pre, flat = p["active"], p["bind_unresolved"], p["daat"], p["pre"], p["flat"]
 
     # 3. relay and gather
-    g = mclog.call("resolver.descend", descend, snapshot, tree=tree, lexicon=lexicon, as_of=as_of, daat=flat, bind=lambda v, l: active)
+    g = mclog.call("resolver.descend", descend, p["view"], tree=tree, lexicon=lexicon, as_of=as_of, daat=flat,
+                   bind=lambda v, l: active)
 
     # 4. the passes
     ctx = engine.Context(g, maps, previous=previous_scene or {}, daat=daat, lexicon=lexicon)

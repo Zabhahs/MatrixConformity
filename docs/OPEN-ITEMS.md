@@ -1,9 +1,9 @@
 # Open items: everything that waited for you
 
 This is every point that waited for you, as you asked: "when done package all items i did not respond to in a human-readable and contextual document with updated workflow." (20), and "Ask the questions and auto resolve open points in line with my sensibilities" (21).
-There are 129 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged.
+There are 133 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Four of them (X10 to X13) came up while the storage change was being built.
 27 points are asked below, in 23 questions; the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
-102 are resolved: 14 settled outright by your own words, and 88 resolved in line with them.
+106 are resolved: 14 settled outright by your own words, and 92 resolved in line with them.
 Any resolution is undone by a word from you; each one says how.
 
 - **Still to come: the updated workflow** (the last part). It is added when the changes now being built have landed. It is meant to set out the order of work from there: what is built next, and which steps wait on which of your answers.
@@ -372,6 +372,30 @@ Where Hod is still empty: for a person who gives no birth date and uploads nothi
 Your words: "find something else to occupy hod if there are no journal entries." "the tree must be balanced" "what sphere is doubled up on modules? hod cannot be empty" (21).
 What changes: the Babylonian reading's station and route (Hod; Qof, Tav). Hod's part of the figure lights from it when there is no journal. No reading's value, no insight text and no write-up text changes.
 Undo: say "Babylonian back to Chokhmah". To put the AACS at Hod instead, say so.
+
+**X10. May the export file change as the storage design planned?**
+Decided: yes. The export moves to format 2. Each take carries its answers; each earlier take keeps its own side notes; the readings worked out from the answers sit in a block of their own; a chart take points to the birth record it was computed from; each take names the version of the reading functions it was scored under. Da'at's take no longer carries a second copy of the answers.
+Why it came up: the storage design planned these changes in one section and left them off its list of allowed differences in another. The builders followed the plan and reported the gap.
+Your words: "yes do this but make sure the old build is recoverable on other branch for testing" (20).
+What changes: the design's list of allowed differences names them. Nothing on screen changes.
+Undo: say "export stays format 1".
+
+**X11. How does a take record answers carried over from an earlier session?**
+Decided: as built. When a session lacks a group of answers and an earlier session has it, the new take names the earlier take it reads them from, and records which of those questions this session showed and left unanswered. The design had the rule run again at every opening; the build runs it once, at the finish, so the score and every later reading use the same answers.
+Your words: "yes do this" (20), on each sphere storing only its answers.
+What changes: the design's rule is rewritten to say what is built. No answer is copied.
+Undo: say "run the carry-over rule at every opening".
+
+**X12. Sessions finished before this change: where are their answers read from?**
+Decided: from where they were written. Old sessions are never rewritten, so for them alone the exam runner's own record is still read. Every session from now on is read from the profile only.
+Your words: "make sure the old build is recoverable on other branch for testing" (20).
+What changes: the build plan says so. Nothing on screen changes.
+Undo: say "copy old sessions into the profile".
+
+**X13. The Babylonian omens: stored, or worked out each time?**
+Decided: stored. The omen list needs the dates the planets first rise, the Moon's speed in latitude and the watch of the night. The chart program reads these from the star tables and a take does not keep them. By the council's own test, a value the chart program makes from more than is stored is part of what the sphere stores.
+What changes: the registry marks the omens as stored. Nothing on screen changes.
+Undo: say "keep the omen inputs and work the omens out".
 
 ### The polar axes and the explorer
 

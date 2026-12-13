@@ -96,10 +96,13 @@ def _later(a, b):
 
 
 class Runner:
-    def __init__(self, db, decisions=None, profile_values=None):
+    def __init__(self, db, decisions=None, profile_values=None, session_record=None):
         self.db = db
         self.decisions = decisions
         self.profile_values = profile_values or (lambda account_id: {})  # for `fills` and `prefill`
+        # the session's consistency check as Da'at's session record in the profile (the app's
+        # _session_record); without a profile, the session's own stored copy
+        self.session_record = session_record or (lambda account_id, row: loads(row["consistency"]))
 
     # ---- sessions ----------------------------------------------------------------------------
     def create(self, account_id, exams):
@@ -224,7 +227,7 @@ class Runner:
                 "progress": progress,
                 "plan": loads(row["plan"]), "created_at": row["created_at"], "finished_at": row["finished_at"],
                 "updated_at": row["updated_at"] or row["created_at"], "cursor": loads(row["cursor"]),
-                "follow_ups": self.follow_ups(row)}
+                "follow_ups": self.follow_ups(row, account_id)}
 
     def open_sessions(self, account_id, status="open"):
         """The account's sessions with this status (None: all), newest `updated_at` first."""
@@ -294,8 +297,10 @@ class Runner:
             self.db.conn.execute("UPDATE exam_session SET cursor = ?, cursor_at = ? WHERE id = ?",
                                  (dumps({"exam": exam, "item": item}), at, sid))
 
-    def follow_ups(self, row):
-        c = loads(row["consistency"])
+    def follow_ups(self, row, account_id=None):
+        """The divergences of the session's consistency check that have a prompt ready, read from Da'at's
+        session record of the session (session_record)."""
+        c = self.session_record(account_id, row) if row["status"] == "scored" else None
         if not c:
             return []
         out = []
@@ -541,14 +546,20 @@ class Runner:
                                                             "via": "profile:" + pf["key"], "at": row["finished_at"]}
         return out
 
-    def earlier_answers(self, account_id, sid, groups, before=None):
+    def earlier_answers(self, account_id, sid, groups, before=None, profile=None):
         """Answers of the account's earlier finished sessions that a scorer of this session reads when the
         session lacks them. groups: [(exam, prefixes)]; for each group, the visible answered (not skipped)
         `exam` items whose ids start with one of `prefixes` (a tuple), from the most recently finished
         session (status scored, finished up to `before`, an ISO time) whose set is complete: every such
         item on that session's path answered. When no finished session has a complete set, the most
         recent one with any answer of the group. Open, abandoned and unfinished sessions are never read,
-        and a newer partial set does not hide a complete older one. -> {exam: {item: {answer}}}"""
+        and a newer partial set does not hide a complete older one.
+        profile: (session row, exam, prefixes) -> (answers {item: {answer}}, complete, observation id) as the
+        profile keeps that session's answers of the group, or None when the profile does not keep them (a session
+        finished before answers were stored there, docs/design/essence.md section 6): the profile is read first,
+        and this store's copy only for such a session (as for Da'at's records, C20).
+        -> {exam: {item: {answer}}, "_sources": {"<exam>:<prefixes>": the observation the group came from, None
+        when it came from this store's copy}}"""
         rows = [r for r in self.db.q("SELECT * FROM exam_session WHERE account_id = ? AND id <> ? AND status = 'scored'",
                                      (account_id, sid))
                 if r["finished_at"] and (before is None or r["finished_at"] <= before)]
@@ -561,25 +572,34 @@ class Runner:
                 seen[row["id"]] = ({(q["exam"], q["item"]) for q in self._path(account_id, row, ans)},
                                    self.visible_answers(account_id, row, ans))
             return seen[row["id"]]
-        out = {}
+        out, sources = {}, {}
         for exam, prefixes in groups:
             fallback = None
             for row in rows:
                 if exam not in loads(row["exams"]):
                     continue
-                path, vis = of(row)
-                want = {i for e, i in path if e == exam and i.startswith(prefixes)}
-                got = {i: {"answer": a["answer"]} for (e, i), a in vis.items()
-                       if e == exam and i.startswith(prefixes) and not a["skipped"]}
+                kept = profile(row, exam, prefixes) if profile is not None else None
+                if kept is not None:
+                    got, complete, src = kept
+                else:
+                    path, vis = of(row)
+                    want = {i for e, i in path if e == exam and i.startswith(prefixes)}
+                    got = {i: {"answer": a["answer"]} for (e, i), a in vis.items()
+                           if e == exam and i.startswith(prefixes) and not a["skipped"]}
+                    complete, src = want <= set(got), None
                 if not got:
                     continue
-                if want <= set(got):
+                if complete:
                     out.setdefault(exam, {}).update(got)
+                    sources["%s:%s" % (exam, ",".join(prefixes))] = src
                     break
-                fallback = fallback or got
+                fallback = fallback or (got, src)
             else:
                 if fallback:
-                    out.setdefault(exam, {}).update(fallback)
+                    out.setdefault(exam, {}).update(fallback[0])
+                    sources["%s:%s" % (exam, ",".join(prefixes))] = fallback[1]
+        if sources and profile is not None:
+            out["_sources"] = sources
         return out
 
     def consistency_responses(self, account_id, sid):

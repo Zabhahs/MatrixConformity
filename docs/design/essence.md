@@ -425,6 +425,12 @@ sub-period layout for dates outside the stored lists). `jyotish.saturn.sade_sati
 from the stored transits by the engine's own rule (phases joined, gaps under 400 days closed,
 `jyotish.py`); old takes that hold only the cycles keep them.
 
+**The Babylonian omens (2026-12-13, decided by delegation, X13 of `docs/OPEN-ITEMS.md`).**
+`babylonian.omens` is essence by the test of (b). The omen rules (`babylonian/reading.py` `select`)
+read the heliacal events' Julian dates, the Moon's latitude speed at the reading and at the window's
+ends, and the watch; these need the ephemeris and a take does not keep them. The key is held stored;
+group 2 marks it so in the registry, and section 4.2 and Appendix A follow.
+
 **The birth data the engine ran on (corrected, C3).** The council first registered the birth instant and
 latitude as Chokhmah bookkeeping. That is a copy of Keter's birth data, which the data-chain review lists
 as a duplicate, and it is the pattern TC3-11 rejects for answers. Instead each chart take stores a
@@ -825,6 +831,12 @@ lose today's mean over raters. So the rule is today's, read from the profile ins
    complete, from the latest with any answer of the group. That is `runner.earlier_answers`'s rule
    ("a newer partial set does not hide a complete older one"). Each stored answer set therefore also
    records which items of each group were shown.
+   **As built (2026-12-13, decided by delegation, X11 of `docs/OPEN-ITEMS.md`).** The rule runs once,
+   at the finish. The take then names the earlier observation the group is read from (observation field
+   `carried_over`), and the session's observations record the carry-over items it showed and left
+   unanswered (`unanswered`). The scorer and every later opening read the same answers; no answer is
+   copied. A group carried from a session finished before step 0b has `carried_over.from` null, and its
+   readings stand as stored (X12).
 5. **Observers** are the role-`responses` observations with `rater` = observer linked to the current
    take's session (field `session`), each kept apart; `anima_animus.polarity.observer` is their mean, as
    `anima_animus/scoring.py` `polarity` computes it today ("mean over observers").
@@ -1132,6 +1144,13 @@ Markdown, HTML) and every scene parameter, for the same answers, birth data and 
 **Allowed differences, listed before any run:** snapshot ids and times; in the gather's key set and in
 the export, the 10 removed keys of section 6 and the moving of readings from `values` to `readings`;
 the `jyotish.dasha` feed record in a Borderline side block written at M2 (C25).
+
+**Added to the list (2026-12-13, decided by delegation, X10 and X11 of `docs/OPEN-ITEMS.md`).** Section 9
+plans these export changes and the first list did not name them: the export's format 2 and the
+snapshot's `schema_version` 2; `answers` and `answer_sets` on every take; each earlier take's `extra`;
+the `readings` block; the chart takes' `birth_observation`; `readings_version` on each take; Da'at's
+take without `filled_responses`; and the observation fields `carried_over` and `unanswered`. Each is
+one entry of `tools/compare/allowed.json`, limited to the export.
 
 **How it is proven.** The old build is `claude/pre-reduction-build`. Each check runs on both builds
 with a fixed clock.
@@ -1501,6 +1520,10 @@ entering the combination as one record. Nothing old is rewritten.
   runner's copy no longer read (C20); answers, answer sets and `extra` in the export and the ingest; the
   query tool; the before-and-after harness of section 10, with the old build's outputs recorded. At the
   end of 0a every `work_out` still runs only to fill keys old takes lack, so outputs must not move.
+  **As built (2026-12-13, decided by delegation, X12 of `docs/OPEN-ITEMS.md`).** For a session finished
+  before steps 0a and 0b, `runner.earlier_answers` and the runner's copy of the check are still read:
+  section 6 keeps old data as written, and those answers exist nowhere else. Sessions finished from
+  step 0b on are read from the profile only, and an explanation no longer writes the runner's copy.
 - **Step 0b.** Every observation stores its answers: PAS (146) and its supplements on answer sets,
   Anima / Animus (62) with observers on answer sets, Borderline (64, PAI-BOR's 24 as given), RAADS-R's 80
   as answer rows, perspective under arousal on an answer set when QCAE was not taken; filled answers as

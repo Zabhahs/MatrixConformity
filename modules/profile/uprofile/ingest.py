@@ -51,6 +51,9 @@ BABYLONIAN_ITEMS = {"date": 1, "date_place": 2, "full": 3}
 # The first field's items are filed under the instrument, the others under "<instrument>:<field>".
 RESPONSE_MAPS = {"qcae": ("responses", "ptarousal_responses"), "soir": ("item_codes",), "aacs": ("responses",)}
 RESPONSES_MARK = "$responses"
+# A chart take's pointer to the subject.birth observation its engine ran on (an observation field; the take's
+# readings that need the birth latitude read it through this pointer, docs/design/essence.md section 1.4, C3).
+BIRTH_POINTER = "birth_observation"
 
 
 
@@ -178,8 +181,12 @@ class Ingestor:
         self.observation_ids = []
 
     # ---- core -------------------------------------------------------------------------------
-    def store(self, subject_uid, module, obs, values, role="take", extra=None, responses=None, synthetic=None):
-        """Store one observation with its values (and optional responses). Returns the observation id."""
+    def store(self, subject_uid, module, obs, values, role="take", extra=None, responses=None, synthetic=None,
+              answers=None, earlier=False):
+        """Store one observation with its values (and optional responses). answers: {instrument: {item: answer}}
+        (a snapshot's `answers`, schema_version 2): stored as response rows under their own instrument, except
+        those the side block's answer maps or `responses` already give. earlier: the take is a `history` entry,
+        which an export of format 1 gave with its values only. Returns the observation id."""
         if module not in self.reg.modules:
             raise IngestError("unknown module %r" % module)
         obs = dict(obs or {})
@@ -195,8 +202,13 @@ class Ingestor:
         instrument = obs.get("instrument") or module
         extra_rest, extra_resp = split_responses(module, instrument, extra_rest)
         resp_rows = list(_responses(responses))
+        given = {(inst, code) for inst, code, _ in extra_resp} | {(instrument, r[0]) for r in resp_rows}
+        ans_rows = [(inst, str(code)) + _num_txt(a) for inst, rows in sorted((answers or {}).items())
+                    if isinstance(rows, dict) for code, a in rows.items() if (inst, str(code)) not in given]
         subject_id = ensure_subject(self.conn, subject_uid, synthetic)
-        h = hashlib.sha256(_canon([subject_uid, module, role, obs, canon_values, extra, resp_rows]).encode()).hexdigest()
+        # answers the side block does not already give are part of the content (none: the hash is as before)
+        h = hashlib.sha256(_canon([subject_uid, module, role, obs, canon_values, extra, resp_rows]
+                                  + ([ans_rows] if ans_rows else [])).encode()).hexdigest()
         uid = obs.get("observation_id") or "h-" + h[:20]
         meta = {k: v for k, v in obs.items() if k not in OBS_COLUMNS}
         inst = ensure_instrument(self.conn, obs.get("instrument"), obs.get("instrument_version"))
@@ -205,7 +217,11 @@ class Ingestor:
                obs.get("items_total"), _canon_or_none(meta), _json_or_none(extra_rest), self.origin, h)
         old = self.conn.execute("SELECT id, content_hash FROM observation WHERE subject_id = ? AND uid = ?",
                                 (subject_id, uid)).fetchone()
-        if old and old["content_hash"] == h:
+        if old and (old["content_hash"] == h or (earlier and old["content_hash"] == hashlib.sha256(
+                _canon([subject_uid, module, role, obs, canon_values, None, []]).encode()).hexdigest())):
+            # An earlier take first read from an export of format 1 was stored from its values alone. The same
+            # take read again from a later export, now with its side block and answers, is the same observation:
+            # the stored row is kept as it is (nothing stored is rewritten).
             self.log.append(("unchanged", uid, module, role))
             self.observation_ids.append(old["id"])
             return old["id"]
@@ -226,6 +242,7 @@ class Ingestor:
                               "VALUES (?, ?, ?, ?, ?, ?)", [(oid,) + w for w in windows])
         rrows = [(oid, ensure_item(self.conn, instrument, code), num, txt, at) for code, num, txt, at in resp_rows]
         rrows += [(oid, ensure_item(self.conn, inst, code)) + _num_txt(a) + (None,) for inst, code, a in extra_resp]
+        rrows += [(oid, ensure_item(self.conn, inst, code), num, txt, None) for inst, code, num, txt in ans_rows]
         self.conn.executemany("INSERT INTO response (observation_id, item_id, num, txt, answered_at) VALUES (?, ?, ?, ?, ?)",
                               rrows)
         self.observation_ids.append(oid)
@@ -237,9 +254,10 @@ class Ingestor:
         ids = []
         if "observation" not in block and "values" not in block:  # open module carrying keys directly
             block = {"values": {k: v for k, v in block.items() if "." in k}}
-        for take in block.get("history") or []:
+        for take in block.get("history") or []:  # each earlier take with its own side block and answers
             ids.append(self.store(subject_uid, module, _with_time(take.get("observation"), default_time),
-                                  take.get("values"), synthetic=synthetic))
+                                  take.get("values"), extra=take.get("extra"), synthetic=synthetic,
+                                  answers=take.get("answers"), earlier=True))
         values = dict(block.get("values") or {})
         key_meta = block.get("key_meta") or {}
         own = {k: v for k, v in values.items() if k not in key_meta}
@@ -252,9 +270,20 @@ class Ingestor:
                 for e in entries:
                     if e.get("role") == "take":
                         own[k] = e.get("value")
-        ids.append(self.store(subject_uid, module, _with_time(obs, default_time), own,
-                              extra=block.get("extra"), responses=block.get("responses") or block.get("items"),
-                              synthetic=synthetic))
+        main_id = self.store(subject_uid, module, _with_time(obs, default_time), own,
+                             extra=block.get("extra"), responses=block.get("responses") or block.get("items"),
+                             synthetic=synthetic, answers=block.get("answers"))
+        ids.append(main_id)
+        main_uid = self.conn.execute("SELECT uid FROM observation WHERE id = ?", (main_id,)).fetchone()[0]
+        for n, aset in enumerate(block.get("answer_sets") or [], 1):  # the sphere's answer sets (role 'responses')
+            aobs = dict(aset.get("observation") or {})
+            if not aobs.get("take") and not aobs.get("session"):
+                # a set handed in with a take and linked to nothing else (a scorer's observers) belongs to that
+                # take (docs/design/essence.md section 5, rule 5)
+                aobs["take"] = main_uid
+                aobs.setdefault("observation_id", "%s-set-%d" % (main_uid, n))
+            ids.append(self.store(subject_uid, module, _with_time(aobs, default_time), {},
+                                  role="responses", synthetic=synthetic, answers=aset.get("answers")))
         for k, entries in superseded.items():
             for e in entries:
                 if e.get("role") == "key":
@@ -295,7 +324,10 @@ class Ingestor:
             raise IngestError("observation without a subject; pass --subject")
         return self.module_block(subject_uid, module, doc)
 
-    def jyotish(self, doc, subject_uid, observed_at=None, uncertainty_min=None, sources=None, version=None):
+    def jyotish(self, doc, subject_uid, observed_at=None, uncertainty_min=None, sources=None, version=None,
+                birth_observation=None):
+        """birth_observation: the id of the subject.birth observation the engine ran on, kept on the take as a
+        pointer (observation field BIRTH_POINTER; docs/design/essence.md section 1.4, C3)."""
         subject_uid = subject_uid or doc.get("name")
         cur = doc.get("current") or {}
         obs = {"instrument": "jyotish.py", "instrument_version": version, "observed_at": observed_at or now_iso(),
@@ -311,6 +343,8 @@ class Ingestor:
             obs["as_of"] = cur["as_of"]
         if doc.get("ayanamsa"):
             obs["ayanamsa"] = doc["ayanamsa"]
+        if birth_observation:
+            obs[BIRTH_POINTER] = birth_observation
         obs = {k: v for k, v in obs.items() if v is not None}
         # Every reading of the chart is a profile value (the engine's profile_keys: positions with their
         # ecliptic latitude, the frame, the period lists, Saturn's transits), also for an engine document
@@ -321,11 +355,12 @@ class Ingestor:
         extra = {k: v for k, v in doc.items() if k not in CONSUMED}
         return [self.store(subject_uid, "jyotish", obs, values, extra=extra)]
 
-    def babylonian(self, doc, subject_uid, observed_at=None, version=None):
+    def babylonian(self, doc, subject_uid, observed_at=None, version=None, birth_observation=None):
         """The Babylonian engine's chart JSON. Confidence and items_answered / items_total come from the
         engine's top-level observation object (by input level when it has none); the profile keys from
         its profile; every position becomes babylonian.positions.<Body>; the rest of the document,
-        positions included (lat, speed, signs, lon_range), is the module's extra."""
+        positions included (lat, speed, signs, lon_range), is the module's extra. birth_observation: as for
+        jyotish()."""
         subject_uid = subject_uid or doc.get("name")
         level = doc.get("input_level") or (doc.get("profile") or {}).get("babylonian.input_level")
         eo = dict(doc.get("observation") or {})
@@ -341,6 +376,8 @@ class Ingestor:
         for k, v in eo.items():  # other observation fields the engine supplies
             if k not in obs and k not in ("observation_id", "retake_count"):
                 obs[k] = v
+        if birth_observation:
+            obs[BIRTH_POINTER] = birth_observation
         obs = {k: v for k, v in obs.items() if v is not None}
         # Every reading of the sky is a profile value (the engine's profile_keys), also for an engine document
         # written before its profile block named them all; extra keeps the provenance (engine.CONSUMED).
@@ -377,7 +414,8 @@ class Ingestor:
                 "intake.chunks_total": m.get("chunks_total"), "intake.actors": m.get("actors")}
         if days:
             vals["intake.first_day"], vals["intake.last_day"] = days[0], days[-1]
-            vals["intake.span_days"] = (date.fromisoformat(days[-1]) - date.fromisoformat(days[0])).days + 1
+            from intake.readings import span_days_dates
+            vals["intake.span_days"] = span_days_dates(days[0], days[-1])
         vals = {k: v for k, v in vals.items() if v is not None}
         obs = {"instrument": "chat intake manifest", "observed_at": observed_at or (days[-1] if days else now_iso()),
                "rater": "computed", "source": "computed"}
@@ -531,9 +569,9 @@ def _dispatch(ing, doc, kind, subject, opts):
         ing.scorer(doc, subject, opts.get("module"))
     elif k == "jyotish":
         ing.jyotish(doc, subject, opts.get("observed_at"), opts.get("uncertainty_min"), opts.get("sources"),
-                    opts.get("version"))
+                    opts.get("version"), opts.get("birth_observation"))
     elif k == "babylonian":
-        ing.babylonian(doc, subject, opts.get("observed_at"), opts.get("version"))
+        ing.babylonian(doc, subject, opts.get("observed_at"), opts.get("version"), opts.get("birth_observation"))
     elif k == "journal":
         ing.journal(doc, subject, opts.get("writer"), opts.get("observed_at"))
     elif k == "intake":

@@ -1,0 +1,633 @@
+"""Every reading worked out at the passage equals what the scorer stored for the same take (docs/design/essence.md
+section 3.1, "Tests"; Build plan, step 0a). The battery (every exam, with birth data) is run through the app; each
+take's essence is then built as the change keeps it: its stored keys without the readings (registry `held`
+"passage" or "removed"), its side block, and its answers, filed as the profile registry's item list files them
+(modules/profile/uprofile/registry/items.json). Its home module's `readings.work_out` must return exactly the
+stored value of every reading the take holds. Run from server/: python -m unittest tests.test_passage"""
+import copy
+import json
+import os
+import unittest
+from unittest import mock
+
+from tests import helpers as H
+from tests.test_e2e import pick
+from tests.test_pipeline import ALL
+from examrunner.app import App
+
+from descent import as_of_view, passage
+
+REGISTRY = os.path.join(H.REPO, "modules", "profile", "uprofile", "registry")
+
+
+def _load(name):
+    with open(os.path.join(REGISTRY, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+AXES = _load("axes.json")
+HELD = {a["key"]: a["held"] for a in AXES["axes"]}
+# readings whose passages row says the function does not make them yet: the scorer keeps storing them
+NOT_MADE = {r["key"] for r in AXES["passages"] if r.get("not_made")}
+ITEMS = {(r["exam"], r["item"]): r for r in _load("items.json")["rows"] if r["kind"] in ("item", "observer")}
+# Answers each PAS take of a session is scored from (pipeline.score_pas: the PASQ take first, then the Wechsler
+# take, which the supplements are folded into).
+PAS_TAKE_OF = {"pasq": 0, "pasqb": 0, "pas_wechsler": -1, "pasqc": -1, "pasqbs": -1}
+
+
+def last_pick(q, n):
+    """Another deterministic answer: the options taken from the other end, numbers from the top."""
+    r = q["response"]
+    if r.get("options"):
+        return r["options"][-1 - (n * 3) % len(r["options"])]["value"]
+    if r["type"] in ("integer", "number", "unanchored"):
+        lo, hi = r.get("min", 0), r.get("max", 20)
+        return int(hi - (n * 5) % (hi - lo + 1))
+    return pick(q, n)
+
+
+class AppCase(unittest.TestCase):
+    """The app with a signed-in account, and the battery run through it."""
+
+    def setUp(self):
+        self.app = App(H.config(H.tempdir(self)), http=H.FakeHTTP())
+        self.addCleanup(self.app.db.close)
+        st, out = self.call("POST", "/api/auth/dev", {"subject": "passage"})
+        self.token = out["token"]
+
+    def call(self, method, path, body=None):
+        headers = {"Authorization": "Bearer " + self.token} if getattr(self, "token", None) else {}
+        raw = json.dumps(body).encode() if body is not None else b""
+        return self.app.dispatch(method, path, {}, headers, raw, "application/json")
+
+    def run_battery(self, answer, exams=ALL, birth=True, skip=None):
+        if birth:
+            st, b = self.call("PUT", "/api/me/birth", {"date": "1990-01-01", "time": "12:00",
+                                                       "time_uncertainty_min": 15, "place": {"query": "Seattle"}})
+            self.assertEqual(st, 200, b)
+        st, xs = self.call("POST", "/api/exam-sessions", {"exams": exams})
+        self.assertEqual(st, 201, xs)
+        sid = xs["session_id"]
+        st, nxt = self.call("GET", "/api/exam-sessions/%s/next" % sid)
+        n = 0
+        while not nxt["done"]:
+            q = nxt["question"]
+            body = {"exam": q["exam"], "item": q["item"], "answer": answer(q, n)}
+            if skip and skip(q, n):
+                body = {"exam": q["exam"], "item": q["item"], "skip": True}
+            elif q.get("part_b"):
+                body[q["part_b"].get("key", "before_16")] = q["part_b"]["options"][0]["value"]
+            st, nxt = self.call("POST", "/api/exam-sessions/%s/answers" % sid, body)
+            self.assertEqual(st, 200, nxt)
+            n += 1
+        st, fin = self.call("POST", "/api/exam-sessions/%s/finish" % sid)
+        self.assertEqual(st, 200, fin)
+        st, ex = self.call("GET", "/api/me/export")
+        self.assertEqual(st, 200)
+        return ex
+
+    @staticmethod
+    def answer_rows(ex, n=0):
+        """{module: {instrument: {code: answer}}} of a session's answers, filed by the item list; and the pole
+        each pasqbs dimension was worded from."""
+        out, poles = {}, {}
+        for a in ex["exam_sessions"][n]["answers"]:
+            row = ITEMS.get((a["exam"], a["item"]))
+            if row is None or not row["stored"] or a.get("skipped") or a.get("answer") is None:
+                continue
+            out.setdefault(row["module"], {}).setdefault(row["instrument"], {})[row["code"]] = a["answer"]
+            sh = a.get("shown") or {}
+            if row["instrument"] == "pasqbs" and sh.get("pole") and str(sh.get("by", "")).startswith("pas."):
+                poles.setdefault(sh["by"].split(".")[1], sh["pole"])
+        return out, poles
+
+    @staticmethod
+    def essence_keys(values):
+        return {k: v for k, v in values.items() if HELD.get(k) not in ("passage", "removed")}
+
+    def check(self, module, essence, stored, as_of=None):
+        got = passage.work_out(module, essence, as_of)
+        want = {k: v for k, v in stored.items() if HELD.get(k) == "passage" and v is not None and k not in NOT_MADE}
+        got = {k: v for k, v in got.items() if HELD.get(k) == "passage"}
+        self.assertEqual(got, want, module)
+        return got
+
+    def check_battery(self, answer, skip=None):
+        ex = self.run_battery(answer, skip=skip)
+        mods = ex["profile_loose"]["modules"]
+        rows, poles = self.answer_rows(ex)
+        checked = []
+        for module, block in sorted(mods.items()):
+            if passage.readings_module(module) is None:
+                continue
+            take = {"observation": block["observation"], "values": block["values"], "extra": block.get("extra") or {}}
+            if module == "pas":
+                takes = [{"observation": h["observation"], "values": h["values"]} for h in block.get("history") or []]
+                takes.append(take)
+                essences = [passage.essence_of("pas", t, values=self.essence_keys(t["values"])) for t in takes]
+                for inst, ans in rows.get("pas", {}).items():
+                    essences[PAS_TAKE_OF[inst]].answers[inst] = ans
+                essences[-1].extra["pasqbs_poles"] = poles
+                essences[-1].history = essences[:-1]
+                ess = essences[-1]
+            else:
+                ess = passage.essence_of(module, take, values=self.essence_keys(block["values"]))
+                for inst, ans in rows.get(module, {}).items():
+                    ess.answers.setdefault(inst, ans)
+            got = self.check(module, ess, block["values"], ex["profile_loose"]["as_of"])
+            checked.append((module, len(got)))
+        return dict(checked)
+
+
+
+class Battery(AppCase):
+    def test_every_reading_equals_the_stored_value(self):
+        checked = self.check_battery(pick)
+        for m in ("qcae", "raadsr", "soir", "aacs", "pas", "anima_animus", "borderline", "consistency", "jyotish",
+                  "babylonian"):
+            self.assertGreater(checked.get(m, 0), 0, m)
+
+    def test_pas_replayed_across_sessions(self):
+        """A PASQ session, a Wechsler session, then the supplements alone (stored as key observations): the
+        replay of section 5, rule 6 gives the block the profile shows."""
+        import time
+        for exams in (["pasq", "pasqb"], ["pas_wechsler"], ["borderline_pas"]):
+            ex = self.run_battery(pick, exams, birth=False)
+            time.sleep(1.1)  # the sessions finish in distinct seconds, as they do for a person
+        block = ex["profile_loose"]["modules"]["pas"]
+        order = {s["session_id"]: i for i, s in enumerate(sorted(ex["exam_sessions"], key=lambda s: s["created_at"]))}
+        sessions = sorted(ex["exam_sessions"], key=lambda s: order[s["session_id"]])
+        takes = [{"observation": h["observation"], "values": h["values"]} for h in block.get("history") or []]
+        takes.append({"observation": block["observation"], "values": block["values"], "extra": block.get("extra")})
+        self.assertEqual(len(takes), 2)
+        essences = [passage.essence_of("pas", t, values=self.essence_keys(t["values"])) for t in takes]
+        n = {s["session_id"]: i for i, s in enumerate(ex["exam_sessions"])}
+        for ess, s in zip(essences, sessions[:2]):
+            rows, _ = self.answer_rows(ex, n[s["session_id"]])
+            ess.answers = rows.get("pas", {})
+        rows, poles = self.answer_rows(ex, n[sessions[2]["session_id"]])
+        ans = rows.get("pas", {})
+        self.assertTrue(ans.get("pasqc") and ans.get("pasqbs"))
+        essences[-1].history = essences[:-1]
+        essences[-1].answer_sets = [{"observation": {"observation_id": "pas-supplements", "role": "responses",
+                                                     "observed_at": block["key_meta"]["pas.contact_stability"]["observed_at"]},
+                                     "answers": ans, "extra": {"pasqbs_poles": poles}}]
+        self.check("pas", essences[-1], block["values"])
+
+    def test_with_other_answers(self):
+        checked = self.check_battery(last_pick)
+        self.assertGreater(checked.get("pas", 0), 0)
+
+    def test_with_items_skipped(self):
+        """Partial answers (every fifth question skipped, as the comparison's battery_partial does): a reading
+        whose items are not all answered is left out by the function as by the scorer."""
+        checked = self.check_battery(pick, skip=lambda q, n: n % 5 == 2)
+        for m in ("qcae", "raadsr", "soir", "anima_animus", "borderline"):
+            self.assertIn(m, checked)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+def contradict(q, n):
+    """Contradictory answers on items the consistency registry compares (as test_pipeline does)."""
+    opts = q["response"].get("options") or []
+    if q["exam"] == "qcae":
+        return 4
+    if q["exam"] == "raadsr" and opts and opts[0]["value"] == "now_and_young":
+        return "now_and_young"
+    return pick(q, n)
+
+
+class DaatSessionRecords(AppCase):
+    """Da'at's session records in the profile (essence.md section 5, C20): the finish, the explanations and the
+    follow-up prompts read them there, not the runner's copy; a record keeps no copy of the answers (TC3-12)."""
+
+    def session(self, exams, answer=contradict):
+        st, xs = self.call("POST", "/api/exam-sessions", {"exams": exams})
+        sid = xs["session_id"]
+        st, nxt = self.call("GET", "/api/exam-sessions/%s/next" % sid)
+        n = 0
+        while not nxt["done"]:
+            q = nxt["question"]
+            body = {"exam": q["exam"], "item": q["item"], "answer": answer(q, n)}
+            if q.get("part_b"):
+                body[q["part_b"].get("key", "before_16")] = q["part_b"]["options"][0]["value"]
+            st, nxt = self.call("POST", "/api/exam-sessions/%s/answers" % sid, body)
+            n += 1
+        st, fin = self.call("POST", "/api/exam-sessions/%s/finish" % sid)
+        self.assertEqual(st, 200, fin)
+        return sid, fin
+
+    def records(self):
+        subject = self.app.authenticate({"Authorization": "Bearer " + self.token})["subject_uid"]
+        return self.app.store.records(subject, "consistency")
+
+    def test_each_finished_session_stores_its_record(self):
+        sid, fin = self.session(["qcae", "raadsr"])
+        recs = self.records()
+        self.assertEqual([r["observation"]["observation_id"] for r in recs], ["consistency-record-" + sid])
+        r = recs[0]
+        self.assertEqual(r["observation"]["session"], sid)
+        self.assertEqual(set(r["values"]), {"consistency.comparisons", "consistency.divergences", "consistency.asked_once"})
+        self.assertNotIn("filled_responses", r["extra"])
+        st, ex = self.call("GET", "/api/me/export")
+        c = ex["profile"]["modules"]["consistency"]
+        self.assertEqual(c["observation"]["observation_id"], "consistency-" + sid)  # the combined take, as before
+        self.assertNotIn("filled_responses", c["extra"])
+        self.assertEqual(c["extra"]["sources"][r["values"]["consistency.comparisons"][0]["id"]], "consistency-" + sid)
+        row = self.app.db.one("SELECT consistency FROM exam_session WHERE id = ?", (sid,))
+        self.assertNotIn("filled_responses", json.loads(row["consistency"])["extra"])
+
+    def test_the_runner_copy_is_not_read(self):
+        sid, fin = self.session(["qcae", "raadsr"])
+        self.assertTrue(fin["follow_ups"])
+        # the runner's copy is written history only: emptied, the follow-ups and an explanation still work
+        self.app.db.x("UPDATE exam_session SET consistency = NULL WHERE id = ?", (sid,))
+        st, state = self.call("GET", "/api/exam-sessions/%s" % sid)
+        self.assertEqual(state["follow_ups"], fin["follow_ups"])
+        f = state["follow_ups"][0]
+        st, out = self.call("POST", "/api/exam-sessions/%s/explanations" % sid, {"id": f["id"], "text": "It changed."})
+        self.assertEqual(st, 200, out)
+        self.assertEqual(next(x for x in out["follow_ups"] if x["id"] == f["id"])["explanation"], "It changed.")
+        # the explanation is not written back into the runner's copy
+        self.assertIsNone(self.app.db.one("SELECT consistency FROM exam_session WHERE id = ?", (sid,))["consistency"])
+        recs = self.records()
+        self.assertEqual(len(recs), 2)
+        self.assertTrue(recs[1]["observation"]["observation_id"].startswith("consistency-record-%s-x1-" % sid))
+        st, ex = self.call("GET", "/api/me/export")
+        divs = ex["profile"]["modules"]["consistency"]["values"]["consistency.divergences"]
+        self.assertEqual(next(d for d in divs if d["id"] == f["id"])["explanation"], "It changed.")
+
+    def test_a_later_session_is_combined_from_the_records(self):
+        s1, _ = self.session(["qcae", "raadsr"])
+        self.app.db.x("UPDATE exam_session SET consistency = NULL WHERE id = ?", (s1,))
+        s2, _ = self.session(["anima_animus", "raadsr"])
+        st, ex = self.call("GET", "/api/me/export")
+        c = ex["profile"]["modules"]["consistency"]
+        self.assertEqual(c["observation"]["observation_id"], "consistency-" + s2)
+        self.assertIn("consistency-" + s1, set(c["extra"]["sources"].values()))  # s1's comparisons still count
+
+    def test_a_session_finished_before_the_records_reads_its_runner_copy(self):
+        sid, fin = self.session(["qcae", "raadsr"])
+        with self.app.store.open() as s:  # as a store written before session records were kept
+            s.conn.execute("DELETE FROM value WHERE observation_id IN (SELECT id FROM observation WHERE role = 'record')")
+            s.conn.execute("DELETE FROM observation WHERE role = 'record'")
+            s.conn.commit()
+        self.assertEqual(self.records(), [])
+        st, state = self.call("GET", "/api/exam-sessions/%s" % sid)
+        self.assertEqual(state["follow_ups"], fin["follow_ups"])
+        f = state["follow_ups"][0]
+        copy_before = self.app.db.one("SELECT consistency FROM exam_session WHERE id = ?", (sid,))["consistency"]
+        st, out = self.call("POST", "/api/exam-sessions/%s/explanations" % sid, {"id": f["id"], "text": "It changed."})
+        self.assertEqual(st, 200, out)
+        self.assertEqual([r["observation"]["session"] for r in self.records()], [sid])  # its record from now on
+        self.assertEqual(self.app.db.one("SELECT consistency FROM exam_session WHERE id = ?", (sid,))["consistency"],
+                         copy_before)  # the runner's copy stays as written
+        st, state = self.call("GET", "/api/exam-sessions/%s" % sid)
+        self.assertEqual(next(x for x in state["follow_ups"] if x["id"] == f["id"])["explanation"], "It changed.")
+
+
+def strip(snapshot):
+    """The snapshot as it will be once no reading is stored (the Build plan's groups done): every key the registry
+    marks `passage` taken out of every take, the earlier ones too, and every key observation of one. A take stored
+    before step 0b (it records no readings_version) keeps its readings: they are its one source (section 6)."""
+    snap = copy.deepcopy(snapshot)
+    keep = lambda vals: {k: v for k, v in (vals or {}).items() if HELD.get(k) != "passage" or k in NOT_MADE}
+    new = lambda t: (t.get("observation") or {}).get("readings_version") is not None
+    for b in (snap.get("modules") or {}).values():
+        if not new(b) and not any(new(h) for h in b.get("history") or []) and b.get("observation"):
+            continue
+        # the key observations an old take's entry gave are old too: they stay (nothing stored is rewritten)
+        old = max([str(t["observation"].get("observed_at")) for t in [b] + list(b.get("history") or [])
+                   if t.get("observation") and not new(t)] or [""])
+        gone = lambda k, m: HELD.get(k) == "passage" and k not in NOT_MADE and str((m or {}).get("observed_at")) > old
+        if b.get("key_meta"):
+            for k in [k for k, m in b["key_meta"].items() if gone(k, m)]:
+                del b["key_meta"][k]
+                b["values"].pop(k, None)
+        if new(b):
+            b["values"] = {k: v for k, v in b["values"].items()
+                           if HELD.get(k) != "passage" or k in NOT_MADE or k in (b.get("key_meta") or {})}
+        sup = (b.get("observation") or {}).get("superseded_values")
+        if sup:
+            b["observation"]["superseded_values"] = {
+                k: [e for e in es if (e.get("role") == "key" and not gone(k, e.get("observation")))
+                    or (e.get("role") == "take" and not (new(b) and HELD.get(k) == "passage" and k not in NOT_MADE))]
+                for k, es in sup.items()}
+        for h in b.get("history") or []:
+            if new(h):
+                h["values"] = keep(h.get("values"))
+        # a take that keeps its answers as answer rows is read from them alone: the copy RAADS-R's side block still
+        # keeps beside them (extra.items) is taken out too
+        for t in [b] + list(b.get("history") or []):
+            if (t.get("answers") or {}).get("RAADS-R") and (t.get("extra") or {}).get("items"):
+                t["extra"] = {k: v for k, v in t["extra"].items() if k != "items"}
+    return snap
+
+
+def opened(snapshot, as_of=None):
+    """{module: [values of each take the gather keeps, earlier ones first]}: descent.gather.as_of_view, which opens
+    every take through descent/passage.py open_take."""
+    view = as_of_view(snapshot, as_of)
+    out = {}
+    for m, b in view["blocks"].items():
+        out[m] = [dict(h["values"]) for h in b.get("history") or []] + [dict(b["values"])]
+    return out
+
+
+class SequenceCase(AppCase):
+    """Sessions through the app on a clock the test sets (a day per session), and the check that a profile with
+    every `passage` key stripped opens to what was stored."""
+
+    def setUp(self):
+        super().setUp()
+        self.clock = ["2026-12-01T10:00:00Z"]
+        tick = lambda: self.clock[0]
+        for mod in ("examrunner.app", "examrunner.runner", "examrunner.pipeline"):
+            p = mock.patch(mod + ".now_iso", tick)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def at(self, day):
+        self.clock[0] = "2026-12-%02dT10:00:00Z" % day
+
+    def session(self, exams, answer=pick, skip=None, day=None, birth=False):
+        if day is not None:
+            self.at(day)
+        return self.run_battery(answer, exams, birth=birth, skip=skip)
+
+    def snapshot(self, as_of=None):
+        subject = self.app.authenticate({"Authorization": "Bearer " + self.token})["subject_uid"]
+        return self.app.store.snapshot(subject, as_of, strict=False), subject
+
+    def assert_enough(self, as_of=None, expect=()):
+        snap, _ = self.snapshot(as_of)
+        self.assert_same(opened(strip(snap), as_of), opened(snap, as_of))
+        stripped = sum(1 for b in snap["modules"].values() for k in b.get("values") or {} if HELD.get(k) == "passage")
+        for m in expect:
+            self.assertIn(m, snap["modules"])
+        return stripped
+
+    def assert_same(self, got, want):
+        self.assertEqual(sorted(got), sorted(want))
+        for m in sorted(want):
+            self.assertEqual(len(got[m]), len(want[m]), m)
+            for i, (g, w) in enumerate(zip(got[m], want[m])):
+                if g != w:
+                    diff = {k: (g.get(k, "<absent>"), w.get(k, "<absent>")) for k in set(g) | set(w)
+                            if g.get(k, "<absent>") != w.get(k, "<absent>")}
+                    self.fail("%s take %d: worked out != stored: %s" % (m, i, diff))
+
+class EssenceIsEnough(SequenceCase):
+    """Step 0b (Build plan): every observation stores its answers, so a take whose readings are taken out opens to
+    exactly the values that were stored. Each sequence runs through the app; the profile is then read as stored
+    and with every `passage` key stripped from every take and key observation; both are opened by the gather's
+    as-of view and must agree, module by module and take by take (the sequences of section 10, check 4)."""
+
+    def test_full_battery_with_birth_data_and_about_you(self):
+        self.at(1)
+        st, _ = self.call("PUT", "/api/me/demographics", {"sex_at_birth": "male", "gender_identity": "man"})
+        self.assertEqual(st, 200)
+        ex = self.session(ALL, birth=True, day=2)
+        aa = ex["profile_loose"]["modules"]["anima_animus"]
+        # the routing answers given once on "About you" are pointers to it, never a copy (TC3-11)
+        p = aa["answers"]["anima_animus"]["gender_identity"]["pointer"]
+        self.assertEqual((p["item"], p["via"]), ("subject.gender_identity", "About you"))
+        # the RAADS-R cover's gender points to the Anima / Animus row, which points to "About you": one answer
+        cover = ex["profile_loose"]["modules"]["raadsr"]["answers"]["RAADS-R"]["cover.gender"]["pointer"]
+        self.assertEqual(cover["observation_id"], aa["observation"]["observation_id"])
+        self.assertEqual(passage.resolve_pointer(ex["profile_loose"], cover), "man")
+        # the registry's pointer rows say where the pipeline points (essence.md section 4.3)
+        rows = {r["item"]: r for r in _load("items.json")["rows"] if r["kind"] == "pointer" and r.get("exam") == "raadsr"}
+        self.assertEqual(rows["cover.gender"]["points_to"], {"exam": "anima_animus", "item": "gender_identity"})
+        self.assertEqual(cover["item"], rows["cover.gender"]["points_to"]["item"])
+        age = ex["profile_loose"]["modules"]["raadsr"]["answers"]["RAADS-R"]["cover.age"]["pointer"]
+        self.assertEqual(age["item"], rows["cover.age"]["points_to"]["key"])
+        subj = ex["profile_loose"]["modules"]["subject"]
+        self.assertEqual(passage.resolve_pointer(ex["profile_loose"], age), subj["values"]["subject.birth.date"])
+        self.assertEqual(len([k for k in ex["profile_loose"]["modules"]["raadsr"]["answers"]["RAADS-R"]
+                              if k.isdigit()]), 80)
+        self.assertGreater(self.assert_enough(expect=("qcae", "raadsr", "soir", "aacs", "pas", "anima_animus",
+                                                      "borderline", "consistency", "jyotish")), 100)
+
+    def test_partial_and_other_answers(self):
+        self.session(ALL, birth=True, day=2, skip=lambda q, n: n % 5 == 2)
+        self.assert_enough()
+        self.session(ALL, answer=last_pick, day=4)
+        self.assert_enough()
+        self.assert_enough(as_of="2026-12-03")
+
+    def test_qcae_retakes_and_aacs(self):
+        self.session(["qcae", "aacs"], day=2)
+        self.session(["qcae", "aacs"], answer=lambda q, n: pick(q, n + 1), day=4,
+                     skip=lambda q, n: (q["exam"], q["item"]) in (("qcae", "5"), ("aacs", "6")))
+        self.assert_enough()
+        self.assert_enough(as_of="2026-12-03")
+
+    def test_pas_sequences(self):
+        supplements = lambda q, n: q["exam"] == "borderline_pas" and not q["item"].startswith(("pasqbs.", "pasqc."))
+        self.session(["pas_wechsler"], day=2)
+        self.session(["pasq"], day=4)
+        self.assert_enough()
+        self.session(["borderline_pas"], day=6, skip=lambda q, n: q["exam"] == "borderline_pas"
+                     and not q["item"].startswith("pasqc."))
+        self.assert_enough()
+        self.session(["pasq", "pasqb", "pas_wechsler"], day=8)
+        self.session(["borderline_pas"], day=10, skip=supplements)
+        snap, subject = self.snapshot()
+        sets = snap["modules"]["pas"].get("answer_sets") or []
+        self.assertTrue(sets and all(s["observation"].get("session") for s in sets))  # supplements on answer sets
+        self.assert_enough()
+        self.assert_enough(as_of="2026-12-07")
+
+    def test_borderline_carry_over_and_rescore(self):
+        no_dcs = lambda q, n: q["exam"] == "borderline_pas" and q["item"].startswith("dcs.")
+        self.session(["borderline_pas", "paibor"], day=2)
+        ex = self.session(["borderline_pas"], answer=lambda q, n: pick(q, n + 1), skip=no_dcs, day=4)
+        b = ex["profile_loose"]["modules"]["borderline"]
+        carried = b["observation"]["carried_over"]
+        self.assertIn({"instrument": "borderline_pas", "items": "dcs.",
+                       "from": b["history"][0]["observation"]["observation_id"]}, carried)
+        self.assertFalse(any(k.startswith("dcs.") for k in b["answers"]["borderline_pas"]))  # no copy of them
+        self.assert_enough()
+        self.session(ALL, birth=True, day=6)
+        self.session(["pasq"], answer=lambda q, n: pick(q, n + 1), day=8)  # a re-score after a PAS retake
+        self.assert_enough()
+
+    def test_perspective_under_arousal_without_qcae(self):
+        self.session(["borderline_pas"], day=2)
+        snap, subject = self.snapshot()
+        sets = self.app.store.records(subject, "qcae", "responses")
+        self.assertEqual(len(sets), 1)
+        self.assertIn("QCAE:ptarousal_responses", sets[0]["answers"])
+        ex = self.session(["qcae"], day=4)
+        q = ex["profile_loose"]["modules"]["qcae"]
+        self.assertEqual(q["observation"]["carried_over"][0]["from"], sets[0]["observation"]["observation_id"])
+        self.assertIn("qcae.perspective_taking_stability", q["values"])
+        self.assert_enough()
+
+    def test_observer_rating(self):
+        from anima_animus.scorer import score
+        self.session(ALL, day=2)
+        with open(os.path.join(H.REPO, "modules", "anima_animus", "tests", "fixtures", "straight_man.json")) as f:
+            doc = json.load(f)
+        doc["observed_at"] = "2026-12-04T10:00:00Z"
+        doc["observers"] = [{"observer_id": "observer_%d" % i, "observed_at": doc["observed_at"],
+                             "answers": {"aa_pol_obs_%d" % k: (k + i) % 5 + 1 for k in range(1, 7)}} for i in (1, 2)]
+        entry = score(doc)
+        entry["observation"]["observation_id"] = "anima_animus-seed-observed"
+        snap, subject = self.snapshot()
+        self.app.store.append(subject, "anima_animus", entry)
+        snap, _ = self.snapshot()
+        sets = snap["modules"]["anima_animus"]["answer_sets"]
+        self.assertEqual([s["observation"]["rater"] for s in sets], ["observer", "observer"])
+        self.assertEqual({s["observation"]["take"] for s in sets}, {"anima_animus-seed-observed"})
+        self.assertIn("anima_animus.polarity.observer", snap["modules"]["anima_animus"]["values"])
+        self.assert_enough()
+
+    def test_an_export_read_back_keeps_the_essence(self):
+        """An export read back into an empty store (check 5): the answers, answer sets, pointers and carried-over
+        groups come back with their links, and the stripped profile still opens to what was stored."""
+        from uprofile.store import Store
+        no_dcs = lambda q, n: q["exam"] == "borderline_pas" and q["item"].startswith("dcs.")
+        self.at(1)
+        self.call("PUT", "/api/me/demographics", {"sex_at_birth": "female", "gender_identity": "woman"})
+        self.session(["borderline_pas"], day=2)
+        self.session(ALL, birth=True, day=4, skip=no_dcs)
+        ex = self.session(["qcae", "raadsr", "pasq", "anima_animus"], answer=last_pick, day=6)
+        snap, subject = self.snapshot()
+        store = Store(os.path.join(H.tempdir(self), "readback.sqlite"))
+        self.addCleanup(store.close)
+        store.ingest(json.loads(json.dumps(ex["profile"])), kind="snapshot")
+        back = store.snapshot(subject, None, strict=False)
+        self.assert_same(opened(back), opened(snap))
+        self.assert_same(opened(strip(back)), opened(snap))
+
+    def test_an_old_pas_take_then_a_pasqb_only_session(self):
+        """TC3-14: an old PAS take holds only its readings; a new PASQB-only session adds answers. The old take
+        enters the replay as its stored block."""
+        self.session(["pasq", "pas_wechsler"], day=2)
+        with self.app.store.open() as st:  # the PAS takes as a store written before step 0b keeps them
+            for (oid,) in st.conn.execute("SELECT id FROM observation WHERE module = 'pas'").fetchall():
+                st.conn.execute("DELETE FROM response WHERE observation_id = ?", (oid,))
+                st.conn.execute("UPDATE observation SET meta = json_remove(meta, '$.readings_version') WHERE id = ?",
+                                (oid,))
+            st.conn.commit()
+        self.session(["pasqb"], day=4)
+        snap, _ = self.snapshot()
+        self.assertEqual(len(snap["modules"]["pas"]["history"]), 2)
+        self.assert_enough()
+
+    def test_consistency_explanations(self):
+        s1 = self.session(["anima_animus", "raadsr"], answer=contradict, day=2)
+        self.session(["qcae", "raadsr"], answer=contradict, day=4)
+        self.assert_enough()
+
+
+class CarryOverFromTheProfile(SequenceCase):
+    """The answers a session lacks are carried over from the profile (section 5, rule 4), by today's rule (the
+    latest complete set, else the latest with any answer); a session whose answers the profile does not keep
+    (finished before step 0b) is read from the runner's copy, as before."""
+
+    def subject(self):
+        return self.app.authenticate({"Authorization": "Bearer " + self.token})["subject_uid"]
+
+    def borderline(self):
+        return self.app.store.records(self.subject(), "borderline", "take")
+
+    def test_a_newer_partial_set_does_not_hide_a_complete_older_one(self):
+        dcs = lambda q, n: q["exam"] == "borderline_pas" and q["item"].startswith("dcs.")
+        some_dcs = lambda q, n: q["exam"] == "borderline_pas" and q["item"].startswith("dcs.") and n % 3 == 0
+        self.session(["borderline_pas"], day=2)
+        self.session(["borderline_pas"], answer=lambda q, n: pick(q, n + 2), skip=some_dcs, day=4)
+        self.session(["borderline_pas"], answer=lambda q, n: pick(q, n + 1), skip=dcs, day=6)
+        takes = self.borderline()
+        self.assertTrue(takes[1]["observation"]["unanswered"]["borderline_pas"])
+        c = {x["items"]: x["from"] for x in takes[2]["observation"]["carried_over"]}
+        self.assertEqual(c["dcs."], takes[0]["observation"]["observation_id"])  # the complete one
+        self.assert_enough()
+
+    def test_a_session_finished_before_step_0b_is_read_from_the_runner(self):
+        dcs = lambda q, n: q["exam"] == "borderline_pas" and q["item"].startswith("dcs.")
+        self.session(["borderline_pas"], day=2)
+        self.session(["borderline_pas"], answer=lambda q, n: pick(q, n + 1), skip=dcs, day=4)
+        first, second = self.borderline()
+        with self.app.store.open() as st:  # as a store written before step 0b: no answer rows, no version
+            oid = st.conn.execute("SELECT id FROM observation WHERE uid = ?",
+                                  (first["observation"]["observation_id"],)).fetchone()[0]
+            st.conn.execute("DELETE FROM response WHERE observation_id = ?", (oid,))
+            st.conn.execute("UPDATE observation SET meta = json_remove(meta, '$.readings_version') WHERE id = ?", (oid,))
+            st.conn.commit()
+        self.session(["borderline_pas"], answer=lambda q, n: pick(q, n + 1), skip=dcs, day=6)
+        third = self.borderline()[-1]
+        c = {x["items"]: x["from"] for x in third["observation"]["carried_over"]}
+        self.assertIsNone(c["dcs."])  # from the runner's copy: no observation in the profile to name
+        dsm = lambda t: {k: v for k, v in t["values"].items() if k.startswith("borderline.dsm.")}
+        self.assertTrue(dsm(second))
+        self.assertEqual(dsm(third), dsm(second))  # the same answers were carried over as before
+
+
+class Filing(unittest.TestCase):
+    """How the pipeline files a session's answers (examrunner.pipeline, step 0b)."""
+
+    def test_each_answer_under_its_own_item(self):
+        from examrunner import pipeline as P
+        subj = {"observation": {"observation_id": "subject-birth-1"}, "values": {"subject.birth.date": "1990-01-01"},
+                "key_meta": {"subject.gender_identity": {"observation_id": "about-1"}}}
+        ans = {"borderline_pas": {"icd11bp.1": {"answer": 3}, "dcs.1a": {"answer": 2}, "ptarousal.2": {"answer": 4},
+                                  "pasqc.1": {"answer": 5}},
+               "pas_wechsler": {"form": {"answer": "WAIS"}, "D": {"answer": 10}},
+               "anima_animus": {"gender_identity": {"answer": "man", "via": "profile:subject.gender_identity"},
+                                "tmf_1": {"answer": 3}},
+               "paibor": {"1": {"answer": 0}, "2": {"answer": 1, "skipped": True}}}
+        f = P.file_answers(ans, "xs-1", subj)
+        # icd11bp.1 under its own item, not under its definition's profile_key (borderline.icd11.pattern.4)
+        self.assertEqual(f["borderline"], {"borderline_pas": {"icd11bp.1": 3, "dcs.1a": 2}, "paibor": {"1": 0}})
+        self.assertEqual(f["qcae"], {"QCAE:ptarousal_responses": {"2": 4}})
+        self.assertEqual(f["pas"], {"pasqc": {"pasqc.1": 5}, "pas_wechsler": {"D": 10}})  # the form is not
+        self.assertEqual(f["anima_animus"]["anima_animus"]["gender_identity"],
+                         {"pointer": {"observation_id": "about-1", "item": "subject.gender_identity",
+                                      "via": "About you"}})
+        self.assertEqual(P.pas_home("pasqc", ans, "xs-1"), "pas-xs-1")
+        self.assertEqual(P.pas_home("pasqc", {"pasq": {"1": {}}, "pas_wechsler": {"x": {}}}, "xs-1"), "pas-xs-1-1")
+        self.assertEqual(P.pas_home("pasqc", {}, "xs-1"), "pas-xs-1-set")
+
+    def test_carry_over_bookkeeping(self):
+        from examrunner import pipeline as P
+        seq = [{"exam": "borderline_pas", "item": "dcs.%d%s" % (i, h), "asked": True, "respondent": "subject"}
+               for i in range(1, 10) for h in "ab"]
+        ans = {"borderline_pas": {"dcs.1a": {"answer": 1}}}
+        u = P.unanswered(seq, ans, [("borderline_pas", ("dcs.",))])
+        self.assertEqual(len(u["borderline_pas"]), 17)
+        earlier = {"paibor": {"1": {"answer": 2}}, "_sources": {"paibor:": "borderline-xs-0"}}
+        self.assertEqual(P.carried([("paibor", ("",)), ("borderline_pas", ("dcs.",))], ans, earlier),
+                         [{"instrument": "paibor", "items": "", "from": "borderline-xs-0"}])
+
+
+class BirthPointerAndExport(AppCase):
+    def test_chart_takes_point_to_the_birth_observation(self):
+        ex = self.run_battery(pick, exams=["qcae"])
+        mods = ex["profile"]["modules"]
+        birth = mods["subject"]["observation"]["observation_id"]
+        self.assertTrue(birth.startswith("subject-birth-"))
+        for m in ("jyotish", "babylonian"):
+            self.assertEqual(mods[m]["observation"]["birth_observation"], birth, m)
+
+    def test_export_format_2(self):
+        self.run_battery(pick, exams=["qcae"])
+        self.run_battery(lambda q, n: pick(q, n + 1), exams=["qcae"], birth=False)
+        st, ex = self.call("GET", "/api/me/export")
+        self.assertEqual(ex["format"], "matrixconformity-export/2")
+        self.assertEqual(ex["profile"]["schema_version"], "2")
+        q = ex["profile"]["modules"]["qcae"]
+        self.assertIn("QCAE", q["answers"])
+        self.assertIn("QCAE", q["history"][0]["answers"])  # the earlier take's own answers and side block
+        self.assertIn("responses", q["history"][0]["extra"])
+        r = ex["readings"]["qcae.cognitive"]
+        self.assertEqual(r["value"], q["values"]["qcae.cognitive"])
+        self.assertEqual((r["home"], r["worked_out"]), ("qcae", False))
+        self.assertEqual(r["route"][-1], 10)
+        self.assertNotIn("qcae.total", ex["readings"])  # removed, not worked out
+        self.assertTrue(all(HELD.get(k) == "passage" for k in ex["readings"]))

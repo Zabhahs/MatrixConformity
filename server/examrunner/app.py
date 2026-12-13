@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import mclog
 import writeup
 from anima_animus.routing import ENUMS
+from consistency import readings as creadings
 from uprofile.ingest import IngestError
 
 from . import birthtime
@@ -25,7 +26,7 @@ from . import owner
 from .config import Config
 from .db import DB, dumps, loads
 from .oidc import OIDC, AuthError
-from .pipeline import BIRTH_KEY_FIELDS, EARLIER_GROUPS, Pipeline, ProfileStore
+from .pipeline import BIRTH_KEY_FIELDS, EARLIER_GROUPS, Pipeline, ProfileStore, VERSION_FIELD, group_rows
 from .runner import NotFound, Runner, RunnerError, catalogue, now_iso
 
 MAX_BODY = 256 * 1024
@@ -50,6 +51,17 @@ class HTTPError(Exception):
         self.status, self.message, self.extra = status, message, extra
 
 
+EXPORT_FORMAT = "matrixconformity-export/2"
+EXPORT_FORMATS = ("matrixconformity-export/1", EXPORT_FORMAT)  # what a reader of an export accepts
+
+
+def _without_answers(check):
+    """A session's check result without the copy of every answer (TC3-12)."""
+    out = dict(check)
+    out["extra"] = {k: v for k, v in (check.get("extra") or {}).items() if k != "filled_responses"}
+    return out
+
+
 def _hash(token):
     return hashlib.sha256(token.encode()).hexdigest()
 
@@ -61,7 +73,7 @@ class App:
         self.oidc = OIDC(self.cfg.providers, self.db, http)
         self.store = ProfileStore(self.cfg.profile_db_path)
         self.pipeline = Pipeline(self.store, self.cfg)
-        self.runner = Runner(self.db, self.pipeline.decisions, self._profile_values)
+        self.runner = Runner(self.db, self.pipeline.decisions, self._profile_values, self._session_record)
         if geo is None or tz is None:
             g, t = geo_mod.make(self.cfg, http)
             geo, tz = geo or g, tz or t
@@ -371,8 +383,9 @@ class App:
         subject = req.account["subject_uid"]
         # The profile's subject.birth.* take is the one store of the birth data and goes first: when the store
         # refuses it nothing is changed (the table, the readings and every reader keep the earlier data).
+        at = now_iso()
         try:
-            at = self.pipeline.birth_subject(subject, rec)
+            birth_oid = self.pipeline.birth_subject(subject, rec, at)
         except Exception as e:
             raise HTTPError(503, "birth data not saved: %s" % type(e).__name__)
         cols = ("date", "time", "time_uncertainty_min", "place_name", "lat", "lon", "tz", "geocoder", "country_code",
@@ -384,7 +397,8 @@ class App:
                    rec["offset_source"], rec["time_check"]))
         # the engines get the IANA zone for a plain reading, else the fixed offset that was applied
         try:
-            res = self.pipeline.birth(subject, rec, engine_tz=birthtime.engine_tz(tz, conv) if conv else None, at=at)
+            res = self.pipeline.birth(subject, rec, engine_tz=birthtime.engine_tz(tz, conv) if conv else None, at=at,
+                                      birth_observation=birth_oid)
         except Exception as e:
             res = {"chart": "failed: %s: %s" % (type(e).__name__, e), "chart_level": None}
         except SystemExit as e:  # the engine's argument checks exit
@@ -482,12 +496,17 @@ class App:
             at = row["finished_at"]
             # Forward only: the session's answers feed its scorers; nothing of it is written back to the subject's
             # intake (an in-session demographic answer is scored in this session and nowhere else).
-            earlier = self.runner.earlier_answers(aid, sid, EARLIER_GROUPS, before=at)
-            before, _ = self._checks_around(aid, row)
+            # answers an earlier session gave that this one lacks (section 5, rule 4), read from the profile; from
+            # the runner's copy only for a session finished before the profile kept its answers
+            earlier = self.runner.earlier_answers(aid, sid, EARLIER_GROUPS, before=at,
+                                                  profile=self._kept_answers(subject))
+            before, _ = self._records_around(aid, subject, row)
             res = self.pipeline.run(subject, sid, self.runner.by_exam(aid, sid), self.runner.consistency_responses(aid, sid),
                                     at=at, earlier=earlier, seq=self.runner.sequence(row), prior_checks=before)
+            # exam_session.consistency stays as written history; it is read only for a session finished before
+            # Da'at's session records were kept in the profile (_session_record). No copy of the answers (TC3-12).
             self.db.x("UPDATE exam_session SET status = ?, consistency = ?, scored = ? WHERE id = ? AND status = 'finishing'",
-                      ("scored", dumps(res["consistency"]) if res["consistency"] else None,
+                      ("scored", dumps(_without_answers(res["consistency"])) if res["consistency"] else None,
                        dumps({"modules": res["scored"], "errors": res["errors"]}), sid))
         finally:
             with self._finishing_lock:
@@ -498,33 +517,92 @@ class App:
         return 200, st
 
     def explain(self, req, sid):
-        aid = req.account["id"]
+        aid, subject = req.account["id"], req.account["subject_uid"]
         row = self.runner.session(aid, sid)
-        check = loads(row["consistency"])
+        check = self._session_record(aid, row) if row["status"] == "scored" else None
         text = str(req.body.get("text") or "").strip()
         if not check or not text:
             raise HTTPError(400, "give the divergence id and a short text")
         n = sum(1 for d in check["values"]["consistency.divergences"] if d.get("explanation")) + 1
-        before, after = self._checks_around(aid, row)
+        before, after = self._records_around(aid, subject, row)
         try:
-            res = self.pipeline.explain(req.account["subject_uid"], sid, check, req.body.get("id"), text[:2000], n,
-                                        before=before, after=after)
+            res = self.pipeline.explain(subject, sid, check, req.body.get("id"), text[:2000], n,
+                                        before=before, after=after, finished_at=row["finished_at"])
         except KeyError as e:
             raise HTTPError(404, str(e))
         except IngestError as e:
             raise HTTPError(409, str(e))
-        self.db.x("UPDATE exam_session SET consistency = ? WHERE id = ?", (dumps(res), sid))
+        # the explanation is kept in the profile as a new session record; the runner's copy is written history
+        # and is not written again (essence.md section 9: "exam_session.consistency stays as written history")
         return 200, self.runner.state(aid, sid)
 
-    def _checks_around(self, aid, row):
-        """The consistency results of the account's other finished sessions, in the order they finished:
-        (those finished before `row`, those finished after it)."""
+    def _kept_answers(self, subject):
+        """(session row, exam, prefixes) -> (answers {item: {answer}}, complete, observation id) of one carry-over
+        group as the profile keeps that session's answers: on the sphere's take of the session, or on its answer
+        set (essence.md section 5, rule 4); None when the profile keeps no answers of that session for the sphere
+        (a session finished before step 0b). A group the take itself carried over is not its own: it counts as not
+        answered there, as in the runner's copy. Complete: none of the group's items is in the observation's
+        `unanswered` record."""
+        from descent.passage import CARRIED_OVER, UNANSWERED
+        cache = {}
+
+        def kept(module):
+            if module not in cache:
+                cache[module] = [r for role in ("take", "responses") for r in self.store.records(subject, module, role)
+                                 if (r["observation"] or {}).get(VERSION_FIELD) is not None]
+            return cache[module]
+
+        def lookup(row, exam, prefixes):
+            g = group_rows(exam, prefixes)
+            if g is None:
+                return None
+            module, inst, pre, codes = g
+            sid = row["id"]
+            mine = [r for r in kept(module)
+                    if r["observation"].get("observation_id") in ("%s-%s" % (module, sid), "%s-%s-set" % (module, sid))
+                    or r["observation"].get("session") == sid]
+            if not mine:
+                return None
+            for r in mine:
+                obs = r["observation"]
+                if any(c.get("instrument") == inst and pre.startswith(str(c.get("items") or ""))
+                       for c in obs.get(CARRIED_OVER) or []):
+                    continue  # carried over into this take, not answered in its session
+                own = {codes[c]: {"answer": v} for c, v in ((r.get("answers") or {}).get(inst) or {}).items()
+                       if c in codes and v is not None}
+                if own:
+                    missing = set((obs.get(UNANSWERED) or {}).get(inst) or ()) & set(codes)
+                    return own, not missing, obs.get("observation_id")
+            return {}, False, None
+        return lookup
+
+    # ---- Da'at's session records (docs/design/essence.md section 5, C20) ---------------------------
+    def _subject_records(self, subject):
+        """session id -> the latest of Da'at's session records of that session in the profile."""
+        return {r["observation"][creadings.SESSION]: r
+                for r in creadings.latest_per_session(self.store.records(subject, "consistency"))}
+
+    def _session_record(self, aid, row, records=None):
+        """The session's consistency check, read from its latest session record in the profile. A session
+        finished before the records were kept has none there: its check is the runner's copy of it."""
+        if records is None:
+            a = self.db.one("SELECT subject_uid FROM account WHERE id = ?", (aid,))
+            records = self._subject_records(a["subject_uid"]) if a else {}
+        rec = records.get(row["id"])
+        # read as the runner's copy was read (sorted keys), so the combination is laid out as before
+        return loads(dumps(rec)) if rec else loads(row["consistency"])
+
+    def _records_around(self, aid, subject, row):
+        """The session records of the account's other finished sessions, in the order they finished: (those
+        finished before `row`, those finished after it)."""
+        records = self._subject_records(subject)
         before, after = [], []
         rows = self.db.q("SELECT id, finished_at, consistency FROM exam_session WHERE account_id = ? AND id <> ? "
-                         "AND status = 'scored' AND consistency IS NOT NULL", (aid, row["id"]))
+                         "AND status = 'scored'", (aid, row["id"]))
         for r in sorted(rows, key=lambda r: (r["finished_at"] or "", r["id"])):
-            (before if (r["finished_at"] or "", r["id"]) < (row["finished_at"] or "", row["id"]) else after).append(
-                loads(r["consistency"]))
+            rec = self._session_record(aid, r, records)
+            if rec:
+                (before if (r["finished_at"] or "", r["id"]) < (row["finished_at"] or "", row["id"]) else after).append(rec)
         return before, after
 
     # ---- outputs -----------------------------------------------------------------------------
@@ -570,11 +648,13 @@ class App:
             sessions.append({"session_id": s["id"], "exams": loads(s["exams"]), "status": s["status"],
                              "created_at": s["created_at"], "finished_at": s["finished_at"],
                              "answers": [{"exam": e, "item": i, **a} for (e, i), a in self.runner.visible_answers(aid, s).items()]})
-        return 200, {"format": "matrixconformity-export/1", "exported_at": now_iso(),
+        # format 2 (docs/design/essence.md section 9): the snapshots carry each take's answers and extra
+        # (snapshot schema_version 2), and `readings` lists the readings worked out at their passage
+        return 200, {"format": EXPORT_FORMAT, "exported_at": now_iso(),
                      "account": self._me(aid), "birth": birth,
                      "profile": self.store.snapshot(req.account["subject_uid"], req.query.get("as_of"), strict=True),
-                     "profile_loose": loose, "insights": ins, "writeup": outputs.writeup_doc(g, ins),
-                     "exam_sessions": sessions}
+                     "profile_loose": loose, "readings": outputs.readings_block(g, loose), "insights": ins,
+                     "writeup": outputs.writeup_doc(g, ins), "exam_sessions": sessions}
 
     def scene(self, req):
         """The soul viewport's scene: the visualizer resolver on the schema-valid snapshot, with the

@@ -1,17 +1,122 @@
 {
-  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py.",
+  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4.",
   "allowed": [
     {
       "name": "snapshot ids",
       "group": "section 10, listed before any run",
       "kind": "ignore",
-      "paths": ["**/snapshot_id", "**/previous_snapshot_id"]
+      "paths": [
+        "**/snapshot_id",
+        "**/previous_snapshot_id"
+      ]
     },
     {
       "name": "snapshot times",
       "group": "section 10, listed before any run",
       "kind": "ignore",
-      "paths": ["**/exported_at"]
+      "paths": [
+        "**/exported_at"
+      ]
+    },
+    {
+      "name": "0a: export format 2",
+      "group": "0a, groundwork: an export change essence.md section 9 plans; added to section 10's list on 2026-12-13, decided by delegation (X10 of docs/OPEN-ITEMS.md)",
+      "kind": "changed",
+      "old": "matrixconformity-export/1",
+      "new": "matrixconformity-export/2",
+      "outputs": "*/export",
+      "paths": [
+        "body/format"
+      ]
+    },
+    {
+      "name": "0a: snapshot schema_version 2",
+      "group": "0a, groundwork: an export change essence.md section 9 plans; added to section 10's list on 2026-12-13, decided by delegation (X10 of docs/OPEN-ITEMS.md)",
+      "kind": "changed",
+      "old": "1",
+      "new": "2",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/schema_version"
+      ]
+    },
+    {
+      "name": "0a: the export's readings block",
+      "group": "0a, groundwork: an export change essence.md section 9 plans; added to section 10's list on 2026-12-13, decided by delegation (X10 of docs/OPEN-ITEMS.md)",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/readings"
+      ]
+    },
+    {
+      "name": "0a: answers and answer sets on every take",
+      "group": "0a, groundwork: an export change essence.md section 9 plans; added to section 10's list on 2026-12-13, decided by delegation (X10 of docs/OPEN-ITEMS.md)",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/*/answers",
+        "body/profile*/modules/*/history/*/answers",
+        "body/profile*/modules/*/answer_sets"
+      ]
+    },
+    {
+      "name": "0a: each earlier take keeps its side block",
+      "group": "0a, groundwork: an export change essence.md section 9 plans; added to section 10's list on 2026-12-13, decided by delegation (X10 of docs/OPEN-ITEMS.md)",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/*/history/*/extra"
+      ]
+    },
+    {
+      "name": "0a: the chart takes' pointer to the birth observation (C3)",
+      "group": "0a, groundwork: an export change essence.md section 9 plans; added to section 10's list on 2026-12-13, decided by delegation (X10 of docs/OPEN-ITEMS.md)",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/jyotish/observation/birth_observation",
+        "body/profile*/modules/babylonian/observation/birth_observation"
+      ]
+    },
+    {
+      "name": "0a: Da'at's take keeps no copy of the answers (TC3-12, C20)",
+      "group": "0a, groundwork: an export change essence.md section 9 plans; added to section 10's list on 2026-12-13, decided by delegation (X10 of docs/OPEN-ITEMS.md)",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/consistency/extra/filled_responses"
+      ]
+    },
+    {
+      "name": "0b: each take records the version of the reading functions it was scored under (TC3-18)",
+      "group": "0b, every observation stores its answers: an export change essence.md sections 9 and 3.1 plan (TC3-18); added to section 10's list on 2026-12-13, decided by delegation (X10 of docs/OPEN-ITEMS.md)",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/*/observation/readings_version",
+        "body/profile*/modules/*/history/*/observation/readings_version"
+      ]
+    },
+    {
+      "name": "0b: a take names the earlier observation a group it lacked was carried over from",
+      "group": "0b: the build's form of section 5, rule 4: the carry-over rule runs once at the finish and the take records these fields; added to section 10's list on 2026-12-13, decided by delegation (X11 of docs/OPEN-ITEMS.md)",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/*/observation/carried_over",
+        "body/profile*/modules/*/history/*/observation/carried_over"
+      ]
+    },
+    {
+      "name": "0b: the carry-over items a session showed and left unanswered",
+      "group": "0b: the build's form of section 5, rule 4: the carry-over rule runs once at the finish and the take records these fields; added to section 10's list on 2026-12-13, decided by delegation (X11 of docs/OPEN-ITEMS.md)",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/*/observation/unanswered",
+        "body/profile*/modules/*/history/*/observation/unanswered"
+      ]
     }
   ]
 }

@@ -8,6 +8,9 @@ Reads, without writing anywhere else:
   modules/consistency/registry/overlaps.json   cross-exam overlap registry
   modules/visualizer/samples/*.json     the synthetic sample profiles
   modules/insights/rules/*              insight rules, if any are present
+Each sample also goes in as the outputs read it (`gathered`): the Yesod gather of its vessels, every take
+opened (docs/design/essence.md section 9), its earlier takes' values, and the export's `readings` block. The
+screen reads its values from there.
 The page is opened from disk (file://), where fetch() of local JSON is blocked, so the data is
 written as a script that sets window.MC_DATA.
 """
@@ -25,6 +28,19 @@ sys.dont_write_bytecode = True
 def load(rel):
     with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
         return json.load(f)
+
+
+def gathered(snapshot):
+    """A sample as the outputs read it: the values of the gather (every take opened at the passage, the gates
+    applied), each namespace's earlier takes, and the export's readings block (descent.passage.readings_block)."""
+    for p in (os.path.join(ROOT, "modules"), os.path.join(ROOT, "modules", "profile")):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    from descent import passage
+    from writeup import source
+    g = source.gather(snapshot)
+    return {"as_of": str(g.as_of), "values": g.values(), "history": g.history,
+            "readings": passage.readings_block(g, snapshot)}
 
 
 def main():
@@ -53,6 +69,12 @@ def main():
             insights = json.loads(res.stdout)
     except Exception:
         insights = None
+    views = {}
+    for name, snap in samples.items():
+        try:
+            views[name] = json.loads(json.dumps(gathered(snap), ensure_ascii=False, default=str))
+        except Exception as e:  # a sample the gather refuses is shown from its stored takes
+            print("gather of %s failed: %s: %s" % (name, type(e).__name__, e), file=sys.stderr)
     data = {
         "insights": insights,
         "generated_from": "ui/prototype/build_data.py",
@@ -61,6 +83,7 @@ def main():
         "items": items,
         "overlaps": overlaps,
         "samples": samples,
+        "gathered": views,
         "insight_rule_count": len(rules),
     }
     out = os.path.join(HERE, "js", "data.js")

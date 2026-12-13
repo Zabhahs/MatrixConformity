@@ -22,6 +22,105 @@ def load_data(path=AXES_JSON):
         return json.load(f)
 
 
+HELD = ("stored", "passage", "removed")  # axes[].held (docs/design/essence.md section 4.1); "pooled" only on ratification
+
+
+def held(data=None):
+    """{key: held} of every named axis: stored, passage or removed."""
+    data = data or load_data()
+    return {a["key"]: a.get("held") for a in data["axes"]}
+
+
+ITEMS_JSON = os.path.join(HERE, "registry", "items.json")
+_ITEMS = {}
+
+
+def items(path=ITEMS_JSON):
+    """The rows of the generated item list (registry/items.json, docs/design/essence.md section 4.3): where each
+    answer is filed (module, instrument, code), the pointer rows and the observer rows."""
+    if path not in _ITEMS:
+        with open(path, encoding="utf-8") as f:
+            _ITEMS[path] = json.load(f)["rows"]
+    return _ITEMS[path]
+
+
+def item_rows(path=ITEMS_JSON):
+    """{(exam, item): row} of the answer rows an exam's item is filed as (kind item or observer)."""
+    return {(r["exam"], r["item"]): r for r in items(path) if r["kind"] in ("item", "observer")}
+
+
+def passages(data=None, tree=None):
+    """The registry's passages rows: one per reading worked out at a passage (section 4.2), each with its station
+    and passage worked out from tree.json (passage_of), as sync() takes a module's station and route from there.
+    axes.json keeps no copy of either, so moving a module to another station changes tree.json alone; the
+    generated registry/items.json, which names the paths of the chart pointers, is then made again by
+    `python -m exams build` (from modules/)."""
+    data = data or load_data()
+    tree = load_tree() if tree is None else tree
+    out = []
+    for r in data.get("passages") or []:
+        p = passage_of(r.get("home"), tree)
+        out.append(dict(r, **p) if p else dict(r))
+    return out
+
+
+def load_tree(path=TREE_JSON):
+    """modules/structure/tree.json, or {} when it cannot be read."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _sefira_names(tree):
+    names = {s["id"]: s.get("name") or s["id"] for s in tree.get("sefirot") or []}
+    if tree.get("daat"):
+        names[tree["daat"].get("id", "daat")] = tree["daat"].get("name") or "daat"
+    return names
+
+
+def passage_of(namespace, tree=None):
+    """The station of a namespace's readings and the passage they leave by, worked out from tree.json
+    (docs/design/essence.md sections 2.1 and 4.2; ruling.namespace_stations, ruling.routes, paths):
+    {"station", "passage": {"path", "letter", "from", "to"[, "made"]}}, or None when tree.json does not place
+    the namespace on a station with a route.
+
+    The passage is the first channel of the station's route. A station with an empty route (the gather's)
+    makes its readings inside itself, and they leave by Malkhut's inlet (ruling.malkhut_inlet). A station that
+    is not an end of its first channel (Da'at, which sits on it) sends them from its place on that channel."""
+    tree = load_tree() if tree is None else tree
+    ruling = tree.get("ruling") or {}
+    st = (ruling.get("namespace_stations") or {}).get(namespace)
+    route = (ruling.get("routes") or {}).get(st)
+    if st is None or not isinstance(route, list):
+        return None
+    paths = {p["n"]: p for p in tree.get("paths") or []}
+    order = [s["id"] for s in tree.get("sefirot") or []]
+    names = _sefira_names(tree)
+    if route:
+        p = paths.get(route[0])
+        if p is None:
+            return None
+        joins = list(p.get("joins") or [])
+        letter = p.get("translit") or p.get("letter")
+        if st in joins:
+            to = next((j for j in joins if j != st), None)
+            return {"station": st, "passage": {"path": p["n"], "letter": letter, "from": st, "to": to}}
+        lower = max(joins, key=lambda j: order.index(j) if j in order else -1)
+        made = "%s, from %s's place on the %s line" % (letter, names.get(st, st),
+                                                       "-".join(names.get(j, j) for j in joins))
+        return {"station": st, "passage": {"path": p["n"], "letter": letter, "from": st, "to": lower, "made": made}}
+    inlet = ruling.get("malkhut_inlet") or {}
+    if inlet.get("station") != st or inlet.get("path") not in paths:
+        return None
+    p = paths[inlet["path"]]
+    letter = p.get("translit") or p.get("letter")
+    to = next((j for j in p.get("joins") or [] if j != st), None)
+    return {"station": st, "passage": {"path": p["n"], "letter": letter, "from": st, "to": to,
+                                       "made": "inside %s, leaving by %s" % (st, letter)}}
+
+
 def tree_ruling(path=TREE_JSON):
     """(namespace -> station, station -> route) from modules/structure/tree.json `ruling`, or ({}, {})."""
     try:

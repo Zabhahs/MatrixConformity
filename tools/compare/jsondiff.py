@@ -9,6 +9,7 @@ Rule kinds (allowed.json):
   removed  a matching path the old build has and the working tree lacks
   added    a matching path the working tree has and the old build lacks
   moved    the old value at `from` is the working tree's value at `to` (and absent at `from`)
+  changed  at a matching path, the old value is exactly `old` and the working tree's is exactly `new`
   text     a regex substitution applied to both texts of a text output before they are compared
 """
 import difflib
@@ -104,6 +105,8 @@ def filter_diffs(diffs, old, new, rules):
             elif k == "removed" and b is MISSING and any(under(p, path) for p in r["paths"]):
                 why = r
             elif k == "added" and a is MISSING and any(under(p, path) for p in r["paths"]):
+                why = r
+            elif k == "changed" and a == r["old"] and b == r["new"] and any(match(p, path) is not None for p in r["paths"]):
                 why = r
             elif k == "moved" and b is MISSING:
                 for n in range(len(path), 0, -1):

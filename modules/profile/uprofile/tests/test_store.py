@@ -32,6 +32,10 @@ class RoundTrip(StoreCase):
                 snap, report = export.export(self.conn, snapshot=s["snapshot_id"],
                                              pre_ruling_names=uses_pre_ruling_names(s))
                 s["subject_id"] = snap["subject_id"]
+                # the sample is a schema_version 1 document; the store exports the current format, with no other
+                # change for takes that carry no answers (docs/design/essence.md section 9)
+                self.assertEqual(s["schema_version"], "1")
+                s["schema_version"] = export.SCHEMA_VERSION
                 self.assertEqual(snap, s)
                 self.assertEqual(report["schema_errors"], [])
 
@@ -67,6 +71,28 @@ class RoundTrip(StoreCase):
         with self.assertRaises(IngestError):
             self.ingest(t)
         self.assertEqual(self.count("SELECT count(*) FROM value"), n)  # rolled back
+
+    def test_new_export_read_into_a_store_that_holds_the_old_export(self):
+        # An export of format 1 gave each earlier take its values only; format 2 gives its side block and
+        # answers too. A store that took in the old export keeps its rows and takes in the new one.
+        s = sample("sample_full.json")
+        s["modules"]["jyotish"]["history"][0]["extra"] = {"engine": "an earlier engine block"}
+        s["modules"]["raadsr"]["history"][0]["answers"] = {"RAADS-R": {"1": 3}}
+        old = copy.deepcopy(s)
+        for b in old["modules"].values():
+            for h in b.get("history") or []:
+                h.pop("extra", None)
+                h.pop("answers", None)
+        self.ingest(old)
+        n = self.count("SELECT count(*) FROM observation")
+        ing = self.ingest(s)
+        self.assertEqual({x[0] for x in ing.log}, {"unchanged"})
+        self.assertEqual(self.count("SELECT count(*) FROM observation"), n)
+        # an earlier take whose values differ is still refused
+        t = copy.deepcopy(s)
+        t["modules"]["qcae"]["history"][0]["values"]["qcae.total"] = 1
+        with self.assertRaises(IngestError):
+            self.ingest(t)
 
 
 class AsOfAndRetakes(StoreCase):

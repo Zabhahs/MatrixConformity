@@ -11,6 +11,7 @@ import time
 
 from . import actors as actors_mod
 from . import adapters, export, flags, synth
+from .readings import span_days_epochs
 from .store import Store, ingest
 
 
@@ -266,7 +267,7 @@ def journal_stats(st, source=None, actor=None):
             "journal.last": last["ts_utc"],
             "journal.first_local": first["local"],
             "journal.last_local": last["local"],
-            "journal.span_days": round((last["epoch"] - first["epoch"]) / 86400, 2),
+            "journal.span_days": span_days_epochs(first["epoch"], last["epoch"]),
             "journal.active_days": len(days),
             "journal.max_gap_days": max(gaps) if gaps else 0,
             "journal.titled": sum(1 for m in metas if m.get("title")),

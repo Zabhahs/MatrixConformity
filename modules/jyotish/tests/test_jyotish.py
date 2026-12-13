@@ -176,3 +176,46 @@ class Stub(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RunningPeriodsOnTheEnginesOwnDate(unittest.TestCase):
+    """The running periods worked out from the stored lists on the engine's own as-of date equal what the engine
+    stored (docs/design/essence.md section 1.4, C22; jyotish/readings.py containing_engine): on the boundary days of
+    the lists too, where the engine, comparing the as-of instant with unrounded bounds, keeps the period that ends
+    that day."""
+
+    def test_on_and_around_every_boundary(self):
+        from datetime import date, timedelta
+        from jyotish import readings
+        base = run("seattle")["profile"]
+        rows = base["jyotish.periods.pratyantardasha"] + base["jyotish.periods.antardasha"][:3]
+        days = sorted({date.fromisoformat(r[f]) + timedelta(days=k) for r in rows for f in ("start", "end")
+                       for k in (-1, 0, 1)
+                       if date(2026, 1, 1) <= date.fromisoformat(r[f]) <= date(2028, 1, 1)})
+        self.assertGreater(len(days), 6)
+        dated = ("jyotish.mahadasha", "jyotish.antardasha", "jyotish.pratyantardasha",
+                 "jyotish.pratyantardasha_window", "jyotish.sade_sati_phase", "jyotish.dhaiya")
+        for d in days:
+            with contextlib.redirect_stdout(io.StringIO()):
+                out = main(["--ephe", "unused", "--drv", STUB, "--asof", d.isoformat(), *CHARTS["seattle"]])
+            p = out["profile"]
+            got = readings.running(p, d, engine_day=True)
+            self.assertEqual({k: got.get(k) for k in dated}, {k: p.get(k) for k in dated}, d)
+
+    def test_an_as_of_with_a_time_of_day(self):
+        # the engine picks the running periods by the passage's rule (readings.containing_engine), so a take
+        # whose as-of carries a time of day after a period's bound still reads the same from its stored lists
+        from datetime import date
+        from jyotish import readings
+        dated = ("jyotish.mahadasha", "jyotish.antardasha", "jyotish.pratyantardasha",
+                 "jyotish.pratyantardasha_window", "jyotish.sade_sati_phase", "jyotish.dhaiya")
+        base = run("seattle")["profile"]
+        bounds = sorted({r[f] for r in base["jyotish.periods.pratyantardasha"] for f in ("start", "end")
+                         if "2026-01-01" <= r[f] <= "2027-12-31"})
+        self.assertTrue(bounds)
+        for b in bounds:
+            with contextlib.redirect_stdout(io.StringIO()):
+                out = main(["--ephe", "unused", "--drv", STUB, "--asof", b + "T23:59", *CHARTS["seattle"]])
+            p = out["profile"]
+            got = readings.running(p, date.fromisoformat(b), engine_day=True)
+            self.assertEqual({k: got.get(k) for k in dated}, {k: p.get(k) for k in dated}, b)

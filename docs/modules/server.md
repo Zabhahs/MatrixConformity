@@ -362,9 +362,11 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
   the session stays open. Otherwise it runs the consistency check and the pipeline (§6). Each flagged divergence
   with a ready prompt comes back in `follow_ups` (`id`, `text`), for the short text box; a
   scale-level prompt's percentage is given in words. `POST …/explanations {id, text}` stores the
-  explanation in the session's own result (`consistency.explain`) and appends the subject's
-  consistency combined again from every finished session in the order they finished (§6), so the
-  session keeps its place and a later session's comparisons stay current.
+  explanation as a new session record of that session in the profile (`consistency.explain` on its latest
+  record) and appends the subject's consistency combined again from every finished session in the order they
+  finished (§6), so the session keeps its place and a later session's comparisons stay current. The
+  follow-ups and the explanations read the session's record from the profile (2026-12-13); only a session
+  finished before records were kept is read from the copy on the session row.
 - **dcs.5a / dcs.5b:** owner decision of 2026-12-10 (`rulings.json` `safety`, action `none`): no
   card, pause or interruption. The answer is recorded and scored like any other; the Borderline
   scorer raises `borderline.flags.self_harm_positive` and the write-up discusses it (writeup.md §4).
@@ -377,11 +379,14 @@ Data moves forward only: each step reads the session's answers, the earlier stag
 and the account's earlier finished sessions, and writes its own module. Nothing of a session is
 written back into the subject's intake (`subject.*`, the account).
 
-1. `consistency.check.run` on the registry-backed answers → this session's result, kept on the
-   session (its follow-ups). Its filled responses carry the ask-once answers to the scorers. The
-   profile's `consistency` take is the subject's, not the session's:
-   `consistency.check.combine` over the results of the account's finished sessions in the order they
-   finished, this one last. An overlap's comparison is the one from the latest session that compared
+1. `consistency.check.run` on the registry-backed answers → this session's result. Its filled responses
+   carry the ask-once answers to the scorers, in memory. The result is stored in the profile as the
+   session's record (Da'at's session record, role `record`, id `consistency-record-<session>`: comparisons,
+   divergences and ask-once record, no copy of the answers; `docs/design/essence.md` section 5); the copy on
+   the session row is written as history and is no longer read for this session. The profile's
+   `consistency` take is the subject's, not the session's: `consistency.readings.combined` (today's
+   `consistency.check.combine`) over the records of the account's finished sessions in the order they
+   finished, this one last, written in the same transaction as the record. An overlap's comparison is the one from the latest session that compared
    it, with its divergence entry and any explanation; the scores (`consistency.score.<exam>`,
    `total`, `severity`) are computed again over those comparisons; the ask-once derivations are the
    latest per item. So a session supersedes a score or a divergence only for what it compared itself.
@@ -404,14 +409,46 @@ written back into the subject's intake (`subject.*`, the account).
 
 **Earlier answers.** Borderline is re-scored after any session that scored a module once the profile
 has a Borderline take (`MC_BORDERLINE_AUTO`), and QCAE scores `ptarousal` with it. When the session
-lacks them, these read the account's earlier answers (`runner.earlier_answers`, groups in
-`pipeline.EARLIER_GROUPS`): `ptarousal`, the PAI-BOR items, and each of the `dcs`, `icd11bp` and
-`bollas` blocks, each group on its own. Only finished (`scored`) sessions are read, only answers
-visible on their path, and the group comes from the most recently finished session whose set is
-complete (every item of the group on its path answered); when none is, from the most recent one with
-any. An open or abandoned session is never read, and a newer partial set does not hide a complete
-older one. So a re-score from a session without these items computes the DSM, ICD-11, Bollas and
-PAI-BOR parts from the same answers as before; only the feeds move.
+lacks them, these read the account's earlier answers (groups in `pipeline.EARLIER_GROUPS`): `ptarousal`,
+the PAI-BOR items, and each of the `dcs`, `icd11bp` and `bollas` blocks, each group on its own. Only
+finished (`scored`) sessions are read, only answers visible on their path, and the group comes from the
+most recently finished session whose set is complete (every item of the group on its path answered); when
+none is, from the most recent one with any. An open or abandoned session is never read, and a newer
+partial set does not hide a complete older one. So a re-score from a session without these items computes
+the DSM, ICD-11, Bollas and PAI-BOR parts from the same answers as before; only the feeds move.
+
+Since step 0b of the essence change (2026-12-13) each session's answers are read from the profile: from
+the sphere's take of that session, or from its answer set. A session finished before the profile kept its
+answers is read from the runner's copy, as before (`runner.earlier_answers` with the app's `_kept_answers`).
+
+**What each take keeps** (step 0b, `docs/design/essence.md` sections 1.2, 1.3 and 5). Each take keeps
+its answers as answer rows, filed under the sphere whose readings use them, by
+`modules/profile/uprofile/registry/items.json`: PAS (PASQ and PASQB on the PASQ take, the Wechsler scores on
+the Wechsler take, `pasqc` and `pasqbs` on the session's last take), Anima / Animus (routing and self
+form; `type_modes`), Borderline (`dcs`, `icd11bp` and `bollas` items, PAI-BOR as given), RAADS-R (the 80
+items; the cover stays in the side block). QCAE, SOI-R and AACS already kept theirs. The readings are still
+stored beside them for now, so each later step can prove its readings equal the stored values.
+
+- An answer filled from "About you" is a **pointer** to the observation that holds it, never a copy:
+  `{"pointer": {"observation_id", "item", "via": "About you"}}`. So are the RAADS-R cover's gender and age,
+  and an answer filled from another item of the session (`via`). The cover's gender points to the Anima /
+  Animus answer when that exam was answered in the session (its raw answer), else to "About you"; the age's pointer
+  goes to the birth date it is counted from, in the subject's record. The cover's own fields in the side block (`extra.cover`) still
+  keep the gender, mapped to the cover's answer words, and the age beside the pointers, as before; they are a
+  copy until a later step stops writing them. `registry/items.json` lists these pointers as the pipeline makes them.
+- A group carried over from an earlier session is not copied either. The take's observation names where it
+  came from: `carried_over` = `[{"instrument", "items", "from"}]` (`from` is null when that session is read
+  from the runner's copy). QCAE still keeps the carried `ptarousal` answers in its side block, as before.
+- `unanswered` = `{instrument: [codes]}`: the carry-over items the session showed and left unanswered. A
+  later session uses it to find the latest complete set.
+- `readings_version`: the version of the module's reading functions the take was scored under.
+- **Answer sets** (role `responses`, observation `session`): `ptarousal` answered in a session with no
+  QCAE take (`qcae-<session>-set`); `pasqc` and `pasqbs` in a session with no PAS take (`pas-<session>-set`,
+  with `pasqbs_poles`), stored beside the supplements' key observations as before. An observer's answers
+  handed to the Anima / Animus scorer come back as answer sets whose `rater` is `observer`, linked to the take.
+- The AACS guard asks whether the reading function yields `aacs.continuum` from the take's answers (5 of
+  6), not whether the take's values are empty. `clear_chart` treats a chart take as holding a reading when
+  it keeps values or answers.
 
 `pasqbs` and `pasqc` (in `borderline_pas`) go to `pas.observe.score` with the profile's current
 PAS block: folded into the session's last PAS take, or, with no PAS take in the session, stored as
@@ -429,7 +466,7 @@ Screens get words. The JSON export may carry scores (owner decision).
 | `GET /api/me/profile` | which modules the profile holds, observed when, items answered, takes. No values |
 | `GET /api/me/insights` | the insights engine on the gathered profile: title, group, text, actions, timing, symbols, unlock counts. No strength, rank, fidelity, inputs or basis |
 | `GET /api/me/writeup[?format=md\|html]` | the write-up (`modules/writeup`) as JSON blocks, Markdown or HTML |
-| `GET /api/me/export` | everything: the profile snapshot (schema-valid) and the loose one, the full insights result, the write-up, birth data and every answer |
+| `GET /api/me/export` | everything, format `matrixconformity-export/2`: the profile snapshot (schema-valid) and the loose one (schema_version 2: each take with its answers and side block, earlier takes too, and the answer sets), `readings` (every reading of the gather worked out at its passage, with value, home, station, passage, route and whether the take stored it), the full insights result, the write-up, birth data and every answer |
 | `GET /api/me/scene` | the soul viewport's scene: `visualizer.resolver.resolve` on the schema-valid snapshot, without its `explain` and `unresolved` lists. Render parameters for the renderer, not text for the screen. `armillary` is the subject's own chart sphere, computed from the birth record with the headless Astrolog (`modules/visualizer/astrofait/chart_sphere.py`) and cached per birth; it is null when there is no birth time, no `MC_ASTROLOG`, or the run fails (logged as `astrofait.sphere`, never a 500). `sky.observer` is the birth place `{lat, lon, tz}`, for the renderer's real Sun; `style.time_of_day` and `style.armillary` are the palettes of the hour and the landmark's look (docs/visualizer/style.md 7) |
 | `GET /healthz` | `{ok, db, profile_db}`: both stores answer; 503 when one does not. No sign-in |
 

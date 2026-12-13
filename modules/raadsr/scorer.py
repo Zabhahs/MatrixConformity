@@ -147,16 +147,12 @@ def score(data, registry=None, derive=True, now=None, retake_count=0, source="in
         if r.get("at"):
             ats.append(ccheck.parse_time(r["at"]))
 
-    values, missing = {}, {}
+    missing = {}
     for sub, its in key.SUBSCALES.items():
         gap = [str(i) for i in its if str(i) not in items]
         if gap:
             missing[sub] = gap
-        else:
-            values["raadsr." + sub] = sum(items[str(i)]["score"] for i in its)
-    if len(items) == key.ITEM_COUNT:
-        values["raadsr.total"] = sum(e["score"] for e in items.values())
-    values = {k: values[k] for k in key.KEYS if k in values}
+    values = key.values({int(i): e["score"] for i, e in items.items()})
     # raadsr.autistic_overlap, which Borderline's coordinate reads, is a key of the take (raadsr.signals;
     # docs/VISION.md, sixteenth statement). The cut flags that were in extra.thresholds are a banding of the
     # scale's own value and are not stored (nineteenth statement).

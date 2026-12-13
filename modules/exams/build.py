@@ -11,8 +11,12 @@ Sources (nothing is written back to them):
   (PAI-BOR: from the registry, which reads docs/research/pai-bor/source.md)
   docs/modules/pas.md                       the Wechsler entry form (subtests, test forms)
 
-Run from modules/:  python -m exams build          (writes defs/*.json)
-                    python -m exams build --check  (exit 1 if defs/ differs from the sources)
+Run from modules/:  python -m exams build          (writes defs/*.json and the profile registry's items.json)
+                    python -m exams build --check  (exit 1 if either differs from the sources)
+
+The profile registry's item list (modules/profile/uprofile/registry/items.json) is generated here from the
+definitions, so every answer the profile stores has one listing, made from one source (docs/design/essence.md
+section 4.3; TC3-26). It reads the registry's `passages` rows for the readings made from each answer.
 """
 import json
 import os
@@ -461,6 +465,150 @@ def borderline_pas(bp):
                       "its fills, ptarousal supplements the QCAE.")
 
 
+# ---------------------------------------------------------------- the profile registry's item list
+
+ITEMS_JSON = os.path.join(ROOT, "modules", "profile", "uprofile", "registry", "items.json")
+AXES_JSON = os.path.join(ROOT, "modules", "profile", "uprofile", "registry", "axes.json")
+ITEMS_FORMAT = "profile-items/1"
+# The instrument name of an answer row, by exam (and block where an exam's blocks go to different spheres). QCAE,
+# its perspective-under-arousal block, SOI-R and AACS keep the names their stored rows already have.
+ANSWER_ROWS = {
+    "qcae": ("qcae", "QCAE"), "raadsr": ("raadsr", "RAADS-R"), "soir": ("soir", "SOI-R"), "aacs": ("aacs", "AACS"),
+    "pasq": ("pas", "pasq"), "pasqb": ("pas", "pasqb"), "pas_wechsler": ("pas", "pas_wechsler"),
+    "anima_animus": ("anima_animus", "anima_animus"), "type_modes": ("anima_animus", "type_modes"),
+    "paibor": ("borderline", "paibor"),
+    ("borderline_pas", "dcs"): ("borderline", "borderline_pas"),
+    ("borderline_pas", "icd11bp"): ("borderline", "borderline_pas"),
+    ("borderline_pas", "bollas"): ("borderline", "borderline_pas"),
+    ("borderline_pas", "pasqbs"): ("pas", "pasqbs"), ("borderline_pas", "pasqc"): ("pas", "pasqc"),
+    ("borderline_pas", "ptarousal"): ("qcae", "QCAE:ptarousal_responses"),
+}
+# Items that are not stored as answer rows, and why.
+NOT_STORED = {
+    ("raadsr", "cover"): "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+    ("pas_wechsler", "form"): "the test form, kept on the take as its test_form",
+}
+TREE_JSON = os.path.join(ROOT, "modules", "structure", "tree.json")
+CHART_MODULES = ("jyotish", "babylonian")
+
+
+def chart_pointers():
+    """Takes that point to an observation of another sphere instead of copying it (essence.md sections 1.2 and
+    1.4, C3): each chart take points to the subject.birth observation the engine ran on. The channel the birth
+    data reaches the chart's station by is read from tree.json (the path joining the subject's station and the
+    chart's), so a module moved to another station needs no change here."""
+    with open(TREE_JSON, encoding="utf-8") as f:
+        tree = json.load(f)
+    ns = tree["ruling"]["namespace_stations"]
+    rows = []
+    for m in CHART_MODULES:
+        ends = {ns["subject"], ns[m]}
+        path = next((p for p in tree["paths"] if set(p["joins"]) == ends), None)
+        via = ("path %d, %s (%s to %s)" % (path["n"], path["translit"], ns["subject"], ns[m]) if path
+               else "no channel joins %s and %s" % (ns["subject"], ns[m]))
+        rows.append({"kind": "pointer", "module": m, "field": "birth_observation",
+                     "points_to": {"module": "subject", "observation": "the subject.birth take the engine ran on",
+                                   "reads": ["subject.birth.lat"]},
+                     "via": via, "basis": "essence.md section 1.4 (C3)"})
+    return rows
+
+
+def _code(exam, block, iid):
+    return iid.split(".", 1)[1] if (exam, block) == ("borderline_pas", "ptarousal") else iid
+
+
+def _in_items(code, spec):
+    """Whether an answer row's item code is named by a passages row's items: "1-10", "a,b,c" or one item."""
+    for part in str(spec).split(","):
+        part = part.strip()
+        m = re.fullmatch(r"(\d+)-(\d+)", part)
+        if m and code.isdigit() and int(m.group(1)) <= int(code) <= int(m.group(2)):
+            return True
+        if part == code:
+            return True
+    return False
+
+
+def _readings_of(module, instrument, code, profile_key, passages, held):
+    out = []
+    for r in passages:
+        if r["home"] != module:
+            continue
+        for mf in r.get("made_from") or []:
+            if mf.get("answers") == instrument and ("items" not in mf or _in_items(code, mf["items"])):
+                out.append(r["key"])
+                break
+    if profile_key and held.get(profile_key) == "passage" and profile_key not in out:
+        out.append(profile_key)
+    return out
+
+
+def items_registry(defs):
+    """The profile registry's item list, generated from the exam definitions: one row per item (the sphere its
+    answer is filed under, the instrument and code of its answer row, its answer scale, the readings made from
+    it), pointer rows for answers filled from another record and for the chart takes' birth observation, and
+    observer rows (answer rows on an answer set whose rater is the observer)."""
+    with open(AXES_JSON, encoding="utf-8") as f:
+        axes = json.load(f)
+    passages = axes.get("passages") or []
+    held = {a["key"]: a.get("held") for a in axes["axes"]}
+    rows = []
+    for d in defs:
+        respondent = {b["id"]: b.get("respondent", "subject") for b in d["blocks"]}
+        for i in d["items"]:
+            exam, block = d["id"], i["block"]
+            module, inst = ANSWER_ROWS.get((exam, block)) or ANSWER_ROWS[exam]
+            code = _code(exam, block, i["id"])
+            row = {"kind": "observer" if respondent.get(block) == "observer" else "item", "exam": exam,
+                   "item": i["id"], "block": block, "module": module, "instrument": inst, "code": code,
+                   "scale": i["response_format"]}
+            why = NOT_STORED.get((exam, block))
+            if why:
+                row.update({"stored": False, "reason": why, "readings": []})
+            else:
+                row.update({"stored": True, "readings": _readings_of(module, inst, code, i.get("profile_key"),
+                                                                     passages, held)})
+            if row["kind"] == "observer":
+                row["on"] = "an answer set (role responses) whose rater is the observer, linked to the take of its session"
+            rows.append(row)
+    exams = {d["id"] for d in defs}
+    for d in defs:
+        for i in d["items"]:
+            pf = i.get("profile_fill")
+            if not pf:
+                continue
+            module, inst = ANSWER_ROWS.get((d["id"], i["block"])) or ANSWER_ROWS[d["id"]]
+            row = {"kind": "pointer", "exam": d["id"], "item": i["id"], "module": module, "instrument": inst,
+                   "code": _code(d["id"], i["block"], i["id"])}
+            frm = pf.get("from")
+            if frm and frm["exam"] in exams:
+                # as the pipeline points (pipeline._cover_pointers): to the answer of the exam the overlap derives
+                # it from when that exam was answered in the session, else to the record that holds the key
+                row.update({"points_to": {"exam": frm["exam"], "item": frm["item"]},
+                            "else_points_to": {"key": pf["key"]}, "via": "ask-once overlap",
+                            "when": "the answer was given in that record and not asked here"})
+            elif frm:
+                # the overlap derives it from a record that is not an exam (the chart's birth date): the pointer goes
+                # to the one store of that fact, the subject's record
+                row.update({"points_to": {"key": pf["key"]}, "via": "ask-once overlap",
+                            "overlap_from": {"exam": frm["exam"], "item": frm["item"]},
+                            "when": "the answer was given in that record and not asked here"})
+            else:
+                row.update({"points_to": {"key": pf["key"]}, "via": "About you",
+                            "when": "the answer was given in that record and not asked here"})
+            rows.append(row)
+    rows += chart_pointers()
+    return {"format": ITEMS_FORMAT, "generated_by": "modules/exams/build.py (python3 -m exams build)",
+            "about": "Every answer the profile stores, generated from the exam definitions (modules/exams/defs) and "
+                     "the axis registry's passages rows; a hand edit is replaced at the next build. kind item: an answer row of the "
+                     "sphere it is filed under (module), under its instrument and code; observer: the same, on "
+                     "an observer's answer set; pointer: where a take points to an answer or observation kept in "
+                     "another record instead of copying it. stored false: not a measurement, with the reason. "
+                     "docs/design/essence.md section 4.3.",
+            "counts": {k: sum(1 for r in rows if r["kind"] == k) for k in ("item", "observer", "pointer")},
+            "rows": rows}
+
+
 def build_all():
     reg, key, jg, bp = _load(REGISTRY), _load(PASQ_KEY), _load(JUNGIAN), _load(BORDERLINE_PAS)
     return [qcae(reg), raadsr(reg), soir(reg), pasq(reg, key), pasqb(key), pas_wechsler(),
@@ -472,18 +620,21 @@ def dumps(d):
 
 
 def write(check=False):
-    """Write defs/<id>.json; with check=True write nothing and return the ids whose file differs."""
+    """Write defs/<id>.json and the profile registry's items.json; with check=True write nothing and return
+    the ids (and "registry/items.json") whose file differs."""
     os.makedirs(DEFS, exist_ok=True)
     stale = []
-    for d in build_all():
-        path = os.path.join(DEFS, d["id"] + ".json")
+    defs = build_all()
+    targets = [(os.path.join(DEFS, d["id"] + ".json"), d["id"], d) for d in defs]
+    targets.append((ITEMS_JSON, "registry/items.json", items_registry(defs)))
+    for path, name, d in targets:
         new = dumps(d)
         old = None
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 old = f.read()
         if old != new:
-            stale.append(d["id"])
+            stale.append(name)
             if not check:
                 with open(path, "w", encoding="utf-8") as f:
                     f.write(new)

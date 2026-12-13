@@ -99,7 +99,8 @@ def chart(b, run):
     conj = max(L["conj"] for L in lun if L["conj"] <= J)
     elong = (pos["bodies"]["Moon"]["lon"] - pos["bodies"]["Sun"]["lon"]) % 360
     out["moon"] = {"elongation_deg": round(elong, 2), "illuminated": round(pos["moon_illuminated"], 4),
-                   "waxing": elong < 180, "age_days": round(J - conj, 2)}
+                   "waxing": waxing(pos["bodies"]["Moon"]["lon"], pos["bodies"]["Sun"]["lon"]),
+                   "age_days": round(J - conj, 2)}
     rise = None
     if place:
         d0 = jd(b["day0"])
@@ -152,7 +153,6 @@ def chart(b, run):
                          "land": babcal.land(mm["index"]) if mm else None, "jupiter_present": e["jupiter_present"],
                          "visible_babylon": e["visible_babylon"], "visible_at_place": e.get("visible_at_place"),
                          "magnitude": round(e["magnitude"], 3), "_m": mm})
-    birth_month = [e for e in eclipses if e["_m"] is m]
     for e in eclipses:
         e.pop("_m")
     out["eclipses"] = eclipses
@@ -187,7 +187,7 @@ def chart(b, run):
     ctx = {"positions": positions, "calendar": out["calendar"], "visibility": vis, "events": events, "reading_jd": J,
            "watch": out["watch"], "moon_lat": moon_lat, "come_forth_days": COME_FORTH_DAYS}
     out["omens"] = reading.select(ctx)
-    pe = (sorted(birth_month, key=lambda e: e["kind"] != "lunar") or [None])[0]
+    pe = birth_month_eclipse(eclipses, m["month"], m["intercalary"])
     out["observation"] = {"confidence": CONFIDENCE[lvl], "items_answered": b["items"], "items_total": 3,
                           "input_level": lvl, "source": "engine", "instrument": "babylonian"}
     out["profile"] = {
@@ -195,13 +195,31 @@ def chart(b, run):
         "babylonian.sun_sign": positions["Sun"]["sign"], "babylonian.moon_sign": positions["Moon"]["sign"],
         "babylonian.moon_sign_uncertain": positions["Moon"]["sign_uncertain"],
         "babylonian.month": out["calendar"]["month"], "babylonian.day": out["calendar"]["day"],
-        "babylonian.eclipse.kind": pe["kind"] if pe else "none",
-        "babylonian.eclipse.land": pe["land"] if pe else "none",
-        "babylonian.eclipse.jupiter_present": pe["jupiter_present"] if pe else False,
+        **{"babylonian.eclipse." + k: x for k, x in eclipse_keys(pe).items()},
         **{f"babylonian.visibility.{n}": v["status"] for n, v in vis.items()},
         "babylonian.omens": [o["id"] for o in out["omens"]]}
     out["profile"].update(profile_keys(out))
     return out
+
+
+def waxing(moon_lon, sun_lon):
+    """The Moon is waxing when it stands less than 180 degrees east of the Sun."""
+    return (moon_lon - sun_lon) % 360 < 180
+
+
+def birth_month_eclipse(eclipses, month, intercalary):
+    """The eclipse of the birth month (lunar first), or None. An eclipse is in the birth month when its month and
+    intercalary mark are the birth date's: the listed eclipses lie within six lunations of the reading, so no
+    other month of that name falls in the list's span."""
+    same = [e for e in eclipses or [] if e.get("month") is not None and e.get("month") == month
+            and bool(e.get("intercalary")) == bool(intercalary)]
+    return (sorted(same, key=lambda e: e["kind"] != "lunar") or [None])[0]
+
+
+def eclipse_keys(pe):
+    """{kind, land, jupiter_present} of the birth-month eclipse; "none", "none", False without one."""
+    return {"kind": pe["kind"] if pe else "none", "land": pe["land"] if pe else "none",
+            "jupiter_present": pe["jupiter_present"] if pe else False}
 
 
 # Every reading of the sky is a profile key in the namespace's own names (docs/modules/babylonian.md, Profile

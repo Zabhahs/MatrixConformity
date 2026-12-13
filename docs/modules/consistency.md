@@ -5,6 +5,15 @@
 > and, for a result stored before, `extra.comparisons` (`check.comparisons_of`). `extra` keeps `skipped`
 > and `sources` (provenance) and `filled_responses` (the answers the scorers read; the RAADS-R scorer's
 > standalone CLI reads them from there).
+>
+> **2026-12-13** (docs/design/essence.md section 5, corrections C20 and TC3-12): `check.run` still returns
+> `filled_responses`, in memory, for the scorers. The exam runner no longer stores them. Each finished session's
+> result is kept in the profile as a session record (role `record`: comparisons, divergences, ask-once record,
+> the skipped overlaps). `readings.py` combines the records with `check.combine` (`readings.combined`) and works
+> out the counts and scores (`readings.work_out`). The pipeline still stores the combined take in the profile
+> (until group 1 of the build plan), now without `filled_responses`. The exam runner's own copy of each
+> session's check (`exam_session.consistency`) has no `filled_responses` either; it is written at the finish
+> and read only for a session finished before the profile kept session records.
 
 The subject answers several self-report instruments and routing forms. Some of their questions
 ask the same thing, or nearly the same thing, in different words, and sometimes in opposite

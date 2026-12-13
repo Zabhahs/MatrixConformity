@@ -56,6 +56,46 @@ def frame(asc, mc, ramc, obliquity, ayanamsa, lat):
             "asc_azimuth_deg": round(asc_az, 4),
             "mc_altitude_deg": round(mc_alt, 4), "mc_azimuth_deg": round(mc_az, 4),
             "ecliptic_tilt_deg": round(tilt, 4), "nonagesimal_lon": round((asc - 90) % 360, 4)}
+RETRO_NEVER = ("RahuMean", "RahuTrue", "KetuMean", "Asc")
+def position_fields(name, lon, speed):
+    """One chart point's stored fields from its sidereal longitude and speed (the engine and
+    jyotish.readings share this)."""
+    return {"lon": round(lon, 4), "sign_pos": fmt(lon), "nakshatra": NAKS[int(lon // (360/27))],
+            "pada": int((lon % (360/27)) // (360/108)) + 1, "retro": speed < 0 and name not in RETRO_NEVER}
+def chart_signs(moon, asc):
+    """lagna, moon_sign and janma_nakshatra from the Moon's and the ascendant's sidereal longitudes (either
+    may be None: its readings are left out)."""
+    out = {}
+    if moon is not None:
+        out["moon_sign"] = SIGNS[int(moon // 30)]
+    if asc is not None:
+        out["lagna"] = SIGNS[int(asc // 30)]
+    if moon is not None:
+        out["janma_nakshatra"] = NAKS[int(moon // (360 / 27))]
+    return out
+def ketu_position(rahu):
+    """The mean Ketu's stored position from the mean Rahu's: 180 degrees on, its ecliptic latitude reversed."""
+    p = position_fields("KetuMean", (rahu["lon"] + 180) % 360, 0)
+    if rahu.get("lat") is not None:
+        p["lat"] = -rahu["lat"] + 0.0
+    return p
+def sade_sati_cycles(segs):
+    """The Sade Sati cycles from Saturn's transit segments: the three Sade Sati phases joined, gaps under
+    400 days closed (dhaiya segments left out)."""
+    cyc = []
+    for s in [s for s in segs if "dhaiya" not in s["phase"]]:
+        if cyc and (datetime.fromisoformat(s["start"]) - datetime.fromisoformat(cyc[-1]["end"])).days < 400: cyc[-1]["end"] = s["end"]
+        else: cyc.append({"start": s["start"], "end": s["end"]})
+    return cyc
+def _readings():
+    """modules/jyotish/readings.py: the package's module, or (this file run as a script) the file itself."""
+    if __package__:
+        from . import readings
+        return readings
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("jyotish_readings", os.path.join(os.path.dirname(os.path.abspath(__file__)), "readings.py"))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
 @mclog.traced("jyotish.chart", arg=None)
 def chart(name, utc, lat, lon, local, run, now):
     NOW = now
@@ -73,12 +113,9 @@ def chart(name, utc, lat, lon, local, run, now):
     out["ayanamsa_deg"] = round(ang["Ayanamsa"], 4)
     out["frame"] = frame(pos["Asc"][0], ang["MC"], ang["RAMC"], ang["Obliquity"], ang["Ayanamsa"], lat)
     out["ecliptic_lat"] = {n: round(v[1], 4) + 0.0 for n, v in pos.items()}
-    out["positions"] = {n: {"lon": round(v[0], 4), "sign_pos": fmt(v[0]), "nakshatra": NAKS[int(v[0] // (360/27))],
-                            "pada": int((v[0] % (360/27)) // (360/108)) + 1, "retro": v[2] < 0 and n not in ("RahuMean","RahuTrue","KetuMean","Asc")}
-                        for n, v in pos.items()}
+    out["positions"] = {n: position_fields(n, v[0], v[2]) for n, v in pos.items()}
     moon = pos["Moon"][0]; span = 360 / 27; nk = int(moon // span); f = (moon % span) / span
-    out["moon_sign"] = SIGNS[int(moon // 30)]; out["lagna"] = SIGNS[int(pos["Asc"][0] // 30)]
-    out["janma_nakshatra"] = NAKS[nk]; i0 = nk % 9
+    out.update(chart_signs(moon, pos["Asc"][0])); i0 = nk % 9
     start = utc - timedelta(days=f * SEQ[i0][1] * YR)
     out["dasha_balance_at_birth"] = f"{SEQ[i0][0]} {(1-f)*SEQ[i0][1]:.3f}y"
     if NOW < utc:
@@ -93,9 +130,18 @@ def chart(name, utc, lat, lon, local, run, now):
             lord, y = SEQ[(pi + k) % 9]; e = t + timedelta(days=total_days * y / 120); r.append((lord, t, e, (pi + k) % 9)); t = e
         return r
     out["mahadashas"] = [{"lord": l, "start": d(max(s, utc)), "end": d(e)} for l, y, s, e, _ in mds]
-    md = next(m for m in mds if m[2] <= NOW < m[3]); ads = subs(md[4], md[2], md[1] * YR)
-    ad = next(a for a in ads if a[1] <= NOW < a[2]); pds = subs(ad[3], ad[1], (ad[2] - ad[1]).total_seconds() / 86400)
-    pd = next(p for p in pds if p[1] <= NOW < p[2])
+    # The running periods are picked from the day-rounded lists by the rule the passage uses to work them out
+    # (jyotish/readings.py containing_engine), so the stored lists and the stored choice cannot disagree.
+    R = _readings(); day = NOW.date()
+    def running(rows, full, start, end):
+        i, _ = R.containing_engine(rows, day)
+        if i is not None:
+            return full[i]
+        return next(x for x in full if x[start] <= NOW < x[end])  # the as-of day is the birth day: no whole day before it
+    md = running(out["mahadashas"], mds, 2, 3); ads = subs(md[4], md[2], md[1] * YR)
+    ad = running([{"start": d(a[1]), "end": d(a[2])} for a in ads], ads, 1, 2)
+    pds = subs(ad[3], ad[1], (ad[2] - ad[1]).total_seconds() / 86400)
+    pd = running([{"start": d(p[1]), "end": d(p[2])} for p in pds], pds, 1, 2)
     out["current"] = {"as_of": d(NOW), "mahadasha": md[0], "antardasha": ad[0], "pratyantardasha": pd[0],
                       "label": f"{md[0]}–{ad[0]}–{pd[0]}", "pratyantardasha_window": [d(pd[1]), d(pd[2])]}
     out["antardashas_in_current_md"] = [{"lord": a[0], "start": d(a[1]), "end": d(a[2])} for a in ads]
@@ -113,13 +159,8 @@ def chart(name, utc, lat, lon, local, run, now):
             if p: segs.append({"phase": p, "start": d(dt(j)), "end": None})
             cur = p
     out["saturn_transits"] = segs
-    ss = [s for s in segs if "dhaiya" not in s["phase"]]; cyc = []
-    for s in ss:
-        if cyc and (datetime.fromisoformat(s["start"]) - datetime.fromisoformat(cyc[-1]["end"])).days < 400: cyc[-1]["end"] = s["end"]
-        else: cyc.append({"start": s["start"], "end": s["end"]})
-    out["sade_sati_cycles"] = cyc
-    act = [s for s in segs if s["end"] and s["start"] <= d(NOW) < s["end"]]
-    out["saturn_status_now"] = act[0]["phase"] if act else "none"
+    out["sade_sati_cycles"] = sade_sati_cycles(segs)
+    out["saturn_status_now"] = R.saturn_phase([s for s in segs if s["end"]], day)  # the passage's rule (readings.py)
     st = out["saturn_status_now"]
     out["profile"] = profile_keys(out)
     return out

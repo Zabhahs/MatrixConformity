@@ -2204,5 +2204,88 @@
  "meanwhile": "",
  "status": "to apply",
  "notes": "Listed as missing by the package critic. The answer itself belongs to the fourth tree council and is not given here."
+},
+{
+ "id": "X10",
+ "merged": [
+  "essence groundwork, verifier finding: sections 9 and 10 of docs/design/essence.md disagree"
+ ],
+ "area": "The tree and the data",
+ "question": "May the export change as section 9 of the storage design planned, though section 10's list of allowed differences does not name the changes?",
+ "class": "B",
+ "resolution": "Yes. The export moves to format 2 (matrixconformity-export/2, snapshot schema_version 2): answers and answer sets on every take, each earlier take's side block, the readings block, the chart takes' birth_observation pointer, readings_version on each take, and Da'at's take without filled_responses. Section 10's list of allowed differences gains them.",
+ "reasoning": "Statement 20 (2) orders the change ('each sphere stores only its answers: yes do this'), and the answers cannot be the stored essence without the export carrying them. Section 9 planned each of these; section 10 simply did not list them. The strongest case against: section 10 was written as a closed list 'before any run', so widening it after the run weakens it as a test. The comparison still fails on any difference outside the named entries.",
+ "basis": "Statement 20: “yes do this but make sure the old build is recoverable on other branch for testing”",
+ "to_apply": [
+  "docs/design/essence.md section 10, 'Allowed differences': add the export changes of section 9 (done 2026-12-13).",
+  "tools/compare/allowed.json: the 0a and 0b export entries say 'decided by delegation, X10' in place of 'the owner has not ruled' (done 2026-12-13)."
+ ],
+ "undo": "Say 'export stays format 1'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Raised by both verifiers of the essence groundwork (workflow wf_1a68f647-ed5)."
+},
+{
+ "id": "X11",
+ "merged": [
+  "essence groundwork, builder's departure from docs/design/essence.md section 5, rule 4"
+ ],
+ "area": "The tree and the data",
+ "question": "Carry-over: is the 'latest complete set' rule re-run at every opening (the design), or run once at the finish with the take recording its source (as built)?",
+ "class": "B",
+ "resolution": "As built. The take records the earlier observation a missing group is read from (observation field carried_over) and the carry-over items the session showed and left unanswered (unanswered). The rule runs once, at the finish. No answer is copied.",
+ "reasoning": "The scorer and every later opening then read the same answers by construction, which is what 'each sphere stores only its answers' needs: one home for each answer and no second computation that could disagree. The strongest case against: the design's version stores nothing extra and would follow a later change to the rule.",
+ "basis": "Statement 20: “yes do this” (each sphere stores only its answers)",
+ "to_apply": [
+  "docs/design/essence.md section 5, rule 4: a note that the rule runs once at the finish and the take records carried_over and unanswered (done 2026-12-13).",
+  "tools/compare/allowed.json: the two carry-over entries say 'decided by delegation, X11' (done 2026-12-13)."
+ ],
+ "undo": "Say 'run the carry-over rule at every opening'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Raised by the 0b builder and both verifiers."
+},
+{
+ "id": "X12",
+ "merged": [
+  "essence groundwork: runner.earlier_answers and the runner's copy of the check, for sessions finished before steps 0a and 0b"
+ ],
+ "area": "The tree and the data",
+ "question": "For sessions finished before the change, may the exam runner's own record still be read?",
+ "class": "B",
+ "resolution": "Yes, for those sessions only. Section 6 holds: old stored data is never rewritten and old answers are not copied into the profile. Sessions finished from step 0b on are read from the profile only. An explanation no longer writes the runner's copy.",
+ "reasoning": "The Build plan (C20) and section 6 cannot both hold for old sessions. Section 6 protects old data, which the owner asked to keep recoverable. The strongest case against: two reading paths stay in the code for as long as old sessions exist.",
+ "basis": "Statement 20: “make sure the old build is recoverable on other branch for testing”",
+ "to_apply": [
+  "docs/design/essence.md Build plan, the groundwork: a note that runner.earlier_answers and the runner's copy are read only for sessions finished before steps 0a and 0b (done 2026-12-13)."
+ ],
+ "undo": "Say 'copy old sessions into the profile'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Raised by the 0a and 0b builders and both verifiers."
+},
+{
+ "id": "X13",
+ "merged": [
+  "essence groundwork: babylonian.omens cannot be worked out from what a take keeps"
+ ],
+ "area": "The tree and the data",
+ "question": "babylonian.omens: keep the omen rules' inputs as essence and work the omens out, or hold the key stored?",
+ "class": "B",
+ "resolution": "Held stored. The omen rules read heliacal event dates, the Moon's latitude speed and the watch, which need the ephemeris and are not kept on a take. By the ruled test of section 1.4 (TC3-4) a chart key the engine makes from more than is stored is essence.",
+ "reasoning": "This applies the test the third council already ruled, adds no stored field, and changes no output. The strongest case against: storing the inputs would let a later change to the omen rules reach old takes.",
+ "basis": "docs/design/essence.md section 1.4 (b), ruled TC3-4; statement 20: “yes do this”",
+ "to_apply": [
+  "modules/profile/uprofile/registry/axes.json: babylonian.omens held 'stored' (its passages row and not_made mark go); docs/design/essence.md section 4.2 and Appendix A follow. To be done with group 2 (the chart engines).",
+  "docs/design/essence.md section 1.4: a note naming the omens (done 2026-12-13)."
+ ],
+ "undo": "Say 'keep the omen inputs and work the omens out'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Raised by the 0a builder and both verifiers. Until group 2 the not_made mark keeps the key stored."
 }
 ]

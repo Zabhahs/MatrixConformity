@@ -145,7 +145,14 @@ figure is the first answer in the step order; no answer gives `both` with basis 
 
 The `modules.anima_animus` entry of `modules/visualizer/schema/profile.schema.json`:
 `observation`, `values`, `key_meta` (the observer polarity, `rater: observer`), `history`
-(with `--previous`) and `extra`.
+(with `--previous`), `extra`, `answers` and `answer_sets`.
+
+- `answers` (since step 0b of the essence change, 2026-12-13): the answers as given, the take's own
+  essence. Routing and self form under `anima_animus`, the type-mode items under `type_modes`, as
+  `modules/profile/uprofile/registry/items.json` files them. Unanswered items have no row.
+- `answer_sets`: each observer's six answers, on an answer set whose `rater` is `observer` (TC3-22). The
+  profile store links each to the take it came with. The observer polarity is worked out from them.
+- `observation.readings_version`: the version of `anima_animus/readings.py` the take was scored under.
 
 - `values` holds the module document's profile dimensions and nothing else. These are the
   keys the insights rules (`modules/insights/rules/*.json`), the visualizer maps

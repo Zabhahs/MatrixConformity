@@ -13,8 +13,7 @@ import os
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timezone
 
-from . import asof as asof_mod
-from . import legacy
+from . import passage
 from .asof import to_date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -206,14 +205,17 @@ def as_of_view(snapshot, as_of=None):
     if snap_as_of and snap_as_of > want:
         raise DescentError("snapshot %s is dated %s, after the gather's as-of %s; export the snapshot at %s"
                            % (data.get("snapshot_id"), snap_as_of, want, want))
-    notes, blocks = [], {}
+    notes, blocks, dated_notes = [], {}, []
     for mod, block in (data.get("modules") or {}).items():
         if not isinstance(block, dict):
             continue
-        takes = [{"observation": h.get("observation") or {}, "values": dict(h.get("values") or {})}
+        # each take keeps its own side block and answers (essence.md section 6): an earlier take carries them
+        # when the snapshot gives them; the block's own belong to its latest take
+        takes = [{"observation": h.get("observation") or {}, "values": dict(h.get("values") or {}),
+                  "extra": h.get("extra") or {}, "answers": h.get("answers") or {}}
                  for h in block.get("history") or []]
         main = {"observation": block.get("observation") if isinstance(block.get("observation"), dict) else None,
-                "values": _block_values(block)}
+                "values": _block_values(block), "extra": block.get("extra") or {}, "answers": block.get("answers") or {}}
         takes.append(main)
         dated = [t for t in takes if t["observation"] and _obs_date(t["observation"])]
         no_take = False
@@ -222,15 +224,34 @@ def as_of_view(snapshot, as_of=None):
                     or _obs_date(t["observation"]) <= want]
             if len(kept) < len(takes):
                 notes.append("%s: %d take(s) observed after %s left out" % (mod, len(takes) - len(kept), want))
+            # the current take is the latest observation of role take (section 5, rule 1): an answer set is
+            # never the current take
+            kept = [t for t in kept if (t["observation"] or {}).get("role", "take") == "take"]
             if kept:
                 main, earlier = kept[-1], kept[:-1]
             else:  # no take yet; a key observation on or before as_of still stands
-                main, earlier, no_take = {"observation": None, "values": {}}, [], True
+                main, earlier, no_take = {"observation": None, "values": {}, "extra": {}, "answers": {}}, [], True
         else:
             earlier = []
         vals, key_meta = _key_values(takes, main, block, want, notes)
-        vals = legacy.lift(mod, vals, block.get("extra") if main is takes[-1] else None, main["observation"])
-        earlier = [dict(t, values=legacy.lift(mod, t["values"], None, t["observation"])) for t in earlier]
+        # every take is opened through the passage (essence.md, Build plan): stored keys as stored, readings the
+        # take lacks worked out by its home module's readings.py; the current Jyotish take re-dated last. Each
+        # take is opened with its own side block: the block's for its latest take, a history entry's own for an
+        # earlier one (none, in a snapshot that does not give history entries theirs)
+        # The side block the opening's legacy fill and dated re-read use is as before: the block's, for its
+        # latest take only (an earlier take kept for the date is read from its values); the Essence a reading
+        # function receives always has the take's own side block.
+        latest = main is takes[-1]
+        vals = passage.open_take(mod, dict(main, values=vals), block, want, view=data, earlier=earlier,
+                                 current=True, default_ref=snap_as_of, notes=dated_notes, side=latest)
+        # an earlier take is opened with every other take the view keeps: a module that replays its takes (PAS)
+        # stops the replay at the end of the take's own session, so a take scored with a later one of its session
+        # is scored as it was (the session's last take is the one the profile's block was handed to)
+        kept = earlier + [main]
+        earlier = [dict(t, values=passage.open_take(mod, t, block, want, view=data,
+                                                    earlier=[x for x in kept if x is not t],
+                                                    current=False, side=False))
+                   for t in earlier]
         if no_take and not key_meta:
             continue
         if no_take:  # as the export: the latest key observation is main
@@ -243,17 +264,7 @@ def as_of_view(snapshot, as_of=None):
         blocks[mod] = out
     view = {PREPARED: True, "source": snapshot, "as_of": want, "snapshot_as_of": snap_as_of,
             "snapshot_id": data.get("snapshot_id"), "subject_id": data.get("subject_id"),
-            "notes": notes, "blocks": blocks}
-    # stations' as-of readers: values descend already dated. A take is re-read whenever the date its values
-    # were computed for (the engine's own as-of, carried on the observation) is not the gather's date, so a
-    # running period stored on the day of entry is not shown as current later.
-    for mod, reader in asof_mod.READERS.items():
-        b = blocks.get(mod)
-        if b and asof_mod.has_lists(b["values"]):
-            ref = asof_mod.reference_date(b["observation"], b["extra"]) or snap_as_of
-            if ref != want:
-                b["values"], n = reader(b["values"], want)
-                view["notes"] += n
+            "notes": notes + dated_notes, "blocks": blocks}
     return view
 
 

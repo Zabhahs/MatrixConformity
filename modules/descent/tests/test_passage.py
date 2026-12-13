@@ -1,0 +1,552 @@
+"""The passage (docs/design/essence.md, Build plan, step 0a): the Essence, open_take, open_snapshot, resolve_pointer,
+the as-of view built on them, one opening per descent, and each module's readings.work_out against its own
+scorer. The battery through the server is in server/tests/test_passage.py.
+
+Run from modules/:  python3 -m unittest discover -s descent/tests -t .
+"""
+import copy
+import dataclasses
+import json
+import os
+import unittest
+from unittest import mock
+
+from descent import as_of_view, passage
+from descent.passage import Essence
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MODULES = os.path.abspath(os.path.join(HERE, "..", ".."))
+SAMPLES = os.path.join(MODULES, "visualizer", "samples")
+FIX = os.path.join(MODULES, "profile", "uprofile", "tests", "fixtures")
+HELD = passage.registry_passages()["held"]
+# readings whose passages row says the function does not make them yet: the scorer keeps storing them
+NOT_MADE = {r["key"] for r in passage.registry_passages()["passages"] if r.get("not_made")}
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def essence_keys(values):
+    """A take's stored keys as the change keeps them: without the readings (held passage or removed)."""
+    return {k: v for k, v in values.items() if HELD.get(k) not in ("passage", "removed")}
+
+
+def readings(values):
+    return {k: v for k, v in values.items() if HELD.get(k) == "passage" and v is not None and k not in NOT_MADE}
+
+
+class EssenceObject(unittest.TestCase):
+    def test_fields_are_the_designs(self):
+        self.assertEqual([f.name for f in dataclasses.fields(Essence)],
+                         ["module", "take", "answers", "answer_sets", "values", "extra", "history"])
+
+    def test_answers_from_the_side_block_and_answer_rows(self):
+        take = {"observation": {"observation_id": "q1"}, "values": {},
+                "extra": {"responses": {"1": 3, "2": 4}, "ptarousal_responses": {"1": 2}},
+                "answers": {"QCAE": {"3": 1}}}
+        e = passage.essence_of("qcae", take)
+        self.assertEqual(e.answers, {"QCAE": {"1": 3, "2": 4, "3": 1}, "QCAE:ptarousal_responses": {"1": 2}})
+        r = passage.essence_of("raadsr", {"observation": {}, "values": {},
+                                          "extra": {"items": {"1": {"answer": "never", "score": 3}}}})
+        self.assertEqual(r.answers, {"RAADS-R": {"1": "never"}})
+
+
+class Pointers(unittest.TestCase):
+    VIEW = {"modules": {
+        "subject": {"observation": {"observation_id": "about-1"}, "values": {"subject.gender_identity": "woman",
+                                                                             "subject.birth.lat": 47.6}},
+        "anima_animus": {"observation": {"observation_id": "aa-1"}, "values": {},
+                         "answers": {"anima_animus": {"gender_identity": {"pointer": {
+                             "observation_id": "about-1", "item": "subject.gender_identity", "via": "About you"}}}}},
+        "raadsr": {"observation": {"observation_id": "rr-1"}, "values": {},
+                   "answers": {"RAADS-R": {"cover.gender": {"pointer": {
+                       "observation_id": "aa-1", "instrument": "anima_animus", "item": "gender_identity",
+                       "via": "anima_animus.gender_identity"}}}}},
+    }}
+
+    def test_a_chain_ends_at_the_first_stored_answer(self):
+        p = {"observation_id": "rr-1", "instrument": "RAADS-R", "item": "cover.gender"}
+        self.assertEqual(passage.resolve_pointer(self.VIEW, p), "woman")
+
+    def test_a_missing_or_circular_pointer_gives_none(self):
+        self.assertIsNone(passage.resolve_pointer(self.VIEW, {"observation_id": "nowhere", "item": "x"}))
+        loop = {"modules": {"a": {"observation": {"observation_id": "a1"}, "values": {},
+                                  "answers": {"x": {"i": {"pointer": {"observation_id": "a1", "item": "i"}}}}}}}
+        self.assertIsNone(passage.resolve_pointer(loop, {"observation_id": "a1", "item": "i"}))
+
+    def test_the_essence_holds_the_resolved_values(self):
+        e = passage.essence_of("raadsr", dict(self.VIEW["modules"]["raadsr"]), view=self.VIEW)
+        self.assertEqual(e.answers["RAADS-R"]["cover.gender"], "woman")
+        chart = {"observation": {"observation_id": "jy-1", "birth_observation": "about-1"}, "values": {}}
+        self.assertEqual(passage.essence_of("jyotish", chart, view=self.VIEW).answers["subject.birth"], {"lat": 47.6})
+
+
+class OldTakes(unittest.TestCase):
+    """A take stored with its readings is read as stored; only what it lacks is filled (essence.md section 6)."""
+
+    def test_stored_readings_stand(self):
+        for name in sorted(os.listdir(SAMPLES)):
+            if not name.endswith(".json"):
+                continue
+            s = load(os.path.join(SAMPLES, name))
+            for mod, block in s["modules"].items():
+                stored = block.get("values") or {}
+                take = {"observation": block.get("observation"), "values": stored, "extra": block.get("extra") or {}}
+                opened = passage.open_take(mod, take, block, s.get("as_of"), current=False)
+                for k, v in stored.items():
+                    o = opened.get(k)
+                    if isinstance(v, dict) and isinstance(o, dict):  # an older position gains its detail fields
+                        o = {f: o.get(f) for f in v}
+                    self.assertEqual(o, v, "%s %s %s" % (name, mod, k))
+
+    def test_a_reading_the_take_lacks_is_filled(self):
+        take = {"observation": {"observed_at": "2026-01-01"}, "values": {"journal.first": "2025-03-01T12:00:00Z",
+                                                                          "journal.last": "2026-01-05T12:00:00Z"}}
+        self.assertEqual(passage.open_take("journal", take)["journal.span_days"], 310.0)
+        take["values"]["journal.span_days"] = 1.0
+        self.assertEqual(passage.open_take("journal", take)["journal.span_days"], 1.0)
+
+    def test_no_removed_key_is_dropped_yet(self):
+        self.assertEqual(passage.DROP_REMOVED, frozenset())
+        take = {"observation": {}, "values": {"qcae.total": 80}}
+        self.assertEqual(passage.open_take("qcae", take)["qcae.total"], 80)
+        self.assertIn("qcae.total", passage.removed_keys("qcae"))
+
+    def test_a_take_scored_under_another_version_keeps_its_readings(self):
+        take = {"observation": {"readings_version": "0"}, "values": {"journal.first": "2025-03-01T12:00:00Z",
+                                                                      "journal.last": "2026-01-05T12:00:00Z"}}
+        self.assertNotIn("journal.span_days", passage.open_take("journal", take))
+
+    def test_readings_found_through_the_registry(self):
+        import intake.readings
+        import qcae.readings
+        self.assertIs(passage.readings_module("journal"), intake.readings)
+        self.assertIs(passage.readings_module("qcae"), qcae.readings)
+        self.assertIsNone(passage.readings_module("subject"))
+
+
+class AsOfView(unittest.TestCase):
+    def test_an_answer_set_is_never_the_current_take(self):
+        s = {"as_of": "2026-12-10", "modules": {"pas": {
+            "observation": {"observation_id": "pas-s2", "observed_at": "2026-12-01", "role": "responses"},
+            "values": {"pas.contact_stability": 0.5},
+            "history": [{"observation": {"observation_id": "pas-s1", "observed_at": "2026-11-01"},
+                         "values": {"pas.ei.primitive": "E"}}]}}}
+        b = as_of_view(s)["blocks"]["pas"]
+        self.assertEqual(b["observation"]["observation_id"], "pas-s1")
+        self.assertEqual(b["values"].get("pas.ei.primitive"), "E")
+
+    def test_each_earlier_take_keeps_its_own_side_block(self):
+        s = {"as_of": "2026-12-10", "modules": {"qcae": {
+            "observation": {"observation_id": "q2", "observed_at": "2026-12-01"}, "values": {},
+            "extra": {"responses": {}},
+            "history": [{"observation": {"observation_id": "q1", "observed_at": "2026-11-01"}, "values": {},
+                         "extra": {"responses": {str(i): 3 for i in range(1, 32)}}}]}}}
+        b = as_of_view(s)["blocks"]["qcae"]
+        self.assertEqual(b["history"][0]["extra"]["responses"]["1"], 3)
+        self.assertEqual(b["history"][0]["values"]["qcae.perspective_taking"], 30)  # worked out from its answers
+
+    def test_open_snapshot_has_the_snapshot_shape(self):
+        doc = passage.open_snapshot(load(os.path.join(SAMPLES, "sample_full.json")), None, ["qcae", "pas"])
+        self.assertEqual(set(doc["modules"]), {"qcae", "pas"})
+        for b in doc["modules"].values():
+            self.assertEqual(set(b), {"observation", "values", "key_meta", "history", "extra"})
+        self.assertIn("qcae.contagion_vs_perspective", doc["modules"]["qcae"]["values"])
+
+
+class OneOpening(unittest.TestCase):
+    def test_each_take_is_opened_once_per_descent(self):
+        import importlib
+        resolve = importlib.import_module("visualizer.resolver.resolve")
+        s = load(os.path.join(SAMPLES, "sample_full.json"))
+        real = passage.open_take
+        with mock.patch.object(passage, "open_take", side_effect=real) as m:
+            resolve.gather(copy.deepcopy(s))
+        takes = sum(1 + len(b.get("history") or []) for b in s["modules"].values())
+        self.assertEqual(m.call_count, takes)
+        with mock.patch.object(passage, "open_take", side_effect=real) as m:
+            resolve.resolve(copy.deepcopy(s))
+        self.assertEqual(m.call_count, takes)  # the scene's descent too
+
+
+class NoStationInCode(unittest.TestCase):
+    """A module's station and channel are data (tree.json, the registry): the passage finds a module's readings
+    by its registry rows and asks the module what it needs, so moving a module needs no change of code."""
+
+    def test_each_module_declares_what_it_needs(self):
+        import jyotish.readings
+        import pas.readings
+        import qcae.readings
+        self.assertIs(passage._declared("jyotish", "reread"), jyotish.readings.reread)
+        self.assertTrue(passage._declared("pas", "EARLIER_TAKES") and passage._declared("pas", "ALL_ANSWER_SETS"))
+        self.assertEqual(passage._declared("qcae", "SIDE_BLOCK_ANSWERS"), qcae.readings.SIDE_BLOCK_ANSWERS)
+        self.assertIsNone(passage._declared("subject", "reread"))
+
+
+class WorkOutEqualsTheScorer(unittest.TestCase):
+    """For each module: work_out on the essence of a freshly scored take returns exactly what the scorer stored
+    for every reading (held passage)."""
+
+    def check(self, module, take, as_of=None, answers=None, answer_sets=None):
+        e = passage.essence_of(module, take, values=essence_keys(take["values"]))
+        for inst, rows in (answers or {}).items():
+            e.answers[inst] = rows
+        e.answer_sets = answer_sets or []
+        got = passage.work_out(module, e, as_of)
+        self.assertEqual({k: v for k, v in got.items() if HELD.get(k) == "passage"}, readings(take["values"]), module)
+        return got
+
+    def test_qcae(self):
+        from qcae import scoring
+        full = {str(i): (i % 4) + 1 for i in range(1, 32)}
+        self.check("qcae", scoring.score({"qcae": full, "ptarousal": {str(i): (i % 4) + 1 for i in range(1, 7)}}))
+        skipped = dict(full)
+        del skipped["5"]
+        got = self.check("qcae", scoring.score({"qcae": skipped}))
+        self.assertNotIn("qcae.perspective_taking", got)
+
+    def test_raadsr(self):
+        from raadsr import key
+        from raadsr.scorer import score
+        resp = {"raadsr": {str(i): key.OPTIONS[i % 4] for i in range(1, 81)}}
+        self.check("raadsr", score(resp, derive=False))
+        del resp["raadsr"]["14"]
+        self.check("raadsr", score(resp, derive=False))
+
+    def test_soir(self):
+        from soir import observe
+        inp = {"responses": {str(i): (i % 9) + 1 for i in range(1, 10)}, "observed_at": "2026-06-01T00:00:00Z",
+               "profile_values": {"subject.birth.date": "1990-01-01", "subject.gender_identity": "woman"}}
+        self.check("soir", observe.build(inp))
+        inp["profile_values"] = {"subject.birth.date": "1950-01-01"}
+        self.check("soir", observe.build(inp))
+
+    def test_aacs(self):
+        from aacs import scoring
+        self.check("aacs", scoring.score({"aacs": {"1": 4, "2": 6, "3": 5, "4": 7, "5": 3}}))
+        self.check("aacs", scoring.score({"aacs": {"1": 4, "2": 6, "3": 5, "4": 7}}))
+
+    def test_anima_animus_with_observers(self):
+        from anima_animus import scorer
+        from anima_animus.scoring import ItemBank
+        bank = ItemBank()
+        own = {i: 1 + (n % 5) for n, i in enumerate(sorted(bank.self_items())) if not i.startswith("tmf_")}
+        own.update({"tmf_%d" % k: 1 + k % 7 for k in range(1, 7)})
+        obs = [{"observer_id": "o1", "answers": {"aa_pol_obs_%d" % k: 1 + (k * 2) % 7 for k in range(1, 7)}},
+               {"observer_id": "o2", "answers": {"aa_pol_obs_%d" % k: 7 - k for k in range(1, 7)}}]
+        inputs = {"sex_at_birth": "female", "gender_identity": "woman", "orientation": "heterosexual"}
+        block = scorer.score({"inputs": inputs, "responses": own, "observers": obs})
+        types = {k: v for k, v in own.items() if k.startswith("aa_type_")}
+        self_form = {k: v for k, v in own.items() if not k.startswith("aa_type_")}
+        sets = [{"observation": {"rater": "observer", "observer_id": o["observer_id"]},
+                 "answers": {"anima_animus": o["answers"]}} for o in obs]
+        got = self.check("anima_animus", block, answers={"anima_animus": dict(self_form, **inputs),
+                                                         "type_modes": types}, answer_sets=sets)
+        self.assertIn("anima_animus.polarity.observer", got)
+
+    def test_borderline(self):
+        from borderline import scorer
+        params = scorer.load_params()
+        known, scales = scorer.load_items(params)
+        items = {i: scales[it["response_scale"]]["values"][n % len(scales[it["response_scale"]]["values"])]
+                 for n, (i, it) in enumerate(sorted(known.items()))}
+        pai = {str(k): k % 4 for k in range(1, 25)}
+        take = scorer.score({"items": items, "paibor": {"items": pai, "reverse_applied": False}}, None)
+        for k, v in (take["extra"].get("keys_outside_schema") or {}).items():
+            if v is not None:
+                take["values"].setdefault(k, v)
+        got = self.check("borderline", take, answers={"borderline_pas": items, "paibor": pai})
+        self.assertIn("borderline.features.24", got)
+        self.assertIn("borderline.flags.self_harm_positive", got)
+        nopai = scorer.score({"items": items}, None)
+        self.check("borderline", nopai, answers={"borderline_pas": items})
+
+    def test_consistency(self):
+        take = load(os.path.join(FIX, "consistency_check.json"))
+        self.check("consistency", take)
+
+    def test_journal_and_intake(self):
+        p = load(os.path.join(FIX, "journal_stats.json"))["profiles"][0]
+        self.check("journal", {"observation": {}, "values": {k: v for k, v in p.items() if k.startswith("journal.")}})
+        self.check("intake", {"observation": {}, "values": {"intake.first_day": "2026-01-01",
+                                                            "intake.last_day": "2026-01-31", "intake.span_days": 31}})
+
+    def test_jyotish_charts(self):
+        from jyotish.jyotish import CONSUMED, profile_keys
+        from jyotish.tests.test_jyotish import CHARTS, run
+        for name in CHARTS:
+            doc = run(name)
+            values = dict(profile_keys(doc), **(doc.get("profile") or {}))
+            take = {"observation": {"as_of": doc["current"]["as_of"]}, "values": values,
+                    "extra": {k: v for k, v in doc.items() if k not in CONSUMED}}
+            got = self.check("jyotish", take, as_of=doc["current"]["as_of"])
+            self.assertIn("jyotish.frame.ecliptic_tilt", got, name)
+
+    def test_babylonian_charts(self):
+        from babylonian.engine import CONSUMED, profile_keys
+        from babylonian.tests.test_babylonian import BIRTHS, LEVELS, run
+        for name in BIRTHS:
+            for level in LEVELS:
+                doc = run(name, level)
+                values = dict(doc.get("profile") or {})
+                values.update(profile_keys(doc))
+                for k in NOT_MADE:
+                    values.pop(k, None)
+                take = {"observation": {"input_level": doc.get("input_level")}, "values": values,
+                        "extra": {k: v for k, v in doc.items() if k not in CONSUMED}}
+                self.check("babylonian", take)
+
+    def test_pas_one_session(self):
+        from pas import observe, readings
+        pasq = {str(i): "ab"[i % 2] for i in range(1, 71)}
+        entry = observe.score({"kind": "pasq", "source": "in_app", "observed_at": "2026-06-01T00:00:00Z",
+                               "primitive": {"answers": pasq}, "pasqc": {"answers": {"pasqc.%d" % i: 1 + i % 5
+                                                                                     for i in range(1, 16)}}})
+        take = {"observation": dict(entry["observation"], observation_id="pas-s1"), "values": entry["values"]}
+        e = passage.essence_of("pas", take, values=essence_keys(entry["values"]))
+        e.answers = {"pasq": pasq, "pasqc": {"pasqc.%d" % i: 1 + i % 5 for i in range(1, 16)}}
+        got = readings.work_out(e)
+        self.assertEqual({k: v for k, v in got.items() if HELD.get(k) == "passage"}, readings_of(entry))
+
+    def test_pas_a_stored_take_enters_the_replay_as_stored(self):
+        from pas import readings
+        e = Essence("pas", take={"observed_at": "2026-01-01"}, values={"pas.ei.primitive": "E", "pas.stress": 0.25})
+        self.assertEqual(readings.work_out(e), {"pas.ei.primitive": "E", "pas.stress": 0.25})
+
+
+def readings_of(entry):
+    """What the profile shows of a PAS entry once stored (a key observation of the same take wins a tie)."""
+    return readings(entry["values"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class BirthPointer(unittest.TestCase):
+    """A chart take keeps a pointer to the subject.birth observation its engine ran on (essence.md section 1.4,
+    C3); the readings that need the latitude read it through the pointer when the vessel is opened."""
+
+    def snap(self, module, take, lat=47.6):
+        return {"as_of": "2026-12-10", "modules": {
+            "subject": {"observation": {"observation_id": "subject-birth-1", "observed_at": "2026-12-01T10:00:00Z"},
+                        "values": {"subject.birth.lat": lat, "subject.birth.date": "1990-01-01"}},
+            module: take}}
+
+    def test_babylonian_frame_lat_through_the_pointer(self):
+        take = {"observation": {"observation_id": "bab-1", "observed_at": "2026-12-01T10:00:00Z",
+                                "input_level": "full", "birth_observation": "subject-birth-1"},
+                "values": {"babylonian.input_level": "full"},
+                "extra": {"birth": {"lat": 1.0}}}  # the copy the side block keeps: the pointer is read first
+        got = as_of_view(self.snap("babylonian", take))["blocks"]["babylonian"]["values"]
+        self.assertEqual(got["babylonian.frame.lat"], 47.6)
+        self.assertTrue(got["babylonian.frame.known"])
+        take["observation"].pop("birth_observation")  # a take written before the pointer: its side block's copy
+        got = as_of_view(self.snap("babylonian", take))["blocks"]["babylonian"]["values"]
+        self.assertEqual(got["babylonian.frame.lat"], 1.0)
+
+    def test_jyotish_frame_angles_through_the_pointer(self):
+        from jyotish.jyotish import CONSUMED, profile_keys
+        from jyotish.tests.test_jyotish import CHARTS, run
+        doc = run(sorted(CHARTS)[0])
+        values = {k: v for k, v in dict(profile_keys(doc), **(doc.get("profile") or {})).items()
+                  if not k.startswith("jyotish.frame.asc_azimuth") and not k.startswith("jyotish.frame.ecliptic_tilt")}
+        extra = {k: v for k, v in doc.items() if k not in CONSUMED}
+        want = passage.work_out("jyotish", Essence("jyotish", take={"as_of": doc["current"]["as_of"]},
+                                                   values=values, extra=extra), doc["current"]["as_of"])
+        lat = extra.pop("lat")  # no copy in the side block: only the pointer
+        take = {"observation": {"observation_id": "jy-1", "observed_at": "2026-12-01T10:00:00Z",
+                                "as_of": doc["current"]["as_of"], "birth_observation": "subject-birth-1"},
+                "values": values, "extra": extra}
+        got = as_of_view(self.snap("jyotish", take, lat), doc["current"]["as_of"])["blocks"]["jyotish"]["values"]
+        for k in ("jyotish.frame.asc_azimuth", "jyotish.frame.ecliptic_tilt"):
+            self.assertEqual(got[k], want[k], k)
+        take["observation"]["birth_observation"] = "no-such-observation"
+        got = as_of_view(self.snap("jyotish", take, lat), doc["current"]["as_of"])["blocks"]["jyotish"]["values"]
+        self.assertNotIn("jyotish.frame.ecliptic_tilt", got)  # nothing to read the latitude from: left out
+
+
+class DaatSessionRecords(unittest.TestCase):
+    """Da'at's session records (essence.md section 5, C20, TC3-12): one per session, combined on Bet by today's
+    check.combine in the order the sessions finished."""
+
+    def checks(self):
+        a = load(os.path.join(FIX, "consistency_check.json"))
+        a["observation"]["observation_id"] = "consistency-s1"
+        b = copy.deepcopy(a)
+        b["observation"].update(observation_id="consistency-s2", observed_at="2026-12-02T10:00:00Z")
+        comps = b["extra"]["comparisons"]
+        comps[0] = dict(comps[0], magnitude=0.0, flagged=False)
+        b["values"]["consistency.divergences"] = [d for d in b["values"]["consistency.divergences"]
+                                                  if d["id"] != comps[0]["id"]]
+        return a, b
+
+    def test_a_record_keeps_no_copy_of_the_answers(self):
+        from consistency import readings
+        a, _ = self.checks()
+        self.assertIn("filled_responses", a["extra"])
+        r = readings.make_record(a, "s1", "2026-11-28T12:10:00Z")
+        self.assertEqual(set(r["values"]), set(readings.RECORD_KEYS))
+        self.assertEqual(r["values"]["consistency.comparisons"], a["extra"]["comparisons"])
+        self.assertNotIn("filled_responses", r["extra"])
+        self.assertEqual(r["observation"]["observation_id"], "consistency-record-s1")
+        self.assertEqual((r["observation"]["session"], r["observation"]["session_finished_at"]),
+                         ("s1", "2026-11-28T12:10:00Z"))
+
+    def test_the_combination_is_todays(self):
+        from consistency import check, readings
+        a, b = self.checks()
+        want = check.combine([a, b])
+        recs = [readings.make_record(a, "s1", "2026-11-28T12:10:00Z"),
+                readings.make_record(b, "s2", "2026-12-02T10:00:00Z")]
+        got = readings.combined(recs)
+        self.assertEqual(got["values"], want["values"])
+        self.assertEqual(got["extra"]["sources"], want["extra"]["sources"])  # named by the sessions' check ids
+        self.assertEqual({k: v for k, v in got["observation"].items()}, want["observation"])
+
+    def test_the_latest_record_of_each_session_in_finish_order(self):
+        from consistency import check, readings
+        a, b = self.checks()
+        r1 = readings.make_record(a, "s1", "2026-11-28T12:10:00Z")
+        r2 = readings.make_record(b, "s2", "2026-12-02T10:00:00Z")
+        d = r1["values"]["consistency.comparisons"][0]["id"]
+        r1["values"]["consistency.divergences"] = [{"id": d, "explanation": None, "explained_at": None}]
+        x1 = readings.make_record(check.explain(r1, d, "It changed."), "s1", "2026-11-28T12:10:00Z",
+                                  oid=readings.record_id("s1", "x1-abc"), observed_at="2026-12-05T10:00:00Z")
+        got = readings.latest_per_session([r1, r2, x1])
+        self.assertEqual([r["observation"]["observation_id"] for r in got],
+                         ["consistency-record-s1-x1-abc", "consistency-record-s2"])
+
+    def test_work_out_combines_the_records_and_an_old_combined_take(self):
+        from consistency import check, readings
+        a, b = self.checks()
+        r1 = readings.make_record(a, "s1", "2026-11-28T12:10:00Z")
+        r2 = readings.make_record(b, "s2", "2026-12-02T10:00:00Z")
+        want = check.combine([a, b])["values"]
+        e = Essence("consistency", take=r2["observation"], values=r2["values"], extra=r2["extra"],
+                    history=[Essence("consistency", take=r1["observation"], values=r1["values"], extra=r1["extra"])])
+        got = readings.work_out(e)
+        self.assertEqual(got["consistency.score.total"], want["consistency.score.total"])
+        self.assertEqual(got["consistency.count"], want["consistency.count"])
+        old = check.combine([a])  # a profile written before the records: its combined take enters as one record
+        e = Essence("consistency", take=old["observation"], values=old["values"], extra=old["extra"],
+                    history=[r2])
+        self.assertEqual(readings.work_out(e)["consistency.unexplained"], want["consistency.unexplained"])
+
+
+class PrototypeData(unittest.TestCase):
+    def test_the_prototype_reads_the_gather_and_the_readings_block(self):
+        import importlib.util
+        path = os.path.join(MODULES, "..", "ui", "prototype", "build_data.py")
+        spec = importlib.util.spec_from_file_location("prototype_build_data", path)
+        bd = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(bd)
+        snap = load(os.path.join(SAMPLES, "sample_full.json"))
+        got = bd.gathered(snap)
+        self.assertEqual(set(got), {"as_of", "values", "history", "readings"})
+        self.assertEqual(got["values"]["qcae.cognitive"], snap["modules"]["qcae"]["values"]["qcae.cognitive"])
+        r = got["readings"]["qcae.cognitive"]
+        self.assertEqual((r["home"], r["worked_out"]), ("qcae", False))  # stored by the old take: read as stored
+        self.assertTrue(all(HELD.get(k) == "passage" for k in got["readings"]))
+        self.assertIn("qcae", got["history"])
+
+
+class StepZeroB(unittest.TestCase):
+    """Step 0b (Build plan): the opening reads what an observation keeps besides its answer rows."""
+
+    def test_a_carried_over_group_is_read_from_the_observation_it_came_from(self):
+        earlier = {"observation": {"observation_id": "borderline-s1", "observed_at": "2026-12-01T10:00:00Z"},
+                   "values": {}, "answers": {"borderline_pas": {"dcs.1a": 3, "dcs.1b": 2, "bollas.1": 4}}}
+        later = {"observation": {"observation_id": "borderline-s2", "observed_at": "2026-12-03T10:00:00Z",
+                                 passage.CARRIED_OVER: [{"instrument": "borderline_pas", "items": "dcs.",
+                                                         "from": "borderline-s1"}]},
+                 "values": {}, "answers": {"borderline_pas": {"bollas.1": 1}}}
+        view = {"modules": {"borderline": dict(later, history=[earlier])}}
+        a = passage.take_answers("borderline", later, view)
+        self.assertEqual(a["borderline_pas"], {"bollas.1": 1, "dcs.1a": 3, "dcs.1b": 2})  # its own Bollas stands
+        gone = dict(later, observation=dict(later["observation"],
+                                            **{passage.CARRIED_OVER: [{"instrument": "borderline_pas",
+                                                                       "items": "dcs.", "from": None}]}))
+        self.assertEqual(passage.take_answers("borderline", gone, view)["borderline_pas"], {"bollas.1": 1})
+
+    def test_a_pointer_finds_an_answer_a_later_one_covered(self):
+        view = {"modules": {"subject": {
+            "observation": {"observation_id": "birth-1", "superseded_values": {"subject.gender_identity": [
+                {"role": "key", "observation": {"observation_id": "about-1"}, "value": "woman"}]}},
+            "values": {"subject.gender_identity": "non_binary"},
+            "key_meta": {"subject.gender_identity": {"observation_id": "about-2"}}}}}
+        self.assertEqual(passage.resolve_pointer(view, {"observation_id": "about-1", "item": "subject.gender_identity"}),
+                         "woman")
+        self.assertEqual(passage.resolve_pointer(view, {"observation_id": "about-2", "item": "subject.gender_identity"}),
+                         "non_binary")
+
+    def test_a_take_scored_under_the_functions_keeps_its_none_readings(self):
+        from anima_animus.scorer import score
+        doc = load(os.path.join(MODULES, "anima_animus", "tests", "fixtures", "straight_man.json"))
+        doc["observers"] = []
+        entry = score(doc)
+        nones = {k for k, v in entry["values"].items() if v is None and HELD.get(k) == "passage"}
+        self.assertTrue(nones)
+        take = {"observation": entry["observation"], "values": essence_keys(entry["values"]),
+                "answers": entry["answers"]}
+        self.assertEqual(readings(passage.open_take("anima_animus", take)) | {k: None for k in nones},
+                         {k: v for k, v in entry["values"].items() if HELD.get(k) == "passage"})
+        self.assertTrue(nones <= set(passage.open_take("anima_animus", take)))
+        old = dict(take, observation={k: v for k, v in entry["observation"].items() if k != passage.VERSION_FIELD})
+        self.assertFalse(nones & set(passage.open_take("anima_animus", old)))  # an old take: nothing added at None
+
+    def test_observers_on_answer_sets_linked_to_their_take(self):
+        from anima_animus.scorer import score
+        doc = load(os.path.join(MODULES, "anima_animus", "tests", "fixtures", "straight_man.json"))
+        doc["observers"] = [{"observer_id": "o%d" % i, "answers": {"aa_pol_obs_%d" % k: (k + i) % 5 + 1
+                                                                    for k in range(1, 7)}} for i in (1, 2)]
+        entry = score(doc)
+        self.assertEqual([s["observation"]["rater"] for s in entry["answer_sets"]], ["observer", "observer"])
+        oid = entry["observation"]["observation_id"]
+        sets = [dict(s, observation=dict(s["observation"], take=oid)) for s in entry["answer_sets"]]
+        take = {"observation": entry["observation"], "values": essence_keys(entry["values"]),
+                "answers": entry["answers"]}
+        opened = passage.open_take("anima_animus", take, {"answer_sets": sets})
+        self.assertEqual(opened["anima_animus.polarity.observer"], entry["values"]["anima_animus.polarity.observer"])
+        self.assertNotIn("anima_animus.polarity.observer", passage.open_take("anima_animus", take, {}))
+
+    def test_pas_a_key_observation_shows_again_under_a_later_take_that_lacks_its_key(self):
+        from pas.readings import fold
+        b = fold(None, {"observation": {"observed_at": "2026-12-02"}, "values": {"pas.ei.modification": "u"},
+                        "key_meta": {"pas.ei.modification": {"observed_at": "2026-12-02"}}}, keys_only=True)
+        b = fold(b, {"observation": {"observed_at": "2026-12-04"}, "values": {"pas.ei.modification": "c",
+                                                                              "pas.normal_level": 9.1}})
+        self.assertEqual(b["values"]["pas.ei.modification"], "c")  # the later take holds the key: its own stands
+        b = fold(b, {"observation": {"observed_at": "2026-12-06"}, "values": {"pas.ei.primitive": "E"}})
+        self.assertEqual(b["values"]["pas.ei.modification"], "u")  # the key observation was never removed
+        self.assertEqual(b["key_meta"]["pas.ei.modification"]["observed_at"], "2026-12-02")
+
+    def test_pas_an_earlier_take_of_a_session_is_scored_as_the_session_scored_it(self):
+        from pas import observe, readings
+        pasq = {str(i): "ab"[i % 3 == 0] for i in range(1, 71)}
+        from pas.wechsler import SUBTESTS
+        w = {t: 8 + (i * 3) % 7 for i, t in enumerate(SUBTESTS)}
+        e1 = Essence("pas", take={"observation_id": "pas-xs-a", "observed_at": "2026-12-02T10:00:00Z"},
+                     answers={"pasq": pasq})
+        e2 = Essence("pas", take={"observation_id": "pas-xs-a-1", "observed_at": "2026-12-02T10:00:00Z",
+                                  "test_form": "WAIS"}, answers={"pas_wechsler": w})
+        alone = observe.score({"kind": "pasq", "source": "in_app", "observed_at": "2026-12-02T10:00:00Z",
+                               "primitive": {"answers": pasq}})
+        e1.history = [e2]  # the gather hands an earlier take every other take it keeps
+        # supplements given a day before (an answer set): the profile's block the session's last take was handed
+        e1.answer_sets = [{"observation": {"observation_id": "pas-xs-0-set", "observed_at": "2026-12-01T10:00:00Z"},
+                           "answers": {"pasqc": {"pasqc.%d" % i: 1 + i % 5 for i in range(1, 16)}}}]
+        self.assertNotEqual(readings.work_out(e1).get("pas.formula"), alone["values"].get("pas.formula"))
+        got = readings.work_out_earlier(e1)
+        km = alone.get("key_meta") or {}
+        self.assertEqual(got, {k: v for k, v in alone["values"].items() if k in readings.READINGS and k not in km})
+
+    def test_pas_a_session_id_ending_in_digits_keeps_its_takes_together(self):
+        from pas.readings import same_session
+        e = lambda oid: Essence("pas", take={"observation_id": oid})
+        self.assertTrue(same_session(e("pas-xs-Ab-7"), e("pas-xs-Ab-7-1")))  # the session "xs-Ab-7", two takes
+        self.assertFalse(same_session(e("pas-xs-Ab"), e("pas-xs-Ab-cd")))
+        self.assertTrue(same_session(Essence("pas", take={"session": "s1", "observation_id": "a"}),
+                                     Essence("pas", take={"session": "s1", "observation_id": "b"})))

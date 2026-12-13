@@ -110,6 +110,18 @@ def aggregate(codes, items, aggregation):
     return float(total) if aggregation == "sum" else round(total / float(len(vals)), 4)
 
 
+def facet_values(codes, aggregation):
+    """The facet and global scores and the desire-behaviour gap from item codes {item: code} (item 6 already
+    reversed): a facet only when all its items are coded (the one computation; soir.readings calls it)."""
+    values = {}
+    for key, items in FACETS.items():
+        if all(i in codes for i in items):
+            values[key] = aggregate(codes, items, aggregation)
+    if "soir.behavior" in values and "soir.desire" in values:
+        values["soir.desire_behavior_gap"] = round(values["soir.behavior"] - values["soir.desire"], 4)
+    return values
+
+
 def score(responses, aggregation, form, behavior_format="coded"):
     """Score one administration.
 
@@ -120,14 +132,8 @@ def score(responses, aggregation, form, behavior_format="coded"):
     if aggregation not in AGGREGATIONS:
         raise ScoringError("aggregation must be one of %s, got %r" % (AGGREGATIONS, aggregation))
     codes = code_responses(responses, form, behavior_format)
-    values = {}
-    for key, items in FACETS.items():
-        if all(i in codes for i in items):
-            values[key] = aggregate(codes, items, aggregation)
-    if "soir.behavior" in values and "soir.desire" in values:
-        values["soir.desire_behavior_gap"] = round(values["soir.behavior"] - values["soir.desire"], 4)
     return {
-        "values": values,
+        "values": facet_values(codes, aggregation),
         "codes": {str(k): codes[k] for k in sorted(codes)},
         "missing": [i for i in range(1, 10) if i not in codes],
     }

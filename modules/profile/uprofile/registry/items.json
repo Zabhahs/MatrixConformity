@@ -1,0 +1,7103 @@
+{
+ "format": "profile-items/1",
+ "generated_by": "modules/exams/build.py (python3 -m exams build)",
+ "about": "Every answer the profile stores, generated from the exam definitions (modules/exams/defs) and the axis registry's passages rows; a hand edit is replaced at the next build. kind item: an answer row of the sphere it is filed under (module), under its instrument and code; observer: the same, on an observer's answer set; pointer: where a take points to an answer or observation kept in another record instead of copying it. stored false: not a measurement, with the reason. docs/design/essence.md section 4.3.",
+ "counts": {
+  "item": 459,
+  "observer": 6,
+  "pointer": 7
+ },
+ "rows": [
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "1",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "1",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "2",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "2",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "3",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "3",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "4",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "4",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "5",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "5",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "6",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "6",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "7",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "7",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "8",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "8",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "9",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "9",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "10",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "10",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "11",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "11",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.online_simulation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "12",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "12",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.online_simulation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "13",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "13",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.online_simulation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "14",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "14",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.online_simulation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "15",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "15",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.online_simulation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "16",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "16",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.online_simulation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "17",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "17",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.online_simulation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "18",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "18",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.online_simulation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "19",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "19",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.online_simulation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "20",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "20",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.emotion_contagion"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "21",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "21",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.emotion_contagion"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "22",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "22",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.emotion_contagion"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "23",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "23",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.emotion_contagion"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "24",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "24",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.peripheral_responsivity"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "25",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "25",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.peripheral_responsivity"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "26",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "26",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.peripheral_responsivity"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "27",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "27",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.peripheral_responsivity"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "28",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "28",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.proximal_responsivity"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "29",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "29",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.proximal_responsivity"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "30",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "30",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.proximal_responsivity"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "qcae",
+   "item": "31",
+   "block": "qcae",
+   "module": "qcae",
+   "instrument": "QCAE",
+   "code": "31",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.proximal_responsivity"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.name",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.name",
+   "scale": "text",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.address",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.address",
+   "scale": "text",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.phone",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.phone",
+   "scale": "text",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.date",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.date",
+   "scale": "date",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.age",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.age",
+   "scale": "number",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.gender",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.gender",
+   "scale": "unspecified_choice",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.marital_status",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.marital_status",
+   "scale": "unspecified_choice",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.children",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.children",
+   "scale": "unspecified",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.drivers_license",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.drivers_license",
+   "scale": "unspecified_choice",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.education",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.education",
+   "scale": "education_class",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.prior_diagnoses",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.prior_diagnoses",
+   "scale": "text",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "cover.speech_onset",
+   "block": "cover",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.speech_onset",
+   "scale": "speech_onset",
+   "stored": false,
+   "reason": "a cover-sheet field, not a measurement; kept in the take's side block (extra.cover)",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "1",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "1",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "2",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "2",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.language"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "3",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "3",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "4",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "4",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "5",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "5",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "6",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "6",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "7",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "7",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.language"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "8",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "8",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "9",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "9",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "10",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "10",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "11",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "11",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "12",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "12",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "13",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "13",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "14",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "14",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "15",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "15",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.language"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "16",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "16",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "17",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "17",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "18",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "18",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "19",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "19",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "20",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "20",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "21",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "21",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "22",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "22",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "23",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "23",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "24",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "24",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "25",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "25",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "26",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "26",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "27",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "27",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.language"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "28",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "28",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "29",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "29",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "30",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "30",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "31",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "31",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "32",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "32",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "33",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "33",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "34",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "34",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "35",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "35",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.language"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "36",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "36",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "37",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "37",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "38",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "38",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "39",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "39",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "40",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "40",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "41",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "41",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "42",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "42",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "43",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "43",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "44",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "44",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "45",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "45",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "46",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "46",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "47",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "47",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "48",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "48",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "49",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "49",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "50",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "50",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "51",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "51",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "52",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "52",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "53",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "53",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "54",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "54",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "55",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "55",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "56",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "56",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "57",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "57",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "58",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "58",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.language"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "59",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "59",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "60",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "60",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "61",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "61",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "62",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "62",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "63",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "63",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "64",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "64",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "65",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "65",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "66",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "66",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.language"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "67",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "67",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "68",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "68",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "69",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "69",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "70",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "70",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "71",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "71",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "72",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "72",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "73",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "73",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "74",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "74",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.sensory_motor"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "75",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "75",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "76",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "76",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "77",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "77",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "78",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "78",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.circumscribed_interests"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "79",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "79",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "raadsr",
+   "item": "80",
+   "block": "items",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "80",
+   "scale": "raadsr4",
+   "stored": true,
+   "readings": [
+    "raadsr.social_relatedness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "soir",
+   "item": "1",
+   "block": "soir",
+   "module": "soir",
+   "instrument": "SOI-R",
+   "code": "1",
+   "scale": "soir_count9",
+   "stored": true,
+   "readings": [
+    "soir.behavior",
+    "soir.global"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "soir",
+   "item": "2",
+   "block": "soir",
+   "module": "soir",
+   "instrument": "SOI-R",
+   "code": "2",
+   "scale": "soir_count9",
+   "stored": true,
+   "readings": [
+    "soir.behavior",
+    "soir.global"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "soir",
+   "item": "3",
+   "block": "soir",
+   "module": "soir",
+   "instrument": "SOI-R",
+   "code": "3",
+   "scale": "soir_count9",
+   "stored": true,
+   "readings": [
+    "soir.behavior",
+    "soir.global"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "soir",
+   "item": "4",
+   "block": "soir",
+   "module": "soir",
+   "instrument": "SOI-R",
+   "code": "4",
+   "scale": "agree9",
+   "stored": true,
+   "readings": [
+    "soir.attitude",
+    "soir.global"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "soir",
+   "item": "5",
+   "block": "soir",
+   "module": "soir",
+   "instrument": "SOI-R",
+   "code": "5",
+   "scale": "agree9",
+   "stored": true,
+   "readings": [
+    "soir.attitude",
+    "soir.global"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "soir",
+   "item": "6",
+   "block": "soir",
+   "module": "soir",
+   "instrument": "SOI-R",
+   "code": "6",
+   "scale": "agree9",
+   "stored": true,
+   "readings": [
+    "soir.attitude",
+    "soir.global"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "soir",
+   "item": "7",
+   "block": "soir",
+   "module": "soir",
+   "instrument": "SOI-R",
+   "code": "7",
+   "scale": "freq9",
+   "stored": true,
+   "readings": [
+    "soir.desire",
+    "soir.global"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "soir",
+   "item": "8",
+   "block": "soir",
+   "module": "soir",
+   "instrument": "SOI-R",
+   "code": "8",
+   "scale": "freq9",
+   "stored": true,
+   "readings": [
+    "soir.desire",
+    "soir.global"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "soir",
+   "item": "9",
+   "block": "soir",
+   "module": "soir",
+   "instrument": "SOI-R",
+   "code": "9",
+   "scale": "freq9",
+   "stored": true,
+   "readings": [
+    "soir.desire",
+    "soir.global"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "1",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "1",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "2",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "2",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "3",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "3",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "4",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "4",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "5",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "5",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "6",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "6",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "7",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "7",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "8",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "8",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "9",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "9",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "10",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "10",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "11",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "11",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "12",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "12",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "13",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "13",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "14",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "14",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "15",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "15",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "16",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "16",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "17",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "17",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "18",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "18",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "19",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "19",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "20",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "20",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "21",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "21",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "22",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "22",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "23",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "23",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "24",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "24",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "25",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "25",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "26",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "26",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "27",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "27",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "28",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "28",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "29",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "29",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "30",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "30",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "31",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "31",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "32",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "32",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "33",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "33",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "34",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "34",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "35",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "35",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "36",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "36",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "37",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "37",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "38",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "38",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "39",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "39",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "40",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "40",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "41",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "41",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "42",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "42",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "43",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "43",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "44",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "44",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "45",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "45",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "46",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "46",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "47",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "47",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "48",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "48",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "49",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "49",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "50",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "50",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "51",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "51",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "52",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "52",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "53",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "53",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "54",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "54",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "55",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "55",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "56",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "56",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "57",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "57",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "58",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "58",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "59",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "59",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "60",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "60",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "61",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "61",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "62",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "62",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "63",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "63",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "64",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "64",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "65",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "65",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "66",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "66",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "67",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "67",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "68",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "68",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "69",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "69",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasq",
+   "item": "70",
+   "block": "pasq",
+   "module": "pas",
+   "instrument": "pasq",
+   "code": "70",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.rf.primitive",
+    "pas.au.primitive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "primd1",
+   "block": "primitive_poles",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "primd1",
+   "scale": "pole_EI",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "primd2",
+   "block": "primitive_poles",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "primd2",
+   "scale": "pole_RF",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "primd3",
+   "block": "primitive_poles",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "primd3",
+   "scale": "pole_AU",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E1",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E1",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I1",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I1",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E2",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E2",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I2",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I2",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R3",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R3",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F3",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F3",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R4",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R4",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F4",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F4",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A5",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A5",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U5",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U5",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A6",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A6",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U6",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U6",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E7",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E7",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I7",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I7",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E8",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E8",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I8",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I8",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R9",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R9",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F9",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F9",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R10",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R10",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F10",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F10",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A11",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A11",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U11",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U11",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A12",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A12",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U12",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U12",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E13",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E13",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I13",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I13",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E14",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E14",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I14",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I14",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R15",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R15",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F15",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F15",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R16",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R16",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F16",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F16",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A17",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A17",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U17",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U17",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A18",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A18",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U18",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U18",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E19",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E19",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I19",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I19",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E20",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E20",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I20",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I20",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R21",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R21",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F21",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F21",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R22",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R22",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F22",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F22",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A23",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A23",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U23",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U23",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A24",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A24",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U24",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U24",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E25",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E25",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I25",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I25",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E26",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E26",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I26",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I26",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R27",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R27",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F27",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F27",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R28",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R28",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F28",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F28",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A29",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A29",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U29",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U29",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A30",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A30",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U30",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U30",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E31",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E31",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I31",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I31",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "E32",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "E32",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "I32",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "I32",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R33",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R33",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F33",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F33",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "R34",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "R34",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "F34",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "F34",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A35",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A35",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U35",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U35",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "A36",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "A36",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pasqb",
+   "item": "U36",
+   "block": "basic",
+   "module": "pas",
+   "instrument": "pasqb",
+   "code": "U36",
+   "scale": "pasq_ab",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation",
+    "pas.rf.compensation",
+    "pas.au.compensation"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "form",
+   "block": "form",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "form",
+   "scale": "test_form",
+   "stored": false,
+   "reason": "the test form, kept on the take as its test_form",
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "D",
+   "block": "subtests",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "D",
+   "scale": "weighted_score",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.rf.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.au.primitive",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.digit_symbol",
+    "pas.normal_level"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "A",
+   "block": "subtests",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "A",
+   "scale": "weighted_score",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.rf.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.au.primitive",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.digit_symbol",
+    "pas.normal_level"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "I",
+   "block": "subtests",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "I",
+   "scale": "weighted_score",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.rf.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.au.primitive",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.digit_symbol",
+    "pas.normal_level"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "BD",
+   "block": "subtests",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "BD",
+   "scale": "weighted_score",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.rf.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.au.primitive",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.digit_symbol",
+    "pas.normal_level"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "S",
+   "block": "subtests",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "S",
+   "scale": "weighted_score",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.rf.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.au.primitive",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.digit_symbol",
+    "pas.normal_level"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "C",
+   "block": "subtests",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "C",
+   "scale": "weighted_score",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.rf.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.au.primitive",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.digit_symbol",
+    "pas.normal_level"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "PA",
+   "block": "subtests",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "PA",
+   "scale": "weighted_score",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.rf.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.au.primitive",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.digit_symbol",
+    "pas.normal_level"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "PC",
+   "block": "subtests",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "PC",
+   "scale": "weighted_score",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.rf.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.au.primitive",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.digit_symbol",
+    "pas.normal_level"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "OA",
+   "block": "subtests",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "OA",
+   "scale": "weighted_score",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.rf.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.au.primitive",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.digit_symbol",
+    "pas.normal_level"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "pas_wechsler",
+   "item": "DSy",
+   "block": "subtests",
+   "module": "pas",
+   "instrument": "pas_wechsler",
+   "code": "DSy",
+   "scale": "weighted_score",
+   "stored": true,
+   "readings": [
+    "pas.ei.primitive",
+    "pas.ei.compensation",
+    "pas.ei.modification",
+    "pas.rf.primitive",
+    "pas.rf.compensation",
+    "pas.rf.modification",
+    "pas.au.primitive",
+    "pas.au.compensation",
+    "pas.au.modification",
+    "pas.digit_symbol",
+    "pas.normal_level"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "sex_at_birth",
+   "block": "routing",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "sex_at_birth",
+   "scale": "sex",
+   "stored": true,
+   "readings": [
+    "anima_animus.figure.step.1",
+    "anima_animus.figure.step.2",
+    "anima_animus.figure.step.3",
+    "anima_animus.figure.step.4",
+    "anima_animus.figure.step.5",
+    "anima_animus.figure.step.6"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "sex_now",
+   "block": "routing",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "sex_now",
+   "scale": "sex",
+   "stored": true,
+   "readings": [
+    "anima_animus.figure.step.1",
+    "anima_animus.figure.step.2",
+    "anima_animus.figure.step.3",
+    "anima_animus.figure.step.4",
+    "anima_animus.figure.step.5",
+    "anima_animus.figure.step.6"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "gender_identity",
+   "block": "routing",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "gender_identity",
+   "scale": "gender_identity",
+   "stored": true,
+   "readings": [
+    "anima_animus.figure.step.1",
+    "anima_animus.figure.step.2",
+    "anima_animus.figure.step.3",
+    "anima_animus.figure.step.4",
+    "anima_animus.figure.step.5",
+    "anima_animus.figure.step.6"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "orientation",
+   "block": "routing",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "orientation",
+   "scale": "orientation",
+   "stored": true,
+   "readings": [
+    "anima_animus.figure.step.1",
+    "anima_animus.figure.step.2",
+    "anima_animus.figure.step.3",
+    "anima_animus.figure.step.4",
+    "anima_animus.figure.step.5",
+    "anima_animus.figure.step.6"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "presentation",
+   "block": "routing",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "presentation",
+   "scale": "presentation7",
+   "stored": true,
+   "readings": [
+    "anima_animus.figure.step.1",
+    "anima_animus.figure.step.2",
+    "anima_animus.figure.step.3",
+    "anima_animus.figure.step.4",
+    "anima_animus.figure.step.5",
+    "anima_animus.figure.step.6"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "partner_presentation",
+   "block": "routing",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "partner_presentation",
+   "scale": "presentation7",
+   "stored": true,
+   "readings": [
+    "anima_animus.figure.step.1",
+    "anima_animus.figure.step.2",
+    "anima_animus.figure.step.3",
+    "anima_animus.figure.step.4",
+    "anima_animus.figure.step.5",
+    "anima_animus.figure.step.6"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "tmf_1",
+   "block": "polarity_self",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "tmf_1",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.self"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "tmf_2",
+   "block": "polarity_self",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "tmf_2",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.self"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "tmf_3",
+   "block": "polarity_self",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "tmf_3",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.self"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "tmf_4",
+   "block": "polarity_self",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "tmf_4",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.self"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "tmf_5",
+   "block": "polarity_self",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "tmf_5",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.self"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "tmf_6",
+   "block": "polarity_self",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "tmf_6",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.self"
+   ]
+  },
+  {
+   "kind": "observer",
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_1",
+   "block": "polarity_observer",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_pol_obs_1",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.observer"
+   ],
+   "on": "an answer set (role responses) whose rater is the observer, linked to the take of its session"
+  },
+  {
+   "kind": "observer",
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_2",
+   "block": "polarity_observer",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_pol_obs_2",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.observer"
+   ],
+   "on": "an answer set (role responses) whose rater is the observer, linked to the take of its session"
+  },
+  {
+   "kind": "observer",
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_3",
+   "block": "polarity_observer",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_pol_obs_3",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.observer"
+   ],
+   "on": "an answer set (role responses) whose rater is the observer, linked to the take of its session"
+  },
+  {
+   "kind": "observer",
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_4",
+   "block": "polarity_observer",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_pol_obs_4",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.observer"
+   ],
+   "on": "an answer set (role responses) whose rater is the observer, linked to the take of its session"
+  },
+  {
+   "kind": "observer",
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_5",
+   "block": "polarity_observer",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_pol_obs_5",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.observer"
+   ],
+   "on": "an answer set (role responses) whose rater is the observer, linked to the take of its session"
+  },
+  {
+   "kind": "observer",
+   "exam": "anima_animus",
+   "item": "aa_pol_obs_6",
+   "block": "polarity_observer",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_pol_obs_6",
+   "scale": "polarity7",
+   "stored": true,
+   "readings": [
+    "anima_animus.polarity.observer"
+   ],
+   "on": "an answer set (role responses) whose rater is the observer, linked to the take of its session"
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s1_1",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s1_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.1"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s1_2",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s1_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.1"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s1_3",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s1_3",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.1"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s2_1",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s2_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.2"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s2_2",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s2_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.2"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s2_3",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s2_3",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.2"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s3_1",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s3_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.3"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s3_2",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s3_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.3"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s3_3",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s3_3",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.3"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s4_1",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s4_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.4"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s4_2",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s4_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.4"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_s4_3",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_s4_3",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.stage.4"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_face_pos_1",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_face_pos_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.face"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_face_pos_2",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_face_pos_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.face"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_face_neg_1",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_face_neg_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.face"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_anima_face_neg_2",
+   "block": "anima_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_anima_face_neg_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.anima.face"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s1_1",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s1_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.1"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s1_2",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s1_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.1"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s1_3",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s1_3",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.1"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s2_1",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s2_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.2"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s2_2",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s2_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.2"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s2_3",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s2_3",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.2"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s3_1",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s3_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.3"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s3_2",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s3_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.3"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s3_3",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s3_3",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.3"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s4_1",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s4_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.4"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s4_2",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s4_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.4"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_s4_3",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_s4_3",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.stage.4"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_face_pos_1",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_face_pos_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.face"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_face_pos_2",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_face_pos_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.face"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_face_neg_1",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_face_neg_1",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.face"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "anima_animus",
+   "item": "aa_animus_face_neg_2",
+   "block": "animus_stage",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "aa_animus_face_neg_2",
+   "scale": "stage5",
+   "stored": true,
+   "readings": [
+    "anima_animus.animus.face"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_ES_1",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_ES_1",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.ES"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_ES_2",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_ES_2",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.ES"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_ES_3",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_ES_3",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.ES"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IS_1",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IS_1",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IS"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IS_2",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IS_2",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IS"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IS_3",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IS_3",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IS"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_EN_1",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_EN_1",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.EN"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_EN_2",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_EN_2",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.EN"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_EN_3",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_EN_3",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.EN"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IN_1",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IN_1",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IN"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IN_2",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IN_2",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IN"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IN_3",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IN_3",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IN"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_ET_1",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_ET_1",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.ET"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_ET_2",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_ET_2",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.ET"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_ET_3",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_ET_3",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.ET"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IT_1",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IT_1",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IT"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IT_2",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IT_2",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IT"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IT_3",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IT_3",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IT"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_EF_1",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_EF_1",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.EF"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_EF_2",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_EF_2",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.EF"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_EF_3",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_EF_3",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.EF"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IF_1",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IF_1",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IF"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IF_2",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IF_2",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IF"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "type_modes",
+   "item": "aa_type_IF_3",
+   "block": "type_modes",
+   "module": "anima_animus",
+   "instrument": "type_modes",
+   "code": "aa_type_IF_3",
+   "scale": "freq5",
+   "stored": true,
+   "readings": [
+    "anima_animus.type.IF"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.1a",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.1a",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.1"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.1b",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.1b",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.1"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.2a",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.2a",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.2"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.2b",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.2b",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.2"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.3a",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.3a",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.3"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.3b",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.3b",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.3"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.4a",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.4a",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.4"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.4b",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.4b",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.4"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.5a",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.5a",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.5",
+    "borderline.flags.self_harm_positive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.5b",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.5b",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.5",
+    "borderline.flags.self_harm_positive"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.6a",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.6a",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.6",
+    "borderline.features.1",
+    "borderline.features.4"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.6b",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.6b",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.6"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.7a",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.7a",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.7",
+    "borderline.features.5"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.7b",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.7b",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.7",
+    "borderline.features.5"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.8a",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.8a",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.8",
+    "borderline.features.10"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.8b",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.8b",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.8",
+    "borderline.features.10"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.9a",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.9a",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.9"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "dcs.9b",
+   "block": "dcs",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "dcs.9b",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": [
+    "borderline.dsm.9"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "icd11bp.1",
+   "block": "icd11bp",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "icd11bp.1",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "icd11bp.2",
+   "block": "icd11bp",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "icd11bp.2",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "icd11bp.3",
+   "block": "icd11bp",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "icd11bp.3",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "icd11bp.4",
+   "block": "icd11bp",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "icd11bp.4",
+   "scale": "freq5_2y",
+   "stored": true,
+   "readings": []
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.1",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.1",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.turbulence_as_primary_object"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.2",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.2",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.turbulence_as_primary_object"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.3",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.3",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.borderline_objects"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.4",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.4",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.borderline_objects"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.5",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.5",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.widening_gyre"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.6",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.6",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.widening_gyre"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.7",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.7",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.merger_through_affliction"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.8",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.8",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.merger_through_affliction"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.9",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.9",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.fullness_and_emptiness",
+    "borderline.features.5"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.10",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.10",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.fullness_and_emptiness"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.11",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.11",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.screen_objects_and_the_contractual_false_self"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.12",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.12",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.screen_objects_and_the_contractual_false_self"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.13",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.13",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.vertiginous_self"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.14",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.14",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.vertiginous_self"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.15",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.15",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.catastrophe_affinity"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.16",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.16",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.catastrophe_affinity"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.17",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.17",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.retreat_and_return"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "bollas.18",
+   "block": "bollas",
+   "module": "borderline",
+   "instrument": "borderline_pas",
+   "code": "bollas.18",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "borderline.bollas.retreat_and_return"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.1",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.1",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.2",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.2",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.3",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.3",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.4",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.4",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.5",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.5",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.6",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.6",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.7",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.7",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.8",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.8",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.9",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.9",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.10",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.10",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.11",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.11",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqbs.12",
+   "block": "pasqbs",
+   "module": "pas",
+   "instrument": "pasqbs",
+   "code": "pasqbs.12",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.compensation_state",
+    "pas.rf.compensation_state",
+    "pas.au.compensation_state"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.1",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.1",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.2",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.2",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.3",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.3",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.4",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.4",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.5",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.5",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.6",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.6",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.7",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.7",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.8",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.8",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.9",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.9",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.10",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.10",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.11",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.11",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.12",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.12",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.13",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.13",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification",
+    "pas.contact_stability"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.14",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.14",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification",
+    "pas.contact_stability"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "pasqc.15",
+   "block": "pasqc",
+   "module": "pas",
+   "instrument": "pasqc",
+   "code": "pasqc.15",
+   "scale": "agree5",
+   "stored": true,
+   "readings": [
+    "pas.ei.modification",
+    "pas.rf.modification",
+    "pas.au.modification",
+    "pas.contact_stability"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "ptarousal.1",
+   "block": "ptarousal",
+   "module": "qcae",
+   "instrument": "QCAE:ptarousal_responses",
+   "code": "1",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking_stability"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "ptarousal.2",
+   "block": "ptarousal",
+   "module": "qcae",
+   "instrument": "QCAE:ptarousal_responses",
+   "code": "2",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking_stability"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "ptarousal.3",
+   "block": "ptarousal",
+   "module": "qcae",
+   "instrument": "QCAE:ptarousal_responses",
+   "code": "3",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking_stability"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "ptarousal.4",
+   "block": "ptarousal",
+   "module": "qcae",
+   "instrument": "QCAE:ptarousal_responses",
+   "code": "4",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking_stability"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "ptarousal.5",
+   "block": "ptarousal",
+   "module": "qcae",
+   "instrument": "QCAE:ptarousal_responses",
+   "code": "5",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking_stability"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "borderline_pas",
+   "item": "ptarousal.6",
+   "block": "ptarousal",
+   "module": "qcae",
+   "instrument": "QCAE:ptarousal_responses",
+   "code": "6",
+   "scale": "qcae4",
+   "stored": true,
+   "readings": [
+    "qcae.perspective_taking_stability"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "1",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "1",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.1"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "2",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "2",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.2"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "3",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "3",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.3"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "4",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "4",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.4"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "5",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "5",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.5"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "6",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "6",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.6"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "7",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "7",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.7"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "8",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "8",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.8"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "9",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "9",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.9"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "10",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "10",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.10"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "11",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "11",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.11"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "12",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "12",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.12"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "13",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "13",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.13"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "14",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "14",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.14"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "15",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "15",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.15"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "16",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "16",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.16"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "17",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "17",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.17"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "18",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "18",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.18"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "19",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "19",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.19"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "20",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "20",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.20"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "21",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "21",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.21"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "22",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "22",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.22"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "23",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "23",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.23"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "paibor",
+   "item": "24",
+   "block": "paibor",
+   "module": "borderline",
+   "instrument": "paibor",
+   "code": "24",
+   "scale": "paibor4",
+   "stored": true,
+   "readings": [
+    "borderline.features.24"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "aacs",
+   "item": "1",
+   "block": "self",
+   "module": "aacs",
+   "instrument": "AACS",
+   "code": "1",
+   "scale": "aacs11",
+   "stored": true,
+   "readings": [
+    "aacs.continuum"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "aacs",
+   "item": "2",
+   "block": "self",
+   "module": "aacs",
+   "instrument": "AACS",
+   "code": "2",
+   "scale": "aacs11",
+   "stored": true,
+   "readings": [
+    "aacs.continuum"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "aacs",
+   "item": "3",
+   "block": "self",
+   "module": "aacs",
+   "instrument": "AACS",
+   "code": "3",
+   "scale": "aacs11",
+   "stored": true,
+   "readings": [
+    "aacs.continuum"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "aacs",
+   "item": "4",
+   "block": "self",
+   "module": "aacs",
+   "instrument": "AACS",
+   "code": "4",
+   "scale": "aacs11",
+   "stored": true,
+   "readings": [
+    "aacs.continuum"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "aacs",
+   "item": "5",
+   "block": "self",
+   "module": "aacs",
+   "instrument": "AACS",
+   "code": "5",
+   "scale": "aacs11",
+   "stored": true,
+   "readings": [
+    "aacs.continuum"
+   ]
+  },
+  {
+   "kind": "item",
+   "exam": "aacs",
+   "item": "6",
+   "block": "self",
+   "module": "aacs",
+   "instrument": "AACS",
+   "code": "6",
+   "scale": "aacs11",
+   "stored": true,
+   "readings": [
+    "aacs.continuum"
+   ]
+  },
+  {
+   "kind": "pointer",
+   "exam": "raadsr",
+   "item": "cover.age",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.age",
+   "points_to": {
+    "key": "subject.birth.date"
+   },
+   "via": "ask-once overlap",
+   "overlap_from": {
+    "exam": "jyotish",
+    "item": "birth_date"
+   },
+   "when": "the answer was given in that record and not asked here"
+  },
+  {
+   "kind": "pointer",
+   "exam": "raadsr",
+   "item": "cover.gender",
+   "module": "raadsr",
+   "instrument": "RAADS-R",
+   "code": "cover.gender",
+   "points_to": {
+    "exam": "anima_animus",
+    "item": "gender_identity"
+   },
+   "else_points_to": {
+    "key": "subject.gender_identity"
+   },
+   "via": "ask-once overlap",
+   "when": "the answer was given in that record and not asked here"
+  },
+  {
+   "kind": "pointer",
+   "exam": "anima_animus",
+   "item": "sex_at_birth",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "sex_at_birth",
+   "points_to": {
+    "key": "subject.sex_at_birth"
+   },
+   "via": "About you",
+   "when": "the answer was given in that record and not asked here"
+  },
+  {
+   "kind": "pointer",
+   "exam": "anima_animus",
+   "item": "sex_now",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "sex_now",
+   "points_to": {
+    "key": "subject.gender_identity"
+   },
+   "via": "About you",
+   "when": "the answer was given in that record and not asked here"
+  },
+  {
+   "kind": "pointer",
+   "exam": "anima_animus",
+   "item": "gender_identity",
+   "module": "anima_animus",
+   "instrument": "anima_animus",
+   "code": "gender_identity",
+   "points_to": {
+    "key": "subject.gender_identity"
+   },
+   "via": "About you",
+   "when": "the answer was given in that record and not asked here"
+  },
+  {
+   "kind": "pointer",
+   "module": "jyotish",
+   "field": "birth_observation",
+   "points_to": {
+    "module": "subject",
+    "observation": "the subject.birth take the engine ran on",
+    "reads": [
+     "subject.birth.lat"
+    ]
+   },
+   "via": "path 11, He (keter to chokhmah)",
+   "basis": "essence.md section 1.4 (C3)"
+  },
+  {
+   "kind": "pointer",
+   "module": "babylonian",
+   "field": "birth_observation",
+   "points_to": {
+    "module": "subject",
+    "observation": "the subject.birth take the engine ran on",
+    "reads": [
+     "subject.birth.lat"
+    ]
+   },
+   "via": "path 11, He (keter to chokhmah)",
+   "basis": "essence.md section 1.4 (C3)"
+  }
+ ]
+}
