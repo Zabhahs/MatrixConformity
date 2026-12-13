@@ -65,7 +65,7 @@ def build_parser():
     p.add_argument("--dialect", choices=sorted(db.DIALECTS), default="sqlite")
     p = sub.add_parser("bench", help="compare storage layouts on profile snapshots")
     p.add_argument("files", nargs="+")
-    p.add_argument("--subjects", type=int, default=1000, help="subjects to extrapolate to")
+    p.add_argument("--subjects", type=int, default=313, help="subjects to extrapolate to")
     from . import query
     query.add_arguments(sub.add_parser("query", help="read-only SQL or named questions over the views"))
     p = sub.add_parser("export-bundle", help="write every table, the registry and checksums to a directory")
