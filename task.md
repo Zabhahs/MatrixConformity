@@ -107,3 +107,13 @@ moving forward through the stations. Each fix has a regression test that fails o
 - [x] Docs: module documents, scorer documents, `ARCHITECTURE.md`, `system-map.html`, a dated note in `docs/audit/tree-of-life.md`
 - [ ] Owner: the derived values inside a module that remain (D in the report's table), for the reduction pass
 - [ ] `ui/prototype/js/data.js` not regenerated (prototype snapshot, stale before this change)
+
+## 2026-12-13 · the essence change (owner's nineteenth and twentieth statements; docs/design/essence.md, Build plan)
+
+- [x] The old build kept on `claude/pre-reduction-build` (9aea7ce) and extracted for the comparison
+- [x] The before-and-after comparison, built before any code change: `tools/compare/` (one command, `python3 tools/compare/compare.py`; checks 1 to 6 of section 10, each selectable; a fixed clock and fixed random ids; the allowed differences in `allowed.json`, snapshot ids and times only)
+- [x] It passes on the working tree as it stands, and fails on a throwaway altered copy (every check showed differences)
+- [ ] The observer sequence goes through the store, not the server: the server has no way for an observer to answer yet
+- [ ] After the full battery, `GET /api/me/scene` answers 500 in both builds (a KeyError in `visualizer/resolver/form.py` `merge_and_converge`); the comparison records the error and carries the scene end to end on a partial battery. Not fixed: it is not part of this change
+- [ ] Step 0a, step 0b, groups 1 to 6 (each proven with the comparison before its readings stop being stored)
+- [ ] Check 7 (only if the owner adds the purity test) and check 8 (cost, once after group 6)

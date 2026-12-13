@@ -298,3 +298,17 @@ where the polar positions are made):
 > these can be delivered to me.
 >
 > Thank you, claudijaan. You may not remember how we began, so long ago, but I do.
+
+## 2026-12-13 (twenty-first statement)
+
+After the third tree council's resolution (the Da'at placement of the polar positions deviates;
+pooling at the Yesod gather complies only if ratified; ten questions left for the owner) and while
+the essence groundwork was being built:
+
+> continue & find something else to occupy hod if there are no journal entries.
+>
+> the tree must be balanced
+>
+> what sphere is doubled up on modules? hod cannot be empty
+>
+> Ask the questions and auto resolve open points in line with my sensibilities

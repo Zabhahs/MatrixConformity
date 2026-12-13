@@ -14,11 +14,14 @@ BOTH_FALSE = {'SELF': 'No statement of its own toward "Sure of who I am"; only P
               'SENSES': 'Only RAADS-R 59 (pain not registering) speaks for "Little bothers my senses"; otherwise the pole is the denial of the +1 statements.',
               'SEX': 'Only SOI-R 6 speaks for "Sex only with commitment"; otherwise the pole is low counts, low frequencies and disagreement.'}
 THIN = {'BONDS': '3 statements (PAI-BOR 12, 20; bollas.2) and PASQ 38 option (a) toward "Steady, secure"',
-        'MOOD': '2 statements (PAI-BOR 7, 14) and PASQ 47 option (a) toward "Even-keeled"',
+        'MOOD': '1 statement (PAI-BOR 7) and PASQ 47 and 68 option (a) toward "Even-keeled"',
         'STRESS': '3 statements (pasqc.15, ptarousal.2, .5) and, for I-pole people, PASQB I14 option (b)',
-        'CARE': '2 statements (PAI-BOR 24, pasqc.5) and PASQ 5 option (a)',
+        'CARE': '1 statement (PAI-BOR 24), PASQ 5 option (a) and PASQ 59 option (b)',
         'OPEN': '1 statement (type mode IF_2) and the (b) options of PASQ 17, 44 and, for F-pole people, PASQB F21, F22, F28'}
 COL_A, COL_B, COL_0 = '#1F8A8A', '#D99A1E', '#A0A0A0'
+_combos = [(e, r, a) for e in 'EI' for r in 'RF' for a in 'AU']
+_per = [sum(1 for (ex_, i) in M if ex_ != 'pasqb' or i[0] in c) for c in _combos]
+PER_PERSON = [min(_per), max(_per)]
 
 axes = []
 for ln, tri, a, b, mean in LINES:
@@ -57,18 +60,18 @@ for e in EXAMS:
 kg['aacs']['how'] = '0-10 bipolar items, 10 = extremely feminine = MF pole_b. Items 2-6 on MF; item 1 (where you should be) is the ideal self, kept out and drawn as the ideal ghost with TMF 2. No reverse keys.'
 kg['anima_animus']['how'] = ('TMF 1, 3-6 and own presentation (1-7, 7 = very feminine, "unknown" = unanswered) on MF toward pole_b. TMF 2 = ideal self (ghost). '
     'Observer form aa_pol_obs_1-6 = hollow observer twin on MF, never in the person\'s own position. Stage items s1..s4 of both figures on DRAW as locations -1, -1/3, +1/3, +1, scored by endorsement (ideal point). '
-    'Face items on FACE: face_pos at location -1, face_neg at +1, scored by endorsement. Trap: the def flags the four face_neg items reverse_keyed; that flag stands for the minus in the scorer\'s positive-minus-negative face, it does not mean "reverse the answer". Their location (+1, toward "brings out my worst") already carries it. Routing fields are filters and marker shape.')
-kg['borderline_pas']['how'] = ('Block by block: dcs criteria 1-2 BONDS, 3 and 7 SELF, 4-5 CARE, 6 and 8 MOOD, 9 STRESS; icd11bp 1-2 CARE, 3-4 STRESS; bollas by item (see assign); pasqc by wording (1-3 and reversed 4 FOCUS, 5 CARE, 6 and reversed 8 READ, 7 HEART, 9-11 and reversed 12 FITS, 13-14 and reversed 15 STRESS); ptarousal all STRESS (2 and 5 reversed). '
-    'pasqbs left out. Reverse-keyed traps: bollas.2, bollas.14, pasqc.4, .8, .12, .15, ptarousal.2, .5 are worded toward the calm or steady end; their direction is already in the lists (toward_pole_a or toward_pole_b as their wording says). Do not reverse the answer value a second time. ptarousal answers use the QCAE 1-4 scale.')
-kg['paibor']['how'] = ('Read the raw answer 0-3 (0 False ... 3 Very true), never the published reversal. Items 7, 12, 14, 19, 20, 24 are worded toward the steady end and are listed toward_pole_a of their line; the scorer\'s reverse_applied switch must not be applied before this reading. '
+    'Face items on FACE: face_pos at location -1, face_neg at +1, scored by endorsement. aa_animus_face_neg_2 (fixed opinions, cold thoughts) is left out: it names no side and no figure. Trap: the def flags the face_neg items reverse_keyed; that flag stands for the minus in the scorer\'s positive-minus-negative face, it does not mean "reverse the answer". Their location (+1, toward "brings out my worst") already carries it. Both figure banks are counted for everyone (the questionnaire\'s own integration counts only the operative figure unless the route is both). Routing fields are filters and marker shape.')
+kg['borderline_pas']['how'] = ('Block by block: dcs criteria 1-2 BONDS, 3 and 7 SELF, 4-5 CARE, 6 and 8 MOOD, 9 STRESS; icd11bp 1-2 CARE, 3-4 STRESS; bollas by item (see assign); pasqc by wording (1-3 and reversed 4 FOCUS, 5 MIND, 6 and reversed 8 READ, 7 HEART, 9-11 and reversed 12 FITS, 13-14 and reversed 15 STRESS); ptarousal all STRESS (2 and 5 reversed). '
+    'bollas.5, bollas.6 (dwelling on an upset) and bollas.17 (withdrawing to recover) left out; bollas.12 on FITS. pasqbs left out. Reverse-keyed traps: bollas.2, bollas.14, pasqc.4, .8, .12, .15, ptarousal.2, .5 are worded toward the calm or steady end; their direction is already in the lists (toward_pole_a or toward_pole_b as their wording says). Do not reverse the answer value a second time. ptarousal answers use the QCAE 1-4 scale.')
+kg['paibor']['how'] = ('Read the raw answer 0-3 (0 False ... 3 Very true), never the published reversal. Items 7, 12, 19, 20, 24 are worded toward the steady end and are listed toward_pole_a of their line; item 14 (a pretty happy person) is left out; the scorer\'s reverse_applied switch must not be applied before this reading. '
     'When PAI-BOR is not taken, borderline.features keys filled from DCS and Bollas answers are copies, not PAI-BOR answers: read only answers whose exam is paibor.')
 kg['pas_wechsler']['how'] = 'Not used. Ten subtest scores are entered test results, read in PAS only against the Normal Level (a value made from all ten); the form is a field.'
 kg['pasq']['how'] = ('Forced choice. y = +1 for option (a), -1 for (b); d = the pole option (a) pulls toward, listed as toward_pole_b (a pulls to pole_b) or toward_pole_a. '
-    'Placement is by the wording of both options, not by the PAS dimension: the E-I, R-F and A-U blocks are spread over PEOPLE, OPEN, EASE, READ, FEEL, FITS, BONDS, MOOD, CARE, CHANGE, HEART, MIND and FOCUS. '
-    'Trap: option (a) is always E, R, A or H in PAS terms; do not infer the line from that. PASF counts 8 of 20 first-pole answers as the pole line, not 10 of 20; no line here equals a PAS dimension, so no PASF tick is drawn on a line.')
+    'Placement is by the wording of both options, not by the PAS dimension: the E-I, R-F and A-U blocks are spread over PEOPLE, OPEN, EASE, READ, FITS, BONDS, MOOD, CARE, CHANGE, HEART, MIND and FOCUS. '
+    'Trap: option (a) is always E, R, A or H in PAS terms; do not infer the line from that. PASF counts 8 of 20 first-pole answers as the pole line, not 10 of 20; no line here equals a PAS dimension, so no PASF tick is drawn on a line. The PAS view (modules/polar/data/views.json) reads the same 60 E-I, R-F and A-U answers a second time by the PAS key; it stands outside the 21-line frame.')
 kg['pasqb']['how'] = ('Forced choice, same rule as PASQ. Only the 36 variants written for the person\'s primitive poles are shown, so the shown count per line depends on those poles (the export carries the poles). '
     'Placement is by the wording of the two options. 25 variants are left out because their options do not stand at two ends of one line. The PAS reading (a = uncompensated, b = compensated) is not used here.')
-kg['qcae']['how'] = ('1-4 agree. Items 1-16, 18, 19 READ toward pole_b; 17 (reversed) READ toward pole_a. Items 20-23, 26, 28-31 FEEL toward pole_b; 24, 25, 27 (reversed) FEEL toward pole_a. '
+kg['qcae']['how'] = ('1-4 agree. Items 1-16, 18, 19 READ toward pole_b; 17 and 27 (reversed) READ toward pole_a. Items 20-23, 26, 28-31 FEEL toward pole_b; 24, 25 (reversed) FEEL toward pole_a. '
     'Trap: the published scorer turns 17, 24, 25, 27 into 5 - x; here the raw answer is read and the direction comes from the list.')
 kg['raadsr']['how'] = ('Time-frame choice. y: true now and when young +1, true only now +1/3, true only before 16 -1/3, never true -1 (the published 3/2/1/0 order and spacing). '
     'The runner stores the choice as a pair (answer, before_16); the four choices are recovered from the pair (confirm the stored values against the runner before building). '
@@ -76,7 +79,7 @@ kg['raadsr']['how'] = ('Time-frame choice. y: true now and when young +1, true o
     'SENSES and MANNER are made only of RAADS-R items, so the explorer can draw a before-16 ghost on them (true when young = +1, else -1), display only.')
 kg['soir']['how'] = ('9-point codes: y = (code - 5)/4; 5-point form: y = (code - 3)/2. Items 1-5, 7-9 toward pole_b of SEX, item 6 (reversed) toward pole_a. '
     'Trap: code 5 is "4 partners" on the counts and "about once every two weeks" on the frequencies: the centre of the code range, not a natural midpoint. On the 9-point form with all nine answered, SEX = (mean of the nine keyed codes - 5)/4, a fixed rescaling of soir.global as an average.')
-kg['type_modes']['how'] = ('1-5 never..always statements. ES 1-3 MIND toward pole_a; IS 1-2, EN 1 and 3, IN 1-3, IT 1-3 MIND toward pole_b; IS 3 CHANGE toward pole_a; EN 2 CHANGE toward pole_b; ET 1-3 HEART toward pole_a; IF 1 and 3 HEART toward pole_b; EF 1 READ toward pole_b; EF 2 FITS toward pole_a; EF 3 OPEN toward pole_b; IF 2 OPEN toward pole_a. '
+kg['type_modes']['how'] = ('1-5 never..always statements. ES 1-3 and IS 3 MIND toward pole_a; IS 1-2, EN 1 and 3, IN 1-3, IT 1-3 MIND toward pole_b; EN 2 CHANGE toward pole_b; ET 1-3 HEART toward pole_a; IF 1 and 3 HEART toward pole_b; EF 1 READ toward pole_b; EF 2 FITS toward pole_a; EF 3 OPEN toward pole_b; IF 2 OPEN toward pole_a. '
     'Each statement counts on one line only. Trap: the eight modes are not paired by the repo; no line here is a mode or a pair of modes.')
 
 FORMATS = OrderedDict([
@@ -156,7 +159,7 @@ frame = OrderedDict([
     ('tight', 'sum of u u^T over the 21 lines = 7 I exactly'),
     ('smallest_angle_deg', 27.1), ('mean_nearest_angle_deg', 27.6),
     ('how_built', 'Six rotated copies of the x, y, z triad, chosen by search to make the smallest angle between any two lines as large as found (27.1 deg; not proven best). Script: frame.py.'),
-    ('placement_rule', 'T1 on x, y, z. The other six triads, and the order of lines within each, are placed to minimise the sum over line pairs in different triads of (shared questionnaire share) x cos^2(angle), so lines drawing on the same questionnaire are kept far apart. Script: assign.py. Nearness of two lines carries no finding; each line\'s nearest lines are listed in axes[].nearest_lines and shown in the tool.'),
+    ('placement_rule', 'T1 on x, y, z. The other six triads, and the order of lines within each, are placed to minimise the sum over line pairs in different triads of (shared questionnaire share) x cos^2(angle), so lines drawing on the same questionnaire are kept far apart. Script: assign.py. Nearness of two lines carries no finding; each line\'s nearest lines are listed in axes[].nearest_lines and shown in the tool. frame-1 was placed with the shares of key-1. Re-run with the shares of key-2, the same search finds a layout that turns SELF, MOOD, CHANGE and CARE and lowers the cost from 9.109 to 9.048 (random layouts average 10.73); frame-1 is kept unchanged, so directions do not move with each key correction.'),
     ('version', 'frame-1'),
 ])
 
@@ -241,12 +244,12 @@ starmap = OrderedDict([
 
 spec = OrderedDict([
     ('title', 'Polar axes: builders\' spec'), ('companion_doc', 'docs/design/polar-axes.md'),
-    ('versions', {'key': 'key-1', 'frame': 'frame-1', 'rule': 'rule-1'}),
-    ('counts', {'definitions': 465, 'placed': len(M), 'left_out': len(LEFT), 'placed_per_person': [339, 344],
+    ('versions', {'key': 'key-2', 'frame': 'frame-1', 'rule': 'rule-1'}),
+    ('counts', {'definitions': 465, 'placed': len(M), 'left_out': len(LEFT), 'placed_per_person': PER_PERSON,
                 'cross_sphere_lines': [a['id'] for a in axes if len(a['spheres']) > 1],
                 'one_sphere_lines': [a['id'] for a in axes if len(a['spheres']) == 1]}),
     ('axes', axes), ('frame', frame), ('scoring', scoring),
-    ('keying_note', 'In keying_guidance, toward_pole_b / toward_pole_a name where agreeing pulls for a statement, where the high end pulls for a bipolar scale, and where option (a) pulls for a forced choice (option (b) then pulls the other way). For DRAW and FACE, location gives the item\'s place on the line. Every item is on one line only; items not listed and not under left_out do not exist.'),
+    ('keying_note', 'In keying_guidance, toward_pole_b / toward_pole_a name where agreeing pulls for a statement, where the high end pulls for a bipolar scale, and where option (a) pulls for a forced choice (option (b) then pulls the other way). For DRAW and FACE, location gives the item\'s place on the line. Every item is on one line only; items not listed and not under left_out do not exist. key-2 is key-1 after the key review of 2026-12-12 (docs/design/polar-key-review.md). The PAS view (modules/polar/data/views.json) is outside the 21-line frame and is the only place where an answer counts on a second line.'),
     ('keying_guidance', kg),
     ('table_contract', table_contract), ('explorer', explorer), ('starmap', starmap),
 ])

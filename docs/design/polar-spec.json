@@ -2,17 +2,17 @@
  "title": "Polar axes: builders' spec",
  "companion_doc": "docs/design/polar-axes.md",
  "versions": {
-  "key": "key-1",
+  "key": "key-2",
   "frame": "frame-1",
   "rule": "rule-1"
  },
  "counts": {
   "definitions": 465,
-  "placed": 365,
-  "left_out": 100,
+  "placed": 358,
+  "left_out": 107,
   "placed_per_person": [
-   339,
-   344
+   331,
+   338
   ],
   "cross_sphere_lines": [
    "PEOPLE",
@@ -60,10 +60,10 @@
    "colour_a": "#1F8A8A",
    "colour_b": "#D99A1E",
    "colour_centre": "#A0A0A0",
-   "definitions": 22,
+   "definitions": 23,
    "shown_per_person": [
     17,
-    19
+    20
    ],
    "spheres": [
     "Binah",
@@ -202,10 +202,10 @@
    "colour_a": "#1F8A8A",
    "colour_b": "#D99A1E",
    "colour_centre": "#A0A0A0",
-   "definitions": 40,
+   "definitions": 41,
    "shown_per_person": [
     40,
-    40
+    41
    ],
    "spheres": [
     "Binah",
@@ -251,16 +251,15 @@
    "colour_a": "#1F8A8A",
    "colour_b": "#D99A1E",
    "colour_centre": "#A0A0A0",
-   "definitions": 33,
+   "definitions": 30,
    "shown_per_person": [
-    25,
-    27
+    22,
+    24
    ],
    "spheres": [
     "Binah",
     "Chesed",
-    "Gevurah",
-    "Tiferet"
+    "Gevurah"
    ],
    "made_at": "Da'at (cross-sphere)",
    "nearest_lines": [
@@ -300,10 +299,10 @@
    "colour_a": "#1F8A8A",
    "colour_b": "#D99A1E",
    "colour_centre": "#A0A0A0",
-   "definitions": 22,
+   "definitions": 20,
    "shown_per_person": [
-    22,
-    22
+    20,
+    20
    ],
    "spheres": [
     "Binah",
@@ -401,6 +400,7 @@
    "spheres": [
     "Binah",
     "Gevurah",
+    "Tiferet",
     "Yesod"
    ],
    "made_at": "Da'at (cross-sphere)",
@@ -441,10 +441,10 @@
    "colour_a": "#1F8A8A",
    "colour_b": "#D99A1E",
    "colour_centre": "#A0A0A0",
-   "definitions": 11,
+   "definitions": 12,
    "shown_per_person": [
-    11,
-    11
+    12,
+    12
    ],
    "spheres": [
     "Gevurah"
@@ -524,7 +524,7 @@
    "triad": "T4",
    "triad_name": "Holding together",
    "both_poles_evidenced": true,
-   "evidence_note": "Thin at pole_a: 2 statements (PAI-BOR 7, 14) and PASQ 47 option (a) toward \"Even-keeled\"",
+   "evidence_note": "Thin at pole_a: 1 statement (PAI-BOR 7) and PASQ 47 and 68 option (a) toward \"Even-keeled\"",
    "scoring_kind": "signed_mean",
    "direction": [
     -0.228158,
@@ -631,7 +631,7 @@
    "colour_centre": "#A0A0A0",
    "definitions": 26,
    "shown_per_person": [
-    21,
+    22,
     26
    ],
    "spheres": [
@@ -676,10 +676,10 @@
    "colour_a": "#1F8A8A",
    "colour_b": "#D99A1E",
    "colour_centre": "#A0A0A0",
-   "definitions": 16,
+   "definitions": 15,
    "shown_per_person": [
-    16,
-    16
+    15,
+    15
    ],
    "spheres": [
     "Binah",
@@ -724,10 +724,10 @@
    "colour_a": "#1F8A8A",
    "colour_b": "#D99A1E",
    "colour_centre": "#A0A0A0",
-   "definitions": 24,
+   "definitions": 22,
    "shown_per_person": [
-    20,
-    22
+    18,
+    21
    ],
    "spheres": [
     "Binah",
@@ -771,10 +771,10 @@
    "colour_a": "#1F8A8A",
    "colour_b": "#D99A1E",
    "colour_centre": "#A0A0A0",
-   "definitions": 12,
+   "definitions": 11,
    "shown_per_person": [
-    11,
-    12
+    10,
+    11
    ],
    "spheres": [
     "Binah",
@@ -810,7 +810,7 @@
    "triad": "T6",
    "triad_name": "Stimulation and risk",
    "both_poles_evidenced": true,
-   "evidence_note": "Thin at pole_a: 2 statements (PAI-BOR 24, pasqc.5) and PASQ 5 option (a)",
+   "evidence_note": "Thin at pole_a: 1 statement (PAI-BOR 24), PASQ 5 option (a) and PASQ 59 option (b)",
    "scoring_kind": "signed_mean",
    "direction": [
     -0.469883,
@@ -1005,10 +1005,10 @@
    "colour_a": "#1F8A8A",
    "colour_b": "#D99A1E",
    "colour_centre": "#A0A0A0",
-   "definitions": 8,
+   "definitions": 7,
    "shown_per_person": [
-    8,
-    8
+    7,
+    7
    ],
    "spheres": [
     "Yesod"
@@ -1106,7 +1106,7 @@
   "smallest_angle_deg": 27.1,
   "mean_nearest_angle_deg": 27.6,
   "how_built": "Six rotated copies of the x, y, z triad, chosen by search to make the smallest angle between any two lines as large as found (27.1 deg; not proven best). Script: frame.py.",
-  "placement_rule": "T1 on x, y, z. The other six triads, and the order of lines within each, are placed to minimise the sum over line pairs in different triads of (shared questionnaire share) x cos^2(angle), so lines drawing on the same questionnaire are kept far apart. Script: assign.py. Nearness of two lines carries no finding; each line's nearest lines are listed in axes[].nearest_lines and shown in the tool.",
+  "placement_rule": "T1 on x, y, z. The other six triads, and the order of lines within each, are placed to minimise the sum over line pairs in different triads of (shared questionnaire share) x cos^2(angle), so lines drawing on the same questionnaire are kept far apart. Script: assign.py. Nearness of two lines carries no finding; each line's nearest lines are listed in axes[].nearest_lines and shown in the tool. frame-1 was placed with the shares of key-1. Re-run with the shares of key-2, the same search finds a layout that turns SELF, MOOD, CHANGE and CARE and lowers the cost from 9.109 to 9.048 (random layouts average 10.73); frame-1 is kept unchanged, so directions do not move with each key correction.",
   "version": "frame-1"
  },
  "scoring": {
@@ -1304,7 +1304,7 @@
    }
   ]
  },
- "keying_note": "In keying_guidance, toward_pole_b / toward_pole_a name where agreeing pulls for a statement, where the high end pulls for a bipolar scale, and where option (a) pulls for a forced choice (option (b) then pulls the other way). For DRAW and FACE, location gives the item's place on the line. Every item is on one line only; items not listed and not under left_out do not exist.",
+ "keying_note": "In keying_guidance, toward_pole_b / toward_pole_a name where agreeing pulls for a statement, where the high end pulls for a bipolar scale, and where option (a) pulls for a forced choice (option (b) then pulls the other way). For DRAW and FACE, location gives the item's place on the line. Every item is on one line only; items not listed and not under left_out do not exist. key-2 is key-1 after the key review of 2026-12-12 (docs/design/polar-key-review.md). The PAS view (modules/polar/data/views.json) is outside the 21-line frame and is the only place where an answer counts on a second line.",
  "keying_guidance": {
   "aacs": {
    "assign": {
@@ -1333,7 +1333,6 @@
       "aa_anima_face_pos_1": -1,
       "aa_anima_face_pos_2": -1,
       "aa_animus_face_neg_1": 1,
-      "aa_animus_face_neg_2": 1,
       "aa_animus_face_pos_1": -1,
       "aa_animus_face_pos_2": -1
      }
@@ -1379,6 +1378,7 @@
     }
    },
    "left_out": {
+    "aa_animus_face_neg_2": "fixed opinions or cold thoughts held stubbornly: names no masculine side and no figure, so endorsing it says nothing about what a side of the person does when it comes forward (key review 2026-12-12)",
     "aa_pol_obs_1": "answered by an observer: drawn as a hollow observer twin on MF",
     "aa_pol_obs_2": "answered by an observer: drawn as a hollow observer twin on MF",
     "aa_pol_obs_3": "answered by an observer: drawn as a hollow observer twin on MF",
@@ -1392,7 +1392,7 @@
     "sex_now": "routing / About-you field: filter and marker shape",
     "tmf_2": "ideal self (\"Ideally, I would like to be\"): shown as an ideal ghost on MF"
    },
-   "how": "TMF 1, 3-6 and own presentation (1-7, 7 = very feminine, \"unknown\" = unanswered) on MF toward pole_b. TMF 2 = ideal self (ghost). Observer form aa_pol_obs_1-6 = hollow observer twin on MF, never in the person's own position. Stage items s1..s4 of both figures on DRAW as locations -1, -1/3, +1/3, +1, scored by endorsement (ideal point). Face items on FACE: face_pos at location -1, face_neg at +1, scored by endorsement. Trap: the def flags the four face_neg items reverse_keyed; that flag stands for the minus in the scorer's positive-minus-negative face, it does not mean \"reverse the answer\". Their location (+1, toward \"brings out my worst\") already carries it. Routing fields are filters and marker shape."
+   "how": "TMF 1, 3-6 and own presentation (1-7, 7 = very feminine, \"unknown\" = unanswered) on MF toward pole_b. TMF 2 = ideal self (ghost). Observer form aa_pol_obs_1-6 = hollow observer twin on MF, never in the person's own position. Stage items s1..s4 of both figures on DRAW as locations -1, -1/3, +1/3, +1, scored by endorsement (ideal point). Face items on FACE: face_pos at location -1, face_neg at +1, scored by endorsement. aa_animus_face_neg_2 (fixed opinions, cold thoughts) is left out: it names no side and no figure. Trap: the def flags the face_neg items reverse_keyed; that flag stands for the minus in the scorer's positive-minus-negative face, it does not mean \"reverse the answer\". Their location (+1, toward \"brings out my worst\") already carries it. Both figure banks are counted for everyone (the questionnaire's own integration counts only the operative figure unless the route is both). Routing fields are filters and marker shape."
   },
   "borderline_pas": {
    "assign": {
@@ -1400,10 +1400,8 @@
      "toward_pole_b": [
       "bollas.1",
       "bollas.16",
-      "bollas.17",
       "bollas.18",
       "bollas.4",
-      "bollas.6",
       "bollas.7",
       "bollas.8",
       "dcs.1a",
@@ -1432,10 +1430,15 @@
       "pasqc.7"
      ]
     },
-    "FEEL": {
-     "toward_pole_b": [],
+    "FITS": {
+     "toward_pole_b": [
+      "pasqc.12"
+     ],
      "toward_pole_a": [
-      "bollas.12"
+      "bollas.12",
+      "pasqc.10",
+      "pasqc.11",
+      "pasqc.9"
      ]
     },
     "CHANGE": {
@@ -1467,9 +1470,7 @@
       "icd11bp.1",
       "icd11bp.2"
      ],
-     "toward_pole_a": [
-      "pasqc.5"
-     ]
+     "toward_pole_a": []
     },
     "STRESS": {
      "toward_pole_b": [
@@ -1500,14 +1501,10 @@
       "pasqc.4"
      ]
     },
-    "FITS": {
-     "toward_pole_b": [
-      "pasqc.12"
-     ],
+    "MIND": {
+     "toward_pole_b": [],
      "toward_pole_a": [
-      "pasqc.10",
-      "pasqc.11",
-      "pasqc.9"
+      "pasqc.5"
      ]
     },
     "READ": {
@@ -1520,7 +1517,9 @@
     }
    },
    "left_out": {
+    "bollas.17": "withdrawing from everyone after an emotional storm until recovered: a way of coping, not a place between steady and stormy relationships (bollas.18, going back to the same person, stays on BONDS) (key review 2026-12-12)",
     "bollas.5": "going over an upset again and again (dwelling): no line for dwelling; not coming apart, not a mood swing",
+    "bollas.6": "going on about an upset while the listener is overwhelmed: the same dwelling as bollas.5, told aloud; it does not say the relationship is stormy or clinging (key review 2026-12-12)",
     "pasqbs.1": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being",
     "pasqbs.10": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being",
     "pasqbs.11": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being",
@@ -1534,7 +1533,7 @@
     "pasqbs.8": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being",
     "pasqbs.9": "worded from the person's own PAS pole ({natural}/{acquired}), so one answer means opposite things for opposite poles; reads compensation, not a place between two ways of being"
    },
-   "how": "Block by block: dcs criteria 1-2 BONDS, 3 and 7 SELF, 4-5 CARE, 6 and 8 MOOD, 9 STRESS; icd11bp 1-2 CARE, 3-4 STRESS; bollas by item (see assign); pasqc by wording (1-3 and reversed 4 FOCUS, 5 CARE, 6 and reversed 8 READ, 7 HEART, 9-11 and reversed 12 FITS, 13-14 and reversed 15 STRESS); ptarousal all STRESS (2 and 5 reversed). pasqbs left out. Reverse-keyed traps: bollas.2, bollas.14, pasqc.4, .8, .12, .15, ptarousal.2, .5 are worded toward the calm or steady end; their direction is already in the lists (toward_pole_a or toward_pole_b as their wording says). Do not reverse the answer value a second time. ptarousal answers use the QCAE 1-4 scale."
+   "how": "Block by block: dcs criteria 1-2 BONDS, 3 and 7 SELF, 4-5 CARE, 6 and 8 MOOD, 9 STRESS; icd11bp 1-2 CARE, 3-4 STRESS; bollas by item (see assign); pasqc by wording (1-3 and reversed 4 FOCUS, 5 MIND, 6 and reversed 8 READ, 7 HEART, 9-11 and reversed 12 FITS, 13-14 and reversed 15 STRESS); ptarousal all STRESS (2 and 5 reversed). bollas.5, bollas.6 (dwelling on an upset) and bollas.17 (withdrawing to recover) left out; bollas.12 on FITS. pasqbs left out. Reverse-keyed traps: bollas.2, bollas.14, pasqc.4, .8, .12, .15, ptarousal.2, .5 are worded toward the calm or steady end; their direction is already in the lists (toward_pole_a or toward_pole_b as their wording says). Do not reverse the answer value a second time. ptarousal answers use the QCAE 1-4 scale."
   },
   "paibor": {
    "assign": {
@@ -1546,7 +1545,6 @@
       "4"
      ],
      "toward_pole_a": [
-      "14",
       "7"
      ]
     },
@@ -1591,8 +1589,10 @@
      ]
     }
    },
-   "left_out": {},
-   "how": "Read the raw answer 0-3 (0 False ... 3 Very true), never the published reversal. Items 7, 12, 14, 19, 20, 24 are worded toward the steady end and are listed toward_pole_a of their line; the scorer's reverse_applied switch must not be applied before this reading. When PAI-BOR is not taken, borderline.features keys filled from DCS and Bollas answers are copies, not PAI-BOR answers: read only answers whose exam is paibor."
+   "left_out": {
+    "14": "\"always a pretty happy person\": how happy, not how steady; a steadily low person answering False would be pulled toward \"moods and temper swing\"; no line holds happy against unhappy (key review 2026-12-12)"
+   },
+   "how": "Read the raw answer 0-3 (0 False ... 3 Very true), never the published reversal. Items 7, 12, 19, 20, 24 are worded toward the steady end and are listed toward_pole_a of their line; item 14 (a pretty happy person) is left out; the scorer's reverse_applied switch must not be applied before this reading. When PAI-BOR is not taken, borderline.features keys filled from DCS and Bollas answers are copies, not PAI-BOR answers: read only answers whose exam is paibor."
   },
   "pas_wechsler": {
    "assign": {},
@@ -1648,7 +1648,6 @@
       "2",
       "45",
       "51",
-      "59",
       "65",
       "66",
       "9"
@@ -1666,7 +1665,6 @@
      "toward_pole_a": [
       "18",
       "19",
-      "26",
       "33",
       "39",
       "40",
@@ -1714,19 +1712,16 @@
     "MOOD": {
      "toward_pole_b": [],
      "toward_pole_a": [
-      "47"
+      "47",
+      "68"
      ]
     },
     "CARE": {
-     "toward_pole_b": [],
+     "toward_pole_b": [
+      "59"
+     ],
      "toward_pole_a": [
       "5"
-     ]
-    },
-    "FEEL": {
-     "toward_pole_b": [],
-     "toward_pole_a": [
-      "68"
      ]
     }
    },
@@ -1738,6 +1733,7 @@
     "22": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0",
     "23": "self-rated intelligence at school (\"not very smart\" / \"as smart as my classmates\"): same reason as the 10 H/L items",
     "25": "not artistic by nature / artistic by nature: a talent, not rules against feeling",
+    "26": "liked school subjects (mathematics, science, grammar, drawing / history, social studies, literature, music): a taste in subjects, not what decides what you do; same reason as PASQ 12 and 25 (key review 2026-12-12)",
     "28": "\"life of the party\" / \"proud of being just myself\": the options lie on two lines (sociable; true to self)",
     "29": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0",
     "3": "both options want friends; they differ in breadth (many, slight) against depth (few, intimate): no line holds that",
@@ -1752,7 +1748,7 @@
     "70": "liked because I acted as the group wanted / nervous in a new group: the options lie on two lines (fitting in; nerves)",
     "8": "self-rated intelligence (\"above average\" / \"about average\"): no opposite pole offered, PASF gives them weight 0"
    },
-   "how": "Forced choice. y = +1 for option (a), -1 for (b); d = the pole option (a) pulls toward, listed as toward_pole_b (a pulls to pole_b) or toward_pole_a. Placement is by the wording of both options, not by the PAS dimension: the E-I, R-F and A-U blocks are spread over PEOPLE, OPEN, EASE, READ, FEEL, FITS, BONDS, MOOD, CARE, CHANGE, HEART, MIND and FOCUS. Trap: option (a) is always E, R, A or H in PAS terms; do not infer the line from that. PASF counts 8 of 20 first-pole answers as the pole line, not 10 of 20; no line here equals a PAS dimension, so no PASF tick is drawn on a line."
+   "how": "Forced choice. y = +1 for option (a), -1 for (b); d = the pole option (a) pulls toward, listed as toward_pole_b (a pulls to pole_b) or toward_pole_a. Placement is by the wording of both options, not by the PAS dimension: the E-I, R-F and A-U blocks are spread over PEOPLE, OPEN, EASE, READ, FITS, BONDS, MOOD, CARE, CHANGE, HEART, MIND and FOCUS. Trap: option (a) is always E, R, A or H in PAS terms; do not infer the line from that. PASF counts 8 of 20 first-pole answers as the pole line, not 10 of 20; no line here equals a PAS dimension, so no PASF tick is drawn on a line. The PAS view (modules/polar/data/views.json) reads the same 60 E-I, R-F and A-U answers a second time by the PAS key; it stands outside the 21-line frame."
   },
   "pasqb": {
    "assign": {
@@ -1765,6 +1761,7 @@
       "E8"
      ],
      "toward_pole_a": [
+      "E14",
       "I19",
       "I26",
       "I31"
@@ -1779,13 +1776,13 @@
       "F16",
       "F3",
       "F33",
+      "F9",
       "U18",
       "U36"
      ],
      "toward_pole_a": [
       "R10",
       "R15",
-      "R3",
       "R34",
       "R9"
      ]
@@ -1804,7 +1801,6 @@
       "E13",
       "E2",
       "E26",
-      "F9",
       "I20"
      ],
      "toward_pole_a": [
@@ -1844,9 +1840,14 @@
      ],
      "toward_pole_a": [
       "R16",
-      "R21",
       "R27",
       "R28"
+     ]
+    },
+    "READ": {
+     "toward_pole_b": [],
+     "toward_pole_a": [
+      "R3"
      ]
     },
     "EASE": {
@@ -1868,7 +1869,6 @@
     "A36": "attitude to the idea of 'personality'",
     "A5": "two ways to make friends",
     "E1": "mentally tired by intellectual work: stamina, not depth against spread",
-    "E14": "down after company, yes / no: which line is unclear",
     "E25": "moody / anxious: two kinds of distress",
     "E7": "dislike isolation / dislike exposure of the inner self: the options lie on two lines (company; privacy)",
     "F10": "resent control / work within it to keep emotions in check: the options lie on two lines",
@@ -1879,6 +1879,7 @@
     "I32": "others' view of your performance",
     "I7": "loyalty to a system / to a group",
     "I8": "detached-passive / active lie on different lines",
+    "R21": "rote learning / learning by understanding: a learning style, not here-and-now against ideas; same reason as PASQ 12 (key review 2026-12-12)",
     "R33": "devotion to moral or religious codes: no line holds it",
     "R4": "a choice of seminar topic, not a way of being",
     "U11": "moody / anxious: two kinds of distress",
@@ -1915,7 +1916,8 @@
       "9"
      ],
      "toward_pole_a": [
-      "17"
+      "17",
+      "27"
      ]
     },
     "FEEL": {
@@ -1932,13 +1934,12 @@
      ],
      "toward_pole_a": [
       "24",
-      "25",
-      "27"
+      "25"
      ]
     }
    },
    "left_out": {},
-   "how": "1-4 agree. Items 1-16, 18, 19 READ toward pole_b; 17 (reversed) READ toward pole_a. Items 20-23, 26, 28-31 FEEL toward pole_b; 24, 25, 27 (reversed) FEEL toward pole_a. Trap: the published scorer turns 17, 24, 25, 27 into 5 - x; here the raw answer is read and the direction comes from the list."
+   "how": "1-4 agree. Items 1-16, 18, 19 READ toward pole_b; 17 and 27 (reversed) READ toward pole_a. Items 20-23, 26, 28-31 FEEL toward pole_b; 24, 25 (reversed) FEEL toward pole_a. Trap: the published scorer turns 17, 24, 25, 27 into 5 - x; here the raw answer is read and the direction comes from the list."
   },
   "raadsr": {
    "assign": {
@@ -1983,47 +1984,9 @@
       "69"
      ]
     },
-    "READ": {
-     "toward_pole_b": [
-      "18",
-      "6",
-      "68"
-     ],
-     "toward_pole_a": [
-      "12",
-      "15",
-      "25",
-      "27",
-      "28",
-      "3",
-      "35",
-      "39",
-      "44",
-      "45",
-      "60",
-      "66",
-      "7",
-      "76"
-     ]
-    },
-    "FOCUS": {
-     "toward_pole_b": [],
-     "toward_pole_a": [
-      "13",
-      "24",
-      "32",
-      "40",
-      "41",
-      "50",
-      "56",
-      "70",
-      "78",
-      "8",
-      "9"
-     ]
-    },
     "MANNER": {
      "toward_pole_b": [
+      "12",
       "16",
       "17",
       "2",
@@ -2039,10 +2002,45 @@
       "62"
      ]
     },
-    "FITS": {
+    "FOCUS": {
+     "toward_pole_b": [],
+     "toward_pole_a": [
+      "13",
+      "24",
+      "32",
+      "40",
+      "41",
+      "50",
+      "56",
+      "78",
+      "8",
+      "9"
+     ]
+    },
+    "READ": {
      "toward_pole_b": [
-      "52"
+      "18",
+      "6",
+      "68"
      ],
+     "toward_pole_a": [
+      "15",
+      "25",
+      "27",
+      "28",
+      "3",
+      "35",
+      "39",
+      "44",
+      "45",
+      "60",
+      "66",
+      "7",
+      "76"
+     ]
+    },
+    "FITS": {
+     "toward_pole_b": [],
      "toward_pole_a": [
       "20",
       "22",
@@ -2080,6 +2078,8 @@
    "left_out": {
     "34": "senses that swing between sharp and dull: not a place between \"little bothers my senses\" and \"overwhelmed\"",
     "46": "senses that swing between sharp and dull: not a place between \"little bothers my senses\" and \"overwhelmed\"",
+    "52": "interests unlike those of the people I know: says nothing about reshaping how I come across or staying the same in every group; no line holds unusual interests (key review 2026-12-12)",
+    "70": "thoughts kept like filing cards (or another unique way): how memory is organised, not how narrow or wide attention is (key review 2026-12-12)",
     "71": "senses that swing between sharp and dull: not a place between \"little bothers my senses\" and \"overwhelmed\"",
     "cover.address": "RAADS-R cover field: a filter where kept, not a reading",
     "cover.age": "RAADS-R cover field: a filter where kept, not a reading",
@@ -2155,16 +2155,15 @@
      "toward_pole_a": [
       "aa_type_ES_1",
       "aa_type_ES_2",
-      "aa_type_ES_3"
+      "aa_type_ES_3",
+      "aa_type_IS_3"
      ]
     },
     "CHANGE": {
      "toward_pole_b": [
       "aa_type_EN_2"
      ],
-     "toward_pole_a": [
-      "aa_type_IS_3"
-     ]
+     "toward_pole_a": []
     },
     "HEART": {
      "toward_pole_b": [
@@ -2179,7 +2178,7 @@
     }
    },
    "left_out": {},
-   "how": "1-5 never..always statements. ES 1-3 MIND toward pole_a; IS 1-2, EN 1 and 3, IN 1-3, IT 1-3 MIND toward pole_b; IS 3 CHANGE toward pole_a; EN 2 CHANGE toward pole_b; ET 1-3 HEART toward pole_a; IF 1 and 3 HEART toward pole_b; EF 1 READ toward pole_b; EF 2 FITS toward pole_a; EF 3 OPEN toward pole_b; IF 2 OPEN toward pole_a. Each statement counts on one line only. Trap: the eight modes are not paired by the repo; no line here is a mode or a pair of modes."
+   "how": "1-5 never..always statements. ES 1-3 and IS 3 MIND toward pole_a; IS 1-2, EN 1 and 3, IN 1-3, IT 1-3 MIND toward pole_b; EN 2 CHANGE toward pole_b; ET 1-3 HEART toward pole_a; IF 1 and 3 HEART toward pole_b; EF 1 READ toward pole_b; EF 2 FITS toward pole_a; EF 3 OPEN toward pole_b; IF 2 OPEN toward pole_a. Each statement counts on one line only. Trap: the eight modes are not paired by the repo; no line here is a mode or a pair of modes."
   }
  },
  "table_contract": {

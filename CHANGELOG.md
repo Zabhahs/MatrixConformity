@@ -214,6 +214,17 @@ Pull requests #3 (90858e6, a Borderline wording change in docs/modules/borderlin
 
 Pull request #8 (draft). Fourteen commits, 5ccca03 to 9aea7ce, all on 2026-12-12. Only three changed a versioned thing.
 
+### 2026-12-13 · the essence change, working copy, not yet committed
+- New tools/compare/ (the before-and-after comparison of docs/design/essence.md section 10; an internal tool, in no test suite): `python3 tools/compare/compare.py` from the repository root runs the old build (9aea7ce) and the working tree through the same steps with a fixed clock and prints PASS or FAIL. It passes on the working tree as it stands. Allowed differences: tools/compare/allowed.json, with snapshot ids and times only. No version, format or count moved.
+
+### 2026-12-13 · the Pole Sphere explorer, working copy, not yet committed
+- New tools/explorer/ (the owner's internal explorer; docs/modules/polar.md, "The explorer"): a static page in plain JavaScript and WebGL2, no version field of its own. It reads export format "matrixconformity-polar-table/1" with the data-file versions inside it: lines "lines-2", key "key-2", rule "rule-1", frame "frame-1", views "views-1". It writes the weekly star-map print in the spec's starmap shape (print_id YYYY-Www, as of Monday 12:13 UTC, hold radius 0.12).
+- Commands: open tools/explorer/index.html from disk (bundled sample), or serve tools/explorer/ and open index.html?data=URL; tests `python3 -m unittest discover -s tools/explorer/tests -v` (from the repository root).
+- modules/polar/synth.py: a retake could ask for more exams than the person had (it failed for 5,000 people); no version number moved, and the 313-person sample with seed 786 comes out byte for byte the same.
+
+### 2026-12-13 · 83d51b6 · the scene of a full battery
+- modules/visualizer/resolver/form.py: the scene no longer fails for a profile holding the full battery (a symbol that lost a merge was read again). No version number moved. The same fix is on the recovery branch claude/pre-reduction-build (ee50738, which is 9aea7ce plus this fix), so the old build can be tested end to end; tools/compare/ now takes ee50738 as the old build.
+
 ### 2026-12-13 · the number register
 - New number register modules/symbols/numbers.json: version 2 (version 1 was the first draft, corrected the same day after a second agent checked it): 44 numbers, 90 meanings. Reading copy docs/symbols/numbers.md. New modules/symbols/abjad.py (the letter table and the sum of a word or phrase) with modules/symbols/tests/test_abjad.py, which recomputes every abjad sum in the register.
 - New modules/symbols/number_candidates.json: 97 free numbers found in the code, 23 of them changing nothing a person sees and nothing measured.

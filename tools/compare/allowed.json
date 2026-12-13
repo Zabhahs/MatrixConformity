@@ -1,0 +1,17 @@
+{
+  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py.",
+  "allowed": [
+    {
+      "name": "snapshot ids",
+      "group": "section 10, listed before any run",
+      "kind": "ignore",
+      "paths": ["**/snapshot_id", "**/previous_snapshot_id"]
+    },
+    {
+      "name": "snapshot times",
+      "group": "section 10, listed before any run",
+      "kind": "ignore",
+      "paths": ["**/exported_at"]
+    }
+  ]
+}

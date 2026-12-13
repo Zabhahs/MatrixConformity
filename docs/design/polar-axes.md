@@ -11,6 +11,11 @@ spec (`fmap.py` holds the whole item-to-line key, `fstats.py` the counts, `frame
 `polar-spec.json`, written alongside this document. Where the files do not settle something, the
 text says so.
 
+**Key review, 2026-12-12.** Six checkers went through every item assignment; each dispute was
+decided against the item's wording, and the key is now **key-2** (`polar-key-review.md` lists every
+dispute, the decision and the reason). The counts and examples below are key-2's. The module's
+data files are in `modules/polar/data/` (lines, key, rule, frame, views).
+
 ---
 
 ## (a) The answer in short
@@ -20,11 +25,13 @@ text says so.
   logic ↔ goes by feeling", "holds together under pressure ↔ comes apart". Each line is built from
   the questions whose wording speaks to it, from whichever questionnaire they come. No line is a
   questionnaire, or a questionnaire's subscale, under a new name.
-- **365 of the 465 question definitions are on a line, each on exactly one.** One person who
-  takes everything has 339 to 344 answers on the lines (PASQB shows only the variants for the
-  person's own PAS poles). The other 100 definitions are fields, routing, an observer's answers,
-  entered test scores, or questions whose two options do not sit at two ends of one line; each is
-  named with its reason at the end of section (b).
+- **358 of the 465 question definitions are on a line, each on exactly one.** One person who
+  takes everything has 331 to 338 answers on the lines (PASQB shows only the variants for the
+  person's own PAS poles). The other 107 definitions are fields, routing, an observer's answers,
+  entered test scores, or questions whose wording does not sit at two ends of one line; each is
+  named with its reason at the end of section (b). The one exception to "one line each" is outside
+  the 21 lines: the PAS view (section (b2)) reads 60 PASQ answers a second time on the PAS's own
+  three axes.
 - **A position is worked out straight from the answers.** Each answer becomes a number from −1 to
   +1 in the direction its wording points; the position on a line is their average. No subscale,
   total, band or score sits in between. Section (c) has the rule and a worked example.
@@ -35,7 +42,8 @@ text says so.
   all 21 lines at once: the average of the seven scatterplots, each turned to its place. Every
   point carries 21 spikes, a click opens every answer behind every line, and hue, size, shape and
   opacity carry more. What is lost when 21 lines share three dimensions is measured for each point
-  and shown (section d).
+  and shown (section d). One more button shows the PAS's own axes (E-I, R-F, A-U) as an eighth,
+  separate scatterplot; it is not one of the 21 lines and takes no part in the sphere view.
 - **The weekly print** freezes the sphere view once a week as a star map for the sky: one star per
   person, a direction from their leanings, never refitted, so a star moves only when that person's
   answers change (section e).
@@ -69,8 +77,8 @@ groups of the picture. They are headings, not values.
 
 **1. PEOPLE: Happy on my own ↔ Wants people around me**
 Whether you seek company and enjoy being with people, or are content on your own.
-22 questions (17 to 19 shown to one person). Own statements: 4 toward each pole (RAADS-R). Choices:
-6 PASQ and 8 PASQB (3 to 5 shown).
+23 questions (17 to 20 shown to one person). Own statements: 4 toward each pole (RAADS-R). Choices:
+6 PASQ and 9 PASQB (3 to 6 shown).
 - Toward "Happy on my own":
   - RAADS-R 69 "I like to be by myself as much as I can." (true now and when I was young)
   - PASQ 58, option (b) "am able to stay in my room for a long time, listening to my music alone, or just day-dreaming."
@@ -79,7 +87,8 @@ Whether you seek company and enjoy being with people, or are content on your own
   - RAADS-R 77 "I like to have close friends." (true now and when I was young)
   - PASQ 30 "After an active day with people I usually feel", option (a) "responsive to others, still enjoy being with people."
   - PASQB E31, option (a) "You embrace the opportunity to have a close relationship"
-- Both poles have their own questions.
+- Both poles have their own questions. PASQB I31 (others think of you as "passive" or "quite
+  involving") reaches "happy on my own" through "passive", a stretch kept.
 
 **2. EASE: Shy, nervous with people ↔ At ease with people**
 Whether meeting people, groups and first impressions come easily, or bring nerves and fear of
@@ -94,7 +103,9 @@ Choices: 12 PASQ and 4 PASQB (0 to 4 shown, to U-pole people).
   - RAADS-R 23 "Meeting new people is usually easy for me."
   - PASQ 13 "As I was growing up, I usually", option (a) "felt at ease, even with people I didn't know very well."
   - PASQB U35 "Some people are naturally charming", option (b) "I think that most of the time that includes me"
-- Both poles have their own questions.
+- Both poles have their own questions. PASQB U5 ("I make a lot of social mistakes / I am quite good
+  socially") and U30 ("can be socially inept / quite charming") are kept here for their (b)
+  options; their (a) options are closer to "comes across as odd" than to nerves, a stretch kept.
 
 **3. OPEN: Keeps my feelings to myself ↔ Shows and shares my feelings**
 Whether what you feel shows and gets talked about, or stays inside.
@@ -115,8 +126,9 @@ Whether what you feel shows and gets talked about, or stays inside.
 
 **4. READ: People are a puzzle to me ↔ Reads people easily**
 Whether you can tell what others feel, mean and expect, and see things from their side.
-40 questions (40 shown). Own statements: 16 toward "puzzle" (QCAE 1, RAADS-R 14, PAS contact 1),
-23 toward "reads" (QCAE 18, RAADS-R 3, type modes 1, PAS contact 1). Choices: 1 PASQ.
+41 questions (40 to 41 shown). Own statements: 16 toward "puzzle" (QCAE 2, RAADS-R 13, PAS contact
+1), 23 toward "reads" (QCAE 18, RAADS-R 3, type modes 1, PAS contact 1). Choices: 1 PASQ and 1 PASQB
+(shown to R-pole people).
 - Toward "People are a puzzle":
   - RAADS-R 25 "It is difficult for me to understand how other people are feeling when we are talking."
   - RAADS-R 66 "The phrase, 'He wears his heart on his sleeve,' does not make sense to me."
@@ -125,13 +137,15 @@ Whether you can tell what others feel, mean and expect, and see things from thei
   - QCAE 7 "I can pick up quickly if someone says one thing but means another."
   - QCAE 2 "I can tell if someone is masking their true emotion."
   - Type mode EF_1 "I sense the mood of a group and act to keep things warm and harmonious."
-- Both poles have their own questions.
+- Both poles have their own questions. The six QCAE "I try to …" items (11–15, 18) report the
+  effort of taking another's side, not the ease of it; they are kept, as perspective-taking, and
+  reach "reads people easily" by habit rather than by ease (see the key review).
 
 **5. FEEL: Unmoved, hard-hearted ↔ Moved by others, tender-hearted**
 Whether other people's feelings and pain get into you and soften you, or leave you untouched or
 harsh.
-33 questions (25 to 27 shown). Own statements: 5 toward "unmoved" (QCAE 3, RAADS-R 1, Bollas 1), 13
-toward "moved" (QCAE 9, RAADS-R 4). Choices: 1 PASQ and 14 PASQB (6 to 8 shown).
+30 questions (22 to 24 shown). Own statements: 3 toward "unmoved" (QCAE 2, RAADS-R 1), 13 toward
+"moved" (QCAE 9, RAADS-R 4). Choices: 14 PASQB (6 to 8 shown).
 - Toward "Unmoved":
   - QCAE 24 "I usually stay emotionally detached when watching a film."
   - RAADS-R 38 "I do not connect with characters in movies and cannot feel what they feel."
@@ -140,21 +154,24 @@ toward "moved" (QCAE 9, RAADS-R 4). Choices: 1 PASQ and 14 PASQB (6 to 8 shown).
   - QCAE 31 "I get very upset when I see someone cry."
   - RAADS-R 53 "I am considered a compassionate type of person."
   - PASQB F16 "Are you better at", option (a) "Truly comforting someone who is hurting emotionally"
-- Both poles have their own questions.
+- Both poles have their own questions. PASQB A6 and E32 ("Do people say you are hostile?") reach
+  "moved" only by "No" (absence); "Yes" reaches "harsh".
 
 **6. BONDS: Steady, secure relationships ↔ Stormy, clinging relationships**
 Whether your close relationships are calm and lasting, or swing, storm, cling and leave you hurt.
-22 questions (22 shown). Own statements: 3 toward "steady" (PAI-BOR 2, Bollas 1), 18 toward
-"stormy" (PAI-BOR 6, DSM 4, Bollas 8). Choices: 1 PASQ.
+20 questions (20 shown). Own statements: 3 toward "steady" (PAI-BOR 2, Bollas 1), 16 toward
+"stormy" (PAI-BOR 6, DSM 4, Bollas 6). Choices: 1 PASQ.
 - Toward "Steady, secure":
   - PAI-BOR 20 "Once someone is my friend, we stay friends." (very true)
   - Bollas 2 "I am content when my relationships are quiet and uneventful."
-  - PASQ 38, option (a) "seldom been concerned with my own personal security, since I feel I can take care of myself."
+  - PASQ 38, option (a) "seldom been concerned with my own personal security, since I feel I can take care of myself." (a stretch: self-reliance, not calm relationships; option (b), needing someone to take care of me, reaches "clinging" well)
 - Toward "Stormy, clinging":
   - PAI-BOR 3 "My relationships have been stormy."
   - DSM 1b "The thought of being left by someone I depend on filled me with panic." (very often)
   - Bollas 7 "I feel closest to someone after we have been through an upset together."
-- Both poles have their own questions; "steady" is thin (3 statements and 1 option).
+- Both poles have their own questions; "steady" is thin (3 statements and 1 option), and two of
+  them reach it by a stretch: PASQ 38 (a), and PAI-BOR 12 "I rarely feel very lonely" (not feeling
+  lonely is not the same as calm, lasting relationships).
 
 ### Group 3. How I come across
 
@@ -178,23 +195,26 @@ feminine), TMF 5 (1 very masculine … 7 very feminine) and own presentation (1 
 **8. FITS: Changes myself to fit in ↔ Stays my own self**
 Whether you reshape how you come across to suit each group, or stay the same person wherever you
 are.
-16 questions (14 to 15 shown). Own statements: 7 toward "changes myself" (RAADS-R 3, PAS contact 3,
-type modes 1), 2 toward "stays" (RAADS-R 1, PAS contact 1). Choices: 4 PASQ and 3 PASQB (1 to 2
+16 questions (14 to 15 shown). Own statements: 8 toward "changes myself" (RAADS-R 3, PAS contact 3,
+type modes 1, Bollas 1), 1 toward "stays" (PAS contact 1). Choices: 4 PASQ and 3 PASQB (1 to 2
 shown).
 - Toward "Changes myself to fit in":
   - RAADS-R 22 "I have to 'act normal' to please other people and make them like me."
   - PAS contact 9 "As an adult I set out to change the way I come across to people."
   - PASQ 69, option (a) "could easily behave like most of the others in any group I was in."
+  - Bollas 12 "In some of my relationships I say the right things while feeling very little." (as PASQ 48 (a), "express the 'proper' feelings, even if I didn't really feel that way")
 - Toward "Stays my own self":
   - PAS contact 12 "I am comfortable with the way I deal with people and see no need to change it."
   - PASQ 21, option (b) "am more comfortable just being myself rather than trying to be someone other people accept."
   - PASQB U17 "If you are not socially fitting in, which is your preferred response?", option (a) "Seek a new locale rather than change your social role"
-- Both poles have their own questions.
+- Both poles have their own questions; "stays" has one statement of its own and the (b) options of
+  the choices (PASQ 48 (b), "get along well with only a certain group", reaches it only by
+  implication).
 
 **9. MANNER: Comes across like most people ↔ Comes across as odd**
 Whether your voice, movements and way of talking strike people as ordinary, or as unusual or
 blunt.
-11 questions, all RAADS-R. Own statements: 2 toward "like most people", 9 toward "odd".
+12 questions, all RAADS-R. Own statements: 2 toward "like most people", 10 toward "odd".
 - Toward "Comes across like most people":
   - RAADS-R 33 "I speak with a normal rhythm."
   - RAADS-R 62 "I usually speak in a normal tone."
@@ -203,7 +223,10 @@ blunt.
   - RAADS-R 17 "Others consider me odd or different."
   - RAADS-R 49 "I have been told that I have an unusual voice (for example flat, monotone, childish, or high-pitched)."
   - RAADS-R 79 "I am often told that I ask embarrassing questions."
-- **One pole is mostly absence.** Only the two speech items speak for "like most people".
+  - RAADS-R 12 "Sometimes I offend others by saying what I am thinking, even if I don't mean to."
+- **One pole is mostly absence.** Only the two speech items speak for "like most people". RAADS-R
+  65 (spinning or rocking to calm down) is kept as an unusual movement, like 51, but its wording
+  speaks of the calming, not of how it strikes others: a stretch.
 
 ### Group 4. Holding together
 
@@ -226,17 +249,19 @@ toward "sure". Choices: 2 PASQB (0 to 2 shown, to E-pole and F-pole people).
 
 **11. MOOD: Even-keeled ↔ Moods and temper swing**
 Whether your mood and temper stay level, or shift fast and flare.
-12 questions (12 shown). Own statements: 2 toward "even" (PAI-BOR), 9 toward "swing" (PAI-BOR 4,
-DSM 4, Bollas 1). Choices: 1 PASQ.
+12 questions (12 shown). Own statements: 1 toward "even" (PAI-BOR), 9 toward "swing" (PAI-BOR 4,
+DSM 4, Bollas 1). Choices: 2 PASQ.
 - Toward "Even-keeled":
   - PAI-BOR 7 "My mood is very steady."
-  - PAI-BOR 14 "I've always been a pretty happy person."
   - PASQ 47 "As far back as I can remember, I have been", option (a) "slow to arouse to anger."
+  - PASQ 68 "I think of myself as being", option (a) "strong, stable, hard to arouse to anger, calm, and even insensitive." (mostly about temper; "insensitive" / "sensitive" and "a 'feeling' person" also touch FEEL and HEART)
 - Toward "Swing":
   - PAI-BOR 1 "My mood can shift quite suddenly."
   - DSM 8b "I had trouble controlling my temper."
   - Bollas 10 "I swing between being flooded with feeling and feeling nothing at all."
-- Both poles have their own questions; "even" is thin (2 statements and 1 option).
+- Both poles have their own questions; "even" is thin (1 statement and 2 options). PAI-BOR 14
+  ("I've always been a pretty happy person") is no longer on this line: it asks how happy, not how
+  steady.
 
 **12. STRESS: Holds together under pressure ↔ Comes apart under pressure**
 Whether under strain you stay yourself and in touch, or lose your footing, your perspective or your
@@ -259,8 +284,8 @@ Choices: 1 PASQB (shown to I-pole people).
 **13. MIND: Down to earth, here and now ↔ Lives in ideas and possibilities**
 Whether your attention goes to the practical here and now and to doing, or to ideas, inner images
 and what could be.
-26 questions (21 to 26 shown). Own statements: 3 toward "down to earth", 10 toward "ideas" (type
-modes). Choices: 8 PASQ and 5 PASQB (0 to 5 shown).
+26 questions (22 to 26 shown). Own statements: 5 toward "down to earth" (type modes 4, PAS contact
+1), 10 toward "ideas" (type modes). Choices: 7 PASQ and 4 PASQB (0 to 4 shown).
 - Toward "Down to earth":
   - Type mode ES_2 "I would rather do something hands-on right now than plan it or talk about it."
   - Type mode ES_3 "I enjoy food, music, movement and surroundings for exactly what they are, without needing them to mean something."
@@ -269,12 +294,17 @@ modes). Choices: 8 PASQ and 5 PASQB (0 to 5 shown).
   - Type mode IN_3 "My inner world of images and visions feels as real to me as the outer one."
   - PASQ 16 "I respond more to", option (b) "my own ideas and day-dreams."
   - Type mode EN_1 "When I meet a new person or situation, I see at once what it could turn into."
-- Both poles have their own questions.
+- Both poles have their own questions. Also toward "down to earth": type mode IS_3 "I rely on what
+  I have personally experienced before to judge what is in front of me now" and PAS contact 5 "In
+  everyday practical matters, I know the sensible thing to do and I do it." Three choices reach
+  "down to earth" through attention to others rather than practicality (PASQ 16, 45 and 51 (a));
+  type mode IS_1 (a smell or sound brings back an old moment) reaches "ideas" through inner images
+  only. Both are kept and marked as stretches in the key review.
 
 **14. HEART: Goes by rules and logic ↔ Goes by feeling**
 Whether rules, facts and logic decide what you do, or your own feelings and values do.
-16 questions (16 shown). Own statements: 5 toward "rules and logic" (type modes 3, Bollas 1, PAS
-contact 1), 2 toward "feeling" (type modes). Choices: 9 PASQ.
+15 questions (15 shown). Own statements: 5 toward "rules and logic" (type modes 3, Bollas 1, PAS
+contact 1), 2 toward "feeling" (type modes). Choices: 8 PASQ.
 - Toward "Rules and logic":
   - Type mode ET_2 "I judge an idea by whether it works and can be checked against evidence."
   - Bollas 11 "I prefer to settle things with people through clear agreements rather than through feelings."
@@ -282,13 +312,15 @@ contact 1), 2 toward "feeling" (type modes). Choices: 9 PASQ.
 - Toward "Feeling":
   - Type mode IF_3 "I know at once whether something is right or wrong for me, even when I cannot give reasons."
   - PASQ 18 "I see myself more often as", option (b) "guided by my own feelings."
-  - PASQ 39 "I prefer to be", option (b) "a poet."
-- Both poles have their own questions.
+  - PASQ 39 "I prefer to be", option (b) "a poet." (a preference for what to be; engineer against poet reaches logic against feeling by the plain reading of the two words, a stretch kept)
+- Both poles have their own questions. PASQ 26 (liked school subjects) is no longer on this line;
+  type mode ET_3 ("I organise people and resources so that a job gets done efficiently") is kept
+  but reaches "rules and logic" only indirectly.
 
 **15. FOCUS: Deep in a few things ↔ Spread across many things, easily distracted**
 Whether your attention stays narrow, deep and detailed, or ranges widely and drifts.
-24 questions (20 to 22 shown). Own statements: 12 toward "deep" (RAADS-R 11, PAS contact 1), 3
-toward "spread" (PAS contact). Choices: 3 PASQ and 6 PASQB (2 to 4 shown).
+22 questions (18 to 21 shown). Own statements: 11 toward "deep" (RAADS-R 10, PAS contact 1), 3
+toward "spread" (PAS contact). Choices: 3 PASQ and 5 PASQB (1 to 4 shown).
 - Toward "Deep in a few things":
   - RAADS-R 13 "I only like to think and talk about a few things that interest me."
   - PASQ 67 "I normally have been able to", option (a) "focus on one subject until I completed it."
@@ -297,19 +329,20 @@ toward "spread" (PAS contact). Choices: 3 PASQ and 6 PASQB (2 to 4 shown).
   - PAS contact 2 "Since leaving school I have built up a broad store of general knowledge."
   - PASQ 61 "Even in school I", option (b) "had to try hard to keep from being distracted by what was going on around me."
   - PASQB R22 "Would others say that you tend to", option (b) "Have a wide range of interests"
-- Both poles have their own questions.
+- Both poles have their own questions. PASQB E26 (mentally undisciplined and "prone to be fickle"
+  against "able to grind out intellectual work") is kept for drifting against staying with a thing;
+  its "poor ability to memorize" is off the line, a stretch kept.
 
 ### Group 6. Stimulation and risk
 
 **16. CHANGE: Likes life calm and settled ↔ Craves change and intensity**
 Whether you want sameness, routine and calm, or novelty, risk and strong feeling.
-12 questions (11 to 12 shown). Own statements: 6 toward "calm" (RAADS-R 3, type modes 1, PAI-BOR 1,
-Bollas 1), 4 toward "craves" (type modes 1, Bollas 3). Choices: 1 PASQ and 1 PASQB (shown to F-pole
-people).
+11 questions (10 to 11 shown). Own statements: 5 toward "calm" (RAADS-R 3, PAI-BOR 1, Bollas 1), 4
+toward "craves" (type modes 1, Bollas 3). Choices: 1 PASQ and 1 PASQB (shown to F-pole people).
 - Toward "Calm and settled":
   - RAADS-R 63 "I like things to be exactly the same day after day and even small changes in my routines upset me."
   - Bollas 14 "I prefer a life that is calm and predictable."
-  - PASQ 32 "I am", option (a) "a person of habits or patterns."
+  - PASQ 32 "I am", option (a) "a person of habits or patterns." (its option (b), "a more flexible person, able to change easily", reaches "craves change" only by a stretch: coping with change is not seeking it)
 - Toward "Craves change and intensity":
   - Type mode EN_2 "Once a project is settled, I grow restless and want to move on to the next possibility."
   - Bollas 13 "I feel most alive when things are close to falling apart."
@@ -318,18 +351,22 @@ people).
 
 **17. CARE: Careful, keeps myself safe ↔ Impulsive, acts against myself**
 Whether you think before acting and keep yourself safe, or act on impulse in ways that harm you.
-14 questions (14 shown). Own statements: 2 toward "careful" (PAI-BOR 1, PAS contact 1), 11 toward
-"impulsive" (PAI-BOR 5, DSM 4, ICD-11 2). Choices: 1 PASQ.
+14 questions (14 shown). Own statements: 1 toward "careful" (PAI-BOR), 11 toward "impulsive"
+(PAI-BOR 5, DSM 4, ICD-11 2). Choices: 2 PASQ.
 - Toward "Careful":
   - PAI-BOR 24 "I'm carefully about how I spend my money." (wording as in the definition)
-  - PAS contact 5 "In everyday practical matters, I know the sensible thing to do and I do it."
+  - PASQ 59 "I am", option (b) "always a person who tends to think before acting." (option (a), "more interested in action than in just planning", reaches "impulsive" but carries no harm to oneself)
   - PASQ 5 "I choose things, such as clothing,", option (a) "very carefully."
 - Toward "Impulsive, acts against myself":
   - PAI-BOR 23 "I'm a reckless person."
   - DSM 4a "I acted on impulse in ways that harmed me, for example with money, sex, alcohol or drugs, driving, or eating."
   - ICD-11 1 "When I was very upset, I acted before I thought."
-- Both poles have their own questions; "careful" is thin. The self-harm items (DSM 5a, 5b, PAI-BOR
-  17) are on this line; the existing self-harm alert still reads the answers themselves.
+- Both poles have their own questions; "careful" is thin (1 statement and 2 options). The self-harm
+  items (DSM 5a, 5b, PAI-BOR 17) are on this line; the existing self-harm alert still reads the
+  answers themselves. DSM 5b ("I thought about, threatened or attempted ending my life") reaches
+  "acts against myself" fully only in its "threatened or attempted" parts: thoughts alone are not an
+  act. It stays on the line, as designed; whether it should count only for the alert is left to
+  the owner (key review).
 
 **18. SENSES: Little bothers my senses ↔ My senses are easily overwhelmed**
 Whether sounds, textures, smells and lights pass you by, or get through too sharply and overwhelm
@@ -343,7 +380,9 @@ you.
   - RAADS-R 57 (as above), true now and when I was young
   - RAADS-R 29 (as above), true now and when I was young
   - RAADS-R 67 "If I am in a place where there are many smells, textures to feel, noises or bright lights, I feel anxious or frightened."
-- **One pole is mostly absence.**
+- **One pole is mostly absence.** RAADS-R 74 "I don't like to be hugged or held" is two-sided: the
+  instrument counts it as sensory, but it does not say how the touch feels, and many readers would
+  take it as being about closeness. It stays here, flagged.
 
 ### Group 7. Desire and the other side of me
 
@@ -375,12 +414,14 @@ end, stage 4 (Sophia) at the meaning end. 12 questions lie on each half.
   - "The feminine figures that matter most to me are those who carry wisdom: they see through to what is true."
   - "The masculine figures that matter most to me are guides who open a spiritual path."
   - "An inner masculine figure helps me find the meaning in what happens to me."
-- Both poles have their own questions.
+- Both poles have their own questions. One stage-1 item, "I want a feminine presence near me to
+  care for me or comfort me more than I want to know her as a person", names no body: it sits at
+  the body end because the instrument puts it at stage 1, a stretch kept.
 
 **21. FACE: My other side brings out my best ↔ My other side brings out my worst**
 Whether your feminine or masculine side, when it comes forward, makes you more alive and clear, or
 moody, harsh or self-harming.
-8 questions, 4 toward each pole (both figures).
+7 questions, 4 toward "best" and 3 toward "worst" (both figures).
 - Toward "Brings out my best":
   - "Contact with the feminine figures that fascinate me leaves me more alive, creative and in touch with my feelings."
   - "When a masculine side of me comes forward, it gives me courage, focus and the power to act."
@@ -389,36 +430,62 @@ moody, harsh or self-harming.
   - "When a feminine side of me takes over, I become moody, touchy or resentful."
   - "When a masculine side of me takes over, I become harsh, reckless or cutting."
   - "A feminine figure I am drawn to lures me toward choices that harm me."
-- Both poles have their own questions.
+- Both poles have their own questions. Three of the seven are about figures outside the person
+  ("contact with the feminine figures that fascinate me", "contact with the masculine figures that
+  fascinate me", "a feminine figure I am drawn to"), not about the person's own side coming
+  forward; they reach the line through the reading that such figures carry the person's other
+  side. "I get caught in fixed opinions or cold thoughts …" is no longer on the line: it names no
+  side and no figure. Both figure banks count for everyone, so a man's own masculine side counts
+  here as well as his feminine side; the pole words "my other side" are narrower than the items
+  (the meaning, "your feminine or masculine side", is not). Renaming the poles is left to the owner.
 
 DRAW and FACE are the lines closest to Jung's own language. They pass the test only in the way a
 person speaks of "my softer side" or "what I fall for", which is why they are kept.
 
 ### Direction check
 
-All 40 items the definitions flag as reverse-keyed sit at the pole their wording names, opposite
-their unreversed mates on the same line. Examples: QCAE 24, 25, 27 at "unmoved" while QCAE 20–23,
-26, 28–31 sit at "moved"; the 17 RAADS-R items worded toward the ordinary end ("I am a sympathetic
-person") sit at the ordinary pole of FEEL, READ, PEOPLE, EASE, OPEN and MANNER; PAI-BOR 7, 12, 14,
-19, 20, 24 at the steady end of MOOD, BONDS, CHANGE and CARE; PAS contact 4, 8, 12, 15 opposite
-contact 1–3, 6, 9–11, 13–14. The four negative-face items sit at "brings out my worst"; their flag
-stands for the minus in the old face score, not for reversing the answer.
+The definitions flag 40 items as reverse-keyed; 38 are on a line (PAI-BOR 14 and the animus
+"fixed opinions" face item are left out), and each sits at the pole its wording names, opposite its
+unreversed mates on the same line. Examples: QCAE 24, 25 at "unmoved" while QCAE 20–23, 26, 28–31
+sit at "moved", and QCAE 27 ("hard for me to see why some things upset people") at "puzzle" on READ
+opposite QCAE 1–16, 18, 19; the 17 RAADS-R items worded toward the ordinary end ("I am a
+sympathetic person") sit at the ordinary pole of FEEL, READ, PEOPLE, EASE, OPEN and MANNER; PAI-BOR
+7, 12, 19, 20, 24 at the steady end of MOOD, BONDS, CHANGE and CARE; PAS contact 4, 8, 12, 15
+opposite contact 1–3, 6, 9–11, 13–14. The three negative-face items on FACE sit at "brings out my
+worst"; their flag stands for the minus in the old face score, not for reversing the answer. The
+key review re-checked the direction of every forced choice by its two options and found no
+direction errors.
 
 ### Questions re-read against their wording for this design
 
 - **Moved:** RAADS-R 2 (phrases from films), 17 (others consider me odd), 79 (embarrassing
-  questions) and 80 (point out mistakes) to MANNER; RAADS-R 7, 35 and 66 (sayings that make no
-  sense) to READ, beside RAADS-R 27 ("I take things too literally"); type mode IF_2, EF_3, PASQ 17,
+  questions) and 80 (point out mistakes) to MANNER; RAADS-R 7 and 66 (sayings that make no sense)
+  and 35 (a saying that makes me very uncomfortable, read as taking it literally: the item says
+  discomfort, not that the phrase makes no sense) to READ, beside RAADS-R 27 ("I take things too
+  literally"); type mode IF_2, EF_3, PASQ 17,
   44, RAADS-R 43 and PASQB F21, F22, F28 to OPEN (they are about showing feeling or holding it in,
   not about wanting company or deciding by feeling); Bollas 3 (a grievance to feel something
   strongly) to CHANGE; RAADS-R 59 (pain not registering) to the "little bothers my senses" pole.
+- **Moved in the key review (key-2):** PASQ 59 (action against thinking before acting) from MIND to
+  CARE; PASQ 68 (stable, hard to arouse to anger, calm against sensitive, easily aroused) from FEEL
+  to MOOD; PASQB F9 (distracted by a person in need or an injustice) from FOCUS to FEEL; PASQB R3
+  (unaware of having missed another's emotions) from FEEL to READ; RAADS-R 12 (offending people by
+  saying what I think) from READ to MANNER; PAS contact 5 (the sensible thing in practical matters)
+  from CARE to MIND; Bollas 12 (saying the right things while feeling little) from FEEL to FITS;
+  type mode IS_3 (judging by what I have experienced) from CHANGE to MIND; QCAE 27 ("hard for me to
+  see why some things upset people") from FEEL to READ. PASQB E14 (down after intense company)
+  joined PEOPLE. Eight items were left out (listed below).
+- **Kept in the key review, with the reason in `polar-key-review.md`:** among others PASQ 10 on
+  PEOPLE (like PASQB E8, "dependent upon relationships for psychological satisfaction"), PASQB U5
+  and U30 on EASE, PASQB R16 on MIND with R27 and R28 (analogies are ideas, not what people mean),
+  Bollas 4 on BONDS, type mode IT_1 on MIND.
 - **Kept after re-reading:** PASQB I14, option (a) "become indifferent, apathetic, or inert" under
   stress, against (b) "usually maintain your emotional status": (b) names holding steady, and going
   inert is one way of not holding. Type mode EN_3 "I spot opportunities … that other people have
   not noticed yet" on MIND, now named "ideas and possibilities". Type mode EF_2 ("what is fitting
   for the people and the occasion") at "changes myself to fit in".
 
-### Questions left out: 100
+### Questions left out: 107
 
 | What | Count | Why |
 |---|---:|---|
@@ -430,19 +497,58 @@ stands for the minus in the old face score, not for reversing the answer.
 | PAS Wechsler form and 10 subtest scores | 11 | Entered test results, read in PAS only against the Normal Level, a value made from all ten. |
 | PAS supplement (pasqbs) 1–12 | 12 | Worded from the person's own PAS pole ("I know that I had to learn to be {acquired}"), so one answer means opposite things for opposite poles. |
 | PASQ self-rated intelligence: the 10 "above / about average" items and PASQ 23 | 11 | No opposite pole is offered ("about average" is the middle, not the far end); PASF itself gives the 10 weight 0. |
-| PASQ 3, 4, 11, 12, 25, 28, 60, 63, 70 | 9 | The two options do not sit at two ends of one line: 3 breadth against depth of friendship; 4 and 11 outside schedule against own time; 12 a learning style; 25 artistic talent; 28 "life of the party" against "being just myself"; 60 black-and-white judging; 63 getting people to do what I want (the only leading-and-influence item); 70 fitting in by acting against nervousness. |
-| PASQB variants | 25 | Same reason: I1, I2, R4, A5, I7, I8, A11, U11, E14, A17, A18, A23, U23, U24, E25, A29, U29, I32, F34, A36, plus E1 (tired by intellectual work: stamina), E7 (isolation against exposure), F10 (resenting control against using it to hold feelings in), I13 (outside direction against own control), R33 (devotion to moral or religious codes). |
+| PASQ 3, 4, 11, 12, 25, 26, 28, 60, 63, 70 | 10 | The two options do not sit at two ends of one line: 3 breadth against depth of friendship; 4 and 11 outside schedule against own time; 12 a learning style; 25 artistic talent; 26 liked school subjects (a taste, not what decides what you do); 28 "life of the party" against "being just myself"; 60 black-and-white judging; 63 getting people to do what I want (the only leading-and-influence item); 70 fitting in by acting against nervousness. |
+| PASQB variants | 25 | Same reason: I1, I2, R4, A5, I7, I8, A11, U11, A17, A18, A23, U23, U24, E25, A29, U29, I32, F34, A36, plus E1 (tired by intellectual work: stamina), E7 (isolation against exposure), F10 (resenting control against using it to hold feelings in), I13 (outside direction against own control), R21 (rote learning against learning by understanding: a learning style, as PASQ 12), R33 (devotion to moral or religious codes). |
 | RAADS-R 34, 46, 71 | 3 | Senses that swing between sharp and dull: not a place between the two poles of SENSES. |
-| Bollas 5 ("I go over it again and again in my head") | 1 | Dwelling on an upset: not coming apart and not a mood swing; no line holds it. |
-| **Total** | **100** | 465 − 100 = 365 on lines. |
+| RAADS-R 52, 70 | 2 | 52 interests unlike those of the people I know (says nothing about reshaping yourself for a group); 70 thoughts kept like filing cards (how memory is organised, not how narrow or wide attention is). |
+| PAI-BOR 14 ("I've always been a pretty happy person") | 1 | How happy, not how steady: a steadily low person answering False would be pulled toward "moods and temper swing". |
+| Bollas 5, 6 and 17 | 3 | 5 going over an upset again and again, and 6 going on about it while the listener is overwhelmed: dwelling, which no line holds; 17 withdrawing from everyone after an emotional storm: a way of coping, not a place between steady and stormy relationships. |
+| Anima/Animus "I get caught in fixed opinions or cold thoughts …" (animus negative face 2) | 1 | Names no masculine side and no figure, so endorsing it says nothing about a side of the person coming forward. |
+| **Total** | **107** | 465 − 107 = 358 on lines. |
 
 ### Lines people use that the questions barely touch
 
 Trusting ↔ suspicious (DSM 9a, ICD-11 4 and three PASQB variants, spread thin); calm ↔ anxious in
 general (the battery asks only about nerves with people); leads ↔ follows (PASQ 63 alone); sees in
 black and white ↔ sees shades of grey (PASQ 60 alone); lets things go ↔ dwells on them (Bollas 5
-alone). None is made a line. Each would need new questions, and the daily seven cards, swiped left
-or right, are already a two-pole format.
+and 6); happy ↔ unhappy (PAI-BOR 14 alone). None is made a line. Each would need new questions,
+and the daily seven cards, swiped left or right, are already a two-pole format.
+
+---
+
+## (b2) The PAS's own axes: one extra view, outside the frame
+
+**What it is.** The PAS names three polar dimensions of its own (`docs/modules/pas.md`): **E-I,
+Externalizer ↔ Internalizer** (perceptual, environment-dependent, doing, against ideational,
+self-sufficient, thinking); **R-F, Rigid ↔ Flexible** (narrow, focused, insulated reactivity
+against wide, sensitive, easily distracted reactivity); **A-U, Acceptable ↔ Unacceptable**
+(socially versatile role-playing against being limited to a few roles). The tool offers them as one
+more right-angled group view, E-I on x, R-F on y, A-U on z, named as the instrument's own axes.
+
+**How a position is made.** Answers in, positions out, by the PAS's own item key: the PASQ
+definition (`modules/exams/defs/pasq.json`) puts 20 of the 70 Primitive items on each dimension,
+and PASF's scorer, probed item by item (`modules/instruments/pasq_key.json`), weighs every one of
+them the same, with option (a) always the first pole (E, R, A). Each position is the signed mean of
+the person's answers on those 20 items, from −1 (all first pole) to +1 (all second pole), by the
+same rule as the 21 lines (option (a) counts −1 toward E, R or A, option (b) +1 toward I, F or U),
+placed once 10 of the 20 are answered. No stored PAS score is read. The 10 self-rated-intelligence
+items (weight 0 in PASF's scorer) and the PASQB variants (which give compensation, not a place on
+the dimension) are not used. PASF divides the poles at 8 of 20 first-pole answers, not 10: on this
+view that line sits at +0.2. The key is in `modules/polar/data/views.json`.
+
+**Why it stands outside the frame.** The owner delegated the choice of lines on 2026-12-12 ("do
+what is best given my instructions"). The 21 lines were kept as the only lines of the sphere,
+because each is built from the questions whose wording speaks to it, whatever questionnaire they
+come from, and because each PAS dimension bundles things a person would name apart: by their
+wording, E-I's 20 items fall on MIND (7), PEOPLE (6), OPEN (2) and four other lines; R-F's on HEART
+(8), MOOD, FOCUS, CARE and CHANGE; A-U's on EASE (12), FITS (4) and READ. The PAS view is offered
+alongside because these are the instrument's own axes, drawn as the instrument draws them. It is
+not one of the 21 lines, takes no part in the sphere view, the fit, the weekly print or the sky,
+and is not stored: it is worked out where it is shown.
+
+**The one place a question counts twice.** Everywhere else a question counts on one line only.
+Here the 60 PASQ answers count a second time: 49 of them are also on one of the 21 lines by their
+wording. The view's note in the data file says so, for the page to show beside the view.
 
 ---
 
@@ -507,7 +613,7 @@ natural midpoint. And PASF treats 8 of 20 first-pole answers (not 10) as its div
 suggests option (a) of a PAS choice is picked less often than (b); on lines with many choices this
 may tilt people slightly toward whichever pole the (b) options sit at. How large that tilt is, the
 files do not say. No line here equals a PAS dimension, so PASF's line cannot be drawn as a tick on
-one of ours; the PAS reading itself can be shown in the person panel.
+one of ours; the PAS's own dimensions have their own view, outside the frame (section b2).
 
 **Worked example: OPEN, for a person whose PAS R-F pole is F** (so PASQB F21, F22 and F28 are
 shown). Items and wording from the definitions; answers invented for the illustration;
@@ -566,7 +672,9 @@ shows in that group's scatter instead of being blended.
 
 1. **Group view (the default).** One group on x, y, z: the point sits at exactly the person's three
    positions. **This is the plain 3-axis scatterplot, as a special case.** Seven buttons swing the
-   sphere to any group; points glide to their new places.
+   sphere to any group; points glide to their new places. An eighth button, set apart from the
+   seven, shows the PAS's own axes (section b2): the same kind of scatter, but not a group of the
+   frame, and labelled as the one place where answers count a second time.
 2. **Sphere view.** Each point is placed by every line it has: the best-fitting point for its 21
    positions. With all 21 placed it is simply the average of the seven group scatterplots, each
    turned to its place. With some lines not yet placed, the point is the best fit over the lines
@@ -659,7 +767,11 @@ with zeros.
 smallest angle between any two lines is as large as found: 27.1° (not proven to be the best
 possible). Because every group is at right angles, the 21 lines together are perfectly even in
 every direction, which is what makes the sphere view the plain average of the seven scatters. No
-profile reaches further than 1.54 from the centre, so pole names sit just outside that.
+profile reaches further than 1.54 from the centre, so pole names sit just outside that. The groups
+were placed with the questionnaire shares of key-1. With key-2's shares the same search finds a
+layout that turns SELF, MOOD, CHANGE and CARE and lowers its cost from 9.109 to 9.048 (random
+layouts average 10.73); the frame is kept as it is (frame-1), so the directions do not move with
+each correction of the key.
 
 ### How it is built
 
@@ -808,7 +920,7 @@ values only from the gather, and the explorer, the sky and the insights would ea
 separately); not Keter (it holds the givens and no module).
 
 **What arrives at Da'at:** answers only, each with exam, item, value, date and, for PASQB, which
-variant was shown, for the 292 definitions on the 15 lines (266 to 271 answers for one person who
+variant was shown, for the 285 definitions on the 15 lines (258 to 265 answers for one person who
 takes everything); and the fixed key. No score, sum, reading or consistency result arrives.
 
 **What leaves Da'at:** 15 numbers, each with its as-of date, the key and rule versions, and its
@@ -834,54 +946,91 @@ owner decision, as is what a closed Da'at gate does to them.
 
 ## (h) What the owner must decide
 
+**All nineteen were decided by delegation on 2026-12-12.** The owner delegated the choice ("do what
+is best given my instructions") and asked that numbers left free be taken from the Sufi/Shia
+number register (12, 13, 313, 786). Each item below keeps its options and adds the decision; where
+this document gave a recommendation, that is what was decided; where it gave none, the simplest
+choice was made and is marked "chosen".
+
 1. **The 21 lines and their key.** Recommended as drafted. Alternative: fold OPEN back into PEOPLE
    and HEART and MANNER back into SENSES (19 lines; the picture then has six right-angled groups and
    one line on its own).
+   *Decided by delegation on 2026-12-12:* the 21 lines as drafted, the only lines of the sphere
+   frame; the key as corrected by the key review (key-2). In addition, the PAS's own three axes as
+   one extra group view outside the frame (section b2).
 2. **The frame.** Recommended: seven right-angled groups, placed by the shared-questionnaire rule,
    group 1 "Meeting people" as the default view. Alternatives: group 5 "How I think and choose" as
    the default (the best-evidenced group); or keep the groups but check the placement once against
    the first real cloud and freeze it, with a version number, before the first sky print.
+   *Decided by delegation on 2026-12-12:* as recommended, frame-1, group 1 the default view.
 3. **Register the answers in Keter's input record.** Recommended; it is what the ratified Keter
    assignment names, and the tool's click-through and the Da'at positions both need it.
+   *Decided by delegation on 2026-12-12:* as recommended.
 4. **Statement 19, step 1 (the reduction table: 268 → 199).** Recommended.
+   *Decided by delegation on 2026-12-12:* as recommended.
 5. **Statement 19, step 2 (answers as essence, the 69 sums worked out where read: 20 stored values
    made from values).** Recommended. It changes the scoring stage from storing to computing on
    demand.
+   *Decided by delegation on 2026-12-12:* as recommended.
 6. **Where positions are made.** Recommended: the 15 cross-sphere positions at Da'at, once; the 6
    one-sphere positions not stored, worked out where read. Alternative: the 6 made in their own
    sphere (required if step 2 is not taken). Also: the name of Da'at's new record (for example
    `polar`), and whether a closed Da'at gate withholds the positions.
+   *Decided by delegation on 2026-12-12:* as recommended; the record is named `polar` (the example
+   given); chosen: a closed Da'at gate treats the positions as it treats Da'at's other records.
 7. **Disagreeing with a one-sided statement.** Recommended: it pulls toward the other pole as far as
    agreeing pulls toward its own, with the one-sided flag shown. Alternative, for MANNER, SENSES, SEX
    and SELF only: disagreement pulls only to the centre (those lines then can hardly go below 0).
+   *Decided by delegation on 2026-12-12:* as recommended.
 8. **DRAW and FACE by endorsement, both figures counted.** Recommended. Alternative: only the figure
    the routing chooses, which would put a routing result between the answers and the position.
+   *Decided by delegation on 2026-12-12:* as recommended.
 9. **The ideal-self items (AACS 1, TMF 2) kept off MF and drawn as a ghost.** Recommended.
    Alternative: average them in.
+   *Decided by delegation on 2026-12-12:* as recommended.
 10. **Weights.** Recommended: every answered question counts once. Alternative: each questionnaire
     counts equally on a line.
+    *Decided by delegation on 2026-12-12:* as recommended.
 11. **One question, one line.** Recommended (two lines sharing an answer would move together by
     construction). Alternative: name chosen questions that also count on a second line.
+    *Decided by delegation on 2026-12-12:* as recommended for the 21 lines. The PAS view (section
+    b2), outside the frame, is the only place a question counts on a second line.
 12. **When a line is placed.** Recommended: half the items the person can be shown, at least 3.
+    *Decided by delegation on 2026-12-12:* as recommended.
 13. **RAADS-R.** Recommended: the published spacing (+1, +1/3, −1/3, −1), with the before-16 ghost on
     SENSES and MANNER as a display only.
+    *Decided by delegation on 2026-12-12:* as recommended.
 14. **The centre.** Recommended: the middle of each answer range, for every line, in the tool and the
     sky. A population centre would move everyone as people join.
+    *Decided by delegation on 2026-12-12:* as recommended.
 15. **A "true to my nature ↔ made myself over" line.** Not recommended now. The PAS compensation idea
     is real, but the PASQB answers already count on other lines by their wording, and the supplement
     and contact items' wording does not say "made over". The PAS reading itself can be shown in the
     person panel, worked out where read.
+    *Decided by delegation on 2026-12-12:* no such line.
 16. **New questions.** Recommended: two-pole questions, suited to the daily cards, for the thin poles
     ("sure of who I am", "comes across like most people", "little bothers my senses", "sex only with
     commitment", "keeps my feelings to myself", and the steady ends of BONDS, MOOD, STRESS and CARE),
     and for the missing lines (trusting ↔ suspicious, calm ↔ anxious, leads ↔ follows, black and white
     ↔ shades of grey, lets go ↔ dwells).
+    *Decided by delegation on 2026-12-12:* as recommended. The key review adds "stays my own self"
+    (FITS) to the thin poles, and happy ↔ unhappy (PAI-BOR 14) to the lines the questions barely
+    touch.
 17. **The sky.** Recommended: orientation on the ecliptic (option a); brightness from overall lean;
     a hold radius for near-centre stars (the number is yours); the fixed turn into the skybox frame
     (for example group 1 on the skybox's south, up and west); the weekly moment. To decide with it:
     how `sky.population` enters given the gather-only reading rule of `skybox.json`.
+    *Decided by delegation on 2026-12-12:* orientation on the ecliptic; brightness from overall lean;
+    the fixed turn as in the example (group 1 on the skybox's south, up and west). Chosen: hold
+    radius 0.12 of the full lean (from the register's 12); the weekly moment Monday 12:13 UTC (from
+    12 and 13); the print enters the sky as one dated file the renderer reads directly as surrounding
+    light, beside the gather rather than through it, since it shapes no figure.
 18. **Colours and defaults.** The two pole colours (the draft uses teal and amber on every line, a
     pair that carries no gender meaning), the default hue line (MF) and the default shape (sex at
     birth).
+    *Decided by delegation on 2026-12-12:* as drafted: teal (#1F8A8A) and amber (#D99A1E) with grey
+    (#A0A0A0) at 0, hue by MF, shape by sex at birth. The generated population for the explorer
+    defaults to 313 people with seed 786 (from the register).
 19. **SOI-R global and SEX.** Recommended: readers of SOI-R global read SEX instead, leaving one
     quantity.
+    *Decided by delegation on 2026-12-12:* as recommended.

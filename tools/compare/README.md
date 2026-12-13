@@ -1,0 +1,10 @@
+# Before-and-after comparison (docs/design/essence.md section 10)
+Run from the repository root: `python3 tools/compare/compare.py` (about two minutes; `--check N` for one check, `--reuse-old` to reuse the old build's recorded outputs).
+It runs the old build (commit ee50738, branch `claude/pre-reduction-build`, extracted to `--before`, again when missing) and this working tree through the same steps, with a fixed clock and fixed random ids.
+Checks: 1 every reading of the battery and its variants; 2 outputs over the samples, the insights fixtures and the battery profiles; 3 end to end through the server; 4 the sequences; 5 an old store, and an export read back; 6 the running periods on every boundary date.
+It prints every difference not listed in `allowed.json`, then PASS (exit 0) or FAIL (exit 1). Outputs are kept in `compare-results` beside `--before`.
+A later step adds an allowed difference to `allowed.json`: a name, the group of the Build plan that allowed it, a kind and the paths (kinds and path syntax: `jsondiff.py`).
+`scenarios.py` holds the steps, `run_tree.py` runs one tree, `fixedclock.py` fixes the clock; the differ's tests: `python3 -m unittest discover -s tools/compare -p 'test_*.py'`.
+The server is driven through its own request entry (`App.dispatch`); each answer is written as its HTTP handler writes it.
+Neither tree computes the chart sphere (`scene.armillary` is null in both), so Astrolog does not need to be built.
+This tool is not part of any test suite or CI.
