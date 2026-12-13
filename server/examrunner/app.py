@@ -799,6 +799,7 @@ def make_handler(app):
             if status == 302:
                 self.send_header("Location", data)
                 self.send_header("Content-Length", "0")
+                self.send_header("Cache-Control", "no-store")
                 self.end_headers()
                 return True
             data, gz = self._gzip(data, ctype)
@@ -825,10 +826,11 @@ def make_handler(app):
                 raw = self.rfile.read(n) if n else b""
                 status, body = app.dispatch(self.command, u.path, dict(urllib.parse.parse_qsl(u.query)), self.headers,
                                             raw, self.headers.get("Content-Type"), client=self._client())
-            if "_redirect" in body:
+            if "_redirect" in body:  # the sign-in callback's 303 carries the token: never cached on the way
                 self.send_response(status)
                 self.send_header("Location", body["_redirect"])
                 self.send_header("Content-Length", "0")
+                self.send_header("Cache-Control", "no-store")
                 self.end_headers()
                 return
             if status == 204:
