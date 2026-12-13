@@ -21,6 +21,18 @@ MAX_IDENT = 63  # PostgreSQL's identifier limit
 HEADER = ("subject", "observation", "role", "observed_at", "confidence")
 
 
+def column_name(module, key):
+    """The pivot column of an axis of the module: the key without the module prefix, the full key when that
+    name is a header column, cut to the identifier limit with a hash."""
+    name = key[len(module) + 1:]
+    if name in HEADER:  # e.g. intake.subject: keep the full key
+        name = key
+    if len(name.encode("utf-8")) > MAX_IDENT:
+        h = hashlib.sha1(name.encode("utf-8")).hexdigest()[:8]
+        name = name[:MAX_IDENT - 9] + "_" + h
+    return name
+
+
 def _ident(name):
     if len(name.encode("utf-8")) > MAX_IDENT:
         h = hashlib.sha1(name.encode("utf-8")).hexdigest()[:8]

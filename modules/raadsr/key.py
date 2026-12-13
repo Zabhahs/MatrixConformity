@@ -54,3 +54,22 @@ SUBSCALE_OF = {i: s for s, items in SUBSCALES.items() for i in items}
 def item_score(item, option):
     """Points for one item and one option key."""
     return (NORMATIVE_SCORE if int(item) in NORMATIVE else SYMPTOM_SCORE)[option]
+
+
+def option_of(answer):
+    """An answer's option key: the key itself, or its index in OPTIONS; None for anything else."""
+    if isinstance(answer, int) and not isinstance(answer, bool) and 0 <= answer < len(OPTIONS):
+        return OPTIONS[answer]
+    return answer if answer in OPTIONS else None
+
+
+def values(points):
+    """The scale scores from item points {item number: points}: a subscale only when all its items are
+    scored, the total only when all 80 are (the one computation; raadsr.scorer and raadsr.readings call it)."""
+    out = {}
+    for sub, its in SUBSCALES.items():
+        if all(i in points for i in its):
+            out["raadsr." + sub] = sum(points[i] for i in its)
+    if len(points) == ITEM_COUNT:
+        out["raadsr.total"] = sum(points.values())
+    return {k: out[k] for k in KEYS if k in out}

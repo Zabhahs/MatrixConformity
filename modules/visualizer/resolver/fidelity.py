@@ -12,9 +12,10 @@ from .expr import clamp
 from .norm import normalise
 
 MODULES = ("jyotish", "babylonian", "pas", "qcae", "raadsr", "soir", "anima_animus", "aacs", "journal", "borderline")
-# The two birth-chart readings (Chokhmah). They complement each other (implementation_plan.md D7):
-# both count and complement each other: the chart's fidelity is 1 - prod(1 - F) (tables.shared_weight),
-# and where only one can be shown the one with the higher fidelity leads (chart_lead), Jyotish on a tie.
+# The two birth-chart readings (Jyotish at Chokhmah, the Babylonian reading at Hod). They complement
+# each other (implementation_plan.md D7): both count and complement each other: the chart's
+# fidelity is 1 - prod(1 - F) (tables.shared_weight), and where only one can be shown the one with
+# the higher fidelity leads (chart_lead), Jyotish on a tie.
 CHART_READINGS = ("jyotish", "babylonian")
 
 
@@ -90,8 +91,8 @@ class Daat:
             if not w:
                 return 0.0
             return 1 - math.exp(-float(w) / self.t["journal"]["words_scale"])
-        if m == "borderline":
-            return self._borderline_coverage()
+        # Borderline is an instrument with its own questions (docs/VISION.md, seventeenth statement): its
+        # coverage is its own answered items, like every other instrument's (no longer the share of feeds on).
         if not self.has_data(m):
             return 0.0
         if m == "anima_animus":
@@ -113,32 +114,6 @@ class Daat:
         if o.get("items_answered") is not None and o.get("items_total"):
             return clamp(o["items_answered"] / o["items_total"])
         return 1.0
-
-    def _feeds(self):
-        vals = self.values("borderline")
-        out = {}
-        for fid, meta in self.t["borderline_feeds"].items():
-            st = vals.get("borderline.feeds.%s.state" % fid)
-            out[fid] = (st, meta)
-        return out
-
-    def _feed_on(self, fid, st, meta):
-        if st == "off":
-            return False
-        if st == "fixed":
-            return True
-        if st is None and not any(s is not None for s, _ in self._feeds().values()):
-            return False
-        return self.has_data(meta["source"]) if st in ("on", None) else False
-
-    def _borderline_coverage(self):
-        if not self.has_data("borderline"):
-            return 0.0
-        feeds = self._feeds()
-        on = [fid for fid, (st, meta) in feeds.items() if self._feed_on(fid, st, meta)]
-        if not any(not self.t["borderline_feeds"][f]["timing"] for f in on):
-            return 0.0
-        return len(on) / len(feeds)
 
     # ---- 2.3 retakes --------------------------------------------------------------------------
     @memo("n_eff")
@@ -165,7 +140,7 @@ class Daat:
         return n
 
     def retakes(self, m):
-        if self.coverage(m) <= 0 or m == "borderline":
+        if self.coverage(m) <= 0:
             return 0.0
         return 1 - math.exp(-self.n_eff(m) / self.t["retake"]["tau"])
 
@@ -289,8 +264,6 @@ class Daat:
             return 0.5
         if m == "journal":
             return 0.5
-        if m == "borderline":
-            return 0.5
         c = self.t["consistency"]
         parts = [(c["w_retest"], self.a_retest(m)), (c["w_self_observer"], self.a_self_observer(m)),
                  (c["w_cross"], self.a_cross(m)), (c["w_divergence"], self.a_divergence(m))]
@@ -337,11 +310,8 @@ class Daat:
         C = self.coverage(m)
         if C <= 0:
             return 0.0
-        if m == "borderline":
-            src = [self.fidelity(meta["source"]) for fid, (st, meta) in self._feeds().items()
-                   if self._feed_on(fid, st, meta)]
-            mean = sum(src) / len(src) if src else 0.0
-            return C * mean * self.confidence(m)
+        # Borderline: the same formula as every instrument (seventeenth statement). Its coordinate's sources
+        # are not a separate term: the clarity rule has one fidelity per module, not one per key.
         w = self.t["ingredient_weights"]
         return C * (w["retakes"] * self.retakes(m) + w["consistency"] * self.consistency(m)
                     + w["confidence"] * self.confidence(m))
@@ -408,7 +378,8 @@ class Daat:
         if row == "daat":
             return self.daat()
         # the row takes the higher fidelity of its own module and the modules listed for it
-        # (tables.body.row_stand_in: the Babylonian reading fills the Jyotish row while Jyotish is absent)
+        # (tables.body.row_stand_in: the Babylonian reading stands in for the Jyotish row and the
+        # journal row; each row takes the higher fidelity)
         return max([self.fidelity(row)] + [self.fidelity(m) for m in self.t["body"].get("row_stand_in", {}).get(row, [])])
 
     def _sign_names(self):

@@ -186,3 +186,10 @@ A total of 65 or greater is consistent with a clinical diagnosis of ASD; 64 or l
 
 `raadsr.social_relatedness`, `raadsr.circumscribed_interests`, `raadsr.language`,
 `raadsr.sensory_motor`, `raadsr.total`
+
+`raadsr.autistic_overlap` (0–1, proposed, `modules/raadsr/signals.py`): the mean of social relatedness and
+sensory-motor, each 0.5 at its published cut point and linear to its maximum. It was Borderline's feed
+signal and the key `borderline.states.autistic_overlap`; it is RAADS-R's own reading at Gevurah since
+2026-12-12 (docs/VISION.md, sixteenth and seventeenth statements), and Borderline's coordinate reads it from
+here. Whether each scale is at its cut point is not stored (nineteenth statement); a reader compares the
+score with the cut points in modules/raadsr/key.py (CUT).

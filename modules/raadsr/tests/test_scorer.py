@@ -40,12 +40,14 @@ def registry(decisions=None):
 class TestScores(unittest.TestCase):
     def test_all_never(self):
         v = scorer.score(responses("never"))["values"]
+        v.pop("raadsr.autistic_overlap")
         # never scores 3 on each normative item: 14 in Social Relatedness, 1 in Language, 2 in Sensory Motor
         self.assertEqual(v, {"raadsr.social_relatedness": 42, "raadsr.circumscribed_interests": 0,
                              "raadsr.language": 3, "raadsr.sensory_motor": 6, "raadsr.total": 51})
 
     def test_all_now_and_young(self):
         v = scorer.score(responses("now_and_young"))["values"]
+        v.pop("raadsr.autistic_overlap")
         self.assertEqual(v, {"raadsr.social_relatedness": 75, "raadsr.circumscribed_interests": 42,
                              "raadsr.language": 18, "raadsr.sensory_motor": 54, "raadsr.total": 189})
 
@@ -82,16 +84,24 @@ class TestThresholdFlags(unittest.TestCase):
     def test_at_cut_is_crossed(self):
         # Language: item 58 now_and_young (0), item 2 now_and_young (3), item 7 only_young (1) = 4 = cut
         r = scorer.score(responses("never", i58="now_and_young", i2="now_and_young", i7="only_young"))
-        t = r["extra"]["thresholds"]["raadsr.language"]
-        self.assertEqual(t, {"score": 4, "cut": 4, "at_or_above_cut": True})
+        self.assertGreaterEqual(r["values"]["raadsr.language"], key.CUT["raadsr.language"])
         r = scorer.score(responses("never", i58="now_and_young", i2="now_and_young"))
-        self.assertFalse(r["extra"]["thresholds"]["raadsr.language"]["at_or_above_cut"])
+        self.assertLess(r["values"]["raadsr.language"], key.CUT["raadsr.language"])
 
-    def test_every_value_has_a_flag(self):
+    def test_cut_flags_are_not_stored(self):
+        """The cut flags were a banding of each scale's own value kept in extra.thresholds; they are not
+        stored anywhere now (docs/VISION.md, fifteenth and nineteenth statements)."""
         r = scorer.score(responses("never"))
-        self.assertEqual(set(r["extra"]["thresholds"]), set(r["values"]))
-        self.assertFalse(r["extra"]["thresholds"]["raadsr.total"]["at_or_above_cut"])
-        self.assertTrue(r["extra"]["thresholds"]["raadsr.social_relatedness"]["at_or_above_cut"])  # 42 >= 31
+        self.assertNotIn("thresholds", r["extra"])
+        self.assertFalse([k for k in r["values"] if k.startswith("raadsr.cut.")])
+
+    def test_autistic_overlap_is_a_raadsr_key(self):
+        """The overlap Borderline read is computed at Gevurah (docs/VISION.md, sixteenth statement):
+        0.5 at the cut, linear to the maximum, mean of social relatedness and sensory-motor."""
+        r = scorer.score(responses("never"))
+        sr, sm = r["values"]["raadsr.social_relatedness"], r["values"]["raadsr.sensory_motor"]
+        f = lambda x, c, m: 0.5 * x / c if x < c else 0.5 + 0.5 * (x - c) / (m - c)
+        self.assertAlmostEqual(r["values"]["raadsr.autistic_overlap"], (f(sr, 31, 117) + f(sm, 16, 60)) / 2, places=4)
 
 
 class TestCover(unittest.TestCase):
@@ -213,7 +223,8 @@ class TestOutput(unittest.TestCase):
             jsonschema.validate(scorer.snapshot(scorer.score(d)), self.schema)
 
     def test_values_are_exactly_the_profile_keys(self):
-        self.assertEqual(tuple(scorer.score(responses("never"))["values"]), key.KEYS)
+        # the five scales, then the one 0-1 reading Borderline's coordinate reads (raadsr.signals)
+        self.assertEqual(tuple(scorer.score(responses("never"))["values"]), key.KEYS + ("raadsr.autistic_overlap",))
 
     def test_observation(self):
         o = scorer.score(responses("never"))["observation"]

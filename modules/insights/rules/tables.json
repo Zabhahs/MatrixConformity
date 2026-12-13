@@ -327,8 +327,7 @@
   "ptsd": "PTSD",
   "cptsd": "Complex PTSD",
   "depressive": "the depressive state",
-  "dissociative": "the dissociative state",
-  "autistic_overlap": "autistic overlap"
+  "dissociative": "the dissociative state"
  },
  "bl_state_do": {
   "anxiety": "Work on the anxiety first: it is the state most of your borderline picture is read through.",
@@ -336,8 +335,17 @@
   "ptsd": "Trauma-focused work (EMDR, prolonged exposure or CPT) targets the state that weighs most in your composite.",
   "cptsd": "Trauma work that also covers affect regulation and relationships (phase-based CPTSD treatment) fits the state that weighs most.",
   "depressive": "Treat the depressive state as the first target: it weighs most in your composite.",
-  "dissociative": "Keep a grounding routine (five senses, cold water, naming the room) for the moments you drift; dissociation weighs most in your composite.",
-  "autistic_overlap": "Read your RAADS-R insights alongside this: autistic traits weigh most among the related states and can account for what looks like relational instability."
+  "dissociative": "Keep a grounding routine (five senses, cold water, naming the room) for the moments you drift; dissociation weighs most in your composite."
+ },
+ "bl_deficit_text": {
+  "1": "emotion dysregulation (feelings that rise fast, run strong and take long to settle)",
+  "2": "interpersonal problems (closeness that swings between holding on and pushing away)",
+  "3": "a shifting sense of self (who you are, what you want and value, changing with the day or the company)"
+ },
+ "aa_component_text": {
+  "1": "the distance between how you see your own masculine and feminine side and how an observer sees it",
+  "2": "how far along the four stages your figure has come",
+  "3": "the face your figure shows, negative or positive"
  },
  "dhaiya_text": {
   "dhaiya (4th)": "Saturn in the fourth sign from your natal Moon: home, mother, inner security and property are under Saturn's weight",

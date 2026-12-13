@@ -1,0 +1,623 @@
+{
+ "version": "lines-3",
+ "frame_version": "frame-1",
+ "made_at_note": "Where on the tree each position is made (resolutions T1 and X4). made_at 'Yesod gather': the 15 cross-sphere lines are pooled at the Yesod gather at every descent and never stored; namespace 'polar', route Tav. made_at 'read time': the 6 one-sphere lines are worked out where read by their home module (namespace), leaving on the channel named, and never stored. The pooling step at the gather is not built yet: it is built with the storage change. The home modules do not yet work out their lines (X4). Until then modules/polar works every position out from the answers.",
+ "lines": [
+  {
+   "id": "PEOPLE",
+   "pole_a": "Happy on my own",
+   "pole_b": "Wants people around me",
+   "meaning": "Whether you seek company and enjoy being with people, or are content on your own.",
+   "group": "T1",
+   "group_name": "Meeting people",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Gevurah"
+   ]
+  },
+  {
+   "id": "EASE",
+   "pole_a": "Shy, nervous with people",
+   "pole_b": "At ease with people",
+   "meaning": "Whether meeting people, groups and first impressions come easily, or bring nerves and fear of rejection.",
+   "group": "T1",
+   "group_name": "Meeting people",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Gevurah"
+   ]
+  },
+  {
+   "id": "OPEN",
+   "pole_a": "Keeps my feelings to myself",
+   "pole_b": "Shows and shares my feelings",
+   "meaning": "Whether what you feel shows and gets talked about, or stays inside.",
+   "group": "T1",
+   "group_name": "Meeting people",
+   "one_sided": false,
+   "evidence_note": "Thin at pole_a: 1 statement (type mode IF_2) and the (b) options of PASQ 17, 44 and, for F-pole people, PASQB F21, F22, F28",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Gevurah",
+    "Yesod"
+   ]
+  },
+  {
+   "id": "READ",
+   "pole_a": "People are a puzzle to me",
+   "pole_b": "Reads people easily",
+   "meaning": "Whether you can tell what others feel, mean and expect, and see things from their side.",
+   "group": "T2",
+   "group_name": "Close to others",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    0.208755,
+    0.566602,
+    0.79711
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Chesed",
+    "Gevurah",
+    "Yesod"
+   ]
+  },
+  {
+   "id": "FEEL",
+   "pole_a": "Unmoved, hard-hearted",
+   "pole_b": "Moved by others, tender-hearted",
+   "meaning": "Whether other people's feelings and pain get into you and soften you, or leave you untouched or harsh.",
+   "group": "T2",
+   "group_name": "Close to others",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    0.59948,
+    0.569842,
+    -0.562053
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Chesed",
+    "Gevurah"
+   ]
+  },
+  {
+   "id": "BONDS",
+   "pole_a": "Steady, secure relationships",
+   "pole_b": "Stormy, clinging relationships",
+   "meaning": "Whether your close relationships are calm and lasting, or swing, storm, cling and leave you hurt.",
+   "group": "T2",
+   "group_name": "Close to others",
+   "one_sided": false,
+   "evidence_note": "Thin at pole_a: 3 statements (PAI-BOR 12, 20; bollas.2) and PASQ 38 option (a) toward \"Steady, secure\"",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    0.772687,
+    -0.595183,
+    0.220709
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Tiferet"
+   ]
+  },
+  {
+   "id": "MF",
+   "pole_a": "Masculine",
+   "pole_b": "Feminine",
+   "meaning": "Where you place yourself, and are seen, between masculine and feminine in feeling, looks, interests and behaviour.",
+   "group": "T3",
+   "group_name": "How I come across",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    -0.697448,
+    0.020146,
+    -0.716352
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "read time",
+   "namespace": "anima_animus.polar",
+   "channel": "Tav",
+   "spheres": [
+    "Yesod"
+   ]
+  },
+  {
+   "id": "FITS",
+   "pole_a": "Changes myself to fit in",
+   "pole_b": "Stays my own self",
+   "meaning": "Whether you reshape how you come across to suit each group, or stay the same person wherever you are.",
+   "group": "T3",
+   "group_name": "How I come across",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    -0.629669,
+    0.460058,
+    0.625991
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Gevurah",
+    "Tiferet",
+    "Yesod"
+   ]
+  },
+  {
+   "id": "MANNER",
+   "pole_a": "Comes across like most people",
+   "pole_b": "Comes across as odd",
+   "meaning": "Whether your voice, movements and way of talking strike people as ordinary, or as unusual or blunt.",
+   "group": "T3",
+   "group_name": "How I come across",
+   "one_sided": true,
+   "evidence_note": "Only RAADS-R 33 and 62 (normal rhythm, normal tone) speak for \"Comes across like most people\"; otherwise the pole is the denial of the +1 statements.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    -0.342175,
+    -0.88766,
+    0.308181
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "read time",
+   "namespace": "raadsr.polar",
+   "channel": "Nun",
+   "spheres": [
+    "Gevurah"
+   ]
+  },
+  {
+   "id": "SELF",
+   "pole_a": "Sure of who I am",
+   "pole_b": "Unsure of who I am, empty inside",
+   "meaning": "Whether you have a steady sense of who you are and what you are worth, or feel changeable, inferior and hollow.",
+   "group": "T4",
+   "group_name": "Holding together",
+   "one_sided": true,
+   "evidence_note": "No statement of its own toward \"Sure of who I am\"; only PASQB E20 (b) and F27 (b), shown to E-pole and F-pole people. For others the pole is reached only by denying the +1 statements.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    -0.884427,
+    -0.466237,
+    -0.020305
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Tiferet"
+   ]
+  },
+  {
+   "id": "MOOD",
+   "pole_a": "Even-keeled",
+   "pole_b": "Moods and temper swing",
+   "meaning": "Whether your mood and temper stay level, or shift fast and flare.",
+   "group": "T4",
+   "group_name": "Holding together",
+   "one_sided": false,
+   "evidence_note": "Thin at pole_a: 1 statement (PAI-BOR 7) and PASQ 47 and 68 option (a) toward \"Even-keeled\"",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    -0.228158,
+    0.394029,
+    0.890329
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Tiferet"
+   ]
+  },
+  {
+   "id": "STRESS",
+   "pole_a": "Holds together under pressure",
+   "pole_b": "Comes apart under pressure",
+   "meaning": "Whether under strain you stay yourself and in touch, or lose your footing, your perspective or your sense of what is real.",
+   "group": "T4",
+   "group_name": "Holding together",
+   "one_sided": false,
+   "evidence_note": "Thin at pole_a: 3 statements (pasqc.15, ptarousal.2, .5) and, for I-pole people, PASQB I14 option (b)",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    -0.407103,
+    0.792064,
+    -0.454865
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Chesed",
+    "Tiferet"
+   ]
+  },
+  {
+   "id": "MIND",
+   "pole_a": "Down to earth, here and now",
+   "pole_b": "Lives in ideas and possibilities",
+   "meaning": "Whether your attention goes to the practical here and now and to doing, or to ideas, inner images and what could be.",
+   "group": "T5",
+   "group_name": "How I think and choose",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    0.00546,
+    0.875571,
+    0.483059
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Yesod"
+   ]
+  },
+  {
+   "id": "HEART",
+   "pole_a": "Goes by rules and logic",
+   "pole_b": "Goes by feeling",
+   "meaning": "Whether rules, facts and logic decide what you do, or your own feelings and values do.",
+   "group": "T5",
+   "group_name": "How I think and choose",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    -0.88648,
+    -0.219296,
+    0.407507
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Tiferet",
+    "Yesod"
+   ]
+  },
+  {
+   "id": "FOCUS",
+   "pole_a": "Deep in a few things",
+   "pole_b": "Spread across many things, easily distracted",
+   "meaning": "Whether your attention stays narrow, deep and detailed, or ranges widely and drifts.",
+   "group": "T5",
+   "group_name": "How I think and choose",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    0.462734,
+    -0.430447,
+    0.774979
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Gevurah"
+   ]
+  },
+  {
+   "id": "CHANGE",
+   "pole_a": "Likes life calm and settled",
+   "pole_b": "Craves change and intensity",
+   "meaning": "Whether you want sameness, routine and calm, or novelty, risk and strong feeling.",
+   "group": "T6",
+   "group_name": "Stimulation and risk",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    0.014044,
+    0.472546,
+    -0.881194
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Gevurah",
+    "Tiferet",
+    "Yesod"
+   ]
+  },
+  {
+   "id": "CARE",
+   "pole_a": "Careful, keeps myself safe",
+   "pole_b": "Impulsive, acts against myself",
+   "meaning": "Whether you think before acting and keep yourself safe, or act on impulse in ways that harm you.",
+   "group": "T6",
+   "group_name": "Stimulation and risk",
+   "one_sided": false,
+   "evidence_note": "Thin at pole_a: 1 statement (PAI-BOR 24), PASQ 5 option (a) and PASQ 59 option (b)",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    -0.469883,
+    -0.774791,
+    -0.422976
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "Yesod gather",
+   "namespace": "polar",
+   "channel": "Tav",
+   "spheres": [
+    "Binah",
+    "Tiferet"
+   ]
+  },
+  {
+   "id": "SENSES",
+   "pole_a": "Little bothers my senses",
+   "pole_b": "My senses are easily overwhelmed",
+   "meaning": "Whether sounds, textures, smells and lights pass you by, or get through too sharply and overwhelm you.",
+   "group": "T6",
+   "group_name": "Stimulation and risk",
+   "one_sided": true,
+   "evidence_note": "Only RAADS-R 59 (pain not registering) speaks for \"Little bothers my senses\"; otherwise the pole is the denial of the +1 statements.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    -0.882617,
+    0.419998,
+    0.21116
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "read time",
+   "namespace": "raadsr.polar",
+   "channel": "Nun",
+   "spheres": [
+    "Gevurah"
+   ]
+  },
+  {
+   "id": "SEX",
+   "pole_a": "Sex only with commitment",
+   "pole_b": "Sex without commitment",
+   "meaning": "Whether sex for you belongs inside a committed relationship, or is wanted, approved of and had outside one.",
+   "group": "T7",
+   "group_name": "Desire and the other side of me",
+   "one_sided": true,
+   "evidence_note": "Only SOI-R 6 speaks for \"Sex only with commitment\"; otherwise the pole is low counts, low frequencies and disagreement.",
+   "scoring_kind": "signed_mean",
+   "direction": [
+    0.771774,
+    0.403164,
+    0.491755
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "read time",
+   "namespace": "soir.polar",
+   "channel": "Tzadi",
+   "spheres": [
+    "Netzach"
+   ]
+  },
+  {
+   "id": "DRAW",
+   "pole_a": "Drawn by the body",
+   "pole_b": "Drawn by meaning and spirit",
+   "meaning": "What draws you in the feminine and masculine figures you meet or imagine: body and strength, or wisdom and meaning.",
+   "group": "T7",
+   "group_name": "Desire and the other side of me",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "ideal_point",
+   "direction": [
+    -0.430143,
+    -0.238568,
+    0.870668
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "read time",
+   "namespace": "anima_animus.polar",
+   "channel": "Tav",
+   "spheres": [
+    "Yesod"
+   ]
+  },
+  {
+   "id": "FACE",
+   "pole_a": "My feminine or masculine side brings out my best",
+   "pole_b": "My feminine or masculine side brings out my worst",
+   "meaning": "Whether your feminine or masculine side, when it comes forward, makes you more alive and clear, or moody, harsh or self-harming.",
+   "group": "T7",
+   "group_name": "Desire and the other side of me",
+   "one_sided": false,
+   "evidence_note": "Both poles have their own questions.",
+   "scoring_kind": "ideal_point",
+   "direction": [
+    0.468339,
+    -0.883484,
+    -0.010702
+   ],
+   "colour_a": "#1F8A8A",
+   "colour_b": "#D99A1E",
+   "colour_centre": "#A0A0A0",
+   "made_at": "read time",
+   "namespace": "anima_animus.polar",
+   "channel": "Tav",
+   "spheres": [
+    "Yesod"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "T1",
+   "name": "Meeting people",
+   "lines": [
+    "PEOPLE",
+    "EASE",
+    "OPEN"
+   ]
+  },
+  {
+   "id": "T2",
+   "name": "Close to others",
+   "lines": [
+    "READ",
+    "FEEL",
+    "BONDS"
+   ]
+  },
+  {
+   "id": "T3",
+   "name": "How I come across",
+   "lines": [
+    "MF",
+    "FITS",
+    "MANNER"
+   ]
+  },
+  {
+   "id": "T4",
+   "name": "Holding together",
+   "lines": [
+    "SELF",
+    "MOOD",
+    "STRESS"
+   ]
+  },
+  {
+   "id": "T5",
+   "name": "How I think and choose",
+   "lines": [
+    "MIND",
+    "HEART",
+    "FOCUS"
+   ]
+  },
+  {
+   "id": "T6",
+   "name": "Stimulation and risk",
+   "lines": [
+    "CHANGE",
+    "CARE",
+    "SENSES"
+   ]
+  },
+  {
+   "id": "T7",
+   "name": "Desire and the other side of me",
+   "lines": [
+    "SEX",
+    "DRAW",
+    "FACE"
+   ]
+  }
+ ],
+ "default_group": "T1"
+}

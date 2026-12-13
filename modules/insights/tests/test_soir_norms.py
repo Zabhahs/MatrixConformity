@@ -7,7 +7,7 @@ import re
 import unittest
 
 from insights import engine, profile
-from soir import norms
+from soir import norms, observe
 
 from .helpers import rules
 
@@ -18,10 +18,10 @@ AT_MEAN = {"behavior": 3.27, "attitude": 6.48, "desire": 5.61, "global": 5.12}
 
 
 def build(values, subject=None, legacy=None, birth="2000-06-01", observed="2026-11-22T19:00:00Z",
-          form="9-point", aggregation="average", at_take=None):
-    """A snapshot whose SOI-R take carries extra.norm as soir.observe stores it: computed once, at the
-    take, from the profile values the take saw (at_take; by default the snapshot's own subject.* and
-    anima_animus inputs)."""
+          form="9-point", aggregation="average", at_take=None, legacy_extra=False):
+    """A snapshot whose SOI-R take carries the soir.norm.* keys as soir.observe stores them: computed once,
+    at the take, from the profile values the take saw (at_take; by default the snapshot's own subject.* and
+    anima_animus inputs). legacy_extra: store it as a take written before the norm was a key (extra.norm)."""
     obs = {"instrument": "SOI-R", "observed_at": observed, "confidence": 0.83, "retake_count": 0,
            "items_answered": 9, "items_total": 9, "aggregation": aggregation, "form": form}
     scores = {"soir." + k: v for k, v in values.items()}
@@ -38,10 +38,16 @@ def build(values, subject=None, legacy=None, birth="2000-06-01", observed="2026-
     try:
         nr = norms.reading(scores, aggregation, form, seen, observed)
     except (norms.NormError, ValueError) as e:
-        data["modules"]["soir"]["extra"] = {"norm_refused": str(e)}
+        if legacy_extra:
+            data["modules"]["soir"]["extra"] = {"norm_refused": str(e)}
+        else:
+            scores["soir.norm.refused"] = str(e)
     else:
-        if nr:
+        if nr and legacy_extra:
             data["modules"]["soir"]["extra"] = {"norm": nr}
+        elif nr:
+            scores.update(observe.norm_keys(nr))
+            data["modules"]["soir"]["extra"] = {"norm_source": observe.norm_provenance(nr)}
     return data
 
 
@@ -142,7 +148,7 @@ class TheRow(unittest.TestCase):
             d = build(AT_MEAN, birth=birth, form=form)
             fired, _, blocked = run(d)
             self.assertIn(RID, fired, (birth, form))
-            age = ctx(d)._soir_norm()["row"]["age"]
+            age = d["modules"]["soir"]["extra"]["norm_source"]["age"]  # provenance of the take
             self.assertEqual(norms.cell(form, "male", age, "soir.behavior")["group"], label)
             self.assertTrue(norms.cell(form, "male", age, "soir.behavior")["age_outside_table"])
 
@@ -176,24 +182,33 @@ class CasesTheDataForces(unittest.TestCase):
 
 
 class TheTakeIsTheSource(unittest.TestCase):
-    """docs/audit/data-chain/review.md 6: the norm position is computed once, at the SOI-R take
-    (extra.norm), and the insight reads that stored block through the gather; it never recomputes the row,
-    the age or z from the profile as it stands at read time."""
+    """docs/audit/data-chain/review.md 6: the norm position is computed once, at the SOI-R take, stored as the
+    take's soir.norm.* keys (docs/VISION.md, fifteenth statement), and the insight reads those keys through
+    the gather; it never recomputes the row, the age or z from the profile as it stands at read time."""
 
-    def test_the_gather_carries_the_stored_norm_with_the_soir_measure(self):
+    def test_the_gather_carries_the_norm_as_keys(self):
         d = build(AT_MEAN)
         snap = profile.Snapshot(d)
-        self.assertEqual(snap.measure["soir"]["norm"], d["modules"]["soir"]["extra"]["norm"])
+        stored = {k: v for k, v in d["modules"]["soir"]["values"].items() if k.startswith("soir.norm.")}
+        self.assertTrue(stored)
+        self.assertEqual({k: snap.values[k] for k in stored}, stored)
+        self.assertNotIn("norm", snap.measure["soir"])  # nothing of extra passes the gather
+
+    def test_a_take_stored_with_extra_norm_is_read_forward(self):
+        """A take written before the norm was a key holds it in extra.norm; it still gathers and fires."""
+        new, old = run(build(AT_MEAN))[0], run(build(AT_MEAN, legacy_extra=True))[0]
+        self.assertIn(RID, old)
+        self.assertEqual(old[RID]["text"], new[RID]["text"])
 
     def test_identity_saved_after_the_take_does_not_change_the_insight(self):
         # SOI-R taken before "About you": the take read the pooled row. Gender identity saved later.
         d = build(AT_MEAN, subject={"subject.gender_identity": "man"},
                   at_take={"subject.birth.date": "2000-06-01"})
-        self.assertEqual(d["modules"]["soir"]["extra"]["norm"]["row"]["sex"], "pooled")
+        self.assertEqual(d["modules"]["soir"]["values"]["soir.norm.sex"], "pooled")
         fired, _, _ = run(d)
         self.assertIn("men and women together", fired[RID]["text"])
         self.assertNotIn("people of your sex", fired[RID]["text"])
-        stored = d["modules"]["soir"]["extra"]["norm"]["z"]["soir.behavior"]
+        stored = d["modules"]["soir"]["values"]["soir.norm.z.behavior"]
         self.assertEqual(ctx(d).f_soir_norm_z("soir.behavior"), stored)
 
     def test_birth_date_edited_after_the_take_does_not_change_the_group(self):
@@ -208,7 +223,7 @@ class TheTakeIsTheSource(unittest.TestCase):
         d = build(AT_MEAN, at_take={"subject.gender_identity": "man"})
         self.assertNotIn("extra", d["modules"]["soir"])
         _, skipped, _ = run(d)
-        self.assertEqual(skipped[RID]["missing"], ["soir.extra.norm"])
+        self.assertEqual(skipped[RID]["missing"], ["soir.norm.z.*"])
         self.assertEqual(skipped[RID]["unlocked_by"], [engine.exam_for("soir.")])
 
     def test_engine_does_not_import_the_norm_tables(self):

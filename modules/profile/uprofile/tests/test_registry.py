@@ -6,6 +6,7 @@ import os
 import sqlite3
 import sys
 import unittest
+from unittest import mock
 
 from uprofile import db, registry
 from uprofile.registry import Axis, Registry, RegistryError
@@ -146,6 +147,20 @@ class RegistryStore(StoreCase):
         for a in self.reg.by_key.values():
             self.assertEqual(a.station, self.reg.modules[a.module]["station"], a.key)
 
+    def test_a_module_moved_in_tree_json_moves_every_axis(self):
+        # moving a module to another station is a change of tree.json alone (the fourth tree council's move)
+        ns, routes = registry.tree_ruling()
+        moved = dict(ns, babylonian="hod")
+        with mock.patch.object(registry, "tree_ruling", return_value=(moved, routes)):
+            registry.sync(self.conn)
+        reg = Registry(self.conn)
+        self.assertEqual(reg.modules["babylonian"]["station"], "hod")
+        axes = [a for a in reg.by_key.values() if a.module == "babylonian"]
+        self.assertTrue(axes)
+        for a in axes:
+            self.assertEqual(a.station, "hod", a.key)
+        registry.sync(self.conn)  # back as tree.json has it
+
     def test_sync_is_idempotent_and_keeps_ids(self):
         before = {r["key"]: r["id"] for r in self.conn.execute("SELECT key, id FROM axis")}
         registry.sync(self.conn)
@@ -184,6 +199,77 @@ class RegistryStore(StoreCase):
             self.assertEqual(got, v, key)
             self.assertEqual(type(got) is bool, type(v) is bool, key)
         self.assertEqual(self.reg.get("pas.ei.primitive").encode("E+"), (0, None, None))
+
+
+class HeldAndPassages(unittest.TestCase):
+    """axes[].held and the passages list (docs/design/essence.md sections 4.1 and 4.2) agree with the audit's
+    table (tests/fixtures/derived_keys_table.json)."""
+    TABLE = load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "derived_keys_table.json"))["keys"]
+    HELD = {"ESSENCE": "stored", "MADE WHERE SPHERES MEET": "stored", "BOOKKEEPING": "stored", "DOUBTFUL": "stored",
+            "WORK OUT AT THE PASSAGE": "passage", "REMOVE": "removed"}
+
+    def test_every_entry_held_as_the_table_says(self):
+        held = registry.held(DATA)
+        self.assertEqual(set(held), set(self.TABLE))
+        for key, action in self.TABLE.items():
+            self.assertEqual(held[key], self.HELD[action], key)
+        self.assertEqual(sorted(set(held.values())), sorted(registry.HELD))
+
+    def test_paibor_score_named(self):
+        self.assertIn("consistency.score.paibor", KEYS)
+
+    def test_passages_one_row_per_passage_key(self):
+        rows = registry.passages(DATA)
+        keys = [r["key"] for r in rows]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual(set(keys), {k for k, a in self.TABLE.items() if a == "WORK OUT AT THE PASSAGE"})
+        # 172, and journal.entries_count and journal.words (T11), less babylonian.omens (held stored, X13)
+        self.assertEqual(len(rows), 173)
+        tree = load(os.path.join(MODULES, "structure", "tree.json"))
+        for r in rows:
+            self.assertEqual(r["home"], r["key"].split(".", 1)[0], r["key"])
+            self.assertEqual(r["station"], tree["ruling"]["namespace_stations"][r["home"]], r["key"])
+            self.assertTrue(r["made_from"] and r["function"].endswith(".readings.work_out") and r["version"], r["key"])
+            route = tree["ruling"]["routes"][r["station"]]
+            inlet = tree["ruling"]["malkhut_inlet"]["path"]
+            self.assertEqual(r["passage"]["path"], route[0] if route else inlet, r["key"])  # Yesod: inside, then Tav
+
+    def test_station_and_passage_come_from_the_tree(self):
+        """The loader takes each row's station and passage from tree.json; axes.json keeps no copy of either,
+        and no axis keeps a copy of its module's station."""
+        tree = load(os.path.join(MODULES, "structure", "tree.json"))
+        for r in DATA["passages"]:
+            self.assertNotIn("station", r, r["key"])
+            self.assertNotIn("passage", r, r["key"])
+        for a in DATA["axes"]:
+            self.assertNotIn("station", a, a["key"])
+        for r in registry.passages(DATA, tree):
+            self.assertEqual({"station": r["station"], "passage": r["passage"]}, registry.passage_of(r["home"], tree),
+                             r["key"])
+        moved = json.loads(json.dumps(tree))
+        moved["ruling"]["namespace_stations"]["aacs"] = "hod"
+        row = next(r for r in registry.passages(DATA, moved) if r["key"] == "aacs.continuum")
+        self.assertEqual((row["station"], row["passage"]["path"], row["passage"]["letter"]), ("hod", 22, "Qof"))
+        self.assertEqual(registry.passage_of("consistency", tree)["passage"]["made"],
+                         "Bet, from Da'at's place on the Keter-Tiferet line")
+        self.assertIsNone(registry.passage_of("symbol", tree))
+
+    def test_made_from_names_what_the_function_reads(self):
+        # pas/readings.py files the PASQB answers by the definitions' order codes and show_if conditions
+        for r in DATA["passages"]:
+            if {"answers": "pasqb"} in r["made_from"]:
+                self.assertIn("modules/exams/defs/pasqb.json", [m.get("from") for m in r["made_from"]], r["key"])
+        # babylonian.omens had the one row whose function did not make the reading: since X13 of docs/OPEN-ITEMS.md
+        # (decided by delegation) it is held stored, essence by essence.md section 1.4 (b), and has no row
+        self.assertEqual(registry.held(DATA)["babylonian.omens"], "stored")
+        self.assertNotIn("babylonian.omens", [r["key"] for r in DATA["passages"]])
+        self.assertFalse([r["key"] for r in DATA["passages"] if r.get("not_made")])
+
+    def test_counts(self):
+        from collections import Counter
+        # the audit's 118 / 172 / 71, then T11 (docs/OPEN-ITEMS.md): of the 15 journal counts stored, 2 are worked
+        # out and 13 removed; then X13: babylonian.omens held stored
+        self.assertEqual(Counter(registry.held(DATA).values()), {"stored": 104, "passage": 173, "removed": 84})
 
 
 class Postgres(unittest.TestCase):

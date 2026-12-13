@@ -1,5 +1,18 @@
 # PAS scorer (`modules/pas/`)
 
+> **2026-12-12, readings as keys** (docs/VISION.md, fifteenth, sixteenth and nineteenth statements).
+> Keys of the PAS take: `pas.<d>.first_pole_share` (d = ei, rf, au, hl; was
+> `extra.primitive.counts.<d>.share_first_pole`), `pas.<d>.compensation_scaled` (was
+> `extra.basic.counts.<d>.scaled`), `pas.<d>.modification_score` (pasqc, was
+> `extra.supplement.pasqc.modification.<d>.m`), `pas.<d>.awareness` and `pas.<d>.defended_tension`
+> (pasqbs), each with the key observation of the part it comes from; and the 0–1 readings Borderline's
+> coordinate reads (`modules/pas/signals.py`: `pas.contact_instability`, `pas.repression`,
+> `pas.episodic`, `pas.regression`, `pas.stress`; weights moved unchanged from Borderline's params).
+> Not stored any more (made inside the module, read by nothing): `extra.nl29` (the NL formula's
+> working), `extra.deviations`, `extra.formula_letters` (a rendering of `pas.formula`), and PASF's
+> `pasf_strength` (40·share − 16). `extra.pending_symbols` stays as the guard for a symbol the schema
+> does not list (none today). Where this page names those `extra` fields, read the above.
+
 Turns two kinds of input into a `modules.pas` observation in the shape of
 `modules/visualizer/schema/profile.schema.json`:
 

@@ -1,5 +1,16 @@
 # Universal Profile store (modules/profile)
 
+> **2026-12-12, readings as keys** (docs/VISION.md, fifteenth statement: "should be no values outside" the
+> registry). `registry/axes.json` holds 361 axes (288 before; 360 until 2026-12-13, when
+> `consistency.score.paibor`, registered before only through the family `consistency.score.*`, was named);
+> every reading a scorer or engine makes is a
+> registered key, and the new rows carry `meaning` (plain words, direction) and `station`. The Jyotish and
+> Babylonian ingest store the engines' readings as values through the engines' own `profile_keys`
+> (frame, period lists, Saturn's transits, sky detail; positions with their latitude and range) and keep in
+> `extra` only provenance; the period lists are values, so new Jyotish takes write no `time_window` rows
+> (older takes' rows are still joined back on export). AACS answers join QCAE and SOI-R in `RESPONSE_MAPS`.
+> A take stored before keeps its `extra` and is read forward by the gather (`modules/descent/legacy.py`).
+
 The Universal Profile is the vessels of the tree (`docs/audit/council/resolution.md`). This
 module stores the scoring from every test as dimensional data in one SQL database, and gives the
 profile snapshot (`modules/visualizer/schema/profile.schema.json`) back as of any date. The
@@ -31,11 +42,11 @@ cd .. && python3 -m insights run --profile profile/snap.json
 | `ingest FILE…` | Store documents (§4). `--kind` names the kind when detection cannot; `--subject` names the subject when the document does not. |
 | `export` | Write a profile snapshot (§5). `--as-of D`, or `--snapshot UID` to rebuild a saved one; `--save` records it; `--loose` keeps keys and modules the schema does not name; `--pre-ruling-names` writes the old key names (§5.4). Exit 1 when the output does not validate. |
 | `axes [--module M] [--format md\|json]` | The axis registry as stored. |
-| `series --subject S KEY` | One key's values over time, with the observation each came from. |
+| `series --subject S KEY` | One key's values over time, with the observation each came from. A reading worked out at a passage (held `passage`) is answered as `query --history` answers it: each take opened, so a take that does not store the reading gets it from its home module's `readings.py` (since 2026-12-13, group 2). |
 | `subjects` | Subjects, observations per module, saved snapshots. |
 | `schema --dialect sqlite\|postgres` | The DDL. |
 | `bench SNAPSHOT… [--subjects N]` | The storage comparison of §3.3 on any snapshot. |
-| `query [SQL] [--current\|--history KEY\|--answers\|--population KEY\|--pivot M\|--views]` | Read-only SQL, or a named question over the views (§3.5-3.6). `--subject`, `--module`, `--exam`, `--min`, `--max`, `--equals` narrow it; `--format table\|csv\|tsv\|json`. |
+| `query [SQL] [--current\|--history KEY\|--answers\|--population KEY\|--pivot M\|--views]` | Read-only SQL, or a named question over the views (§3.5-3.6). `--subject`, `--module`, `--exam`, `--min`, `--max`, `--equals` narrow it; `--format table\|csv\|tsv\|json`. A reading the registry holds as `passage` is answered by opening the vessels (`descent.passage.open_snapshot`), as of `--as-of` (default today). |
 | `export-bundle -o DIR [--runner-db R]` | Every table as JSONL, the registry and checksums (§3.8); with `--runner-db`, the exam runner's store too. |
 | `import-bundle DIR [--runner-db R]` | Load a bundle into empty stores, SQLite or PostgreSQL (§3.8). |
 | `verify-bundle DIR` | Check a bundle's checksums and row counts. |
@@ -62,7 +73,37 @@ Every dimension the system measures is one row of the registry, 280 in all (the 
 - **module** and **station**, and through the module, the **route**;
 - **status**: `sourced`, or `proposed` where a name or range had to be assumed here or comes
   from a council ruling the owner has not ratified;
-- **source**: the document or code that names it.
+- **source**: the document or code that names it;
+- **held** (added 2026-12-13, `docs/design/essence.md` section 4.1): what a sphere keeps of the key.
+  `stored`: the essence (answers, first readings of a chart or a page), a value made where spheres meet, or
+  bookkeeping (104 keys). `passage`: a reading worked out each time its vessel is opened, by its home module's
+  `readings.py` (173 keys). `removed`: nothing reads it; the entry stays so values in old takes still decode
+  (84 keys). The audit's counts were 118, 172 and 71; on 2026-12-13 T11 of `docs/OPEN-ITEMS.md` (decided by
+  delegation) made the journal entries Hod's essence, so of the 15 journal counts held `stored`, 2 became
+  `passage` (`journal.entries_count`, `journal.words`) and 13 `removed`; and X13 (decided by delegation) moved
+  `babylonian.omens` from `passage` to `stored` (the omen rules read what a take does not keep). Each group of
+  the build plan stops its scorer storing its own `passage` and `removed` keys. Done: group 1 (`consistency`,
+  `journal`, `intake`) and group 2 (`jyotish`, `babylonian`): a new take of these stores none of them, and the
+  opening drops their `removed` keys from older takes too (the two chart engines have none). Exception: a
+  `passages` row marked `kept_stored` is a reading its function makes but a new take still stores, for the
+  reason the row gives (the six dated Jyotish readings: their stored value is their value on the take's own
+  date, which the export lists). The later groups' scorers still store theirs. For a chart take stored with a
+  pointer to the birth observation (`birth_observation`), the ingest follows the pointer in the store to check
+  that the readings made from the birth latitude come back equal before it leaves them out. The take's side
+  block still keeps the birth input beside the pointer (dropping that copy changes the export and waits for the
+  owner).
+
+The registry also holds a list `passages`: one row per `passage` key, with its home, what it is made from,
+its function (`<module>.readings.work_out`) and that function's version. A row may also carry `not_made` (the function does not make the reading yet; none since X13) or `kept_stored` (see above). Each row's station and channel are
+worked out from `modules/structure/tree.json` when the registry is loaded (`registry.passage_of`); the rows
+keep no copy, and no axis keeps a copy of its module's station. So moving a module to another station changes
+`tree.json`; then `python -m exams build` (from `modules/`) makes `registry/items.json` again, because its
+chart pointer rows name the path the birth data takes.
+
+`registry/items.json` lists every answer the profile can store: one row per item of every exam definition
+(the sphere it is filed under, the instrument and code of its answer row, its answer scale, the readings made
+from it), with pointer rows for answers filled from another record and observer rows. It is generated by
+`python -m exams build` (from `modules/`); a hand edit is replaced at the next build.
 
 Modules carry the retest interval `T_m`, default confidence, recency half-life and item count of
 `clarity-and-scene.md` §2. A test checks them against `modules/visualizer/maps/clarity.json`.
@@ -76,7 +117,7 @@ A module's station and route are read from `modules/structure/tree.json` (`rulin
 |---|---|---|---|---|---|---|
 | `subject` | Keter | 4 9 10 | family `subject.*` | | | |
 | `jyotish` | Chokhmah | 14 9 10 | 19 | sources | 1 − 0.6 · min(1, u / 120); 0.925 at u = 15 | none |
-| `babylonian` | Chokhmah | 14 9 10 | 22 | | the engine's, by input level: 0.40 date, 0.45 date and place, 0.55 full (ruled by the Babylonian council, `docs/audit/babylonian-council/resolution.md`) | none |
+| `babylonian` | Hod | 22 10 | 22 | | the engine's, by input level: 0.40 date, 0.45 date and place, 0.55 full (ruled by the Babylonian council, `docs/audit/babylonian-council/resolution.md`) | none |
 | `pas` | Binah | 16 9 10 | 16 | 180 | 0.80 | 3650 |
 | `consistency` | Da'at | 4 9 10 | 14 | | (supplied by the check) | |
 | `clarity` | Da'at | 4 9 10 | family `clarity.*` (resolver not built) | | | |
@@ -189,8 +230,11 @@ store_meta(key, value)                                         (migration 2: the
 ```
 
 - **Observation** is one administration of an instrument or one engine run (`role` `take`), a
-  key observed apart from its module's take, such as the observer's polarity rating (`key`), or
-  answers not yet scored (`responses`). Provenance is stored once here, not on every value:
+  key observed apart from its module's take, such as the observer's polarity rating (`key`),
+  answers not yet scored (`responses`), or one of Da'at's session records (`record`, added
+  2026-12-13: a finished session's consistency check, with its comparisons, divergences and ask-once
+  record; `docs/design/essence.md` section 5). A record never becomes a take and the snapshot does not
+  show it; `Store.records()` reads it. Provenance is stored once here, not on every value:
   instrument and version, rater, source, confidence, retake count, items answered and total.
   Module fields (`test_form`, `aggregation`, `polarity_range`, `birth_time_uncertainty_min` …)
   are kept in `meta`; module output that is not a key in `extra`.
@@ -210,6 +254,20 @@ store_meta(key, value)                                         (migration 2: the
   `sade_sati_cycles`), so a query can ask who is in which period on a date. Export puts them
   back in `extra` in the engine's shape.
 - **Snapshot** records an exported or ingested snapshot and pins the observations it holds.
+
+**The exported snapshot, schema_version 2** (2026-12-13, `docs/design/essence.md` section 9). Each take
+carries its `answers` (`{instrument: {item: answer}}`, its response rows); each earlier take in `history`
+also carries its own `extra`; a module carries its `answer_sets`, its `responses` observations (answers given
+in a session where it has no take, and observers' answers). The ingest reads all of them back in, so an export
+read into an empty store gives the same snapshot. Readers accept version 1 too. A chart take's observation
+records `birth_observation`: the id of the `subject.birth` take its engine ran on.
+
+**Answer sets and answer rows** (step 0b, 2026-12-13). An answer set handed in with a take and linked to
+nothing else (a scorer's observers) is linked to that take on ingest: its observation gets `take` (the take's
+id) and, when it has none, the id `<take>-set-<n>`. `Store.records(subject, module, role)` gives every
+observation of one role with its `answers` (its response rows), for takes and answer sets whether or not the
+module has a block in the snapshot. An answer held by pointer is stored as its JSON text and read back as the
+object. `uprofile.registry.items()` and `item_rows()` read `registry/items.json`.
 
 The registry tables are synced from `axes.json` on every open. Axis ids never change. A
 level list may only grow at the end, because stored values are level indexes; a sync that would
@@ -333,6 +391,12 @@ SELECT subject, module, observation, items_answered, items_total FROM v_observat
 
 `query` opens the store read-only. Any SQL client works too (`sqlite3 profile.sqlite`, `psql`).
 
+The views hold only what is stored. A reading worked out at its passage (registry `held: "passage"`) has a
+value row only in a take that stored it. So `--current`, `--history`, `--population` and `--pivot` answer
+those keys by opening each subject's takes through `descent.passage.open_snapshot`, as the outputs do: a take
+that stored the reading gives it as stored; a take that did not gets it from its home module's
+`readings.py`. Every other key comes from the views as before.
+
 ### 3.7 Durability
 
 - **SQLite opened durable** (`adapter.connect_sqlite`): WAL journal (readers never block the
@@ -415,8 +479,8 @@ module also needs `profile.schema.json` to name it before a strict export includ
 | `snapshot` | `modules` and `as_of` | Every module block as above, then a saved snapshot pinned to those observations when it has `snapshot_id` (its notes kept). |
 | `jyotish` | `profile` with `positions` or `mahadashas` | `jyotish.py --out`: values from `profile`, plus every point of the `positions` table the profile block does not already hold, as `jyotish.positions.<point>` (`lon`, `sign_pos`, `nakshatra`, `pada`, `retro`; schema `$defs/position`), so the resolver's metals and sky read Mars through Saturn and the nodes through the gather; `extra` from the rest except the point table and the subject's name; dated lists to `time_window`. Observation: `jyotish.py`, `engine`, `computed`, items 5 of 5, `as_of` and `ayanamsa` from the output, `--observed-at` (default now), `--birth-time-uncertainty-min` (sets confidence by `clarity-and-scene.md` §2.5), `--birth-time-sources`. |
 | `babylonian` | `tradition` `babylonian` (tested before `jyotish`, whose shape it shares) | `python -m babylonian chart --out`: values from `profile`, plus every body of `positions` the profile block does not hold, as `babylonian.positions.<Body>` (`lon`, `sign`, `akkadian`, `deg`, `retro`, `sign_uncertain`; schema `$defs/babylonian_position`); `extra` from the rest of the document, `positions` included, except `profile`, `observation` and the subject's name. Observation: `babylonian`, `engine`, `computed`, with confidence and items answered of 3 from the engine's `observation` object (else by `input_level`: 0.35, 0.45, 0.55 and 1, 2, 3), `input_level`, `--observed-at` (default now). A later Jyotish reading does not replace the stored take; the gather leaves it out (`modules/descent`). |
-| `journal` | `namespace` `journal` and `profiles` | One writer's block of `intake stats --journal` (`--writer` when there are several). Observed at `journal.last` unless `--observed-at`. |
-| `intake` | `format` `analysis-reader`, or `chunks` and `messages` | The chat intake manifest as `intake.messages`, `.coverage`, `.chunks_total`, `.actors`, `.first_day`, `.last_day`, `.span_days`. |
+| `journal` | `namespace` `journal` and `profiles` | One writer's block of `intake stats --journal` (`--writer` when there are several). Observed at `journal.last` unless `--observed-at`. With `entries` (`--entries`), the entries are stored as answer rows (instrument `journal`, codes `<n>.<field>`) and no count is stored; the counts that are read are worked out when the vessel is opened. Without `entries`, `journal.entries_count`, `journal.words` and `journal.span_days` are stored (since 2026-12-13, T11 of docs/OPEN-ITEMS.md; the other counts were stored before). The observation records `readings_version`, the version of `modules/intake/readings.py`. |
+| `intake` | `format` `analysis-reader`, or `chunks` and `messages` | The chat intake manifest as `intake.messages`, `.coverage`, `.chunks_total`, `.actors`, `.first_day`, `.last_day`. `intake.span_days` was stored too until 2026-12-13; it is now worked out from the two days when the vessel is opened. The observation records `readings_version`, as for `journal`. |
 | `responses` | `--kind responses` only | Consistency-format answers (`exam → item → answer`); one `responses` observation per exam. A part beside the answer (`before_16`) is stored as item `<item>.<part>`. |
 
 - **Append-only.** An observation is identified per subject by its `observation_id`, or by a

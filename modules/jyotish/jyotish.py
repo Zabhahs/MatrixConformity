@@ -56,6 +56,46 @@ def frame(asc, mc, ramc, obliquity, ayanamsa, lat):
             "asc_azimuth_deg": round(asc_az, 4),
             "mc_altitude_deg": round(mc_alt, 4), "mc_azimuth_deg": round(mc_az, 4),
             "ecliptic_tilt_deg": round(tilt, 4), "nonagesimal_lon": round((asc - 90) % 360, 4)}
+RETRO_NEVER = ("RahuMean", "RahuTrue", "KetuMean", "Asc")
+def position_fields(name, lon, speed):
+    """One chart point's stored fields from its sidereal longitude and speed (the engine and
+    jyotish.readings share this)."""
+    return {"lon": round(lon, 4), "sign_pos": fmt(lon), "nakshatra": NAKS[int(lon // (360/27))],
+            "pada": int((lon % (360/27)) // (360/108)) + 1, "retro": speed < 0 and name not in RETRO_NEVER}
+def chart_signs(moon, asc):
+    """lagna, moon_sign and janma_nakshatra from the Moon's and the ascendant's sidereal longitudes (either
+    may be None: its readings are left out)."""
+    out = {}
+    if moon is not None:
+        out["moon_sign"] = SIGNS[int(moon // 30)]
+    if asc is not None:
+        out["lagna"] = SIGNS[int(asc // 30)]
+    if moon is not None:
+        out["janma_nakshatra"] = NAKS[int(moon // (360 / 27))]
+    return out
+def ketu_position(rahu):
+    """The mean Ketu's stored position from the mean Rahu's: 180 degrees on, its ecliptic latitude reversed."""
+    p = position_fields("KetuMean", (rahu["lon"] + 180) % 360, 0)
+    if rahu.get("lat") is not None:
+        p["lat"] = -rahu["lat"] + 0.0
+    return p
+def sade_sati_cycles(segs):
+    """The Sade Sati cycles from Saturn's transit segments: the three Sade Sati phases joined, gaps under
+    400 days closed (dhaiya segments left out)."""
+    cyc = []
+    for s in [s for s in segs if "dhaiya" not in s["phase"]]:
+        if cyc and (datetime.fromisoformat(s["start"]) - datetime.fromisoformat(cyc[-1]["end"])).days < 400: cyc[-1]["end"] = s["end"]
+        else: cyc.append({"start": s["start"], "end": s["end"]})
+    return cyc
+def _readings():
+    """modules/jyotish/readings.py: the package's module, or (this file run as a script) the file itself."""
+    if __package__:
+        from . import readings
+        return readings
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("jyotish_readings", os.path.join(os.path.dirname(os.path.abspath(__file__)), "readings.py"))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    return mod
 @mclog.traced("jyotish.chart", arg=None)
 def chart(name, utc, lat, lon, local, run, now):
     NOW = now
@@ -73,12 +113,9 @@ def chart(name, utc, lat, lon, local, run, now):
     out["ayanamsa_deg"] = round(ang["Ayanamsa"], 4)
     out["frame"] = frame(pos["Asc"][0], ang["MC"], ang["RAMC"], ang["Obliquity"], ang["Ayanamsa"], lat)
     out["ecliptic_lat"] = {n: round(v[1], 4) + 0.0 for n, v in pos.items()}
-    out["positions"] = {n: {"lon": round(v[0], 4), "sign_pos": fmt(v[0]), "nakshatra": NAKS[int(v[0] // (360/27))],
-                            "pada": int((v[0] % (360/27)) // (360/108)) + 1, "retro": v[2] < 0 and n not in ("RahuMean","RahuTrue","KetuMean","Asc")}
-                        for n, v in pos.items()}
+    out["positions"] = {n: position_fields(n, v[0], v[2]) for n, v in pos.items()}
     moon = pos["Moon"][0]; span = 360 / 27; nk = int(moon // span); f = (moon % span) / span
-    out["moon_sign"] = SIGNS[int(moon // 30)]; out["lagna"] = SIGNS[int(pos["Asc"][0] // 30)]
-    out["janma_nakshatra"] = NAKS[nk]; i0 = nk % 9
+    out.update(chart_signs(moon, pos["Asc"][0])); i0 = nk % 9
     start = utc - timedelta(days=f * SEQ[i0][1] * YR)
     out["dasha_balance_at_birth"] = f"{SEQ[i0][0]} {(1-f)*SEQ[i0][1]:.3f}y"
     if NOW < utc:
@@ -93,9 +130,18 @@ def chart(name, utc, lat, lon, local, run, now):
             lord, y = SEQ[(pi + k) % 9]; e = t + timedelta(days=total_days * y / 120); r.append((lord, t, e, (pi + k) % 9)); t = e
         return r
     out["mahadashas"] = [{"lord": l, "start": d(max(s, utc)), "end": d(e)} for l, y, s, e, _ in mds]
-    md = next(m for m in mds if m[2] <= NOW < m[3]); ads = subs(md[4], md[2], md[1] * YR)
-    ad = next(a for a in ads if a[1] <= NOW < a[2]); pds = subs(ad[3], ad[1], (ad[2] - ad[1]).total_seconds() / 86400)
-    pd = next(p for p in pds if p[1] <= NOW < p[2])
+    # The running periods are picked from the day-rounded lists by the rule the passage uses to work them out
+    # (jyotish/readings.py containing_engine), so the stored lists and the stored choice cannot disagree.
+    R = _readings(); day = NOW.date()
+    def running(rows, full, start, end):
+        i, _ = R.containing_engine(rows, day)
+        if i is not None:
+            return full[i]
+        return next(x for x in full if x[start] <= NOW < x[end])  # the as-of day is the birth day: no whole day before it
+    md = running(out["mahadashas"], mds, 2, 3); ads = subs(md[4], md[2], md[1] * YR)
+    ad = running([{"start": d(a[1]), "end": d(a[2])} for a in ads], ads, 1, 2)
+    pds = subs(ad[3], ad[1], (ad[2] - ad[1]).total_seconds() / 86400)
+    pd = running([{"start": d(p[1]), "end": d(p[2])} for p in pds], pds, 1, 2)
     out["current"] = {"as_of": d(NOW), "mahadasha": md[0], "antardasha": ad[0], "pratyantardasha": pd[0],
                       "label": f"{md[0]}–{ad[0]}–{pd[0]}", "pratyantardasha_window": [d(pd[1]), d(pd[2])]}
     out["antardashas_in_current_md"] = [{"lord": a[0], "start": d(a[1]), "end": d(a[2])} for a in ads]
@@ -113,23 +159,64 @@ def chart(name, utc, lat, lon, local, run, now):
             if p: segs.append({"phase": p, "start": d(dt(j)), "end": None})
             cur = p
     out["saturn_transits"] = segs
-    ss = [s for s in segs if "dhaiya" not in s["phase"]]; cyc = []
-    for s in ss:
-        if cyc and (datetime.fromisoformat(s["start"]) - datetime.fromisoformat(cyc[-1]["end"])).days < 400: cyc[-1]["end"] = s["end"]
-        else: cyc.append({"start": s["start"], "end": s["end"]})
-    out["sade_sati_cycles"] = cyc
-    act = [s for s in segs if s["end"] and s["start"] <= d(NOW) < s["end"]]
-    out["saturn_status_now"] = act[0]["phase"] if act else "none"
+    out["sade_sati_cycles"] = sade_sati_cycles(segs)
+    out["saturn_status_now"] = R.saturn_phase([s for s in segs if s["end"]], day)  # the passage's rule (readings.py)
     st = out["saturn_status_now"]
-    out["profile"] = {  # profile dimensions (docs/modules/jyotish.md) -> values from the keys above
-        "jyotish.lagna": out["lagna"], "jyotish.moon_sign": out["moon_sign"],
-        "jyotish.janma_nakshatra": out["janma_nakshatra"],
-        **{f"jyotish.positions.{n}": v for n, v in out["positions"].items()},
-        "jyotish.mahadasha": out["current"]["mahadasha"], "jyotish.antardasha": out["current"]["antardasha"],
-        "jyotish.pratyantardasha": out["current"]["pratyantardasha"],
-        "jyotish.sade_sati_phase": st if st in ("rising (12th)", "peak (1st)", "setting (2nd)") else "none",
-        "jyotish.dhaiya": st if "dhaiya" in st else "none"}
+    out["profile"] = profile_keys(out)
     return out
+# Engine fields that become profile keys in the namespace's own names (docs/modules/jyotish.md, Profile
+# dimensions). Every reading of the chart is a key; what is left of the engine document (the birth input it
+# ran on, the name) is provenance.
+# The MC's altitude and azimuth, the nonagesimal's longitude and the dasha balance at birth are made from the
+# values above and read by nothing downstream: not stored (docs/VISION.md, nineteenth statement).
+FRAME_KEYS = {"ramc_deg": "ramc", "mc_lon": "mc", "obliquity_deg": "obliquity", "asc_azimuth_deg": "asc_azimuth",
+              "ecliptic_tilt_deg": "ecliptic_tilt"}
+LIST_KEYS = {"mahadashas": "jyotish.periods.mahadasha", "antardashas_in_current_md": "jyotish.periods.antardasha",
+             "pratyantardashas_in_current_ad": "jyotish.periods.pratyantardasha",
+             "saturn_transits": "jyotish.saturn.transits", "sade_sati_cycles": "jyotish.saturn.sade_sati_cycles"}
+POSITION_FIELDS = ("lon", "sign_pos", "nakshatra", "pada", "retro")
+# Engine fields held in no key: the birth input the engine ran on (subject.birth.* is its one store), the
+# subject's name, and fields the keys above already hold (current, saturn_status_now, the plain ayanamsa name,
+# which the observation records).
+CONSUMED = ("profile", "positions", "lagna", "moon_sign", "janma_nakshatra", "name", "frame", "ecliptic_lat",
+            "ayanamsa_deg", "dasha_balance_at_birth", "current", "saturn_status_now", "ayanamsa") + tuple(LIST_KEYS)
+# The birth input the engine ran on, as its document repeats it. A take that points to the subject.birth observation
+# keeps no copy of it in its side block (essence.md section 9, C3; X18 of docs/OPEN-ITEMS.md); a take without the
+# pointer keeps it, and the readings fall back to it.
+BIRTH_INPUT = ("birth_local", "birth_utc", "lat", "lon")
+def profile_keys(out):
+    """The profile keys of one engine document (also of one stored before every reading was a key; the
+    descent reads such a take forward with this). Keys a document cannot give are left out."""
+    st = out.get("saturn_status_now")
+    cur = out.get("current") or {}
+    p = {}
+    for k, f in (("jyotish.lagna", "lagna"), ("jyotish.moon_sign", "moon_sign"), ("jyotish.janma_nakshatra", "janma_nakshatra")):
+        if out.get(f) is not None:
+            p[k] = out[f]
+    lat = out.get("ecliptic_lat") or {}
+    for n, v in (out.get("positions") or {}).items():
+        if isinstance(v, dict):
+            pos = {f: v[f] for f in POSITION_FIELDS if f in v}
+            if v.get("lat") is not None or lat.get(n) is not None:
+                pos["lat"] = v["lat"] if v.get("lat") is not None else lat[n]
+            p[f"jyotish.positions.{n}"] = pos
+    for k in ("mahadasha", "antardasha", "pratyantardasha"):
+        if cur.get(k):
+            p["jyotish." + k] = cur[k]
+    if cur.get("pratyantardasha_window"):  # [start, end] of the pratyantardasha running on the engine's as-of
+        p["jyotish.pratyantardasha_window"] = cur["pratyantardasha_window"]
+    if st is not None:
+        p["jyotish.sade_sati_phase"] = st if st in ("rising (12th)", "peak (1st)", "setting (2nd)") else "none"
+        p["jyotish.dhaiya"] = st if "dhaiya" in st else "none"
+    for f, name in FRAME_KEYS.items():
+        if (out.get("frame") or {}).get(f) is not None:
+            p["jyotish.frame." + name] = out["frame"][f]
+    if out.get("ayanamsa_deg") is not None:
+        p["jyotish.ayanamsa_deg"] = out["ayanamsa_deg"]
+    for f, key in LIST_KEYS.items():
+        if isinstance(out.get(f), list):
+            p[key] = out[f]
+    return p
 UTC = ZoneInfo("UTC")
 def parse_tz(name):
     """An IANA zone name, or a fixed UTC offset written UTC+05:30, UTC-8 or +05:30."""

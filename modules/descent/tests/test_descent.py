@@ -133,7 +133,7 @@ class AsOf(unittest.TestCase):
         self.assertEqual(g.get("jyotish.mahadasha"), "Mercury")
         self.assertEqual(g.get("jyotish.sade_sati_phase"), "none")
         self.assertTrue(g.notes)
-        v, notes = jyotish_at({"jyotish.mahadasha": "Saturn"}, x, "2026-12-10")
+        v, notes = jyotish_at({"jyotish.mahadasha": "Saturn", "jyotish.periods.mahadasha": x["mahadashas"]}, "2026-12-10")
         self.assertEqual(v["jyotish.mahadasha"], "Saturn")
         self.assertEqual(notes, [])
 
@@ -170,19 +170,81 @@ class Refusals(unittest.TestCase):
         self.assertIn("mystery.key", reasons)
         self.assertNotIn("mystery.key", g.keys)
 
-    def test_jyotish_extra_is_gathered_and_extra_is_not(self):
+    def test_engine_readings_are_keys_and_nothing_is_named_extra(self):
+        """docs/VISION.md, fifteenth statement: every reading is a registered key; nothing in the gather is
+        named extra. sample_full stores its engine blocks in the older form; they are read forward."""
         g = descend(load(FULL))
-        self.assertTrue(g.has("jyotish.extra.*"))
-        self.assertEqual(g.get("jyotish.extra.ayanamsa_deg"), 23.7174)
-        self.assertEqual(g.get("jyotish.extra.current.pratyantardasha_window"), ["2026-12-04", "2027-02-06"])
-        self.assertEqual(g.route("jyotish.extra.ayanamsa_deg"), (14, 9, 10))
+        self.assertEqual(g.get("jyotish.ayanamsa_deg"), 23.7174)
+        self.assertEqual(g.get("jyotish.pratyantardasha_window"), ["2026-12-04", "2027-02-06"])
+        self.assertEqual(g.route("jyotish.ayanamsa_deg"), (14, 9, 10))
+        self.assertTrue(g.has("jyotish.saturn.sade_sati_cycles"))
         self.assertFalse(hasattr(g, "extra"))
-        self.assertFalse(any(k.startswith("extra") for k in g.keys))
-        # sample_full carries a Babylonian reading too, whose extra relays as well (Chokhmah, like Jyotish)
-        self.assertTrue(g.has("babylonian.extra.*"))
-        self.assertEqual(g.get("babylonian.extra.frame.frame_known"), "full")
-        self.assertFalse(any(".extra." in k and not k.startswith(("jyotish.extra.", "babylonian.extra."))
-                             for k in g.keys))
+        self.assertFalse([k for k in g.keys if ".extra" in k or k.startswith("extra")])
+        self.assertEqual(g.get("babylonian.frame.known"), "full")
+        self.assertEqual(g.get("babylonian.positions.Moon")["lat"], 1.8582)
+        self.assertNotIn("norm", g.measure.get("soir", {}))
+        # every gathered profile key is registered (clarity.* and symbol.active are Da'at's and the letters')
+        self.assertEqual(sorted(k for k in g.keys if k.split(".")[0] not in ("clarity", "symbol") and not registered(k)), [])
+
+
+def registered(key):
+    """key is in modules/profile/uprofile/registry/axes.json, by name or by a family pattern."""
+    import fnmatch
+    reg = load(os.path.join(MODULES, "profile", "uprofile", "registry", "axes.json"))
+    return key in {a["key"] for a in reg["axes"]} or any(fnmatch.fnmatchcase(key, f["pattern"]) for f in reg["families"])
+
+
+class ReadForward(unittest.TestCase):
+    """A take stored before its readings were keys still gathers: its extra is read forward at read time
+    (descent.legacy), the stored take is not rewritten, and keys that are no longer readings of the namespace
+    (copied feed values, rising-feed switches, moved readings) are left out (docs/VISION.md, fifteenth to
+    seventeenth statements)."""
+
+    def old_store(self):
+        s = load(FULL)
+        s["modules"]["soir"]["extra"] = {"norm": {
+            "row": {"sex": "male", "sex_from": "subject.sex_at_birth", "age": 36, "group": "30-39",
+                    "age_outside_table": False, "table": "T2", "page": 1, "file": "norms.json", "form": "9-point"},
+            "z": {"soir.behavior": -0.4, "soir.attitude": 0.1, "soir.desire": 0.2, "soir.global": 0.0},
+            "m": {"soir.behavior": 3.9, "soir.attitude": 4.8, "soir.desire": 4.2, "soir.global": 4.3},
+            "sd": {"soir.behavior": 2.0, "soir.attitude": 2.1, "soir.desire": 1.9, "soir.global": 1.7}}}
+        s["modules"]["qcae"]["extra"] = {"proposed": {"ptarousal": {"qcae.perspective_taking_stability": 0.4}}}
+        s["modules"]["anima_animus"]["extra"] = {"stage": {"anima": {"raw_means": {"1": 2.0, "2": 4.0}, "face_score": 1.5}},
+                                                 "integration": {"value": 0.6, "components": {"stage": 0.5}}}
+        # a Borderline take of the earlier form: copied feed values, the rising feeds' switches, the moved readings
+        s["modules"]["borderline"]["values"].update({
+            "borderline.feeds.pas.regression.value": 0.2, "borderline.feeds.soir.behavior.state": "on",
+            "borderline.feeds.soir.behavior.value": 3.33, "borderline.feeds.anima_animus.stage.state": "on",
+            "borderline.sexual_avoidance": 0.125, "borderline.states.autistic_overlap": 0.2})
+        return s
+
+    def test_an_older_take_gathers_its_readings_as_keys(self):
+        s = self.old_store()
+        before = copy.deepcopy(s)
+        g = descend(s)
+        self.assertEqual(s, before)  # nothing stored is rewritten
+        self.assertEqual(g.get("soir.norm.sex"), "male")
+        self.assertEqual(g.get("soir.norm.z.behavior"), -0.4)
+        self.assertEqual(g.get("soir.norm.mean.desire"), 4.2)
+        self.assertIsNone(g.get("soir.norm.sd.behavior"))  # provenance now, not a key
+        self.assertEqual(g.get("qcae.perspective_taking_stability"), 0.4)
+        self.assertEqual(g.get("anima_animus.anima.stage_mean.2"), 4.0)
+        self.assertEqual(g.get("anima_animus.anima.face_score"), 1.5)
+        self.assertIsNone(g.get("anima_animus.integration.value"))  # reduced (nineteenth statement)
+        self.assertEqual(g.get("jyotish.saturn.sade_sati_cycles")[0]["start"], "1990-03-21")
+        # the home modules' 0-1 readings are made from the older takes' own values
+        self.assertIsNotNone(g.get("raadsr.autistic_overlap"))
+        self.assertIsNotNone(g.get("pas.regression"))
+
+    def test_copied_feed_values_and_moved_keys_are_ignored(self):
+        g = descend(self.old_store())
+        bl = [k for k in g.keys if k.startswith("borderline.")]
+        self.assertTrue(bl)
+        self.assertFalse([k for k in bl if k.endswith(".value")])
+        self.assertFalse([k for k in bl if k.startswith(("borderline.feeds.soir.", "borderline.feeds.anima_animus."))])
+        self.assertNotIn("borderline.sexual_avoidance", g.keys)
+        self.assertNotIn("borderline.states.autistic_overlap", g.keys)
+        self.assertEqual(g.get("borderline.feeds.pas.contact.state"), "on")
 
 
 class ProvenanceView(unittest.TestCase):
@@ -267,34 +329,35 @@ def full_with_babylonian():
 
 
 class Babylonian(unittest.TestCase):
-    """The Babylonian reading (babylonian.*, Chokhmah), gathered beside a Jyotish reading (D7: complement)."""
+    """The Babylonian reading (babylonian.*, Hod), gathered beside a Jyotish reading (D7: complement)."""
 
-    def test_relayed_with_its_route_and_extra(self):
+    def test_gathered_with_its_route_and_extra(self):
         g = descend(load(BABYLONIAN_ONLY))
         self.assertEqual(g.get("babylonian.sun_sign"), "Pabilsag")
         self.assertTrue(g.get("babylonian.moon_sign_uncertain"))
-        self.assertEqual(g.route("babylonian.moon_sign"), (14, 9, 10))
-        self.assertEqual(g.keys["babylonian.moon_sign"].station, "chokhmah")
-        self.assertEqual(g.get("babylonian.extra.zodiac.sid_mode"), 38)
-        self.assertEqual(g.get("babylonian.extra.frame.frame_known"), "date")
-        self.assertEqual(g.get("babylonian.extra.positions.Moon.signs"), ["GoatFish", "GreatOne"])
-        self.assertEqual(g.route("babylonian.extra.frame.frame_known"), (14, 9, 10))
+        self.assertEqual(g.route("babylonian.moon_sign"), (22, 10))
+        self.assertEqual(g.keys["babylonian.moon_sign"].station, "hod")
+        self.assertIsNone(g.get("babylonian.extra.zodiac.sid_mode"))  # provenance: not gathered
+        self.assertEqual(g.get("babylonian.frame.known"), "date")
+        self.assertEqual(g.get("babylonian.positions.Moon")["signs"], ["GoatFish", "GreatOne"])
+        self.assertEqual(g.route("babylonian.frame.known"), (22, 10))
         self.assertEqual(g.measure["babylonian"]["input_level"], "date")
         self.assertEqual(g.provenance().of("babylonian")["confidence"], 0.4)
         self.assertEqual(g.unresolved, [])
         p = descend(load(BABYLONIAN_PLACE))
-        self.assertEqual(p.get("babylonian.extra.frame.frame_known"), "place")
+        self.assertEqual(p.get("babylonian.frame.known"), "place")
         self.assertEqual(p.measure["babylonian"]["input_level"], "date_place")
 
     def test_complements_a_jyotish_reading(self):
-        """A Jyotish reading with a lagna and a Babylonian reading: both namespaces relay."""
+        """A Jyotish reading with a lagna and a Babylonian reading: both namespaces are gathered
+        (jyotish.* by the relay, babylonian.* with the lower stations)."""
         s = full_with_babylonian()
         g = descend(s)
         self.assertEqual(g.get("jyotish.lagna"), "Meena")
         self.assertEqual(g.get("babylonian.sun_sign"), "Pabilsag")
         self.assertTrue(g.has("babylonian.*"))
-        self.assertTrue(g.has("babylonian.extra.*"))
-        self.assertEqual(g.keys["babylonian.moon_sign"].station, "chokhmah")
+        self.assertTrue(g.has("babylonian.frame.*"))
+        self.assertEqual(g.keys["babylonian.moon_sign"].station, "hod")
         self.assertIn("babylonian", g.measure)
         self.assertIn("babylonian", g.provenance().namespaces())
         self.assertFalse(any("supersed" in n for n in g.notes))

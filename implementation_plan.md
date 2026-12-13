@@ -1323,3 +1323,106 @@ Proposed by the loop council for when billing comes (resolution §7, O11); not b
 - **T7 Web checkout first** into a store-independent entitlement table; in-app purchase with the
   store wrapper; model cost kept under a share of net revenue the owner sets.
 
+
+# Internal explorer: the measured space as a 3-D scatterplot
+
+Plan for the internal tool of the fourteenth statement (`docs/VISION.md`). Status, 2026-12-13:
+**built under statement 14 (commit 3e158b4)**, recorded as built without claiming the owner's
+approval (resolution E, under statement 21), and finished on 2026-12-13. What was built differs from
+the phases below: the polar lines (`docs/design/polar-axes.md`) replaced the registry keys, and the
+code is `modules/polar` (scorer, export, generated population, weekly print) and `tools/explorer`
+(the page); `docs/modules/polar.md` describes both. The plan's `modules/explorer` layout (E1, E4, E5)
+is retired. The print into real skies (E5) waits on P-20, put to the owner. Grounded at the time in
+`docs/design/axes.md` (the inventory and the "Representation" brainstorm) and
+`docs/design/dimensionality.md`.
+
+## 0. What the owner asked for
+
+"an internal model (such as a 3-axis scatterplot with additional keys for color (hue/gradient),
+marker size, and marker shape … an internal tool we can interact with and click any given data,
+plot trends, sort by birthdate/any given demographic filter and see how the total spread looks for
+one or many people … we can later do a weekly print of that 3D scatterplot to use as the star
+mapping for the skybox of the app, once we get enough users."
+
+## 1. Findings that shape the plan
+
+- 288 registered keys; 155 continuous, 18 circular, 15 ordinal, 57 categorical, 4 boolean. The
+  psychological core is 97 measured keys.
+- One 3-D view carries 7 dimensions at once (x, y, z, hue, size, shape, opacity); time is an 8th as
+  trails. So the tool is built around choosing which 7 are on screen.
+- The profile store already answers per-key and per-module questions (`uprofile query`, `series`,
+  `export --as-of`). Missing: one wide table across modules, age at take, and a path from a point
+  to its answers (possible through the take id `<module>-<session id>`).
+- The store today holds test and synthetic subjects only.
+
+## 2. Phases and files
+
+*The phases as first planned. E2 and E3 were built in `tools/explorer` on the polar lines; E1 became
+`modules/polar/table.py`; E4's fitted projection became the page's "fit to these people" view (a view
+only, never the sky frame); E5's writer became `modules/polar/starmap.py` and the page's print button.
+The files named under `modules/explorer` were never made.*
+
+**E1. Wide table** (Sonnet)
+- [NEW] `modules/explorer/table.py`, `cli.py`, `__main__.py`, `tests/`: `python3 -m explorer table
+  --db … [--runner-db …] -o explorer.json`. One row per person per take date (the gather as of that
+  date) and one row per person now; one column per registry key; plus age at take, each key's own
+  `observed_at`, take ids, and (with `--runner-db`) the answers behind each take.
+- [NEW] `modules/explorer/columns.py`: column metadata read from `axes.json` (type, range,
+  direction, construct group, levels), so the page never repeats the registry.
+- [MODIFY] `.github/workflows/ci.yml`: the explorer tests.
+
+**E2. The explorer page** (Opus for the design, Sonnet for the build)
+- [NEW] `tools/explorer/index.html`, `explorer.js`, `explorer.css`: a static page, opened from disk
+  or served locally, that loads `explorer.json`. Plain WebGL, no libraries, like the renderer.
+  - Any key on any channel, picked from lists grouped by construct; the lists offer only keys whose
+    type fits the channel.
+  - The seven presets of `axes.md` as one-click starts; presets saved to a file.
+  - Filters and sorting on every `subject.*` field, birth date, age at take, and any key's range.
+  - One person or many; point = person now, or point = person at a take date with trails in date
+    order.
+  - Click a point: every key's value, date, take, confidence and clarity, and the answers behind
+    it.
+  - Rotate, zoom, pan; axis labels and legends for hue, size and shape; export the view as PNG and
+    the selection as CSV.
+- [NEW] `tools/explorer/tests/` headless check (loads a fixture, clicks, filters).
+
+**E3. Companion views** (Sonnet)
+- [MODIFY] `tools/explorer/*`: parallel coordinates for more than 7 keys at once; scatter matrix of
+  a chosen set; brushing shared with the 3-D view.
+
+**E4. Projection of the whole space** (Opus)
+- [NEW] `modules/explorer/project.py`: PCA of the psychological core to 3 axes with stored, fixed
+  loadings; encoding of ordinal and categorical keys; missing values. The page shows the loadings
+  of each axis. Meaningful only with many people; with few it is labelled as such by its own
+  numbers (n, variance explained).
+
+**E5. Weekly print to the skybox** (later; "once we get enough users")
+- [NEW] `modules/explorer/print.py`: freeze the projected cloud into a dated star file (direction,
+  magnitude, colour) on the fixed basis so stars keep their place week to week.
+- [MODIFY] `modules/visualizer/maps/skybox.json`, `renderer/renderer.js`: a `sky.population`
+  input drawn with or in place of the procedural star field.
+
+## 3. Decisions, as built (resolution E, 2026-12-13)
+
+Recorded as built under statement 14 (commit 3e158b4), without claiming the owner's approval. The
+first recommendation of each is kept in brackets.
+
+- **E-D1 Where it runs.** A static page on the owner's machine, reading a file the command line
+  writes (`python3 -m polar table` or `synth`). (First: the same; the alternative was an operator
+  page on the server, which needs sign-in and a host first.)
+- **E-D2 What a point is by default.** One person now: each point is a person at the export's date,
+  with the as-of slider and trails on request (trails are drawn for the people selected, and for
+  everyone shown when that box is ticked). (First: one person now, with a switch to
+  takes-with-trails.)
+- **E-D3 Presets.** The seven polar groups, group 1 "Meeting people" first, plus the PAS's own axes
+  as one extra view outside the frame. (First: the seven presets of `axes.md`, which the polar groups
+  replaced.)
+- **E-D4 Data until there are people.** A generated population (313 people, seed 786; every file and
+  person marked "generated") kept apart from the real store; the page bundles a compact sample of 12
+  generated people, made with seed 313. (First: a few hundred synthetic profiles.)
+- **E-D5 Star magnitude and colour for the print.** Brightness is the overall lean (magnitude =
+  lean) and colour comes from the MF line. (First: magnitude = `clarity.total`, colour =
+  `aacs.continuum`, which the print does not read; other readers still read them.)
+- **E-D6 Build order.** What is built (`modules/polar`, `tools/explorer`) is the explorer; the plan's
+  `modules/explorer` layout is retired; the print into real skies (E5) waits on P-20. (First: E1 and
+  E2 now; E3 and E4 after the owner has used E2; E5 with users.)

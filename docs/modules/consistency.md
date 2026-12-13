@@ -1,5 +1,30 @@
 # Consistency: overlapping questions across exams
 
+> **2026-12-12** (docs/VISION.md, fifteenth statement): every comparison of a check (magnitude, flag,
+> weight) is the key `consistency.comparisons`, no longer `extra.comparisons`; `combine` reads the key
+> and, for a result stored before, `extra.comparisons` (`check.comparisons_of`). `extra` keeps `skipped`
+> and `sources` (provenance) and `filled_responses` (the answers the scorers read; the RAADS-R scorer's
+> standalone CLI reads them from there).
+>
+> **2026-12-13** (docs/design/essence.md section 5, corrections C20 and TC3-12): `check.run` still returns
+> `filled_responses`, in memory, for the scorers. The exam runner no longer stores them. Each finished session's
+> result is kept in the profile as a session record (role `record`: comparisons, divergences, ask-once record,
+> the skipped overlaps). `readings.py` combines the records with `check.combine` (`readings.combined`) and works
+> out the counts and scores (`readings.work_out`). The pipeline still stores the combined take in the profile,
+> now without `filled_responses`. The exam runner's own copy of each
+> session's check (`exam_session.consistency`) has no `filled_responses` either; it is written at the finish
+> and read only for a session finished before the profile kept session records.
+>
+> **2026-12-13, group 1 of the build plan** (docs/design/essence.md): a new combined take stores only
+> `consistency.comparisons`, `consistency.divergences` and `consistency.asked_once` (values made where the
+> exams meet, which stay stored while the owner's question Q4 is open), with its observation and `extra`.
+> `consistency.count`, `consistency.unexplained` and every `consistency.score.*` are no longer stored: they are
+> worked out from the combined take when Da'at's vessel is opened (`readings.work_out`), equal to what was
+> stored. `consistency.severity` and `consistency.compared` are no longer stored and no longer read: nothing
+> reads them, and the opening drops them from older takes too. `check.run` still computes all of them in
+> memory (the trace on `check.run` and `python3 -m consistency check` show them). The session records are
+> unchanged and stay out of the profile snapshot.
+
 The subject answers several self-report instruments and routing forms. Some of their questions
 ask the same thing, or nearly the same thing, in different words, and sometimes in opposite
 directions. This module:
@@ -256,6 +281,11 @@ have an explicit, different period (for RAADS-R the period is the one in the ans
 | `consistency.compared` | Number of groups compared |
 | `consistency.score.total` | 0–1, or null when nothing was compared |
 | `consistency.score.<exam>` | 0–1 per exam that took part in a comparison |
+
+What the profile keeps of these since group 1 of the build plan (2026-12-13): the combined take the exam
+runner stores holds `consistency.divergences`, `consistency.asked_once` and `consistency.comparisons`. The
+counts and scores are worked out from them when the vessel is opened. `consistency.severity` and
+`consistency.compared` are not kept. The command's own output above is unchanged.
 
 `observation`: `instrument` "consistency", `instrument_version`, `observed_at`, `confidence`,
 `retake_count` 0, `rater` and `source` "computed", `items_answered`, `items_total`.

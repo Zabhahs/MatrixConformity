@@ -41,8 +41,8 @@ class Review(unittest.TestCase):
         self.assertNotIn("subject.gender_identity", snap["modules"]["subject"]["values"])
         fired = {a["id"]: a for g in res["groups"].values() for a in g}
         self.assertIn("men and women together", fired[SOIR_NORM]["text"])
-        norm = snap["modules"]["soir"]["extra"]["norm"]
-        self.assertEqual((norm["row"]["sex"], norm["row"]["group"]), ("pooled", "36-40"))
+        sv = snap["modules"]["soir"]["values"]  # the norm position is keys of the take (fifteenth statement)
+        self.assertEqual((sv["soir.norm.sex"], sv["soir.norm.group"]), ("pooled", "36-40"))
         # the self-harm flag is raised in the analysis, in words, with nothing added
         sh = fired["BL-SELF-HARM-MARKED"]
         self.assertIn("ending your life", sh["text"])
@@ -51,8 +51,12 @@ class Review(unittest.TestCase):
         # a Wechsler take in the session is the current PAS take, so the Digit Symbol reaches the rules
         self.assertIn("pas.digit_symbol", snap["modules"]["pas"]["values"])
         # thresholds set in the review (proposed) now evaluate on the scorers' ranges
-        for rid in ("BL-COORDINATE-HIGH", "BL-DSM-1-HIGH", "BL-FEATURE-4", "BL-STATE-TOP"):
+        for rid in ("BL-COORDINATE-HIGH", "BL-DSM-1-HIGH", "BL-FEATURE-4"):
             self.assertIn(rid, fired)
+        # the related states come from screeners this session did not give; the autistic overlap that filled
+        # them is raadsr.autistic_overlap since docs/VISION.md, seventeenth statement
+        self.assertNotIn("BL-STATE-TOP", fired)
+        self.assertIn("raadsr.autistic_overlap", snap["modules"]["raadsr"]["values"])
         # with an identity recorded before a SOI-R take, its row is that sex's (born 1990, aged 36 at the take:
         # 36-40); the norm position is the take's (extra.norm), so it moves forward with the next take
         self.call("PUT", "/api/me/demographics", {"sex_at_birth": "male", "gender_identity": "man"})
@@ -62,10 +66,13 @@ class Review(unittest.TestCase):
         fired_norm = {a["id"]: a for g in res["groups"].values() for a in g}
         self.assertIn("people of your sex and age group", fired_norm[SOIR_NORM]["text"])
         self.assertRegex(fired_norm[SOIR_NORM]["text"], r"(Behavior|Attitude|Desire) sits furthest from the group, (above|below)")
-        # the Jyotish positions are profile values, for the visualizer's metals and sky
+        # the Jyotish positions are profile values, for the visualizer's metals and sky; the mean Ketu is worked out
+        # from the mean Rahu when the vessel is opened (Build plan group 2), so the gather has it, the take does not
         jv = snap["modules"]["jyotish"]["values"]
-        for p in ("Mars", "Jupiter", "Saturn", "RahuMean", "KetuMean"):
+        for p in ("Mars", "Jupiter", "Saturn", "RahuMean"):
             self.assertIn("jyotish.positions." + p, jv)
+        self.assertNotIn("jyotish.positions.KetuMean", jv)
+        self.assertIn("jyotish.positions.KetuMean", outputs.gathered(snap).keys)
         for k in ("subject.birth.lon", "subject.birth.lat", "subject.birth.tz"):
             self.assertIn(k, snap["modules"]["subject"]["values"])
 

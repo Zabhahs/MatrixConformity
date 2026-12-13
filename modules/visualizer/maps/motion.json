@@ -98,7 +98,7 @@
     "borderline.features.5",
     "borderline.features.7",
     "borderline.features.8",
-    "borderline.feeds.pas.regression.value",
+    "pas.regression",
     "borderline.states.anxiety",
     "borderline.states.depressive",
     "borderline.states.dissociative",
@@ -109,10 +109,10 @@
     "form.hidden.<source>",
     "form.primary",
     "form.tracks",
-    "jyotish.extra.mahadashas",
-    "jyotish.extra.antardashas_in_current_md",
-    "jyotish.extra.pratyantardashas_in_current_ad",
-    "jyotish.extra.saturn_transits",
+    "jyotish.periods.mahadasha",
+    "jyotish.periods.antardasha",
+    "jyotish.periods.pratyantardasha",
+    "jyotish.saturn.transits",
     "jyotish.antardasha",
     "jyotish.dhaiya",
     "jyotish.mahadasha",
@@ -2610,7 +2610,7 @@
         "seam": "soft, wide, low strain",
         "pain_mult": 0.8,
         "reach_mod": 0,
-        "lexicon_binding": "solutio <- borderline.feeds.pas.regression.value high, Widening gyre high, qcae.emotion_contagion high",
+        "lexicon_binding": "solutio <- pas.regression high, Widening gyre high, qcae.emotion_contagion high",
         "status": "sourced"
       },
       "calcinatio": {
@@ -2984,7 +2984,7 @@
         "status": "undefined in module docs; assumed 0-1"
       },
       "reg": {
-        "formula": "borderline.feeds.pas.regression.value, else mean_d(prim_s_d * max(comp_d, mod_d))",
+        "formula": "pas.regression, else mean_d(prim_s_d * max(comp_d, mod_d))",
         "status": "feed declared, computation undefined (dimensions.md q18); fallback proposed"
       },
       "prim_s_d": {

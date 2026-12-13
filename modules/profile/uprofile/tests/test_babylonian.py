@@ -5,10 +5,10 @@ import copy
 import os
 import sys
 
-from uprofile import export
+from uprofile import export, registry
 from uprofile.ingest import detect
 
-from .helpers import FIX, MODULES, StoreCase, fixture, sample
+from .helpers import FIX, MODULES, StoreCase, fixture, opened, sample
 
 BODIES = ("Moon", "Sun", "Jupiter", "Venus", "Mercury", "Saturn", "Mars")
 
@@ -42,17 +42,37 @@ class Babylonian(StoreCase):
         self.assertEqual((o["instrument"], o["rater"], o["source"]), ("babylonian", "computed", "engine"))
         self.assertEqual((o["confidence"], o["items_answered"], o["items_total"]), (0.45, 2, 3))
         self.assertEqual(o["input_level"], "date_place")
+        self.assertEqual(o["readings_version"], "1")
+        # Build plan group 2: the take stores the sky's first readings; a reading its function works out equal from
+        # them (registry held "passage") is not stored and comes back when the vessel is opened
+        values = opened(snap, "babylonian", "2026-12-10")
+        held = registry.held()
         for k, v in doc["profile"].items():
-            self.assertEqual(b["values"][k], v, k)
-        for body in BODIES:  # every position is a value, also those the profile block leaves out
+            if k.startswith("babylonian.positions."):  # the stored position holds the profile's fields and more
+                self.assertEqual({f: b["values"][k][f] for f in v}, v, k)
+            else:
+                self.assertEqual(values[k], v, k)
+                if held[k] == "passage":
+                    self.assertNotIn(k, b["values"], k)
+                else:
+                    self.assertEqual(b["values"][k], v, k)
+        for body in BODIES:  # every position is a value, with its whole detail (docs/VISION.md, fifteenth statement)
             p = b["values"]["babylonian.positions." + body]
-            self.assertEqual(p["lon"], doc["positions"][body]["lon"], body)
-            self.assertEqual(set(p), {"lon", "sign", "akkadian", "deg", "retro", "sign_uncertain"}, body)
-        for k in ("profile", "observation", "name"):
-            self.assertNotIn(k, b["extra"])
-        for k in ("tradition", "zodiac", "window", "positions", "calendar", "eclipses", "frame", "omens"):
-            self.assertEqual(b["extra"][k], doc[k], k)
-        self.assertEqual(b["extra"]["positions"]["Moon"]["lon_range"], doc["positions"]["Moon"]["lon_range"])
+            self.assertEqual(p, {f: doc["positions"][body][f] for f in p}, body)
+            self.assertLessEqual({"lon", "sign", "akkadian", "deg", "retro", "sign_uncertain", "lat", "speed", "signs",
+                                  "lon_range"}, set(p) | {"akkadian"}, body)
+        self.assertEqual(b["values"]["babylonian.positions.Moon"]["lon_range"], doc["positions"]["Moon"]["lon_range"])
+        # every reading of the sky is a key; extra keeps provenance only
+        self.assertEqual(b["values"]["babylonian.eclipses"], doc["eclipses"])
+        self.assertEqual(b["values"]["babylonian.window"], doc["window"])
+        self.assertEqual(values["babylonian.frame.known"], doc["frame"]["frame_known"])
+        self.assertNotIn("babylonian.frame.known", b["values"])
+        self.assertEqual(b["values"]["babylonian.omens"], doc["profile"]["babylonian.omens"])  # held stored (X13)
+        self.assertEqual(b["values"]["babylonian.ayanamsa_deg"], doc["zodiac"]["ayanamsa_deg"])
+        for k in ("profile", "observation", "name", "positions", "eclipses", "frame", "omens", "window"):
+            self.assertNotIn(k, b["extra"], k)
+        self.assertEqual(b["extra"]["tradition"], "babylonian")
+        self.assertEqual(b["extra"]["zodiac"], {k: v for k, v in doc["zodiac"].items() if k != "ayanamsa_deg"})
 
     def test_confidence_by_input_level_without_an_observation(self):
         self.ingest(date_only(fixture("babylonian_engine_synthetic.json")), subject="D",
@@ -93,8 +113,10 @@ class Babylonian(StoreCase):
                     uncertainty_min=15)
         snap, report = export.export(self.conn, "A", "2026-12-10")
         self.assertEqual(report["schema_errors"], [])
-        self.assertEqual(snap["modules"]["babylonian"]["values"]["babylonian.sun_sign"], "Pabilsag")
-        self.assertEqual(snap["modules"]["jyotish"]["values"]["jyotish.lagna"], "Meena")
+        # worked out when the vessels are opened (Build plan group 2): the takes do not store them
+        self.assertNotIn("babylonian.sun_sign", snap["modules"]["babylonian"]["values"])
+        self.assertEqual(opened(snap, "babylonian", "2026-12-10")["babylonian.sun_sign"], "Pabilsag")
+        self.assertEqual(opened(snap, "jyotish", "2026-12-10")["jyotish.lagna"], "Meena")
         sys.path.insert(0, MODULES)
         try:
             from descent import descend

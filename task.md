@@ -85,9 +85,199 @@ moving forward through the stations. Each fix has a regression test that fails o
 - [x] 6. SOI-R norm position computed once, at the take (`soir.observe` → `extra.norm`, or `extra.norm_refused`); the gather carries it with the SOI-R `measure` (`descent/gather.py` `MEASURE_EXTRA`); the insights read it and no longer recompute row, age or z
 - [x] 10. One fidelity formula: `visualizer.resolver.resolve.gather()` runs the symbol binding and Da'at once; the resolver, the insights (`profile.Snapshot`) and the write-up (`writeup/source.py`) read the same `clarity.*`, gates and `symbol.active`; `insights.key_fidelity` reads `clarity.<module>`; `descent gather` makes the same gather by default; `borderline.flags.self_harm_positive` passes a closed gate (owner's decision of 2026-12-10)
 - [x] 12. Ranges, item counts and cut points read from the scorers: `qcae/scoring.py` (`ITEM_COUNT`, `score_range`), `raadsr/key.py` (`CUT`, `ITEMS_IN`, `score_range`), `soir/scoring.py` (`facet_range`); insights `RANGES`, thresholds (`value_from`), clarity tables (`resolve.scorer_tables`), `form.py` and `norm.py` no longer hold copies; one age helper (`soir.norms.age_at` → `consistency.check.age_on`); `form.grain_frequency` now doubles at the cut, as the scorer counts it
-- [x] 13. AACS: `tree.json` graph node, edges and design edge; `about_you` (`subject.*`) node at Keter; `audit.py` checks every station's namespaces are drawn; Da'at vessel (`fidelity.MODULES`, `clarity.json`, scene schema; importance weight 0 until the owner sets one); `forms.json` polarity text corrected; `docs/ARCHITECTURE.md`, `docs/modules/aacs.md`
+- [x] 13. AACS: `tree.json` graph node, edges and design edge; `about_you` (`subject.*`) node at Keter; `audit.py` checks every station's namespaces are drawn; Da'at vessel (`fidelity.MODULES`, `clarity.json`, scene schema; importance weight 0.04, set on 2026-12-12 on the owner's instruction, VISION statement 14); `forms.json` polarity text corrected; `docs/ARCHITECTURE.md`, `docs/modules/aacs.md`
 - [x] 3 (B's side). `insights.profile.window()` reads the gathered running period and the dates from `descent.asof.period_lists`, the gather's own lists
 - [x] 7 (B's side). SOI-R norms read only `subject.*` (`LEGACY_KEYS` removed); Da'at's Anima / Animus coverage reads `subject.sex_at_birth` and `subject.gender_identity`; `sample_full.json` carries a `subject` block
 - [x] Workflow graphic `docs/system-map.html`: About you (asked once) → answers store → exam definitions → scorers (AACS, PAI-BOR, SOI-R norm at the take) → profile (`subject.*`) → letters and Da'at once → relay → gather → resolver, insights, write-up → renderer; the fidelity box no longer drawn above the profile; headless check clean at 1280 and 390 px
 - [x] Docs: `docs/ARCHITECTURE.md`, `docs/modules/insights.md`, `soi-r.md`, `soir-scorer.md`, `writeup.md`, `raadsr-scorer.md`, `aacs.md`; a dated note in `docs/audit/tree-of-life.md`
-- [ ] Owner: the AACS importance weight in `clarity.total` (0 for now)
+- [x] Owner: the AACS importance weight in `clarity.total`: 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14)
+
+## No values outside the registry; Tiferet separated (owner's fifteenth to seventeenth and nineteenth statements)
+
+- [x] Every reading a scorer or engine kept in a take's `extra` is a registered key in its home module's namespace: `axes.json` (with `meaning` and `station` on the new rows), `profile.schema.json`, the module documents' Profile dimensions (the insights' key list), the insights `RANGES` and the resolver's key ranges (read from the defining module); 288 → 360 axes
+- [x] Jyotish and Babylonian: one `profile_keys` per engine; the ingest stores the readings as values and keeps provenance in `extra`; nothing in the gather is named `extra` (`jyotish.frame.*`, `jyotish.periods.*`, `jyotish.saturn.*`, `babylonian.calendar.*`, …); the as-of reader, insights timing, skybox, familiar and motion read the keys; the observer and the star seed read `subject.birth.*`
+- [x] SOI-R norm as `soir.norm.*` keys (`MEASURE_EXTRA` removed; the insights read the keys); QCAE PT-arousal stability written as a value; consistency comparisons as `consistency.comparisons`; AACS answers filed as response rows
+- [x] Station-correct readings (statement 16): `pas.contact_instability`, `pas.repression`, `pas.episodic`, `pas.regression`, `pas.stress` (Binah), `raadsr.autistic_overlap` (Gevurah), `qcae.contagion_vs_perspective` (Chesed), computed by their home modules (`*/signals.py`); Borderline reads the keys
+- [x] Copied feeds dropped: the 13 `borderline.feeds.*.value` keys; the feed switches kept as the run's record
+- [x] Tiferet (statement 17): Borderline's readings from its own answers only (`dsm.4` without the SOI-R blend; AMPD empathy and intimacy from their items only; plain deficits); the coordinate the one mixing point over the descending feeds (weights unchanged); SOI-R and Anima / Animus feeds removed (feeds, switches, tree edges and path feeds, audit expectations); `borderline.sexual_avoidance` and `borderline.states.autistic_overlap` out of the namespace; fidelity from Borderline's own items; re-scored only for PAS, QCAE, RAADS-R, Jyotish
+- [x] Reduced (statement 19), not stored: Borderline components and core deficits, Anima / Animus integration value and components, routing summaries and type ties, PAS NL working and deviations, RAADS-R cut flags, QCAE PT spread, SOI-R gap restatements and norm SDs, Jyotish MC altitude / azimuth, nonagesimal, dasha balance, Babylonian elongation, watch, Moon's star, day range, month flag
+- [x] Read-forward: `modules/descent/legacy.py` lifts an older take's `extra` to keys at read time and ignores the copied and moved keys; tests in descent, insights (SOI-R), consistency and profile
+- [x] Insight rules (proposed, words only, continuous strength): BL-CORE-EMOTION, BL-CORE-INTERPERSONAL, BL-CORE-IDENTITY, QCAE-PT-UNDER-AROUSAL, X-DESIRE-AHEAD-CLOSENESS, X-BEHAVIOR-AHEAD-IMPULSE, X-POLARITY-GAP-CLOSENESS, X-FIRST-STAGE-IDENTITY; SOIR-NORM-POSITION reads the keys
+- [x] Goldens through the repo's paths: descent `--write-golden`; the four scenes with `visualizer.resolver resolve`; samples brought to the current form (Borderline block, `subject.birth.*`)
+- [x] Docs: module documents, scorer documents, `ARCHITECTURE.md`, `system-map.html`, a dated note in `docs/audit/tree-of-life.md`
+- [ ] Owner: the derived values inside a module that remain (D in the report's table), for the reduction pass
+- [ ] `ui/prototype/js/data.js` not regenerated (prototype snapshot, stale before this change)
+
+## 2026-12-13 · the essence change (owner's nineteenth and twentieth statements; docs/design/essence.md, Build plan)
+
+- [x] The old build kept on `claude/pre-reduction-build` (9aea7ce) and extracted for the comparison
+- [x] The before-and-after comparison, built before any code change: `tools/compare/` (one command, `python3 tools/compare/compare.py`; checks 1 to 6 of section 10, each selectable; a fixed clock and fixed random ids; the allowed differences in `allowed.json`, snapshot ids and times only)
+- [x] It passes on the working tree as it stands, and fails on a throwaway altered copy (every check showed differences)
+- [ ] The observer sequence goes through the store, not the server: the server has no way for an observer to answer yet
+- [ ] After the full battery, `GET /api/me/scene` answers 500 in both builds (a KeyError in `visualizer/resolver/form.py` `merge_and_converge`); the comparison records the error and carries the scene end to end on a partial battery. Not fixed: it is not part of this change
+- [ ] Step 0a, step 0b, groups 1 to 6 (each proven with the comparison before its readings stop being stored)
+- [ ] Check 7 (only if the owner adds the purity test) and check 8 (cost, once after group 6)
+
+## 2026-12-13 · the essence change, step 0a first half (the passage and the reading functions)
+
+- [x] `modules/descent/passage.py`: `Essence`, `open_take`, `open_snapshot`, `resolve_pointer`. A module's readings are found through the registry's `passages` rows. What a module needs (side-block answers, earlier takes, every answer set, a dated re-read) is declared in its own `readings.py`, so the passage names no station
+- [x] `readings.py` with `HOME`, `VERSION` "1", `READINGS` and `work_out` in qcae, raadsr, soir, aacs, pas, anima_animus, borderline, consistency, jyotish, babylonian and intake (journal and intake). Each shares its scorer's code: one implementation
+- [x] RAADS-R through `key.py` and `signals.py`. Borderline through the scorer's own-answer parts; the scorer now imports `feeds.py` only inside the coordinate's run, so the readings never load it. Da'at through `check.combine` and `check.scores`. Jyotish through the as-of period readers (moved into `jyotish/readings.py`) and `frame()`. PAS by replaying its scorer
+- [x] `as_of_view` opens every kept take through `open_take`, keeps each take's own side block, and picks the current take among role `take` only. The as-of reader loop is gone from the gather
+- [x] One opening per descent: `resolve.gather()` and `resolve.resolve()` pass the view `daat_phase()` opened into `descend()`
+- [x] Registry: `held` on all 361 entries (from the audit's table); `passages` (172 rows; each row's station and channel worked out from `tree.json` by `registry.passage_of`); `consistency.score.paibor` named; `registry/items.json` generated by `python -m exams build`
+- [x] Tests: each `work_out` equals what its scorer stored for every `passage` key (unit takes; the full battery through the server with two answer patterns and with items skipped; PAS across sessions). Old takes keep their stored readings. `held` and `passages` agree with the audit's table
+- [x] The comparison passes (all six checks, no new allowed difference); every suite passes
+- [ ] Step 0a, second half: the chart takes' pointer to the birth observation; Da'at's session records in the profile, with the runner's copy no longer read; answers, answer sets and `extra` in the export and the ingest; the query tool through `open_snapshot`
+- [ ] `babylonian.omens` cannot be worked out from what a take keeps (the omen rules read heliacal events, the Moon's latitude speed and the watch). It stays stored until those are kept as essence
+
+## 2026-12-13 · the essence change, step 0a second half (records, pointer, export, query, prototype)
+
+- [x] Da'at's session records: each finished session's check is stored in the profile (role "record", `consistency-record-<session>`), with its comparisons, divergences and ask-once record and no copy of the answers. The finish combines the records (`consistency.readings.combined`, today's `check.combine`); an explanation appends a record of its session; the follow-up prompts read the session's latest record. The runner's copy is written as history and read only for a session finished before records were kept
+- [x] `consistency.readings.work_out` combines session records when the essence carries them, an old combined take first
+- [x] The combined consistency take and the runner's copy no longer keep `extra.filled_responses` (TC3-12)
+- [x] Chart takes record `birth_observation` (the subject.birth observation the engines ran on); `birth_subject` returns its id; `babylonian.frame.lat` and the Jyotish frame angles read the latitude through it when worked out
+- [x] Snapshot schema "2" and export format "matrixconformity-export/2": answers on every take, each earlier take's `extra`, answer sets; the export's `readings` block. The ingest reads them back; a version 1 snapshot reads in as before
+- [x] Query tool: `--current`, `--history`, `--population`, `--pivot` answer worked-out keys through `open_snapshot`, with `--as-of`
+- [x] Prototype: `build_data.py` builds `gathered` (the gather, earlier takes, readings block); `app.js` reads it, the stored takes as fallback
+- [x] Tests: Da'at's records through the app (stored, read without the runner's copy, combined across sessions, an old session from its copy); the birth pointer (unit and through the app); export format 2; answers and answer sets out and back in; records kept out of the snapshot; the query tool on an answers-only take; the prototype's data
+- [x] The comparison passes (all six checks; seven allowed differences marked "0a", all in the export); every suite passes
+- [ ] `runner.earlier_answers` stays: the Borderline, PAI-BOR and perspective-under-arousal answers it carries over are not in the profile until step 0b. Remove it in 0b, reading the carry-over from the profile
+- [ ] The chart takes' side blocks still keep the birth input the engines ran on (Jyotish `lat`, `lon`, `birth_local`, `birth_utc`; Babylonian `birth`). Dropping that copy changes the export, which section 10 does not list; it goes with group 2
+- [ ] `ui/prototype/js/data.js` not regenerated: `build_data.py` would also bring in every change since f5665c1 (the insights' output and the samples). Run `python3 -B ui/prototype/build_data.py` when that refresh is wanted
+- [ ] Session records are not in the snapshot or the export yet: group 1 (when the combined take stops being stored) puts them where the gather can read them
+- [ ] A module that has answer sets and no take or key observation gets no block in the snapshot (nothing writes such sets before step 0b)
+- [x] The scene answering 500 after the full battery (item above) was fixed by 83d51b6
+
+## 2026-12-13 · the essence change, step 0b (every observation stores its answers)
+
+- [x] PAS: its answers as answer rows on its takes (PASQ and PASQB on the PASQ take, the Wechsler scores on the Wechsler take, `pasqc` and `pasqbs` on the session's last take); supplements without a PAS take on an answer set (`pas-<session>-set`, with the poles they were worded from), beside the key observations as before
+- [x] Anima / Animus: routing and self form (`anima_animus`, `type_modes`); the scorer's output carries its answers and each observer's on an answer set (`rater` observer), which the ingest links to the take
+- [x] Borderline: the 40 item answers under their own items (not the definitions' `profile_key`), PAI-BOR's 24 as given
+- [x] RAADS-R: the 80 answers as answer rows on new takes; old takes are read from `extra.items`
+- [x] Perspective under arousal without a QCAE take: an answer set (`qcae-<session>-set`)
+- [x] Answers given once ("About you" into the Anima / Animus routing; the RAADS-R cover's gender and age; merged items) stored as pointers, resolved at the opening (TC3-11)
+- [x] A group carried over from an earlier session is named on the take (`carried_over`, with the observation it came from) and read from there at the opening; `unanswered` records the carry-over items a session left unanswered
+- [x] The carry-over is read from the profile; the runner's copy only for a session finished before step 0b
+- [x] Guards: AACS asks the reading function (5 of 6); `clear_chart` tests values or answers
+- [x] Every take the pipeline stores records `readings_version`; a take that records it gets back its None readings too
+- [x] PAS replay: key observations are never removed (one a take covered shows again under a later take that lacks its key); an earlier take is replayed to the end of its own session and gives its own entry
+- [x] Jyotish: running periods worked out on the take's own as-of date are chosen as the engine chose them (a period ending that day still runs); other dates as before
+- [x] Tests: a stripped profile (every `passage` key out of every take and key observation, RAADS-R's side-block copy out) opens to exactly the stored values, through the app, for the full battery with "About you", partial and other answers, QCAE retakes, AACS 5 of 6, the PAS sequences, Borderline carry-over and re-score, perspective under arousal from an answer set, observers, explanations, as-of dates and an export read back; carry-over from the profile and from the runner's copy; the filing; the engine's own date on every boundary
+- [x] The comparison passes (all six checks; three allowed differences marked "0b", all in the export); every suite passes
+- [ ] `runner.earlier_answers` stays, now with the profile read first: a store written before step 0b keeps those answers only in the runner (section 6 forbids copying them into the profile)
+- [ ] RAADS-R items derived through an ask-once overlap from another exam (only with consistency decisions that make them ask-once) get no answer row: a pointer would give the other exam's answer, not the mapped RAADS-R option. They are read from `extra.items`, which stays on new takes for now
+- [ ] QCAE still keeps a carried-over perspective-under-arousal group in its side block (dropping it changes the export); the opening reads the group from the observation `carried_over` names
+- [ ] A carried-over group that came from a session finished before step 0b has no observation to name (`from` null); its readings are exact only while stored
+- [ ] Chart takes do not record `readings_version` yet
+- [ ] `babylonian.omens` still cannot be worked out (step 0a)
+
+## 2026-12-13 · the essence change, fixes after two reviews of steps 0a and 0b
+
+- [x] The ingest takes in the new export of a profile whose old export it already holds: an earlier take stored from its values alone is kept as stored ("unchanged"), not refused (test: `test_new_export_read_into_a_store_that_holds_the_old_export`)
+- [x] An explanation no longer writes the runner's copy of the check; it goes into the profile as a session record (tests: `DaatSessionRecords`)
+- [x] The comparison's format rules set aside only "matrixconformity-export/1" to "/2" and schema_version "1" to "2" (new rule kind `changed`, with a test in `tools/compare/test_jsondiff.py`)
+- [x] Every 0a and 0b entry of `tools/compare/allowed.json` says it is not allowed by section 10's list; the two carry-over entries say they are a builder's departure (see the open points below)
+- [x] `tools/compare/README.md`: `--after` must be a whole tree, `docs/` included (scorers read `docs/audit/decisions-council/rulings.json`)
+- [x] The registry keeps no copy of a station: the `passages` rows and the axes work theirs out from `tree.json`. Moving a module changes `tree.json`; then `python -m exams build` remakes `registry/items.json` (its chart pointers name a path). Test: a module moved in a copy of the tree moves every axis; the test reads Malkhut's inlet from `ruling.malkhut_inlet`
+- [x] `babylonian.omens`: its passages row says `not_made`, so group 2 does not stop storing it; the tests read the mark instead of naming the key
+- [x] The PAS compensation rows name `modules/exams/defs/pasqb.json` in `made_from` (the replay files PASQB answers by its order codes and show_if)
+- [x] `registry/items.json` points the RAADS-R cover's age and gender where the pipeline points (test in `EssenceIsEnough`); `server.md` says the cover's own fields stay in the side block as a copy
+- [x] The Jyotish engine picks its running periods and Saturn's phase by the passage's rule, so the two cannot disagree (test: an as-of with a time of day; the 90-run old/new comparison gave no difference at midnight dates)
+- [x] Borderline's readings read the scorer's settings again when the parameters or rulings file change (test: `borderline/tests/test_readings.py`)
+- [x] Documents corrected: CHANGELOG (the old build is ee50738), consistency.md (where the combined take and the runner's copy are kept), profile.md (no station copy; "a hand edit is replaced at the next build"), server.md (the cover)
+- [x] The comparison passes against ee50738 (all six checks, 27 tasks, 599 outputs, 0 with differences; 12 allowed entries); every suite passes, the server's included (185 tests)
+- [x] Decided by delegation (X10 of `docs/OPEN-ITEMS.md`): section 10's list of allowed differences gains the export changes section 9 plans (format 2, schema_version 2, the `readings` block, answers and answer sets, earlier takes' side blocks, the birth pointer, `filled_responses` removed, `readings_version`). Undo: "export stays format 1"
+- [x] Decided by delegation (X11): `carried_over` and `unanswered` stay as built; the carry-over rule runs once, at the finish. Section 5, rule 4 says so now. Undo: "run the carry-over rule at every opening"
+- [x] Decided by delegation (X12): `runner.earlier_answers` and the runner's copy of the check are read only for sessions finished before steps 0a and 0b; old data stays as written (section 6). The Build plan says so now. Undo: "copy old sessions into the profile"
+- [x] Decided by delegation (X13): `babylonian.omens` is held "stored" (section 1.4's test: the engine makes it from more than is stored). Group 2 marks it in the registry. Undo: "keep the omen inputs and work the omens out" (done with group 2)
+- [ ] New takes keep two copies until group 3: RAADS-R's 80 answers as rows and in `extra.items`; QCAE's carried-over perspective-under-arousal rows in its side block. Group 3 drops both, with the export difference added to `allowed.json`
+- [ ] New chart takes keep the birth input in their side blocks beside `birth_observation` (Jyotish `lat`, `lon`, `birth_local`, `birth_utc`; Babylonian `birth`); the readings fall back to it. Group 2 was to stop writing it; it still writes it, because dropping the copy changes the export and no ruling names that change (X10's list does not). Waiting for the owner (group 2 section below)
+- [ ] PAS `work_out` reads the PASQB definitions at open time (named in `made_from` now). Pure would need the take to record its shown items or order codes
+- [ ] Borderline's readings use the rulings file as it is now, not the version a take was scored under (TC3-18). Recording the rulings' identity on the take is left for group 6
+- [ ] Tree records for the later step: the gather contract has no step for opening each take; "NO EXTRA" is no longer exact (side-block answers and `extra.lat` / `extra.birth.lat` enter); no edge for Da'at's session records written to and read from the profile, nor for the carry-over read from the profile; the about_you → raadsr edge (the cover's gender now points first to the Anima / Animus take)
+- [x] CHANGELOG "Versions now", row 31, still says 360 axes; the working copy has 361 (row 31 says 361 since the merge of polar-finish, with the rest of the table checked against the merged tree)
+
+## 2026-12-13 · the Babylonian reading moves to Hod (fourth tree council)
+
+Decided by delegation (statement 21; `docs/audit/tree-council-4/resolution.md`, "The changes to make").
+Undo on the owner's word "Babylonian back to Chokhmah": reverse each item below (see CHANGELOG).
+
+- [x] `tree.json`: T1 to T13 (station, graph node, design edge on Qof, the two birth edges off the paths, He's feed, Chet's and Qof's descent notes, assigned lists, placements, decision 4's amendment with no item 8, finding 2's evidence, input route `babylonian` [4, 20])
+- [x] Registry `axes.json`: R1 (module row: Hod, "22 10") and R3 (the three station occupants). R2 and R4 had no target: no axis and no `passages` row keeps a station or passage any more (both are worked out from `tree.json`)
+- [x] `registry/items.json` made again by `python3 -m exams build`: the Babylonian chart pointer's `via` now says it reaches Hod off the paths, with decision 4's proposed label (path 4, Bet, then path 20, Ayin). `modules/exams/build.py` writes that when no channel joins the two stations
+- [x] `clarity.json`: C1 to C4 (`row_stand_in` gains `journal`; three basis texts)
+- [x] Comments: D1 (`fidelity.py`), D2 (`gather.py`), D3 (the prototype's Hod label)
+- [x] Tests and golden files: `test_descent.py` (route (22, 10) and station "hod" in 4 assertions; the class docstring; `test_relayed_with_its_route_and_extra` renamed `test_gathered_with_its_route_and_extra`, and the docstring of `test_complements_a_jyotish_reading` says both namespaces are gathered, not relayed); `gathered_routes.json` rewritten (the 48 Babylonian keys of `sample_full`, station and route); the four scenes rebuilt (`sample_full` with `--armillary`)
+- [x] Documents G1 to G15; G16 and G17 left as they are
+- [x] After verification: `tree.json` finding 10 ("Feeds off the paths") gains `amended_by` and `amendment` with the audit's count, 48 off-path edges, 21 tracked (C4-6); `essence.md` section 1.4 opens the birth pointer into Hod's vessel for the Babylonian reading; a dated note under item 4 of the resolution's "What a person will see differently" (131 explain entries change in each Babylonian-only scene, 114 of them stamp only); the `fidelity.py` comment rewrapped; the CHANGELOG block names the prototype's Hod label and the comment edits. These are text only and are not on the old build's commit
+- [ ] The write-up check in suite lists: `python3 -m writeup.cli check` runs nothing (`modules/writeup/cli.py` has no `__main__` guard); `python3 -m writeup check` is the one that checks (72 templates, 0 problems). Older than this move
+- [x] Every suite passes; the audit prints 48 off-path edges (21 in tracked documents) and `babylonian | hod | 22 10 | Qof Tav`
+- [x] The four samples, before and after: only the differences the resolution lists ("What a person will see differently"); `clarity.total`, every value, every insight text and the write-up unchanged
+- [x] The same move is on the old build: commit 747e637 on branch `claude/pre-reduction-build` (ee50738 is the build before the move), and the comparison now runs against 747e637. It passes: all six checks, 599 outputs, 0 with differences; `tools/compare/allowed.json` is not changed (12 entries)
+- [ ] Group 6's builder: M2 (`server/examrunner/pipeline.py` `score_borderline`) must open `["jyotish", "pas", "qcae", "raadsr", "borderline"]`, without `babylonian`, which now sits at Hod below Tiferet (C4-10; `essence.md` section 2.2 and the Build plan say so)
+- [ ] When owner-delegation T9 (decision 4's labels) is applied: label the two Babylonian birth edges Bet then Ayin [4, 20], like the intake's. When T24 (the `journal` row renamed `hod`) is applied: `row_stand_in` becomes `{"jyotish": ["babylonian"], "hod": ["babylonian"]}` (C4-2)
+
+## 2026-12-13 · polar lines and explorer, finished
+
+- [x] FACE's poles renamed (P-24); made_at of the 15 cross-sphere lines is the Yesod gather (T1), the 6 name their home module and channel (X4); lines-3
+- [x] SOI-R form carried per answer and per take, read by the scorer and the page (X2, the polar side)
+- [x] Star-map print records lines and views versions, refuses a previous print of the same week, and says the turn is put to the owner (P-18t)
+- [x] Explorer: controls do nothing before a file is open; narrow windows (below 900 px) keep the scene; PAS poles by name
+- [x] Compact bundled sample (12 people, seed 313) committed; browser tests write the full 313 into a temporary folder; no test skips for a missing sample
+- [x] OPEN test vector holds the exact figures (sd 0.799, band 0.5537, confidence 0.4463); rule.json kept rule-1 (rule-2 is the owner's choice)
+- [x] Scorer and page: with an as-of time, a row with no time is left out
+- [x] Generator: prior diagnoses answered by about 3 in 5 who took RAADS-R, from its own stream; no other answer moved
+- [x] synth and starmap -o create a missing folder; the sample's first line no longer names a JSON file beside it
+- [x] polar-axes.md, polar.md, polar-spec.json and implementation_plan.md: their parts of T1, T5, T6, T7, T10, X2, X3, X4 and E, and of P-01 to P-26 where those name these files
+- [x] For the owner: the sample at 12 people (1.21 MB) or 9 (0.98 MB): settled by the owner's words, 12 (P-49 of `docs/OPEN-ITEMS.md`; statement 24: "1.2 is fine. I dont care.")
+- [ ] For the owner: rule-1 or rule-2 after the OPEN correction
+- [ ] POOL at the Yesod gather (T1), the six lines in their home modules (X4), real people's gathered positions (T7): later
+- [ ] Outside this area: docs/design/polar-scripts (fmap.py, build_spec.py), polar-key-review.md, essence.md, PRD.md, axes.md, export.py (X2)
+
+## 2026-12-13 · the essence change, group 1
+
+Group 1 of `docs/design/essence.md`'s build plan: Da'at and Hod (consistency, journal, chat intake), with T11 of
+`docs/OPEN-ITEMS.md` (decided by delegation: the journal entries are Hod's essence). Undo for T11: "ratify TC3-5".
+
+- [x] Proven before the scorer stopped: the 9 consistency readings a session makes are equal through the server (direct and stripped; `proof_stats`: count, unexplained, score.total, qcae, raadsr, soir, pasq, anima_animus, paibor, no difference, nothing lost); `consistency.score.jyotish` and `.aacs`, which no session makes today, and the two spans, by unit tests
+- [x] The combined consistency take stores only `consistency.comparisons`, `divergences` and `asked_once` (Q4 keeps them stored); count, unexplained and the 9 scores are worked out on opening; severity and compared are not stored
+- [x] `descent/passage.py`: `DROP_REMOVED` = consistency, journal, intake; `stored_part` reads the `passage` and `removed` sets from the registry and drops a reading only when the home function gives it back equal; `as_stored` gives a done group's whole numbers as the store reads them back
+- [x] T11: `intake stats --journal --entries`; the journal take keeps its entries as answer rows and no count; `journal.entries_count`, `journal.words`, `journal.span_days` worked out from them (`intake/readings.py` `journal_counts`, the one implementation, used by the CLI too); 13 journal counts removed; registry held 103 / 174 / 84, 174 passages rows; `registry/items.json` entry rows (9)
+- [x] The chat intake no longer stores `intake.span_days`
+- [x] Golden file `gathered_routes.json` made again with `--write-golden`: no change (`sample_full` holds no removed key of group 1)
+- [x] Readers: none of the group's values was computed by a reader outside its home module; the prototype already reads the gathered value; the server test of Da'at's scores reads the opened view
+- [x] Comparison against 747e637 passes (all six checks, 599 outputs, 0 with differences) with 5 entries marked "group 1" in `tools/compare/allowed.json`; every suite passes
+- [x] Da'at's session records do not reach the gather. The build plan says the combined take stops being stored and the gather combines the records; that would change the export's and the gather's consistency block and its earlier takes, which section 10 does not list, and Q4 keeps Da'at's comparisons stored meanwhile. For the owner: keep the combined take (as built), or put the records in the snapshot and stop storing it (an export change to allow first). Decided by delegation (X15 of `docs/OPEN-ITEMS.md`): the combined take stays stored, as built, until the owner answers Q4. Undo: "stop storing the combined take"
+- [x] An earlier combined take's counts and scores are no longer in the export (only the current ones are, in the `readings` block); they are worked out again when the export is read back. This is not on section 10's list: its entry in `tools/compare/allowed.json` says so and is kept meanwhile, so the comparison shows every other difference. For the owner: allow it (section 10 names it), or the `readings` block lists earlier takes' readings too, and the entry goes. Decided by delegation (X14): allowed; section 10's list names it and its entry in `allowed.json` cites X14. Undo: "the export lists earlier takes' readings"
+- [x] T11 for the chat intake: its five counts stay stored. The manifest the store reads carries counts and chunk files, not the messages; filing the messages as entries needs an export that carries them. For the owner: add such an export, or the chat counts stay the essence until then. Decided by delegation (X16): the chat counts stay its stored answers until an export exists that carries the messages
+- [ ] T11 for the journal, the default path: `intake stats --journal` without `--entries` (the default) still feeds the profile, and the take then stores `journal.entries_count`, `words` and `span_days` as their only source. For the owner: whether `--entries` becomes the default for a document meant for the profile. Decided by delegation (X16): `--entries` becomes the default for a journal document meant for the profile; a later build step does it. Undo: "journal entries stay opt-in"
+- [x] Journal and chat takes stored by the ingest record `readings_version` (after the verifiers)
+- [x] After the verifiers: `as_stored` acts only on a take that records `readings_version`, through one shared decoding (uprofile/registry.py `number_as_read`); a reading filled into an older take comes back as before (310.0 stays a float)
+- [x] After the verifiers: the comparison can see a reading function that drifts (`passage.disagreements`, the `kept` outputs; tried by changing `consistency.readings.work_out` to give one more count: the comparison failed on the `kept` outputs) and Hod's writing (scenario `journal_and_chat`, and a journal and a chat take in `old_store`; tried by giving `span_days_dates` one day more and `journal_counts` one more word: the comparison failed)
+- [x] After the verifiers: allowed entries for the 13 journal counts T11 removed (gather, opened takes, export, naming T11) and for the journal's and the chat intake's readings moving to the export's `readings` block
+- [x] After the verifiers: essence.md figures since T11 (2.3, 3.1, the group 1 row and key list), section 10's wording, 4.1 on a removed key read in an old take; derived-keys.md rows for `journal.first`, `last`, `span_days`
+- [x] After the verifiers: the server's Battery check compares Da'at's readings with the combined consistency the finish itself made
+- [x] After the verifiers: the comparison against 747e637 passes (all six checks, 28 tasks, 678 outputs, 0 with differences) with 22 entries in `tools/compare/allowed.json`, 10 of them marked "group 1"
+- [x] Old journal takes now open with 3 counts (`journal.entries_count`, `words`, `span_days`, as stored) instead of 19; the other 16 are held "removed" (section 6 and T11). Nothing stored changes. For the owner to know (recorded for the owner under X16 of `docs/OPEN-ITEMS.md`)
+
+## 2026-12-13 · the essence change, group 2
+
+Group 2 of `docs/design/essence.md`'s build plan: the chart engines (`jyotish` at Chokhmah, `babylonian` at Hod), with
+X13 and T16 of `docs/OPEN-ITEMS.md` (decided by delegation). Undo for X13: "keep the omen inputs and work the omens
+out"; for T16: "mark the six worked out".
+
+- [x] Proven before the ingest stopped storing them: the 23 readings the functions make are equal through the server (direct and stripped; `proof_stats`: each 3 direct and 7 stripped equal, none differing or lost); the descent unit tests open every engine chart (3 Jyotish charts; 3 Babylonian charts at each of the 3 input levels) and get every reading back equal; the comparison passed before the change
+- [x] A new chart take records `readings_version` and stores no reading its function gives back equal (`passage.stored_part`, called by the profile store's chart ingest; `DROP_REMOVED` gains `jyotish` and `babylonian`, which have no removed key)
+- [x] The ingest follows the chart take's pointer to the birth observation in the store, so the frame angles and `babylonian.frame.lat` are checked as the opening will make them
+- [ ] A chart take that points to the birth observation still keeps the birth input in its side block (engines' `BIRTH_INPUT` name the fields). Section 9 plans to drop the copy (C3), but that changes the export, and neither section 10's list nor X10's names it. Waiting for the owner: allow it under section 9 (then the ingest filters `BIRTH_INPUT` out of `extra` when the take has a pointer, and one allowed entry names the ruling), or keep the copy. Meanwhile the copy stays and the export is unchanged
+- [x] X13: `babylonian.omens` held "stored", its `passages` row (the one marked `not_made`) removed; registry held 104 / 173 / 84, 173 passages rows; `derived_keys_table.json`, essence.md 1.1, 1.3, 1.4, 2.3, 4.1, 4.2 and Appendix A, derived-keys.md follow
+- [x] T16: the six birth keys kept stored as Keter's givens; derived-keys.md ("Where possible is doubtful" and the six table rows) and essence.md (1.3, "Left to the owner") say so. No code change: they were already held "stored"
+- [x] Readers: the sky map's rule 51 reads the Babylonian Moon's waxing from the gather; it no longer works it out itself. The familiar's `babylonian_unit` (resolver/familiar.py, map `familiar`) takes the unit's sign from the gathered `babylonian.moon_sign` or `sun_sign`; it reads the sign from the longitude only when the gather has none, and it keeps the uncertain-range handling (`lon_range`, the first sign of the range), which no reading holds. The insights' Babylonian eclipse picks already read the gathered `babylonian.eclipse.kind` and look up only that eclipse's details (type, day, time, visibility) in the stored list, which no reading holds; the insights' period windows already read the gathered running periods and take the dates from `jyotish.readings.period_lists`; the Jyotish sky's own waxing (rule 23) is not a registry key. No other reader in groups.json's list for group 2 was found computing a group 2 value itself
+- [x] `python3 -m uprofile series` answers a worked-out key as `query --history` does
+- [x] The Borderline feeds read the store's snapshot at a finish: `passage.as_scored` gives a done group's new take its readings for the take's own date, so the coordinate's record does not move (until M2, group 6)
+- [x] Golden file `gathered_routes.json` made again with `--write-golden`: no change (the chart engines hold no removed key); `python3 -m exams build` wrote nothing
+- [ ] Comparison against 747e637, with 3 entries marked "group 2" in `tools/compare/allowed.json` (25 in all) and two new scenarios, `babylonian_place` and `birth_entered_again`: 30 tasks, 723 outputs, 1 with differences: `birth_entered_again/end/export` (the 26 readings of its three earlier chart takes, 52 paths), which is the open point below. Every other output is equal or allowed. Every suite passes (server: 186 tests, 3 skipped)
+- [ ] Earlier chart takes' readings leave the export and move nowhere. After a birth correction the earlier Jyotish take's 7 readings and each earlier Babylonian take's 9 or 10 readings are no longer among that take's values in the export's `profile` and `profile_loose`, and the `readings` block lists only the current gather's readings (section 9). They are worked out again, equal, when the export is read back (scenario `birth_entered_again`, its `readback_*` outputs against the old build's). Section 10 does not list this; X14 allowed it for Da'at's earlier takes only. For the owner: allow it as X14 did (then one `removed` entry per chart module for its readings held "passage" under `history/*/values`, each key named, naming the ruling), or have the export list earlier takes' readings. Meanwhile the store keeps the essence only and the comparison shows the difference. The same ruling settles the six dated readings below
+- [ ] `babylonian.frame.lat` is read at each opening from Keter's latitude through the take's pointer. TC4-9 (as corrected by C4-6) lists that delivery to Hod as off the paths until decision 4 is applied; decision 4 is decided by delegation (T9, "to apply": Bet 4 then Ayin 20, as for the journal). Whoever applies T9 labels it; not part of group 2
+- [ ] The six dated Jyotish readings (`jyotish.mahadasha`, `antardasha`, `pratyantardasha`, `sade_sati_phase`, `dhaiya`, `pratyantardasha_window`) are worked out, equal, but new takes still store them (registry `kept_stored`). Not stored, the take's-date value would leave the export and move nowhere: the export lists the take's stored values, and its `readings` block gives the value on the export's date (comparison, `e2e`: "Jupiter" on 2026-12-01 among the take's values, "Saturn" on 2026-12-13 in the readings block). Section 10 does not list that difference. For the owner: allow it, as X14 allowed the same kind for Da'at's earlier takes, and the marks go; or keep them stored

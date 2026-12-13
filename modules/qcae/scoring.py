@@ -166,6 +166,9 @@ def _now():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+from . import signals  # noqa: E402  (signals reads RANGES from this module)
+
+
 @mclog.traced("qcae.score")
 def score(responses, previous=None, observed_at=None, source=None, observation_id=None):
     """Score a responses object and return a module entry in the format of
@@ -212,23 +215,19 @@ def score(responses, previous=None, observed_at=None, source=None, observation_i
         "split_definition": "frac(cognitive) - frac(affective), each (score - min) / (max - min); "
                             "sign direction proposed (TODO.md: qcae.split sign direction)",
     }
+    # Proposed readings are profile keys like the others (docs/VISION.md, fifteenth statement); extra keeps
+    # only how they were made.
     proposed = {}
     if isinstance(responses.get("ptarousal"), dict):
         pa = _block_answers(responses["ptarousal"], set(PTAROUSAL_KEYED), "ptarousal")
         extra["ptarousal_responses"] = {str(n): pa[n] for n in sorted(pa)}
         pr = score_ptarousal(pa)
         if pr is not None:
-            proposed["ptarousal"] = pr
-    if "qcae.perspective_taking" in values:
-        takes = [h["values"].get("qcae.perspective_taking") for h in history] + [values["qcae.perspective_taking"]]
-        s = pt_spread(takes)
-        if s is not None:
-            proposed[PT_SPREAD_KEY] = {
-                "status": "proposed",
-                "value": s,
-                "takes": sum(1 for t in takes if t is not None),
-                "definition": "(max - min) of qcae.perspective_taking across takes / 30",
-            }
+            values[PTAROUSAL_KEY] = pr[PTAROUSAL_KEY]
+            proposed["ptarousal"] = {k: pr[k] for k in ("status", "basis", "items_answered", "items_total")}
+    # The spread of perspective taking across takes (pt_spread) is made from this module's own earlier values;
+    # it is not stored (docs/VISION.md, nineteenth statement): a reader computes it from the history.
+    values.update(signals.readings(values))
     if proposed:
         extra["proposed"] = proposed
 

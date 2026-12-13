@@ -103,7 +103,7 @@ keys are sorted, and `resolved_at` is left out.
 | `gl.js` | WebGL2 helpers |
 | `embed.js` | `mountSoul(canvas, sceneOrUrl, opts)` |
 | `index.html` | The demo |
-| `scenes/` | The four samples, resolved (`python -m visualizer.resolver resolve --profile visualizer/samples/<s>.json -o visualizer/renderer/scenes/<s>.scene.json --validate`) |
+| `scenes/` | The four samples, resolved (`python -m visualizer.resolver resolve --profile visualizer/samples/<s>.json -o visualizer/renderer/scenes/<s>.scene.json --validate`; for `sample_full`, add `--armillary visualizer/astrofait/sphere.sample.json`, or its scene loses the armillary) |
 | `headless_check.cjs` | The headless check |
 | `screens/` | Its screenshots |
 

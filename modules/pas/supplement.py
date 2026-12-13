@@ -224,6 +224,9 @@ def apply(entry, inp, prior=None):
         counts[0] += r["answered"]; counts[1] += r["total"]
         for d, m in r["modification"].items():
             k = "pas.%s.modification" % d
+            # the 0-1 level the band is read from: a reading of the pasqc answers, so a key (fifteenth statement)
+            new["pas.%s.modification_score" % d] = m.pop("m")
+            key_meta["pas.%s.modification_score" % d] = _key_meta(inp, "pasqc", m["answered"], m["total"])
             if wechsler_current:
                 r.setdefault("held_back", {})[d] = "a Wechsler take is current and reads modification itself"
                 continue
@@ -247,6 +250,11 @@ def apply(entry, inp, prior=None):
             k = "pas.%s.compensation_state" % d
             new[k] = s["state"]
             key_meta[k] = _key_meta(inp, "pasqbs", s["answered"], s["total"])
+        # awareness and defended tension (0-1) are readings of the pasqbs answers, placed or not (fifteenth statement)
+        for d, s in list(r["state"].items()) + list((r.get("unplaced") or {}).items()):
+            for f in ("awareness", "defended_tension"):
+                new["pas.%s.%s" % (d, f)] = s.pop(f)
+                key_meta["pas.%s.%s" % (d, f)] = _key_meta(inp, "pasqbs", s["answered"], s["total"])
 
     final = dict(after, **new)
     formula = None

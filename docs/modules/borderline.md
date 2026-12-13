@@ -216,9 +216,19 @@ the value used (the source module's value, the fixed value, or none), under
 
 `borderline.coordinate`, `borderline.dsm.1` … `borderline.dsm.9`, `borderline.dsm.count`,
 `borderline.ampd.*`, `borderline.icd11.*`, `borderline.cptsd.*`, `borderline.bollas.*`, `borderline.features.*`,
-`borderline.paibor.total` and `borderline.paibor.<subscale>` (raw sums), `borderline.states.*`, `borderline.sexual_avoidance`, `borderline.feeds.<feed ID>.state`, `borderline.feeds.<feed ID>.value`,
+`borderline.paibor.total` and `borderline.paibor.<subscale>` (raw sums), `borderline.states.*`, `borderline.feeds.<feed ID>.state`,
 `borderline.flags.self_harm_positive` (true when `dcs.5a` or `dcs.5b` is answered at or above the
-threshold; raised in the analysis phase, owner decision 2026-12-10; docs/modules/borderline-scorer.md section 7)
+threshold; raised in the analysis phase, owner decision 2026-12-10; docs/modules/borderline-scorer.md section 7),
+`borderline.pid5bf.detachment` and `borderline.pid5bf.psychoticism` (the two PID-5-BF domains the AMPD keys do
+not hold), `borderline.msi_bpd.count` and `borderline.msi_bpd.criteria`, `borderline.itq.ptsd_met` and
+`borderline.itq.cptsd_met` (keys since 2026-12-12; before, the take's `extra`; docs/VISION.md, fifteenth statement)
+
+Changed on the owner's sixteenth and seventeenth statements (2026-12-12): the feed values
+(`borderline.feeds.<feed ID>.value`) are no longer copied into this namespace; the SOI-R and Anima / Animus
+feeds are removed (they rise to Tiferet from below); the keys borderline.sexual_avoidance and
+borderline.states.autistic_overlap left the namespace (the RAADS-R one is `raadsr.autistic_overlap`; the
+SOI-R one is not stored); `borderline.dsm.4` is what the person answered (no SOI-R blend); AMPD empathy and
+intimacy come from their own items only. The coordinate is the one mixing point.
 
 ## Decisions council rulings (proposed)
 

@@ -1,26 +1,45 @@
-"""The declared cross-module feeds of docs/modules/borderline.md section 7.
+"""The feeds that descend to Tiferet (docs/modules/borderline.md section 7; docs/VISION.md, seventeenth
+statement): PAS (Binah, path Yod), RAADS-R (Gevurah, Nun), QCAE (Chesed, Lamed) and Jyotish (Chokhmah,
+Chet). SOI-R (Netzach) and Anima / Animus (Yesod) lie below Tiferet and are not feeds: what they say
+beside Borderline is said after the gather, by the insights.
 
-Each feed reads its source module's profile keys. Per scoring run a feed is `on` (the source
-value), `fixed` (a stated value) or `off` (not applied). The value is recorded in the source's
-own units; signals (0-1) are derived from it here. Signal rules are proposed
-(data/params.json "feeds").
+Each feed reads its source module's keys. Per scoring run a feed is `on` (the source value), `fixed` (a
+stated value) or `off` (not applied). Feeds enter the coordinate only: no Borderline reading from its own
+questions is altered by them. The signals (0-1) are the source modules' own keys (pas.stress, ...).
 """
 
 FEED_IDS = (
     "pas.contact", "pas.compensation", "pas.digit_symbol", "pas.regression",
-    "soir.behavior", "soir.desire_behavior_gap",
     "raadsr.social_relatedness", "raadsr.sensory_motor",
     "qcae.contagion_vs_perspective",
-    "anima_animus.projection", "anima_animus.stage",
     "jyotish.dasha", "jyotish.sade_sati",
 )
+# Feeds of the earlier declaration that rise to Tiferet from below; removed (seventeenth statement). A stored
+# take that still carries their switches loads; the switches are ignored at read.
+REMOVED = ("soir.behavior", "soir.desire_behavior_gap", "anima_animus.projection", "anima_animus.stage")
 
-# Feeds recorded on every observation but not applied to any score: the module documents
-# name what they inform (projection, stage, timing windows) without a score to blend into.
-RECORDED_ONLY = ("anima_animus.projection", "anima_animus.stage", "jyotish.dasha", "jyotish.sade_sati")
+# Feeds recorded on every observation but not applied to any score: timing windows, with no 0-1 reading.
+RECORDED_ONLY = ("jyotish.dasha", "jyotish.sade_sati")
 
 STATES = ("on", "fixed", "off")
 DIMS = ("ei", "rf", "au")
+
+from pas import signals as pas_signals  # noqa: E402  (each signal is its home module's reading)
+from qcae import signals as qcae_signals  # noqa: E402
+from raadsr import signals as raadsr_signals  # noqa: E402
+
+# Signal -> (home key, the feeds it is made from). With every one of its feeds on, the signal is the home
+# module's key, read from the profile like any other consumer reads it; with a feed fixed, the home module's
+# function is applied to the stated value (docs/VISION.md, sixteenth statement).
+HOME = {
+    "pas_contact_instability": ("pas.contact_instability", ("pas.contact",)),
+    "pas_repression": ("pas.repression", ("pas.compensation",)),
+    "pas_episodic": ("pas.episodic", ("pas.digit_symbol",)),
+    "pas_regression": ("pas.regression", ("pas.regression",)),
+    "pas_stress": ("pas.stress", ("pas.contact", "pas.compensation", "pas.digit_symbol", "pas.regression")),
+    "autistic_overlap": ("raadsr.autistic_overlap", ("raadsr.social_relatedness", "raadsr.sensory_motor")),
+    "qcae_signature": ("qcae.contagion_vs_perspective", ("qcae.contagion_vs_perspective",)),
+}
 
 
 class FeedError(ValueError):
@@ -51,56 +70,21 @@ def _pick(vals, mapping):
 
 
 def source_value(feed_id, vals, params):
-    """The feed's value from its source module, in source units, or None."""
+    """The feed's value from its source module, in source units, or None. Used for the run's record and
+    for a fixed feed's arithmetic; nothing of it is stored under borderline.* (docs/VISION.md, sixteenth
+    statement: "drop copied feeds")."""
     if feed_id == "pas.contact":
-        v = _pick(vals, {d: "pas.%s.modification" % d for d in DIMS})
-        if "pas.contact_stability" in vals:
-            v = dict(v or {}, contact_stability=vals["pas.contact_stability"])
-        return v
+        return pas_signals.contact_value(vals)
     if feed_id == "pas.compensation":
-        v = _pick(vals, {d: "pas.%s.compensation" % d for d in DIMS})
-        st = _pick(vals, {d: "pas.%s.compensation_state" % d for d in DIMS})
-        if v is not None and st:
-            v["state"] = st
-        if v is not None:
-            prim = _pick(vals, {d: "pas.%s.primitive" % d for d in DIMS})
-            if prim:
-                v["primitive"] = prim
-        return v
+        return pas_signals.compensation_value(vals)
     if feed_id == "pas.digit_symbol":
         return vals.get("pas.digit_symbol")
     if feed_id == "pas.regression":
-        ps, ls = params["feeds"]["primitive_strength"], params["feeds"]["level_strength"]
-        parts = []
-        for d in DIMS:
-            p, m = vals.get("pas.%s.primitive" % d), vals.get("pas.%s.modification" % d)
-            if p in ps and m in ls:
-                parts.append(ps[p] * (1.0 - ls[m]))
-        return round(sum(parts) / len(parts), 4) if parts else None
-    if feed_id == "soir.behavior":
-        return vals.get("soir.behavior")
-    if feed_id == "soir.desire_behavior_gap":
-        b, d = vals.get("soir.behavior"), vals.get("soir.desire")
-        return round(b - d, 4) if isinstance(b, (int, float)) and isinstance(d, (int, float)) else None
+        return pas_signals.regression_value(vals)
     if feed_id in ("raadsr.social_relatedness", "raadsr.sensory_motor"):
         return vals.get(feed_id)
     if feed_id == "qcae.contagion_vs_perspective":
-        v = _pick(vals, {"emotion_contagion": "qcae.emotion_contagion",
-                         "perspective_taking": "qcae.perspective_taking"})
-        if "qcae.perspective_taking_stability" in vals:
-            v = dict(v or {}, perspective_taking_stability=vals["qcae.perspective_taking_stability"])
-        return v
-    if feed_id == "anima_animus.projection":
-        return _pick(vals, {"operative": "anima_animus.figure.operative",
-                            "anima.face": "anima_animus.anima.face",
-                            "animus.face": "anima_animus.animus.face"})
-    if feed_id == "anima_animus.stage":
-        out = {}
-        for fig in ("anima", "animus"):
-            st = [vals.get("anima_animus.%s.stage.%d" % (fig, i)) for i in range(1, 5)]
-            if any(x is not None for x in st):
-                out[fig] = st
-        return out or None
+        return qcae_signals.feed_value(vals)
     if feed_id == "jyotish.dasha":
         return _pick(vals, {k: "jyotish." + k for k in ("mahadasha", "antardasha", "pratyantardasha")})
     if feed_id == "jyotish.sade_sati":
@@ -142,95 +126,35 @@ def _mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
-def _clamp(x):
-    return max(0.0, min(1.0, x))
+def _num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
 
 
-def soir_span(obs, params):
-    """(low, high) of the SOI-R facet scale from the SOI-R observation, else the default."""
-    scale = dict(params["feeds"]["soir_default_scale"])
-    if obs:
-        scale.update({k: obs[k] for k in ("aggregation", "form") if k in obs})
-    top = 9 if scale["form"] == "9-point" else 5
-    if scale["aggregation"] == "sum":
-        return 3.0, 3.0 * top, scale
-    return 1.0, float(top), scale
-
-
-def _cut_scaled(x, cut, mx):
-    """0.5 at the published cut point, linear on each side."""
-    if x is None:
-        return None
-    if x < cut:
-        return _clamp(0.5 * x / cut)
-    return _clamp(0.5 + 0.5 * (x - cut) / (mx - cut))
-
-
-def signals(feeds, obs, params):
-    """Return {signal name: 0-1 or None} from the feed values (state on or fixed)."""
-    fp = params["feeds"]
-    ps, ls, cs = fp["primitive_strength"], fp["level_strength"], fp["compensation_state"]
+def computed(feeds, obs):
+    """{signal name: 0-1 or None}: the home modules' functions applied to the feed values (on or fixed),
+    unrounded. Used where a signal cannot be read as its home key (a feed fixed, or a take stored before
+    the home module wrote the key)."""
     val = {fid: (f["value"] if f["state"] != "off" else None) for fid, f in feeds.items()}
     s = {}
+    p = pas_signals.from_feed_values(val["pas.contact"], val["pas.compensation"], val["pas.digit_symbol"],
+                                     val["pas.regression"])
+    for k in ("contact_instability", "repression", "episodic", "regression", "stress"):
+        if p[k] is not None or k == "stress" or (k == "contact_instability" and isinstance(val["pas.contact"], dict)) \
+                or (k == "repression" and isinstance(val["pas.compensation"], dict)):
+            s["pas_" + k] = p[k]
+    s["autistic_overlap"] = raadsr_signals.autistic_overlap(val["raadsr.social_relatedness"], val["raadsr.sensory_motor"])
+    if isinstance(val["qcae.contagion_vs_perspective"], dict):
+        s["qcae_signature"] = qcae_signals.contagion_vs_perspective(val["qcae.contagion_vs_perspective"])
+    return s
 
-    v = val["pas.contact"]
-    if isinstance(v, dict):
-        if isinstance(v.get("contact_stability"), (int, float)):
-            s["pas_contact_instability"] = _clamp(1.0 - v["contact_stability"])
-        else:
-            s["pas_contact_instability"] = _mean([ls.get(v.get(d)) for d in DIMS])
-    v = val["pas.compensation"]
-    if isinstance(v, dict):
-        st, prim = v.get("state") or {}, v.get("primitive") or {}
-        parts = []
-        for d in DIMS:
-            if st.get(d) in cs:
-                parts.append(cs[st[d]])
-            elif v.get(d) in ls and prim.get(d) in ps:
-                parts.append(ps[prim[d]] * ls[v[d]])
-        s["pas_repression"] = _mean(parts)
-    v = val["pas.digit_symbol"]
-    if isinstance(v, str):
-        s["pas_episodic"] = fp["digit_symbol_episodic"].get(v)
-    v = val["pas.regression"]
-    if isinstance(v, (int, float)):
-        s["pas_regression"] = _clamp(float(v))
-    pas = [s.get(k) for k in ("pas_contact_instability", "pas_repression", "pas_episodic", "pas_regression")]
-    s["pas_stress"] = _mean(pas)
 
-    lo, hi, scale = soir_span(obs.get("soir"), params)
-    b, g = val["soir.behavior"], val["soir.desire_behavior_gap"]
-    s["soir_scale"] = scale
-    if isinstance(b, (int, float)):
-        s["soir_behavior"] = _clamp((b - lo) / (hi - lo))
-    if isinstance(g, (int, float)):
-        gn = max(-1.0, min(1.0, g / (hi - lo)))
-        s["soir_gap"] = gn
-        s["soir_gap_abs"] = abs(gn)
-        s["soir_sex_area"] = max(0.0, gn)
-        s["sexual_avoidance"] = max(0.0, -gn)
-    elif "soir_behavior" in s:
-        s["soir_sex_area"] = s["soir_behavior"]
-
-    r = fp["raadsr"]
-    sr = _cut_scaled(val["raadsr.social_relatedness"] if isinstance(val["raadsr.social_relatedness"], (int, float)) else None,
-                     r["social_relatedness"]["cut"], r["social_relatedness"]["max"])
-    sm = _cut_scaled(val["raadsr.sensory_motor"] if isinstance(val["raadsr.sensory_motor"], (int, float)) else None,
-                     r["sensory_motor"]["cut"], r["sensory_motor"]["max"])
-    s["autistic_overlap"] = _mean([sr, sm])
-
-    v = val["qcae.contagion_vs_perspective"]
-    if isinstance(v, dict):
-        q = fp["qcae"]
-        ec = v.get("emotion_contagion")
-        ecf = _clamp((ec - q["emotion_contagion"][0]) / (q["emotion_contagion"][1] - q["emotion_contagion"][0])) \
-            if isinstance(ec, (int, float)) else None
-        if isinstance(v.get("perspective_taking_stability"), (int, float)):
-            ptw = _clamp(1.0 - v["perspective_taking_stability"])
-        elif isinstance(v.get("perspective_taking"), (int, float)):
-            pt = v["perspective_taking"]
-            ptw = 1.0 - _clamp((pt - q["perspective_taking"][0]) / (q["perspective_taking"][1] - q["perspective_taking"][0]))
-        else:
-            ptw = None
-        s["qcae_signature"] = _mean([ecf, ptw])
+def signals(feeds, obs, params, vals=None):
+    """Return {signal name: 0-1 or None}. A signal whose feeds are all on is its home module's key in the
+    profile (vals); otherwise (a fixed feed, or no key in an older take) the home module's function on the
+    feed values."""
+    vals = vals or {}
+    s = computed(feeds, obs)
+    for name, (key, fids) in HOME.items():
+        if all(feeds[f]["state"] == "on" for f in fids) and _num(vals.get(key)):
+            s[name] = vals[key]
     return {k: (round(x, 4) if isinstance(x, float) else x) for k, x in s.items()}

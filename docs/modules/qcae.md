@@ -115,6 +115,20 @@ MatrixConformity also stores a derived `qcae.split`. It is the gap between the c
 affective scores, each first expressed as a fraction of its own range. This is a project
 addition; it is not part of the published instrument.
 
+Two more keys of the QCAE take (2026-12-12; docs/VISION.md, fifteenth and sixteenth statements: no
+tested value outside the registry, and each reading in its home module's namespace):
+
+- `qcae.perspective_taking_stability` (0–1, proposed): how well perspective taking holds when the
+  person is stirred up, from the six PT-arousal items of the draft `borderline_pas` exam. It was kept
+  in the take's `extra.proposed` until then.
+- `qcae.contagion_vs_perspective` (0–1, proposed, `modules/qcae/signals.py`): the mean of emotion
+  contagion on its range and perspective-taking weakness. It was the Borderline feed signal
+  `qcae_signature`; Borderline's coordinate now reads it from here.
+
+The spread of perspective taking across takes is not stored (nineteenth statement: a value made from
+the module's own values that nothing reads); the function pt_spread in modules/qcae/scoring.py computes it
+on request.
+
 ## Decisions council rulings (proposed)
 
 `docs/audit/decisions-council/resolution.md` §6 and `rulings.json` `keys.qcae`; proposed until the owner ratifies them.

@@ -118,9 +118,9 @@ class Inputs:
         put("episodic", {"l+": 1.0, "h+": 1.0, "l": 0.35, "h": 0.35, "m": 0.0}.get(ds), "pas.digit_symbol")
         put("vigour", {"l+": 0.0, "l": 0.25, "m": 0.5, "h": 0.75, "h+": 1.0}.get(ds), "pas.digit_symbol")
         put("ds_high", {"h+": 1.0, "h": 0.5}.get(ds, 0.0 if ds else None), "pas.digit_symbol")
-        reg = g("borderline.feeds.pas.regression.value")
+        reg = g("pas.regression")  # PAS's own reading at Binah (docs/VISION.md, sixteenth statement)
         if reg is not None:
-            put("reg", reg, "borderline.feeds.pas.regression.value")
+            put("reg", reg, "pas.regression")
         else:
             xs = [prim_s[d] * max(v["comp_" + d] or 0, v["mod_" + d] or 0) for d in prim_s if prim_s[d] is not None]
             put("reg", mean(xs), "pas.ei.primitive", "pas.ei.compensation", "pas.ei.modification")
@@ -369,20 +369,20 @@ def run(ctx, emotion=None):
     asof = jy.as_of(ctx)
     gravity, grule, gin = 0.0, 46, []
     ph, dh = ctx.gv("jyotish.sade_sati_phase"), ctx.gv("jyotish.dhaiya")
-    segs = ctx.gv("jyotish.extra.saturn_transits")
+    segs = ctx.gv("jyotish.saturn.transits")
     seg = jy.segment(segs, asof) if isinstance(segs, list) else None
     env = math.sin(math.pi * jy.progress(seg, asof)) if seg else 1.0
     if ph and ph != "none" and ph in t["timeline"]["sade_sati"]:
         row = t["timeline"]["sade_sati"][ph]
-        gravity, grule, gin = row["gravity"] * env, 69, ["jyotish.sade_sati_phase", "jyotish.extra.saturn_transits"]
+        gravity, grule, gin = row["gravity"] * env, 69, ["jyotish.sade_sati_phase", "jyotish.saturn.transits"]
         s("motion.track_direction", row.get("track_bias", 0), rule=69, inputs=["jyotish.sade_sati_phase"])
     elif dh and dh != "none" and dh in t["timeline"]["dhaiya"]:
         gravity, grule, gin = t["timeline"]["dhaiya"][dh]["gravity"] * env, 70, ["jyotish.dhaiya"]
     s("motion.gravity", round(gravity, 4), rule=grule, inputs=gin)
     pb = 0.0
     if asof:
-        for key, days, rule in (("jyotish.extra.antardashas_in_current_md", 14, 71),
-                                ("jyotish.extra.pratyantardashas_in_current_ad", 3, 72)):
+        for key, days, rule in (("jyotish.periods.antardasha", 14, 71),
+                                ("jyotish.periods.pratyantardasha", 3, 72)):
             rows = ctx.gv(key)
             if isinstance(rows, list):
                 for r in rows:
@@ -390,7 +390,7 @@ def run(ctx, emotion=None):
                         d = jy.to_date(edge)
                         if d and abs((d - asof).days) <= days:
                             pb = max(pb, 1 - abs((d - asof).days) / float(days))
-    s("motion.period_boundary", round(pb, 4), rule=71, inputs=["jyotish.extra.antardashas_in_current_md"])
+    s("motion.period_boundary", round(pb, 4), rule=71, inputs=["jyotish.periods.antardasha"])
     timeline_emerge = 0.5 * gravity + era.get("timeline_emerge", 0.0)
     s("motion.timeline_emerge", round(timeline_emerge, 4), rule=66, inputs=gin + (["jyotish.mahadasha"] if md else []))
     # drivers (rules 47-51)

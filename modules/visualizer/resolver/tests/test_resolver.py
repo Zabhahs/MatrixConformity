@@ -77,13 +77,13 @@ class Samples(unittest.TestCase):
 
     def test_clarity_case_1(self):
         c = self.jy["clarity"]
-        self.assertAlmostEqual(c["total"], 0.089, places=3)
+        self.assertAlmostEqual(c["total"], 0.085, places=3)
         self.assertAlmostEqual(c["jyotish"], 0.638, places=3)
-        self.assertAlmostEqual(c["daat"], 0.070, places=3)
+        self.assertAlmostEqual(c["daat"], 0.067, places=3)
         self.assertEqual(c["emergence_name"], "membrane")
-        doc = {"crown": 0.079, "head_right": 0.437, "head_left": 0.028, "face": 0.059, "throat": 0.073,
+        doc = {"crown": 0.078, "head_right": 0.437, "head_left": 0.028, "face": 0.058, "throat": 0.071,
                "chest": 0.046, "back": 0.028, "right_arm": 0.028, "left_arm": 0.028, "belly": 0.028, "loins": 0.028,
-               "right_leg": 0.079, "left_leg": 0.079, "tail": 0.048, "feet": 0.121, "envelope": 0.059}
+               "right_leg": 0.079, "left_leg": 0.079, "tail": 0.048, "feet": 0.120, "envelope": 0.058}
         for z, v in doc.items():
             self.assertAlmostEqual(c["zone"][z], v, delta=0.0015, msg=z)
 
@@ -101,9 +101,11 @@ class Samples(unittest.TestCase):
         """docs/visualizer/clarity-and-scene.md 2.9 case 3, amended values (cross-checks counted once): the
         full sample without its Babylonian reading."""
         c = self.case3["clarity"]
-        self.assertAlmostEqual(c["total"], 0.755, delta=0.0015)
+        self.assertAlmostEqual(c["total"], 0.725, delta=0.0015)
         for m, v in (("jyotish", 0.847), ("pas", 0.761), ("qcae", 0.795), ("raadsr", 0.840), ("soir", 0.813),
-                     ("anima_animus", 0.772), ("journal", 0.662), ("borderline", 0.553)):
+                     # Borderline: the formula every instrument uses since docs/VISION.md, seventeenth statement
+                     # (was C x mean source fidelity x Q = 0.553)
+                     ("anima_animus", 0.772), ("journal", 0.662), ("borderline", 0.545)):
             self.assertAlmostEqual(c[m], v, delta=0.0015, msg=m)
         self.assertEqual(c["emergence_name"], "figure")
         for z in ZONES:
@@ -112,20 +114,20 @@ class Samples(unittest.TestCase):
     def test_full_sample_with_its_babylonian_reading(self):
         """sample_full carries a full Babylonian reading beside Jyotish (the real engine run, confidence
         0.55): the two complement each other (tables.shared_weight), Jyotish keeps the higher fidelity and
-        draws the sky, and the total rises from case 3's 0.755 to 0.765."""
+        draws the sky, and the total rises from case 3's 0.725 to 0.735."""
         c, c3 = self.full["clarity"], self.case3["clarity"]
         self.assertAlmostEqual(c["babylonian"], 0.488, delta=0.0015)
         self.assertAlmostEqual(c["jyotish"], c3["jyotish"], places=6)
         chart = 1 - (1 - c["jyotish"]) * (1 - c["babylonian"])
-        self.assertAlmostEqual(c["total"] - c3["total"], 0.14 * (chart - c["jyotish"]), places=5)
-        self.assertAlmostEqual(c["total"], 0.765, delta=0.0015)
+        self.assertAlmostEqual(c["total"] - c3["total"], 0.134 * (chart - c["jyotish"]), places=5)
+        self.assertAlmostEqual(c["total"], 0.735, delta=0.0015)
         self.assertEqual(c["emergence_name"], "figure")
         self.assertEqual(self.full["sky"]["tradition"], "jyotish")
         self.assertEqual(self.full["sky"]["mode"], "chart")
         f = self.full["familiar"]
         self.assertEqual((f["tier"], f["species"], f["tradition"]), ("yoni", "tiger", "jyotish"))
-        self.assertAlmostEqual(f["clarity"], 0.873, delta=0.001)
-        self.assertAlmostEqual(f["visibility"], 0.911, delta=0.002)
+        self.assertAlmostEqual(f["clarity"], 0.863, delta=0.001)
+        self.assertAlmostEqual(f["visibility"], 0.904, delta=0.002)
 
     def test_six_stages(self):
         rows = load(os.path.join(MODULES, "visualizer", "maps", "clarity.json"))["tables"]["emergence_stages"]
@@ -167,8 +169,8 @@ class Samples(unittest.TestCase):
                          {"kind": "seventh", "nakshatra": "Chitra", "pada": 1, "sign": "Kanya"})
         self.assertAlmostEqual(f["unit"]["lon"], 174.4883, places=3)
         # clarity, resolution, visibility as in docs/visualizer/familiar.md (amended values, cross-checks counted once)
-        self.assertAlmostEqual(f["clarity"], 0.870, delta=0.001)
-        self.assertAlmostEqual(f["visibility"], 0.909, delta=0.002)
+        self.assertAlmostEqual(f["clarity"], 0.859, delta=0.001)
+        self.assertAlmostEqual(f["visibility"], 0.901, delta=0.002)
 
     def test_familiar_jyotish_only(self):
         f = self.jy["familiar"]
@@ -205,6 +207,24 @@ class Samples(unittest.TestCase):
         self.assertEqual(inp["key"], "jyotish.lagna")
         self.assertTrue(inp["route"])
         self.assertTrue(inp["letters"])
+
+
+class MergeEquivalents(unittest.TestCase):
+    """A symbol that loses a merge to one equivalent must not be read again for its next equivalent.
+    Before the fix this raised KeyError, so the scene of every full-battery profile answered 500."""
+
+    def test_symbol_merged_away_is_not_read_again(self):
+        from visualizer.resolver.form import Forms
+        f = Forms.__new__(Forms)
+        f.lex = {"a": {"relations": [{"type": "equivalent_to", "target": "b"},
+                                     {"type": "equivalent_to", "target": "c"}]}}
+        c = {k: {"id": k, "kind": "figure", "score": s, "base_score": s, "keys": {key}}
+             for k, s, key in (("a", 1.0, "k.a"), ("b", 2.0, "k.b"), ("c", 3.0, "k.c"))}
+        out = f.merge_and_converge(c)
+        self.assertEqual(sorted(out), ["b", "c"])
+        self.assertEqual(out["b"]["merged"], ["a"])
+        self.assertEqual(out["b"]["keys"], {"k.a", "k.b"})
+        self.assertAlmostEqual(out["b"]["score"], 2.25)
 
 
 class Determinism(unittest.TestCase):
@@ -387,10 +407,12 @@ class RealSkyAndArmillary(unittest.TestCase):
         want = next(r["figure_exposure_day"] for r in rows.values() if r["index"] == k)
         self.assertAlmostEqual(sc["style"]["figure_exposure"], want)
 
-    def test_observer_from_the_engine_place(self):
+    def test_observer_from_the_birth_record(self):
+        """subject.birth.* is the one store of the birth place; the engine's copy of its input is provenance
+        and does not pass the gather (docs/VISION.md, fifteenth statement)."""
         self.assertEqual(self.full["sky"]["observer"], SEATTLE)
         keys = [i["key"] for i in self.full["explain"]["sky.observer"]["inputs"]]
-        self.assertEqual(keys, ["jyotish.extra.lat", "jyotish.extra.lon", "jyotish.extra.birth_local"])
+        self.assertEqual(keys, ["subject.birth.lat", "subject.birth.lon", "subject.birth.tz"])
 
     def test_observer_from_subject_birth(self):
         sc = resolve(with_birth(sample("sample_full.json"), -33.87, 151.21, "Australia/Sydney"), validate=True)
@@ -406,9 +428,9 @@ class RealSkyAndArmillary(unittest.TestCase):
 
     def test_observer_unknown(self):
         snap = copy.deepcopy(sample("sample_full.json"))
-        for k in ("lat", "lon", "birth_local"):
-            snap["modules"]["jyotish"]["extra"].pop(k)
-        sc = resolve(snap, validate=True)
+        for k in ("lat", "lon", "tz"):
+            snap["modules"]["subject"]["values"].pop("subject.birth." + k)
+        sc = resolve(snap, validate=True)  # the Jyotish engine's own place (its extra) is not read
         self.assertIsNone(sc["sky"]["observer"])
 
     def test_armillary_null_unless_given(self):
@@ -627,7 +649,7 @@ class Babylonian(unittest.TestCase):
         fj, fb = both["jyotish"], both["babylonian"]
         self.assertAlmostEqual(jo["jyotish"], fj, places=6)
         chart = 1 - (1 - fj) * (1 - fb)
-        self.assertAlmostEqual(both["total"] - jo["total"], 0.14 * (chart - fj), places=5)
+        self.assertAlmostEqual(both["total"] - jo["total"], 0.134 * (chart - fj), places=5)
         self.assertGreater(both["total"], jo["total"])
 
     def test_higher_fidelity_leads(self):
@@ -755,6 +777,18 @@ class FromScorerFixtures(unittest.TestCase):
         self.assertIsNone(f["fantastic_form"])
         self.assertEqual(f["symbol"], "fish")
 
+    def test_babylonian_unit_reads_the_gathered_sign(self):
+        """The familiar takes the unit's sign from the gathered reading (babylonian.moon_sign, worked out at Hod;
+        essence.md Build plan group 2: readers that computed a reading read the gathered value), not from the
+        longitude again. An old take that stored a sign the longitude does not give shows which one is read."""
+        bab = sample("sample_babylonian_place.json")
+        self.assertEqual(bab["modules"]["babylonian"]["values"]["babylonian.positions.Moon"]["sign"], "GreatOne")
+        bab["modules"]["babylonian"]["values"]["babylonian.moon_sign"] = "Stars"  # stored: the gather keeps it
+        f = resolve(with_babylonian(self.snapshot(["anima_animus"], jyotish=False), bab))["familiar"]
+        creatures = load(os.path.join(MODULES, "visualizer", "maps", "familiar.json"))["tables"]["babylonian"]
+        self.assertEqual((f["unit"]["kind"], f["unit"]["sign"]), ("babylonian_moon", "Stars"))
+        self.assertEqual(f["species"], creatures["Stars"]["creature"])
+
     def test_babylonian_tier_tradition(self):
         snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=False))
         self.assertEqual(resolve(snap)["familiar"]["tradition"], "babylonian")
@@ -795,8 +829,17 @@ class DataChain(unittest.TestCase):
         self.assertTrue(sc["clarity"]["gate"]["aacs"])
         self.assertGreater(sc["clarity"]["aacs"], 0)
         self.assertEqual(set(sc["clarity"]["components"]["aacs"]), {"coverage", "retakes", "consistency", "confidence"})
-        # weight 0 until the owner sets one: adding the vessel moves no other clarity
-        self.assertEqual(sc["clarity"]["total"], resolve(sample("sample_full.json"))["clarity"]["total"])
+        # weight 0.04: the vessel counts in the total
+        base = resolve(sample("sample_full.json"))["clarity"]["total"]
+        self.assertAlmostEqual(sc["clarity"]["total"], base + 0.04 * sc["clarity"]["aacs"], places=5)
+
+    def test_importance_weights_sum_to_one_and_aacs_counts(self):
+        from visualizer.resolver import fidelity
+        from visualizer.resolver.resolve import load_maps
+        w = load_maps()[0]["clarity"]["tables"]["importance_weights"]
+        self.assertEqual(set(w), set(fidelity.MODULES) - {"babylonian"})
+        self.assertAlmostEqual(sum(w.values()), 1.0, places=9)
+        self.assertEqual(w["aacs"], 0.04)
 
     def test_module_lists_agree(self):
         from visualizer.resolver import fidelity

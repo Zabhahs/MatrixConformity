@@ -1,0 +1,2350 @@
+{
+ "version": "2",
+ "changes": [
+  {
+   "version": "1",
+   "date": "2026-12-12",
+   "change": "First register: the four numbers the owner named (12, 13, 313, 786) and the other numbers of Sufi and Shia number-lore whose meaning could be stated with a source."
+  },
+  {
+   "version": "2",
+   "date": "2026-12-13",
+   "change": "After a checker's review: the al-Buni recitation of 786 lowered to common, and the Syrian healer and the Myanmar use added; 12 gains the Bektashi twelve and the Mawlid of 12 Rabi al-Awwal; 13 gains the i'tikaf of Rajab and the first Fatimiyya; Ahad (13) and Wahid (19) now say plainly that they are sums only; 5 gains the Twelver five with wilaya and Sahih Muslim 2424; 21 raised to attested with the nights of Qadr (19, 21, 23); al-Hujwiri's hierarchy of saints added (3, 4, 7, 40, 300, 4000); the Naqshbandi principles added to 11; new entries 17, 23 and 53 (Ahmad); the Badr figures under 313 named."
+  }
+ ],
+ "about": "Register of numbers in Sufi and Shia number-lore and their meanings (docs/VISION.md, twentieth statement). Reading copy: docs/symbols/numbers.md. Abjad sums are recomputed by modules/symbols/tests/test_abjad.py.",
+ "abjad": {
+  "order": "ابجد هوز حطي كلمن سعفص قرشت ثخذ ضظغ",
+  "eastern": [
+   [
+    "ا",
+    1
+   ],
+   [
+    "ب",
+    2
+   ],
+   [
+    "ج",
+    3
+   ],
+   [
+    "د",
+    4
+   ],
+   [
+    "ه",
+    5
+   ],
+   [
+    "و",
+    6
+   ],
+   [
+    "ز",
+    7
+   ],
+   [
+    "ح",
+    8
+   ],
+   [
+    "ط",
+    9
+   ],
+   [
+    "ي",
+    10
+   ],
+   [
+    "ك",
+    20
+   ],
+   [
+    "ل",
+    30
+   ],
+   [
+    "م",
+    40
+   ],
+   [
+    "ن",
+    50
+   ],
+   [
+    "س",
+    60
+   ],
+   [
+    "ع",
+    70
+   ],
+   [
+    "ف",
+    80
+   ],
+   [
+    "ص",
+    90
+   ],
+   [
+    "ق",
+    100
+   ],
+   [
+    "ر",
+    200
+   ],
+   [
+    "ش",
+    300
+   ],
+   [
+    "ت",
+    400
+   ],
+   [
+    "ث",
+    500
+   ],
+   [
+    "خ",
+    600
+   ],
+   [
+    "ذ",
+    700
+   ],
+   [
+    "ض",
+    800
+   ],
+   [
+    "ظ",
+    900
+   ],
+   [
+    "غ",
+    1000
+   ]
+  ],
+  "western_differs": [
+   [
+    "ص",
+    90,
+    60
+   ],
+   [
+    "ض",
+    800,
+    90
+   ],
+   [
+    "س",
+    60,
+    300
+   ],
+   [
+    "ظ",
+    900,
+    800
+   ],
+   [
+    "غ",
+    1000,
+    900
+   ],
+   [
+    "ش",
+    300,
+    1000
+   ]
+  ],
+  "conventions": {
+   "written": "Only written letters count. Hamza on a seat counts as its seat (أ إ آ ٱ = 1, ؤ = 6, ئ = 10); a standalone hamza counts 1. Ta marbuta counts 5 (as ha). Alif maqsura counts 10 (as ya). The dagger alif is not counted. A letter under shadda is counted once. The definite article counts as written (alif 1 + lam 30), sun letters included. Vowel signs are ignored. Eastern values."
+  }
+ },
+ "numbers": [
+  {
+   "number": 3,
+   "title": "Three: the Nuqaba",
+   "meanings": [
+    {
+     "meaning": "Three Nuqaba, one rank of the hierarchy of saints.",
+     "tradition": "Sufi (al-Hujwiri)",
+     "kind": "count",
+     "source": "al-Hujwiri, Kashf al-Mahjub, tr. R. A. Nicholson (1911), p. 214 (read in the Project Gutenberg text, ebook 64786).",
+     "confidence": "attested",
+     "note": "Al-Hujwiri's full list: four thousand hidden saints; and, of those 'who have power to loose and to bind', three hundred Akhyar, forty Abdal, seven Abrar, four Awtad, three Nuqaba and one Qutb or Ghawth. This is al-Hujwiri's scheme; I did not compare it with the lists of other authors."
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     3
+    ],
+    "digit_sum": 3,
+    "notable": [
+     "prime",
+     "one less than a power of two: 2^2 - 1",
+     "triangular: 1 + 2 + ... + 2",
+     "Fibonacci number"
+    ]
+   }
+  },
+  {
+   "number": 4,
+   "title": "Four: the Awtad",
+   "meanings": [
+    {
+     "meaning": "Four Awtad ('pegs'), one rank of the hierarchy of saints.",
+     "tradition": "Sufi (al-Hujwiri)",
+     "kind": "count",
+     "source": "al-Hujwiri, Kashf al-Mahjub, tr. R. A. Nicholson (1911), p. 214 (read in the Project Gutenberg text, ebook 64786).",
+     "confidence": "attested",
+     "note": "Al-Hujwiri's full list: four thousand hidden saints; and, of those 'who have power to loose and to bind', three hundred Akhyar, forty Abdal, seven Abrar, four Awtad, three Nuqaba and one Qutb or Ghawth. This is al-Hujwiri's scheme; I did not compare it with the lists of other authors."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2
+    ],
+    "digit_sum": 4,
+    "notable": [
+     "square: 2 x 2",
+     "power of two: 2^2",
+     "3 divisors"
+    ]
+   }
+  },
+  {
+   "number": 5,
+   "title": "The Five: the People of the Cloak; the five pillars; the five roots",
+   "meanings": [
+    {
+     "meaning": "The five People of the Cloak (Ahl al-Kisa, in Persian and Urdu Panjtan, 'the five persons'): Muhammad, Ali, Fatima, Hasan and Husayn, whom the Prophet gathered under his cloak.",
+     "tradition": "Twelver Shia",
+     "kind": "count",
+     "source": "Hadith al-Kisa. Sahih Muslim 2424 (narrated by Aisha; Book of the Virtues of the Companions, chapter on the virtues of the Prophet's household); other versions are in Sunan al-Tirmidhi and Musnad Ahmad. Summarised in Wikipedia, 'Ahl al-Kisa'.",
+     "confidence": "attested",
+     "note": "The hadith is accepted by Sunnis as well. Shia Islam limits the Ahl al-Bayt to these five (and the Imams after them); a common Sunni view also counts the Prophet's wives. The number 2424 was seen in search results that list the sunnah.com page; sunnah.com itself was blocked here."
+    },
+    {
+     "meaning": "The five pillars of Islam: the testimony of faith, prayer, zakat, the pilgrimage and the fast of Ramadan ('Islam is built on five').",
+     "tradition": "shared Islamic (the Sunni hadith form)",
+     "kind": "count",
+     "source": "Sahih al-Bukhari 8 (narrated by Ibn Umar); also in Sahih Muslim.",
+     "confidence": "attested",
+     "note": "This list, with the testimony of faith, is the Sunni form of the hadith. Twelver hadith give a different five, with wilaya (next meaning)."
+    },
+    {
+     "meaning": "Islam is built on five: prayer, zakat, fasting, the pilgrimage and wilaya (the authority of the Imams).",
+     "tradition": "Twelver Shia",
+     "kind": "count",
+     "source": "al-Kulayni, al-Kafi, vol. 2, Kitab al-Iman wa al-Kufr, chapter on the fundamentals of Islam, hadith of Fudayl ibn Yasar from Abu Ja'far (al-Baqir) (Thaqalayn, chapter 2/1/13, seen in search summaries; thaqalayn.net was blocked here). WikiShia, 'Buni l-Islam Hadiths' (search summaries).",
+     "confidence": "attested",
+     "note": "WikiShia says the hadith is often graded sound; al-Majlisi graded some chains of Fudayl sound and others weak."
+    },
+    {
+     "meaning": "The five roots of religion (usul al-din) of Twelver theology: tawhid (oneness of God), adl (divine justice), nubuwwa (prophethood), imama (the Imamate) and ma'ad (the return, the hereafter).",
+     "tradition": "Twelver Shia",
+     "kind": "count",
+     "source": "Wikipedia, 'Twelver theology'; Shia teaching sites (al-islam.org, tag 'usul al-din').",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     5
+    ],
+    "digit_sum": 5,
+    "notable": [
+     "prime",
+     "Fibonacci number"
+    ]
+   }
+  },
+  {
+   "number": 6,
+   "title": "The six speaking prophets of Ismaili cyclical history",
+   "meanings": [
+    {
+     "meaning": "Six eras of revelation, each opened by a 'speaking' prophet (natiq): Adam, Noah, Abraham, Moses, Jesus and Muhammad. A seventh era belongs to the Qa'im, the Resurrector. Nasir Khusraw likens the six cycles to the six days of creation.",
+     "tradition": "Ismaili",
+     "kind": "count",
+     "source": "Encyclopaedia Iranica, 'Dawr' (Ismaili cyclical history); Nasir Khusraw, as discussed in S. Virani, 'The Days of Creation in the Thought of Nasir Khusraw'; Wikipedia, 'Numerology (Ismailism)'.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     3
+    ],
+    "digit_sum": 6,
+    "notable": [
+     "perfect number (equal to the sum of its proper divisors)",
+     "triangular: 1 + 2 + ... + 3",
+     "4 divisors"
+    ]
+   }
+  },
+  {
+   "number": 7,
+   "title": "Seven: the heavens, the Ismaili heptads, the stations and valleys of the Sufi path, the Abrar",
+   "meanings": [
+    {
+     "meaning": "The seven heavens: God 'created seven heavens in layers'.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Quran 67:3. Wikipedia, 'Seven heavens', notes that some commentators read seven as 'many'.",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "The heptad of the Imams in Ismaili teaching: after each speaking prophet and his silent legatee (wasi, samit) come seven Imams; the seventh Imam of one era becomes the speaking prophet of the next. Seven also orders the eras themselves (six natiqs and the Qa'im).",
+     "tradition": "Ismaili",
+     "kind": "count",
+     "source": "Encyclopaedia Iranica, 'Dawr'; H. Halm, Die Schia (1988), pp. 202-204, cited in Wikipedia, 'Numerology (Ismailism)'.",
+     "confidence": "attested",
+     "note": "Sources differ in detail: al-Sijistani is reported to count six Imams between two natiqs, with many Imams in the era of the sixth natiq until the Qa'im."
+    },
+    {
+     "meaning": "The seven stations (maqamat) of the Sufi path in Abu Nasr al-Sarraj's Kitab al-Luma': repentance (tawba), scrupulousness (wara'), renunciation (zuhd), poverty (faqr), patience (sabr), trust in God (tawakkul) and contentment (rida).",
+     "tradition": "Sufi (Abu Nasr al-Sarraj of Tus)",
+     "kind": "count",
+     "source": "Abu Nasr al-Sarraj, Kitab al-Luma' fi'l-Tasawwuf (ed. R. A. Nicholson, 1914). The seven names are as given in a study of al-Luma' and in a summary of the classical Sufi stations found by web search.",
+     "confidence": "attested",
+     "note": "I could not open the Nicholson edition (the download host was blocked), so the list rests on secondary summaries. Other masters count the stations differently: al-Qushayri's Risala has a longer list."
+    },
+    {
+     "meaning": "The seven valleys the birds cross to reach the Simorgh: Quest, Love, Knowledge, Detachment, Unity, Wonderment, and Poverty and Annihilation.",
+     "tradition": "Sufi (Farid al-Din Attar)",
+     "kind": "count",
+     "source": "Farid al-Din Attar, Mantiq al-Tayr (The Conference of the Birds), c. 1177. Wikipedia, 'The Conference of the Birds'.",
+     "confidence": "attested",
+     "note": "Some summaries treat Poverty and Annihilation as one valley, others as two names for the seventh."
+    },
+    {
+     "meaning": "The seven stages of the self (nafs): commanding (ammara), blaming (lawwama), inspired (mulhima), at peace (mutma'inna), pleased (radiya), pleasing (mardiyya), and perfected (kamila).",
+     "tradition": "Sufi (later orders, e.g. Khalwati-Jerrahi, MTO)",
+     "kind": "count",
+     "source": "Three names are Quranic: ammara (12:53), lawwama (75:2), mutma'inna (89:27); radiya and mardiyya are in 89:28. (Verse numbers given from memory: the Quran sites could not be opened here.) The sevenfold list is taught in several orders (Jerrahi Order text 'Seven Levels of Being'; MTO, 'Stages of the Nafs').",
+     "confidence": "contested",
+     "note": "The orders differ on the last stage: the MTO list ends with the pure self (nafs qudsi), the Jerrahi list with the purified self (nafs safiyya); others end with kamila. I found no single classical source for the exact sequence."
+    },
+    {
+     "meaning": "Seven Abrar, one rank of the hierarchy of saints.",
+     "tradition": "Sufi (al-Hujwiri)",
+     "kind": "count",
+     "source": "al-Hujwiri, Kashf al-Mahjub, tr. R. A. Nicholson (1911), p. 214 (read in the Project Gutenberg text, ebook 64786).",
+     "confidence": "attested",
+     "note": "Al-Hujwiri's full list: four thousand hidden saints; and, of those 'who have power to loose and to bind', three hundred Akhyar, forty Abdal, seven Abrar, four Awtad, three Nuqaba and one Qutb or Ghawth. This is al-Hujwiri's scheme; I did not compare it with the lists of other authors."
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     7
+    ],
+    "digit_sum": 7,
+    "notable": [
+     "prime",
+     "one less than a power of two: 2^3 - 1"
+    ]
+   }
+  },
+  {
+   "number": 10,
+   "title": "Ashura, the tenth of Muharram",
+   "meanings": [
+    {
+     "meaning": "Ashura, 10 Muharram 61 AH (10 October 680): the day Husayn ibn Ali was killed at Karbala, mourned by the Shia every year.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "Wikipedia, 'Battle of Karbala' (infobox and lead).",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "The fast of Ashura on 10 Muharram: the Prophet fasted it and told Muslims to fast it, after learning the Jews of Medina fasted it for the day God saved Moses and the Children of Israel.",
+     "tradition": "shared Islamic",
+     "kind": "date",
+     "source": "Sahih al-Bukhari 2004 (narrated by Ibn Abbas); Sahih Muslim 1130.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     5
+    ],
+    "digit_sum": 1,
+    "notable": [
+     "triangular: 1 + 2 + ... + 4",
+     "4 divisors"
+    ]
+   }
+  },
+  {
+   "number": 11,
+   "title": "Eleven: Gyarvi Sharif; the Naqshbandi principles",
+   "meanings": [
+    {
+     "meaning": "Gyarvi (Gyarhvin) Sharif, 'the noble eleventh': the death anniversary (urs) of Abd al-Qadir al-Jilani on 11 Rabi al-Thani, and in many South Asian Sufi lodges a commemoration on the 11th of every Islamic month, with Quran recitation and the feeding of guests.",
+     "tradition": "Sufi (Qadiri, South Asia)",
+     "kind": "date",
+     "source": "Wikipedia, 'Gyarvi Sharif' (read through an IPFS mirror); Rana Safvi, article on Gyarvin Sharif and the urs of Abd al-Qadir Jilani (ranasafvi.com); questions on islamqa.org (Askimam, Jamia Binoria) about the monthly observance.",
+     "confidence": "attested",
+     "note": "The practice is attested; some Hanafi scholars call the monthly observance an innovation."
+    },
+    {
+     "meaning": "The eleven principles (kalimat-i qudsiya, 'sacred words') of the Naqshbandi order: eight ascribed to Abd al-Khaliq Ghujduwani (d. 1179), and three (awareness of time, of number and of the heart) added by Baha al-Din Naqshband (1318-1389).",
+     "tradition": "Sufi (Naqshbandi)",
+     "kind": "structure",
+     "source": "Wikipedia, 'Eleven Naqshbandi principles'. M. Hosseini, article on the formation of the eleven principles from the early texts to Rashahat 'Ayn al-Hayat, Gawhar-i Guya, vol. 15 (2021); I read only a search summary of its abstract (magiran.com was blocked here).",
+     "confidence": "attested",
+     "note": "Built in the sources as 8 + 3. The search summary of Hosseini's abstract says most texts follow Fakhr al-Din Ali Safi's Rashahat 'Ayn al-Hayat in this split, and that Maslak al-Arifin is the earliest source for the terms. I could not read the article to see how far it questions the traditional authorship."
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     11
+    ],
+    "digit_sum": 2,
+    "notable": [
+     "prime",
+     "reads the same both ways"
+    ]
+   }
+  },
+  {
+   "number": 12,
+   "title": "Twelve: the Imams, the months, the tribes, the Ismaili islands, the Bektashi twelve, the Mawlid",
+   "meanings": [
+    {
+     "meaning": "The twelve Imams of the Twelver Shia, from Ali ibn Abi Talib to Muhammad al-Mahdi, the twelfth, who is in occultation.",
+     "tradition": "Twelver Shia",
+     "kind": "count",
+     "source": "Encyclopaedia Iranica, 'Chahardah Ma'sum' (Fourteen Infallibles); Wikipedia, 'Twelver Shi'ism'.",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "The hadith of the twelve successors: the Prophet said the religion would remain strong until twelve caliphs (in one version 'twelve men') had ruled, 'all of them from Quraysh'.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Sahih Muslim 1821a-e (Book of Government, narrated by Jabir ibn Samura).",
+     "confidence": "contested",
+     "note": "The hadith itself is accepted by Sunnis and Shia. Who the twelve are is disputed: Twelvers read them as the twelve Imams; Sunni commentators name various caliphs."
+    },
+    {
+     "meaning": "The twelve months: 'the number of months with God is twelve months in the register of God', four of them sacred.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Quran 9:36.",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "Twelve springs gushed from the rock Moses struck, one drinking-place for each of the twelve tribes; and God raised twelve leaders (naqib) from the Children of Israel.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Quran 2:60 (twelve springs) and Quran 5:12 (twelve leaders).",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "The twelve 'islands' (jaza'ir) of the Fatimid Ismaili mission: the world outside Fatimid rule was divided into twelve regions, each led by a chief missionary called a hujja.",
+     "tradition": "Ismaili (Fatimid)",
+     "kind": "count",
+     "source": "F. Daftary, Encyclopaedia Iranica, 'Da'i'; Ismaili Heritage, 'Da'i, Da'wa' (twelve hujjas under Imam Muhammad ibn Isma'il).",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "The twelve Imams venerated in the Bektashi Sufi order: in the ayn-e jam ceremony twelve of the participants stand for the twelve Imams; Balim Sultan (d. 1519) is credited with the first use of twelve candles and with the palihenk, a stone with twelve flutings worn around the neck.",
+     "tradition": "Sufi (Bektashi)",
+     "kind": "count",
+     "source": "Encyclopaedia Iranica, 'Bektashiya' (read in search summaries; iranicaonline.org was blocked here); Wikipedia, 'Bektashi Order' (by the 16th century the order had adopted veneration of Ali and the Twelve Imams).",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "12 Rabi al-Awwal: the Prophet's birthday (Mawlid) as most Sunnis keep it; Mawlid celebrations are often organised by Sufi orders.",
+     "tradition": "Sufi (and Sunni practice generally)",
+     "kind": "date",
+     "source": "Wikipedia, 'Mawlid'; WikiShia and Wikipedia, 'Islamic Unity week' (search summaries).",
+     "confidence": "contested",
+     "note": "Most Sunnis give the 12th; many Twelvers give the 17th (see 17). Wikipedia says al-Kulayni and Ibn Babawayh also gave the 12th. In Iran, 12-17 Rabi al-Awwal is kept as the Week of Unity, named by Khomeini in 1981 at Montazeri's suggestion (WikiShia, in search summaries; sources differ on 1980 or 1981)."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     3
+    ],
+    "digit_sum": 3,
+    "notable": [
+     "6 divisors",
+     "product of register numbers: 3 x 4"
+    ]
+   }
+  },
+  {
+   "number": 13,
+   "title": "Thirteen: the birth of Ali, the Meccan years, the white days, the i'tikaf of Rajab, the first Fatimiyya",
+   "meanings": [
+    {
+     "meaning": "13 Rajab: the birth of Ali ibn Abi Talib, held by the Shia to have taken place inside the Kaaba, about thirty years after the Year of the Elephant. Celebrated each year by Twelvers and Ismailis.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "Shaykh al-Tusi, Tahdhib al-Ahkam (as quoted on hadith.net); Wikipedia, 'Ali' ('possibly 13 Rajab'); Wikipedia, '13 Rajab'; the.ismaili (13 Rajab).",
+     "confidence": "attested",
+     "note": "Wikipedia gives the date as 'possibly 13 Rajab'. The birth inside the Kaaba is reported in al-Mufid's Kitab al-Irshad and in al-Mas'udi's Meadows of Gold (Wikipedia, 'Birthplace of Ali')."
+    },
+    {
+     "meaning": "The thirteen years the Prophet stayed in Mecca receiving revelation before he was ordered to emigrate to Medina.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Sahih al-Bukhari 3902 and 3903 (narrated by Ibn Abbas).",
+     "confidence": "contested",
+     "note": "Bukhari gives thirteen years; a version in Sahih Muslim gives fifteen. Commentators generally prefer thirteen."
+    },
+    {
+     "meaning": "The 13th of the lunar month is the first of the three 'white days' (ayyam al-bid, the 13th, 14th and 15th, when the moon is full), recommended for fasting.",
+     "tradition": "shared Islamic",
+     "kind": "date",
+     "source": "Jami' al-Tirmidhi 761 (Abu Dharr), graded hasan; also Sunan al-Nasa'i.",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "13 Rajab begins the three-day i'tikaf (retreat in the mosque) of the white days of Rajab, the 13th to the 15th, widely kept in Iran.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "WikiShia, 'I'tikaf' and the WikiShia featured article on Rajab (search summaries; en.wikishia.net was blocked here); Islamquest (Italian), on the middle days of Rajab.",
+     "confidence": "attested",
+     "note": "WikiShia says the practice is now very widespread in Iran; Islamquest says it draws more people than i'tikaf in Ramadan."
+    },
+    {
+     "meaning": "13 Jumada al-Ula: the death of Fatima by the report that she lived 75 days after the Prophet; the first of the Fatimiyya days of mourning, kept by Iraqi Shia.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "al-Kulayni, al-Kafi, as cited by Hujjat ('Ayyam-e Fatimiyya 1430') and WikiShia (search summaries); Wikipedia, 'Fatimiyya' (first Fatimiyya 13-14 Jumada al-awwal).",
+     "confidence": "contested",
+     "note": "Other reports differ. Shaykh al-Tusi gives 3 Jumada al-Thani, 95 days after the Prophet; this is the second Fatimiyya, a national holiday in Iran since 2000. Other reports give 40, 72 or 45 days, or three or six months. Wikipedia notes that 'seventy' and 'ninety' were written alike in unpointed Arabic."
+    },
+    {
+     "meaning": "The abjad value of Ahad, 'One' (the divine name of Quran 112:1), is 13. This is a sum only: I found no source in these traditions that reads 13 as Ahad.",
+     "tradition": "shared Islamic (the name only)",
+     "kind": "abjad",
+     "arabic": "أحد",
+     "letters": [
+      [
+       "ا",
+       1
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "د",
+       4
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum of the divine name al-Ahad. No source reads the number 13 as this name.",
+     "confidence": "arithmetic",
+     "note": "A divine-names site (Satyori, 'Al-Ahad') says 13 is the traditional dhikr count for this name; I found no second source for that."
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     13
+    ],
+    "digit_sum": 4,
+    "notable": [
+     "prime",
+     "Fibonacci number"
+    ]
+   }
+  },
+  {
+   "number": 14,
+   "title": "Fourteen: the Infallibles and the letters of the openings",
+   "meanings": [
+    {
+     "meaning": "The Fourteen Infallibles (Chahardah Ma'sum): the Prophet Muhammad, his daughter Fatima, and the twelve Imams.",
+     "tradition": "Twelver Shia",
+     "kind": "structure",
+     "source": "Encyclopaedia Iranica, 'Chahardah Ma'sum'; Wikipedia, 'The Fourteen Infallibles'.",
+     "confidence": "attested",
+     "note": "Built in the source as 1 (the Prophet) + 1 (Fatima) + 12 (the Imams)."
+    },
+    {
+     "meaning": "The fourteen distinct letters of the disjointed letters (muqatta'at) that open 29 surahs: alif, ha, ḥa, ṭa, ya, kaf, lam, mim, nun, sin, ayn, ṣad, qaf, ra. They are exactly half of the 28 letters, and they occur in 14 distinct combinations.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Wikipedia, 'Muqatta'at' (Inventory and Structural analysis sections).",
+     "confidence": "attested",
+     "note": "The 28 is the alphabet without hamza; counting hamza gives 29."
+    },
+    {
+     "meaning": "A Shia saying built from exactly these fourteen letters: 'صراط علي حق نمسكه', 'the path of Ali is truth; we hold fast to it'.",
+     "tradition": "Twelver Shia",
+     "kind": "count",
+     "arabic": "صراط علي حق نمسكه",
+     "letters": [
+      [
+       "ا",
+       1
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "س",
+       60
+      ],
+      [
+       "ص",
+       90
+      ],
+      [
+       "ط",
+       9
+      ],
+      [
+       "ع",
+       70
+      ],
+      [
+       "ق",
+       100
+      ],
+      [
+       "ك",
+       20
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ن",
+       50
+      ],
+      [
+       "ه",
+       5
+      ],
+      [
+       "ي",
+       10
+      ]
+     ],
+     "source": "Widely repeated in Shia writing; I could not find a named source for it.",
+     "confidence": "common",
+     "note": "The test checks that the phrase uses exactly the fourteen letters."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     7
+    ],
+    "digit_sum": 5,
+    "notable": [
+     "4 divisors"
+    ]
+   }
+  },
+  {
+   "number": 15,
+   "title": "The fifteenth: the birth of the Mahdi; the full moon",
+   "meanings": [
+    {
+     "meaning": "15 Sha'ban (255 AH, Samarra): the birth of Muhammad al-Mahdi, the twelfth Imam.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "Wikipedia, 'Muhammad al-Mahdi'; al-islam.org.",
+     "confidence": "attested",
+     "note": "The day is generally given as 15 Sha'ban; the year is disputed (see 255)."
+    },
+    {
+     "meaning": "The 15th of the lunar month is the last of the three white days recommended for fasting.",
+     "tradition": "shared Islamic",
+     "kind": "date",
+     "source": "Jami' al-Tirmidhi 761.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     3,
+     5
+    ],
+    "digit_sum": 6,
+    "notable": [
+     "one less than a power of two: 2^4 - 1",
+     "triangular: 1 + 2 + ... + 5",
+     "4 divisors",
+     "product of register numbers: 3 x 5"
+    ]
+   }
+  },
+  {
+   "number": 17,
+   "title": "The 17th of Rabi al-Awwal",
+   "meanings": [
+    {
+     "meaning": "17 Rabi al-Awwal: the Prophet's birthday as many Twelver Shia keep it.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "Wikipedia, 'Mawlid'; WikiShia and Wikipedia, 'Islamic Unity week' (search summaries).",
+     "confidence": "contested",
+     "note": "Most Sunnis keep the 12th (see 12), and Wikipedia says al-Kulayni and Ibn Babawayh also gave the 12th."
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     17
+    ],
+    "digit_sum": 8,
+    "notable": [
+     "prime"
+    ]
+   }
+  },
+  {
+   "number": 18,
+   "title": "Ghadir, 18 Dhu al-Hijja",
+   "meanings": [
+    {
+     "meaning": "18 Dhu al-Hijja (10 AH, March 632): Ghadir Khumm, where the Prophet, returning from his last pilgrimage, declared Ali the mawla of those whose mawla he was. Shia celebrate it as Eid al-Ghadir, the designation of Ali as successor.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "Wikipedia, 'Ghadir Khumm' and 'Eid al-Ghadir'.",
+     "confidence": "attested",
+     "note": "Sunnis accept that the event took place but do not read it as a designation of succession."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     3,
+     3
+    ],
+    "digit_sum": 9,
+    "notable": [
+     "6 divisors",
+     "product of register numbers: 3 x 6"
+    ]
+   }
+  },
+  {
+   "number": 19,
+   "title": "Nineteen: the guardians, the letters of the basmala, the One, the striking of Ali",
+   "meanings": [
+    {
+     "meaning": "'Over it are nineteen': the guardians of Saqar (hell).",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Quran 74:30.",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "The basmala بسم الله الرحمن الرحيم is written with 19 letters: bism 3, Allah 4, al-Rahman 6, al-Rahim 6.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "arabic": "بسم الله الرحمن الرحيم",
+     "source": "Counted from the written text (the test counts it). Also noted in Wikipedia, 'Basmala'.",
+     "confidence": "arithmetic"
+    },
+    {
+     "meaning": "The abjad value of Wahid, 'the One' (a divine name), is 19. This is a sum only: I found no source in these traditions that reads 19 as Wahid.",
+     "tradition": "shared Islamic (the name only)",
+     "kind": "abjad",
+     "arabic": "واحد",
+     "letters": [
+      [
+       "و",
+       6
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "د",
+       4
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum of the divine name al-Wahid. No source reads the number 19 as this name.",
+     "confidence": "arithmetic",
+     "note": "Divine-names pages give 19 as the dhikr count for this name; I found no classical source for that count."
+    },
+    {
+     "meaning": "Seven Imams and twelve hujjas follow each speaking prophet: 7 + 12 = 19.",
+     "tradition": "Ismaili (Alavi Bohra, Musta'li)",
+     "kind": "structure",
+     "source": "Alavi Bohra community glossary (alavibohra.org), which says that after each natiq seven Imams and twelve hujjas arise, making nineteen.",
+     "confidence": "attested",
+     "note": "A community glossary, not a scholarly source."
+    },
+    {
+     "meaning": "19 Ramadan 40 AH: Ali ibn Abi Talib was struck with a sword during the morning prayer in the Great Mosque of Kufa; he died about two days later.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "Wikipedia, 'Assassination of Ali'; al-islam.org, appendix 'Ali and martyrdom' (search summaries), citing al-Mufid's Kitab al-Irshad.",
+     "confidence": "contested",
+     "note": "Wikipedia gives 19 Ramadan in its lead but elsewhere says 17, 19 or 21 Ramadan (26, 28 or 30 January 661)."
+    },
+    {
+     "meaning": "The night of 19 Ramadan is the first of the three nights (19, 21, 23) that Shia hadith name as possible nights of Qadr, kept with night vigil (ihya).",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "WikiShia, 'Laylat al-Qadr' (search summaries; en.wikishia.net was blocked here).",
+     "confidence": "attested",
+     "note": "Some hadith say the decrees are written on the 19th, finalised on the 21st and confirmed on the 23rd."
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     19
+    ],
+    "digit_sum": 10,
+    "notable": [
+     "prime"
+    ]
+   }
+  },
+  {
+   "number": 21,
+   "title": "The 21st of Ramadan: the death of Ali; a night of Qadr",
+   "meanings": [
+    {
+     "meaning": "21 Ramadan 40 AH: the death of Ali ibn Abi Talib, two days after he was struck. Mourned by the Shia every year.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "al-Mufid, Kitab al-Irshad, as cited by al-islam.org, appendix 'Ali and martyrdom' (search summaries); Wikipedia, 'Assassination of Ali' ('commemorated by Shia Muslims on 21 Ramadan', citing Momen 1985, p. 239).",
+     "confidence": "attested",
+     "note": "The Julian date is uncertain: Wikipedia dates the attack to 26, 28 or 30 January 661 and the death about two days later. I did not read the Irshad itself."
+    },
+    {
+     "meaning": "The night of 21 Ramadan is the second of the three nights (19, 21, 23) that Shia hadith name as possible nights of Qadr.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "WikiShia, 'Laylat al-Qadr' (search summaries; en.wikishia.net was blocked here).",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     3,
+     7
+    ],
+    "digit_sum": 3,
+    "notable": [
+     "triangular: 1 + 2 + ... + 6",
+     "Fibonacci number",
+     "4 divisors",
+     "product of register numbers: 3 x 7"
+    ]
+   }
+  },
+  {
+   "number": 23,
+   "title": "The 23rd of Ramadan",
+   "meanings": [
+    {
+     "meaning": "The night of 23 Ramadan is the third of the three nights (19, 21, 23) that Shia hadith name as possible nights of Qadr, and the one they hold most likely. It is also called Laylat al-Juhani, after a hadith from al-Baqir.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "WikiShia, 'Laylat al-Qadr' (search summaries; en.wikishia.net was blocked here).",
+     "confidence": "attested",
+     "note": "Sunnis more often favour the 27th night."
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     23
+    ],
+    "digit_sum": 5,
+    "notable": [
+     "prime"
+    ]
+   }
+  },
+  {
+   "number": 28,
+   "title": "Twenty-eight: the letters and the lunar mansions",
+   "meanings": [
+    {
+     "meaning": "The 28 letters of the Arabic alphabet, which Ibn Arabi treats as twenty-eight primordial divine letters articulated in the Breath of the All-Merciful (nafas al-rahman).",
+     "tradition": "Sufi (Ibn Arabi, Akbari school)",
+     "kind": "count",
+     "source": "Ibn Arabi, al-Futuhat al-Makkiyya, chapter 198; summarised by the Ibn Arabi Society, 'Themes in Ibn Arabi's Writing'.",
+     "confidence": "attested",
+     "note": "Counting hamza as a letter gives 29."
+    },
+    {
+     "meaning": "The 28 lunar mansions (manazil al-qamar), which Ibn Arabi sets in correspondence with the 28 letters and with divine names.",
+     "tradition": "Sufi (Ibn Arabi, Akbari school)",
+     "kind": "count",
+     "source": "T. Burckhardt, Mystical Astrology According to Ibn Arabi ('Astronomical Cycles According to Ibn Arabi', Matheson Trust). The Quran speaks of the moon's mansions (36:39) without giving a number.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     7
+    ],
+    "digit_sum": 10,
+    "notable": [
+     "perfect number (equal to the sum of its proper divisors)",
+     "triangular: 1 + 2 + ... + 7",
+     "6 divisors",
+     "product of register numbers: 4 x 7"
+    ]
+   }
+  },
+  {
+   "number": 29,
+   "title": "The surahs that open with letters",
+   "meanings": [
+    {
+     "meaning": "29 of the 114 surahs open with disjointed letters (muqatta'at).",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Wikipedia, 'Muqatta'at'.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     29
+    ],
+    "digit_sum": 11,
+    "notable": [
+     "prime"
+    ]
+   }
+  },
+  {
+   "number": 30,
+   "title": "The thirty birds",
+   "meanings": [
+    {
+     "meaning": "Of the many birds that set out, thirty reach the Simorgh and find that they are the Simorgh: in Persian si morgh means 'thirty birds'.",
+     "tradition": "Sufi (Farid al-Din Attar)",
+     "kind": "count",
+     "source": "Attar, Mantiq al-Tayr. Wikipedia, 'The Conference of the Birds'.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     3,
+     5
+    ],
+    "digit_sum": 3,
+    "notable": [
+     "8 divisors",
+     "product of register numbers: 3 x 10, 5 x 6"
+    ]
+   }
+  },
+  {
+   "number": 33,
+   "title": "Thirty-three: the tasbih of Fatima",
+   "meanings": [
+    {
+     "meaning": "In the tasbih of Fatima, 'subhan Allah' and 'al-hamdu lillah' are each said 33 times.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Sahih al-Bukhari 5361, 5362, 3705, 6318; al-Kulayni, al-Kafi, vol. 3 (as cited in Wikipedia, 'Tasbih of Fatimah').",
+     "confidence": "attested",
+     "note": "The Prophet taught it to Ali and Fatima in place of a servant. Shia practice keeps the order takbir 34, hamd 33, tasbih 33; the Bukhari wording lists tasbih 33, hamd 33, takbir 34."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     3,
+     11
+    ],
+    "digit_sum": 6,
+    "notable": [
+     "reads the same both ways",
+     "4 divisors",
+     "product of register numbers: 3 x 11"
+    ]
+   }
+  },
+  {
+   "number": 34,
+   "title": "Thirty-four: the takbir of the tasbih of Fatima",
+   "meanings": [
+    {
+     "meaning": "In the tasbih of Fatima, 'Allahu akbar' is said 34 times.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Sahih al-Bukhari 5361, 3705, 6318; al-Kafi (as cited in Wikipedia, 'Tasbih of Fatimah').",
+     "confidence": "contested",
+     "note": "Most reports give 34; some hadith give 33 (Wikipedia: '33 or 34, depending on the hadith')."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     17
+    ],
+    "digit_sum": 7,
+    "notable": [
+     "Fibonacci number",
+     "4 divisors"
+    ]
+   }
+  },
+  {
+   "number": 40,
+   "title": "Forty: the retreat, the Abdal, the forty nights, the Arba'in",
+   "meanings": [
+    {
+     "meaning": "The forty-day retreat (Persian chilla, from chehel 'forty'; Arabic arba'in, khalwa), done in a cell (chilla-khana), known mostly in Indian and Persian Sufism.",
+     "tradition": "Sufi (South Asian and Persian orders)",
+     "kind": "count",
+     "source": "Wikipedia, 'Chilla (retreat)'; Wikipedia, 'Khalwa (Sufism)'.",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "A saying used for the retreat: 'whoever devotes himself sincerely to God for forty days, springs of wisdom flow from his heart onto his tongue'.",
+     "tradition": "Sufi",
+     "kind": "count",
+     "source": "Cited in Sufi works; SeekersGuidance, 'What is the ruling on forty-day spiritual seclusion (khalwa)', citing al-Sakhawi and al-Munawi.",
+     "confidence": "contested",
+     "note": "Hadith scholars (al-Sakhawi) grade it weak; Sufis use it, and al-Munawi explains forty as the time needed to change a habit."
+    },
+    {
+     "meaning": "Forty Abdal, one rank of the hierarchy of saints.",
+     "tradition": "Sufi (al-Hujwiri)",
+     "kind": "count",
+     "source": "al-Hujwiri, Kashf al-Mahjub, tr. R. A. Nicholson (1911), p. 214 (read in the Project Gutenberg text, ebook 64786).",
+     "confidence": "attested",
+     "note": "Al-Hujwiri's full list: four thousand hidden saints; and, of those 'who have power to loose and to bind', three hundred Akhyar, forty Abdal, seven Abrar, four Awtad, three Nuqaba and one Qutb or Ghawth. This is al-Hujwiri's scheme; I did not compare it with the lists of other authors."
+    },
+    {
+     "meaning": "Moses' forty nights: thirty nights completed with ten more.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Quran 7:142 (thirty plus ten); Quran 2:51 (forty).",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "The Prophet received his mission at forty.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Sahih al-Bukhari 3902.",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "Arba'in, 20 Safar: the fortieth day after Ashura, which closes the mourning for Husayn; millions walk to Karbala.",
+     "tradition": "Twelver Shia",
+     "kind": "count",
+     "source": "Wikipedia, 'Arba'in pilgrimage'.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     2,
+     5
+    ],
+    "digit_sum": 4,
+    "notable": [
+     "8 divisors",
+     "product of register numbers: 4 x 10"
+    ]
+   }
+  },
+  {
+   "number": 53,
+   "title": "Ahmad",
+   "meanings": [
+    {
+     "meaning": "Ahmad, the Prophet's name in Quran 61:6: alif (as hamza seat) 1 + ḥa 8 + mim 40 + dal 4 = 53.",
+     "tradition": "shared Islamic",
+     "kind": "abjad",
+     "arabic": "أحمد",
+     "letters": [
+      [
+       "ا",
+       1
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "د",
+       4
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum of the name Ahmad. The name is in Quran 61:6 (seen in search results from quran.com).",
+     "confidence": "arithmetic"
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     53
+    ],
+    "digit_sum": 8,
+    "notable": [
+     "prime"
+    ]
+   }
+  },
+  {
+   "number": 61,
+   "title": "The year of Karbala",
+   "meanings": [
+    {
+     "meaning": "61 AH (680): the year of the battle of Karbala and the death of Husayn.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "Wikipedia, 'Battle of Karbala'.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     61
+    ],
+    "digit_sum": 7,
+    "notable": [
+     "prime"
+    ]
+   }
+  },
+  {
+   "number": 66,
+   "title": "Allah",
+   "meanings": [
+    {
+     "meaning": "Allah: alif 1 + lam 30 + lam 30 + ha 5 = 66.",
+     "tradition": "shared Islamic",
+     "kind": "abjad",
+     "arabic": "الله",
+     "letters": [
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ه",
+       5
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum of the name Allah.",
+     "confidence": "arithmetic"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     3,
+     11
+    ],
+    "digit_sum": 12,
+    "notable": [
+     "triangular: 1 + 2 + ... + 11",
+     "reads the same both ways",
+     "8 divisors",
+     "product of register numbers: 6 x 11"
+    ]
+   }
+  },
+  {
+   "number": 72,
+   "title": "The seventy-two of Karbala",
+   "meanings": [
+    {
+     "meaning": "The seventy-two companions of Husayn at Karbala: in the best-known report, 32 horsemen and 40 foot soldiers.",
+     "tradition": "Twelver Shia",
+     "kind": "count",
+     "source": "Abu Mikhnaf, from al-Dahhak ibn Abd Allah al-Mashriqi, in al-Tabari, Tarikh, vol. 5 (as reported by WikiShia, 'Statistics of the event of Ashura', in search summaries); Wikipedia, 'Battle of Karbala'.",
+     "confidence": "contested",
+     "note": "72 is the most repeated figure. Others differ: some reports give 45 horsemen and 100 foot, al-Mas'udi gives 500 horsemen and 100 foot, and modern historians give 72 to 145."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "digit_sum": 9,
+    "notable": [
+     "12 divisors",
+     "product of register numbers: 4 x 18, 6 x 12"
+    ]
+   }
+  },
+  {
+   "number": 73,
+   "title": "The seventy-three sects",
+   "meanings": [
+    {
+     "meaning": "The hadith that the Jews split into 71 sects, the Christians into 72, and this community will split into 73, all in the Fire but one.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Sunan Abi Dawud 4596-4597; Jami' al-Tirmidhi 2640 (Tirmidhi: hasan sahih).",
+     "confidence": "contested",
+     "note": "Some scholars grade it sound or even mass-transmitted; Ibn Hazm did not accept it."
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     73
+    ],
+    "digit_sum": 10,
+    "notable": [
+     "prime"
+    ]
+   }
+  },
+  {
+   "number": 92,
+   "title": "Muhammad",
+   "meanings": [
+    {
+     "meaning": "Muhammad: mim 40 + ḥa 8 + mim 40 + dal 4 = 92.",
+     "tradition": "shared Islamic",
+     "kind": "abjad",
+     "arabic": "محمد",
+     "letters": [
+      [
+       "م",
+       40
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "د",
+       4
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum of the name Muhammad.",
+     "confidence": "arithmetic"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     23
+    ],
+    "digit_sum": 11,
+    "notable": [
+     "6 divisors",
+     "product of register numbers: 4 x 23"
+    ]
+   }
+  },
+  {
+   "number": 99,
+   "title": "The ninety-nine names",
+   "meanings": [
+    {
+     "meaning": "God has ninety-nine names, 'one hundred less one'; whoever enumerates (or memorises) them enters Paradise.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Sahih al-Bukhari 7392, 6410 and 2736; Sahih Muslim (narrated by Abu Huraira).",
+     "confidence": "attested",
+     "note": "Scholars note that the hadith does not limit God's names to 99, and that no single sound hadith fixes the list."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     3,
+     3,
+     11
+    ],
+    "digit_sum": 18,
+    "notable": [
+     "reads the same both ways",
+     "6 divisors",
+     "product of register numbers: 3 x 33"
+    ]
+   }
+  },
+  {
+   "number": 100,
+   "title": "One hundred: the stations; the full tasbih",
+   "meanings": [
+    {
+     "meaning": "The hundred stations of the path in Abdullah Ansari of Herat (d. 1089): Manazil al-Sa'irin (Arabic) sets out one hundred stations in ten groups of ten; his Persian Sad Maydan ('Hundred Fields') is a separate work on one hundred fields.",
+     "tradition": "Sufi (Ansari of Herat)",
+     "kind": "structure",
+     "source": "Abdullah Ansari, Manazil al-Sa'irin (English: Stations of the Wayfarers, tr. H. Rifa'i, 2011) and Sad Maydan (English: Stations of the Sufi Path, tr. N. Angha, 2010); a study at Marmara University shows the two are separate works.",
+     "confidence": "attested",
+     "note": "The ten-by-ten layout rests on a publisher's description; I did not see the text."
+    },
+    {
+     "meaning": "The tasbih of Fatima makes one hundred: 34 + 33 + 33.",
+     "tradition": "shared Islamic",
+     "kind": "structure",
+     "source": "Sahih al-Bukhari 6318 and 5361; al-Kafi.",
+     "confidence": "attested"
+    },
+    {
+     "meaning": "'One hundred less one': the hadith of the divine names states 99 as a hundred less one.",
+     "tradition": "shared Islamic",
+     "kind": "structure",
+     "source": "Sahih al-Bukhari 7392.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     5,
+     5
+    ],
+    "digit_sum": 1,
+    "notable": [
+     "square: 10 x 10",
+     "9 divisors",
+     "product of register numbers: 10 x 10"
+    ]
+   }
+  },
+  {
+   "number": 110,
+   "title": "Ali",
+   "meanings": [
+    {
+     "meaning": "Ali: ayn 70 + lam 30 + ya 10 = 110.",
+     "tradition": "shared Islamic",
+     "kind": "abjad",
+     "arabic": "علي",
+     "letters": [
+      [
+       "ع",
+       70
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ي",
+       10
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum of the name Ali.",
+     "confidence": "arithmetic"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     5,
+     11
+    ],
+    "digit_sum": 2,
+    "notable": [
+     "8 divisors",
+     "product of register numbers: 10 x 11"
+    ]
+   }
+  },
+  {
+   "number": 114,
+   "title": "The surahs",
+   "meanings": [
+    {
+     "meaning": "The Quran has 114 surahs.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "The Quran; Wikipedia, 'Muqatta'at' ('29 out of the 114 chapters').",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     3,
+     19
+    ],
+    "digit_sum": 6,
+    "notable": [
+     "8 divisors",
+     "product of register numbers: 6 x 19"
+    ]
+   }
+  },
+  {
+   "number": 118,
+   "title": "Hasan",
+   "meanings": [
+    {
+     "meaning": "Hasan: ḥa 8 + sin 60 + nun 50 = 118.",
+     "tradition": "shared Islamic",
+     "kind": "abjad",
+     "arabic": "حسن",
+     "letters": [
+      [
+       "ح",
+       8
+      ],
+      [
+       "س",
+       60
+      ],
+      [
+       "ن",
+       50
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum of the name Hasan.",
+     "confidence": "arithmetic"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     59
+    ],
+    "digit_sum": 10,
+    "notable": [
+     "4 divisors"
+    ]
+   }
+  },
+  {
+   "number": 128,
+   "title": "Husayn",
+   "meanings": [
+    {
+     "meaning": "Husayn: ḥa 8 + sin 60 + ya 10 + nun 50 = 128.",
+     "tradition": "shared Islamic",
+     "kind": "abjad",
+     "arabic": "حسين",
+     "letters": [
+      [
+       "ح",
+       8
+      ],
+      [
+       "س",
+       60
+      ],
+      [
+       "ي",
+       10
+      ],
+      [
+       "ن",
+       50
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum of the name Husayn.",
+     "confidence": "arithmetic"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "digit_sum": 11,
+    "notable": [
+     "power of two: 2^7",
+     "8 divisors"
+    ]
+   }
+  },
+  {
+   "number": 129,
+   "title": "Latif",
+   "meanings": [
+    {
+     "meaning": "Latif, 'the Subtle, the Kind', a divine name: lam 30 + ṭa 9 + ya 10 + fa 80 = 129.",
+     "tradition": "shared Islamic",
+     "kind": "abjad",
+     "arabic": "لطيف",
+     "letters": [
+      [
+       "ل",
+       30
+      ],
+      [
+       "ط",
+       9
+      ],
+      [
+       "ي",
+       10
+      ],
+      [
+       "ف",
+       80
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum of the divine name al-Latif.",
+     "confidence": "arithmetic"
+    },
+    {
+     "meaning": "Reciting 'Ya Latif' 129 times, the abjad value of the name, as a practice to ease distress.",
+     "tradition": "Sufi",
+     "kind": "abjad",
+     "arabic": "لطيف",
+     "letters": [
+      [
+       "ل",
+       30
+      ],
+      [
+       "ط",
+       9
+      ],
+      [
+       "ي",
+       10
+      ],
+      [
+       "ف",
+       80
+      ]
+     ],
+     "convention": "written",
+     "source": "A Qadiri blog (tariqahqadiridastagir.blogspot.com); questions put to the Saudi Permanent Committee and to islamweb.net (fatwa 119687) about the practice.",
+     "confidence": "contested",
+     "note": "The practice is attested in Sufi circles; the Permanent Committee and islamweb say a fixed count not found in the hadith has no basis. I found no classical text for the count."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     3,
+     43
+    ],
+    "digit_sum": 12,
+    "notable": [
+     "4 divisors"
+    ]
+   }
+  },
+  {
+   "number": 135,
+   "title": "Fatima",
+   "meanings": [
+    {
+     "meaning": "Fatima: fa 80 + alif 1 + ṭa 9 + mim 40 + ta marbuta (as ha) 5 = 135.",
+     "tradition": "shared Islamic",
+     "kind": "abjad",
+     "arabic": "فاطمة",
+     "letters": [
+      [
+       "ف",
+       80
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ط",
+       9
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ه",
+       5
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum of the name Fatima.",
+     "confidence": "arithmetic",
+     "note": "With ta marbuta counted as ta (400) the sum would be 530; this register counts it 5."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     3,
+     3,
+     3,
+     5
+    ],
+    "digit_sum": 9,
+    "notable": [
+     "8 divisors"
+    ]
+   }
+  },
+  {
+   "number": 255,
+   "title": "The year of the Mahdi's birth",
+   "meanings": [
+    {
+     "meaning": "255 AH (about 869): the year of the birth of Muhammad al-Mahdi, the twelfth Imam, in Samarra.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "Wikipedia, 'Muhammad al-Mahdi'; WikiShia (in search summaries).",
+     "confidence": "contested",
+     "note": "Many Shia and some Sunni reports give 255; others give 256."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     3,
+     5,
+     17
+    ],
+    "digit_sum": 12,
+    "notable": [
+     "one less than a power of two: 2^8 - 1",
+     "8 divisors",
+     "product of register numbers: 15 x 17"
+    ]
+   }
+  },
+  {
+   "number": 260,
+   "title": "The beginning of the Minor Occultation",
+   "meanings": [
+    {
+     "meaning": "260 AH (874): the death of the eleventh Imam, Hasan al-Askari; the imamate of the twelfth Imam and the Minor Occultation begin, during which he is reached through four deputies.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "Wikipedia, 'Occultation (Islam)'; Wikipedia, 'Muhammad al-Mahdi'.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     5,
+     13
+    ],
+    "digit_sum": 8,
+    "notable": [
+     "12 divisors"
+    ]
+   }
+  },
+  {
+   "number": 300,
+   "title": "Three hundred: the Akhyar",
+   "meanings": [
+    {
+     "meaning": "Three hundred Akhyar, one rank of the hierarchy of saints.",
+     "tradition": "Sufi (al-Hujwiri)",
+     "kind": "count",
+     "source": "al-Hujwiri, Kashf al-Mahjub, tr. R. A. Nicholson (1911), p. 214 (read in the Project Gutenberg text, ebook 64786).",
+     "confidence": "attested",
+     "note": "Al-Hujwiri's full list: four thousand hidden saints; and, of those 'who have power to loose and to bind', three hundred Akhyar, forty Abdal, seven Abrar, four Awtad, three Nuqaba and one Qutb or Ghawth. This is al-Hujwiri's scheme; I did not compare it with the lists of other authors."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     3,
+     5,
+     5
+    ],
+    "digit_sum": 3,
+    "notable": [
+     "triangular: 1 + 2 + ... + 24",
+     "18 divisors",
+     "product of register numbers: 3 x 100, 10 x 30"
+    ]
+   }
+  },
+  {
+   "number": 313,
+   "title": "Three hundred and thirteen: Badr, Talut, the companions of the Mahdi, the messengers",
+   "meanings": [
+    {
+     "meaning": "The number of the Muslims at the battle of Badr (2 AH).",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Sahih al-Bukhari 3957 (narrated by al-Bara' ibn Azib): the people of Badr were as many as Talut's companions, 'a little over three hundred and ten' (bid'a ashar wa thalathu-mi'a).",
+     "confidence": "contested",
+     "note": "The hadith says 'three hundred and ten-odd'. Other figures: Wikipedia, 'Battle of Badr', gives 313-317 and calls 313 'the generally accepted number' (citing Mubarakpuri, The Sealed Nectar); WikiShia (search summaries) says scholars give 313 to 319, and attributes 319 to al-Dhahabi."
+    },
+    {
+     "meaning": "The number of the companions of Talut (Saul) who crossed the river with him, all believers.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Sahih al-Bukhari 3957, referring to Quran 2:249 (the Quran gives no number).",
+     "confidence": "contested",
+     "note": "Same hadith, same 'three hundred and ten-odd'."
+    },
+    {
+     "meaning": "The 313 companions of the Mahdi, the commanders of his army, as many as the people of Badr; each will see himself among three hundred.",
+     "tradition": "Twelver Shia",
+     "kind": "count",
+     "source": "Al-Shaykh al-Saduq, Kamal al-Din wa Tamam al-Ni'ma, vol. 2, pp. 654 and 672 (as cited by WikiShia, 'Companions of Imam al-Mahdi'); a report in al-Hakim, al-Mustadrak, also gives 'the number of the people of Badr' (al-islam.org).",
+     "confidence": "attested",
+     "note": "I saw the WikiShia citation only in search summaries; the page itself was blocked here. Other reports give larger totals (for example 10,000), read as the wider army under the 313."
+    },
+    {
+     "meaning": "The number of messengers (rusul) among the prophets, 'a great multitude'.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Hadith of Abu Dharr, Sahih Ibn Hibban 361 and Musnad Ahmad.",
+     "confidence": "contested",
+     "note": "Versions give 313, 315 (Abu Umama) or 313 to 319; Ibn Kathir, Ibn al-Jawzi and others grade the Abu Dharr chain very weak or fabricated."
+    }
+   ],
+   "arithmetic": {
+    "prime": true,
+    "factors": [
+     313
+    ],
+    "digit_sum": 7,
+    "notable": [
+     "prime",
+     "reads the same both ways"
+    ]
+   }
+  },
+  {
+   "number": 329,
+   "title": "The beginning of the Major Occultation",
+   "meanings": [
+    {
+     "meaning": "329 AH (940-941): the fourth deputy dies without naming a successor and the Major Occultation of the twelfth Imam begins.",
+     "tradition": "Twelver Shia",
+     "kind": "date",
+     "source": "Wikipedia, 'Occultation (Islam)'.",
+     "confidence": "attested"
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     7,
+     47
+    ],
+    "digit_sum": 14,
+    "notable": [
+     "4 divisors"
+    ]
+   }
+  },
+  {
+   "number": 786,
+   "title": "Seven hundred and eighty-six: the basmala",
+   "meanings": [
+    {
+     "meaning": "The abjad value of the basmala, 'In the name of God, the Merciful, the Compassionate', counted from its 19 written letters: bism 102 + Allah 66 + al-Rahman 329 + al-Rahim 289 = 786.",
+     "tradition": "shared Islamic",
+     "kind": "abjad",
+     "arabic": "بسم الله الرحمن الرحيم",
+     "letters": [
+      [
+       "ب",
+       2
+      ],
+      [
+       "س",
+       60
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ه",
+       5
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ن",
+       50
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "ي",
+       10
+      ],
+      [
+       "م",
+       40
+      ]
+     ],
+     "convention": "written",
+     "source": "Abjad sum; also stated in Wikipedia, 'Basmala', citing Shah and Haleem (eds.), The Oxford Handbook of Qur'anic Studies (2020), pp. 581, 587-88.",
+     "confidence": "arithmetic"
+    },
+    {
+     "meaning": "786 written in place of the basmala at the head of letters, invitations and documents, so that the name of God is not written on paper that may be thrown away. Mostly in India and Pakistan.",
+     "tradition": "shared Islamic",
+     "kind": "abjad",
+     "arabic": "بسم الله الرحمن الرحيم",
+     "letters": [
+      [
+       "ب",
+       2
+      ],
+      [
+       "س",
+       60
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ه",
+       5
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ن",
+       50
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "ي",
+       10
+      ],
+      [
+       "م",
+       40
+      ]
+     ],
+     "convention": "written",
+     "source": "Council of Ulama (islamqa.org, Hanafi), 'Significance of 786'; Darul Ifta Zambia (islamqa.org), 'Does 786 represent Bismillah?'.",
+     "confidence": "contested",
+     "note": "A South Asian practice. The Council of Ulama says the practice is not from the Quran or Hadith, arose much later, and is permissible on letterheads where the name may be disrespected; Darul Ifta Zambia says 786 does not represent the basmala and carries no reward."
+    },
+    {
+     "meaning": "Reciting the basmala 786 times in sequence, the number of its value.",
+     "tradition": "Sufi (letter science, attributed to al-Buni)",
+     "kind": "abjad",
+     "arabic": "بسم الله الرحمن الرحيم",
+     "letters": [
+      [
+       "ب",
+       2
+      ],
+      [
+       "س",
+       60
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ه",
+       5
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ن",
+       50
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "ي",
+       10
+      ],
+      [
+       "م",
+       40
+      ]
+     ],
+     "convention": "written",
+     "source": "Wikipedia, 'Basmala', states it without a citation; no work of al-Buni was named or seen.",
+     "confidence": "common",
+     "note": "The Wikipedia sentence 'A recommendation of reciting the basmala 786 times in sequence is recorded in Al-Buni' has no footnote."
+    },
+    {
+     "meaning": "A contemporary Syrian 'spiritual healer' recommends reciting the basmala 786 times over a cup of water.",
+     "tradition": "shared Islamic (folk healing practice, Syria)",
+     "kind": "abjad",
+     "arabic": "بسم الله الرحمن الرحيم",
+     "letters": [
+      [
+       "ب",
+       2
+      ],
+      [
+       "س",
+       60
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ه",
+       5
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ن",
+       50
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "ي",
+       10
+      ],
+      [
+       "م",
+       40
+      ]
+     ],
+     "convention": "written",
+     "source": "K. Sündermann, Spirituelle Heiler im modernen Syrien (Hans Schiler, 2006), p. 371, as cited in Wikipedia, 'Basmala'.",
+     "confidence": "attested",
+     "note": "Seen only through Wikipedia's summary of the book."
+    },
+    {
+     "meaning": "Businesses in Myanmar have displayed 786 to show that they are owned by Muslims.",
+     "tradition": "shared Islamic (Myanmar)",
+     "kind": "abjad",
+     "arabic": "بسم الله الرحمن الرحيم",
+     "letters": [
+      [
+       "ب",
+       2
+      ],
+      [
+       "س",
+       60
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ه",
+       5
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "م",
+       40
+      ],
+      [
+       "ن",
+       50
+      ],
+      [
+       "ا",
+       1
+      ],
+      [
+       "ل",
+       30
+      ],
+      [
+       "ر",
+       200
+      ],
+      [
+       "ح",
+       8
+      ],
+      [
+       "ي",
+       10
+      ],
+      [
+       "م",
+       40
+      ]
+     ],
+     "convention": "written",
+     "source": "A. Bookbinder, '969: The Strange Numerological Basis for Burma's Religious Violence', The Atlantic, 9 April 2013, as cited in Wikipedia, 'Basmala'.",
+     "confidence": "attested",
+     "note": "Seen only through Wikipedia's summary of the article."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     3,
+     131
+    ],
+    "digit_sum": 21,
+    "notable": [
+     "8 divisors"
+    ]
+   }
+  },
+  {
+   "number": 4000,
+   "title": "Four thousand: the hidden saints",
+   "meanings": [
+    {
+     "meaning": "Four thousand saints who are concealed: they do not know one another and are hidden from themselves and from mankind.",
+     "tradition": "Sufi (al-Hujwiri)",
+     "kind": "count",
+     "source": "al-Hujwiri, Kashf al-Mahjub, tr. R. A. Nicholson (1911), p. 214 (read in the Project Gutenberg text, ebook 64786).",
+     "confidence": "attested",
+     "note": "Al-Hujwiri's full list: four thousand hidden saints; and, of those 'who have power to loose and to bind', three hundred Akhyar, forty Abdal, seven Abrar, four Awtad, three Nuqaba and one Qutb or Ghawth. This is al-Hujwiri's scheme; I did not compare it with the lists of other authors."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     5,
+     5,
+     5
+    ],
+    "digit_sum": 4,
+    "notable": [
+     "24 divisors",
+     "product of register numbers: 40 x 100"
+    ]
+   }
+  },
+  {
+   "number": 124000,
+   "title": "The prophets",
+   "meanings": [
+    {
+     "meaning": "The number of the prophets: one hundred and twenty-four thousand.",
+     "tradition": "shared Islamic",
+     "kind": "count",
+     "source": "Hadith of Abu Dharr, Sahih Ibn Hibban 361 and Musnad Ahmad; a version from Abu Umama.",
+     "confidence": "contested",
+     "note": "Widely repeated, but hadith critics grade the Abu Dharr chain weak; several scholars say no sound hadith fixes the number."
+    }
+   ],
+   "arithmetic": {
+    "prime": false,
+    "factors": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     5,
+     5,
+     5,
+     31
+    ],
+    "digit_sum": 7,
+    "notable": [
+     "48 divisors"
+    ]
+   }
+  }
+ ]
+}

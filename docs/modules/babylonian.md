@@ -244,6 +244,8 @@ Jyotish as well when the time and the place are known. Both namespaces are gathe
 - **Da'at.** Both readings have their own fidelity and gate. Together they carry the birth-chart weight of
   `clarity.total` times `1 − (1 − F_jyotish)(1 − F_babylonian)` (`maps/clarity.json`,
   `tables.shared_weight`), so a profile with both readings is clearer than with either alone.
+  In the figure the reading stands in for Jyotish (Chokhmah's part) and for the journal (Hod's part);
+  each part takes the higher fidelity (`tables.body.row_stand_in`).
 - **Where only one can be shown** (the skybox, the familiar), the reading with the higher fidelity
   leads, Jyotish on a tie: with full data that is Jyotish. The scene records the choice as
   `sky.tradition` and `familiar.tradition`. The armillary page shows both spheres of one birth
@@ -289,7 +291,7 @@ a build, every recorded call against it.
 
 ## Profile dimensions
 
-The engine writes these under the `profile` key of its JSON output; station Chokhmah.
+The engine writes these under the `profile` key of its JSON output; station Hod (tree-council-4, TC4-3); route Qof, Tav.
 
 | Dimension | JSON source |
 |---|---|
@@ -305,3 +307,35 @@ The engine writes these under the `profile` key of its JSON output; station Chok
 | `babylonian.eclipse.jupiter_present` | its `jupiter_present` (false with no eclipse) |
 | `babylonian.visibility.*` | each planet's `visible` or `invisible` (Jupiter, Venus, Mercury, Saturn, Mars) |
 | `babylonian.omens` | the ids of the selected omens |
+| `babylonian.ayanamsa_deg` | `zodiac.ayanamsa_deg` |
+| `babylonian.reading_utc`, `babylonian.window` | `reading_utc`, `window` |
+| `babylonian.calendar.se_year`, `.intercalary`, `.day_uncertain`, `.dates` | `calendar.*` |
+| `babylonian.lunar_three.na_day`, `.kur_day`, `.prev_month_days` | `lunar_three.*` |
+| `babylonian.moon.illuminated`, `.waxing`, `.age_days` | `moon.*` |
+| `babylonian.solstice_equinox`, `babylonian.eclipses`, `babylonian.normal_stars`, `babylonian.rise_set` | the blocks of the same names |
+| `babylonian.visibility_event.*` | each planet's `{event, event_utc}` (Jupiter, Venus, Mercury, Saturn, Mars) |
+| `babylonian.frame.known`, `.ramc`, `.obliquity`, `.lat` | `frame.frame_known`, `.ramc_deg`, `.obliquity_deg`, `.lat` |
+
+Since 2026-12-12 every reading of the sky is a key (docs/VISION.md, fifteenth statement): the rows above from
+`babylonian.ayanamsa_deg` down, and each position's `lat`, `speed`, `signs` and `lon_range` as fields of
+`babylonian.positions.<Body>`. The function `profile_keys` in modules/babylonian/engine.py maps the engine
+document to keys; `extra`
+keeps only provenance (`tradition`, the `birth` input, the zodiac's mode and name, where the calendar and the
+visibility were computed). The gather reads an older take forward (`modules/descent/legacy.py`). Not stored
+(nineteenth statement: made from other values of the reading, read by nothing): the Moon's elongation, the
+watch, the Normal Star nearest the Moon, the calendar's day range and month flag, and the omens' texts (the
+ids are the reading; the texts are in `data/omens.json`).
+
+**What a new take stores (2026-12-13, docs/design/essence.md, Build plan group 2).** The sky's first readings
+(positions, calendar, visibility, rise and set, eclipses, the lunar three, the Moon's illumination and age, the
+frame's angles, the window) and `babylonian.omens`: the omen rules read the heliacal events, the Moon's latitude
+speed and the watch, which need the ephemeris and are not kept, so the omens are essence and stored (decided by
+delegation, X13 of docs/OPEN-ITEMS.md). Its observation records `readings_version` (the version of
+modules/babylonian/readings.py) and `birth_observation`, a pointer to the `subject.birth` observation the engine
+ran on. Not stored, worked out by `work_out` in modules/babylonian/readings.py when the vessel is opened: `babylonian.sun_sign`,
+`moon_sign`, `moon_sign_uncertain`, `eclipse.kind`, `eclipse.land`, `eclipse.jupiter_present`,
+`calendar.day_uncertain`, `moon.waxing`, `frame.known` and `frame.lat` (the birth latitude, read through the
+pointer; none for a date-only reading). `extra` still keeps the `birth` input beside the pointer: dropping
+that copy changes the export and waits for the owner. `frame.lat` falls back to it when a take has no pointer.
+The familiar's Babylonian unit reads its sign from the gathered `moon_sign` or `sun_sign`. A take stored before
+this keeps every value it stored, and opens as before.

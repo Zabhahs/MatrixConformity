@@ -1,0 +1,269 @@
+[
+  {
+    "id": "TC4-1",
+    "title": "What balanced means for this tree",
+    "ruling": "The tree is balanced when (1) no counted sphere is empty by design, Hod included; (2) right is weighed against left at each level, one module against one (Chokhmah-Binah, Chesed-Gevurah, Netzach-Hod), so each side pillar holds three; (3) the middle line may hold more than one module at a sphere, since it decides and gathers and tips neither side; (4) every value still descends on its route, apart from Da'at's reads for measure (TC3-3). Each module also sits where its kind fits, under a named arrangement where the fit rests on a reading of the sphere.",
+    "verdict": "ruled on statement 21",
+    "seats": {
+      "L": "pairs, no empty sphere",
+      "K": "no count; one body per sphere",
+      "J": "no count; one content per sphere",
+      "D": "spheres held, not counts"
+    },
+    "overruled": [
+      "K",
+      "J",
+      "D (where they leave the count out)"
+    ],
+    "applies_to": "docs/VISION.md statement 21; docs/audit/tree-of-life.md §1.1, §3.2",
+    "correction": {
+      "date": "2026-12-13 (after verification)",
+      "see": [
+        "C4-1",
+        "C4-3",
+        "C4-9"
+      ],
+      "text": "Counted per person and per level, with the intake counted as the first audit counted it, each candidate balances one of the four people who give a birth date. The move balances a person with a full birth record and no upload; the AACS move balances a date-only person with no upload. By pillar totals the AACS move is 4 against 4 and the move 3 against 4, but the AACS's totals come from two imbalances that cancel (Chokhmah 2-1, Hod 2-1). Item 1 holds for anyone who gives a birth date on a server with the Babylonian engine set up whose run succeeds; for a date-only person nothing is stored at Chokhmah. Item 2 is the council's reading of statement 21 for this decision only, not a lasting rule of the tree. Item 3: Hod holds the person's writing beside the Babylonian reading when they upload; that is a double on a side sphere, named, and comes with every candidate. The reading of 'balanced' as a module count is the chair's inference; the seats spoke of a count and kept their dissent. The decision stands."
+    }
+  },
+  {
+    "id": "TC4-2",
+    "title": "Which spheres hold two modules",
+    "ruling": "Chokhmah (jyotish, babylonian) and Yesod (anima_animus, aacs). Neither second module was placed by a tree council (commit bbd5b2c; instrument-council change list). Not doubles: Hod's intake and journal, Da'at's consistency and clarity, Malkhut's outputs, the exams inside a module. Audit finding 2's evidence is out of date (restated under TC4-11).",
+    "verdict": "finding",
+    "seats": {
+      "L": "Chokhmah, Yesod",
+      "K": "Chokhmah, Yesod",
+      "J": "Chokhmah, Yesod",
+      "D": "Chokhmah, Yesod"
+    },
+    "applies_to": "modules/structure/tree.json ruling.namespace_stations, findings[1]",
+    "correction": {
+      "date": "2026-12-13 (after verification)",
+      "see": [
+        "C4-1",
+        "C4-11"
+      ],
+      "text": "After the move Hod holds two modules (babylonian and intake) for a person who uploads. The third council listed both second modules under 'Ratified \"as is\"' (tree-council-3 §0.2) without ruling on either; the second council's table predates both."
+    }
+  },
+  {
+    "id": "TC4-3",
+    "title": "The Babylonian reading moves from Chokhmah to Hod",
+    "ruling": "Named arrangement: Chokhmah holds the point of birth (Jyotish, which turns on the rising degree at the birth instant and place). Hod holds the Babylonian reading: the birth day's sky read by sign and by omen, with no ascendant. Hod is the station of articulated word: the omen sentences of the birth sky for everyone who gives a birth date, and the person's own page when given. The Babylonian essence stays the sky's first readings (TC3-4). The birth date reaches Hod as the other inputs below Keter do (decision 4). Reasons: the only move that both fills Hod and balances each level one against one; runs on every birth date; Chokhmah's ratified basis is the point; Hod's ratified basis is articulated word; Jyotish stays whole; nothing rises; essence unchanged. Confidence medium.",
+    "verdict": "complies under a named arrangement",
+    "decided": "by delegation (statement 21)",
+    "seats": {
+      "L": "named (recommends)",
+      "K": "deviates",
+      "J": "deviates",
+      "D": "deviates"
+    },
+    "overruled": [
+      "K",
+      "J",
+      "D"
+    ],
+    "reverse": "Owner says 'Babylonian back to Chokhmah'; the builder undoes 'The changes to make' item by item, and Hod is again empty for a person who uploads nothing.",
+    "applies_to": "tree.json ruling.namespace_stations.babylonian; docs/modules/babylonian.md",
+    "correction": {
+      "date": "2026-12-13 (after verification)",
+      "see": [
+        "C4-1",
+        "C4-2",
+        "C4-5",
+        "C4-6",
+        "C4-8"
+      ],
+      "text": "Decision stands. Reason 1 is restated per level (C4-1). The overruled point 'a dim Chokhmah is the true picture' is withdrawn: the Babylonian reading keeps standing in for the Jyotish row of the figure (C4-2). 'Chokhmah is the point, read as the ascendant' is an inference; at full input both charts read the birth instant and differ by the ascendant (C4-8). The birth data reaches Hod off the paths until decision 4 is applied (C4-6). The owner-approved plan named Chokhmah; statement 21's later words and delegation override its station, and its backup purpose is kept (C4-5)."
+    }
+  },
+  {
+    "id": "TC4-4",
+    "title": "Why not the other candidates",
+    "ruling": "Refused: (b) AACS to Hod (does not balance: right 4 against left 3, top level 2 against 1; its matter is Yesod's union, Pardes 8:23; it would turn MF and the ideal-self ghost into two-sphere lines that wait on the owner's open choice 1; the Mercury argument rests on a sphere planet the ratified tree does not use; a person chooses exams); (c) instruments from inside other modules (split a module, against statements 16 and 19; some would rise); (d) explanations as Hod's occupant (exist only when answers conflict); (e) a required journal or upload (a step the owner has not asked for); Jyotish to Hod (its Borderline feed would rise on Ayin, statement 17); splitting the Babylonian reading; a picture stand-in with no module; a moving station; SOI-R to Hod; both the Babylonian reading and the AACS to Hod; the givens, observer ratings or a name-number reading at Hod.",
+    "verdict": "each refused",
+    "seats": {
+      "L": "AACS deviates",
+      "K": "AACS named (recommends)",
+      "J": "AACS named (recommends)",
+      "D": "AACS named (recommends)"
+    },
+    "overruled": [
+      "K",
+      "J",
+      "D (on the AACS)"
+    ],
+    "applies_to": "docs/audit/tree-council-4/*.md §3-4",
+    "correction": {
+      "date": "2026-12-13 (after verification)",
+      "see": [
+        "C4-4",
+        "C4-5"
+      ],
+      "text": "The AACS case restated at full strength and answered: (i) its off-path advantage lasts only until decision 4 is applied (owner-delegation T9); (ii) statement 13 and D7 name no sphere and are kept; (iii) the count is in C4-1; (iv) the approved plan is overridden by statement 21's later words. Reason 3 withdrawn: choice 1 is resolved as pooling at the Yesod gather (owner-delegation T1). Reason 5 replaced by the evidence that the prototype asks for birth data before the exams (an inference about who fills Hod). On kind, the AACS (acknowledgement) and the Babylonian reading (articulated word) both rest on inferences; the decision does not rest on kind."
+    }
+  },
+  {
+    "id": "TC4-5",
+    "title": "Yesod stays doubled, and may",
+    "ruling": "Named arrangement: Yesod holds the masculine-feminine line read two ways, as the inner image and the person's relation to it (Anima / Animus) and as the person's direct placement of themself (AACS). The two stay separate readings (statement 13) and meet in Yesod, where the MF line is made. It may stay doubled: Yesod is on the middle line and tips neither side; both read Yesod's own matter (Pardes 8:23); MF stays a one-sphere line (TC3-8) needing no pooling; statement 13 asks for two readings, not two places. First tree-council ruling on the AACS station; confirms the instrument council.",
+    "verdict": "complies under a named arrangement",
+    "seats": {
+      "L": "acceptable",
+      "K": "would move the AACS",
+      "J": "would move the AACS",
+      "D": "would move the AACS"
+    },
+    "overruled": [
+      "K",
+      "J",
+      "D"
+    ],
+    "applies_to": "tree.json ruling.namespace_stations.aacs (unchanged), sefirot[yesod].ratified, ruling.placements",
+    "correction": {
+      "date": "2026-12-13 (after verification)",
+      "see": [
+        "C4-4",
+        "C4-11"
+      ],
+      "text": "Reason 3 is no longer a reason against moving the AACS, since choice 1 is resolved. The third council had listed the AACS at Yesod as ratified without a ruling; this stays the first tree-council ruling on its station."
+    }
+  },
+  {
+    "id": "TC4-6",
+    "title": "Intake and journal stay at Hod beside the Babylonian reading",
+    "ruling": "The chat intake, the journal and the planned text analysis stay at Hod, essence unchanged (TC3-5). The Babylonian reading brings its own essence (TC3-4). Each keeps its own namespace. Hod's arrangement is named in TC4-3.",
+    "verdict": "complies under a named arrangement",
+    "seats": {
+      "L": "yes",
+      "K": "yes",
+      "J": "yes",
+      "D": "yes"
+    },
+    "applies_to": "tree.json sefirot[hod]",
+    "correction": {
+      "date": "2026-12-13 (after verification)",
+      "see": [
+        "C4-1",
+        "C4-7"
+      ],
+      "text": "Hod holds two modules for a person who uploads; named as a double on a side sphere. TC3-5 is amended: the Babylonian reading's essence at Hod is the sky's first readings; the intake's and journal's essence is as TC3-5 rules, or as owner-delegation T11 rules once applied."
+    }
+  },
+  {
+    "id": "TC4-7",
+    "title": "The explanations of conflicting answers stay with Da'at",
+    "ruling": "They stay a field of each divergence in consistency.divergences. Their readers today are Da'at's measure (explained_factor), two insight rules and the write-up's consistency template (TC3-1 files an answer with the sphere whose readings use it). They cannot fill Hod. A later council may let Hod's counts read them by pointer once the text analysis exists.",
+    "verdict": "unchanged",
+    "seats": {
+      "L": "stay",
+      "K": "to Hod",
+      "J": "stay",
+      "D": "stay"
+    },
+    "overruled": [
+      "K"
+    ],
+    "applies_to": "docs/modules/consistency.md"
+  },
+  {
+    "id": "TC4-8",
+    "title": "The Babylonian reading's route, channel, letters and planets",
+    "ruling": "Station Hod; route Qof 22 then Tav 10 (was Chet 14, Resh 9, Tav 10); readings worked out on Qof (TC3-2), downward. Letters Qof (simple, Pisces) and Tav (double, Moon); Chet (Cancer) and Resh (Mercury) drop off. ruling.routes unchanged. No symbol binding reads babylonian.*, so none moves. No planet is given to a sphere (ratified decision 2). The relay stops forwarding babylonian.* (Hod's route does not pass Resh); the gather adds it in its lower-stations step. BOTH CHARTS unchanged.",
+    "verdict": "complies",
+    "seats": {
+      "L": "listed",
+      "K": "listed for AACS",
+      "J": "listed for AACS",
+      "D": "listed for both"
+    },
+    "applies_to": "tree.json ruling.design_edges; modules/descent/gather.py; registry axes.json"
+  },
+  {
+    "id": "TC4-9",
+    "title": "Feeds and edges the move would turn",
+    "ruling": "No feed or edge turns upward. input -> babylonian and about_you -> babylonian leave He (11) and go off the paths, as the answer-sheet deliveries below Keter already are, until decision 4 (option A label: Bet 4 then Ayin 20, both downward); the chart take's pointer to subject.birth goes the same way. The design edge babylonian -> tiferet.relay on 14 becomes babylonian -> yesod.gather on 22. Da'at's reads stay lawful (TC3-3). The Babylonian reading feeds no module and the coordinate does not read it (statement 17). He keeps its Jyotish feed: 8 of 22 channels still carry a feed. Off-path edges 46 (19 tracked) become 48 (21 tracked), checked in a scratch audit run. audit.py does not test graph-edge paths against stations; the edges are re-marked by hand; no new check is added.",
+    "verdict": "complies",
+    "seats": {
+      "L": "listed",
+      "K": "listed",
+      "J": "listed",
+      "D": "listed"
+    },
+    "applies_to": "tree.json graph.edges, paths[11].feed, paths[14].proposed_feed, paths[22].proposed_feed, ruling.proposals.input_routes",
+    "correction": {
+      "date": "2026-12-13 (after verification)",
+      "see": [
+        "C4-6",
+        "C4-20"
+      ],
+      "text": "For the Babylonian reading a ruled feed (He) becomes a delivery off the paths: 46 off-path edges become 48 (19 tracked become 21). Decision 4 is resolved by owner-delegation T9 (to apply): downward deliveries are labelled on the paths. The Babylonian delivery runs Bet 4 then Ayin 20, both downward, as the intake's, and takes that label when T9 is applied. The row 'babylonian -> fidelity' is dropped: Da'at reads the vessel through the existing 'profile -> fidelity' vessel read; no edge is added.",
+      "verdict": "deviates until decision 4 is applied; then complies"
+    }
+  },
+  {
+    "id": "TC4-10",
+    "title": "Measure and the figure",
+    "ruling": "clarity.json tables.shared_weight keeps one birth-chart weight (0.134) over both charts as Da'at's measure; '(Chokhmah)' leaves its basis. tables.body.row_stand_in changes from {jyotish: [babylonian]} to {journal: [babylonian]}: Hod's zone (left_leg) and Hod's shares of face and feet take the higher of the journal and Babylonian fidelities; Chokhmah's zone (head_right) takes Jyotish's only. No share, matrix value or importance weight changes. Ratified decision 7 untouched. The sky and familiar still take the higher-fidelity chart (D7).",
+    "verdict": "complies",
+    "seats": {
+      "L": "stand-in leaves Chokhmah; new left_leg share",
+      "K": "design matter",
+      "J": "design matter",
+      "D": "stand-in on the journal row"
+    },
+    "applies_to": "modules/visualizer/maps/clarity.json tables.body.row_stand_in, tables.shared_weight.basis",
+    "correction": {
+      "date": "2026-12-13 (after verification)",
+      "see": [
+        "C4-2"
+      ],
+      "text": "row_stand_in becomes {\"jyotish\": [\"babylonian\"], \"journal\": [\"babylonian\"]}: the Babylonian reading keeps standing in for the Jyotish row (the backup chart of the approved plan) and also stands in for the journal row. Named arrangement: the backup chart; a stand-in lights a part of the figure only and moves no value or station. clarity.total does not read the rows, so it does not change. When owner-delegation T24 renames the journal row to hod, the key becomes 'hod'; the Babylonian reading stands in for that row and does not join its weighting."
+    }
+  },
+  {
+    "id": "TC4-11",
+    "title": "Earlier rulings amended, on statement 21",
+    "ruling": "Amended: (1) the ratified station table (tree-council-2 ruling 1; tree.json meta.ratified_decisions 4): Hod gains the Babylonian reading, Yesod records the AACS; (2) the first council's placement table (council/resolution.md §2.1; ruling.placements): Hod and Yesod rows; (3) the first council's path table row 11 (He): the Babylonian part of the feed leaves; (4) TC3-4 and C3 for the Babylonian reading only: bookkeeping is Hod's, the birth pointer is delivered off the paths until decision 4; (5) TC3 §0.2 and the essence.md passages applying TC3-2: Chet 14 becomes Qof 22; (6) audit finding 2's evidence restated; (7) the non-ruling records naming Chokhmah for the Babylonian reading (commit bbd5b2c, babylonian-council/design.md remit line, docs/modules/babylonian.md, implementation_plan.md line 102, which is superseded and not edited); (8) clarity.json row_stand_in. Not amended: D7 and BOTH CHARTS; TC3-2; TC3-5; TC3-8; ratified decision 7; decision 4 (open); statement 17's coordinate inputs; ruling.routes; the letters; the four worlds; the instrument council's AACS placement (confirmed).",
+    "verdict": "amendments recorded",
+    "seats": {
+      "L": "",
+      "K": "",
+      "J": "",
+      "D": ""
+    },
+    "applies_to": "see ruling text",
+    "correction": {
+      "date": "2026-12-13 (after verification)",
+      "see": [
+        "C4-6",
+        "C4-7",
+        "C4-12"
+      ],
+      "text": "Amended list corrected to ten records: adds TC3-5 (for the Babylonian reading), the third council's §0.2, §0.3 rows 11, 14 and 22 and TC3-4's condition, the architecture council's §5.6 (proposed), and records that implementation_plan.md was approved by the owner. TC3-4's 'complies' becomes, for the Babylonian reading, 'deviates until decision 4 is applied (T9); then complies'. The amendment of ratified decision 4 is recorded on item 4 (fields amended_by and amendment); no item 8, which audit.py line 35 refuses. Decision 4 is no longer open: it is resolved by owner-delegation T9 and waits to be applied."
+    }
+  },
+  {
+    "id": "TC4-C",
+    "title": "Corrections after verification",
+    "date": "2026-12-13 (after verification)",
+    "ruling": "Two verifiers' findings were checked against commit 3e158b4 and by applying the corrected change list to a fresh copy and running every suite. The decision stands: the Babylonian reading moves from Chokhmah to Hod. Corrections C4-1 to C4-23 are in resolution.md. Builder list corrected: no ratified decision 8 (audit.py accepts 1..7); the 26 babylonian.* axes in axes.json that carry their own station are set to hod; sample_full's scene is rebuilt with --armillary visualizer/astrofait/sphere.sample.json; row_stand_in keeps the Jyotish stand-in and adds the journal one; the prototype's Hod ring stays on FID.journal (no FID.babylonian), only its label changes; the essence build's M2 step drops babylonian; passages rows get station hod, path 22, Qof, hod to yesod; the move lands after the essence comparison has passed. With the corrected list: audit INTEGRITY OK, DESIGN OK, 48 off-path edges (21 tracked); every suite OK; headless check without errors.",
+    "verdict": "decision kept; reasons and change list corrected",
+    "questions_for_owner": [
+      {
+        "q": "One reading can light two parts of the figure (the Babylonian reading for Chokhmah when there is no Jyotish chart, and for Hod when there is no journal). Is that wanted?",
+        "assumed": "yes"
+      },
+      {
+        "q": "Should the tree keep a lasting count of one module on each side sphere?",
+        "assumed": "no; TC4-1 item 2 is read for this decision only"
+      },
+      {
+        "q": "Should the birth date be required before the exams?",
+        "assumed": "no"
+      }
+    ],
+    "applies_to": "docs/audit/tree-council-4/resolution.md, Corrections after verification; What a person will see differently; The changes to make"
+  }
+]
