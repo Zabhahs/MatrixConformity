@@ -338,3 +338,10 @@ After the sample was explained (12 generated people, 1.2 MB against a 1 MB aim):
 >
 > I am curious to know when the tool is ready to go to vercel so I can set up that account, a
 > supabase login, & take it myself.
+
+## 2026-12-13 (twenty-fifth statement)
+
+While storage group 2 was being finished and the hosting step was being verified, after a report
+that the work would resume by itself once the usage allowance reset:
+
+> do not auto resume-  i need claude for other tasks until later.
