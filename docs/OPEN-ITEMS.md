@@ -2,12 +2,12 @@
 
 This is every point that waited for you, as you asked: "when done package all items i did not respond to in a human-readable and contextual document with updated workflow." (20), and "Ask the questions and auto resolve open points in line with my sensibilities" (21).
 There are 129 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged.
-27 points are asked below, in 23 questions. Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
+27 points are asked below, in 23 questions; the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
 102 are resolved: 14 settled outright by your own words, and 88 resolved in line with them.
 Any resolution is undone by a word from you; each one says how.
 
 - **Still to come: the updated workflow** (the last part). It is added when the changes now being built have landed. It is meant to set out the order of work from there: what is built next, and which steps wait on which of your answers.
-- **Your question "what sphere is doubled up on modules?" (21)** is being answered by the fourth tree council (`docs/audit/tree-council-4/`), which is deciding what occupies Hod. It is not answered here (X9).
+- **Your question "what sphere is doubled up on modules?" (21).** Two spheres hold two modules each: Chokhmah (Jyotish and the Babylonian reading) and Yesod (Anima / Animus and the AACS). The fourth tree council (`docs/audit/tree-council-4/resolution.md`) decided, by your delegation, that the Babylonian reading moves from Chokhmah to Hod. See X9 in the resolved part. The council's three questions to you are Q24 to Q26.
 - Point numbers (T, P, O, X, E) are the workflow's own, so a builder can find each point in the machine copy, `docs/audit/owner-delegation/resolutions.json`. Words such as "sphere", the path letters and "the gather" are explained at the start of the resolved part.
 
 ---
@@ -153,6 +153,21 @@ Meanwhile: 10001.
 **Q23. GitHub Pages (O35)**
 Question: turn on GitHub Pages (Settings, Pages, Source: GitHub Actions) so the prototype and the renderer demo are public on GitHub, or leave it off and let Vercel carry the demo?
 Meanwhile: off.
+
+**Q24. One reading lighting two parts of the figure (fourth tree council)**
+The Babylonian reading now sits at Hod. For a person with no journal it lights Hod's part of the figure (the left leg). For a person with no Jyotish chart (a birth date with no time or place) it also still lights Chokhmah's part (the right side of the head), as the backup chart.
+Question: is that what you want? No would leave Chokhmah's part dark for a person who gives a birth date without a time or place.
+Meanwhile: yes.
+
+**Q25. A lasting count for the tree (fourth tree council)**
+The council read "the tree must be balanced" as one module on the right against one on the left at each level. It took that reading for this decision only.
+Question: should that be a lasting rule for every later placement on a side sphere?
+Meanwhile: no lasting rule; each later placement is weighed on its own.
+
+**Q26. Birth date before the exams (fourth tree council)**
+A person who gives no birth date and uploads nothing still has an empty Hod (and an empty Chokhmah). The exams can be reached without birth data.
+Question: should the birth date be required before the exams?
+Meanwhile: no. The app keeps sending a person to the birth page first, as now, and asks nothing more.
 
 ---
 
@@ -350,11 +365,13 @@ Your words: "demographic info should be filled once" (11); "we should maintain t
 What changes: the cover copy stops; documents marked.
 Undo: name the item to change.
 
-**X9. Where your question "what sphere is doubled up on modules?" is answered**
-Decided: by the fourth tree council, not here, so the two cannot disagree. Its answer is added to this document in plain words once settled.
-Your words: "what sphere is doubled up on modules? hod cannot be empty" and "the tree must be balanced" (21).
-What changes: a line here when the council's answer is settled.
-Undo: ask for the answer here instead.
+**X9. Which sphere is doubled, and what occupies Hod?**
+Decided (fourth tree council, by your delegation): Chokhmah and Yesod each held two modules. The Babylonian reading moves from Chokhmah to Hod. Hod then holds a reading for everyone who gives a birth date; the chat intake and journal stay at Hod beside it. Chokhmah holds Jyotish alone. Yesod keeps Anima / Animus and the AACS: it is on the middle line and tips neither side.
+How the council stood: three of the four seats preferred moving the AACS from Yesod to Hod. The chair decided for the Babylonian reading, because it takes the double off a side pillar and leaves one module against one at each level (Jyotish against PAS, QCAE against RAADS-R, SOI-R against the Babylonian reading) for a person with a full birth record and no journal. Two verifiers then tried to refute it; the decision stood, with 23 corrections to its reasons and its list of changes.
+Where Hod is still empty: for a person who gives no birth date and uploads nothing (Q26).
+Your words: "find something else to occupy hod if there are no journal entries." "the tree must be balanced" "what sphere is doubled up on modules? hod cannot be empty" (21).
+What changes: the Babylonian reading's station and route (Hod; Qof, Tav). Hod's part of the figure lights from it when there is no journal. No reading's value, no insight text and no write-up text changes.
+Undo: say "Babylonian back to Chokhmah". To put the AACS at Hod instead, say so.
 
 ### The polar axes and the explorer
 
