@@ -1,6 +1,7 @@
 # Before-and-after comparison (docs/design/essence.md section 10)
 Run from the repository root: `python3 tools/compare/compare.py` (about two minutes; `--check N` for one check, `--reuse-old` to reuse the old build's recorded outputs).
-It runs the old build (commit ee50738, branch `claude/pre-reduction-build`, extracted to `--before`, again when missing) and this working tree through the same steps, with a fixed clock and fixed random ids.
+It runs the old build (commit 747e637, branch `claude/pre-reduction-build`, extracted to `--before`, again when missing) and this working tree through the same steps, with a fixed clock and fixed random ids.
+The old build is on branch `claude/pre-reduction-build`: ee50738 is the build before the Babylonian reading moved to Hod, and 747e637 (the same build with that move) is the one compared.
 Checks: 1 every reading of the battery and its variants; 2 outputs over the samples, the insights fixtures and the battery profiles; 3 end to end through the server; 4 the sequences; 5 an old store, and an export read back; 6 the running periods on every boundary date.
 It prints every difference not listed in `allowed.json`, then PASS (exit 0) or FAIL (exit 1). Outputs are kept in `compare-results` beside `--before`.
 A later step adds an allowed difference to `allowed.json`: a name, the group of the Build plan that allowed it, a kind and the paths (kinds and path syntax: `jsondiff.py`).

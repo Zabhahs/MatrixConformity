@@ -159,7 +159,7 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
 - [x] **Instrument item banks**: the AACS bank is **ruled** (docs/VISION.md, eleventh and twelfth statements): the six adopted wordings, exam `aacs` (`modules/instruments/aacs.json`). The PAI-BOR is built: exam `paibor`, from the
   Pittsburgh codebooks (`docs/research/pai-bor/source.md`).
 - [x] **Babylonian sky backup for Jyotish** (owner, 2026-12-10). Built: `modules/babylonian/`
-  (engine and driver), `babylonian.*` at Chokhmah (schema, registry, gather), the server's
+  (engine and driver), `babylonian.*` at Chokhmah (at Hod since tree-council-4, 2026-12-13) (schema, registry, gather), the server's
   Babylonian reading on every birth (beside Jyotish when time and place are given), the Babylonian
   skybox and familiar tier, the armillary's Babylonian mode (`modules/visualizer/astrofait/sphere.py`),
   insights and write-up. The owner's ruling (D7): the reading complements Jyotish, it does not

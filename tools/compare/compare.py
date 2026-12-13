@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The before-and-after comparison of docs/design/essence.md section 10.
 
-Runs the old build (commit ee50738, branch claude/pre-reduction-build, extracted to a directory) and
+Runs the old build (commit 747e637, branch claude/pre-reduction-build, extracted to a directory) and
 the working tree through the same inputs with a fixed clock, then prints every difference that is not
 in allowed.json, and PASS or FAIL. Run from the repository root:
 
@@ -32,7 +32,7 @@ sys.path.insert(0, HERE)
 import jsondiff  # noqa: E402
 import scenarios as S  # noqa: E402
 
-OLD_COMMIT = "ee5073869b4146d4dee80e2ca4101b0982d1a94e"  # branch claude/pre-reduction-build
+OLD_COMMIT = "747e637906eb35d30b1eedb52cb655a78e4735be"  # branch claude/pre-reduction-build; ee50738 before the Hod move
 DEFAULT_BEFORE = os.environ.get("MC_COMPARE_BEFORE") or "/tmp/claude-0/s/459751242621/scratchpad/reduce/before"
 MARKER = ".compare-before"
 CODE_DIRS = ("server", "modules")
@@ -52,7 +52,7 @@ def extract(before):
 
 
 def check_before(before, rebuild=False):
-    """The directory holds commit ee50738's server/ and modules/ exactly (no file changed, none missing,
+    """The directory holds commit 747e637's server/ and modules/ exactly (no file changed, none missing,
     no extra source file); extracted when missing. -> None, or the reason it is not that tree."""
     if not os.path.isdir(before):
         print("extracting %s into %s" % (OLD_COMMIT[:7], before))
@@ -170,7 +170,7 @@ def main(argv=None):
     ap.add_argument("--check", type=int, action="append", choices=range(1, 7), help="run only these checks")
     ap.add_argument("--scenario", action="append", help="run only these scenarios (or samples, charts)")
     ap.add_argument("--before", default=DEFAULT_BEFORE, help="the old build's tree (extracted when missing)")
-    ap.add_argument("--rebuild-before", action="store_true", help="re-extract the old tree if it is not commit ee50738")
+    ap.add_argument("--rebuild-before", action="store_true", help="re-extract the old tree if it is not commit 747e637")
     ap.add_argument("--after", default=REPO, help="the tree to compare (default: this working tree)")
     ap.add_argument("--results", help="where outputs are recorded (default: compare-results beside --before)")
     ap.add_argument("--reuse-old", action="store_true", help="reuse the old build's recorded outputs when the tool is unchanged")

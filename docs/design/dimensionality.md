@@ -371,7 +371,7 @@ Engine detail (frame, period lists, Saturn transits, ecliptic latitudes) goes to
 3 numbers: every key follows from the birth instant and place, and the periods also from the as-of
 date.
 
-### 3i. Babylonian engine (Chokhmah)
+### 3i. Babylonian engine (Hod since tree-council-4)
 
 **Input.** The birth date, and the place and time when known (`pipeline.py:541`). The input level
 is date, date and place, or full.
@@ -547,6 +547,9 @@ The routes are from `modules/structure/tree.json` `ruling.routes`. Counts are fr
 | Hod | `journal`, `intake` | 22, 10 (Qof, Tav) | 3 |
 | Yesod's own | `anima_animus`, `aacs` | 10 (Tav) | 39 (+1 `aacs.continuum` when an AACS take exists) |
 | The letters | `symbol.active` | no route of its own; each binding carries its key's route in `via_routes` | 1 |
+
+Since tree-council-4 (2026-12-13) `babylonian.*` sits at Hod and descends 22, 10 with the lower
+stations; the counts in this paper (here and under "Counts for the full sample" below) are of their date.
 
 Da'at's `clarity.*` and `symbol.active` are computed once, before the gather, in `daat_phase`, and
 handed to `descend`. The sample has no AACS take, so `clarity.gate.aacs` is false and `aacs` is in

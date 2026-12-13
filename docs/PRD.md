@@ -196,7 +196,7 @@ comes from above, unchanged; the **gather** at Yesod collects everything for the
 | Sefira | What sits there | Takes in | Passes down |
 |---|---|---|---|
 | **Keter** (crown) | "About you": the person's givens | Birth date, time, place; sex at birth; gender identity | `subject.*`, written once |
-| **Chokhmah** | Jyotish engine and Babylonian engine | `subject.birth.*` | `jyotish.*`: the Vedic chart and its time periods; `babylonian.*`: the ancient Babylonian birth reading |
+| **Chokhmah** | Jyotish engine | `subject.birth.*` | `jyotish.*`: the Vedic chart and its time periods |
 | **Binah** | PAS (Personality Assessment System) | Wechsler subtest scores, PASQ and PASQB answers | `pas.*`: three dimensions (E-I, R-F, A-U) at three levels |
 | **Da'at** | Consistency check; fidelity | Every answer from every exam; the profile | `consistency.*` (divergences and prompts); `clarity.*` (fidelity per module and in total) |
 | **The letters** | The symbol lexicon (its station is "the letters", not a sefira) | The profile; the lexicon | `symbol.active` |
@@ -204,7 +204,7 @@ comes from above, unchanged; the **gather** at Yesod collects everything for the
 | **Gevurah** | RAADS-R (autistic traits) | 80 answers, each now and before 16 | `raadsr.*`: four subscales and the total |
 | **Tiferet** | Borderline instrument with PAI-BOR; the relay | Its own answers; the PAS, QCAE, RAADS-R and Jyotish signals that descend to it | `borderline.*` from its own answers; the borderline coordinate, the one mixing point |
 | **Netzach** | SOI-R (sociosexuality) | 9 answers; `subject.*` for the norm row | `soir.*`: behaviour, attitude, desire, global, and the norm position |
-| **Hod** | Chat and journal intake | Chat exports, journal entries, blog posts | `journal.*` writing statistics, `intake.*` manifest |
+| **Hod** | Babylonian engine; chat and journal intake | `subject.birth.*`; chat exports, journal entries, blog posts | `babylonian.*`: the ancient Babylonian birth reading; `journal.*` writing statistics, `intake.*` manifest |
 | **Yesod** | Anima / Animus and AACS; the gather | Their answers; everything descending | `anima_animus.*`, `aacs.continuum`; the gathered set to Malkhut |
 | **Malkhut** (kingdom) | The outputs | Only the Yesod gather | The soul scene, the insights, the write-up |
 

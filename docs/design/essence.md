@@ -95,14 +95,14 @@ Ratified as is by the second council (`tree-council-2/resolution.md`, ruling 1; 
 | Sefira | Holds | Namespaces |
 | --- | --- | --- |
 | Keter | the subject's input record | `subject.*` |
-| Chokhmah | Jyotish, and the Babylonian reading beside it | `jyotish.*`, `babylonian.*` |
+| Chokhmah | Jyotish | `jyotish.*` |
 | Binah | PAS | `pas.*` |
 | Da'at (uncounted) | the consistency check and the fidelity metric | `consistency.*`, `clarity.*` |
 | Chesed | QCAE | `qcae.*` |
 | Gevurah | RAADS-R | `raadsr.*` |
 | Tiferet | Borderline, and the Tiferet relay | `borderline.*` |
 | Netzach | SOI-R | `soir.*` |
-| Hod | chat and journal intake | `intake.*`, `journal.*` |
+| Hod | the Babylonian reading; chat and journal intake | `babylonian.*`, `intake.*`, `journal.*` |
 | Yesod | Anima / Animus, AACS, and the Yesod gather | `anima_animus.*`, `aacs.*` |
 | Malkhut | the scene, the write-up, the insights | `insights.*` and the scene namespaces |
 | the vessels | the Universal Profile store: "one namespace per station, never merged" | not a station |
@@ -229,7 +229,7 @@ and the doubtful keys left untouched.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | borderline (Tiferet) | 0 | 1 | 9 | 0 | 10 | 55 | 31 |
 | anima_animus (Yesod) | 4 | 0 | 0 | 0 | 4 | 34 | 13 |
-| babylonian (Chokhmah) | 33 | 0 | 4 | 0 | 37 | 11 | 0 |
+| babylonian (Hod) | 33 | 0 | 4 | 0 | 37 | 11 | 0 |
 | pas (Binah) | 0 | 0 | 0 | 0 | 0 | 21 | 16 |
 | jyotish (Chokhmah) | 17 | 0 | 1 | 0 | 18 | 13 | 0 |
 | journal (Hod) | 15 | 0 | 0 | 0 | 15 | 1 | 3 |
@@ -368,7 +368,7 @@ Two copies that this raises:
 | --- | --- | --- | --- |
 | Keter (`subject`) | the six "About you" answers | `subject.birth.offset_source`, `time_check` | nothing; the 6 doubtful birth lookups stay as they are (build plan, "Left to the owner") |
 | Chokhmah (`jyotish`) | the sky's first readings: 9 body positions (the seven planets, Rahu mean and true) and the ascendant, `frame.ramc`, `mc`, `obliquity`, `saturn.transits`, and the engine's three period lists (C22) | `ayanamsa_deg`; the zone argument the engine ran with when it differs from the stored zone; a **pointer** to the `subject.birth` observation the engine ran on (C3) | 13 readings worked out on Chet (signs, Ketu, running periods, Sade Sati, frame angles) |
-| Chokhmah (`babylonian`) | 33 first readings (positions, calendar, visibility, rise and set, eclipses, lunar three) | `input_level`, `ayanamsa_deg`, `reading_utc`, `window`; a pointer to the `subject.birth` observation (C3) | 11 readings worked out on Chet (signs, eclipse picks, omens, waxing, frame) |
+| Hod (`babylonian`) | 33 first readings (positions, calendar, visibility, rise and set, eclipses, lunar three) | `input_level`, `ayanamsa_deg`, `reading_utc`, `window`; a pointer to the `subject.birth` observation (C3) | 11 readings worked out on Qof (signs, eclipse picks, omens, waxing, frame) |
 | Binah (`pas`) | up to 146 answers: PASQ 70, PASQB 36 shown and up to 3 pole choices, Wechsler 10 scores (the test form in the take's metadata), pasqc 15, pasqbs 12 with the pole each was worded from; supplements given without a PAS take on an answer set (C23) | provenance; the pole shown with each pasqbs answer | all 37 PAS keys (21 worked out on Yod, `pas.normal_level` among them; 16 removed) |
 | Chesed (`qcae`) | 31 answers and 6 perspective-under-arousal answers (on an answer set when QCAE was not taken in that session) | provenance | 10 worked out on Lamed, 1 removed (`qcae.total`) |
 | Gevurah (`raadsr`) | 80 answers with the "before 16" part, moved from the side block into answer rows; the 12 cover fields stay in the side block as now; pointers for the filled cover fields | provenance | 6 worked out on Nun |
@@ -434,11 +434,13 @@ group 2 marks it so in the registry, and section 4.2 and Appendix A follow.
 **The birth data the engine ran on (corrected, C3).** The council first registered the birth instant and
 latitude as Chokhmah bookkeeping. That is a copy of Keter's birth data, which the data-chain review lists
 as a duplicate, and it is the pattern TC3-11 rejects for answers. Instead each chart take stores a
-pointer to the `subject.birth` observation the engine ran on (its `observation_id`). When Chokhmah's
-vessel is opened, `open_take` looks it up and puts the latitude into Chokhmah's `Essence`. The birth data
-reaches Chokhmah on He, a ruled feed (`council/resolution.md` §3, row 11, "(keep)"), so this is on the
-paths. The store is append-only, so if the person later corrects the birth data, the old take still
-points to what it was computed from. With the period lists kept as essence, only the latitude is read
+pointer to the `subject.birth` observation the engine ran on (its `observation_id`). When the chart's
+vessel is opened (Chokhmah's for Jyotish, Hod's for the Babylonian reading), `open_take` looks it up
+and puts the latitude into that sphere's `Essence`. The birth data reaches Chokhmah on He, a ruled feed
+(`council/resolution.md` §3, row 11, "(keep)"), so for Jyotish this is on the paths. For the
+Babylonian reading, which sits at Hod, the birth data reaches Hod with no ruled channel until decision
+4 is applied (tree-council-4, TC4-9 as corrected). The store is append-only, so if the person later
+corrects the birth data, the old take still points to what it was computed from. With the period lists kept as essence, only the latitude is read
 (by `jyotish.frame.asc_azimuth`, `ecliptic_tilt` and `babylonian.frame.lat`). What the engine was given
 that is not a Keter fact stays bookkeeping: the zone argument it ran with when that differs from the
 stored zone (`engine_tz`), the ayanamsa, the Babylonian input level.
@@ -521,7 +523,7 @@ feed (QCAE to RAADS-R cross-check, `tree.json`) is not built; if it is built, it
 | Moment | Code | What is worked out |
 | --- | --- | --- |
 | **M1. The output descent** (scene, insights, write-up, export) | `descent.gather.as_of_view()` opens each take, the earlier ones included, through one new step, `descent/passage.py` `open_take()`, which calls the home module's `readings.work_out()`. The letters (`resolver/binder.py`), Da'at (`resolver/fidelity.py` `Daat`), the relay and the gather all read that one opened view. | every worked-out reading, once per descent |
-| **M2. Tiferet takes in what descends to it** (a Borderline take, or a re-score after a PAS, QCAE, RAADS-R or Jyotish take) | `server/examrunner/pipeline.py` `score_borderline()` receives, instead of the raw snapshot, a snapshot-shaped document built from an opening at the finish date: `{"modules": {m: {"observation", "values"}}}` for Chokhmah (`jyotish`, `babylonian`), Binah, Chesed, Gevurah and Tiferet only (TC3-20), with the worked-out readings in `values`. That is the shape `borderline/feeds.py` `flatten` reads; an `as_of_view` result (`{"blocks": ...}`) would leave every feed empty (C25). SOI-R's and Anima / Animus's readings are not in reach. | the 30 readings the coordinate reads |
+| **M2. Tiferet takes in what descends to it** (a Borderline take, or a re-score after a PAS, QCAE, RAADS-R or Jyotish take) | `server/examrunner/pipeline.py` `score_borderline()` receives, instead of the raw snapshot, a snapshot-shaped document built from an opening at the finish date: `{"modules": {m: {"observation", "values"}}}` for Chokhmah (`jyotish`), Binah, Chesed, Gevurah and Tiferet only (TC3-20), with the worked-out readings in `values`. That is the shape `borderline/feeds.py` `flatten` reads; an `as_of_view` result (`{"blocks": ...}`) would leave every feed empty (C25). SOI-R's and Anima / Animus's readings are not in reach. | the 30 readings the coordinate reads |
 | **M3. The next PAS take** (which PASQB variants to show, how pasqbs is worded) | `runner._profile_filled`, `pipeline.pasqbs_poles` read `pas.*.primitive` from the opened PAS vessel. | 3 PAS readings, used inside Binah for its own questions. This is not a passage: the reading does not leave its sphere and nothing is stored. As ruled, TC3-21 (complies under a named arrangement): *Binah's own work in the input world, choosing which of its own questions to ask from its own earlier answers.* Corrected, C17: that the four-worlds ruling allows this is the council's inference. The ruling's feedback clause reads "retakes, explanations and journal entries re-enter as new atzilut observations"; M3 writes nothing, and the answers it shapes re-enter as a new observation. The data-chain review lists the read as a backward edge; whether "no later stage writes into an earlier one" covers it is the owner's (choice 6). |
 | **M4. Netzach meets Keter** (an SOI-R take) | `pipeline.score_soir()` reads the birth date and sex at the take, as now. | nothing worked out: the norm position is stored (made where spheres meet). As ruled, TC3-9 (complies under a named arrangement): the delivery of the birth date and sex is labelled on decision 4's input route, Bet then Samekh; without decision 4 it stays listed as off the paths. Corrected, C4: data-chain finding 6 offered two fixes and the code took this one; whether it stays, becomes a pointer worked out on Tzadi, or moves to the gather is the owner's (choice 8). |
 
@@ -540,13 +542,13 @@ before the comparison runs (section 10).
 
 | Home sphere (modules) | Passage: path, letter, from → to | Worked-out keys | of them read at Tiferet | read at Da'at |
 | --- | --- | ---: | ---: | ---: |
-| Chokhmah (babylonian, jyotish) | 14 Chet ח, Chokhmah → Tiferet | 24 | 4 | 4 |
+| Chokhmah (jyotish) | 14 Chet ח, Chokhmah → Tiferet | 13 | 4 | 4 |
 | Binah (pas) | 16 Yod י, Binah → Tiferet | 21 | 19 | 10 |
 | Chesed (qcae) | 17 Lamed ל, Chesed → Tiferet | 10 | 4 | 6 |
 | Gevurah (raadsr) | 18 Nun נ, Gevurah → Tiferet | 6 | 3 | 4 |
 | Tiferet (borderline) | 9 Resh ר, Tiferet → Yesod | 55 | 0 | 1 |
 | Netzach (soir) | 21 Tzadi צ, Netzach → Yesod | 8 | 0 | 3 |
-| Hod (intake, journal) | 22 Qof ק, Hod → Yesod | 2 | 0 | 1 |
+| Hod (babylonian, intake, journal) | 22 Qof ק, Hod → Yesod | 13 | 0 | 1 |
 | Yesod (aacs, anima_animus) | 10 Tav ת, Yesod → Malkhut | 35 | 0 | 18 |
 | Da'at (consistency) | 4 Bet ב, the Keter–Tiferet line Da'at sits on | 11 | 0 | 9 |
 | **Total** | | **172** | **30** | **56** |
@@ -579,7 +581,8 @@ Cases that need a word:
   read the gathered value. Four of these readings are read at Tiferet: the Sade Sati phase and the three
   running periods, through the `jyotish.dasha` and `jyotish.sade_sati` feeds, recorded and not applied.
 - **`babylonian.frame.lat`** and the Jyotish frame angles read the latitude of the birth observation the
-  engine ran on, through the take's pointer (C3). Only Chokhmah's own functions read it; the gather still
+  engine ran on, through the take's pointer (C3). Only the home sphere's own functions read it:
+  Chokhmah's for the Jyotish angles, Hod's for `babylonian.frame.lat`; the gather still
   passes no side block down.
 - **`soir.norm.mean.*`** are values of the published table (`modules/soir/norms.json`) for the row the
   take recorded. They are worked out on Tzadi from that row.
@@ -1153,7 +1156,8 @@ take without `filled_responses`; and the observation fields `carried_over` and `
 one entry of `tools/compare/allowed.json`, limited to the export.
 
 **How it is proven.** The old build is `claude/pre-reduction-build`. Each check runs on both builds
-with a fixed clock.
+with a fixed clock. On that branch ee50738 is the build before the Babylonian reading moved to Hod;
+the commit compared is 747e637, the same build with that move (2026-12-13).
 
 1. **Every reading, key by key.** The full battery of `server/tests/test_pipeline.py` (`Battery`,
    `ALL`) with full birth data, run through the app's test harness. On the old build, list every stored
@@ -1257,7 +1261,9 @@ reader and the raised self-harm flag), insights, scene, write-up, the prototype 
 and the PAS function itself. Eleven Borderline keys have no producer today; they hold no value now or
 after.
 
-The rows below are generated from the corrected table and were not edited by hand. Yesod's "10 Tav"
+The rows below are generated from the corrected table and were not edited by hand, except the 11
+`babylonian.*` rows: on 2026-12-13 their home and passage were changed from "Chokhmah, 14 Chet" to "Hod,
+22 Qof", when the Babylonian reading moved to Hod (tree-council-4, TC4-3). Yesod's "10 Tav"
 means made inside Yesod and leaving by Tav. Where a row is made from the latitude
 (`jyotish.frame.*`, `babylonian.frame.lat`), it is the latitude of the birth observation the engine ran
 on, read through the take's pointer (C3). The routing steps `anima_animus.figure.step.*` also read sex at
@@ -1278,17 +1284,17 @@ birth and gender identity from "About you" by pointer.
 | `jyotish.frame.ecliptic_tilt` | Chokhmah | 14 Chet | jyotish.positions.Asc, jyotish.frame.mc / ramc / obliquity and the latitude of the birth observation the engine ran on, read through the take's pointer (jyotish.py frame()) | scene |
 | `jyotish.pratyantardasha_window` | Chokhmah | 14 Chet | jyotish.periods.pratyantardasha and the as-of date | insights, scene |
 | `jyotish.saturn.sade_sati_cycles` | Chokhmah | 14 Chet | jyotish.saturn.transits (phases joined, gaps under 400 days closed) | gather, scene |
-| `babylonian.sun_sign` | Chokhmah | 14 Chet | babylonian.positions.Sun (its sign field) | scene |
-| `babylonian.moon_sign` | Chokhmah | 14 Chet | babylonian.positions.Moon (its sign field) | insights, scene, write-up |
-| `babylonian.moon_sign_uncertain` | Chokhmah | 14 Chet | babylonian.positions.Moon (its sign_uncertain field) | scene |
-| `babylonian.eclipse.kind` | Chokhmah | 14 Chet | babylonian.eclipses (the birth-month eclipse, lunar first) | insights, write-up |
-| `babylonian.eclipse.land` | Chokhmah | 14 Chet | babylonian.eclipses (each entry already carries its land) | insights, write-up |
-| `babylonian.eclipse.jupiter_present` | Chokhmah | 14 Chet | babylonian.eclipses (the birth-month eclipse, lunar first) | insights, write-up |
-| `babylonian.omens` | Chokhmah | 14 Chet | the stored positions, calendar and visibility looked up in modules/babylonian/data/omens.json | insights, write-up |
-| `babylonian.calendar.day_uncertain` | Chokhmah | 14 Chet | babylonian.calendar.dates (more than one day) | insights |
-| `babylonian.moon.waxing` | Chokhmah | 14 Chet | babylonian.positions.Moon less babylonian.positions.Sun (under 180 degrees) | scene |
-| `babylonian.frame.known` | Chokhmah | 14 Chet | babylonian.input_level (full / place / date) | scene |
-| `babylonian.frame.lat` | Chokhmah | 14 Chet | the latitude of the birth observation the engine ran on, read through the take's pointer to it (none without a place) | scene |
+| `babylonian.sun_sign` | Hod | 22 Qof | babylonian.positions.Sun (its sign field) | scene |
+| `babylonian.moon_sign` | Hod | 22 Qof | babylonian.positions.Moon (its sign field) | insights, scene, write-up |
+| `babylonian.moon_sign_uncertain` | Hod | 22 Qof | babylonian.positions.Moon (its sign_uncertain field) | scene |
+| `babylonian.eclipse.kind` | Hod | 22 Qof | babylonian.eclipses (the birth-month eclipse, lunar first) | insights, write-up |
+| `babylonian.eclipse.land` | Hod | 22 Qof | babylonian.eclipses (each entry already carries its land) | insights, write-up |
+| `babylonian.eclipse.jupiter_present` | Hod | 22 Qof | babylonian.eclipses (the birth-month eclipse, lunar first) | insights, write-up |
+| `babylonian.omens` | Hod | 22 Qof | the stored positions, calendar and visibility looked up in modules/babylonian/data/omens.json | insights, write-up |
+| `babylonian.calendar.day_uncertain` | Hod | 22 Qof | babylonian.calendar.dates (more than one day) | insights |
+| `babylonian.moon.waxing` | Hod | 22 Qof | babylonian.positions.Moon less babylonian.positions.Sun (under 180 degrees) | scene |
+| `babylonian.frame.known` | Hod | 22 Qof | babylonian.input_level (full / place / date) | scene |
+| `babylonian.frame.lat` | Hod | 22 Qof | the latitude of the birth observation the engine ran on, read through the take's pointer to it (none without a place) | scene |
 | `pas.ei.primitive` | Binah | 16 Yod | PASQ: 20 answers (share choosing one pole, banded); or the Wechsler subtest scores | Da'at, Tiferet, insights, letters, next PAS take, prototype, scene, write-up |
 | `pas.ei.compensation` | Binah | 16 Yod | PASQB: 12 answers for the pole (share compensated, banded); or the Wechsler subtest scores | Da'at, Tiferet, insights, letters, prototype, scene, write-up |
 | `pas.ei.modification` | Binah | 16 Yod | pasqc: 4 answers (banded); or the Wechsler subtest scores | Da'at, Tiferet, insights, letters, prototype, scene, write-up |
@@ -1473,7 +1479,8 @@ so; those parts are listed at the end. Machine copy:
   opened into `descend()` (one opening per descent).
 - `server/examrunner/pipeline.py`: each `score_*` stores answers, essence, bookkeeping and pointers;
   answer sets through the `responses` path; `score_borderline` is given `passage.open_snapshot(snapshot,
-  at, ["jyotish", "babylonian", "pas", "qcae", "raadsr", "borderline"])`; `birth_subject` returns the
+  at, ["jyotish", "pas", "qcae", "raadsr", "borderline"])` (no `babylonian`: it sits at Hod, below
+  Tiferet, since tree-council-4, C4-10); `birth_subject` returns the
   observation id; the guards of section 9; `store_consistency` stores the session record, and the
   combined consistency is no longer stored.
 - `server/examrunner/app.py` and `runner.py`: the finish, `explain` and `follow_ups` read Da'at's session
@@ -1547,6 +1554,10 @@ to work out with their readers) and in Appendix A.
 | 6 | Borderline (Tiferet), on its own | `borderline` | 31 | 55 | 67 | 0b; groups 3 and 5 (its feeds); M2's document |
 | 7 | The polar lines | each home module | | 6 one-sphere lines; 40 shares | | 0b; the shares only on ratification of choice 1 |
 | 8 | The pooling | the gather | | 15 positions | | the owner's choices 1 and 5a |
+
+*Note, 2026-12-13 (tree-council-4).* The groups are by module. Since the Babylonian reading moved to
+Hod, group 1 ("Da'at and Hod") no longer holds all of Hod, and group 2 ("The chart engines") spans
+Chokhmah (`jyotish`) and Hod (`babylonian`). Only the names are affected; the rows and counts stay.
 
 The keys each group removes (from `groups.json`):
 

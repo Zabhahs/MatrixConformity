@@ -1129,6 +1129,13 @@ profiles, before and after, run on the corrected list.*
      `sample_babylonian_place`.
    - In the scene's explain view, for the two Babylonian-only samples (the inputs of the familiar and
      of the sky band and frame entries). `sample_full`'s scene does not change here: Jyotish leads.
+     *Noted when the move was applied, 2026-12-13: this names too few entries. Every explain entry
+     that takes a Babylonian input changes its stamp, 114 in each Babylonian-only scene:
+     `sky.graha.*` (104 in `sample_babylonian_only`, 102 in `sample_babylonian_place`), `sky.frame.*`
+     (3 and 5), `sky.moon.illumination` and `.waxing`, `sky.mode`, `sky.equinox_marker.lon`,
+     `sky.stars.seed`, `sky.band.sign_opacity` and `familiar.unit`. Only the station, route and letters change; no value does. With the 16
+     `clarity.zone.*` entries and `clarity.body_plan` (items 1 and 2), 131 explain entries change in
+     each of these two scenes.*
    - In the insights JSON export, the `routes` map: 32 values in `sample_full`, 28 in each
      Babylonian-only sample. The insight screens do not show routes.
    - Not in the write-up: it shows no station, route or letters.
@@ -1429,3 +1436,5 @@ them again once the other workflow's edits have landed.
   file was changed.
 - 2026-12-13, after verification: the same two files. The corrections were tested on scratch copies
   under `/tmp/claude-0/s/459751242621/scratchpad/balance/`. Nothing was committed.
+- 2026-12-13, when the move was applied: one dated note under item 4 of "What a person will see
+  differently" (the explain entries that change). No ruling changed.

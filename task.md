@@ -197,3 +197,23 @@ moving forward through the stations. Each fix has a regression test that fails o
 - [ ] Borderline's readings use the rulings file as it is now, not the version a take was scored under (TC3-18). Recording the rulings' identity on the take is left for group 6
 - [ ] Tree records for the later step: the gather contract has no step for opening each take; "NO EXTRA" is no longer exact (side-block answers and `extra.lat` / `extra.birth.lat` enter); no edge for Da'at's session records written to and read from the profile, nor for the carry-over read from the profile; the about_you → raadsr edge (the cover's gender now points first to the Anima / Animus take)
 - [ ] CHANGELOG "Versions now", row 31, still says 360 axes; the working copy has 361
+
+## 2026-12-13 · the Babylonian reading moves to Hod (fourth tree council)
+
+Decided by delegation (statement 21; `docs/audit/tree-council-4/resolution.md`, "The changes to make").
+Undo on the owner's word "Babylonian back to Chokhmah": reverse each item below (see CHANGELOG).
+
+- [x] `tree.json`: T1 to T13 (station, graph node, design edge on Qof, the two birth edges off the paths, He's feed, Chet's and Qof's descent notes, assigned lists, placements, decision 4's amendment with no item 8, finding 2's evidence, input route `babylonian` [4, 20])
+- [x] Registry `axes.json`: R1 (module row: Hod, "22 10") and R3 (the three station occupants). R2 and R4 had no target: no axis and no `passages` row keeps a station or passage any more (both are worked out from `tree.json`)
+- [x] `registry/items.json` made again by `python3 -m exams build`: the Babylonian chart pointer's `via` now says it reaches Hod off the paths, with decision 4's proposed label (path 4, Bet, then path 20, Ayin). `modules/exams/build.py` writes that when no channel joins the two stations
+- [x] `clarity.json`: C1 to C4 (`row_stand_in` gains `journal`; three basis texts)
+- [x] Comments: D1 (`fidelity.py`), D2 (`gather.py`), D3 (the prototype's Hod label)
+- [x] Tests and golden files: `test_descent.py` (route (22, 10) and station "hod" in 4 assertions; the class docstring; `test_relayed_with_its_route_and_extra` renamed `test_gathered_with_its_route_and_extra`, and the docstring of `test_complements_a_jyotish_reading` says both namespaces are gathered, not relayed); `gathered_routes.json` rewritten (the 48 Babylonian keys of `sample_full`, station and route); the four scenes rebuilt (`sample_full` with `--armillary`)
+- [x] Documents G1 to G15; G16 and G17 left as they are
+- [x] After verification: `tree.json` finding 10 ("Feeds off the paths") gains `amended_by` and `amendment` with the audit's count, 48 off-path edges, 21 tracked (C4-6); `essence.md` section 1.4 opens the birth pointer into Hod's vessel for the Babylonian reading; a dated note under item 4 of the resolution's "What a person will see differently" (131 explain entries change in each Babylonian-only scene, 114 of them stamp only); the `fidelity.py` comment rewrapped; the CHANGELOG block names the prototype's Hod label and the comment edits. These are text only and are not on the old build's commit
+- [ ] The write-up check in suite lists: `python3 -m writeup.cli check` runs nothing (`modules/writeup/cli.py` has no `__main__` guard); `python3 -m writeup check` is the one that checks (72 templates, 0 problems). Older than this move
+- [x] Every suite passes; the audit prints 48 off-path edges (21 in tracked documents) and `babylonian | hod | 22 10 | Qof Tav`
+- [x] The four samples, before and after: only the differences the resolution lists ("What a person will see differently"); `clarity.total`, every value, every insight text and the write-up unchanged
+- [x] The same move is on the old build: commit 747e637 on branch `claude/pre-reduction-build` (ee50738 is the build before the move), and the comparison now runs against 747e637. It passes: all six checks, 599 outputs, 0 with differences; `tools/compare/allowed.json` is not changed (12 entries)
+- [ ] Group 6's builder: M2 (`server/examrunner/pipeline.py` `score_borderline`) must open `["jyotish", "pas", "qcae", "raadsr", "borderline"]`, without `babylonian`, which now sits at Hod below Tiferet (C4-10; `essence.md` section 2.2 and the Build plan say so)
+- [ ] When owner-delegation T9 (decision 4's labels) is applied: label the two Babylonian birth edges Bet then Ayin [4, 20], like the intake's. When T24 (the `journal` row renamed `hod`) is applied: `row_stand_in` becomes `{"jyotish": ["babylonian"], "hod": ["babylonian"]}` (C4-2)

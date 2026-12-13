@@ -398,7 +398,7 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 <polyline class="a" points="875,1096 875,1121" marker-end="url(#ah)"/>
 <text class="l" x="885" y="1114" text-anchor="start">Resh</text>
 <polyline class="a" points="1110,996 1110,1121" marker-end="url(#ah)"/>
-<text class="l" x="1120" y="1070" text-anchor="start">Hod: Qof</text>
+<text class="l" x="1120" y="1070" text-anchor="start">Hod: Qof <tspan x="1120" dy="14">(babylonian.*,</tspan> <tspan x="1120" dy="14">intake.*, journal.*)</tspan></text>
 <polyline class="a" points="1250,996 1250,1121" marker-end="url(#ah)"/>
 <text class="l" x="1260" y="1070" text-anchor="start">Netzach: Tzadi</text>
 <polyline class="a" points="1350,996 1350,1121" marker-end="url(#ah)"/>
@@ -476,7 +476,7 @@ pre { background:var(--panel); border:1px solid var(--line); border-radius:10px;
 
 <section>
 <h2>Status at a glance</h2>
-<div class="scroll"><table><thead><tr><th>Part</th><th>Station</th><th>Location</th><th>Status</th></tr></thead><tbody><tr><td>Chat and journal intake</td><td>Hod</td><td><code>modules/intake/</code></td><td><span class="st-code">Code, tested.</span> 83 tests in CI. <code>stats --journal</code> gives the <code>journal.*</code> keys, which the profile store ingests.</td></tr>
+<div class="scroll"><table><thead><tr><th>Part</th><th>Station</th><th>Location</th><th>Status</th></tr></thead><tbody><tr><td>Chat and journal intake</td><td>Hod</td><td><code>modules/intake/</code></td><td><span class="st-code">Code, tested.</span> 83 tests in CI. <code>stats --journal</code> gives the <code>journal.*</code> keys, which the profile store ingests.</td></tr><tr><td>Babylonian sky reading</td><td>Hod</td><td><code>modules/babylonian/</code></td><td><span class="st-code">Code, tested in CI on a stub driver</span></td></tr>
 <tr><td>Consistency checker</td><td>Da’at</td><td><code>modules/consistency/</code></td><td><span class="st-code">Code, tested.</span> 70 tests in CI. Registries are data; the overlap and decisions councils’ rulings are applied.</td></tr>
 <tr><td>“About you”</td><td>Keter</td><td><code>server/examrunner/app.py</code>, <code>ui/prototype/live.html</code></td><td><span class="st-code">Code, tested.</span> Birth data, sex at birth and gender identity, asked once and stored as <code>subject.*</code> key observations, their only store (no account copy, no write-back from a session); the chart engines, the exam path, the SOI-R norm, the RAADS-R cover and the Anima / Animus routing read them from there.</td></tr>
 <tr><td>Letters and fidelity (C5)</td><td>Da’at</td><td><code>modules/visualizer/resolver/resolve.py</code> (<code>gather</code>), <code>fidelity.py</code></td><td><span class="st-code">Code, tested.</span> One formula, run once per gather with the symbol binding; the scene, the insights and the write-up read the same <code>clarity.*</code> and <code>symbol.active</code>. AACS has a vessel (weight 0.04, set on 2026-12-12 on the owner’s instruction, VISION statement 14). Formula proposed.</td></tr>

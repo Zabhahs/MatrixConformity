@@ -10,6 +10,10 @@ The owner has decided:
    Yetzirah: Bet Saturn, Gimel Jupiter, Dalet Mars, Kaf Sun, Peh Venus, Resh Mercury, Tav Moon.
 3. **The RAADS-R cover-page gender field means the gender the subject identifies with.**
 
+Decided by delegation (statement 21), 2026-12-13: Hod holds the Babylonian reading beside the intake
+and journal; Chokhmah holds Jyotish; Yesod holds Anima / Animus and the AACS
+(`tree-council-4/resolution.md`).
+
 The council's three opinions are reconciled in
 [`council/resolution.md`](council/resolution.md). It gives:
 
@@ -322,6 +326,11 @@ Tiferet / Sun) are neutral.
 - **Double occupation?** No module shares a station. Malkhut holds the profile, the six channels
   and the write-up, which is acceptable as a single receiving-and-manifesting stage. Da'at has
   three candidates.
+  *Note, 2026-12-13 (tree-council-4, C4-7 item 8):* Malkhut holds the outputs as one stage that
+  receives and manifests. Yesod holds Anima / Animus and the AACS, one masculine-feminine line read
+  two ways (tree-council-4, TC4-5). Hod holds the Babylonian reading and, when the person uploads,
+  the intake and journal (tree-council-4, TC4-6, as corrected). Every other counted station holds
+  one module. Da'at is uncounted.
 - **Pillars.** The right pillar (Jyotish, QCAE, SOI-R) expands outward: the given, empathy,
   appetite. The left (PAS, RAADS-R, intake) gives form: structure, boundary, words. The middle
   (inputs, Borderline, Anima / Animus, outputs) integrates. The content fits. The flow does not:
@@ -433,7 +442,7 @@ SOI-R -> motion go off-path, and occupancy falls to 10 of 22. The two extra diag
 | # | Item | Verdict | Evidence |
 |---|---|---|---|
 | 1 | Ten stations occupied | complies under a named arrangement (inputs counted as Keter) | §3.2; `OBJECTIVE.md:20-30` |
-| 2 | Double occupation | complies under a named arrangement (Malkhut as one receiving stage) | §3.1 |
+| 2 | Double occupation | complies under a named arrangement (Malkhut as one receiving stage) | §3.1. *Note, 2026-12-13 (tree-council-4, C4-7 item 8):* Malkhut holds the outputs as one stage that receives and manifests. Yesod holds Anima / Animus and the AACS, one masculine-feminine line read two ways (TC4-5). Hod holds the Babylonian reading and, when the person uploads, the intake and journal (TC4-6, as corrected). Every other counted station holds one module. Da'at is uncounted. |
 | 3 | Da'at present and uncounted | complies | analysis tool (`intake.md:13`), fidelity (`OBJECTIVE.md:257-258`), pasf_kb |
 | 4 | Pillars carry vertical flow | deviates | paths 16, 18, 21, 23 empty |
 | 5 | Supernal triad | deviates | 14 empty |

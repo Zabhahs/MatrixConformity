@@ -22,7 +22,7 @@ locally as of 2026-12-10.
 | "About you" intake | Keter | `server/examrunner/app.py` (`PUT /api/me/birth`, `PUT /api/me/demographics`), `ui/prototype/live.html` | Code, tested end to end: birth data and the two demographic answers (sex at birth, gender identity), asked once and stored as `subject.*` key observations, their only store (no account copy, no write-back from a session); every later stage reads them from there, the chart engines from `subject.birth.*`. The store's migrations are at version 5. |
 | Fidelity metric (with the letters) | Da'at | `modules/visualizer/resolver/fidelity.py`, `resolve.py` (`daat_phase`, `gather`), `maps/clarity.json` | Code, tested: one formula, run once per gather by `visualizer.resolver.resolve.gather()` (symbol binding, then Da'at); the scene, the insights and the write-up all read its `clarity.*` and `symbol.active`. Formula proposed. |
 | Jyotish engine | Chokhmah | `modules/jyotish/` | Code, tested: 12 tests in CI on the stub driver (recorded output of a real build). A real build uses the AstroFAIT source and ephemeris kept as a system module in `modules/astrofait/`. |
-| Babylonian sky backup | Chokhmah | `modules/babylonian/` | Code, tested in CI on a stub driver (recorded output of a real build): the Babylonian nativity reading from date only, date and place, or full data (Britton zodiac, Normal Stars, eclipses with their lands, crescent months, verbatim omens). Runs on every birth and complements Jyotish: both readings are gathered; where only one can be shown (sky, familiar) the one with the higher fidelity leads. Details: [`modules/babylonian.md`](modules/babylonian.md). |
+| Babylonian sky backup | Hod | `modules/babylonian/` | Code, tested in CI on a stub driver (recorded output of a real build): the Babylonian nativity reading from date only, date and place, or full data (Britton zodiac, Normal Stars, eclipses with their lands, crescent months, verbatim omens). Runs on every birth and complements Jyotish: both readings are gathered; where only one can be shown (sky, familiar) the one with the higher fidelity leads. Details: [`modules/babylonian.md`](modules/babylonian.md). |
 | PAS scorer (Wechsler, PASQ, PASQ supplements) | Binah | `modules/pas/` | Code, tested: 48 tests in CI. PASQ key probed against PASF. |
 | QCAE scorer | Chesed | `modules/qcae/` | Code, tested: 24 tests in CI. |
 | RAADS-R scorer | Gevurah | `modules/raadsr/` | Code, tested: 35 tests in CI. |
@@ -272,7 +272,7 @@ Details: [`modules/consistency.md`](modules/consistency.md),
 Each module writes only its own namespace in the Universal Profile (the vessels). The upper
 stations (Keter, Da'at, Chokhmah, Binah, Chesed, Gevurah) descend to the **Tiferet relay**, which
 forwards every namespace intact beside `borderline.*`, then on Resh to Yesod. Netzach (`soir.*`)
-comes down Tzadi and Hod (`intake.*`, `journal.*`) down Qof. The **Yesod gather** collects them
+comes down Tzadi and Hod (`babylonian.*`, `intake.*`, `journal.*`) down Qof. The **Yesod gather** collects them
 with Anima/Animus and the active symbols, applies the as-of date and the module gates, and records
 each key's route. It is Malkhut's only inlet (Tav): every scene namespace, the write-up and
 insights read module values only from it. An output may read a vessel directly only for

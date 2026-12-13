@@ -29,7 +29,7 @@
   {
    "code": "chokhmah",
    "name": "Chokhmah",
-   "occupant": "Jyotish, and the Babylonian sky reading that complements it"
+   "occupant": "Jyotish"
   },
   {
    "code": "binah",
@@ -64,12 +64,12 @@
   {
    "code": "hod",
    "name": "Hod",
-   "occupant": "intake: chat and journal"
+   "occupant": "the Babylonian sky reading; intake: chat and journal"
   },
   {
    "code": "yesod",
    "name": "Yesod",
-   "occupant": "Anima / Animus, and the Yesod gather"
+   "occupant": "Anima / Animus, the AACS, and the Yesod gather"
   },
   {
    "code": "malkhut",
@@ -105,8 +105,8 @@
   },
   {
    "code": "babylonian",
-   "station": "chokhmah",
-   "route": "14 9 10",
+   "station": "hod",
+   "route": "22 10",
    "doc": "docs/modules/babylonian.md",
    "retest_interval_days": null,
    "default_confidence": 0.4,

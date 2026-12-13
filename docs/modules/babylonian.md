@@ -244,6 +244,8 @@ Jyotish as well when the time and the place are known. Both namespaces are gathe
 - **Da'at.** Both readings have their own fidelity and gate. Together they carry the birth-chart weight of
   `clarity.total` times `1 − (1 − F_jyotish)(1 − F_babylonian)` (`maps/clarity.json`,
   `tables.shared_weight`), so a profile with both readings is clearer than with either alone.
+  In the figure the reading stands in for Jyotish (Chokhmah's part) and for the journal (Hod's part);
+  each part takes the higher fidelity (`tables.body.row_stand_in`).
 - **Where only one can be shown** (the skybox, the familiar), the reading with the higher fidelity
   leads, Jyotish on a tie: with full data that is Jyotish. The scene records the choice as
   `sky.tradition` and `familiar.tradition`. The armillary page shows both spheres of one birth
@@ -289,7 +291,7 @@ a build, every recorded call against it.
 
 ## Profile dimensions
 
-The engine writes these under the `profile` key of its JSON output; station Chokhmah.
+The engine writes these under the `profile` key of its JSON output; station Hod (tree-council-4, TC4-3); route Qof, Tav.
 
 | Dimension | JSON source |
 |---|---|

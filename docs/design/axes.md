@@ -583,9 +583,9 @@ the registry's `min`, `max` or `levels`. Where the registry gives none, the unit
 | `jyotish.sade_sati_phase` | Sade Sati phase now | categorical | rising (12th) / peak (1st) / setting (2nd) / none | categorical (no high/low) | Jyotish engine, from the birth data | derived from moon_sign + Saturn's sign on the as-of date | Yes, exact (phase and dates) |
 | `jyotish.dhaiya` | Dhaiya (Saturn 4th / 8th from Moon) now | categorical | dhaiya (4th) / dhaiya (8th) / none | categorical (no high/low) | Jyotish engine, from the birth data | derived from moon_sign + Saturn's sign on the as-of date | Yes, exact (phase and dates) |
 
-#### babylonian.* — Babylonian engine (Chokhmah)
+#### babylonian.* — Babylonian engine (Hod)
 
-22 keys (`axes.json`). Station: Chokhmah.
+22 keys (`axes.json`). Station: Hod.
 
 | Key | What it measures | Type | Range or values | Direction | Source | Measured / derived | Shown to subject |
 | --- | --- | --- | --- | --- | --- | --- | --- |

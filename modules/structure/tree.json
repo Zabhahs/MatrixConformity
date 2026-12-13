@@ -33,7 +33,9 @@
         "n": 4,
         "decision": "The Ari station table is ratified as is: Keter subject.*, Chokhmah Jyotish, Binah PAS, Da'at (uncounted) consistency + fidelity, Chesed QCAE, Gevurah RAADS-R, Tiferet Borderline + relay, Netzach SOI-R, Hod intake + journal, Yesod Anima / Animus + gather, Malkhut outputs; the profile the vessels, the lexicon the letters.",
         "effect": "sefirot[].ratified, ruling.namespace_stations and ruling.routes stand unchanged.",
-        "by": "docs/audit/tree-council-2/resolution.md (owner-delegated council)"
+        "by": "docs/audit/tree-council-2/resolution.md (owner-delegated council)",
+        "amended_by": "docs/audit/tree-council-4/resolution.md, TC4-11 (decided by delegation, statement 21)",
+        "amendment": "Hod holds the Babylonian reading, and the intake and journal when the person uploads; Chokhmah holds Jyotish; Yesod holds Anima / Animus and the AACS. Effect: namespace_stations babylonian = hod; route Qof, Tav."
       },
       {
         "n": 5,
@@ -100,18 +102,7 @@
         "jyotish.antardasha",
         "jyotish.pratyantardasha",
         "jyotish.sade_sati_phase",
-        "jyotish.dhaiya",
-        "babylonian",
-        "babylonian.input_level",
-        "babylonian.sun_sign",
-        "babylonian.moon_sign",
-        "babylonian.moon_sign_uncertain",
-        "babylonian.positions.*",
-        "babylonian.month",
-        "babylonian.day",
-        "babylonian.eclipse.*",
-        "babylonian.visibility.*",
-        "babylonian.omens"
+        "jyotish.dhaiya"
       ],
       "status": "as-found",
       "basis": "Chokhmah is the first point and seed, the given pattern before structure (Abba). Its mundane sphere in the Golden Dawn tables is the zodiac (mazzalot). Jyotish reads the pattern fixed at the moment of birth against the zodiac.",
@@ -309,7 +300,18 @@
       "world_alt_by_triad": "yetzirah",
       "assigned": [
         "intake",
-        "intake sequence and chunks (no profile namespace)"
+        "intake sequence and chunks (no profile namespace)",
+        "babylonian",
+        "babylonian.input_level",
+        "babylonian.sun_sign",
+        "babylonian.moon_sign",
+        "babylonian.moon_sign_uncertain",
+        "babylonian.positions.*",
+        "babylonian.month",
+        "babylonian.day",
+        "babylonian.eclipse.*",
+        "babylonian.visibility.*",
+        "babylonian.omens"
       ],
       "status": "as-found",
       "basis": "Hod is splendour, articulation and form-in-words. Its planet in the Golden Dawn tables is Mercury, the messenger. Chat intake holds the subject's recorded speech.",
@@ -328,10 +330,12 @@
           "intake (chat)",
           "journal (journal / blog intake)",
           "analysis_tool (text analysis)",
-          "intake.* / journal.* namespaces"
+          "intake.* / journal.* namespaces",
+          "babylonian (the Babylonian sky reading)"
         ],
         "basis": "Hoda'ah, articulated word (Sha'arei Orah 3-4; Kircher p. 306 'Deus eloquiorum'). All three members.",
-        "by": "docs/audit/council/resolution.md"
+        "by": "docs/audit/council/resolution.md",
+        "amended_by": "docs/audit/tree-council-4/resolution.md (decided by delegation, statement 21)"
       }
     },
     {
@@ -362,10 +366,12 @@
       "ratified": {
         "assigned": [
           "anima_animus",
-          "yesod gather: the map layer every output reads (resolution, question 3)"
+          "yesod gather: the map layer every output reads (resolution, question 3)",
+          "aacs"
         ],
         "basis": "Shoshvin that unites; receives all and bestows into Malkhut (Pardes 8:23, 8:26, full text); the light kept in Yesod's vessel for Malkhut (EC 8:4, full text). All three members.",
-        "by": "docs/audit/council/resolution.md"
+        "by": "docs/audit/council/resolution.md",
+        "amended_by": "docs/audit/tree-council-4/resolution.md (decided by delegation, statement 21)"
       }
     },
     {
@@ -844,10 +850,10 @@
         "letter": "Alef"
       },
       "feed": [
-        "input -> jyotish: birth date, local time, IANA zone, lat, lon (docs/ARCHITECTURE.md:53; docs/modules/jyotish.md:11)",
-        "input -> babylonian: birth date; place and local time when given (docs/modules/babylonian.md, Inputs)"
+        "input -> jyotish: birth date, local time, IANA zone, lat, lon (docs/ARCHITECTURE.md:53; docs/modules/jyotish.md:11)"
       ],
-      "proposed_feed": null
+      "proposed_feed": null,
+      "removed_feed": "input -> babylonian removed 2026-12-13: the Babylonian reading sits at Hod (docs/audit/tree-council-4/resolution.md, TC4-3); Keter has no channel to Hod"
     },
     {
       "n": 12,
@@ -948,7 +954,7 @@
         "jyotish -> borderline: feed jyotish.dasha (docs/modules/borderline.md:175)",
         "jyotish -> borderline: feed jyotish.sade_sati (docs/modules/borderline.md:176)"
       ],
-      "proposed_feed": "DESCENT: jyotish.* and babylonian.* (the two readings complement each other) relayed down to Tiferet"
+      "proposed_feed": "DESCENT: jyotish.* relayed down to Tiferet"
     },
     {
       "n": 15,
@@ -1220,7 +1226,7 @@
         "letter": "Resh"
       },
       "feed": null,
-      "proposed_feed": "intake partner language -> anima_animus.polarity.observer, .face (audit 7.2); DESCENT: journal.* and intake.* to the Yesod gather"
+      "proposed_feed": "intake partner language -> anima_animus.polarity.observer, .face (audit 7.2); DESCENT: journal.* and intake.* to the Yesod gather; DESCENT: babylonian.* to the Yesod gather (TC4-3)"
     }
   ],
   "graph": {
@@ -1262,9 +1268,9 @@
       },
       {
         "id": "babylonian",
-        "label": "Babylonian sky reading (beside Jyotish)",
+        "label": "Babylonian sky reading (Hod; complements Jyotish)",
         "type": "module",
-        "station": "chokhmah",
+        "station": "hod",
         "station_as_found": "chokhmah"
       },
       {
@@ -1484,8 +1490,9 @@
         "to": "babylonian",
         "value": "birth date; place and local time when given",
         "declared_at": "docs/modules/babylonian.md, Inputs; implementation_plan.md 1",
-        "path": 11,
-        "gd_path": 11
+        "path": "off-path",
+        "gd_path": 11,
+        "note": "off the paths since tree-council-4 (TC4-9): Keter has no channel to Hod. Labelled Bet then Ayin [4, 20], like the intake, when decision 4 is applied"
       },
       {
         "from": "babylonian",
@@ -2423,8 +2430,9 @@
         "value": "subject.birth.* (date; place and time when given)",
         "declared_at": "server/examrunner/pipeline.py birth; docs/modules/babylonian.md, Inputs",
         "added": "2026-12-12, docs/audit/data-chain/review.md 13",
-        "path": 11,
-        "gd_path": 11
+        "path": "off-path",
+        "gd_path": 11,
+        "note": "off the paths since tree-council-4 (TC4-9): Keter has no channel to Hod. Labelled Bet then Ayin [4, 20], like the intake, when decision 4 is applied"
       },
       {
         "from": "about_you",
@@ -2501,7 +2509,7 @@
     {
       "item": "2. Double occupation",
       "verdict": "complies under a named arrangement",
-      "evidence": "Every module has a station of its own. Malkhut holds the profile, six channels and the write-up as one stage that receives and manifests. Da'at has three candidates (analysis_tool, fidelity, pasf_kb)."
+      "evidence": "Malkhut holds the outputs as one stage that receives and manifests. Yesod holds Anima / Animus and the AACS, one masculine-feminine line read two ways (tree-council-4, TC4-5). Hod holds the Babylonian reading and, when the person uploads, the intake and journal (tree-council-4, TC4-6, as corrected). Every other counted station holds one module. Da'at is uncounted."
     },
     {
       "item": "3. Da'at present and uncounted",
@@ -2542,7 +2550,9 @@
     {
       "item": "10. Feeds off the paths",
       "verdict": "deviates",
-      "evidence": "26 station-to-station edges join sefirot with no path between them, on 10 pairs: binah - malkhut, chesed - keter, chesed - malkhut, chokhmah - malkhut, gevurah - keter, gevurah - malkhut, hod - keter, keter - netzach, keter - yesod, malkhut - tiferet. Of these, 19 are in tracked documents: 5 inputs that enter below Keter's three paths, 9 channel or write-up feeds from upper stations straight to Malkhut, and 5 namespace writes to the profile. The remaining 7 are in the untracked visualizer documents. Every feed that skips Yesod and reaches Malkhut directly is off-path."
+      "evidence": "26 station-to-station edges join sefirot with no path between them, on 10 pairs: binah - malkhut, chesed - keter, chesed - malkhut, chokhmah - malkhut, gevurah - keter, gevurah - malkhut, hod - keter, keter - netzach, keter - yesod, malkhut - tiferet. Of these, 19 are in tracked documents: 5 inputs that enter below Keter's three paths, 9 channel or write-up feeds from upper stations straight to Malkhut, and 5 namespace writes to the profile. The remaining 7 are in the untracked visualizer documents. Every feed that skips Yesod and reaches Malkhut directly is off-path.",
+      "amended_by": "docs/audit/tree-council-4/resolution.md, C4-6 (decided by delegation, statement 21)",
+      "amendment": "Since 2026-12-13 the Babylonian reading sits at Hod, and Keter has no channel to Hod. Its two input edges (input -> babylonian, about_you -> babylonian) are off the paths until decision 4 is applied. The audit now prints 48 off-path edges: 21 in tracked documents and 27 in untracked documents. Before the move it printed 46 (19 and 27). The counts and breakdown in the evidence above are from the first audit and were not recounted. The verdict stays deviates."
     },
     {
       "item": "11. Four worlds against the pipeline",
@@ -3500,7 +3510,7 @@
       },
       {
         "station": "hod",
-        "occupant": "intake, journal, text analysis",
+        "occupant": "babylonian, intake, journal, text analysis",
         "kircher_hermetic": {
           "verdict": "Hod",
           "confidence": 0.8,
@@ -3517,11 +3527,12 @@
           "best_source": "Fludd (recall)"
         },
         "ruling": "Hod",
-        "status": "contested; agreed"
+        "status": "contested; agreed",
+        "amended_by": "tree-council-4 TC4-11"
       },
       {
         "station": "yesod",
-        "occupant": "anima_animus (+ gather / map layer)",
+        "occupant": "anima_animus, aacs (+ gather / map layer)",
         "kircher_hermetic": {
           "verdict": "Yesod",
           "confidence": 0.8,
@@ -3538,7 +3549,8 @@
           "best_source": "Aion ch. III (recall)"
         },
         "ruling": "Yesod",
-        "status": "contested; agreed"
+        "status": "contested; agreed",
+        "amended_by": "tree-council-4 TC4-11"
       },
       {
         "station": "malkhut",
@@ -3813,9 +3825,10 @@
       },
       {
         "from": "babylonian",
-        "to": "tiferet.relay",
-        "path": 14,
-        "kind": "line"
+        "to": "yesod.gather",
+        "path": 22,
+        "kind": "line",
+        "note": "babylonian.* sits at Hod (tree-council-4, TC4-3); it descends Qof beside intake and journal"
       },
       {
         "from": "pas",
@@ -4047,7 +4060,7 @@
       "consistency": "daat",
       "clarity": "daat",
       "jyotish": "chokhmah",
-      "babylonian": "chokhmah",
+      "babylonian": "hod",
       "pas": "binah",
       "qcae": "chesed",
       "raadsr": "gevurah",
@@ -4124,6 +4137,10 @@
           "anima_animus": [
             4,
             9
+          ],
+          "babylonian": [
+            4,
+            20
           ]
         },
         "basis": "Etz Chaim 1:2 seg. 5 (the thin line 'passes and descends from circle to circle until the end of all of them, and through this line extends the light needed for each one'); Pardes 7:1 channel counts (Keter has only Chokhmah, Binah and Tiferet)"

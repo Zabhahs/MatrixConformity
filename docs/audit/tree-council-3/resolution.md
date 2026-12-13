@@ -69,6 +69,8 @@ and `ruling.namespace_stations`):
 | the vessels | the Universal Profile store, "one namespace per station, never merged"; not a station | |
 | the letters | the symbol lexicon, on the paths | `symbol.*` |
 
+*Amended 2026-12-13 by tree-council-4 (TC4-11, C4-7): the Babylonian reading sits at Hod; its channel is Qof 22; its bookkeeping is Hod's; its birth data reaches Hod off the paths until decision 4 is applied.*
+
 The placement table names Keter's occupant as the "`subject.*` input record: birth data, Wechsler
 scores, answer sheets, chat and journal exports" (`council/resolution.md` §2.1). Ruling TC3-1 deals
 with the words "answer sheets".
@@ -105,6 +107,8 @@ lower:
 | 20 | Ayin | Tiferet–Hod | none; proposed input label (decision 4) |
 | 21 | Tzadi | Netzach–Yesod | descent of `soir.*` |
 | 22 | Qof | Hod–Yesod | descent of `intake.*`, `journal.*` |
+
+*Amended 2026-12-13 by tree-council-4 (TC4-11, C4-7): the Babylonian reading sits at Hod; its channel is Qof 22; its bookkeeping is Hod's; its birth data reaches Hod off the paths until decision 4 is applied.*
 
 - **The routes.** Keter and Da'at: Bet, then Resh. Chokhmah: Chet, then Resh. Binah: Yod, then Resh.
   Chesed: Lamed, then Resh. Gevurah: Nun, then Resh. Tiferet: Resh. Netzach: Tzadi. Hod: Qof. Yesod:
@@ -463,6 +467,8 @@ only by Chokhmah's own functions. Then they are a record of the take, not a seco
 birth data (systems seat, Q4; Lurianic seat, departure 8). The Sefer Yetzirah seat's reading, that
 `frame.lat` stays within its own channel because it reads the take's own record, agrees.
 
+*Amended 2026-12-13 by tree-council-4 (TC4-11, C4-7): the Babylonian reading sits at Hod; its channel is Qof 22; its bookkeeping is Hod's; its birth data reaches Hod off the paths until decision 4 is applied.*
+
 ### TC3-5. Hod's essence is the counts of the page
 
 **Ruling: complies under a named arrangement.** The arrangement: *the written page is a given of the
@@ -481,6 +487,8 @@ Bet then Ayin). All three seats agree.
 
 **For later.** The planned text analysis is made by a language model and cannot be rebuilt exactly. By
 the same test as the charts, its outputs would be essence and stored (systems seat).
+
+*Amended 2026-12-13 by tree-council-4 (C4-7 item 5): at Hod, the Babylonian reading's essence is the sky's first readings.*
 
 ### TC3-6. Where the 15 cross-sphere polar positions are made
 

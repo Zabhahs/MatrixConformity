@@ -238,386 +238,338 @@
     ]
    ],
    "babylonian.ayanamsa_deg": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.calendar.dates": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.calendar.day_uncertain": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.calendar.intercalary": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.calendar.se_year": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.day": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.eclipse.jupiter_present": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.eclipse.kind": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.eclipse.land": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.eclipses": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.frame.known": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.frame.lat": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.frame.obliquity": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.frame.ramc": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.input_level": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.lunar_three.kur_day": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.lunar_three.na_day": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.lunar_three.prev_month_days": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.month": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.moon.age_days": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.moon.illuminated": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.moon.waxing": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.moon_sign": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.moon_sign_uncertain": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.normal_stars": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.omens": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.positions.Jupiter": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.positions.Mars": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.positions.Mercury": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.positions.Moon": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.positions.Saturn": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.positions.Sun": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.positions.Venus": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.reading_utc": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.rise_set": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.solstice_equinox": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.sun_sign": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.visibility.Jupiter": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.visibility.Mars": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.visibility.Mercury": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.visibility.Saturn": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.visibility.Venus": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.visibility_event.Jupiter": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.visibility_event.Mars": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.visibility_event.Mercury": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.visibility_event.Saturn": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.visibility_event.Venus": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],
    "babylonian.window": [
-    "chokhmah",
+    "hod",
     [
-     14,
-     9,
+     22,
      10
     ]
    ],

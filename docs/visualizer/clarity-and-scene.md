@@ -595,7 +595,7 @@ All of it is in `tables.body` of `maps/clarity.json`.
 | Scheme | Source (lexicon `access`) | Status | Used for |
 |---|---|---|---|
 | Sefirot on the body (Adam Kadmon) | Tikkunei Zohar 17a, second introduction, *Patach Eliyahu* (full text; confirmed "mocha chokhmah", "Binah libba", "Malkhut peh"): Chesed right arm, Gevurah left arm, Tiferet the body, Netzach and Hod the two thighs, Yesod the sign of the covenant, Malkhut the mouth, Chokhmah the brain, Binah the heart; Cordovero, *Pardes Rimonim*. Kircher's figure is replaced (the Lurianic tree, owner decision 1) | sourced | The primary scheme: owners of every zone |
-| Module stations | `docs/audit/tree-of-life.md`: Keter the subject's inputs, Chokhmah Jyotish, Binah PAS, Chesed QCAE, Gevurah RAADS-R, Tiferet Borderline (and the relay), Netzach SOI-R, Hod chat and journal intake (and the text analysis), Yesod Anima / Animus (and the gather), Malkhut the rendered soul, Da'at the consistency check; the Universal Profile is the vessels, not Malkhut | sourced (project) | Maps each sefirah to a module row. The `journal` row is Hod (journal and chat intake); it is named `hod` if the owner accepts `docs/audit/architecture-council/resolution.md` §6 item 6 |
+| Module stations | `docs/audit/tree-of-life.md`: Keter the subject's inputs, Chokhmah Jyotish, Binah PAS, Chesed QCAE, Gevurah RAADS-R, Tiferet Borderline (and the relay), Netzach SOI-R, Hod the Babylonian reading, chat and journal intake (and the text analysis), Yesod Anima / Animus (and the gather), Malkhut the rendered soul, Da'at the consistency check; the Universal Profile is the vessels, not Malkhut | sourced (project) | Maps each sefirah to a module row. The `journal` row is Hod (journal and chat intake); it is named `hod` if the owner accepts `docs/audit/architecture-council/resolution.md` §6 item 6 |
 | Kalapurusha (Jyotish) | Brihat Parashara Hora Shastra ch. 4, the limbs of Kalapurusha (recall): Mesha head, Vrishabha face, Mithuna arms and shoulders, Karka heart, Simha belly, Kanya waist, Tula lower belly, Vrischika genitals, Dhanu thighs, Makara knees, Kumbha calves, Meena feet | sourced | Raises the Jyotish row in the zones its chart occupies (3.7.4) |
 | Zodiacal melothesia | Manilius, *Astronomica* IV (recall) | sourced | Noted alternative, not used (3.7.3) |
 | Planetary organs | Ptolemy, *Tetrabiblos* III.12 (recall): Saturn right ear, spleen, bladder, bones; Jupiter lungs, arteries, seed; Mars left ear, kidneys, veins, genitals; Sun eyes, brain, heart, right side; Venus liver, flesh; Mercury tongue, speech, bile, buttocks; Moon stomach, belly, womb, left side | sourced | Where a planetary or metal glyph is inscribed on the body (3.7.5) |
@@ -621,10 +621,13 @@ present (case 1 0.067, case 2 0.231, case 3 0.785). `*` is a uniform share over 
 | `belly` | Tiferet into Yesod | borderline 0.5, anima_animus 0.5 | proposed | Between the torso and Yesod on the middle pillar |
 | `loins` | Yesod | anima_animus 1.0 | sourced | *Patach Eliyahu*: Yesod the sign of the covenant |
 | `right_leg` | Netzach | soir 1.0 | sourced | *Patach Eliyahu*: Netzach the right thigh |
-| `left_leg` | Hod | journal 1.0 | sourced | *Patach Eliyahu*: Hod the left thigh |
+| `left_leg` | Hod | journal 1.0 | sourced | *Patach Eliyahu*: Hod the left thigh; the Babylonian reading stands in (row_stand_in) |
 | `tail` | Yesod into Malkhut | anima_animus 0.6, `*` 0.4 | proposed | The base of the spine, where Yesod passes into Malkhut by the channel Tav (path 10); for tails, coils and roots |
 | `feet` | Malkhut | `*` 0.6, soir 0.2, journal 0.2 | proposed | Malkhut the feet on the earth in Adam Kadmon diagrams; Malkhut's aspect toward Netzach and Hod in the union (*Pardes Rimonim* 8:23, confirmed; the Ari tree has no Netzach-Malkhut or Hod-Malkhut path). Fidelity weights delivered through the gather |
 | `envelope` | Binah (the palace) and Malkhut | pas 0.4, `*` 0.6 | proposed | The space and walls around the body: vessel, halo, orbit, flames; Binah is the palace that gives form (audit 1.1) |
+
+`tables.body.row_stand_in`: the Babylonian reading stands in for the `jyotish` row and the `journal`
+row; each row takes the higher fidelity (tree-council-4, TC4-10 as corrected).
 
 Malkhut, the rendered soul, is the whole figure; it shows in the zones as the uniform shares in
 `crown`, `face`, `tail`, `feet` and `envelope`.

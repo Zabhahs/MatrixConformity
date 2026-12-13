@@ -496,16 +496,25 @@ def chart_pointers():
     """Takes that point to an observation of another sphere instead of copying it (essence.md sections 1.2 and
     1.4, C3): each chart take points to the subject.birth observation the engine ran on. The channel the birth
     data reaches the chart's station by is read from tree.json (the path joining the subject's station and the
-    chart's), so a module moved to another station needs no change here."""
+    chart's), so a module moved to another station needs no change here. Where no channel joins the two, the
+    birth data reaches the chart off the paths, and the row names the
+    label proposed for that delivery under decision 4 (ruling.proposals.input_routes), if there is one."""
     with open(TREE_JSON, encoding="utf-8") as f:
         tree = json.load(f)
     ns = tree["ruling"]["namespace_stations"]
+    proposed = ((tree["ruling"].get("proposals") or {}).get("input_routes") or {}).get("routes") or {}
+    letter = {p["n"]: p["translit"] for p in tree["paths"]}
     rows = []
     for m in CHART_MODULES:
         ends = {ns["subject"], ns[m]}
         path = next((p for p in tree["paths"] if set(p["joins"]) == ends), None)
-        via = ("path %d, %s (%s to %s)" % (path["n"], path["translit"], ns["subject"], ns[m]) if path
-               else "no channel joins %s and %s" % (ns["subject"], ns[m]))
+        if path:
+            via = "path %d, %s (%s to %s)" % (path["n"], path["translit"], ns["subject"], ns[m])
+        else:
+            via = "off the paths: no channel joins %s and %s" % (ns["subject"], ns[m])
+            if m in proposed:
+                via += "; proposed label under decision 4: %s" % ", then ".join(
+                    "path %d, %s" % (n, letter[n]) for n in proposed[m])
         rows.append({"kind": "pointer", "module": m, "field": "birth_observation",
                      "points_to": {"module": "subject", "observation": "the subject.birth take the engine ran on",
                                    "reads": ["subject.birth.lat"]},
