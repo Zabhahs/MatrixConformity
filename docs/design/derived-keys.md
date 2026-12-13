@@ -438,6 +438,11 @@ empty slots can also leave the registry; that changes no value a person holds.
 
 The six DOUBTFUL keys, left untouched:
 
+**Decided by delegation (2026-12-13, T16 of `docs/OPEN-ITEMS.md`): kept stored, as Keter's givens.** Worked out
+later, the zone and the instant could move with the time-zone data, and the place form the person gave is not kept;
+so the six stay stored as they are. Undo: "mark the six worked out".
+
+
 - **`subject.birth.lat`, `lon`, `geonameid`.** The server accepts a place as a GeoNames id, a search
   text or a name with a point. Which of these the person gave is not kept as a separate answer, so the
   code does not say whether the point, the gazetteer entry or the typed name is the essence.
@@ -480,6 +485,10 @@ Judgement calls that were made, not left open. Each is an inference; what it res
 - **`raadsr.total`** is worked out like any sum, though the published cut point is set on it.
 - **`babylonian.omens`** is worked out, though the module's documentation calls the omen matches the
   reading's content: they are a table lookup over values already stored.
+  **Corrected (2026-12-13, decided by delegation, X13 of `docs/OPEN-ITEMS.md`): ESSENCE, held stored.** The omen
+  rules also read the heliacal events around the reading, the Moon's latitude speed at the reading and at the
+  window's ends, and the watch; these need the ephemeris and a take does not keep them. By the chart test above,
+  a key the engine makes from more than is stored is essence. Applied with group 2 of `essence.md`'s build plan.
 - **`borderline.features.1`–`24`** are WORK OUT (corrected after verification): the PAI-BOR answers
   are stored as answer rows, and each feature is the answer reversed where keyed and rescaled. When
   PAI-BOR is not taken, features 1, 4, 5 and 10 are means of DSM and Bollas answers; one key could not
@@ -566,7 +575,7 @@ number of distinct readers found; the appendix names them.
 | `babylonian.visibility.Mercury` | Mercury visible or not on the birth date | (k) | ESSENCE |  |
 | `babylonian.visibility.Saturn` | Saturn visible or not on the birth date | (k) | ESSENCE |  |
 | `babylonian.visibility.Mars` | Mars visible or not on the birth date | (k) | ESSENCE |  |
-| `babylonian.omens` | Omens whose protasis the birth sky meets | (i) | **WORK OUT** | read at Malkhut: insights; Malkhut: write-up (10 readers). The module's documentation calls the omen matches the reading's content; they are a table lookup over values already stored |
+| `babylonian.omens` | Omens whose protasis the birth sky meets | (i) | ESSENCE | X13 of `docs/OPEN-ITEMS.md` (2026-12-13, decided by delegation): the omen rules read heliacal events, the Moon's latitude speed and the watch, which a take does not keep; held stored. Read at Malkhut: insights; Malkhut: write-up (10 readers) |
 | `babylonian.ayanamsa_deg` | Sidereal offset on the reading date | (m) | BOOKKEEPING |  |
 | `babylonian.reading_utc` | Instant the sky was read for | (m) | BOOKKEEPING |  |
 | `babylonian.window` | Span the birth can fall in | (m) | BOOKKEEPING |  |
@@ -865,12 +874,12 @@ number of distinct readers found; the appendix names them.
 | `subject.birth.time` | Birth clock time | (a) | ESSENCE |  |
 | `subject.birth.time_uncertainty_min` | Birth time uncertainty (minutes) | (a) | ESSENCE |  |
 | `subject.birth.place` | Birth place name | (a) | ESSENCE |  |
-| `subject.birth.lat` | Birth latitude | (i) | **DOUBTFUL** | see the doubtful cases |
-| `subject.birth.lon` | Birth longitude | (i) | **DOUBTFUL** | see the doubtful cases |
-| `subject.birth.tz` | Birth time zone | (i) | **DOUBTFUL** | see the doubtful cases |
-| `subject.birth.geonameid` | GeoNames id of the place | (i) | **DOUBTFUL** | see the doubtful cases |
-| `subject.birth.utc` | Birth instant in UTC | (i) | **DOUBTFUL** | see the doubtful cases |
-| `subject.birth.utc_offset` | UTC offset at birth | (i) | **DOUBTFUL** | see the doubtful cases |
+| `subject.birth.lat` | Birth latitude | (i) | **DOUBTFUL** | kept stored as Keter's given (T16 of `docs/OPEN-ITEMS.md`, 2026-12-13); see the doubtful cases |
+| `subject.birth.lon` | Birth longitude | (i) | **DOUBTFUL** | kept stored as Keter's given (T16 of `docs/OPEN-ITEMS.md`, 2026-12-13); see the doubtful cases |
+| `subject.birth.tz` | Birth time zone | (i) | **DOUBTFUL** | kept stored as Keter's given (T16 of `docs/OPEN-ITEMS.md`, 2026-12-13); see the doubtful cases |
+| `subject.birth.geonameid` | GeoNames id of the place | (i) | **DOUBTFUL** | kept stored as Keter's given (T16 of `docs/OPEN-ITEMS.md`, 2026-12-13); see the doubtful cases |
+| `subject.birth.utc` | Birth instant in UTC | (i) | **DOUBTFUL** | kept stored as Keter's given (T16 of `docs/OPEN-ITEMS.md`, 2026-12-13); see the doubtful cases |
+| `subject.birth.utc_offset` | UTC offset at birth | (i) | **DOUBTFUL** | kept stored as Keter's given (T16 of `docs/OPEN-ITEMS.md`, 2026-12-13); see the doubtful cases |
 | `subject.birth.offset_source` | Where the offset came from | (m) | BOOKKEEPING |  |
 | `subject.birth.time_check` | tz database reading of the local time | (m) | BOOKKEEPING |  |
 | `subject.sex_at_birth` | Sex at birth | (a) | ESSENCE |  |

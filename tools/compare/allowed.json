@@ -1,5 +1,5 @@
 {
-  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13).",
+  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md).",
   "allowed": [
     {
       "name": "snapshot ids",
@@ -325,6 +325,98 @@
         "body/profile*/modules/consistency/history/*/values/consistency.count",
         "body/profile*/modules/consistency/history/*/values/consistency.unexplained",
         "body/profile*/modules/consistency/history/*/values/consistency.score.*"
+      ]
+    },
+    {
+      "name": "group 2: the Jyotish readings move from the take's values to the export's readings block",
+      "group": "group 2, the chart engines (jyotish, babylonian): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/jyotish/values/jyotish.*",
+      "to": "body/readings/{1}/value"
+    },
+    {
+      "name": "group 2: the Babylonian readings move from the take's values to the export's readings block",
+      "group": "group 2, the chart engines (jyotish, babylonian): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. babylonian.omens stays among the take's values (held stored, X13 of docs/OPEN-ITEMS.md)",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/babylonian/values/babylonian.*",
+      "to": "body/readings/{1}/value"
+    },
+    {
+      "name": "group 2: an earlier chart take's pointer to the birth observation (C3)",
+      "group": "group 2, the chart engines (jyotish, babylonian): essence.md section 10, 'the chart takes' birth_observation', added to section 10's list on 2026-12-13, decided by delegation (X10 of docs/OPEN-ITEMS.md). The 0a entry covers the main take; this covers each earlier chart take in the export's history (scenario birth_entered_again)",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/jyotish/history/*/observation/birth_observation",
+        "body/profile*/modules/babylonian/history/*/observation/birth_observation"
+      ]
+    },
+    {
+      "name": "group 2, X17: an earlier Jyotish take's readings leave its values in the export",
+      "group": "group 2, the chart engines (jyotish, babylonian): added to section 10's list on 2026-12-13, decided by delegation (X17 of docs/OPEN-ITEMS.md, in line with statement 20, item 2, and the precedent of X14). The readings held 'passage' leave an earlier Jyotish take's values and move nowhere in the export, because the readings block lists the current gather's readings only (section 9); they are worked out again, equal, when the export is read back (check 5, scenario birth_entered_again: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X17): the owner's words 'chart readings stay in the export': the readings block also lists earlier takes' readings and each take's own-date values (or the chart ingests store them again), and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/jyotish/history/*/values/jyotish.lagna",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.moon_sign",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.janma_nakshatra",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.positions.KetuMean",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.mahadasha",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.antardasha",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.pratyantardasha",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.sade_sati_phase",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.dhaiya",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.frame.asc_azimuth",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.frame.ecliptic_tilt",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.pratyantardasha_window",
+        "body/profile*/modules/jyotish/history/*/values/jyotish.saturn.sade_sati_cycles"
+      ]
+    },
+    {
+      "name": "group 2, X17: an earlier Babylonian take's readings leave its values in the export",
+      "group": "group 2, the chart engines (jyotish, babylonian): added to section 10's list on 2026-12-13, decided by delegation (X17 of docs/OPEN-ITEMS.md, in line with statement 20, item 2, and the precedent of X14). The readings held 'passage' leave an earlier Babylonian take's values and move nowhere in the export, as for Jyotish; babylonian.omens is held stored (X13) and stays. Each key is named. Undo (X17): the owner's words 'chart readings stay in the export': the readings block also lists earlier takes' readings and each take's own-date values (or the chart ingests store them again), and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/babylonian/history/*/values/babylonian.sun_sign",
+        "body/profile*/modules/babylonian/history/*/values/babylonian.moon_sign",
+        "body/profile*/modules/babylonian/history/*/values/babylonian.moon_sign_uncertain",
+        "body/profile*/modules/babylonian/history/*/values/babylonian.eclipse.kind",
+        "body/profile*/modules/babylonian/history/*/values/babylonian.eclipse.land",
+        "body/profile*/modules/babylonian/history/*/values/babylonian.eclipse.jupiter_present",
+        "body/profile*/modules/babylonian/history/*/values/babylonian.calendar.day_uncertain",
+        "body/profile*/modules/babylonian/history/*/values/babylonian.moon.waxing",
+        "body/profile*/modules/babylonian/history/*/values/babylonian.frame.known",
+        "body/profile*/modules/babylonian/history/*/values/babylonian.frame.lat"
+      ]
+    },
+    {
+      "name": "group 2, X17: a Jyotish take's dated readings for its own date leave the export",
+      "group": "group 2, the chart engines (jyotish, babylonian): added to section 10's list on 2026-12-13, decided by delegation (X17 of docs/OPEN-ITEMS.md, in line with statement 20, item 2, and the precedent of X14). A new Jyotish take no longer stores the six dated readings (essence.md section 6, C22); their value on the take's own date leaves the take's values, and the readings block gives their value on the export's date. Where the two are equal the entry 'the Jyotish readings move' above sets the path aside as a move; this entry sets aside the rest. They are worked out again, equal, for the take's own date when the export is read back. Undo (X17): the owner's words 'chart readings stay in the export': the readings block also lists earlier takes' readings and each take's own-date values (or the chart ingests store them again), and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/jyotish/values/jyotish.mahadasha",
+        "body/profile*/modules/jyotish/values/jyotish.antardasha",
+        "body/profile*/modules/jyotish/values/jyotish.pratyantardasha",
+        "body/profile*/modules/jyotish/values/jyotish.sade_sati_phase",
+        "body/profile*/modules/jyotish/values/jyotish.dhaiya",
+        "body/profile*/modules/jyotish/values/jyotish.pratyantardasha_window"
+      ]
+    },
+    {
+      "name": "group 2, X18: a chart take that points to the birth observation keeps no copy of the birth input",
+      "group": "group 2, the chart engines (jyotish, babylonian): essence.md section 9 (C3), added to section 10's list on 2026-12-13, decided by delegation (X18 of docs/OPEN-ITEMS.md, in line with statement 20, item 2): the birth data are Keter's answers and the chart take keeps the pointer (the 0a entry 'the chart takes' pointer to the birth observation'). The fields are the engines' BIRTH_INPUT (modules/jyotish/jyotish.py, modules/babylonian/engine.py). A take without the pointer keeps the copy. Undo (X18): the owner's words 'chart takes keep the birth copy': the chart ingests keep BIRTH_INPUT in extra again, and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/jyotish/extra/birth_local",
+        "body/profile*/modules/jyotish/extra/birth_utc",
+        "body/profile*/modules/jyotish/extra/lat",
+        "body/profile*/modules/jyotish/extra/lon",
+        "body/profile*/modules/babylonian/extra/birth"
       ]
     }
   ]

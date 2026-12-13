@@ -137,9 +137,11 @@ class OldTakes(unittest.TestCase):
         self.assertEqual(take, before)
 
     def test_removed_keys_dropped_only_for_the_groups_done(self):
-        """Group 1 is done (Da'at, the journal, the chat intake): their removed keys leave every take when it is
-        opened; a module of a later group keeps them as stored."""
-        self.assertEqual(passage.DROP_REMOVED, frozenset({"consistency", "journal", "intake"}))
+        """Groups 1 and 2 are done (Da'at, the journal, the chat intake; the two chart engines, which hold no removed
+        key): their removed keys leave every take when it is opened; a module of a later group keeps them as stored."""
+        self.assertEqual(passage.DROP_REMOVED,
+                         frozenset({"consistency", "journal", "intake", "jyotish", "babylonian"}))
+        self.assertEqual(passage.removed_keys("jyotish") | passage.removed_keys("babylonian"), set())
         take = {"observation": {}, "values": {"qcae.total": 80}}
         self.assertEqual(passage.open_take("qcae", take)["qcae.total"], 80)
         self.assertIn("qcae.total", passage.removed_keys("qcae"))
@@ -401,7 +403,7 @@ class BirthPointer(unittest.TestCase):
         extra = {k: v for k, v in doc.items() if k not in CONSUMED}
         want = passage.work_out("jyotish", Essence("jyotish", take={"as_of": doc["current"]["as_of"]},
                                                    values=values, extra=extra), doc["current"]["as_of"])
-        lat = extra.pop("lat")  # no copy in the side block: only the pointer
+        lat = extra.pop("lat")  # the latitude only through the pointer
         take = {"observation": {"observation_id": "jy-1", "observed_at": "2026-12-01T10:00:00Z",
                                 "as_of": doc["current"]["as_of"], "birth_observation": "subject-birth-1"},
                 "values": values, "extra": extra}
@@ -582,6 +584,173 @@ class GroupOneStoresTheEssence(unittest.TestCase):
         # an earlier take is read too
         snap["modules"]["consistency"]["history"] = [copy.deepcopy(snap["modules"]["consistency"])]
         self.assertEqual(len(passage.disagreements(snap)["consistency"]), 2)
+
+
+class GroupTwoStoresTheEssence(unittest.TestCase):
+    """Group 2 of the Build plan: a new chart take (it records readings_version and points to the birth observation)
+    stores the sky's first readings and its bookkeeping, and no reading its function works out equal on opening
+    (passage.stored_part, the sets read from the registry); opening it gives back every reading the engine made."""
+
+    BIRTH = {"observation": {"observation_id": "subject-birth-1", "observed_at": "2026-12-01T10:00:00Z"},
+             "values": {"subject.birth.date": "1990-01-01"}}
+
+    def snap(self, module, take, lat):
+        subject = copy.deepcopy(self.BIRTH)
+        if lat is not None:
+            subject["values"]["subject.birth.lat"] = float(lat)
+        return {"as_of": "2026-12-10", "modules": {"subject": subject, module: take}}
+
+    def round_trip(self, module, doc, values, extra, obs, lat):
+        obs = dict(obs, observation_id="%s-1" % module, observed_at="2026-12-01T10:00:00Z",
+                   birth_observation="subject-birth-1", readings_version="1")
+        take = {"observation": obs, "values": values, "extra": extra}
+        snap = self.snap(module, take, lat)
+        kept = passage.stored_part(module, take, view=snap)
+        held = passage.registry_passages()["held"]
+        self.assertFalse([k for k in kept if held.get(k) in ("passage", "removed")], (module, sorted(kept)))
+        self.assertEqual(kept, {k: v for k, v in values.items() if held.get(k) == "stored"})
+        snap["modules"][module] = dict(take, values=kept)
+        opened = as_of_view(snap, obs.get("as_of"))["blocks"][module]["values"]
+        made = readings(values)
+        self.assertTrue(made, module)
+        self.assertEqual({k: opened.get(k) for k in made}, made, module)
+        self.assertEqual(passage.disagreements(dict(snap, modules=dict(snap["modules"], **{module: take}))), {})
+        return kept
+
+    def test_jyotish_charts(self):
+        from jyotish.jyotish import BIRTH_INPUT, CONSUMED, profile_keys
+        from jyotish.tests.test_jyotish import CHARTS, run
+        for name in sorted(CHARTS):
+            doc = run(name)
+            values = dict(profile_keys(doc), **(doc.get("profile") or {}))
+            extra = {k: v for k, v in doc.items() if k not in CONSUMED and k not in BIRTH_INPUT}
+            self.assertEqual(extra, {}, name)  # the engine's document holds nothing else besides the birth input
+            lat = CHARTS[name][CHARTS[name].index("--lat") + 1]
+            self.round_trip("jyotish", doc, values, extra, {"as_of": doc["current"]["as_of"]}, lat)
+
+    def test_babylonian_charts(self):
+        from babylonian.engine import BIRTH_INPUT, CONSUMED, profile_keys
+        from babylonian.tests.test_babylonian import BIRTHS, LEVELS, run
+        for name in BIRTHS:
+            for level in LEVELS:
+                doc = run(name, level)
+                values = dict(doc.get("profile") or {})
+                values.update(profile_keys(doc))
+                self.assertIn("babylonian.omens", values)
+                extra = {k: v for k, v in doc.items() if k not in CONSUMED and k not in BIRTH_INPUT}
+                lat = BIRTHS[name][3] if level != "date" else None
+                kept = self.round_trip("babylonian", doc, values, extra, {"input_level": doc.get("input_level")}, lat)
+                # held stored (X13 of docs/OPEN-ITEMS.md): the omen rules read what a take does not keep
+                self.assertEqual(kept["babylonian.omens"], values["babylonian.omens"])
+
+    def test_a_reading_the_pointer_cannot_give_stays_stored(self):
+        """No birth observation behind the pointer: the frame angles cannot be worked out, so they stay stored."""
+        from jyotish.jyotish import CONSUMED, profile_keys
+        from jyotish.tests.test_jyotish import CHARTS, run
+        doc = run(sorted(CHARTS)[0])
+        values = dict(profile_keys(doc), **(doc.get("profile") or {}))
+        take = {"observation": {"observation_id": "jyotish-1", "as_of": doc["current"]["as_of"],
+                                "birth_observation": "subject-birth-1", "readings_version": "1"},
+                "values": values, "extra": {}}
+        kept = passage.stored_part("jyotish", take, view=self.snap("jyotish", take, None))
+        self.assertIn("jyotish.frame.ecliptic_tilt", kept)
+        self.assertNotIn("jyotish.lagna", kept)
+
+    def test_the_six_dated_readings_are_not_stored(self):
+        """X17 of docs/OPEN-ITEMS.md: the six dated Jyotish readings (essence.md section 6, C22) are made by the function
+        and a new take no longer stores them; no passages row marks a reading kept_stored."""
+        from jyotish.readings import DATED
+        self.assertEqual({r["key"] for r in passage.registry_passages()["passages"] if r.get("kept_stored")}, set())
+        self.assertTrue(set(DATED) <= {k for k, h in HELD.items() if h == "passage"})
+
+    def test_a_take_without_its_dated_readings_opens_as_the_old_build_stored_it(self):
+        """X17: a Jyotish take stored without the six dated readings opens to the values a take of the old build
+        (every value stored, no readings_version, the birth input in its side block, no pointer) opens to: on the
+        take's own date and on later dates (2028-06-01, 2031-01-01 and every boundary of its period lists and Saturn's
+        transits after that date), as the current take (re-dated) and as an earlier take (its own date)."""
+        from jyotish.jyotish import BIRTH_INPUT, CONSUMED, profile_keys
+        from jyotish.readings import DATED, LIST_KEYS, to_date
+        from jyotish.tests.test_jyotish import CHARTS, run
+        for name in sorted(CHARTS):
+            doc = run(name)
+            values = dict(profile_keys(doc), **(doc.get("profile") or {}))
+            self.assertTrue(set(DATED) <= set(values), name)
+            ref = doc["current"]["as_of"]
+            lat = CHARTS[name][CHARTS[name].index("--lat") + 1]
+            old = {"observation": {"observation_id": "jyotish-old", "observed_at": "2026-12-01T10:00:00Z", "as_of": ref},
+                   "values": dict(values), "extra": {k: doc[k] for k in BIRTH_INPUT}}
+            obs = {"observation_id": "jyotish-new", "observed_at": "2026-12-01T10:00:00Z", "as_of": ref,
+                   "birth_observation": "subject-birth-1", "readings_version": "1"}
+            new = {"observation": obs, "values": values, "extra": {}}
+            view = self.snap("jyotish", new, lat)
+            new["values"] = passage.stored_part("jyotish", new, view=view)
+            self.assertFalse(set(DATED) & set(new["values"]), name)
+            dates = {ref, "2028-06-01", "2031-01-01"}
+            for k in set(LIST_KEYS.values()) & set(values):
+                for row in values[k] or []:
+                    for f in ("start", "end"):
+                        if row.get(f) and to_date(row[f]) > to_date(ref):
+                            dates.add(str(row[f])[:10])
+            self.assertGreater(len(dates), 10, name)
+            for d in sorted(dates):
+                for current in (True, False):
+                    want = passage.open_take("jyotish", old, None, d, view=view, current=current)
+                    got = passage.open_take("jyotish", new, None, d, view=view, current=current)
+                    self.assertEqual({k: got.get(k) for k in DATED}, {k: want.get(k) for k in DATED},
+                                     (name, d, current))
+                    self.assertEqual({k: got.get(k) for k in readings(values)}, {k: want.get(k) for k in readings(values)},
+                                     (name, d, current))
+                # through the gather's as-of view as well, the new take as the current take
+                v = as_of_view(dict(view, modules=dict(view["modules"], jyotish=new)), d)["blocks"]["jyotish"]["values"]
+                want = passage.open_take("jyotish", old, None, d, view=view)
+                self.assertEqual({k: v.get(k) for k in DATED}, {k: want.get(k) for k in DATED}, (name, d))
+            # on its own date the take opens to exactly what the engine stored
+            got = passage.open_take("jyotish", new, None, ref, view=view)
+            self.assertEqual({k: got.get(k) for k in DATED}, {k: values[k] for k in DATED}, name)
+
+    def test_a_reading_left_out_comes_back_from_the_take_as_it_is_stored(self):
+        """The synthetic engine document's pratyantardasha window is not the one its lists give, so it stays stored.
+        A Jyotish take that keeps one dated reading has the others read as stored, not worked out (jyotish.readings
+        work_out), so stored_part keeps them too: every reading comes back equal when the take is opened."""
+        from jyotish.jyotish import CONSUMED, profile_keys
+        doc = load(os.path.join(FIX, "jyotish_engine_synthetic.json"))
+        values = dict(profile_keys(doc), **(doc.get("profile") or {}))
+        take = {"observation": {"observation_id": "jyotish-1", "as_of": doc["current"]["as_of"],
+                                "readings_version": "1"}, "values": values, "extra": {}}
+        kept = passage.stored_part("jyotish", take)
+        self.assertIn("jyotish.pratyantardasha_window", kept)
+        self.assertIn("jyotish.mahadasha", kept)
+        self.assertNotIn("jyotish.lagna", kept)
+        got = passage.open_take("jyotish", dict(take, values=kept))
+        self.assertEqual({k: got.get(k) for k in readings(values)}, readings(values))
+
+    def test_the_feeds_see_the_running_periods_as_scored(self):
+        """passage.as_scored: the Borderline feeds read the raw snapshot at a finish (until M2, group 6). A new Jyotish
+        take that stores no running period (X17) shows them as the engine made them, for its own date, also when the
+        finish is on a later date; an old take, and a module whose group is not done, stay as stored."""
+        from jyotish.jyotish import CONSUMED, profile_keys
+        from jyotish.readings import DATED
+        from jyotish.tests.test_jyotish import CHARTS, run
+        doc = run(sorted(CHARTS)[0])
+        values = dict(profile_keys(doc), **(doc.get("profile") or {}))
+        obs = {"observation_id": "jyotish-1", "observed_at": "2026-12-01T10:00:00Z", "as_of": doc["current"]["as_of"],
+               "birth_observation": "subject-birth-1", "readings_version": "1"}
+        take = {"observation": obs, "values": values, "extra": {}}
+        snap = self.snap("jyotish", take, CHARTS[sorted(CHARTS)[0]][CHARTS[sorted(CHARTS)[0]].index("--lat") + 1])
+        snap["as_of"] = "2031-01-01"  # a finish long after the chart was made
+        snap["modules"]["jyotish"]["values"] = passage.stored_part("jyotish", take, view=snap)
+        for k in DATED:
+            self.assertNotIn(k, snap["modules"]["jyotish"]["values"])
+        snap["modules"]["qcae"] = {"observation": {"observation_id": "q"}, "values": {"qcae.total": 80}}
+        before = copy.deepcopy(snap)
+        got = passage.as_scored(snap, ("jyotish", "qcae"))
+        self.assertEqual(snap, before)
+        for k in DATED:
+            self.assertEqual(got["modules"]["jyotish"]["values"][k], values[k], k)
+        self.assertEqual(got["modules"]["qcae"], snap["modules"]["qcae"])
+        old = copy.deepcopy(snap)
+        old["modules"]["jyotish"]["observation"].pop("readings_version")
+        self.assertEqual(passage.as_scored(old, ("jyotish",)), old)
 
 
 class PrototypeData(unittest.TestCase):

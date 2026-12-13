@@ -29,6 +29,8 @@ AXES = _load("axes.json")
 HELD = {a["key"]: a["held"] for a in AXES["axes"]}
 # readings whose passages row says the function does not make them yet: the scorer keeps storing them
 NOT_MADE = {r["key"] for r in AXES["passages"] if r.get("not_made")}
+# readings the function makes whose passages row says a new take stores them as well (the six dated Jyotish readings)
+KEPT_STORED = {r["key"] for r in AXES["passages"] if r.get("kept_stored")}
 ITEMS = {(r["exam"], r["item"]): r for r in _load("items.json")["rows"] if r["kind"] in ("item", "observer")}
 # Answers each PAS take of a session is scored from (pipeline.score_pas: the PASQ take first, then the Wechsler
 # take, which the supplements are folded into).
@@ -61,6 +63,18 @@ class AppCase(unittest.TestCase):
             self.combined_docs.append(copy.deepcopy(doc))
             return doc
         patch = mock.patch.object(P.Pipeline, "store_consistency", spy)
+        patch.start()
+        self.addCleanup(patch.stop)
+        # the values each chart engine's document gave, before the store left out the readings worked out on opening
+        # (uprofile.ingest._essence_only, Build plan group 2)
+        from uprofile import ingest as I
+        self.engine_values = {}
+        real_essence = I._essence_only
+
+        def essence_spy(module, take, view=None):
+            self.engine_values[module] = copy.deepcopy(take.get("values") or {})
+            return real_essence(module, take, view)
+        patch = mock.patch.object(I, "_essence_only", essence_spy)
         patch.start()
         self.addCleanup(patch.stop)
         self.app = App(H.config(H.tempdir(self)), http=H.FakeHTTP())
@@ -144,15 +158,17 @@ class AppCase(unittest.TestCase):
                 essences[-1].history = essences[:-1]
                 ess = essences[-1]
             else:
-                ess = passage.essence_of(module, take, values=self.essence_keys(block["values"]))
+                # a chart take's pointer to the birth observation is followed in the profile, as the opening does
+                view = ex["profile_loose"] if block["observation"].get("birth_observation") else None
+                ess = passage.essence_of(module, take, values=self.essence_keys(block["values"]), view=view)
                 for inst, ans in rows.get(module, {}).items():
                     ess.answers.setdefault(inst, ans)
             stored = block["values"]
             if module in passage.DROP_REMOVED:
                 # a module whose group is done stores no reading on a new take (Build plan group 1): the reading
                 # is then checked against the scorer's own computation, made again here from what it was made from
-                self.assertFalse([k for k in stored if HELD.get(k) in ("passage", "removed") and k not in NOT_MADE],
-                                 module)
+                self.assertFalse([k for k in stored if HELD.get(k) in ("passage", "removed")
+                                  and k not in NOT_MADE | KEPT_STORED], module)
                 stored = self.scorer_values(module)
             got = self.check(module, ess, stored, ex["profile_loose"]["as_of"])
             checked.append((module, len(got)))
@@ -162,8 +178,12 @@ class AppCase(unittest.TestCase):
         """What the scorer computed for a module whose take no longer stores its readings. Da'at: the combined
         consistency the last finish made (Pipeline.store_consistency's result, every value included, as the take
         stored it before group 1), which must also equal the combination of the subject's session records made again
-        here (consistency.readings.combined, today's check.combine)."""
+        here (consistency.readings.combined, today's check.combine). A chart: the values the engine's document gave
+        (every reading included, as the take stored them before group 2)."""
         from consistency import readings as creadings
+        if module in ("jyotish", "babylonian"):
+            self.assertIn(module, self.engine_values)
+            return self.engine_values[module]
         self.assertEqual(module, "consistency")
         self.assertTrue(self.combined_docs)
         made = self.combined_docs[-1]["values"]
@@ -649,6 +669,33 @@ class BirthPointerAndExport(AppCase):
         self.assertTrue(birth.startswith("subject-birth-"))
         for m in ("jyotish", "babylonian"):
             self.assertEqual(mods[m]["observation"]["birth_observation"], birth, m)
+
+    def test_chart_takes_store_the_essence(self):
+        """Group 2 of the Build plan: a new chart take stores the sky's first readings and its bookkeeping, no reading
+        worked out on opening (registry held "passage") except the six dated Jyotish readings its passages rows mark
+        kept_stored. Its side block still keeps the birth input beside the pointer (dropping that copy changes the
+        export, which waits for a ruling). Opened, it gives back every reading the engine made, equal; the export's
+        readings block lists the others as worked out."""
+        from jyotish.jyotish import BIRTH_INPUT as JY_BIRTH
+        from babylonian.engine import BIRTH_INPUT as BAB_BIRTH
+        ex = self.run_battery(pick, exams=["qcae"])
+        mods = ex["profile"]["modules"]
+        view = as_of_view(ex["profile_loose"])
+        for m, birth_fields in (("jyotish", JY_BIRTH), ("babylonian", BAB_BIRTH)):
+            b = mods[m]
+            self.assertEqual(b["observation"]["readings_version"], "1", m)
+            self.assertFalse([k for k in b["values"] if HELD.get(k) in ("passage", "removed") and k not in KEPT_STORED], m)
+            self.assertEqual({k for k in b["values"] if k in KEPT_STORED}, KEPT_STORED if m == "jyotish" else set(), m)
+            self.assertTrue(birth_fields, m)
+            self.assertEqual([k for k in birth_fields if k not in (b.get("extra") or {})], [], m)
+            made = {k: v for k, v in self.engine_values[m].items() if HELD.get(k) == "passage"}
+            self.assertTrue(made, m)
+            opened = view["blocks"][m]["values"]
+            self.assertEqual({k: opened.get(k) for k in made}, made, m)
+            for k, v in made.items():
+                self.assertEqual((ex["readings"][k]["value"], ex["readings"][k]["worked_out"]), (v, k not in KEPT_STORED),
+                                 k)
+        self.assertIn("babylonian.omens", mods["babylonian"]["values"])  # held stored (X13 of docs/OPEN-ITEMS.md)
 
     def test_export_format_2(self):
         self.run_battery(pick, exams=["qcae"])

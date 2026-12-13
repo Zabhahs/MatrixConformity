@@ -45,7 +45,11 @@ class BabylonianBirth(unittest.TestCase):
         ex = self.export()
         bab = ex["profile"]["modules"]["babylonian"]
         self.assertEqual(bab["values"]["babylonian.input_level"], "date")
-        self.assertIn("babylonian.sun_sign", bab["values"])
+        # worked out from the Sun's position when the vessel is opened (Build plan group 2): not stored, in the export's
+        # readings block and the gather
+        self.assertNotIn("babylonian.sun_sign", bab["values"])
+        self.assertEqual(ex["readings"]["babylonian.sun_sign"]["value"], bab["values"]["babylonian.positions.Sun"]["sign"])
+        self.assertIn("babylonian.sun_sign", self.gathered_keys(ex))
         self.assertIn("babylonian.positions.Moon", bab["values"])
         self.assertEqual(bab["observation"]["confidence"], 0.4)
         self.assertEqual(bab["observation"]["instrument"], "babylonian")
@@ -105,7 +109,9 @@ class BabylonianBirth(unittest.TestCase):
         self.assertEqual(st, 200, b)
         self.assertEqual((b["chart"], b["chart_level"], b["jyotish"]), ("jyotish", "full", "computed"))
         ex = self.export()
-        self.assertIn("jyotish.lagna", ex["profile"]["modules"]["jyotish"]["values"])
+        # worked out from the ascendant when the vessel is opened (Build plan group 2): in the readings block, not stored
+        self.assertNotIn("jyotish.lagna", ex["profile"]["modules"]["jyotish"]["values"])
+        self.assertIn("jyotish.lagna", ex["readings"])
         # the gather the insights and write-up read has both readings; the latest Babylonian take is the full one
         g = outputs.gathered(ex["profile_loose"])
         self.assertIn("jyotish.lagna", g.keys)

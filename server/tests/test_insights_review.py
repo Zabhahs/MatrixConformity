@@ -66,10 +66,13 @@ class Review(unittest.TestCase):
         fired_norm = {a["id"]: a for g in res["groups"].values() for a in g}
         self.assertIn("people of your sex and age group", fired_norm[SOIR_NORM]["text"])
         self.assertRegex(fired_norm[SOIR_NORM]["text"], r"(Behavior|Attitude|Desire) sits furthest from the group, (above|below)")
-        # the Jyotish positions are profile values, for the visualizer's metals and sky
+        # the Jyotish positions are profile values, for the visualizer's metals and sky; the mean Ketu is worked out
+        # from the mean Rahu when the vessel is opened (Build plan group 2), so the gather has it, the take does not
         jv = snap["modules"]["jyotish"]["values"]
-        for p in ("Mars", "Jupiter", "Saturn", "RahuMean", "KetuMean"):
+        for p in ("Mars", "Jupiter", "Saturn", "RahuMean"):
             self.assertIn("jyotish.positions." + p, jv)
+        self.assertNotIn("jyotish.positions.KetuMean", jv)
+        self.assertIn("jyotish.positions.KetuMean", outputs.gathered(snap).keys)
         for k in ("subject.birth.lon", "subject.birth.lat", "subject.birth.tz"):
             self.assertIn(k, snap["modules"]["subject"]["values"])
 

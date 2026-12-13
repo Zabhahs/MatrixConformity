@@ -1,5 +1,5 @@
 {
- "about": "Universal Profile axis registry: every dimension the system measures. Data; edit by hand. Design: docs/modules/profile.md. status 'proposed' marks names or ranges this registry or an upstream document had to assume. axes[].held says what a sphere keeps of each key (docs/design/essence.md section 4.1): 'stored' (essence, a value made where spheres meet, bookkeeping), 'passage' (worked out when its vessel is opened, by the function its passages row names) or 'removed' (nothing reads it; the entry stays so old values decode). passages: one row per reading worked out at a passage, with its home, what it is made from, its function and that function's version (section 4.2); `not_made` marks a row whose function does not make the reading yet, so the scorer keeps storing it. A row's station and passage (path, letter, from, to) are not kept here: uprofile.registry.passages works them out from modules/structure/tree.json, as an axis's station comes from its module's station there. So moving a module to another station is a change of tree.json alone; registry/items.json, which names the paths of the chart pointers, is then made again by `python -m exams build`.",
+ "about": "Universal Profile axis registry: every dimension the system measures. Data; edit by hand. Design: docs/modules/profile.md. status 'proposed' marks names or ranges this registry or an upstream document had to assume. axes[].held says what a sphere keeps of each key (docs/design/essence.md section 4.1): 'stored' (essence, a value made where spheres meet, bookkeeping), 'passage' (worked out when its vessel is opened, by the function its passages row names) or 'removed' (nothing reads it; the entry stays so old values decode). passages: one row per reading worked out at a passage, with its home, what it is made from, its function and that function's version (section 4.2); `not_made` marks a row whose function does not make the reading yet, so the scorer keeps storing it; `kept_stored` marks a row whose function makes the reading but whose new takes store it as well, with the reason (no row carries it since X17 of docs/OPEN-ITEMS.md: the six dated Jyotish readings that did are no longer stored on new takes). A row's station and passage (path, letter, from, to) are not kept here: uprofile.registry.passages works them out from modules/structure/tree.json, as an axis's station comes from its module's station there. So moving a module to another station is a change of tree.json alone; registry/items.json, which names the paths of the chart pointers, is then made again by `python -m exams build`.",
  "version": 1,
  "types": {
   "integer": "whole number (num column)",
@@ -1025,7 +1025,7 @@
    "aggregation": "engine: entries whose protasis the reading meets",
    "retest": "none",
    "status": "sourced",
-   "held": "passage",
+   "held": "stored",
    "source": "docs/modules/babylonian.md, Profile dimensions; modules/babylonian"
   },
   {
@@ -4988,28 +4988,6 @@
    "basis": "babylonian.eclipses (the birth-month eclipse, lunar first)",
    "function": "babylonian.readings.work_out",
    "version": "1"
-  },
-  {
-   "key": "babylonian.omens",
-   "home": "babylonian",
-   "made_from": [
-    {
-     "key": "babylonian.positions.*"
-    },
-    {
-     "key": "babylonian.calendar.dates"
-    },
-    {
-     "key": "babylonian.visibility.*"
-    },
-    {
-     "from": "modules/babylonian/data/omens.json"
-    }
-   ],
-   "basis": "the stored positions, calendar and visibility looked up in modules/babylonian/data/omens.json",
-   "function": "babylonian.readings.work_out",
-   "version": "1",
-   "not_made": "work_out does not make this reading yet: the omen conditions also read the heliacal events around the reading, the Moon's latitude speed at the reading and the window's ends, and the watch, which a take does not keep. Until the owner rules (keep those inputs as essence, or hold this key 'stored'), the scorer keeps storing it and its stored list is read."
   },
   {
    "key": "babylonian.calendar.day_uncertain",

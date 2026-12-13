@@ -239,6 +239,10 @@ VECTOR_KEYS = ("window", "solstice_equinox", "rise_set")
 LIST_KEYS = ("eclipses", "normal_stars")
 CONSUMED = ("profile", "observation", "name", "positions", "calendar", "lunar_three", "moon", "frame", "zodiac",
             "reading_utc", "visibility", "input_level", "omens", "moon_star", "watch") + VECTOR_KEYS + LIST_KEYS
+# The birth input the engine ran on, as its document repeats it. A take that points to the subject.birth observation
+# keeps no copy of it in its side block (essence.md section 9, C3; X18 of docs/OPEN-ITEMS.md); a take without the
+# pointer keeps it, and the readings fall back to it.
+BIRTH_INPUT = ("birth",)
 
 
 def profile_keys(out):

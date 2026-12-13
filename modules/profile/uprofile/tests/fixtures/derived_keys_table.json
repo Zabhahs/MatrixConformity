@@ -1,5 +1,5 @@
 {
- "about": "The audit's verdict for every registry key (docs/design/derived-keys.md; machine table of the third tree council's design, docs/design/essence.md section 1.1), as of 2026-12-13: what the reduction does with each key. The 15 journal counts that were ESSENCE follow T11 of docs/OPEN-ITEMS.md (decided by delegation): the entries are the essence, the two counts that are read are worked out, the rest removed. tests/test_registry.py checks axes[].held and passages against it.",
+ "about": "The audit's verdict for every registry key (docs/design/derived-keys.md; machine table of the third tree council's design, docs/design/essence.md section 1.1), as of 2026-12-13: what the reduction does with each key. The 15 journal counts that were ESSENCE follow T11 of docs/OPEN-ITEMS.md (decided by delegation): the entries are the essence, the two counts that are read are worked out, the rest removed. babylonian.omens is ESSENCE by X13 of docs/OPEN-ITEMS.md (decided by delegation): the omen rules read what a take does not keep, so the key is held stored. tests/test_registry.py checks axes[].held and passages against it.",
  "keys": {
   "jyotish.lagna": "WORK OUT AT THE PASSAGE",
   "jyotish.moon_sign": "WORK OUT AT THE PASSAGE",
@@ -53,7 +53,7 @@
   "babylonian.visibility.Mercury": "ESSENCE",
   "babylonian.visibility.Saturn": "ESSENCE",
   "babylonian.visibility.Mars": "ESSENCE",
-  "babylonian.omens": "WORK OUT AT THE PASSAGE",
+  "babylonian.omens": "ESSENCE",
   "babylonian.ayanamsa_deg": "BOOKKEEPING",
   "babylonian.reading_utc": "BOOKKEEPING",
   "babylonian.window": "BOOKKEEPING",

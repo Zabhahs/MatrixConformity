@@ -7,11 +7,11 @@ import subprocess
 import sys
 import unittest
 
-from uprofile import export
+from uprofile import export, registry
 from uprofile.ingest import IngestError
 from uprofile.store import Store
 
-from .helpers import FIX, MODULES, SAMPLES, StoreCase, fixture, load, sample
+from .helpers import FIX, MODULES, SAMPLES, StoreCase, fixture, load, opened, sample
 
 
 PRE_RULING = {"journal.word_count", "journal.entry_count", "borderline.cptsd.affect_regulation",
@@ -210,19 +210,113 @@ class Sources(StoreCase):
         snap, report = export.export(self.conn, "J", "2026-12-10")
         self.assertEqual(report["schema_errors"], [])
         jy = snap["modules"]["jyotish"]
+        # Build plan group 2: the take stores the sky's first readings; a reading its function works out equal from
+        # them is not stored (registry held "passage") and comes back when the vessel is opened. A reading this
+        # synthetic document gives that the function does not give back equal stays stored.
+        values = opened(snap, "jyotish", "2026-12-10")
+        held = registry.held()
+        self.assertIn("jyotish.lagna", doc["profile"])
+        self.assertNotIn("jyotish.lagna", jy["values"])
         for k, v in doc["profile"].items():
-            self.assertEqual(jy["values"][k], v, k)
+            self.assertEqual(values[k], v, k)
         for f, k in (("mahadashas", "jyotish.periods.mahadasha"), ("antardashas_in_current_md", "jyotish.periods.antardasha"),
                      ("pratyantardashas_in_current_ad", "jyotish.periods.pratyantardasha"),
                      ("saturn_transits", "jyotish.saturn.transits"), ("sade_sati_cycles", "jyotish.saturn.sade_sati_cycles")):
-            self.assertEqual(jy["values"][k], doc[f], k)
+            self.assertEqual(values[k], doc[f], k)
+            if held[k] == "stored":
+                self.assertEqual(jy["values"][k], doc[f], k)
             self.assertNotIn(f, jy["extra"])
-        self.assertEqual(jy["values"]["jyotish.pratyantardasha_window"], doc["current"]["pratyantardasha_window"])
-        self.assertEqual(jy["extra"]["birth_local"], doc["birth_local"])  # the input it ran on: provenance
+        self.assertEqual(values["jyotish.pratyantardasha_window"], doc["current"]["pratyantardasha_window"])
+        self.assertEqual(jy["observation"]["readings_version"], "1")
+        # no pointer to the birth observation was given: the side block keeps the input it ran on (provenance)
+        self.assertEqual(jy["extra"]["birth_local"], doc["birth_local"])
         self.assertNotIn("current", jy["extra"])
         self.assertNotIn("name", jy["extra"])
         self.assertEqual(jy["observation"]["confidence"], 0.925)
         self.assertEqual(jy["observation"]["as_of"], "2026-12-10")
+
+    def test_a_chart_take_that_points_to_the_birth_observation(self):
+        """Build plan group 2 (essence.md sections 1.4 and 9, C3): a chart take that points to the subject.birth
+        observation its engine ran on stores no reading made from the birth latitude: it is worked out through the
+        pointer, found in the store. Its side block keeps no copy of the birth input (X18 of docs/OPEN-ITEMS.md: the
+        birth data are Keter's answers, the chart take keeps the pointer); the rest of its provenance stays."""
+        st = Store(self.path)
+        try:
+            st.append("P", "subject", {"observation": {"observation_id": "subject-birth-1", "observed_at": "2026-12-01T10:00:00Z",
+                                                       "rater": "self", "source": "in_app", "instrument": "birth data"},
+                                       "values": {"subject.birth.date": "1990-01-01", "subject.birth.lat": 47.6,
+                                                  "subject.birth.lon": -122.3}})
+            for kind in ("jyotish", "babylonian"):
+                st.ingest(fixture("%s_engine_synthetic.json" % kind), kind=kind, subject_id="P",
+                          observed_at="2026-12-01T10:00:00Z", birth_observation="subject-birth-1")
+            snap = st.snapshot("P", "2026-12-10", strict=False)
+        finally:
+            st.close()
+        jy, bab = snap["modules"]["jyotish"], snap["modules"]["babylonian"]
+        jdoc, bdoc = fixture("jyotish_engine_synthetic.json"), fixture("babylonian_engine_synthetic.json")
+        from jyotish.jyotish import BIRTH_INPUT as JY_BIRTH
+        from babylonian.engine import BIRTH_INPUT as BAB_BIRTH
+        self.assertTrue(all(k in jdoc for k in JY_BIRTH) and all(k in bdoc for k in BAB_BIRTH))
+        for k in JY_BIRTH:
+            self.assertNotIn(k, jy["extra"])
+        for k in BAB_BIRTH:
+            self.assertNotIn(k, bab["extra"])
+        self.assertEqual(bab["extra"]["tradition"], "babylonian")  # the rest of its provenance stays
+        for b in (jy, bab):
+            self.assertEqual(b["observation"]["birth_observation"], "subject-birth-1")
+            self.assertEqual(b["observation"]["readings_version"], "1")
+        self.assertNotIn("babylonian.frame.lat", bab["values"])
+        self.assertEqual(opened(snap, "babylonian", "2026-12-10")["babylonian.frame.lat"], 47.6)
+        self.assertNotIn("jyotish.lagna", jy["values"])
+        self.assertEqual(opened(snap, "jyotish", "2026-12-10")["jyotish.lagna"], fixture("jyotish_engine_synthetic.json")["lagna"])
+
+    def test_an_export_read_back_gives_the_dated_readings_back_equal(self):
+        """X17 of docs/OPEN-ITEMS.md: a Jyotish take stores none of the six dated readings. An export of the store read
+        back into an empty store opens to the same dated readings as the store it came from, and to the values the old
+        build stored: the engine's own values on the take's date, re-read from its lists on a later date (the current
+        take), and its own date's values for an earlier take (birth data corrected, a second chart)."""
+        import copy
+        from jyotish.jyotish import profile_keys
+        from jyotish.readings import DATED, jyotish_at
+        from jyotish.tests.test_jyotish import CHARTS, run
+        st = Store(self.path)
+        try:
+            for i, name in enumerate(("seattle", "sydney"), 1):
+                args = CHARTS[name]
+                at = "2026-12-0%dT10:00:00Z" % i
+                st.append("P", "subject", {"observation": {"observation_id": "subject-birth-%d" % i, "observed_at": at,
+                                                           "rater": "self", "source": "in_app", "instrument": "birth data"},
+                                           "values": {"subject.birth.date": args[1][:10],
+                                                      "subject.birth.lat": float(args[args.index("--lat") + 1]),
+                                                      "subject.birth.lon": float(args[args.index("--lon") + 1])}})
+                st.ingest(run(name), kind="jyotish", subject_id="P", observed_at=at,
+                          birth_observation="subject-birth-%d" % i)
+            snap = st.snapshot("P", "2026-12-10", strict=False)
+        finally:
+            st.close()
+        jy = snap["modules"]["jyotish"]
+        self.assertEqual(len(jy["history"]), 1)
+        for take in (jy, jy["history"][0]):
+            self.assertFalse(set(DATED) & set(take["values"]))
+        back_store = Store(os.path.join(self.tmp, "back.sqlite"))
+        try:
+            back_store.ingest(copy.deepcopy(snap), kind="snapshot")
+            back = back_store.snapshot("P", "2026-12-10", strict=False)
+        finally:
+            back_store.close()
+        sys.path.insert(0, MODULES)
+        try:
+            from descent import as_of_view
+        finally:
+            sys.path.remove(MODULES)
+        engine = {n: dict(profile_keys(run(n)), **(run(n).get("profile") or {})) for n in ("seattle", "sydney")}
+        for d in ("2026-12-10", "2028-06-01", "2031-01-01"):
+            want_now = engine["sydney"] if d == "2026-12-10" else jyotish_at(engine["sydney"], d)[0]
+            for doc in (snap, back):
+                b = as_of_view(doc, d)["blocks"]["jyotish"]
+                self.assertEqual({k: b["values"].get(k) for k in DATED}, {k: want_now[k] for k in DATED}, d)
+                earlier = b["history"][0]["values"]
+                self.assertEqual({k: earlier.get(k) for k in DATED}, {k: engine["seattle"][k] for k in DATED}, d)
 
     def test_jyotish_take_stored_with_window_rows_still_exports(self):
         """Read-forward of the store: a Jyotish take ingested before the lists were keys kept them as window rows

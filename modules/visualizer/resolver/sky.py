@@ -462,10 +462,12 @@ def babylonian(ctx):
             s(base + "uncertain", False, rule=49, inputs=[k] if p.get("sign_uncertain") is not None else [])
 
     # 51 Moon phase
+    # the waxing is the gathered reading (babylonian.readings: worked out from the two positions when the vessel is
+    # opened, essence.md section 3.1); only the illumination of a take that stores none is drawn from the elongation
     ill, wax = ctx.gv(X + "moon.illuminated"), ctx.gv(X + "moon.waxing")
     if ill is None and "Moon" in pos and sun:
         e = (pos["Moon"][0]["lon"] - sun[0]["lon"]) % 360
-        ill, wax = (1 - math.cos(math.radians(e))) / 2, e < 180
+        ill = (1 - math.cos(math.radians(e))) / 2
     if ill is not None and "Moon" in pos:
         s("sky.moon.illumination", round(ill, 4), rule=51, inputs=[X + "moon.illuminated"])
         if wax is not None:

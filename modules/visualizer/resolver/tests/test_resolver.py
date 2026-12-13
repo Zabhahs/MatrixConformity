@@ -777,6 +777,18 @@ class FromScorerFixtures(unittest.TestCase):
         self.assertIsNone(f["fantastic_form"])
         self.assertEqual(f["symbol"], "fish")
 
+    def test_babylonian_unit_reads_the_gathered_sign(self):
+        """The familiar takes the unit's sign from the gathered reading (babylonian.moon_sign, worked out at Hod;
+        essence.md Build plan group 2: readers that computed a reading read the gathered value), not from the
+        longitude again. An old take that stored a sign the longitude does not give shows which one is read."""
+        bab = sample("sample_babylonian_place.json")
+        self.assertEqual(bab["modules"]["babylonian"]["values"]["babylonian.positions.Moon"]["sign"], "GreatOne")
+        bab["modules"]["babylonian"]["values"]["babylonian.moon_sign"] = "Stars"  # stored: the gather keeps it
+        f = resolve(with_babylonian(self.snapshot(["anima_animus"], jyotish=False), bab))["familiar"]
+        creatures = load(os.path.join(MODULES, "visualizer", "maps", "familiar.json"))["tables"]["babylonian"]
+        self.assertEqual((f["unit"]["kind"], f["unit"]["sign"]), ("babylonian_moon", "Stars"))
+        self.assertEqual(f["species"], creatures["Stars"]["creature"])
+
     def test_babylonian_tier_tradition(self):
         snap = with_babylonian(self.snapshot(["anima_animus"], jyotish=False))
         self.assertEqual(resolve(snap)["familiar"]["tradition"], "babylonian")

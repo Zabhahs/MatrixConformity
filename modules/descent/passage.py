@@ -49,8 +49,10 @@ AXES = os.path.join(MODULES, "profile", "uprofile", "registry", "axes.json")
 
 # The modules whose group of the Build plan is done ("The groups, in order"): their scorer stores only the essence
 # on a new take (stored_part), and open_take drops their removed keys (registry `held: "removed"`) from every take,
-# old ones included. Group 1 (2026-12-13): consistency, journal and intake.
-DROP_REMOVED = frozenset({"consistency", "journal", "intake"})
+# old ones included. Group 1 (2026-12-13): consistency, journal and intake. Group 2 (2026-12-13): jyotish and
+# babylonian (they hold no removed key; their new takes store no reading but those whose passages row says
+# kept_stored).
+DROP_REMOVED = frozenset({"consistency", "journal", "intake", "jyotish", "babylonian"})
 # The take field that records the version of its home module's reading functions it was scored under (TC3-18).
 # A take that records none was scored before versions were recorded: the module's current VERSION is used.
 VERSION_FIELD = "readings_version"
@@ -359,15 +361,18 @@ def stored_part(module, take, view=None):
     """The values a new take of `module` stores, once its group is done (Build plan, "The groups, in order"; the
     module is in DROP_REMOVED): the take's values without each key of the module the registry holds `removed`, and
     without each `passage` key the home module's function works out, equal, from the take's own essence (its
-    answers and the values that stay). A passage key its passages row marks `not_made`, or one the essence does not
-    give back equal, stays stored: it is then the one source of that value. A module whose group is not done keeps
+    answers and the values that stay). A passage key its passages row marks `not_made` or `kept_stored`, or one the
+    essence does not give back equal, stays stored: it is then the one source of that value (a `kept_stored` reading
+    is also worked out, equal, and disagreements lists it if it is not). A module whose group is not done keeps
     every value. take: {"observation", "values", "extra", "answers"}. -> a new dict."""
     vals = dict(take.get("values") or {})
     if module not in DROP_REMOVED:
         return vals
     reg = registry_passages()
     held = reg["held"]
-    unmade = {r["key"] for r in reg["passages"] if r.get("not_made")}
+    # rows marked not_made (the function does not make the reading) or kept_stored (made, but a new take stores it
+    # as well, for the reason the row gives): the take keeps the value
+    unmade = {r["key"] for r in reg["passages"] if r.get("not_made") or r.get("kept_stored")}
     own = lambda k: k.split(".", 1)[0] == module
     rest = {k: v for k, v in vals.items() if not (own(k) and held.get(k) in ("passage", "removed"))}
     ess = essence_of(module, take, values=rest, view=view)
@@ -379,7 +384,15 @@ def stored_part(module, take, view=None):
         if own(k) and held.get(k) == "passage" and k not in unmade and k in got and _same(k, got[k], v):
             continue
         out[k] = v
-    return out
+    # what the opening will read is the take as stored, the readings kept among it: a reading left out must still come
+    # back equal from that (a Jyotish take that keeps one dated reading has the others read as stored, not worked out)
+    while True:
+        back = work_out(module, essence_of(module, take, values=out, view=view), keep_none=True)
+        lost = [k for k, v in vals.items() if k not in out and own(k) and held.get(k) == "passage"
+                and not (k in back and _same(k, back[k], v))]
+        if not lost:
+            return out
+        out.update({k: vals[k] for k in lost})
 
 
 def disagreements(snapshot, as_of=None):
@@ -416,6 +429,25 @@ def disagreements(snapshot, as_of=None):
                                  "stored": own[k], "worked_out": got[k]})
         if rows:
             out[module] = rows
+    return out
+
+
+def as_scored(snapshot, modules):
+    """The store's snapshot as a reader of the raw snapshot saw it before a module's group was done: the current take
+    of each of `modules` whose group is done (DROP_REMOVED) and that was stored without its readings (it records
+    readings_version) gets back the readings its scorer made, worked out for the take's own date (open_take with no
+    as-of date: Jyotish's running periods for the engine's own as-of, as the take stored them). A take stored with
+    its readings, and every other module, stay as stored. For the Borderline coordinate at a finish, whose feeds
+    read the raw snapshot until Tiferet takes in an opened document (essence.md section 2.2, M2; Build plan group 6).
+    -> a new snapshot; the one given is not changed."""
+    out = copy.deepcopy(snapshot) if snapshot else snapshot
+    for m in modules or ():
+        b = ((out or {}).get("modules") or {}).get(m)
+        if m not in DROP_REMOVED or not isinstance(b, dict) or not (b.get("observation") or {}).get(VERSION_FIELD):
+            continue
+        take = {"observation": b["observation"], "values": b.get("values") or {}, "extra": b.get("extra") or {},
+                "answers": b.get("answers") or {}}
+        b["values"] = open_take(m, take, b, None, view=snapshot, earlier=list(b.get("history") or []))
     return out
 
 
@@ -464,4 +496,4 @@ def readings_block(gather, snapshot=None):
 
 
 __all__ = ["Essence", "readings_block", "open_take", "open_snapshot", "resolve_pointer", "essence_of", "work_out", "take_answers",
-           "readings_module", "stored_part", "disagreements", "DROP_REMOVED", "VERSION_FIELD"]
+           "readings_module", "stored_part", "disagreements", "as_scored", "DROP_REMOVED", "VERSION_FIELD"]

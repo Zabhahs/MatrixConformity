@@ -223,7 +223,8 @@ class HeldAndPassages(unittest.TestCase):
         keys = [r["key"] for r in rows]
         self.assertEqual(len(keys), len(set(keys)))
         self.assertEqual(set(keys), {k for k, a in self.TABLE.items() if a == "WORK OUT AT THE PASSAGE"})
-        self.assertEqual(len(rows), 174)  # 172, and journal.entries_count and journal.words (T11)
+        # 172, and journal.entries_count and journal.words (T11), less babylonian.omens (held stored, X13)
+        self.assertEqual(len(rows), 173)
         tree = load(os.path.join(MODULES, "structure", "tree.json"))
         for r in rows:
             self.assertEqual(r["home"], r["key"].split(".", 1)[0], r["key"])
@@ -258,16 +259,17 @@ class HeldAndPassages(unittest.TestCase):
         for r in DATA["passages"]:
             if {"answers": "pasqb"} in r["made_from"]:
                 self.assertIn("modules/exams/defs/pasqb.json", [m.get("from") for m in r["made_from"]], r["key"])
-        # a row whose function does not make the reading yet says so, so the scorer keeps storing it
-        # (modules/descent/tests/test_passage.py keeps the mark in step with what work_out returns)
-        omens = next(r for r in DATA["passages"] if r["key"] == "babylonian.omens")
-        self.assertTrue(omens.get("not_made"))
+        # babylonian.omens had the one row whose function did not make the reading: since X13 of docs/OPEN-ITEMS.md
+        # (decided by delegation) it is held stored, essence by essence.md section 1.4 (b), and has no row
+        self.assertEqual(registry.held(DATA)["babylonian.omens"], "stored")
+        self.assertNotIn("babylonian.omens", [r["key"] for r in DATA["passages"]])
+        self.assertFalse([r["key"] for r in DATA["passages"] if r.get("not_made")])
 
     def test_counts(self):
         from collections import Counter
         # the audit's 118 / 172 / 71, then T11 (docs/OPEN-ITEMS.md): of the 15 journal counts stored, 2 are worked
-        # out and 13 removed
-        self.assertEqual(Counter(registry.held(DATA).values()), {"stored": 103, "passage": 174, "removed": 84})
+        # out and 13 removed; then X13: babylonian.omens held stored
+        self.assertEqual(Counter(registry.held(DATA).values()), {"stored": 104, "passage": 173, "removed": 84})
 
 
 class Postgres(unittest.TestCase):

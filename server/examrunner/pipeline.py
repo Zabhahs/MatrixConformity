@@ -584,6 +584,9 @@ class Pipeline:
         elif bl_taken or (self.cfg.borderline_auto and descended and self._has(subject, "borderline")):
             try:
                 snap = self.store.snapshot(subject, None, strict=False) or {"as_of": at[:10], "modules": {}}
+                # the feeds read the snapshot as stored: a feed module whose new takes no longer store their readings
+                # (its group of the Build plan done) shows them as its scorer made them (descent.passage.as_scored)
+                snap = passage.as_scored(snap, BORDERLINE_SOURCES)
                 mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at, earlier)
                 self._keep_answers("borderline", [mod], filed, ans, seq, earlier, check, sid, at, subj)
                 self.store.append(subject, "borderline", _finish(mod, "borderline", sid, at))

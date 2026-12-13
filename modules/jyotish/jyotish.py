@@ -180,6 +180,10 @@ POSITION_FIELDS = ("lon", "sign_pos", "nakshatra", "pada", "retro")
 # which the observation records).
 CONSUMED = ("profile", "positions", "lagna", "moon_sign", "janma_nakshatra", "name", "frame", "ecliptic_lat",
             "ayanamsa_deg", "dasha_balance_at_birth", "current", "saturn_status_now", "ayanamsa") + tuple(LIST_KEYS)
+# The birth input the engine ran on, as its document repeats it. A take that points to the subject.birth observation
+# keeps no copy of it in its side block (essence.md section 9, C3; X18 of docs/OPEN-ITEMS.md); a take without the
+# pointer keeps it, and the readings fall back to it.
+BIRTH_INPUT = ("birth_local", "birth_utc", "lat", "lon")
 def profile_keys(out):
     """The profile keys of one engine document (also of one stored before every reading was a key; the
     descent reads such a take forward with this). Keys a document cannot give are left out."""

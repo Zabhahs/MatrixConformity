@@ -31,6 +31,15 @@ def sample(name):
     return load(os.path.join(SAMPLES, name))
 
 
+def opened(snap, module, as_of=None):
+    """A module's current values as the descent reads them: every take opened through descent/passage.py (a reading
+    a take does not store is worked out by its home module's readings.py), descent.gather.as_of_view."""
+    if MODULES not in sys.path:
+        sys.path.append(MODULES)
+    from descent import as_of_view
+    return as_of_view(snap, as_of)["blocks"][module]["values"]
+
+
 class StoreCase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()

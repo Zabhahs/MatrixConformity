@@ -181,6 +181,21 @@ def main(argv=None):
         if ax is None:
             print("no axis %s" % a.key, file=sys.stderr)
             return 2
+        from . import query
+        if key in query.worked_out_keys():
+            # a reading worked out at a passage (docs/design/essence.md section 9): a take stored without it gets it
+            # from its home module's readings.py when its vessel is opened, as `query --history` answers it
+            import types
+            q = types.SimpleNamespace(current=False, history=key, answers=False, population=None, pivot=None,
+                                      subject=a.subject, module=None, exam=None, as_of=None, min=None, max=None,
+                                      equals=None)
+            cols, rows = query.worked_out(conn, q, *query.run(conn, *query.named(q)))
+            at = cols.index("observed_at")
+            for r in rows:
+                v = ax.decode(r[cols.index("num")], r[cols.index("txt")], r[cols.index("json")])
+                print("%s\t%s\t%s\t%s" % (r[at], json.dumps(v, ensure_ascii=False), r[cols.index("role")],
+                                          r[cols.index("observation")] or ""))
+            return 0
         for r in conn.execute("SELECT o.observed_at, o.uid, o.role, o.rater, v.num, v.txt, v.jsn FROM value v "
                               "JOIN observation o ON o.id = v.observation_id JOIN subject s ON s.id = o.subject_id "
                               "WHERE s.uid = ? AND v.axis_id = ? ORDER BY o.observed_at, o.id", (a.subject, ax.id)):

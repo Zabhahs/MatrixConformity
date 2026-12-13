@@ -24,6 +24,10 @@ Steps (dicts):
 
 SEATTLE_FULL = {"date": "1990-01-01", "time": "12:00", "time_uncertainty_min": 15, "place": {"query": "Seattle"}}
 DATE_ONLY = {"date": "1990-01-01", "time": None, "place": None}
+DATE_PLACE = {"date": "1990-01-01", "time": None, "place": {"query": "Seattle"}}  # the Babylonian reading only
+# birth data corrected: both charts are made again (the stub drivers replay only the charts they recorded, so the
+# correction is to another of them)
+SYDNEY_FULL = {"date": "1985-07-13", "time": "06:30", "time_uncertainty_min": 15, "place": {"query": "Sydney"}}
 ABOUT = {"sex_at_birth": "male", "gender_identity": "man"}
 ALL = ["anima_animus", "type_modes", "qcae", "raadsr", "soir", "pasq", "pasqb", "pas_wechsler", "borderline_pas", "aacs"]
 
@@ -91,6 +95,7 @@ SCENARIOS = {
                                                           c(D[3]), session(["borderline_pas"], "s2", skip="supplements_only"),
                                                           c(READ_AT), read("end", http=False)]},
     "babylonian_only": {"checks": C1, "steps": battery(birth=DATE_ONLY) + [c(READ_AT), read("end", http=False)]},
+    "babylonian_place": {"checks": C1, "steps": battery(birth=DATE_PLACE) + [c(READ_AT), read("end", http=False)]},
     "no_birth": {"checks": C1, "steps": battery(birth=None) + [c(READ_AT), read("end", http=False)]},
 
     # ---- check 3: end to end (sign in, About you, every exam, finish, every output) ----
@@ -189,6 +194,17 @@ SCENARIOS = {
                              ("module_writeup_json", "writeup_json"), ("module_writeup_md", "writeup_md"),
                              ("module_writeup_html", "writeup_html"), ("module_scene", "scene"),
                              ("module_fidelity", "fidelity"))]},
+    # birth data entered three times (date only, then in full, then corrected): each chart's earlier takes are in
+    # the export's history, and the export is read back (group 2, 2026-12-13)
+    "birth_entered_again": {"checks": "5", "steps": [c(D[0]), login(), {"do": "birth", "body": DATE_ONLY},
+                                                     c(D[1]), {"do": "birth", "body": SEATTLE_FULL},
+                                                     c(D[2]), {"do": "birth", "body": SYDNEY_FULL},
+                                                     c(READ_AT), read("end", readback=True)],
+                            "cross": [("end/" + a, "end/readback_" + b) for a, b in (
+                                ("readings", "readings"), ("gather", "gather"), ("module_insights", "insights"),
+                                ("module_writeup_json", "writeup_json"), ("module_writeup_md", "writeup_md"),
+                                ("module_writeup_html", "writeup_html"), ("module_scene", "scene"),
+                                ("module_fidelity", "fidelity"))]},
 }
 
 # Check 2's sample profiles (read from the old build's tree, so both trees get the same files).

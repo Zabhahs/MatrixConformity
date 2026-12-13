@@ -348,11 +348,16 @@ class Ingestor:
         obs = {k: v for k, v in obs.items() if v is not None}
         # Every reading of the chart is a profile value (the engine's profile_keys: positions with their
         # ecliptic latitude, the frame, the period lists, Saturn's transits), also for an engine document
-        # written before its profile block named them all; extra keeps only the birth input it ran on.
-        from jyotish.jyotish import CONSUMED, profile_keys
+        # written before its profile block named them all; extra keeps only the birth input it ran on, and only
+        # when the take has no pointer to the birth observation (X18 of docs/OPEN-ITEMS.md: the birth data are
+        # Keter's answers, the chart take keeps the pointer; jyotish.BIRTH_INPUT names the fields).
+        from jyotish.jyotish import BIRTH_INPUT, CONSUMED, profile_keys
         values = dict(profile_keys(doc), **(doc.get("profile") or {}))
         values.update({k: v for k, v in profile_keys(doc).items() if k.startswith("jyotish.positions.")})
         extra = {k: v for k, v in doc.items() if k not in CONSUMED}
+        if obs.get(BIRTH_POINTER):
+            extra = {k: v for k, v in extra.items() if k not in BIRTH_INPUT}
+        values = self._chart_essence("jyotish", subject_uid, obs, values, extra)
         return [self.store(subject_uid, "jyotish", obs, values, extra=extra)]
 
     def babylonian(self, doc, subject_uid, observed_at=None, version=None, birth_observation=None):
@@ -380,18 +385,37 @@ class Ingestor:
             obs[BIRTH_POINTER] = birth_observation
         obs = {k: v for k, v in obs.items() if v is not None}
         # Every reading of the sky is a profile value (the engine's profile_keys), also for an engine document
-        # written before its profile block named them all; extra keeps the provenance (engine.CONSUMED).
-        from babylonian.engine import CONSUMED, profile_keys
+        # written before its profile block named them all; extra keeps the provenance (engine.CONSUMED), and the
+        # birth input (engine.BIRTH_INPUT) only when the take has no pointer to the birth observation (X18, as for
+        # jyotish()).
+        from babylonian.engine import BIRTH_INPUT, CONSUMED, profile_keys
         values = dict(doc.get("profile") or {})
         values.update(profile_keys(doc))
         extra = {k: v for k, v in doc.items() if k not in CONSUMED}
+        if obs.get(BIRTH_POINTER):
+            extra = {k: v for k, v in extra.items() if k not in BIRTH_INPUT}
         cal = {k: v for k, v in (doc.get("calendar") or {}).items() if k in ("day_starts", "computed_at")}
         if cal:
             extra["calendar"] = cal
         zod = {k: v for k, v in (doc.get("zodiac") or {}).items() if k in ("sid_mode", "name")}
         if zod:
             extra["zodiac"] = zod
+        values = self._chart_essence("babylonian", subject_uid, obs, values, extra)
         return [self.store(subject_uid, "babylonian", obs, values, extra=extra)]
+
+    def _chart_essence(self, module, subject_uid, obs, values, extra):
+        """The values a new chart take stores (group 2 of the Build plan): the take records the version of its
+        module's reading functions (readings_version), and the readings they work out, equal, from the take's own
+        essence are left out (descent.passage.stored_part). The pointer to the birth observation is followed in
+        the store, so the readings made from the birth latitude are tested as the opening will make them; a reading
+        the essence does not give back equal stays stored."""
+        _versioned(module, obs)
+        view = None
+        if obs.get(BIRTH_POINTER):
+            from .export import records
+            view = {"modules": {"subject": {"history": records(self.conn, subject_uid, "subject", "take",
+                                                                reg=self.reg)}}}
+        return _essence_only(module, {"observation": obs, "values": values, "extra": extra}, view)
 
     def journal(self, doc, subject_uid=None, writer=None, observed_at=None):
         profiles = doc.get("profiles") or []
@@ -491,12 +515,13 @@ def _responses(responses):
             yield ("%s.%s" % (code, p),) + _num_txt(v) + (None,)
 
 
-def _essence_only(module, take):
+def _essence_only(module, take, view=None):
     """The values a new take of `module` stores: descent.passage.stored_part (the keys the registry holds `removed`
-    left out, and the `passage` keys the home module's function works out equal from the take's own essence)."""
+    left out, and the `passage` keys the home module's function works out equal from the take's own essence).
+    view: where the take's pointers are followed (a chart take's birth observation)."""
     _modules_on_path()
     from descent import passage
-    return passage.stored_part(module, take)
+    return passage.stored_part(module, take, view)
 
 
 def _versioned(module, obs):

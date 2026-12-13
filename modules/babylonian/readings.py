@@ -22,12 +22,11 @@ READINGS = {
     NS + "moon.waxing": (NS + "positions.Moon", NS + "positions.Sun"),
     NS + "frame.known": (NS + "input_level",),
     NS + "frame.lat": ("the latitude of the birth observation the engine ran on",),
-    # Held "passage" by the audit, but the omen conditions read more than the take keeps: the heliacal events
-    # around the reading (for "has come forth"), the Moon's latitude speed at the reading and the window's ends,
-    # and the watch. Until those are kept as essence, work_out does not make it and the scorer's stored list
-    # stands.
-    NS + "omens": (NS + "positions.*", NS + "calendar.dates", NS + "visibility.*", "modules/babylonian/data/omens.json"),
 }
+# babylonian.omens is not among them: the omen conditions read more than the take keeps (the heliacal events
+# around the reading, for "has come forth"; the Moon's latitude speed at the reading and the window's ends; the
+# watch), which need the ephemeris. By the test of essence.md section 1.4 (b) the omens are essence, and the
+# take stores them (decided by delegation, X13 of docs/OPEN-ITEMS.md; registry held "stored").
 
 
 def _pos(v, body):
@@ -36,6 +35,7 @@ def _pos(v, body):
 
 
 def _latitude(essence):
+    """As jyotish.readings: through the take's pointer, else the copy of the birth input in the take's side block."""
     given = (essence.answers or {}).get("subject.birth") or {}
     lat = given.get("lat")
     if lat is None:

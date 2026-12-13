@@ -42,7 +42,7 @@ cd .. && python3 -m insights run --profile profile/snap.json
 | `ingest FILE…` | Store documents (§4). `--kind` names the kind when detection cannot; `--subject` names the subject when the document does not. |
 | `export` | Write a profile snapshot (§5). `--as-of D`, or `--snapshot UID` to rebuild a saved one; `--save` records it; `--loose` keeps keys and modules the schema does not name; `--pre-ruling-names` writes the old key names (§5.4). Exit 1 when the output does not validate. |
 | `axes [--module M] [--format md\|json]` | The axis registry as stored. |
-| `series --subject S KEY` | One key's values over time, with the observation each came from. |
+| `series --subject S KEY` | One key's values over time, with the observation each came from. A reading worked out at a passage (held `passage`) is answered as `query --history` answers it: each take opened, so a take that does not store the reading gets it from its home module's `readings.py` (since 2026-12-13, group 2). |
 | `subjects` | Subjects, observations per module, saved snapshots. |
 | `schema --dialect sqlite\|postgres` | The DDL. |
 | `bench SNAPSHOT… [--subjects N]` | The storage comparison of §3.3 on any snapshot. |
@@ -76,17 +76,25 @@ Every dimension the system measures is one row of the registry, 280 in all (the 
 - **source**: the document or code that names it;
 - **held** (added 2026-12-13, `docs/design/essence.md` section 4.1): what a sphere keeps of the key.
   `stored`: the essence (answers, first readings of a chart or a page), a value made where spheres meet, or
-  bookkeeping (103 keys). `passage`: a reading worked out each time its vessel is opened, by its home module's
-  `readings.py` (174 keys). `removed`: nothing reads it; the entry stays so values in old takes still decode
+  bookkeeping (104 keys). `passage`: a reading worked out each time its vessel is opened, by its home module's
+  `readings.py` (173 keys). `removed`: nothing reads it; the entry stays so values in old takes still decode
   (84 keys). The audit's counts were 118, 172 and 71; on 2026-12-13 T11 of `docs/OPEN-ITEMS.md` (decided by
   delegation) made the journal entries Hod's essence, so of the 15 journal counts held `stored`, 2 became
-  `passage` (`journal.entries_count`, `journal.words`) and 13 `removed`. Each group of the build plan stops
-  its scorer storing its own `passage` and `removed` keys. Done: group 1 (`consistency`, `journal`, `intake`):
-  a new take of these stores none of them, and the opening drops their `removed` keys from older takes too.
-  The later groups' scorers still store theirs.
+  `passage` (`journal.entries_count`, `journal.words`) and 13 `removed`; and X13 (decided by delegation) moved
+  `babylonian.omens` from `passage` to `stored` (the omen rules read what a take does not keep). Each group of
+  the build plan stops its scorer storing its own `passage` and `removed` keys. Done: group 1 (`consistency`,
+  `journal`, `intake`) and group 2 (`jyotish`, `babylonian`): a new take of these stores none of them, and the
+  opening drops their `removed` keys from older takes too (the two chart engines have none). Exception: a
+  `passages` row marked `kept_stored` is a reading its function makes but a new take still stores, for the
+  reason the row gives (the six dated Jyotish readings: their stored value is their value on the take's own
+  date, which the export lists). The later groups' scorers still store theirs. For a chart take stored with a
+  pointer to the birth observation (`birth_observation`), the ingest follows the pointer in the store to check
+  that the readings made from the birth latitude come back equal before it leaves them out. The take's side
+  block still keeps the birth input beside the pointer (dropping that copy changes the export and waits for the
+  owner).
 
 The registry also holds a list `passages`: one row per `passage` key, with its home, what it is made from,
-its function (`<module>.readings.work_out`) and that function's version. Each row's station and channel are
+its function (`<module>.readings.work_out`) and that function's version. A row may also carry `not_made` (the function does not make the reading yet; none since X13) or `kept_stored` (see above). Each row's station and channel are
 worked out from `modules/structure/tree.json` when the registry is loaded (`registry.passage_of`); the rows
 keep no copy, and no axis keeps a copy of its module's station. So moving a module to another station changes
 `tree.json`; then `python -m exams build` (from `modules/`) makes `registry/items.json` again, because its
