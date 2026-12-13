@@ -209,6 +209,24 @@ class Samples(unittest.TestCase):
         self.assertTrue(inp["letters"])
 
 
+class MergeEquivalents(unittest.TestCase):
+    """A symbol that loses a merge to one equivalent must not be read again for its next equivalent.
+    Before the fix this raised KeyError, so the scene of every full-battery profile answered 500."""
+
+    def test_symbol_merged_away_is_not_read_again(self):
+        from visualizer.resolver.form import Forms
+        f = Forms.__new__(Forms)
+        f.lex = {"a": {"relations": [{"type": "equivalent_to", "target": "b"},
+                                     {"type": "equivalent_to", "target": "c"}]}}
+        c = {k: {"id": k, "kind": "figure", "score": s, "base_score": s, "keys": {key}}
+             for k, s, key in (("a", 1.0, "k.a"), ("b", 2.0, "k.b"), ("c", 3.0, "k.c"))}
+        out = f.merge_and_converge(c)
+        self.assertEqual(sorted(out), ["b", "c"])
+        self.assertEqual(out["b"]["merged"], ["a"])
+        self.assertEqual(out["b"]["keys"], {"k.a", "k.b"})
+        self.assertAlmostEqual(out["b"]["score"], 2.25)
+
+
 class Determinism(unittest.TestCase):
     def test_same_input_same_scene(self):
         for name in ("sample_full.json", "sample_jyotish_only.json"):
