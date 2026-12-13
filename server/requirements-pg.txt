@@ -1,0 +1,4 @@
+# The exam runner with its stores on PostgreSQL (MC_DB / MC_PROFILE_DB set to a postgresql:// URL):
+# the server image (server/Dockerfile) and the PostgreSQL tests install this.
+-r requirements.txt
+psycopg[binary]==3.3.10   # PostgreSQL driver (libpq bundled)

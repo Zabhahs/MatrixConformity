@@ -223,16 +223,16 @@ _INSERT = re.compile(r"^\s*INSERT\s+INTO\s+\"?(\w+)\"?", re.I)
 class PGCursor:
     def __init__(self, conn):
         self.conn = conn
-        self.cur = conn.raw.cursor()
+        self.cur = None
         self.lastrowid = None
 
     @property
     def rowcount(self):
-        return self.cur.rowcount
+        return self.cur.rowcount if self.cur is not None else -1
 
     @property
     def description(self):
-        return self.cur.description
+        return self.cur.description if self.cur is not None else None
 
     def execute(self, sql, params=()):
         params = _params(params)
@@ -241,33 +241,53 @@ class PGCursor:
         text = translate(sql, bool(params))
         if want_id:
             text = text.rstrip().rstrip(";") + " RETURNING id"
-        self.cur.execute(text, params or None)
-        self.lastrowid = self.cur.fetchone()[0] if want_id else None
+
+        def run(raw):
+            self.cur = raw.cursor()
+            self.cur.execute(text, params or None)
+            self.lastrowid = self.cur.fetchone()[0] if want_id else None
+        self.conn.run(run)
         return self
 
     def executemany(self, sql, seq):
         seq = [_params(p) for p in seq]
         if seq:
-            self.cur.executemany(translate(sql, True), seq)
+            def run(raw):
+                self.cur = raw.cursor()
+                self.cur.executemany(translate(sql, True), seq)
+            self.conn.run(run)
         return self
 
     def fetchone(self):
-        return self.cur.fetchone() if self.cur.description else None
+        return self.cur.fetchone() if self.description else None
 
     def fetchall(self):
-        return self.cur.fetchall() if self.cur.description else []
+        return self.cur.fetchall() if self.description else []
 
     def fetchmany(self, n=100):
-        return self.cur.fetchmany(n) if self.cur.description else []
+        return self.cur.fetchmany(n) if self.description else []
 
     def __iter__(self):
         return iter(self.fetchall())
 
     def close(self):
-        self.cur.close()
+        if self.cur is not None:
+            self.cur.close()
 
 
 class PGConnection:
+    """One psycopg connection, reopened when it is lost.
+
+    A hosted database drops connections now and then (a pooler restart, a database restart, an idle
+    timeout on the way). When a statement fails because the connection is gone and no transaction was
+    open, the connection is reopened and the statement run once more, so the caller sees nothing. When a
+    transaction was open, its work is gone with the connection: the error goes to the caller, and the
+    connection refuses further statements until rollback(), which opens a new one.
+
+    Statements are never prepared on the server (prepare_threshold=None), so the connection also works
+    through a pooler in transaction mode (Supabase's port 6543), which does not keep prepared statements.
+    The URL is passed to libpq as it is: sslmode=require, keepalives=1 and the like go in its query string.
+    """
     dialect = "postgres"
 
     def __init__(self, url, readonly=False):
@@ -275,20 +295,63 @@ class PGConnection:
             import psycopg
         except ImportError:
             raise RuntimeError("PostgreSQL needs the psycopg package: pip install 'psycopg[binary]'")
+        self._pg = psycopg
         self.url = url
-        self.raw = psycopg.connect(url, row_factory=_row_factory)
-        if readonly:
-            self.raw.read_only = True
+        self.readonly = readonly
+        self.reconnects = 0          # connections reopened since this one was made
+        self._lost = False           # lost inside a transaction: refuse statements until rollback()
         self._identity = None
         self.row_factory = None  # accepted and ignored: rows are always Row
+        self.raw = self._open()
+
+    def _open(self):
+        raw = self._pg.connect(self.url, row_factory=_row_factory, prepare_threshold=None)
+        if self.readonly:
+            raw.read_only = True
+        return raw
+
+    def _usable(self):
+        return not (self.raw.closed or self.raw.broken)
+
+    def reconnect(self):
+        try:
+            self.raw.close()
+        except Exception:
+            pass
+        self.raw = self._open()
+        self._lost = False
+        self.reconnects += 1
+
+    def run(self, fn):
+        """fn(raw psycopg connection); once more on a new connection when the old one was lost while no
+        transaction was open."""
+        if self._lost:
+            raise self._pg.OperationalError("the database connection was lost inside a transaction; "
+                                            "roll back before the next statement")
+        if not self._usable():  # closed since the last statement, outside a transaction
+            self.reconnect()
+        idle = self.raw.info.transaction_status == self._pg.pq.TransactionStatus.IDLE
+        try:
+            return fn(self.raw)
+        except self._pg.OperationalError:
+            if self._usable():
+                raise  # the statement failed, the connection is fine (e.g. a statement timeout)
+            if not idle:
+                self._lost = True
+                raise
+            self.reconnect()
+            return fn(self.raw)
 
     def identity_tables(self):
         if self._identity is None:
-            cur = self.raw.cursor()
-            cur.execute("SELECT table_name FROM information_schema.columns WHERE column_name = 'id' "
-                        "AND is_identity = 'YES' AND table_schema = current_schema()")
-            self._identity = {r[0] for r in cur.fetchall()}
-            cur.close()
+            def run(raw):
+                cur = raw.cursor()
+                cur.execute("SELECT table_name FROM information_schema.columns WHERE column_name = 'id' "
+                            "AND is_identity = 'YES' AND table_schema = current_schema()")
+                rows = cur.fetchall()
+                cur.close()
+                return rows
+            self._identity = {r[0] for r in self.run(run)}
         return self._identity
 
     def cursor(self):
@@ -303,14 +366,19 @@ class PGConnection:
     def executescript(self, sql):
         body = re.sub(r"^\s*BEGIN\s*;", "", sql, flags=re.I)
         body = re.sub(r";\s*COMMIT\s*;\s*$", ";", body, flags=re.I)
-        self.raw.execute(body)
+        self.run(lambda raw: raw.execute(body))
         self.raw.commit()
         self._identity = None
 
     def commit(self):
+        if self._lost:
+            raise self._pg.OperationalError("the database connection was lost inside a transaction; nothing was committed")
         self.raw.commit()
 
     def rollback(self):
+        if self._lost or not self._usable():
+            self.reconnect()  # the transaction went with the connection
+            return
         self.raw.rollback()
 
     def close(self):

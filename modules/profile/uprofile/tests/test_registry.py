@@ -163,9 +163,21 @@ class RegistryStore(StoreCase):
 
     def test_sync_is_idempotent_and_keeps_ids(self):
         before = {r["key"]: r["id"] for r in self.conn.execute("SELECT key, id FROM axis")}
-        registry.sync(self.conn)
+        registry.sync(self.conn, force=True)
         after = {r["key"]: r["id"] for r in self.conn.execute("SELECT key, id FROM axis")}
         self.assertEqual(before, after)
+
+    def test_an_unchanged_registry_is_not_written_again(self):
+        """Every open of the store syncs; with axes.json and the ruling as last synced, it writes nothing
+        (a hash in store_meta), so an open costs a few statements instead of some 400."""
+        key = next(iter(self.reg.by_key))
+        self.conn.execute("UPDATE axis SET unit = 'changed by hand' WHERE key = ?", (key,))
+        self.conn.commit()
+        registry.sync(self.conn)
+        self.assertEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (key,)).fetchone()[0], "changed by hand")
+        registry.sync(self.conn, force=True)
+        self.assertNotEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (key,)).fetchone()[0], "changed by hand")
+        self.assertTrue(self.conn.execute("SELECT value FROM store_meta WHERE key = 'registry'").fetchone()[0])
 
     def test_level_reorder_refused(self):
         data = json.loads(json.dumps(DATA))

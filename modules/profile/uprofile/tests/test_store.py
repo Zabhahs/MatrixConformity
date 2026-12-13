@@ -7,7 +7,7 @@ import subprocess
 import sys
 import unittest
 
-from uprofile import export
+from uprofile import adapter, export
 from uprofile.ingest import IngestError
 from uprofile.store import Store
 
@@ -438,7 +438,7 @@ class CommandLine(StoreCase):
         b = subprocess.run([sys.executable, "-m", "insights", "run", "--profile",
                             os.path.join(SAMPLES, "sample_full.json")], cwd=MODULES, capture_output=True, text=True).stdout
         self.assertEqual(a, b)
-        self.conn = __import__("sqlite3").connect(self.path)
+        self.conn = adapter.connect(self.path)  # for tearDown
 
     def test_other_commands(self):
         self.conn.close()
@@ -452,7 +452,7 @@ class CommandLine(StoreCase):
         self.assertEqual(r.returncode, 1)  # not detected without --kind
         b = json.loads(self.cli("bench", os.path.join(SAMPLES, "sample_full.json"), "--subjects", "5").stdout)
         self.assertEqual(set(b["bytes"]), {"narrow", "eav", "json", "wide"})
-        self.conn = __import__("sqlite3").connect(self.path)
+        self.conn = adapter.connect(self.path)  # for tearDown
 
 
 if __name__ == "__main__":

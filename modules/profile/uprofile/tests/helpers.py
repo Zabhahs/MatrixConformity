@@ -31,16 +31,47 @@ def sample(name):
     return load(os.path.join(SAMPLES, name))
 
 
+PG = os.environ.get("UPROFILE_TEST_PG")
+# UPROFILE_TEST_PG_ALL=1 (with UPROFILE_TEST_PG): every StoreCase keeps its store in a fresh PostgreSQL
+# database instead of a SQLite file. Cases that read the file itself say so with sqlite_only.
+PG_ALL = bool(PG) and os.environ.get("UPROFILE_TEST_PG_ALL") == "1"
+
+
+def pg_url(base, dbname):
+    """base's URL with its database name replaced (keeps ?sslmode=... and other parameters)."""
+    import urllib.parse
+    p = urllib.parse.urlsplit(base)
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, "/" + dbname, p.query, p.fragment))
+
+
+def sqlite_only(f):
+    """A test about the SQLite file itself (backup API, PRAGMAs, sqlite3 errors): skipped under PG_ALL."""
+    return unittest.skipIf(PG_ALL, "reads the SQLite file itself")(f)
+
+
 class StoreCase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
-        self.path = os.path.join(self.tmp, "p.sqlite")
+        self.pg_db = None
+        if PG_ALL:
+            import uuid
+            import psycopg
+            self.pg_db = "uprofile_test_%s" % uuid.uuid4().hex[:10]
+            with psycopg.connect(PG, autocommit=True) as c:
+                c.execute('CREATE DATABASE "%s"' % self.pg_db)
+            self.path = pg_url(PG, self.pg_db)
+        else:
+            self.path = os.path.join(self.tmp, "p.sqlite")
         self.conn = db.open_store(self.path)
         self.reg = Registry(self.conn)
 
     def tearDown(self):
         self.conn.close()
         shutil.rmtree(self.tmp)
+        if self.pg_db:
+            import psycopg
+            with psycopg.connect(PG, autocommit=True) as c:
+                c.execute('DROP DATABASE IF EXISTS "%s" WITH (FORCE)' % self.pg_db)
 
     def ingest(self, doc, kind="auto", subject=None, **opts):
         from uprofile.ingest import ingest

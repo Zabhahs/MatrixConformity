@@ -3,6 +3,7 @@ module and Tree of Life station. Source data: registry/axes.json. sync() writes 
 Registry gives lookups and the typed encoding of values into the narrow value columns.
 """
 import fnmatch
+import hashlib
 import json
 import os
 
@@ -139,12 +140,28 @@ def route_text(station, routes):
     return r  # 'letters': with the station of the binding's key; None for Malkhut
 
 
-def sync(conn, data=None):
+def _sync_digest(data, ns_station, routes):
+    blob = json.dumps({"axes": data, "namespace_stations": ns_station, "routes": routes}, sort_keys=True,
+                      ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def sync(conn, data=None, force=False):
     """Insert or update stations, modules, axes and aliases from axes.json. A module's station and
     route come from tree.json's ruling when it names the namespace (axes.json is the fallback).
-    Axis ids are kept. Level lists may only grow at the end: stored values are level indexes."""
+    Axis ids are kept. Level lists may only grow at the end: stored values are level indexes.
+    A hash of what was synced is kept in store_meta ('registry'); when axes.json and the ruling are
+    unchanged since, nothing is written (the sync is some 400 statements, a network round trip each
+    on a hosted PostgreSQL, and every open of the store runs it)."""
     data = data or load_data()
     ns_station, routes = tree_ruling()
+    digest = _sync_digest(data, ns_station, routes)
+    if not force:
+        row = conn.execute("SELECT value FROM store_meta WHERE key = 'registry'").fetchone()
+        if row is not None and row[0] == digest:
+            if getattr(conn, "dialect", "sqlite") == "postgres":
+                conn.commit()  # end the read's transaction
+            return
     cur = conn.cursor()
     for s in data["stations"]:
         cur.execute("INSERT INTO station (code, name, occupant) VALUES (?, ?, ?) "
@@ -195,6 +212,8 @@ def sync(conn, data=None):
                     "DO UPDATE SET axis_id = excluded.axis_id, pre_ruling = excluded.pre_ruling, source = excluded.source",
                     (al["alias"], aid[0], 1 if al.get("pre_ruling") else 0, al.get("source")))
     sync_levels(conn)
+    cur.execute("INSERT INTO store_meta (key, value) VALUES ('registry', ?) "
+                "ON CONFLICT (key) DO UPDATE SET value = excluded.value", (digest,))
     conn.commit()
     from . import views
     views.refresh(conn)
