@@ -124,9 +124,13 @@
     });
   }
   Model.prototype.pull = function (k) { const it = this.items[k]; return it.line && this.idealLines.has(it.line) ? it.location : it.d; };
+  // form: the form an answer was given on (its _meta.form, e.g. the SOI-R "5-point"; resolution X2): the item's
+  // format on that form comes from the export's key (formats_by_form), as score.py takes it from the definitions
   Model.prototype.fmt = function (k, form) {
-    let name = this.items[k].format;
-    if (form && FORMAT_ALIASES[form]) name = form;  // only the SOI-R 5-point form is known to the page
+    const it = this.items[k];
+    let name = it.format;
+    if (form && it.formats_by_form && it.formats_by_form[form]) name = it.formats_by_form[form];
+    else if (form && FORMAT_ALIASES[form]) name = form;
     const f = this.formats[name];
     if (!f) throw new Error("no rule format for " + k + " (" + name + ")");
     return f;
@@ -135,15 +139,17 @@
   Model.prototype.isBipolar = function (k) { return BIPOLAR_FORMATS.indexOf(this.items[k].format) >= 0; };
 
   // ---- answers used
-  // rows: [{k, t, fin?, answer, before_16, skipped, via}], k = "exam|item", t = answered_at text,
-  // fin = the finished_at of the row's session (a row counts only once its session is finished by asOf).
+  // rows: [{k, t, fin?, answer, before_16, skipped, via, form?}], k = "exam|item", t = answered_at text,
+  // fin = the finished_at of the row's session (a row counts only once its session is finished by asOf),
+  // form = the form it was given on (score.py row_form). As score.py: with an asOf, a row with no time is left
+  // out; of two rows with the same time, the later in the list counts.
   function latestAnswers(rows, asOf) {
     const out = new Map();
     for (let i = 0; i < rows.length; i++) {
       const a = rows[i];
       if (a.skipped || a.via) continue;
       if (asOf != null) {
-        if (a.t && a.t > asOf) continue;
+        if (!a.t || a.t > asOf) continue;
         if (a.fin && a.fin > asOf) continue;
       }
       const prev = out.get(a.k);
@@ -178,7 +184,7 @@
       nShown++;
       const a = latest.get(k);
       if (!a) continue;
-      const r = readFormat(this.fmt(k), a.answer);
+      const r = readFormat(this.fmt(k, a.form), a.answer);
       if (r[1]) continue;
       const d = pulls[k];
       entries.push({ k, y: r[0], d, c: r[0] * d, a });

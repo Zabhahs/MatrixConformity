@@ -145,6 +145,7 @@
     const rows = (p.answers || []).map((a) => ({
       k: a.exam + "|" + a.item, t: a.answered_at || a.at || "", fin: fin[a.session_id] || null,
       answer: a.answer, before_16: a.before_16, skipped: !!a.skipped, via: a.via || null, session_id: a.session_id,
+      form: (a._meta && a._meta.form) || null,
     }));
     const ay = p.about_you || {};
     const fl = p.filters || {};
