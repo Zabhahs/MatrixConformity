@@ -739,21 +739,37 @@ what 2a and 2b delivered and completes what is missing.
 - [MODIFY] `docs/ui/frutiger-aero.md`: §2.1 ratios on glass and sky, §2.8 breakpoints and the tab
   bar, §5 corrected claims (§7.1 row 9).
 
-### Phase 3: the POC hosting: web UI on Vercel, API in a container — Sonnet
+### Phase 3: the POC hosting: web UI on Vercel, API in a container — **built, not deployed** (2026-12-13)
 Architecture §6.1-6.2. Vercel serves the static UI and the renderer; the Python server, scorers and
-ephemeris drivers run in the existing container on a host of the owner's choosing (decision B1).
-- [NEW] `vercel.json`: a static deployment of `ui/prototype/` and `modules/visualizer/renderer/`
-  (with the shaders and sample scenes) at repo-relative paths, as `.github/workflows/pages.yml`
-  publishes them, `live.html` as the entry, and cache headers for hashed assets.
-- [NEW] `tools/vercel_build.sh`: the build step: resolve the sample scenes as `pages.yml` does, and
-  write `ui/prototype/js/config.js` with `MC_API_BASE` from a Vercel environment variable.
-- [MODIFY] `ui/prototype/live.html`: load `js/config.js` before `live.js`.
-- [MODIFY] `server/Dockerfile`: build the Jyotish driver (`modules/jyotish/build.sh`) and the
-  Babylonian driver (`modules/babylonian/build.sh`) in the build stage, and set `MC_JYOTISH_DRV`,
-  `MC_JYOTISH_EPHE` and `MC_BABYLONIAN_DRV` (closes the `TODO.md` §6 Docker item).
-- [MODIFY] `server/examrunner/config.py`, `app.py`, `oidc.py`: the UI origin as a setting, so the
-  Google and Apple sign-in returns to the Vercel origin; CORS preflight for the bearer-token API.
-- [NEW] `server/tests/test_cross_origin.py`; [MODIFY] `docs/LIVE.md` (deploying the POC).
+ephemeris drivers run in the existing container on a host of the owner's choosing (decision B1); the stores
+on Supabase's PostgreSQL. The owner deploys from `docs/DEPLOY.md`.
+One origin: `vercel.json` forwards `/api/*` to the container (`MC_API_ORIGIN`, a Vercel setting), so the
+page's relative `/api/` calls need no `config.js`, `live.html` is unchanged and no CORS is set;
+`MC_PUBLIC_URL` (already there) is the Vercel address, so the OAuth redirects need no `oidc.py` change.
+- [NEW] `vercel.json`: framework none, `buildCommand` `bash tools/build_site.sh _site`, routes: `/` to
+  `live.html` (307), `/api/(.*)` to `${MC_API_ORIGIN}/api/$1`, then the files.
+- [NEW] `tools/build_site.sh`: the one script that assembles the site (page, renderer, shaders) for Vercel
+  and GitHub Pages; [MODIFY] `.github/workflows/pages.yml` calls it.
+- [MODIFY] `server/Dockerfile`: one engines stage builds the Jyotish driver, the Babylonian driver (with
+  `sefstars.txt`) and the headless Astrolog and smoke-runs each; `MC_JYOTISH_*`, `MC_BABYLONIAN_*` set;
+  `requirements-pg.txt` installed; no fixed `MC_PORT`; health check on `MC_PORT`, else `PORT`, else 8750.
+  [MODIFY] `server/Dockerfile.dockerignore`, [NEW] `.dockerignore` (the same list). Closes the `TODO.md`
+  §6 Docker item.
+- [NEW] `server/requirements-pg.txt`; [MODIFY] `server/examrunner/config.py` (`PORT`), `app.py`
+  (`no-store` on the two redirects), `server/run.sh` (pins `MC_PORT=8750`).
+- [MODIFY] `modules/profile/uprofile/adapter.py`: PostgreSQL connections reopen when lost outside a
+  transaction; no server-side prepared statements. `registry.py`: the registry sync is skipped when
+  unchanged (each profile-store open re-wrote it: 418 statements on PostgreSQL).
+- [NEW] `tools/local_pg.sh` (a throwaway PostgreSQL, optionally with TLS), `tools/vercel_standin.py`
+  (Vercel's routes locally); [NEW] `server/tests/test_hosting.py`, `test_pg_hosting.py`,
+  `test_vercel_layout.py`, `tests/browser/vercel_layout.js`; `UPROFILE_TEST_PG_ALL=1` runs every
+  server and profile test on PostgreSQL ([MODIFY] both test helpers).
+- [MODIFY] `.github/workflows/ci.yml`: `requirements-pg.txt`, `test_pg_hosting`, every test on
+  PostgreSQL, the site build, the image served on `PORT`.
+- [NEW] `docs/DEPLOY.md`; [MODIFY] `docs/modules/server.md` (§2, §8, §11, §12), `docs/LIVE.md` §7.
+- Left for the owner: the container host, region, guest sign-in in public, the Supabase plan
+  (`docs/DEPLOY.md`, Choices). A host file (`cloudbuild.yaml`, `fly.toml` or `render.yaml`) is written
+  once the host is chosen.
 
 ### Phase 4: Today, the local date and the daily sky (facts) — Sonnet
 The smallest daily reason to return, with no exam changes (`progression.md` §4, §7 phase 1).

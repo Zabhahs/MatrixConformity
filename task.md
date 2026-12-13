@@ -243,3 +243,23 @@ Group 1 of `docs/design/essence.md`'s build plan: Da'at and Hod (consistency, jo
 - [x] After the verifiers: the server's Battery check compares Da'at's readings with the combined consistency the finish itself made
 - [x] After the verifiers: the comparison against 747e637 passes (all six checks, 28 tasks, 678 outputs, 0 with differences) with 22 entries in `tools/compare/allowed.json`, 10 of them marked "group 1"
 - [ ] Old journal takes now open with 3 counts (`journal.entries_count`, `words`, `span_days`, as stored) instead of 19; the other 16 are held "removed" (section 6 and T11). Nothing stored changes. For the owner to know
+
+## 2026-12-13 · the hosting step (Vercel, a container host, Supabase; `docs/DEPLOY.md`)
+
+The proof of concept made ready for the owner to put on the web themselves. Nothing was deployed and no
+account was used.
+
+- [x] PostgreSQL 16.15 run locally (`tools/local_pg.sh`, with TLS); `EndToEndPostgres.test_flow` and the profile store's PostgreSQL tests pass for the first time
+- [x] Every server and profile test run with its stores on PostgreSQL (`UPROFILE_TEST_PG_ALL=1`), and on SQLite (server suite: 203 tests, OK, 3 skipped on PostgreSQL (the SQLite backup test and 2 that need a built Astrolog), 9 skipped on SQLite (7 PostgreSQL-only, the same 2); profile suite: 91 tests, OK, 3 skipped on PostgreSQL (the SQLite file itself), 2 on SQLite (PostgreSQL-only))
+- [x] Faults found on PostgreSQL and fixed: a dropped connection failed every later request until a restart (the adapter reconnects outside a transaction); repeated statements were prepared on the server, which the transaction pooler does not support (`prepare_threshold=None`); every profile-store open re-wrote the key registry, 418 statements (skipped when unchanged, 6); tests written for SQLite only (IntegrityError, `EXPLAIN`, `json_remove`, `sqlite3` reopen, URLs with `?sslmode`)
+- [x] `sslmode=require` tried against a local server that admits the user only over TLS; the session pooler, transaction pooler and direct URL forms parsed by libpq (no Supabase pooler connected to)
+- [x] The server behind a host: `PORT` (with `MC_PORT` first and 8750 by default; `run.sh` pins 8750), `MC_PUBLIC_URL`, no cookies (bearer token), `MC_TRUST_PROXY`, `/healthz`, `no-store` on the two redirects; `tests/test_hosting.py`
+- [x] Vercel side: `vercel.json`, `tools/build_site.sh` (GitHub Pages uses it too), the `/api` route to `MC_API_ORIGIN`; the routes pass `@vercel/routing-utils` 6.6.2's schema and normalisation
+- [x] Local stand-in for Vercel (`tools/vercel_standin.py`) and the headless browser run through it (`tests/test_vercel_layout.py`): guest sign-in, birth data, one SOI-R exam, insights, write-up and download, soul (WebGL, six shaders), export; no score on screen; on SQLite and on PostgreSQL
+- [x] `server/Dockerfile` builds the Jyotish and Babylonian drivers and Astrolog, installs psycopg, serves on `PORT`; built here with Docker 29.9.3 (`GEONAMES=0`), run with `PORT=9000` on PostgreSQL over TLS: healthy, the browser run passed against it with real charts, and it reconnected after its database connection was ended
+- [x] `docs/DEPLOY.md`: 12 steps, a settings table, the owner's choices, the container-host comparison, what was and was not checked
+- [x] Records: CHANGELOG.md, docs/modules/server.md (§2, §8, §11, §12), docs/modules/profile.md, docs/PRD.md (PRD-TEST-5, PRD-HOST-1, PRD-HOST-2), docs/design/open-points.md, docs/LIVE.md §7, implementation_plan.md phase 3, TODO.md §6; CI steps in ci.yml (YAML parses; not run on GitHub)
+- [ ] Deploying: the owner's, from `docs/DEPLOY.md` (host, region, guest sign-in in public and the Supabase plan are the owner's choices)
+- [ ] The profile store opens a new database connection for each use (`server/examrunner/pipeline.py`, `ProfileStore.open`: birth data 3, a finish 9, the export 4), each paying the handshake across the network. Keeping one connection open belongs to `pipeline.py`, outside this step
+- [ ] Not checked: Vercel's rewrite in reality (query string, `Host`, `X-Forwarded-For`, time and body limits, whether `x-vercel-enable-rewrite-caching` works in `routes`); the image with GeoNames built in; container start time on a host; Supabase's pause and the health checks; prices of Fly.io, Render, Railway and Vercel's container runtime; the new CI steps on GitHub
+- [ ] The finish guard and the owner rate limit live in the server's memory, so the host must run exactly one instance; moving them into the database is the step before running more than one (or Vercel's container runtime)

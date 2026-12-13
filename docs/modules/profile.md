@@ -261,7 +261,9 @@ observation of one role with its `answers` (its response rows), for takes and an
 module has a block in the snapshot. An answer held by pointer is stored as its JSON text and read back as the
 object. `uprofile.registry.items()` and `item_rows()` read `registry/items.json`.
 
-The registry tables are synced from `axes.json` on every open. Axis ids never change. A
+The registry tables are synced from `axes.json` on every open; when `axes.json` and the tree's ruling are
+the same as at the last sync (a hash in `store_meta`, key `registry`), nothing is written, so an open stays
+a few statements on a hosted PostgreSQL. `registry.sync(conn, force=True)` writes regardless. Axis ids never change. A
 level list may only grow at the end, because stored values are level indexes; a sync that would
 reorder levels stops with an error naming the axis.
 

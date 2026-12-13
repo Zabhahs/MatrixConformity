@@ -214,6 +214,46 @@ Pull requests #3 (90858e6, a Borderline wording change in docs/modules/borderlin
 
 Pull request #8 (draft). Fourteen commits, 5ccca03 to 9aea7ce, all on 2026-12-12. Only three changed a versioned thing.
 
+### 2026-12-13 · the hosting step (branch hosting-step)
+The proof of concept made ready for Vercel, a container host and Supabase (`docs/DEPLOY.md`), on top of
+1a444c1. No version number, migration or format name moved: the runner store stays at 5 migrations, the
+profile store at 2, the exam runner at `__version__` "1". What moved:
+- New dependency pin: `server/requirements-pg.txt` (new file) = `requirements.txt` plus `psycopg[binary]==3.3.10`.
+  The CI PostgreSQL step installed an unpinned `psycopg[binary]` before.
+- Store adapter (`modules/profile/uprofile/adapter.py`, no version field): a PostgreSQL connection lost
+  outside a transaction is reopened and the statement run again; one lost inside a transaction refuses
+  statements until `rollback()`; `prepare_threshold=None` (statements are no longer prepared on the server
+  after five runs, psycopg's default).
+- Profile key registry sync (`modules/profile/uprofile/registry.py`, no version field; axes.json unchanged):
+  a hash of the synced axes.json and tree ruling is kept in `store_meta` under the new key `registry`;
+  `sync` writes nothing when it matches (418 statements to 6 an open on PostgreSQL); `sync(force=True)`
+  writes regardless. No migration: `store_meta` exists since 0002_query.
+- Server settings (`server/examrunner/config.py`): the port is `MC_PORT`, else `PORT` (new), else 8750.
+  `server/run.sh` now exports `MC_PORT=8750` unless set. `app.py`: the sign-in callback's 303 and the static
+  302 send `Cache-Control: no-store` (they sent no cache header).
+- Container image (`server/Dockerfile`): the `astrolog` stage became `engines` (base `python:3.12`, which
+  has g++ and make, instead of `python:3.12-slim` with apt), building the Jyotish driver, the Babylonian
+  driver and `sefstars.txt` besides Astrolog; new ENV `MC_JYOTISH_DRV`, `MC_JYOTISH_EPHE`,
+  `MC_BABYLONIAN_DRV`, `MC_BABYLONIAN_EPHE`; `MC_PORT=8750` removed from ENV; installs
+  `requirements-pg.txt`; health check on `MC_PORT`, else `PORT`, else 8750. `Dockerfile.dockerignore` gains
+  `.vercel`, `_site`, `**/screens`; a root `.dockerignore` holds the same list.
+- New: `vercel.json`, `tools/build_site.sh` (GitHub Pages now uses it; the published tree loses
+  `ui/prototype/build_data.py`, otherwise the same files), `tools/local_pg.sh`, `tools/vercel_standin.py`.
+- Tests: new `server/tests/test_hosting.py` (9), `test_pg_hosting.py` (5), `test_vercel_layout.py` (4, two
+  of them on PostgreSQL), `tests/browser/vercel_layout.js`. `UPROFILE_TEST_PG_ALL=1` (new, with
+  `UPROFILE_TEST_PG`) puts every test's stores on PostgreSQL; there the profile suite skips 3 tests about
+  the SQLite file (`sqlite_only`) and the server suite skips `BackupRestore`. Profile tests changed to run on
+  either database: `test_foreign_keys_are_enforced` accepts psycopg's IntegrityError on PostgreSQL,
+  `test_population_index_is_used` uses `EXPLAIN` there, and `CommandLine` reopens its store through the
+  adapter. `test_sync_is_idempotent_and_keeps_ids` syncs with `force=True`; new
+  `test_an_unchanged_registry_is_not_written_again`. `test_storage.EndToEndPostgres` ran for the first time and passed.
+- CI (`.github/workflows/ci.yml`): the PostgreSQL step installs `requirements-pg.txt` and adds
+  `tests.test_pg_hosting`; new steps: every store test on PostgreSQL, the static site, the image served on
+  `PORT=9000`.
+- Documents: new `docs/DEPLOY.md`; `docs/modules/server.md` §2, §8, §11, §12; `docs/LIVE.md` §7;
+  `docs/PRD.md` PRD-TEST-5, PRD-HOST-1, PRD-HOST-2; `docs/design/open-points.md` §6; `implementation_plan.md`
+  phase 3; `TODO.md` §6 (the Docker item closed); `task.md`.
+
 ### 2026-12-13 · the essence change, group 1
 Group 1 of docs/design/essence.md's build plan (Da'at and Hod: consistency, journal, chat intake), on top of 7679554, with T11 of docs/OPEN-ITEMS.md (decided by delegation: the journal entries are Hod's essence). No version number or format name moved: the reading functions stay `VERSION` "1", the snapshot schema_version "2", the export "matrixconformity-export/2", registry/items.json "profile-items/1", the registry version 1. What moved:
 - Combined consistency take (server/examrunner/pipeline.py `store_consistency`), new takes only: stores `consistency.comparisons`, `consistency.divergences` and `consistency.asked_once` (the owner's question Q4 keeps them stored), with its observation and `extra`. No longer stored: `consistency.count`, `consistency.unexplained`, the 9 `consistency.score.*` keys (worked out from the take when the vessel is opened, equal to what was stored), `consistency.severity` and `consistency.compared` (removed: nothing reads them). Up to 13 fewer values per combined take. The session records (role "record") are unchanged and stay out of the snapshot.
