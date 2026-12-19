@@ -200,9 +200,11 @@ observation the engine ran on. Not stored, worked out by `work_out` in modules/j
 `jyotish.lagna`, `moon_sign`, `janma_nakshatra`, `jyotish.positions.KetuMean`, `jyotish.frame.asc_azimuth` and
 `ecliptic_tilt` (from the birth latitude, read through the pointer), and `jyotish.saturn.sade_sati_cycles`. The
 six dated readings (`jyotish.mahadasha`, `antardasha`, `pratyantardasha`, `sade_sati_phase`, `dhaiya`,
-`pratyantardasha_window`) are worked out too, but a new take still stores them: the stored value is the value on
-the engine's own as-of date, and the export lists it; the export's readings block gives the value on the
-export's date. Their registry rows say so (`kept_stored`), until the owner rules. `extra` still keeps the birth
-input beside the pointer: dropping that copy changes the export and waits for the owner. A take without a pointer
-has its frame angles worked out from that copy.
+`pratyantardasha_window`) are worked out too and a new take no longer stores them (X17 of docs/OPEN-ITEMS.md,
+decided by delegation): they come out for the take's own date, equal to what the engine gave, or for a later date
+when the profile is read as of it. The export's values no longer list them for an earlier take or for the take's
+own date; its readings block gives the value on the export's date, and an export read back gives them equal.
+Undo: "chart readings stay in the export". A take that points to the birth observation keeps no copy of the
+birth input in `extra` (`BIRTH_INPUT` in modules/jyotish/jyotish.py: `birth_local`, `birth_utc`, `lat`, `lon`; X18, undo "chart takes
+keep the birth copy"). A take without a pointer keeps the copy, and its frame angles are worked out from it.
 A take stored before this keeps every value it stored, and opens as before.

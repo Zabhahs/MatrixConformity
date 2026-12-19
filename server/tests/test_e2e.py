@@ -129,7 +129,9 @@ class EndToEnd(unittest.TestCase):
         st, ex = c("GET", "/api/me/export")
         self.assertEqual(st, 200)
         self.assertIn("qcae.total", ex["profile"]["modules"]["qcae"]["values"])
-        self.assertIn("jyotish.mahadasha", ex["profile"]["modules"]["jyotish"]["values"])
+        # a chart take stores no dated reading (X17 of docs/OPEN-ITEMS.md): the export's readings block gives it
+        self.assertNotIn("jyotish.mahadasha", ex["profile"]["modules"]["jyotish"]["values"])
+        self.assertIn("jyotish.mahadasha", ex["readings"])
         self.assertEqual(len(ex["exam_sessions"][0]["answers"]), 31)
 
 

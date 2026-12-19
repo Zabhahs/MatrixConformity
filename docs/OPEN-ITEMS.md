@@ -1,9 +1,9 @@
 # Open items: everything that waited for you
 
 This is every point that waited for you, as you asked: "when done package all items i did not respond to in a human-readable and contextual document with updated workflow." (20), and "Ask the questions and auto resolve open points in line with my sensibilities" (21).
-There are 137 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Seven of them (X10 to X16) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
+There are 139 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Nine of them (X10 to X18) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
 27 points are asked below, in 23 questions; the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
-110 are resolved: 15 settled outright by your own words, and 95 resolved in line with them.
+112 are resolved: 15 settled outright by your own words, and 97 resolved in line with them.
 Any resolution is undone by a word from you; each one says how.
 
 - **Still to come: the updated workflow** (the last part). It is added when the changes now being built have landed. It is meant to set out the order of work from there: what is built next, and which steps wait on which of your answers.
@@ -417,6 +417,20 @@ Why it came up: the build of T11 left the entries as an option, and the chat int
 What changes: a later build step makes `--entries` the default. No code changes now.
 For you to know: journal takes stored before this change now open with 3 counts (entries, words, span) instead of 19. The other 16 are no longer read by anything. Nothing stored was changed.
 Undo: say "journal entries stay opt-in".
+
+**X17. Chart readings in the export: may a chart take's worked-out readings leave it?**
+Decided: yes, when they belong to an earlier take or to the take's own date. A new Jyotish or Babylonian take stores no reading its function works out equal from the take's essence, the six dated Jyotish readings (`mahadasha`, `antardasha`, `pratyantardasha`, `sade_sati_phase`, `dhaiya`, `pratyantardasha_window`) included. In the export, an earlier chart take's readings, and a Jyotish take's six dated readings for its own date, no longer appear among its values. They are worked out again, equal, when the export is read back, and the readings block gives the current ones. The Borderline scorer still gets the take's-date values at a finish. Today the Jyotish feeds are recorded only and their values are not stored, so the Borderline record cannot move either way; the call matters once a later group's feed modules (QCAE, RAADS-R) lose their stored readings, and server test `test_the_borderline_scorer_is_given_the_take_dated_readings` fails if the call is removed.
+Why it came up: group 2 of the storage change stopped storing the chart readings. After a birth correction the earlier chart take's readings left the export, and a take's value on its own date differs from the export's block, which gives the value on the export's date. The design's list of allowed differences named neither. The group's builder kept the six dated readings stored so as not to settle it; the verifier and the group 2 fix agent each put it to you.
+Your words: "2) yes do this but make sure the old build is recoverable on other branch for testing" (20), in answer to whether each sphere should store only its answers; and statement 21, which lets open points be resolved in line with that. The precedent is X14.
+What changes: the design's list of allowed differences names it, and the comparison tool's entries cite this point. The six registry marks that kept the dated readings stored come off. A test shows a take stored without them opens to the values the old build stored, on its own date and later, and that an export read back gives them equal. Nothing on screen changes.
+Undo: say "chart readings stay in the export".
+
+**X18. A chart take that points to the birth data: does it keep a copy of them?**
+Decided: no. A Jyotish or Babylonian take that points to the birth observation keeps no copy of the birth input in its side block (Jyotish `birth_local`, `birth_utc`, `lat`, `lon`; Babylonian `birth`). A take without the pointer keeps the copy, and the readings still fall back to it.
+Why it came up: the design says the birth data are Keter's answers and a chart take keeps a pointer to them. Group 2 first kept the copy because the design's list of allowed differences did not name its removal, and X10 does not list it either.
+Your words: "2) yes do this but make sure the old build is recoverable on other branch for testing" (20), as for X17. X10 is not the ground for this point.
+What changes: the design's list of allowed differences names it, and one comparison entry names exactly those fields and cites this point. Nothing on screen changes.
+Undo: say "chart takes keep the birth copy".
 
 ### The polar axes and the explorer
 

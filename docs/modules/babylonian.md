@@ -335,7 +335,10 @@ modules/babylonian/readings.py) and `birth_observation`, a pointer to the `subje
 ran on. Not stored, worked out by `work_out` in modules/babylonian/readings.py when the vessel is opened: `babylonian.sun_sign`,
 `moon_sign`, `moon_sign_uncertain`, `eclipse.kind`, `eclipse.land`, `eclipse.jupiter_present`,
 `calendar.day_uncertain`, `moon.waxing`, `frame.known` and `frame.lat` (the birth latitude, read through the
-pointer; none for a date-only reading). `extra` still keeps the `birth` input beside the pointer: dropping
-that copy changes the export and waits for the owner. `frame.lat` falls back to it when a take has no pointer.
+pointer; none for a date-only reading). A take that points to the birth observation keeps no copy of the
+`birth` input in `extra` (`engine.BIRTH_INPUT`; X18 of docs/OPEN-ITEMS.md, decided by delegation; undo "chart takes
+keep the birth copy"). A take without a pointer keeps the copy, and `frame.lat` falls back to it. In the export an
+earlier take's readings are not listed among its values (X17, undo "chart readings stay in the export"); they are
+worked out again, equal, when the export is read back.
 The familiar's Babylonian unit reads its sign from the gathered `moon_sign` or `sun_sign`. A take stored before
 this keeps every value it stored, and opens as before.

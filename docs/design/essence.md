@@ -377,7 +377,7 @@ Two copies that this raises:
 | Sphere | Essence after the change | Bookkeeping kept | No longer stored |
 | --- | --- | --- | --- |
 | Keter (`subject`) | the six "About you" answers | `subject.birth.offset_source`, `time_check` | nothing; the 6 doubtful birth lookups stay stored as they are, as Keter's givens (T16 of `docs/OPEN-ITEMS.md`, decided by delegation 2026-12-13) |
-| Chokhmah (`jyotish`) | the sky's first readings: 9 body positions (the seven planets, Rahu mean and true) and the ascendant, `frame.ramc`, `mc`, `obliquity`, `saturn.transits`, and the engine's three period lists (C22) | `ayanamsa_deg`; the zone argument the engine ran with when it differs from the stored zone; a **pointer** to the `subject.birth` observation the engine ran on (C3) | 13 readings worked out on Chet (signs, Ketu, running periods, Sade Sati, frame angles); as built with group 2, the six dated readings are also still stored (Build plan, group 2 as built) |
+| Chokhmah (`jyotish`) | the sky's first readings: 9 body positions (the seven planets, Rahu mean and true) and the ascendant, `frame.ramc`, `mc`, `obliquity`, `saturn.transits`, and the engine's three period lists (C22) | `ayanamsa_deg`; the zone argument the engine ran with when it differs from the stored zone; a **pointer** to the `subject.birth` observation the engine ran on (C3) | 13 readings worked out on Chet (signs, Ketu, running periods, Sade Sati, frame angles), the six dated readings among them (X17) |
 | Hod (`babylonian`) | 33 first readings (positions, calendar, visibility, rise and set, eclipses, lunar three), and the omens (X13 of `docs/OPEN-ITEMS.md`, section 1.4) | `input_level`, `ayanamsa_deg`, `reading_utc`, `window`; a pointer to the `subject.birth` observation (C3) | 10 readings worked out on Qof (signs, eclipse picks, waxing, frame) |
 | Binah (`pas`) | up to 146 answers: PASQ 70, PASQB 36 shown and up to 3 pole choices, Wechsler 10 scores (the test form in the take's metadata), pasqc 15, pasqbs 12 with the pole each was worded from; supplements given without a PAS take on an answer set (C23) | provenance; the pole shown with each pasqbs answer | all 37 PAS keys (21 worked out on Yod, `pas.normal_level` among them; 16 removed) |
 | Chesed (`qcae`) | 31 answers and 6 perspective-under-arousal answers (on an answer set when QCAE was not taken in that session) | provenance | 10 worked out on Lamed, 1 removed (`qcae.total`) |
@@ -776,8 +776,8 @@ Da'at's place on it (TC3-2).
 
 *As built (2026-12-13).* The rows keep no station or passage: both are worked out from `tree.json` when the registry
 is loaded. `babylonian.omens` has no row: it is held stored (X13 of `docs/OPEN-ITEMS.md`, section 1.4). A row may
-carry `kept_stored` with a reason: its function makes the reading, but a new take stores it as well. The six dated
-Jyotish readings carry it since group 2 (Build plan, group 2 as built).
+carry `kept_stored` with a reason: its function makes the reading, but a new take stores it as well. No row carries it
+since X17: the six dated Jyotish readings carried it for a while in group 2, and a new take no longer stores them.
 
 A pooled position has several homes and is made at the gather, so it takes a row of its own kind
 (TC3-16), only on the owner's ratification, for example:
@@ -1121,13 +1121,15 @@ Either way, the positions need the answers stored with each sphere first (build 
 - each chart take with its essence (the period lists included) and a pointer to the `subject.birth`
   observation the engine ran on; `birth_subject` returns that observation's id so the chart runs can
   record it; the side block no longer keeps a copy of the birth input (C3); *as built with group 2
-  (2026-12-13):* the copy is still kept, because section 10's list does not name its removal (Build plan, group 2 as
-  built);
+  (2026-12-13):* a chart take that has the pointer keeps no copy of the birth input (X18 of `docs/OPEN-ITEMS.md`,
+  decided by delegation); a take without the pointer keeps the copy and the readings fall back to it (Build plan,
+  group 2 as built);
 - the Jyotish ingest keeps Saturn's transits and the three period lists, and no longer stores the Sade
   Sati cycles or the running periods (`ingest.py` `WINDOW_LISTS`, `split_windows` handle these lists
-  today); *as built with group 2 (2026-12-13):* the Sade Sati cycles are no longer stored, but the six dated
-  readings (the running periods among them) still are, so that the export keeps their value on the take's own
-  date (Build plan, group 2 as built);
+  today); *as built with group 2 (2026-12-13):* the Sade Sati cycles and the six dated readings (the running
+  periods among them) are no longer stored; the export lists a take's own-date values for them no more (X17 of
+  `docs/OPEN-ITEMS.md`, decided by delegation), and they are worked out again, equal, when it is read back (Build
+  plan, group 2 as built);
 - Da'at's session record, without the copy of every answer (TC3-12, C20); the finish, `explain` and the
   follow-up prompts read the profile, not `exam_session.consistency`;
 - a Borderline re-score as key observations (coordinate and feed switches), with the feed takes and
@@ -1210,6 +1212,17 @@ earlier combined consistency take's counts and scores (`consistency.count`, `con
 `consistency.score.*`) no longer appear among that take's values and move nowhere: the `readings` block lists
 the current gather's readings only (section 9). They are worked out again, equal, when the export is read
 back. One entry of `tools/compare/allowed.json`, limited to the export.
+
+**Added to the list (2026-12-19, decided by delegation, X17 and X18 of `docs/OPEN-ITEMS.md`, in line with statement 20,
+item 2, and the precedent of X14).** In the export (X17), the readings of an earlier chart take (Jyotish or
+Babylonian) no longer appear among that take's values and move nowhere, and a Jyotish take's six dated readings
+(`jyotish.mahadasha`, `antardasha`, `pratyantardasha`, `sade_sati_phase`, `dhaiya`, `pratyantardasha_window`) leave
+the take's values for its own date: the `readings` block lists the current gather's readings only (section 9). They
+are worked out again, equal, when the export is read back. One entry per chart module for the earlier takes, with
+each key named, and one for the six dated readings. In the export (X18), a chart take that points to the birth
+observation keeps no copy of the birth input in its side block (`extra`: Jyotish `birth_local`, `birth_utc`, `lat`,
+`lon`; Babylonian `birth`), one entry naming exactly those fields. All four are limited to the export and marked
+"group 2" in `tools/compare/allowed.json`.
 
 **How it is proven.** The old build is `claude/pre-reduction-build`. Each check runs on both builds
 with a fixed clock. On that branch ee50738 is the build before the Babylonian reading moved to Hod;
@@ -1685,34 +1698,32 @@ the export is read back. Section 10's list names it since 2026-12-13 (decided by
 its bookkeeping, and no `passage` key its function gives back equal (`passage.stored_part`, called by the profile
 store's chart ingest; `DROP_REMOVED` gains `jyotish` and `babylonian`, which hold no removed key). The ingest follows
 the take's pointer to the birth observation in the store, so the frame angles and `babylonian.frame.lat` are tested as
-the opening will make them. The side block still keeps the birth input beside the pointer: section 9 plans to drop
-that copy (C3), but it changes the export, and neither section 10's list nor X10's names it, so it waits for the
-owner. `babylonian.frame.lat` is read at each opening from Keter's latitude through the pointer; tree-council-4 lists
-that delivery to Hod as off the paths until decision 4 is applied (TC4-9, as corrected by C4-6), and decision 4 is
-decided by delegation (T9 of `docs/OPEN-ITEMS.md`, to apply: Bet 4 then Ayin 20). Worked out on opening and
-no longer stored: the Jyotish signs, nakshatra, Ketu, frame angles and Sade Sati cycles; the Babylonian signs, eclipse
-picks, calendar day flag, waxing and frame. `babylonian.omens` is held stored (X13). One departure, put to the owner:
-the six dated Jyotish readings (`jyotish.mahadasha`, `antardasha`, `pratyantardasha`, `sade_sati_phase`, `dhaiya`,
-`pratyantardasha_window`) are worked out, equal, but a new take still stores them; their `passages` rows say so
-(`kept_stored`). The export lists a take's stored values, and a dated reading's stored value is its value on the take's
-own date (section 6, C22), while the `readings` block gives its value on the export's date. Not stored, the take's-date
-value would leave the export and move nowhere, which section 10 does not list. In the comparison's `e2e` scenario the
-chart is made on 2026-12-01 and the export is read on 2026-12-13: the take's values hold `jyotish.pratyantardasha`
-"Jupiter" (its value on 2026-12-01), and the `readings` block "Saturn" (its value on 2026-12-13). X14 decided the same kind of difference
-for Da'at's earlier takes; for these the owner decides whether it is allowed too. The Borderline feeds read the store's
-snapshot at a finish until M2 (group 6): `passage.as_scored` gives a feed module whose new takes store no reading its
-readings as its scorer made them, for the take's own date, so the coordinate's record does not move. Today the Jyotish
-feeds read only the dated readings, which are still stored; the step matters once they are not, and for group 3's
-QCAE and RAADS-R feeds. A second point waits for the owner: an earlier chart take's readings leave the export and
-move nowhere. After a birth correction the earlier take is in the export's history with its stored values only, and
-the `readings` block lists the current gather's readings only (section 9); the readings are worked out again, equal,
-when the export is read back. X14 allowed this for Da'at's earlier takes; for the charts section 10 does not list it,
-and one ruling would settle it with the six dated readings. Readers moved: the sky map's rule 51 (the Babylonian
-Moon's waxing) and the familiar's Babylonian unit, which takes its sign from the gathered `babylonian.moon_sign` or
-`sun_sign` (the longitude only when the gather has none). With the group's allowed differences in
-`tools/compare/allowed.json` (marked "group 2") and two new scenarios, `babylonian_place` (date and place, no time)
-and `birth_entered_again` (birth data entered three times), the comparison differs on one output only: that
-scenario's export, on the earlier chart takes' readings.
+the opening will make them. Worked out on opening and no longer stored: the Jyotish signs, nakshatra, Ketu, frame
+angles, Sade Sati cycles and the six dated readings (`jyotish.mahadasha`, `antardasha`, `pratyantardasha`,
+`sade_sati_phase`, `dhaiya`, `pratyantardasha_window`); the Babylonian signs, eclipse picks, calendar day flag,
+waxing and frame. `babylonian.omens` is held stored (X13). A chart take that points to the birth observation keeps no
+copy of the birth input in its side block (the engines' `BIRTH_INPUT`: Jyotish `birth_local`, `birth_utc`, `lat`,
+`lon`; Babylonian `birth`); a take without the pointer keeps the copy, and the readings fall back to it (X18 of
+`docs/OPEN-ITEMS.md`, decided by delegation). `babylonian.frame.lat` is read at each opening from Keter's latitude
+through the pointer; tree-council-4 lists that delivery to Hod as off the paths until decision 4 is applied (TC4-9, as
+corrected by C4-6), and decision 4 is decided by delegation (T9 of `docs/OPEN-ITEMS.md`, to apply: Bet 4 then Ayin
+20). The two departures that waited for the owner are decided by delegation (X17 and X18, in line with statement 20,
+item 2, and the precedent of X14). X17: an earlier chart take's readings, and a Jyotish take's six dated readings for
+its own date, leave the export's values and move nowhere, because the `readings` block lists the current gather's
+readings only (section 9); they are worked out again, equal, when the export is read back. The `passages` rows no
+longer carry `kept_stored`, and the comparison's `e2e` scenario shows the take's own-date value of
+`jyotish.pratyantardasha` ("Jupiter", on 2026-12-01) leaving the export while the `readings` block gives "Saturn" (on
+2026-12-13). The Borderline feeds read the store's snapshot at a finish until M2 (group 6): `passage.as_scored` gives a
+feed module whose new takes store no reading its readings as its scorer made them, for the take's own date. Today the
+Jyotish feeds are recorded only and their values are not stored, so the Borderline record cannot move either way; the
+call matters once a later group's feed modules lose their stored readings. Two tests cover it
+(`GroupTwoStoresTheEssence.test_the_feeds_see_the_running_periods_as_scored` for the function; the server test
+`test_the_borderline_scorer_is_given_the_take_dated_readings`, which fails if the pipeline's call is removed). Readers moved: the sky map's rule
+51 (the Babylonian Moon's waxing) and the familiar's Babylonian unit, which takes its sign from the gathered
+`babylonian.moon_sign` or `sun_sign` (the longitude only when the gather has none). With the group's allowed
+differences in `tools/compare/allowed.json` (marked "group 2"; the entries that cite X17 and X18 are the "removed"
+ones) and two new scenarios, `babylonian_place` (date and place, no time) and `birth_entered_again` (birth data
+entered three times), the comparison passes with no difference outside them.
 
 Borderline comes after groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group
@@ -1731,7 +1742,9 @@ From the resolution's "For the owner" (corrected list):
 2. A position when a sphere's share is shut out by a closed gate (placed, marked, or not placed).
 3. Other people in the weekly sky print (own positions only, other people by a rule you give, or the
    explorer only).
-4. Decision 4, the inputs below Keter (labelled on Bet and a channel of Tiferet, or left off the paths).
+4. Decision 4, the inputs below Keter (labelled on Bet and a channel of Tiferet, or left off the paths). Resolved
+   by delegation on 2026-12-13 (T9 of `docs/OPEN-ITEMS.md`, status "to apply": Bet then Samekh, Ayin and Resh; QCAE and
+   RAADS-R off the paths).
 5. Three readings of your words: (a) the one mixing point at Tiferet; (b) one function per reading, never
    stored; (c) whether the values made where spheres meet stay stored.
 6. The named arrangements: TC3-1, TC3-5, TC3-9, TC3-21, C2, C15 (ratify or refuse each). TC3-5 was refused by

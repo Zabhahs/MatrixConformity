@@ -50,8 +50,7 @@ AXES = os.path.join(MODULES, "profile", "uprofile", "registry", "axes.json")
 # The modules whose group of the Build plan is done ("The groups, in order"): their scorer stores only the essence
 # on a new take (stored_part), and open_take drops their removed keys (registry `held: "removed"`) from every take,
 # old ones included. Group 1 (2026-12-13): consistency, journal and intake. Group 2 (2026-12-13): jyotish and
-# babylonian (they hold no removed key; their new takes store no reading but those whose passages row says
-# kept_stored).
+# babylonian (they hold no removed key; their new takes store no reading their function works out equal).
 DROP_REMOVED = frozenset({"consistency", "journal", "intake", "jyotish", "babylonian"})
 # The take field that records the version of its home module's reading functions it was scored under (TC3-18).
 # A take that records none was scored before versions were recorded: the module's current VERSION is used.

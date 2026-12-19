@@ -355,7 +355,7 @@
     },
     {
       "name": "group 2, X17: an earlier Jyotish take's readings leave its values in the export",
-      "group": "group 2, the chart engines (jyotish, babylonian): added to section 10's list on 2026-12-13, decided by delegation (X17 of docs/OPEN-ITEMS.md, in line with statement 20, item 2, and the precedent of X14). The readings held 'passage' leave an earlier Jyotish take's values and move nowhere in the export, because the readings block lists the current gather's readings only (section 9); they are worked out again, equal, when the export is read back (check 5, scenario birth_entered_again: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X17): the owner's words 'chart readings stay in the export': the readings block also lists earlier takes' readings and each take's own-date values (or the chart ingests store them again), and this entry goes",
+      "group": "group 2, the chart engines (jyotish, babylonian): added to section 10's list on 2026-12-19, decided by delegation (X17 of docs/OPEN-ITEMS.md, in line with statement 20, item 2, and the precedent of X14). The readings held 'passage' leave an earlier Jyotish take's values and move nowhere in the export, because the readings block lists the current gather's readings only (section 9); they are worked out again, equal, when the export is read back (check 5, scenario birth_entered_again: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X17): the owner's words 'chart readings stay in the export': the readings block also lists earlier takes' readings and each take's own-date values (or the chart ingests store them again), and this entry goes",
       "kind": "removed",
       "outputs": "*/export",
       "paths": [
@@ -376,7 +376,7 @@
     },
     {
       "name": "group 2, X17: an earlier Babylonian take's readings leave its values in the export",
-      "group": "group 2, the chart engines (jyotish, babylonian): added to section 10's list on 2026-12-13, decided by delegation (X17 of docs/OPEN-ITEMS.md, in line with statement 20, item 2, and the precedent of X14). The readings held 'passage' leave an earlier Babylonian take's values and move nowhere in the export, as for Jyotish; babylonian.omens is held stored (X13) and stays. Each key is named. Undo (X17): the owner's words 'chart readings stay in the export': the readings block also lists earlier takes' readings and each take's own-date values (or the chart ingests store them again), and this entry goes",
+      "group": "group 2, the chart engines (jyotish, babylonian): added to section 10's list on 2026-12-19, decided by delegation (X17 of docs/OPEN-ITEMS.md, in line with statement 20, item 2, and the precedent of X14). The readings held 'passage' leave an earlier Babylonian take's values and move nowhere in the export, as for Jyotish; babylonian.omens is held stored (X13) and stays. Each key is named. Undo (X17): the owner's words 'chart readings stay in the export': the readings block also lists earlier takes' readings and each take's own-date values (or the chart ingests store them again), and this entry goes",
       "kind": "removed",
       "outputs": "*/export",
       "paths": [
@@ -394,7 +394,7 @@
     },
     {
       "name": "group 2, X17: a Jyotish take's dated readings for its own date leave the export",
-      "group": "group 2, the chart engines (jyotish, babylonian): added to section 10's list on 2026-12-13, decided by delegation (X17 of docs/OPEN-ITEMS.md, in line with statement 20, item 2, and the precedent of X14). A new Jyotish take no longer stores the six dated readings (essence.md section 6, C22); their value on the take's own date leaves the take's values, and the readings block gives their value on the export's date. Where the two are equal the entry 'the Jyotish readings move' above sets the path aside as a move; this entry sets aside the rest. They are worked out again, equal, for the take's own date when the export is read back. Undo (X17): the owner's words 'chart readings stay in the export': the readings block also lists earlier takes' readings and each take's own-date values (or the chart ingests store them again), and this entry goes",
+      "group": "group 2, the chart engines (jyotish, babylonian): added to section 10's list on 2026-12-19, decided by delegation (X17 of docs/OPEN-ITEMS.md, in line with statement 20, item 2, and the precedent of X14). A new Jyotish take no longer stores the six dated readings (essence.md section 6, C22); their value on the take's own date leaves the take's values, and the readings block gives their value on the export's date. Where the two are equal the entry 'the Jyotish readings move' above sets the path aside as a move; this entry sets aside the rest. They are worked out again, equal, for the take's own date when the export is read back. Undo (X17): the owner's words 'chart readings stay in the export': the readings block also lists earlier takes' readings and each take's own-date values (or the chart ingests store them again), and this entry goes",
       "kind": "removed",
       "outputs": "*/export",
       "paths": [
@@ -408,7 +408,7 @@
     },
     {
       "name": "group 2, X18: a chart take that points to the birth observation keeps no copy of the birth input",
-      "group": "group 2, the chart engines (jyotish, babylonian): essence.md section 9 (C3), added to section 10's list on 2026-12-13, decided by delegation (X18 of docs/OPEN-ITEMS.md, in line with statement 20, item 2): the birth data are Keter's answers and the chart take keeps the pointer (the 0a entry 'the chart takes' pointer to the birth observation'). The fields are the engines' BIRTH_INPUT (modules/jyotish/jyotish.py, modules/babylonian/engine.py). A take without the pointer keeps the copy. Undo (X18): the owner's words 'chart takes keep the birth copy': the chart ingests keep BIRTH_INPUT in extra again, and this entry goes",
+      "group": "group 2, the chart engines (jyotish, babylonian): essence.md section 9 (C3), added to section 10's list on 2026-12-19, decided by delegation (X18 of docs/OPEN-ITEMS.md, in line with statement 20, item 2): the birth data are Keter's answers and the chart take keeps the pointer (the 0a entry 'the chart takes' pointer to the birth observation'). The fields are the engines' BIRTH_INPUT (modules/jyotish/jyotish.py, modules/babylonian/engine.py). A take without the pointer keeps the copy. Undo (X18): the owner's words 'chart takes keep the birth copy': the chart ingests keep BIRTH_INPUT in extra again, and this entry goes",
       "kind": "removed",
       "outputs": "*/export",
       "paths": [

@@ -86,15 +86,14 @@ Every dimension the system measures is one row of the registry, 280 in all (the 
   `journal`, `intake`) and group 2 (`jyotish`, `babylonian`): a new take of these stores none of them, and the
   opening drops their `removed` keys from older takes too (the two chart engines have none). Exception: a
   `passages` row marked `kept_stored` is a reading its function makes but a new take still stores, for the
-  reason the row gives (the six dated Jyotish readings: their stored value is their value on the take's own
-  date, which the export lists). The later groups' scorers still store theirs. For a chart take stored with a
+  reason the row gives (no row carries it since X17: the six dated Jyotish readings no longer are stored, so the
+  export no longer lists their value on the take's own date). The later groups' scorers still store theirs. For a chart take stored with a
   pointer to the birth observation (`birth_observation`), the ingest follows the pointer in the store to check
   that the readings made from the birth latitude come back equal before it leaves them out. The take's side
-  block still keeps the birth input beside the pointer (dropping that copy changes the export and waits for the
-  owner).
+  block keeps no copy of the birth input when it has the pointer (X18); a take without the pointer keeps it.
 
 The registry also holds a list `passages`: one row per `passage` key, with its home, what it is made from,
-its function (`<module>.readings.work_out`) and that function's version. A row may also carry `not_made` (the function does not make the reading yet; none since X13) or `kept_stored` (see above). Each row's station and channel are
+its function (`<module>.readings.work_out`) and that function's version. A row may also carry `not_made` (the function does not make the reading yet; none since X13) or `kept_stored` (see above; none since X17). Each row's station and channel are
 worked out from `modules/structure/tree.json` when the registry is loaded (`registry.passage_of`); the rows
 keep no copy, and no axis keeps a copy of its module's station. So moving a module to another station changes
 `tree.json`; then `python -m exams build` (from `modules/`) makes `registry/items.json` again, because its

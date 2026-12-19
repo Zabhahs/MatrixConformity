@@ -29,8 +29,6 @@ AXES = _load("axes.json")
 HELD = {a["key"]: a["held"] for a in AXES["axes"]}
 # readings whose passages row says the function does not make them yet: the scorer keeps storing them
 NOT_MADE = {r["key"] for r in AXES["passages"] if r.get("not_made")}
-# readings the function makes whose passages row says a new take stores them as well (the six dated Jyotish readings)
-KEPT_STORED = {r["key"] for r in AXES["passages"] if r.get("kept_stored")}
 ITEMS = {(r["exam"], r["item"]): r for r in _load("items.json")["rows"] if r["kind"] in ("item", "observer")}
 # Answers each PAS take of a session is scored from (pipeline.score_pas: the PASQ take first, then the Wechsler
 # take, which the supplements are folded into).
@@ -168,7 +166,7 @@ class AppCase(unittest.TestCase):
                 # a module whose group is done stores no reading on a new take (Build plan group 1): the reading
                 # is then checked against the scorer's own computation, made again here from what it was made from
                 self.assertFalse([k for k in stored if HELD.get(k) in ("passage", "removed")
-                                  and k not in NOT_MADE | KEPT_STORED], module)
+                                  and k not in NOT_MADE], module)
                 stored = self.scorer_values(module)
             got = self.check(module, ess, stored, ex["profile_loose"]["as_of"])
             checked.append((module, len(got)))
@@ -464,8 +462,12 @@ class EssenceIsEnough(SequenceCase):
         self.assertEqual(passage.resolve_pointer(ex["profile_loose"], age), subj["values"]["subject.birth.date"])
         self.assertEqual(len([k for k in ex["profile_loose"]["modules"]["raadsr"]["answers"]["RAADS-R"]
                               if k.isdigit()]), 80)
+        # The count is the readings still stored by the modules whose group is not done (this run: PAS 18, QCAE 10,
+        # RAADS-R 6, SOI-R 8, Anima / Animus 32, AACS 1, Borderline 24 = 99). It was above 100 while a new Jyotish take
+        # still stored its six dated readings; X17 stopped that, so the count must still reach 99 (more than 98) and the
+        # number falls with each later group.
         self.assertGreater(self.assert_enough(expect=("qcae", "raadsr", "soir", "aacs", "pas", "anima_animus",
-                                                      "borderline", "consistency", "jyotish")), 100)
+                                                      "borderline", "consistency", "jyotish")), 98)
 
     def test_partial_and_other_answers(self):
         self.session(ALL, birth=True, day=2, skip=lambda q, n: n % 5 == 2)
@@ -672,10 +674,10 @@ class BirthPointerAndExport(AppCase):
 
     def test_chart_takes_store_the_essence(self):
         """Group 2 of the Build plan: a new chart take stores the sky's first readings and its bookkeeping, no reading
-        worked out on opening (registry held "passage") except the six dated Jyotish readings its passages rows mark
-        kept_stored. Its side block still keeps the birth input beside the pointer (dropping that copy changes the
-        export, which waits for a ruling). Opened, it gives back every reading the engine made, equal; the export's
-        readings block lists the others as worked out."""
+        worked out on opening (registry held "passage"), the six dated Jyotish readings included (X17 of
+        docs/OPEN-ITEMS.md). It points to the birth observation, so its side block keeps no copy of the birth input
+        (X18). Opened, it gives back every reading the engine made, equal; the export's readings block lists them as
+        worked out."""
         from jyotish.jyotish import BIRTH_INPUT as JY_BIRTH
         from babylonian.engine import BIRTH_INPUT as BAB_BIRTH
         ex = self.run_battery(pick, exams=["qcae"])
@@ -684,18 +686,39 @@ class BirthPointerAndExport(AppCase):
         for m, birth_fields in (("jyotish", JY_BIRTH), ("babylonian", BAB_BIRTH)):
             b = mods[m]
             self.assertEqual(b["observation"]["readings_version"], "1", m)
-            self.assertFalse([k for k in b["values"] if HELD.get(k) in ("passage", "removed") and k not in KEPT_STORED], m)
-            self.assertEqual({k for k in b["values"] if k in KEPT_STORED}, KEPT_STORED if m == "jyotish" else set(), m)
+            self.assertTrue(b["observation"]["birth_observation"], m)
+            self.assertFalse([k for k in b["values"] if HELD.get(k) in ("passage", "removed")], m)
             self.assertTrue(birth_fields, m)
-            self.assertEqual([k for k in birth_fields if k not in (b.get("extra") or {})], [], m)
+            self.assertEqual([k for k in birth_fields if k in (b.get("extra") or {})], [], m)
             made = {k: v for k, v in self.engine_values[m].items() if HELD.get(k) == "passage"}
             self.assertTrue(made, m)
             opened = view["blocks"][m]["values"]
             self.assertEqual({k: opened.get(k) for k in made}, made, m)
             for k, v in made.items():
-                self.assertEqual((ex["readings"][k]["value"], ex["readings"][k]["worked_out"]), (v, k not in KEPT_STORED),
-                                 k)
+                self.assertEqual((ex["readings"][k]["value"], ex["readings"][k]["worked_out"]), (v, True), k)
         self.assertIn("babylonian.omens", mods["babylonian"]["values"])  # held stored (X13 of docs/OPEN-ITEMS.md)
+        from jyotish.readings import DATED
+        self.assertEqual({k for k in DATED if k in self.engine_values["jyotish"]}, set(DATED))
+        self.assertFalse(set(DATED) & set(mods["jyotish"]["values"]))
+
+    def test_the_borderline_scorer_is_given_the_take_dated_readings(self):
+        """X17: a Jyotish take stores none of its six dated readings, and the Borderline scorer at a finish is still
+        given them for the take's date (pipeline calls passage.as_scored before score_borderline). Fails when that
+        call is removed."""
+        from examrunner import pipeline as P
+        from jyotish.readings import DATED
+        seen = []
+        real = P.score_borderline
+
+        def spy(ans, snap, at, earlier=None):
+            seen.append(copy.deepcopy(snap))
+            return real(ans, snap, at, earlier)
+        with mock.patch.object(P, "score_borderline", spy):
+            ex = self.run_battery(pick, exams=["qcae", "borderline_pas"])
+        self.assertFalse(set(DATED) & set(ex["profile"]["modules"]["jyotish"]["values"]))
+        self.assertTrue(seen)
+        got = seen[-1]["modules"]["jyotish"]["values"]
+        self.assertEqual({k: got.get(k) for k in DATED}, {k: self.engine_values["jyotish"][k] for k in DATED})
 
     def test_export_format_2(self):
         self.run_battery(pick, exams=["qcae"])

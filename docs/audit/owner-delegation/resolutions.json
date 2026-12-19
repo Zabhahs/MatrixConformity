@@ -2351,6 +2351,50 @@
  "notes": "For the owner to know: journal takes stored before this change now open with 3 counts (entries, words, span) instead of 19; the other 16 are no longer read by anything; nothing stored was changed."
 },
 {
+ "id": "X17",
+ "merged": [
+  "essence change group 2: chart readings leave the export (an earlier chart take's readings; the six dated Jyotish readings for the take's own date)"
+ ],
+ "area": "The tree and the data",
+ "question": "May a chart take's worked-out readings leave the export when they belong to an earlier take or to the take's own date, as X14 allowed for Da'at's earlier takes? Or do they stay in the export, by listing earlier takes' readings or by storing them again?",
+ "class": "B",
+ "resolution": "Yes. New chart takes store no reading their function works out equal from the take's essence, the six dated Jyotish readings (jyotish.mahadasha, antardasha, pratyantardasha, sade_sati_phase, dhaiya, pratyantardasha_window) included. In the export an earlier chart take's readings, and a Jyotish take's six dated readings for its own date, leave its values; they are worked out again, equal, when the export is read back. passage.as_scored still gives the Borderline scorer the take's-date values at a finish. Today the Jyotish feeds are recorded only and their values are not stored, so the Borderline record cannot move either way; the call matters once a later group's feed modules lose their stored readings, and a server test fails if the call is removed.",
+ "reasoning": "Statement 20, item 2, says each sphere stores only its answers, with sums worked out where they are read; statement 21 lets the point be resolved in line with it; X14 decided the same kind of difference for Da'at's earlier takes. One ruling settles both the earlier takes' readings and the six dated ones. The strongest case against: the export no longer shows a chart take's own-date values, and a reader of the export alone sees them only after reading it back.",
+ "basis": "Statement 20, item 2: “2) yes do this but make sure the old build is recoverable on other branch for testing”; statement 21; X14 of docs/OPEN-ITEMS.md",
+ "to_apply": [
+  "tools/compare/allowed.json: one 'removed' entry per chart module for its passage readings under history/*/values (each key named), and one for the Jyotish take's-date values (done 2026-12-13).",
+  "modules/profile/uprofile/registry/axes.json: the six kept_stored marks come off the dated Jyotish readings (done 2026-12-13).",
+  "docs/design/essence.md section 10: the list names it (done 2026-12-19)."
+ ],
+ "undo": "Say 'chart readings stay in the export'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Raised by the group 2 verifier and the group 2 fix agent as OWNER POINT A."
+},
+{
+ "id": "X18",
+ "merged": [
+  "essence change group 2: the birth input copied into a chart take's side block beside its pointer"
+ ],
+ "area": "The tree and the data",
+ "question": "A chart take that points to the birth observation still keeps a copy of the birth input in its side block. Does it keep the copy, or only the pointer?",
+ "class": "B",
+ "resolution": "Only the pointer. A chart take that points to the birth observation keeps no copy of the birth input in its side block (Jyotish birth_local, birth_utc, lat, lon; Babylonian birth). A take without the pointer keeps the copy, and the fallback reader stays.",
+ "reasoning": "The birth data are Keter's answers (essence.md section 9, C3) and the chart take keeps the pointer, so a second copy is the kind of duplicate the storage change removes. The take without a pointer has nothing else to read, so it keeps its copy. The strongest case against: the side block no longer shows the input the engine ran on without following the pointer.",
+ "basis": "Statement 20, item 2: “2) yes do this but make sure the old build is recoverable on other branch for testing”; statement 21. Not X10, which does not list the copy.",
+ "to_apply": [
+  "modules/profile/uprofile/ingest.py: both chart ingests filter the engines' BIRTH_INPUT out of extra when the take has a pointer (done 2026-12-13).",
+  "tools/compare/allowed.json: one 'removed' entry for exactly those fields (done 2026-12-13).",
+  "docs/design/essence.md section 10: the list names it, and the note that rested it on X10 is corrected (done 2026-12-19)."
+ ],
+ "undo": "Say 'chart takes keep the birth copy'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Raised by the group 2 verifier and the group 2 fix agent as OWNER POINT B."
+},
+{
  "id": "P-49",
  "merged": [
   "P-49 (the explorer's bundled sample size)"
