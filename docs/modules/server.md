@@ -60,7 +60,7 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 | `MC_SERVE_UI` | on | serve `ui/prototype` and the renderer from this origin (§11) |
 | `MC_OWNER_PASS_HASH` | unset | enables owner access (§3.1): the value `python -m examrunner owner-hash` prints |
 | `MC_OWNER_RATE`, `MC_OWNER_RATE_WINDOW` | `5`, `900` | owner access attempts allowed per client address per window (seconds); four times that overall |
-| `MC_TRUST_PROXY` | off | `1`: take the client address from `X-Forwarded-For`, its first entry (behind a reverse proxy; Vercel sets that entry to the visitor's address). Used only by the owner access rate limit |
+| `MC_TRUST_PROXY` | off | `1`: take the client address from `X-Forwarded-For`, its first entry (behind a reverse proxy; whether Vercel puts the visitor's address there for an outside origin was not confirmed, and a caller of the container's own address can set the entry itself). Used only by the owner access rate limit |
 | `MC_LOG_LEVEL`, `MC_LOG_FILE`, `MC_LOG_DEBUG` | `INFO` for `serve`, `stderr`, off | structured logs (docs/modules/logging.md) |
 | `MC_CORS_ORIGINS` | none | comma-separated origins allowed to call the API from a browser (`*` for any) |
 | `MC_SESSION_DAYS` | 30 | sign-in session lifetime |
@@ -662,7 +662,7 @@ PostgreSQL tests pass (`test_storage.EndToEndPostgres`, `test_pg_hosting`, the p
 PostgreSQL (`UPROFILE_TEST_PG_ALL=1`; tests about the SQLite file itself are skipped there). The URL is
 passed to libpq as it is, so its parameters go in the query string. For Supabase use the session pooler
 (IPv4 on every plan, port 5432, user `postgres.<project-ref>`):
-`postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require&keepalives=1&keepalives_idle=30`.
+`postgresql://postgres.<ref>:<password>@aws-<...>.pooler.supabase.com:5432/postgres?sslmode=require&keepalives=1&keepalives_idle=30`.
 `sslmode=require` was tried against a server that admits the user only over TLS. A connection the
 database ends (a pooler or database restart) is reopened on the next statement when no transaction was
 open; a transaction that loses its connection fails and the connection refuses statements until

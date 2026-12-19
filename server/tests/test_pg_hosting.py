@@ -107,6 +107,16 @@ class Reconnect(unittest.TestCase):
         conn.commit()
         self.assertEqual([r[0] for r in conn.execute("SELECT v FROM t")], ["c"])
 
+    def test_a_failed_read_does_not_stick_the_runner_connection(self):
+        """DB.q rolls back when a statement fails, as DB.x does: on PostgreSQL the next statement would
+        otherwise fail with InFailedSqlTransaction until the process restarted."""
+        from examrunner.db import DB
+        db = DB(self.url)
+        self.addCleanup(db.close)
+        with self.assertRaises(Exception):
+            db.q("SELECT * FROM no_such_table")
+        self.assertEqual(db.one("SELECT 1 + 1")[0], 2)
+
     def test_no_server_side_prepared_statements(self):
         """Safe on a transaction pooler: a statement run many times is never prepared on the server."""
         conn = adapter.connect(self.url)

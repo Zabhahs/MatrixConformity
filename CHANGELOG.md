@@ -214,6 +214,12 @@ Pull requests #3 (90858e6, a Borderline wording change in docs/modules/borderlin
 
 Pull request #8 (draft). Fourteen commits, 5ccca03 to 9aea7ce, all on 2026-12-12. Only three changed a versioned thing.
 
+### 2026-12-19 · the hosting step, second round (branch hosting-step)
+
+- Fixed: `examrunner/db.py` `DB.q` rolls back when a statement fails. On PostgreSQL a failed read left the runner store's one connection in an aborted transaction, and every later request failed until the process restarted (the fault was there before the hosting step).
+- Fixed: `uprofile.registry.sync` skipped the pivot-view check when the registry was unchanged; the check (its own hash) now runs on every open. `registry.SYNC_VERSION` joins the hash of what was synced, so a change to the sync's own code forces one full sync.
+- `docs/DEPLOY.md`: step 4 exports with `MC_DATA_DIR=data` (without it the export read an empty store and moved nothing); step 6 says a wrong connection string stops the server at start instead of showing in `/healthz`; the pooler host is written as a copy-from-the-dashboard form; notes added on pausing with no health checks on Cloud Run, the data folder being memory on Cloud Run, unlimited guest accounts, the Data API exposure, and the per-address owner sign-in count. `docs/modules/server.md` no longer states what Vercel does with `X-Forwarded-For`.
+
 ### 2026-12-13 · the hosting step (branch hosting-step)
 The proof of concept made ready for Vercel, a container host and Supabase (`docs/DEPLOY.md`), on top of
 1a444c1. No version number, migration or format name moved: the runner store stays at 5 migrations, the

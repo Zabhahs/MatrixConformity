@@ -179,6 +179,28 @@ class RegistryStore(StoreCase):
         self.assertNotEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (key,)).fetchone()[0], "changed by hand")
         self.assertTrue(self.conn.execute("SELECT value FROM store_meta WHERE key = 'registry'").fetchone()[0])
 
+    def test_an_unchanged_registry_still_rebuilds_a_missing_view(self):
+        """The skip covers the registry rows only: the pivot views keep their own hash and are checked on every open."""
+        from uprofile import views
+        names = [n for n in (self.conn.views() if hasattr(self.conn, "views") else
+                             [r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type = 'view'")])
+                 if n.startswith(views.PREFIX)]
+        self.assertTrue(names)
+        self.conn.execute("DROP VIEW %s" % names[0])
+        self.conn.commit()
+        registry.sync(self.conn)  # registry unchanged: no row is written, the view is back
+        again = (self.conn.views() if hasattr(self.conn, "views") else
+                 [r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type = 'view'")])
+        self.assertIn(names[0], again)
+
+    def test_a_new_sync_version_syncs_once_more(self):
+        key = next(iter(self.reg.by_key))
+        self.conn.execute("UPDATE axis SET unit = 'changed by hand' WHERE key = ?", (key,))
+        self.conn.commit()
+        with mock.patch.object(registry, "SYNC_VERSION", registry.SYNC_VERSION + 1):
+            registry.sync(self.conn)
+        self.assertNotEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (key,)).fetchone()[0], "changed by hand")
+
     def test_level_reorder_refused(self):
         data = json.loads(json.dumps(DATA))
         a = next(x for x in data["axes"] if x["key"] == "pas.ei.primitive")

@@ -109,8 +109,10 @@ Which plan your organisation is on was not checked.
 On the project's dashboard, press **Connect** and choose **Session pooler**. It looks like this:
 
 ```
-postgresql://postgres.<project-ref>:[YOUR-PASSWORD]@aws-0-<region>.pooler.supabase.com:5432/postgres
+postgresql://postgres.<project-ref>:[YOUR-PASSWORD]@aws-<...>.pooler.supabase.com:5432/postgres
 ```
+
+(Copy the whole string from the dashboard: the exact host name is Supabase's to choose.)
 
 Put your database password in place of `[YOUR-PASSWORD]`. If the password has characters such as `@`,
 `:`, `/`, `?` or `#`, write them in their `%` form (`@` is `%40`), or generate a password without them.
@@ -145,14 +147,20 @@ In the Codespace terminal:
 
 ```sh
 cd server
-python -m examrunner export-bundle -o /tmp/mc-bundle
+MC_DATA_DIR=data python -m examrunner export-bundle -o /tmp/mc-bundle
 pip install -r requirements-pg.txt
 read -rs MC_URL   # paste the connection string from step 3, then press Enter (it is not shown)
 MC_DB="$MC_URL" MC_PROFILE_DB="$MC_URL" python -m examrunner import-bundle /tmp/mc-bundle
 ```
 
+The `MC_DATA_DIR=data` part matters: the Codespace's stores are in `server/data`, and a terminal you opened
+yourself does not have that setting (only the script that starts the app does). Without it the export looks
+in the current folder, creates two empty stores there, and exports nothing of yours.
+
 **Costs.** Nothing beyond the database's own allowance.
-**You will see.** `runner: <n> rows` and `profile: <n> rows`.
+**You will see.** `runner: <n> rows` and `profile: <n> rows` from the export, and the same again from the
+import. If the export says `runner: 0 rows`, it found no accounts: it was not reading `server/data`, so do not
+import it. (Checked here against a scratch data folder: `runner: 0 rows` without `MC_DATA_DIR`, `runner: 3 rows` with it.)
 **Undo.** Delete and re-create the Supabase project (step 2), or leave it: the Codespace keeps its copy.
 
 ### 5. Create the container service
@@ -203,9 +211,15 @@ Build) and of storing the image was not priced here.
 Open `https://<service address>/healthz` in a browser.
 
 **Costs.** Nothing.
-**You will see.** `{"ok": true, "db": "ok", "profile_db": "ok"}`. If a part says something else (for example
-`OperationalError`), the server cannot reach the database: check the connection string in step 5. The
-service's logs show the details.
+**You will see.** `{"ok": true, "db": "ok", "profile_db": "ok"}`.
+
+If the service never starts, or Cloud Run refuses the new revision because the container did not listen on
+its port, the usual cause is the database connection string: the server connects to the database before it
+starts listening, and stops with the error if it cannot (a wrong password, a wrong host, a paused project).
+Read the service's logs for the `OperationalError` line, and check the string in step 5 against step 3.
+(Checked here: a wrong address makes the process exit within seconds with `psycopg.OperationalError:
+connection failed`.) `/healthz` answers 503 with an error name only when the database goes away *after* the
+server has started.
 **Undo.** Nothing to undo.
 
 ### 7. Import the repository into Vercel
@@ -280,9 +294,19 @@ are set up, their consoles need the new callback addresses too
   deploy a new revision by hand.
 - **Logs.** The server writes one JSON line per request to its standard error output; the container host
   shows them.
-- **A paused database.** On Supabase's Free plan a project with little activity for 7 days is paused. The
-  app then answers errors and `/healthz` answers 503. Restore the project from the Supabase dashboard.
-  Whether the health checks alone count as activity is not known.
+- **A paused database.** On Supabase's Free plan a project with little activity for 7 days is paused
+  (Supabase says a few requests to the database each day over the week is typically enough to stop it). The
+  running app then answers errors and `/healthz` answers 503; a restart while it is paused does not start
+  (step 6). Restore the project from the Supabase dashboard. Cloud Run does not run the image's
+  `HEALTHCHECK`, so nothing queries the database by itself: use of the app a few times a day, or a daily
+  visit to `/healthz` from any outside monitor, counts as activity. Whether Supabase counts a `/healthz`
+  query was not checked. Pro never pauses.
+- **The data folder is memory on Cloud Run.** The image keeps its data folder (`/data`) on the instance's own
+  disk, and on Cloud Run that disk is held in the instance's memory. The server saves one chart-sphere file
+  per birth there (a few hundred KiB each) and never deletes them, so many births on one running instance
+  add up against the 512 MiB. They are lost when the instance restarts, which is harmless (they are made
+  again). If many guests are expected, raise the memory (step 5) or restart now and then; bounding the
+  cache is a code change that has not been made. The 50 MiB figure below is one browser, not many guests.
 - **The database dropped the connection.** The server reconnects by itself on the next request (tested
   here: see below). A request that was in the middle of writing when the connection dropped fails once
   and can be repeated.
@@ -300,7 +324,7 @@ are set up, their consoles need the new callback addresses too
 | `MC_PROFILE_DB` | container host (secret) | the same string | the profile store |
 | `MC_OWNER_PASS_HASH` | container host | the `owner-hash` line (step 1) | without it (and with the development login off), the server makes a one-time passphrase at start, prints it once in its log and keeps the hash in its data folder; on a host without a lasting disk that folder is lost at each restart, so there is a new passphrase each time |
 | `MC_PUBLIC_URL` | container host | `https://<project>.vercel.app` or your domain | step 10 |
-| `MC_TRUST_PROXY` | container host | `1` | the owner sign-in attempt counter counts per visitor address, read from `X-Forwarded-For` |
+| `MC_TRUST_PROXY` | container host | `1` | the owner sign-in attempt counter counts per visitor address, read from the first entry of `X-Forwarded-For`. Anyone who calls the container's own address directly can set that entry, so the per-address count then protects nothing; the overall cap still holds |
 | `MC_GUEST_LOGIN` | container host | `1` or unset | your choice; off by default |
 | `PORT` | the container host sets it | (automatic) | the server listens on `MC_PORT`, else `PORT`, else 8750 |
 | `MC_HOST`, `MC_DATA_DIR`, `MC_GEONAMES_DB`, `MC_GEONAMES_BUILD`, `MC_LOG_LEVEL`, `MC_ASTROLOG`, `MC_ASTROLOG_EPHE`, `MC_JYOTISH_DRV`, `MC_JYOTISH_EPHE`, `MC_BABYLONIAN_DRV`, `MC_BABYLONIAN_EPHE` | the image sets them (`server/Dockerfile`) | leave them | listen on all addresses, the place list and the three chart engines built into the image |
@@ -318,13 +342,13 @@ Each with the recommendation first, and what holds until you decide.
 | **Container host** | Google Cloud Run, request-based billing, 1 CPU, 512 MiB, minimum 1 and maximum 1 instance: about $9.86 a month, warm. It is the only host priced here from its own page. Minimum 0 costs about $0 if a slow first request after a quiet spell is acceptable (that start-up time was not measured). Fly.io, Render and Railway stay candidates once their prices are read. | Nothing is hosted; the Codespace remains the live edition. |
 | **Region** | One region for the container and the database, the one nearest you, for example Cloud Run `us-east4` with Supabase AWS `us-east-1`. This matters more than usual here: the server opens a new database connection for most requests to the profile store (measured below), so the distance to the database is paid several times per request. The page itself is served from Vercel's network everywhere. | Nothing holds. |
 | **Your own domain** | Start on `<project>.vercel.app`; add a domain later (step 11). | The vercel.app address. |
-| **Guest sign-in in public** | On (`MC_GUEST_LOGIN=1`) if others should see the proof of concept from a link; off if only you will use it. | Off: the server's default; the image does not set it. |
+| **Guest sign-in in public** | On (`MC_GUEST_LOGIN=1`) if others should see the proof of concept from a link; off if only you will use it. With it on, each call to the guest sign-in creates a new account and profile, and nothing limits how many calls: a script could fill the 500 MB free database. Turn it off again when the link is no longer shared. | Off: the server's default; the image does not set it. |
 | **Owner passphrase** | A new one for the hosted app (step 1). | Whatever the host has. With none set, the server makes a one-time passphrase at each start and prints it once in its log. |
-| **Supabase Data API** | Off (step 2). | Whatever the project was created with. |
+| **Supabase Data API** | Off (step 2). Required in practice, not a nicety: the server creates all its tables (accounts, sign-in records, birth data, answers, profiles) in the `public` schema without row-level security, so with the Data API on they are readable and writable through the project's public (publishable) key. With it off, Supabase's security advisor will warn that the tables lack row-level security; that warning is expected. After step 2, you can check it: the project's `https://<ref>.supabase.co/rest/v1/` address should refuse requests. | Whatever the project was created with, which may be on. |
 | **Supabase plan** | Free for the proof of concept, accepting a pause after 7 quiet days (restorable from the dashboard). Pro is $25 a month plus compute, with Micro covered by the $10 credit, and never pauses. | Your organisation's current plan (not checked). |
 | **Preview deployments** | Let them share the production server and database. | That is what happens. |
 | **Everything on Vercel later** (its container runtime) | Not for this step. Try it in a preview once the two in-memory parts (the finish guard and the attempt counter) live in the database. | The external container host. |
-| **Direct access to the container's address** | Leave it open for the proof of concept. A secret header that Vercel adds and the server checks is possible later. | Open. |
+| **Direct access to the container's address** | Leave it open for the proof of concept. A secret header that Vercel adds and the server checks is possible later, and is the stronger answer once the link goes beyond you: it would make the owner sign-in attempt counter's address trustworthy and keep strangers from calling the container directly. Not built. | Open. |
 | **One address, or a separate API address** | One address through the Vercel rewrite (built). A separate `api.<domain>` with `MC_CORS_ORIGINS` and a `window.MC_API_BASE` setting stays possible; the server already answers the browser's cross-site checks. | One address. |
 
 ## Container hosts compared
@@ -350,9 +374,9 @@ Checked here, on 2026-12-13, with the commands named (none of it on Vercel, Supa
   The PostgreSQL tests that had always been skipped pass: the whole HTTP flow with both stores on
   PostgreSQL (`EndToEndPostgres.test_flow`) and the profile store's PostgreSQL tests. Then the whole server
   suite and the whole profile suite were run with every test's stores on PostgreSQL
-  (`UPROFILE_TEST_PG_ALL=1`): server suite 203 tests, OK (3 skipped: the SQLite backup test and 2 that
-  need a locally built Astrolog); profile suite 91 tests, OK (3 skipped, about the SQLite file itself).
-  On SQLite: 203 OK (9 skipped: 7 that need PostgreSQL, the same 2) and 91 OK (2 skipped, PostgreSQL only).
+  (`UPROFILE_TEST_PG_ALL=1`): server suite 204 tests, OK (3 skipped: the SQLite backup test and 2 that
+  need a locally built Astrolog); profile suite 93 tests, OK (3 skipped, about the SQLite file itself).
+  On SQLite: 204 OK (10 skipped: 8 that need PostgreSQL, the same 2) and 93 OK (2 skipped, PostgreSQL only).
 - **Encrypted connections.** The local server was given a certificate, with a database user that may
   connect only encrypted. The app ran on a URL with `sslmode=require`; the database reported both stores'
   connections encrypted (`tests.test_pg_hosting`).
@@ -378,6 +402,18 @@ Checked here, on 2026-12-13, with the commands named (none of it on Vercel, Supa
   of its own. Run with `PORT=9000` and both stores on the local PostgreSQL over `sslmode=require`, it
   listened on 9000, Docker's health check reported healthy, and the same browser run through the stand-in
   passed against it, computing a real Jyotish chart, a real Babylonian reading and the chart sphere.
+
+Checked in the second round (2026-12-19), after two reviews of the step:
+
+- Step 4: the export was run from a scratch folder with and without `MC_DATA_DIR`: `runner: 0 rows`
+  without, `runner: 3 rows` with. The guide now carries the setting.
+- Step 6: the server was started with a wrong database address: the process exited at start with
+  `psycopg.OperationalError: connection failed`, so it never answers `/healthz`. The guide now says so.
+- A failed read on the runner store left its PostgreSQL connection unusable (the new test failed before the
+  fix and passes after it); fixed in `examrunner/db.py`.
+- The registry skip now still checks the pivot views on every open (new tests in the profile suite).
+- Taken from the reviews, not run: that Cloud Run ignores the image's `HEALTHCHECK`; that Cloud Run's
+  writable disk is memory; that guest sign-in has no limit (read in `server/examrunner/app.py`).
 
 Not checked:
 

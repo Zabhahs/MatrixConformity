@@ -140,8 +140,11 @@ def route_text(station, routes):
     return r  # 'letters': with the station of the binding's key; None for Malkhut
 
 
+SYNC_VERSION = 1  # raise it when sync()'s own logic changes, so stores written by the old logic are synced once more
+
+
 def _sync_digest(data, ns_station, routes):
-    blob = json.dumps({"axes": data, "namespace_stations": ns_station, "routes": routes}, sort_keys=True,
+    blob = json.dumps({"version": SYNC_VERSION, "axes": data, "namespace_stations": ns_station, "routes": routes}, sort_keys=True,
                       ensure_ascii=False)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
@@ -151,7 +154,7 @@ def sync(conn, data=None, force=False):
     route come from tree.json's ruling when it names the namespace (axes.json is the fallback).
     Axis ids are kept. Level lists may only grow at the end: stored values are level indexes.
     A hash of what was synced is kept in store_meta ('registry'); when axes.json and the ruling are
-    unchanged since, nothing is written (the sync is some 400 statements, a network round trip each
+    unchanged since, no registry row is written (the sync is some 400 statements, a network round trip each
     on a hosted PostgreSQL, and every open of the store runs it)."""
     data = data or load_data()
     ns_station, routes = tree_ruling()
@@ -161,6 +164,10 @@ def sync(conn, data=None, force=False):
         if row is not None and row[0] == digest:
             if getattr(conn, "dialect", "sqlite") == "postgres":
                 conn.commit()  # end the read's transaction
+            from . import views
+            views.refresh(conn)  # has its own hash of the view SQL: rebuilds only when that code changed or a view is missing
+            if getattr(conn, "dialect", "sqlite") == "postgres":
+                conn.commit()
             return
     cur = conn.cursor()
     for s in data["stations"]:

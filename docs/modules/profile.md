@@ -263,7 +263,9 @@ object. `uprofile.registry.items()` and `item_rows()` read `registry/items.json`
 
 The registry tables are synced from `axes.json` on every open; when `axes.json` and the tree's ruling are
 the same as at the last sync (a hash in `store_meta`, key `registry`), nothing is written, so an open stays
-a few statements on a hosted PostgreSQL. `registry.sync(conn, force=True)` writes regardless. Axis ids never change. A
+a few statements on a hosted PostgreSQL. The skip covers the registry rows only: the pivot views keep their own
+hash and are checked on every open, and `registry.SYNC_VERSION` is part of the hash, so a change to the sync's own
+code (raise the number) syncs every store once more. `registry.sync(conn, force=True)` writes regardless. Axis ids never change. A
 level list may only grow at the end, because stored values are level indexes; a sync that would
 reorder levels stops with an error naming the axis.
 
