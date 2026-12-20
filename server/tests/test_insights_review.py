@@ -31,6 +31,7 @@ class Review(unittest.TestCase):
         self.assertEqual(st, 200, b)
         self.run_session(ALL, high)
         st, ex = self.call("GET", "/api/me/export")
+        ex_first = ex
         snap = ex["profile"]
         res = outputs.insights_full(outputs.gathered(snap))
         self.assertEqual({x["id"] for x in res["blocked"] if x["kind"] == "until_defined"}, STILL_BLOCKED)
@@ -41,8 +42,8 @@ class Review(unittest.TestCase):
         self.assertNotIn("subject.gender_identity", snap["modules"]["subject"]["values"])
         fired = {a["id"]: a for g in res["groups"].values() for a in g}
         self.assertIn("men and women together", fired[SOIR_NORM]["text"])
-        sv = snap["modules"]["soir"]["values"]  # the norm position is keys of the take (fifteenth statement)
-        self.assertEqual((sv["soir.norm.sex"], sv["soir.norm.group"]), ("pooled", "36-40"))
+        sv = ex["readings"]  # the norm position is worked out from the answers the take points to (T8)
+        self.assertEqual((sv["soir.norm.sex"]["value"], sv["soir.norm.group"]["value"]), ("pooled", "36-40"))
         # the self-harm flag is raised in the analysis, in words, with nothing added
         sh = fired["BL-SELF-HARM-MARKED"]
         self.assertIn("ending your life", sh["text"])
@@ -56,7 +57,7 @@ class Review(unittest.TestCase):
         # the related states come from screeners this session did not give; the autistic overlap that filled
         # them is raadsr.autistic_overlap since docs/VISION.md, seventeenth statement
         self.assertNotIn("BL-STATE-TOP", fired)
-        self.assertIn("raadsr.autistic_overlap", snap["modules"]["raadsr"]["values"])
+        self.assertIn("raadsr.autistic_overlap", ex_first["readings"])  # worked out when the vessel is opened (group 3)
         # with an identity recorded before a SOI-R take, its row is that sex's (born 1990, aged 36 at the take:
         # 36-40); the norm position is the take's (extra.norm), so it moves forward with the next take
         self.call("PUT", "/api/me/demographics", {"sex_at_birth": "male", "gender_identity": "man"})

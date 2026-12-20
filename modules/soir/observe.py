@@ -70,9 +70,9 @@ def build(inp, aggregation=None, form=None, rulings_path=config.RULINGS_PATH, sc
 
     readings = dict(res["values"])
     # The norm position (docs/modules/soi-r.md, Norms): the row used and z per scale, from the profile
-    # values the caller passes in inp["profile_values"] (subject.* keys). This is the one computation of
-    # it, stored as soir.norm.* keys (docs/VISION.md, fifteenth statement); the insights read the keys.
-    # A refusal (for example a birth date after the take) is the key soir.norm.refused.
+    # values the caller passes in inp["profile_values"] (subject.* keys). The scorer still makes it; the
+    # exam runner stores the take without those keys and with about_you_from (T8), and the position is worked
+    # out when the take is opened (soir.readings.work_out). A take stored before T8 keeps the keys. A refusal (for example a birth date after the take) is the key soir.norm.refused.
     pv = inp.get("profile_values")
     norm_source = None
     if isinstance(pv, dict):

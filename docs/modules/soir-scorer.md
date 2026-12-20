@@ -1,7 +1,7 @@
 # SOI-R scorer
 
 > **2026-12-12, readings as keys** (docs/VISION.md, fifteenth to nineteenth statements). The norm
-> position is stored as the take's `soir.norm.*` keys (`sex`, `group`, `age_outside_table`,
+> position was stored as the take's `soir.norm.*` keys until T8 (2026-12-19: a new take stores none and the position is worked out when it is opened; an older take keeps them) (`sex`, `group`, `age_outside_table`,
 > `z.<scale>`, `mean.<scale>`, and `refused` when none could be read), not as `extra.norm` /
 > `extra.norm_refused`; where the row was found (table, page, file, form, the age, the key that chose
 > the sex) and the group's SDs are `extra.norm_source`. The 0–1 gap readings (`extra.desire_behavior_gap`)
@@ -9,6 +9,11 @@
 > `item_codes` (the answers; the profile store files them as response rows), `missing_items`, `ranges`
 > and `norm_source`. A take stored before this is read forward by the gather (`modules/descent/legacy.py`).
 > Where this page says `extra.norm`, read the keys.
+>
+> **2026-12-19, Build plan group 3 (T8).** The keys are now worked out when the vessel is opened and a new take of the
+> exam runner stores none of them: it keeps its answers, `extra.norm_source` and `about_you_from`, the observation each
+> About you answer was given in. The scorer still makes every key (`observe.build`); the runner leaves out what the
+> opening makes. See docs/modules/soi-r.md.
 
 Code: `modules/soir/`. Scoring rules: `docs/modules/soi-r.md`. Output format:
 `modules/visualizer/schema/profile.schema.json` (`modules.soir`).

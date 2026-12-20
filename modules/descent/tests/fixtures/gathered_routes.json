@@ -1483,14 +1483,6 @@
      10
     ]
    ],
-   "qcae.total": [
-    "chesed",
-    [
-     17,
-     9,
-     10
-    ]
-   ],
    "raadsr.autistic_overlap": [
     "gevurah",
     [
@@ -2425,7 +2417,6 @@
    "qcae.perspective_taking": 30,
    "qcae.proximal_responsivity": 12,
    "qcae.split": 0.0658,
-   "qcae.total": 89,
    "raadsr.autistic_overlap": 0.4123,
    "raadsr.circumscribed_interests": 12,
    "raadsr.language": 3,

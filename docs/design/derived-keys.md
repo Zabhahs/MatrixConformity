@@ -482,6 +482,11 @@ Judgement calls that were made, not left open. Each is an inference; what it res
   once at the take or worked out when read; the code took the first (`docs/ARCHITECTURE.md`, since
   2026-12-12). Which one stands is now the owner's (third tree council, corrections, C4). The row it was read from (sex, age group, outside the table, refused) is kept as its
   bookkeeping; the published means are worked out from the table where the insights read them.
+  **Corrected (2026-12-19, decided by delegation, T8 of `docs/OPEN-ITEMS.md`): WORK OUT on Tzadi.** The SOI-R take keeps a
+  pointer to the About you birth date and sex it was scored with (`about_you_from`), and the norm position and its
+  bookkeeping (`soir.norm.sex`, `group`, `age_outside_table`, `refused`, `z.behavior`, `z.attitude`, `z.desire`) are worked
+  out from SOI-R's answers and those pointed-to facts. Old takes keep what they stored. Applied with group 3 of
+  `essence.md`'s build plan.
 - **`raadsr.total`** is worked out like any sum, though the published cut point is set on it.
 - **`babylonian.omens`** is worked out, though the module's documentation calls the omen matches the
   reading's content: they are a table lookup over values already stored.
@@ -661,14 +666,14 @@ number of distinct readers found; the appendix names them.
 | `soir.desire` | Sociosexual desire | (b) | **WORK OUT** | read at Da'at: clarity and fidelity; Malkhut: insights; Malkhut: prototype screen; Malkhut: scene; Malkhut: write-up; the letters: symbols (21 readers) |
 | `soir.global` | Sociosexual orientation, global | (c) | **WORK OUT** | read at Malkhut: scene; Malkhut: write-up (3 readers) |
 | `soir.desire_behavior_gap` | Behaviour minus desire | (d) | **WORK OUT** | read at Malkhut: scene (1 reader) |
-| `soir.norm.sex` | Norm row: sex | (m) | BOOKKEEPING | Provenance of the norm position |
-| `soir.norm.group` | Norm row: age group | (m) | BOOKKEEPING | Provenance of the norm position |
-| `soir.norm.age_outside_table` | Age outside the norm table | (m) | BOOKKEEPING | Provenance of the norm position |
-| `soir.norm.refused` | Why no norm position was read | (m) | BOOKKEEPING |  |
-| `soir.norm.z.behavior` | Norm position of behavior (z) | (c) | **MEET** | made where SOI-R's answers meet the subject's birth date and sex from Keter and the published table; data-chain finding 6 offered two fixes and the code took the take-time one (docs/ARCHITECTURE.md, since 2026-12-12); the owner may choose otherwise (tree-council-3, C4) |
-| `soir.norm.z.attitude` | Norm position of attitude (z) | (c) | **MEET** | made where SOI-R's answers meet the subject's birth date and sex from Keter and the published table; data-chain finding 6 offered two fixes and the code took the take-time one (docs/ARCHITECTURE.md, since 2026-12-12); the owner may choose otherwise (tree-council-3, C4) |
-| `soir.norm.z.desire` | Norm position of desire (z) | (c) | **MEET** | made where SOI-R's answers meet the subject's birth date and sex from Keter and the published table; data-chain finding 6 offered two fixes and the code took the take-time one (docs/ARCHITECTURE.md, since 2026-12-12); the owner may choose otherwise (tree-council-3, C4) |
-| `soir.norm.z.global` | Norm position of global (z) | (c) | **REMOVE** | nothing reads it. Made where SOI-R's answers meet the subject's birth date and sex from Keter and the published table; data-chain finding 6 offered two fixes and the code took the take-time one (docs/ARCHITECTURE.md, since 2026-12-12); the owner may choose otherwise (tree-council-3, C4) |
+| `soir.norm.sex` | Norm row: sex | (m) | **WORK OUT** | Provenance of the norm position (T8, 2026-12-19: worked out from the answers the take points to) |
+| `soir.norm.group` | Norm row: age group | (m) | **WORK OUT** | Provenance of the norm position (T8, 2026-12-19: worked out from the answers the take points to) |
+| `soir.norm.age_outside_table` | Age outside the norm table | (m) | **WORK OUT** | Provenance of the norm position (T8, 2026-12-19: worked out from the answers the take points to) |
+| `soir.norm.refused` | Why no norm position was read | (m) | **WORK OUT** | (T8, 2026-12-19: worked out from the answers the take points to) |
+| `soir.norm.z.behavior` | Norm position of behavior (z) | (c) | **WORK OUT** | made where SOI-R's answers meet the subject's birth date and sex from Keter and the published table; data-chain finding 6 offered two fixes; the take-time one was taken (docs/ARCHITECTURE.md, since 2026-12-12) and T8 (2026-12-19) settled it Worked out on Tzadi since T8 (2026-12-19) from the answers the take points to. |
+| `soir.norm.z.attitude` | Norm position of attitude (z) | (c) | **WORK OUT** | made where SOI-R's answers meet the subject's birth date and sex from Keter and the published table; data-chain finding 6 offered two fixes; the take-time one was taken (docs/ARCHITECTURE.md, since 2026-12-12) and T8 (2026-12-19) settled it Worked out on Tzadi since T8 (2026-12-19) from the answers the take points to. |
+| `soir.norm.z.desire` | Norm position of desire (z) | (c) | **WORK OUT** | made where SOI-R's answers meet the subject's birth date and sex from Keter and the published table; data-chain finding 6 offered two fixes; the take-time one was taken (docs/ARCHITECTURE.md, since 2026-12-12) and T8 (2026-12-19) settled it Worked out on Tzadi since T8 (2026-12-19) from the answers the take points to. |
+| `soir.norm.z.global` | Norm position of global (z) | (c) | **REMOVE** | nothing reads it. Made where SOI-R's answers meet the subject's birth date and sex from Keter and the published table; data-chain finding 6 offered two fixes; the take-time one was taken (docs/ARCHITECTURE.md, since 2026-12-12) and T8 (2026-12-19) settled it |
 | `soir.norm.mean.behavior` | Published norm mean of behavior | (j) | **WORK OUT** | read at Malkhut: insights (1 reader). A table value: the insights can read it from norms.json given the stored row |
 | `soir.norm.mean.attitude` | Published norm mean of attitude | (j) | **WORK OUT** | read at Malkhut: insights (1 reader). A table value: the insights can read it from norms.json given the stored row |
 | `soir.norm.mean.desire` | Published norm mean of desire | (j) | **WORK OUT** | read at Malkhut: insights (1 reader). A table value: the insights can read it from norms.json given the stored row |

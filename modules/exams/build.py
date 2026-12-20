@@ -492,9 +492,28 @@ TREE_JSON = os.path.join(ROOT, "modules", "structure", "tree.json")
 CHART_MODULES = ("jyotish", "babylonian")
 
 
+def about_you_modules():
+    """{module: its FACT_KEYS}: the modules whose reading function names "About you" answers its take points to
+    (decided by delegation, T8 of docs/OPEN-ITEMS.md). The keys are the module's own list (readings.FACT_KEYS), kept
+    nowhere else."""
+    import importlib
+    with open(TREE_JSON, encoding="utf-8") as f:
+        names = json.load(f)["ruling"]["namespace_stations"]
+    out = {}
+    for m in sorted(names):
+        try:
+            keys = getattr(importlib.import_module(m + ".readings"), "FACT_KEYS", None)
+        except ImportError:
+            continue
+        if keys:
+            out[m] = tuple(keys)
+    return out
+
+
 def chart_pointers():
     """Takes that point to an observation of another sphere instead of copying it (essence.md sections 1.2 and
-    1.4, C3): each chart take points to the subject.birth observation the engine ran on. The channel the birth
+    1.4, C3): each chart take points to the subject.birth observation the engine ran on, and the SOI-R take (T8)
+    to the observations of the About you answers its norm position was made from. The channel the birth
     data reaches the chart's station by is read from tree.json (the path joining the subject's station and the
     chart's), so a module moved to another station needs no change here. Where no channel joins the two, the
     birth data reaches the chart off the paths, and the row names the
@@ -519,6 +538,20 @@ def chart_pointers():
                      "points_to": {"module": "subject", "observation": "the subject.birth take the engine ran on",
                                    "reads": ["subject.birth.lat"]},
                      "via": via, "basis": "essence.md section 1.4 (C3)"})
+    for m, keys in about_you_modules().items():
+        ends = {ns["subject"], ns[m]}
+        path = next((p for p in tree["paths"] if set(p["joins"]) == ends), None)
+        if path:
+            via = "path %d, %s (%s to %s)" % (path["n"], path["translit"], ns["subject"], ns[m])
+        else:
+            via = "off the paths: no channel joins %s and %s" % (ns["subject"], ns[m])
+            if m in proposed:
+                via += "; proposed label under decision 4: %s" % ", then ".join(
+                    "path %d, %s" % (n, letter[n]) for n in proposed[m])
+        rows.append({"kind": "pointer", "module": m, "field": "about_you_from",
+                     "points_to": {"module": "subject", "observation": "the observation each About you answer was given in",
+                                   "reads": list(keys)},
+                     "via": via, "basis": "T8 of docs/OPEN-ITEMS.md (a reading worked out from About you answers the take points to)"})
     return rows
 
 

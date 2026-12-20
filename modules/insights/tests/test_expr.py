@@ -66,9 +66,9 @@ class TestEvaluate(unittest.TestCase):
             ev("T.pas_indirect", snap({}))
 
     def test_short_circuit_skips_missing(self):
-        s = snap({"qcae.total": 50})
-        self.assertFalse(ev("qcae.total > 100 and raadsr.total > 1", s))
-        self.assertTrue(ev("qcae.total > 1 or raadsr.total > 1", s))
+        s = snap({"qcae.cognitive": 50})  # qcae.total is a removed key since group 3 of the storage change
+        self.assertFalse(ev("qcae.cognitive > 100 and raadsr.total > 1", s))
+        self.assertTrue(ev("qcae.cognitive > 1 or raadsr.total > 1", s))
 
     def test_item_mean_and_frac(self):
         s = snap({"qcae.cognitive": 57, "qcae.affective": 24})

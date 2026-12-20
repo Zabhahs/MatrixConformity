@@ -174,7 +174,8 @@ def age_at(birth, when):
 
 
 def reading(scores, aggregation, form, values, when, norms=None):
-    """The SOI-R take's norm block, stored as its soir.norm.* keys (observe.norm_keys): the row used and z per scale, or None when no
+    """The SOI-R take's norm block (observe.norm_keys makes its soir.norm.* keys; soir/readings.py works them out when the
+    vessel is opened, from the facts the take points to): the row used and z per scale, or None when no
     birth date is recorded. scores: {soir.* key: value}; values: profile values (the subject.* keys);
     when: the date of the take."""
     import datetime as dt

@@ -560,13 +560,16 @@ class Pipeline:
                 errors[module] = "not scored: nothing in this session's answers to compute a reading from"
                 continue
             try:  # a scorer's takes are stored together or not at all
+                # the profile as stored: the pointers of a finished group's takes are followed in it (stored_part)
+                view = self._view(subject, module) if module in passage.DROP_REMOVED else None
                 with self.store.batch() as b:
                     sets = self._keep_answers(module, entries, filed, ans, seq, earlier, check, sid, at, subj)
                     for n, entry in enumerate(entries):
                         if entry.pop("_keys_only", False):
                             self._append_keys(subject, module, sid, entry, at, store=b)
                         else:
-                            b.append(subject, module, _finish(entry, module, sid + ("" if n == 0 else "-%d" % n), at))
+                            entry = _finish(entry, module, sid + ("" if n == 0 else "-%d" % n), at)
+                            b.append(subject, module, self.essence_only(module, entry, view, subj))
                     for doc in sets:  # answers given where the sphere has no take in this session (C23)
                         b.append_record(subject, module, doc, role="responses")
             except Exception as e:
@@ -649,6 +652,53 @@ class Pipeline:
                         obs["pasqbs_poles"] = dict(poles)
                 sets.append({"observation": obs, "answers": sup})
         return sets
+
+    def _view(self, subject, module):
+        """The profile as stored, for following pointers when a take of `module` is stored: the snapshot, with the
+        module's answer sets (role "responses") where its block lacks them. A module with answers but no take yet
+        (QCAE's perspective under arousal, given in a session of another exam) has no block in the snapshot, and the
+        take that carries the group over points to that set."""
+        snap = self.store.snapshot(subject, None, strict=False) or {"modules": {}}
+        sets = self.store.records(subject, module, "responses")
+        if sets:
+            snap = dict(snap, modules=dict(snap.get("modules") or {}))
+            block = dict(snap["modules"].get(module) or {})
+            block["answer_sets"] = block.get("answer_sets") or sets
+            snap["modules"][module] = block
+        return snap
+
+    def essence_only(self, module, entry, view=None, subj=None):
+        """The take a finished group of the Build plan stores (the module is in descent.passage.DROP_REMOVED): its
+        answers, essence, bookkeeping and pointers, and no reading its home function works out equal from them
+        (descent.passage.stored_part, which reads the keys from the registry). A module whose group is not done keeps
+        its take as it is. The take has been through `_finish`, so it records the version of its functions (the
+        readings come back in the form the store reads them in only for a take that records it). view: the profile as
+        stored, where the take's pointers are followed; subj: the subject's block, for the pointers to "About you".
+        A side block's copy of an answer held elsewhere stays: the owner has not ruled on dropping it. -> entry."""
+        if module not in passage.DROP_REMOVED:
+            return entry
+        obs = entry.setdefault("observation", {})
+        facts = self._about_you_facts(module, entry, subj)
+        if facts:
+            obs[passage.FACTS_FROM] = facts
+        entry["values"] = passage.stored_part(module, entry, view)
+        return entry
+
+    @staticmethod
+    def _about_you_facts(module, entry, subj):
+        """{profile key: observation id} of the "About you" answers a take's readings are made with, for a module whose
+        reading function names them (readings.FACT_KEYS): each is the observation that holds the answer now (a pointer,
+        never a copy). None when the take was made without the first of them (no birth date, so no norm position)."""
+        rm = passage.readings_module(module)
+        keys = getattr(rm, "FACT_KEYS", None)
+        if not keys:
+            return None
+        out = {}
+        for k in keys:
+            p = about_you_pointer(k, subj)
+            if p:
+                out[k] = p[passage.POINTER]["observation_id"]
+        return out if keys[0] in out else None
 
     @staticmethod
     def _cover_pointers(entry, ans, sid, check, subj):

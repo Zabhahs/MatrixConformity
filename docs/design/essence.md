@@ -197,8 +197,10 @@ essence except where it necessitates contact with other data". Read against sect
   **worked out** by one function each time its vessel is opened, and leaves by its sphere's first
   channel when something further down reads it.
 - A new stored value is made only where data from different spheres meets: the Borderline coordinate
-  at Tiferet, Da'at's comparisons, divergences and ask-once record, the SOI-R norm position (Netzach
-  meets Keter), the active symbols (the letters) and the fired insights (Malkhut).
+  at Tiferet, Da'at's comparisons, divergences and ask-once record, the active symbols (the letters) and the
+  fired insights (Malkhut). The SOI-R norm position (Netzach meets Keter) was in this list until the owner's
+  choice 8 was settled by delegation (T8 of `docs/OPEN-ITEMS.md`, 2026-12-19): it is worked out on Tzadi from
+  SOI-R's answers and the About you answers the take points to, and stored no more (group 3, section 1.3).
 - The cross-sphere polar positions would also be made where data meets, at the Yesod gather, but not
   stored (section 8).
 
@@ -259,6 +261,15 @@ the audit's figures.
 `babylonian.omens` is essence by the test of section 1.4 (b) and held stored. The babylonian row then reads 38 stored
 and 10 worked out, and the totals 104 stored, 173 worked out, 84 removed (the registry's counts since group 2).
 
+**And since T8 of `docs/OPEN-ITEMS.md` (2026-12-19, decided by delegation, applied with group 3).** The SOI-R norm
+position is worked out on Tzadi, not stored: seven keys move from held "stored" to held "passage" (`soir.norm.sex`,
+`group`, `age_outside_table`, `refused`, `z.behavior`, `z.attitude`, `z.desire`). The soir row then reads 0 stored (the
+take keeps up to three pointers and no value), 15 worked out and 2 removed, and the totals 97 stored, 180 worked
+out, 84 removed (the registry's counts since group 3). Four or more fewer values are stored per take: seven values
+leave it and up to three pointer ids are added (the birth date, and the gender identity and sex at birth, which the
+norm row's sex is read from; the council counted two pointers and five fewer). The two sex pointers are both kept
+because the row's sex is read from the gender identity first and the sex at birth second; storing only the one that
+chose the row would give the same readings.
 What changed after verification: the engine's three period lists are essence, not worked out (C22);
 `pas.normal_level` is a reading the PAS function needs, not removed (C23); the 24 PAI-BOR features are
 worked out from PAI-BOR answer rows, not stored (C21); the self-harm flag is worked out once its answers
@@ -384,8 +395,8 @@ Two copies that this raises:
 | Gevurah (`raadsr`) | 80 answers with the "before 16" part, moved from the side block into answer rows; the 12 cover fields stay in the side block as now; pointers for the filled cover fields | provenance | 6 worked out on Nun |
 | Tiferet (`borderline`) | 64 answers: DSM 18, ICD-11 4, Bollas 18, and PAI-BOR's 24 as given (C21) | the 9 feed switches (`borderline.feeds.*.state`) | 55 worked out on Resh (the 24 PAI-BOR features and the self-harm flag among them), 31 removed |
 | Tiferet, the meeting | `borderline.coordinate` | the formula record in the side block; the feed takes and reading versions it used (TC3-10) | |
-| Netzach (`soir`) | 9 answers | `soir.norm.sex`, `group`, `age_outside_table`, `refused` | 8 worked out on Tzadi, 2 removed |
-| Netzach meets Keter | `soir.norm.z.behavior`, `attitude`, `desire`, made at the take as today, until the owner chooses otherwise (C4, choice 8) | | |
+| Netzach (`soir`) | 9 answers | provenance; a **pointer** to the observation each of the birth date and the answers the norm row's sex is read from was given in (`about_you_from`; T8, 2026-12-19) | 15 worked out on Tzadi (the facets and the gap, and the whole norm position: `soir.norm.sex`, `group`, `age_outside_table`, `refused`, `z.*`, `mean.*`), 2 removed |
+| Netzach meets Keter | nothing stored: the norm position is made from SOI-R's answers and the pointed-to About you answers when the vessel is opened (T8, choice 8, which the owner left to the build; before it, `soir.norm.z.behavior`, `attitude` and `desire` were made at the take) | | |
 | Hod (`journal`, `intake`) | the journal entries themselves, as answer rows (T11, 2026-12-13; it replaces the 15 journal counts of option b of 1.5); 5 chat counts | `intake.coverage` | 3 journal readings and 1 chat span worked out on Qof; 16 journal counts and 3 chat keys removed |
 | Yesod (`anima_animus`) | 4 routing answers (`anima_animus.input.*`; `sex_now` is a pointer when it was filled from "About you", TC3-11); 62 answers (self polarity 6, stage 32, type modes 24); each observer's 6 answers on an answer set whose `rater` is the observer, linked to the take of its session (TC3-22, C23) | the routing order, observer count, item status and scorer settings in the side block; pointers to the "About you" sex at birth and gender identity the routing reads (TC3-11) | 34 worked out inside Yesod, leaving by Tav, 13 removed |
 | Yesod (`aacs`) | 6 answers | provenance | `aacs.continuum` worked out inside Yesod, leaving by Tav |
@@ -550,7 +561,7 @@ feed (QCAE to RAADS-R cross-check, `tree.json`) is not built; if it is built, it
 | **M1. The output descent** (scene, insights, write-up, export) | `descent.gather.as_of_view()` opens each take, the earlier ones included, through one new step, `descent/passage.py` `open_take()`, which calls the home module's `readings.work_out()`. The letters (`resolver/binder.py`), Da'at (`resolver/fidelity.py` `Daat`), the relay and the gather all read that one opened view. | every worked-out reading, once per descent |
 | **M2. Tiferet takes in what descends to it** (a Borderline take, or a re-score after a PAS, QCAE, RAADS-R or Jyotish take) | `server/examrunner/pipeline.py` `score_borderline()` receives, instead of the raw snapshot, a snapshot-shaped document built from an opening at the finish date: `{"modules": {m: {"observation", "values"}}}` for Chokhmah (`jyotish`), Binah, Chesed, Gevurah and Tiferet only (TC3-20), with the worked-out readings in `values`. That is the shape `borderline/feeds.py` `flatten` reads; an `as_of_view` result (`{"blocks": ...}`) would leave every feed empty (C25). SOI-R's and Anima / Animus's readings are not in reach. | the 30 readings the coordinate reads |
 | **M3. The next PAS take** (which PASQB variants to show, how pasqbs is worded) | `runner._profile_filled`, `pipeline.pasqbs_poles` read `pas.*.primitive` from the opened PAS vessel. | 3 PAS readings, used inside Binah for its own questions. This is not a passage: the reading does not leave its sphere and nothing is stored. As ruled, TC3-21 (complies under a named arrangement): *Binah's own work in the input world, choosing which of its own questions to ask from its own earlier answers.* Corrected, C17: that the four-worlds ruling allows this is the council's inference. The ruling's feedback clause reads "retakes, explanations and journal entries re-enter as new atzilut observations"; M3 writes nothing, and the answers it shapes re-enter as a new observation. The data-chain review lists the read as a backward edge; whether "no later stage writes into an earlier one" covers it is the owner's (choice 6). |
-| **M4. Netzach meets Keter** (an SOI-R take) | `pipeline.score_soir()` reads the birth date and sex at the take, as now. | nothing worked out: the norm position is stored (made where spheres meet). As ruled, TC3-9 (complies under a named arrangement): the delivery of the birth date and sex is labelled on decision 4's input route, Bet then Samekh; without decision 4 it stays listed as off the paths. Corrected, C4: data-chain finding 6 offered two fixes and the code took this one; whether it stays, becomes a pointer worked out on Tzadi, or moves to the gather is the owner's (choice 8). |
+| **M4. Netzach meets Keter** (an SOI-R take) | `pipeline.score_soir()` reads the birth date and sex at the take, as now, and the pipeline records, on the take, the observation each was given in (`about_you_from`, from `about_you_pointer`). | the norm position, worked out on Tzadi from SOI-R's answers and the pointed-to About you answers when the vessel is opened (T8, decided by delegation 2026-12-19, choice 8: a pointer worked out on Tzadi). As ruled, TC3-9 (complies under a named arrangement): the delivery of the birth date and sex is labelled on decision 4's input route, Bet then Samekh; without decision 4 it stays listed as off the paths. Before T8 the position was stored (made where spheres meet; C4: data-chain finding 6 offered two fixes and the code took that one). |
 
 Two changes keep M1 to one opening per descent: `resolver/resolve.py` `gather()` and `resolve()` pass
 the view that `daat_phase()` opened into `descend()`, instead of the raw snapshot (today each opens it
@@ -572,17 +583,17 @@ before the comparison runs (section 10).
 | Chesed (qcae) | 17 Lamed ל, Chesed → Tiferet | 10 | 4 | 6 |
 | Gevurah (raadsr) | 18 Nun נ, Gevurah → Tiferet | 6 | 3 | 4 |
 | Tiferet (borderline) | 9 Resh ר, Tiferet → Yesod | 55 | 0 | 1 |
-| Netzach (soir) | 21 Tzadi צ, Netzach → Yesod | 8 | 0 | 3 |
+| Netzach (soir) | 21 Tzadi צ, Netzach → Yesod | 15 | 0 | 3 |
 | Hod (babylonian, intake, journal) | 22 Qof ק, Hod → Yesod | 14 | 0 | 3 |
 | Yesod (aacs, anima_animus) | 10 Tav ת, Yesod → Malkhut | 35 | 0 | 18 |
 | Da'at (consistency) | 4 Bet ב, the Keter–Tiferet line Da'at sits on | 11 | 0 | 9 |
-| **Total** | | **173** | **30** | **58** |
+| **Total** | | **180** | **30** | **58** |
 
 Since T11 of `docs/OPEN-ITEMS.md` (2026-12-13), Hod's row holds `journal.entries_count` and `journal.words`
 as well: they are worked out from the journal's entries, and Da'at's clarity map reads both. Before T11 the
 row read 13 and 1, and the totals 172 and 56. Since X13 (2026-12-13) `babylonian.omens` is held stored, not worked
-out: Hod's row reads 14 and the total 173.
-
+out: Hod's row reads 14 and the total 173. Since T8 (2026-12-19) Netzach's row reads 15 (the seven norm keys are worked
+out on Tzadi) and the total 180.
 | Polar values under option B (not registry keys, C9) | Passage | Worked out at each descent |
 | --- | --- | ---: |
 | shares of the 15 cross-sphere lines | each sphere's own channel (Yod, Lamed, Nun, Resh; inside Yesod) | 40 |
@@ -614,8 +625,11 @@ Cases that need a word:
   engine ran on, through the take's pointer (C3). Only the home sphere's own functions read it:
   Chokhmah's for the Jyotish angles, Hod's for `babylonian.frame.lat`; the gather still
   passes no side block down.
-- **`soir.norm.mean.*`** are values of the published table (`modules/soir/norms.json`) for the row the
-  take recorded. They are worked out on Tzadi from that row.
+- **`soir.norm.*`** (since T8, 2026-12-19) are worked out on Tzadi from SOI-R's answers, the birth date and the
+  sex the take points to (`about_you_from`: for each, the observation it was given in) and the published table
+  (`modules/soir/norms.json`): the row's sex, group and whether the age was outside the table, z per facet, the
+  group's mean per facet, or the refusal. A take stored before T8 holds them and keeps them as stored; the published
+  mean of its recorded row is still worked out from that row.
 - **`borderline.dsm.*`** and the PAI-BOR features are read by the coordinate inside Tiferet, at M2, by
   the same function, in memory. That is Tiferet using its own essence to make its own meeting value; it
   is not a passage.
@@ -745,8 +759,9 @@ is written into the subsection it belongs to.
 
 Each entry in `axes[]` gains `held`:
 
-- `"stored"`: essence, made where spheres meet, bookkeeping, or doubtful (118 keys; 103 since T11; 104 since X13);
-- `"passage"`: worked out at the passage (172 keys; 174 since T11; 173 since X13);
+- `"stored"`: essence, made where spheres meet, bookkeeping, or doubtful (118 keys; 103 since T11; 104 since X13; 97
+  since T8);
+- `"passage"`: worked out at the passage (172 keys; 174 since T11; 173 since X13; 180 since T8);
 - `"removed"`: nothing reads it (71 keys; 84 since T11). The entry stays so that values in old takes still
   decode; the store keeps axis ids (`registry.py` `sync`). In a take stored before its key was removed, the
   reading made from it may still read it when the vessel is opened, before it is dropped: `journal.first` and
@@ -1224,6 +1239,19 @@ observation keeps no copy of the birth input in its side block (`extra`: Jyotish
 `lon`; Babylonian `birth`), one entry naming exactly those fields. All four are limited to the export and marked
 "group 2" in `tools/compare/allowed.json`.
 
+**Added to the list (2026-12-19, for group 3, on the precedents X14 and X17 of `docs/OPEN-ITEMS.md`, in line with
+statement 20, item 2; X19 of that file proposes the same for groups 4 to 6 and is put to the owner, not yet
+decided).** For group 3, and for groups 4 to 6 once X19 is decided, in the export, the readings of an
+earlier take of a module whose group is done no longer appear among that take's values and move nowhere: the
+`readings` block lists the current gather's readings only (section 9). They are worked out again, equal, when the
+export is read back. One entry per module, with each key named and "group N" and X19 marked, in
+`tools/compare/allowed.json`. Group 3's four are the QCAE, RAADS-R, SOI-R and AACS entries marked "group 3, X19". Two
+more group 3 entry is not about readings. T8 (the SOI-R norm position): the SOI-R take's observation gains
+`about_you_from`, the observation each About you answer was given in. Not allowed, and not done: dropping the second
+copies of an answer from a new take's side block (RAADS-R's `extra.items`, a QCAE take's `extra.ptarousal_responses`
+where the take carried the group over). No resolution names these two fields, and X18 covers the chart takes' birth
+input only, so they stay stored and the owner is asked (the group 3 report sets out the two courses).
+
 **How it is proven.** The old build is `claude/pre-reduction-build`. Each check runs on both builds
 with a fixed clock. On that branch ee50738 is the build before the Babylonian reading moved to Hod;
 the commit compared is 747e637, the same build with that move (2026-12-13).
@@ -1293,7 +1321,7 @@ corrections after verification and the choices left to the owner are in
 | 5. Hod's essence is the counts of the page | TC3-5 | complies under a named arrangement; refused by delegation for the journal on 2026-12-13 (T11): the entries are the essence | §1.5 |
 | 6. Where the 15 cross-sphere polar positions are made | TC3-6, TC3-7, C1, C6 to C9, C11, C12, C18 | B complies under a named arrangement, open only on choices 5a and 1; A, D and E deviate; C goes to the owner | §8 |
 | 7. The 6 one-sphere polar lines | TC3-8 | complies, named under the home namespace | §3.1, §8 |
-| 8. The SOI-R norm position | TC3-9, C4 | complies under a named arrangement; stored at the take, as today, until the owner's choice 8 | §1.3, §2.2 |
+| 8. The SOI-R norm position | TC3-9, C4 | complies under a named arrangement; resolved by delegation 2026-12-19 (T8, choice 8): a pointer, worked out on Tzadi | §1.3, §2.2 |
 | 9. A Borderline re-score as key observations | TC3-10 | complies, with bookkeeping of feed takes and versions | §5, §9 |
 | 10. Answers given once | TC3-11, C24 | deviates as first written; a pointer complies | §1.2, §1.3, §4.3, §9 |
 | 11. The consistency take's copy of every answer | TC3-12, C20 | complies; session records in the profile, combined on Bet | §1.2, §5, §9 |
@@ -1325,7 +1353,7 @@ Rulings on matters the questions did not ask:
 ## Appendix A: every worked-out reading, with its passage
 
 172 keys (174 since T11 added `journal.entries_count` and `journal.words`; 173 since X13 held `babylonian.omens`
-stored, 2026-12-13). "Read at" names the reading places found by the audit's reader scan: Tiferet (the
+stored, 2026-12-13; 180 since T8 moved seven SOI-R norm keys here, 2026-12-19). "Read at" names the reading places found by the audit's reader scan: Tiferet (the
 coordinate), Da'at (clarity and fidelity), the letters (symbol bindings), the gather (today's as-of
 reader and the raised self-harm flag), insights, scene, write-up, the prototype screen, the next PAS take,
 and the PAS function itself. Eleven Borderline keys have no producer today; they hold no value now or
@@ -1463,9 +1491,16 @@ birth and gender identity from "About you" by pointer.
 | `soir.desire` | Netzach | 21 Tzadi | 3 answers (items 7-9) | Da'at, insights, letters, prototype, scene, write-up |
 | `soir.global` | Netzach | 21 Tzadi | mean of the 9 answers = mean of the three facets | scene, write-up |
 | `soir.desire_behavior_gap` | Netzach | 21 Tzadi | soir.behavior - soir.desire | scene |
-| `soir.norm.mean.behavior` | Netzach | 21 Tzadi | the published mean of the norm row (modules/soir/norms.json) | insights |
-| `soir.norm.mean.attitude` | Netzach | 21 Tzadi | the published mean of the norm row (modules/soir/norms.json) | insights |
-| `soir.norm.mean.desire` | Netzach | 21 Tzadi | the published mean of the norm row (modules/soir/norms.json) | insights |
+| `soir.norm.sex` | Netzach | 21 Tzadi | the birth date and the sex the take points to (T8; `soir.norm.*` below the same) | insights |
+| `soir.norm.group` | Netzach | 21 Tzadi | the age at the take and the norm table's age groups | insights |
+| `soir.norm.age_outside_table` | Netzach | 21 Tzadi | the age at the take and the norm table's age groups | insights |
+| `soir.norm.refused` | Netzach | 21 Tzadi | why no position was made (the birth date after the take) | insights |
+| `soir.norm.z.behavior` | Netzach | 21 Tzadi | soir.behavior against the norm row (modules/soir/norms.json) | insights |
+| `soir.norm.z.attitude` | Netzach | 21 Tzadi | soir.attitude against the norm row (modules/soir/norms.json) | insights |
+| `soir.norm.z.desire` | Netzach | 21 Tzadi | soir.desire against the norm row (modules/soir/norms.json) | insights |
+| `soir.norm.mean.behavior` | Netzach | 21 Tzadi | the published mean of the norm row (modules/soir/norms.json) for the birth date and sex the take points to | insights |
+| `soir.norm.mean.attitude` | Netzach | 21 Tzadi | the published mean of the norm row (modules/soir/norms.json) for the birth date and sex the take points to | insights |
+| `soir.norm.mean.desire` | Netzach | 21 Tzadi | the published mean of the norm row (modules/soir/norms.json) for the birth date and sex the take points to | insights |
 | `journal.entries_count` | Hod | 22 Qof | the number of the journal's entries (T11, 2026-12-13; added by hand) | Da'at, insights, prototype |
 | `journal.words` | Hod | 22 Qof | own words over the entries, quoted paragraphs left out (T11, 2026-12-13; added by hand) | Da'at, insights, prototype |
 | `journal.span_days` | Hod | 22 Qof | (epoch of the last entry - epoch of the first) / 86400, rounded to 2 places (modules/intake/readings.py); in a take stored before its entries, from journal.first and journal.last; not whole days + 1 as intake.span_days | Da'at, insights, prototype, write-up |
@@ -1625,7 +1660,7 @@ to work out with their readers) and in Appendix A.
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | 1 | Da'at and Hod | `consistency`, `journal`, `intake` | 21 (8; 13 more since T11) | 15 (13; 2 more since T11) | 15 | 0a |
 | 2 | The chart engines | `jyotish`, `babylonian` | 0 | 23 (24; `babylonian.omens` held stored since X13) | 90 | 0a (the birth pointer) |
-| 3 | Questionnaire sums | `qcae`, `raadsr`, `soir`, `aacs` | 3 | 25 | 95 | 0a; 0b for RAADS-R answer rows and the perspective-under-arousal sets |
+| 3 | Questionnaire sums | `qcae`, `raadsr`, `soir`, `aacs` | 3 | 25 (32 since T8) | 95 | 0a; 0b for RAADS-R answer rows and the perspective-under-arousal sets |
 | 4 | Anima / Animus | `anima_animus` | 13 | 34 | 62 | 0b |
 | 5 | PAS | `pas` | 16 | 21 | 72 | 0b; the replay of section 5, rule 6 |
 | 6 | Borderline (Tiferet), on its own | `borderline` | 31 | 55 | 67 | 0b; groups 3 and 5 (its feeds); M2's document |
@@ -1725,6 +1760,29 @@ differences in `tools/compare/allowed.json` (marked "group 2"; the entries that 
 ones) and two new scenarios, `babylonian_place` (date and place, no time) and `birth_entered_again` (birth data
 entered three times), the comparison passes with no difference outside them.
 
+*Group 3, as built (2026-12-19).* A new QCAE, RAADS-R, SOI-R or AACS take, scored by the exam runner, stores its
+answers, its bookkeeping, its pointers and `readings_version`, and no reading its function works out equal from them
+(`Pipeline.essence_only`, which calls `passage.stored_part` after `_finish` has recorded the version; `DROP_REMOVED` gains
+the four modules). A QCAE take keeps no value, a RAADS-R take none, an AACS take none; `qcae.total`, `soir.norm.z.global`
+and `soir.norm.mean.global` are removed (held "removed"; dropped when any take of these modules is opened). The SOI-R
+norm position follows T8 of `docs/OPEN-ITEMS.md` (decided by delegation, choice 8): the take's observation records
+`about_you_from`, the observation each of the birth date and the answers the norm row's sex is read from was given in
+(`about_you_pointer`, the same pointer the answer rows use; none when "About you" was not yet answered), and
+`soir.readings.work_out` works out `soir.norm.sex`, `group`, `age_outside_table`, `refused`, `z.behavior`, `z.attitude`,
+`z.desire` and `mean.*` from SOI-R's answers, those answers and the published table. `passage.take_answers` follows the
+pointers (`FACTS_FROM`) and gives them to the function as the answers of the instrument "About you". A take stored
+before keeps the norm keys it stored; a take whose pointers cannot be followed keeps them stored (`stored_part` leaves
+out only what comes back equal). Two second copies of an answer still stay on a new take, because no resolution
+allows dropping them: RAADS-R's `extra.items` and QCAE's `extra.ptarousal_responses` where the take carried the group
+over from an earlier observation. The QCAE and AACS answers, SOI-R's codes and a take's own perspective-under-arousal
+rows stay in the side block, which the store files as answer rows, because nothing else holds them. `passage.as_scored` now also gives the Borderline scorer at a finish the QCAE and RAADS-R readings as their
+scorers made them (the feeds read the raw snapshot until M2, group 6), and the server test
+`test_the_borderline_scorer_is_given_the_feed_readings_as_scored` fails if the pipeline's call is removed. The readers
+of these values (the insights engine, the resolver and the maps) read the gather, which opens each take, so none computes
+a value itself; `borderline/feeds.py` `computed()` is still the fallback for an old take read raw at a finish, which
+group 6's M2 replaces. The comparison passes with group 3's allowed differences in `tools/compare/allowed.json` (marked
+"group 3"; the X19 entries are the "removed" ones under the export's history values).
+
 Borderline comes after groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group
 6).
@@ -1752,7 +1810,8 @@ From the resolution's "For the owner" (corrected list):
 7. Each check and refusal of section 4.4, the export's copies (`readings` dropped on read-back,
    `exam_sessions` answers), old functions kept callable, and whether the comparison stays in the tests.
 8. The SOI-R norm position: stored at the take, a pointer worked out on Tzadi, or worked out at the
-   gather.
+   gather. Resolved under statement 21 (T8 of `docs/OPEN-ITEMS.md`, decided by delegation, 2026-12-19): a pointer
+   worked out on Tzadi; built with group 3.
 9. The explorer's people: generated people with the library function and real people from their
    gather; everyone with the library function; or generated people only.
 10. A notice: the self-harm flag is worked out once its answers are stored, and always raised.

@@ -96,6 +96,9 @@ class OldTakes(unittest.TestCase):
                 take = {"observation": block.get("observation"), "values": stored, "extra": block.get("extra") or {}}
                 opened = passage.open_take(mod, take, block, s.get("as_of"), current=False)
                 for k, v in stored.items():
+                    if mod in passage.DROP_REMOVED and HELD.get(k) == "removed":
+                        self.assertNotIn(k, opened, "%s %s %s" % (name, mod, k))  # section 6: dropped on opening
+                        continue
                     o = opened.get(k)
                     if isinstance(v, dict) and isinstance(o, dict):  # an older position gains its detail fields
                         o = {f: o.get(f) for f in v}
@@ -137,15 +140,21 @@ class OldTakes(unittest.TestCase):
         self.assertEqual(take, before)
 
     def test_removed_keys_dropped_only_for_the_groups_done(self):
-        """Groups 1 and 2 are done (Da'at, the journal, the chat intake; the two chart engines, which hold no removed
-        key): their removed keys leave every take when it is opened; a module of a later group keeps them as stored."""
+        """Groups 1 to 3 are done (Da'at, the journal, the chat intake; the two chart engines, which hold no removed
+        key; QCAE, RAADS-R, SOI-R and the AACS): their removed keys leave every take when it is opened; a module of a
+        later group keeps them as stored."""
         self.assertEqual(passage.DROP_REMOVED,
-                         frozenset({"consistency", "journal", "intake", "jyotish", "babylonian"}))
+                         frozenset({"consistency", "journal", "intake", "jyotish", "babylonian",
+                                    "qcae", "raadsr", "soir", "aacs"}))
         self.assertEqual(passage.removed_keys("jyotish") | passage.removed_keys("babylonian"), set())
-        take = {"observation": {}, "values": {"qcae.total": 80}}
-        self.assertEqual(passage.open_take("qcae", take)["qcae.total"], 80)
-        self.assertIn("qcae.total", passage.removed_keys("qcae"))
-        for module, key in (("consistency", "consistency.severity"), ("journal", "journal.mean_words")):
+        self.assertEqual(passage.removed_keys("qcae") | passage.removed_keys("raadsr") | passage.removed_keys("aacs"),
+                         {"qcae.total"})
+        self.assertEqual(passage.removed_keys("soir"), {"soir.norm.z.global", "soir.norm.mean.global"})
+        take = {"observation": {}, "values": {"anima_animus.input.sex_at_birth": "female"}}
+        self.assertEqual(passage.open_take("anima_animus", take)["anima_animus.input.sex_at_birth"], "female")
+        self.assertIn("anima_animus.input.sex_at_birth", passage.removed_keys("anima_animus"))
+        for module, key in (("consistency", "consistency.severity"), ("journal", "journal.mean_words"),
+                            ("qcae", "qcae.total"), ("soir", "soir.norm.z.global"), ("soir", "soir.norm.mean.global")):
             self.assertIn(key, passage.removed_keys(module))
             self.assertNotIn(key, passage.open_take(module, {"observation": {}, "values": {key: 1}}))
 
@@ -254,8 +263,15 @@ class WorkOutEqualsTheScorer(unittest.TestCase):
         from soir import observe
         inp = {"responses": {str(i): (i % 9) + 1 for i in range(1, 10)}, "observed_at": "2026-06-01T00:00:00Z",
                "profile_values": {"subject.birth.date": "1990-01-01", "subject.gender_identity": "woman"}}
-        self.check("soir", observe.build(inp))
+        about = {passage.ABOUT_YOU: dict(inp["profile_values"])}  # the facts the take points to (T8)
+        got = self.check("soir", observe.build(inp), answers=about)
+        self.assertEqual(got["soir.norm.sex"], "female")
         inp["profile_values"] = {"subject.birth.date": "1950-01-01"}
+        self.check("soir", observe.build(inp), answers={passage.ABOUT_YOU: dict(inp["profile_values"])})
+        inp["profile_values"] = {"subject.birth.date": "2027-01-01"}  # after the take: the position is refused
+        got = self.check("soir", observe.build(inp), answers={passage.ABOUT_YOU: dict(inp["profile_values"])})
+        self.assertIn("soir.norm.refused", got)
+        inp["profile_values"] = {}  # no birth date: no position, and no pointer to work one out from
         self.check("soir", observe.build(inp))
 
     def test_aacs(self):
@@ -563,8 +579,9 @@ class GroupOneStoresTheEssence(unittest.TestCase):
         self.assertNotIn("intake.span_days", kept)
 
     def test_a_later_group_keeps_every_value(self):
-        take = {"observation": {}, "values": {"qcae.total": 80, "qcae.perspective_taking": 30}}
-        self.assertEqual(passage.stored_part("qcae", take), take["values"])
+        take = {"observation": {}, "values": {"anima_animus.input.sex_at_birth": "female",
+                                              "anima_animus.anima.stage_mean.1": 2.0}}
+        self.assertEqual(passage.stored_part("anima_animus", take), take["values"])
 
     def test_a_reading_its_function_does_not_give_back_is_kept_and_listed(self):
         """stored_part keeps a reading the home function does not give back equal, so nothing is lost; disagreements
@@ -751,6 +768,141 @@ class GroupTwoStoresTheEssence(unittest.TestCase):
         old = copy.deepcopy(snap)
         old["modules"]["jyotish"]["observation"].pop("readings_version")
         self.assertEqual(passage.as_scored(old, ("jyotish",)), old)
+
+
+class GroupThreeStoresTheEssence(unittest.TestCase):
+    """Group 3 of the Build plan: a new QCAE, RAADS-R, SOI-R or AACS take (it records readings_version) stores its
+    answers, its bookkeeping and pointers, and no reading its function works out equal on opening; opening it gives back
+    every reading its scorer made but the removed keys (qcae.total, soir.norm.z.global, soir.norm.mean.global). The SOI-R
+    norm position is worked out from the birth date and the sex the take points to (T8 of docs/OPEN-ITEMS.md)."""
+
+    ABOUT = {"observation": {"observation_id": "about-1", "observed_at": "2026-05-01T10:00:00Z"},
+             "values": {"subject.birth.date": "1990-01-01", "subject.gender_identity": "woman"}}
+
+    def soir_take(self, profile_values, pointers, at="2026-06-01T00:00:00Z"):
+        from soir import observe
+        inp = {"responses": {str(i): (i % 9) + 1 for i in range(1, 10)}, "observed_at": at,
+               "profile_values": profile_values}
+        take = observe.build(inp)
+        take["observation"].update(observation_id="soir-1", readings_version="1")
+        if pointers:
+            take["observation"][passage.FACTS_FROM] = pointers
+        return take
+
+    def snap(self, take, about=None):
+        return {"as_of": "2026-12-10", "modules": {"subject": copy.deepcopy(about or self.ABOUT), "soir": take}}
+
+    def test_the_questionnaires_store_no_reading_and_open_to_what_the_scorer_made(self):
+        from aacs import scoring as aacs
+        from qcae import scoring as qcae
+        from raadsr import key
+        from raadsr.scorer import score as raadsr
+        full = {str(i): (i % 4) + 1 for i in range(1, 32)}
+        takes = {"qcae": qcae.score({"qcae": full, "ptarousal": {str(i): (i % 4) + 1 for i in range(1, 7)}}),
+                 "raadsr": raadsr({"raadsr": {str(i): key.OPTIONS[i % 4] for i in range(1, 81)}}, derive=False),
+                 "aacs": aacs.score({"aacs": {"1": 4, "2": 6, "3": 5, "4": 7, "5": 3, "6": 2}})}
+        for module, take in takes.items():
+            take["observation"].update(observation_id=module + "-1", readings_version="1")
+            made = dict(take["values"])
+            kept = passage.stored_part(module, take)
+            self.assertFalse([k for k in kept if HELD.get(k) in ("passage", "removed")], (module, sorted(kept)))
+            opened = passage.open_take(module, dict(take, values=kept))
+            self.assertEqual(opened, {k: v for k, v in made.items() if HELD.get(k) != "removed"}, module)
+        self.assertIn("qcae.total", takes["qcae"]["values"])  # the scorer still makes it; nothing keeps it
+
+    def test_the_norm_position_is_worked_out_from_the_pointers(self):
+        pv = {"subject.birth.date": "1990-01-01", "subject.gender_identity": "woman"}
+        take = self.soir_take(pv, {k: "about-1" for k in pv})
+        made = dict(take["values"])
+        self.assertEqual(made["soir.norm.sex"], "female")
+        view = self.snap(take)
+        kept = passage.stored_part("soir", take, view=view)
+        self.assertEqual(kept, {})  # the facets and the whole norm position come back from the answers and pointers
+        self.assertEqual(passage.disagreements(self.snap(take)), {})
+        got = passage.open_take("soir", dict(take, values=kept), view=view)
+        self.assertEqual(got, {k: v for k, v in made.items() if HELD.get(k) != "removed"})
+        self.assertEqual({k for k in made if k.startswith("soir.norm.")} - set(got),
+                         {"soir.norm.z.global", "soir.norm.mean.global"})
+
+    def test_an_answer_given_or_changed_later_does_not_move_the_position(self):
+        """The take points to the observation the answer was given in, so a later identity, or a birth date entered
+        again, changes nothing it was scored with (the pooled row without an identity, as before)."""
+        take = self.soir_take({"subject.birth.date": "1990-01-01"}, {"subject.birth.date": "about-1"})
+        self.assertEqual(take["values"]["soir.norm.sex"], "pooled")
+        later = {"observation": {"observation_id": "about-2", "observed_at": "2026-09-01T10:00:00Z"},
+                 "values": {"subject.birth.date": "1980-03-03", "subject.gender_identity": "man"},
+                 "history": [copy.deepcopy(self.ABOUT)]}
+        view = self.snap(take, later)
+        kept = passage.stored_part("soir", take, view=view)
+        got = passage.open_take("soir", dict(take, values=kept), view=view)
+        self.assertEqual({k: v for k, v in got.items() if k.startswith("soir.norm.")},
+                         {k: v for k, v in take["values"].items() if k.startswith("soir.norm.") and HELD.get(k) == "passage"})
+
+    def test_a_take_scored_without_a_birth_date_has_no_position(self):
+        take = self.soir_take({}, None)
+        self.assertFalse([k for k in take["values"] if k.startswith("soir.norm.")])
+        self.assertEqual(passage.stored_part("soir", take), {})
+        self.assertFalse([k for k in passage.open_take("soir", dict(take, values={})) if k.startswith("soir.norm.")])
+
+    def test_a_refusal_is_worked_out_too(self):
+        pv = {"subject.birth.date": "2027-01-01"}
+        take = self.soir_take(pv, {"subject.birth.date": "about-1"})
+        about = dict(copy.deepcopy(self.ABOUT), values=pv)
+        self.assertIn("negative", take["values"]["soir.norm.refused"])
+        view = self.snap(take, about)
+        self.assertEqual(passage.stored_part("soir", take, view=view), {})
+        self.assertEqual(passage.open_take("soir", dict(take, values={}), view=view)["soir.norm.refused"],
+                         take["values"]["soir.norm.refused"])
+
+    def test_a_position_the_pointers_cannot_give_stays_stored(self):
+        """The observation the take points to is not in the profile: its norm position stays stored, so nothing is lost."""
+        pv = {"subject.birth.date": "1990-01-01", "subject.gender_identity": "woman"}
+        take = self.soir_take(pv, {k: "nowhere" for k in pv})
+        kept = passage.stored_part("soir", take, view=self.snap(take))
+        norm = {k: v for k, v in take["values"].items() if k.startswith("soir.norm.") and HELD.get(k) == "passage"}
+        self.assertEqual({k: v for k, v in kept.items() if k.startswith("soir.norm.")}, norm)
+        self.assertNotIn("soir.norm.z.global", kept)  # removed: never kept
+        got = passage.open_take("soir", dict(take, values=kept), view=self.snap(take))
+        self.assertEqual({k: got[k] for k in norm}, norm)
+
+    def test_a_take_stored_before_the_pointers_keeps_the_position_it_stored(self):
+        """An SOI-R take of the old build holds its norm keys and no pointer; it opens to them as stored (the removed
+        z.global and mean.global leave it), and the published mean is still read from the row it recorded."""
+        pv = {"subject.birth.date": "1990-01-01", "subject.gender_identity": "woman"}
+        old = self.soir_take(pv, None)
+        old["observation"].pop("readings_version")
+        stored = dict(old["values"])
+        got = passage.open_take("soir", old, view=self.snap(old))
+        self.assertEqual(got, {k: v for k, v in stored.items() if HELD.get(k) != "removed"})
+        self.assertEqual(old["values"], stored)
+        # a take that records its version but no pointer (a norm made before the pointers, as stored) keeps it too
+        old["observation"]["readings_version"] = "1"
+        self.assertEqual(passage.open_take("soir", old, view=self.snap(old)), got)
+
+    def test_the_feeds_see_the_questionnaire_readings_as_scored(self):
+        """passage.as_scored: the Borderline feeds read the raw snapshot at a finish (until M2, group 6). A new QCAE or
+        RAADS-R take that stores no reading shows them as its scorer made them (but not qcae.total, which nothing reads);
+        an old take stays as stored."""
+        from qcae import scoring as qcae
+        from raadsr import key
+        from raadsr.scorer import score as raadsr
+        full = {str(i): (i % 4) + 1 for i in range(1, 32)}
+        takes = {"qcae": qcae.score({"qcae": full, "ptarousal": {str(i): (i % 4) + 1 for i in range(1, 7)}}),
+                 "raadsr": raadsr({"raadsr": {str(i): key.OPTIONS[i % 4] for i in range(1, 81)}}, derive=False)}
+        snap = {"as_of": "2026-12-10", "modules": {}}
+        for module, take in takes.items():
+            take["observation"].update(observation_id=module + "-1", readings_version="1")
+            snap["modules"][module] = dict(take, values=passage.stored_part(module, take))
+            self.assertEqual(snap["modules"][module]["values"], {})
+        before = copy.deepcopy(snap)
+        got = passage.as_scored(snap, ("qcae", "raadsr"))
+        self.assertEqual(snap, before)
+        for module, take in takes.items():
+            self.assertEqual(got["modules"][module]["values"],
+                             {k: v for k, v in take["values"].items() if HELD.get(k) != "removed"}, module)
+        old = copy.deepcopy(snap)
+        old["modules"]["qcae"]["observation"].pop("readings_version")
+        self.assertEqual(passage.as_scored(old, ("qcae",))["modules"]["qcae"], old["modules"]["qcae"])
 
 
 class PrototypeData(unittest.TestCase):

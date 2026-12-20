@@ -191,8 +191,30 @@ class TheTakeIsTheSource(unittest.TestCase):
         snap = profile.Snapshot(d)
         stored = {k: v for k, v in d["modules"]["soir"]["values"].items() if k.startswith("soir.norm.")}
         self.assertTrue(stored)
+        removed = {"soir.norm.z.global", "soir.norm.mean.global"}  # nothing reads them: dropped on opening (group 3)
+        self.assertTrue(removed <= set(stored))
+        self.assertFalse(removed & set(snap.values))
+        stored = {k: v for k, v in stored.items() if k not in removed}
         self.assertEqual({k: snap.values[k] for k in stored}, stored)
         self.assertNotIn("norm", snap.measure["soir"])  # nothing of extra passes the gather
+
+    def test_a_take_that_stores_pointers_and_no_norm_gives_the_same_insight(self):
+        """T8 of docs/OPEN-ITEMS.md: a new take keeps the observation each About you answer was given in
+        (about_you_from) and none of the norm keys; the gather works the position out on opening and the insight
+        reads it as before."""
+        old = build(AT_MEAN)
+        new = build(AT_MEAN)
+        take = new["modules"]["soir"]
+        take["values"] = {k: v for k, v in take["values"].items() if not k.startswith("soir.norm.")}
+        new["modules"]["subject"]["observation"] = {"observation_id": "subject-1"}
+        take["observation"].update(readings_version="1", observation_id="soir-1",
+                                   about_you_from={k: "subject-1" for k in new["modules"]["subject"]["values"]})
+        snap = profile.Snapshot(new)
+        stored = {k: v for k, v in old["modules"]["soir"]["values"].items() if k.startswith("soir.norm.")
+                  and k not in ("soir.norm.z.global", "soir.norm.mean.global")}
+        self.assertEqual({k: snap.values[k] for k in stored}, stored)
+        a, b = run(old)[0][RID], run(new)[0][RID]
+        self.assertEqual((a["text"], a["strength"]), (b["text"], b["strength"]))
 
     def test_a_take_stored_with_extra_norm_is_read_forward(self):
         """A take written before the norm was a key holds it in extra.norm; it still gathers and fires."""

@@ -75,6 +75,17 @@ class AppCase(unittest.TestCase):
         patch = mock.patch.object(I, "_essence_only", essence_spy)
         patch.start()
         self.addCleanup(patch.stop)
+        # the values each questionnaire scorer gave, before the pipeline left out the readings worked out on opening
+        # (Pipeline.essence_only, Build plan group 3); the last take of each module
+        self.scorer_docs = {}
+        real_only = P.Pipeline.essence_only
+
+        def only_spy(pl, module, entry, *a, **kw):
+            self.scorer_docs[module] = copy.deepcopy(entry.get("values") or {})
+            return real_only(pl, module, entry, *a, **kw)
+        patch = mock.patch.object(P.Pipeline, "essence_only", only_spy)
+        patch.start()
+        self.addCleanup(patch.stop)
         self.app = App(H.config(H.tempdir(self)), http=H.FakeHTTP())
         self.addCleanup(self.app.db.close)
         st, out = self.call("POST", "/api/auth/dev", {"subject": "passage"})
@@ -157,7 +168,8 @@ class AppCase(unittest.TestCase):
                 ess = essences[-1]
             else:
                 # a chart take's pointer to the birth observation is followed in the profile, as the opening does
-                view = ex["profile_loose"] if block["observation"].get("birth_observation") else None
+                obs = block["observation"]
+                view = ex["profile_loose"] if obs.get("birth_observation") or obs.get(passage.FACTS_FROM) else None
                 ess = passage.essence_of(module, take, values=self.essence_keys(block["values"]), view=view)
                 for inst, ans in rows.get(module, {}).items():
                     ess.answers.setdefault(inst, ans)
@@ -177,11 +189,15 @@ class AppCase(unittest.TestCase):
         consistency the last finish made (Pipeline.store_consistency's result, every value included, as the take
         stored it before group 1), which must also equal the combination of the subject's session records made again
         here (consistency.readings.combined, today's check.combine). A chart: the values the engine's document gave
-        (every reading included, as the take stored them before group 2)."""
+        (every reading included, as the take stored them before group 2). A questionnaire: the values its scorer gave
+        (every reading included, as the take stored them before group 3)."""
         from consistency import readings as creadings
         if module in ("jyotish", "babylonian"):
             self.assertIn(module, self.engine_values)
             return self.engine_values[module]
+        if module in ("qcae", "raadsr", "soir", "aacs"):
+            self.assertIn(module, self.scorer_docs)
+            return self.scorer_docs[module]
         self.assertEqual(module, "consistency")
         self.assertTrue(self.combined_docs)
         made = self.combined_docs[-1]["values"]
@@ -419,6 +435,8 @@ class SequenceCase(AppCase):
         snap, _ = self.snapshot(as_of)
         self.assert_same(opened(strip(snap), as_of), opened(snap, as_of))
         stripped = sum(1 for b in snap["modules"].values() for k in b.get("values") or {} if HELD.get(k) == "passage")
+        self.stripped_by = {m: sum(1 for k in b.get("values") or {} if HELD.get(k) == "passage")
+                            for m, b in snap["modules"].items() if any(HELD.get(k) == "passage" for k in b.get("values") or {})}
         for m in expect:
             self.assertIn(m, snap["modules"])
         return stripped
@@ -462,12 +480,12 @@ class EssenceIsEnough(SequenceCase):
         self.assertEqual(passage.resolve_pointer(ex["profile_loose"], age), subj["values"]["subject.birth.date"])
         self.assertEqual(len([k for k in ex["profile_loose"]["modules"]["raadsr"]["answers"]["RAADS-R"]
                               if k.isdigit()]), 80)
-        # The count is the readings still stored by the modules whose group is not done (this run: PAS 18, QCAE 10,
-        # RAADS-R 6, SOI-R 8, Anima / Animus 32, AACS 1, Borderline 24 = 99). It was above 100 while a new Jyotish take
-        # still stored its six dated readings; X17 stopped that, so the count must still reach 99 (more than 98) and the
-        # number falls with each later group.
+        # The count is the readings still stored by the modules whose group is not done (this run: PAS 18, Anima / Animus
+        # 32, Borderline 24 = 74). It was 99 before group 3 stopped QCAE (10), RAADS-R (6), SOI-R (8) and the AACS (1)
+        # storing theirs, so the count must still reach 74 (more than 73) and the number falls with each later group.
         self.assertGreater(self.assert_enough(expect=("qcae", "raadsr", "soir", "aacs", "pas", "anima_animus",
-                                                      "borderline", "consistency", "jyotish")), 98)
+                                                      "borderline", "consistency", "jyotish")), 73)
+        self.assertEqual(self.stripped_by, {"pas": 18, "anima_animus": 32, "borderline": 24})
 
     def test_partial_and_other_answers(self):
         self.session(ALL, birth=True, day=2, skip=lambda q, n: n % 5 == 2)
@@ -522,7 +540,10 @@ class EssenceIsEnough(SequenceCase):
         ex = self.session(["qcae"], day=4)
         q = ex["profile_loose"]["modules"]["qcae"]
         self.assertEqual(q["observation"]["carried_over"][0]["from"], sets[0]["observation"]["observation_id"])
-        self.assertIn("qcae.perspective_taking_stability", q["values"])
+        self.assertNotIn("qcae.perspective_taking_stability", q["values"])  # worked out from the carried rows
+        self.assertIn("ptarousal_responses", q["extra"])  # the take names where they are and keeps its copy (no ruling to drop it)
+        self.assertIn("qcae.perspective_taking_stability", ex["readings"])
+        self.assertEqual(ex["readings"]["qcae.perspective_taking_stability"]["worked_out"], True)
         self.assert_enough()
 
     def test_observer_rating(self):
@@ -720,6 +741,41 @@ class BirthPointerAndExport(AppCase):
         got = seen[-1]["modules"]["jyotish"]["values"]
         self.assertEqual({k: got.get(k) for k in DATED}, {k: self.engine_values["jyotish"][k] for k in DATED})
 
+    def test_the_borderline_scorer_is_given_the_feed_readings_as_scored(self):
+        """Group 3: a new QCAE or RAADS-R take stores no reading, and the Borderline scorer at a finish is still given
+        each as its scorer made it (pipeline calls passage.as_scored before score_borderline): every key the feeds
+        read, equal to what the scorer returned. Fails when that call is removed."""
+        from examrunner import pipeline as P
+        seen = []
+        real = P.score_borderline
+
+        def spy(ans, snap, at, earlier=None):
+            seen.append(copy.deepcopy(snap))
+            return real(ans, snap, at, earlier)
+        with mock.patch.object(P, "score_borderline", spy):
+            ex = self.run_battery(pick, exams=["qcae", "raadsr", "borderline_pas"])
+        for m in ("qcae", "raadsr"):
+            self.assertEqual(ex["profile"]["modules"][m]["values"], {}, m)  # no reading stored
+        self.assertTrue(seen)
+        for m in ("qcae", "raadsr"):
+            got = seen[-1]["modules"][m]["values"]
+            made = {k: v for k, v in self.scorer_docs[m].items() if HELD.get(k) == "passage"}
+            self.assertTrue(made, m)
+            self.assertEqual(got, made, m)
+        self.assertEqual(seen[-1]["modules"]["qcae"]["values"]["qcae.contagion_vs_perspective"],
+                         self.scorer_docs["qcae"]["qcae.contagion_vs_perspective"])
+
+    def test_the_second_copies_of_an_answer_stay_stored(self):
+        """Group 3: RAADS-R's side block still keeps its copy of the 80 answers (items) beside its answer rows, and a
+        QCAE take keeps its own perspective-under-arousal rows and answers: dropping a second copy of an answer is not
+        ruled by the owner, so every output stays as the old build gave it."""
+        ex = self.run_battery(pick, exams=["qcae", "raadsr", "borderline_pas"])
+        mods = ex["profile_loose"]["modules"]
+        self.assertIn("items", mods["raadsr"]["extra"])
+        self.assertEqual(len([k for k in mods["raadsr"]["answers"]["RAADS-R"] if k.isdigit()]), 80)
+        self.assertIn("ptarousal_responses", mods["qcae"]["extra"])
+        self.assertIn("responses", mods["qcae"]["extra"])
+
     def test_export_format_2(self):
         self.run_battery(pick, exams=["qcae"])
         self.run_battery(lambda q, n: pick(q, n + 1), exams=["qcae"], birth=False)
@@ -731,8 +787,9 @@ class BirthPointerAndExport(AppCase):
         self.assertIn("QCAE", q["history"][0]["answers"])  # the earlier take's own answers and side block
         self.assertIn("responses", q["history"][0]["extra"])
         r = ex["readings"]["qcae.cognitive"]
-        self.assertEqual(r["value"], q["values"]["qcae.cognitive"])
-        self.assertEqual((r["home"], r["worked_out"]), ("qcae", False))
+        self.assertNotIn("qcae.cognitive", q["values"])  # a QCAE take stores its answers only (group 3)
+        self.assertEqual(r["value"], self.scorer_docs["qcae"]["qcae.cognitive"])  # what the scorer made for the latest take
+        self.assertEqual((r["home"], r["worked_out"]), ("qcae", True))
         self.assertEqual(r["route"][-1], 10)
         self.assertNotIn("qcae.total", ex["readings"])  # removed, not worked out
         self.assertTrue(all(HELD.get(k) == "passage" for k in ex["readings"]))

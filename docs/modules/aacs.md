@@ -99,3 +99,8 @@ Borderline composite.
 The exam runner offers `aacs` like any exam; at finish the pipeline scores it with
 `aacs.scoring.score` (`server/examrunner/pipeline.py`, job `aacs`) and stores the take as module
 `aacs`.
+
+**What a new take stores (2026-12-19, docs/design/essence.md, Build plan group 3).** The six answers (filed as answer
+rows), the provenance and `readings_version` (the version of modules/aacs/readings.py). No `aacs.continuum`: it is
+worked out by `work_out` in modules/aacs/readings.py when the vessel is opened (at least five of the six answered). A
+session with fewer than five answered is not scored, as before. A take stored before keeps its stored value.

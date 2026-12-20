@@ -2132,7 +2132,7 @@
    "aggregation": "subject.gender_identity (man, woman), else subject.sex_at_birth, else both sexes pooled (soir/norms.py row_sex)",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "passage",
    "source": "modules/soir/norms.py reading (was extra.norm.row.sex); read by the insights (SOIR-NORM-POSITION)",
    "meaning": "Which of the author's norm groups the person was compared with: men, women, or both together."
   },
@@ -2143,7 +2143,7 @@
    "aggregation": "the age group holding the person's age on the take's date, else the nearest group (soir/norms.py)",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "passage",
    "source": "modules/soir/norms.py reading (was extra.norm.row.group); read by the insights (SOIR-NORM-POSITION)",
    "meaning": "Which age group of the norm tables the person was compared with."
   },
@@ -2154,7 +2154,7 @@
    "aggregation": "the person's age is outside every age group, so the nearest was read",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "passage",
    "source": "modules/soir/norms.py reading (was extra.norm.row.age_outside_table); read by the insights (SOIR-NORM-POSITION)",
    "meaning": "Whether the person's age fell outside the norm tables, so the nearest age group was used."
   },
@@ -2165,7 +2165,7 @@
    "aggregation": "why no norm position could be read for the take (for example a birth date after the take)",
    "retest": "none",
    "status": "proposed",
-   "held": "stored",
+   "held": "passage",
    "source": "modules/soir/observe.py (was extra.norm_refused); read by the insights (SOIR-NORM-POSITION, as the reason it does not fire)",
    "meaning": "Why the person's SOI-R could not be placed against the norms, when it could not."
   },
@@ -2178,7 +2178,7 @@
    "aggregation": "(item average - M) / SD for the norm row (soir/norms.py reading)",
    "retest": "numeric",
    "status": "proposed",
-   "held": "stored",
+   "held": "passage",
    "source": "modules/soir/norms.py reading (was extra.norm.z); read by the insights (SOIR-NORM-POSITION)",
    "meaning": "Where the person's uncommitted sexual behaviour sits among people of their sex and age: above zero more than the group's average, below zero less."
   },
@@ -2191,7 +2191,7 @@
    "aggregation": "(item average - M) / SD for the norm row (soir/norms.py reading)",
    "retest": "numeric",
    "status": "proposed",
-   "held": "stored",
+   "held": "passage",
    "source": "modules/soir/norms.py reading (was extra.norm.z); read by the insights (SOIR-NORM-POSITION)",
    "meaning": "Where the person's attitude to sex without commitment sits among people of their sex and age: above zero more accepting than the group's average."
   },
@@ -2204,7 +2204,7 @@
    "aggregation": "(item average - M) / SD for the norm row (soir/norms.py reading)",
    "retest": "numeric",
    "status": "proposed",
-   "held": "stored",
+   "held": "passage",
    "source": "modules/soir/norms.py reading (was extra.norm.z); read by the insights (SOIR-NORM-POSITION)",
    "meaning": "Where the person's desire for uncommitted sex sits among people of their sex and age: above zero more than the group's average."
   },
@@ -5734,14 +5734,122 @@
    "version": "1"
   },
   {
+   "key": "soir.norm.sex",
+   "home": "soir",
+   "made_from": [
+    {
+     "from": "the birth date and the sex the take points to (observation field about_you_from)"
+    }
+   ],
+   "basis": "the norm row's sex: subject.gender_identity (man, woman), else subject.sex_at_birth (male, female), else both pooled, read through the take's pointers to the About you answers (soir/norms.py row_sex)",
+   "function": "soir.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "soir.norm.group",
+   "home": "soir",
+   "made_from": [
+    {
+     "from": "the birth date and the sex the take points to (observation field about_you_from)"
+    },
+    {
+     "from": "modules/soir/norms.json"
+    }
+   ],
+   "basis": "the age group of the norm table that holds the age at the take (birth date to the take's date), the nearest group outside the table (soir/norms.py nearest_group)",
+   "function": "soir.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "soir.norm.age_outside_table",
+   "home": "soir",
+   "made_from": [
+    {
+     "from": "the birth date and the sex the take points to (observation field about_you_from)"
+    },
+    {
+     "from": "modules/soir/norms.json"
+    }
+   ],
+   "basis": "whether the age at the take lay outside the norm table's age groups (soir/norms.py nearest_group)",
+   "function": "soir.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "soir.norm.refused",
+   "home": "soir",
+   "made_from": [
+    {
+     "from": "the birth date and the sex the take points to (observation field about_you_from)"
+    },
+    {
+     "from": "modules/soir/norms.json"
+    }
+   ],
+   "basis": "why no norm position was made (for example a birth date after the take), as the norms code words it; absent when one was made or no birth date is given",
+   "function": "soir.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "soir.norm.z.behavior",
+   "home": "soir",
+   "made_from": [
+    {
+     "key": "soir.behavior"
+    },
+    {
+     "from": "the birth date and the sex the take points to (observation field about_you_from)"
+    },
+    {
+     "from": "modules/soir/norms.json"
+    }
+   ],
+   "basis": "(item average - M) / SD of the norm row (modules/soir/norms.json) for the facet (soir/norms.py reading)",
+   "function": "soir.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "soir.norm.z.attitude",
+   "home": "soir",
+   "made_from": [
+    {
+     "key": "soir.attitude"
+    },
+    {
+     "from": "the birth date and the sex the take points to (observation field about_you_from)"
+    },
+    {
+     "from": "modules/soir/norms.json"
+    }
+   ],
+   "basis": "(item average - M) / SD of the norm row (modules/soir/norms.json) for the facet (soir/norms.py reading)",
+   "function": "soir.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "soir.norm.z.desire",
+   "home": "soir",
+   "made_from": [
+    {
+     "key": "soir.desire"
+    },
+    {
+     "from": "the birth date and the sex the take points to (observation field about_you_from)"
+    },
+    {
+     "from": "modules/soir/norms.json"
+    }
+   ],
+   "basis": "(item average - M) / SD of the norm row (modules/soir/norms.json) for the facet (soir/norms.py reading)",
+   "function": "soir.readings.work_out",
+   "version": "1"
+  },
+  {
    "key": "soir.norm.mean.behavior",
    "home": "soir",
    "made_from": [
     {
-     "key": "soir.norm.sex"
-    },
-    {
-     "key": "soir.norm.group"
+     "from": "the birth date and the sex the take points to (observation field about_you_from)"
     },
     {
      "from": "modules/soir/norms.json"
@@ -5756,10 +5864,7 @@
    "home": "soir",
    "made_from": [
     {
-     "key": "soir.norm.sex"
-    },
-    {
-     "key": "soir.norm.group"
+     "from": "the birth date and the sex the take points to (observation field about_you_from)"
     },
     {
      "from": "modules/soir/norms.json"
@@ -5774,10 +5879,7 @@
    "home": "soir",
    "made_from": [
     {
-     "key": "soir.norm.sex"
-    },
-    {
-     "key": "soir.norm.group"
+     "from": "the birth date and the sex the take points to (observation field about_you_from)"
     },
     {
      "from": "modules/soir/norms.json"

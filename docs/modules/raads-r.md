@@ -193,3 +193,11 @@ signal and the key `borderline.states.autistic_overlap`; it is RAADS-R's own rea
 2026-12-12 (docs/VISION.md, sixteenth and seventeenth statements), and Borderline's coordinate reads it from
 here. Whether each scale is at its cut point is not stored (nineteenth statement); a reader compares the
 score with the cut points in modules/raadsr/key.py (CUT).
+
+**What a new take stores (2026-12-19, docs/design/essence.md, Build plan group 3).** The 80 answers as answer rows
+(with the "before 16" part; the cover's gender and age as pointers to the answers they were filled from), the cover
+fields and the other bookkeeping in the side block, and `readings_version` (the version of modules/raadsr/readings.py).
+No `raadsr.*` value: the six readings are worked out by `work_out` in modules/raadsr/readings.py when the vessel is
+opened. The side block still keeps `items`, a second copy of the 80 answers that the answer rows also hold: dropping it
+is not ruled by the owner, so it stays. A take stored before keeps its stored readings, reads its answers from `items` and opens
+exactly as before.

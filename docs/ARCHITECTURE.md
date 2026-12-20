@@ -26,7 +26,7 @@ locally as of 2026-12-10.
 | PAS scorer (Wechsler, PASQ, PASQ supplements) | Binah | `modules/pas/` | Code, tested: 48 tests in CI. PASQ key probed against PASF. |
 | QCAE scorer | Chesed | `modules/qcae/` | Code, tested: 24 tests in CI. |
 | RAADS-R scorer | Gevurah | `modules/raadsr/` | Code, tested: 35 tests in CI. |
-| SOI-R scorer | Netzach | `modules/soir/` | Code, tested: 51 tests in CI. The norm position (row, age group, z) is computed once, at the take, from `subject.*`, and stored as the take's `soir.norm.*` keys (since 2026-12-12; before, `extra.norm`); the insights read the keys. |
+| SOI-R scorer | Netzach | `modules/soir/` | Code, tested: 51 tests in CI. The norm position (row, age group, z) is worked out on Tzadi from Netzach's answers and the About you facts the take points to (`about_you_from`, since 2026-12-19, T8 of docs/OPEN-ITEMS.md; before, stored as the take's `soir.norm.*` keys, and before that `extra.norm`); the insights read the gathered keys. |
 | Anima / Animus scorer | Yesod | `modules/anima_animus/` | Code, tested: 57 tests in CI, plus a scored fixture validated against the schema. |
 | AACS scorer | Yesod | `modules/aacs/` | Code, tested in CI, plus a scored fixture. Six 0-10 answers give `aacs.continuum`, a separate reading beside the TMF; Da'at gives it a vessel (coverage, consistency, fidelity, gate) with importance weight 0.04, set on 2026-12-12 on the owner's instruction (VISION statement 14). |
 | Borderline composite | Tiferet | `modules/borderline/` | Code, tested: 38 tests in CI, plus a scored fixture validated against the schema. Since 2026-12-12 (VISION statements 16, 17) an instrument with its own questions (every reading from its own answers only) and the balancing coordinate, separated: the coordinate is the one mixing point and reads 9 descending feed switches (PAS, RAADS-R, QCAE, Jyotish), each signal its home module's key; no feed value is copied into `borderline.*`; SOI-R and Anima / Animus are no longer feeds. |
@@ -113,7 +113,7 @@ flowchart TD
     M1["M1 PAS · Binah"]
     M2["M2 QCAE · Chesed"]
     M3["M3 RAADS-R · Gevurah"]
-    M4["M4 SOI-R · Netzach (norm position at the take)"]
+    M4["M4 SOI-R · Netzach (norm position worked out on Tzadi from the pointed-to About you facts)"]
     M5["M5 Anima / Animus · Yesod"]
     M7["M7 AACS · Yesod"]
     M6["M6 Borderline composite (with PAI-BOR) · Tiferet"]
@@ -284,7 +284,7 @@ symbol binding and Da'at once and hands their `symbol.active` and `clarity.*` to
 
 Data moves forward only. Each fact has one place it is computed, at the stage where its inputs are
 settled, and later stages read it: `subject.*` is written once by "About you" (Keter); the SOI-R norm
-position is computed at the take (Netzach) and carried in the gather's `measure`; score ranges and
+position is worked out on Tzadi from Netzach's answers and the About you facts the take points to (T8), and the gather carries it as keys; score ranges and
 cut points are defined by the scorers and read by the insights and the clarity tables; fidelity is
 Da'at's. Details: [`audit/data-chain/review.md`](audit/data-chain/review.md).
 
@@ -321,7 +321,7 @@ merged; `export --as-of` gives a snapshot in the profile format. Details:
 
 **Descent.** `descend(snapshot)` gives the gathered view every output reads: values after the
 as-of step and the gates, each with its station and route, the `measure` scale fields (with the
-SOI-R take's `norm`), earlier takes and provenance. The outputs call it through
+SOI-R take's scale fields), earlier takes and provenance. The outputs call it through
 `visualizer.resolver.resolve.gather()`, which adds Da'at's `clarity.*` and `symbol.active`. Details: [`audit/architecture-council/resolution.md`](audit/architecture-council/resolution.md) §2.
 
 **Insights.** JSON for the UI and Markdown for the write-up: 190 rules (80 sourced, 110 proposed)

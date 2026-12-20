@@ -72,10 +72,13 @@ class Demographics(unittest.TestCase):
                    ex["profile"]["modules"]["consistency"]["values"]["consistency.asked_once"]}
         self.assertIn(("raadsr", "cover.gender"), derived)
         self.assertIn(("raadsr", "cover.age"), derived)
-        # SOI-R: the norm row from the identity, stored as keys of the take (docs/VISION.md, fifteenth
-        # statement); which key chose the row is provenance
+        # SOI-R: the norm row from the identity, worked out from the answers the take points to (T8 of
+        # docs/OPEN-ITEMS.md); which key chose the row is provenance
         soir = ex["profile"]["modules"]["soir"]
-        self.assertEqual(soir["values"]["soir.norm.sex"], "female")
+        self.assertNotIn("soir.norm.sex", soir["values"])
+        self.assertEqual(ex["readings"]["soir.norm.sex"]["value"], "female")
+        self.assertEqual(set(soir["observation"]["about_you_from"]),
+                         {"subject.birth.date", "subject.gender_identity", "subject.sex_at_birth"})
         self.assertEqual(soir["extra"]["norm_source"]["sex_from"], "subject.gender_identity")
         self.assertNotIn("norm", soir["extra"])
 
@@ -83,8 +86,9 @@ class Demographics(unittest.TestCase):
         self.birth()
         self.call("PUT", "/api/me/demographics", {"sex_at_birth": "male", "gender_identity": "non-binary"})
         self.run_session(["soir"])
-        soir = self.export()["profile"]["modules"]["soir"]
-        self.assertEqual((soir["values"]["soir.norm.sex"], soir["extra"]["norm_source"]["sex_from"]),
+        ex = self.export()
+        soir = ex["profile"]["modules"]["soir"]
+        self.assertEqual((ex["readings"]["soir.norm.sex"]["value"], soir["extra"]["norm_source"]["sex_from"]),
                          ("male", "subject.sex_at_birth"))
 
     def test_in_session_answer_is_scored_forward_only(self):
@@ -158,7 +162,7 @@ class ReviewFindings(unittest.TestCase):
 
     def test_short_aacs_take_keeps_the_earlier_reading(self):  # 4
         self.run_session(["aacs"], lambda q, n: 8)
-        before = self.export()["profile"]["modules"]["aacs"]
+        before_readings = self.export()["readings"]
         sid, seen, fin = self.run_session(["aacs"], lambda q, n: 2)  # answered whole, to set up a retake
         st, xs = self.call("POST", "/api/exam-sessions", {"exams": ["aacs"]})
         sid = xs["session_id"]
@@ -173,10 +177,11 @@ class ReviewFindings(unittest.TestCase):
         self.assertIn("fewer than 5 of the 6 items", fin["not_scored"]["aacs"])
         row = self.app.db.one("SELECT scored FROM exam_session WHERE id = ?", (sid,))
         self.assertIn("aacs", json.loads(row["scored"])["errors"])
-        cur = self.export()["profile"]["modules"]["aacs"]
-        self.assertEqual(cur["values"]["aacs.continuum"], 0.2)  # the whole take before, not wiped
+        ex = self.export()
+        cur = ex["profile"]["modules"]["aacs"]
+        self.assertEqual(ex["readings"]["aacs.continuum"]["value"], 0.2)  # the whole take before, not wiped
         self.assertNotEqual(cur["observation"]["observation_id"], "aacs-" + sid)
-        self.assertEqual(before["values"]["aacs.continuum"], 0.8)
+        self.assertEqual(before_readings["aacs.continuum"]["value"], 0.8)
 
     def test_prefer_not_to_say_and_non_binary_are_still_asked(self):  # 5
         self.call("PUT", "/api/me/demographics", {"sex_at_birth": "unknown", "gender_identity": "non-binary"})

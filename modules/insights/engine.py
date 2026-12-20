@@ -239,9 +239,10 @@ class Context:
         return (self.f_soir_item(key) - 1) / float(top - 1)
 
     # SOI-R against the author's norm tables (modules/soir/norms.json; docs/modules/insights.md 11.4):
-    # a position, no cut-off. The position is computed once, at the SOI-R take (soir.observe ->
-    # soir.norms.reading), and stored as the take's soir.norm.* keys (docs/VISION.md, fifteenth statement).
-    # Nothing here recomputes the row, the age or z (docs/audit/data-chain/review.md 6).
+    # a position, no cut-off. Since T8 (docs/OPEN-ITEMS.md) the position is worked out when the take is opened,
+    # from SOI-R's answers and the About you answers the take points to (soir.readings.work_out); a take stored
+    # before T8 carries it as its soir.norm.* keys. Either way it arrives here as gathered keys: nothing here
+    # recomputes the row, the age or z (docs/audit/data-chain/review.md 6).
     SOIR_NORM_BIRTH = "subject.birth.date"
     SOIR_NORM_FACETS = ("soir.behavior", "soir.attitude", "soir.desire")
     SOIR_FACET_NAMES = {"soir.behavior": "Behavior", "soir.attitude": "Attitude", "soir.desire": "Desire"}

@@ -5,7 +5,7 @@
  "counts": {
   "item": 459,
   "observer": 6,
-  "pointer": 7,
+  "pointer": 8,
   "entry": 9
  },
  "rows": [
@@ -7099,6 +7099,22 @@
    },
    "via": "off the paths: no channel joins keter and hod; proposed label under decision 4: path 4, Bet, then path 20, Ayin",
    "basis": "essence.md section 1.4 (C3)"
+  },
+  {
+   "kind": "pointer",
+   "module": "soir",
+   "field": "about_you_from",
+   "points_to": {
+    "module": "subject",
+    "observation": "the observation each About you answer was given in",
+    "reads": [
+     "subject.birth.date",
+     "subject.gender_identity",
+     "subject.sex_at_birth"
+    ]
+   },
+   "via": "off the paths: no channel joins keter and netzach; proposed label under decision 4: path 4, Bet, then path 19, Samekh",
+   "basis": "T8 of docs/OPEN-ITEMS.md (a reading worked out from About you answers the take points to)"
   },
   {
    "kind": "entry",

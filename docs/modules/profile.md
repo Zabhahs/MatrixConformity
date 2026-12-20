@@ -76,15 +76,19 @@ Every dimension the system measures is one row of the registry, 280 in all (the 
 - **source**: the document or code that names it;
 - **held** (added 2026-12-13, `docs/design/essence.md` section 4.1): what a sphere keeps of the key.
   `stored`: the essence (answers, first readings of a chart or a page), a value made where spheres meet, or
-  bookkeeping (104 keys). `passage`: a reading worked out each time its vessel is opened, by its home module's
-  `readings.py` (173 keys). `removed`: nothing reads it; the entry stays so values in old takes still decode
+  bookkeeping (97 keys). `passage`: a reading worked out each time its vessel is opened, by its home module's
+  `readings.py` (180 keys). `removed`: nothing reads it; the entry stays so values in old takes still decode
   (84 keys). The audit's counts were 118, 172 and 71; on 2026-12-13 T11 of `docs/OPEN-ITEMS.md` (decided by
   delegation) made the journal entries Hod's essence, so of the 15 journal counts held `stored`, 2 became
   `passage` (`journal.entries_count`, `journal.words`) and 13 `removed`; and X13 (decided by delegation) moved
-  `babylonian.omens` from `passage` to `stored` (the omen rules read what a take does not keep). Each group of
+  `babylonian.omens` from `passage` to `stored` (the omen rules read what a take does not keep); and on 2026-12-19 T8
+  (decided by delegation) moved the seven SOI-R norm keys that were `stored` (`soir.norm.sex`, `group`,
+  `age_outside_table`, `refused`, `z.behavior`, `z.attitude`, `z.desire`) to `passage`: the take points to the About
+  you answers it was scored with. Each group of
   the build plan stops its scorer storing its own `passage` and `removed` keys. Done: group 1 (`consistency`,
-  `journal`, `intake`) and group 2 (`jyotish`, `babylonian`): a new take of these stores none of them, and the
-  opening drops their `removed` keys from older takes too (the two chart engines have none). Exception: a
+  `journal`, `intake`), group 2 (`jyotish`, `babylonian`) and group 3 (`qcae`, `raadsr`, `soir`, `aacs`): a new take of
+  these stores none of them, and the opening drops their `removed` keys from older takes too (the two chart engines
+  have none; group 3 has `qcae.total`, `soir.norm.z.global` and `soir.norm.mean.global`). Exception: a
   `passages` row marked `kept_stored` is a reading its function makes but a new take still stores, for the
   reason the row gives (no row carries it since X17: the six dated Jyotish readings no longer are stored, so the
   export no longer lists their value on the take's own date). The later groups' scorers still store theirs. For a chart take stored with a
@@ -259,7 +263,11 @@ carries its `answers` (`{instrument: {item: answer}}`, its response rows); each 
 also carries its own `extra`; a module carries its `answer_sets`, its `responses` observations (answers given
 in a session where it has no take, and observers' answers). The ingest reads all of them back in, so an export
 read into an empty store gives the same snapshot. Readers accept version 1 too. A chart take's observation
-records `birth_observation`: the id of the `subject.birth` take its engine ran on.
+records `birth_observation`: the id of the `subject.birth` take its engine ran on. An SOI-R take's observation
+records `about_you_from`, `{profile key: the id of the observation the answer was given in}` for the birth date and
+the two answers its norm row's sex is read from (T8, group 3). A new take of a module whose group is done leaves
+its readings out of its values; in the export an earlier take's readings no longer appear among its values (X14, X17;
+X19 proposes the same for later groups), and the `readings` block gives the current ones.
 
 **Answer sets and answer rows** (step 0b, 2026-12-13). An answer set handed in with a take and linked to
 nothing else (a scorer's observers) is linked to that take on ingest: its observation gets `take` (the take's

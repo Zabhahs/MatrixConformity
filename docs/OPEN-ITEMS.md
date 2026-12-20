@@ -1,9 +1,9 @@
 # Open items: everything that waited for you
 
 This is every point that waited for you, as you asked: "when done package all items i did not respond to in a human-readable and contextual document with updated workflow." (20), and "Ask the questions and auto resolve open points in line with my sensibilities" (21).
-There are 139 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Nine of them (X10 to X18) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
+There are 140 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Ten of them (X10 to X19) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
 27 points are asked below, in 23 questions; the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
-112 are resolved: 15 settled outright by your own words, and 97 resolved in line with them.
+112 are resolved: 15 settled outright by your own words, and 97 resolved in line with them. X19 is put to you in this pass and is not counted as resolved.
 Any resolution is undone by a word from you; each one says how.
 
 - **Still to come: the updated workflow** (the last part). It is added when the changes now being built have landed. It is meant to set out the order of work from there: what is built next, and which steps wait on which of your answers.
@@ -431,6 +431,14 @@ Why it came up: the design says the birth data are Keter's answers and a chart t
 Your words: "2) yes do this but make sure the old build is recoverable on other branch for testing" (20), as for X17. X10 is not the ground for this point.
 What changes: the design's list of allowed differences names it, and one comparison entry names exactly those fields and cites this point. Nothing on screen changes.
 Undo: say "chart takes keep the birth copy".
+
+**X19. Every later group of the storage change: may a take's worked-out readings leave the export's stored values for an earlier take?**
+Not decided: put to you. Recommended: yes, for groups 3 to 6 (the questionnaires, Anima / Animus, PAS, Borderline). A new take of a module whose group is done stores no reading its function works out equal from the take's essence. In the export, an earlier take's readings no longer appear among its values. They are worked out again, equal, when the export is read back, and the readings block gives the current ones.
+Why it came up: X14 allowed it for Da'at's earlier takes and X17 for the chart engines, each time as a question put to you. Each later group meets the same point, so it is settled once.
+Your words: "2) yes do this but make sure the old build is recoverable on other branch for testing" (20), in answer to whether each sphere should store only its answers; and statement 21. The precedents are X14 and X17.
+What changes: the design's list of allowed differences names it, and each group adds one comparison entry per module, naming each key and citing this point. Group 3 added its four, resting on X14 and X17. Nothing on screen changes.
+What holds meanwhile: group 3's four entries stand on X14 and X17. Groups 4 to 6 do not rely on this point until you answer.
+Undo: say "readings stay in the export".
 
 ### The polar axes and the explorer
 

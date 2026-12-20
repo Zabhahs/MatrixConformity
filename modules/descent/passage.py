@@ -34,6 +34,9 @@ What a take keeps besides its answer rows (step 0b): `readings_version`, the ver
 functions it was scored under (a take that records it gets back every key its scorer made, a None among them);
 `carried_over`, each group its session lacked and the earlier observation it came from, which the opening reads;
 `unanswered`, the carry-over items its session showed and left unanswered.
+`about_you_from` (FACTS_FROM), the observation each "About you" answer its readings were made with was given in; the
+opening reads each through its pointer and gives the function the answers as the instrument ABOUT_YOU (SOI-R's norm
+position, T8 of docs/OPEN-ITEMS.md).
 """
 import copy
 import importlib
@@ -50,8 +53,9 @@ AXES = os.path.join(MODULES, "profile", "uprofile", "registry", "axes.json")
 # The modules whose group of the Build plan is done ("The groups, in order"): their scorer stores only the essence
 # on a new take (stored_part), and open_take drops their removed keys (registry `held: "removed"`) from every take,
 # old ones included. Group 1 (2026-12-13): consistency, journal and intake. Group 2 (2026-12-13): jyotish and
-# babylonian (they hold no removed key; their new takes store no reading their function works out equal).
-DROP_REMOVED = frozenset({"consistency", "journal", "intake", "jyotish", "babylonian"})
+# babylonian (they hold no removed key; their new takes store no reading their function works out equal). Group 3
+# (2026-12-19): qcae, raadsr, soir and aacs (qcae.total, soir.norm.z.global and soir.norm.mean.global are removed).
+DROP_REMOVED = frozenset({"consistency", "journal", "intake", "jyotish", "babylonian", "qcae", "raadsr", "soir", "aacs"})
 # The take field that records the version of its home module's reading functions it was scored under (TC3-18).
 # A take that records none was scored before versions were recorded: the module's current VERSION is used.
 VERSION_FIELD = "readings_version"
@@ -64,6 +68,12 @@ CARRIED_OVER = "carried_over"
 # The field that lists, for the groups that can be carried over, the items its session showed and left
 # unanswered ({instrument: [codes]}): a later session carries a group over only from a complete set first.
 UNANSWERED = "unanswered"
+# The take field that names the "About you" facts a take's readings were made with, as the observation each was
+# given in: {profile key: observation id}. The opening reads each fact through its pointer (the SOI-R norm position
+# is worked out from the birth date and the sex it was scored with; T8 of docs/OPEN-ITEMS.md). The facts reach the
+# function as the answers of the instrument ABOUT_YOU, item by profile key.
+FACTS_FROM = "about_you_from"
+ABOUT_YOU = "About you"
 SUPERSEDED = "superseded_values"  # uprofile.ingest.SUPERSEDED: key observations a later one covers
 
 
@@ -213,6 +223,11 @@ def take_answers(module, take, view=None, _seen=None):
         mine = {k: v for k, v in (answers.get(inst) or {}).items() if not str(k).startswith(pre)}
         mine.update({k: v for k, v in rows.items() if str(k).startswith(pre)})
         answers[inst] = mine
+    if obs.get(FACTS_FROM) and view is not None:  # the "About you" facts the take's readings were made with (T8)
+        for k, oid in (obs[FACTS_FROM] or {}).items():
+            v = resolve_pointer(view, {"observation_id": oid, "item": k})
+            if v is not None:
+                answers.setdefault(ABOUT_YOU, {})[k] = v
     if obs.get("birth_observation") and view is not None:  # a chart take's pointer to subject.birth (C3)
         lat = resolve_pointer(view, {"observation_id": obs["birth_observation"], "item": "subject.birth.lat"})
         if lat is not None:

@@ -63,7 +63,8 @@ class Battery(unittest.TestCase):
         mods = ex["profile"]["modules"]
         for m in ("qcae", "raadsr", "soir", "pas", "anima_animus", "borderline", "consistency", "aacs"):
             self.assertIn(m, mods)
-        self.assertIn("aacs.continuum", mods["aacs"]["values"])
+        self.assertIn("aacs.continuum", ex["readings"])  # worked out from the AACS answers (group 3)
+        self.assertEqual(mods["aacs"]["values"], {})
         answers = {(a["exam"], a["item"]): a for a in ex["exam_sessions"][0]["answers"]}
         self.assertEqual(answers[("raadsr", "cover.gender")]["via"], "anima_animus.gender_identity")
         # observer items are not put to the subject

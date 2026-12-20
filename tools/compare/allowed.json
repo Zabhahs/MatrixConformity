@@ -1,5 +1,5 @@
 {
-  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md).",
+  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md). The entries marked group 3 were added with group 3 of the Build plan (2026-12-19); those that cite X19 rest on the precedents X14 and X17 and were added to section 10's list the same day; X19 itself (docs/OPEN-ITEMS.md) is put to the owner and not yet decided.",
   "allowed": [
     {
       "name": "snapshot ids",
@@ -417,6 +417,154 @@
         "body/profile*/modules/jyotish/extra/lat",
         "body/profile*/modules/jyotish/extra/lon",
         "body/profile*/modules/babylonian/extra/birth"
+      ]
+    },
+    {
+      "name": "group 3: the removed keys of QCAE and SOI-R leave the gather (section 6)",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): essence.md section 10, 'in the gather's key set ... the removed keys of section 6' (the group's 3 keys, Build plan)",
+      "kind": "removed",
+      "outputs": "*gather",
+      "paths": [
+        "keys/qcae.total",
+        "keys/soir.norm.z.global",
+        "keys/soir.norm.mean.global",
+        "history/*/*/qcae.total",
+        "history/*/*/soir.norm.z.global",
+        "history/*/*/soir.norm.mean.global"
+      ]
+    },
+    {
+      "name": "group 3: the removed keys leave every opened take (section 6)",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): essence.md section 6, 'Removed keys in old takes are dropped when the vessel is opened'; section 10",
+      "kind": "removed",
+      "outputs": "*readings",
+      "paths": [
+        "*/values/qcae.total",
+        "*/values/soir.norm.z.global",
+        "*/values/soir.norm.mean.global",
+        "*/history/*/values/qcae.total",
+        "*/history/*/values/soir.norm.z.global",
+        "*/history/*/values/soir.norm.mean.global"
+      ]
+    },
+    {
+      "name": "group 3: the removed keys leave the export's profile (section 10)",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): essence.md section 10, 'in the export, the removed keys of section 6'",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/qcae/values/qcae.total",
+        "body/profile*/modules/soir/values/soir.norm.z.global",
+        "body/profile*/modules/soir/values/soir.norm.mean.global",
+        "body/profile*/modules/qcae/history/*/values/qcae.total",
+        "body/profile*/modules/soir/history/*/values/soir.norm.z.global",
+        "body/profile*/modules/soir/history/*/values/soir.norm.mean.global"
+      ]
+    },
+    {
+      "name": "group 3: QCAE readings move from the take's values to the export's readings block",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal.",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/qcae/values/qcae.*",
+      "to": "body/readings/{1}/value"
+    },
+    {
+      "name": "group 3: RAADS-R readings move from the take's values to the export's readings block",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal.",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/raadsr/values/raadsr.*",
+      "to": "body/readings/{1}/value"
+    },
+    {
+      "name": "group 3: SOI-R readings move from the take's values to the export's readings block",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. The norm position (soir.norm.sex, group, age_outside_table, refused, z.* and mean.*) moves the same way: it is worked out on Tzadi from the answers and the About you facts the take points to (decided by delegation, T8 of docs/OPEN-ITEMS.md).",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/soir/values/soir.*",
+      "to": "body/readings/{1}/value"
+    },
+    {
+      "name": "group 3: AACS readings move from the take's values to the export's readings block",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal.",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/aacs/values/aacs.*",
+      "to": "body/readings/{1}/value"
+    },
+    {
+      "name": "group 3, X19: an earlier QCAE take's readings leave its values in the export",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file proposes the same for groups 3 to 6 and is put to the owner, not yet decided: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/qcae/history/*/values/qcae.perspective_taking",
+        "body/profile*/modules/qcae/history/*/values/qcae.online_simulation",
+        "body/profile*/modules/qcae/history/*/values/qcae.cognitive",
+        "body/profile*/modules/qcae/history/*/values/qcae.emotion_contagion",
+        "body/profile*/modules/qcae/history/*/values/qcae.peripheral_responsivity",
+        "body/profile*/modules/qcae/history/*/values/qcae.proximal_responsivity",
+        "body/profile*/modules/qcae/history/*/values/qcae.affective",
+        "body/profile*/modules/qcae/history/*/values/qcae.split",
+        "body/profile*/modules/qcae/history/*/values/qcae.perspective_taking_stability",
+        "body/profile*/modules/qcae/history/*/values/qcae.contagion_vs_perspective"
+      ]
+    },
+    {
+      "name": "group 3, X19: an earlier RAADS-R take's readings leave its values in the export",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file proposes the same for groups 3 to 6 and is put to the owner, not yet decided: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/raadsr/history/*/values/raadsr.social_relatedness",
+        "body/profile*/modules/raadsr/history/*/values/raadsr.circumscribed_interests",
+        "body/profile*/modules/raadsr/history/*/values/raadsr.language",
+        "body/profile*/modules/raadsr/history/*/values/raadsr.sensory_motor",
+        "body/profile*/modules/raadsr/history/*/values/raadsr.total",
+        "body/profile*/modules/raadsr/history/*/values/raadsr.autistic_overlap"
+      ]
+    },
+    {
+      "name": "group 3, X19: an earlier SOI-R take's readings leave its values in the export",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file proposes the same for groups 3 to 6 and is put to the owner, not yet decided: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/soir/history/*/values/soir.behavior",
+        "body/profile*/modules/soir/history/*/values/soir.attitude",
+        "body/profile*/modules/soir/history/*/values/soir.desire",
+        "body/profile*/modules/soir/history/*/values/soir.global",
+        "body/profile*/modules/soir/history/*/values/soir.desire_behavior_gap",
+        "body/profile*/modules/soir/history/*/values/soir.norm.sex",
+        "body/profile*/modules/soir/history/*/values/soir.norm.group",
+        "body/profile*/modules/soir/history/*/values/soir.norm.age_outside_table",
+        "body/profile*/modules/soir/history/*/values/soir.norm.refused",
+        "body/profile*/modules/soir/history/*/values/soir.norm.z.behavior",
+        "body/profile*/modules/soir/history/*/values/soir.norm.z.attitude",
+        "body/profile*/modules/soir/history/*/values/soir.norm.z.desire",
+        "body/profile*/modules/soir/history/*/values/soir.norm.mean.behavior",
+        "body/profile*/modules/soir/history/*/values/soir.norm.mean.attitude",
+        "body/profile*/modules/soir/history/*/values/soir.norm.mean.desire"
+      ]
+    },
+    {
+      "name": "group 3, X19: an earlier AACS take's readings leave its values in the export",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file proposes the same for groups 3 to 6 and is put to the owner, not yet decided: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/aacs/history/*/values/aacs.continuum"
+      ]
+    },
+    {
+      "name": "group 3, T8: the SOI-R take points to the About you answers its norm position was worked out from",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): decided by delegation, T8 of docs/OPEN-ITEMS.md ('The SOI-R take stores a pointer to the About you birth date and sex it was scored with', to_apply, first line): the observation field about_you_from names, for the birth date and each answer the norm row's sex is read from, the observation it was given in. Undo (T8): 'store it at the take', and this entry goes",
+      "kind": "added",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/soir/observation/about_you_from",
+        "body/profile*/modules/soir/history/*/observation/about_you_from"
       ]
     }
   ]
