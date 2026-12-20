@@ -24,6 +24,13 @@ What a home module's readings.py may declare besides HOME, VERSION, READINGS and
                         when the opening gets the same answers without it (X21, statement 28; with an optional
                         same_answers(field, copy, rows, take) -> bool that says when). A take stored before keeps
                         the field and the opening reads it as before
+    LEGACY_FILL         False: a take that records readings_version is not read forward by descent/legacy.py (PAS: some of
+                        its readings are stored with the take, the rest worked out, and a signal made from the stored
+                        ones alone would leave out the others)
+    SIDE_BLOCK_COPIES, shown_block(essence), session_exact(before, after, entries, takes)
+                        PAS, which replays its takes: the side-block fields that repeat a value the take holds
+                        (drop_side_copies); the profile block the scorer is handed when the takes store no reading
+                        (shown_block); and the pairs the exam runner compares before it stores less (session_exact)
     EARLIER_TAKES       True: the Essence's history holds the earlier takes of the module, oldest first, each an
                         Essence (PAS's replay, section 5 rule 6)
     ALL_ANSWER_SETS     True: every answer set of the module on or before the as-of date belongs to the take
@@ -60,9 +67,10 @@ AXES = os.path.join(MODULES, "profile", "uprofile", "registry", "axes.json")
 # old ones included. Group 1 (2026-12-13): consistency, journal and intake. Group 2 (2026-12-13): jyotish and
 # babylonian (they hold no removed key; their new takes store no reading their function works out equal). Group 3
 # (2026-12-19): qcae, raadsr, soir and aacs (qcae.total, soir.norm.z.global and soir.norm.mean.global are removed). Group 4
-# (2026-12-20): anima_animus (its 13 removed keys are listed in the registry).
+# (2026-12-20): anima_animus (its 13 removed keys are listed in the registry). Group 5 (2026-12-20): pas (its 16
+# removed keys are listed in the registry).
 DROP_REMOVED = frozenset({"consistency", "journal", "intake", "jyotish", "babylonian", "qcae", "raadsr", "soir", "aacs",
-                          "anima_animus"})
+                          "anima_animus", "pas"})
 # The take field that records the version of its home module's reading functions it was scored under (TC3-18).
 # A take that records none was scored before versions were recorded: the module's current VERSION is used.
 VERSION_FIELD = "readings_version"
@@ -339,6 +347,17 @@ def _uregistry():
     return registry
 
 
+def _lift(module, values, extra, obs):
+    """The first legacy fill (descent/legacy.py: readings a take older than its keys lacks, made from what it stores). A
+    take that records readings_version was scored since the version was recorded (after the old build, before or after
+    its group was done), and a module that declares LEGACY_FILL = False (PAS) is not read forward from what the take stores: a take of its own stores some readings and not others, and a signal
+    made from the stored readings alone would leave out those it no longer stores. The fill that runs once the function
+    has given the readings back (open_take, after `work_out`) stays: it then reads the whole of the take."""
+    if (obs or {}).get(VERSION_FIELD) is not None and not _declared(module, "LEGACY_FILL", True):
+        return dict(values)
+    return legacy.lift(module, values, extra, obs)
+
+
 def open_take(module, take, block=None, as_of=None, *, view=None, earlier=None, current=True, default_ref=None,
               notes=None, side=True):
     """The take's values, opened (Build plan): its stored keys (a take older than its keys read forward by
@@ -355,7 +374,7 @@ def open_take(module, take, block=None, as_of=None, *, view=None, earlier=None, 
     -> a new dict."""
     obs = take.get("observation") or {}
     extra = (take.get("extra") or None) if side else None
-    vals = legacy.lift(module, take.get("values") or {}, extra, obs)
+    vals = _lift(module, take.get("values") or {}, extra, obs)
     history = []
     if _declared(module, "EARLIER_TAKES"):
         history = [essence_of(module, t, block, as_of, view=view) for t in earlier or []]
@@ -416,6 +435,68 @@ def stored_part(module, take, view=None):
         out.update({k: vals[k] for k in lost})
 
 
+def removed_key(module, key):
+    """Whether `key` is one of the module's keys the registry holds `removed` and the module's group is done: a new
+    observation never stores it, and the opening drops it from every take."""
+    return module in DROP_REMOVED and key.split(".", 1)[0] == module and registry_passages()["held"].get(key) == "removed"
+
+
+def worked_out_key(module, key):
+    """Whether a new take of a done group's module (DROP_REMOVED) leaves `key` out of its own values when the replay of
+    the module gives it back for the whole session (`session_exact`): the registry holds it `passage`, and its row is not
+    marked `not_made` or `kept_stored`. A key of another module is never left out."""
+    if module not in DROP_REMOVED or key.split(".", 1)[0] != module:
+        return False
+    reg = registry_passages()
+    return reg["held"].get(key) == "passage" and not any(
+        r["key"] == key and (r.get("not_made") or r.get("kept_stored")) for r in reg["passages"])
+
+
+def drop_side_copies(module, entry):
+    """Leave out of a new take's side block each field the module declares in SIDE_BLOCK_COPIES that only repeats a value
+    the take holds. A declaration is (path, of): path, the keys down the side block ("*" for every key of a level), and of,
+    what the field repeats: a registry key with "{}" for the key the "*" matched (`"pas.{}.primitive"`), among the take's
+    values, or (instrument, {key matched: item}), an answer among its rows. The field goes only when it equals what it
+    repeats; a level left empty goes with it. A field the take does not hold, or that differs, stays (X21, statement 28).
+    -> the paths dropped."""
+    extra = entry.get("extra") or {}
+    vals = entry.get("values") or {}
+    rows = entry.get("answers") or {}
+    gone = []
+
+    def repeated(of, star):
+        if isinstance(of, (tuple, list)):
+            return (rows.get(of[0]) or {}).get(of[1].get(star))
+        return vals.get(of.format(star))
+
+    def walk(node, path, rest, of, star):
+        if not rest or not isinstance(node, dict):
+            return
+        for key in (list(node) if rest[0] == "*" else [rest[0]]):
+            if key not in node:
+                continue
+            st = key if rest[0] == "*" else star
+            if len(rest) > 1:
+                walk(node[key], path + (key,), rest[1:], of, st)
+                continue
+            src = repeated(of, st)
+            if src is not None and node[key] == src and type(node[key]) is type(src):
+                del node[key]
+                gone.append(path + (key,))
+
+    for path, of in _declared(module, "SIDE_BLOCK_COPIES") or ():
+        walk(extra, (), tuple(path), of, None)
+    for path in gone:  # a level the drop left empty goes with it (one that was empty before stays)
+        for n in range(len(path) - 1, 0, -1):
+            node = extra
+            for k in path[:n - 1]:
+                node = node.get(k) if isinstance(node, dict) else None
+            if not isinstance(node, dict) or not isinstance(node.get(path[n - 1]), dict) or node[path[n - 1]]:
+                break
+            del node[path[n - 1]]
+    return gone
+
+
 def disagreements(snapshot, as_of=None):
     """Every reading a take of a done group's module (DROP_REMOVED) stores although its home function, given the
     take's essence, gives back another value: {module: [{"take", "key", "stored", "worked_out"}]}, the modules with
@@ -436,14 +517,19 @@ def disagreements(snapshot, as_of=None):
                                                      "answers": block.get("answers") or {},
                                                      "extra": block.get("extra") or {}}]
         rows = []
-        for t in takes:
+        replays = bool(_declared(module, "EARLIER_TAKES"))  # PAS: each take is opened with every other take
+        for n, t in enumerate(takes):
             vals = t.get("values") or {}
             own = {k: v for k, v in vals.items() if k.split(".", 1)[0] == module and held.get(k) == "passage"
                    and k not in unmade}
             if not own:
                 continue
+            if replays and (t.get("observation") or {}).get(VERSION_FIELD) is None:
+                continue  # a take that holds its readings and no answers is read as stored (it enters the replay as stored)
             rest = {k: v for k, v in vals.items() if k not in own}  # what the opening reads beside the readings
-            got = work_out(module, essence_of(module, t, block, as_of, rest, view=snapshot), as_of, keep_none=True)
+            history = [essence_of(module, x, block, as_of, view=snapshot) for x in takes if x is not t] if replays else None
+            got = work_out(module, essence_of(module, t, block, as_of, rest, snapshot, history), as_of,
+                           earlier=replays and n < len(takes) - 1, keep_none=True)
             for k in sorted(own):
                 if k in got and not _same(k, got[k], own[k]):
                     rows.append({"take": (t.get("observation") or {}).get("observation_id"), "key": k,
@@ -470,6 +556,72 @@ def as_scored(snapshot, modules):
                 "answers": b.get("answers") or {}}
         b["values"] = open_take(m, take, b, None, view=snapshot, earlier=list(b.get("history") or []))
     return out
+
+
+def _replay_essences(module, block, takes, snapshot):
+    """The Essence of the last of `takes` (an empty one when there is none), with the earlier ones as its history: the
+    form a module that replays its takes (EARLIER_TAKES) is handed. block: the snapshot block (its answer sets)."""
+    takes = [dict(t, values=t.get("values") or {}) for t in takes]
+    history = [essence_of(module, t, block, None, view=snapshot) for t in takes[:-1]]
+    main = takes[-1] if takes else {"observation": {}, "values": {}, "extra": {}, "answers": {}}
+    vals = _lift(module, main["values"], main.get("extra") or {}, main.get("observation") or {})
+    return essence_of(module, main, block, None, vals, snapshot, history)
+
+
+def _past_takes(block):
+    """The takes a snapshot block holds, oldest first: its earlier takes, then its current take."""
+    out = list(block.get("history") or [])
+    if block.get("observation"):
+        out.append({"observation": block["observation"], "values": block.get("values") or {},
+                    "extra": block.get("extra") or {}, "answers": block.get("answers") or {}})
+    return out
+
+
+def shown_block(module, snapshot):
+    """The block the profile showed for `module` before its group was done, {"values", "key_meta"}: for a module whose
+    readings function declares `shown_block(essence)` (PAS, whose scorer is handed the profile's current block: its
+    readings and the key observations that outlive a take). The block is made again from the stored takes and the
+    answers, as the gather reads them, so a new take that stores no reading hands the scorer what the stored one did.
+    None when the module declares none, has no block in the snapshot, or neither its takes nor its answer sets record
+    readings_version (a profile all of whose takes hold their readings: the stored block is what the scorer is handed,
+    as before)."""
+    fn = _declared(module, "shown_block")
+    block = ((snapshot or {}).get("modules") or {}).get(module)
+    if fn is None or not isinstance(block, dict):
+        return None
+    takes = _past_takes(block)
+    sets = [s.get("observation") or {} for s in block.get("answer_sets") or []]
+    if not any((o or {}).get(VERSION_FIELD) for o in [t.get("observation") for t in takes] + sets):
+        return None
+    return fn(_replay_essences(module, block, takes, snapshot))
+
+
+def session_exact(module, snapshot, entries, sets, report=None):
+    """For a module that replays its takes (PAS): whether the readings the opening will work out after a session is
+    stored equal the readings the profile shows after the entries the scorer made are stored, and each take's own
+    readings equal those the opening works out for it as an earlier take. A session for which they differ is stored as
+    the scorer made it, every reading kept, so that nothing is lost. The module's own `session_exact` gives the pairs
+    to compare. A module that does not replay its takes: True.
+    entries: [(entry, keys_only)], as the scorer made them and `_finish` completed the takes; sets: the answer sets the
+    session stores. snapshot: the profile as stored (the module's answer sets in its block). report: a list that gets the
+    keys that differ."""
+    fn = _declared(module, "session_exact")
+    if fn is None:
+        return True
+    block = dict(((snapshot or {}).get("modules") or {}).get(module) or {})
+    past = _past_takes(block)
+    before = _replay_essences(module, block, past, snapshot)
+    after_block = dict(block, answer_sets=list(block.get("answer_sets") or []) + list(sets or []))
+    new = [e for e, keys_only in entries if not keys_only]
+    all_takes = past + new
+    after = _replay_essences(module, after_block, all_takes, snapshot)
+    each = [_replay_essences(module, after_block, [t for t in all_takes if t is not x] + [x], snapshot) for x in new]
+    differ = []
+    for want, have in fn(before, after, entries, each):
+        differ += sorted(k for k in set(want) | set(have) if k not in want or k not in have or not _same(k, have[k], want[k]))
+    if report is not None:
+        report += differ
+    return not differ
 
 
 def open_snapshot(snapshot, as_of=None, modules=None):
@@ -517,4 +669,4 @@ def readings_block(gather, snapshot=None):
 
 
 __all__ = ["Essence", "readings_block", "open_take", "open_snapshot", "resolve_pointer", "essence_of", "work_out", "take_answers",
-           "readings_module", "stored_part", "disagreements", "as_scored", "DROP_REMOVED", "VERSION_FIELD"]
+           "readings_module", "stored_part", "disagreements", "as_scored", "shown_block", "session_exact", "worked_out_key", "removed_key", "drop_side_copies", "DROP_REMOVED", "VERSION_FIELD"]

@@ -905,6 +905,37 @@ class DataChain(unittest.TestCase):
         # no gap: nothing is worked out from self and observer
         self.assertIsNone(agreement({k + "self": 6.0, k + "observer": 2.0}))
 
+    def test_motion_reads_pas_regression_from_the_gathered_reading_first(self):
+        """The regression the motion map uses is PAS's own reading, made once by the module and gathered. Where it is
+        missing (a profile with no Contact reading, so no regression is made) the map still builds one from the gathered
+        primitive, compensation and modification, as before group 5; nothing is read from a stored value."""
+        from visualizer.resolver.motion import Inputs
+        from visualizer.resolver.resolve import load_maps
+        maps = load_maps()[0]
+
+        class Ctx:
+            def __init__(self, values):
+                self.values, self.maps = values, maps
+
+            def gv(self, key):
+                return self.values.get(key)
+
+            def measure(self, name):
+                return {}
+        base = {"pas.ei.primitive": "E", "pas.rf.primitive": "R+", "pas.au.primitive": "A",
+                "pas.ei.compensation": "c", "pas.rf.compensation": "u", "pas.au.compensation": "u+"}
+        # the gathered reading, when there is one, is what the map uses (and the only input it lists)
+        got = Inputs(Ctx(dict(base, **{"pas.regression": 0.4})))
+        self.assertEqual((got.v["reg"], got.used["reg"]), (0.4, ["pas.regression"]))
+        # a gathered reading that is zero is still the reading
+        self.assertEqual(Inputs(Ctx(dict(base, **{"pas.regression": 0.0}))).v["reg"], 0.0)
+        # without it: the fallback from the gathered levels, named by its inputs
+        fall = Inputs(Ctx(base))
+        self.assertIsNotNone(fall.v["reg"])
+        self.assertEqual(fall.used["reg"], ["pas.ei.primitive", "pas.ei.compensation", "pas.ei.modification"])
+        # and nothing at all without a primitive reading
+        self.assertIsNone(Inputs(Ctx({})).v["reg"])
+
     def test_one_daat_step_for_every_output(self):
         from visualizer.resolver.resolve import gather
         s = sample("sample_full.json")

@@ -50,7 +50,10 @@ class Review(unittest.TestCase):
         for word in ("988", "Samaritans", "helpline", "hotline", "crisis"):
             self.assertNotIn(word, sh["text"] + " ".join(sh["actions"]))
         # a Wechsler take in the session is the current PAS take, so the Digit Symbol reaches the rules
-        self.assertIn("pas.digit_symbol", snap["modules"]["pas"]["values"])
+        # (a new take stores no Digit Symbol since group 5: it is worked out when the take is opened)
+        self.assertNotIn("pas.digit_symbol", snap["modules"]["pas"]["values"])
+        self.assertEqual((ex["readings"]["pas.digit_symbol"]["worked_out"], ex["readings"]["pas.digit_symbol"]["home"]),
+                         (True, "pas"))
         # thresholds set in the review (proposed) now evaluate on the scorers' ranges
         for rid in ("BL-COORDINATE-HIGH", "BL-DSM-1-HIGH", "BL-FEATURE-4"):
             self.assertIn(rid, fired)

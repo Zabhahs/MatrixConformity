@@ -122,6 +122,8 @@ class Inputs:
         if reg is not None:
             put("reg", reg, "pas.regression")
         else:
+            # Where PAS makes no regression (no Contact reading) the map builds one from the gathered levels. Taking it
+            # out changes the scene's explain list for a PASQ-only profile (the comparison shows it): kept, open point.
             xs = [prim_s[d] * max(v["comp_" + d] or 0, v["mod_" + d] or 0) for d in prim_s if prim_s[d] is not None]
             put("reg", mean(xs), "pas.ei.primitive", "pas.ei.compensation", "pas.ei.modification")
         # SOI-R

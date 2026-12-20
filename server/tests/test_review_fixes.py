@@ -310,7 +310,10 @@ class Sessions(Base):
         self.assertIn("pas", fin["scored_modules"])
         p = self.modules()["pas"]
         self.assertEqual(p["observation"]["observation_id"], "pas-%s" % sid)
-        self.assertIn("pas.normal_level", p["values"])
+        # the Wechsler take is the current take: its Normal Level is worked out when the take is opened (group 5)
+        self.assertNotIn("pas.normal_level", p["values"])
+        st, ex = self.call("GET", "/api/me/export")
+        self.assertTrue(ex["readings"]["pas.normal_level"]["worked_out"])
 
     def test_boolean_is_not_an_option(self):
         st, xs = self.call("POST", "/api/exam-sessions", {"exams": ["qcae"]})

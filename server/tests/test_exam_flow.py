@@ -249,7 +249,14 @@ class Branching(Base):
             seen.append(inp)
             return real(inp)
 
-        with mock.patch("pas.observe.score", side_effect=spy):
+        from examrunner import pipeline as P
+        job = P.score_pas
+
+        def scorer_only(*a, **k):  # the scorer's own inputs: the replay that checks the session scores them again
+            with mock.patch("pas.observe.score", side_effect=spy):
+                return job(*a, **k)
+
+        with mock.patch.object(P, "score_pas", scorer_only):
             st, fin = self.call("POST", "/api/exam-sessions/%s/finish" % sid)
         self.assertEqual(st, 200, fin)
         basic = [i["basic"] for i in seen if "basic" in i]

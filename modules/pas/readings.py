@@ -25,6 +25,7 @@ from . import observe, signals, supplement
 
 HOME = "pas"
 VERSION = "1"
+LEGACY_FILL = False       # a take that records readings_version is not read forward (descent.passage._lift)
 EARLIER_TAKES = True      # the Essence's history holds the earlier PAS takes, oldest first (the replay)
 ALL_ANSWER_SETS = True    # every supplement set on or before the as-of date belongs to the take
 DIMS = ("ei", "rf", "au")
@@ -51,6 +52,24 @@ READINGS.update({
     "pas.regression": tuple("pas.%s.primitive" % d for d in DIMS) + _MOD,
     "pas.stress": ("pas.contact_instability", "pas.repression", "pas.episodic", "pas.regression"),
 })
+
+# The side-block fields that only repeat a value the take holds (descent.passage.drop_side_copies; X21, statement 28):
+# the symbol each part reads, held beside the take's own reading of it, and the primitive pole each Basic dimension was
+# scored against, held beside the pole answers it was chosen from. A new take leaves each out when it equals what it
+# repeats. Not these: the Wechsler take's pending symbols (their only home), `supplement.pasqbs.state.*.compensation` (the
+# reading the state was read against, which may come from an earlier take, so an equal value in this take cannot be shown),
+# `supplement.pasqbs.primitive_poles` and `basic_primitive_poles` where a dimension's pole was not answered (the replay
+# reads the first; the second holds the primitive reading instead of an answer). This is a second form beside SECOND_COPIES
+# (descent.passage._drop_copies leaves out a whole side-block field equal to answer rows); these are nested fields each
+# equal to one value the take holds, so they go through descent.passage.drop_side_copies.
+SIDE_BLOCK_COPIES = (
+    (("primitive", "symbols", "*"), "pas.{}.primitive"),
+    (("basic", "symbols", "*"), "pas.{}.compensation"),
+    (("supplement", "pasqc", "modification", "*", "symbol"), "pas.{}.modification"),
+    (("supplement", "pasqc", "contact_stability", "value"), "pas.contact_stability"),
+    (("supplement", "pasqbs", "state", "*", "state"), "pas.{}.compensation_state"),
+    (("basic_primitive_poles", "*"), ("pasqb", dict(POLE_ITEMS))),
+)
 
 _ORDER = {}
 
@@ -261,6 +280,34 @@ def work_out(essence, as_of=None):
     if not block:
         return {}
     return {k: v for k, v in block["values"].items() if k in READINGS}
+
+
+def shown_block(essence):
+    """The PAS block the profile shows once the essence's take is stored, as the scorer is handed it for the next
+    session: {"values", "key_meta"} (the replay's block: the take's readings and the key observations that outlive
+    it). A take that stores no reading hands the scorer this, made again, what it was handed when it stored them."""
+    return _prior(replay(_steps(essence)))
+
+
+def session_exact(before, after, entries, takes):
+    """What passage.session_exact compares: the readings the profile shows after the session's entries are stored, and
+    those the replay gives once they are; then each take of the session's own readings, and those the replay gives for it
+    (the take as an earlier take, which is how it is opened once a later take is stored). -> ([(shown, replayed)]).
+    before: the Essence of the last take before the session (its history and the answer sets the profile held); after:
+    the same with the session's takes and answer sets; entries: [(entry, keys_only)] as the scorer made them, folded over
+    the block the profile showed (the replay of `before`) as the store folds them; takes: one Essence for each entry
+    that is a take, each with every other take as its history."""
+    block = replay(_steps(before))
+    for entry, keys_only in entries:
+        block = fold(block, entry, keys_only)
+    got = replay(_steps(after))
+    pick = lambda b: {k: v for k, v in ((b or {}).get("values") or {}).items() if k in READINGS}
+    pairs = [(pick(block), pick(got))]
+    for (entry, _), ess in zip([e for e in entries if not e[1]], takes):
+        km = entry.get("key_meta") or {}
+        own = {k: v for k, v in (entry.get("values") or {}).items() if k in READINGS and k not in km}
+        pairs.append((own, work_out_earlier(ess)))
+    return pairs
 
 
 def work_out_earlier(essence, as_of=None):

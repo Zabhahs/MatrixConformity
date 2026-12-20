@@ -13,6 +13,18 @@
 > `pasf_strength` (40·share − 16). `extra.pending_symbols` stays as the guard for a symbol the schema
 > does not list (none today). Where this page names those `extra` fields, read the above.
 
+> **2026-12-20, group 5: what a new PAS take stores** (docs/design/essence.md, "Group 5, as built"). A take made by the
+> exam runner stores its answers (PASQ, PASQB with its pole choices, the Wechsler scores, and the supplements' answers on the
+> last take of the session or on an answer set), its bookkeeping and `readings_version`. The 16 removed keys
+> (`first_pole_share`, `compensation_scaled`, `modification_score`, `awareness`, `defended_tension`) are never stored again,
+> not on a take and not as a key observation. `pas.digit_symbol` and `pas.normal_level` are not stored: they are worked out
+> when the vessel is opened. The other 19 readings stay stored, with their key records, because a later key observation can
+> cover them (their passages rows in the registry carry `kept_stored`); the side block no longer repeats a symbol the take holds
+> (`SIDE_BLOCK_COPIES`). The scorer is still handed the profile's PAS block (`prior`); the runner makes it again from the
+> stored takes (`descent.passage.shown_block`), and it stores less only when the replay gives what the scorer made for the
+> whole session (`descent.passage.session_exact`). A take stored before keeps what it stored; the removed keys leave it when
+> it is opened.
+
 Turns two kinds of input into a `modules.pas` observation in the shape of
 `modules/visualizer/schema/profile.schema.json`:
 
@@ -326,11 +338,11 @@ modification in its formula.
 
 ### How the answers reach the profile (exam runner)
 
-`server/examrunner/pipeline.py` `score_pas` takes `pasqbs.*` / `pasqc.*` from the
+`server/examrunner/pipeline.py` `score_pas` (its `prior` is `Pipeline._pas_prior`, group 5) takes `pasqbs.*` / `pasqc.*` from the
 `borderline_pas` answers and attaches them, with the current PAS block as `prior`, to the last PAS
 input of the session. With a PAS take in the session they are folded into it. Without one, the
 entry is stored as key observations only (`ProfileStore.append_keys`, observation ids
-`pas-<session>-<key>`), so the current PAS take keeps its values. The PAS scorer runs before the
+`pas-<session>-<key>`; since group 5 without the removed keys), so the current PAS take keeps its values. The PAS scorer runs before the
 Borderline scorer, whose feeds `pas.contact` and `pas.compensation` already read
 `pas.contact_stability` and `pas.<dim>.compensation_state`.
 

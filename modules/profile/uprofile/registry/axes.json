@@ -1,5 +1,5 @@
 {
- "about": "Universal Profile axis registry: every dimension the system measures. Data; edit by hand. Design: docs/modules/profile.md. status 'proposed' marks names or ranges this registry or an upstream document had to assume. axes[].held says what a sphere keeps of each key (docs/design/essence.md section 4.1): 'stored' (essence, a value made where spheres meet, bookkeeping), 'passage' (worked out when its vessel is opened, by the function its passages row names) or 'removed' (nothing reads it; the entry stays so old values decode). passages: one row per reading worked out at a passage, with its home, what it is made from, its function and that function's version (section 4.2); `not_made` marks a row whose function does not make the reading yet, so the scorer keeps storing it; `kept_stored` marks a row whose function makes the reading but whose new takes store it as well, with the reason (no row carries it since X17 of docs/OPEN-ITEMS.md: the six dated Jyotish readings that did are no longer stored on new takes). A row's station and passage (path, letter, from, to) are not kept here: uprofile.registry.passages works them out from modules/structure/tree.json, as an axis's station comes from its module's station there. So moving a module to another station is a change of tree.json alone; registry/items.json, which names the paths of the chart pointers, is then made again by `python -m exams build`.",
+ "about": "Universal Profile axis registry: every dimension the system measures. Data; edit by hand. Design: docs/modules/profile.md. status 'proposed' marks names or ranges this registry or an upstream document had to assume. axes[].held says what a sphere keeps of each key (docs/design/essence.md section 4.1): 'stored' (essence, a value made where spheres meet, bookkeeping), 'passage' (worked out when its vessel is opened, by the function its passages row names) or 'removed' (nothing reads it; the entry stays so old values decode). passages: one row per reading worked out at a passage, with its home, what it is made from, its function and that function's version (section 4.2); `not_made` marks a row whose function does not make the reading yet, so the scorer keeps storing it; `kept_stored` marks a row whose function makes the reading but whose new takes store it as well, with the reason (since group 5 of the essence change, 19 PAS rows carry it: a later key observation covers a take's own value, so the take keeps it; the six dated Jyotish readings that carried it before are no longer stored on new takes, X17 of docs/OPEN-ITEMS.md). A row's station and passage (path, letter, from, to) are not kept here: uprofile.registry.passages works them out from modules/structure/tree.json, as an axis's station comes from its module's station there. So moving a module to another station is a change of tree.json alone; registry/items.json, which names the paths of the chart pointers, is then made again by `python -m exams build`.",
  "version": 1,
  "types": {
   "integer": "whole number (num column)",
@@ -5053,7 +5053,8 @@
    ],
    "basis": "PASQ: 20 answers (share choosing one pole, banded); or the Wechsler subtest scores",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.ei.compensation",
@@ -5072,7 +5073,8 @@
    ],
    "basis": "PASQB: 12 answers for the pole (share compensated, banded); or the Wechsler subtest scores",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.ei.modification",
@@ -5087,7 +5089,8 @@
    ],
    "basis": "pasqc: 4 answers (banded); or the Wechsler subtest scores",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.rf.primitive",
@@ -5102,7 +5105,8 @@
    ],
    "basis": "PASQ: 20 answers (share choosing one pole, banded); or the Wechsler subtest scores",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.rf.compensation",
@@ -5121,7 +5125,8 @@
    ],
    "basis": "PASQB: 12 answers for the pole (share compensated, banded); or the Wechsler subtest scores",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.rf.modification",
@@ -5136,7 +5141,8 @@
    ],
    "basis": "pasqc: 4 answers (banded); or the Wechsler subtest scores",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.au.primitive",
@@ -5151,7 +5157,8 @@
    ],
    "basis": "PASQ: 20 answers (share choosing one pole, banded); or the Wechsler subtest scores",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.au.compensation",
@@ -5170,7 +5177,8 @@
    ],
    "basis": "PASQB: 12 answers for the pole (share compensated, banded); or the Wechsler subtest scores",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.au.modification",
@@ -5185,7 +5193,8 @@
    ],
    "basis": "pasqc: 4 answers (banded); or the Wechsler subtest scores",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.digit_symbol",
@@ -5248,7 +5257,8 @@
    ],
    "basis": "pas.normal_level + the nine readings written as one string",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.ei.compensation_state",
@@ -5266,7 +5276,8 @@
    ],
    "basis": "pasqbs: 4 answers cut at 0.5, read against pas.ei.compensation",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.rf.compensation_state",
@@ -5284,7 +5295,8 @@
    ],
    "basis": "pasqbs: 4 answers cut at 0.5, read against pas.rf.compensation",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.au.compensation_state",
@@ -5302,7 +5314,8 @@
    ],
    "basis": "pasqbs: 4 answers cut at 0.5, read against pas.au.compensation",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.contact_stability",
@@ -5315,7 +5328,8 @@
    ],
    "basis": "pasqc: mean of 3 answers (items 13-15)",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.contact_instability",
@@ -5336,7 +5350,8 @@
    ],
    "basis": "1 - pas.contact_stability, else the three modification readings (pas/signals.py)",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.repression",
@@ -5372,7 +5387,8 @@
    ],
    "basis": "the compensation states, else primitive strength x compensation level (pas/signals.py)",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.episodic",
@@ -5384,7 +5400,8 @@
    ],
    "basis": "pas.digit_symbol at l+ or h+ (pas/signals.py)",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.regression",
@@ -5411,7 +5428,8 @@
    ],
    "basis": "primitive strength x (1 - modification level), mean over dimensions (pas/signals.py)",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "pas.stress",
@@ -5432,7 +5450,8 @@
    ],
    "basis": "mean of pas.contact_instability, repression, episodic, regression (pas/signals.py)",
    "function": "pas.readings.work_out",
-   "version": "1"
+   "version": "1",
+   "kept_stored": "a PASQ part or a supplement stores this reading as a key observation with its own record (confidence, instrument, date); a new take keeps its own value of it, so that the export's key_meta and superseded_values and the gather's provenance stay as the old build gave them (group 5, design point 1: the owner may let it go, see docs/design/essence.md Group 5, as built)"
   },
   {
    "key": "qcae.perspective_taking",

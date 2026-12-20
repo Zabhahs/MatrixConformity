@@ -257,6 +257,12 @@ entries, kept as answer rows, not its counts. Of the journal's 15 stored counts,
 out, 16 removed, and the totals 103 stored, 174 worked out, 84 removed (the registry's counts). The table keeps
 the audit's figures.
 
+**And since group 5 (2026-12-20).** The pas row keeps its figures (21 worked out, 16 removed), but a new PAS take stores 19 of the 21
+worked-out readings all the same: their passages rows are marked `kept_stored` in the registry, with the reason (a later PASQ part
+or supplement stores the reading as a key observation, and the export's `key_meta` and `superseded_values` and the gather's
+provenance would differ from the old build's without the take's own value). Only `pas.digit_symbol` and `pas.normal_level`
+leave the take. The registry holds this, not a list in code. It is design point 1 of group 5, for the owner (see "Group 5, as built").
+
 **And since X13 of `docs/OPEN-ITEMS.md` (2026-12-13, decided by delegation, applied with group 2).**
 `babylonian.omens` is essence by the test of section 1.4 (b) and held stored. The babylonian row then reads 38 stored
 and 10 worked out, and the totals 104 stored, 173 worked out, 84 removed (the registry's counts since group 2).
@@ -400,7 +406,7 @@ Two copies that this raises:
 | Keter (`subject`) | the six "About you" answers | `subject.birth.offset_source`, `time_check` | nothing; the 6 doubtful birth lookups stay stored as they are, as Keter's givens (T16 of `docs/OPEN-ITEMS.md`, decided by delegation 2026-12-13) |
 | Chokhmah (`jyotish`) | the sky's first readings: 9 body positions (the seven planets, Rahu mean and true) and the ascendant, `frame.ramc`, `mc`, `obliquity`, `saturn.transits`, and the engine's three period lists (C22) | `ayanamsa_deg`; the zone argument the engine ran with when it differs from the stored zone; a **pointer** to the `subject.birth` observation the engine ran on (C3) | 13 readings worked out on Chet (signs, Ketu, running periods, Sade Sati, frame angles), the six dated readings among them (X17) |
 | Hod (`babylonian`) | 33 first readings (positions, calendar, visibility, rise and set, eclipses, lunar three), and the omens (X13 of `docs/OPEN-ITEMS.md`, section 1.4) | `input_level`, `ayanamsa_deg`, `reading_utc`, `window`; a pointer to the `subject.birth` observation (C3) | 10 readings worked out on Qof (signs, eclipse picks, waxing, frame) |
-| Binah (`pas`) | up to 146 answers: PASQ 70, PASQB 36 shown and up to 3 pole choices, Wechsler 10 scores (the test form in the take's metadata), pasqc 15, pasqbs 12 with the pole each was worded from; supplements given without a PAS take on an answer set (C23) | provenance; the pole shown with each pasqbs answer | all 37 PAS keys (21 worked out on Yod, `pas.normal_level` among them; 16 removed) |
+| Binah (`pas`) | up to 146 answers: PASQ 70, PASQB 36 shown and up to 3 pole choices, Wechsler 10 scores (the test form in the take's metadata), pasqc 15, pasqbs 12 with the pole each was worded from; supplements given without a PAS take on an answer set (C23) | provenance; the pole shown with each pasqbs answer | all 37 PAS keys (21 worked out on Yod, `pas.normal_level` among them; 16 removed). Since group 5 (2026-12-20) a new take stores 19 of the 21 anyway (`kept_stored` in the registry, 1.1) and none of the 16 |
 | Chesed (`qcae`) | 31 answers and 6 perspective-under-arousal answers (on an answer set when QCAE was not taken in that session) | provenance | 10 worked out on Lamed, 1 removed (`qcae.total`) |
 | Gevurah (`raadsr`) | 80 answers with the "before 16" part, moved from the side block into answer rows; the 12 cover fields stay in the side block as now; pointers for the filled cover fields | provenance | 6 worked out on Nun |
 | Tiferet (`borderline`) | 64 answers: DSM 18, ICD-11 4, Bollas 18, and PAI-BOR's 24 as given (C21) | the 9 feed switches (`borderline.feeds.*.state`) | 55 worked out on Resh (the 24 PAI-BOR features and the self-harm flag among them), 31 removed |
@@ -1273,6 +1279,16 @@ marked "group 4, X19". With it, group 4 adds four entries for what section 6 and
 keys leave the gather, the opened takes and the export's profile (three entries), and its readings move from the take's
 values to the `readings` block (one entry, equal values).
 
+**Added to the list (2026-12-20, for group 5, under X19 and X21 of `docs/OPEN-ITEMS.md`, both decided by delegation).** The same
+rules as for groups 3 and 4, for PAS: the 16 removed keys leave the gather (with each key's provenance record), the opened
+takes and the export's profile (with the key's key metadata and its entry among the superseded values), three entries; the
+two readings a new take no longer stores, `pas.digit_symbol` and `pas.normal_level`, move from the current take's values to
+the `readings` block (equal values, one entry each) and leave an earlier take's values (X19, one entry naming both); and,
+under X21, the fields of a new take's side block that only repeat a value the take holds leave the export (one entry
+naming each path). Seven entries marked "group 5". Nothing else is allowed: the key metadata of a reading kept as a key
+observation and the export's superseded values for it were not on the list, so those readings stay stored (see "Group 5,
+as built"). Whether "the removed keys of section 6" covers a key's provenance record, key metadata and entry among the superseded values is read here as yes (a removed key was stored with them); neither X19 nor X21 names these, so that reading is open for the owner to confirm.
+
 **How it is proven.** The old build is `claude/pre-reduction-build`. Each check runs on both builds
 with a fixed clock. On that branch ee50738 is the build before the Babylonian reading moved to Hod;
 the commit compared is 747e637, the same build with that move (2026-12-13).
@@ -1864,10 +1880,58 @@ Only new writes change; every row already stored is kept and read as before, and
   `item_status` are configuration copied into the take (a separate question, Q5's old-versions choice). Da'at's
   `skipped` and `sources` stay with the comparisons (Q4). The chart takes' side blocks hold the birth input only where
   the take has no pointer (X18) and engine provenance. The journal and the chat intake write no side block on a new take.
-  PAS and Borderline belong to groups 5 and 6 and are not touched.
+  PAS is group 5 (below) and Borderline is group 6, which this step does not touch.
 The comparison passes with three allowed entries marked "dedupe 1" (`tools/compare/allowed.json`): RAADS-R's two
 fields and QCAE's one leave the export's profile blocks, and an earlier Anima / Animus take's four routing answers leave
 its values in the export's history (X19's reason: the readings block lists the current readings only).
+
+*Group 5, as built (2026-12-20).* A new PAS take, scored by the exam runner, stores its answers (the PASQ and PASQB
+answers, the Wechsler scores, and the supplements' answers on the last take of the session or on an answer set), its
+bookkeeping and `readings_version`. The registry's 37 PAS keys: 16 are removed and are never stored again, on a take or
+as a key observation (`first_pole_share` for four dimensions, `compensation_scaled`, `modification_score`, `awareness` and
+`defended_tension` for three each); 21 are worked out (all 21 proven equal, the server battery's direct check, the stripped
+sequences and the comparison). Of the 21, two stay out of the take for good: `pas.digit_symbol` and `pas.normal_level`,
+which only a Wechsler take gives and no key observation can cover. The other 19 **stay stored** on a new take
+(each passages row marked `kept_stored` in the registry), although the function gives them back equal. The reason is not their value. The PASQ parts and
+the supplements store a reading as a key observation with its own record (confidence, instrument, date), and a later key
+observation covers an earlier take's value; the export lists the covered value among the block's `superseded_values`. Leaving
+the reading out of the take makes the gather's provenance for the key (its `key_meta`, its observation id) and the export's
+`key_meta` and `superseded_values` differ from the old build's, and a profile that holds only supplements (an answer set and no
+PAS take) lose its PAS block in the scene, the insights and the write-up. None of that is on section 10's list, so the
+readings stay stored (the two courses are set out in `task.md`, group 5). Section 5, rule 6, which says the replay rebuilds the
+supplements' key metadata, does not give the gather that record: `work_out` returns values only.
+What the change needed besides the drop. (1) The scorer is handed the profile's PAS block (`prior`), and that block now lacks
+the readings a take no longer stores (`pas.normal_level` tells `supplement.apply` that a Wechsler take is current). The
+runner makes the block again from the stored takes and answers (`passage.shown_block`, `Pipeline._pas_prior`). (2) A session is
+stored with less only when the replay over the stored takes and the session's answers gives the readings the scorer made, for
+the profile after the session and for each take of it as an earlier take (`passage.session_exact`, which the module's own
+`session_exact` feeds). Where it does not, the session is stored as the scorer made it and the log says so
+(`pipeline.not_exact`). (3) The legacy fill (`descent/legacy.py`) does not read a PAS take forward from the readings it
+stores (`LEGACY_FILL = False`): it made an earlier take's signals from the stored values alone, and with two Wechsler
+readings no longer stored they came out different (`pas.stress` 0.2083 against 0.2778 in the comparison's sequence). It runs
+once the function has given the readings back, as before. (4) `passage.disagreements` opens each PAS take with every other
+take, as the gather does, and skips an old take that holds its readings and no answers. The side block repeats no symbol the
+take holds (X21, statement 28): `extra.primitive.symbols`, `extra.basic.symbols`, the Contact symbols and stability in
+`extra.supplement.pasqc`, the compensation state in `extra.supplement.pasqbs` and `extra.basic_primitive_poles` where the
+three poles are the three pole answers (`SIDE_BLOCK_COPIES`, `passage.drop_side_copies`; only when equal to the value the
+take holds). Left in the side block, with the reasons: `supplement.pasqbs.state.*.compensation` (the reading the state was
+read against, which can come from an earlier take, so an equal value in this take cannot be shown), `supplement.pasqbs.primitive_poles`
+(the replay reads the poles the items were worded from), `pending_symbols` (the symbol's only home), the counts of answered
+items, `proposed` and `key` (configuration copied into the take). The Borderline scorer reads PAS through `passage.as_scored`
+as before (every Borderline output is identical). Reader not moved: the motion map's regression fallback in
+`visualizer/resolver/motion.py` stays (where PAS makes no regression the map builds one from the gathered levels; taking it out changes the scene's
+`explain` list for a PASQ-only profile, shown by the comparison). The comparison passes with seven entries marked "group 5".
+After the two verifiers' review (2026-12-20). (a) The 19 kept readings are marked in the registry, not in a list in code. (b) The scorer is
+handed the profile's stored PAS block, with only the two readings a take no longer stores added from the replay: a session
+the replay did not reproduce (stored in full, `pipeline.not_exact`) or an old take followed by a PASQB-only session hands the next
+scorer what it was handed before group 5, and a replay that cannot run (a definition missing) leaves the stored block (log
+`pipeline.prior_not_replayed`) instead of losing the session. (c) The motion map's regression fallback is not a reading of
+PAS: it is a number the map makes from the gathered levels with its own formula, so there is no gathered reading to move it to.
+A new registry key would be one, but a new key shows in the gather and the export and is not on section 10's list. It stays,
+and is reported as design point 2. (d) `SIDE_BLOCK_COPIES` is a second form of the mechanism beside `SECOND_COPIES`: that one
+leaves out a whole side-block field equal to answer rows; this one leaves out nested fields each equal to one value the take
+holds. (e) The `passage.disagreements` comparison covers the 19 kept readings (it skips only `not_made` rows), so a wrong
+worked-out value for a still-stored PAS reading shows in the comparison's `kept` output.
 
 Borderline comes after groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group

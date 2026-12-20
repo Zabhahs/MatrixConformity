@@ -140,25 +140,29 @@ class OldTakes(unittest.TestCase):
         self.assertEqual(take, before)
 
     def test_removed_keys_dropped_only_for_the_groups_done(self):
-        """Groups 1 to 4 are done (Da'at, the journal, the chat intake; the two chart engines, which hold no removed
-        key; QCAE, RAADS-R, SOI-R and the AACS; Anima / Animus): their removed keys leave every take when it is
-        opened; a module of a later group keeps them as stored."""
+        """Groups 1 to 5 are done (Da'at, the journal, the chat intake; the two chart engines, which hold no removed
+        key; QCAE, RAADS-R, SOI-R and the AACS; Anima / Animus; PAS): their removed keys leave every take when it is
+        opened; a module of a later group (Borderline, group 6) keeps them as stored."""
         self.assertEqual(passage.DROP_REMOVED,
                          frozenset({"consistency", "journal", "intake", "jyotish", "babylonian",
-                                    "qcae", "raadsr", "soir", "aacs", "anima_animus"}))
+                                    "qcae", "raadsr", "soir", "aacs", "anima_animus", "pas"}))
         self.assertEqual(passage.removed_keys("jyotish") | passage.removed_keys("babylonian"), set())
         self.assertEqual(passage.removed_keys("qcae") | passage.removed_keys("raadsr") | passage.removed_keys("aacs"),
                          {"qcae.total"})
         self.assertEqual(passage.removed_keys("soir"), {"soir.norm.z.global", "soir.norm.mean.global"})
         self.assertEqual(len(passage.removed_keys("anima_animus")), 13)
-        # a module of a later group (PAS, group 5) still keeps its removed keys as stored
-        take = {"observation": {}, "values": {"pas.ei.first_pole_share": 0.5}}
-        self.assertEqual(passage.open_take("pas", take)["pas.ei.first_pole_share"], 0.5)
+        self.assertEqual(len(passage.removed_keys("pas")), 16)
+        # a module of a later group (Borderline, group 6) still keeps its removed keys as stored
+        take = {"observation": {}, "values": {"borderline.icd11.severity": 0.5}}
+        self.assertEqual(passage.open_take("borderline", take)["borderline.icd11.severity"], 0.5)
         for module, key in (("consistency", "consistency.severity"), ("journal", "journal.mean_words"),
                             ("qcae", "qcae.total"), ("soir", "soir.norm.z.global"), ("soir", "soir.norm.mean.global"),
                             ("anima_animus", "anima_animus.input.sex_at_birth"),
                             ("anima_animus", "anima_animus.anima.stage_mean.1"),
-                            ("anima_animus", "anima_animus.polarity.observer_scores")):
+                            ("anima_animus", "anima_animus.polarity.observer_scores"),
+                            ("pas", "pas.ei.first_pole_share"), ("pas", "pas.hl.first_pole_share"),
+                            ("pas", "pas.rf.compensation_scaled"), ("pas", "pas.au.modification_score"),
+                            ("pas", "pas.ei.awareness"), ("pas", "pas.au.defended_tension")):
             self.assertIn(key, passage.removed_keys(module))
             self.assertNotIn(key, passage.open_take(module, {"observation": {}, "values": {key: 1}}))
 
@@ -583,8 +587,16 @@ class GroupOneStoresTheEssence(unittest.TestCase):
         self.assertNotIn("intake.span_days", kept)
 
     def test_a_later_group_keeps_every_value(self):
-        take = {"observation": {}, "values": {"pas.ei.first_pole_share": 0.5, "pas.ei.awareness": 2.0}}
-        self.assertEqual(passage.stored_part("pas", take), take["values"])
+        take = {"observation": {}, "values": {"borderline.icd11.severity": 0.5, "borderline.paibor.total": 2.0}}
+        self.assertEqual(passage.stored_part("borderline", take), take["values"])
+
+    def test_pas_drops_its_removed_keys_and_keeps_a_take_without_answers(self):
+        """Group 5: a new take stores none of the 16 removed keys. A take that holds no answers keeps every reading it
+        was stored with (nothing can work them out), the removed keys apart, which are never read. (This tests
+        stored_part, which the other groups' ingests use; PAS goes through the exam runner's essence_only.)"""
+        take = {"observation": {}, "values": {"pas.ei.first_pole_share": 0.5, "pas.ei.awareness": 2.0,
+                                              "pas.ei.primitive": "E"}}
+        self.assertEqual(passage.stored_part("pas", take), {"pas.ei.primitive": "E"})
 
     def test_anima_animus_drops_its_removed_keys_and_keeps_a_take_without_answers(self):
         """Group 4: a new take stores none of the 13 removed keys. A take that holds no answers keeps every reading
@@ -686,9 +698,11 @@ class GroupTwoStoresTheEssence(unittest.TestCase):
 
     def test_the_six_dated_readings_are_not_stored(self):
         """X17 of docs/OPEN-ITEMS.md: the six dated Jyotish readings (essence.md section 6, C22) are made by the function
-        and a new take no longer stores them; no passages row marks a reading kept_stored."""
+        and a new take no longer stores them; no Jyotish passages row marks a reading kept_stored (the PAS rows that do
+        are group 5's)."""
         from jyotish.readings import DATED
-        self.assertEqual({r["key"] for r in passage.registry_passages()["passages"] if r.get("kept_stored")}, set())
+        self.assertEqual({r["key"] for r in passage.registry_passages()["passages"]
+                          if r.get("kept_stored") and r.get("home") == "jyotish"}, set())
         self.assertTrue(set(DATED) <= {k for k, h in HELD.items() if h == "passage"})
 
     def test_a_take_without_its_dated_readings_opens_as_the_old_build_stored_it(self):
@@ -1055,3 +1069,126 @@ class StepZeroB(unittest.TestCase):
         self.assertFalse(same_session(e("pas-xs-Ab"), e("pas-xs-Ab-cd")))
         self.assertTrue(same_session(Essence("pas", take={"session": "s1", "observation_id": "a"}),
                                      Essence("pas", take={"session": "s1", "observation_id": "b"})))
+
+
+class GroupFiveStoresTheEssence(unittest.TestCase):
+    """Group 5 (PAS): the keys a new take leaves out, the side-block copies it leaves out (X21), and the profile block
+    the scorer is handed when the takes store no reading."""
+
+    def test_removed_and_passage_keys_are_told_apart(self):
+        self.assertTrue(passage.removed_key("pas", "pas.ei.awareness"))
+        self.assertFalse(passage.removed_key("pas", "pas.ei.primitive"))
+        self.assertFalse(passage.removed_key("borderline", "borderline.icd11.severity"))  # its group is not done
+        self.assertTrue(passage.worked_out_key("pas", "pas.digit_symbol"))  # worked out, no key observation covers it
+        self.assertFalse(passage.worked_out_key("pas", "pas.ei.primitive"))  # kept_stored: a key observation can cover it
+        self.assertFalse(passage.worked_out_key("pas", "pas.ei.awareness"))  # removed, not worked out
+        self.assertFalse(passage.worked_out_key("qcae", "pas.ei.primitive"))  # another module's key
+        self.assertFalse(passage.worked_out_key("borderline", "borderline.coordinate"))
+
+    def test_the_registry_marks_the_pas_readings_a_new_take_keeps(self):
+        """Design point 1 of group 5: 19 of PAS's 21 readings stay stored on a new take, and the registry says so (a
+        kept_stored mark with its reason on each passages row): not the Digit Symbol and the Normal Level, which no key
+        observation covers."""
+        rows = {r["key"]: r for r in passage.registry_passages()["passages"] if r.get("home") == "pas"}
+        kept = {k for k, r in rows.items() if r.get("kept_stored")}
+        self.assertEqual(len(rows), 21)
+        self.assertEqual(kept, set(rows) - {"pas.digit_symbol", "pas.normal_level"})
+        self.assertTrue(all(len(rows[k]["kept_stored"]) > 40 for k in kept))  # a reason, not a flag
+        self.assertFalse(any(passage.worked_out_key("pas", k) for k in kept))
+        self.assertFalse(hasattr(passage.readings_module("pas"), "KEY_OBSERVED"))  # one list: the registry
+
+    def test_a_version_one_pas_take_that_holds_every_reading_opens_as_stored(self):
+        """A PAS take scored since readings_version was recorded but before its group was done holds all its readings
+        (LEGACY_FILL = False skips the first legacy fill for it): it opens to the readings it stores, except its removed
+        keys, which an open take drops."""
+        from pas import observe
+        pasq = {str(i): "ab"[i % 3 == 0] for i in range(1, 71)}
+        basic = {str(i): "ab"[i % 2] for i in range(1, 37)}
+        e = observe.score({"kind": "pasq", "source": "in_app", "observed_at": "2026-12-02T10:00:00Z",
+                           "primitive": {"answers": pasq}, "basic": {"answers": basic, "primitive_poles": {}}})
+        take = {"observation": dict(e["observation"], observation_id="pas-xs-a", readings_version="1"),
+                "values": e["values"], "extra": e["extra"], "answers": {}}
+        opened = passage.open_take("pas", take, None, None)
+        for k, v in e["values"].items():
+            if passage.removed_key("pas", k):
+                self.assertNotIn(k, opened)
+            elif k in passage.readings_module("pas").READINGS:
+                self.assertEqual(opened[k], v, k)
+
+    def test_side_copies_go_only_when_they_equal_what_they_repeat(self):
+        extra = {"primitive": {"symbols": {"ei": "E", "rf": "R", "au": "A"}, "counts": {"ei": {"answered": 20}}},
+                 "basic": {"symbols": {"ei": "u", "rf": "c"}},
+                 "basic_primitive_poles": {"ei": "E", "rf": "R", "au": "A"},
+                 "supplement": {"pasqc": {"modification": {"ei": {"symbol": "c", "answered": 4}},
+                                          "contact_stability": {"value": 0.5, "answered": 3}, "skipped": {}},
+                                "pasqbs": {"state": {"ei": {"pole": "E", "state": "none", "compensation": "u"}},
+                                           "primitive_poles": {"ei": "E"}}}}
+        entry = {"values": {"pas.ei.primitive": "E", "pas.rf.primitive": "F", "pas.au.primitive": "A",
+                            "pas.ei.compensation": "u", "pas.rf.compensation": "c",
+                            "pas.ei.modification": "c", "pas.contact_stability": 0.5,
+                            "pas.ei.compensation_state": "none"},
+                 "answers": {"pasqb": {"primd1": "E", "primd2": "R", "primd3": "A"}}, "extra": copy.deepcopy(extra)}
+        gone = passage.drop_side_copies("pas", entry)
+        e = entry["extra"]
+        # equal: dropped; rf.primitive differs (F against R): stays; a level emptied goes, one empty before stays
+        self.assertEqual(e["primitive"], {"symbols": {"rf": "R"}, "counts": {"ei": {"answered": 20}}})
+        self.assertNotIn("basic", e)  # its only field was the symbols: the level goes
+        self.assertNotIn("basic_primitive_poles", e)  # the three poles are the three answers
+        self.assertEqual(e["supplement"]["pasqc"], {"modification": {"ei": {"answered": 4}},
+                                                    "contact_stability": {"answered": 3}, "skipped": {}})
+        self.assertEqual(e["supplement"]["pasqbs"]["state"], {"ei": {"pole": "E", "compensation": "u"}})
+        self.assertEqual(e["supplement"]["pasqbs"]["primitive_poles"], {"ei": "E"})  # the replay reads it: stays
+        self.assertIn(("primitive", "symbols", "ei"), gone)
+        # a take that holds none of the values drops none
+        bare = {"values": {}, "answers": {}, "extra": copy.deepcopy(extra)}
+        self.assertEqual(passage.drop_side_copies("pas", bare), [])
+        self.assertEqual(bare["extra"], extra)
+        # a module that declares none drops none
+        other = {"values": {"qcae.cognitive": 3}, "extra": {"symbols": {"ei": "E"}}}
+        self.assertEqual(passage.drop_side_copies("qcae", other), [])
+
+    def test_the_side_copies_are_the_scorers_own_fields(self):
+        """Every path SIDE_BLOCK_COPIES names is one the PAS scorer writes, and each repeats a value the take holds."""
+        from pas import observe, readings
+        pasq = {str(i): "ab"[i % 3 == 0] for i in range(1, 71)}
+        basic = {str(i): "ab"[i % 2] for i in range(1, 37)}
+        pasqc = {"pasqc.%d" % i: 1 + i % 5 for i in range(1, 16)}
+        pasqbs = {"pasqbs.%d" % i: 1 + i % 5 for i in range(1, 13)}
+        e = observe.score({"kind": "pasq", "source": "in_app", "observed_at": "2026-12-02T10:00:00Z",
+                           "primitive": {"answers": pasq}, "basic": {"answers": basic, "primitive_poles": {}},
+                           "pasqc": {"answers": pasqc}, "pasqbs": {"answers": pasqbs,
+                                                                  "primitive_poles": {"ei": "E", "rf": "R", "au": "A"}}})
+        before = copy.deepcopy(e["extra"])
+        entry = {"values": e["values"], "extra": e["extra"], "answers": {}}
+        gone = passage.drop_side_copies("pas", entry)
+        paths = {path for path, _ in readings.SIDE_BLOCK_COPIES}
+        self.assertTrue(gone)
+        for p in gone:
+            self.assertTrue(any(len(p) == len(q) and all(b in ("*", a) for a, b in zip(p, q)) for q in paths), p)
+        # nothing but the named fields left the side block: each dropped value is one the take holds
+        self.assertEqual({"symbols"} & set(entry["extra"].get("primitive", {})), set())
+        self.assertEqual(before["primitive"]["counts"], entry["extra"]["primitive"]["counts"])
+        self.assertEqual(before["supplement"]["pasqbs"]["primitive_poles"],
+                         entry["extra"]["supplement"]["pasqbs"]["primitive_poles"])
+
+    def test_the_profile_block_the_scorer_is_handed_is_made_again_from_the_takes(self):
+        """shown_block gives the block of the takes as the profile showed it (a take's readings and the key observations
+        that outlive it) when the takes store none: here a Wechsler take that stores nothing, then a PASQ take."""
+        from pas import observe
+        from pas.wechsler import SUBTESTS
+        w = {t: 8 + (i * 3) % 7 for i, t in enumerate(SUBTESTS)}
+        score = observe.score({"kind": "wechsler", "test_form": "WAIS", "scores": w, "source": "in_app",
+                               "observed_at": "2026-12-02T10:00:00Z"})
+        take = {"observation": dict(score["observation"], observation_id="pas-xs-a", readings_version="1"),
+                "values": {}, "extra": {}, "answers": {"pas_wechsler": w}}
+        snap = {"modules": {"pas": dict(take, history=[], key_meta={})}}
+        block = passage.shown_block("pas", snap)
+        self.assertEqual({k: v for k, v in block["values"].items() if k in score["values"]},
+                         {k: v for k, v in score["values"].items() if k in block["values"]})
+        self.assertEqual(block["values"]["pas.normal_level"], score["values"]["pas.normal_level"])
+        self.assertEqual(set(block), {"values", "key_meta"})
+        # a profile whose takes all hold their readings is handed its stored block, as before
+        old = {"modules": {"pas": {"observation": {"observation_id": "pas-1"}, "values": score["values"],
+                                   "history": [], "key_meta": {}}}}
+        self.assertIsNone(passage.shown_block("pas", old))
+        self.assertIsNone(passage.shown_block("qcae", snap))  # a module that declares none

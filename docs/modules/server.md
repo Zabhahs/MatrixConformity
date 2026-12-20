@@ -460,7 +460,12 @@ PAS block: folded into the session's last PAS take, or, with no PAS take in the 
 key observations so the current take keeps its values (`docs/modules/pas-scorer.md`, PASQ
 supplements). The `pasqbs` poles are those stored with the answers (§5); answers stored before that
 was kept use the profile's current poles. The PAS scorer runs before the Borderline scorer, so its
-feeds see the new keys.
+feeds see the new keys. Since group 5 (2026-12-20) the profile block the PAS scorer is handed (`prior`) is made again from
+the stored takes (`Pipeline._pas_prior`, `descent.passage.shown_block`), because a new PAS take stores no
+`pas.digit_symbol` or `pas.normal_level`; a session is stored with less only when the replay over the stored takes and the
+session's answers gives what the scorer made (`descent.passage.session_exact`; if not, the log says
+`pipeline.not_exact` and the session is stored as before). The removed keys are not stored, not even as key
+observations, and the side block repeats no symbol the take holds.
 
 ## 7. Outputs
 

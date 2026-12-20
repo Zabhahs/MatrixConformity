@@ -31,6 +31,7 @@ AXES = _load("axes.json")
 HELD = {a["key"]: a["held"] for a in AXES["axes"]}
 # readings whose passages row says the function does not make them yet: the scorer keeps storing them
 NOT_MADE = {r["key"] for r in AXES["passages"] if r.get("not_made")}
+KEPT_STORED = {r["key"] for r in AXES["passages"] if r.get("kept_stored")}  # the 19 PAS readings (group 5)
 ITEMS = {(r["exam"], r["item"]): r for r in _load("items.json")["rows"] if r["kind"] in ("item", "observer")}
 # Answers each PAS take of a session is scored from (pipeline.score_pas: the PASQ take first, then the Wechsler
 # take, which the supplements are folded into).
@@ -80,12 +81,24 @@ class AppCase(unittest.TestCase):
         # the values each questionnaire scorer gave, before the pipeline left out the readings worked out on opening
         # (Pipeline.essence_only, Build plan group 3); the last take of each module
         self.scorer_docs = {}
+        self.pas_entries = []  # every PAS entry the scorer made, in the order stored: (entry, keys only)
         real_only = P.Pipeline.essence_only
 
         def only_spy(pl, module, entry, *a, **kw):
             self.scorer_docs[module] = copy.deepcopy(entry.get("values") or {})
+            if module == "pas":
+                self.pas_entries.append((copy.deepcopy(entry), False))
             return real_only(pl, module, entry, *a, **kw)
         patch = mock.patch.object(P.Pipeline, "essence_only", only_spy)
+        patch.start()
+        self.addCleanup(patch.stop)
+        real_keys = P.Pipeline._append_keys
+
+        def keys_spy(pl, subject, module, sid, entry, *a, **kw):
+            if module == "pas":
+                self.pas_entries.append((copy.deepcopy(entry), True))
+            return real_keys(pl, subject, module, sid, entry, *a, **kw)
+        patch = mock.patch.object(P.Pipeline, "_append_keys", keys_spy)
         patch.start()
         self.addCleanup(patch.stop)
         self.app = App(H.config(H.tempdir(self)), http=H.FakeHTTP())
@@ -179,8 +192,10 @@ class AppCase(unittest.TestCase):
             if module in passage.DROP_REMOVED:
                 # a module whose group is done stores no reading on a new take (Build plan group 1): the reading
                 # is then checked against the scorer's own computation, made again here from what it was made from
+                # PAS keeps the readings its passages rows mark kept_stored (a later key observation can cover them), never a removed key
+                allowed = KEPT_STORED if module == "pas" else set()
                 self.assertFalse([k for k in stored if HELD.get(k) in ("passage", "removed")
-                                  and k not in NOT_MADE], module)
+                                  and k not in NOT_MADE and k not in allowed], module)
                 stored = self.scorer_values(module)
             got = self.check(module, ess, stored, ex["profile_loose"]["as_of"])
             checked.append((module, len(got)))
@@ -192,7 +207,8 @@ class AppCase(unittest.TestCase):
         stored it before group 1), which must also equal the combination of the subject's session records made again
         here (consistency.readings.combined, today's check.combine). A chart: the values the engine's document gave
         (every reading included, as the take stored them before group 2). A questionnaire: the values its scorer gave
-        (every reading included, as the take stored them before group 3 and, for Anima / Animus, before group 4)."""
+        (every reading included, as the take stored them before group 3 and, for Anima / Animus, before group 4; PAS: before
+        group 5, the block the profile showed)."""
         from consistency import readings as creadings
         if module in ("jyotish", "babylonian"):
             self.assertIn(module, self.engine_values)
@@ -200,6 +216,15 @@ class AppCase(unittest.TestCase):
         if module in ("qcae", "raadsr", "soir", "aacs", "anima_animus"):
             self.assertIn(module, self.scorer_docs)
             return self.scorer_docs[module]
+        if module == "pas":
+            # the block the profile showed after each entry the scorer made (the store's folding of takes and key
+            # observations, pas.readings.fold), every reading and removed key included, as stored before group 5
+            from pas import readings as preadings
+            self.assertTrue(self.pas_entries)
+            block = None
+            for entry, keys_only in self.pas_entries:
+                block = preadings.fold(block, entry, keys_only)
+            return block["values"]
         self.assertEqual(module, "consistency")
         self.assertTrue(self.combined_docs)
         made = self.combined_docs[-1]["values"]
@@ -219,8 +244,9 @@ class Battery(AppCase):
             self.assertGreater(checked.get(m, 0), 0, m)
 
     def test_pas_replayed_across_sessions(self):
-        """A PASQ session, a Wechsler session, then the supplements alone (stored as key observations): the
-        replay of section 5, rule 6 gives the block the profile shows."""
+        """A PASQ session, a Wechsler session, then the supplements alone (stored as an answer set and key
+        observations): the replay of section 5, rule 6 gives the block the profile showed when the
+        scorer's readings were stored (pas.readings.fold of the entries it made)."""
         import time
         for exams in (["pasq", "pasqb"], ["pas_wechsler"], ["borderline_pas"]):
             ex = self.run_battery(pick, exams, birth=False)
@@ -240,10 +266,16 @@ class Battery(AppCase):
         ans = rows.get("pas", {})
         self.assertTrue(ans.get("pasqc") and ans.get("pasqbs"))
         essences[-1].history = essences[:-1]
+        # the supplements are an answer set (no PAS take in their session), at the time the session finished
+        sets = block["answer_sets"]
+        self.assertEqual(len(sets), 1)
         essences[-1].answer_sets = [{"observation": {"observation_id": "pas-supplements", "role": "responses",
-                                                     "observed_at": block["key_meta"]["pas.contact_stability"]["observed_at"]},
+                                                     "observed_at": sets[0]["observation"]["observed_at"]},
                                      "answers": ans, "extra": {"pasqbs_poles": poles}}]
-        self.check("pas", essences[-1], block["values"])
+        # the readings of the supplements stay key observations (a later one covers an earlier), never a removed key
+        self.assertTrue(block.get("key_meta"))
+        self.assertEqual({k for k in block["key_meta"] if HELD.get(k) == "removed"}, set())
+        self.check("pas", essences[-1], self.scorer_values("pas"))
 
     def test_with_other_answers(self):
         checked = self.check_battery(last_pick)
@@ -511,12 +543,13 @@ class EssenceIsEnough(SequenceCase):
         self.assertEqual(passage.resolve_pointer(ex["profile_loose"], age), subj["values"]["subject.birth.date"])
         self.assertEqual(len([k for k in ex["profile_loose"]["modules"]["raadsr"]["answers"]["RAADS-R"]
                               if k.isdigit()]), 80)
-        # The count is the readings still stored by the modules whose group is not done (this run: PAS 18 and Borderline
-        # 24 = 42). It was 74 before group 4 stopped Anima / Animus (32) storing theirs, and 99 before group 3, so the
-        # count must still reach 42 (more than 41) and the number falls with each later group.
+        # The count is the readings still stored: Borderline's 24 (its group is not done) and PAS's 16 (the readings a
+        # later key observation can cover stay stored, the passages rows marked kept_stored: 40 in all). It was 42 before group 5
+        # stopped PAS storing the two Wechsler readings and its removed keys, 74 before group 4 (Anima / Animus 32) and
+        # 99 before group 3, so the count must still reach 40 (more than 39) and the number falls with the last group.
         self.assertGreater(self.assert_enough(expect=("qcae", "raadsr", "soir", "aacs", "pas", "anima_animus",
-                                                      "borderline", "consistency", "jyotish")), 41)
-        self.assertEqual(self.stripped_by, {"pas": 18, "borderline": 24})
+                                                      "borderline", "consistency", "jyotish")), 39)
+        self.assertEqual(self.stripped_by, {"pas": 16, "borderline": 24})
 
     def test_partial_and_other_answers(self):
         self.session(ALL, birth=True, day=2, skip=lambda q, n: n % 5 == 2)
@@ -627,6 +660,39 @@ class EssenceIsEnough(SequenceCase):
         snap, _ = self.snapshot()
         self.assertEqual(len(snap["modules"]["pas"]["history"]), 2)
         self.assert_enough()
+
+    def test_the_scorer_is_handed_the_stored_pas_block_after_a_session_the_replay_did_not_reproduce(self):
+        """An old PAS take, a PASQB-only session (the session check fails, pipeline.not_exact: the old take's key
+        observations are not in the replay's prior, so the session is stored in full), then a supplement session: the
+        scorer is handed the profile's stored PAS block, as before group 5, with at most the two Wechsler readings a take
+        no longer stores added from the replay. A replay that cannot run leaves the stored block."""
+        from examrunner import pipeline as P
+        self.session(["pasq", "pas_wechsler"], day=2)
+        with self.app.store.open() as st:
+            for (oid,) in st.conn.execute("SELECT id FROM observation WHERE module = 'pas'").fetchall():
+                st.conn.execute("DELETE FROM response WHERE observation_id = ?", (oid,))
+                drop_readings_version(st.conn, oid)
+            st.conn.commit()
+        self.session(["pasqb"], day=4)
+        snap, _ = self.snapshot()
+        stored = snap["modules"]["pas"]
+        priors = []
+        real = P.score_pas
+
+        def spy(ans, filled, at, prior, seq):
+            priors.append(copy.deepcopy(prior))
+            return real(ans, filled, at, prior, seq)
+        with mock.patch.object(P, "score_pas", spy):
+            self.session(["borderline_pas"], day=6)
+            after, _ = self.snapshot()
+            with mock.patch.object(passage, "shown_block", side_effect=RuntimeError("definition missing")):
+                self.session(["borderline_pas"], day=8)
+        self.assertEqual(len(priors), 2)
+        prior = priors[0]
+        self.assertEqual({k: v for k, v in prior["values"].items() if k in stored["values"]}, stored["values"])
+        self.assertLessEqual(set(prior["values"]) - set(stored["values"]), {"pas.digit_symbol", "pas.normal_level"})
+        self.assertEqual({k: prior["key_meta"][k] for k in stored["key_meta"]}, stored["key_meta"])
+        self.assertEqual(priors[1]["values"], after["modules"]["pas"]["values"])  # no replay: the stored block
 
     def test_consistency_explanations(self):
         s1 = self.session(["anima_animus", "raadsr"], answer=contradict, day=2)
@@ -795,6 +861,28 @@ class BirthPointerAndExport(AppCase):
         self.assertEqual(seen[-1]["modules"]["qcae"]["values"]["qcae.contagion_vs_perspective"],
                          self.scorer_docs["qcae"]["qcae.contagion_vs_perspective"])
 
+    def test_the_borderline_scorer_is_given_the_wechsler_readings_a_pas_take_no_longer_stores(self):
+        """Group 5: a new Wechsler take stores neither pas.digit_symbol nor pas.normal_level, and the Borderline scorer
+        (its pas_episodic feed reads the Digit Symbol) is still given both as the PAS scorer made them: pipeline calls
+        passage.as_scored before score_borderline. Fails when that call is removed."""
+        from examrunner import pipeline as P
+        seen = []
+        real = P.score_borderline
+
+        def spy(ans, snap, at, earlier=None):
+            seen.append(copy.deepcopy(snap))
+            return real(ans, snap, at, earlier)
+        with mock.patch.object(P, "score_borderline", spy):
+            ex = self.run_battery(pick, exams=["pas_wechsler", "borderline_pas"], birth=False)
+        b = ex["profile_loose"]["modules"]["pas"]
+        for t in list(b.get("history") or []) + [b]:
+            self.assertFalse({"pas.digit_symbol", "pas.normal_level"} & set(t["values"]))
+        self.assertTrue(seen)
+        got = seen[-1]["modules"]["pas"]["values"]
+        made = next(e["values"] for e, keys_only in self.pas_entries if "pas.digit_symbol" in e["values"])
+        for k in ("pas.digit_symbol", "pas.normal_level"):
+            self.assertEqual(got[k], made[k], k)
+
     def test_the_second_copies_of_an_answer_are_not_written(self):
         """X21 (statement 28): RAADS-R's side block no longer keeps its copy of the 80 answers (items, and derived) beside
         its answer rows, and the readings are the same without it. A QCAE take keeps its own perspective-under-arousal
@@ -907,6 +995,93 @@ class BirthPointerAndExport(AppCase):
         again = real(ans, before, at, earlier)
         self.assertEqual(again["values"], out["values"])
         self.assertEqual(again.get("extra"), out.get("extra"))
+
+    def test_pas_takes_store_the_essence_and_the_key_observations(self):
+        """Group 5: a new PAS take stores its answers, bookkeeping and no removed key. The readings its function works
+        out come back on opening, equal to what the profile showed when the scorer stored them (the block the store
+        folds from the entries). A reading the profile keeps as a key observation (it has key metadata) stays stored with
+        it, so the gather and the export show its confidence and instrument as before. The side block repeats no symbol
+        the take holds (X21)."""
+        self.assertIn("pas", passage.DROP_REMOVED)
+        ex = self.run_battery(pick, exams=["pasq", "pasqb", "pas_wechsler", "borderline_pas"], birth=False)
+        b = ex["profile_loose"]["modules"]["pas"]
+        removed = {k for k, h in HELD.items() if h == "removed" and k.startswith("pas.")}
+        self.assertEqual(len(removed), 16)
+        takes = list(b.get("history") or []) + [b]
+        self.assertGreaterEqual(len(takes), 2)
+        for t in takes:
+            self.assertEqual(t["observation"]["readings_version"], "1")
+            self.assertEqual(set(t["values"]) & removed, set())
+            self.assertTrue(t["answers"])
+        self.assertEqual(set(b["key_meta"]) & removed, set())
+        # the readings no key observation can cover (the Wechsler's own) are worked out, never stored; the others stay
+        # stored with their metadata, because a later key observation covers them and the export records the value
+        for t in takes:
+            self.assertEqual({k for k in t["values"] if HELD.get(k) == "passage"} - KEPT_STORED, set())
+            self.assertFalse({"pas.digit_symbol", "pas.normal_level"} & set(t["values"]))
+        self.assertTrue(b["key_meta"])
+        shown = {k: v for k, v in self.scorer_values("pas").items() if HELD.get(k) == "passage"}
+        opened = as_of_view(ex["profile_loose"])["blocks"]["pas"]["values"]
+        self.assertEqual({k: opened.get(k) for k in shown}, shown)
+        self.assertEqual(set(opened) & removed, set())
+        for k, v in shown.items():
+            self.assertEqual(ex["readings"][k]["value"], v, k)
+        self.assertEqual(set(ex["readings"]) & removed, set())
+        # the side block holds each symbol once: the take's value
+        for t in takes:
+            e = t.get("extra") or {}
+            self.assertNotIn("symbols", e.get("primitive") or {})
+            self.assertNotIn("symbols", e.get("basic") or {})
+            self.assertNotIn("basic_primitive_poles", e)
+        sup = (b.get("extra") or {}).get("supplement") or {}
+        if sup.get("pasqbs"):
+            self.assertTrue(all("state" not in s for s in sup["pasqbs"]["state"].values()))
+            self.assertTrue(sup["pasqbs"]["primitive_poles"])  # the replay reads the poles the items were worded from
+
+    def test_a_pas_session_the_replay_does_not_reproduce_is_stored_as_the_scorer_made_it(self):
+        """The session is checked before it is stored (descent.passage.session_exact): when the replay over the stored
+        takes and the session's answers does not give what the scorer made, every value is stored, as before group 5, so
+        nothing is lost; the finish says so in the log."""
+        with mock.patch.object(passage, "session_exact", return_value=False):
+            ex = self.run_battery(pick, exams=["pas_wechsler"], birth=False)
+        b = ex["profile_loose"]["modules"]["pas"]
+        self.assertEqual(b["values"], self.scorer_docs["pas"])
+        self.assertTrue(any(HELD.get(k) == "passage" for k in b["values"]))
+
+    def test_pasqbs_is_still_worded_from_a_wechsler_take_primitive_pole(self):
+        """The supplement items worded from a primitive pole are offered after a Wechsler take: the pole is a reading the
+        take keeps stored (a later key observation can cover it), so the runner reads it from the profile as before."""
+        ex = self.run_battery(pick, exams=["pas_wechsler"], birth=False)
+        b = ex["profile_loose"]["modules"]["pas"]
+        self.assertTrue([k for k in b["values"] if k.endswith(".primitive")])
+        asked = []
+
+        def answer(q, n):
+            asked.append(q["item"])
+            return pick(q, n)
+        self.run_battery(answer, exams=["borderline_pas"], birth=False)
+        self.assertTrue([i for i in asked if i.startswith("pasqbs.")], "no pasqbs item was offered")
+
+    def test_a_supplement_after_a_wechsler_take_is_scored_against_the_take_it_follows(self):
+        """The scorer is handed the profile's PAS block made again from the takes: a pasqc session after a Wechsler take
+        holds back its modification readings (a Wechsler take is current, `pas.normal_level` is in the block) and
+        stores the contact readings as key observations; the Wechsler readings stay the profile's."""
+        import time
+        self.run_battery(pick, exams=["pas_wechsler"], birth=False)
+        time.sleep(1.1)
+        before = len(self.pas_entries)
+        ex = self.run_battery(pick, exams=["borderline_pas"], birth=False)
+        entry, keys_only = self.pas_entries[before]
+        self.assertTrue(keys_only)
+        self.assertNotIn("pas.ei.modification", entry["values"])  # held back: a Wechsler take is current
+        self.assertIn("pas.contact_stability", entry["values"])
+        opened = as_of_view(ex["profile_loose"])["blocks"]["pas"]["values"]
+        wech = self.pas_entries[0][0]["values"]
+        self.assertEqual({k: opened[k] for k in wech if k.endswith(".modification")},
+                         {k: wech[k] for k in wech if k.endswith(".modification")})
+        self.assertEqual(opened["pas.normal_level"], wech["pas.normal_level"])
+        # no removed key reaches a key observation
+        self.assertFalse([k for k in ex["profile_loose"]["modules"]["pas"]["key_meta"] if HELD.get(k) == "removed"])
 
     def test_export_format_2(self):
         self.run_battery(pick, exams=["qcae"])

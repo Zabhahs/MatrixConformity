@@ -2451,6 +2451,7 @@
   "server/examrunner/app.py: a new finish leaves exam_session.consistency empty unless the profile kept no session record (done 2026-12-20).",
   "modules/raadsr/readings.py and modules/qcae/readings.py declare SECOND_COPIES; server/examrunner/pipeline.py leaves them out when the opening gets the same answers (done 2026-12-20).",
   "modules/anima_animus/readings.py, modules/profile/uprofile/registry/axes.json: the four routing answers are held 'passage' and made from the answer rows (done 2026-12-20).",
+  "modules/pas/readings.py (SIDE_BLOCK_COPIES), modules/descent/passage.py (drop_side_copies), server/examrunner/pipeline.py: a new PAS take's side block leaves out each symbol the take holds; tools/compare/allowed.json: one 'removed' entry marked 'group 5, X21', each path named (done 2026-12-20, group 5).",
   "Part two: a later step."
  ],
  "undo": "Say 'keep the second copies'.",
