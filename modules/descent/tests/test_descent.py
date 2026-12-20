@@ -228,8 +228,10 @@ class ReadForward(unittest.TestCase):
         self.assertEqual(g.get("soir.norm.mean.desire"), 4.2)
         self.assertIsNone(g.get("soir.norm.sd.behavior"))  # provenance now, not a key
         self.assertEqual(g.get("qcae.perspective_taking_stability"), 0.4)
-        self.assertEqual(g.get("anima_animus.anima.stage_mean.2"), 4.0)
-        self.assertEqual(g.get("anima_animus.anima.face_score"), 1.5)
+        # the stage means and the face score are removed keys since group 4: no reading of them is gathered, from a
+        # take stored before or after
+        self.assertIsNone(g.get("anima_animus.anima.stage_mean.2"))
+        self.assertIsNone(g.get("anima_animus.anima.face_score"))
         self.assertIsNone(g.get("anima_animus.integration.value"))  # reduced (nineteenth statement)
         self.assertEqual(g.get("jyotish.saturn.sade_sati_cycles")[0]["start"], "1990-03-21")
         # the home modules' 0-1 readings are made from the older takes' own values

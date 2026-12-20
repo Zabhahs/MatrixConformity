@@ -138,7 +138,7 @@ figure is the first answer in the step order; no answer gives `both` with basis 
 
 - Ties: the schema holds one mode per rank, so the value is the first tied mode in the order
   IS, ES, IN, EN, IT, ET, IF, EF; every tied mode is listed in `extra.type.ties`
-  (**proposed**). The auxiliary is the second distinct score.
+  (taken, O41). The auxiliary is the second distinct score.
 - A read that cannot be scored leaves its keys out; the routing keys are always written.
 
 ## 6. Output
@@ -154,6 +154,18 @@ The `modules.anima_animus` entry of `modules/visualizer/schema/profile.schema.js
   profile store links each to the take it came with. The observer polarity is worked out from them.
 - `observation.readings_version`: the version of `anima_animus/readings.py` the take was scored under.
 
+- What a new take stores (group 4 of the essence change, 2026-12-20; server/examrunner/pipeline.py
+  `essence_only`): the answers, the four routing answers the readings do not make (`anima_animus.input.sex_now`,
+  `orientation`, `presentation`, `partner_presentation`), the provenance and `readings_version`. The 34 readings
+  (the six routing steps and the figure, both figures' four stages and face, the three polarity values, the eight
+  type scores and the three ranks) are worked out when the vessel is opened, equal to what the scorer made.
+  The 13 removed keys (the two routing answers `sex_at_birth` and `gender_identity`, which are pointers to "About
+  you"; the eight stage means; the two face scores; `anima_animus.polarity.observer_scores`) are not stored and are
+  dropped from older takes when they are opened. The scorer's own document still makes all of them; only what is
+  stored changed. A take stored before the change keeps its stored readings; when it is opened, only the 13 removed
+  keys leave it. Nothing stored is rewritten. Anima / Animus
+  feeds no Borderline signal (seventeenth statement), so the Borderline scorer is given nothing of it either way (a
+  server test shows its result is the same with the readings given back).
 - `values` holds the module document's profile dimensions and nothing else. These are the
   keys the insights rules (`modules/insights/rules/*.json`), the visualizer maps
   (`modules/visualizer/maps/*.json`, `familiar.json` included) and the UI prototype read; a
@@ -162,7 +174,7 @@ The `modules.anima_animus` entry of `modules/visualizer/schema/profile.schema.js
 - `observation`: `polarity_range` [0, 1], `polarity_feminine_high`, `type_range` [0, 1], which
   the insights engine needs to read the polarity and type scores; `items_answered` /
   `items_total` over the 62 self-form items; `confidence` = the share of the self form
-  answered (**proposed**); `retake_count` = the number of earlier takes in `history`.
+  answered (taken, O41); `retake_count` = the number of earlier takes in `history`.
 - `--profile` wraps the entry in a snapshot whose `as_of` is the latest date among the self
   and observer observations.
 
@@ -190,7 +202,7 @@ axis. It has no profile key, so the scorer writes it to `extra.integration` only
 - Ratify the council's polarity and routing rulings (all `proposed` / `ratify`).
 - The integration axis: keep it as `extra` only, give it a profile key, or drop it; and its
   formula and weights.
-- Ties in the type ranking and the per-observation confidence (both proposed above).
+- Ties in the type ranking and the per-observation confidence: the defaults written in section 6 (the tie order and the confidence) are taken (resolution O41, delegated under statement 21; 2026-12-20). Change either by saying so.
 - The insights thresholds `aa_stage_flat`, `aa_polarity_gap_large`, `aa_polarity_gap_small`
   and `aa_type_low` are still undefined, so four AA rules stay blocked; the ranges are now
   known (0–1 for polarity, gap −1 to 1, type 0–1).

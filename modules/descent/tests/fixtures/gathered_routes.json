@@ -123,12 +123,6 @@
      10
     ]
    ],
-   "anima_animus.input.gender_identity": [
-    "yesod",
-    [
-     10
-    ]
-   ],
    "anima_animus.input.orientation": [
     "yesod",
     [
@@ -136,12 +130,6 @@
     ]
    ],
    "anima_animus.input.presentation": [
-    "yesod",
-    [
-     10
-    ]
-   ],
-   "anima_animus.input.sex_at_birth": [
     "yesod",
     [
      10
@@ -1687,10 +1675,8 @@
    "anima_animus.figure.step.4": "anima",
    "anima_animus.figure.step.5": "anima",
    "anima_animus.figure.step.6": "anima",
-   "anima_animus.input.gender_identity": "man",
    "anima_animus.input.orientation": "heterosexual",
    "anima_animus.input.presentation": 3,
-   "anima_animus.input.sex_at_birth": "male",
    "anima_animus.input.sex_now": "male",
    "anima_animus.polarity.gap": 3,
    "anima_animus.polarity.observer": 19,

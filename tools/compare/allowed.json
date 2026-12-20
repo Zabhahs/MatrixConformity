@@ -1,5 +1,5 @@
 {
-  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md). The entries marked group 3 were added with group 3 of the Build plan (2026-12-19); those that cite X19 rest on the precedents X14 and X17 and were added to section 10's list the same day; X19 itself (docs/OPEN-ITEMS.md) is put to the owner and not yet decided.",
+  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md). The entries marked group 3 were added with group 3 of the Build plan (2026-12-19); those that cite X19 were added to section 10's list the same day, on the precedents X14 and X17 and under X19 itself (docs/OPEN-ITEMS.md), decided by the owner's delegation on 2026-12-19. The entries marked group 4 were added with group 4 of the Build plan (2026-12-20) and cite X19.",
   "allowed": [
     {
       "name": "snapshot ids",
@@ -495,7 +495,7 @@
     },
     {
       "name": "group 3, X19: an earlier QCAE take's readings leave its values in the export",
-      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file proposes the same for groups 3 to 6 and is put to the owner, not yet decided: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file, decided by delegation on 2026-12-19, covers groups 3 to 6: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
       "kind": "removed",
       "outputs": "*/export",
       "paths": [
@@ -513,7 +513,7 @@
     },
     {
       "name": "group 3, X19: an earlier RAADS-R take's readings leave its values in the export",
-      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file proposes the same for groups 3 to 6 and is put to the owner, not yet decided: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file, decided by delegation on 2026-12-19, covers groups 3 to 6: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
       "kind": "removed",
       "outputs": "*/export",
       "paths": [
@@ -527,7 +527,7 @@
     },
     {
       "name": "group 3, X19: an earlier SOI-R take's readings leave its values in the export",
-      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file proposes the same for groups 3 to 6 and is put to the owner, not yet decided: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file, decided by delegation on 2026-12-19, covers groups 3 to 6: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
       "kind": "removed",
       "outputs": "*/export",
       "paths": [
@@ -550,7 +550,7 @@
     },
     {
       "name": "group 3, X19: an earlier AACS take's readings leave its values in the export",
-      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file proposes the same for groups 3 to 6 and is put to the owner, not yet decided: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
+      "group": "group 3, the questionnaires (qcae, raadsr, soir, aacs): added to section 10's list on 2026-12-19 on the precedents X14 and X17 of docs/OPEN-ITEMS.md (decided by delegation), in line with statement 20, item 2; X19 of that file, decided by delegation on 2026-12-19, covers groups 3 to 6: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
       "kind": "removed",
       "outputs": "*/export",
       "paths": [
@@ -565,6 +565,158 @@
       "paths": [
         "body/profile*/modules/soir/observation/about_you_from",
         "body/profile*/modules/soir/history/*/observation/about_you_from"
+      ]
+    },
+    {
+      "name": "group 4: the removed keys of Anima / Animus leave the gather (section 6)",
+      "group": "group 4, Anima / Animus (anima_animus): essence.md section 10, 'in the gather's key set ... the removed keys of section 6' (the group's 13 keys, Build plan)",
+      "kind": "removed",
+      "outputs": "*gather",
+      "paths": [
+        "keys/anima_animus.input.sex_at_birth",
+        "keys/anima_animus.input.gender_identity",
+        "keys/anima_animus.anima.stage_mean.1",
+        "keys/anima_animus.anima.stage_mean.2",
+        "keys/anima_animus.anima.stage_mean.3",
+        "keys/anima_animus.anima.stage_mean.4",
+        "keys/anima_animus.animus.stage_mean.1",
+        "keys/anima_animus.animus.stage_mean.2",
+        "keys/anima_animus.animus.stage_mean.3",
+        "keys/anima_animus.animus.stage_mean.4",
+        "keys/anima_animus.anima.face_score",
+        "keys/anima_animus.animus.face_score",
+        "keys/anima_animus.polarity.observer_scores",
+        "history/*/*/anima_animus.input.sex_at_birth",
+        "history/*/*/anima_animus.input.gender_identity",
+        "history/*/*/anima_animus.anima.stage_mean.1",
+        "history/*/*/anima_animus.anima.stage_mean.2",
+        "history/*/*/anima_animus.anima.stage_mean.3",
+        "history/*/*/anima_animus.anima.stage_mean.4",
+        "history/*/*/anima_animus.animus.stage_mean.1",
+        "history/*/*/anima_animus.animus.stage_mean.2",
+        "history/*/*/anima_animus.animus.stage_mean.3",
+        "history/*/*/anima_animus.animus.stage_mean.4",
+        "history/*/*/anima_animus.anima.face_score",
+        "history/*/*/anima_animus.animus.face_score",
+        "history/*/*/anima_animus.polarity.observer_scores"
+      ]
+    },
+    {
+      "name": "group 4: the removed keys leave every opened take (section 6)",
+      "group": "group 4, Anima / Animus (anima_animus): essence.md section 6, 'Removed keys in old takes are dropped when the vessel is opened'; section 10",
+      "kind": "removed",
+      "outputs": "*readings",
+      "paths": [
+        "*/values/anima_animus.input.sex_at_birth",
+        "*/values/anima_animus.input.gender_identity",
+        "*/values/anima_animus.anima.stage_mean.1",
+        "*/values/anima_animus.anima.stage_mean.2",
+        "*/values/anima_animus.anima.stage_mean.3",
+        "*/values/anima_animus.anima.stage_mean.4",
+        "*/values/anima_animus.animus.stage_mean.1",
+        "*/values/anima_animus.animus.stage_mean.2",
+        "*/values/anima_animus.animus.stage_mean.3",
+        "*/values/anima_animus.animus.stage_mean.4",
+        "*/values/anima_animus.anima.face_score",
+        "*/values/anima_animus.animus.face_score",
+        "*/values/anima_animus.polarity.observer_scores",
+        "*/history/*/values/anima_animus.input.sex_at_birth",
+        "*/history/*/values/anima_animus.input.gender_identity",
+        "*/history/*/values/anima_animus.anima.stage_mean.1",
+        "*/history/*/values/anima_animus.anima.stage_mean.2",
+        "*/history/*/values/anima_animus.anima.stage_mean.3",
+        "*/history/*/values/anima_animus.anima.stage_mean.4",
+        "*/history/*/values/anima_animus.animus.stage_mean.1",
+        "*/history/*/values/anima_animus.animus.stage_mean.2",
+        "*/history/*/values/anima_animus.animus.stage_mean.3",
+        "*/history/*/values/anima_animus.animus.stage_mean.4",
+        "*/history/*/values/anima_animus.anima.face_score",
+        "*/history/*/values/anima_animus.animus.face_score",
+        "*/history/*/values/anima_animus.polarity.observer_scores"
+      ]
+    },
+    {
+      "name": "group 4: the removed keys leave the export's profile (section 10)",
+      "group": "group 4, Anima / Animus (anima_animus): essence.md section 10, 'in the export, the removed keys of section 6'",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/anima_animus/values/anima_animus.input.sex_at_birth",
+        "body/profile*/modules/anima_animus/values/anima_animus.input.gender_identity",
+        "body/profile*/modules/anima_animus/values/anima_animus.anima.stage_mean.1",
+        "body/profile*/modules/anima_animus/values/anima_animus.anima.stage_mean.2",
+        "body/profile*/modules/anima_animus/values/anima_animus.anima.stage_mean.3",
+        "body/profile*/modules/anima_animus/values/anima_animus.anima.stage_mean.4",
+        "body/profile*/modules/anima_animus/values/anima_animus.animus.stage_mean.1",
+        "body/profile*/modules/anima_animus/values/anima_animus.animus.stage_mean.2",
+        "body/profile*/modules/anima_animus/values/anima_animus.animus.stage_mean.3",
+        "body/profile*/modules/anima_animus/values/anima_animus.animus.stage_mean.4",
+        "body/profile*/modules/anima_animus/values/anima_animus.anima.face_score",
+        "body/profile*/modules/anima_animus/values/anima_animus.animus.face_score",
+        "body/profile*/modules/anima_animus/values/anima_animus.polarity.observer_scores",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.input.sex_at_birth",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.input.gender_identity",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.anima.stage_mean.1",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.anima.stage_mean.2",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.anima.stage_mean.3",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.anima.stage_mean.4",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.animus.stage_mean.1",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.animus.stage_mean.2",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.animus.stage_mean.3",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.animus.stage_mean.4",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.anima.face_score",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.animus.face_score",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.polarity.observer_scores"
+      ]
+    },
+    {
+      "name": "group 4: Anima / Animus readings move from the take's values to the export's readings block",
+      "group": "group 4, Anima / Animus (anima_animus): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal.",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/anima_animus/values/anima_animus.*",
+      "to": "body/readings/{1}/value"
+    },
+    {
+      "name": "group 4, X19: an earlier Anima / Animus take's readings leave its values in the export",
+      "group": "group 4, Anima / Animus (anima_animus): X19 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-19 (precedents X14 and X17), in line with statement 20, item 2: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5: readback_readings and readback_gather). Each key is named, so a stored key cannot leave unseen. Undo (X19): the owner's words 'readings stay in the export': the readings block also lists earlier takes' readings (or the ingests store them again), and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.figure.step.1",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.figure.step.2",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.figure.step.3",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.figure.step.4",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.figure.step.5",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.figure.step.6",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.figure.operative",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.figure.basis",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.figure.divergent",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.figure.divergent_steps",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.anima.stage.1",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.anima.stage.2",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.anima.stage.3",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.anima.stage.4",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.anima.face",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.animus.stage.1",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.animus.stage.2",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.animus.stage.3",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.animus.stage.4",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.animus.face",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.polarity.self",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.polarity.observer",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.polarity.gap",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.IS",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.ES",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.IN",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.EN",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.IT",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.ET",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.IF",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.EF",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.dominant",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.auxiliary",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.inferior"
       ]
     }
   ]

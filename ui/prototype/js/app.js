@@ -749,9 +749,9 @@
     $("#explainBody").innerHTML = B[ch] || "";
   }
   function polarityWords() {
-    var g = val("anima_animus.polarity.gap"), sf = val("anima_animus.polarity.self"), ob = val("anima_animus.polarity.observer");
+    var g = val("anima_animus.polarity.gap");
     if (g == null) return "not rated yet";
-    return sf > ob ? "you see yourself as more feminine than your observer does" : sf < ob ? "you see yourself as more masculine than your observer does" : "you and your observer see you alike";
+    return g > 0 ? "you see yourself as more feminine than your observer does" : g < 0 ? "you see yourself as more masculine than your observer does" : "you and your observer see you alike";
   }
   function familiarCard() {
     var st = ["Eve", "Helen", "Mary", "Sophia"], stx = ["physical power", "action", "word", "meaning"];

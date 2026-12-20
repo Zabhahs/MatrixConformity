@@ -54,8 +54,10 @@ AXES = os.path.join(MODULES, "profile", "uprofile", "registry", "axes.json")
 # on a new take (stored_part), and open_take drops their removed keys (registry `held: "removed"`) from every take,
 # old ones included. Group 1 (2026-12-13): consistency, journal and intake. Group 2 (2026-12-13): jyotish and
 # babylonian (they hold no removed key; their new takes store no reading their function works out equal). Group 3
-# (2026-12-19): qcae, raadsr, soir and aacs (qcae.total, soir.norm.z.global and soir.norm.mean.global are removed).
-DROP_REMOVED = frozenset({"consistency", "journal", "intake", "jyotish", "babylonian", "qcae", "raadsr", "soir", "aacs"})
+# (2026-12-19): qcae, raadsr, soir and aacs (qcae.total, soir.norm.z.global and soir.norm.mean.global are removed). Group 4
+# (2026-12-20): anima_animus (its 13 removed keys are listed in the registry).
+DROP_REMOVED = frozenset({"consistency", "journal", "intake", "jyotish", "babylonian", "qcae", "raadsr", "soir", "aacs",
+                          "anima_animus"})
 # The take field that records the version of its home module's reading functions it was scored under (TC3-18).
 # A take that records none was scored before versions were recorded: the module's current VERSION is used.
 VERSION_FIELD = "readings_version"

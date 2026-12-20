@@ -128,11 +128,14 @@ negative face is showing.
   `docs/instruments/jungian.md` 1.6 compares it with the TMF; whether to keep the TMF in the AACS
   slots with its CC BY attribution, add an AACS-form block, or both, is open (`TODO.md` §3).
 - Normalised `(mean − 1) / 6`, feminine high (`polarity_range` [1, 7], `polarity_feminine_high`).
+- The scale, its sign and the self-rating as the conscious position are settled (T30, by delegation under
+  statement 21, 2026-12-20). The neutral band stays a working value, revisited after the owner's full test
+  (statement 9). The AACS is not the polarity read: statements 11 to 13 adopted it as its own module.
 - Neutral band (proposed): raw mean 3.5-4.5 (0.417-0.583 normalised), parameter
   `anima_animus.polarity.neutral_band_raw`; it affects the compliance read and the write-up only.
 
 The polarity read is taken twice: once rated by the subject and once by an observer. The gap
-between the two is stored as its own value. Routing uses the `presentation` input, not the
+between the two is worked out as its own value when the vessel is opened (since group 4, 2026-12-20). Routing uses the `presentation` input, not the
 polarity read.
 
 The TMF item stems are printed in the article; the observer form is drafted in the instruments document.
@@ -197,6 +200,14 @@ was found under that name.
   components, the routing summaries (eros, compensatory and classical figure, own gender, same-sex,
   plural) and the type ties are made from other values of the module and are not stored (nineteenth
   statement). Anima / Animus is no longer a Borderline feed (seventeenth statement).
+- Since 2026-12-20 (group 4 of the essence change, docs/design/essence.md): a new take stores its answers, the
+  four routing answers that are not worked out (`.sex_now`, `.orientation`, `.presentation`,
+  `.partner_presentation`) and no reading. The 34 readings above (figure steps, figure, stages, faces, polarity,
+  type scores and ranks) are worked out when the vessel is opened (`modules/anima_animus/readings.py`); the 13
+  removed keys (`.input.sex_at_birth`, `.input.gender_identity`, the eight stage means, the two face scores and
+  `.polarity.observer_scores`) are no longer stored, and an older take loses them when it is opened. The routing
+  answers "About you" holds (sex at birth and gender identity) are pointers to it, as before. Nothing stored was
+  rewritten.
 
 ## Symbols
 

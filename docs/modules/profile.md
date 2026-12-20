@@ -86,12 +86,15 @@ Every dimension the system measures is one row of the registry, 280 in all (the 
   `age_outside_table`, `refused`, `z.behavior`, `z.attitude`, `z.desire`) to `passage`: the take points to the About
   you answers it was scored with. Each group of
   the build plan stops its scorer storing its own `passage` and `removed` keys. Done: group 1 (`consistency`,
-  `journal`, `intake`), group 2 (`jyotish`, `babylonian`) and group 3 (`qcae`, `raadsr`, `soir`, `aacs`): a new take of
-  these stores none of them, and the opening drops their `removed` keys from older takes too (the two chart engines
-  have none; group 3 has `qcae.total`, `soir.norm.z.global` and `soir.norm.mean.global`). Exception: a
+  `journal`, `intake`), group 2 (`jyotish`, `babylonian`), group 3 (`qcae`, `raadsr`, `soir`, `aacs`) and group 4
+  (`anima_animus`, 2026-12-20): a new take of these stores none of them, and the opening drops their `removed` keys
+  from older takes too (the two chart engines have none; group 3 has `qcae.total`, `soir.norm.z.global` and
+  `soir.norm.mean.global`; group 4 has 13, the routing answers `sex_at_birth` and `gender_identity`, the stage means,
+  the face scores and `polarity.observer_scores`; the registry's counts do not move, 97 / 180 / 84 stored / passage /
+  removed). Exception: a
   `passages` row marked `kept_stored` is a reading its function makes but a new take still stores, for the
   reason the row gives (no row carries it since X17: the six dated Jyotish readings no longer are stored, so the
-  export no longer lists their value on the take's own date). The later groups' scorers still store theirs. For a chart take stored with a
+  export no longer lists their value on the take's own date). The later groups' scorers (PAS, Borderline) still store theirs. For a chart take stored with a
   pointer to the birth observation (`birth_observation`), the ingest follows the pointer in the store to check
   that the readings made from the birth latitude come back equal before it leaves them out. The take's side
   block keeps no copy of the birth input when it has the pointer (X18); a take without the pointer keeps it.
@@ -267,7 +270,7 @@ records `birth_observation`: the id of the `subject.birth` take its engine ran o
 records `about_you_from`, `{profile key: the id of the observation the answer was given in}` for the birth date and
 the two answers its norm row's sex is read from (T8, group 3). A new take of a module whose group is done leaves
 its readings out of its values; in the export an earlier take's readings no longer appear among its values (X14, X17;
-X19 proposes the same for later groups), and the `readings` block gives the current ones.
+X19, decided by delegation on 2026-12-19, covers groups 3 to 6), and the `readings` block gives the current ones.
 
 **Answer sets and answer rows** (step 0b, 2026-12-13). An answer set handed in with a take and linked to
 nothing else (a scorer's observers) is linked to that take on ingest: its observation gets `take` (the take's

@@ -61,7 +61,13 @@ class Demographics(unittest.TestCase):
         self.assertEqual(fin["not_scored"], {})
         ex = self.export()
         aa = ex["profile"]["modules"]["anima_animus"]["values"]
-        self.assertEqual((aa["anima_animus.input.sex_at_birth"], aa["anima_animus.input.gender_identity"]),
+        # the two routing answers "About you" holds are pointers to it, no stored value (group 4: both are removed keys)
+        self.assertNotIn("anima_animus.input.sex_at_birth", aa)
+        self.assertNotIn("anima_animus.input.gender_identity", aa)
+        rows = ex["profile"]["modules"]["anima_animus"]["answers"]["anima_animus"]
+        from descent import passage
+        self.assertEqual((passage.resolve_pointer(ex["profile"], rows["sex_at_birth"]["pointer"]),
+                          passage.resolve_pointer(ex["profile"], rows["gender_identity"]["pointer"])),
                          ("female", "woman"))
         self.assertEqual(aa["anima_animus.input.sex_now"], "unknown")
         # RAADS-R cover: gender from the identity, age from the birth date (ask-once overlaps)
@@ -100,8 +106,12 @@ class Demographics(unittest.TestCase):
         sid, seen, fin = self.run_session(["anima_animus"], ans)
         asked = {(q["exam"], q["item"]) for q in seen}
         self.assertTrue({("anima_animus", "sex_at_birth"), ("anima_animus", "gender_identity")} <= asked)
-        aa = self.export()["profile"]["modules"]["anima_animus"]["values"]
-        self.assertEqual((aa["anima_animus.input.sex_at_birth"], aa["anima_animus.input.gender_identity"]), ("male", "man"))
+        block = self.export()["profile"]["modules"]["anima_animus"]
+        # the take stores the two answers as given (answer rows; group 4: neither is a stored value)
+        self.assertNotIn("anima_animus.input.sex_at_birth", block["values"])
+        self.assertNotIn("anima_animus.input.gender_identity", block["values"])
+        rows = block["answers"]["anima_animus"]
+        self.assertEqual((rows["sex_at_birth"], rows["gender_identity"]), ("male", "man"))
         st, me = self.call("GET", "/api/me")
         self.assertEqual((me["sex_at_birth"], me["gender_identity"], me["demographics"]), (None, None, False))
         self.assertNotIn("subject", self.export()["profile"]["modules"])

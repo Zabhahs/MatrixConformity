@@ -1240,17 +1240,25 @@ observation keeps no copy of the birth input in its side block (`extra`: Jyotish
 "group 2" in `tools/compare/allowed.json`.
 
 **Added to the list (2026-12-19, for group 3, on the precedents X14 and X17 of `docs/OPEN-ITEMS.md`, in line with
-statement 20, item 2; X19 of that file proposes the same for groups 4 to 6 and is put to the owner, not yet
-decided).** For group 3, and for groups 4 to 6 once X19 is decided, in the export, the readings of an
+statement 20, item 2; X19 of that file decides the same for groups 3 to 6, by the owner's delegation on 2026-12-19).**
+For groups 3 to 6, in the export, the readings of an
 earlier take of a module whose group is done no longer appear among that take's values and move nowhere: the
 `readings` block lists the current gather's readings only (section 9). They are worked out again, equal, when the
 export is read back. One entry per module, with each key named and "group N" and X19 marked, in
-`tools/compare/allowed.json`. Group 3's four are the QCAE, RAADS-R, SOI-R and AACS entries marked "group 3, X19". Two
+`tools/compare/allowed.json`. Group 3's four are the QCAE, RAADS-R, SOI-R and AACS entries marked "group 3, X19"; group 4's is the Anima / Animus entry marked "group 4, X19". Two
 more group 3 entry is not about readings. T8 (the SOI-R norm position): the SOI-R take's observation gains
 `about_you_from`, the observation each About you answer was given in. Not allowed, and not done: dropping the second
 copies of an answer from a new take's side block (RAADS-R's `extra.items`, a QCAE take's `extra.ptarousal_responses`
 where the take carried the group over). No resolution names these two fields, and X18 covers the chart takes' birth
-input only, so they stay stored and the owner is asked (the group 3 report sets out the two courses).
+input only, so they stay stored and the owner is asked (the group 3 report sets out the two courses). The owner's statement 28 ("Deduplicate - ssot") was then recorded against them; they stay stored until the removal is built as its own step.
+
+**Added to the list (2026-12-20, for group 4, under X19 of `docs/OPEN-ITEMS.md`, decided by delegation on 2026-12-19).**
+The same rule as group 3's, for Anima / Animus: in the export, the readings of an earlier Anima / Animus take no longer
+appear among that take's values, and move nowhere; the `readings` block lists the current gather's readings only. One
+`removed` entry of `tools/compare/allowed.json`, each of the module's 34 readings named under the export's history values,
+marked "group 4, X19". With it, group 4 adds four entries for what section 6 and section 10 already allow: its 13 removed
+keys leave the gather, the opened takes and the export's profile (three entries), and its readings move from the take's
+values to the `readings` block (one entry, equal values).
 
 **How it is proven.** The old build is `claude/pre-reduction-build`. Each check runs on both builds
 with a fixed clock. On that branch ee50738 is the build before the Babylonian reading moved to Hod;
@@ -1782,6 +1790,28 @@ of these values (the insights engine, the resolver and the maps) read the gather
 a value itself; `borderline/feeds.py` `computed()` is still the fallback for an old take read raw at a finish, which
 group 6's M2 replaces. The comparison passes with group 3's allowed differences in `tools/compare/allowed.json` (marked
 "group 3"; the X19 entries are the "removed" ones under the export's history values).
+
+*Group 4, as built (2026-12-20).* A new Anima / Animus take stores its answers (the self form, the type modes and the
+routing answers, those "About you" holds as pointers), its bookkeeping and `readings_version`, and no reading its
+function works out equal from them (`Pipeline.essence_only`; `DROP_REMOVED` gains `anima_animus`). Of the registry's 51
+Anima / Animus keys, 34 are worked out (the six figure steps and the figure's four values, both figures' four stages and
+face, the three polarity values, the eight type scores and three ranks), 13 are removed and no longer stored (the two
+routing answers `sex_at_birth` and `gender_identity`, the eight stage means, the two face scores, and
+`polarity.observer_scores`), and 4 stay stored: the routing answers `sex_now`, `orientation`, `presentation` and
+`partner_presentation`, which nothing works out. The Build plan's 13 and 34 are the registry's. Opened, a take gives
+back every reading the scorer made, equal (34 of 34 proven: for each key the stripped sequences give equal and none
+differ or are lost; the server battery's direct check also gives equal for 31 of them; `figure.step.3`,
+`polarity.observer` and `polarity.gap` are not exercised by the battery's direct check, because no take of the
+battery has a third routing step or an observer, so they rest on the stripped sequences, the observer-rating
+sequence and the descent unit tests, `test_anima_animus_with_observers` among them). Old takes keep their stored readings and lose only the 13 removed keys when opened. Anima /
+Animus feeds no Borderline signal in the code (`BORDERLINE_SOURCES` does not name it; the feeds from it were removed by
+statements 16 and 17), so the Borderline scorer reads none of its values: `passage.as_scored` is not called for it, and a
+server test shows the Borderline result is the same whether or not the readings are given back. The observer form is
+not built (Q9 of `docs/OPEN-ITEMS.md`): nothing was built for it, and the observer keys that no take can hold yet stay as
+the registry has them. Reader moved: the resolver's motion map no longer works out the polarity gap from the self and
+observer readings when the gather has no gap (the module makes the gap whenever it holds both, so the line never ran);
+it reads the gathered `anima_animus.polarity.gap` only; the fidelity map reads the gap too, and the prototype takes the direction from its sign. No second copy of an answer is dropped in this group (Q6): the side block
+keeps what it kept. Statement 28 ("Deduplicate - ssot") is recorded against Q6; the removal is a separate step. Note: the four routing answers are held both as answer rows and as stored values (`anima_animus.input.*`); that is one of the copies that step covers.
 
 Borderline comes after groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group

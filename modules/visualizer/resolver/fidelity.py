@@ -187,12 +187,10 @@ class Daat:
         o = self.obs(m)
         if o.get("polarity_range") is None:
             return None
-        s = normalise("anima_animus.polarity.self", v.get("anima_animus.polarity.self"), o, self.t["key_ranges"])
-        ob = normalise("anima_animus.polarity.observer", v.get("anima_animus.polarity.observer"), o,
-                       self.t["key_ranges"])
-        if s is None or ob is None:
+        gap = normalise("anima_animus.polarity.gap", v.get("anima_animus.polarity.gap"), o, self.t["key_ranges"])
+        if gap is None:
             return None
-        return max(0.0, 1 - abs(s - ob) / self.t["consistency"]["self_observer_tolerance"])
+        return max(0.0, 1 - abs(gap) / self.t["consistency"]["self_observer_tolerance"])
 
     def _checked(self, exam):
         return self.values("consistency").get("consistency.score.%s" % exam) is not None

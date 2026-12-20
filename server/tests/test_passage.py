@@ -190,12 +190,12 @@ class AppCase(unittest.TestCase):
         stored it before group 1), which must also equal the combination of the subject's session records made again
         here (consistency.readings.combined, today's check.combine). A chart: the values the engine's document gave
         (every reading included, as the take stored them before group 2). A questionnaire: the values its scorer gave
-        (every reading included, as the take stored them before group 3)."""
+        (every reading included, as the take stored them before group 3 and, for Anima / Animus, before group 4)."""
         from consistency import readings as creadings
         if module in ("jyotish", "babylonian"):
             self.assertIn(module, self.engine_values)
             return self.engine_values[module]
-        if module in ("qcae", "raadsr", "soir", "aacs"):
+        if module in ("qcae", "raadsr", "soir", "aacs", "anima_animus"):
             self.assertIn(module, self.scorer_docs)
             return self.scorer_docs[module]
         self.assertEqual(module, "consistency")
@@ -480,12 +480,12 @@ class EssenceIsEnough(SequenceCase):
         self.assertEqual(passage.resolve_pointer(ex["profile_loose"], age), subj["values"]["subject.birth.date"])
         self.assertEqual(len([k for k in ex["profile_loose"]["modules"]["raadsr"]["answers"]["RAADS-R"]
                               if k.isdigit()]), 80)
-        # The count is the readings still stored by the modules whose group is not done (this run: PAS 18, Anima / Animus
-        # 32, Borderline 24 = 74). It was 99 before group 3 stopped QCAE (10), RAADS-R (6), SOI-R (8) and the AACS (1)
-        # storing theirs, so the count must still reach 74 (more than 73) and the number falls with each later group.
+        # The count is the readings still stored by the modules whose group is not done (this run: PAS 18 and Borderline
+        # 24 = 42). It was 74 before group 4 stopped Anima / Animus (32) storing theirs, and 99 before group 3, so the
+        # count must still reach 42 (more than 41) and the number falls with each later group.
         self.assertGreater(self.assert_enough(expect=("qcae", "raadsr", "soir", "aacs", "pas", "anima_animus",
-                                                      "borderline", "consistency", "jyotish")), 73)
-        self.assertEqual(self.stripped_by, {"pas": 18, "anima_animus": 32, "borderline": 24})
+                                                      "borderline", "consistency", "jyotish")), 41)
+        self.assertEqual(self.stripped_by, {"pas": 18, "borderline": 24})
 
     def test_partial_and_other_answers(self):
         self.session(ALL, birth=True, day=2, skip=lambda q, n: n % 5 == 2)
@@ -775,6 +775,62 @@ class BirthPointerAndExport(AppCase):
         self.assertEqual(len([k for k in mods["raadsr"]["answers"]["RAADS-R"] if k.isdigit()]), 80)
         self.assertIn("ptarousal_responses", mods["qcae"]["extra"])
         self.assertIn("responses", mods["qcae"]["extra"])
+
+    def test_anima_animus_takes_store_the_essence(self):
+        """Group 4: a new Anima / Animus take stores its answers (the routing answers from "About you" as pointers),
+        its bookkeeping and no reading: none of the 13 removed keys and none of the 34 readings its function works out.
+        Opened, it gives back every reading the scorer made, equal; the export's readings block lists them as worked
+        out, and none of the removed keys is worked out."""
+        self.assertIn("anima_animus", passage.DROP_REMOVED)
+        st, _ = self.call("PUT", "/api/me/demographics", {"sex_at_birth": "male", "gender_identity": "man"})
+        self.assertEqual(st, 200)
+        ex = self.run_battery(pick, exams=["anima_animus", "type_modes"], birth=False)
+        b = ex["profile_loose"]["modules"]["anima_animus"]
+        self.assertEqual(b["observation"]["readings_version"], "1")
+        # what stays stored is what the registry holds stored: the four routing answers (sex now, orientation,
+        # presentation, partner's presentation), which are not worked out
+        self.assertTrue(b["values"])
+        self.assertEqual({k: HELD.get(k) for k in b["values"]}, {k: "stored" for k in b["values"]})
+        self.assertTrue(b["answers"]["anima_animus"])
+        made = {k: v for k, v in self.scorer_docs["anima_animus"].items() if HELD.get(k) == "passage"}
+        removed = {k for k, h in HELD.items() if h == "removed" and k.startswith("anima_animus.")}
+        self.assertEqual(len(removed), 13)
+        self.assertTrue(self.scorer_docs["anima_animus"].keys() & removed)  # the scorer still makes them (12 here)
+        self.assertEqual(set(b["values"]) & removed, set())  # and the take keeps none
+        self.assertTrue(made)
+        opened = as_of_view(ex["profile_loose"])["blocks"]["anima_animus"]["values"]
+        self.assertEqual({k: opened.get(k) for k in made}, made)
+        self.assertEqual(set(opened) & removed, set())
+        for k, v in made.items():
+            self.assertEqual((ex["readings"][k]["value"], ex["readings"][k]["worked_out"]), (v, True), k)
+        self.assertEqual(set(ex["readings"]) & removed, set())
+
+    def test_the_borderline_scorer_is_given_what_it_was_given_before_with_anima_animus_storing_no_reading(self):
+        """Group 4: the Borderline scorer reads no Anima / Animus value (the feeds from Anima / Animus were removed,
+        statements 16 and 17; BORDERLINE_SOURCES does not name it), so a finish scores Borderline the same whether the
+        snapshot it is given holds Anima / Animus's readings (as before group 4) or not. The take it stores is checked
+        against the scorer run again on the snapshot with the readings given back by passage.as_scored. If the scorer
+        ever reads one of these values, this fails and the module must be added to BORDERLINE_SOURCES."""
+        from examrunner import pipeline as P
+        seen = []
+        real = P.score_borderline
+
+        def spy(ans, snap, at, earlier=None):
+            out = real(ans, snap, at, earlier)
+            seen.append((copy.deepcopy(ans), copy.deepcopy(snap), at, copy.deepcopy(earlier), copy.deepcopy(out)))
+            return out
+        with mock.patch.object(P, "score_borderline", spy):
+            self.run_battery(pick, exams=["anima_animus", "type_modes", "borderline_pas"], birth=False)
+        self.assertTrue(seen)
+        ans, snap, at, earlier, out = seen[-1]
+        stored = snap["modules"]["anima_animus"]["values"]
+        self.assertEqual({k: HELD.get(k) for k in stored}, {k: "stored" for k in stored})  # no reading stored
+        before = passage.as_scored(snap, ["anima_animus"])
+        self.assertEqual(before["modules"]["anima_animus"]["values"],
+                         {k: v for k, v in self.scorer_docs["anima_animus"].items() if HELD.get(k) in ("stored", "passage")})
+        again = real(ans, before, at, earlier)
+        self.assertEqual(again["values"], out["values"])
+        self.assertEqual(again.get("extra"), out.get("extra"))
 
     def test_export_format_2(self):
         self.run_battery(pick, exams=["qcae"])

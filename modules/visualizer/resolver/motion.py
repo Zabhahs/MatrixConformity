@@ -176,8 +176,8 @@ class Inputs:
         gap = g("anima_animus.polarity.gap")
         meas = self.ctx.measure("anima_animus")
         r = meas.get("polarity_range") or [1, 7]
-        if gap is None and g("anima_animus.polarity.self") is not None and g("anima_animus.polarity.observer") is not None:
-            gap = abs(g("anima_animus.polarity.self") - g("anima_animus.polarity.observer"))
+        # the gap is the gathered reading (the home module works it out whenever it holds both the self and the
+        # observer reading); nothing is worked out here
         put("gap", None if gap is None else clamp(abs(gap) / float(r[1] - r[0]), 0, 1), "anima_animus.polarity.gap")
         put("polarity_self", n("anima_animus.polarity.self"), "anima_animus.polarity.self")
         inf = g("anima_animus.type.inferior")

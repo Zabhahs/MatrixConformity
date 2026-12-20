@@ -657,8 +657,8 @@
  "reasoning": "The scale and sign follow the published TMF; the band is a chosen figure with no spread data, so it waits for the owner's review. Statements 11 to 13 adopted the AACS as its own module. The strongest case for changing the band now: the council flagged it as a point where the owner's revisit matters.",
  "basis": "Statement 9: “my thoughts on the subscales and scales themselves will be clearer when i can sit down and take the entire test in one sitting” Statement 13: “they dont seem like overlaps to me. AACS is direct. they expose different surfaces”",
  "to_apply": [
-  "docs/audit/decisions-council/rulings.json formulas.polarity: scale and sign recorded as resolved under statement 21; the band stays 'proposed' pending the owner's full test; the 'AACS not adopted / moot' line marked superseded by statements 11 to 13.",
-  "docs/modules/anima-animus.md polarity section: the same.",
+  "docs/audit/decisions-council/rulings.json formulas.polarity: scale and sign recorded as resolved under statement 21; the band stays 'proposed' pending the owner's full test; the 'AACS not adopted / moot' line marked superseded by statements 11 to 13. (done 2026-12-20)",
+  "docs/modules/anima-animus.md polarity section: the same. (done 2026-12-20)",
   "Insights thresholds aa_polarity_gap_large and small: unchanged."
  ],
  "undo": "Give a new band; the polarity-gap thresholds (in TMF points) are then re-checked.",
@@ -2402,18 +2402,18 @@
  "area": "The tree and the data",
  "question": "For every remaining group of the storage change (3 to 6: the questionnaires, Anima / Animus, PAS, Borderline), may a take's worked-out readings leave the export's stored values where they belonged to an earlier take, as X14 allowed for Da'at's earlier takes and X17 for the chart engines? Or do they stay in the export, by listing earlier takes' readings or by storing them again?",
  "class": "B",
- "resolution": "Not decided: put to the owner. Recommended: yes, for every remaining group. A new take of a module whose group is done stores no reading its function works out equal from the take's essence. In the export, an earlier take's readings no longer appear among its values and move nowhere, because the readings block lists the current gather's readings only (section 9); they are worked out again, equal, when the export is read back. The current take's readings move from its values to the readings block, as section 10 already allows. Each group adds one 'removed' entry per module for its readings under the export's history values, with each key named and the group and this id marked.",
+ "resolution": "Yes, decided by the owner's delegation on 2026-12-19 and reported to the owner that day (the reply: continue with orchestration). For every remaining group: a new take of a module whose group is done stores no reading its function works out equal from the take's essence. In the export, an earlier take's readings no longer appear among its values and move nowhere, because the readings block lists the current gather's readings only (section 9); they are worked out again, equal, when the export is read back. The current take's readings move from its values to the readings block, as section 10 already allows. Each group adds one 'removed' entry per module for its readings under the export's history values, with each key named and the group and this id marked.",
  "reasoning": "Statement 20, item 2, says each sphere stores only its answers, with sums worked out where they are read; statement 21 lets the point be resolved in line with it. X14 decided it for Da'at's earlier takes and X17 for the chart engines, the same way both times, so each later group would otherwise put the same question to the owner again. The strongest case against: a reader of the export alone sees an earlier take's readings only after reading the export back.",
  "basis": "Statement 20, item 2: “2) yes do this but make sure the old build is recoverable on other branch for testing”; statement 21; X14 and X17 of docs/OPEN-ITEMS.md",
  "to_apply": [
-  "If the owner says yes: tools/compare/allowed.json, for each of groups 4 to 6, one 'removed' entry per module for its passage readings under history/*/values in the export (each key named, marked with the group and X19); group 3's rest on X14 and X17.",
-  "docs/design/essence.md section 10: names it once decided."
+  "tools/compare/allowed.json, for each of groups 4 to 6, one 'removed' entry per module for its passage readings under history/*/values in the export (each key named, marked with the group and X19); group 3's four entries cite X14, X17 and X19 (group 3 done 2026-12-19; group 4 done 2026-12-20).",
+  "docs/design/essence.md section 10: names it (done 2026-12-19; wording corrected 2026-12-20)."
  ],
  "undo": "Say 'readings stay in the export'.",
  "ask": "",
- "meanwhile": "Group 3's four allowed entries stand on the precedents X14 and X17. Groups 4 to 6 do not rely on this point until the owner answers.",
- "status": "proposed, not decided",
- "notes": "Written by the group 3 builder on 2026-12-19; no delegation named it, so it was passed up by the group 3 fix step. It covers groups 3 to 6 only; groups 1 and 2 were decided by X14 and X17."
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Written by the group 3 builder on 2026-12-19. The group 3 fix step wrongly reclassified it as proposed; the orchestrator held the delegation, decided it on 2026-12-19 and reported it to the owner that day. Corrected on 2026-12-20. It covers groups 3 to 6 only; groups 1 and 2 were decided by X14 and X17."
 },
 {
  "id": "P-49",

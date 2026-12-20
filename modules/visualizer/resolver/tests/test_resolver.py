@@ -885,6 +885,26 @@ class DataChain(unittest.TestCase):
         b = Daat(as_of_view(with_subject), t).coverage("anima_animus")
         self.assertAlmostEqual(b - a, 0.2 * 2 / 6, places=6)
 
+    def test_self_observer_agreement_reads_the_gathered_gap(self):
+        # the gap is made once, by the module; fidelity reads it and does not take self - observer again
+        from descent.gather import as_of_view
+        from visualizer.resolver.fidelity import Daat
+        from visualizer.resolver.resolve import load_maps
+        t = load_maps()[0]["clarity"]
+
+        def agreement(values):
+            view = as_of_view({"as_of": "2026-12-10", "modules": {"anima_animus": {
+                "observation": {"polarity_range": [1, 7]}, "values": values}}})
+            return Daat(view, t).a_self_observer("anima_animus")
+        k = "anima_animus.polarity."
+        # self and observer far apart, but the gathered gap says no gap: the gap is what is read
+        self.assertEqual(agreement({k + "self": 6.0, k + "observer": 2.0, k + "gap": 0.0}), 1.0)
+        # a gap with no self or observer is still read
+        far = agreement({k + "gap": 6.0})
+        self.assertEqual(far, 0.0)
+        # no gap: nothing is worked out from self and observer
+        self.assertIsNone(agreement({k + "self": 6.0, k + "observer": 2.0}))
+
     def test_one_daat_step_for_every_output(self):
         from visualizer.resolver.resolve import gather
         s = sample("sample_full.json")

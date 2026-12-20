@@ -140,21 +140,25 @@ class OldTakes(unittest.TestCase):
         self.assertEqual(take, before)
 
     def test_removed_keys_dropped_only_for_the_groups_done(self):
-        """Groups 1 to 3 are done (Da'at, the journal, the chat intake; the two chart engines, which hold no removed
-        key; QCAE, RAADS-R, SOI-R and the AACS): their removed keys leave every take when it is opened; a module of a
-        later group keeps them as stored."""
+        """Groups 1 to 4 are done (Da'at, the journal, the chat intake; the two chart engines, which hold no removed
+        key; QCAE, RAADS-R, SOI-R and the AACS; Anima / Animus): their removed keys leave every take when it is
+        opened; a module of a later group keeps them as stored."""
         self.assertEqual(passage.DROP_REMOVED,
                          frozenset({"consistency", "journal", "intake", "jyotish", "babylonian",
-                                    "qcae", "raadsr", "soir", "aacs"}))
+                                    "qcae", "raadsr", "soir", "aacs", "anima_animus"}))
         self.assertEqual(passage.removed_keys("jyotish") | passage.removed_keys("babylonian"), set())
         self.assertEqual(passage.removed_keys("qcae") | passage.removed_keys("raadsr") | passage.removed_keys("aacs"),
                          {"qcae.total"})
         self.assertEqual(passage.removed_keys("soir"), {"soir.norm.z.global", "soir.norm.mean.global"})
-        take = {"observation": {}, "values": {"anima_animus.input.sex_at_birth": "female"}}
-        self.assertEqual(passage.open_take("anima_animus", take)["anima_animus.input.sex_at_birth"], "female")
-        self.assertIn("anima_animus.input.sex_at_birth", passage.removed_keys("anima_animus"))
+        self.assertEqual(len(passage.removed_keys("anima_animus")), 13)
+        # a module of a later group (PAS, group 5) still keeps its removed keys as stored
+        take = {"observation": {}, "values": {"pas.ei.first_pole_share": 0.5}}
+        self.assertEqual(passage.open_take("pas", take)["pas.ei.first_pole_share"], 0.5)
         for module, key in (("consistency", "consistency.severity"), ("journal", "journal.mean_words"),
-                            ("qcae", "qcae.total"), ("soir", "soir.norm.z.global"), ("soir", "soir.norm.mean.global")):
+                            ("qcae", "qcae.total"), ("soir", "soir.norm.z.global"), ("soir", "soir.norm.mean.global"),
+                            ("anima_animus", "anima_animus.input.sex_at_birth"),
+                            ("anima_animus", "anima_animus.anima.stage_mean.1"),
+                            ("anima_animus", "anima_animus.polarity.observer_scores")):
             self.assertIn(key, passage.removed_keys(module))
             self.assertNotIn(key, passage.open_take(module, {"observation": {}, "values": {key: 1}}))
 
@@ -579,9 +583,16 @@ class GroupOneStoresTheEssence(unittest.TestCase):
         self.assertNotIn("intake.span_days", kept)
 
     def test_a_later_group_keeps_every_value(self):
+        take = {"observation": {}, "values": {"pas.ei.first_pole_share": 0.5, "pas.ei.awareness": 2.0}}
+        self.assertEqual(passage.stored_part("pas", take), take["values"])
+
+    def test_anima_animus_drops_its_removed_keys_and_keeps_a_take_without_answers(self):
+        """Group 4: a new take stores none of the 13 removed keys. A take that holds no answers keeps every reading
+        it was stored with (nothing can work them out), the removed keys apart, which are never read."""
         take = {"observation": {}, "values": {"anima_animus.input.sex_at_birth": "female",
-                                              "anima_animus.anima.stage_mean.1": 2.0}}
-        self.assertEqual(passage.stored_part("anima_animus", take), take["values"])
+                                              "anima_animus.anima.stage_mean.1": 2.0,
+                                              "anima_animus.polarity.self": 5.0}}
+        self.assertEqual(passage.stored_part("anima_animus", take), {"anima_animus.polarity.self": 5.0})
 
     def test_a_reading_its_function_does_not_give_back_is_kept_and_listed(self):
         """stored_part keeps a reading the home function does not give back equal, so nothing is lost; disagreements
