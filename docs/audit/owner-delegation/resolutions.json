@@ -2406,13 +2406,13 @@
  "reasoning": "Statement 20, item 2, says each sphere stores only its answers, with sums worked out where they are read; statement 21 lets the point be resolved in line with it. X14 decided it for Da'at's earlier takes and X17 for the chart engines, the same way both times, so each later group would otherwise put the same question to the owner again. The strongest case against: a reader of the export alone sees an earlier take's readings only after reading the export back.",
  "basis": "Statement 20, item 2: “2) yes do this but make sure the old build is recoverable on other branch for testing”; statement 21; X14 and X17 of docs/OPEN-ITEMS.md",
  "to_apply": [
-  "tools/compare/allowed.json, for each of groups 4 to 6, one 'removed' entry per module for its passage readings under history/*/values in the export (each key named, marked with the group and X19); group 3's four entries cite X14, X17 and X19 (group 3 done 2026-12-19; group 4 done 2026-12-20).",
+  "tools/compare/allowed.json, for each of groups 4 to 6, one 'removed' entry per module for its passage readings under history/*/values in the export (each key named, marked with the group and X19); group 3's four entries cite X14, X17 and X19 (group 3 done 2026-12-19; group 4 done 2026-12-20; group 5 done 2026-12-20; group 6 done 2026-12-20: one 'removed' entry naming the 44 Borderline readings, marked 'group 6, X19').",
   "docs/design/essence.md section 10: names it (done 2026-12-19; wording corrected 2026-12-20)."
  ],
  "undo": "Say 'readings stay in the export'.",
  "ask": "",
  "meanwhile": "",
- "status": "to apply",
+ "status": "applied 2026-12-20 (groups 3 to 6)",
  "notes": "Written by the group 3 builder on 2026-12-19. The group 3 fix step wrongly reclassified it as proposed; the orchestrator held the delegation, decided it on 2026-12-19 and reported it to the owner that day. Corrected on 2026-12-20. It covers groups 3 to 6 only; groups 1 and 2 were decided by X14 and X17."
 },
 {
@@ -2480,7 +2480,7 @@
  "ask": "",
  "meanwhile": "",
  "status": "part (i) applied 2026-12-20; part (ii) to apply",
- "notes": "Decided by delegation on 2026-12-20 (the orchestrator holds the owner's delegation, statement 21) and reported to the owner with its undo word. Part (i) was applied with storage group 5; part (ii) is not built."
+ "notes": "Decided by delegation on 2026-12-20 (the orchestrator holds the owner's delegation, statement 21) and reported to the owner with its undo word. Part (i) was applied with storage group 5; part (ii) is not built. Storage group 6 (Borderline, 2026-12-20) met part (i) with nothing to take along (a Borderline take stores no key observation, so no key metadata, superseded value or provenance record) and learned nothing for part (ii); group 5b rests on PAS's own key observations."
 },
 {
  "id": "X23",

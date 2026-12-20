@@ -40,6 +40,19 @@
 >   SOI-R or Anima / Animus. Older stored takes load; their copied and moved keys are ignored at read
 >   (`modules/descent/legacy.py`).
 
+> **2026-12-20: what a new take stores (storage group 6; docs/design/essence.md, "Group 6, as built").** The scorer still makes
+> every key described below, and the exam runner stores less of it. A new take keeps its answers (the 40 draft answers of
+> `dcs`, `icd11bp` and `bollas`, PAI-BOR's 24 as given), `carried_over` and `unanswered`, `readings_version`, the coordinate and
+> the nine feed switches; the coordinate and the switches are made where the spheres meet, so they stay stored until the owner
+> answers question Q4. It stores none of the 31 removed keys (`borderline.paibor.*`, `icd11.*`, `bollas.total`, `pid5bf.*`, `msi_bpd.*`, `itq.*`,
+> `ampd.identity`, `self_direction`, `empathy`, `intimacy`, `disinhibition`, `cptsd.ptsd` and `cptsd.impairment`; nothing reads them),
+> and none of the 44 readings
+> `modules/borderline/readings.py` works out again from the answers when the profile is opened (`dsm.*`, `features.*`, the nine
+> Bollas subscales, the self-harm flag). An older take keeps what it stored and is read as before; its removed keys are not
+> shown. A take whose carried-over group cannot be followed keeps the readings made from that group stored. Borderline's
+> feeds are read as before (`passage.as_scored`, so a feed module that no longer stores a reading gives it as its scorer made it).
+> `extra` is unchanged (it holds provenance; `keys_outside_schema` is empty, because the schema admits every key).
+
 Code: `modules/borderline/`. Specification: `docs/modules/borderline.md` (the module) and
 `docs/instruments/borderline-and-pas.md` §2 (the drafted blocks `dcs`, `icd11bp`, `bollas` and
 the extant instruments adopted). Item metadata is read from

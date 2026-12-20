@@ -80,6 +80,8 @@ def _anima_animus(values, extra, obs):
 
 
 def _borderline(values, extra, obs):
+    # every key filled here is a removed key since group 6; the opening drops it again (passage.DROP_REMOVED), and a take
+    # stored before keeps what it held
     lo, hi = (obs or {}).get("value_range") or (0, 1)
     scale = lambda x: None if x is None else lo + (hi - lo) * x  # noqa: E731
     _add(values, {"borderline.pid5bf." + k: scale(v) for k, v in (extra.get("pid5bf_domains") or {}).items()

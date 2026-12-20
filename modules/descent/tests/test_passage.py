@@ -140,21 +140,19 @@ class OldTakes(unittest.TestCase):
         self.assertEqual(take, before)
 
     def test_removed_keys_dropped_only_for_the_groups_done(self):
-        """Groups 1 to 5 are done (Da'at, the journal, the chat intake; the two chart engines, which hold no removed
-        key; QCAE, RAADS-R, SOI-R and the AACS; Anima / Animus; PAS): their removed keys leave every take when it is
-        opened; a module of a later group (Borderline, group 6) keeps them as stored."""
+        """Groups 1 to 6 are done (Da'at, the journal, the chat intake; the two chart engines, which hold no removed
+        key; QCAE, RAADS-R, SOI-R and the AACS; Anima / Animus; PAS; Borderline): their removed keys leave every take
+        when it is opened."""
         self.assertEqual(passage.DROP_REMOVED,
                          frozenset({"consistency", "journal", "intake", "jyotish", "babylonian",
-                                    "qcae", "raadsr", "soir", "aacs", "anima_animus", "pas"}))
+                                    "qcae", "raadsr", "soir", "aacs", "anima_animus", "pas", "borderline"}))
         self.assertEqual(passage.removed_keys("jyotish") | passage.removed_keys("babylonian"), set())
         self.assertEqual(passage.removed_keys("qcae") | passage.removed_keys("raadsr") | passage.removed_keys("aacs"),
                          {"qcae.total"})
         self.assertEqual(passage.removed_keys("soir"), {"soir.norm.z.global", "soir.norm.mean.global"})
         self.assertEqual(len(passage.removed_keys("anima_animus")), 13)
         self.assertEqual(len(passage.removed_keys("pas")), 16)
-        # a module of a later group (Borderline, group 6) still keeps its removed keys as stored
-        take = {"observation": {}, "values": {"borderline.icd11.severity": 0.5}}
-        self.assertEqual(passage.open_take("borderline", take)["borderline.icd11.severity"], 0.5)
+        self.assertEqual(len(passage.removed_keys("borderline")), 31)
         for module, key in (("consistency", "consistency.severity"), ("journal", "journal.mean_words"),
                             ("qcae", "qcae.total"), ("soir", "soir.norm.z.global"), ("soir", "soir.norm.mean.global"),
                             ("anima_animus", "anima_animus.input.sex_at_birth"),
@@ -162,7 +160,9 @@ class OldTakes(unittest.TestCase):
                             ("anima_animus", "anima_animus.polarity.observer_scores"),
                             ("pas", "pas.ei.first_pole_share"), ("pas", "pas.hl.first_pole_share"),
                             ("pas", "pas.rf.compensation_scaled"), ("pas", "pas.au.modification_score"),
-                            ("pas", "pas.ei.awareness"), ("pas", "pas.au.defended_tension")):
+                            ("pas", "pas.ei.awareness"), ("pas", "pas.au.defended_tension"),
+                            ("borderline", "borderline.icd11.severity"), ("borderline", "borderline.paibor.total"),
+                            ("borderline", "borderline.msi_bpd.criteria")):
             self.assertIn(key, passage.removed_keys(module))
             self.assertNotIn(key, passage.open_take(module, {"observation": {}, "values": {key: 1}}))
 
@@ -586,9 +586,13 @@ class GroupOneStoresTheEssence(unittest.TestCase):
         kept = self.assert_round_trip("intake", take)
         self.assertNotIn("intake.span_days", kept)
 
-    def test_a_later_group_keeps_every_value(self):
+    def test_a_module_of_a_group_not_done_keeps_every_value(self):
+        """stored_part leaves a module whose group is not done as it is (Borderline was the last module of the
+        groups; the check is made with it left out of DROP_REMOVED)."""
         take = {"observation": {}, "values": {"borderline.icd11.severity": 0.5, "borderline.paibor.total": 2.0}}
-        self.assertEqual(passage.stored_part("borderline", take), take["values"])
+        with mock.patch.object(passage, "DROP_REMOVED", passage.DROP_REMOVED - {"borderline"}):
+            self.assertEqual(passage.stored_part("borderline", take), take["values"])
+        self.assertEqual(passage.stored_part("borderline", take), {})  # group 6 done: the two removed keys leave
 
     def test_pas_drops_its_removed_keys_and_keeps_a_take_without_answers(self):
         """Group 5: a new take stores none of the 16 removed keys. A take that holds no answers keeps every reading it
@@ -1078,7 +1082,8 @@ class GroupFiveStoresTheEssence(unittest.TestCase):
     def test_removed_and_passage_keys_are_told_apart(self):
         self.assertTrue(passage.removed_key("pas", "pas.ei.awareness"))
         self.assertFalse(passage.removed_key("pas", "pas.ei.primitive"))
-        self.assertFalse(passage.removed_key("borderline", "borderline.icd11.severity"))  # its group is not done
+        self.assertTrue(passage.removed_key("borderline", "borderline.icd11.severity"))  # group 6 is done
+        self.assertFalse(passage.removed_key("borderline", "borderline.coordinate"))
         self.assertTrue(passage.worked_out_key("pas", "pas.digit_symbol"))  # worked out, no key observation covers it
         self.assertFalse(passage.worked_out_key("pas", "pas.ei.primitive"))  # kept_stored: a key observation can cover it
         self.assertFalse(passage.worked_out_key("pas", "pas.ei.awareness"))  # removed, not worked out
@@ -1192,3 +1197,76 @@ class GroupFiveStoresTheEssence(unittest.TestCase):
                                    "history": [], "key_meta": {}}}}
         self.assertIsNone(passage.shown_block("pas", old))
         self.assertIsNone(passage.shown_block("qcae", snap))  # a module that declares none
+
+
+class GroupSixStoresTheEssence(unittest.TestCase):
+    """Group 6 (Borderline): a new take stores its answers, the feed switches and the coordinate (made where the spheres
+    meet, question Q4), and none of the 55 readings its answers give back and none of the 31 removed keys."""
+
+    @staticmethod
+    def take(with_pai=True, skip=()):
+        from borderline import scorer
+        params = scorer.load_params()
+        known, scales = scorer.load_items(params)
+        items = {i: scales[it["response_scale"]]["values"][n % len(scales[it["response_scale"]]["values"])]
+                 for n, (i, it) in enumerate(sorted(known.items())) if i not in skip}
+        pai = {str(k): k % 4 for k in range(1, 25)}
+        inp = {"items": items}
+        if with_pai:
+            inp["paibor"] = {"items": pai, "reverse_applied": False}
+        block = scorer.score(inp, None, observed_at="2026-12-02T10:00:00Z")
+        rows = {"borderline_pas": items}
+        if with_pai:
+            rows["paibor"] = pai
+        return dict(block, observation=dict(block["observation"], readings_version="1"), answers=rows)
+
+    def test_a_new_take_keeps_the_coordinate_and_the_feed_switches(self):
+        t = self.take()
+        kept = passage.stored_part("borderline", t)
+        self.assertEqual(sorted(kept), sorted(k for k in t["values"] if HELD.get(k) == "stored"))
+        self.assertIn("borderline.coordinate", kept)
+        self.assertEqual(len([k for k in kept if k.startswith("borderline.feeds.")]), 9)
+        self.assertEqual(len(kept), 10)
+        left = {k for k in t["values"] if k not in kept}
+        self.assertTrue(left)
+        self.assertEqual({HELD.get(k) for k in left}, {"passage", "removed"})
+
+    def test_what_a_take_leaves_out_comes_back_equal_when_it_is_opened(self):
+        for t in (self.take(), self.take(with_pai=False), self.take(skip=("dcs.1a", "dcs.5b", "bollas.3"))):
+            kept = passage.stored_part("borderline", t)
+            opened = passage.open_take("borderline", dict(t, values=kept))
+            want = {k: v for k, v in t["values"].items() if HELD.get(k) != "removed"}
+            self.assertEqual(opened, want)
+
+    def test_a_take_whose_answers_cannot_be_followed_keeps_its_readings(self):
+        """An answer group carried over from an earlier session that left no observation (from None): the opening cannot
+        give the group, so the readings made from it stay stored."""
+        t = self.take()   # scored from every answer, as the session scored it with the group carried over
+        t["answers"] = dict(t["answers"], borderline_pas={i: a for i, a in t["answers"]["borderline_pas"].items()
+                                                          if not i.startswith("dcs.")})
+        t["observation"][passage.CARRIED_OVER] = [{"instrument": "borderline_pas", "items": "dcs.", "from": None}]
+        kept = passage.stored_part("borderline", t)
+        self.assertEqual({k for k in kept if k.startswith("borderline.dsm.")}, {"borderline.dsm.%d" % i for i in range(1, 10)} | {"borderline.dsm.count"})
+        self.assertFalse([k for k in kept if k.startswith(("borderline.bollas.", "borderline.features."))])  # their answers are held
+        self.assertEqual(passage.open_take("borderline", dict(t, values=kept)),
+                         {k: v for k, v in t["values"].items() if HELD.get(k) != "removed"})
+
+    def test_a_take_stored_before_group_six_is_read_as_stored(self):
+        """An old take holds every reading and the removed keys: the readings stand as stored, the removed keys are not shown."""
+        t = self.take()
+        old = dict(t, observation={k: v for k, v in t["observation"].items() if k != "readings_version"})
+        opened = passage.open_take("borderline", old)
+        self.assertEqual(opened, {k: v for k, v in t["values"].items() if HELD.get(k) != "removed"})
+        noanswers = dict(old, answers={})
+        self.assertEqual(passage.open_take("borderline", noanswers), opened)
+
+    def test_the_registry_marks_no_borderline_reading_kept_stored(self):
+        """Borderline's readings are not key observations, so none is marked kept_stored (X22 (ii) has nothing to hold back);
+        the coordinate and the nine feed switches are held stored."""
+        rows = [r for r in passage.registry_passages()["passages"] if r.get("home") == "borderline"]
+        self.assertEqual(len(rows), 55)
+        self.assertEqual([r["key"] for r in rows if r.get("kept_stored") or r.get("not_made")], [])
+        self.assertTrue(all(passage.worked_out_key("borderline", r["key"]) for r in rows))
+        stored = sorted(k for k, h in passage.registry_passages()["held"].items() if k.startswith("borderline.") and h == "stored")
+        self.assertEqual(len(stored), 10)
+        self.assertIn("borderline.coordinate", stored)

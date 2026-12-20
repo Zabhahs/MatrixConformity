@@ -372,6 +372,143 @@ class PasKinds(TP.SequenceCase):
         self.assertEqual(equality.problems(c2, subjects, AS_OF, ["pas.digit_symbol", "pas.normal_level"]), {})
 
 
+class BorderlineKinds(TP.SequenceCase):
+    """Borderline is a finished group (descent.passage.DROP_REMOVED, group 6): a new take stores its answers, the feed switches and
+    the coordinate, and none of the 55 readings its answers give back or the 31 removed keys. People with Borderline takes of
+    every kind, driven through the app: a new take, one with the PAI-BOR, a take with every feed module taken, one whose feeds are
+    partly missing, one with no feed at all and answers skipped, a take that carried its draft answers over from an earlier take,
+    and an old take (stored before group 6, readings and all) followed by new sessions. v_now must equal the opened view; no
+    removed Borderline key is in v_now or v_reading; each worked-out reading appears once (docs/modules/profile.md 3.10)."""
+
+    KINDS = ("new", "with_paibor", "everything", "feeds_partial", "no_feeds", "carried", "old_then_new")
+
+    def setUp(self):
+        super().setUp()
+        p = _today()
+        p.start()
+        self.addCleanup(p.stop)
+        self.people = {}
+
+    def person(self, name):
+        st, out = self.call("POST", "/api/auth/dev", {"subject": name})
+        self.assertEqual(st, 200, out)
+        self.token = out["token"]
+        self.people[name] = self.app.authenticate({"Authorization": "Bearer " + self.token})["subject_uid"]
+
+    def build(self):
+        dcs = lambda q, n: q["exam"] == "borderline_pas" and q["item"].startswith("dcs.")
+        self.person("new")
+        self.session(["borderline_pas"], day=2)
+        self.person("with_paibor")
+        self.session(["borderline_pas", "paibor"], day=2)
+        self.person("everything")
+        self.session(TP.ALL + ["paibor"], day=2, birth=True)
+        self.person("feeds_partial")
+        self.session(["qcae", "borderline_pas"], day=2)
+        self.person("no_feeds")
+        self.session(["borderline_pas"], day=2, skip=lambda q, n: n % 5 == 2)
+        self.person("carried")
+        self.session(["borderline_pas", "paibor"], day=2)
+        self.session(["borderline_pas"], answer=lambda q, n: TP.pick(q, n + 1), skip=dcs, day=4)
+        self.person("old_then_new")  # a take stored before group 6 (every reading stored), then sessions under the new rule
+        with mock.patch.object(TP.passage, "DROP_REMOVED", without_borderline()):
+            self.session(["borderline_pas", "paibor"], day=2)
+        self.session(["borderline_pas"], answer=lambda q, n: TP.pick(q, n + 1), skip=dcs, day=4)
+        self.session(["qcae"], day=6)   # a take of a feed module re-scores Borderline, whose answers are carried over
+
+    def conn(self):
+        c = adapter.connect(self.app.cfg.profile_db_path)
+        self.addCleanup(c.close)
+        return c
+
+    @staticmethod
+    def keys():
+        from uprofile import registry as R
+        held = R.held()
+        mine = lambda h: sorted(k for k, v in held.items() if v == h and k.startswith("borderline."))
+        return mine("passage"), mine("removed")
+
+    def test_v_now_equals_the_opened_view_for_every_kind_of_borderline_take(self):
+        self.build()
+        c = self.conn()
+        worked, removed = self.keys()
+        self.assertEqual((len(worked), len(removed)), (55, 31))
+        subjects = sorted(self.people.values())
+        keys = equality.population_keys(c, 12) + worked
+        self.assertEqual(equality.problems(c, subjects, AS_OF, keys), {})
+        marks = ",".join("'%s'" % k for k in removed)
+        self.assertEqual(c.execute("SELECT count(*) FROM v_now WHERE axis IN (%s)" % marks).fetchone()[0], 0)
+        self.assertEqual(c.execute("SELECT count(*) FROM v_reading WHERE axis IN (%s)" % marks).fetchone()[0], 0)
+        opened = equality.opened_cells(c, subjects, AS_OF)
+        self.assertEqual(opened.keys() & {(s, k) for s in subjects for k in removed}, set())
+        # each worked-out reading appears once for each subject that shows it, with the value the opened view shows
+        seen = set()
+        for k in worked:
+            rows = c.execute("SELECT subject, held FROM v_now WHERE axis = ?", (k,)).fetchall()
+            self.assertEqual(len({r[0] for r in rows}), len(rows), k)
+            self.assertEqual({r[1] for r in rows}, {"worked out"} if rows else set(), k)
+            self.assertEqual(sorted(r[0] for r in rows), sorted(s for s in subjects if (s, k) in opened), k)
+            if rows:
+                seen.add(k)
+        self.assertEqual(len(seen), 44, sorted(set(worked) - seen))  # the 11 slots with no producer are never shown
+        # the coordinate and the nine feed switches are stored (made where the spheres meet, Q4): held 'stored', once each
+        from uprofile import registry as R
+        stored_keys = sorted(k for k, v in R.held().items() if v == "stored" and k.startswith("borderline."))
+        self.assertEqual(len(stored_keys), 10, stored_keys)  # the coordinate and the nine feed switches
+        for k in stored_keys:
+            rows = c.execute("SELECT subject, held FROM v_now WHERE axis = ?", (k,)).fetchall()
+            self.assertEqual(sorted(r[0] for r in rows), subjects, k)
+            self.assertEqual({r[1] for r in rows}, {"stored"}, k)
+        # a take stored now holds none of the 55 and none of the 31 (X22 (i): no record of a removed key either); the old take
+        # (made while Borderline was not yet a finished group) holds them and is read as before
+        names = ",".join("'%s'" % k for k in worked + removed)
+        holders = {r[0] for r in c.execute(
+            "SELECT DISTINCT s.uid FROM value v JOIN axis a ON a.id = v.axis_id JOIN observation o ON o.id = v.observation_id "
+            "JOIN subject s ON s.id = o.subject_id WHERE a.key IN (%s)" % names)}
+        self.assertEqual(holders, {self.people["old_then_new"]})
+        # the old take's readings and the takes made after it: each person's current Borderline take is the newest one
+        takes = {n: self.app.store.records(self.people[n], "borderline", "take") for n in self.people}
+        self.assertEqual({n: len(t) for n, t in takes.items()},
+                         {"new": 1, "with_paibor": 1, "everything": 1, "feeds_partial": 1, "no_feeds": 1, "carried": 2,
+                          "old_then_new": 3})
+        for n, t in takes.items():
+            stored = {k for k in t[-1]["values"] if k in set(worked + removed)}
+            self.assertEqual(stored, set(), n)  # the newest take of every person, the old one's successors included
+        # no refresh failed: rows_for raises when a shown value has no observation to attach to, and marks the subject stale
+        self.assertEqual(c.execute("SELECT count(*) FROM w_meta WHERE stale <> 0").fetchone()[0], 0)
+        self.assertEqual(readings.subjects_to_rebuild(c, stale_only=True), [])
+
+    def test_a_store_built_before_group_6_is_brought_in_line_by_rebuild_stale(self):
+        """Takes stored as before group 6 (Borderline not yet in DROP_REMOVED: every removed key and every reading stored), their
+        readings built under that registry. The registry change marks every subject stale, `rebuild-readings --stale` makes the
+        rows again, and v_now then equals the opened view with the removed Borderline keys gone."""
+        with mock.patch.object(TP.passage, "DROP_REMOVED", without_borderline()):
+            self.build()
+            c = self.conn()
+            subjects = sorted(self.people.values())
+            from uprofile import registry as R
+            R.sync(c)                             # the registry as the earlier code synced it (a store opened by that code)
+            self.assertEqual(readings.rebuild(c, as_of=AS_OF)["failed"], {})
+            self.assertEqual(readings.subjects_to_rebuild(c, stale_only=True), [])
+            _worked, removed = self.keys()
+            marks = ",".join("'%s'" % k for k in removed)
+            shown_before = c.execute("SELECT count(*) FROM v_now WHERE axis IN (%s)" % marks).fetchone()[0]
+        self.assertGreater(shown_before, 0)       # the old store shows the removed keys it stored
+        c2 = self.conn()                          # opened by the code after group 6: the registry digest has changed
+        R.sync(c2)                                # what every open of the store does
+        self.assertEqual(readings.subjects_to_rebuild(c2, stale_only=True), subjects)
+        self.assertGreater(c2.execute("SELECT count(*) FROM v_now WHERE axis IN (%s)" % marks).fetchone()[0], 0)  # not yet in line
+        out = readings.rebuild(c2, stale_only=True, as_of=AS_OF)
+        self.assertEqual((out["failed"], out["subjects"]), ({}, len(subjects)))
+        self.assertEqual(readings.subjects_to_rebuild(c2, stale_only=True), [])
+        self.assertEqual(c2.execute("SELECT count(*) FROM v_now WHERE axis IN (%s)" % marks).fetchone()[0], 0)
+        self.assertEqual(equality.problems(c2, subjects, AS_OF, ["borderline.dsm.1", "borderline.features.1"]), {})
+
+
+def without_borderline():
+    return frozenset(TP.passage.DROP_REMOVED) - {"borderline"}
+
+
 def passage_without_pas():
     return frozenset(TP.passage.DROP_REMOVED) - {"pas"}
 

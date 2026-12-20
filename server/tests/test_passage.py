@@ -163,8 +163,8 @@ class AppCase(unittest.TestCase):
         self.assertEqual(got, want, module)
         return got
 
-    def check_battery(self, answer, skip=None):
-        ex = self.run_battery(answer, skip=skip)
+    def check_battery(self, answer, skip=None, exams=ALL):
+        ex = self.run_battery(answer, exams=exams, skip=skip)
         mods = ex["profile_loose"]["modules"]
         rows, poles = self.answer_rows(ex)
         checked = []
@@ -207,13 +207,13 @@ class AppCase(unittest.TestCase):
         stored it before group 1), which must also equal the combination of the subject's session records made again
         here (consistency.readings.combined, today's check.combine). A chart: the values the engine's document gave
         (every reading included, as the take stored them before group 2). A questionnaire: the values its scorer gave
-        (every reading included, as the take stored them before group 3 and, for Anima / Animus, before group 4; PAS: before
-        group 5, the block the profile showed)."""
+        (every reading included, as the take stored them before group 3 and, for Anima / Animus, before group 4, for
+        Borderline before group 6; PAS: before group 5, the block the profile showed)."""
         from consistency import readings as creadings
         if module in ("jyotish", "babylonian"):
             self.assertIn(module, self.engine_values)
             return self.engine_values[module]
-        if module in ("qcae", "raadsr", "soir", "aacs", "anima_animus"):
+        if module in ("qcae", "raadsr", "soir", "aacs", "anima_animus", "borderline"):
             self.assertIn(module, self.scorer_docs)
             return self.scorer_docs[module]
         if module == "pas":
@@ -280,6 +280,19 @@ class Battery(AppCase):
     def test_with_other_answers(self):
         checked = self.check_battery(last_pick)
         self.assertGreater(checked.get("pas", 0), 0)
+
+    def test_borderline_with_the_pai_bor(self):
+        """Group 6: the PAI-BOR's 24 answers as given (the battery's exams do not ask it) give the 24 features and the
+        draft's readings, equal to what the scorer made; the removed PAI-BOR keys (the total and four subscales) are
+        never stored."""
+        checked = self.check_battery(pick, exams=["borderline_pas", "paibor"])
+        self.assertEqual(checked["borderline"], 44)  # dsm 10, features 24, bollas 9, the self-harm flag
+        values = self.scorer_docs["borderline"]
+        self.assertEqual({k for k in values if k.startswith("borderline.features.")}, {"borderline.features.%d" % i for i in range(1, 25)})
+        self.assertIn("borderline.paibor.total", values)  # the scorer made them; the take did not keep them
+        takes = self.app.store.records(self.app.authenticate({"Authorization": "Bearer " + self.token})["subject_uid"],
+                                       "borderline", "take")
+        self.assertEqual({k for k in takes[-1]["values"] if HELD.get(k) in ("passage", "removed")}, set())
 
     def test_with_items_skipped(self):
         """Partial answers (every fifth question skipped, as the comparison's battery_partial does): a reading
@@ -543,13 +556,15 @@ class EssenceIsEnough(SequenceCase):
         self.assertEqual(passage.resolve_pointer(ex["profile_loose"], age), subj["values"]["subject.birth.date"])
         self.assertEqual(len([k for k in ex["profile_loose"]["modules"]["raadsr"]["answers"]["RAADS-R"]
                               if k.isdigit()]), 80)
-        # The count is the readings still stored: Borderline's 24 (its group is not done) and PAS's 16 (the readings a
-        # later key observation can cover stay stored, the passages rows marked kept_stored: 40 in all). It was 42 before group 5
-        # stopped PAS storing the two Wechsler readings and its removed keys, 74 before group 4 (Anima / Animus 32) and
-        # 99 before group 3, so the count must still reach 40 (more than 39) and the number falls with the last group.
+        # The count is the readings still stored: PAS's 16 (the readings a later key observation can cover stay stored,
+        # the passages rows marked kept_stored). It was 40 before group 6
+        # stopped Borderline storing its 24 readings (group 6 holds no reading stored: its feed switches and the coordinate are
+        # made where the spheres meet, and are not `passage` keys), 42 before group 5 stopped PAS storing the two Wechsler
+        # readings and its removed keys, 74 before group 4 (Anima / Animus 32) and 99 before group 3, so the count must
+        # still reach 16 (more than 15) and the number falls when the 19 PAS readings leave (group 5b).
         self.assertGreater(self.assert_enough(expect=("qcae", "raadsr", "soir", "aacs", "pas", "anima_animus",
-                                                      "borderline", "consistency", "jyotish")), 39)
-        self.assertEqual(self.stripped_by, {"pas": 16, "borderline": 24})
+                                                      "borderline", "consistency", "jyotish")), 15)
+        self.assertEqual(self.stripped_by, {"pas": 16})
 
     def test_partial_and_other_answers(self):
         self.session(ALL, birth=True, day=2, skip=lambda q, n: n % 5 == 2)
@@ -726,8 +741,10 @@ class CarryOverFromTheProfile(SequenceCase):
     def test_a_session_finished_before_step_0b_is_read_from_the_runner(self):
         dcs = lambda q, n: q["exam"] == "borderline_pas" and q["item"].startswith("dcs.")
         self.session(["borderline_pas"], day=2)
-        self.session(["borderline_pas"], answer=lambda q, n: pick(q, n + 1), skip=dcs, day=4)
+        ex = self.session(["borderline_pas"], answer=lambda q, n: pick(q, n + 1), skip=dcs, day=4)
         first, second = self.borderline()
+        # the second take stores no reading (group 6): the profile opens them from its answers and the first take's
+        opened = {k: r["value"] for k, r in ex["readings"].items() if k.startswith("borderline.dsm.")}
         with self.app.store.open() as st:  # as a store written before step 0b: no answer rows, no version
             oid = st.conn.execute("SELECT id FROM observation WHERE uid = ?",
                                   (first["observation"]["observation_id"],)).fetchone()[0]
@@ -739,8 +756,11 @@ class CarryOverFromTheProfile(SequenceCase):
         c = {x["items"]: x["from"] for x in third["observation"]["carried_over"]}
         self.assertIsNone(c["dcs."])  # from the runner's copy: no observation in the profile to name
         dsm = lambda t: {k: v for k, v in t["values"].items() if k.startswith("borderline.dsm.")}
-        self.assertTrue(dsm(second))
-        self.assertEqual(dsm(third), dsm(second))  # the same answers were carried over as before
+        self.assertEqual(dsm(second), {})
+        self.assertTrue(dsm({"values": opened}))
+        # the answers were carried over from the runner's copy, which no observation holds: the take cannot work its
+        # readings out from the profile, so it keeps them stored, and they are the ones carried over before
+        self.assertEqual(dsm(third), dsm({"values": opened}))
 
 
 class Filing(unittest.TestCase):
@@ -882,6 +902,42 @@ class BirthPointerAndExport(AppCase):
         made = next(e["values"] for e, keys_only in self.pas_entries if "pas.digit_symbol" in e["values"])
         for k in ("pas.digit_symbol", "pas.normal_level"):
             self.assertEqual(got[k], made[k], k)
+
+    def test_borderline_feeds_are_equal_for_a_pas_take_stored_before_and_after_group_5(self):
+        """Borderline reads PAS through passage.as_scored: the feeds it resolves, the coordinate and the feed switches are the same
+        for a PAS take stored before group 5 (PAS not yet in DROP_REMOVED: every removed key and the two Wechsler readings
+        stored, as the PAS scorer made them) and for the same answers stored after it (no removed key, no Wechsler reading)."""
+        from borderline import feeds, scorer
+        from examrunner import pipeline as P
+        params = scorer.prepared()[0]
+        seen, resolved, takes = [], {}, {}
+
+        def spy(ans, snap, at, earlier=None):
+            seen.append(copy.deepcopy(snap))
+            return real(ans, snap, at, earlier)
+        real = P.score_borderline
+        exams = ["pasq", "pasqb", "pas_wechsler", "qcae", "raadsr", "borderline_pas"]
+        for name, done in (("before", passage.DROP_REMOVED - {"pas"}), ("after", passage.DROP_REMOVED)):
+            st, out = self.call("POST", "/api/auth/dev", {"subject": name})
+            self.assertEqual(st, 200, out)
+            self.token = out["token"]
+            with mock.patch.object(passage, "DROP_REMOVED", done), mock.patch.object(P, "score_borderline", spy):
+                ex = self.run_battery(pick, exams=exams, birth=False)
+            pas = ex["profile_loose"]["modules"]["pas"]["values"]
+            self.assertEqual(bool({"pas.digit_symbol", "pas.normal_level"} & set(pas)), name == "before", name)
+            resolved[name] = feeds.resolve(seen[-1], None, params)[0]
+            sig = feeds.signals(resolved[name], {}, params, feeds.flatten(seen[-1])[0])
+            takes[name] = (ex["profile_loose"]["modules"]["borderline"], sig)
+        self.assertEqual(resolved["before"], resolved["after"])
+        self.assertTrue(resolved["after"]["pas.digit_symbol"]["value"] is not None)
+        self.assertTrue(resolved["after"]["pas.contact"]["value"])
+        self.assertEqual(takes["before"][1], takes["after"][1])
+        b, a = takes["before"][0], takes["after"][0]
+        self.assertEqual(b["values"]["borderline.coordinate"], a["values"]["borderline.coordinate"])
+        self.assertEqual({k: v for k, v in b["values"].items() if k.startswith("borderline.feeds.")},
+                         {k: v for k, v in a["values"].items() if k.startswith("borderline.feeds.")})
+        for field in ("formula", "feeds_mean"):
+            self.assertEqual(b["extra"][field], a["extra"][field], field)
 
     def test_the_second_copies_of_an_answer_are_not_written(self):
         """X21 (statement 28): RAADS-R's side block no longer keeps its copy of the 80 answers (items, and derived) beside

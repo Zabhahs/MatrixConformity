@@ -68,9 +68,10 @@ AXES = os.path.join(MODULES, "profile", "uprofile", "registry", "axes.json")
 # babylonian (they hold no removed key; their new takes store no reading their function works out equal). Group 3
 # (2026-12-19): qcae, raadsr, soir and aacs (qcae.total, soir.norm.z.global and soir.norm.mean.global are removed). Group 4
 # (2026-12-20): anima_animus (its 13 removed keys are listed in the registry). Group 5 (2026-12-20): pas (its 16
-# removed keys are listed in the registry).
+# removed keys are listed in the registry). Group 6 (2026-12-20): borderline (its 31 removed keys are listed in the
+# registry; the coordinate and the feed switches, made where the spheres meet, stay stored: Q4).
 DROP_REMOVED = frozenset({"consistency", "journal", "intake", "jyotish", "babylonian", "qcae", "raadsr", "soir", "aacs",
-                          "anima_animus", "pas"})
+                          "anima_animus", "pas", "borderline"})
 # The take field that records the version of its home module's reading functions it was scored under (TC3-18).
 # A take that records none was scored before versions were recorded: the module's current VERSION is used.
 VERSION_FIELD = "readings_version"

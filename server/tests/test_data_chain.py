@@ -64,13 +64,16 @@ class DataChain(unittest.TestCase):
     # ---- 1: a Borderline re-score keeps the item-derived values ----------------------------------------
     def test_borderline_rescore_keeps_item_parts(self):
         self.run_session(["borderline_pas"])
-        before = {k: v for k, v in self.mods()["borderline"]["values"].items() if k.startswith(ITEM_PARTS)}
+        # the readings of a Borderline take are worked out when it is opened (Build plan group 6: the take stores none), so
+        # the item-derived values are read from the opened view; the removed icd11 and Bollas total keys are not shown
+        before = {k: v for k, v in self.opened("borderline").items() if k.startswith(ITEM_PARTS)}
         self.assertIsNotNone(before.get("borderline.dsm.1"))
+        self.assertEqual({k for k in self.mods()["borderline"]["values"] if k.startswith(ITEM_PARTS)}, set())  # stored: none
         sid, _, fin = self.run_session(["qcae"])
         self.assertIn("borderline", fin["scored_modules"])  # re-scored (borderline_auto)
         bl = self.mods()["borderline"]
         self.assertEqual(bl["observation"]["observation_id"], "borderline-" + sid)
-        after = {k: v for k, v in bl["values"].items() if k.startswith(ITEM_PARTS)}
+        after = {k: v for k, v in self.opened("borderline").items() if k.startswith(ITEM_PARTS)}
         self.assertEqual(after, before)
 
     # ---- 2: consistency combines the sessions; an explanation does not re-date a session ----------------
@@ -109,8 +112,11 @@ class DataChain(unittest.TestCase):
     # ---- 4: earlier answers come from finished sessions; a newer partial set does not hide a complete one --
     def test_earlier_answers_only_from_finished_complete_sets(self):
         sid_a, _, _ = self.run_session(["paibor"], lambda q, n: int(q["item"]) % 4)
-        total = self.mods()["borderline"]["values"]["borderline.paibor.total"]
-        self.assertIsNotNone(total)
+        # the PAI-BOR's raw total is a removed key (nothing reads it, group 6): the 24 features, worked out from the
+        # answers as given, say what was carried over
+        feats = lambda v: {k: x for k, x in v.items() if k.startswith("borderline.features.")}
+        total = feats(self.opened("borderline"))
+        self.assertEqual(len(total), 24)
         # an abandoned session with one PAI-BOR item answered (still open)
         st, xs = self.call("POST", "/api/exam-sessions", {"exams": ["paibor"]})
         self.call("PUT", "/api/exam-sessions/%s/answers/paibor/1" % xs["session_id"], {"answer": 3})
@@ -120,8 +126,9 @@ class DataChain(unittest.TestCase):
         st, fin = self.call("POST", "/api/exam-sessions/%s/finish" % xs["session_id"])
         self.assertEqual(st, 200, fin)
         self.run_session(["qcae"])  # re-scores Borderline from the earlier answers
-        v = self.mods()["borderline"]["values"]
-        self.assertEqual(v["borderline.paibor.total"], total)
+        v = self.opened("borderline")
+        self.assertEqual(feats(v), total)
+        self.assertNotIn("borderline.paibor.total", v)
         groups = (("paibor", ("",)),)
         got = self.app.runner.earlier_answers(self.aid(), "xs-none", groups)
         self.assertEqual(len(got["paibor"]), 24)

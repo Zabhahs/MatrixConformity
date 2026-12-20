@@ -568,42 +568,7 @@
      10
     ]
    ],
-   "borderline.ampd.disinhibition": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.ampd.empathy": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.ampd.identity": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.ampd.intimacy": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
    "borderline.ampd.negative_affectivity": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.ampd.self_direction": [
     "tiferet",
     [
      9,
@@ -996,20 +961,6 @@
     ]
    ],
    "borderline.feeds.raadsr.social_relatedness.state": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.icd11.pattern.score": [
-    "tiferet",
-    [
-     9,
-     10
-    ]
-   ],
-   "borderline.icd11.severity": [
     "tiferet",
     [
      9,
@@ -2208,12 +2159,7 @@
     "start_utc": "1990-01-01T20:00Z"
    },
    "borderline.ampd.antagonism": 0.15,
-   "borderline.ampd.disinhibition": 0.3,
-   "borderline.ampd.empathy": 0.2,
-   "borderline.ampd.identity": 0.3,
-   "borderline.ampd.intimacy": 0.35,
    "borderline.ampd.negative_affectivity": 0.45,
-   "borderline.ampd.self_direction": 0.25,
    "borderline.bollas.borderline_objects": 0.25,
    "borderline.bollas.catastrophe_affinity": 0.1,
    "borderline.bollas.fullness_and_emptiness": 0.35,
@@ -2270,8 +2216,6 @@
    "borderline.feeds.qcae.contagion_vs_perspective.state": "on",
    "borderline.feeds.raadsr.sensory_motor.state": "on",
    "borderline.feeds.raadsr.social_relatedness.state": "on",
-   "borderline.icd11.pattern.score": 0.3,
-   "borderline.icd11.severity": 0.25,
    "borderline.states.anxiety": 0.4,
    "borderline.states.cptsd": 0.15,
    "borderline.states.depressive": 0.3,

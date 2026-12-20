@@ -553,6 +553,23 @@ scorer made it). A later PASQ take is the current take as a whole, so a Wechsler
 and not in `v_now` (`server/tests/test_readings_table.py` `PasKinds`). A store built before group 5 is marked stale by the change of
 the registry (the digest covers `DROP_REMOVED` and `axes.json`); `rebuild-readings --stale` makes its rows again.
 
+**Borderline, since storage group 6 (2026-12-20).** `borderline` is a finished group (`descent.passage.DROP_REMOVED`, 12 modules), so
+a new Borderline take stores its answers, the coordinate and the nine feed switches (the ten keys held `stored`: made where the
+spheres meet, Q4), and none of the 31 removed keys and none of the 44 readings its answers give back (`borderline.dsm.1` to `9` and
+`count`, `features.1` to `24`, nine `bollas.*`, `flags.self_harm_positive`). The opened view leaves the 31 removed keys out of an old
+take too: `v_now` and `v_reading` hold none of them. The 44 readings are rows of `w_value` for every Borderline take, a new one and
+an old one alike, and appear once in `v_now`, labelled `worked out`; an old take's stored copy is in `value` and `v_current` and not
+in `w_stored`. The 11 slots with no producer (`ampd.negative_affectivity` and the like) never appear. No Borderline row is marked
+`kept_stored`: a Borderline take is one observation for each session and stores no key observation, so there is no key record, no
+superseded value and no provenance entry to keep. `rows_for` found a take for every Borderline reading it was shown (no subject was
+marked stale). A take whose carried-over answers cannot be followed (a session finished before step 0b) keeps the readings made from
+them stored, and they show as `worked out` like the rest. `v_now` equals the opened view for people with every kind of Borderline
+take: a new take, one with the PAI-BOR, one after every feed module, one whose feeds are partly missing, one with no feed and
+answers skipped, one that carried its draft answers over, and an old take (stored before group 6) followed by new sessions
+(`server/tests/test_readings_table.py` `BorderlineKinds`). A store built before group 6 is marked stale by the change of the
+registry (the digest covers `DROP_REMOVED`); `rebuild-readings --stale` makes its rows again. `uprofile/readings.py` was not changed:
+the table was already right for Borderline.
+
 | Table | One row per | Holds |
 |---|---|---|
 | `w_value` | worked-out reading of a take | `observation_id`, `axis_id`, `num`, `txt`, `jsn` (as the `value` table holds a stored value), `is_current` (1 for the module's current take, 0 for an earlier one). Index `(axis_id, is_current, num)`: one reading across everyone. |
@@ -639,8 +656,8 @@ review, 2026-12-20; the times are wall clock):
 
 | | SQLite | PostgreSQL |
 |---|---|---|
-| Rows made for the 313 people | 59,803 `w_value`, 10,426 `w_take`, 28,676 `w_stored` (31,012 `w_stored` before group 5: the 16 removed PAS keys are no longer shown, 2,336 fewer; 57,979 `w_value` before the four Anima / Animus routing answers became readings) | the same |
-| Full rebuild of 313 people (`rebuild-readings`) | 7.4 to 10.1 s (8.3 s and 10.1 s when re-measured on a busier machine, with `w_stored`) | 16.8 to 20.9 s (20.9 s when re-measured, same condition) |
+| Rows made for the 313 people | 59,803 `w_value`, 10,426 `w_take`, 25,102 `w_stored` (28,676 `w_stored` before group 6: the 31 removed Borderline keys are no longer shown, 3,574 fewer; 31,012 before group 5: the 16 removed PAS keys, 2,336 fewer; 57,979 `w_value` before the four Anima / Animus routing answers became readings) | the same |
+| Full rebuild of 313 people (`rebuild-readings`) | 7.4 to 10.1 s (8.3 s and 10.1 s when re-measured on a busier machine, with `w_stored`; 7.1 s and 9.0 s for the two rebuilds of group 6) | 16.8 to 20.9 s (20.9 s when re-measured, same condition; 17.9 s and 18.7 s for the two rebuilds of group 6) |
 | `import-bundle` of the 313-person bundle, with the rebuild and ANALYZE | n/a | 23 to 30 s (the profile store only; 30 s when re-measured with a bundle written by this tree) |
 | One subject refreshed, through the app's store (median of 10) | 33 to 43 ms (re-measured: 36 and 43 ms) | 56 to 67 ms (re-measured: 56 and 67 ms) |
 | The refresh call alone (median of 24 subjects) | 22 to 29 ms (re-measured: 29 ms) | 50 to 70 ms (re-measured: 70 ms) |
@@ -654,7 +671,7 @@ review, 2026-12-20; the times are wall clock):
 subjects built from scorer takes (`uprofile/tests/test_readings.py`) and of 34 people driven through the app
 (`server/tests/test_readings_table.py`), and, as a one-off run on 2026-12-20, over the 313-person population: 63,013 cells in `v_now`
 (34,337 worked out, 1,076 of them the four Anima / Animus routing answers, and 28,676 stored; 65,349 and 31,012 stored before group 5 made `pas` a finished group, whose 16 removed keys the opened view no longer shows) equal to the opened view on both databases, and equal to `query --current` and to
-`query --population` for fifteen keys (the first of each module that has readings, and three PAS keys), with no difference. The 313 people were written before group 5, with every PAS key stored. Their rows were first built as an earlier store holds them (the code with `pas` taken out of `DROP_REMOVED`): 59,803 `w_value` rows and the 2,336 removed PAS cells in `v_now`. Opened by the code as it is now, all 313 were due for `rebuild-readings --stale` (the registry sync digest had changed); the command made their rows again (313 people, 59,803 rows, 7.2 s on SQLite), none was due after it, and the 16 removed PAS keys were no longer in `v_now`. `server/tests/test_readings_table.py` `PasKinds` does the same for people driven through the app (below). The tests also hold that a rebuild twice
+`query --population` for fifteen keys (the first of each module that has readings, and three PAS keys), with no difference. The 313 people were written before group 5, with every PAS key stored. Their rows were first built as an earlier store holds them (the code with `pas` taken out of `DROP_REMOVED`): 59,803 `w_value` rows and the 2,336 removed PAS cells in `v_now`. Opened by the code as it is now, all 313 were due for `rebuild-readings --stale` (the registry sync digest had changed); the command made their rows again (313 people, 59,803 rows, 7.2 s on SQLite), none was due after it, and the 16 removed PAS keys were no longer in `v_now`. `server/tests/test_readings_table.py` `PasKinds` does the same for people driven through the app (below). Group 6 (Borderline), the same way, on a copy of that population (2026-12-20; SQLite and a local PostgreSQL 16, equal): built as an earlier store holds it (`borderline` taken out of `DROP_REMOVED`), `v_now` held 63,013 cells and 3,574 of them were removed Borderline keys; opened by the code as it is now, all 313 were due for `rebuild-readings --stale`; the command made 59,803 rows (9.0 s on SQLite, 18.7 s on PostgreSQL); none was due after it, `v_now` held 59,439 cells (34,337 worked out, as before, and 25,102 stored, 3,574 fewer), no removed Borderline key was in `v_now` or `v_reading`, Borderline showed 9,753 worked-out cells and 2,590 stored ones (6,164 before), and `v_now` equalled the opened view, `query --current` and `query --population` for ten keys (the first of each module that has readings), with no difference. The 313 people were written before group 6, so their Borderline takes still hold every reading they stored; `w_value` is unchanged. `server/tests/test_readings_table.py` `BorderlineKinds` does the same for people driven through the app. The tests also hold that a rebuild twice
 and a drop then a rebuild give identical rows; that a finish, a birth save and an About-you save refresh that subject and no
 other; that a refresh which fails (and one whose stale mark fails too) never fails the request; that the app never selects from the
 readings table or its views; and that an old store (one written before this step, one written by the old build, commit

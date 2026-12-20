@@ -230,6 +230,14 @@ borderline.states.autistic_overlap left the namespace (the RAADS-R one is `raads
 SOI-R one is not stored); `borderline.dsm.4` is what the person answered (no SOI-R blend); AMPD empathy and
 intimacy come from their own items only. The coordinate is the one mixing point.
 
+Changed on 2026-12-20 (storage group 6; docs/design/essence.md, "Group 6, as built"): a new take stores the coordinate, the nine
+feed switches and the answers, and nothing else of the list above. The `borderline.dsm.*`, `features.*`, nine `bollas.*` and
+`flags.self_harm_positive` readings are worked out from the answers when the profile is opened (44 in all); the 31 keys nobody
+reads (`borderline.ampd.identity`, `borderline.icd11.severity`, `borderline.paibor.total` and the rest) are no longer stored, and an
+old take does not show them. The 11 worked-out slots no question fills (`borderline.ampd.negative_affectivity`, `borderline.ampd.antagonism`, three
+`borderline.cptsd.*` keys and six `borderline.states.*` keys) are unchanged: nothing stores them. The owner's question Q4 (whether the coordinate and its feed
+switches, made where the spheres meet, are worked out too) is not answered, so they stay stored.
+
 ## Decisions council rulings (proposed)
 
 `docs/audit/decisions-council/resolution.md` §4 and §6, `rulings.json` `formulas.borderline_coordinate` and `keys.borderline`; proposed

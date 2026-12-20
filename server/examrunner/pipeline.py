@@ -684,7 +684,11 @@ class Pipeline:
                 snap = passage.as_scored(snap, BORDERLINE_SOURCES)
                 mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at, earlier)
                 self._keep_answers("borderline", [mod], filed, ans, seq, earlier, check, sid, at, subj)
-                self.store.append(subject, "borderline", _finish(mod, "borderline", sid, at))
+                mod = _finish(mod, "borderline", sid, at)
+                # a take stores its answers, the feed switches and the coordinate, and no reading its own answers give
+                # back (Build plan group 6); the profile as stored is given, for the groups it carried over from an earlier take
+                mod = self.essence_only("borderline", mod, self._view(subject, "borderline"), subj)
+                self.store.append(subject, "borderline", mod)
                 scored.append("borderline")
             except Exception as e:
                 errors["borderline"] = "%s: %s" % (type(e).__name__, e)

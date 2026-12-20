@@ -106,11 +106,16 @@ class Battery(unittest.TestCase):
         rs = {7, 12, 14, 19, 20, 24}
         scored = {n: (3 - raw(n) if n in rs else raw(n)) for n in range(1, 25)}
         st, ex = self.call("GET", "/api/me/export")
-        v = ex["profile"]["modules"]["borderline"]["values"]
+        # Borderline is a finished group (Build plan group 6): the take stores the answers and the coordinate, the features
+        # are worked out when it is opened, and the raw total and subscale sums (removed keys) are not stored or shown
+        from descent import as_of_view
+        stored = ex["profile"]["modules"]["borderline"]["values"]
+        self.assertEqual({k for k in stored if k.startswith(("borderline.features.", "borderline.paibor."))}, set())
+        v = as_of_view(ex["profile_loose"])["blocks"]["borderline"]["values"]
         for n in range(1, 25):
             self.assertAlmostEqual(v["borderline.features.%d" % n], round(scored[n] / 3, 4), places=4)
-        self.assertEqual(v["borderline.paibor.total"], sum(scored.values()))
-        self.assertEqual(v["borderline.paibor.self_harm"], sum(scored[i] for i in (13, 17, 21, 22, 23, 24)))
+        self.assertEqual(sum(round(v["borderline.features.%d" % n] * 3) for n in range(1, 25)), sum(scored.values()))
+        self.assertFalse({k for k in v if k.startswith("borderline.paibor.")})
         self.assertIsNotNone(v.get("borderline.coordinate"))
         # SOI-R lies below Tiferet: a session with it alone does not re-score Borderline (docs/VISION.md,
         # seventeenth statement); a module that descends to Tiferet (QCAE) does, and the PAI-BOR take is kept.
@@ -120,8 +125,8 @@ class Battery(unittest.TestCase):
         self.assertIn("borderline", fin2["scored_modules"])
         st, ex = self.call("GET", "/api/me/export")
         self.assertEqual(ex["profile"]["modules"]["borderline"]["observation"]["observation_id"], "borderline-" + sid2)
-        v2 = ex["profile"]["modules"]["borderline"]["values"]
-        self.assertEqual(v2["borderline.paibor.total"], sum(scored.values()))
+        v2 = as_of_view(ex["profile_loose"])["blocks"]["borderline"]["values"]
+        self.assertEqual(sum(round(v2["borderline.features.%d" % n] * 3) for n in range(1, 25)), sum(scored.values()))
         self.assertEqual(v2["borderline.features.24"], v["borderline.features.24"])
 
     def test_divergence_follow_up_and_explanation(self):

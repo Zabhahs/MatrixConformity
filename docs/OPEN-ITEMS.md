@@ -438,7 +438,7 @@ Undo: say "chart takes keep the birth copy".
 Decided: yes, by your delegation on 2026-12-19, for groups 3 to 6 (the questionnaires, Anima / Animus, PAS, Borderline). A new take of a module whose group is done stores no reading its function works out equal from the take's essence. In the export, an earlier take's readings no longer appear among its values. They are worked out again, equal, when the export is read back, and the readings block gives the current ones.
 Why it came up: X14 allowed it for Da'at's earlier takes and X17 for the chart engines. Each later group meets the same point, so it is settled once.
 Your words: "2) yes do this but make sure the old build is recoverable on other branch for testing" (20), in answer to whether each sphere should store only its answers; and statement 21. The precedents are X14 and X17. It was reported to you on 2026-12-19; you replied "continue with orchestration".
-What changes: the design's list of allowed differences names it, and each group adds one comparison entry per module, naming each key and citing this point. Groups 3 and 4 have added theirs. Nothing on screen changes.
+What changes: the design's list of allowed differences names it, and each group adds one comparison entry per module, naming each key and citing this point. Groups 3 to 6 have added theirs (group 6, Borderline, on 2026-12-20). Nothing on screen changes.
 Undo: say "readings stay in the export".
 
 **X20. A table of worked-out readings, for questions across many profiles: may one be kept?**
@@ -471,6 +471,7 @@ Part (ii), to apply: the 19 readings do leave the store, as you asked for every 
 Why it came up: group 5 left 19 of PAS's 21 worked-out readings stored on new takes. Later sessions store some of them as key observations with their own record (confidence, instrument, date). Leaving the take's value out would change the gather's provenance, the export's key records and superseded values, and the PAS block of a profile that holds only supplements. None of that was on section 10's list of allowed differences.
 Your words: "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19); "yes do this but make sure the old build is recoverable on other branch for testing" (20), asked whether each sphere should store only its answers; "Deduplicate - ssot ..." (28); and statement 21.
 What changes: part (i) needs no further change, since group 5 is built on it. Part (ii) changes the stored readings of a new PAS take and adds named allowed entries for the export's and the gather's key records. Nothing on screen changes. Status: part (i) applied, part (ii) to apply.
+Storage group 6 (Borderline, 2026-12-20) met part (i) and learned nothing for part (ii): a Borderline take is one observation for each session and stores no key observation, so no key metadata, superseded value or provenance record went with its removed keys and none had to be set aside. Its 44 readings left the take with every value and every reading equal. The follow-up step for PAS's 19 readings therefore rests on PAS's own key observations alone.
 Undo: say "keep the key readings stored".
 
 ### The polar axes and the explorer
