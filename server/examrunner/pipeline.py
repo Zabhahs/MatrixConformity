@@ -19,6 +19,7 @@ from consistency import readings as creadings
 from consistency.registry import Registry
 from descent import passage
 from uprofile import adapter
+from uprofile import readings as preadings
 from uprofile import registry as preg
 from uprofile.store import Store
 
@@ -254,6 +255,27 @@ class ProfileStore:
     def ingest(self, doc, **kw):
         with self.open() as s:
             return s.ingest(doc, **kw)
+
+    def refresh_readings(self, subject):
+        """Work the subject's readings out again into the readings table (uprofile/readings.py, docs/modules/profile.md,
+        "Queries across profiles"), after a write that can change a reading. The readings table is a rebuildable copy that
+        the app never reads, so a failure here never fails the request: the subject is marked stale in the table's own
+        per-subject record (a rebuild picks it up) and the failure is logged. -> True when the rows were refreshed or the table is not there."""
+        note = None
+        try:
+            with self.open() as s:
+                note = preadings.refresh_or_mark(s.conn, subject, reg=s.reg)
+        except Exception as e:  # the store could not even be opened
+            note = "%s: %s" % (type(e).__name__, e)
+            try:
+                with self.open() as s:
+                    preadings.mark_stale(s.conn, subject, note)
+            except Exception:
+                pass
+        if note:
+            with mclog.stage("profile.refresh_readings", subject=subject) as st:
+                st.warn("readings table not refreshed, subject marked stale: %s" % note)
+        return note is None
 
     def records(self, subject, module="consistency", role="record"):
         """The subject's observations of one role of `module`, oldest first: [{"observation", "values", "extra",

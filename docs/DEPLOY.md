@@ -158,6 +158,9 @@ yourself does not have that setting (only the script that starts the app does). 
 in the current folder, creates two empty stores there, and exports nothing of yours.
 
 **Costs.** Nothing beyond the database's own allowance.
+**The readings table.** The import also makes the readings table again from the answers it loaded (it is left out of the
+bundle; `docs/modules/profile.md` §3.10) and runs `ANALYZE`, so it takes longer than the copy alone (23 to 29 s for 313
+people on a local PostgreSQL, measured). Drop it with `python3 -m uprofile --db "$MC_URL" drop-readings` (run from `modules/profile`).
 **You will see.** `runner: <n> rows` and `profile: <n> rows` from the export, and the same again from the
 import. If the export says `runner: 0 rows`, it found no accounts: it was not reading `server/data`, so do not
 import it. (Checked here against a scratch data folder: `runner: 0 rows` without `MC_DATA_DIR`, `runner: 3 rows` with it.)

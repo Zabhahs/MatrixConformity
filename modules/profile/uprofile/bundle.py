@@ -14,6 +14,9 @@ Layout of a bundle directory:
     profile/<table>.jsonl    one JSON object per row, columns in table order, rows in primary-key order
     runner/<table>.jsonl     the exam runner's store, when it was included
 
+The readings table (w_value, w_take, w_meta) and the tree's reference rows (tree_path, module_route) are left out
+of a bundle: import makes them again from the answers and tree.json, and runs ANALYZE on PostgreSQL.
+
 Import builds the target's schema from the same migrations, refuses a target that already holds
 data, writes every table in one transaction per store, resets PostgreSQL identities, checks the
 row counts, then syncs the registry (ids are kept; axes added to axes.json since are appended).
@@ -48,7 +51,9 @@ RUNNER_TABLES = (
 STORES = {
     "profile": {"tables": PROFILE_TABLES, "migrations": db.MIGRATIONS, "version_table": db.VERSION_TABLE,
                 "data_tables": ("subject", "observation"),
-                "bookkeeping": ("schema_migration", "store_meta")},
+                # the readings table (docs/modules/profile.md) and the tree's reference rows are made again, not carried
+                "bookkeeping": ("schema_migration", "store_meta", "w_value", "w_take", "w_meta", "tree_path",
+                                "module_route")},
     "runner": {"tables": RUNNER_TABLES, "migrations": RUNNER_MIGRATIONS, "version_table": "runner_schema_migration",
                "data_tables": ("account",), "bookkeeping": ("runner_schema_migration",)},
 }
@@ -250,8 +255,22 @@ def import_bundle(bundle_dir, profile=None, runner=None):
         try:
             out[store] = _import_store(conn, store, bundle_dir, m["stores"][store])
             if store == "profile":
-                from . import registry
+                from . import readings, registry
                 registry.sync(conn)  # keeps the imported ids; appends axes added to axes.json since
+                # the readings table is left out of a bundle and made again here, from the answers just imported;
+                # then PostgreSQL's statistics (a bulk load has none until autovacuum runs: 2.81 s before, 0.11 s after)
+                res = readings.rebuild(conn)
+                if res["failed"]:  # the table is a copy: the move goes on; those subjects are stale for `rebuild-readings --stale`
+                    import sys
+                    print("warning: the readings of %d subjects could not be worked out after the import (marked stale; "
+                          "`rebuild-readings --stale` tries again): %s"
+                          % (len(res["failed"]), "; ".join("%s: %s" % kv for kv in sorted(res["failed"].items())[:3])),
+                          file=sys.stderr)
+                readings.analyze(conn)
+            elif conn.dialect == "postgres":
+                conn.commit()
+                conn.execute("ANALYZE")   # the runner's tables too: a bulk load leaves a table without statistics
+                conn.commit()
         finally:
             conn.close()
     return out

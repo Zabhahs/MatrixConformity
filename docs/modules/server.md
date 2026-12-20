@@ -457,6 +457,13 @@ supplements). The `pasqbs` poles are those stored with the answers (§5); answer
 was kept use the profile's current poles. The PAS scorer runs before the Borderline scorer, so its
 feeds see the new keys.
 
+**The readings table follows each write** (2026-12-20; `docs/modules/profile.md` §3.10). After a finish, a birth save, an
+About-you save and an explanation, the server works that one subject's readings out again into the readings table
+(`ProfileStore.refresh_readings`, `uprofile/readings.py`) so plain SQL can ask across profiles. It is a rebuildable copy that
+no output reads. If the refresh fails, the request still succeeds, the failure is logged (`profile.refresh_readings`) and the
+subject is marked stale in `w_meta`; `python3 -m uprofile rebuild-readings --stale` picks it up. It costs about 66 ms on
+PostgreSQL and 33 ms on SQLite for a subject (measured).
+
 ## 7. Outputs
 
 Screens get words. The JSON export may carry scores (owner decision).

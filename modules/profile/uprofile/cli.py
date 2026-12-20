@@ -8,6 +8,8 @@
   subjects   list subjects, observation counts and saved snapshots
   schema     print the DDL for SQLite or PostgreSQL
   bench      compare storage layouts on a profile snapshot (bytes)
+  rebuild-readings / drop-readings
+             make the readings table again (everyone, one subject, or whoever is stale), or drop it
   query      read-only SQL, or named questions over the views (current values, history, answers, pivots)
   export-bundle / import-bundle / verify-bundle
              lossless JSONL bundle of every table, the registry and checksums (SQLite <-> PostgreSQL)
@@ -66,6 +68,13 @@ def build_parser():
     p = sub.add_parser("bench", help="compare storage layouts on profile snapshots")
     p.add_argument("files", nargs="+")
     p.add_argument("--subjects", type=int, default=313, help="subjects to extrapolate to")
+    p = sub.add_parser("rebuild-readings", help="work the readings out again into the readings table (w_value, w_take, w_meta)")
+    p.add_argument("--subject", help="one subject (default: everyone)")
+    p.add_argument("--as-of", dest="as_of", metavar="DATE",
+                   help="the date the readings that depend on it are worked out for (default today, UTC)")
+    p.add_argument("--stale", action="store_true",
+                   help="only subjects never built, marked stale, or built under an older version of the reading functions")
+    sub.add_parser("drop-readings", help="drop the readings table and its views (nothing else is touched)")
     from . import query
     query.add_arguments(sub.add_parser("query", help="read-only SQL or named questions over the views"))
     p = sub.add_parser("export-bundle", help="write every table, the registry and checksums to a directory")
@@ -113,9 +122,26 @@ def main(argv=None):
         v = conn.execute("SELECT max(version) FROM schema_migration").fetchone()[0]
         print("%s: schema version %s, %d axes" % (a.db, v, n))
         return 0
+    if a.cmd == "rebuild-readings":
+        from . import readings
+        import time
+        t0 = time.perf_counter()
+        res = readings.rebuild(conn, [a.subject] if a.subject else None, a.as_of, a.stale)
+        print("readings: %d subjects, %d rows, as of %s, %.1f s" % (res["subjects"], res["rows"], res["as_of"],
+                                                                  time.perf_counter() - t0))
+        for uid, msg in sorted(res["failed"].items()):
+            print("readings: %s marked stale: %s" % (uid, msg), file=sys.stderr)
+        readings.analyze(conn)
+        return 1 if res["failed"] else 0
+    if a.cmd == "drop-readings":
+        from . import readings
+        readings.drop(conn)
+        print("readings: the readings table and its views are dropped (rebuild-readings makes them again)")
+        return 0
     reg = Registry(conn)
     if a.cmd == "ingest":
         rc = 0
+        touched = set()
         for f in a.files:
             try:
                 ing = ingest_mod.ingest(conn, reg, _read(f), a.kind, a.subject, origin=f, module=a.module,
@@ -126,12 +152,20 @@ def main(argv=None):
                 print("%s: not ingested: %s" % (f, e), file=sys.stderr)
                 rc = 1
                 continue
+            touched |= {r[0] for r in conn.execute(
+                "SELECT s.uid FROM observation o JOIN subject s ON s.id = o.subject_id WHERE o.id IN (%s)"
+                % ",".join(str(int(i)) for i in ing.observation_ids or [0]))}
             counts = {}
             for status, _, _, _ in ing.log:
                 counts[status] = counts.get(status, 0) + 1
             print("%s: %s" % (f, ", ".join("%d %s" % (n, s) for s, n in sorted(counts.items())) or "nothing"))
         for w in reg.warnings:
             print("warning: " + w, file=sys.stderr)
+        from . import readings
+        for uid in sorted(touched):  # the readings table follows the answers (a failure only marks the subject stale)
+            note = readings.refresh_or_mark(conn, uid)
+            if note:
+                print("warning: the readings of %s were not refreshed (marked stale): %s" % (uid, note), file=sys.stderr)
         return rc
     if a.cmd == "export":
         if not a.subject and not a.snapshot:

@@ -249,7 +249,11 @@ class Branching(Base):
             seen.append(inp)
             return real(inp)
 
-        with mock.patch("pas.observe.score", side_effect=spy):
+        # The finish also works the subject's readings out again into the readings table (ProfileStore.refresh_readings),
+        # which opens the PAS take and so calls the same function; this test counts the scorer's own call, so the refresh
+        # is left out of the count (docs/modules/profile.md 3.10; tests/test_readings_table.py holds the refresh).
+        with mock.patch("pas.observe.score", side_effect=spy), \
+                mock.patch("examrunner.pipeline.ProfileStore.refresh_readings", return_value=True):
             st, fin = self.call("POST", "/api/exam-sessions/%s/finish" % sid)
         self.assertEqual(st, 200, fin)
         basic = [i["basic"] for i in seen if "basic" in i]

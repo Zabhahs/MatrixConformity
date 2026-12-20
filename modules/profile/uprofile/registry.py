@@ -65,11 +65,20 @@ def passages(data=None, tree=None):
     return out
 
 
+_TREES = {}
+
+
 def load_tree(path=TREE_JSON):
-    """modules/structure/tree.json, or {} when it cannot be read."""
+    """modules/structure/tree.json, or {} when it cannot be read. Read once per change of the file (every open of a
+    store syncs the registry); callers do not change what they are given."""
     try:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
+        st = os.stat(path)
+        key = (st.st_mtime_ns, st.st_size)
+        got = _TREES.get(path)
+        if got is None or got[0] != key:
+            with open(path, encoding="utf-8") as f:
+                got = _TREES[path] = (key, json.load(f))
+        return got[1]
     except (OSError, ValueError):
         return {}
 
@@ -124,29 +133,84 @@ def passage_of(namespace, tree=None):
 
 def tree_ruling(path=TREE_JSON):
     """(namespace -> station, station -> route) from modules/structure/tree.json `ruling`, or ({}, {})."""
-    try:
-        with open(path, encoding="utf-8") as f:
-            r = json.load(f).get("ruling") or {}
-    except (OSError, ValueError):
-        return {}, {}
+    r = load_tree(path).get("ruling") or {}
     return r.get("namespace_stations") or {}, r.get("routes") or {}
 
 
+def inlet_path(tree=None):
+    """The number of the path every route ends on (Malkhut's inlet), read from tree.json `ruling.malkhut_inlet`."""
+    tree = load_tree() if tree is None else tree
+    return ((tree.get("ruling") or {}).get("malkhut_inlet") or {}).get("path")
+
+
 def route_text(station, routes):
-    """Channel numbers from a station to Malkhut: its route in tree.json plus Tav (10)."""
+    """Channel numbers from a station to Malkhut: its route in tree.json plus the inlet's path (ruling.malkhut_inlet)."""
     r = routes.get(station)
     if isinstance(r, list):
-        return " ".join(str(n) for n in r + [10])
+        return " ".join(str(n) for n in r + [inlet_path()])
     return r  # 'letters': with the station of the binding's key; None for Malkhut
 
 
-SYNC_VERSION = 1  # raise it when sync()'s own logic changes, so stores written by the old logic are synced once more
+SYNC_VERSION = 2  # raise it when sync()'s own logic changes, so stores written by the old logic are synced once more
+# 2 (2026-12-20): the tree as reference tables (tree_path, module_route, module.leaves_by), axis.held and item.module
 
 
-def _sync_digest(data, ns_station, routes):
-    blob = json.dumps({"version": SYNC_VERSION, "axes": data, "namespace_stations": ns_station, "routes": routes}, sort_keys=True,
-                      ensure_ascii=False)
+_ITEM_MODULES = {}
+
+
+def item_modules(path=ITEMS_JSON):
+    """{instrument: module} of the answer rows registry/items.json files (an instrument is filed under one module)."""
+    if path not in _ITEM_MODULES:
+        _ITEM_MODULES[path] = {r["instrument"]: r["module"] for r in items(path) if r["kind"] in ("item", "observer")}
+    return _ITEM_MODULES[path]
+
+
+def drop_removed():
+    """The modules whose opened view leaves their removed keys out (descent.passage.DROP_REMOVED: the groups done)."""
+    try:
+        from descent import passage
+    except ImportError:  # run from outside modules/
+        import sys
+        sys.path.append(os.path.join(HERE, "..", ".."))
+        from descent import passage
+    return sorted(passage.DROP_REMOVED)
+
+
+def _sync_digest(data, ns_station, routes, tree_paths=None, item_mod=None, dropped=None):
+    blob = json.dumps({"version": SYNC_VERSION, "axes": data, "namespace_stations": ns_station, "routes": routes,
+                       "tree_paths": tree_paths, "item_modules": item_mod, "drop_removed": dropped},
+                      sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def sync_tree(conn, data, tree, ns_station, routes, dropped=()):
+    """The tree as reference rows, from modules/structure/tree.json (never typed into code): tree_path (the paths: number,
+    letter, name, class, the two spheres joined), module_route (each module's route to Malkhut: its station's route in
+    tree.json, then Tav), module.leaves_by (the path a module's readings leave by, passage_of) and
+    module.drops_removed (the modules whose opened view leaves their removed keys out)."""
+    cur = conn.cursor()
+    cur.execute("DELETE FROM tree_path")
+    cur.executemany("INSERT INTO tree_path (n, letter, translit, class, sphere_a, sphere_b) VALUES (?, ?, ?, ?, ?, ?)",
+                    [(p["n"], p["letter"], p.get("translit") or p["letter"], p.get("class"), p["joins"][0], p["joins"][1])
+                     for p in sorted(tree.get("paths") or [], key=lambda p: p["n"])])
+    cur.execute("DELETE FROM module_route")
+    rows = []
+    for m in data["modules"]:
+        st = ns_station.get(m["code"], m["station"])
+        route = routes.get(st)
+        if isinstance(route, list):
+            rows += [(m["code"], i + 1, p) for i, p in enumerate(list(route) + [inlet_path(tree)])]
+        leave = passage_of(m["code"], tree)
+        cur.execute("UPDATE module SET leaves_by = ?, drops_removed = ? WHERE code = ?",
+                    (leave["passage"]["path"] if leave else None, 1 if m["code"] in dropped else 0, m["code"]))
+    cur.executemany("INSERT INTO module_route (module, step, path) VALUES (?, ?, ?)", rows)
+
+
+def sync_items(conn, item_mod):
+    """item.module: the module that files each answer, from registry/items.json (new items are given theirs at ingest)."""
+    for instrument, module in sorted(item_mod.items()):
+        conn.execute("UPDATE item SET module = ? WHERE instrument = ? AND (module IS NULL OR module <> ?)",
+                     (module, instrument, module))
 
 
 def sync(conn, data=None, force=False):
@@ -158,7 +222,10 @@ def sync(conn, data=None, force=False):
     on a hosted PostgreSQL, and every open of the store runs it)."""
     data = data or load_data()
     ns_station, routes = tree_ruling()
-    digest = _sync_digest(data, ns_station, routes)
+    tree = load_tree()
+    item_mod = item_modules()
+    dropped = drop_removed()
+    digest = _sync_digest(data, ns_station, routes, tree.get("paths"), item_mod, dropped)
     if not force:
         row = conn.execute("SELECT value FROM store_meta WHERE key = 'registry'").fetchone()
         if row is not None and row[0] == digest:
@@ -202,14 +269,14 @@ def sync(conn, data=None, force=False):
                                     % (a["key"], levels, ol))
         row = (module, a.get("station") or station_of[module], a["type"], json.dumps(levels) if levels else None,
                a.get("min"), a.get("max"), a.get("unit"), a.get("aggregation"), a.get("retest"), a.get("window"),
-               a.get("status", "sourced"), a.get("source"))
+               a.get("status", "sourced"), a.get("source"), a.get("held"))
         if old is None:
             cur.execute("INSERT INTO axis (module, station, value_type, levels, min_value, max_value, unit, aggregation, "
-                        "retest, time_window, status, source, key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        "retest, time_window, status, source, held, key) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                         row + (a["key"],))
         else:
             cur.execute("UPDATE axis SET module = ?, station = ?, value_type = ?, levels = ?, min_value = ?, max_value = ?, "
-                        "unit = ?, aggregation = ?, retest = ?, time_window = ?, status = ?, source = ? WHERE key = ?",
+                        "unit = ?, aggregation = ?, retest = ?, time_window = ?, status = ?, source = ?, held = ? WHERE key = ?",
                         row + (a["key"],))
     for al in data.get("aliases", []):
         aid = cur.execute("SELECT id FROM axis WHERE key = ?", (al["key"],)).fetchone()
@@ -219,6 +286,8 @@ def sync(conn, data=None, force=False):
                     "DO UPDATE SET axis_id = excluded.axis_id, pre_ruling = excluded.pre_ruling, source = excluded.source",
                     (al["alias"], aid[0], 1 if al.get("pre_ruling") else 0, al.get("source")))
     sync_levels(conn)
+    sync_tree(conn, data, tree, ns_station, routes, dropped)
+    sync_items(conn, item_mod)
     cur.execute("INSERT INTO store_meta (key, value) VALUES ('registry', ?) "
                 "ON CONFLICT (key) DO UPDATE SET value = excluded.value", (digest,))
     conn.commit()
