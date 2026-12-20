@@ -85,7 +85,37 @@ def contradict(q, n):
     return pick(q, n)
 
 
-ANSWERS = {"pick": pick, "alt": alt, "low": low, "contradict": contradict}
+# PASQ answers whose first-pole share per dimension falls where the primitive's rules matter (the '+' mark from the share
+# plus_at, the pole cut first_pole_at of the instruments key): ei .65 (a leaning that is not strong), rf .45 (between the
+# cut and one half), au .85 (strong); the other items as pick. The shares are read from the tree's own key.
+SHARES = {"ei": 0.65, "rf": 0.45, "au": 0.85}
+_rank = {}
+
+
+def shares(q, n):
+    if q["exam"] != "pasq":
+        return pick(q, n)
+    if not _rank:
+        from pas import pasq
+        count = {}
+        for iid, it in sorted(pasq.load_key()["primitive"]["items"].items(), key=lambda x: int(x[0])):
+            d = it["dimension"]
+            _rank[iid] = (d, count.get(d, 0))
+            count[d] = count.get(d, 0) + 1
+        for iid, (d, r) in list(_rank.items()):
+            _rank[iid] = (d, r, count[d])
+    item = str(q["item"]).split(".")[-1]
+    if item not in _rank or _rank[item][0] not in SHARES:
+        return pick(q, n)
+    d, r, total = _rank[item]
+    want = "a" if r < round(SHARES[d] * total) else "b"
+    for o in q["response"].get("options") or []:
+        if str(o["value"]).lower() == want:
+            return o["value"]
+    return pick(q, n)
+
+
+ANSWERS = {"pick": pick, "alt": alt, "low": low, "contradict": contradict, "shares": shares}
 SKIPS = {
     None: lambda q, n: False,
     "every5": lambda q, n: n % 5 == 2,

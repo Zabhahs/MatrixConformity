@@ -28,9 +28,6 @@ from .runner import load_decisions, now_iso
 
 WECHSLER_FORMS = {"WAIS": "WAIS", "WAIS-R": "WAIS-R", "WB": "Wechsler-Bellevue", "WB/G": "WB/G"}
 BORDERLINE_BLOCKS = ("dcs", "icd11bp", "bollas")
-# The modules whose readings descend to Tiferet and feed the Borderline coordinate (modules/borderline/feeds.py):
-# a new take of one of them re-scores an existing Borderline take; SOI-R and Anima / Animus do not.
-BORDERLINE_SOURCES = ("pas", "qcae", "raadsr", "jyotish")
 # subject.birth.<key> -> the birth record's field
 BIRTH_KEY_FIELDS = {"subject.birth." + k: f for k, f in (
     ("date", "date"), ("time", "time"), ("time_uncertainty_min", "time_uncertainty_min"), ("place", "place_name"),
@@ -659,7 +656,7 @@ class Pipeline:
                         mclog.emit("pipeline.not_exact", level=logging.WARNING, module=module, session=sid, keys=differ)
                     for entry, keys_only in done:
                         if keys_only:
-                            self._append_keys(subject, module, sid, entry, at, store=b)
+                            self._append_keys(subject, module, sid, entry, at, store=b, exact=exact)
                         else:
                             b.append(subject, module, self.essence_only(module, entry, view, subj, exact))
                     for doc in sets:  # answers given where the sphere has no take in this session (C23)
@@ -673,15 +670,17 @@ class Pipeline:
         bl_taken = "borderline_pas" in ans or "paibor" in ans
         # Re-scored only when a module that descends to Tiferet changed (docs/VISION.md, seventeenth statement):
         # never because of SOI-R or Anima / Animus, which lie below it.
-        descended = [m for m in scored if m in BORDERLINE_SOURCES]
+        reach = passage.reaching("borderline")  # read from tree.json and the registry, Tiferet's own module among them
+        descended = [m for m in scored if m in reach and m != "borderline"]
         if self.store.stored(subject, "borderline", "borderline-%s" % sid):
             scored.append("borderline")
         elif bl_taken or (self.cfg.borderline_auto and descended and self._has(subject, "borderline")):
             try:
                 snap = self.store.snapshot(subject, None, strict=False) or {"as_of": at[:10], "modules": {}}
-                # the feeds read the snapshot as stored: a feed module whose new takes no longer store their readings
-                # (its group of the Build plan done) shows them as its scorer made them (descent.passage.as_scored)
-                snap = passage.as_scored(snap, BORDERLINE_SOURCES)
+                # Tiferet takes in what descends to it (essence.md section 2.2, M2; X24 of docs/OPEN-ITEMS.md): the profile
+                # opened at the finish date for the spheres that reach it (Chokhmah, Binah, Chesed, Gevurah and itself), the
+                # readings each worked out by its home function. SOI-R and Anima / Animus lie below Tiferet and are not in it.
+                snap = passage.open_snapshot(dict(snap, as_of=at[:10]), at[:10], reach)
                 mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at, earlier)
                 self._keep_answers("borderline", [mod], filed, ans, seq, earlier, check, sid, at, subj)
                 mod = _finish(mod, "borderline", sid, at)
@@ -772,10 +771,10 @@ class Pipeline:
         stored, where the take's pointers are followed; subj: the subject's block, for the pointers to "About you".
         A side block's second copy of an answer held elsewhere (the module's SECOND_COPIES in readings.py) is not
         written when the opening gets the same answers without it (X21, statement 28). A module that replays its takes
-        (PAS) leaves out its removed keys, the readings no key observation can cover (the passages rows marked kept_stored name
-        the others) and the side-block fields that repeat a value the take holds (SIDE_BLOCK_COPIES), when the replay gives
-        what its scorer made for the whole session (`exact`, descent.passage.session_exact); else it keeps the take as
-        the scorer made it. -> entry."""
+        (PAS) leaves out its removed keys, every reading its function works out (the key observations a take would give
+        some of them go with them, and their key metadata: X22 (ii), group 5b) and the side-block fields that repeat a
+        value the take holds (SIDE_BLOCK_COPIES), when the replay gives what its scorer made for the whole session
+        (`exact`, descent.passage.session_exact); else it keeps the take as the scorer made it. -> entry."""
         if module not in passage.DROP_REMOVED:
             return entry
         obs = entry.setdefault("observation", {})
@@ -787,13 +786,11 @@ class Pipeline:
             if exact:
                 passage.drop_side_copies(module, entry)
                 km = entry.get("key_meta") or {}
-                # a reading its function works out leaves the take's own values; a removed key is never stored. A reading
-                # the registry marks kept_stored (the 19 PAS readings a later key observation can cover: the export records
-                # the take's value among `superseded_values`, an unlisted difference if the take no longer held it) and any
-                # with key metadata stays; the opening reads it as stored, equal
+                # a reading its function works out leaves the take, and with it the key metadata a key observation of it
+                # would carry (X22 (ii)); a removed key is never stored. A reading the registry marks not_made stays
+                # (a session with no take stores its supplements' key observations: _append_keys)
                 entry["values"] = {k: v for k, v in (entry.get("values") or {}).items()
-                                   if not passage.removed_key(module, k)
-                                   and not (passage.worked_out_key(module, k) and k not in km)}
+                                   if not passage.removed_key(module, k) and not passage.worked_out_key(module, k)}
                 if km:
                     entry["key_meta"] = {k: v for k, v in km.items() if k in entry["values"]}
         else:
@@ -893,37 +890,53 @@ class Pipeline:
         return ((snap or {}).get("modules") or {}).get(module)
 
     def _pas_prior(self, subject):
-        """The PAS block the scorer is handed: the profile's current block as stored, with the readings a take no longer
-        stores (pas.digit_symbol, pas.normal_level) and that the block lacks added from the block made again from the
-        stored takes and answers (descent.passage.shown_block). Only a key the stored block lacks is taken from the
-        replay, so that a profile whose replay differs from what it stored (a session stored in full after
-        pipeline.not_exact, an old take followed by a PASQB-only session) hands the scorer what it was handed before group 5.
-        A replay that cannot run (a definition the readings read is missing) leaves the stored block."""
+        """The PAS block the scorer is handed: the profile's current block, as the profile shows it (the opened block, which is
+        the stored block with the readings a new take no longer stores worked out and a key observation a later take covers left
+        out: descent.gather.as_of_view), with every key of the stored block the opened one lacks (a removed key of an old take),
+        and the readings a take no longer stores that the opened block lacks, made again from the stored takes and answers
+        (descent.passage.shown_block). The key metadata of the keys a key observation of an earlier take would have given is
+        taken from that replay too, where its value is the one the block holds: the scorer reads which keys outlive a take
+        (pas.supplement._after). The opened values win over the stored ones; a key only the stored block holds is added, so that a profile whose replay
+        differs from what it stored (a session stored in full after pipeline.not_exact, an old take followed by a PASQB-only
+        session) hands the scorer what it was handed before group 5. A replay that cannot run (a definition the readings read is missing)
+        leaves the stored block."""
         block = self._block(subject, "pas")
         try:
-            shown = passage.shown_block("pas", self._view(subject, "pas"))
+            view = self._view(subject, "pas")
+            shown = passage.shown_block("pas", view)
+            pas = (view.get("modules") or {}).get("pas")
+            opened = None
+            if pas:  # the profile as it is shown, for the one module (its answers hold no pointer)
+                opened = passage.open_snapshot(dict(view, modules={"pas": pas}), None, {"pas"})["modules"].get("pas")
         except Exception as e:
             mclog.emit("pipeline.prior_not_replayed", level=logging.WARNING, module="pas",
                        error="%s: %s" % (type(e).__name__, e))
             return block
-        if shown is None:
+        if shown is None:  # no take or answer set records readings_version: every take holds its readings, as stored
             return block
-        if block is None:
-            return shown
-        values = dict(block.get("values") or {})
-        meta = dict(block.get("key_meta") or {})
+        if opened is None:  # no block and no answer set to open: the replay has nothing either
+            return block
+        values = dict((block or {}).get("values") or {})
+        values.update(opened["values"])
+        meta = dict(opened.get("key_meta") or {})
         for k, v in (shown.get("values") or {}).items():
             if k not in values:
                 values[k] = v
-                if k in (shown.get("key_meta") or {}):
-                    meta[k] = shown["key_meta"][k]
-        return dict(block, values=values, key_meta=meta)
+            if k not in meta and k in (shown.get("key_meta") or {}) and values[k] == v:
+                meta[k] = shown["key_meta"][k]
+        return dict(block or {}, values=values, key_meta=meta)
 
-    def _append_keys(self, subject, module, sid, entry, at, store=None):
+    def _append_keys(self, subject, module, sid, entry, at, store=None, exact=True):
+        """Store the readings of a take-less entry (a session that gave the supplements alone) as key observations: none that
+        is removed, and, when the session is exact (the replay gives them back, the answer set holding the answers), none
+        the module's function works out unless the registry marks it kept_stored (`passage.key_observation_kept`): those
+        key observations give the profile its block for the module when no take does, and are stored as the scorer made them."""
         from pas.supplement import key_observations
         items = []
         for k, v, meta in key_observations(entry):
             if passage.removed_key(module, k):  # a removed key is never stored
+                continue
+            if exact and passage.worked_out_key(module, k) and not passage.key_observation_kept(module, k):
                 continue
             meta = dict(meta, observation_id="%s-%s-%s" % (module, sid, k))
             meta.pop("retake_count", None)

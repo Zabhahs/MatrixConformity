@@ -339,11 +339,15 @@ Since 2026-12-12 (docs/VISION.md, fifteenth and sixteenth statements) the PAS ta
 The NL formula's working and each subtest's deviation from the rounded NL are not stored (nineteenth
 statement: steps inside the module that nothing downstream reads).
 
-Since 2026-12-20 (group 5 of the build plan, `docs/design/essence.md`) a new take stores the answers and no longer stores
-the 16 direct readings listed above (they are removed keys: nothing reads them), nor `pas.digit_symbol` or
-`pas.normal_level`, which are worked out when the take is opened. The other 19 readings stay stored on the take
-(each of the 19 passages rows carries `kept_stored` in the registry, with the reason), because a later PASQ part or supplement stores a reading as a key observation that covers an
-earlier take's value, and the export and the gather show that record. X22 of `docs/OPEN-ITEMS.md` (decided by delegation, 2026-12-20) decides that the 19 leave the take too, in a later step ("group 5b", built with Borderline's group); until then they stay stored and every output is identical to the old build.
+Since 2026-12-20 (groups 5 and 5b of the build plan, `docs/design/essence.md`) a new take stores the answers and none of its
+readings: not the 16 direct readings listed above (they are removed keys: nothing reads them), and not the 21 others, which are worked
+out when the take is opened (`work_out` in modules/pas/readings.py, a replay of every PAS take and answer set). Group 5 left 19 of the 21 stored
+on the take; group 5b (X22 of `docs/OPEN-ITEMS.md`, decided by delegation) took them out, with the key observations a PASQ part or
+a supplement folded into a take would have given, and the key metadata they carried. One thing is still stored: a session that
+gives the supplements and no PAS take (the `borderline_pas` exam on its own) stores 12 of the readings as key observations, as the
+scorer made them (the Contact bands, the compensation states, the Contact stability, the formula and the signals made from
+them); the passages rows of those 12 are marked `kept_stored` in the registry, with the reason. With no take, they are all the profile's
+PAS block has: the block's observation, from which the clarity reads its confidence, is the latest of them.
 
 ## Decisions council rulings (proposed)
 

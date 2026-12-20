@@ -6,7 +6,10 @@ Each `*` and `**` is captured, in order, as {0}, {1}, ... for a `moved` rule's `
 
 Rule kinds (allowed.json):
   ignore   any difference at or under a matching path
-  removed  a matching path the old build has and the working tree lacks
+  removed  a matching path the old build has and the working tree lacks. `paths` name what may go, each at
+           or under it. `whole` (optional) names objects that may go as one only when every leaf they held is
+           at or under a path some `removed` rule of the output names (its own or another's); an object that
+           held anything else is a difference
   added    a matching path the working tree has and the old build lacks
   moved    the old value at `from` is the working tree's value at `to` (and absent at `from`)
   changed  at a matching path, the old value is exactly `old` and the working tree's is exactly `new`
@@ -103,6 +106,10 @@ def filter_diffs(diffs, old, new, rules):
             if k == "ignore" and any(under(p, path) for p in r["paths"]):
                 why = r
             elif k == "removed" and b is MISSING and any(under(p, path) for p in r["paths"]):
+                why = r
+            elif k == "removed" and b is MISSING and any(match(p, path) is not None for p in r.get("whole", [])) \
+                    and a is not MISSING and all(any(under(q, leaf) for x in rules if x["kind"] == "removed" for q in x["paths"])
+                                          for leaf, _ in leaves(a, path)):
                 why = r
             elif k == "added" and a is MISSING and any(under(p, path) for p in r["paths"]):
                 why = r

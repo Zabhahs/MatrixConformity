@@ -79,7 +79,7 @@
  "basis": "Statement 19: “If it is possible to reduce derivatives except upon transformation sphere to sphere, do so.” Statement 20: “2) yes do this but make sure the old build is recoverable on other branch for testing” Statement 3: “if they answer conflicting, they may still be prompted to explain the difference and why.”",
  "to_apply": [],
  "undo": "",
- "ask": "Some values are made where spheres meet: the Borderline coordinate and its 9 feed switches; Da'at's comparisons, divergences and ask-once record; the active symbols; the fired insights. They are stored today. Should they (a) stay stored; (b) be worked out at each descent, like the polar positions; or (c) keep only Da'at's record of what the person was asked and answered stored, and work the rest out at each descent? What changes: nothing a person sees, while the rules stay as they are. The difference shows when a rule or weight is changed later. Under (a) these values keep what they were when made. Under (b) they change for past answers too. Under (c) only Da'at's record keeps what it was.",
+ "ask": "Some values are made where spheres meet: the Borderline coordinate and its 9 feed switches; Da'at's comparisons, divergences and ask-once record; the active symbols; the fired insights. They are stored today. Should they (a) stay stored; (b) be worked out at each descent, like the polar positions; or (c) keep only Da'at's record of what the person was asked and answered stored, and work the rest out at each descent? What changes: nothing a person sees, while the rules stay as they are. The difference shows when a rule or weight is changed later. Under (a) these values keep what they were when made. Under (b) they change for past answers too. Under (c) only Da'at's record keeps what it was. The coordinate's record of what it read (the observation ids of the feed takes, the versions of the reading functions, and which rulings file was used: X25) rides with this question: if the coordinate stays stored, the record is added then, as pointers; if it is worked out on opening, there is nothing to record.",
  "meanwhile": "All stay stored, as today. The SOI-R norm position is settled separately (T8).",
  "status": "asked",
  "notes": "The tree resolver and the polar resolver (P-04, reading 2) both said 'stay stored'. The tree challenger reclassed it to C; the polar challenger let P-04 stand. Taken the reclass: the case for storing rests on a reading of the statements, not on the owner's words."
@@ -2471,16 +2471,16 @@
  "class": "B",
  "resolution": "Yes, in two parts. (i) A removed key leaves together with its records: its provenance entry in the gather, its key metadata and its entry among the superseded values in the export. This confirms the group 5 allowed entries and the paragraph added to section 10 of docs/design/essence.md. (ii) The 19 readings do leave the store, as the owner asked for every sphere (statement 20), in a follow-up step ('group 5b') built together with what storage group 6 (Borderline) learns about key observations. That step may set aside, by named allowed entries citing X22, the export's key metadata and superseded values of a worked-out reading and the gather's provenance record of it, provided every value shown on screen and every reading in the readings block stays equal. Until it is built the 19 stay stored and are marked kept_stored in the registry, and every output is identical to the old build.",
  "reasoning": "Statement 19 asks to reduce derivatives except where spheres meet, and statement 20 asks that each sphere store only its answers. Group 5 left 19 of PAS's 21 worked-out readings stored because later sessions store some of them as key observations with their own record (confidence, instrument, date), and leaving the take's value out would change the gather's provenance, the export's key records and superseded values, and the PAS block of a profile that holds only supplements: none of that was on section 10's list. Doing it as its own step lets it be built with what group 6 learns about key observations, and keeps every output equal to the old build meanwhile. The strongest case against: the 19 stay as stored derivatives for the time being, and a reader of a take alone sees values that the function would make.",
- "basis": "Statement 19: \u201cIf it is possible to reduce derivatives except upon transformation sphere to sphere, do so.\u201d; statement 20: \u201cyes do this but make sure the old build is recoverable on other branch for testing\u201d; statement 28: \u201cDeduplicate - ssot ...\u201d; statement 21",
+ "basis": "Statement 19: “If it is possible to reduce derivatives except upon transformation sphere to sphere, do so.”; statement 20: “yes do this but make sure the old build is recoverable on other branch for testing”; statement 28: “Deduplicate - ssot ...”; statement 21",
  "to_apply": [
   "Part (i), done 2026-12-20 with group 5: the group 5 entries of tools/compare/allowed.json (the 16 removed keys leave the gather with each key's provenance record, the opened takes and the export's profile with key metadata and superseded entries) and the paragraph added to section 10 of docs/design/essence.md, which cites X22.",
-  "Part (ii), a later step ('group 5b'), built with storage group 6: leave the 19 kept_stored readings out of a new PAS take; set aside by named entries citing X22 the export's key metadata and superseded values of a worked-out reading and the gather's provenance record of it, with every value shown on screen and every reading in the readings block equal; take the kept_stored marks out of the registry's 19 passages rows."
+  "Part (ii), applied 2026-12-20 ('group 5b'): a new PAS take stores none of the 19 readings and none of the key observations a PASQ part or a supplement folded into a take would have given; tools/compare/allowed.json names, citing X22, the export's key metadata and superseded values of those readings and the gather's provenance record of them (each key named), and a retake count one lower on the key observations that remain (exactly 1 to 0); the 19 readings move from the current take's values to the readings block (19 'moved' entries) and leave an earlier take's values (X19); the 'kept_stored' marks come off the 7 rows no session stores and stay, with a new reason, on 12 rows (see notes)."
  ],
  "undo": "Say 'keep the key readings stored'.",
  "ask": "",
  "meanwhile": "",
- "status": "part (i) applied 2026-12-20; part (ii) to apply",
- "notes": "Decided by delegation on 2026-12-20 (the orchestrator holds the owner's delegation, statement 21) and reported to the owner with its undo word. Part (i) was applied with storage group 5; part (ii) is not built. Storage group 6 (Borderline, 2026-12-20) met part (i) with nothing to take along (a Borderline take stores no key observation, so no key metadata, superseded value or provenance record) and learned nothing for part (ii); group 5b rests on PAS's own key observations."
+ "status": "applied 2026-12-20 (both parts)",
+ "notes": "Decided by delegation on 2026-12-20 (the orchestrator holds the owner's delegation, statement 21) and reported to the owner with its undo word. Part (i) was applied with storage group 5; part (ii) was not built until group 5b. Storage group 6 (Borderline, 2026-12-20) met part (i) with nothing to take along (a Borderline take stores no key observation, so no key metadata, superseded value or provenance record) and learned nothing for part (ii); group 5b rests on PAS's own key observations. Part (ii) applied 2026-12-20 (group 5b). What left: all 19 from every new PAS take, with their key metadata. What stayed stored: when a session gives the supplements and no PAS take, 12 of the 19 (pas.ei.modification, pas.rf.modification, pas.au.modification, pas.ei.compensation_state, pas.rf.compensation_state, pas.au.compensation_state, pas.contact_stability, pas.formula, pas.contact_instability, pas.repression, pas.regression, pas.stress) are still stored as key observations, as the scorer made them, because with no take they are all the profile's PAS block has: its observation (date and scale fields, which the clarity reads) is the latest of them. Without them the PAS block is lost to the scene, the insights and the write-up and the Borderline coordinate moves (comparison scenario borderline_without_dcs_after_with). The other 7 are stored nowhere. A session the replay does not reproduce is stored in full as before. It was tried, in the review of group 5b, to store these 12 only when the profile holds no PAS take; that does not hold: the scorer's next block then shows the take's stress (0.3958) where the supplement's later one (0.5833) stands, so those 12 stay stored for every session that gives the supplements and no PAS take."
 },
 {
  "id": "X23",
@@ -2520,5 +2520,50 @@
  "meanwhile": "",
  "status": "to apply",
  "notes": "Measured on 2026-12-13: 9 people with seed 313 come to 978,936 bytes."
+},
+{
+ "id": "X24",
+ "merged": [
+  "essence change group 6: M2, Tiferet takes in the opened document at a finish (essence.md section 2.2)"
+ ],
+ "area": "The tree and the data",
+ "question": "Should the Borderline scorer at a finish be handed the document passage.open_snapshot builds for the spheres that reach Tiferet, as the build plan and essence.md section 2.2 say, instead of the whole stored profile with the feed modules' readings put back as scored?",
+ "class": "B",
+ "resolution": "Yes. M2 is built as the build plan and essence.md section 2.2 say. At a finish the scorer is handed the profile opened at the finish date for the spheres that reach Tiferet (Chokhmah, Binah, Chesed, Gevurah and Tiferet itself), read from tree.json and the registry (descent.passage.reaching), never listed in code. SOI-R and Anima / Animus are not in reach (TC3-20). The one allowed difference is section 10's C25 entry (the jyotish.dasha feed record), as a named 'M2' entry; any other difference is a fault. If M2 cannot be made to hold with only that difference, the code stays on the course that keeps every output identical and the point stays 'to apply'. Afterwards, feeds.computed() is narrowed to a signal with a feed that is not on, and kept only if the comparison and every suite stay as they are.",
+ "reasoning": "Statement 20 asks to 'ensure compliance with that style of kabbalah and sefirot': Tiferet takes in what descends to it, each sphere's readings worked out at its passage. Statement 19 asks to reduce derivatives except where spheres meet. Group 6 left the scorer on the whole stored snapshot, which also let SOI-R and Anima / Animus blocks reach the feeds (none reads them). The strongest case against: it adds the cost of one opening at each finish, and a take of the scorer that was handed a raw snapshot (the stand-alone command, four tests) no longer finds a signal's home key unless it is handed the opened document.",
+ "basis": "Statement 20: “ensure compliance with that style of kabbalah and sefirot”; statement 19: “If it is possible to reduce derivatives except upon transformation sphere to sphere, do so.”; statement 21",
+ "to_apply": [
+  "server/examrunner/pipeline.py: the finish hands the scorer passage.open_snapshot at the finish date for passage.reaching('borderline'); BORDERLINE_SOURCES is gone (done 2026-12-20).",
+  "modules/descent/passage.py: reaching(module) reads the spheres from tree.json and the registry (done 2026-12-20).",
+  "tools/compare/allowed.json: no entry. The C25 difference (the jyotish.dasha feed record) cannot show: the Borderline take stores only the nine feed switches (statement 16), not the values the feeds read, so no output carries the record. The comparison passes with no difference (done 2026-12-20).",
+  "modules/borderline/feeds.py: computed() narrowed to a signal with a feed that is not on; four Borderline scorer tests hand it the opened sample (done 2026-12-20).",
+  "docs/design/essence.md: section 2.2, section 10, 'Group 6, as built' and the build plan say M2 is built (done 2026-12-20)."
+ ],
+ "undo": "Say 'leave Tiferet's intake as it is'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "applied 2026-12-20",
+ "notes": "Raised by the group 6 builder and verifier as a point for the owner (the plan gives group 6 'M2's document' and the code did not build it). Decided by delegation on 2026-12-20 and reported to the owner with its undo word. Built in the follow-up run with group 5b."
+},
+{
+ "id": "X25",
+ "merged": [
+  "essence change group 6: the coordinate's record of what it read (feed take ids, reading-function versions, the rulings file's identity; TC3-18, essence.md section 5)"
+ ],
+ "area": "The tree and the data",
+ "question": "Should each stored Borderline coordinate record the observation ids of the feed takes it read, the versions of the reading functions it used and the identity of the rulings file it was made under, now?",
+ "class": "B",
+ "resolution": "Not now. It rides with Q4: if the owner keeps the coordinate stored, the record is added then, as pointers; if the coordinate is worked out on opening, there is nothing to record. Until then nothing is recorded and every output is identical to the old build.",
+ "reasoning": "The coordinate is a value made where spheres meet, and whether it stays stored is Q4. A record of what it read is stored data (a field on the take and in the export) that section 10 does not list, and it is needed only if the coordinate is stored. The strongest case against: until Q4 is answered, a change to the rulings file changes what a new take opens to, where the scorer stored what it made.",
+ "basis": "Statement 20: “ensure compliance with that style of kabbalah and sefirot”; statement 19: “If it is possible to reduce derivatives except upon transformation sphere to sphere, do so.”; statement 21",
+ "to_apply": [
+  "docs/OPEN-ITEMS.md Q4 and docs/audit/owner-delegation/resolutions.json T4: one sentence says the record rides with Q4 (done 2026-12-20).",
+  "docs/design/essence.md 'Group 6, as built', CHANGELOG.md and task.md: the points are recorded as decided (X24, X25) (done 2026-12-20)."
+ ],
+ "undo": "Say 'record what the coordinate read now'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "nothing to change (rides with Q4)",
+ "notes": "Raised by the group 3 and group 6 builders (the rulings file's identity, TC3-18) and the group 6 verifier (the feed take ids and the reading versions). Decided by delegation on 2026-12-20 and reported to the owner with its undo word."
 }
 ]

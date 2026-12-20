@@ -213,7 +213,7 @@ class DataChain(unittest.TestCase):
     # ---- 14: pasqbs is scored with the pole the subject saw --------------------------------------------------
     def test_pasqbs_scored_with_the_pole_shown(self):
         self.run_session(["pasq"])
-        prim = {d: self.mods()["pas"]["values"].get("pas.%s.primitive" % d) for d in ("ei", "rf", "au")}
+        prim = {d: self.opened("pas").get("pas.%s.primitive" % d) for d in ("ei", "rf", "au")}  # a take stores none (group 5b)
         self.assertTrue(all(prim.values()), prim)
         st, xs = self.call("POST", "/api/exam-sessions", {"exams": ["borderline_pas"]})
         sid = xs["session_id"]
@@ -223,7 +223,7 @@ class DataChain(unittest.TestCase):
         self.app.store.append_keys(self.uid(), "pas", [("pas.ei.primitive", other, {
             "observation_id": "t-flip", "observed_at": self.clock(), "rater": "self", "source": "in_app",
             "instrument": "test"})])
-        self.assertEqual(self.mods()["pas"]["values"]["pas.ei.primitive"], other)  # the profile's pole changed
+        self.assertEqual(self.opened("pas")["pas.ei.primitive"], other)  # the profile's pole changed
         import pas.observe
         seen, real = [], pas.observe.score
 

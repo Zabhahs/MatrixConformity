@@ -36,6 +36,15 @@ def comps(answers=None, snapshot=None, overrides=None, rulings_path=NONE, **kw):
                              overrides, rulings_path=rulings_path, **kw)
 
 
+def opened_sample():
+    """sample_full.json as Tiferet's intake hands the scorer a profile at a finish (essence.md section 2.2, M2): every take opened by
+    the descent for the spheres that reach Tiferet, so each feed's home key (pas.stress, ...) is in the document, made from what
+    the take stores. The file itself is a raw snapshot of a take older than its keys; the scorer no longer fills a signal from the
+    feed values when all its feeds are on (feeds.computed)."""
+    from descent import passage
+    return passage.open_snapshot(load(SAMPLE_FULL), None, passage.reaching("borderline"))
+
+
 def allkeys(mod):
     return dict(mod["values"], **mod["extra"]["keys_outside_schema"])
 
@@ -116,7 +125,8 @@ class TestBlocks(unittest.TestCase):
         """With no AMPD answers the ampd component is absent and the council's weights are renormalised over
         the components present (rulings.json borderline_coordinate, unchanged)."""
         a = {k: v for k, v in load(ANSWERS).items() if k not in ("lpfs_bf", "pid5bf")}
-        mod, c = run(a, rulings_path=COUNCIL), comps(a, rulings_path=COUNCIL)
+        sample = opened_sample()
+        mod, c = run(a, sample, rulings_path=COUNCIL), comps(a, sample, rulings_path=COUNCIL)
         self.assertIsNone(c["ampd_mean"])
         self.assertIn("ampd_mean", mod["extra"]["formula"]["absent"])
         w = {"dsm_mean": 0.3, "icd11_severity": 0.1, "bollas_mean": 0.1, "feeds_mean": 0.1}
@@ -191,13 +201,14 @@ class TestFeatures(unittest.TestCase):
         self.assertNotIn("borderline.paibor.self_harm", k)
 
     def test_council_features_component_needs_paibor(self):
-        mod = run(rulings_path=COUNCIL)
-        self.assertIsNone(comps(rulings_path=COUNCIL)["features_weighted_paibor"])
+        sample = opened_sample()
+        mod = run(snapshot=sample, rulings_path=COUNCIL)
+        self.assertIsNone(comps(snapshot=sample, rulings_path=COUNCIL)["features_weighted_paibor"])
         self.assertIn("features_weighted_paibor", mod["extra"]["formula"]["absent"])
         a = load(ANSWERS)
         a["paibor"] = {"items": [1] * 24}
-        mod = run(a, rulings_path=COUNCIL)
-        self.assertAlmostEqual(comps(a, rulings_path=COUNCIL)["features_weighted_paibor"], 1 / 3, places=4)
+        mod = run(a, sample, rulings_path=COUNCIL)
+        self.assertAlmostEqual(comps(a, sample, rulings_path=COUNCIL)["features_weighted_paibor"], 1 / 3, places=4)
         self.assertEqual(mod["observation"]["confidence"], 1.0)
 
 
@@ -234,9 +245,10 @@ class TestFeeds(unittest.TestCase):
         self.assertEqual(feeds.signals(fs, obs, {}, vals)["pas_episodic"], 1.0)
 
     def test_switching_a_feed_changes_the_coordinate(self):
-        base = run()["values"]["borderline.coordinate"]
+        sample = opened_sample()
+        base = run(snapshot=sample)["values"]["borderline.coordinate"]
         all_off = {fid: "off" for fid in feeds.FEED_IDS}
-        self.assertNotEqual(base, run(overrides=all_off)["values"]["borderline.coordinate"])
+        self.assertNotEqual(base, run(snapshot=sample, overrides=all_off)["values"]["borderline.coordinate"])
 
     def test_bad_feed(self):
         with self.assertRaises(feeds.FeedError):
@@ -272,12 +284,13 @@ class TestFormula(unittest.TestCase):
         self.assertTrue(0 <= mod["values"]["borderline.coordinate"] <= 1)
 
     def test_council_ruling_used(self):
-        mod = run(rulings_path=COUNCIL)
+        sample = opened_sample()
+        mod = run(snapshot=sample, rulings_path=COUNCIL)
         f = mod["extra"]["formula"]
         self.assertEqual(f["source"], "ruling")
         self.assertEqual(f["used"], ["dsm_mean", "ampd_mean", "icd11_severity", "bollas_mean", "feeds_mean"])
         self.assertAlmostEqual(mod["observation"]["confidence"], 0.8)
-        c = comps(rulings_path=COUNCIL)
+        c = comps(snapshot=sample, rulings_path=COUNCIL)
         exp = (0.3 * c["dsm_mean"] + 0.2 * c["ampd_mean"] + 0.1 * c["icd11_severity"] + 0.1 * c["bollas_mean"]
                + 0.1 * c["feeds_mean"]) / 0.8
         self.assertAlmostEqual(mod["values"]["borderline.coordinate"], exp, places=3)

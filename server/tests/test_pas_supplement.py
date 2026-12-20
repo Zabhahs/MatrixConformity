@@ -29,7 +29,9 @@ class PasSupplement(unittest.TestCase):
         st, ex = self.call("GET", "/api/me/export")
         self.assertEqual(st, 200, ex)
         self.assertEqual(validate(ex["profile"]), [])
-        return ex["profile"]["modules"]["pas"]
+        # a new take stores no reading (group 5b): the profile as shown is the stored values and the export's readings block
+        block = ex["profile"]["modules"]["pas"]
+        return dict(block, values=dict(block["values"], **{k: r["value"] for k, r in ex["readings"].items() if r["home"] == "pas"}))
 
     def test_after_pasq_the_supplements_add_keys_and_keep_the_take(self):
         self.run_session(["pasq", "pasqb"])

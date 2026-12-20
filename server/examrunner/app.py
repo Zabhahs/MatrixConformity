@@ -17,6 +17,7 @@ import mclog
 import writeup
 from anima_animus.routing import ENUMS
 from consistency import readings as creadings
+from descent import passage
 from uprofile.ingest import IngestError
 
 from . import birthtime
@@ -73,7 +74,8 @@ class App:
         self.oidc = OIDC(self.cfg.providers, self.db, http)
         self.store = ProfileStore(self.cfg.profile_db_path)
         self.pipeline = Pipeline(self.store, self.cfg)
-        self.runner = Runner(self.db, self.pipeline.decisions, self._profile_values, self._session_record)
+        self._reads = None
+        self.runner = Runner(self.db, self.pipeline.decisions, self._exam_profile_values, self._session_record)
         if geo is None or tz is None:
             g, t = geo_mod.make(self.cfg, http)
             geo, tz = geo or g, tz or t
@@ -627,6 +629,35 @@ class App:
         out = {}
         for b in (snap or {}).get("modules", {}).values():
             out.update(b.get("values") or {})
+        return out
+
+    def _exam_reads(self):
+        """The profile keys the exam items read to word or skip an item (`fills.by`, `profile_fill.key`,
+        `prefill.profile_key`), read from the definitions once."""
+        if self._reads is None:
+            from exams import load_all
+            keys = set()
+            for exam in load_all().values():
+                for it in exam.get("items") or []:
+                    for field, name in (("fills", "by"), ("profile_fill", "key"), ("prefill", "profile_key")):
+                        if (it.get(field) or {}).get(name):
+                            keys.add(it[field][name])
+            self._reads = keys
+        return self._reads
+
+    def _exam_profile_values(self, account_id):
+        """The profile values the exam runner reads: the stored values, and, for a key an exam item reads that its home
+        sphere works out when its vessel is opened (the registry holds it `passage`: the primitive pole a PASQB or a
+        pasqbs item is worded from), the opened value. Only the homes of those keys are opened."""
+        out = self._profile_values(account_id)
+        reg = passage.registry_passages()
+        worked = {k for k in self._exam_reads() if reg["held"].get(k) == "passage"}
+        homes = {r["home"] for r in reg["passages"] if r["key"] in worked}
+        a = self.db.one("SELECT subject_uid FROM account WHERE id = ?", (account_id,)) if homes else None
+        snap = a and self.store.snapshot(a["subject_uid"], None, strict=False)
+        if snap:
+            for b in passage.open_snapshot(snap, None, homes)["modules"].values():
+                out.update({k: v for k, v in b["values"].items() if k in worked})
         return out
 
     def profile(self, req):

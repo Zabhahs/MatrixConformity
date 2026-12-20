@@ -11,6 +11,9 @@ makes it. Nothing here names a station or a channel.
     open_take(module, take, block, as_of)  -> the take's values, opened
     open_snapshot(snapshot, as_of, modules) -> {"modules": {m: {observation, values, key_meta, history, extra}}}
     resolve_pointer(view, pointer)          -> the first stored answer at the end of a pointer chain
+    reaching(module)                        -> the modules that reach the sphere `module` sits on (Tiferet's intake, M2)
+    dated_readings(module, take, ...)       -> {key: (value, when)} of a module that replays its takes (PAS): what the gather
+                                               sets against the key observations the store still holds
 
 `descent.gather.as_of_view` opens every take it keeps through open_take. A take stored before the change holds
 its readings; they are read as stored and only what the take lacks is filled (section 6).
@@ -27,6 +30,8 @@ What a home module's readings.py may declare besides HOME, VERSION, READINGS and
     LEGACY_FILL         False: a take that records readings_version is not read forward by descent/legacy.py (PAS: some of
                         its readings are stored with the take, the rest worked out, and a signal made from the stored
                         ones alone would leave out the others)
+    work_out_dated(essence, as_of) -> {key: (value, when)}
+                        PAS: the replay's readings, each with the time of what gave it (dated_readings; the gather)
     SIDE_BLOCK_COPIES, shown_block(essence), session_exact(before, after, entries, takes)
                         PAS, which replays its takes: the side-block fields that repeat a value the take holds
                         (drop_side_copies); the profile block the scorer is handed when the takes store no reading
@@ -398,22 +403,39 @@ def open_take(module, take, block=None, as_of=None, *, view=None, earlier=None, 
     return vals
 
 
+def dated_readings(module, take, block=None, as_of=None, view=None, earlier=None):
+    """{key: (value, when)}: the readings a module that replays its takes (EARLIER_TAKES: PAS) works out for a take, each with
+    the time of what gave it (the module's `work_out_dated`). A new take of such a module stores no reading, so the gather
+    cannot tell from the take's values that a take, or a key observation a take would have given, is later than a key
+    observation the store still holds (a session that gave the supplements alone stores some): it asks here, and the later
+    stands, as it did when the take stored its readings (descent.gather, `_key_values`). {} for a take that records no
+    readings_version (it holds its readings and is read as stored) and for a module that does not declare it.
+    take: {"observation", "values", "extra", "answers"}; earlier: the earlier takes, oldest first."""
+    rm = readings_module(module)
+    obs = take.get("observation") or {}
+    if rm is None or not getattr(rm, "work_out_dated", None) or obs.get(VERSION_FIELD) is None:
+        return {}
+    if str(obs[VERSION_FIELD]) != str(rm.VERSION):
+        return {}
+    block = block or {}
+    history = [essence_of(module, t, block, as_of, view=view) for t in earlier or []]
+    return rm.work_out_dated(essence_of(module, take, block, as_of, None, view, history), as_of) or {}
+
+
 def stored_part(module, take, view=None):
     """The values a new take of `module` stores, once its group is done (Build plan, "The groups, in order"; the
     module is in DROP_REMOVED): the take's values without each key of the module the registry holds `removed`, and
     without each `passage` key the home module's function works out, equal, from the take's own essence (its
-    answers and the values that stay). A passage key its passages row marks `not_made` or `kept_stored`, or one the
-    essence does not give back equal, stays stored: it is then the one source of that value (a `kept_stored` reading
-    is also worked out, equal, and disagreements lists it if it is not). A module whose group is not done keeps
+    answers and the values that stay). A passage key its passages row marks `not_made`, or one the
+    essence does not give back equal, stays stored: it is then the one source of that value. A module whose group is not done keeps
     every value. take: {"observation", "values", "extra", "answers"}. -> a new dict."""
     vals = dict(take.get("values") or {})
     if module not in DROP_REMOVED:
         return vals
     reg = registry_passages()
     held = reg["held"]
-    # rows marked not_made (the function does not make the reading) or kept_stored (made, but a new take stores it
-    # as well, for the reason the row gives): the take keeps the value
-    unmade = {r["key"] for r in reg["passages"] if r.get("not_made") or r.get("kept_stored")}
+    # rows marked not_made (the function does not make the reading): the take keeps the value
+    unmade = {r["key"] for r in reg["passages"] if r.get("not_made")}
     own = lambda k: k.split(".", 1)[0] == module
     rest = {k: v for k, v in vals.items() if not (own(k) and held.get(k) in ("passage", "removed"))}
     ess = essence_of(module, take, values=rest, view=view)
@@ -445,12 +467,22 @@ def removed_key(module, key):
 def worked_out_key(module, key):
     """Whether a new take of a done group's module (DROP_REMOVED) leaves `key` out of its own values when the replay of
     the module gives it back for the whole session (`session_exact`): the registry holds it `passage`, and its row is not
-    marked `not_made` or `kept_stored`. A key of another module is never left out."""
+    marked `not_made`. A key of another module is never left out. (A row marked `kept_stored` is left out of a take too:
+    the mark says the reading is still stored as a key observation of a session with no take, `key_observation_kept`.)"""
     if module not in DROP_REMOVED or key.split(".", 1)[0] != module:
         return False
     reg = registry_passages()
     return reg["held"].get(key) == "passage" and not any(
-        r["key"] == key and (r.get("not_made") or r.get("kept_stored")) for r in reg["passages"])
+        r["key"] == key and r.get("not_made") for r in reg["passages"])
+
+
+def key_observation_kept(module, key):
+    """Whether a session of `module` with no take of it (its supplements given alone) still stores `key` as a key
+    observation: the registry's passages row is marked `kept_stored`. That key observation is what gives the profile its
+    block for the module, with the block's observation (the date and the scale fields the clarity reads), when no take
+    does; it is stored as the scorer made it, equal to the reading the function gives back."""
+    return module in DROP_REMOVED and any(
+        r["key"] == key and r.get("home") == module and r.get("kept_stored") for r in registry_passages()["passages"])
 
 
 def drop_side_copies(module, entry):
@@ -545,8 +577,9 @@ def as_scored(snapshot, modules):
     of each of `modules` whose group is done (DROP_REMOVED) and that was stored without its readings (it records
     readings_version) gets back the readings its scorer made, worked out for the take's own date (open_take with no
     as-of date: Jyotish's running periods for the engine's own as-of, as the take stored them). A take stored with
-    its readings, and every other module, stay as stored. For the Borderline coordinate at a finish, whose feeds
-    read the raw snapshot until Tiferet takes in an opened document (essence.md section 2.2, M2; Build plan group 6).
+    its readings, and every other module, stay as stored. The Borderline coordinate's feeds read it at
+    a finish until Tiferet took in an opened document (essence.md section 2.2, M2, built after group 6: the pipeline now hands
+    the scorer `open_snapshot`); kept for a reader of a raw snapshot that wants the take's own date.
     -> a new snapshot; the one given is not changed."""
     out = copy.deepcopy(snapshot) if snapshot else snapshot
     for m in modules or ():
@@ -625,6 +658,24 @@ def session_exact(module, snapshot, entries, sets, report=None):
     return not differ
 
 
+def reaching(module):
+    """The modules that reach the sphere `module` sits on, with `module` itself: every module whose readings leave by a channel
+    that ends at that sphere (the registry's passages rows: the passage's `to`), the sphere's own module among them. Sphere,
+    channels and the sefirot are read from modules/structure/tree.json through the registry, never written here: Tiferet's intake
+    at a finish (essence.md section 2.2, M2) is handed these modules and no other (Chokhmah, Binah, Chesed, Gevurah and Tiferet:
+    SOI-R and Anima / Animus lie below Tiferet, and Da'at sits on a channel, not at a sphere). A module that is on no sphere of the
+    tree is alone. -> a set of namespaces."""
+    registry = _uregistry()
+    tree = registry.load_tree()
+    station = ((tree.get("ruling") or {}).get("namespace_stations") or {}).get(module)
+    spheres = {x["id"] for x in tree.get("sefirot") or []}
+    out = {module}
+    for row in registry.passages():
+        if station is not None and (row.get("passage") or {}).get("to") == station and row.get("station") in spheres:
+            out.add(row["home"])
+    return out
+
+
 def open_snapshot(snapshot, as_of=None, modules=None):
     """A snapshot-shaped document with every take opened, {"modules": {m: {"observation", "values", "key_meta",
     "history", "extra"}}}, for the readers that take a snapshot (the coordinate at a finish, M2; the query
@@ -669,5 +720,5 @@ def readings_block(gather, snapshot=None):
     return out
 
 
-__all__ = ["Essence", "readings_block", "open_take", "open_snapshot", "resolve_pointer", "essence_of", "work_out", "take_answers",
-           "readings_module", "stored_part", "disagreements", "as_scored", "shown_block", "session_exact", "worked_out_key", "removed_key", "drop_side_copies", "DROP_REMOVED", "VERSION_FIELD"]
+__all__ = ["Essence", "readings_block", "open_take", "open_snapshot", "reaching", "resolve_pointer", "essence_of", "work_out", "take_answers",
+           "readings_module", "stored_part", "dated_readings", "disagreements", "as_scored", "shown_block", "session_exact", "worked_out_key", "key_observation_kept", "removed_key", "drop_side_copies", "DROP_REMOVED", "VERSION_FIELD"]

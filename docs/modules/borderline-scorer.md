@@ -49,8 +49,12 @@
 > and none of the 44 readings
 > `modules/borderline/readings.py` works out again from the answers when the profile is opened (`dsm.*`, `features.*`, the nine
 > Bollas subscales, the self-harm flag). An older take keeps what it stored and is read as before; its removed keys are not
-> shown. A take whose carried-over group cannot be followed keeps the readings made from that group stored. Borderline's
-> feeds are read as before (`passage.as_scored`, so a feed module that no longer stores a reading gives it as its scorer made it).
+> shown. A take whose carried-over group cannot be followed keeps the readings made from that group stored. Since
+> 2026-12-20 (M2, X24 of docs/OPEN-ITEMS.md) the feeds are read from the profile opened at the finish date for the spheres that reach
+> Tiferet (`passage.open_snapshot` over `passage.reaching("borderline")`), so a feed module that no longer stores a reading gives it
+> as its function makes it; a signal whose feeds are all on is its home key in that document, and `feeds.computed()` works a signal
+> out from the feed values only when one of its feeds is fixed or off. A profile file given to the stand-alone command is read as
+> it is: it must already hold the home keys (open it first).
 > `extra` is unchanged (it holds provenance; `keys_outside_schema` is empty, because the schema admits every key).
 
 Code: `modules/borderline/`. Specification: `docs/modules/borderline.md` (the module) and

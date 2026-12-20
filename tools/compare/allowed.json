@@ -1,5 +1,5 @@
 {
-  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md). The entries marked group 3 were added with group 3 of the Build plan (2026-12-19); those that cite X19 were added to section 10's list the same day, on the precedents X14 and X17 and under X19 itself (docs/OPEN-ITEMS.md), decided by the owner's delegation on 2026-12-19. The entries marked group 4 were added with group 4 of the Build plan (2026-12-20) and cite X19. The entries marked dedupe 1 were added with the first step of the second copies' removal (2026-12-20); they cite X21 (decided by delegation on 2026-12-20 under statement 28 of docs/VISION.md; Q6 is answered by it) and name each key or path. The entries marked group 5 were added with group 5 of the Build plan (2026-12-20); those that cite X19 or X21 were decided by delegation (docs/OPEN-ITEMS.md) and name each key or path. The entries marked group 6 were added with group 6 of the Build plan (2026-12-20); those that cite X19 or X22 were decided by delegation (docs/OPEN-ITEMS.md) and name each key or path.",
+  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md). The entries marked group 3 were added with group 3 of the Build plan (2026-12-19); those that cite X19 were added to section 10's list the same day, on the precedents X14 and X17 and under X19 itself (docs/OPEN-ITEMS.md), decided by the owner's delegation on 2026-12-19. The entries marked group 4 were added with group 4 of the Build plan (2026-12-20) and cite X19. The entries marked dedupe 1 were added with the first step of the second copies' removal (2026-12-20); they cite X21 (decided by delegation on 2026-12-20 under statement 28 of docs/VISION.md; Q6 is answered by it) and name each key or path. The entries marked group 5 were added with group 5 of the Build plan (2026-12-20); those that cite X19 or X21 were decided by delegation (docs/OPEN-ITEMS.md) and name each key or path. The entries marked group 6 were added with group 6 of the Build plan (2026-12-20); those that cite X19 or X22 were decided by delegation (docs/OPEN-ITEMS.md) and name each key or path. The entries marked group 5b were added with group 5b of the Build plan (2026-12-20); they cite X22 (ii) or X19, decided by delegation (docs/OPEN-ITEMS.md), and name each key or path. The two group 5b entries that set aside a whole object (the export's key_meta and superseded_values) name it under `whole`: the object may go as one only when every leaf it held is named by a removal entry of the output, so a key not named stays a difference (reviewed 2026-12-20). No entry is marked M2: the one difference section 10 lists for it (the jyotish.dasha feed record in a Borderline side block, C25) cannot show, because a Borderline take stores only the feed switches (X24 of docs/OPEN-ITEMS.md).",
   "allowed": [
     {
       "name": "snapshot ids",
@@ -1603,6 +1603,314 @@
         "body/profile*/modules/borderline/history/*/values/borderline.features.24",
         "body/profile*/modules/borderline/history/*/values/borderline.flags.self_harm_positive"
       ]
+    },
+    {
+      "name": "group 5b, X22: the key metadata of the 19 PAS readings leaves the gather's provenance",
+      "group": "group 5b, PAS (pas): X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20 (statement 20: each sphere stores only its answers). A new PAS take no longer stores the 19 readings it kept for the key observations that could cover them; every value shown on screen and every reading in the readings block stays equal. X22 (ii) lets this step set aside the gather's provenance record of a worked-out reading (provenance/pas/key_meta/<key>), each key named.",
+      "kind": "removed",
+      "outputs": "*gather",
+      "paths": [
+        "provenance/pas/key_meta/pas.ei.primitive",
+        "provenance/pas/key_meta/pas.ei.compensation",
+        "provenance/pas/key_meta/pas.ei.modification",
+        "provenance/pas/key_meta/pas.rf.primitive",
+        "provenance/pas/key_meta/pas.rf.compensation",
+        "provenance/pas/key_meta/pas.rf.modification",
+        "provenance/pas/key_meta/pas.au.primitive",
+        "provenance/pas/key_meta/pas.au.compensation",
+        "provenance/pas/key_meta/pas.au.modification",
+        "provenance/pas/key_meta/pas.formula",
+        "provenance/pas/key_meta/pas.ei.compensation_state",
+        "provenance/pas/key_meta/pas.rf.compensation_state",
+        "provenance/pas/key_meta/pas.au.compensation_state",
+        "provenance/pas/key_meta/pas.contact_stability",
+        "provenance/pas/key_meta/pas.contact_instability",
+        "provenance/pas/key_meta/pas.repression",
+        "provenance/pas/key_meta/pas.episodic",
+        "provenance/pas/key_meta/pas.regression",
+        "provenance/pas/key_meta/pas.stress"
+      ]
+    },
+    {
+      "name": "group 5b, X22: a supplements-only session's key observation of a kept PAS reading has an earlier count of retakes in the gather's provenance",
+      "group": "group 5b, PAS (pas): X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20 (statement 20: each sphere stores only its answers). A new PAS take no longer stores the 19 readings it kept for the key observations that could cover them; every value shown on screen and every reading in the readings block stays equal. A key observation's retake count is the number of earlier key observations of the same key; the key observations a PAS take would have given are no longer stored, so a later key observation of the same key counts one fewer (X22 (ii): key metadata of a worked-out reading, in the gather's provenance). Each key is named; the change is exactly 1 to 0.",
+      "kind": "changed",
+      "outputs": "*gather",
+      "old": 1,
+      "new": 0,
+      "paths": [
+        "provenance/pas/key_meta/pas.ei.modification/retake_count",
+        "provenance/pas/key_meta/pas.rf.modification/retake_count",
+        "provenance/pas/key_meta/pas.au.modification/retake_count",
+        "provenance/pas/key_meta/pas.ei.compensation_state/retake_count",
+        "provenance/pas/key_meta/pas.rf.compensation_state/retake_count",
+        "provenance/pas/key_meta/pas.au.compensation_state/retake_count",
+        "provenance/pas/key_meta/pas.contact_stability/retake_count",
+        "provenance/pas/key_meta/pas.contact_instability/retake_count",
+        "provenance/pas/key_meta/pas.repression/retake_count",
+        "provenance/pas/key_meta/pas.regression/retake_count",
+        "provenance/pas/key_meta/pas.stress/retake_count"
+      ]
+    },
+    {
+      "name": "group 5b, X22: the key metadata of the 19 PAS readings leaves the export",
+      "group": "group 5b, PAS (pas): X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20 (statement 20: each sphere stores only its answers). A new PAS take no longer stores the 19 readings it kept for the key observations that could cover them; every value shown on screen and every reading in the readings block stays equal. X22 (ii) lets this step set aside the export's key metadata of a worked-out reading, each key named (the whole key_meta object leaves when no key observation remains).",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/pas/key_meta/pas.ei.primitive",
+        "body/profile*/modules/pas/key_meta/pas.ei.compensation",
+        "body/profile*/modules/pas/key_meta/pas.ei.modification",
+        "body/profile*/modules/pas/key_meta/pas.rf.primitive",
+        "body/profile*/modules/pas/key_meta/pas.rf.compensation",
+        "body/profile*/modules/pas/key_meta/pas.rf.modification",
+        "body/profile*/modules/pas/key_meta/pas.au.primitive",
+        "body/profile*/modules/pas/key_meta/pas.au.compensation",
+        "body/profile*/modules/pas/key_meta/pas.au.modification",
+        "body/profile*/modules/pas/key_meta/pas.formula",
+        "body/profile*/modules/pas/key_meta/pas.ei.compensation_state",
+        "body/profile*/modules/pas/key_meta/pas.rf.compensation_state",
+        "body/profile*/modules/pas/key_meta/pas.au.compensation_state",
+        "body/profile*/modules/pas/key_meta/pas.contact_stability",
+        "body/profile*/modules/pas/key_meta/pas.contact_instability",
+        "body/profile*/modules/pas/key_meta/pas.repression",
+        "body/profile*/modules/pas/key_meta/pas.episodic",
+        "body/profile*/modules/pas/key_meta/pas.regression",
+        "body/profile*/modules/pas/key_meta/pas.stress"
+      ],
+      "whole": [
+        "body/profile*/modules/pas/key_meta"
+      ]
+    },
+    {
+      "name": "group 5b, X22: a supplements-only session's key observation of a kept PAS reading has an earlier count of retakes in the export",
+      "group": "group 5b, PAS (pas): X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20 (statement 20: each sphere stores only its answers). A new PAS take no longer stores the 19 readings it kept for the key observations that could cover them; every value shown on screen and every reading in the readings block stays equal. The same change as in the gather: a later key observation of the same key counts one fewer earlier key observation (exactly 1 to 0). Each key is named.",
+      "kind": "changed",
+      "outputs": "*/export",
+      "old": 1,
+      "new": 0,
+      "paths": [
+        "body/profile*/modules/pas/key_meta/pas.ei.modification/retake_count",
+        "body/profile*/modules/pas/key_meta/pas.rf.modification/retake_count",
+        "body/profile*/modules/pas/key_meta/pas.au.modification/retake_count",
+        "body/profile*/modules/pas/key_meta/pas.ei.compensation_state/retake_count",
+        "body/profile*/modules/pas/key_meta/pas.rf.compensation_state/retake_count",
+        "body/profile*/modules/pas/key_meta/pas.au.compensation_state/retake_count",
+        "body/profile*/modules/pas/key_meta/pas.contact_stability/retake_count",
+        "body/profile*/modules/pas/key_meta/pas.contact_instability/retake_count",
+        "body/profile*/modules/pas/key_meta/pas.repression/retake_count",
+        "body/profile*/modules/pas/key_meta/pas.regression/retake_count",
+        "body/profile*/modules/pas/key_meta/pas.stress/retake_count"
+      ]
+    },
+    {
+      "name": "group 5b, X22: the 19 PAS readings leave the export's superseded values",
+      "group": "group 5b, PAS (pas): X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20 (statement 20: each sphere stores only its answers). A new PAS take no longer stores the 19 readings it kept for the key observations that could cover them; every value shown on screen and every reading in the readings block stays equal. X22 (ii) lets this step set aside the export's superseded values of a worked-out reading, each key named (the whole record leaves when nothing remains).",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/pas/observation/superseded_values/pas.ei.primitive",
+        "body/profile*/modules/pas/observation/superseded_values/pas.ei.compensation",
+        "body/profile*/modules/pas/observation/superseded_values/pas.ei.modification",
+        "body/profile*/modules/pas/observation/superseded_values/pas.rf.primitive",
+        "body/profile*/modules/pas/observation/superseded_values/pas.rf.compensation",
+        "body/profile*/modules/pas/observation/superseded_values/pas.rf.modification",
+        "body/profile*/modules/pas/observation/superseded_values/pas.au.primitive",
+        "body/profile*/modules/pas/observation/superseded_values/pas.au.compensation",
+        "body/profile*/modules/pas/observation/superseded_values/pas.au.modification",
+        "body/profile*/modules/pas/observation/superseded_values/pas.formula",
+        "body/profile*/modules/pas/observation/superseded_values/pas.ei.compensation_state",
+        "body/profile*/modules/pas/observation/superseded_values/pas.rf.compensation_state",
+        "body/profile*/modules/pas/observation/superseded_values/pas.au.compensation_state",
+        "body/profile*/modules/pas/observation/superseded_values/pas.contact_stability",
+        "body/profile*/modules/pas/observation/superseded_values/pas.contact_instability",
+        "body/profile*/modules/pas/observation/superseded_values/pas.repression",
+        "body/profile*/modules/pas/observation/superseded_values/pas.episodic",
+        "body/profile*/modules/pas/observation/superseded_values/pas.regression",
+        "body/profile*/modules/pas/observation/superseded_values/pas.stress"
+      ],
+      "whole": [
+        "body/profile*/modules/pas/observation/superseded_values"
+      ]
+    },
+    {
+      "name": "group 5b, X19: an earlier PAS take's 19 readings leave its values in the export",
+      "group": "group 5b, PAS (pas): X19 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-19 (precedents X14 and X17), in line with statement 20, item 2: a take's worked-out readings may leave the export's stored values where they belonged to an earlier take; the readings block lists the current gather's readings only (section 9), and they are worked out again, equal, when the export is read back (check 5). Each key is named. A new PAS take stores none of them since X22 (ii). Undo (X19): the owner's words 'readings stay in the export'",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/pas/history/*/values/pas.ei.primitive",
+        "body/profile*/modules/pas/history/*/values/pas.ei.compensation",
+        "body/profile*/modules/pas/history/*/values/pas.ei.modification",
+        "body/profile*/modules/pas/history/*/values/pas.rf.primitive",
+        "body/profile*/modules/pas/history/*/values/pas.rf.compensation",
+        "body/profile*/modules/pas/history/*/values/pas.rf.modification",
+        "body/profile*/modules/pas/history/*/values/pas.au.primitive",
+        "body/profile*/modules/pas/history/*/values/pas.au.compensation",
+        "body/profile*/modules/pas/history/*/values/pas.au.modification",
+        "body/profile*/modules/pas/history/*/values/pas.formula",
+        "body/profile*/modules/pas/history/*/values/pas.ei.compensation_state",
+        "body/profile*/modules/pas/history/*/values/pas.rf.compensation_state",
+        "body/profile*/modules/pas/history/*/values/pas.au.compensation_state",
+        "body/profile*/modules/pas/history/*/values/pas.contact_stability",
+        "body/profile*/modules/pas/history/*/values/pas.contact_instability",
+        "body/profile*/modules/pas/history/*/values/pas.repression",
+        "body/profile*/modules/pas/history/*/values/pas.episodic",
+        "body/profile*/modules/pas/history/*/values/pas.regression",
+        "body/profile*/modules/pas/history/*/values/pas.stress"
+      ]
+    },
+    {
+      "name": "group 5b: PAS reading pas.ei.primitive moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.ei.primitive",
+      "to": "body/readings/pas.ei.primitive/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.ei.compensation moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.ei.compensation",
+      "to": "body/readings/pas.ei.compensation/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.ei.modification moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.ei.modification",
+      "to": "body/readings/pas.ei.modification/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.rf.primitive moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.rf.primitive",
+      "to": "body/readings/pas.rf.primitive/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.rf.compensation moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.rf.compensation",
+      "to": "body/readings/pas.rf.compensation/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.rf.modification moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.rf.modification",
+      "to": "body/readings/pas.rf.modification/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.au.primitive moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.au.primitive",
+      "to": "body/readings/pas.au.primitive/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.au.compensation moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.au.compensation",
+      "to": "body/readings/pas.au.compensation/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.au.modification moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.au.modification",
+      "to": "body/readings/pas.au.modification/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.formula moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.formula",
+      "to": "body/readings/pas.formula/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.ei.compensation_state moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.ei.compensation_state",
+      "to": "body/readings/pas.ei.compensation_state/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.rf.compensation_state moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.rf.compensation_state",
+      "to": "body/readings/pas.rf.compensation_state/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.au.compensation_state moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.au.compensation_state",
+      "to": "body/readings/pas.au.compensation_state/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.contact_stability moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.contact_stability",
+      "to": "body/readings/pas.contact_stability/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.contact_instability moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.contact_instability",
+      "to": "body/readings/pas.contact_instability/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.repression moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.repression",
+      "to": "body/readings/pas.repression/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.episodic moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.episodic",
+      "to": "body/readings/pas.episodic/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.regression moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.regression",
+      "to": "body/readings/pas.regression/value"
+    },
+    {
+      "name": "group 5b: PAS reading pas.stress moves from the take's values to the export's readings block",
+      "group": "group 5b, PAS (pas): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. A new take no longer stores this reading (X22 (ii) of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20): the key observation a PASQ part or a supplement would have given, and the take's own value, are worked out when the take is opened, and the readings block lists it as worked out",
+      "kind": "moved",
+      "outputs": "*/export",
+      "from": "body/profile*/modules/pas/values/pas.stress",
+      "to": "body/readings/pas.stress/value"
     }
   ]
 }

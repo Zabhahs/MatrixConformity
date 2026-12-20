@@ -6,6 +6,7 @@ The population test builds at least 30 generated people through the app (tests/p
 and to the query command for every subject and every key, then rebuilds twice and drops and rebuilds.
 Run from server/: python -m unittest tests.test_readings_table
 UPROFILE_TEST_PG_ALL=1 (with UPROFILE_TEST_PG) runs every case on PostgreSQL."""
+import copy
 import json
 import os
 import re
@@ -231,13 +232,15 @@ class Explanation(TP.AppCase):
 
 
 class PasKinds(TP.SequenceCase):
-    """PAS is a finished group (descent.passage.DROP_REMOVED) and 19 of its readings are `kept_stored` (the registry's passages
-    rows: held 'passage', still stored on a new take). People with every kind of PAS take, driven through the app: PASQ, PASQB,
-    Wechsler, supplements only, an old take followed by a new session, and a session the replay does not reproduce. v_now must
-    equal the opened view: the removed PAS keys are absent, the two Wechsler readings appear as worked out, and each of the 19
-    kept readings appears once, with the value the opened view shows (docs/modules/profile.md 3.10)."""
+    """PAS is a finished group (descent.passage.DROP_REMOVED) and a new take stores none of its 21 readings (group 5b, X22 (ii));
+    the 12 the registry marks `kept_stored` are stored as key observations by a session that gives the supplements and no PAS
+    take. People with every kind of PAS take, driven through the app: PASQ, PASQB, Wechsler, supplements only, an old take
+    followed by a new session, and a session the replay does not reproduce. v_now must equal the opened view: the removed PAS
+    keys are absent, and each of the 21 readings appears once as worked out, with the value the opened view shows
+    (docs/modules/profile.md 3.10)."""
 
-    KINDS = ("pasq", "pasqb", "wechsler", "supplements", "old_then_new", "not_reproduced", "everything")
+    KINDS = ("pasq", "pasqb", "wechsler", "supplements", "folded", "supplements_then_take", "old_then_new", "not_reproduced",
+             "everything")
 
     def setUp(self):
         super().setUp()
@@ -262,6 +265,11 @@ class PasKinds(TP.SequenceCase):
         self.session(["pas_wechsler"], day=2)
         self.person("supplements")
         self.session(["borderline_pas"], day=2, skip=supplements)
+        self.person("folded")  # the supplements given in the session of a PAS take: folded into the take, no key observation stored
+        self.session(["pasq", "pasqb", "borderline_pas"], day=2)
+        self.person("supplements_then_take")  # key observations stored by the supplements alone, then a Wechsler take that covers them
+        self.session(["borderline_pas"], day=2, skip=supplements)
+        self.session(["pas_wechsler"], day=4)
         self.person("old_then_new")  # an old take (stored as before step 0b: no answers), then new sessions
         with mock.patch.object(TP.passage, "DROP_REMOVED", passage_without_pas()):  # PAS not yet a finished group: it stores all
             self.session(["pasq", "pas_wechsler"], day=2)
@@ -294,12 +302,13 @@ class PasKinds(TP.SequenceCase):
         c = self.conn()
         from uprofile import registry as R
         held = R.held()
+        every = sorted(r["key"] for r in R.passages() if r.get("home") == "pas")
         kept = sorted(r["key"] for r in R.passages() if r.get("kept_stored"))
         removed = sorted(k for k, h in held.items() if h == "removed" and k.startswith("pas."))
-        self.assertEqual(len(kept), 19)
+        self.assertEqual((len(every), len(kept)), (21, 12))
         self.assertTrue(removed)
         subjects = sorted(self.people.values())
-        keys = equality.population_keys(c, 12) + ["pas.digit_symbol", "pas.normal_level"] + kept
+        keys = equality.population_keys(c, 12) + every
         self.assertEqual(equality.problems(c, subjects, AS_OF, keys), {})
         marks = ",".join("'%s'" % k for k in removed)
         self.assertEqual(c.execute("SELECT count(*) FROM v_now WHERE axis IN (%s)" % marks).fetchone()[0], 0)
@@ -310,37 +319,43 @@ class PasKinds(TP.SequenceCase):
         # stored on no take
         for k in ("pas.digit_symbol", "pas.normal_level"):
             rows = c.execute("SELECT subject, held FROM v_now WHERE axis = ?", (k,)).fetchall()
-            self.assertEqual(sorted(r[0] for r in rows), sorted(self.people[n] for n in ("wechsler", "not_reproduced")), k)
+            self.assertEqual(sorted(r[0] for r in rows),
+                             sorted(self.people[n] for n in ("wechsler", "supplements_then_take", "not_reproduced")), k)
             self.assertEqual({r[1] for r in rows}, {"worked out"}, k)
-            every = c.execute("SELECT subject, is_current, held FROM v_reading WHERE axis = ?", (k,)).fetchall()
-            self.assertEqual(sorted({r[0] for r in every}),
-                             sorted(self.people[n] for n in ("wechsler", "old_then_new", "not_reproduced", "everything")), k)
-            self.assertEqual({(r[0], r[1]) for r in every if r[1] == 0}, {(self.people[n], 0) for n in ("old_then_new", "everything")}, k)
-            self.assertEqual({r[2] for r in every}, {"worked out"}, k)
-        # each of the 19 kept readings: once for each subject that shows it, as the opened view shows it, labelled 'worked out'
+            every_row = c.execute("SELECT subject, is_current, held FROM v_reading WHERE axis = ?", (k,)).fetchall()
+            self.assertEqual(sorted({r[0] for r in every_row}),
+                             sorted(self.people[n] for n in ("wechsler", "supplements_then_take", "old_then_new", "not_reproduced",
+                                                             "everything")), k)
+            self.assertEqual({(r[0], r[1]) for r in every_row if r[1] == 0}, {(self.people[n], 0) for n in ("old_then_new", "everything")}, k)
+            self.assertEqual({r[2] for r in every_row}, {"worked out"}, k)
+        # each of the other 19 readings: once for each subject that shows it, as the opened view shows it, labelled 'worked out'
         opened = equality.opened_cells(c, subjects, AS_OF)
         seen = set()
-        for k in kept:
+        for k in every:
             rows = c.execute("SELECT subject, held FROM v_now WHERE axis = ?", (k,)).fetchall()
             self.assertEqual(len({r[0] for r in rows}), len(rows), k)
             self.assertEqual({r[1] for r in rows}, {"worked out"} if rows else set(), k)
             self.assertEqual(sorted(r[0] for r in rows), sorted(s for s in subjects if (s, k) in opened), k)
             if rows:
                 seen.add(k)
-        self.assertGreaterEqual(len(seen), 15, sorted(set(kept) - seen))
-        # the takes still store them (kept_stored): a stored cell exists for a kept reading although v_now shows it once
-        stored = {r[0] for r in c.execute(
-            "SELECT DISTINCT a.key FROM value v JOIN axis a ON a.id = v.axis_id WHERE a.key IN (%s)" % ",".join("'%s'" % k for k in kept))}
-        self.assertTrue(stored, "no kept reading is stored on any take")
-        # a take stored now holds no removed key (X22 (i)) and not the two Wechsler readings, except that a session the replay
-        # did not reproduce is stored with its readings as the scorer made them (so nothing is lost); the old take (made while PAS
-        # was not yet a finished group) holds all of them, and reads as before
+        self.assertGreaterEqual(len(seen), 17, sorted(set(every) - seen))
+        # what is stored: no new take stores one of the 21 (a session the replay did not reproduce is stored as the scorer made it,
+        # so nothing is lost; the old take, made while PAS was not yet a finished group, holds them all and reads as before).
+        # The 12 kept readings are also stored, as key observations, by the sessions that gave the supplements and no PAS take
         def holders(names):
             return {r[0] for r in c.execute(
                 "SELECT DISTINCT s.uid FROM value v JOIN axis a ON a.id = v.axis_id JOIN observation o ON o.id = v.observation_id "
                 "JOIN subject s ON s.id = o.subject_id WHERE a.key IN (%s)" % ",".join("'%s'" % k for k in names))}
-        self.assertEqual(holders(("pas.digit_symbol", "pas.normal_level")),
-                         {self.people["old_then_new"], self.people["not_reproduced"]})
+        held_by = lambda names, role: {r[0] for r in c.execute(
+            "SELECT DISTINCT s.uid FROM value v JOIN axis a ON a.id = v.axis_id JOIN observation o ON o.id = v.observation_id "
+            "JOIN subject s ON s.id = o.subject_id WHERE o.role = ? AND a.key IN (%s)" % ",".join("'%s'" % k for k in names), (role,))}
+        old_or_unreproduced = {self.people["old_then_new"], self.people["not_reproduced"]}
+        self.assertEqual(held_by(every, "take"), old_or_unreproduced)
+        self.assertEqual(holders(("pas.digit_symbol", "pas.normal_level")), old_or_unreproduced)
+        self.assertEqual(held_by(kept, "key") - old_or_unreproduced,
+                         {self.people[n] for n in ("supplements", "supplements_then_take", "old_then_new", "everything")}
+                         - old_or_unreproduced)
+        self.assertEqual(held_by([k for k in every if k not in kept], "key"), old_or_unreproduced - {self.people["not_reproduced"]})
         self.assertEqual(holders(removed), {self.people["old_then_new"]})
         self.seen_kept = seen
 
@@ -370,6 +385,40 @@ class PasKinds(TP.SequenceCase):
         self.assertEqual(readings.subjects_to_rebuild(c2, stale_only=True), [])
         self.assertEqual(c2.execute("SELECT count(*) FROM v_now WHERE axis IN (%s)" % marks).fetchone()[0], 0)
         self.assertEqual(equality.problems(c2, subjects, AS_OF, ["pas.digit_symbol", "pas.normal_level"]), {})
+
+
+    def test_a_store_built_before_group_5b_is_brought_in_line_by_rebuild_stale(self):
+        """Takes stored as group 5 stored them (the 19 readings kept on the take, as key observations where a part gave key
+        metadata), their readings built under the registry that marked those 19 rows kept_stored. The registry change marks every
+        subject stale, `rebuild-readings --stale` makes the rows again, and v_now equals the opened view for every reading, with
+        the earlier takes' stored cells left as they were (nothing stored is rewritten)."""
+        from uprofile import registry as R
+        old = copy.deepcopy(R.load_data())
+        group5 = {"pas.digit_symbol", "pas.normal_level"}
+        for r in old["passages"]:
+            if r.get("home") == "pas" and r["key"] not in group5:
+                r["kept_stored"] = "a PASQ part or a supplement stores this reading as a key observation (group 5, until group 5b)"
+        stores_as_group_5 = lambda module, key: module == "pas" and key in group5   # worked_out_key as it was: the other 19 stay stored
+        with mock.patch.object(TP.passage, "worked_out_key", stores_as_group_5):
+            self.build()
+            c = self.conn()
+            subjects = sorted(self.people.values())
+            R.sync(c, data=old)                   # the registry as group 5 synced it
+            self.assertEqual(readings.rebuild(c, as_of=AS_OF)["failed"], {})
+            self.assertEqual(readings.subjects_to_rebuild(c, stale_only=True), [])
+            every = sorted(r["key"] for r in R.passages() if r.get("home") == "pas")
+            self.assertEqual(equality.problems(c, subjects, AS_OF, every), {})
+            stored = c.execute("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id WHERE a.key LIKE 'pas.%'").fetchone()[0]
+            self.assertGreater(c.execute("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id JOIN observation o "
+                                         "ON o.id = v.observation_id WHERE o.role = 'take' AND a.key = 'pas.ei.primitive'").fetchone()[0], 2)
+        c2 = self.conn()                          # opened by the code after group 5b: the registry digest has changed
+        R.sync(c2)
+        self.assertEqual(readings.subjects_to_rebuild(c2, stale_only=True), subjects)
+        out = readings.rebuild(c2, stale_only=True, as_of=AS_OF)
+        self.assertEqual((out["failed"], out["subjects"]), ({}, len(subjects)))
+        self.assertEqual(readings.subjects_to_rebuild(c2, stale_only=True), [])
+        self.assertEqual(equality.problems(c2, subjects, AS_OF, every), {})
+        self.assertEqual(c2.execute("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id WHERE a.key LIKE 'pas.%'").fetchone()[0], stored)
 
 
 class BorderlineKinds(TP.SequenceCase):

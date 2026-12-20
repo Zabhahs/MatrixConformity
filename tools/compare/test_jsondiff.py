@@ -41,6 +41,17 @@ class Rules(unittest.TestCase):
         lines, _ = J.compare_output(out({"keys": {"qcae.total": 1}}), out({"keys": {"qcae.total": 2}}), r)
         self.assertEqual(len(lines), 1)  # a changed value is not a removal
 
+    def test_removed_whole_only_when_every_leaf_is_named(self):
+        r = [{"name": "gone", "kind": "removed", "paths": ["m/meta/a", "m/meta/b"], "whole": ["m/meta"]}]
+        old = {"m": {"meta": {"a": 1, "b": 2}}}
+        self.assertEqual(J.compare_output(out(old), out({"m": {}}), r)[0], [])  # the whole object, all named
+        self.assertEqual(J.compare_output(out(old), out({"m": {"meta": {"b": 2}}}), r)[0], [])  # one named key
+        two = r + [{"name": "other", "kind": "removed", "paths": ["m/meta/c"]}]  # a leaf another removal names also counts
+        self.assertEqual(J.compare_output(out({"m": {"meta": {"a": 1, "c": 3}}}), out({"m": {}}), two)[0], [])
+        other = {"m": {"meta": {"a": 1, "c": 3}}}
+        self.assertEqual(len(J.compare_output(out(other), out({"m": {}}), r)[0]), 1)  # holds a key not named
+        self.assertEqual(len(J.compare_output(out(other), out({"m": {"meta": {"a": 1}}}), r)[0]), 1)
+
     def test_added(self):
         r = [{"name": "new", "kind": "added", "paths": ["readings"]}]
         self.assertEqual(J.compare_output(out({}), out({"readings": {"k": 1}}), r)[0], [])

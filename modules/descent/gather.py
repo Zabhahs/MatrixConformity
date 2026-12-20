@@ -235,6 +235,16 @@ def as_of_view(snapshot, as_of=None):
         else:
             earlier = []
         vals, key_meta = _key_values(takes, main, block, want, notes)
+        if key_meta and main["observation"]:
+            # a new take of a module that replays its takes (PAS) stores no reading, so a take, or a key observation it would
+            # have given, that is later than a key observation the store still holds is found in the replay, and stands over
+            # it, as its stored value did (a key observation wins a tie)
+            far = datetime.max.replace(tzinfo=timezone.utc)
+            for k, (v, when) in passage.dated_readings(mod, dict(main, values=vals), block, want, data, earlier).items():
+                m = key_meta.get(k)
+                if m is not None and when is not None and when > (_obs_time(m) or far):
+                    vals[k] = v
+                    del key_meta[k]
         # every take is opened through the passage (essence.md, Build plan): stored keys as stored, readings the
         # take lacks worked out by its home module's readings.py; the current Jyotish take re-dated last. Each
         # take is opened with its own side block: the block's for its latest take, a history entry's own for an

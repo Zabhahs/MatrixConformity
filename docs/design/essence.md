@@ -257,11 +257,13 @@ entries, kept as answer rows, not its counts. Of the journal's 15 stored counts,
 out, 16 removed, and the totals 103 stored, 174 worked out, 84 removed (the registry's counts). The table keeps
 the audit's figures.
 
-**And since group 5 (2026-12-20).** The pas row keeps its figures (21 worked out, 16 removed), but a new PAS take stores 19 of the 21
-worked-out readings all the same: their passages rows are marked `kept_stored` in the registry, with the reason (a later PASQ part
-or supplement stores the reading as a key observation, and the export's `key_meta` and `superseded_values` and the gather's
-provenance would differ from the old build's without the take's own value). Only `pas.digit_symbol` and `pas.normal_level`
-leave the take. The registry holds this, not a list in code. X22 of `docs/OPEN-ITEMS.md` (decided by delegation, 2026-12-20) decides that the 19 leave the take too, in a later step ("group 5b", built together with what group 6 learns about key observations: Borderline stores none, so group 6 taught it nothing about their records); until then they stay stored and marked, and every output is identical to the old build (see "Group 5, as built").
+**And since group 5 and group 5b (2026-12-20).** The pas row keeps its figures (21 worked out, 16 removed). Group 5 left 19 of the 21
+worked-out readings stored on a new take, marked `kept_stored` in the registry. Group 5b (X22 (ii) of `docs/OPEN-ITEMS.md`, decided
+by delegation, 2026-12-20) takes them out: a new PAS take stores none of the 21, and none of the key observations a PASQ part or a
+supplement folded into the take would have given. One thing stays stored: a session that gives the supplements and no PAS take
+stores 12 of the 21 as key observations, as the scorer made them, because with no take they are all the profile's PAS block has (the
+block's observation, with the scale fields the clarity reads, is the latest of them). Those 12 passages rows keep `kept_stored`, now
+with that reason. The registry holds this, not a list in code (see "Group 5b, as built").
 
 **And since X13 of `docs/OPEN-ITEMS.md` (2026-12-13, decided by delegation, applied with group 2).**
 `babylonian.omens` is essence by the test of section 1.4 (b) and held stored. The babylonian row then reads 38 stored
@@ -406,7 +408,7 @@ Two copies that this raises:
 | Keter (`subject`) | the six "About you" answers | `subject.birth.offset_source`, `time_check` | nothing; the 6 doubtful birth lookups stay stored as they are, as Keter's givens (T16 of `docs/OPEN-ITEMS.md`, decided by delegation 2026-12-13) |
 | Chokhmah (`jyotish`) | the sky's first readings: 9 body positions (the seven planets, Rahu mean and true) and the ascendant, `frame.ramc`, `mc`, `obliquity`, `saturn.transits`, and the engine's three period lists (C22) | `ayanamsa_deg`; the zone argument the engine ran with when it differs from the stored zone; a **pointer** to the `subject.birth` observation the engine ran on (C3) | 13 readings worked out on Chet (signs, Ketu, running periods, Sade Sati, frame angles), the six dated readings among them (X17) |
 | Hod (`babylonian`) | 33 first readings (positions, calendar, visibility, rise and set, eclipses, lunar three), and the omens (X13 of `docs/OPEN-ITEMS.md`, section 1.4) | `input_level`, `ayanamsa_deg`, `reading_utc`, `window`; a pointer to the `subject.birth` observation (C3) | 10 readings worked out on Qof (signs, eclipse picks, waxing, frame) |
-| Binah (`pas`) | up to 146 answers: PASQ 70, PASQB 36 shown and up to 3 pole choices, Wechsler 10 scores (the test form in the take's metadata), pasqc 15, pasqbs 12 with the pole each was worded from; supplements given without a PAS take on an answer set (C23) | provenance; the pole shown with each pasqbs answer | all 37 PAS keys (21 worked out on Yod, `pas.normal_level` among them; 16 removed). Since group 5 (2026-12-20) a new take stores 19 of the 21 anyway (`kept_stored` in the registry, 1.1) and none of the 16 |
+| Binah (`pas`) | up to 146 answers: PASQ 70, PASQB 36 shown and up to 3 pole choices, Wechsler 10 scores (the test form in the take's metadata), pasqc 15, pasqbs 12 with the pole each was worded from; supplements given without a PAS take on an answer set (C23) | provenance; the pole shown with each pasqbs answer | all 37 PAS keys (21 worked out on Yod, `pas.normal_level` among them; 16 removed). Since group 5b (2026-12-20) a new take stores none of the 21 and none of the 16; a session that gives the supplements and no take stores 12 of the 21 as key observations (`kept_stored` in the registry, 1.1) |
 | Chesed (`qcae`) | 31 answers and 6 perspective-under-arousal answers (on an answer set when QCAE was not taken in that session) | provenance | 10 worked out on Lamed, 1 removed (`qcae.total`) |
 | Gevurah (`raadsr`) | 80 answers with the "before 16" part, moved from the side block into answer rows; the 12 cover fields stay in the side block as now; pointers for the filled cover fields | provenance | 6 worked out on Nun |
 | Tiferet (`borderline`) | 64 answers: DSM 18, ICD-11 4, Bollas 18, and PAI-BOR's 24 as given (C21) | the 9 feed switches (`borderline.feeds.*.state`) | 55 worked out on Resh (the 24 PAI-BOR features and the self-harm flag among them), 31 removed |
@@ -589,6 +591,18 @@ the day the chart was entered, because the raw snapshot is not re-read for the d
 finish date records the periods of the finish date. That feed is recorded only, so the coordinate does
 not change; its feed record in the Borderline side block can. It is listed among the allowed differences
 before the comparison runs (section 10).
+
+*As built (2026-12-20, X24 of `docs/OPEN-ITEMS.md`, decided by delegation).* `Pipeline._run` hands `score_borderline()` the document
+`passage.open_snapshot` builds at the finish date (the snapshot's date set to the finish date) for `passage.reaching("borderline")`:
+the modules whose passages row leaves by a channel that ends at Tiferet's sphere, and Tiferet's own module. The sphere is the one
+`tree.json` gives the `borderline` namespace, the channels are the registry's passages rows (worked out from `tree.json`), and
+Da'at, which sits on a channel and is no sefirah, is left out: the set is jyotish (Chokhmah), pas (Binah), qcae (Chesed), raadsr
+(Gevurah) and borderline (Tiferet). It is not written in code. SOI-R, Anima / Animus and Keter's answers are not in the document. The
+C25 difference does not show: the Borderline take stores only the nine feed switches (VISION, sixteenth statement), never the
+values the feeds read, so no output carries the periods the `jyotish.dasha` feed read. No allowed entry was added; the comparison
+passes with none. The server test `test_tiferet_takes_in_the_profile_opened_at_the_finish_for_the_spheres_that_reach_it` fails if the
+pipeline hands the scorer the stored profile again, and shows Jyotish's running periods in the document are those of a later finish
+date. `borderline/feeds.py` `computed()` is narrowed (see "Group 6, as built").
 
 ### 2.3 Every worked-out reading, by home sphere (as ruled, TC3-2, TC3-4, TC3-15; corrected, C3, C9, C22)
 
@@ -809,8 +823,10 @@ Da'at's place on it (TC3-2).
 
 *As built (2026-12-13).* The rows keep no station or passage: both are worked out from `tree.json` when the registry
 is loaded. `babylonian.omens` has no row: it is held stored (X13 of `docs/OPEN-ITEMS.md`, section 1.4). A row may
-carry `kept_stored` with a reason: its function makes the reading, but a new take stores it as well. No row carries it
-since X17: the six dated Jyotish readings carried it for a while in group 2, and a new take no longer stores them.
+carry `kept_stored` with a reason: its function makes the reading, but a session with no take of the module stores it as a key
+observation, as its scorer made it (a take never does). 12 PAS rows carry it since group 5b: the supplements given alone. Before,
+19 PAS rows carried it from group 5 to group 5b, while a new take stored them too. No Jyotish row carries it since X17: the six
+dated Jyotish readings carried it for a while in group 2, and a new take no longer stores them.
 
 A pooled position has several homes and is made at the gather, so it takes a row of its own kind
 (TC3-16), only on the owner's ratification, for example:
@@ -1166,7 +1182,7 @@ Either way, the positions need the answers stored with each sphere first (build 
 - Da'at's session record, without the copy of every answer (TC3-12, C20); the finish, `explain` and the
   follow-up prompts read the profile, not `exam_session.consistency`;
 - a Borderline re-score as key observations (coordinate and feed switches), with the feed takes and
-  reading versions it used as bookkeeping (TC3-10).
+  reading versions it used as bookkeeping (TC3-10; the bookkeeping is not built now: it rides with Q4, X25 of `docs/OPEN-ITEMS.md`).
 
 **Guards that test empty values.** Several refuse or skip a take because its `values` are empty. Once a
 take holds only answers they would refuse every new take. Each must test whether the function yields its
@@ -1287,7 +1303,7 @@ the `readings` block (equal values, one entry each) and leave an earlier take's 
 under X21, the fields of a new take's side block that only repeat a value the take holds leave the export (one entry
 naming each path). Seven entries marked "group 5". Nothing else is allowed: the key metadata of a reading kept as a key
 observation and the export's superseded values for it were not on the list, so those readings stay stored (see "Group 5,
-as built"). Whether "the removed keys of section 6" covers a key's provenance record, key metadata and entry among the superseded values is read as yes (a removed key was stored with them); X22 (i) of `docs/OPEN-ITEMS.md` (decided by delegation, 2026-12-20) confirms it. X22 (ii) lets group 5b set aside, by named entries citing X22, the export's key metadata and superseded values of a worked-out reading and the gather's provenance record of it, provided every value shown on screen and every reading in the readings block stays equal; until that step is built the entries are not on this list.
+as built"). Whether "the removed keys of section 6" covers a key's provenance record, key metadata and entry among the superseded values is read as yes (a removed key was stored with them); X22 (i) of `docs/OPEN-ITEMS.md` (decided by delegation, 2026-12-20) confirms it. X22 (ii) let group 5b set aside, by named entries citing X22, the export's key metadata and superseded values of a worked-out reading and the gather's provenance record of it, provided every value shown on screen and every reading in the readings block stays equal; group 5b built it (the next paragraphs).
 
 **Added to the list (2026-12-20, for group 6, under X19 and X22 of `docs/OPEN-ITEMS.md`, both decided by delegation).** The same
 rules as for groups 3 to 5, for Borderline: the 31 removed keys leave the gather, the opened takes and the export's profile
@@ -1296,6 +1312,25 @@ take's values to the `readings` block (equal values; 44 entries, one named for e
 values (X19, one entry naming the 44 keys). 48 entries marked "group 6". No entry names key metadata, superseded values or a
 provenance record, because a Borderline take has none (X22 (i): they would leave with a removed key; there were none to set aside).
 The coordinate and the nine feed switches stay stored (Q4), and the comparison shows them equal.
+
+**Added to the list (2026-12-20, for group 5b, under X22 (ii) and X19 of `docs/OPEN-ITEMS.md`, both decided by delegation).** A new PAS take
+stores none of its 19 remaining readings, and none of the key observations a PASQ part or a supplement folded into the take would have
+given. 25 entries marked "group 5b", each key named, none of the kind "ignore": (1) in the gather, the 19 readings' provenance records
+(`provenance/pas/key_meta/<key>`) leave (X22); (2) in the gather, the retake count of a key observation that remains (the eleven
+supplement readings that a supplements-only session stores, the formula excepted) is one lower, 1 to 0, because the key observations a
+take would have given are not stored to be counted (X22); (3) in the export, the 19 readings' key metadata leaves, the whole
+`key_meta` object when none remains (X22); (4) in the export, the same retake count, 1 to 0 (X22); (5) in the export, the 19 readings'
+entries among the superseded values leave, the whole record when none remains (X22); (6) an earlier take's values lose the 19 readings
+in the export (X19, as for every group); and (7) the 19 readings move from the current take's values to the `readings` block, one entry
+for each, equal values. Nothing on screen differs: the scene, the insights, the write-up, the explain lists and the `readings` block are
+equal to the old build's. The comparison used 22 of the 25 entries' keys: the three `compensation_state` moves are named and not
+exercised, because no sequence of the comparison gives a PASQB session with the supplements' pasqbs items in the same session (the
+runner words the pasqbs items from the pole the profile already holds); the server tests cover them.
+
+**M2 (2026-12-20, X24 of `docs/OPEN-ITEMS.md`, decided by delegation).** The one allowed difference the plan listed for M2, the
+`jyotish.dasha` feed record in a Borderline side block written at a finish (C25), does not show: the Borderline take stores only the
+nine feed switches (statement 16), never the values the feeds read. No entry was added and the comparison passes with none; a
+difference at the coordinate or anywhere else would be a fault.
 
 **How it is proven.** The old build is `claude/pre-reduction-build`. Each check runs on both builds
 with a fixed clock. On that branch ee50738 is the build before the Babylonian reading moved to Hod;
@@ -1667,8 +1702,8 @@ confirms choice 5a; then it gains POOL (section 8, "How B works", item 5).
 
 **What Tiferet reads.** At M2, the document `passage.open_snapshot` builds for Chokhmah, Binah, Chesed,
 Gevurah and Tiferet at the finish date; `feeds.py` reads each feed's home key from it; `feeds.computed()`
-only for a feed whose state is "fixed". The coordinate stores the feed takes' observation ids and the
-reading versions it used.
+only for a signal with a feed that is not on (built, X24). The coordinate stores the feed takes' observation ids and the
+reading versions it used (not built now: it rides with Q4, X25 of `docs/OPEN-ITEMS.md`).
 
 **What Da'at reads.** The consistency check: the session's answers in memory during the finish, as now;
 it stores the session record. The fidelity metric: the opened view of every module, as now, with
@@ -1719,6 +1754,11 @@ to work out with their readers) and in Appendix A.
 *Note, 2026-12-13 (tree-council-4).* The groups are by module. Since the Babylonian reading moved to
 Hod, group 1 ("Da'at and Hod") no longer holds all of Hod, and group 2 ("The chart engines") spans
 Chokhmah (`jyotish`) and Hod (`babylonian`). Only the names are affected; the rows and counts stay.
+
+*Note, 2026-12-20 (group 5b and M2).* Two follow-up steps came after group 6, each with its own entry in the changelog. Group 5b
+takes PAS's 19 kept readings out of the take (X22 (ii) of `docs/OPEN-ITEMS.md`; "Group 5b, as built" below). M2, the document Tiferet
+takes in at a finish, is built (X24; section 2.2, "As built"). The coordinate's record of what it read is not built now: it rides with
+Q4 (X25). The table's counts do not change.
 
 The keys each group removes (from `groups.json`):
 
@@ -1797,7 +1837,7 @@ its own date, leave the export's values and move nowhere, because the `readings`
 readings only (section 9); they are worked out again, equal, when the export is read back. The `passages` rows no
 longer carry `kept_stored`, and the comparison's `e2e` scenario shows the take's own-date value of
 `jyotish.pratyantardasha` ("Jupiter", on 2026-12-01) leaving the export while the `readings` block gives "Saturn" (on
-2026-12-13). The Borderline feeds read the store's snapshot at a finish until M2 (not yet built; group 6 left it open, see "Group 6, as built"): `passage.as_scored` gives a
+2026-12-13). The Borderline feeds read the store's snapshot at a finish until M2 (built after group 6, X24, see section 2.2): `passage.as_scored` gave a
 feed module whose new takes store no reading its readings as its scorer made them, for the take's own date. Today the
 Jyotish feeds are recorded only and their values are not stored, so the Borderline record cannot move either way; the
 call matters once a later group's feed modules lose their stored readings. Two tests cover it
@@ -1827,11 +1867,11 @@ the group over from an earlier observation. X21 (2026-12-20, decided by delegati
 are no longer written on a new take (the paragraph "Second copies, part one" below). The QCAE and AACS answers, SOI-R's
 codes and a take's own perspective-under-arousal rows stay in the side block, which the store files as answer rows,
 because nothing else holds them. `passage.as_scored` now also gives the Borderline scorer at a finish the QCAE and RAADS-R readings as their
-scorers made them (the feeds read the raw snapshot until M2, which group 6 did not build), and the server test
+scorers made them (the feeds read the raw snapshot until M2, built after group 6), and the server test
 `test_the_borderline_scorer_is_given_the_feed_readings_as_scored` fails if the pipeline's call is removed. The readers
 of these values (the insights engine, the resolver and the maps) read the gather, which opens each take, so none computes
-a value itself; `borderline/feeds.py` `computed()` is still the fallback for an old take read raw at a finish, which M2 would replace (not yet built: "Group 6, as built"), and for a fixed
-feed. The comparison passes with group 3's allowed differences in `tools/compare/allowed.json` (marked
+a value itself; `borderline/feeds.py` `computed()` was the fallback for an old take read raw at a finish, which M2 replaced (narrowed: "Group 5b, as built"), and is still used for a fixed
+or switched-off feed. The comparison passes with group 3's allowed differences in `tools/compare/allowed.json` (marked
 "group 3"; the X19 entries are the "removed" ones under the export's history values).
 
 *Group 4, as built (2026-12-20).* A new Anima / Animus take stores its answers (the self form, the type modes and the
@@ -1893,7 +1933,7 @@ The comparison passes with three allowed entries marked "dedupe 1" (`tools/compa
 fields and QCAE's one leave the export's profile blocks, and an earlier Anima / Animus take's four routing answers leave
 its values in the export's history (X19's reason: the readings block lists the current readings only).
 
-*Group 5, as built (2026-12-20).* A new PAS take, scored by the exam runner, stores its answers (the PASQ and PASQB
+*Group 5, as built (2026-12-20; the 19 kept readings left in group 5b, see below).* A new PAS take, scored by the exam runner, stores its answers (the PASQ and PASQB
 answers, the Wechsler scores, and the supplements' answers on the last take of the session or on an answer set), its
 bookkeeping and `readings_version`. The registry's 37 PAS keys: 16 are removed and are never stored again, on a take or
 as a key observation (`first_pole_share` for four dimensions, `compensation_scaled`, `modification_score`, `awareness` and
@@ -1926,7 +1966,7 @@ take holds). Left in the side block, with the reasons: `supplement.pasqbs.state.
 read against, which can come from an earlier take, so an equal value in this take cannot be shown), `supplement.pasqbs.primitive_poles`
 (the replay reads the poles the items were worded from), `pending_symbols` (the symbol's only home), the counts of answered
 items, `proposed` and `key` (configuration copied into the take). The Borderline scorer reads PAS through `passage.as_scored`
-as before (every Borderline output is identical). Reader not moved: the motion map's own regression figure (its stand-in, not a PAS reading) in
+as before (every Borderline output is identical; since M2 it reads the opened document instead). Reader not moved: the motion map's own regression figure (its stand-in, not a PAS reading) in
 `visualizer/resolver/motion.py` stays (where PAS makes no regression the map builds one from the gathered levels; taking it out changes the scene's
 `explain` list for a PASQ-only profile, shown by the comparison). The comparison passes with seven entries marked "group 5".
 After the two verifiers' review (2026-12-20). (a) The 19 kept readings are marked in the registry, not in a list in code. (b) The scorer is
@@ -1940,6 +1980,47 @@ and is put to the owner as Q27 of `docs/OPEN-ITEMS.md`. (d) `SIDE_BLOCK_COPIES` 
 leaves out a whole side-block field equal to answer rows; this one leaves out nested fields each equal to one value the take
 holds. (e) The `passage.disagreements` comparison covers the 19 kept readings (it skips only `not_made` rows), so a wrong
 worked-out value for a still-stored PAS reading shows in the comparison's `kept` output.
+
+*Group 5b, as built (2026-12-20; X22 (ii) and X24 of `docs/OPEN-ITEMS.md`).* All 21 PAS readings were proven equal first (the server battery's direct check
+and the stripped sequences, per key: equal in every take, none differ, none lost; the comparison). A new PAS take stores its answers, its bookkeeping and
+`readings_version`, and none of PAS's 21 readings: the 19 that group 5 kept leave with the key observations a PASQ part or a
+supplement folded into the take would have given, and their key metadata. The readings are worked out when the take is opened, equal;
+the comparison shows every scene, insight, write-up, explain list and `readings` block equal, and sets aside only the records X22 names
+(section 10). What stays stored: a session that gives the supplements and no PAS take (the `borderline_pas` exam on its own) stores
+12 of the 19 as key observations, as the scorer made them (the three Contact bands, the three compensation states, the Contact
+stability, the formula and the four signals made from them: contact instability, repression, regression, stress). With no take they are
+all the profile's PAS block has: the block's observation, from which the clarity reads the PAS confidence, is the latest of them. Without
+them the block is lost to the scene, the insights and the write-up and the coordinate moves (the comparison's scenario
+`borderline_without_dcs_after_with`, run on the first form of the change, showed it), and no other record can give the block: the
+store's snapshot has a block only for a module with a take or a key observation. Their passages rows keep `kept_stored`, with that
+reason; the other 7 rows (the primitives, the compensation readings and the Episodic signal) have none and are stored nowhere. Whether the 12 could leave when the profile already holds a PAS take (so that only a profile with no take stores them) was tried in the review of group 5b and does not hold: the server tests then fail, among them the one that compares the block the scorer is handed with the fold of the entries made so far (`pas.stress` shows the take's 0.3958 in place of the supplement's later 0.5833), and the readings table's PasKinds. A key observation made after a take covers the take's value, and the replay of the answer set does not reproduce that cover. So the 12 stay stored for every session that gives the supplements and no PAS take, whether or not a take exists; `test_a_supplement_after_a_wechsler_take_is_scored_against_the_take_it_follows` asserts that they are stored after a take. A session
+the check does not reproduce (`pipeline.not_exact`) is still stored as the scorer made it; a take stored before keeps what it stored.
+What the change needed besides the drop. (1) A new take that stores no reading cannot show the gather that it covers an older key
+observation of the same key: the store's key observation from a supplements-only session, dated before the take, would show through. The
+gather asks the module (`passage.dated_readings`, from the module's `work_out_dated`, which is the replay with the time of what gave
+each reading) and a later reading stands over the stored key observation, as the take's stored value did; a key observation wins a tie,
+as before. This also covers a key observation of an earlier take that is no longer stored. (2) The scorer is handed the PAS block as the
+profile shows it: the opened block, with every key of the stored block that the opened one lacks (a removed key of an old take) and the
+replay's keys and key metadata where the opened block lacks them (`Pipeline._pas_prior`). The scorer reads which keys outlive a take
+(`pas.supplement._after`), so the replay's key metadata is what keeps the formula and the signals equal. The server test
+`test_the_scorer_is_handed_what_it_was_handed_before_for_every_kind_of_prior_take` compares the block handed with the fold of the
+entries the scorer made so far (what the stored block held before group 5), for new takes, takes stored as group 5 stored them, and old
+takes that hold their readings and no answers, and fails with the earlier `_pas_prior`. (3) The exam runner words a PASQB or pasqbs
+item from the primitive pole the profile holds: it now reads the pole from the profile as it is opened for the keys an exam item
+reads that the registry holds `passage` (`App._exam_profile_values`, the keys read from the exam definitions), only for the homes of
+those keys. (4) `essence_only` drops every worked-out reading from a take, key metadata included; `Pipeline._append_keys` stores a
+take-less entry's key observations except the removed keys and the readings the registry does not mark `kept_stored`, when the session
+is exact. (5) The registry digest changed: a store built before is marked for `rebuild-readings --stale` (the server test
+`test_a_store_built_before_group_5b_is_brought_in_line_by_rebuild_stale`). Old takes are not rewritten.
+*M2 and the narrowing of `computed()`, as built (2026-12-20; X24).* The scorer at a finish is handed the opened document (section 2.2,
+"As built"). `feeds.computed()` is narrowed: it works a signal out from the feed values only when one of the signal's feeds is not on
+(fixed to a stated value or off); a signal whose feeds are all on is its home key in the document (`feeds._all_on`). Tried and kept: the
+comparison, which reads old stores too (check 5), passes with the narrowing, and every suite passes. Four Borderline scorer tests handed
+the scorer `sample_full.json`, a raw snapshot of a take older than its keys, from which no home key could be read; they now hand it the
+same sample opened (`TestBlocks.test_coordinate_renormalises_when_ampd_drops_out`, `TestFeatures.test_council_features_component_needs_paibor`,
+`TestFeeds.test_switching_a_feed_changes_the_coordinate`, `TestFormula.test_council_ruling_used`), as the app hands it. The stand-alone
+`borderline` command given a raw store export therefore sees fewer signals than before; the app is not affected. `passage.as_scored`
+is kept and tested, and no longer called by the pipeline.
 
 *Group 6, as built (2026-12-20).* A new Borderline take stores its answers (the 40 draft answers of `dcs`, `icd11bp` and
 `bollas`, and PAI-BOR's 24 as given), its bookkeeping (`carried_over`, `unanswered`), `readings_version`, the coordinate and
@@ -1963,32 +2044,22 @@ session, no per-key record), so X22 (i) has no record to take with a removed key
 values, no provenance entry in the gather) and X22 (ii) has nothing to hold back: no allowed entry for key metadata was needed
 and none was added. What this teaches group 5b: Borderline's readings left the take without any difference in the export's
 `key_meta` or `superseded_values`, so the follow-up for PAS's 19 depends only on PAS's own key observations (the `readings` block
-and the gather's record of them), not on anything Borderline did. Borderline reads its feeds as before: `pipeline` hands the scorer
-`passage.as_scored(snapshot, BORDERLINE_SOURCES)`, so the feeds see each feed module's readings for the take's own date, equal to
-what they read before groups 3 to 5 (a test shows the resolved feeds, the signals, the coordinate and the switches equal for a
-PAS take stored before and after group 5). **M2 is not built.** The build plan gives group 6 "M2's document" as a need: the
-scorer would receive the document `passage.open_snapshot` builds for Chokhmah, Binah, Chesed, Gevurah and Tiferet at the finish
-date (section 2.2). The code still hands it `passage.as_scored(snapshot, BORDERLINE_SOURCES)` on the whole stored snapshot, so
-SOI-R and Anima / Animus blocks also reach the feeds (no feed reads them, so no output differs), and the `jyotish.dasha` feed record
-keeps the periods stored on the day the chart was entered (C25's difference does not arise). This is a point for the owner, not
-settled here. Course (a): build M2 with `open_snapshot` over the five spheres; its only allowed difference is section 10's C25 entry
-(the `jyotish.dasha` feed record), which needs its own "group 6" entry. Course (b): drop M2 from the plan, which needs a delegated
-decision and an undo. Meanwhile the tree is on the course that keeps every output identical to the old build. The
-build plan also says the coordinate records which take of each feed sphere it read (their observation ids) and the version of
-each reading function it used (section 5, TC3-18): that bookkeeping is not built either. The coordinate's take carries
-`instrument_version`, `formula` and `rulings_file` (a path) only. Recording the feed takes' ids and the reading versions adds
-stored data that section 10 does not list for group 6, so it needs a delegated decision with an allowed entry, or a written
-deferral. Meanwhile nothing is recorded and every output is identical. `feeds.computed()` is not narrowed to
-a fixed feed: a signal with all its feeds on and no home key in the profile (a take stored before the home module wrote the key,
-and every scorer test that gives a raw snapshot) still reads the home functions on the feed values. Narrowing it once as a trial
-made four Borderline scorer tests fail, so it was put back; an old store was not tried. No reader computed a Borderline reading
+and the gather's record of them), not on anything Borderline did. Borderline read its feeds, in group 6, through `passage.as_scored` on the stored snapshot, so the feeds saw each feed module's readings
+for the take's own date, equal to what they read before groups 3 to 5 (a test showed the resolved feeds, the signals, the coordinate and
+the switches equal for a PAS take stored before and after group 5). M2 replaces that call (below). **M2 and the coordinate's record were left open, and are decided (2026-12-20).** Group 6 did not build M2 (the scorer was handed
+`passage.as_scored` on the whole stored snapshot) and did not record what the coordinate read, and put both to the owner. Both are
+decided by delegation. M2 is built (X24 of `docs/OPEN-ITEMS.md`: section 2.2, "As built", and "Group 5b, as built" below). The coordinate's
+record, which is the observation ids of the feed takes it read, the versions of the reading functions and the rulings file's identity
+(TC3-18, section 5), is not built now (X25): it rides with Q4. If the coordinate stays stored, the record is added then, as pointers;
+if it is worked out on opening, there is nothing to record. Until then nothing is recorded and every output is identical. Meanwhile a
+new take's readings are worked out under the rulings file as it stands when the take is opened (`readings._setup` follows the file),
+so a change to the file's self-harm items, renames or key members changes what a new take opens to, where the scorer stored what it
+made. `feeds.computed()` was not narrowed in group 6 (a trial made four Borderline scorer tests fail); with M2 built it is narrowed (see
+"Group 5b, as built"). No reader computed a Borderline reading
 itself: every reader groups.json lists for the 55 keys (rules, maps, templates, symbols, `norm.py`, the gather and the motion map)
 reads the gathered value (`motion.py` reads it too; its stand-in is Q27, not touched). No second copy of a Borderline value was found: `extra.keys_outside_schema` is always empty (the schema admits every
-registry key). The rulings file's identity is not recorded on a take (TC3-18, left open in group 3): a new take's readings are
-worked out under the rulings file as it stands when the take is opened (`readings._setup` follows the file), so a change to the
-file's self-harm items, renames or key members changes what a new take opens to, where the scorer stored what it made. That is a
-stored-data change (a field on each take and in the export) that section 10 does not list, so it is left, put to the owner as a
-point for the orchestrator. The comparison passes with 48 entries marked "group 6". Check 8, the cost, measured once after group 6 (`resolve.gather` on the profile a full battery with the PAI-BOR makes through the app, median of 15): 8.2 ms on the old build and 26.7 ms now, against the estimate of about 23 ms.
+registry key).
+The comparison passes with 48 entries marked "group 6". Check 8, the cost, measured once after group 6 (`resolve.gather` on the profile a full battery with the PAI-BOR makes through the app, median of 15): 8.2 ms on the old build and 26.7 ms now, against the estimate of about 23 ms.
 
 Borderline comes after groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group

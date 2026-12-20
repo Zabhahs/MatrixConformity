@@ -282,6 +282,19 @@ def work_out(essence, as_of=None):
     return {k: v for k, v in block["values"].items() if k in READINGS}
 
 
+def work_out_dated(essence, as_of=None):
+    """{key: (value, when)} of every PAS reading the replay of the essence gives, with the time of what gave it: the key
+    observation's own date for a reading a part or a supplement gave as a key observation, else the date of the take whose own
+    value it is. The gather sets this against the key observations the store still holds: a take that stores no reading is
+    dated by the replay, and a key observation older than the replay's value of its key is covered by it (descent.gather)."""
+    block = replay(_steps(essence))
+    if not block:
+        return {}
+    meta = block["key_meta"]
+    return {k: (v, _when(meta[k]) if k in meta else block.get("_t"))
+            for k, v in block["values"].items() if k in READINGS}
+
+
 def shown_block(essence):
     """The PAS block the profile shows once the essence's take is stored, as the scorer is handed it for the next
     session: {"values", "key_meta"} (the replay's block: the take's readings and the key observations that outlive

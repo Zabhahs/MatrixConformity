@@ -18,10 +18,11 @@
 > last take of the session or on an answer set), its bookkeeping and `readings_version`. The 16 removed keys
 > (`first_pole_share`, `compensation_scaled`, `modification_score`, `awareness`, `defended_tension`) are never stored again,
 > not on a take and not as a key observation. `pas.digit_symbol` and `pas.normal_level` are not stored: they are worked out
-> when the vessel is opened. The other 19 readings stay stored, with their key records, because a later key observation can
-> cover them (their passages rows in the registry carry `kept_stored`; X22 of docs/OPEN-ITEMS.md decides they leave the take in a later step, "group 5b"); the side block no longer repeats a symbol the take holds
-> (`SIDE_BLOCK_COPIES`). The scorer is still handed the profile's PAS block (`prior`); the runner makes it again from the
-> stored takes (`descent.passage.shown_block`), and it stores less only when the replay gives what the scorer made for the
+> when the vessel is opened. Since group 5b (2026-12-20, X22 of docs/OPEN-ITEMS.md) the other 19 readings are not stored either, on a take or as the key observations a take
+> would have given; a session that gives the supplements and no PAS take still stores 12 of them as key observations (their
+> passages rows in the registry carry `kept_stored`): with no take they are all the profile's PAS block has. The side block no longer repeats a symbol the take holds
+> (`SIDE_BLOCK_COPIES`). The scorer is still handed the profile's PAS block (`prior`): the block as the profile shows it, with the readings a take no longer
+> stores made again from the stored takes and answers (`Pipeline._pas_prior`, `descent.passage.shown_block`), and it stores less only when the replay gives what the scorer made for the
 > whole session (`descent.passage.session_exact`). A take stored before keeps what it stored; the removed keys leave it when
 > it is opened.
 

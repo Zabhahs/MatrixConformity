@@ -87,6 +87,11 @@ SCENARIOS = {
     "pas_pasq_only": {"checks": C1, "steps": [c(D[0]), login(), {"do": "birth", "body": SEATTLE_FULL},
                                               c(D[1]), session(["pasq"], "s1"),
                                               c(READ_AT), read("end", http=False)]},
+    # PASQ answers whose shares fall between 0.55 and 0.75 (ei), between the pole cut and one half (rf) and above 0.75
+    # (au): the primitive's '+' mark and its pole cut are exercised (answer "shares", run_tree.py)
+    "pas_pasq_shares": {"checks": C1, "steps": [c(D[0]), login(), {"do": "birth", "body": SEATTLE_FULL},
+                                                c(D[1]), session(["pasq"], "s1", answer="shares"),
+                                                c(READ_AT), read("end", http=False)]},
     "pas_wechsler_only": {"checks": C1, "steps": [c(D[0]), login(), {"do": "birth", "body": SEATTLE_FULL},
                                                   c(D[1]), session(["pas_wechsler"], "s1"),
                                                   c(READ_AT), read("end", http=False)]},

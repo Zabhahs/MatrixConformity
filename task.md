@@ -194,7 +194,7 @@ moving forward through the stations. Each fix has a regression test that fails o
 - [ ] New takes keep two copies: RAADS-R's 80 answers as rows and in `extra.items`; QCAE's carried-over perspective-under-arousal rows in its side block. Group 3 left both stored: dropping them waits for the owner (see group 3's checklist)
 - [x] New chart takes that have `birth_observation` keep no copy of the birth input in their side blocks (X18, decided by delegation, done with group 2); a take without the pointer keeps the copy, and the readings fall back to it
 - [ ] PAS `work_out` reads the PASQB definitions at open time (named in `made_from` now). Pure would need the take to record its shown items or order codes
-- [ ] Borderline's readings use the rulings file as it is now, not the version a take was scored under (TC3-18). Recording the rulings' identity on the take is left for group 6
+- [x] Decided as X25 (2026-12-20): the record rides with Q4. Borderline's readings use the rulings file as it is now, not the version a take was scored under (TC3-18). Recording the rulings' identity on the take rides with Q4 (decided as X25, 2026-12-20: not built now)
 - [ ] Tree records for the later step: the gather contract has no step for opening each take; "NO EXTRA" is no longer exact (side-block answers and `extra.lat` / `extra.birth.lat` enter); no edge for Da'at's session records written to and read from the profile, nor for the carry-over read from the profile; the about_you → raadsr edge (the cover's gender now points first to the Anima / Animus take)
 - [x] CHANGELOG "Versions now", row 31, still says 360 axes; the working copy has 361 (row 31 says 361 since the merge of polar-finish, with the rest of the table checked against the merged tree)
 
@@ -215,7 +215,7 @@ Undo on the owner's word "Babylonian back to Chokhmah": reverse each item below 
 - [x] Every suite passes; the audit prints 48 off-path edges (21 in tracked documents) and `babylonian | hod | 22 10 | Qof Tav`
 - [x] The four samples, before and after: only the differences the resolution lists ("What a person will see differently"); `clarity.total`, every value, every insight text and the write-up unchanged
 - [x] The same move is on the old build: commit 747e637 on branch `claude/pre-reduction-build` (ee50738 is the build before the move), and the comparison now runs against 747e637. It passes: all six checks, 599 outputs, 0 with differences; `tools/compare/allowed.json` is not changed (12 entries)
-- [ ] Group 6's builder: M2 (`server/examrunner/pipeline.py` `score_borderline`) must open `["jyotish", "pas", "qcae", "raadsr", "borderline"]`, without `babylonian`, which now sits at Hod below Tiferet (C4-10; `essence.md` section 2.2 and the Build plan say so)
+- [x] Built 2026-12-20 as X24 (the M2 section below): M2 (`server/examrunner/pipeline.py` `score_borderline`) opens `["jyotish", "pas", "qcae", "raadsr", "borderline"]` (read from tree.json and the registry), without `babylonian`, which now sits at Hod below Tiferet (C4-10; `essence.md` section 2.2 and the Build plan say so)
 - [ ] When owner-delegation T9 (decision 4's labels) is applied: label the two Babylonian birth edges Bet then Ayin [4, 20], like the intake's. When T24 (the `journal` row renamed `hod`) is applied: `row_stand_in` becomes `{"jyotish": ["babylonian"], "hod": ["babylonian"]}` (C4-2)
 
 ## 2026-12-13 · polar lines and explorer, finished
@@ -326,14 +326,14 @@ Group 5 of the build plan (PAS: `pas` at Binah), with X19 and X21 of `docs/OPEN-
 
 - [x] Proof first: all 21 PAS readings equal (server battery direct check, the stripped sequences, the comparison); the removed keys have no reader.
 - [x] A new PAS take stores no removed key (take or key observation) and no `pas.digit_symbol` or `pas.normal_level`; `DROP_REMOVED` gains `pas`.
-- [ ] What the 19 kept readings leave behind for `EssenceIsEnough` (`server/tests/test_passage.py`): it counted 40 readings still stored (PAS 16, Borderline 24; floor 39). The reading of X22 (ii) is the line below.
+- [x] Answered by group 5b: `EssenceIsEnough` counts 0 (below). What the 19 kept readings leave behind for `EssenceIsEnough` (`server/tests/test_passage.py`): it counted 40 readings still stored (PAS 16, Borderline 24; floor 39). The reading of X22 (ii) is the line below.
 - [x] The scorer's profile block is made again from the stored takes (`Pipeline._pas_prior`), and a session is stored with less only when the replay gives what the scorer made (`passage.session_exact`, `pipeline.not_exact` in the log otherwise).
 - [x] A PAS take's side block repeats no symbol the take holds (X21): `SIDE_BLOCK_COPIES`, `passage.drop_side_copies`. Left, with reasons: `supplement.pasqbs.state.*.compensation`, `supplement.pasqbs.primitive_poles`, `pending_symbols`, counts, `proposed`, `key`.
 - [x] Reader: the motion map's own regression figure (its stand-in; see Q27) is kept (taking it out changes the scene's `explain` list for a PASQ-only profile). A test pins what it reads. No other reader computed a group 5 value.
 - [x] Comparison against 747e637, 7 entries marked "group 5" in `tools/compare/allowed.json` (56 in all): PASS, 30 tasks, 723 outputs, 0 with differences.
 - [x] Registry counts unchanged (93 stored, 184 passage, 84 removed); the 19 kept PAS rows carry `kept_stored` with the reason, so the registry names what a new take keeps (no list in code); golden file unchanged; `exams build --check` stale: [].
 - [x] Tests: see CHANGELOG "2026-12-20 · the essence change, group 5".
-- [ ] X22 (decided 2026-12-20, by delegation): (i) a removed key leaves with its records (applied, confirms the group 5 entries); (ii) the 19 readings leave the store in a follow-up step, group 5b, built with what group 6 learns about key observations, which may set aside the export's key metadata and superseded values and the gather's provenance record by named entries citing X22, with every value on screen and every reading in the readings block equal. To apply. Until then the 19 stay stored: every output is identical to the old build. Undo word: 'keep the key readings stored'.
+- [x] X22 (decided 2026-12-20, by delegation): (i) a removed key leaves with its records (applied, confirms the group 5 entries); (ii) the 19 readings leave the store in a follow-up step, group 5b, built with what group 6 learns about key observations, which may set aside the export's key metadata and superseded values and the gather's provenance record by named entries citing X22, with every value on screen and every reading in the readings block equal. Part (ii) applied 2026-12-20: see "2026-12-20 · the essence change, group 5b" below. Undo word: 'keep the key readings stored'.
 - [ ] Q27 for you: the motion map's own regression figure when PAS gives none (a profile with PASQ only, no Contact reading): mean over the dimensions of primitive strength times the larger of compensation and modification. PAS's own regression is a different formula. (a) keep it as the map's variable (built); (b) remove it (the scene's explain list for PASQ-only profiles changes); (c) make it a named PAS reading in the registry. Recommendation (a), with the name in documents changed from 'PAS regression' to say it is the map's stand-in. What holds meanwhile: (a).
 - [ ] Not done, for a later step: `supplement.pasqbs.state.*.compensation` and `supplement.pasqbs.primitive_poles` stay in the side block (the first is the reading the state was read against, which can come from an earlier take).
 
@@ -350,7 +350,7 @@ Two lines of work that started from ae96a5e became one tree: storage group 5 (PA
 - [x] Records: X22 and Q27 (X23 in the machine copy) added; header counts from the file: 144 points, 117 resolved (16 by your words, 101 by delegation), 27 asked (23 questions with Q27), fourteen X points (X10 to X23); `resolutions.json` edited as text, loads, 144 objects. `docs/design/essence.md` section 10 cites X22 (i) and (ii) in place of "open for the owner". The motion map's figure is called the map's stand-in in documents; its code is untouched.
 - [x] Comparison against 747e637: PASS, 30 tasks, 723 outputs, 0 with differences; no entry added to `tools/compare/allowed.json` (56 in all).
 - [x] Tests: see CHANGELOG "2026-12-20 · group 5 joined with the readings table".
-- [ ] To apply later: X22 (ii), group 5b (with storage group 6). Waiting for the owner: Q27 (and the earlier open questions).
+- [x] X22 (ii), group 5b: applied after group 6 (below). Waiting for the owner: Q27 (and the earlier open questions).
 
 ## 2026-12-20 · the essence change, group 6
 
@@ -359,19 +359,46 @@ Group 6 of the build plan (Borderline: `borderline` at Tiferet), with X19 and X2
 - [x] Proof first: the 44 readings a Borderline take can make are equal (server battery direct check, the new battery with the PAI-BOR, the stripped sequences, the descent unit tests, the comparison). 11 of the 55 have no producer and are never exercised: `borderline.ampd.negative_affectivity`, `ampd.antagonism`, `cptsd.affect_dysregulation`, `cptsd.negative_self_concept`, `cptsd.disturbed_relationships` and the six `states.*`.
 - [x] A new Borderline take stores its answers, bookkeeping, `readings_version`, the coordinate and the nine feed switches, and no removed key and none of the 44 readings; `DROP_REMOVED` gains `borderline` (12 modules). The coordinate and the switches stay stored (Q4). Nothing is marked `kept_stored`.
 - [x] Counts against the plan (31 removed, 55 worked out): 31 left the store; 44 of the 55 left it; 11 have no producer; 0 stay stored for a reason except a take whose carried-over answers cannot be followed (it keeps the readings made from them).
-- [x] Readers: none to move (every reader of the 55 keys reads the gathered value). `feeds.computed()` is kept for a fixed feed and for a take that lacks a home key (the recipe said fixed only; the code needs the rest). The scorer's feeds come from `passage.as_scored`, as before.
+- [x] Readers: none to move (every reader of the 55 keys reads the gathered value). `feeds.computed()` was kept for a fixed feed and for a take that lacks a home key (the recipe said fixed only; the code needed the rest); M2 and the narrowing came after (below). The scorer's feeds came from `passage.as_scored`, as before M2.
 - [x] Golden file made again (`--write-golden`): 14 entries gone, all removed Borderline keys.
 - [x] Registry: no count moved (93 stored, 184 passage, 84 removed); `exams build --check` stale: [].
 - [x] Comparison against 747e637: 48 entries marked "group 6" in `tools/compare/allowed.json` (104 in all; the 44 move entries each name one key): PASS, 30 tasks, 723 outputs, 0 with differences. No entry for key metadata, superseded values or provenance: a Borderline take has none (X22 (i)); X22 (ii) is not exercised by Borderline.
 - [x] The readings table: `uprofile/readings.py` unchanged; `BorderlineKinds` (SQLite and PostgreSQL) and the 313-person copy show `v_now` equal to the opened view, no removed Borderline key shown, each reading once; a store built before group 6 is brought in line by `rebuild-readings --stale` (313 due, 59,803 rows, none due after). `docs/modules/profile.md` 3.10 has the counts.
 - [x] Borderline's feeds equal for a PAS take stored before and after group 5 (a server test; it fails if `passage.as_scored` is removed).
-- [x] `EssenceIsEnough` (`server/tests/test_passage.py`) counts 16 readings still stored, all PAS (it was 40); its floor is 15.
+- [x] `EssenceIsEnough` (`server/tests/test_passage.py`) counted 16 readings still stored, all PAS (it was 40; floor 15). Group 5b took it to 0.
 - [x] Records: `docs/design/essence.md` ("Group 6, as built", section 10), `docs/modules/borderline.md`, `borderline-scorer.md`, `profile.md`; `docs/OPEN-ITEMS.md` (X19 applied for groups 3 to 6; X22's note) and `docs/audit/owner-delegation/resolutions.json` (X19's status and `to_apply`, X22's notes; 144 objects, it loads).
 - [x] Tests: see CHANGELOG "2026-12-20 · the essence change, group 6".
-- [ ] For the owner, via the orchestrator: the rulings file's identity is not recorded on a take (TC3-18); a change to the file would change what a new take opens to. Course A (built): leave it. Course B: store the file's hash on each take and in the export. See the CHANGELOG block.
-- [ ] For the owner, via the orchestrator: M2 is not built. The plan gives group 6 "M2's document" (the scorer is handed `passage.open_snapshot` over Chokhmah, Binah, Chesed, Gevurah and Tiferet at the finish date); the code hands it `passage.as_scored` on the whole stored snapshot, outputs identical. Course (a): build M2 (needs its own "group 6" entry for section 10's C25, the `jyotish.dasha` feed record). Course (b): drop M2 from the plan (a delegated decision with an undo). The box for group 6's builder above stays open.
-- [ ] For the owner, via the orchestrator: the coordinate does not record which take of each feed sphere it read or the reading versions it used (section 5, TC3-18). Recording them adds stored data that section 10 does not list for group 6. Nothing is recorded meanwhile; every output is identical.
-- [ ] Not built, as instructed: group 5b (X22 (ii), PAS's 19 readings), the checks and refusals of section 4.4 (Q5), anything about how the other values made where spheres meet are stored (Q4), pooling (group 7 and 8), the motion map's stand-in (Q27).
+- [x] Decided by delegation on 2026-12-20, after group 6 (the three points group 6 put "for the owner, via the orchestrator"): M2 is built (X24; see "2026-12-20 · the essence change, M2" below); the coordinate's record of the feed takes' ids and the reading versions, and the rulings file's identity (TC3-18), is not built now and rides with Q4 (X25). Until Q4 is answered nothing is recorded and every output is identical; a change to the rulings file changes what a new take opens to.
+- [x] Group 5b (X22 (ii), PAS's 19 readings) was built after this group: see "2026-12-20 · the essence change, group 5b" below. Still not built, as instructed: the checks and refusals of section 4.4 (Q5), anything about how the other values made where spheres meet are stored (Q4), pooling (group 7 and 8), the motion map's stand-in (Q27).
+
+## 2026-12-20 · the essence change, group 5b
+
+PAS's 19 kept readings leave the take (X22 (ii), decided by delegation; X19 for an earlier take's values). Undo: see the CHANGELOG block; X22 word 'keep the key readings stored'.
+
+- [x] Proof first: all 21 PAS readings equal (server battery direct check, the stripped sequences, the scorer-prior test, the descent unit tests, the comparison); the proof counts per key are in the CHANGELOG block.
+- [x] A new PAS take stores its answers, bookkeeping and `readings_version`, and none of its 21 readings and none of the key observations a take would have given; the 19 kept marks are off the 7 rows no session stores and stay on 12 rows (reasons rewritten). `DROP_REMOVED` unchanged (12 modules).
+- [x] What stays stored: a session that gives the supplements and no PAS take stores 12 of the 19 as key observations (the block's anchor and its observation); without them the PAS block, the scene, the insights, the write-up and the coordinate change. Reported key by key in the CHANGELOG block and OPEN-ITEMS X22.
+- [x] `Pipeline._pas_prior` gives the scorer what it was given before for old takes, group 5 takes and new takes (a server test compares it with the fold of the entries made, and fails with the earlier version).
+- [x] Readers moved: the exam runner's pole (`App._exam_profile_values`), the scorer's prior, and the gather's covering of an older key observation by a later take (`passage.dated_readings`).
+- [x] Comparison: 25 entries marked "group 5b" (129 in all), each key named: PASS, 30 tasks, 723 outputs, 0 with differences.
+- [x] The readings table: `PasKinds` (SQLite and PostgreSQL) and a copy of the 313 people show `v_now` equal to the opened view; a store built as group 5 stored it is brought in line by `rebuild-readings --stale` (313 due, none due after, counts unchanged).
+- [x] `EssenceIsEnough` counts 0 readings still stored (it was 16, floor 15); its assertion is the exact 0.
+- [x] Records: `docs/design/essence.md` (1.1, 4.2, section 10, "Group 5, as built" note, "Group 5b, as built"), `docs/modules/pas.md`, `pas-scorer.md`, `profile.md` (the PAS paragraph of 3.10, the counts), `docs/OPEN-ITEMS.md` (X22 applied, what stayed), `docs/audit/owner-delegation/resolutions.json` (X22).
+- [x] Tests: see CHANGELOG "2026-12-20 · the essence change, group 5b".
+- [x] Review of group 5b (2026-12-20): the two whole-object `removed` entries are exact (`whole` in jsondiff.py); scenario `pas_pasq_shares` shows the primitive's '+' threshold and pole cut (31 tasks, 734 outputs, 0 differences); the 12 `kept_stored` readings could not be narrowed to a profile with no take (tried; four server tests failed), so they stay; stale words and docstrings corrected. See CHANGELOG "2026-12-20 · the essence change, group 5b".
+- [ ] For the next group builders: group 7 (one-sphere polar lines) and group 8 (pooling at the Yesod gather) are not built. A PAS reading is read from the gather or the opened view, never from a take's stored values; a session that gives the supplements alone still stores 12 PAS key observations (`kept_stored`).
+
+## 2026-12-20 · the essence change, M2
+
+Tiferet's intake at a finish (essence.md section 2.2), X24 (decided by delegation, undo 'leave Tiferet's intake as it is') and X25 (the coordinate's record of what it read rides with Q4; undo 'record what the coordinate read now').
+
+- [x] X24: the Borderline scorer at a finish is handed `passage.open_snapshot` at the finish date for `passage.reaching("borderline")` (jyotish, pas, qcae, raadsr and borderline, read from tree.json and the registry; no list in code). SOI-R, Anima / Animus and Da'at are not in it.
+- [x] Comparison: no allowed entry was needed. The C25 difference (the `jyotish.dasha` feed record) cannot show because the take stores only the nine feed switches. PASS, 0 differences.
+- [x] `feeds.computed()` narrowed to a signal with a feed that is not on: kept (the comparison and every suite stay as they were). Four Borderline scorer tests hand the scorer the opened sample instead of the raw one: `test_coordinate_renormalises_when_ampd_drops_out`, `test_council_features_component_needs_paibor`, `test_switching_a_feed_changes_the_coordinate`, `test_council_ruling_used`.
+- [x] X25: nothing is recorded; the one sentence is in Q4's text (OPEN-ITEMS.md and resolutions.json T4). `essence.md` "Group 6, as built", CHANGELOG and task.md say M2, the coordinate's record and the rulings file's identity are decided as X24 and X25.
+- [x] Header counts of OPEN-ITEMS.md: 146 points, 119 resolved (16 by the owner's words, 103 by delegation), 27 asked in 23 questions plus Q24 to Q26; resolutions.json loads with 146 objects.
+- [x] Tests: see CHANGELOG "2026-12-20 · the essence change, M2".
+- [ ] Not built, as instructed: the checks and refusals of section 4.4 (Q5), anything about how the other values made where spheres meet are stored (Q4, which now also decides whether the coordinate's record is added), pooling (groups 7 and 8), the motion map's stand-in (Q27).
 
 ## 2026-12-13 · the hosting step (Vercel, a container host, Supabase; `docs/DEPLOY.md`)
 

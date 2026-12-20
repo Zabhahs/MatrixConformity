@@ -97,15 +97,18 @@ Every dimension the system measures is one row of the registry, 280 in all (the 
   (`anima_animus.input.sex_now`, `orientation`, `presentation`, `partner_presentation`) are held `passage`: the take's
   answer rows are their one home and `anima_animus.readings.work_out` makes them again; the counts are 93 stored,
   184 passage, 84 removed. Exception: a
-  `passages` row marked `kept_stored` is a reading its function makes but a new take still stores, for the
-  reason the row gives (since group 5, 19 PAS rows carry it: a later key observation covers a take's own value, so the take keeps it until the follow-up step "group 5b", X22 of `docs/OPEN-ITEMS.md`; the view `v_now` labels such a reading `worked out`, §3.10; no Jyotish row carries it since X17, so the
+  `passages` row marked `kept_stored` is a reading its function makes but a session with no take of the module still stores as a key
+  observation, as the scorer made it, for the reason the row gives (since group 5b, 12 PAS rows carry it: a session that gives the
+  supplements alone has no take, and its key observations are all the profile's PAS block has; a take stores none of the 21 PAS
+  readings, X22 of `docs/OPEN-ITEMS.md`; the 19 rows that carried it from group 5 to group 5b are no longer stored on new takes; the view
+  `v_now` labels such a reading `worked out`, §3.10; no Jyotish row carries it since X17, so the
   export no longer lists the dated readings' value on the take's own date). Borderline's scorer, a later group's, still stores its own. For a chart take stored with a
   pointer to the birth observation (`birth_observation`), the ingest follows the pointer in the store to check
   that the readings made from the birth latitude come back equal before it leaves them out. The take's side
   block keeps no copy of the birth input when it has the pointer (X18); a take without the pointer keeps it.
 
 The registry also holds a list `passages`: one row per `passage` key, with its home, what it is made from,
-its function (`<module>.readings.work_out`) and that function's version. A row may also carry `not_made` (the function does not make the reading yet; none since X13) or `kept_stored` (see above; the 19 PAS rows since group 5, none for Jyotish since X17). Each row's station and channel are
+its function (`<module>.readings.work_out`) and that function's version. A row may also carry `not_made` (the function does not make the reading yet; none since X13) or `kept_stored` (see above; the 12 PAS rows since group 5b, none for Jyotish since X17). Each row's station and channel are
 worked out from `modules/structure/tree.json` when the registry is loaded (`registry.passage_of`); the rows
 keep no copy, and no axis keeps a copy of its module's station. So moving a module to another station changes
 `tree.json`; then `python -m exams build` (from `modules/`) makes `registry/items.json` again, because its
@@ -535,23 +538,24 @@ that module stores no value for them: they are made again from its answer rows, 
 as `worked out`. A take stored before X21 holds the four values; they are read as before, and they are in the table too. The
 registry sync digest changed with the registry, so a store built before is marked for `rebuild-readings --stale`.
 
-**PAS, since storage group 5 (2026-12-20; X22 of `docs/OPEN-ITEMS.md`).** `pas` is a finished group (`descent.passage.DROP_REMOVED`), so
+**PAS, since storage groups 5 and 5b (2026-12-20; X22 of `docs/OPEN-ITEMS.md`).** `pas` is a finished group (`descent.passage.DROP_REMOVED`), so
 a new PAS take stores its answers and no removed key, and the opened view leaves the 16 removed PAS keys out of an old take too:
-`v_now` and `v_reading` hold none of them. The two readings that a take no longer stores, `pas.digit_symbol` and
-`pas.normal_level`, are worked out on opening and are rows of `w_value`. The other 19 PAS readings are marked `kept_stored` in the
-registry: the registry holds them `passage` (a reading function makes them), but a new take still stores them, because a later
-session stores some of them as key observations with their own record. A `kept_stored` reading is labelled `worked out` in the
-`held` column, once for each subject and key, like any reading held `passage`. The label follows what the registry holds the key to be, not
-where the value was read. The value in `v_now` is the one the opened view shows: the take's stored copy, or the value of a later key
-observation where the opened document's key metadata names one. The reading function gives the same value, and `passage.disagreements`
-lists any case where it does not. The stored copy is
-still in the `value` table (and `v_current`), but it is not in `w_stored`, so `v_now` does not show it a second time. Because the
-label follows the registry and not what a take happens to store, the rows of `v_now` do not change when the follow-up step ("group 5b",
-X22 (ii)) stops storing the 19. `v_now` equals the opened view for people with every kind of PAS take: PASQ, PASQB, Wechsler,
+`v_now` and `v_reading` hold none of them. Since group 5b a new PAS take stores none of its 21 readings: they are all worked out on
+opening and are rows of `w_value` (group 5 left 19 of them stored, marked `kept_stored`). A session that gives the supplements and
+no PAS take still stores 12 of them as key observations (the 12 rows still marked `kept_stored`). Every PAS reading is labelled
+`worked out` in the `held` column, once for each subject and key, like any reading held `passage`. The label follows what the
+registry holds the key to be, not where the value was read, so the rows of `v_now` did not change when group 5b stopped storing the
+19. The value in `v_now` is the one the opened view shows: a key observation's value where the opened document's key metadata names
+one, else the value the replay gives for the current take. The reading function gives the same value, and `passage.disagreements`
+lists any case where it does not. A stored copy (an old take's, a key observation's) is still in the `value` table (and
+`v_current`), but it is not in `w_stored`, so `v_now` does not show it a second time. `v_now` equals the opened view for people with every kind of PAS take: PASQ, PASQB, Wechsler,
 supplements only, an old take followed by new sessions, and a session the session check does not reproduce (stored in full, as the
 scorer made it). A later PASQ take is the current take as a whole, so a Wechsler reading then shows in `v_reading` with `is_current = 0`
 and not in `v_now` (`server/tests/test_readings_table.py` `PasKinds`). A store built before group 5 is marked stale by the change of
-the registry (the digest covers `DROP_REMOVED` and `axes.json`); `rebuild-readings --stale` makes its rows again.
+the registry (the digest covers `DROP_REMOVED` and `axes.json`); `rebuild-readings --stale` makes its rows again. Group 5b changed `axes.json`
+(the marks and their reasons), so every store is marked stale once more; `PasKinds.test_a_store_built_before_group_5b_is_brought_in_line_by_rebuild_stale`
+builds a store as group 5 stored it (19 readings on the take), rebuilds it with `--stale`, and finds `v_now` equal to the opened view
+and the stored cells untouched.
 
 **Borderline, since storage group 6 (2026-12-20).** `borderline` is a finished group (`descent.passage.DROP_REMOVED`, 12 modules), so
 a new Borderline take stores its answers, the coordinate and the nine feed switches (the ten keys held `stored`: made where the
@@ -671,7 +675,7 @@ review, 2026-12-20; the times are wall clock):
 subjects built from scorer takes (`uprofile/tests/test_readings.py`) and of 34 people driven through the app
 (`server/tests/test_readings_table.py`), and, as a one-off run on 2026-12-20, over the 313-person population: 63,013 cells in `v_now`
 (34,337 worked out, 1,076 of them the four Anima / Animus routing answers, and 28,676 stored; 65,349 and 31,012 stored before group 5 made `pas` a finished group, whose 16 removed keys the opened view no longer shows) equal to the opened view on both databases, and equal to `query --current` and to
-`query --population` for fifteen keys (the first of each module that has readings, and three PAS keys), with no difference. The 313 people were written before group 5, with every PAS key stored. Their rows were first built as an earlier store holds them (the code with `pas` taken out of `DROP_REMOVED`): 59,803 `w_value` rows and the 2,336 removed PAS cells in `v_now`. Opened by the code as it is now, all 313 were due for `rebuild-readings --stale` (the registry sync digest had changed); the command made their rows again (313 people, 59,803 rows, 7.2 s on SQLite), none was due after it, and the 16 removed PAS keys were no longer in `v_now`. `server/tests/test_readings_table.py` `PasKinds` does the same for people driven through the app (below). Group 6 (Borderline), the same way, on a copy of that population (2026-12-20; SQLite and a local PostgreSQL 16, equal): built as an earlier store holds it (`borderline` taken out of `DROP_REMOVED`), `v_now` held 63,013 cells and 3,574 of them were removed Borderline keys; opened by the code as it is now, all 313 were due for `rebuild-readings --stale`; the command made 59,803 rows (9.0 s on SQLite, 18.7 s on PostgreSQL); none was due after it, `v_now` held 59,439 cells (34,337 worked out, as before, and 25,102 stored, 3,574 fewer), no removed Borderline key was in `v_now` or `v_reading`, Borderline showed 9,753 worked-out cells and 2,590 stored ones (6,164 before), and `v_now` equalled the opened view, `query --current` and `query --population` for ten keys (the first of each module that has readings), with no difference. The 313 people were written before group 6, so their Borderline takes still hold every reading they stored; `w_value` is unchanged. `server/tests/test_readings_table.py` `BorderlineKinds` does the same for people driven through the app. The tests also hold that a rebuild twice
+`query --population` for fifteen keys (the first of each module that has readings, and three PAS keys), with no difference. The 313 people were written before group 5, with every PAS key stored. Their rows were first built as an earlier store holds them (the code with `pas` taken out of `DROP_REMOVED`): 59,803 `w_value` rows and the 2,336 removed PAS cells in `v_now`. Opened by the code as it is now, all 313 were due for `rebuild-readings --stale` (the registry sync digest had changed); the command made their rows again (313 people, 59,803 rows, 7.2 s on SQLite), none was due after it, and the 16 removed PAS keys were no longer in `v_now`. `server/tests/test_readings_table.py` `PasKinds` does the same for people driven through the app (below). Group 6 (Borderline), the same way, on a copy of that population (2026-12-20; SQLite and a local PostgreSQL 16, equal): built as an earlier store holds it (`borderline` taken out of `DROP_REMOVED`), `v_now` held 63,013 cells and 3,574 of them were removed Borderline keys; opened by the code as it is now, all 313 were due for `rebuild-readings --stale`; the command made 59,803 rows (9.0 s on SQLite, 18.7 s on PostgreSQL); none was due after it, `v_now` held 59,439 cells (34,337 worked out, as before, and 25,102 stored, 3,574 fewer), no removed Borderline key was in `v_now` or `v_reading`, Borderline showed 9,753 worked-out cells and 2,590 stored ones (6,164 before), and `v_now` equalled the opened view, `query --current` and `query --population` for ten keys (the first of each module that has readings), with no difference. The 313 people were written before group 6, so their Borderline takes still hold every reading they stored; `w_value` is unchanged. `server/tests/test_readings_table.py` `BorderlineKinds` does the same for people driven through the app. Group 5b (PAS's 19 kept readings leave the take), the same way, on a copy of that population (2026-12-20, SQLite): built as group 5 holds it (the registry with the 19 rows marked), then opened by the code as it is now, all 313 were due for `rebuild-readings --stale`; the command made their rows again (8.1 s), none was due after it, and every count was the same as before it (59,803 `w_value`, 25,102 `w_stored`, 59,439 cells in `v_now`: 34,337 worked out and 25,102 stored; `w_take` 10,425 on this run), because the 313 people were written before group 5 and every take of theirs is old. `v_now` equalled the opened view for the 21 PAS keys for all 313 people (0 differences). `PasKinds` does the same for people driven through the app, with new takes (below). The tests also hold that a rebuild twice
 and a drop then a rebuild give identical rows; that a finish, a birth save and an About-you save refresh that subject and no
 other; that a refresh which fails (and one whose stale mark fails too) never fails the request; that the app never selects from the
 readings table or its views; and that an old store (one written before this step, one written by the old build, commit

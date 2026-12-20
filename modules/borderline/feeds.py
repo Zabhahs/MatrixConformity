@@ -131,9 +131,9 @@ def _num(x):
 
 
 def computed(feeds, obs):
-    """{signal name: 0-1 or None}: the home modules' functions applied to the feed values (on or fixed),
-    unrounded. Used where a signal cannot be read as its home key (a feed fixed, or a take stored before
-    the home module wrote the key)."""
+    """{signal name: 0-1 or None}: the home modules' functions applied to the feed values, unrounded, for the signals that
+    cannot be read as their home key: those with a feed not on (a feed fixed to a stated value, or off). A signal whose feeds
+    are all on is its home module's key, which Tiferet's intake finds in the document opened at the finish (M2)."""
     val = {fid: (f["value"] if f["state"] != "off" else None) for fid, f in feeds.items()}
     s = {}
     p = pas_signals.from_feed_values(val["pas.contact"], val["pas.compensation"], val["pas.digit_symbol"],
@@ -145,7 +145,12 @@ def computed(feeds, obs):
     s["autistic_overlap"] = raadsr_signals.autistic_overlap(val["raadsr.social_relatedness"], val["raadsr.sensory_motor"])
     if isinstance(val["qcae.contagion_vs_perspective"], dict):
         s["qcae_signature"] = qcae_signals.contagion_vs_perspective(val["qcae.contagion_vs_perspective"])
-    return s
+    return {name: x for name, x in s.items() if not _all_on(feeds, name)}
+
+
+def _all_on(feeds, name):
+    """Whether every feed the signal is made from is on."""
+    return all(feeds[f]["state"] == "on" for f in HOME[name][1]) if name in HOME else False
 
 
 def signals(feeds, obs, params, vals=None):
@@ -155,6 +160,6 @@ def signals(feeds, obs, params, vals=None):
     vals = vals or {}
     s = computed(feeds, obs)
     for name, (key, fids) in HOME.items():
-        if all(feeds[f]["state"] == "on" for f in fids) and _num(vals.get(key)):
+        if _all_on(feeds, name) and _num(vals.get(key)):
             s[name] = vals[key]
     return {k: (round(x, 4) if isinstance(x, float) else x) for k, x in s.items()}

@@ -1085,21 +1085,37 @@ class GroupFiveStoresTheEssence(unittest.TestCase):
         self.assertTrue(passage.removed_key("borderline", "borderline.icd11.severity"))  # group 6 is done
         self.assertFalse(passage.removed_key("borderline", "borderline.coordinate"))
         self.assertTrue(passage.worked_out_key("pas", "pas.digit_symbol"))  # worked out, no key observation covers it
-        self.assertFalse(passage.worked_out_key("pas", "pas.ei.primitive"))  # kept_stored: a key observation can cover it
+        self.assertTrue(passage.worked_out_key("pas", "pas.ei.primitive"))  # worked out: a take stores none (group 5b, X22 (ii))
+        self.assertTrue(passage.worked_out_key("pas", "pas.ei.modification"))  # a take leaves it out as well
+        self.assertFalse(passage.key_observation_kept("pas", "pas.ei.primitive"))  # no session without a take gives it
+        self.assertTrue(passage.key_observation_kept("pas", "pas.ei.modification"))  # a supplements-only session stores it
+        self.assertFalse(passage.key_observation_kept("qcae", "pas.ei.modification"))  # another module's key
         self.assertFalse(passage.worked_out_key("pas", "pas.ei.awareness"))  # removed, not worked out
         self.assertFalse(passage.worked_out_key("qcae", "pas.ei.primitive"))  # another module's key
         self.assertFalse(passage.worked_out_key("borderline", "borderline.coordinate"))
 
-    def test_the_registry_marks_the_pas_readings_a_new_take_keeps(self):
-        """X22, group 5: 19 of PAS's 21 readings stay stored on a new take, and the registry says so (a
-        kept_stored mark with its reason on each passages row): not the Digit Symbol and the Normal Level, which no key
-        observation covers."""
+    def test_the_registry_marks_the_pas_readings_a_supplements_only_session_stores(self):
+        """X22 (ii), group 5b: no PAS take stores a reading its function works out (all 21 passages rows are worked out of
+        a take). The 12 readings a session that gives the supplements and no PAS take stores as key observations are
+        marked kept_stored, with the reason: they are the keys the scorer gives such a session, read here from the
+        scorer (modification, compensation state and contact stability, the formula and the signals made from them), not a
+        list. With no take, they are all the profile's PAS block has."""
+        from pas import observe
         rows = {r["key"]: r for r in passage.registry_passages()["passages"] if r.get("home") == "pas"}
         kept = {k for k, r in rows.items() if r.get("kept_stored")}
         self.assertEqual(len(rows), 21)
-        self.assertEqual(kept, set(rows) - {"pas.digit_symbol", "pas.normal_level"})
+        pole = {"ei": "E", "rf": "R", "au": "A"}
+        prior = {"values": {"pas.%s.%s" % (d, l): v for d in pole for l, v in (("primitive", pole[d]), ("compensation", "c"))},
+                 "key_meta": {"pas.%s.%s" % (d, l): {"observed_at": "2026-01-01T00:00:00Z"} for d in pole
+                              for l in ("primitive", "compensation")}}
+        e = observe.score({"kind": "pasq", "observed_at": "2026-12-02T10:00:00Z", "source": "in_app", "prior": prior,
+                           "pasqc": {"answers": {"pasqc.%d" % i: i % 5 + 1 for i in range(1, 16)}},
+                           "pasqbs": {"answers": {"pasqbs.%d" % i: i * 2 % 5 + 1 for i in range(1, 13)}, "primitive_poles": pole}})
+        gave = {k for k in e["key_meta"] if k in rows}  # the readings of a take-less entry (the removed keys are not rows)
+        self.assertEqual(kept, gave)
+        self.assertEqual(len(kept), 12)
         self.assertTrue(all(len(rows[k]["kept_stored"]) > 40 for k in kept))  # a reason, not a flag
-        self.assertFalse(any(passage.worked_out_key("pas", k) for k in kept))
+        self.assertTrue(all(passage.worked_out_key("pas", k) for k in rows))  # a take stores none of the 21
         self.assertFalse(hasattr(passage.readings_module("pas"), "KEY_OBSERVED"))  # one list: the registry
 
     def test_a_version_one_pas_take_that_holds_every_reading_opens_as_stored(self):
@@ -1270,3 +1286,25 @@ class GroupSixStoresTheEssence(unittest.TestCase):
         stored = sorted(k for k, h in passage.registry_passages()["held"].items() if k.startswith("borderline.") and h == "stored")
         self.assertEqual(len(stored), 10)
         self.assertIn("borderline.coordinate", stored)
+
+
+class TiferetTakesInWhatDescendsToIt(unittest.TestCase):
+    """M2 (essence.md section 2.2; X24 of docs/OPEN-ITEMS.md): the spheres whose readings reach Tiferet are read from
+    tree.json and the registry, never written in code."""
+
+    def test_the_spheres_that_reach_tiferet(self):
+        self.assertEqual(passage.reaching("borderline"), {"jyotish", "pas", "qcae", "raadsr", "borderline"})
+        for below in ("soir", "anima_animus", "aacs", "babylonian", "intake", "journal", "consistency", "subject"):
+            self.assertNotIn(below, passage.reaching("borderline"), below)  # below Tiferet, on a channel (Da'at) or Keter's
+        self.assertEqual(passage.reaching("pas"), {"pas"})  # nothing ends at Binah
+        self.assertEqual(passage.reaching("no_such_module"), {"no_such_module"})
+
+    def test_the_set_follows_the_tree(self):
+        """Move Chesed's first channel off Tiferet (to the channel between Hod and Yesod) and QCAE no longer reaches it."""
+        registry = passage._uregistry()
+        tree = copy.deepcopy(registry.load_tree())
+        tree["ruling"]["routes"]["chesed"] = [22, 9]
+        with mock.patch.object(registry, "load_tree", return_value=tree):
+            got = passage.reaching("borderline")
+        self.assertEqual(got, {"jyotish", "pas", "raadsr", "borderline"})
+        self.assertEqual(passage.reaching("borderline"), {"jyotish", "pas", "qcae", "raadsr", "borderline"})

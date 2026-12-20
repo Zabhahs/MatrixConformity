@@ -3,7 +3,9 @@
 > **2026-12-12** (docs/VISION.md, fifteenth to seventeenth statements): the SOI-R take carries its norm
 > position as `soir.norm.*` keys (not `extra.norm`); the engines' readings are stored as keys by the
 > ingest. Borderline is re-scored only when a module that descends to Tiferet changed in the session
-> (`pipeline.BORDERLINE_SOURCES`: PAS, QCAE, RAADS-R, Jyotish), never because of SOI-R or Anima / Animus;
+> (PAS, QCAE, RAADS-R, Jyotish: read from tree.json and the registry by `passage.reaching("borderline")` since 2026-12-20, X24 of docs/OPEN-ITEMS.md; no list in code), never because of SOI-R or Anima / Animus;
+> at a finish the Borderline scorer is handed the profile opened at the finish date for those spheres and Tiferet itself (M2);
+> the exam runner reads the primitive pole an exam item is worded from through the opened profile (`App._exam_profile_values`);
 > its self-harm flag is a value of the take (no copy from `extra.flags`). Where this page says
 > `extra.norm`, read the keys.
 
