@@ -163,9 +163,69 @@ class RegistryStore(StoreCase):
 
     def test_sync_is_idempotent_and_keeps_ids(self):
         before = {r["key"]: r["id"] for r in self.conn.execute("SELECT key, id FROM axis")}
-        registry.sync(self.conn)
+        registry.sync(self.conn, force=True)
         after = {r["key"]: r["id"] for r in self.conn.execute("SELECT key, id FROM axis")}
         self.assertEqual(before, after)
+
+    def test_an_unchanged_registry_is_not_written_again(self):
+        """Every open of the store syncs; with axes.json and the ruling as last synced, it writes nothing
+        (a hash in store_meta), so an open costs a few statements instead of some 400."""
+        key = next(iter(self.reg.by_key))
+        self.conn.execute("UPDATE axis SET unit = 'changed by hand' WHERE key = ?", (key,))
+        self.conn.commit()
+        registry.sync(self.conn)
+        self.assertEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (key,)).fetchone()[0], "changed by hand")
+        registry.sync(self.conn, force=True)
+        self.assertNotEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (key,)).fetchone()[0], "changed by hand")
+        self.assertTrue(self.conn.execute("SELECT value FROM store_meta WHERE key = 'registry'").fetchone()[0])
+
+    def test_an_unchanged_registry_still_rebuilds_a_missing_view(self):
+        """The skip covers the registry rows only: the pivot views keep their own hash and are checked on every open."""
+        from uprofile import views
+        names = [n for n in (self.conn.views() if hasattr(self.conn, "views") else
+                             [r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type = 'view'")])
+                 if n.startswith(views.PREFIX)]
+        self.assertTrue(names)
+        self.conn.execute("DROP VIEW %s" % names[0])
+        self.conn.commit()
+        registry.sync(self.conn)  # registry unchanged: no row is written, the view is back
+        again = (self.conn.views() if hasattr(self.conn, "views") else
+                 [r[0] for r in self.conn.execute("SELECT name FROM sqlite_master WHERE type = 'view'")])
+        self.assertIn(names[0], again)
+
+    def test_a_new_sync_version_syncs_once_more(self):
+        key = next(iter(self.reg.by_key))
+        self.conn.execute("UPDATE axis SET unit = 'changed by hand' WHERE key = ?", (key,))
+        self.conn.commit()
+        with mock.patch.object(registry, "SYNC_VERSION", registry.SYNC_VERSION + 1):
+            registry.sync(self.conn)
+        self.assertNotEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (key,)).fetchone()[0], "changed by hand")
+
+    def test_a_store_synced_at_an_older_registry_is_synced_again_at_a_changed_one(self):
+        """The hash covers the whole of axes.json and the ruling, so any change the sync writes (a unit, a bound,
+        a level added at the end, a station) is written at the next open; a change to `held` or `passages`, which
+        the sync does not write, also changes it (one sync more, nothing different written)."""
+        def rows():
+            return ([tuple(r) for r in self.conn.execute("SELECT key, station, value_type, levels, unit, min_value, max_value, status FROM axis ORDER BY key")],
+                    [tuple(r) for r in self.conn.execute("SELECT * FROM axis_level ORDER BY 1, 2")])
+        now = rows()
+        old = json.loads(json.dumps(DATA))
+        graded = next(a for a in old["axes"] if a.get("levels") and len(a["levels"]) > 1)
+        short = graded["levels"][:-1]                     # the level the new registry added at the end
+        united = next(a for a in old["axes"] if a.get("unit"))
+        united["unit"] = "an older unit"
+        held = next(a for a in old["axes"] if a.get("held"))
+        held["held"] = "stored" if held["held"] != "stored" else "passage"   # not written by the sync
+        registry.sync(self.conn, old)
+        self.conn.execute("DELETE FROM axis_level WHERE axis_id = (SELECT id FROM axis WHERE key = ?) AND idx = ?",
+                          (graded["key"], len(short)))
+        self.conn.execute("UPDATE axis SET levels = ? WHERE key = ?", (json.dumps(short), graded["key"]))
+        self.conn.commit()
+        self.assertEqual(self.conn.execute("SELECT unit FROM axis WHERE key = ?", (united["key"],)).fetchone()[0], "an older unit")
+        registry.sync(self.conn)                          # the current registry: the hash differs, so it is written
+        self.assertEqual(rows(), now)
+        registry.sync(self.conn)                          # and now it is skipped
+        self.assertEqual(rows(), now)
 
     def test_level_reorder_refused(self):
         data = json.loads(json.dumps(DATA))

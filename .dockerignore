@@ -1,0 +1,12 @@
+**/__pycache__
+**/*.sqlite
+**/*.sqlite-*
+.git
+.vercel
+_site
+**/screens
+modules/intake/tests
+modules/jyotish/build
+modules/visualizer/astrofait/build
+modules/babylonian/build
+server/data

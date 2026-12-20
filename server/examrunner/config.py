@@ -91,7 +91,8 @@ class Config:
             db_path=path("MC_DB", "examrunner.sqlite"),
             profile_db_path=path("MC_PROFILE_DB", "profile.sqlite"),
             host=os.environ.get("MC_HOST", "127.0.0.1"),
-            port=int(os.environ.get("MC_PORT", "8750")),
+            # MC_PORT; else PORT, which container hosts such as Cloud Run set; else 8750
+            port=int(os.environ.get("MC_PORT") or os.environ.get("PORT") or "8750"),
             ui_url=os.environ.get("MC_UI_URL") or None,
             cors_origins=tuple(o.strip() for o in os.environ.get("MC_CORS_ORIGINS", "").split(",") if o.strip()),
             dev_login=_flag("MC_DEV_LOGIN"),

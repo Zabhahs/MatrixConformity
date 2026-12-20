@@ -249,3 +249,5 @@ codespace uses only storage.
 - Running it on your own computer instead: `./server/run.sh`, then open http://127.0.0.1:8750/
   (`--offline` uses a ~100-place fixture instead of downloading GeoNames).
 - Testing the alpha and reporting findings: `docs/ALPHA-QA.md`.
+- Putting the proof of concept on the web (Vercel for the page, a container host for the server, Supabase
+  for the database), step by step: `docs/DEPLOY.md`.

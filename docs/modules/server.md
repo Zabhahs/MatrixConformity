@@ -50,8 +50,8 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `MC_HOST`, `MC_PORT` | `127.0.0.1`, `8750` | listen address |
-| `MC_PUBLIC_URL` | `http://host:port` | base of the default redirect URIs |
+| `MC_HOST`, `MC_PORT` | `127.0.0.1`, `8750` | listen address. Without `MC_PORT` the port is `PORT` when set (container hosts such as Cloud Run set it), else 8750; `server/run.sh` and the codespace set `MC_PORT=8750`, so a stray `PORT` does not move them |
+| `MC_PUBLIC_URL` | `http://host:port` | the public origin: base of the default redirect URIs and of the page a redirect sign-in returns to. Behind Vercel, the Vercel address (§11, `docs/DEPLOY.md`) |
 | `MC_DATA_DIR` | unset | one directory for every store; the three file defaults below are put in it (a persistent volume in deployment) |
 | `MC_DB` | `examrunner.sqlite` | the runner's store: accounts, sign-in sessions, birth data, exam sessions, answers. A path (SQLite) or a `postgresql://` URL (§12) |
 | `MC_PROFILE_DB` | `profile.sqlite` | the Universal Profile store (`modules/profile`); a path or a `postgresql://` URL |
@@ -60,7 +60,7 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 | `MC_SERVE_UI` | on | serve `ui/prototype` and the renderer from this origin (§11) |
 | `MC_OWNER_PASS_HASH` | unset | enables owner access (§3.1): the value `python -m examrunner owner-hash` prints |
 | `MC_OWNER_RATE`, `MC_OWNER_RATE_WINDOW` | `5`, `900` | owner access attempts allowed per client address per window (seconds); four times that overall |
-| `MC_TRUST_PROXY` | off | `1`: take the client address from `X-Forwarded-For` (behind a reverse proxy) |
+| `MC_TRUST_PROXY` | off | `1`: take the client address from `X-Forwarded-For`, its first entry (behind a reverse proxy; whether Vercel puts the visitor's address there for an outside origin was not confirmed, and a caller of the container's own address can set the entry itself). Used only by the owner access rate limit |
 | `MC_LOG_LEVEL`, `MC_LOG_FILE`, `MC_LOG_DEBUG` | `INFO` for `serve`, `stderr`, off | structured logs (docs/modules/logging.md) |
 | `MC_CORS_ORIGINS` | none | comma-separated origins allowed to call the API from a browser (`*` for any) |
 | `MC_SESSION_DAYS` | 30 | sign-in session lifetime |
@@ -533,6 +533,25 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   configured; an unrecorded chart failing softly; the configuration.
 - `test_pipeline.py`: all nine exams scored into the store, ask-once, divergence follow-up and
   explanation, the self-harm items, answer checks, retakes, account isolation.
+- `test_hosting.py`: the server behind a host: the port from `PORT` (`MC_PORT` wins, 8750 by default,
+  `run.sh` and the codespace pin 8750), `MC_PUBLIC_URL` as the redirect base, no `Set-Cookie` on any
+  sign-in (guest, owner, the OAuth callback's 303), `Cache-Control: no-store` on the 303, the static 302
+  and the API, the owner rate limit per `X-Forwarded-For` address with `MC_TRUST_PROXY` and per
+  connection without it, `/healthz` 200 and 503.
+- `test_pg_hosting.py`: the hosted URL forms (session pooler, transaction pooler, direct, with `sslmode`)
+  through libpq's parser; with `UPROFILE_TEST_PG`, the app surviving connections the server ends, a
+  connection lost inside a transaction refused until rollback, no server-side prepared statements; with
+  `UPROFILE_TEST_PG_TLS` (`tools/local_pg.sh start --ssl`), the app on `sslmode=require` with both stores'
+  connections encrypted.
+- `test_vercel_layout.py`: the hosted layout locally: `tools/vercel_standin.py` (the site from
+  `tools/build_site.sh` and the routes of `vercel.json`) in front of the server, `tests/browser/vercel_layout.js`
+  in headless Chromium through guest sign-in, birth data, one SOI-R exam, insights, the write-up and its
+  download, the soul (renderer and six shaders from the site's origin), the export; no score on screen,
+  every `/api/` call to the site's origin; repeated on PostgreSQL with `UPROFILE_TEST_PG`; skipped without
+  Node and its playwright package.
+- With `UPROFILE_TEST_PG` and `UPROFILE_TEST_PG_ALL=1`, every app the tests build keeps both stores in a
+  fresh PostgreSQL database (`tests/helpers.py`), dropped when the run ends; the SQLite backup test is
+  skipped there.
 
 ## 9. Assumed here (proposed)
 
@@ -599,13 +618,31 @@ docker run -p 8750:8750 -v mc-data:/data -e MC_PUBLIC_URL=https://app.example \
   -e MC_OWNER_PASS_HASH='pbkdf2_sha256$600000$…' matrixconformity
 ```
 
-The image listens on `0.0.0.0:8750`, keeps both stores in `/data` (`MC_DATA_DIR`; mount a
+The image listens on `0.0.0.0:8750` (or the host's `PORT`), keeps both stores in `/data` (`MC_DATA_DIR`; mount a
 persistent volume), has the GeoNames cities1000 database built in (`--build-arg GEONAMES=0` skips
 it) and the headless Astrolog compiled in its own build stage (`/app/bin/astrolog`, `MC_ASTROLOG`;
 chart spheres cached in `/data/spheres`), logs JSON lines at INFO to stderr, runs as an unprivileged user and checks `/healthz`. Set
 `MC_PUBLIC_URL` to the public origin (the OAuth redirect URIs and the post-sign-in redirect are
 built from it), `MC_TRUST_PROXY=1` behind a reverse proxy that sets `X-Forwarded-For`, and the
 Google and Apple variables (§2) once those credentials exist. TLS is the proxy's or the platform's.
+
+**Hosted proof of concept (`docs/DEPLOY.md`).** Vercel serves the static site that
+`tools/build_site.sh` assembles (the page, the renderer and its shaders, at the repository paths) and
+forwards `/api/*` to the container through the route in `vercel.json`, whose destination is the Vercel
+setting `MC_API_ORIGIN`. Page and API share one origin, so `MC_CORS_ORIGINS` stays unset and the page's
+relative `/api/` calls (`window.MC_API_BASE` empty) need no build step. The container runs this image
+with `MC_DB` and `MC_PROFILE_DB` on Supabase's session pooler (§12), `MC_PUBLIC_URL` set to the Vercel
+address, `MC_TRUST_PROXY=1`, and exactly one instance: the finish guard (which sessions are being
+finished) and the owner rate limit live in the process's memory. Sign-in is a bearer token in the
+`Authorization` header; the server sets no cookie, so no cookie flags are involved. Every API answer, the
+sign-in callback's 303 (which carries the token) and the static 302 send `Cache-Control: no-store`, since
+Vercel may cache rewritten answers that allow it. `/healthz` answers 503 when a store does not answer.
+The image builds the Jyotish driver, the Babylonian driver (with its star file) and the headless Astrolog
+in one build stage, runs each once on the real ephemeris, and sets `MC_JYOTISH_DRV`, `MC_JYOTISH_EPHE`,
+`MC_BABYLONIAN_DRV`, `MC_BABYLONIAN_EPHE` and `MC_ASTROLOG`; it installs `requirements-pg.txt` (psycopg),
+listens on `MC_PORT`, else `PORT`, else 8750, and its health check follows the same port.
+`tools/vercel_standin.py` stands in for Vercel locally, and `tests/test_vercel_layout.py` drives the whole
+flow through it in headless Chromium (`MC_TEST_API_ORIGIN` points it at a running container instead).
 
 **Storage: SQLite on a persistent volume now, PostgreSQL ready (§12).** One instance (the SQLite
 stores are files with in-process locks), `/data` on a volume, `python -m examrunner backup` for
@@ -617,7 +654,29 @@ database) and move the data with `export-bundle` / `import-bundle`; GeoNames is 
 Both stores open through one adapter (`modules/profile/uprofile/adapter.py`; design and SQL
 details: `docs/modules/profile.md` §3.4-3.9). A path is SQLite, opened with WAL,
 `synchronous=NORMAL`, foreign keys and a busy timeout; a `postgresql://` URL is PostgreSQL
-(`pip install 'psycopg[binary]'`). The runner's schema is the numbered migrations in
+(`pip install -r requirements-pg.txt`, psycopg 3.3.10).
+
+**PostgreSQL status (2026-12-13).** Run on a real server (PostgreSQL 16.15, `tools/local_pg.sh`): the
+PostgreSQL tests pass (`test_storage.EndToEndPostgres`, `test_pg_hosting`, the profile store's
+`test_durable.Postgres`), and so do the whole server and profile suites with every test's stores on
+PostgreSQL (`UPROFILE_TEST_PG_ALL=1`; tests about the SQLite file itself are skipped there). The URL is
+passed to libpq as it is, so its parameters go in the query string. For Supabase use the session pooler
+(IPv4 on every plan, port 5432, user `postgres.<project-ref>`):
+`postgresql://postgres.<ref>:<password>@aws-<...>.pooler.supabase.com:5432/postgres?sslmode=require&keepalives=1&keepalives_idle=30`.
+`sslmode=require` was tried against a server that admits the user only over TLS. A connection the
+database ends (a pooler or database restart) is reopened on the next statement when no transaction was
+open; a transaction that loses its connection fails and the connection refuses statements until
+`rollback()`. Statements are never prepared on the server (`prepare_threshold=None`), so the
+transaction pooler (port 6543) works as well. The runner store holds one connection for the life of the
+process, and so does the profile store on PostgreSQL (`pipeline.ProfileStore`, one connection for the
+process, each use ending in a rollback so no transaction stays open between requests; a use opened while
+another is open, such as a read inside a batch, gets a connection of its own; SQLite opens one per use).
+Saving birth data uses the store 3 times, finishing an exam 11, the export 4. Each use used to re-write the
+key registry (418 statements); it is skipped when axes.json and the tree's ruling are unchanged (a
+hash in `store_meta`, key `registry`; the hash covers the whole of axes.json, so a change to `held` or
+`passages` also makes one more sync). On PostgreSQL the server makes that check once, when it starts, so
+an edit to axes.json takes effect at the next restart (SQLite checks at every use). Each statement still crosses the network, so the database belongs in
+the container's region. The runner's schema is the numbered migrations in
 `server/examrunner/migrations/`, tracked in `runner_schema_migration` (the profile store's in
 `schema_migration`); a store made before migrations were tracked is adopted. Every statement is in
 the SQL both databases share (`INSERT … ON CONFLICT … DO UPDATE` replaced `INSERT OR REPLACE`).

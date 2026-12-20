@@ -259,6 +259,16 @@ if __name__ == "__main__":
     unittest.main()
 
 
+def drop_readings_version(conn, oid):
+    """An observation as a store written before step 0b keeps it: no readings_version in its meta (SQLite's
+    json_remove; PostgreSQL's jsonb minus, the column being text there)."""
+    if getattr(conn, "dialect", "sqlite") == "postgres":
+        sql = "UPDATE observation SET meta = (meta::jsonb - 'readings_version')::text WHERE id = ?"
+    else:
+        sql = "UPDATE observation SET meta = json_remove(meta, '$.readings_version') WHERE id = ?"
+    conn.execute(sql, (oid,))
+
+
 def contradict(q, n):
     """Contradictory answers on items the consistency registry compares (as test_pipeline does)."""
     opts = q["response"].get("options") or []
@@ -590,8 +600,7 @@ class EssenceIsEnough(SequenceCase):
         with self.app.store.open() as st:  # the PAS takes as a store written before step 0b keeps them
             for (oid,) in st.conn.execute("SELECT id FROM observation WHERE module = 'pas'").fetchall():
                 st.conn.execute("DELETE FROM response WHERE observation_id = ?", (oid,))
-                st.conn.execute("UPDATE observation SET meta = json_remove(meta, '$.readings_version') WHERE id = ?",
-                                (oid,))
+                drop_readings_version(st.conn, oid)
             st.conn.commit()
         self.session(["pasqb"], day=4)
         snap, _ = self.snapshot()
@@ -636,7 +645,7 @@ class CarryOverFromTheProfile(SequenceCase):
             oid = st.conn.execute("SELECT id FROM observation WHERE uid = ?",
                                   (first["observation"]["observation_id"],)).fetchone()[0]
             st.conn.execute("DELETE FROM response WHERE observation_id = ?", (oid,))
-            st.conn.execute("UPDATE observation SET meta = json_remove(meta, '$.readings_version') WHERE id = ?", (oid,))
+            drop_readings_version(st.conn, oid)
             st.conn.commit()
         self.session(["borderline_pas"], answer=lambda q, n: pick(q, n + 1), skip=dcs, day=6)
         third = self.borderline()[-1]

@@ -18,6 +18,7 @@ from consistency import check as ccheck
 from consistency import readings as creadings
 from consistency.registry import Registry
 from descent import passage
+from uprofile import adapter
 from uprofile import registry as preg
 from uprofile.store import Store
 
@@ -176,20 +177,75 @@ def _rows(seq, exam):
 
 
 class ProfileStore:
-    """The Universal Profile store, opened per call (SQLite; one writer at a time)."""
+    """The Universal Profile store, opened per call (SQLite; one writer at a time).
+
+    On PostgreSQL the connection is opened once and kept for the life of the process: each new connection
+    across a network costs a handshake (TLS included), and a finish opens the store a dozen times. The server
+    is one process and `self.lock` lets one request use the store at a time, so one connection is enough;
+    PGConnection reopens it when the database drops it while idle. Every use ends with a rollback, as closing
+    a connection did: what a use did not commit is discarded, and no transaction stays open between requests.
+    A use that starts while another is open on the same thread (a read inside `batch()`) gets a connection of
+    its own, as every use did before. SQLite is unchanged: a connection per use."""
 
     def __init__(self, path):
         self.path = path
         self.lock = threading.RLock()
+        self._shared = None   # the one Store on PostgreSQL
+        self._pid = None
+        self._depth = 0
+        self.connections_opened = 0   # connections this object made, and uses it served (the tests count them)
+        self.opens = 0
+
+    def _new_store(self):
+        self.connections_opened += 1
+        return Store(self.path)
 
     @contextlib.contextmanager
     def open(self):
         with self.lock:
-            s = Store(self.path)
+            self.opens += 1
+            if adapter.dialect_of(self.path) != "postgres" or self._depth:
+                s = self._new_store()
+                try:
+                    yield s
+                finally:
+                    s.close()
+                return
+            if self._shared is not None and self._pid != os.getpid():
+                self._shared = None   # a forked copy: the connection belongs to the parent, do not use or close it
+            if self._shared is None:
+                self._shared = self._new_store()
+                self._pid = os.getpid()
+            s = self._shared
+            self._depth += 1
             try:
+                s._tx = False
+                s.reg = preg.Registry(s.conn)   # the axis table as stored now: axes a rolled-back use registered are gone
                 yield s
+            except BaseException:
+                s._tx = False
+                self._end(s)
+                raise
+            else:
+                self._end(s)
             finally:
-                s.close()
+                self._depth -= 1
+
+    @staticmethod
+    def _end(s):
+        try:
+            s.conn.rollback()
+        except Exception:
+            try:
+                s.conn.reconnect()
+            except Exception:
+                pass
+
+    def close(self):
+        with self.lock:
+            if self._shared is not None and self._pid == os.getpid():
+                self._shared.close()
+            self._shared = None
 
     def append(self, subject, module, doc):
         with self.open() as s:

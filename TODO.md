@@ -192,7 +192,8 @@ Wechsler take in the same session hid `pas.digit_symbol`) and set 13 thresholds 
     AO 6448), the one possible cuneiform route to sign colours, not yet read (resolution §3).
   - [ ] Visibility beyond ±60° latitude is computed at Babylon (`swe_heliacal_ut`'s range); not put
     to the council (resolution §3).
-  - [ ] The Docker image builds neither ephemeris driver (as before for Jyotish).
+  - [x] The Docker image builds both ephemeris drivers (2026-12-13: `server/Dockerfile`'s engines stage, with
+    the headless Astrolog; built and run locally, `docs/DEPLOY.md`).
 
 ## 7. Future
 
