@@ -39,7 +39,7 @@ cd .. && python3 -m insights run --profile profile/snap.json
 | Command | What it does |
 |---|---|
 | `init` | Create the store or apply new migrations, then sync the axis registry. Every other command does this too. |
-| `ingest FILE…` | Store documents (§4). `--kind` names the kind when detection cannot; `--subject` names the subject when the document does not. |
+| `ingest FILE…` | Store documents (§4). `--kind` names the kind when detection cannot; `--subject` names the subject when the document does not. Each subject written has its rows of the readings table refreshed afterwards (§3.10). |
 | `export` | Write a profile snapshot (§5). `--as-of D`, or `--snapshot UID` to rebuild a saved one; `--save` records it; `--loose` keeps keys and modules the schema does not name; `--pre-ruling-names` writes the old key names (§5.4). Exit 1 when the output does not validate. |
 | `axes [--module M] [--format md\|json]` | The axis registry as stored. |
 | `series --subject S KEY` | One key's values over time, with the observation each came from. A reading worked out at a passage (held `passage`) is answered as `query --history` answers it: each take opened, so a take that does not store the reading gets it from its home module's `readings.py` (since 2026-12-13, group 2). |
@@ -47,8 +47,10 @@ cd .. && python3 -m insights run --profile profile/snap.json
 | `schema --dialect sqlite\|postgres` | The DDL. |
 | `bench SNAPSHOT… [--subjects N]` | The storage comparison of §3.3 on any snapshot. |
 | `query [SQL] [--current\|--history KEY\|--answers\|--population KEY\|--pivot M\|--views]` | Read-only SQL, or a named question over the views (§3.5-3.6). `--subject`, `--module`, `--exam`, `--min`, `--max`, `--equals` narrow it; `--format table\|csv\|tsv\|json`. A reading the registry holds as `passage` is answered by opening the vessels (`descent.passage.open_snapshot`), as of `--as-of` (default today). |
-| `export-bundle -o DIR [--runner-db R]` | Every table as JSONL, the registry and checksums (§3.8); with `--runner-db`, the exam runner's store too. |
-| `import-bundle DIR [--runner-db R]` | Load a bundle into empty stores, SQLite or PostgreSQL (§3.8). |
+| `rebuild-readings [--subject S] [--as-of D] [--stale]` | Work the readings out again into the readings table (§3.10): everyone, one subject, or only whoever is stale, never built, or built under older reading functions. `--as-of` is the date the readings that depend on it are worked out for (default today, UTC). Exit 1 when a subject could not be worked out (it is marked stale). |
+| `drop-readings` | Drop the readings table and its two views (§3.10). Nothing else is touched. |
+| `export-bundle -o DIR [--runner-db R]` | Every table as JSONL, the registry and checksums (§3.8); with `--runner-db`, the exam runner's store too. The readings table is left out. |
+| `import-bundle DIR [--runner-db R]` | Load a bundle into empty stores, SQLite or PostgreSQL (§3.8). It makes the readings table again from the answers and, on PostgreSQL, runs ANALYZE. |
 | `verify-bundle DIR` | Check a bundle's checksums and row counts. |
 | `backup FILE`, `restore FILE` | Online copy of a SQLite store with SQLite's backup API, and putting one back (§3.7). |
 
@@ -96,7 +98,7 @@ Every dimension the system measures is one row of the registry, 280 in all (the 
   answer rows are their one home and `anima_animus.readings.work_out` makes them again; the counts are 93 stored,
   184 passage, 84 removed. Exception: a
   `passages` row marked `kept_stored` is a reading its function makes but a new take still stores, for the
-  reason the row gives (since group 5, 19 PAS rows carry it: a later key observation covers a take's own value, so the take keeps it; no Jyotish row carries it since X17, so the
+  reason the row gives (since group 5, 19 PAS rows carry it: a later key observation covers a take's own value, so the take keeps it until the follow-up step "group 5b", X22 of `docs/OPEN-ITEMS.md`; the view `v_now` labels such a reading `worked out`, §3.10; no Jyotish row carries it since X17, so the
   export no longer lists the dated readings' value on the take's own date). Borderline's scorer, a later group's, still stores its own. For a chart take stored with a
   pointer to the birth observation (`birth_observation`), the ingest follows the pointer in the store to check
   that the readings made from the birth latitude come back equal before it leaves them out. The take's side
@@ -219,9 +221,10 @@ derive it; a snapshot that carries it still stores it through the `consistency.*
 
 ```
 station(code, name, occupant)
-module(code, station, route, doc, retest_interval_days, default_confidence, half_life_days, items_total)
+module(code, station, route, doc, retest_interval_days, default_confidence, half_life_days, items_total,
+       leaves_by)                                              (leaves_by: migration 3)
 axis(id, key, module, station, value_type, levels, min_value, max_value, unit, aggregation,
-     retest, time_window, status, source)
+     retest, time_window, status, source, held)                (held: migration 3)
 axis_alias(alias, axis_id, pre_ruling, source)
 axis_level(axis_id, idx, label)                                WITHOUT ROWID   (migration 2)
 subject(id, uid, synthetic, created_at)
@@ -229,13 +232,19 @@ instrument(id, name, version)
 observation(id, uid, subject_id, module, role, instrument_id, observed_at, confidence, retake_count,
             rater, source, items_answered, items_total, meta, extra, origin, content_hash, ingested_at)
 value(observation_id, axis_id, num, txt, jsn)                  WITHOUT ROWID
-item(id, instrument, code)
+item(id, instrument, code, module)                             (module: migration 3)
 response(observation_id, item_id, num, txt, answered_at)       WITHOUT ROWID
 time_window(observation_id, kind, seq, label, start_date, end_date)   WITHOUT ROWID
 snapshot(id, uid, subject_id, as_of, previous_uid, meta, created_at)
 snapshot_member(snapshot_id, observation_id)                   WITHOUT ROWID
 schema_migration(version, name, applied_at)
 store_meta(key, value)                                         (migration 2: the pivot views' hash)
+tree_path(n, letter, translit, class, sphere_a, sphere_b)      (migration 3: the 22 paths, synced from tree.json)
+module_route(module, step, path)                               WITHOUT ROWID   (migration 3: synced from tree.json)
+w_value(observation_id, axis_id, num, txt, jsn, is_current)    WITHOUT ROWID   (migration 3: the readings table, §3.10)
+w_take(observation_id, is_current)                             WITHOUT ROWID   (migration 3)
+w_stored(observation_id, axis_id)                              WITHOUT ROWID   (migration 3: the stored cells v_now shows)
+w_meta(subject_id, built_at, as_of, versions, stale, stale_note)   WITHOUT ROWID   (migration 3)
 ```
 
 - **Observation** is one administration of an instrument or one engine run (`role` `take`), a
@@ -372,10 +381,12 @@ objects and lists.
 | `v_observation` | observation, with its provenance | subject, module, role, observation, observed_at, instrument, instrument_version, confidence, retake_count, rater, source, items_answered, items_total, origin, ingested_at |
 | `v_item_answer` | item answer, per exam | subject, module, exam, item, num, txt, answered_at, observation, observed_at |
 | `v_time_window` | dated period (dashas, Saturn transits) | subject, module, kind, seq, label, start_date, end_date, observation |
+| `v_reading` | worked-out reading of a take (§3.10) | subject, module, station, path, letter, axis, num, txt, json, observed_at, observation, is_current, held |
+| `v_now` | what the profile holds now: the stored values and the worked-out readings of each module's current take (§3.10) | subject, module, station, path, letter, axis, num, txt, json, observed_at, observation, held (`stored` or `worked out`) |
 | `pivot_<module>` | observation of the module | subject, observation, role, observed_at, confidence, then one column per axis of the module, named by the key without the module prefix (`cognitive`, `"dsm.1"`); a key whose remainder clashes with a leading column keeps its full name (`"intake.subject"`) |
 
 `v_current` is the latest value of each axis; the profile snapshot (§5) instead takes each
-module's latest take as a whole. The pivot views are generated from the registry
+module's latest take as a whole, and so does `v_now` (§3.10). The pivot views are generated from the registry
 (`uprofile/views.py`) and rebuilt only when it changes (a hash in `store_meta`). The exam runner's
 store has `v_answer` (every answer with its subject and session) and `v_exam_session`.
 
@@ -414,7 +425,8 @@ The views hold only what is stored. A reading worked out at its passage (registr
 value row only in a take that stored it. So `--current`, `--history`, `--population` and `--pivot` answer
 those keys by opening each subject's takes through `descent.passage.open_snapshot`, as the outputs do: a take
 that stored the reading gives it as stored; a take that did not gets it from its home module's
-`readings.py`. Every other key comes from the views as before.
+`readings.py`. Every other key comes from the views as before. The readings table (§3.10) holds those readings in
+the database too, as a rebuildable copy, so plain SQL can ask across profiles.
 
 ### 3.7 Durability
 
@@ -451,9 +463,17 @@ runner/<table>.jsonl  the exam runner's store, when included
 `python3 -m uprofile --db TARGET import-bundle DIR [--runner-db R]` checks the checksums, builds
 the target's schema from the same migrations, refuses a target that already holds data, writes
 every table in one transaction per store (ids kept; PostgreSQL identities moved past them), checks
-the row counts, then syncs the registry. SQLite → SQLite, SQLite → PostgreSQL and back are
+the row counts, then syncs the registry, makes the readings table again from the answers just loaded
+(§3.10; it is not in a bundle) and, on PostgreSQL, runs ANALYZE (a bulk load leaves a table without statistics until
+autovacuum runs: a query across everyone took 2.81 s before and 0.11 s after, measured in the data-store review).
+SQLite → SQLite, SQLite → PostgreSQL and back are
 lossless: re-exporting gives byte-identical table files (tested). Every table of both stores must
-be listed in `bundle.py`; a test fails when a new table is not.
+be listed in `bundle.py`; a test fails when a new table is not. The readings table (`w_value`, `w_take`, `w_stored`, `w_meta`) and
+the tree's reference rows (`tree_path`, `module_route`) are listed there as not carried: `export-bundle` leaves them out
+and the import makes them again. So are the three columns the registry sync fills at import anyway (`axis.held`,
+`item.module`, `module.leaves_by`), and the manifest names schema 2 for the profile store (what a bundle carries), so a
+bundle written now can be read by the code from before the readings table, which refuses a column or a schema version it
+does not have (tested: a bundle written by this tree imports under fc438b1's code and under this tree).
 
 **GeoNames** (`server/examrunner/geonames_import.py`, SQLite FTS5) is reference data: it is
 rebuilt from download.geonames.org on the target, not moved. A PostgreSQL equivalent:
@@ -489,6 +509,420 @@ number and an ordinal axis, ingests two takes, exports them (values, history, th
 confidence), queries `v_current` and `pivot_<module>`, checks that no table or index changed and
 no migration was added, and carries the new axis through a bundle into a fresh store. (A new
 module also needs `profile.schema.json` to name it before a strict export includes it, §5.3.)
+
+### 3.10 Queries across profiles: the readings table
+
+*Decided 2026-12-20 (X20 of `docs/OPEN-ITEMS.md`, by the owner's delegation, under statement 28 of `docs/VISION.md`). To undo it, say "drop the readings table".*
+
+**What it is.** New takes store answers, not readings (`docs/design/essence.md`). The readings (the QCAE scales, the
+RAADS-R total, SOI-R's global, the Jyotish signs and periods, Da'at's scores) are worked out when a profile is opened.
+Plain SQL (`psql`, the Supabase table editor) therefore saw the answers and the stored facts, and none of the readings of
+new takes. The readings table puts the readings where plain SQL can see them, so one query can ask a question across many
+profiles.
+
+**What it is not.** It is a stored derivative, kept only as a rebuildable copy. It is never a source. It puts every
+reading in a second place in the database, next to the answers it is worked out from. The app never reads it: the server and
+every output read the answers and work the readings out as before. It can be dropped and made again at any time, and nothing
+else changes when it is dropped.
+
+**How it is made.** Each subject's rows come from the same code the `query` command uses to open a profile
+(`uprofile/query.py` `opened`, which is `descent.passage.open_snapshot`), through the same reading functions
+(`modules/<m>/readings.py`). No reading formula is written a second time, in Python or in SQL. A new reading function or a
+new key reaches the table at the next rebuild and needs no change here.
+The registry counts now are 93 stored, 184 passage and 84 removed keys (X21 moved the four Anima / Animus routing answers,
+`anima_animus.input.sex_now`, `orientation`, `presentation` and `partner_presentation`, from stored to passage). A new take of
+that module stores no value for them: they are made again from its answer rows, so they are rows of `w_value` and appear in `v_now`
+as `worked out`. A take stored before X21 holds the four values; they are read as before, and they are in the table too. The
+registry sync digest changed with the registry, so a store built before is marked for `rebuild-readings --stale`.
+
+**PAS, since storage group 5 (2026-12-20; X22 of `docs/OPEN-ITEMS.md`).** `pas` is a finished group (`descent.passage.DROP_REMOVED`), so
+a new PAS take stores its answers and no removed key, and the opened view leaves the 16 removed PAS keys out of an old take too:
+`v_now` and `v_reading` hold none of them. The two readings that a take no longer stores, `pas.digit_symbol` and
+`pas.normal_level`, are worked out on opening and are rows of `w_value`. The other 19 PAS readings are marked `kept_stored` in the
+registry: the registry holds them `passage` (a reading function makes them), but a new take still stores them, because a later
+session stores some of them as key observations with their own record. A `kept_stored` reading is labelled `worked out` in the
+`held` column, once for each subject and key, like any reading held `passage`. The label follows what the registry holds the key to be, not
+where the value was read. The value in `v_now` is the one the opened view shows: the take's stored copy, or the value of a later key
+observation where the opened document's key metadata names one. The reading function gives the same value, and `passage.disagreements`
+lists any case where it does not. The stored copy is
+still in the `value` table (and `v_current`), but it is not in `w_stored`, so `v_now` does not show it a second time. Because the
+label follows the registry and not what a take happens to store, the rows of `v_now` do not change when the follow-up step ("group 5b",
+X22 (ii)) stops storing the 19. `v_now` equals the opened view for people with every kind of PAS take: PASQ, PASQB, Wechsler,
+supplements only, an old take followed by new sessions, and a session the session check does not reproduce (stored in full, as the
+scorer made it). A later PASQ take is the current take as a whole, so a Wechsler reading then shows in `v_reading` with `is_current = 0`
+and not in `v_now` (`server/tests/test_readings_table.py` `PasKinds`). A store built before group 5 is marked stale by the change of
+the registry (the digest covers `DROP_REMOVED` and `axes.json`); `rebuild-readings --stale` makes its rows again.
+
+| Table | One row per | Holds |
+|---|---|---|
+| `w_value` | worked-out reading of a take | `observation_id`, `axis_id`, `num`, `txt`, `jsn` (as the `value` table holds a stored value), `is_current` (1 for the module's current take, 0 for an earlier one). Index `(axis_id, is_current, num)`: one reading across everyone. |
+| `w_take` | observation that is, or was, a module's take | `observation_id`, `is_current`: which observation is each module's current take for a subject, chosen as the opened view chooses it (a key observation that gives a current value counts as current). |
+| `w_stored` | stored cell the opened profile shows now | `observation_id`, `axis_id`: the stored values of the current takes (and of the key observations their values came from) that the opened document holds, as the rebuild finds them in that document. The value itself stays in `value`. |
+| `w_meta` | subject | `built_at`, `as_of` (the date the readings were worked out for), `versions` (the reading functions' versions, `module=version;…`), `stale` and `stale_note`. |
+| `tree_path` | path of the tree | `n`, `letter` (Hebrew), `translit` (its name: Lamed, Bet, …), `class`, `sphere_a`, `sphere_b` (the two stations it joins). 22 rows. |
+| `module_route` | step of a module's route | `module`, `step`, `path`: each module's route to Malkhut, from `modules/structure/tree.json` (the station's route, then Tav). |
+
+`tree_path`, `module_route`, `module.leaves_by` (the path a module's readings leave by, from `registry.passage_of`),
+`axis.held` (`stored`, `passage` or `removed`) and `item.module` (the module that files each answer)
+are synced from `tree.json` and the registry at every open, as `station` is. None is typed into code. Answers and readings
+can be grouped by sphere with them: `station`, or a join on `module_route` and `tree_path`. The number register is used
+where a free choice already existed (313 people, seed 786 for the generated population); no table is laid out by numbers.
+
+| View | One row per | Columns |
+|---|---|---|
+| `v_reading` | worked-out reading of a take, current or earlier | subject, module, station, path, letter, axis, num, txt, json, observed_at, observation, is_current, held (always `worked out`) |
+| `v_now` | value a profile holds now | subject, module, station, path, letter, axis, num, txt, json, observed_at, observation, held |
+
+In both, `station` is the module's sphere, `path` is the number and `letter` the Hebrew letter name of the path its readings
+leave by, `txt` carries the level label of a level axis, and `held` says whether the value is `stored` (a row of `value`) or
+`worked out` (a row of `w_value`; a `kept_stored` reading is `worked out` too, see above). `v_now` holds, once for each subject and key, what the opened profile holds: the stored values and
+the worked-out readings of each module's current take, in one view. It follows the opened view's rule (a module's latest
+take as a whole), which differs from `v_current` (the latest stored value of each key on its own). The view does not
+state that rule in SQL: the rebuild records the opened view's own choice, one row of `w_stored` for each current stored
+cell, taken from the opened document, and `v_now` joins on that record (decided under X20, 2026-12-20, in line with statement 28:
+one place for the rule, `descent.passage`). So every row of `v_now`, stored or worked out, is as fresh as that subject's last
+refresh: a value stored after it shows in `value` and `v_current` at once and in `v_now` after the next refresh. The plain
+value table and `v_current` stay live. After a change of the registry (`axes.json`'s `held`, the tree, the item-to-module map or
+`DROP_REMOVED`) `v_now` keeps showing the earlier classification of keys until `rebuild-readings --stale` is run: a key that
+became worked out stays in the stored half and is missing from the worked-out half until then. Use `v_now` for
+"what do people hold", `v_current` for "the latest thing stored under this key", `v_reading` with `is_current = 0` for
+earlier takes.
+
+**Keeping it fresh.** The server refreshes one subject's rows after each write that can change a reading: a finish, a birth
+save, an About-you save, an explanation of a divergence. So does `python3 -m uprofile ingest` for each subject it wrote. A
+refresh replaces the subject's rows and stamps `w_meta`. If a refresh fails, the person's request still succeeds, the
+failure is logged, and `w_meta.stale` is set to 1 for that subject (tested). Find them, and everyone built under older reading
+functions, with:
+
+```sql
+SELECT s.uid, m.stale, m.stale_note, m.as_of, m.versions FROM w_meta m JOIN subject s ON s.id = m.subject_id WHERE m.stale = 1;
+```
+
+```sh
+cd modules/profile
+python3 -m uprofile --db "$MC_PROFILE_DB" rebuild-readings                 # everyone
+python3 -m uprofile --db "$MC_PROFILE_DB" rebuild-readings --subject S      # one subject
+python3 -m uprofile --db "$MC_PROFILE_DB" rebuild-readings --stale          # never built, stale, or built under older functions
+python3 -m uprofile --db "$MC_PROFILE_DB" rebuild-readings --as-of 2026-12-20
+python3 -m uprofile --db "$MC_PROFILE_DB" drop-readings                     # drop the table and its two views
+```
+
+A subject is marked stale for `--stale` when it was never built, when its last refresh failed, or when what it was built under
+has changed. What it was built under is the reading functions' versions and the registry sync (the digest of `axes.json`'s
+`held`, the tree, the item-to-module map and the modules whose removed keys the opened view drops; the last is read from
+`descent.passage.DROP_REMOVED` and is not stored in the database). So when a later group
+makes a stored key a worked-out one, or changes the tree, `--stale` picks up everyone. A write whose refresh and stale mark
+both fail, or that fails before it reaches the refresh, leaves the subject's earlier `w_meta` row as it was; the server
+refreshes after the takes are stored even if a later step of the request fails, but a full `rebuild-readings` is what finds
+a subject whose row was not touched.
+
+When a reading function's `VERSION` is next raised, keep the earlier version callable. The opened view does not rework a take
+recorded under an older version, so the table, like the app, would show no reading for those takes.
+
+**The date.** A reading that depends on the date (the Jyotish running periods) is worked out as of the build date kept in
+`w_meta.as_of`, and a subject's rows are as of the day they were last built. Nothing runs a rebuild on a timer; for today's
+periods across everyone, run `rebuild-readings` that day (`--as-of` takes any date). The opened view the app shows is always as
+of the day it is asked for.
+
+**Bundles.** `export-bundle` leaves the w_ tables and the two tree tables out, and the three columns the registry sync fills at
+import (`axis.held`, `item.module`, `module.leaves_by`), so a bundle written now is readable by the code from before the
+readings table (decided under X20; §3.8); `import-bundle` makes them again from the answers
+it loaded and, on PostgreSQL, runs `ANALYZE` (§3.8). If the readings of some subjects cannot be worked out during the import, it prints a warning, marks them stale and goes on (the runner store is still imported); `rebuild-readings --stale` tries them again.
+
+**Dropping it.** `python3 -m uprofile --db "$MC_PROFILE_DB" drop-readings`, or in SQL:
+`DROP VIEW v_now; DROP VIEW v_reading; DROP TABLE w_value; DROP TABLE w_take; DROP TABLE w_stored; DROP TABLE w_meta;`. The answers, the registry
+and every output are untouched. While the tables are gone the server's refresh does nothing and logs nothing.
+`rebuild-readings` makes the tables and views again and fills them.
+
+**What was measured** (this machine; PostgreSQL 16 on the same host; the 313-person generated population of the data-store
+review, 2026-12-20; the times are wall clock):
+
+| | SQLite | PostgreSQL |
+|---|---|---|
+| Rows made for the 313 people | 59,803 `w_value`, 10,426 `w_take`, 28,676 `w_stored` (31,012 `w_stored` before group 5: the 16 removed PAS keys are no longer shown, 2,336 fewer; 57,979 `w_value` before the four Anima / Animus routing answers became readings) | the same |
+| Full rebuild of 313 people (`rebuild-readings`) | 7.4 to 10.1 s (8.3 s and 10.1 s when re-measured on a busier machine, with `w_stored`) | 16.8 to 20.9 s (20.9 s when re-measured, same condition) |
+| `import-bundle` of the 313-person bundle, with the rebuild and ANALYZE | n/a | 23 to 30 s (the profile store only; 30 s when re-measured with a bundle written by this tree) |
+| One subject refreshed, through the app's store (median of 10) | 33 to 43 ms (re-measured: 36 and 43 ms) | 56 to 67 ms (re-measured: 56 and 67 ms) |
+| The refresh call alone (median of 24 subjects) | 22 to 29 ms (re-measured: 29 ms) | 50 to 70 ms (re-measured: 70 ms) |
+| Finish of a two-exam session with and without the refresh | 301 ms and 235 ms (median of 6 each). Run again on the merged tree (six finishes each, two runs, one subject, a busier machine): 268 and 234 ms with, 166 and 172 without | about 20 to 27 ms more: 167 and 171 ms with, 140 and 152 ms without (median of 72 finishes each, two runs, found in the review of this step; my first run of 6 each, 212 and 202 ms, was too small to show it). The refresh runs inside the request, so the person waits for it. Run again on the merged tree (same way): 310 and 296 ms with, 239 and 215 without. In each pair the run with the refresh came second and had more takes behind it, so these figures overstate the refresh and do not re-establish the 20 to 27 ms; the two rows above are the direct cost. |
+| Size per person | 8.2 KB (9.3 KB with `w_stored`: 2.97 MB for 313 people, re-measured after group 5 with `dbstat`) | 27.1 KB after a fresh import, measured before `w_stored` and before the four new readings and not re-measured (22.4 KB after `VACUUM FULL`; refreshes leave dead rows until autovacuum) |
+| The same population's `value`, `response` and `observation` tables per person | n/a | 153 KB |
+| SQLite after `ANALYZE` (once; not done by any command) | question 4's second query, a join of two keys in `v_now`: 13 ms before and 13 ms after (with the first `v_now`, which tested the opened view's rule in SQL, it was 0.21 s, then 0.08 s) | n/a |
+
+**Checked.** For every subject and every reading held `passage`, `v_now` equals what `query.opened` gives and what
+`query --current` and `query --population KEY` give, on SQLite and on PostgreSQL: in tests over a generated population of 36
+subjects built from scorer takes (`uprofile/tests/test_readings.py`) and of 34 people driven through the app
+(`server/tests/test_readings_table.py`), and, as a one-off run on 2026-12-20, over the 313-person population: 63,013 cells in `v_now`
+(34,337 worked out, 1,076 of them the four Anima / Animus routing answers, and 28,676 stored; 65,349 and 31,012 stored before group 5 made `pas` a finished group, whose 16 removed keys the opened view no longer shows) equal to the opened view on both databases, and equal to `query --current` and to
+`query --population` for fifteen keys (the first of each module that has readings, and three PAS keys), with no difference. The 313 people were written before group 5, with every PAS key stored. Their rows were first built as an earlier store holds them (the code with `pas` taken out of `DROP_REMOVED`): 59,803 `w_value` rows and the 2,336 removed PAS cells in `v_now`. Opened by the code as it is now, all 313 were due for `rebuild-readings --stale` (the registry sync digest had changed); the command made their rows again (313 people, 59,803 rows, 7.2 s on SQLite), none was due after it, and the 16 removed PAS keys were no longer in `v_now`. `server/tests/test_readings_table.py` `PasKinds` does the same for people driven through the app (below). The tests also hold that a rebuild twice
+and a drop then a rebuild give identical rows; that a finish, a birth save and an About-you save refresh that subject and no
+other; that a refresh which fails (and one whose stale mark fails too) never fails the request; that the app never selects from the
+readings table or its views; and that an old store (one written before this step, one written by the old build, commit
+747e637) opens, migrates and reads as before, with the tables empty until the first rebuild.
+
+**Fifteen questions, as SQL.** These are the fifteen questions of the data-store review (`insight_questions`). Each is ready to
+paste into `psql` or the Supabase SQL editor, and each ran against the 313-person population on SQLite and on PostgreSQL; the
+time is the median of five runs and the rows are what came back. The generated population has two birth charts only (Seattle and
+Sydney), so the chart questions run but say nothing about charts; real people with the real chart engine are needed for that.
+Question 8 reads the exam runner's store (`v_answer`, `v_exam_session`), which on Supabase is the same database.
+
+**Question 1. How QCAE cognitive and affective empathy are spread across everyone, and how far apart they sit within a person**
+
+One row per measure:
+
+```sql
+SELECT axis, count(*) AS people, min(num) AS lowest,
+       round(CAST(avg(num) AS NUMERIC), 2) AS mean, max(num) AS highest
+FROM v_now
+WHERE axis IN ('qcae.cognitive', 'qcae.affective', 'qcae.split')
+GROUP BY axis ORDER BY axis;
+```
+
+Measured on the 313-person population: SQLite 1 ms, 3 rows; PostgreSQL 9 ms, 3 rows.
+
+How many people sit in each band of the split (each scale as a fraction of its range, cognitive minus affective; the cut points of 0.2 are an example):
+
+```sql
+SELECT CASE WHEN num < -0.2 THEN 'affective leads' WHEN num > 0.2 THEN 'cognitive leads' ELSE 'close' END AS band,
+       count(*) AS people
+FROM v_now WHERE axis = 'qcae.split' GROUP BY 1 ORDER BY 1;
+```
+
+Measured on the 313-person population: SQLite <1 ms, 3 rows; PostgreSQL 6 ms, 3 rows.
+
+**Question 2. Whether RAADS-R total moves with QCAE cognitive empathy across people (a correlation)**
+
+The correlation coefficient r (PostgreSQL also has corr(a.num, b.num)):
+
+```sql
+SELECT count(*) AS people,
+       round(CAST((count(*) * sum(a.num * b.num) - sum(a.num) * sum(b.num)) /
+             (sqrt(count(*) * sum(a.num * a.num) - sum(a.num) * sum(a.num)) *
+              sqrt(count(*) * sum(b.num * b.num) - sum(b.num) * sum(b.num))) AS NUMERIC), 3) AS r
+FROM v_now a JOIN v_now b ON b.subject = a.subject AND b.axis = 'raadsr.total'
+WHERE a.axis = 'qcae.cognitive';
+```
+
+Measured on the 313-person population: SQLite 1 ms, 1 row; PostgreSQL 12 ms, 1 row.
+
+**Question 3. SOI-R global and the desire-behaviour gap by gender identity and by sex at birth (About you)**
+
+By gender identity:
+
+```sql
+SELECT g.txt AS gender_identity, count(*) AS people,
+       round(CAST(avg(r.num) AS NUMERIC), 2) AS soir_global,
+       round(CAST(avg(gap.num) AS NUMERIC), 2) AS desire_behaviour_gap
+FROM v_now r
+JOIN v_now g   ON g.subject = r.subject   AND g.axis = 'subject.gender_identity'
+JOIN v_now gap ON gap.subject = r.subject AND gap.axis = 'soir.desire_behavior_gap'
+WHERE r.axis = 'soir.global'
+GROUP BY g.txt ORDER BY g.txt;
+```
+
+Measured on the 313-person population: SQLite 16 ms, 4 rows; PostgreSQL 24 ms, 4 rows.
+
+By sex at birth:
+
+```sql
+SELECT s.txt AS sex_at_birth, count(*) AS people,
+       round(CAST(avg(r.num) AS NUMERIC), 2) AS soir_global
+FROM v_now r JOIN v_now s ON s.subject = r.subject AND s.axis = 'subject.sex_at_birth'
+WHERE r.axis = 'soir.global'
+GROUP BY s.txt ORDER BY s.txt;
+```
+
+Measured on the 313-person population: SQLite 9 ms, 4 rows; PostgreSQL 13 ms, 4 rows.
+
+**Question 4. Chart placement against questionnaire results: Jyotish Moon sign or lagna, and the Babylonian Moon sign, against RAADS-R total or the Borderline coordinate**
+
+Jyotish Moon sign against RAADS-R total:
+
+```sql
+SELECT m.txt AS jyotish_moon_sign, count(*) AS people,
+       round(CAST(avg(r.num) AS NUMERIC), 1) AS mean_raadsr_total
+FROM v_now m JOIN v_now r ON r.subject = m.subject AND r.axis = 'raadsr.total'
+WHERE m.axis = 'jyotish.moon_sign'
+GROUP BY m.txt ORDER BY m.txt;
+```
+
+Measured on the 313-person population: SQLite 2 ms, 2 rows; PostgreSQL 10 ms, 2 rows.
+
+Babylonian Moon sign against the Borderline coordinate:
+
+```sql
+SELECT m.txt AS babylonian_moon_sign, count(*) AS people,
+       round(CAST(avg(b.num) AS NUMERIC), 3) AS mean_borderline_coordinate
+FROM v_now m JOIN v_now b ON b.subject = m.subject AND b.axis = 'borderline.coordinate'
+WHERE m.axis = 'babylonian.moon_sign'
+GROUP BY m.txt ORDER BY m.txt;
+```
+
+Measured on the 313-person population: SQLite 18 ms, 2 rows; PostgreSQL 11 ms, 2 rows.
+
+**Question 5. Each person's rank within the population on any scale (own-population norms)**
+
+RAADS-R total: the share of people at or below each person, highest first:
+
+```sql
+SELECT subject, num AS raadsr_total,
+       round(CAST(CAST(rank() OVER (ORDER BY num) AS DOUBLE PRECISION) / count(*) OVER () AS NUMERIC), 3) AS share_at_or_below
+FROM v_now WHERE axis = 'raadsr.total'
+ORDER BY num DESC;
+```
+
+Measured on the 313-person population: SQLite 1 ms, 135 rows; PostgreSQL 5 ms, 135 rows (135 of the 313 have a RAADS-R take).
+
+**Question 6. How scores change over retakes: first against latest QCAE cognitive, and a person's drift between sessions**
+
+First take against the current take, for everyone who retook:
+
+```sql
+SELECT l.subject, f.num AS first, l.num AS latest, l.num - f.num AS change
+FROM v_reading l
+JOIN v_reading f ON f.subject = l.subject AND f.axis = l.axis AND f.is_current = 0
+ AND f.observed_at = (SELECT min(x.observed_at) FROM v_reading x WHERE x.subject = l.subject AND x.axis = l.axis)
+WHERE l.axis = 'qcae.cognitive' AND l.is_current = 1
+ORDER BY l.subject;
+```
+
+Measured on the 313-person population: SQLite 3 ms, 26 rows; PostgreSQL 8 ms, 26 rows.
+
+A person's drift: the change from each take to the next (the first take of a person shows no change):
+
+```sql
+SELECT subject, observed_at, num AS cognitive,
+       num - lag(num) OVER (PARTITION BY subject ORDER BY observed_at) AS change_from_previous_take
+FROM v_reading WHERE axis = 'qcae.cognitive'
+ORDER BY subject, observed_at;
+```
+
+Measured on the 313-person population: SQLite <1 ms, 202 rows; PostgreSQL 2 ms, 202 rows.
+
+**Question 7. Which question pairs most often disagree within the same person (Da'at's divergences), and on which constructs**
+
+PostgreSQL (JSON functions):
+
+```sql
+SELECT d ->> 'construct' AS construct, d ->> 'id' AS question_pair, count(*) AS times
+FROM v_now n, jsonb_array_elements(CAST(n.json AS JSONB)) AS d
+WHERE n.axis = 'consistency.divergences'
+GROUP BY 1, 2 ORDER BY times DESC, 1, 2;
+```
+
+Measured on the 313-person population: PostgreSQL 48 ms, 81 rows.
+
+SQLite (JSON functions):
+
+```sql
+SELECT json_extract(j.value, '$.construct') AS construct, json_extract(j.value, '$.id') AS question_pair,
+       count(*) AS times
+FROM v_now n, json_each(n.json) AS j
+WHERE n.axis = 'consistency.divergences'
+GROUP BY 1, 2 ORDER BY times DESC, 1, 2;
+```
+
+Measured on the 313-person population: SQLite 99 ms, 81 rows.
+
+**Question 8. Which questions are most often skipped, and where people abandon sessions**
+
+Skipped answers by exam (the exam runner's store; on Supabase it is the same database):
+
+```sql
+SELECT exam, count(*) AS answers, sum(skipped) AS skipped,
+       round(CAST(100.0 * sum(skipped) / count(*) AS NUMERIC), 1) AS percent_skipped
+FROM v_answer GROUP BY exam ORDER BY percent_skipped DESC;
+```
+
+Measured on the 313-person population: SQLite 46 ms, 10 rows; PostgreSQL 24 ms, 10 rows.
+
+Sessions by status, and how many answers an unfinished one had:
+
+```sql
+SELECT status, count(*) AS sessions, round(CAST(avg(answers) AS NUMERIC), 1) AS mean_answers
+FROM v_exam_session GROUP BY status ORDER BY status;
+```
+
+Measured on the 313-person population: SQLite 6 ms, 2 rows; PostgreSQL 12 ms, 2 rows.
+
+**Question 9. How individual RAADS-R or PAS items are answered across everyone**
+
+RAADS-R: how each of the first three items is answered, with the module that files it:
+
+```sql
+SELECT i.module, a.item, a.txt AS answer, count(*) AS people
+FROM v_item_answer a JOIN item i ON i.instrument = a.exam AND i.code = a.item
+WHERE a.exam = 'RAADS-R' AND a.item IN ('1', '2', '3')
+GROUP BY i.module, a.item, a.txt ORDER BY length(a.item), a.item, a.txt;
+```
+
+Measured on the 313-person population: SQLite 10 ms, 12 rows; PostgreSQL 8 ms, 12 rows.
+
+PAS: how each of the first two PASQ items is answered:
+
+```sql
+SELECT a.item, a.txt AS answer, count(*) AS people
+FROM v_item_answer a
+WHERE a.exam = 'pasq' AND a.item IN ('1', '2')
+GROUP BY a.item, a.txt ORDER BY length(a.item), a.item, a.txt;
+```
+
+Measured on the 313-person population: SQLite 11 ms, 4 rows; PostgreSQL 6 ms, 4 rows.
+
+**Question 10. Who is in which Jyotish mahadasha on the build date, against SOI-R's desire-behaviour gap or the Borderline coordinate**
+
+Mahadasha against both (the date is w_meta.as_of):
+
+```sql
+SELECT m.txt AS mahadasha, count(*) AS people,
+       round(CAST(avg(gap.num) AS NUMERIC), 2) AS mean_desire_behaviour_gap,
+       round(CAST(avg(b.num) AS NUMERIC), 3) AS mean_borderline_coordinate
+FROM v_now m
+LEFT JOIN v_now gap ON gap.subject = m.subject AND gap.axis = 'soir.desire_behavior_gap'
+LEFT JOIN v_now b   ON b.subject = m.subject   AND b.axis = 'borderline.coordinate'
+WHERE m.axis = 'jyotish.mahadasha'
+GROUP BY m.txt ORDER BY m.txt;
+```
+
+Measured on the 313-person population: SQLite 35 ms, 2 rows; PostgreSQL 20 ms, 2 rows.
+
+**Question 13. PAS primitive level against the Borderline coordinate**
+
+PAS EI primitive level against the Borderline coordinate:
+
+```sql
+SELECT a.txt AS ei_primitive_level, count(*) AS people,
+       round(CAST(avg(b.num) AS NUMERIC), 3) AS mean_borderline_coordinate
+FROM v_now a JOIN v_now b ON b.subject = a.subject AND b.axis = 'borderline.coordinate'
+WHERE a.axis = 'pas.ei.primitive'
+GROUP BY a.txt ORDER BY a.txt;
+```
+
+Measured on the 313-person population: SQLite 12 ms, 4 rows; PostgreSQL 12 ms, 4 rows (run again after group 5, median of five; the same four rows on both: E 123 people, E+ 61, I 5, I+ 1).
+
+**Question 15. Whether answer consistency relates to how extreme a person's scores are**
+
+Distance of RAADS-R total from the mean, by band of Da'at's total consistency score (the cut points are an example):
+
+```sql
+SELECT CASE WHEN c.num >= 0.8 THEN 'high' WHEN c.num >= 0.6 THEN 'middle' ELSE 'low' END AS consistency_band,
+       count(*) AS people,
+       round(CAST(avg(abs(r.num - m.mean)) AS NUMERIC), 2) AS mean_distance_from_mean_raadsr
+FROM v_now r
+JOIN v_now c ON c.subject = r.subject AND c.axis = 'consistency.score.total'
+CROSS JOIN (SELECT avg(num) AS mean FROM v_now WHERE axis = 'raadsr.total') m
+WHERE r.axis = 'raadsr.total'
+GROUP BY 1 ORDER BY 1;
+```
+
+Measured on the 313-person population: SQLite 2 ms, 2 rows; PostgreSQL 15 ms, 2 rows.
+
+**Not answerable yet.** Three of the fifteen, and one part of question 15:
+
+- **Question 11. Where people sit on the 21 two-pole lines and how they cluster.** The polar positions are never stored: the polar table works them out from answers when asked, from the runner's SQLite file, and the explorer cannot read PostgreSQL. They become readings in a later storage group; this table then holds them.
+- **Question 12. Which insight rules fire most, and for whom.** The insights are worked out for each request and not stored anywhere. The table holds readings, not the rules that fired. Recording the fired rule ids with each rebuild is a later step.
+- **Question 15, the birth-time uncertainty part.** The minutes of uncertainty are not a reading in the table; the Jyotish take's confidence is derived from them only when they were given. The 313-person population has two charts, so this was not tried.
+- **Question 14. How close a person's own masculine-to-feminine rating is to an observer's (anima_animus.polarity.gap).** No observer answers exist for real people: the observer invitation is not built. The reading is made only where an observer's form was given.
 
 ## 4. Ingest
 
@@ -597,6 +1031,13 @@ export (`.github/workflows/ci.yml`, step "Universal Profile store tests").
   the export validates.
 - Command line: ingest, export, schema validation, `insights run` on the export, and equality
   with the sample's insights output under `--pre-ruling-names`.
+- The readings table (`test_readings.py`; server `test_readings_table.py`, §3.10): `v_now` equals the opened view and the
+  query command for every subject and key over a generated population of 36 (uprofile) and of 34 people driven through
+  the app (server), on SQLite and, with `UPROFILE_TEST_PG_ALL=1`, on PostgreSQL; a rebuild twice and a drop then a rebuild give
+  identical rows; one subject's refresh leaves the others; a stale mark and `--stale`; the date and `--as-of`; the tree and
+  registry tables equal `tree.json` and the registry; `v_now` joins on the recorded stored cells (`w_stored`) and its SQL holds no rule of its own, and a value stored after a refresh shows in the value table at once and in `v_now` after the next refresh; the four Anima / Animus routing answers are worked-out readings in `v_now`; the bundle leaves the tables and the three sync-filled columns out, says schema 2, and the import makes them again; the
+  two old stores (before this step, and the old build) open, migrate and read as before; a finish, a birth save, an
+  About-you save and an explanation refresh the subject; a failed refresh never fails the request; the app never reads the table.
 - Durability, views, growth and transfer (`test_durable.py`): WAL, foreign keys and busy timeout;
   versioned, atomic, idempotent migrations; whole-or-nothing documents and pipeline stages;
   retakes kept; a second writer waits; online backup and restore; every view, labels, pivots, the

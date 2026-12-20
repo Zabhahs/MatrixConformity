@@ -1086,7 +1086,7 @@ class GroupFiveStoresTheEssence(unittest.TestCase):
         self.assertFalse(passage.worked_out_key("borderline", "borderline.coordinate"))
 
     def test_the_registry_marks_the_pas_readings_a_new_take_keeps(self):
-        """Design point 1 of group 5: 19 of PAS's 21 readings stay stored on a new take, and the registry says so (a
+        """X22, group 5: 19 of PAS's 21 readings stay stored on a new take, and the registry says so (a
         kept_stored mark with its reason on each passages row): not the Digit Symbol and the Normal Level, which no key
         observation covers."""
         rows = {r["key"]: r for r in passage.registry_passages()["passages"] if r.get("home") == "pas"}

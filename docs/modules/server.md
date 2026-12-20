@@ -465,7 +465,14 @@ the stored takes (`Pipeline._pas_prior`, `descent.passage.shown_block`), because
 `pas.digit_symbol` or `pas.normal_level`; a session is stored with less only when the replay over the stored takes and the
 session's answers gives what the scorer made (`descent.passage.session_exact`; if not, the log says
 `pipeline.not_exact` and the session is stored as before). The removed keys are not stored, not even as key
-observations, and the side block repeats no symbol the take holds.
+observations, and the side block repeats no symbol the take holds. At a finish the session check's replay and, after the takes are stored, the readings table's refresh (below) each open the PAS take and so each work the readings out again; the PAS scorer's own call is the only one that scores the answers for the take (`test_pasqb_scoring_ignores_hidden_twin` counts that call alone).
+
+**The readings table follows each write** (2026-12-20; `docs/modules/profile.md` §3.10). After a finish, a birth save, an
+About-you save and an explanation, the server works that one subject's readings out again into the readings table
+(`ProfileStore.refresh_readings`, `uprofile/readings.py`) so plain SQL can ask across profiles. It is a rebuildable copy that
+no output reads. If the refresh fails, the request still succeeds, the failure is logged (`profile.refresh_readings`) and the
+subject is marked stale in `w_meta`; `python3 -m uprofile rebuild-readings --stale` picks it up. It costs about 56 to 67 ms on
+PostgreSQL and 33 to 43 ms on SQLite for a subject (measured twice; the refresh runs inside the request, so the table is fresh when a finish returns).
 
 ## 7. Outputs
 

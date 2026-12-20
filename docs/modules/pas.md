@@ -343,7 +343,7 @@ Since 2026-12-20 (group 5 of the build plan, `docs/design/essence.md`) a new tak
 the 16 direct readings listed above (they are removed keys: nothing reads them), nor `pas.digit_symbol` or
 `pas.normal_level`, which are worked out when the take is opened. The other 19 readings stay stored on the take
 (each of the 19 passages rows carries `kept_stored` in the registry, with the reason), because a later PASQ part or supplement stores a reading as a key observation that covers an
-earlier take's value, and the export and the gather show that record.
+earlier take's value, and the export and the gather show that record. X22 of `docs/OPEN-ITEMS.md` (decided by delegation, 2026-12-20) decides that the 19 leave the take too, in a later step ("group 5b", built with Borderline's group); until then they stay stored and every output is identical to the old build.
 
 ## Decisions council rulings (proposed)
 

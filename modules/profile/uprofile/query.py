@@ -47,11 +47,12 @@ def _subjects(conn, subject=None):
     return [r[0] for r in conn.execute("SELECT uid FROM subject ORDER BY uid")]
 
 
-def opened(conn, subjects, as_of=None, modules=None):
-    """subject -> the snapshot-shaped document of passage.open_snapshot: every take opened, as of as_of."""
+def opened(conn, subjects, as_of=None, modules=None, reg=None):
+    """subject -> the snapshot-shaped document of passage.open_snapshot: every take opened, as of as_of.
+    The readings table (uprofile/readings.py) is filled from this function, so it holds what the query command gives."""
     from . import export
     from .registry import Registry
-    reg = Registry(conn)
+    reg = reg or Registry(conn)
     out = {}
     for sub in subjects:
         try:

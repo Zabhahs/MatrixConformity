@@ -252,7 +252,11 @@ class Branching(Base):
         from examrunner import pipeline as P
         job = P.score_pas
 
-        def scorer_only(*a, **k):  # the scorer's own inputs: the replay that checks the session scores them again
+        def scorer_only(*a, **k):
+            # Count only the scorer's own call. The session check's replay (it scores the answers again) and the
+            # readings refresh at the finish (ProfileStore.refresh_readings opens the PAS take and so works the
+            # readings out again) both run outside this wrapper, so the patched function is not counted there.
+            # tests/test_readings_table.py holds the refresh.
             with mock.patch("pas.observe.score", side_effect=spy):
                 return job(*a, **k)
 
@@ -267,6 +271,47 @@ class Branching(Base):
         self.assertEqual(basic[0]["answers"][str(order["I2"])], i1)
         self.assertEqual(basic[0]["primitive_poles"]["ei"], "I")
         self.assertEqual(self.count(sid, "pasqb", "E1"), 1)  # kept in the store, not scored
+
+    def test_pasqb_scoring_ignores_hidden_twin_that_comes_later(self):
+        # In the scorer's answers a twin pair shares one position (E1 and I1 share order 1), and the answer put in
+        # last wins it. The test above has the hidden E twins come before the shown I twins, so a scorer that let
+        # them in would still be overwritten and the test would pass. Here the pole goes the other way: the hidden
+        # I twins come after the shown E twins and would win the position if they were scored.
+        from exams import load
+        from pas import observe
+        sid = self.new_session(["pasqb"])
+        self.put(sid, "pasqb", "primd1", {"answer": "I", "client_at": t(1)})
+        i1 = self.valid(self.item(sid, "pasqb", "I1"), 1)
+        self.put(sid, "pasqb", "I1", {"answer": i1, "client_at": t(2)})
+        self.put(sid, "pasqb", "I2", {"answer": i1, "client_at": t(3)})
+        self.put(sid, "pasqb", "primd1", {"answer": "E", "client_at": t(4)})
+        self.answer_all(sid)  # every answer is the first option
+        e1 = self.valid(self.item(sid, "pasqb", "E1"), 0)
+        self.assertNotEqual(i1, e1)
+        seen = []
+        real = observe.score
+
+        def spy(inp):
+            seen.append(inp)
+            return real(inp)
+
+        from examrunner import pipeline as P
+        job = P.score_pas
+
+        def scorer_only(*a, **k):
+            with mock.patch("pas.observe.score", side_effect=spy):
+                return job(*a, **k)
+
+        with mock.patch.object(P, "score_pas", scorer_only):
+            st, fin = self.call("POST", "/api/exam-sessions/%s/finish" % sid)
+        self.assertEqual(st, 200, fin)
+        basic = [i["basic"] for i in seen if "basic" in i]
+        self.assertEqual(len(basic), 1)
+        order = {i["id"]: i["order"] for i in load("pasqb")["items"]}
+        self.assertEqual(basic[0]["answers"][str(order["E1"])], e1)
+        self.assertEqual(basic[0]["answers"][str(order["E2"])], e1)
+        self.assertEqual(basic[0]["primitive_poles"]["ei"], "E")
+        self.assertEqual(self.count(sid, "pasqb", "I1"), 1)  # kept in the store, not scored
 
     def test_partner_presentation_hidden_after_orientation_change(self):  # 11
         sid = self.new_session(["anima_animus"])

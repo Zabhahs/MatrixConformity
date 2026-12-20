@@ -26,7 +26,7 @@ from datetime import date, datetime, timezone
 
 from .adapter import begin_write
 from .db import now_iso
-from .registry import RegistryError
+from .registry import RegistryError, item_modules
 
 # A main observation's record of the dated values its block's merged `values` override (export.py writes
 # it): {key: [{"role": "take", "value"} | {"role": "key", "observation", "value"}]}.
@@ -108,8 +108,11 @@ def ensure_instrument(conn, name, version):
 
 
 def ensure_item(conn, instrument, code):
-    return _ins_id(conn, "SELECT id FROM item WHERE instrument = ? AND code = ?",
-                   "INSERT INTO item (instrument, code) VALUES (?, ?)", (instrument, str(code)))
+    r = conn.execute("SELECT id FROM item WHERE instrument = ? AND code = ?", (instrument, str(code))).fetchone()
+    if r:
+        return r[0]
+    return conn.execute("INSERT INTO item (instrument, code, module) VALUES (?, ?, ?)",
+                        (instrument, str(code), item_modules().get(instrument))).lastrowid
 
 
 def split_windows(extra):

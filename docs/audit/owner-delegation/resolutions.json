@@ -2427,13 +2427,14 @@
  "reasoning": "Plain SQL (psql, the Supabase editor) sees the answers but none of the readings of new takes, because those are worked out when a take is opened; the query command took 8 to 9 seconds per reading for 313 people. Statement 28 asks for storage that is easily queryable, and statement 19 asks to reduce stored derivatives except where spheres meet. A copy that is rebuilt from the answers and never read by the app is not a source, so no reading has two homes. The strongest case against: it is a stored derivative, and a stale table would show an old reading until it is rebuilt.",
  "basis": "Statement 28: “If not ensure data storage is both efficient, synergistic with our occult coda, and easily queryable to provide actionable insights”; statement 19: “If it is possible to reduce derivatives except upon transformation sphere to sphere, do so.”; statement 21",
  "to_apply": [
-  "A table of worked-out readings, built by the same reading functions and rebuilt from the answers; the app never reads it; dropping it loses nothing (another step builds it, in a separate working copy)."
+  "A table of worked-out readings, built by the same reading functions and rebuilt from the answers; the app never reads it; dropping it loses nothing (built 2026-12-20 on its own working copy and brought up to the development branch the same day).",
+  "Four choices, made by delegation as part of X20 on 2026-12-20, in line with statement 28 ('Deduplicate - ssot'): (a) the view of what a profile holds now does not restate in SQL the opened view's rule for which stored value is current: the rebuild records the opened view's own choice, one row for each current stored cell taken from the opened document, and the view joins on that record, so every row of it, stored or worked out, is as fresh as that subject's last refresh (the plain value table and v_current stay live); (b) a bundle written now leaves out the columns the registry sync fills at import anyway (axis.held, item.module, module.leaves_by), so the code from before the readings table can still read it; (c) no timer is added: the Jyotish running periods in the table are as of each subject's last build; (d) the refresh stays inside the request, so the table is fresh when a finish returns (the refresh alone costs 50 to 70 ms on PostgreSQL and 22 to 43 ms on SQLite, measured on the 313-person population; an earlier measure of the whole finish gave about 20 to 27 ms more on PostgreSQL, and a later one could not repeat it)."
  ],
  "undo": "Say 'drop the readings table'.",
  "ask": "",
  "meanwhile": "",
- "status": "to apply",
- "notes": "Decided by delegation on 2026-12-20 (the orchestrator holds the owner's delegation, statement 21) and reported to the owner with its undo word."
+ "status": "applied 2026-12-20",
+ "notes": "Decided by delegation on 2026-12-20 (the orchestrator holds the owner's delegation, statement 21) and reported to the owner with its undo word. Applied on 2026-12-20 (migration 3 of the profile store, uprofile/readings.py, the bundle and the server refresh; docs/modules/profile.md section 3.10). The four choices (a) to (d) were made by the orchestrator under the same delegation as part of X20, after the review of the build."
 },
 {
  "id": "X21",
@@ -2459,6 +2460,45 @@
  "meanwhile": "",
  "status": "to apply",
  "notes": "Decided by delegation on 2026-12-20 (the orchestrator holds the owner's delegation, statement 21) and reported to the owner with its undo word. The earlier group 3 build of the RAADS-R and QCAE drop (_drop_copies, _same_answers, RAADS-R same_answers, one 'removed' entry for 32 export paths) had been taken out because no resolution allowed it; this step builds it again under X21."
+},
+{
+ "id": "X22",
+ "merged": [
+  "storage group 5: the 19 PAS readings a new take still stores, and what goes with a removed key"
+ ],
+ "area": "The tree and the data",
+ "question": "PAS's 19 readings that a new take still stores: do they leave the take, and what goes with a removed key?",
+ "class": "B",
+ "resolution": "Yes, in two parts. (i) A removed key leaves together with its records: its provenance entry in the gather, its key metadata and its entry among the superseded values in the export. This confirms the group 5 allowed entries and the paragraph added to section 10 of docs/design/essence.md. (ii) The 19 readings do leave the store, as the owner asked for every sphere (statement 20), in a follow-up step ('group 5b') built together with what storage group 6 (Borderline) learns about key observations. That step may set aside, by named allowed entries citing X22, the export's key metadata and superseded values of a worked-out reading and the gather's provenance record of it, provided every value shown on screen and every reading in the readings block stays equal. Until it is built the 19 stay stored and are marked kept_stored in the registry, and every output is identical to the old build.",
+ "reasoning": "Statement 19 asks to reduce derivatives except where spheres meet, and statement 20 asks that each sphere store only its answers. Group 5 left 19 of PAS's 21 worked-out readings stored because later sessions store some of them as key observations with their own record (confidence, instrument, date), and leaving the take's value out would change the gather's provenance, the export's key records and superseded values, and the PAS block of a profile that holds only supplements: none of that was on section 10's list. Doing it as its own step lets it be built with what group 6 learns about key observations, and keeps every output equal to the old build meanwhile. The strongest case against: the 19 stay as stored derivatives for the time being, and a reader of a take alone sees values that the function would make.",
+ "basis": "Statement 19: \u201cIf it is possible to reduce derivatives except upon transformation sphere to sphere, do so.\u201d; statement 20: \u201cyes do this but make sure the old build is recoverable on other branch for testing\u201d; statement 28: \u201cDeduplicate - ssot ...\u201d; statement 21",
+ "to_apply": [
+  "Part (i), done 2026-12-20 with group 5: the group 5 entries of tools/compare/allowed.json (the 16 removed keys leave the gather with each key's provenance record, the opened takes and the export's profile with key metadata and superseded entries) and the paragraph added to section 10 of docs/design/essence.md, which cites X22.",
+  "Part (ii), a later step ('group 5b'), built with storage group 6: leave the 19 kept_stored readings out of a new PAS take; set aside by named entries citing X22 the export's key metadata and superseded values of a worked-out reading and the gather's provenance record of it, with every value shown on screen and every reading in the readings block equal; take the kept_stored marks out of the registry's 19 passages rows."
+ ],
+ "undo": "Say 'keep the key readings stored'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "part (i) applied 2026-12-20; part (ii) to apply",
+ "notes": "Decided by delegation on 2026-12-20 (the orchestrator holds the owner's delegation, statement 21) and reported to the owner with its undo word. Part (i) was applied with storage group 5; part (ii) is not built."
+},
+{
+ "id": "X23",
+ "merged": [
+  "the scene's own regression figure for a profile with no Contact reading (PAS step, storage group 5)"
+ ],
+ "area": "The product and the plan",
+ "question": "The scene's motion map makes a regression figure of its own when PAS gives none: keep it, remove it, or make it a named PAS reading?",
+ "class": "C",
+ "resolution": "Put to the owner (Q27): it changes the scene's explain list for a PASQ-only profile, or adds a key to the registry.",
+ "reasoning": "The motion map (put('reg', ...) in modules/visualizer/resolver/motion.py) makes a regression figure of its own when PAS gives none (a profile with a PASQ part and no Contact reading): the mean over the dimensions of primitive strength times the larger of compensation and modification. PAS's own regression (pas.regression) is a different formula: primitive strength times one minus the level strength. So the map's figure is a stand-in and not a PAS reading. The strongest case for another choice: a number made in the map is a second place a reading of this kind is worked out (statement 28).",
+ "basis": "Statement 19: \u201cIf it is possible to reduce derivatives except upon transformation sphere to sphere, do so.\u201d; statement 28: \u201cDeduplicate - ssot ...\u201d",
+ "to_apply": [],
+ "undo": "",
+ "ask": "The scene's motion map makes a regression figure of its own when PAS gives none (a profile with a PASQ part and no Contact reading): the mean over the dimensions of primitive strength times the larger of compensation and modification. PAS's own regression is a different formula (primitive strength times one minus the level strength). (a) Keep it as the map's own variable (what is built; nothing changes); (b) remove it, so such a profile's scene has no regression input (this changes the scene's explain list for PASQ-only profiles); (c) make it a named PAS reading in the registry, so it is worked out in one place (it then shows in the gather and the export). Recommendation: (a) for now, with the name in documents changed from 'PAS regression' to say it is the map's stand-in.",
+ "meanwhile": "(a): the map keeps its own figure; nothing changes.",
+ "status": "asked",
+ "notes": "Raised in the PAS step (storage group 5, 2026-12-20); it is Q27 of docs/OPEN-ITEMS.md. Checked: the comparison scenarios pas_pasq_only, wechsler_then_pasq and old_pas_take_then_pasqb_only show the explain list change if the figure is taken out."
 },
 {
  "id": "P-49",

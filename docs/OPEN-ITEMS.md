@@ -1,9 +1,9 @@
 # Open items: everything that waited for you
 
 This is every point that waited for you, as you asked: "when done package all items i did not respond to in a human-readable and contextual document with updated workflow." (20), and "Ask the questions and auto resolve open points in line with my sensibilities" (21).
-There are 142 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Twelve of them (X10 to X21) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
-26 points are asked below, in 22 questions (Q6 is settled by your own words, see "Already settled"); the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
-116 are resolved: 16 settled outright by your own words, and 100 resolved in line with them.
+There are 144 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Fourteen of them (X10 to X23) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
+27 points are asked below, in 23 questions (Q6 is settled by your own words, see "Already settled"; Q27 is the newest); the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
+117 are resolved: 16 settled outright by your own words, and 101 resolved in line with them.
 Any resolution is undone by a word from you; each one says how.
 
 - **Still to come: the updated workflow** (the last part). It is added when the changes now being built have landed. It is meant to set out the order of work from there: what is built next, and which steps wait on which of your answers.
@@ -164,6 +164,13 @@ Meanwhile: no lasting rule; each later placement is weighed on its own.
 A person who gives no birth date and uploads nothing still has an empty Hod (and an empty Chokhmah). The exams can be reached without birth data.
 Question: should the birth date be required before the exams?
 Meanwhile: no. The app keeps sending a person to the birth page first, as now, and asks nothing more.
+
+**Q27. The scene's own regression figure for a profile with no Contact reading (PAS step)**
+What it is: the scene's motion map (`put('reg', ...)` in `modules/visualizer/resolver/motion.py`) makes a regression figure of its own when PAS gives none. That is a profile with a PASQ part and no Contact reading. The figure is the mean, over the dimensions, of primitive strength times the larger of compensation and modification. PAS's own regression (`pas.regression`) is a different formula: primitive strength times one minus the level strength. So the map's figure is a stand-in, not a PAS reading, and it is made in the map, not in the registry.
+Why it came up: the PAS step (storage group 5) was asked to move this fallback to the gathered reading. There is no gathered reading to move it to: the two numbers differ, and taking the fallback out changes the scene's list of what it explains for a PASQ-only profile (the comparison showed it).
+Choices: (a) keep it as the map's own variable (what is built; nothing changes); (b) remove it, so a PASQ-only profile's scene has no regression input (this changes the scene's explain list for such a profile, and the comparison then needs a named allowed entry); (c) make it a named PAS reading in the registry, so it is worked out in one place (it then shows in the gather and the export, which is a new key on section 10's list to approve, and the scene's numbers stay the same).
+My recommendation: (a) for now, with the name in documents changed from "PAS regression" to say it is the map's stand-in (done in the documents this step touched).
+Meanwhile: (a). Undo: each choice can be reversed. (b) is undone by putting the fallback back, (c) by taking the key out of the registry.
 
 ---
 
@@ -438,7 +445,12 @@ Undo: say "readings stay in the export".
 Decided: yes, as a copy that is never a source. A table holds each worked-out reading of each take, with the reading's station and the path and letter it leaves by. It is rebuilt from the answers by the same reading functions, the app never reads it, and it is safe to drop and rebuild.
 Why it came up: plain SQL (psql, the Supabase editor) sees the answers but none of the readings of new takes, because those are worked out when a take is opened. The query command took 8 to 9 seconds per reading for 313 people. The table is a stored derivative, which statement 19 asks to reduce. It is allowed here because statement 28 asks for storage that is "easily queryable", and because it is a copy that can be rebuilt and is never a source.
 Your words: "Deduplicate - ssot ... ensure data storage is both efficient, synergistic with our occult coda, and easily queryable to provide actionable insights" (28); "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19); and statement 21, which lets open points be resolved in line with your words.
-What changes: another step builds the table now, in a separate working copy. Nothing on screen changes. Status: to apply.
+What changes: the table is built (profile store migration 3). Nothing on screen changes. Status: applied (2026-12-20).
+Four choices were made with it, by delegation, as part of this point and in line with statement 28 ("Deduplicate - ssot"):
+(a) The view of what a profile holds now does not write out, in SQL, the rule for which stored value is current. The rebuild records the choice the opened profile makes (one row for each current stored value, taken from the opened profile itself) and the view reads that record. So the rule has one home, the code that opens a profile. The cost: every row of that view, stored or worked out, is as fresh as that person's last refresh. The plain value table and the "latest value" view stay live.
+(b) A bundle written now leaves out three columns that the registry fills in again at import anyway, so the code from before the readings table can still read a new bundle.
+(c) No timer is added. The Jyotish running periods in the table are as of each person's last build, as the document says.
+(d) The refresh stays inside the request, so the table is fresh when a finish returns. The refresh alone costs 50 to 70 ms on PostgreSQL (22 to 43 ms on SQLite), measured on the 313-person population; an earlier measure of the whole finish gave about 20 to 27 ms more on PostgreSQL, and a later one could not repeat it.
 Undo: say "drop the readings table".
 
 **X21. The second copies the data-store review found: removed for new writes?**
@@ -451,6 +463,15 @@ Why it came up: statement 28 was recorded against these copies, and a review of 
 Your words: "Deduplicate - ssot remember- its all stored anyways ..." (28); "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19); statement 21.
 What changes: the design's list of allowed differences names the export's changes (a new take's side block lacks the copies; an earlier Anima / Animus take's four routing answers leave its values in the export), and the comparison tool's entries cite this point. Nothing on screen changes. Status: part one applied (2026-12-20); part two to apply.
 Undo: say "keep the second copies".
+
+**X22. PAS's 19 readings that a new take still stores: do they leave the take, and what goes with a removed key?**
+Decided: yes, in two parts, by your delegation on 2026-12-20, in line with statements 19, 20 and 28.
+Part (i), applied 2026-12-20 (storage group 5): a removed key leaves together with its records, which are its provenance entry in the gather, its key metadata and its entry among the superseded values in the export. This confirms the allowed entries group 5 added and the paragraph added to section 10 of `docs/design/essence.md`.
+Part (ii), to apply: the 19 readings do leave the store, as you asked for every sphere (statement 20). It is a follow-up step, "group 5b", built together with what storage group 6 (Borderline) learns about key observations. That step may set aside, by named allowed entries citing X22, the export's key metadata and superseded values of a worked-out reading and the gather's provenance record of it, provided every value shown on screen and every reading in the readings block stays equal. Until it is built, the 19 stay stored and are marked `kept_stored` in the registry, and every output is identical to the old build.
+Why it came up: group 5 left 19 of PAS's 21 worked-out readings stored on new takes. Later sessions store some of them as key observations with their own record (confidence, instrument, date). Leaving the take's value out would change the gather's provenance, the export's key records and superseded values, and the PAS block of a profile that holds only supplements. None of that was on section 10's list of allowed differences.
+Your words: "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19); "yes do this but make sure the old build is recoverable on other branch for testing" (20), asked whether each sphere should store only its answers; "Deduplicate - ssot ..." (28); and statement 21.
+What changes: part (i) needs no further change, since group 5 is built on it. Part (ii) changes the stored readings of a new PAS take and adds named allowed entries for the export's and the gather's key records. Nothing on screen changes. Status: part (i) applied, part (ii) to apply.
+Undo: say "keep the key readings stored".
 
 ### The polar axes and the explorer
 

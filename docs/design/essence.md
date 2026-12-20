@@ -261,7 +261,7 @@ the audit's figures.
 worked-out readings all the same: their passages rows are marked `kept_stored` in the registry, with the reason (a later PASQ part
 or supplement stores the reading as a key observation, and the export's `key_meta` and `superseded_values` and the gather's
 provenance would differ from the old build's without the take's own value). Only `pas.digit_symbol` and `pas.normal_level`
-leave the take. The registry holds this, not a list in code. It is design point 1 of group 5, for the owner (see "Group 5, as built").
+leave the take. The registry holds this, not a list in code. X22 of `docs/OPEN-ITEMS.md` (decided by delegation, 2026-12-20) decides that the 19 leave the take too, in a later step ("group 5b", built together with what group 6 learns about key observations); until then they stay stored and marked, and every output is identical to the old build (see "Group 5, as built").
 
 **And since X13 of `docs/OPEN-ITEMS.md` (2026-12-13, decided by delegation, applied with group 2).**
 `babylonian.omens` is essence by the test of section 1.4 (b) and held stored. The babylonian row then reads 38 stored
@@ -1287,7 +1287,7 @@ the `readings` block (equal values, one entry each) and leave an earlier take's 
 under X21, the fields of a new take's side block that only repeat a value the take holds leave the export (one entry
 naming each path). Seven entries marked "group 5". Nothing else is allowed: the key metadata of a reading kept as a key
 observation and the export's superseded values for it were not on the list, so those readings stay stored (see "Group 5,
-as built"). Whether "the removed keys of section 6" covers a key's provenance record, key metadata and entry among the superseded values is read here as yes (a removed key was stored with them); neither X19 nor X21 names these, so that reading is open for the owner to confirm.
+as built"). Whether "the removed keys of section 6" covers a key's provenance record, key metadata and entry among the superseded values is read as yes (a removed key was stored with them); X22 (i) of `docs/OPEN-ITEMS.md` (decided by delegation, 2026-12-20) confirms it. X22 (ii) lets group 5b set aside, by named entries citing X22, the export's key metadata and superseded values of a worked-out reading and the gather's provenance record of it, provided every value shown on screen and every reading in the readings block stays equal; until that step is built the entries are not on this list.
 
 **How it is proven.** The old build is `claude/pre-reduction-build`. Each check runs on both builds
 with a fixed clock. On that branch ee50738 is the build before the Babylonian reading moved to Hod;
@@ -1898,7 +1898,7 @@ observation covers an earlier take's value; the export lists the covered value a
 the reading out of the take makes the gather's provenance for the key (its `key_meta`, its observation id) and the export's
 `key_meta` and `superseded_values` differ from the old build's, and a profile that holds only supplements (an answer set and no
 PAS take) lose its PAS block in the scene, the insights and the write-up. None of that is on section 10's list, so the
-readings stay stored (the two courses are set out in `task.md`, group 5). Section 5, rule 6, which says the replay rebuilds the
+readings stay stored until group 5b (X22 (ii) of `docs/OPEN-ITEMS.md`). Section 5, rule 6, which says the replay rebuilds the
 supplements' key metadata, does not give the gather that record: `work_out` returns values only.
 What the change needed besides the drop. (1) The scorer is handed the profile's PAS block (`prior`), and that block now lacks
 the readings a take no longer stores (`pas.normal_level` tells `supplement.apply` that a Wechsler take is current). The
@@ -1918,17 +1918,17 @@ take holds). Left in the side block, with the reasons: `supplement.pasqbs.state.
 read against, which can come from an earlier take, so an equal value in this take cannot be shown), `supplement.pasqbs.primitive_poles`
 (the replay reads the poles the items were worded from), `pending_symbols` (the symbol's only home), the counts of answered
 items, `proposed` and `key` (configuration copied into the take). The Borderline scorer reads PAS through `passage.as_scored`
-as before (every Borderline output is identical). Reader not moved: the motion map's regression fallback in
+as before (every Borderline output is identical). Reader not moved: the motion map's own regression figure (its stand-in, not a PAS reading) in
 `visualizer/resolver/motion.py` stays (where PAS makes no regression the map builds one from the gathered levels; taking it out changes the scene's
 `explain` list for a PASQ-only profile, shown by the comparison). The comparison passes with seven entries marked "group 5".
 After the two verifiers' review (2026-12-20). (a) The 19 kept readings are marked in the registry, not in a list in code. (b) The scorer is
 handed the profile's stored PAS block, with only the two readings a take no longer stores added from the replay: a session
 the replay did not reproduce (stored in full, `pipeline.not_exact`) or an old take followed by a PASQB-only session hands the next
 scorer what it was handed before group 5, and a replay that cannot run (a definition missing) leaves the stored block (log
-`pipeline.prior_not_replayed`) instead of losing the session. (c) The motion map's regression fallback is not a reading of
+`pipeline.prior_not_replayed`) instead of losing the session. (c) The motion map's own regression figure is not a reading of
 PAS: it is a number the map makes from the gathered levels with its own formula, so there is no gathered reading to move it to.
 A new registry key would be one, but a new key shows in the gather and the export and is not on section 10's list. It stays,
-and is reported as design point 2. (d) `SIDE_BLOCK_COPIES` is a second form of the mechanism beside `SECOND_COPIES`: that one
+and is put to the owner as Q27 of `docs/OPEN-ITEMS.md`. (d) `SIDE_BLOCK_COPIES` is a second form of the mechanism beside `SECOND_COPIES`: that one
 leaves out a whole side-block field equal to answer rows; this one leaves out nested fields each equal to one value the take
 holds. (e) The `passage.disagreements` comparison covers the 19 kept readings (it skips only `not_made` rows), so a wrong
 worked-out value for a still-stored PAS reading shows in the comparison's `kept` output.

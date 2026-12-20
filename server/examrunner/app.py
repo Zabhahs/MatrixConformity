@@ -388,27 +388,30 @@ class App:
             birth_oid = self.pipeline.birth_subject(subject, rec, at)
         except Exception as e:
             raise HTTPError(503, "birth data not saved: %s" % type(e).__name__)
-        cols = ("date", "time", "time_uncertainty_min", "place_name", "lat", "lon", "tz", "geocoder", "country_code",
-                "updated_at", "geonameid", "utc", "utc_offset", "offset_source", "time_check")
-        self.db.x("INSERT INTO birth(account_id, %s) VALUES (?,%s) ON CONFLICT (account_id) DO UPDATE SET %s"
-                  % (", ".join(cols), ",".join("?" * len(cols)), ", ".join("%s = excluded.%s" % (c, c) for c in cols)),
-                  (req.account["id"], rec["date"], t, unc, rec["place_name"], rec["lat"], rec["lon"], tz,
-                   rec["geocoder"], rec["country_code"], at, rec["geonameid"], rec["utc"], rec["utc_offset"],
-                   rec["offset_source"], rec["time_check"]))
-        # the engines get the IANA zone for a plain reading, else the fixed offset that was applied
-        try:
-            res = self.pipeline.birth(subject, rec, engine_tz=birthtime.engine_tz(tz, conv) if conv else None, at=at,
-                                      birth_observation=birth_oid)
-        except Exception as e:
-            res = {"chart": "failed: %s: %s" % (type(e).__name__, e), "chart_level": None}
-        except SystemExit as e:  # the engine's argument checks exit
-            res = {"chart": "failed: %s" % e, "chart_level": None}
-        res.setdefault("jyotish", res["chart"])
-        res.setdefault("charts", [])
-        res.setdefault("babylonian", res["chart"])  # a failure outside the engines: no reading of this entry
-        for m in ("jyotish", "babylonian"):  # a reading of the earlier birth data no longer holds
-            if res[m] != "computed":
-                self.pipeline.clear_chart(subject, m, res[m])
+        try:  # the birth takes are stored: the readings table follows them even when what comes after fails
+            cols = ("date", "time", "time_uncertainty_min", "place_name", "lat", "lon", "tz", "geocoder", "country_code",
+                    "updated_at", "geonameid", "utc", "utc_offset", "offset_source", "time_check")
+            self.db.x("INSERT INTO birth(account_id, %s) VALUES (?,%s) ON CONFLICT (account_id) DO UPDATE SET %s"
+                      % (", ".join(cols), ",".join("?" * len(cols)), ", ".join("%s = excluded.%s" % (c, c) for c in cols)),
+                      (req.account["id"], rec["date"], t, unc, rec["place_name"], rec["lat"], rec["lon"], tz,
+                       rec["geocoder"], rec["country_code"], at, rec["geonameid"], rec["utc"], rec["utc_offset"],
+                       rec["offset_source"], rec["time_check"]))
+            # the engines get the IANA zone for a plain reading, else the fixed offset that was applied
+            try:
+                res = self.pipeline.birth(subject, rec, engine_tz=birthtime.engine_tz(tz, conv) if conv else None, at=at,
+                                          birth_observation=birth_oid)
+            except Exception as e:
+                res = {"chart": "failed: %s: %s" % (type(e).__name__, e), "chart_level": None}
+            except SystemExit as e:  # the engine's argument checks exit
+                res = {"chart": "failed: %s" % e, "chart_level": None}
+            res.setdefault("jyotish", res["chart"])
+            res.setdefault("charts", [])
+            res.setdefault("babylonian", res["chart"])  # a failure outside the engines: no reading of this entry
+            for m in ("jyotish", "babylonian"):  # a reading of the earlier birth data no longer holds
+                if res[m] != "computed":
+                    self.pipeline.clear_chart(subject, m, res[m])
+        finally:
+            self.store.refresh_readings(subject)  # the readings table follows the birth data and the charts made from it
         out = dict(rec, chart=res["chart"], chart_level=res["chart_level"], charts=res["charts"],
                    jyotish=res["jyotish"], babylonian=res["babylonian"])
         for k in ("shifted_time", "shifted_date", "candidates", "tzdata"):
@@ -427,6 +430,7 @@ class App:
                 raise HTTPError(400, "%s: one of %s" % (f, ", ".join(ENUMS[f])))
             vals[f] = v
         self._store_demographics(req.account["subject_uid"], vals)
+        self.store.refresh_readings(req.account["subject_uid"])
         return 200, self._me(req.account["id"])
 
     def _store_demographics(self, subject, vals):
@@ -513,6 +517,8 @@ class App:
         finally:
             with self._finishing_lock:
                 self._finishing.discard(sid)
+            # the readings table follows the takes the pipeline stored, even when what comes after them failed
+            self.store.refresh_readings(subject)  # (it never raises)
         st = self.runner.state(aid, sid)
         st["scored_modules"] = res["scored"]
         st["not_scored"] = res["errors"]
@@ -536,6 +542,7 @@ class App:
             raise HTTPError(409, str(e))
         # the explanation is kept in the profile as a new session record; the runner's copy is written history
         # and is not written again (essence.md section 9: "exam_session.consistency stays as written history")
+        self.store.refresh_readings(subject)  # Da'at's combined take is made again, so its readings are
         return 200, self.runner.state(aid, sid)
 
     def _kept_answers(self, subject):
