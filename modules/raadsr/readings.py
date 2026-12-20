@@ -14,6 +14,11 @@ INSTRUMENT = "RAADS-R"
 # answers from there (essence.md section 6) until step 0b stores them as answer rows.
 SIDE_BLOCK_ANSWERS = {"items": INSTRUMENT}
 
+# Side-block fields that are a second copy of answers the take's answer rows hold (X21, statement 28): the exam
+# runner leaves each out of a new take when the opening gets the same answers without it (`same_answers`). A take
+# stored before keeps them, and the opening reads its side block as it did.
+SECOND_COPIES = ("items", "derived")
+
 # reading -> what it is made from (registry/axes.json `passages`)
 READINGS = {"raadsr." + s: (INSTRUMENT, ",".join(str(i) for i in sorted(its))) for s, its in key.SUBSCALES.items()}
 READINGS["raadsr.total"] = tuple("raadsr." + s for s in key.SUBSCALES)
@@ -44,3 +49,24 @@ def work_out(essence, as_of=None):
     basis.update(essence.values or {})  # a stored reading wins (section 6)
     out.update(signals.readings(basis))
     return out
+
+
+def same_answers(field, copy, rows, take=None):
+    """Whether the answer rows give what the side block's copy gives. items: every item of the copy has a row of the
+    same option, and the rows hold no readable item the copy lacks (so every item's points are the same). derived: the
+    items answered from another record (ask once) are pointer rows, which hold the source, and the copy of them is
+    no longer there to be read beside them (so it goes only when `items` has gone)."""
+    if field == "items":
+        if not isinstance(copy, dict) or not copy:
+            return False
+        for k, e in copy.items():
+            opt = key.option_of((e or {}).get("answer"))
+            if opt is None or key.option_of((rows or {}).get(str(k))) != opt:
+                return False
+        return set(points(rows)) <= {int(k) for k in copy if str(k).isdigit()}
+    if field == "derived":
+        extra = (take or {}).get("extra") or {}
+        own = (((take or {}).get("answers") or {}).get(INSTRUMENT)) or {}
+        return "items" not in extra and isinstance(copy, list) and all(
+            isinstance(own.get(str(d.get("item"))), dict) and "pointer" in own[str(d.get("item"))] for d in copy)
+    return False

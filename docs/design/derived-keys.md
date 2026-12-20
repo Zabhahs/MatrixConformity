@@ -679,11 +679,11 @@ number of distinct readers found; the appendix names them.
 | `soir.norm.mean.desire` | Published norm mean of desire | (j) | **WORK OUT** | read at Malkhut: insights (1 reader). A table value: the insights can read it from norms.json given the stored row |
 | `soir.norm.mean.global` | Published norm mean of global | (j) | **REMOVE** | nothing reads it |
 | `anima_animus.input.sex_at_birth` | Sex at birth (copy of subject.sex_at_birth) | (j) | **REMOVE** | nothing reads it. The scorer can read subject.* directly |
-| `anima_animus.input.sex_now` | Sex now | (a) | ESSENCE |  |
+| `anima_animus.input.sex_now` | Sex now | (a) | **WORK OUT** | X21 (2026-12-20, decided by delegation, statement 28): the answer row is its one home; the reading function makes the key again from it. Read at Da'at (clarity map), the forms and the symbol dimensions |
 | `anima_animus.input.gender_identity` | Gender identity (copy of subject.gender_identity) | (j) | **REMOVE** | nothing reads it. The scorer can read subject.* directly |
-| `anima_animus.input.orientation` | Sexual orientation | (a) | ESSENCE |  |
-| `anima_animus.input.presentation` | Own presentation | (a) | ESSENCE |  |
-| `anima_animus.input.partner_presentation` | Preferred partner presentation | (a) | ESSENCE |  |
+| `anima_animus.input.orientation` | Sexual orientation | (a) | **WORK OUT** | X21 (2026-12-20, decided by delegation, statement 28): the answer row is its one home; the reading function makes the key again from it. Read at Da'at (clarity map), the forms and the symbol dimensions |
+| `anima_animus.input.presentation` | Own presentation | (a) | **WORK OUT** | X21 (2026-12-20, decided by delegation, statement 28): the answer row is its one home; the reading function makes the key again from it. Read at Da'at (clarity map), the forms and the symbol dimensions |
+| `anima_animus.input.partner_presentation` | Preferred partner presentation | (a) | **WORK OUT** | X21 (2026-12-20, decided by delegation, statement 28): the answer row is its one home; the reading function makes the key again from it. Read at Da'at (clarity map), the forms and the symbol dimensions |
 | `anima_animus.figure.step.1` | Routing step 1's figure | (i) | **WORK OUT** | read at Malkhut: scene (1 reader) |
 | `anima_animus.figure.step.2` | Routing step 2's figure | (i) | **WORK OUT** | read at Malkhut: scene (1 reader) |
 | `anima_animus.figure.step.3` | Routing step 3's figure | (i) | **WORK OUT** | read at Malkhut: scene (1 reader) |

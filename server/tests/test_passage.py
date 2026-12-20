@@ -14,7 +14,9 @@ from tests import helpers as H
 from tests.test_e2e import pick
 from tests.test_pipeline import ALL
 from examrunner.app import App
+from examrunner.db import dumps
 
+from consistency import readings as creadings
 from descent import as_of_view, passage
 
 REGISTRY = os.path.join(H.REPO, "modules", "profile", "uprofile", "registry")
@@ -316,14 +318,15 @@ class DaatSessionRecords(AppCase):
         self.assertEqual(c["observation"]["observation_id"], "consistency-" + sid)  # the combined take, as before
         self.assertNotIn("filled_responses", c["extra"])
         self.assertEqual(c["extra"]["sources"][r["values"]["consistency.comparisons"][0]["id"]], "consistency-" + sid)
+        # X21 (statement 28): a new finish leaves the runner's copy of Da'at's comparisons empty
         row = self.app.db.one("SELECT consistency FROM exam_session WHERE id = ?", (sid,))
-        self.assertNotIn("filled_responses", json.loads(row["consistency"])["extra"])
+        self.assertIsNone(row["consistency"])
 
     def test_the_runner_copy_is_not_read(self):
         sid, fin = self.session(["qcae", "raadsr"])
         self.assertTrue(fin["follow_ups"])
-        # the runner's copy is written history only: emptied, the follow-ups and an explanation still work
-        self.app.db.x("UPDATE exam_session SET consistency = NULL WHERE id = ?", (sid,))
+        self.assertIsNone(self.app.db.one("SELECT consistency FROM exam_session WHERE id = ?", (sid,))["consistency"])
+        # the runner's copy is written history only, and empty for a new session: the follow-ups and an explanation work
         st, state = self.call("GET", "/api/exam-sessions/%s" % sid)
         self.assertEqual(state["follow_ups"], fin["follow_ups"])
         f = state["follow_ups"][0]
@@ -341,7 +344,6 @@ class DaatSessionRecords(AppCase):
 
     def test_a_later_session_is_combined_from_the_records(self):
         s1, _ = self.session(["qcae", "raadsr"])
-        self.app.db.x("UPDATE exam_session SET consistency = NULL WHERE id = ?", (s1,))
         s2, _ = self.session(["anima_animus", "raadsr"])
         st, ex = self.call("GET", "/api/me/export")
         c = ex["profile"]["modules"]["consistency"]
@@ -349,11 +351,16 @@ class DaatSessionRecords(AppCase):
         self.assertIn("consistency-" + s1, set(c["extra"]["sources"].values()))  # s1's comparisons still count
 
     def test_a_session_finished_before_the_records_reads_its_runner_copy(self):
+        # a session finished before the records were kept holds the runner's copy as the app wrote it then: the whole
+        # check, written through the app when the profile keeps no record of the session
+        real = self.app.pipeline.store_session_record
+
+        def refuse(*a, **kw):
+            raise RuntimeError("the profile store refused")
+        self.app.pipeline.store_session_record = refuse
         sid, fin = self.session(["qcae", "raadsr"])
-        with self.app.store.open() as s:  # as a store written before session records were kept
-            s.conn.execute("DELETE FROM value WHERE observation_id IN (SELECT id FROM observation WHERE role = 'record')")
-            s.conn.execute("DELETE FROM observation WHERE role = 'record'")
-            s.conn.commit()
+        self.app.pipeline.store_session_record = real
+        self.assertTrue(self.app.db.one("SELECT consistency FROM exam_session WHERE id = ?", (sid,))["consistency"])
         self.assertEqual(self.records(), [])
         st, state = self.call("GET", "/api/exam-sessions/%s" % sid)
         self.assertEqual(state["follow_ups"], fin["follow_ups"])
@@ -366,6 +373,19 @@ class DaatSessionRecords(AppCase):
                          copy_before)  # the runner's copy stays as written
         st, state = self.call("GET", "/api/exam-sessions/%s" % sid)
         self.assertEqual(next(x for x in state["follow_ups"] if x["id"] == f["id"])["explanation"], "It changed.")
+
+
+    def test_the_runner_keeps_a_copy_only_when_the_profile_kept_no_record(self):
+        """A finish whose session record could not be stored keeps the runner's copy: it is then the only one."""
+        def refuse(*a, **kw):
+            raise RuntimeError("the profile store refused")
+        self.app.pipeline.store_session_record = refuse
+        sid, fin = self.session(["qcae", "raadsr"])
+        self.assertEqual(self.records(), [])
+        copy = self.app.db.one("SELECT consistency FROM exam_session WHERE id = ?", (sid,))["consistency"]
+        self.assertIn("consistency.divergences", json.loads(copy)["values"])
+        st, state = self.call("GET", "/api/exam-sessions/%s" % sid)
+        self.assertEqual(state["follow_ups"], fin["follow_ups"])
 
 
 def strip(snapshot):
@@ -399,7 +419,8 @@ def strip(snapshot):
             if new(h):
                 h["values"] = keep(h.get("values"))
         # a take that keeps its answers as answer rows is read from them alone: the copy RAADS-R's side block still
-        # keeps beside them (extra.items) is taken out too
+        # keeps beside them (extra.items) is taken out too (a take of the exam runner no longer writes it, X21; a take
+        # stored before does)
         for t in [b] + list(b.get("history") or []):
             if (t.get("answers") or {}).get("RAADS-R") and (t.get("extra") or {}).get("items"):
                 t["extra"] = {k: v for k, v in t["extra"].items() if k != "items"}
@@ -551,7 +572,7 @@ class EssenceIsEnough(SequenceCase):
         q = ex["profile_loose"]["modules"]["qcae"]
         self.assertEqual(q["observation"]["carried_over"][0]["from"], sets[0]["observation"]["observation_id"])
         self.assertNotIn("qcae.perspective_taking_stability", q["values"])  # worked out from the carried rows
-        self.assertIn("ptarousal_responses", q["extra"])  # the take names where they are and keeps its copy (no ruling to drop it)
+        self.assertNotIn("ptarousal_responses", q["extra"])  # the take names where they are and keeps no copy (X21)
         self.assertIn("qcae.perspective_taking_stability", ex["readings"])
         self.assertEqual(ex["readings"]["qcae.perspective_taking_stability"]["worked_out"], True)
         self.assert_enough()
@@ -774,16 +795,53 @@ class BirthPointerAndExport(AppCase):
         self.assertEqual(seen[-1]["modules"]["qcae"]["values"]["qcae.contagion_vs_perspective"],
                          self.scorer_docs["qcae"]["qcae.contagion_vs_perspective"])
 
-    def test_the_second_copies_of_an_answer_stay_stored(self):
-        """Group 3: RAADS-R's side block still keeps its copy of the 80 answers (items) beside its answer rows, and a
-        QCAE take keeps its own perspective-under-arousal rows and answers: dropping a second copy of an answer is not
-        ruled by the owner, so every output stays as the old build gave it."""
+    def test_the_second_copies_of_an_answer_are_not_written(self):
+        """X21 (statement 28): RAADS-R's side block no longer keeps its copy of the 80 answers (items, and derived) beside
+        its answer rows, and the readings are the same without it. A QCAE take keeps its own perspective-under-arousal
+        and item answers: they are its one home."""
         ex = self.run_battery(pick, exams=["qcae", "raadsr", "borderline_pas"])
         mods = ex["profile_loose"]["modules"]
-        self.assertIn("items", mods["raadsr"]["extra"])
+        self.assertNotIn("items", mods["raadsr"]["extra"])
+        self.assertNotIn("derived", mods["raadsr"]["extra"])
+        self.assertIn("cover", mods["raadsr"]["extra"])  # the cover answers have no row: this is their home
         self.assertEqual(len([k for k in mods["raadsr"]["answers"]["RAADS-R"] if k.isdigit()]), 80)
         self.assertIn("ptarousal_responses", mods["qcae"]["extra"])
         self.assertIn("responses", mods["qcae"]["extra"])
+        for k in ("raadsr.total", "raadsr.autistic_overlap"):
+            self.assertIn(k, ex["readings"])
+            self.assertTrue(ex["readings"][k]["worked_out"], k)
+
+    def test_a_take_stored_with_the_copy_is_read_as_before(self):
+        """A RAADS-R take stored with extra.items (before X21) and no answer rows gives the readings its side block
+        gave: the opening reads the side block when the take has no rows."""
+        from raadsr import readings as R
+        items = {str(i): {"answer": "now_and_young", "score": 0, "subscale": "x", "normative": False, "derived": False}
+                 for i in range(1, 81)}
+        take = {"observation": {"observation_id": "raadsr-old"}, "values": {}, "extra": {"items": items}}
+        got = passage.take_answers("raadsr", take)
+        self.assertEqual(got["RAADS-R"]["7"], "now_and_young")
+        self.assertEqual(len(R.points(got["RAADS-R"])), 80)
+
+    def test_the_copy_stays_where_the_rows_do_not_give_the_same_answers(self):
+        from examrunner.pipeline import Pipeline
+        from raadsr import readings as R
+        rows = {str(i): "never" for i in range(1, 81)}
+        copy_ = {str(i): {"answer": "never", "score": 3} for i in range(1, 81)}
+        entry = {"observation": {}, "answers": {"RAADS-R": dict(rows)}, "extra": {"items": copy_, "derived": []}}
+        Pipeline._drop_copies("raadsr", entry)
+        self.assertEqual(entry["extra"], {})  # the same answers: both copies go
+        short = dict(rows)
+        del short["68"]  # item 68 answered through ask-once only: it has no row of its own
+        entry = {"observation": {}, "answers": {"RAADS-R": short},
+                 "extra": {"items": dict(copy_), "derived": [{"item": "68"}]}}
+        Pipeline._drop_copies("raadsr", entry)
+        self.assertIn("items", entry["extra"])
+        self.assertIn("derived", entry["extra"])
+        other = dict(rows, **{"5": "only_now"})  # a row that differs from the copy
+        entry = {"observation": {}, "answers": {"RAADS-R": other}, "extra": {"items": dict(copy_)}}
+        Pipeline._drop_copies("raadsr", entry)
+        self.assertIn("items", entry["extra"])
+        self.assertFalse(R.same_answers("items", {}, rows))
 
     def test_anima_animus_takes_store_the_essence(self):
         """Group 4: a new Anima / Animus take stores its answers (the routing answers from "About you" as pointers),
@@ -796,11 +854,20 @@ class BirthPointerAndExport(AppCase):
         ex = self.run_battery(pick, exams=["anima_animus", "type_modes"], birth=False)
         b = ex["profile_loose"]["modules"]["anima_animus"]
         self.assertEqual(b["observation"]["readings_version"], "1")
-        # what stays stored is what the registry holds stored: the four routing answers (sex now, orientation,
-        # presentation, partner's presentation), which are not worked out
-        self.assertTrue(b["values"])
-        self.assertEqual({k: HELD.get(k) for k in b["values"]}, {k: "stored" for k in b["values"]})
+        # what stays stored is what the registry holds stored: nothing here. The four routing answers (sex now,
+        # orientation, presentation, partner's presentation) have one home, the answer rows (X21, statement 28); the
+        # reading function makes them again from the rows
+        self.assertEqual(b["values"], {})
+        for k in ("sex_now", "orientation", "presentation", "partner_presentation"):
+            self.assertNotIn("anima_animus.input." + k, b["values"])
+            self.assertEqual(HELD["anima_animus.input." + k], "passage")
         self.assertTrue(b["answers"]["anima_animus"])
+        # sex now is not asked once the identity is man or woman, and the partner's presentation only for some
+        # orientations: no row, and the reading is "unknown", as the scorer made it
+        self.assertTrue({"orientation", "presentation"} <= set(b["answers"]["anima_animus"]))
+        for k in ("sex_now", "partner_presentation"):
+            self.assertEqual((ex["readings"]["anima_animus.input." + k]["value"],
+                              ex["readings"]["anima_animus.input." + k]["worked_out"]), ("unknown", True), k)
         made = {k: v for k, v in self.scorer_docs["anima_animus"].items() if HELD.get(k) == "passage"}
         removed = {k for k, h in HELD.items() if h == "removed" and k.startswith("anima_animus.")}
         self.assertEqual(len(removed), 13)

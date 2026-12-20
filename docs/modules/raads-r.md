@@ -198,6 +198,9 @@ score with the cut points in modules/raadsr/key.py (CUT).
 (with the "before 16" part; the cover's gender and age as pointers to the answers they were filled from), the cover
 fields and the other bookkeeping in the side block, and `readings_version` (the version of modules/raadsr/readings.py).
 No `raadsr.*` value: the six readings are worked out by `work_out` in modules/raadsr/readings.py when the vessel is
-opened. The side block still keeps `items`, a second copy of the 80 answers that the answer rows also hold: dropping it
-is not ruled by the owner, so it stays. A take stored before keeps its stored readings, reads its answers from `items` and opens
+opened. The side block no longer keeps `items` (a second copy of the 80 answers, with their points) or `derived` (the items
+answered from other records, each again with its source): since 2026-12-20 (X21, statement 28) the exam runner leaves
+them out when the answer rows give every item the same option, and a derived item is then a pointer row that holds
+its source. Where the rows cannot be shown to give the same answers, the copy stays. The cover fields stay in the side
+block (they have no answer row). A take stored before keeps its stored readings, reads its answers from `items` and opens
 exactly as before.

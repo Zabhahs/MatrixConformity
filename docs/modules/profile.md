@@ -90,8 +90,11 @@ Every dimension the system measures is one row of the registry, 280 in all (the 
   (`anima_animus`, 2026-12-20): a new take of these stores none of them, and the opening drops their `removed` keys
   from older takes too (the two chart engines have none; group 3 has `qcae.total`, `soir.norm.z.global` and
   `soir.norm.mean.global`; group 4 has 13, the routing answers `sex_at_birth` and `gender_identity`, the stage means,
-  the face scores and `polarity.observer_scores`; the registry's counts do not move, 97 / 180 / 84 stored / passage /
-  removed). Exception: a
+  the face scores and `polarity.observer_scores`; the registry's counts did not move, 97 / 180 / 84 stored / passage /
+  removed). Since X21 (2026-12-20, decided by delegation under statement 28) the four Anima / Animus routing answers
+  (`anima_animus.input.sex_now`, `orientation`, `presentation`, `partner_presentation`) are held `passage`: the take's
+  answer rows are their one home and `anima_animus.readings.work_out` makes them again; the counts are 93 stored,
+  184 passage, 84 removed. Exception: a
   `passages` row marked `kept_stored` is a reading its function makes but a new take still stores, for the
   reason the row gives (no row carries it since X17: the six dated Jyotish readings no longer are stored, so the
   export no longer lists their value on the take's own date). The later groups' scorers (PAS, Borderline) still store theirs. For a chart take stored with a
@@ -253,8 +256,10 @@ store_meta(key, value)                                         (migration 2: the
 - **Response** keeps item answers apart from scores. Sources: a scorer's `responses` field,
   the consistency answer format (`--kind responses`), and the flat item maps the QCAE and SOI-R
   scorers put in `extra` (`responses`, `ptarousal_responses`, `item_codes`), which move to this
-  table and are put back in `extra` on export. RAADS-R's per-item records carry scoring
-  details and stay in `extra`.
+  table and are put back in `extra` on export. RAADS-R's per-item records carried scoring
+  details and stayed in `extra`; a take the exam runner writes since 2026-12-20 (X21) has them as answer rows only,
+  and a QCAE take that carried the six perspective-under-arousal answers over from an earlier observation has no
+  `ptarousal_responses` in `extra`. Takes stored before keep their side blocks.
 - **Time window** holds the Jyotish engine's dated lists (`mahadashas`,
   `antardashas_in_current_md`, `pratyantardashas_in_current_ad`, `saturn_transits`,
   `sade_sati_cycles`), so a query can ask who is in which period on a date. Export puts them

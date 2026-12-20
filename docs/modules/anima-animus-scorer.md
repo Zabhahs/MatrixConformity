@@ -155,8 +155,10 @@ The `modules.anima_animus` entry of `modules/visualizer/schema/profile.schema.js
 - `observation.readings_version`: the version of `anima_animus/readings.py` the take was scored under.
 
 - What a new take stores (group 4 of the essence change, 2026-12-20; server/examrunner/pipeline.py
-  `essence_only`): the answers, the four routing answers the readings do not make (`anima_animus.input.sex_now`,
-  `orientation`, `presentation`, `partner_presentation`), the provenance and `readings_version`. The 34 readings
+  `essence_only`): the answers, the provenance and `readings_version`. The four routing answers (`anima_animus.input.sex_now`,
+  `orientation`, `presentation`, `partner_presentation`) were stored as values in group 4; since 2026-12-20 (X21,
+  statement 28) their one home is the answer rows and `anima_animus.readings.work_out` makes the four again from them,
+  so a new take stores no value at all. The 34 readings
   (the six routing steps and the figure, both figures' four stages and face, the three polarity values, the eight
   type scores and the three ranks) are worked out when the vessel is opened, equal to what the scorer made.
   The 13 removed keys (the two routing answers `sex_at_birth` and `gender_identity`, which are pointers to "About

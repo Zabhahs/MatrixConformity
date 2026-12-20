@@ -2302,7 +2302,7 @@
    "aggregation": "answer",
    "retest": "equal",
    "status": "sourced",
-   "held": "stored",
+   "held": "passage",
    "source": "docs/modules/anima-animus.md, Profile dimensions"
   },
   {
@@ -2336,7 +2336,7 @@
    "aggregation": "answer",
    "retest": "equal",
    "status": "sourced",
-   "held": "stored",
+   "held": "passage",
    "source": "docs/modules/anima-animus.md, Profile dimensions"
   },
   {
@@ -2348,7 +2348,7 @@
    "aggregation": "answer",
    "retest": "numeric",
    "status": "sourced",
-   "held": "stored",
+   "held": "passage",
    "source": "docs/modules/anima-animus.md, Profile dimensions"
   },
   {
@@ -2360,7 +2360,7 @@
    "aggregation": "answer; asked when orientation is homosexual or bisexual",
    "retest": "numeric",
    "status": "sourced",
-   "held": "stored",
+   "held": "passage",
    "source": "docs/modules/anima-animus.md, Profile dimensions"
   },
   {
@@ -5887,6 +5887,58 @@
    ],
    "basis": "the published mean of the norm row (modules/soir/norms.json)",
    "function": "soir.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "anima_animus.input.sex_now",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "anima_animus",
+     "items": "sex_now"
+    }
+   ],
+   "basis": "the routing answer as the answer row holds it (X21, statement 28)",
+   "function": "anima_animus.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "anima_animus.input.orientation",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "anima_animus",
+     "items": "orientation"
+    }
+   ],
+   "basis": "the routing answer as the answer row holds it (X21, statement 28)",
+   "function": "anima_animus.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "anima_animus.input.presentation",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "anima_animus",
+     "items": "presentation"
+    }
+   ],
+   "basis": "the routing answer as the answer row holds it (X21, statement 28)",
+   "function": "anima_animus.readings.work_out",
+   "version": "1"
+  },
+  {
+   "key": "anima_animus.input.partner_presentation",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "anima_animus",
+     "items": "partner_presentation"
+    }
+   ],
+   "basis": "the routing answer as the answer row holds it (X21, statement 28)",
+   "function": "anima_animus.readings.work_out",
    "version": "1"
   },
   {

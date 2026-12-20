@@ -208,6 +208,11 @@ was found under that name.
   `.polarity.observer_scores`) are no longer stored, and an older take loses them when it is opened. The routing
   answers "About you" holds (sex at birth and gender identity) are pointers to it, as before. Nothing stored was
   rewritten.
+- Since X21 (2026-12-20, second copies, part one): the four routing answers have one home, the answer rows (a pointer
+  where "About you" gave the answer). A new take stores no value for them; the reading function makes them again from
+  the rows (`ANSWER_KEYS` in `modules/anima_animus/readings.py`), so every reader finds them as before. A take stored
+  before keeps its values and is read as before. So the sentence above holds for takes written from 2026-12-20 until
+  X21: since X21 a new take stores no routing answer as a value.
 
 ## Symbols
 

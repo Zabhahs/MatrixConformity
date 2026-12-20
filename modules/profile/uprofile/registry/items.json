@@ -4457,6 +4457,7 @@
    "scale": "sex",
    "stored": true,
    "readings": [
+    "anima_animus.input.sex_now",
     "anima_animus.figure.step.1",
     "anima_animus.figure.step.2",
     "anima_animus.figure.step.3",
@@ -4495,6 +4496,7 @@
    "scale": "orientation",
    "stored": true,
    "readings": [
+    "anima_animus.input.orientation",
     "anima_animus.figure.step.1",
     "anima_animus.figure.step.2",
     "anima_animus.figure.step.3",
@@ -4514,6 +4516,7 @@
    "scale": "presentation7",
    "stored": true,
    "readings": [
+    "anima_animus.input.presentation",
     "anima_animus.figure.step.1",
     "anima_animus.figure.step.2",
     "anima_animus.figure.step.3",
@@ -4533,6 +4536,7 @@
    "scale": "presentation7",
    "stored": true,
    "readings": [
+    "anima_animus.input.partner_presentation",
     "anima_animus.figure.step.1",
     "anima_animus.figure.step.2",
     "anima_animus.figure.step.3",

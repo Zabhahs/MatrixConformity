@@ -3,8 +3,8 @@ essence.md, sections 2.1 and 3.1). They leave by the first channel of the statio
 with no route of its own (the gather's), by Malkhut's inlet (modules/structure/tree.json `ruling`; the registry's passages
 rows record it).
 
-The essence: the routing answers (`anima_animus.input.*`, or answer rows; sex at birth and gender identity reach
-the routing by pointer from "About you"), the self-form answers (polarity, stages, type modes) and each
+The essence: the routing answers (answer rows, or in a take stored before them `anima_animus.input.*`; sex at birth
+and gender identity reach the routing by pointer from "About you"), the self-form answers (polarity, stages, type modes) and each
 observer's answers on an answer set whose rater is the observer. The body is `anima_animus.scorer.values_of`,
 the computation the scorer itself runs."""
 from . import routing, scoring
@@ -18,6 +18,11 @@ TYPE_MODES = "type_modes"         # the type_modes exam
 
 # reading -> what it is made from (registry/axes.json `passages`)
 READINGS = {NS + "figure.step.%d" % k: (INSTRUMENT, ",".join(routing.INPUTS)) for k in range(1, 7)}
+# The four routing answers the take holds as answer rows (X21, statement 28): they are made again from those rows, as the
+# scorer made them, so that a reader of the gather finds them as before and a new take stores them nowhere else.
+# sex at birth and gender identity reach the routing by pointer from "About you" and are not readings (removed).
+ANSWER_KEYS = ("sex_now", "orientation", "presentation", "partner_presentation")
+READINGS.update({NS + "input." + k: (INSTRUMENT, k) for k in ANSWER_KEYS})
 READINGS.update({NS + "figure." + f: tuple(NS + "figure.step.%d" % k for k in range(1, 7))
                  for f in ("operative", "basis", "divergent", "divergent_steps")})
 _BANK = scoring.ItemBank()
@@ -71,8 +76,14 @@ def work_out(essence, as_of=None):
         if rows:
             observers.append({"id": o.get("observer_id") or o.get("observation_id") or "observer_%d" % (i + 1),
                               "observed_at": o.get("observed_at"), "answers": rows})
-    if not own and not observers:
-        return {}
+    if not own and not observers:  # no self form: the routing answers alone are still read back, when the take has rows
+        if not any((answers.get(INSTRUMENT) or {}).get(k) not in (None, "") for k in routing.INPUTS):
+            return {}
+        try:
+            inp = routing.normalise_inputs(_inputs(essence))
+        except routing.InputError:
+            return {}
+        return {NS + "input." + k: inp[k] for k in ANSWER_KEYS}
     try:
         inp = routing.normalise_inputs(_inputs(essence))
         ans = scoring.clean_answers(own, bank, set(bank.self_items()), pts)

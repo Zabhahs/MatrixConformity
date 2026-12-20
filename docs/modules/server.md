@@ -228,7 +228,9 @@ Woman / Non-binary / Prefer not to say). Age is not asked: it is whole years fro
   there from before has them moved once, at start (`App._demographic_columns_to_profile`): an answer
   the profile lacks is written to it, then the columns are cleared, so no second copy is left.
 - `anima_animus.input.*` are what the Anima / Animus scorer used when the take was scored (a forward
-  derivation at scoring time); a later "About you" answer reaches the next take, not the stored one.
+  derivation at scoring time); a later "About you" answer reaches the next take, not the stored one. A take
+  written since 2026-12-20 (X21) stores none of them as values: `sex_now`, `orientation`, `presentation` and
+  `partner_presentation` are its answer rows, and the reading function makes the four again.
   Readers of the subject's sex at birth or identity read `subject.*`.
 - **Filled, not asked again.** An exam item with `profile_fill: {key, answer, values?}` leaves the
   session's path (`runner._path`, and the script) while it is unanswered and the profile holds a given
@@ -383,7 +385,9 @@ written back into the subject's intake (`subject.*`, the account).
    carry the ask-once answers to the scorers, in memory. The result is stored in the profile as the
    session's record (Da'at's session record, role `record`, id `consistency-record-<session>`: comparisons,
    divergences and ask-once record, no copy of the answers; `docs/design/essence.md` section 5); the copy on
-   the session row is written as history and is no longer read for this session. The profile's
+   the session row (`exam_session.consistency`) is history: since 2026-12-20 (X21, statement 28) a new finish leaves it
+   empty, and an old row is still read for a session finished before the records were kept (a finish whose record the
+   profile could not keep still writes it, as the only copy). The profile's
    `consistency` take is the subject's, not the session's: `consistency.readings.combined` (today's
    `consistency.check.combine`) over the records of the account's finished sessions in the order they
    finished, this one last, written in the same transaction as the record. An overlap's comparison is the one from the latest session that compared
@@ -434,11 +438,12 @@ stored beside them for now, so each later step can prove its readings equal the 
   and an answer filled from another item of the session (`via`). The cover's gender points to the Anima /
   Animus answer when that exam was answered in the session (its raw answer), else to "About you"; the age's pointer
   goes to the birth date it is counted from, in the subject's record. The cover's own fields in the side block (`extra.cover`) still
-  keep the gender, mapped to the cover's answer words, and the age beside the pointers, as before; they are a
-  copy until a later step stops writing them. `registry/items.json` lists these pointers as the pipeline makes them.
+  keep the gender, mapped to the cover's answer words, and the age beside the pointers, as before. They are values
+  worked out from other answers, not copies of an answer, and no reading function makes them yet; they stay until
+  one does (docs/design/essence.md, "Second copies, part one"). `registry/items.json` lists these pointers as the pipeline makes them.
 - A group carried over from an earlier session is not copied either. The take's observation names where it
   came from: `carried_over` = `[{"instrument", "items", "from"}]` (`from` is null when that session is read
-  from the runner's copy). QCAE still keeps the carried `ptarousal` answers in its side block, as before.
+  from the runner's copy). Since X21 (2026-12-20) a take that carried the group over holds no copy of those answers in its side block; `carried_over` names where they are.
 - `unanswered` = `{instrument: [codes]}`: the carry-over items the session showed and left unanswered. A
   later session uses it to find the latest complete set.
 - `readings_version`: the version of the module's reading functions the take was scored under.

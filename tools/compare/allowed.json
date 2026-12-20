@@ -1,5 +1,5 @@
 {
-  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md). The entries marked group 3 were added with group 3 of the Build plan (2026-12-19); those that cite X19 were added to section 10's list the same day, on the precedents X14 and X17 and under X19 itself (docs/OPEN-ITEMS.md), decided by the owner's delegation on 2026-12-19. The entries marked group 4 were added with group 4 of the Build plan (2026-12-20) and cite X19.",
+  "about": "The differences the before-and-after comparison may set aside (docs/design/essence.md section 10). Each entry names the group of the Build plan that allowed it. A later step adds exactly what the plan allows for its group, and nothing else. Kinds and path syntax: tools/compare/jsondiff.py. The entries marked 0a and 0b were added to section 10's list on 2026-12-13, decided by delegation (X10 and X11 of docs/OPEN-ITEMS.md): section 9 plans the export changes, and the two carry-over fields are the build's form of section 5, rule 4. The entries marked group 1 were added with group 1 of the Build plan (2026-12-13). The entries marked group 2 were added with group 2 of the Build plan (2026-12-13); those that cite X17 and X18 were added to section 10's list the same day, decided by delegation (X17 and X18 of docs/OPEN-ITEMS.md). The entries marked group 3 were added with group 3 of the Build plan (2026-12-19); those that cite X19 were added to section 10's list the same day, on the precedents X14 and X17 and under X19 itself (docs/OPEN-ITEMS.md), decided by the owner's delegation on 2026-12-19. The entries marked group 4 were added with group 4 of the Build plan (2026-12-20) and cite X19. The entries marked dedupe 1 were added with the first step of the second copies' removal (2026-12-20); they cite X21 (decided by delegation on 2026-12-20 under statement 28 of docs/VISION.md; Q6 is answered by it) and name each key or path.",
   "allowed": [
     {
       "name": "snapshot ids",
@@ -671,7 +671,7 @@
     },
     {
       "name": "group 4: Anima / Animus readings move from the take's values to the export's readings block",
-      "group": "group 4, Anima / Animus (anima_animus): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal.",
+      "group": "group 4, Anima / Animus (anima_animus): essence.md section 10, 'the moving of readings from values to readings'; the values must be equal. It also admits, under X21 (dedupe 1, second copies part one, decided by delegation on 2026-12-20, statement 28), the move of the current take's four routing answers (anima_animus.input.sex_now, .orientation, .presentation, .partner_presentation) from its values to the readings block, because they are worked out from the answer rows and no longer stored; the values must still be equal.",
       "kind": "moved",
       "outputs": "*/export",
       "from": "body/profile*/modules/anima_animus/values/anima_animus.*",
@@ -717,6 +717,37 @@
         "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.dominant",
         "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.auxiliary",
         "body/profile*/modules/anima_animus/history/*/values/anima_animus.type.inferior"
+      ]
+    },
+    {
+      "name": "dedupe 1, X21: RAADS-R's per-item copy of its answers and its copy of the answers derived from other records leave a new take's side block in the export",
+      "group": "dedupe 1, RAADS-R (raadsr): X21 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20 in line with statement 28 ('Deduplicate - ssot', docs/VISION.md; Q6 answered): the take's answers are its answer rows, so the side block's extra.items (each answer again, with its points) and extra.derived (the items answered from other records, each again with its source) are not written on a new take when the answer rows give every item the same option (the exam runner checks it for each take, and keeps the copy where it cannot show it). The readings are worked out from the answer rows and are equal (the readings block, the gather, the insights and the scene are unchanged). A take stored before keeps its side block and is read as before. The two fields are named, so no other side-block field can leave unseen. Undo (X21): the owner's words 'keep the second copies': the exam runner writes the copy again, and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/raadsr/extra/items",
+        "body/profile*/modules/raadsr/extra/derived"
+      ]
+    },
+    {
+      "name": "dedupe 1, X21: QCAE's carried perspective-under-arousal answers leave a new take's side block in the export",
+      "group": "dedupe 1, QCAE (qcae): X21 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20 in line with statement 28 (Q6 answered): a take that carried the six perspective-under-arousal answers over from an earlier observation names it (carried_over) and no longer holds a second copy of them in extra.ptarousal_responses; the exam runner leaves the copy out only when the opening reads the same six answers through carried_over. A take that answered them itself keeps them (they are its only home, filed as answer rows). A take stored before keeps its copy. Undo (X21): the owner's words 'keep the second copies': the exam runner writes the copy again, and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/qcae/extra/ptarousal_responses"
+      ]
+    },
+    {
+      "name": "dedupe 1, X21 and X19: an earlier Anima / Animus take's four routing answers leave its values in the export",
+      "group": "dedupe 1, Anima / Animus (anima_animus): X21 of docs/OPEN-ITEMS.md, decided by delegation on 2026-12-20 in line with statement 28 (Q6 answered), and X19 (decided on 2026-12-19): the four routing answers (sex now, orientation, presentation, partner presentation) have one home, the take's answer rows (a pointer where About you gave it); the take no longer stores them as values, and the module's readings make them again from the rows, equal, so the gather and the readings block are unchanged (the current take's values move to the readings block under the group 4 'moved' entry, which requires equal values). The export's history lists an earlier take's stored values only, so the four leave it, as the group 4 readings did (X19). Each key is named. Undo (X21): the owner's words 'keep the second copies': the exam runner writes the copy again, and this entry goes",
+      "kind": "removed",
+      "outputs": "*/export",
+      "paths": [
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.input.sex_now",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.input.orientation",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.input.presentation",
+        "body/profile*/modules/anima_animus/history/*/values/anima_animus.input.partner_presentation"
       ]
     }
   ]

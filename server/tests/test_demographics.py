@@ -69,7 +69,9 @@ class Demographics(unittest.TestCase):
         self.assertEqual((passage.resolve_pointer(ex["profile"], rows["sex_at_birth"]["pointer"]),
                           passage.resolve_pointer(ex["profile"], rows["gender_identity"]["pointer"])),
                          ("female", "woman"))
-        self.assertEqual(aa["anima_animus.input.sex_now"], "unknown")
+        # sex now was not asked (the identity answers it): no row, no stored value, and the reading is "unknown" (X21)
+        self.assertNotIn("anima_animus.input.sex_now", aa)
+        self.assertEqual(ex["readings"]["anima_animus.input.sex_now"]["value"], "unknown")
         # RAADS-R cover: gender from the identity, age from the birth date (ask-once overlaps)
         filled = self.app.runner.consistency_responses(self.app.db.one("SELECT id FROM account")["id"], sid)
         self.assertEqual(filled["anima_animus"]["gender_identity"]["answer"], "woman")

@@ -19,6 +19,11 @@ What a home module's readings.py may declare besides HOME, VERSION, READINGS and
     SIDE_BLOCK_ANSWERS  {side-block field: instrument}: answers a take keeps in its side block today; they are
                         read into the Essence's answers (section 6: RAADS-R's `extra.items`, the QCAE, SOI-R and
                         AACS rows the store's export joins back into the side block)
+    SECOND_COPIES       the side-block fields that are a second copy of answers the take's answer rows (or the
+                        observation it carried them over from) hold: the exam runner leaves each out of a new take
+                        when the opening gets the same answers without it (X21, statement 28; with an optional
+                        same_answers(field, copy, rows, take) -> bool that says when). A take stored before keeps
+                        the field and the opening reads it as before
     EARLIER_TAKES       True: the Essence's history holds the earlier takes of the module, oldest first, each an
                         Essence (PAS's replay, section 5 rule 6)
     ALL_ANSWER_SETS     True: every answer set of the module on or before the as-of date belongs to the take

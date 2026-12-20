@@ -503,10 +503,12 @@ class App:
             before, _ = self._records_around(aid, subject, row)
             res = self.pipeline.run(subject, sid, self.runner.by_exam(aid, sid), self.runner.consistency_responses(aid, sid),
                                     at=at, earlier=earlier, seq=self.runner.sequence(row), prior_checks=before)
-            # exam_session.consistency stays as written history; it is read only for a session finished before
-            # Da'at's session records were kept in the profile (_session_record). No copy of the answers (TC3-12).
+            # exam_session.consistency is written history: read only for a session finished before Da'at's session
+            # records were kept in the profile (_session_record). A new session leaves it NULL (X21, statement 28),
+            # unless the profile failed to keep the session's record: then the runner's copy is the only one.
+            keep = res["consistency"] and sid not in self._subject_records(subject)
             self.db.x("UPDATE exam_session SET status = ?, consistency = ?, scored = ? WHERE id = ? AND status = 'finishing'",
-                      ("scored", dumps(_without_answers(res["consistency"])) if res["consistency"] else None,
+                      ("scored", dumps(_without_answers(res["consistency"])) if keep else None,
                        dumps({"modules": res["scored"], "errors": res["errors"]}), sid))
         finally:
             with self._finishing_lock:
