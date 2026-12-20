@@ -55,6 +55,18 @@ def aacs_essence(oid, at, plus=0):
     return e
 
 
+def anima_essence(at="2026-12-06T10:00:00Z"):
+    """An Anima / Animus take as the pipeline stores it since X21: its answers (the four routing answers among them), no
+    value of the 34 readings and none of the four routing keys."""
+    from anima_animus.scorer import score
+    doc = load(os.path.join(MODULES, "anima_animus", "tests", "fixtures", "straight_man.json"))
+    doc["observers"] = []
+    e = score(doc)
+    e["observation"]["observed_at"] = at
+    e["values"] = _passage().stored_part("anima_animus", e)
+    return e
+
+
 class Population(StoreCase):
     """A generated population of PEOPLE subjects: QCAE (some twice), AACS, a Jyotish and a Babylonian chart, and an About-you
     answer, each stored as the pipeline stores it (the essence: answers and what a function does not work out)."""
@@ -110,11 +122,65 @@ class Equality(Population):
         self.assertGreater(len(shown), 20)       # the readings of QCAE, AACS, Jyotish and Babylonian, worked out
         self.assertTrue(all(v[3] == ("worked out" if held.get(k[1]) == "passage" else "stored") for k, v in got.items()))
 
+    def test_the_four_anima_animus_routing_answers_are_worked_out_readings_in_v_now(self):
+        """X21: a new take stores no value for the four routing answers; they are readings made from its answer rows, so v_now
+        holds them as worked out, equal to the opened view; a take stored before X21 with the values reads the same."""
+        keys = ["anima_animus.input." + k for k in ("sex_now", "orientation", "presentation", "partner_presentation")]
+        self.assertEqual({registry_mod.held()[k] for k in keys}, {"passage"})
+        self.ingest(anima_essence(), "observation", "P00", module="anima_animus")
+        self.conn.commit()
+        self.assertEqual(self.count("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id WHERE a.key IN (%s)"
+                                    % ", ".join("'%s'" % k for k in keys)), 0)        # nothing stored for them
+        readings.rebuild(self.conn, as_of=AS_OF)
+        got = {r[0]: (r[1], r[2]) for r in self.conn.execute(
+            "SELECT axis, held, txt FROM v_now WHERE subject = 'P00' AND axis IN (%s)" % ", ".join("'%s'" % k for k in keys))}
+        self.assertEqual(sorted(got), sorted(keys))
+        self.assertEqual({v[0] for v in got.values()}, {"worked out"})
+        want = self.opened_now(["P00"])
+        self.assertEqual({k: (want[("P00", k)][1], ) for k in keys}, {k: (got[k][1], ) for k in keys})
+        self.assertEqual(equality.problems(self.conn, self.subjects, AS_OF), {})
+
     def test_history_rows_are_kept_with_is_current_zero(self):
         readings.rebuild(self.conn, as_of=AS_OF)
         row = self.conn.execute("SELECT count(*), sum(is_current) FROM v_reading WHERE subject = 'P00' AND axis = 'qcae.cognitive'").fetchone()
         self.assertEqual(tuple(row), (2, 1))           # two takes, one of them current
         self.assertEqual(self.count("SELECT count(*) FROM v_now WHERE subject = 'P00' AND axis = 'qcae.cognitive'"), 1)
+
+    def test_v_now_joins_on_the_recorded_choice_and_restates_no_rule(self):
+        """The stored half of v_now is the cells the rebuild recorded from the opened document (w_stored): the SQL holds no
+        rule of its own for which stored value is current (no drops_removed, no test of key observations)."""
+        with open(os.path.join(db.MIGRATIONS, "0003_readings.sql"), encoding="utf-8") as f:
+            text = f.read()
+        view = text[text.index("CREATE VIEW v_now"):]
+        self.assertIn("w_stored", view)
+        for word in ("drops_removed", "EXISTS", "role", "w_take", "is_current = 1 AND"):
+            self.assertNotIn(word, view)
+        readings.rebuild(self.conn, as_of=AS_OF)
+        n = self.count("SELECT count(*) FROM v_now WHERE held = 'stored'")
+        self.assertEqual(n, self.count("SELECT count(*) FROM w_stored"))
+        self.assertGreater(n, 0)
+        # what v_now shows follows the record, not a rule: take one recorded cell out and that cell leaves v_now
+        row = self.conn.execute("SELECT c.observation_id, c.axis_id FROM w_stored c ORDER BY 1, 2").fetchone()
+        self.conn.execute("DELETE FROM w_stored WHERE observation_id = ? AND axis_id = ?", tuple(row))
+        self.conn.commit()
+        self.assertEqual(self.count("SELECT count(*) FROM v_now WHERE held = 'stored'"), n - 1)
+        # a refresh puts it back, and v_now is again the opened view
+        readings.rebuild(self.conn, as_of=AS_OF)
+        self.assertEqual(self.count("SELECT count(*) FROM v_now WHERE held = 'stored'"), n)
+
+    def test_v_now_is_as_fresh_as_the_last_refresh_and_the_value_table_is_live(self):
+        readings.rebuild(self.conn, as_of=AS_OF)
+        before = self.v_now()
+        gender = "SELECT %s FROM %s WHERE subject = 'P00' AND axis = 'subject.gender_identity'"
+        self.assertEqual(self.conn.execute(gender % ("txt", "v_now")).fetchone()[0], "woman")
+        self.ingest({"observation": {"observation_id": "about-late", "observed_at": "2026-12-09T09:00:00Z", "rater": "self",
+                                     "source": "in_app", "instrument": "about you"},
+                     "values": {"subject.gender_identity": "man"}}, "observation", "P00", module="subject")
+        self.conn.commit()
+        self.assertEqual(self.v_now(), before)    # stored after the last refresh: v_now still shows what that refresh recorded
+        self.assertEqual(self.conn.execute(gender % ("txt", "v_current")).fetchone()[0], "man")   # the value table is live
+        readings.refresh(self.conn, "P00", AS_OF)
+        self.assertEqual(self.conn.execute(gender % ("txt", "v_now")).fetchone()[0], "man")
 
     def test_one_reading_across_everyone(self):
         readings.rebuild(self.conn, as_of=AS_OF)
@@ -198,6 +264,27 @@ class Rebuild(Population):
         self.assertIn("readings: 1 subjects", out)
         self.assertEqual(self.count("SELECT count(*) FROM w_meta WHERE stale <> 0"), 0)
 
+    def test_a_stored_value_the_opened_view_shows_without_a_cell_is_a_fault_not_a_gap(self):
+        held = registry_mod.held()
+        have = {r[0] for r in self.conn.execute("SELECT a.key FROM value v JOIN axis a ON a.id = v.axis_id "
+                                                "JOIN observation o ON o.id = v.observation_id JOIN subject s ON s.id = o.subject_id "
+                                                "WHERE s.uid = 'P00'")}
+        key = sorted(k for k, h in held.items() if h not in ("passage", "removed") and k not in have and k.startswith("subject."))[0]
+        real = query.opened
+
+        def opened(conn, subjects, as_of, reg=None):
+            docs, reg = real(conn, subjects, as_of, reg=reg)
+            docs["P00"]["modules"]["subject"]["values"][key] = 1
+            return docs, reg
+        readings.rebuild(self.conn, as_of=AS_OF)
+        with mock.patch.object(query, "opened", opened):
+            with self.assertRaises(RuntimeError) as cm:
+                readings.rows_for(self.conn, "P00", AS_OF)
+            self.assertIn("no cell in the store", str(cm.exception))
+            note = readings.refresh_or_mark(self.conn, "P00", AS_OF)
+        self.assertIn("no cell in the store", note)
+        self.assertEqual(readings.subjects_to_rebuild(self.conn, stale_only=True), ["P00"])
+
     def test_a_subject_never_built_or_built_under_older_versions_is_found(self):
         readings.rebuild(self.conn, ["P00", "P01"], AS_OF)
         self.assertEqual(readings.subjects_to_rebuild(self.conn, True), self.subjects[2:])
@@ -228,10 +315,10 @@ class Rebuild(Population):
     def test_the_date_is_kept_and_a_rebuild_takes_one(self):
         readings.rebuild(self.conn, as_of="2026-12-10")
         a = self.table_rows()
-        self.assertEqual({r[1] for r in a[2]}, {"2026-12-10"})
+        self.assertEqual({r[1] for r in a[3]}, {"2026-12-10"})
         readings.rebuild(self.conn, as_of="2029-06-01")
         b = self.table_rows()
-        self.assertEqual({r[1] for r in b[2]}, {"2029-06-01"})
+        self.assertEqual({r[1] for r in b[3]}, {"2029-06-01"})
         # the Jyotish running periods are worked out for the date: a reading that depends on it moved
         moved = {r[2] for r in b[0] if r not in set(a[0]) and r[2].startswith("jyotish.")}
         self.assertTrue(moved, "no Jyotish reading depends on the date?")
@@ -285,8 +372,8 @@ class Reference(StoreCase):
         got = dict(self.conn.execute("SELECT key, held FROM axis").fetchall())
         self.assertEqual({k: got[k] for k in want}, want)
         self.assertEqual(set(got.values()) - {None}, {"stored", "passage", "removed"})
-        dropped = set(registry_mod.drop_removed())
-        self.assertEqual({r[0] for r in self.conn.execute("SELECT code FROM module WHERE drops_removed = 1")}, dropped)
+        # the opened view's rule for removed keys (DROP_REMOVED) is not restated in the store: no column holds it
+        self.assertNotIn("drops_removed", self.conn.columns("module"))
         # an answer is filed under its module when it is stored (and for an old row, at the next sync)
         self.ingest(qcae_essence("q-1", "2026-12-01T10:00:00Z"), "observation", "S", module="qcae")
         self.conn.commit()
@@ -340,6 +427,39 @@ class Bundles(Population):
             return pg_url(PG, dbname)
         return os.path.join(self.tmp, name)
 
+    def test_a_bundle_is_readable_by_code_from_before_the_readings_table(self):
+        """A bundle holds only what a store of migration 2 has: no readings table, no tree table, and none of the columns
+        the registry sync fills at import (axis.held, item.module, module.leaves_by); its manifest says schema 2."""
+        import shutil
+        old_dir = os.path.join(self.tmp, "migrations_to_2")
+        os.makedirs(old_dir)
+        for f in os.listdir(db.MIGRATIONS):
+            if f[:4] in ("0001", "0002"):
+                shutil.copy(os.path.join(db.MIGRATIONS, f), old_dir)
+        old = adapter.connect(os.path.join(self.tmp, "schema2.sqlite"))
+        adapter.migrate(old, old_dir)
+        have = {t: set(old.columns(t)) for t in old.tables()}
+        old.close()
+        readings.rebuild(self.conn, as_of=AS_OF)
+        out = os.path.join(self.tmp, "bundle_old_readable")
+        manifest = bundle.export_bundle(out, profile=self.path)
+        self.assertEqual(manifest["stores"]["profile"]["schema_version"], 2)
+        for table, t in manifest["stores"]["profile"]["tables"].items():
+            self.assertLessEqual(set(t["columns"]), have[table], table)
+        for table, col in (("axis", "held"), ("item", "module"), ("module", "leaves_by")):
+            self.assertNotIn(col, manifest["stores"]["profile"]["tables"][table]["columns"])
+        # this tree reads it too, and the sync makes the left-out columns again, equal to the source's
+        dest = self.target("imported_old_readable.sqlite")
+        bundle.import_bundle(out, profile=dest)
+        conn = db.open_store(dest)
+        try:
+            for sql in ("SELECT key, held FROM axis ORDER BY key", "SELECT instrument, module FROM item ORDER BY id",
+                        "SELECT code, leaves_by FROM module ORDER BY code"):
+                self.assertEqual([tuple(r) for r in conn.execute(sql)], [tuple(r) for r in self.conn.execute(sql)], sql)
+            self.assertEqual(equality.problems(conn, self.subjects, AS_OF), {})
+        finally:
+            conn.close()
+
     def test_a_subject_whose_readings_fail_does_not_stop_the_import(self):
         out = os.path.join(self.tmp, "bundle_fail")
         bundle.export_bundle(out, profile=self.path)
@@ -369,12 +489,12 @@ class Bundles(Population):
         out = os.path.join(self.tmp, "bundle")
         bundle.export_bundle(out, profile=self.path)
         files = set(os.listdir(os.path.join(out, "profile")))
-        for t in ("w_value", "w_take", "w_meta", "tree_path", "module_route"):
+        for t in ("w_value", "w_take", "w_stored", "w_meta", "tree_path", "module_route"):
             self.assertNotIn(t + ".jsonl", files)
         self.assertIn("value.jsonl", files)
         with open(os.path.join(out, "manifest.json"), encoding="utf-8") as f:
             manifest = json.load(f)
-        self.assertTrue(set(manifest["stores"]["profile"]["tables"]).isdisjoint({"w_value", "w_take", "w_meta"}))
+        self.assertTrue(set(manifest["stores"]["profile"]["tables"]).isdisjoint({"w_value", "w_take", "w_stored", "w_meta"}))
         dest = self.target("imported.sqlite")
         calls = []
         real = readings.analyze
@@ -471,7 +591,7 @@ class OldStores(unittest.TestCase):
 class Migration(StoreCase):
     def test_a_new_store_is_at_version_3_with_the_tables_empty(self):
         self.assertEqual(adapter.schema_version(self.conn), 3)
-        for t in ("w_value", "w_take", "w_meta"):
+        for t in ("w_value", "w_take", "w_stored", "w_meta"):
             self.assertEqual(self.count("SELECT count(*) FROM %s" % t), 0)
         for v in ("v_reading", "v_now"):
             self.assertIn(v, self.conn.views())

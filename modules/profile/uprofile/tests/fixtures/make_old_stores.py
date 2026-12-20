@@ -11,6 +11,9 @@ made so:
     old_store_old_build.sqlite     commit 747e637 (the build before the storage reduction): each take stores every reading
     old_store_expected.json        `outputs` of the fc438b1 code on each of the two, the way they read before migration 3
 
+Both files are in rollback-journal mode (journal_mode=DELETE): the generator leaves them so, and reading one makes no
+-shm or -wal file.
+
 Three subjects, each with a QCAE take (two for one of them), an AACS take, a Jyotish and a Babylonian chart, and an
 About-you key observation. Nothing here names a station or a path.
 """
@@ -68,6 +71,8 @@ def make(out, essence):
                            "values": {"subject.gender_identity": ("woman", "man", "non-binary")[i]}},
                "observation", subject, module="subject")
     conn.commit()
+    # the store is a fixture kept in git: rollback-journal mode, so that reading it makes no -shm or -wal file beside it
+    conn.execute("PRAGMA journal_mode=DELETE")
     conn.close()
 
 

@@ -12,10 +12,13 @@ any time. docs/modules/profile.md, "Queries across profiles: the readings table"
 
     w_value  one row per worked-out reading of a take (observation, axis, num, txt, jsn, is_current)
     w_take   which observation is each module's current take for a subject, chosen as the opened view chooses it
+    w_stored the stored cells the opened view shows now (observation, axis), taken from the opened document itself, so
+             v_now joins on it and does not restate the opened view's rule for which stored value is current
     w_meta   per subject: when its rows were built, the as-of date they were worked out for, the reading functions'
              versions, and whether the last refresh failed (stale)
     v_reading, v_now   views over them (migrations/0003_readings.sql)
 
+Every row of v_now is as fresh as its subject's last refresh (the value table and v_current stay live).
 A reading that depends on the date (Jyotish's running periods) is worked out as of the build date kept in w_meta.as_of.
 """
 import datetime as dt
@@ -27,7 +30,7 @@ from . import registry as registry_mod
 from .adapter import begin_write, now_iso, render
 from .db import MIGRATIONS
 
-TABLES = ("w_value", "w_take", "w_meta")
+TABLES = ("w_value", "w_take", "w_stored", "w_meta")
 VIEWS = ("v_reading", "v_now")
 MARKER = "-- ==== the readings table"
 
@@ -112,13 +115,18 @@ def _observation_ids(conn, subject):
 
 
 def rows_for(conn, subject, as_of, reg=None):
-    """([w_value rows], [w_take rows]) of one subject, from the opened view (query.opened), as of `as_of`.
-    A w_value row is (observation_id, axis_id, num, txt, jsn, is_current), a w_take row (observation_id, is_current)."""
+    """([w_value rows], [w_take rows], [w_stored rows]) of one subject, from the opened view (query.opened), as of `as_of`.
+    A w_value row is (observation_id, axis_id, num, txt, jsn, is_current), a w_take row (observation_id, is_current), a
+    w_stored row (observation_id, axis_id): the stored cell the opened document shows for a key, found by the key's own
+    provenance (key_meta) or, without one, the module's current take."""
     held = registry_mod.held()
     docs, reg = query.opened(conn, [subject], as_of, reg=reg)
     doc = docs.get(subject) or {}
     by_uid, by_take, by_key = _observation_ids(conn, subject)
-    values, takes = {}, {}
+    values, takes, stored = {}, {}, set()
+    in_store = {(r[0], r[1]) for r in conn.execute(
+        "SELECT v.observation_id, v.axis_id FROM value v JOIN observation o ON o.id = v.observation_id "
+        "JOIN subject s ON s.id = o.subject_id WHERE s.uid = ?", (subject,))}
 
     def oid_of(module, obs, key=None):
         obs = obs or {}
@@ -145,15 +153,21 @@ def rows_for(conn, subject, as_of, reg=None):
         if cur is not None:
             takes[cur] = 1
         for k, v in (b.get("values") or {}).items():
-            if v is None or held.get(k) != "passage":
+            if v is None:
                 continue
             src = oid_of(module, meta[k], k) if k in meta else cur  # a key observation's own provenance for a key it gave
-            put(src, k, v, 1)
+            if held.get(k) == "passage":
+                put(src, k, v, 1)
+            else:  # a stored value the opened document shows: its cell is the one v_now shows
+                a = reg.get(k, register=False)
+                if (src, a.id) not in in_store:  # the opened document shows it, so v_now must: a miss is a fault, not a gap
+                    raise RuntimeError("the stored value %s of %s has no cell in the store" % (k, subject))
+                stored.add((src, a.id))
         for k, m in meta.items():  # the key observations the current values came from
             oid = by_uid.get((m or {}).get("observation_id")) or by_key.get((k, (m or {}).get("observed_at")))
             if oid is not None:
                 takes[oid] = 1
-    return [values[k] for k in sorted(values)], sorted(takes.items())
+    return [values[k] for k in sorted(values)], sorted(takes.items()), sorted(stored)
 
 
 def _subject_id(conn, uid):
@@ -173,12 +187,14 @@ def refresh(conn, subject, as_of=None, reg=None, commit=True):
     as_of = as_of or today()
     begin_write(conn)
     try:
-        wrows, trows = rows_for(conn, subject, as_of, reg)
+        wrows, trows, srows = rows_for(conn, subject, as_of, reg)
         conn.execute("DELETE FROM w_value WHERE observation_id IN (SELECT id FROM observation WHERE subject_id = ?)", (sid,))
         conn.execute("DELETE FROM w_take WHERE observation_id IN (SELECT id FROM observation WHERE subject_id = ?)", (sid,))
+        conn.execute("DELETE FROM w_stored WHERE observation_id IN (SELECT id FROM observation WHERE subject_id = ?)", (sid,))
         conn.executemany("INSERT INTO w_value (observation_id, axis_id, num, txt, jsn, is_current) VALUES (?, ?, ?, ?, ?, ?)",
                          wrows)
         conn.executemany("INSERT INTO w_take (observation_id, is_current) VALUES (?, ?)", trows)
+        conn.executemany("INSERT INTO w_stored (observation_id, axis_id) VALUES (?, ?)", srows)
         conn.execute("INSERT INTO w_meta (subject_id, built_at, as_of, versions, stale, stale_note) VALUES (?, ?, ?, ?, 0, NULL) "
                      "ON CONFLICT (subject_id) DO UPDATE SET built_at = excluded.built_at, as_of = excluded.as_of, "
                      "versions = excluded.versions, stale = 0, stale_note = NULL",
@@ -269,4 +285,4 @@ def analyze(conn):
 
 def uses_readings_table(sql):
     """Whether a SQL text reads one of the readings tables or views (used by the test that the app never does)."""
-    return re.search(r"\b(w_value|w_take|w_meta|v_reading|v_now)\b", sql, re.I) is not None
+    return re.search(r"\b(w_value|w_take|w_stored|w_meta|v_reading|v_now)\b", sql, re.I) is not None

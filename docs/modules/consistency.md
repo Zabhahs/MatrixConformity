@@ -12,8 +12,9 @@
 > the skipped overlaps). `readings.py` combines the records with `check.combine` (`readings.combined`) and works
 > out the counts and scores (`readings.work_out`). The pipeline still stores the combined take in the profile,
 > now without `filled_responses`. The exam runner's own copy of each
-> session's check (`exam_session.consistency`) has no `filled_responses` either; it is written at the finish
-> and read only for a session finished before the profile kept session records.
+> session's check (`exam_session.consistency`) has no `filled_responses` either; it was written at the finish
+> and is read only for a session finished before the profile kept session records. Since 2026-12-20 (X21, statement 28)
+> a new finish leaves it empty, unless the profile could not keep the session's record, when it is the only copy.
 >
 > **2026-12-13, group 1 of the build plan** (docs/design/essence.md): a new combined take stores only
 > `consistency.comparisons`, `consistency.divergences` and `consistency.asked_once` (values made where the

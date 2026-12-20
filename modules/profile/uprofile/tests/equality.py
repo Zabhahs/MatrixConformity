@@ -99,16 +99,19 @@ def population_keys(conn, n=8):
 
 
 def table_rows(conn):
-    """The readings table as comparable rows: (w_value, w_take, w_meta without built_at)."""
+    """The readings table as comparable rows: (w_value, w_take, w_stored, w_meta without built_at)."""
     w = [tuple(r) for r in conn.execute(
         "SELECT s.uid, o.uid, a.key, w.num, w.txt, w.jsn, w.is_current FROM w_value w JOIN observation o ON o.id = w.observation_id "
         "JOIN subject s ON s.id = o.subject_id JOIN axis a ON a.id = w.axis_id ORDER BY s.uid, o.uid, a.key")]
     t = [tuple(r) for r in conn.execute(
         "SELECT s.uid, o.uid, t.is_current FROM w_take t JOIN observation o ON o.id = t.observation_id "
         "JOIN subject s ON s.id = o.subject_id ORDER BY s.uid, o.uid")]
+    c = [tuple(r) for r in conn.execute(
+        "SELECT s.uid, o.uid, a.key FROM w_stored c JOIN observation o ON o.id = c.observation_id "
+        "JOIN subject s ON s.id = o.subject_id JOIN axis a ON a.id = c.axis_id ORDER BY s.uid, o.uid, a.key")]
     m = [tuple(r) for r in conn.execute(
         "SELECT s.uid, m.as_of, m.versions, m.stale FROM w_meta m JOIN subject s ON s.id = m.subject_id ORDER BY s.uid")]
-    return w, t, m
+    return w, t, c, m
 
 
 __all__ = ["problems", "population_keys", "table_rows", "v_now_cells", "opened_cells", "command_cells", "readings"]

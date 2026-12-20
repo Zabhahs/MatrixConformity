@@ -1,9 +1,9 @@
 # Open items: everything that waited for you
 
 This is every point that waited for you, as you asked: "when done package all items i did not respond to in a human-readable and contextual document with updated workflow." (20), and "Ask the questions and auto resolve open points in line with my sensibilities" (21).
-There are 140 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Ten of them (X10 to X19) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
-27 points are asked below, in 23 questions; the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
-113 are resolved: 15 settled outright by your own words, and 98 resolved in line with them.
+There are 142 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Twelve of them (X10 to X21) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
+26 points are asked below, in 22 questions (Q6 is settled by your own words, see "Already settled"); the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
+116 are resolved: 16 settled outright by your own words, and 100 resolved in line with them.
 Any resolution is undone by a word from you; each one says how.
 
 - **Still to come: the updated workflow** (the last part). It is added when the changes now being built have landed. It is meant to set out the order of work from there: what is built next, and which steps wait on which of your answers.
@@ -60,13 +60,6 @@ Old versions:
 12. old scoring code stays callable, so an old take is always read by the version it was scored under (without it, an old reading can change when the code changes);
 13. the before-and-after comparison stays in the tests after the build (the build uses it either way).
 Meanwhile: none is added. The old build stays on branch `claude/pre-reduction-build`.
-
-**Q6. A second copy of every answer in the export (T15e)**
-The export file holds each answer twice: once in the profile, once in the exam runner's own copy.
-Choices: (a) keep both, as today; (b) leave the runner's copy out, so each answer appears once.
-Meanwhile: both are kept.
-Added 2026-12-20: this question now also covers two second copies inside takes, RAADS-R's per-item copy in its side block and QCAE's carried perspective-under-arousal rows. Meanwhile both are kept, as built in group 3.
-Added 2026-12-20, after statement 28 (docs/VISION.md: "Deduplicate - ssot remember- ..."): the statement was recorded against these two copies. How far it reaches is not yet fixed: certainly RAADS-R's per-item copy and QCAE's carried rows; possibly the export's runner copy (choice b above) and the four Anima / Animus routing answers, which a new take holds both as answer rows and as stored values (`anima_animus.input.*`). The removal is planned as its own step with named allowed entries citing statement 28. Until that step is built every copy stays, so every output is the same as the old build.
 
 **Q7. The Homunculus's self-harm reply (O26)**
 Your grandfather's sentence is used word for word, by gender, then the conversation ends with a referral card, as you ruled in statement 3.
@@ -441,6 +434,28 @@ Your words: "2) yes do this but make sure the old build is recoverable on other 
 What changes: the design's list of allowed differences names it, and each group adds one comparison entry per module, naming each key and citing this point. Groups 3 and 4 have added theirs. Nothing on screen changes.
 Undo: say "readings stay in the export".
 
+**X20. A table of worked-out readings, for questions across many profiles: may one be kept?**
+Decided: yes, as a copy that is never a source. A table holds each worked-out reading of each take, with the reading's station and the path and letter it leaves by. It is rebuilt from the answers by the same reading functions, the app never reads it, and it is safe to drop and rebuild.
+Why it came up: plain SQL (psql, the Supabase editor) sees the answers but none of the readings of new takes, because those are worked out when a take is opened. The query command took 8 to 9 seconds per reading for 313 people. The table is a stored derivative, which statement 19 asks to reduce. It is allowed here because statement 28 asks for storage that is "easily queryable", and because it is a copy that can be rebuilt and is never a source.
+Your words: "Deduplicate - ssot ... ensure data storage is both efficient, synergistic with our occult coda, and easily queryable to provide actionable insights" (28); "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19); and statement 21, which lets open points be resolved in line with your words.
+What changes: the table is built (profile store migration 3). Nothing on screen changes. Status: applied (2026-12-20).
+Four choices were made with it, by delegation, as part of this point and in line with statement 28 ("Deduplicate - ssot"):
+(a) The view of what a profile holds now does not write out, in SQL, the rule for which stored value is current. The rebuild records the choice the opened profile makes (one row for each current stored value, taken from the opened profile itself) and the view reads that record. So the rule has one home, the code that opens a profile. The cost: every row of that view, stored or worked out, is as fresh as that person's last refresh. The plain value table and the "latest value" view stay live.
+(b) A bundle written now leaves out three columns that the registry fills in again at import anyway, so the code from before the readings table can still read a new bundle.
+(c) No timer is added. The Jyotish running periods in the table are as of each person's last build, as the document says.
+(d) The refresh stays inside the request, so the table is fresh when a finish returns. The refresh alone costs 50 to 70 ms on PostgreSQL (22 to 43 ms on SQLite), measured on the 313-person population; an earlier measure of the whole finish gave about 20 to 27 ms more on PostgreSQL, and a later one could not repeat it.
+Undo: say "drop the readings table".
+
+**X21. The second copies the data-store review found: removed for new writes?**
+Decided: yes, in two parts, for new writes only. Rows already stored are kept and read as before; nothing stored is deleted.
+Part one (done 2026-12-20): the exam runner's copy of Da'at's comparisons (`exam_session.consistency`: the column stays, a new finish leaves it empty, an old row still reads); RAADS-R's per-item copy of its answers in the take's side block (and the list of items answered from other records); QCAE's carried perspective-under-arousal answers; the four Anima / Animus routing answers (sex now, orientation, presentation, partner's presentation), which a new take held both as answer rows and as stored values. They keep one home, the answer rows (a pointer where About you gave the answer). The reading function makes them again from the rows, so every reader of the gather finds them as before.
+Part two (a later step): the polar table and the explorer read the profile's answers; the runner's 12 copied birth columns; each question's text kept once instead of in every session; the export's runner answers and its second profile block.
+Not included: what Da'at keeps in the profile (Q4 stays yours: everything there stays stored), and the runner's answer rows after a finish (kept, unread: deleting them cannot be undone).
+Why it came up: statement 28 was recorded against these copies, and a review of the data store (2026-12-20) listed every second copy, with the measured size of each.
+Your words: "Deduplicate - ssot remember- its all stored anyways ..." (28); "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19); statement 21.
+What changes: the design's list of allowed differences names the export's changes (a new take's side block lacks the copies; an earlier Anima / Animus take's four routing answers leave its values in the export), and the comparison tool's entries cite this point. Nothing on screen changes. Status: part one applied (2026-12-20); part two to apply.
+Undo: say "keep the second copies".
+
 ### The polar axes and the explorer
 
 **P-01. Are the 21 two-pole lines and the corrected key final?**
@@ -780,6 +795,7 @@ These were still listed as open somewhere. Your words close them.
 - **O42.** The AACS is its own module beside the TMF. "they dont seem like overlaps to me. AACS is direct. they expose different surfaces" (13)
 - **O50.** The derived values left inside a module are reduced too. "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19)
 - **P-49.** The explorer's bundled sample stays at 12 generated people, seed 313, about 1.2 MB (over the 1 MB aim), not 9. "1.2 is fine. I dont care." (24)
+- **Q6 (T15e).** No second copy of an answer is kept, in the export or inside a take. "Deduplicate - ssot remember- its all stored anyways and presumably the data can be interpreted and queried easily to gain insights across multiple user profiles to develop a psychological insight. / If not ensure data storage is both efficient, synergistic with our occult coda, and easily queryable to provide actionable insights" (28). The copies inside takes and the exam runner's copy of Da'at's comparisons stop being written on 2026-12-20 (X21, part one); the export's runner answers and its second profile block follow in part two. What Da'at keeps in the profile stays stored until you answer Q4.
 - **X7.** The project's own "matrix" stays an open item for late in the project, waiting on your tuning; `TODO.md` and the PRD already hold it so. "based on my own psychometric tuning - mark that as an open item late-stage" (10)
 
 ---

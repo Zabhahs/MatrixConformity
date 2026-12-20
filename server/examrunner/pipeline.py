@@ -752,15 +752,41 @@ class Pipeline:
         its take as it is. The take has been through `_finish`, so it records the version of its functions (the
         readings come back in the form the store reads them in only for a take that records it). view: the profile as
         stored, where the take's pointers are followed; subj: the subject's block, for the pointers to "About you".
-        A side block's copy of an answer held elsewhere stays: the owner has not ruled on dropping it. -> entry."""
+        A side block's second copy of an answer held elsewhere (the module's SECOND_COPIES in readings.py) is not
+        written when the opening gets the same answers without it (X21, statement 28). -> entry."""
         if module not in passage.DROP_REMOVED:
             return entry
         obs = entry.setdefault("observation", {})
         facts = self._about_you_facts(module, entry, subj)
         if facts:
             obs[passage.FACTS_FROM] = facts
+        self._drop_copies(module, entry, view)
         entry["values"] = passage.stored_part(module, entry, view)
         return entry
+
+    @staticmethod
+    def _drop_copies(module, entry, view=None):
+        """Leave out of a new take's side block each field the module names in SECOND_COPIES (readings.py) that is a
+        second copy of answers held in the take's answer rows or in the observation it carried them over from: only
+        when the answers the opening reads without the field are the same as the field's (the module's
+        `same_answers(field, copy, rows, take)`, else equal rows). A field that cannot be shown the same stays.
+        The side block of a take stored before this is read as it always was (passage._own_answers)."""
+        rm = passage.readings_module(module)
+        extra = entry.get("extra") or {}
+        for f in getattr(rm, "SECOND_COPIES", ()):
+            if f not in extra:
+                continue
+            trial = dict(entry, extra={k: v for k, v in extra.items() if k != f})
+            inst = rm.SIDE_BLOCK_ANSWERS.get(f) or rm.INSTRUMENT
+            rows = passage.take_answers(module, trial, view).get(inst) or {}
+            same = getattr(rm, "same_answers", None)
+            if same is not None:
+                ok = same(f, extra[f], rows, trial)
+            else:
+                ok = isinstance(extra[f], dict) and bool(extra[f]) and \
+                    {str(k): passage._answer(v) for k, v in extra[f].items()} == {str(k): v for k, v in rows.items()}
+            if ok:
+                extra.pop(f)
 
     @staticmethod
     def _about_you_facts(module, entry, subj):

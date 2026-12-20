@@ -166,7 +166,9 @@ def item_modules(path=ITEMS_JSON):
 
 
 def drop_removed():
-    """The modules whose opened view leaves their removed keys out (descent.passage.DROP_REMOVED: the groups done)."""
+    """The modules whose opened view leaves their removed keys out (descent.passage.DROP_REMOVED: the groups done).
+    Not written to the store (the readings table records the opened view's own choice); it is part of the sync digest,
+    so a change of it marks every subject for `rebuild-readings --stale`."""
     try:
         from descent import passage
     except ImportError:  # run from outside modules/
@@ -183,11 +185,10 @@ def _sync_digest(data, ns_station, routes, tree_paths=None, item_mod=None, dropp
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
-def sync_tree(conn, data, tree, ns_station, routes, dropped=()):
+def sync_tree(conn, data, tree, ns_station, routes):
     """The tree as reference rows, from modules/structure/tree.json (never typed into code): tree_path (the paths: number,
     letter, name, class, the two spheres joined), module_route (each module's route to Malkhut: its station's route in
-    tree.json, then Tav), module.leaves_by (the path a module's readings leave by, passage_of) and
-    module.drops_removed (the modules whose opened view leaves their removed keys out)."""
+    tree.json, then Tav) and module.leaves_by (the path a module's readings leave by, passage_of)."""
     cur = conn.cursor()
     cur.execute("DELETE FROM tree_path")
     cur.executemany("INSERT INTO tree_path (n, letter, translit, class, sphere_a, sphere_b) VALUES (?, ?, ?, ?, ?, ?)",
@@ -201,8 +202,7 @@ def sync_tree(conn, data, tree, ns_station, routes, dropped=()):
         if isinstance(route, list):
             rows += [(m["code"], i + 1, p) for i, p in enumerate(list(route) + [inlet_path(tree)])]
         leave = passage_of(m["code"], tree)
-        cur.execute("UPDATE module SET leaves_by = ?, drops_removed = ? WHERE code = ?",
-                    (leave["passage"]["path"] if leave else None, 1 if m["code"] in dropped else 0, m["code"]))
+        cur.execute("UPDATE module SET leaves_by = ? WHERE code = ?", (leave["passage"]["path"] if leave else None, m["code"]))
     cur.executemany("INSERT INTO module_route (module, step, path) VALUES (?, ?, ?)", rows)
 
 
@@ -286,7 +286,7 @@ def sync(conn, data=None, force=False):
                     "DO UPDATE SET axis_id = excluded.axis_id, pre_ruling = excluded.pre_ruling, source = excluded.source",
                     (al["alias"], aid[0], 1 if al.get("pre_ruling") else 0, al.get("source")))
     sync_levels(conn)
-    sync_tree(conn, data, tree, ns_station, routes, dropped)
+    sync_tree(conn, data, tree, ns_station, routes)
     sync_items(conn, item_mod)
     cur.execute("INSERT INTO store_meta (key, value) VALUES ('registry', ?) "
                 "ON CONFLICT (key) DO UPDATE SET value = excluded.value", (digest,))

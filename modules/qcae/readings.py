@@ -11,6 +11,11 @@ PTAROUSAL = "QCAE:ptarousal_responses"
 # Answers a take keeps in its side block (the store's export joins its answer rows back under these fields).
 SIDE_BLOCK_ANSWERS = {"responses": INSTRUMENT, "ptarousal_responses": PTAROUSAL}
 
+# A side-block field that is a second copy of answers held in the observation the take carried them over from
+# (X21, statement 28): the exam runner leaves it out of a new take when the opening reads the same answers through
+# `carried_over`. A take stored before keeps it, and the opening reads it as it did.
+SECOND_COPIES = ("ptarousal_responses",)
+
 # reading -> what it is made from (registry/axes.json `passages`)
 READINGS = {
     "qcae.perspective_taking": (INSTRUMENT, "1-10"),

@@ -977,6 +977,31 @@ class StepZeroB(unittest.TestCase):
         old = dict(take, observation={k: v for k, v in entry["observation"].items() if k != passage.VERSION_FIELD})
         self.assertFalse(nones & set(passage.open_take("anima_animus", old)))  # an old take: nothing added at None
 
+    def test_the_four_routing_answers_are_made_again_from_the_answer_rows(self):
+        """X21 (statement 28): a take that holds the routing answers as answer rows and no value for them opens to the
+        same four values the scorer made; a take that holds only the routing answers (no self form) gives them too; a
+        take stored before, with the values and no rows, is read as before."""
+        from anima_animus.scorer import score
+        keys = ["anima_animus.input." + k for k in ("sex_now", "orientation", "presentation", "partner_presentation")]
+        self.assertEqual({HELD[k] for k in keys}, {"passage"})
+        doc = load(os.path.join(MODULES, "anima_animus", "tests", "fixtures", "straight_man.json"))
+        doc["observers"] = []
+        entry = score(doc)
+        take = {"observation": entry["observation"], "values": essence_keys(entry["values"]), "answers": entry["answers"]}
+        self.assertFalse(set(keys) & set(take["values"]))
+        got = passage.open_take("anima_animus", take)
+        self.assertEqual({k: got[k] for k in keys}, {k: entry["values"][k] for k in keys})
+        only = {"observation": entry["observation"], "values": {},
+                "answers": {"anima_animus": {k: v for k, v in entry["answers"]["anima_animus"].items()
+                                             if k in ("sex_now", "orientation", "presentation", "partner_presentation")}}}
+        got = passage.open_take("anima_animus", only)
+        self.assertTrue(set(keys) <= set(got))
+        for k in keys:
+            self.assertEqual(got[k], entry["values"][k], k)
+        old = {"observation": {k: v for k, v in entry["observation"].items() if k != passage.VERSION_FIELD},
+               "values": {k: entry["values"][k] for k in keys}}
+        self.assertEqual({k: passage.open_take("anima_animus", old)[k] for k in keys}, {k: entry["values"][k] for k in keys})
+
     def test_observers_on_answer_sets_linked_to_their_take(self):
         from anima_animus.scorer import score
         doc = load(os.path.join(MODULES, "anima_animus", "tests", "fixtures", "straight_man.json"))

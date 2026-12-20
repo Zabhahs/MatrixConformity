@@ -275,9 +275,9 @@ class Sessions(Base):
         self.assertEqual(st, 200, fin)
         qcae = self.modules()["qcae"]
         extra = qcae.get("extra") or {}
-        # group 3: the take names the observation it carried the six answers over from, and keeps its copy of them
-        # (dropping it is not ruled); the reading made from them is worked out when the vessel is opened
-        self.assertEqual(sorted(extra.get("ptarousal_responses") or {}), [str(i) for i in range(1, 7)], extra)
+        # the take names the observation it carried the six answers over from and keeps no copy of them (X21, statement
+        # 28); the reading made from them is worked out when the vessel is opened
+        self.assertNotIn("ptarousal_responses", extra)
         carried = (qcae["observation"].get("carried_over") or [])
         self.assertEqual([c["instrument"] for c in carried], ["QCAE:ptarousal_responses"], carried)
         self.assertTrue(carried[0]["from"])

@@ -337,16 +337,16 @@
  "merged": ["T15 (export_sessions, item 11 of the earlier list)"],
  "area": "The tree and the data",
  "question": "Should the export keep the exam runner's copy of every answer ('exam_sessions'), now that the profile holds the answers?",
- "class": "C",
- "resolution": "Put to the owner. It is a choice about the owner's own records, not a check.",
- "reasoning": "The source says: 'A copy, so one source per fact speaks for leaving it out; it is your record, so it is yours to decide.' A copy is not a derived value, so statement 19 does not decide it.",
- "basis": "docs/audit/tree-council-3/resolution.md, 'For the owner', choice 7 (C20). No statement of the owner speaks of the export.",
- "to_apply": [],
- "undo": "",
- "ask": "The export file holds each answer twice: once in the profile, once in the exam runner's own copy ('exam_sessions'). (a) Keep both, as today; (b) leave the runner's copy out, so each answer appears once.",
- "meanwhile": "Both are kept, as today.",
- "status": "asked",
- "notes": "Split from T15 on the package critic's finding (item 11 is a choice about the export, not a check)."
+ "class": "A",
+ "resolution": "Answered by the owner's own words (statement 28): no second copy of an answer is kept, in the export or inside a take. Built for new writes in two parts under X21: part one (2026-12-20) the copies inside takes and the exam runner's copy of Da'at's comparisons; part two (a later step) the export's runner answers and its second profile block.",
+ "reasoning": "The owner answered the question outright. The question asked whether the export keeps the runner's second copy of every answer; statement 28 says to deduplicate, with one source for each fact, and to keep the storage efficient and easy to query. The strongest case against: the export then shows each answer once, so a reader of an old export file sees the runner's copy only in files already written.",
+ "basis": "Statement 28 (2026-12-20): “Deduplicate - ssot remember- its all stored anyways and presumably the data can be interpreted and queried easily to gain insights across multiple user profiles to develop a psychological insight. / If not ensure data storage is both efficient, synergistic with our occult coda, and easily queryable to provide actionable insights”",
+ "to_apply": ["docs/OPEN-ITEMS.md: Q6 moved to 'Already settled by your own words' (done 2026-12-20).", "X21 part one: the copies inside takes and the runner's copy of Da'at's comparisons stop being written (done 2026-12-20).", "X21 part two (a later step): the export leaves out the runner's answers (exam_sessions) and its second profile block (profile_loose), once the polar table and explorer read the profile's answers."],
+ "undo": "Say 'keep the second copies' (X21).",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Split from T15 on the package critic's finding (item 11 is a choice about the export, not a check). Put to the owner as Q6 until statement 28 (2026-12-20) answered it; a dated line of 2026-12-20 under Q6 had said how far the statement reaches was not fixed; the orchestrator, holding the owner's delegation (statement 21), fixed it as X21."
 },
 {
  "id": "T16",
@@ -2414,6 +2414,51 @@
  "meanwhile": "",
  "status": "to apply",
  "notes": "Written by the group 3 builder on 2026-12-19. The group 3 fix step wrongly reclassified it as proposed; the orchestrator held the delegation, decided it on 2026-12-19 and reported it to the owner that day. Corrected on 2026-12-20. It covers groups 3 to 6 only; groups 1 and 2 were decided by X14 and X17."
+},
+{
+ "id": "X20",
+ "merged": [
+  "data-store review: readings of new takes cannot be seen by plain SQL"
+ ],
+ "area": "The tree and the data",
+ "question": "May a table of worked-out readings be kept, for queries across many profiles, though statement 19 asks to reduce stored derivatives?",
+ "class": "B",
+ "resolution": "Yes, as a rebuildable copy that is never a source. A table of the worked-out readings of each take, rebuilt from the answers by the same reading functions, never read by the app, safe to drop and rebuild, carrying each reading's station and the path and letter it leaves by (both read from modules/structure/tree.json and the registry).",
+ "reasoning": "Plain SQL (psql, the Supabase editor) sees the answers but none of the readings of new takes, because those are worked out when a take is opened; the query command took 8 to 9 seconds per reading for 313 people. Statement 28 asks for storage that is easily queryable, and statement 19 asks to reduce stored derivatives except where spheres meet. A copy that is rebuilt from the answers and never read by the app is not a source, so no reading has two homes. The strongest case against: it is a stored derivative, and a stale table would show an old reading until it is rebuilt.",
+ "basis": "Statement 28: “If not ensure data storage is both efficient, synergistic with our occult coda, and easily queryable to provide actionable insights”; statement 19: “If it is possible to reduce derivatives except upon transformation sphere to sphere, do so.”; statement 21",
+ "to_apply": [
+  "A table of worked-out readings, built by the same reading functions and rebuilt from the answers; the app never reads it; dropping it loses nothing (built 2026-12-20 on its own working copy and brought up to the development branch the same day).",
+  "Four choices, made by delegation as part of X20 on 2026-12-20, in line with statement 28 ('Deduplicate - ssot'): (a) the view of what a profile holds now does not restate in SQL the opened view's rule for which stored value is current: the rebuild records the opened view's own choice, one row for each current stored cell taken from the opened document, and the view joins on that record, so every row of it, stored or worked out, is as fresh as that subject's last refresh (the plain value table and v_current stay live); (b) a bundle written now leaves out the columns the registry sync fills at import anyway (axis.held, item.module, module.leaves_by), so the code from before the readings table can still read it; (c) no timer is added: the Jyotish running periods in the table are as of each subject's last build; (d) the refresh stays inside the request, so the table is fresh when a finish returns (the refresh alone costs 50 to 70 ms on PostgreSQL and 22 to 43 ms on SQLite, measured on the 313-person population; an earlier measure of the whole finish gave about 20 to 27 ms more on PostgreSQL, and a later one could not repeat it)."
+ ],
+ "undo": "Say 'drop the readings table'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "applied 2026-12-20",
+ "notes": "Decided by delegation on 2026-12-20 (the orchestrator holds the owner's delegation, statement 21) and reported to the owner with its undo word. Applied on 2026-12-20 (migration 3 of the profile store, uprofile/readings.py, the bundle and the server refresh; docs/modules/profile.md section 3.10). The four choices (a) to (d) were made by the orchestrator under the same delegation as part of X20, after the review of the build."
+},
+{
+ "id": "X21",
+ "merged": [
+  "data-store review: the second copies of answers, for new writes (part one now, part two later)"
+ ],
+ "area": "The tree and the data",
+ "question": "Every second copy the data-store review found: removed for new writes, old rows kept?",
+ "class": "B",
+ "resolution": "Yes, in two parts, for new writes only; rows already stored are kept and read as before, and nothing stored is deleted. Part one (2026-12-20): the exam runner's copy of Da'at's comparisons (exam_session.consistency stays as a column and is read for old rows; a new finish leaves it empty); RAADS-R's per-item copy of its answers in the take's side block (extra.items) and its list of items answered from other records (extra.derived); QCAE's carried perspective-under-arousal answers (extra.ptarousal_responses on a take that carried them over); the four Anima / Animus routing answers (sex now, orientation, presentation, partner's presentation), which keep one home, the answer rows (a pointer where About you gave the answer), and are made again from the rows by the reading function. Part two (a later step): the polar table and explorer read the profile's answers; the runner's 12 copied birth columns; each question's text kept once instead of in every session; the export's runner answers and its second profile block. Not included: what Da'at keeps in the profile (Q4 stays the owner's; everything there stays stored), and the runner's answer rows after a finish (kept, unread: deleting them cannot be undone).",
+ "reasoning": "Statement 28 says to deduplicate with one source for each fact; the review (journal wf_d22b85f3-7eb) measured each second copy and named the one home that stays. Each removal is for new writes, each is shown equal by the before-and-after comparison (the export's differences are named in tools/compare/allowed.json, entries marked dedupe 1), and each old row is read as before. The strongest case against: a reader of a new take's side block alone no longer sees the copy, and a reader of the export alone sees an earlier Anima / Animus take's four routing answers only after reading the export back.",
+ "basis": "Statement 28: “Deduplicate - ssot remember- its all stored anyways ...”; statement 19: “If it is possible to reduce derivatives except upon transformation sphere to sphere, do so.”; statement 21; X18 and X19 of docs/OPEN-ITEMS.md as precedents",
+ "to_apply": [
+  "tools/compare/allowed.json: three 'removed' entries marked 'dedupe 1', each path named, citing X21 (done 2026-12-20).",
+  "server/examrunner/app.py: a new finish leaves exam_session.consistency empty unless the profile kept no session record (done 2026-12-20).",
+  "modules/raadsr/readings.py and modules/qcae/readings.py declare SECOND_COPIES; server/examrunner/pipeline.py leaves them out when the opening gets the same answers (done 2026-12-20).",
+  "modules/anima_animus/readings.py, modules/profile/uprofile/registry/axes.json: the four routing answers are held 'passage' and made from the answer rows (done 2026-12-20).",
+  "Part two: a later step."
+ ],
+ "undo": "Say 'keep the second copies'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "to apply",
+ "notes": "Decided by delegation on 2026-12-20 (the orchestrator holds the owner's delegation, statement 21) and reported to the owner with its undo word. The earlier group 3 build of the RAADS-R and QCAE drop (_drop_copies, _same_answers, RAADS-R same_answers, one 'removed' entry for 32 export paths) had been taken out because no resolution allowed it; this step builds it again under X21."
 },
 {
  "id": "P-49",

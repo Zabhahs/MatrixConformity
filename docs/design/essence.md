@@ -270,6 +270,16 @@ leave it and up to three pointer ids are added (the birth date, and the gender i
 norm row's sex is read from; the council counted two pointers and five fewer). The two sex pointers are both kept
 because the row's sex is read from the gender identity first and the sex at birth second; storing only the one that
 chose the row would give the same readings.
+
+**And since X21 of `docs/OPEN-ITEMS.md` (2026-12-20, decided by delegation, statement 28; part one).** The four
+Anima / Animus routing answers (`anima_animus.input.sex_now`, `orientation`, `presentation`, `partner_presentation`) had
+two homes on a new take: the answer rows and a stored value. They keep the answer rows. The four keys move from held
+"stored" to held "passage": `anima_animus.readings.work_out` makes each again from the rows (a pointer where "About you"
+gave it), so the gather, the clarity map, the forms and the symbol dimensions that read them find them as before, and a
+new take stores none. The Yesod row for Anima / Animus then reads 38 worked out and 13 removed, and the totals 93
+stored, 184 worked out, 84 removed (the registry's counts since part one). They are not held "removed", as the two
+About-you inputs of group 4 are: those two are read by nothing, while these four are read by the clarity map, the forms and
+the symbol dimensions. A take stored before keeps its four values and is read as before.
 What changed after verification: the engine's three period lists are essence, not worked out (C22);
 `pas.normal_level` is a reading the PAS function needs, not removed (C23); the 24 PAI-BOR features are
 worked out from PAI-BOR answer rows, not stored (C21); the self-harm flag is worked out once its answers
@@ -398,7 +408,7 @@ Two copies that this raises:
 | Netzach (`soir`) | 9 answers | provenance; a **pointer** to the observation each of the birth date and the answers the norm row's sex is read from was given in (`about_you_from`; T8, 2026-12-19) | 15 worked out on Tzadi (the facets and the gap, and the whole norm position: `soir.norm.sex`, `group`, `age_outside_table`, `refused`, `z.*`, `mean.*`), 2 removed |
 | Netzach meets Keter | nothing stored: the norm position is made from SOI-R's answers and the pointed-to About you answers when the vessel is opened (T8, choice 8, which the owner left to the build; before it, `soir.norm.z.behavior`, `attitude` and `desire` were made at the take) | | |
 | Hod (`journal`, `intake`) | the journal entries themselves, as answer rows (T11, 2026-12-13; it replaces the 15 journal counts of option b of 1.5); 5 chat counts | `intake.coverage` | 3 journal readings and 1 chat span worked out on Qof; 16 journal counts and 3 chat keys removed |
-| Yesod (`anima_animus`) | 4 routing answers (`anima_animus.input.*`; `sex_now` is a pointer when it was filled from "About you", TC3-11); 62 answers (self polarity 6, stage 32, type modes 24); each observer's 6 answers on an answer set whose `rater` is the observer, linked to the take of its session (TC3-22, C23) | the routing order, observer count, item status and scorer settings in the side block; pointers to the "About you" sex at birth and gender identity the routing reads (TC3-11) | 34 worked out inside Yesod, leaving by Tav, 13 removed |
+| Yesod (`anima_animus`) | 4 routing answers as answer rows (`sex_now`, `orientation`, `presentation`, `partner_presentation`; a pointer when it was filled from "About you", TC3-11; made again from the rows, not stored, X21); 62 answers (self polarity 6, stage 32, type modes 24); each observer's 6 answers on an answer set whose `rater` is the observer, linked to the take of its session (TC3-22, C23) | the routing order, observer count, item status and scorer settings in the side block; pointers to the "About you" sex at birth and gender identity the routing reads (TC3-11) | 38 worked out inside Yesod, leaving by Tav (the 4 routing answers among them since X21), 13 removed |
 | Yesod (`aacs`) | 6 answers | provenance | `aacs.continuum` worked out inside Yesod, leaving by Tav |
 | Da'at (`consistency`) | none of its own: Da'at reads answers, it holds none | | 11 worked out on Bet (the combined consistency among them), 2 removed |
 | Da'at, the meeting | each session's record: its `consistency.comparisons`, `divergences`, `asked_once`, without the answer copy (C20) | the skipped overlaps and sources in the side block | |
@@ -585,15 +595,17 @@ before the comparison runs (section 10).
 | Tiferet (borderline) | 9 Resh ר, Tiferet → Yesod | 55 | 0 | 1 |
 | Netzach (soir) | 21 Tzadi צ, Netzach → Yesod | 15 | 0 | 3 |
 | Hod (babylonian, intake, journal) | 22 Qof ק, Hod → Yesod | 14 | 0 | 3 |
-| Yesod (aacs, anima_animus) | 10 Tav ת, Yesod → Malkhut | 35 | 0 | 18 |
+| Yesod (aacs, anima_animus) | 10 Tav ת, Yesod → Malkhut | 39 | 0 | 18 |
 | Da'at (consistency) | 4 Bet ב, the Keter–Tiferet line Da'at sits on | 11 | 0 | 9 |
-| **Total** | | **180** | **30** | **58** |
+| **Total** | | **184** | **30** | **58** |
 
 Since T11 of `docs/OPEN-ITEMS.md` (2026-12-13), Hod's row holds `journal.entries_count` and `journal.words`
 as well: they are worked out from the journal's entries, and Da'at's clarity map reads both. Before T11 the
 row read 13 and 1, and the totals 172 and 56. Since X13 (2026-12-13) `babylonian.omens` is held stored, not worked
 out: Hod's row reads 14 and the total 173. Since T8 (2026-12-19) Netzach's row reads 15 (the seven norm keys are worked
-out on Tzadi) and the total 180.
+out on Tzadi) and the total 180. Since X21 (2026-12-20) Yesod's row reads 39 (the four Anima / Animus routing answers are
+made again from the answer rows) and the total 184. The two read-at columns were counted by the audit before X21 and are
+not counted again: the clarity map reads the four routing answers, so Da'at's column is higher by the keys it reads.
 | Polar values under option B (not registry keys, C9) | Passage | Worked out at each descent |
 | --- | --- | ---: |
 | shares of the 15 cross-sphere lines | each sphere's own channel (Yod, Lamed, Nun, Resh; inside Yesod) | 40 |
@@ -760,8 +772,8 @@ is written into the subsection it belongs to.
 Each entry in `axes[]` gains `held`:
 
 - `"stored"`: essence, made where spheres meet, bookkeeping, or doubtful (118 keys; 103 since T11; 104 since X13; 97
-  since T8);
-- `"passage"`: worked out at the passage (172 keys; 174 since T11; 173 since X13; 180 since T8);
+  since T8; 93 since X21);
+- `"passage"`: worked out at the passage (172 keys; 174 since T11; 173 since X13; 180 since T8; 184 since X21);
 - `"removed"`: nothing reads it (71 keys; 84 since T11). The entry stays so that values in old takes still
   decode; the store keeps axis ids (`registry.py` `sync`). In a take stored before its key was removed, the
   reading made from it may still read it when the vessel is opened, before it is dropped: `journal.first` and
@@ -976,7 +988,7 @@ the coordinate that belongs to its date. No feed value is copied.
   - **Borderline**: no DSM, ICD-11 or Bollas answers (40 per person); PAI-BOR's 24 only as rescaled
     features.
   - **RAADS-R**: answers present, but in the side block (`extra.items`). The opening step reads them
-    from there for old takes.
+    from there for old takes. A take written since X21 (2026-12-20) has its answers as answer rows and no `extra.items`.
 
   Their stored readings stand until the person takes that exam again. The answers in the runner's
   table are not copied into the profile: a copy written now would sit beside readings made earlier,
@@ -1194,7 +1206,7 @@ that.
 - **Profile store (SQL): none needed.** The `item` and `response` tables and the `responses` role exist;
   axis ids are kept. An extra column such as `item.module` would only help plain-SQL queries; it is
   optional and additive.
-- **Exam runner store (SQL): none.** `exam_session.consistency` stays as written history, unread.
+- **Exam runner store (SQL): none.** `exam_session.consistency` is no longer written for a new finish (X21, 2026-12-20); it is read only for a session finished before Da'at's records were kept in the profile, and written only when the profile could not keep the session's record.
 - **Document formats change.** `modules/visualizer/schema/profile.schema.json` gains `answers`, answer
   sets and `extra` on each take and on each `history` entry. Proposed: snapshot `schema_version` "2" and
   export format `matrixconformity-export/2`, with readers accepting both.
@@ -1247,10 +1259,11 @@ earlier take of a module whose group is done no longer appear among that take's 
 export is read back. One entry per module, with each key named and "group N" and X19 marked, in
 `tools/compare/allowed.json`. Group 3's four are the QCAE, RAADS-R, SOI-R and AACS entries marked "group 3, X19"; group 4's is the Anima / Animus entry marked "group 4, X19". Two
 more group 3 entry is not about readings. T8 (the SOI-R norm position): the SOI-R take's observation gains
-`about_you_from`, the observation each About you answer was given in. Not allowed, and not done: dropping the second
+`about_you_from`, the observation each About you answer was given in. Not allowed by group 3, and so not done then: dropping the second
 copies of an answer from a new take's side block (RAADS-R's `extra.items`, a QCAE take's `extra.ptarousal_responses`
-where the take carried the group over). No resolution names these two fields, and X18 covers the chart takes' birth
-input only, so they stay stored and the owner is asked (the group 3 report sets out the two courses). The owner's statement 28 ("Deduplicate - ssot") was then recorded against them; they stay stored until the removal is built as its own step.
+where the take carried the group over). The owner's statement 28 ("Deduplicate - ssot") then settled it, and X21
+(2026-12-20, decided by delegation) allows it: the "dedupe 1" entries of `tools/compare/allowed.json` name the export
+paths, and "Second copies, part one" below says what is built.
 
 **Added to the list (2026-12-20, for group 4, under X19 of `docs/OPEN-ITEMS.md`, decided by delegation on 2026-12-19).**
 The same rule as group 3's, for Anima / Animus: in the export, the readings of an earlier Anima / Animus take no longer
@@ -1361,14 +1374,14 @@ Rulings on matters the questions did not ask:
 ## Appendix A: every worked-out reading, with its passage
 
 172 keys (174 since T11 added `journal.entries_count` and `journal.words`; 173 since X13 held `babylonian.omens`
-stored, 2026-12-13; 180 since T8 moved seven SOI-R norm keys here, 2026-12-19). "Read at" names the reading places found by the audit's reader scan: Tiferet (the
+stored, 2026-12-13; 180 since T8 moved seven SOI-R norm keys here, 2026-12-19; 184 since X21 moved the four Anima / Animus routing answers here, 2026-12-20). "Read at" names the reading places found by the audit's reader scan: Tiferet (the
 coordinate), Da'at (clarity and fidelity), the letters (symbol bindings), the gather (today's as-of
 reader and the raised self-harm flag), insights, scene, write-up, the prototype screen, the next PAS take,
 and the PAS function itself. Eleven Borderline keys have no producer today; they hold no value now or
 after.
 
 The rows below are generated from the corrected table and were not edited by hand, except the
-`journal.*` rows (2026-12-13, T11 of `docs/OPEN-ITEMS.md`: `journal.entries_count` and `journal.words` added,
+`anima_animus.input.*` rows (2026-12-20, X21) and the `journal.*` rows (2026-12-13, T11 of `docs/OPEN-ITEMS.md`: `journal.entries_count` and `journal.words` added,
 `journal.span_days` made from the entries) and the 11 `babylonian.*` rows: on 2026-12-13 their home and passage were changed from "Chokhmah, 14 Chet" to "Hod,
 22 Qof", when the Babylonian reading moved to Hod (tree-council-4, TC4-3). The `babylonian.omens` row was taken out the
 same day: the key is held stored (X13 of `docs/OPEN-ITEMS.md`; section 1.4). Yesod's "10 Tav"
@@ -1513,6 +1526,10 @@ birth and gender identity from "About you" by pointer.
 | `journal.words` | Hod | 22 Qof | own words over the entries, quoted paragraphs left out (T11, 2026-12-13; added by hand) | Da'at, insights, prototype |
 | `journal.span_days` | Hod | 22 Qof | (epoch of the last entry - epoch of the first) / 86400, rounded to 2 places (modules/intake/readings.py); in a take stored before its entries, from journal.first and journal.last; not whole days + 1 as intake.span_days | Da'at, insights, prototype, write-up |
 | `intake.span_days` | Hod | 22 Qof | intake.last_day - intake.first_day + 1 | insights |
+| `anima_animus.input.sex_now` | Yesod | 10 Tav | the sex now answer as its answer row holds it (X21, 2026-12-20; added by hand) | clarity map, forms, symbol dimensions |
+| `anima_animus.input.orientation` | Yesod | 10 Tav | the orientation answer as its answer row holds it (X21, 2026-12-20; added by hand) | clarity map, forms, symbol dimensions |
+| `anima_animus.input.presentation` | Yesod | 10 Tav | the own presentation answer as its answer row holds it (X21, 2026-12-20; added by hand) | clarity map, forms, symbol dimensions |
+| `anima_animus.input.partner_presentation` | Yesod | 10 Tav | the preferred partner presentation answer as its answer row holds it (X21, 2026-12-20; added by hand) | clarity map, forms, symbol dimensions |
 | `anima_animus.figure.step.1` | Yesod | 10 Tav | routing rule 1 applied to stored answers | scene |
 | `anima_animus.figure.step.2` | Yesod | 10 Tav | routing rule 2 applied to stored answers | scene |
 | `anima_animus.figure.step.3` | Yesod | 10 Tav | routing rule 3 applied to stored answers | scene |
@@ -1635,7 +1652,7 @@ it stores the session record. The fidelity metric: the opened view of every modu
 
 **How old takes are read.** Stored readings as stored, filled where missing; removed keys dropped; the
 six dated Jyotish readings re-read for any date other than the take's reference date; RAADS-R's answers
-read from `extra.items`; PAS entering the replay as its stored block; an old combined consistency take
+read from `extra.items` when the take has no answer rows (a new take has no `extra.items`, X21); PAS entering the replay as its stored block; an old combined consistency take
 entering the combination as one record. Nothing old is rewritten.
 
 ### The groundwork (no output changes)
@@ -1780,10 +1797,12 @@ norm position follows T8 of `docs/OPEN-ITEMS.md` (decided by delegation, choice 
 `z.desire` and `mean.*` from SOI-R's answers, those answers and the published table. `passage.take_answers` follows the
 pointers (`FACTS_FROM`) and gives them to the function as the answers of the instrument "About you". A take stored
 before keeps the norm keys it stored; a take whose pointers cannot be followed keeps them stored (`stored_part` leaves
-out only what comes back equal). Two second copies of an answer still stay on a new take, because no resolution
-allows dropping them: RAADS-R's `extra.items` and QCAE's `extra.ptarousal_responses` where the take carried the group
-over from an earlier observation. The QCAE and AACS answers, SOI-R's codes and a take's own perspective-under-arousal
-rows stay in the side block, which the store files as answer rows, because nothing else holds them. `passage.as_scored` now also gives the Borderline scorer at a finish the QCAE and RAADS-R readings as their
+out only what comes back equal). Two second copies of an answer were left on a new take by this group, because no
+resolution allowed dropping them: RAADS-R's `extra.items` and QCAE's `extra.ptarousal_responses` where the take carried
+the group over from an earlier observation. X21 (2026-12-20, decided by delegation under statement 28) allows it and they
+are no longer written on a new take (the paragraph "Second copies, part one" below). The QCAE and AACS answers, SOI-R's
+codes and a take's own perspective-under-arousal rows stay in the side block, which the store files as answer rows,
+because nothing else holds them. `passage.as_scored` now also gives the Borderline scorer at a finish the QCAE and RAADS-R readings as their
 scorers made them (the feeds read the raw snapshot until M2, group 6), and the server test
 `test_the_borderline_scorer_is_given_the_feed_readings_as_scored` fails if the pipeline's call is removed. The readers
 of these values (the insights engine, the resolver and the maps) read the gather, which opens each take, so none computes
@@ -1797,8 +1816,9 @@ function works out equal from them (`Pipeline.essence_only`; `DROP_REMOVED` gain
 Anima / Animus keys, 34 are worked out (the six figure steps and the figure's four values, both figures' four stages and
 face, the three polarity values, the eight type scores and three ranks), 13 are removed and no longer stored (the two
 routing answers `sex_at_birth` and `gender_identity`, the eight stage means, the two face scores, and
-`polarity.observer_scores`), and 4 stay stored: the routing answers `sex_now`, `orientation`, `presentation` and
-`partner_presentation`, which nothing works out. The Build plan's 13 and 34 are the registry's. Opened, a take gives
+`polarity.observer_scores`), and 4 stayed stored in this group: the routing answers `sex_now`, `orientation`, `presentation` and
+`partner_presentation`, which nothing worked out (since X21 they are worked out from the answer rows and a new take stores none: 38 worked out,
+see "Second copies, part one" below). The Build plan's 13 and 34 are the registry's. Opened, a take gives
 back every reading the scorer made, equal (34 of 34 proven: for each key the stripped sequences give equal and none
 differ or are lost; the server battery's direct check also gives equal for 31 of them; `figure.step.3`,
 `polarity.observer` and `polarity.gap` are not exercised by the battery's direct check, because no take of the
@@ -1810,8 +1830,44 @@ server test shows the Borderline result is the same whether or not the readings 
 not built (Q9 of `docs/OPEN-ITEMS.md`): nothing was built for it, and the observer keys that no take can hold yet stay as
 the registry has them. Reader moved: the resolver's motion map no longer works out the polarity gap from the self and
 observer readings when the gather has no gap (the module makes the gap whenever it holds both, so the line never ran);
-it reads the gathered `anima_animus.polarity.gap` only; the fidelity map reads the gap too, and the prototype takes the direction from its sign. No second copy of an answer is dropped in this group (Q6): the side block
-keeps what it kept. Statement 28 ("Deduplicate - ssot") is recorded against Q6; the removal is a separate step. Note: the four routing answers are held both as answer rows and as stored values (`anima_animus.input.*`); that is one of the copies that step covers.
+it reads the gathered `anima_animus.polarity.gap` only; the fidelity map reads the gap too, and the prototype takes the direction from its sign. No second copy of an answer was dropped in this group; the next paragraph does it.
+
+**Second copies, part one (2026-12-20, X21 of `docs/OPEN-ITEMS.md`, decided by delegation under statement 28, which also settles Q6).**
+Only new writes change; every row already stored is kept and read as before, and nothing is deleted.
+- *The exam runner's copy of Da'at's comparisons.* `exam_session.consistency` is no longer written at a finish. The
+  column stays, and `_session_record` still reads it for a session finished before Da'at's session records were kept in
+  the profile. A finish whose session record the profile could not keep (the store refused) still writes the runner's
+  copy, because it is then the only one.
+- *RAADS-R's side block.* `extra.items` (each answer again, with its points) and `extra.derived` (the items answered
+  from other records, each again with its source) are left out of a new take when the answer rows give every item the
+  same option and the rows hold no readable item the copy lacks (`raadsr.readings.same_answers`; the module names the
+  fields in `SECOND_COPIES`, and `Pipeline._drop_copies` in `server/examrunner/pipeline.py` applies them). `derived` goes
+  only with `items`, and only where each item answered from another record is a pointer row, which holds the source. A
+  take where the rows do not give the same answers (an item answered through ask-once with no row of its own) keeps both
+  copies. `extra.cover`, `missing` and `pending_part_b` stay: the cover answers have no row (`stored: false` in the
+  registry's item list), and the other two are lists no reading function makes (see the last bullet). In the cover,
+  `gender` and `age` (with `gender_from` and `age_from`) are values worked out from other answers (the gender mapped to
+  the cover's answer words, the age counted at the take's date), not copies of an answer; the pointer rows beside them
+  hold the sources. They stay until a reading function makes them, which is a later step.
+- *QCAE's side block.* `extra.ptarousal_responses` is left out of a take that carried the six answers over from an
+  earlier observation, when the opening reads the same six through `carried_over` (`SECOND_COPIES` in
+  `qcae.readings`). A take that answered them itself keeps them: they are its only home, filed as answer rows.
+- *Anima / Animus.* The four routing answers keep the answer rows (a pointer where "About you" gave the answer); their
+  keys are held "passage" and `anima_animus.readings.work_out` makes them from the rows, also for a take that holds no
+  self form (`ANSWER_KEYS`). A take stored before holds the values and is read from them when it has no rows.
+- *Every other side-block field* the finished groups write on a new take was examined and stays, with its reason:
+  `missing_items` (QCAE, SOI-R, AACS) and RAADS-R's `missing` are lists of the items with no answer row, which the
+  answer rows already show, and nothing reads them. They stay because they are neither a copy of an answer nor a reading
+  `work_out` makes, which is this step's scope; a later step can drop them with a named allowed entry. SOI-R's `norm_source` (the norm row's table, page and
+  age) is provenance that no function makes (T8 kept it as bookkeeping). `ranges`, `scale`, `continuum_definition`,
+  `split_definition`, `reversed_items`, `item_order`, `proposed` and Anima / Animus `config`, `routing` and
+  `item_status` are configuration copied into the take (a separate question, Q5's old-versions choice). Da'at's
+  `skipped` and `sources` stay with the comparisons (Q4). The chart takes' side blocks hold the birth input only where
+  the take has no pointer (X18) and engine provenance. The journal and the chat intake write no side block on a new take.
+  PAS and Borderline belong to groups 5 and 6 and are not touched.
+The comparison passes with three allowed entries marked "dedupe 1" (`tools/compare/allowed.json`): RAADS-R's two
+fields and QCAE's one leave the export's profile blocks, and an earlier Anima / Animus take's four routing answers leave
+its values in the export's history (X19's reason: the readings block lists the current readings only).
 
 Borderline comes after groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group
@@ -1839,6 +1895,8 @@ From the resolution's "For the owner" (corrected list):
    delegation on 2026-12-13 (T11 of `docs/OPEN-ITEMS.md`): the journal entries are Hod's essence (section 1.5).
 7. Each check and refusal of section 4.4, the export's copies (`readings` dropped on read-back,
    `exam_sessions` answers), old functions kept callable, and whether the comparison stays in the tests.
+   The export's runner answers (`exam_sessions`) are settled by statement 28 (Q6): they leave the export in part two of X21,
+   a later step.
 8. The SOI-R norm position: stored at the take, a pointer worked out on Tzadi, or worked out at the
    gather. Resolved under statement 21 (T8 of `docs/OPEN-ITEMS.md`, decided by delegation, 2026-12-19): a pointer
    worked out on Tzadi; built with group 3.

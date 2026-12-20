@@ -7,7 +7,9 @@
 > items answered). The PT spread across takes is no longer stored (a value made from the module's own
 > earlier values that nothing reads; `scoring.pt_spread` still computes it). `extra.responses` and
 > `extra.ptarousal_responses` stay: they are the answers, which the profile store files as response
-> rows (the standalone CLI path has no other store for them). Where this page says the stability sits
+> rows (the standalone CLI path has no other store for them). The exam runner leaves
+> `extra.ptarousal_responses` out of a take that carried the six answers over from an earlier observation
+> (X21, 2026-12-20): `carried_over` names where they are. Where this page says the stability sits
 > under `extra.proposed`, read `values`.
 
 Code: `modules/qcae/` (Python 3 standard library). Tests: `modules/qcae/tests/`.
