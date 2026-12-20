@@ -358,3 +358,16 @@ but not verified:
 After storage groups 2 and 3 and the hosting step were reported finished under that skill:
 
 > continue with orchestration
+
+## 2026-12-20 (twenty-eighth statement)
+
+After a report that two duplicate copies of answers (RAADS-R's per-item copy and QCAE's carried
+rows) stayed stored and had been attached to the open question about the export holding every
+answer twice (Q6):
+
+> Deduplicate - ssot remember- its all stored anyways and presumably the data can be interpreted
+> and queried easily to gain insights across multiple user profiles to develop a psychological
+> insight.
+>
+> If not ensure data storage is both efficient, synergistic with our occult coda, and easily
+> queryable to provide actionable insights
