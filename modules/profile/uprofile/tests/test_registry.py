@@ -284,8 +284,9 @@ class HeldAndPassages(unittest.TestCase):
         self.assertEqual(len(keys), len(set(keys)))
         self.assertEqual(set(keys), {k for k, a in self.TABLE.items() if a == "WORK OUT AT THE PASSAGE"})
         # 172, and journal.entries_count and journal.words (T11), less babylonian.omens (held stored, X13), and the
-        # 7 SOI-R norm keys T8 moves to the passage, and the four routing answers of Anima / Animus (X21)
-        self.assertEqual(len(rows), 184)
+        # 7 SOI-R norm keys T8 moves to the passage, and the four routing answers of Anima / Animus (X21), and the 46 polar
+        # readings of group 7: 6 one-sphere lines (X4) and 40 shares of the lines that draw on several spheres (T1)
+        self.assertEqual(len(rows), 230)
         tree = load(os.path.join(MODULES, "structure", "tree.json"))
         for r in rows:
             self.assertEqual(r["home"], r["key"].split(".", 1)[0], r["key"])
@@ -330,8 +331,8 @@ class HeldAndPassages(unittest.TestCase):
         from collections import Counter
         # the audit's 118 / 172 / 71, then T11 (docs/OPEN-ITEMS.md): of the 15 journal counts stored, 2 are worked
         # out and 13 removed; then X13: babylonian.omens held stored; then T8: 7 SOI-R norm keys stored to passage; then X21:
-        # the four Anima / Animus routing answers stored to passage
-        self.assertEqual(Counter(registry.held(DATA).values()), {"stored": 93, "passage": 184, "removed": 84})
+        # the four Anima / Animus routing answers stored to passage; then group 7: 46 new polar keys held passage
+        self.assertEqual(Counter(registry.held(DATA).values()), {"stored": 93, "passage": 230, "removed": 84})
 
 
 class Postgres(unittest.TestCase):

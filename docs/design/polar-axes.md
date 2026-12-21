@@ -953,12 +953,12 @@ cross-sphere positions at Da'at and stored them there (option A). That option st
 to deviate (TC3-6). Its basis (Da'at as composing station, and Da'at "reads every station and judges
 how they agree") was set aside by the council (TC3-24).*
 
-**What is built and what waits.** Built: the rule and the key (`modules/polar`), which the shares
-and the pool will call as a library, and the explorer. Not built yet: the POOL step in the gather
-(it is built with the storage change, T1); the home modules working out their shares and their
-one-sphere lines (X4); real people's positions read from their gather (T7). Until then
-`modules/polar` works every position out from the answers, for generated people and for real
-people alike.
+**What is built and what waits.** Built: the rule and the key (`modules/polar`) and the explorer.
+Built in group 7 (2026-12-20): the home modules work out their shares (T1) and their one-sphere lines
+(X4), by calling `modules/polar/home.py`, a thin library over `score.py`; the names, the six numbers of
+a share and where each is worked out are in the paragraphs below. Not built yet: the POOL step in the
+gather (group 8, T1); real people's positions read from their gather (T7). Until then `modules/polar`
+works every position out from the answers, for generated people and for real people alike.
 
 **The 15 cross-sphere positions are pooled at the Yesod gather at every descent, and never stored.**
 They are PEOPLE, EASE, OPEN, READ, FEEL, BONDS, FITS, SELF, MOOD, STRESS, MIND, HEART, FOCUS, CHANGE
@@ -974,6 +974,25 @@ needs for the position, the placement rule, the band and the one-sided flag, so 
 reads an answer. Yesod's own share is made inside Yesod when its vessel is opened. Tiferet's share
 comes from Borderline's own answers, leaves on Resh and is never added to the coordinate. Each answer
 counts once: a share skips an answer it holds only by pointer.
+
+**How a share is named and held (built, group 7).** A share is a key of its home module, named
+`<module>.polar_share.<LINE>`: `pas.polar_share.READ`, `qcae.polar_share.READ`, `raadsr.polar_share.READ`,
+`anima_animus.polar_share.READ`, and so on. Each is held `passage` in the registry, with a passages row
+whose field `polar` says which line it is part of and that it is a share (`{"line": "READ", "as": "share"}`;
+a one-sphere line carries `"as": "line"`). The pool will list the shares of a line from those rows: every
+row with `polar.as` "share" and the same `polar.line`, and the channel of each from its home's route in
+`tree.json`. A share is the vector `{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}`.
+`pull_sum` and `pull_square_sum` are the sum of the item scores (each -1 to +1, as `score.py` works them
+out, not rounded) and of their squares, kept to twelve places; `answered` is the number answered and
+`shown` the number the person can be shown (a PASQB variant that is not shown is not counted);
+`toward_a` and `toward_b` count the answered items worded toward each pole, and a forced choice or a
+scale with both ends named counts toward both (so "one-sided" is "no answered item toward one of the
+poles"). A sphere with no answer of its own, or no take, has no share. A share reads the take's own answers
+(a PAS share, the latest answer to each question over its takes and supplement sets, which is how PAS reads
+its answers), and each answer counts once: an answer a sphere holds only by pointer is not counted in its share:
+it counts in the sphere where it was given (the essence marks which answers it holds by pointer, `Essence.pointed`). Adding the shares of a line gives `score.py`'s position, its number answered and, when every
+sphere that asks on the line has its share, its whole record (`home.pooled`, which the tests and the proof
+use; the gather's POOL step will make the same sums).
 
 **How many shares** (C9). 40 shares of six numbers (240 numbers) and 15 pooled positions are worked
 out at every descent, and nothing is stored. Option A would have stored 15 positions and worked out
@@ -1020,7 +1039,11 @@ The ruling gives `anima_animus.polar.mf`, `soir.polar.sex` and `raadsr.polar.sen
 other three names follow its rule that a reading lives under the module whose data it comes from;
 they are not written in the ruling. The same home function gives the line and, for the pool, its
 share. The rule and key are the same everywhere, so a position reads the same wherever it is worked
-out.
+out. *Built in group 7.* Each value is the line's record, `{placed, position, answered, shown, coverage,
+sd, half_width, confidence, one_sided}` (DRAW and FACE add `sum_e` and `n_eff`), the result of
+`score.py` for the line without the answers behind it. MF is made of the AACS answers and the Anima / Animus
+answers, both in Yesod; the Anima / Animus essence therefore also holds the latest AACS take's answers
+(`SIBLING_ANSWERS` in `anima_animus/readings.py`).
 
 **Nothing derived sits between the answers and the positions.** Two things sit upstream of the
 answers and shape what is asked, not how it is read: which PASQB variant a person sees is chosen

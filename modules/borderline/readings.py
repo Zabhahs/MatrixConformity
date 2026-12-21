@@ -8,6 +8,8 @@ loads `borderline/feeds.py` (C25: the scorer imports it only inside the coordina
 made where the spheres meet and stays stored, with its feed switches; nothing here reads another sphere."""
 import os
 
+from polar import home as polar_home
+
 from . import rulings as rulings_mod
 from . import scorer
 
@@ -35,6 +37,10 @@ READINGS.update({"borderline.ampd.negative_affectivity": ("pid5bf",), "borderlin
                  "borderline.cptsd.affect_dysregulation": ("itq",), "borderline.cptsd.negative_self_concept": ("itq",),
                  "borderline.cptsd.disturbed_relationships": ("itq",)})
 READINGS.update({"borderline.states." + s: ("screener",) for s in scorer.STATES})
+
+# The polar readings (X4, T1): the one-sphere lines whose namespace is this module's and its share of each line of several
+# spheres. The rule and the key are modules/polar's; the questions each module owns are read from the item list.
+READINGS.update(polar_home.readings_map(HOME))
 
 _CACHE = {}
 
@@ -70,6 +76,15 @@ def scorer_input(answers):
 
 
 def work_out(essence, as_of=None):
+    """{key: value} of every own-answer reading its essence allows, and the polar readings of its answers (X4, T1: Tiferet's
+    share of each line stays Tiferet's and is never added to the coordinate)."""
+    out = _scored(essence)
+    if essence.take:
+        out.update(polar_home.readings(HOME, essence.answers, pointed=essence.pointed))
+    return out
+
+
+def _scored(essence):
     """{key: value} of every own-answer reading its essence allows, on the take's value range; {} for a take
     that keeps no answers (a take stored before its answers: its readings stand as stored)."""
     inp = scorer_input(essence.answers or {})

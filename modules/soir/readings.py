@@ -8,6 +8,8 @@ mean, or the refusal) is worked out here from those answers and the "About you" 
 observation field `about_you_from`: the observation each of the birth date and the sex was given in; T8 of
 docs/OPEN-ITEMS.md, the owner's choice 8). A take stored before that keeps the norm keys it stored; the published
 mean of its row is a value of the table and is worked out from that row."""
+from polar import home as polar_home
+
 from . import norms, scoring
 
 HOME = "soir"
@@ -38,6 +40,8 @@ READINGS.update({"soir.norm.sex": (_FROM,), "soir.norm.group": (_FROM, "modules/
                  "soir.norm.refused": (_FROM, "modules/soir/norms.json")})
 READINGS.update({"soir.norm.z." + s: ("soir." + s, _FROM, "modules/soir/norms.json") for s in MEAN_SCALES})
 READINGS.update({"soir.norm.mean." + s: (_FROM, "modules/soir/norms.json") for s in MEAN_SCALES})
+# The polar readings (X4, T1): SEX, the one line of the SOI-R alone (soir.polar.sex). The rule and the key are modules/polar's.
+READINGS.update(polar_home.readings_map(HOME))
 
 
 def codes(rows):
@@ -68,6 +72,16 @@ def position(scores, aggregation, form, facts, when):
 
 
 def work_out(essence, as_of=None):
+    """{key: value} of every SOI-R reading its essence allows, and the polar readings of its answers, on the form the take
+    was answered on (X4, T1)."""
+    out = _scored(essence)
+    if essence.take:
+        form = (essence.take or {}).get("form")
+        out.update(polar_home.readings(HOME, essence.answers, {"soir": form} if form else None, pointed=essence.pointed))
+    return out
+
+
+def _scored(essence):
     """{key: value} of every SOI-R reading its essence allows: the facets (each only when all its items are
     coded), the gap, the norm position made from the "About you" facts the take points to, and, for a take that
     stored its norm row, the published mean of that row for each facet it scores."""

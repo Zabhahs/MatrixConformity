@@ -537,6 +537,16 @@ class OldStores(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         return json.loads(r.stdout)
 
+    def without_polar(self, got):
+        """What the old code read: the polar lines and shares (group 7, X4 and T1) are readings it did not make, and a take with
+        answers now shows them in the current values and in the pivot of its module; the rest reads exactly as before."""
+        polar = {r["key"] for r in registry_mod.passages() if r.get("polar")}
+        short = {k.split(".", 1)[1] for k in polar}
+        out = dict(got)
+        out["current"] = [r for r in got["current"] if r["axis"] not in polar]
+        out["pivot qcae"] = [{k: v for k, v in r.items() if k not in short} for r in got["pivot qcae"]]
+        return out
+
     def check(self, name):
         import shutil
         store = os.path.join(self.tmp, name + ".sqlite")
@@ -546,6 +556,7 @@ class OldStores(unittest.TestCase):
         self.assertNotIn("w_value", old.tables())
         old.close()
         got = self.outputs(store)                                               # opens, migrates and reads
+        got = self.without_polar(got)
         digest = {k: hashlib.sha256(json.dumps(v, ensure_ascii=False, sort_keys=True, indent=1).encode()).hexdigest()
                   for k, v in got.items()}
         self.assertEqual([k for k in digest if digest[k] != self.expected[name][k]], [])   # reads exactly as before

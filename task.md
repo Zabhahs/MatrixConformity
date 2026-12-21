@@ -371,6 +371,24 @@ Group 6 of the build plan (Borderline: `borderline` at Tiferet), with X19 and X2
 - [x] Decided by delegation on 2026-12-20, after group 6 (the three points group 6 put "for the owner, via the orchestrator"): M2 is built (X24; see "2026-12-20 · the essence change, M2" below); the coordinate's record of the feed takes' ids and the reading versions, and the rulings file's identity (TC3-18), is not built now and rides with Q4 (X25). Until Q4 is answered nothing is recorded and every output is identical; a change to the rulings file changes what a new take opens to.
 - [x] Group 5b (X22 (ii), PAS's 19 readings) was built after this group: see "2026-12-20 · the essence change, group 5b" below. Still not built, as instructed: the checks and refusals of section 4.4 (Q5), anything about how the other values made where spheres meet are stored (Q4), pooling (group 7 and 8), the motion map's stand-in (Q27).
 
+## 2026-12-20 · the essence change, group 7
+
+The polar lines (X4 and T1 of `docs/OPEN-ITEMS.md`, both decided by delegation): the 6 one-sphere lines and the 40 shares, worked out by each home module. POOL is group 8. Undo: see the CHANGELOG block; T1 word 'no shares' or 'no pooling', X4 word 'name another place'.
+
+- [x] Proof first: 1,496 one-sphere lines equal `score.py` on the same answers for the 313 people of a copy of the population store; 4,271 pooled lines (shares added) equal in position and number answered, and in every field where every sphere that asks has a share (2,664); `Battery` runs and `PolarKinds` the same through the app; `test_home.py` on 60 generated people. Counts in the CHANGELOG block.
+- [x] New takes store nothing new and nothing less: the scorers never made the polar keys. `DROP_REMOVED` unchanged (12 modules).
+- [x] `modules/polar/home.py` (the library the home modules call), `score.item_entries` (the one place an answer is read into an item score); `score.py` and `table.py` give what they gave (polar suite: the 81 tests unchanged, plus 11 in `test_home.py`).
+- [x] Home modules: `qcae`, `raadsr`, `soir`, `borderline`, `anima_animus` and `pas` readings.py work the polar readings out; `anima_animus` also reads the latest AACS take's answers (`SIBLING_ANSWERS`), because 5 of MF's 11 questions are AACS answers.
+- [x] Registry: 46 axes and 46 passages rows (407 axes; held 93 stored, 230 passage, 84 removed), each row with `polar: {line, as}`; the sync digest changed, so every store is due for `rebuild-readings --stale`; `exams build --check` clean.
+- [x] Reader moved: Da'at's `has_data` leaves the polar keys out (a partly answered questionnaire has polar readings and no other, and would have opened its gate). No other reader asks whether a sphere has values.
+- [x] Comparison against 747e637: 12 entries marked "group 7" (141 in all), every key named, none "ignore": PASS, 31 tasks, 734 outputs, 0 with differences. No scene, insight or write-up output moves.
+- [x] The readings table: `PolarKinds` (SQLite and PostgreSQL), the 313-person copy (SQLite and PostgreSQL), `rebuild-readings --stale` brings an earlier store in line; docs/modules/profile.md 3.10 and question 11 (answered for the six lines, with the SQL).
+- [x] Cost: in the CHANGELOG block.
+- [x] Records: `docs/design/essence.md` ("Group 7, as built"), polar-axes.md (g), polar-spec.json, docs/modules/polar.md, profile.md, pas.md, qcae.md, raads-r.md, soi-r.md, anima-animus.md, aacs.md, borderline.md; OPEN-ITEMS.md and resolutions.json (X4 applied; T1 'shares built (group 7); POOL to apply (group 8)'; 146 objects).
+- [x] Tests: see CHANGELOG "2026-12-20 · the essence change, group 7".
+- [ ] For group 8 (the pooling): see "for_next" in the CHANGELOG block: the share's shape, the names, where each is worked out, what the sum must reproduce, and the closed-gate case (a missing share leaves `shown` smaller).
+- [ ] Not built, as instructed: POOL and the pooled namespace `polar` at Yesod (group 8), the explorer reading real people from their gather (T7), the motion map's stand-in (Q27), the checks of section 4.4 (Q5), anything about how the other values made where spheres meet are stored (Q4).
+
 ## 2026-12-20 · the essence change, group 5b
 
 PAS's 19 kept readings leave the take (X22 (ii), decided by delegation; X19 for an earlier take's values). Undo: see the CHANGELOG block; X22 word 'keep the key readings stored'.

@@ -302,7 +302,7 @@ class PasKinds(TP.SequenceCase):
         c = self.conn()
         from uprofile import registry as R
         held = R.held()
-        every = sorted(r["key"] for r in R.passages() if r.get("home") == "pas")
+        every = sorted(r["key"] for r in R.passages() if r.get("home") == "pas" and not r.get("polar"))  # the 21 (PolarKinds: the shares)
         kept = sorted(r["key"] for r in R.passages() if r.get("kept_stored"))
         removed = sorted(k for k, h in held.items() if h == "removed" and k.startswith("pas."))
         self.assertEqual((len(every), len(kept)), (21, 12))
@@ -406,7 +406,7 @@ class PasKinds(TP.SequenceCase):
             R.sync(c, data=old)                   # the registry as group 5 synced it
             self.assertEqual(readings.rebuild(c, as_of=AS_OF)["failed"], {})
             self.assertEqual(readings.subjects_to_rebuild(c, stale_only=True), [])
-            every = sorted(r["key"] for r in R.passages() if r.get("home") == "pas")
+            every = sorted(r["key"] for r in R.passages() if r.get("home") == "pas" and not r.get("polar"))  # the 21 (PolarKinds: the shares)
             self.assertEqual(equality.problems(c, subjects, AS_OF, every), {})
             stored = c.execute("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id WHERE a.key LIKE 'pas.%'").fetchone()[0]
             self.assertGreater(c.execute("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id JOIN observation o "
@@ -474,7 +474,8 @@ class BorderlineKinds(TP.SequenceCase):
     def keys():
         from uprofile import registry as R
         held = R.held()
-        mine = lambda h: sorted(k for k, v in held.items() if v == h and k.startswith("borderline."))
+        polar = {r["key"] for r in R.passages() if r.get("polar")}  # Borderline's shares of the polar lines: PolarKinds holds them
+        mine = lambda h: sorted(k for k, v in held.items() if v == h and k.startswith("borderline.") and k not in polar)
         return mine("passage"), mine("removed")
 
     def test_v_now_equals_the_opened_view_for_every_kind_of_borderline_take(self):
@@ -552,6 +553,127 @@ class BorderlineKinds(TP.SequenceCase):
         self.assertEqual(readings.subjects_to_rebuild(c2, stale_only=True), [])
         self.assertEqual(c2.execute("SELECT count(*) FROM v_now WHERE axis IN (%s)" % marks).fetchone()[0], 0)
         self.assertEqual(equality.problems(c2, subjects, AS_OF, ["borderline.dsm.1", "borderline.features.1"]), {})
+
+
+class PolarKinds(TP.SequenceCase):
+    """The polar readings of group 7 (X4, T1): the 6 one-sphere lines and the 40 shares, worked out by each home module when its
+    vessel is opened and stored by no take. People of every kind, driven through the app: every exam, one sphere alone (PAS,
+    QCAE, RAADS-R, SOI-R, Anima / Animus with the AACS), a retake, supplements given alone (no PAS take, so no PAS share), and an
+    earlier store built before the polar keys. v_now must equal the opened view; each polar key appears once per subject that shows
+    it, as worked out, with a take of its home to attach to; the lines equal score.py on the answers the home modules hold and the
+    shares of each line, added, give score.py's position (docs/modules/profile.md 3.10)."""
+
+    def setUp(self):
+        super().setUp()
+        p = _today()
+        p.start()
+        self.addCleanup(p.stop)
+        self.people = {}
+
+    def person(self, name):
+        st, out = self.call("POST", "/api/auth/dev", {"subject": name})
+        self.assertEqual(st, 200, out)
+        self.token = out["token"]
+        self.people[name] = self.app.authenticate({"Authorization": "Bearer " + self.token})["subject_uid"]
+
+    def build(self):
+        supplements = lambda q, n: q["exam"] == "borderline_pas" and not q["item"].startswith(("pasqbs.", "pasqc."))
+        self.person("everything")
+        self.session(TP.ALL + ["paibor"], day=2, birth=True)
+        self.person("pas_only")
+        self.session(["pasq", "pasqb"], day=2)
+        self.person("qcae_only")
+        self.session(["qcae"], day=2)
+        self.person("raadsr_only")
+        self.session(["raadsr"], day=2)
+        self.person("soir_only")
+        self.session(["soir"], day=2)
+        self.person("yesod_only")
+        self.session(["anima_animus", "type_modes", "aacs"], day=2)
+        self.person("retake")
+        self.session(["qcae", "raadsr"], day=2)
+        self.session(["qcae", "raadsr"], answer=lambda q, n: TP.pick(q, n + 1), day=4)
+        self.person("supplements_alone")  # key observations only: no PAS take, so no PAS share
+        self.session(["borderline_pas"], day=2, skip=supplements)
+
+    def conn(self):
+        c = adapter.connect(self.app.cfg.profile_db_path)
+        self.addCleanup(c.close)
+        return c
+
+    @staticmethod
+    def polar():
+        from uprofile import registry as R
+        rows = [r for r in R.passages() if r.get("polar")]
+        return sorted(r["key"] for r in rows), rows
+
+    def test_v_now_equals_the_opened_view_for_every_kind_of_person(self):
+        self.build()
+        c = self.conn()
+        keys, rows = self.polar()
+        self.assertEqual((len(keys), sum(r["polar"]["as"] == "line" for r in rows), sum(r["polar"]["as"] == "share" for r in rows)),
+                         (46, 6, 40))
+        subjects = sorted(self.people.values())
+        self.assertEqual(equality.problems(c, subjects, AS_OF, equality.population_keys(c, 12) + keys), {})
+        opened = equality.opened_cells(c, subjects, AS_OF)
+        seen = set()
+        for k in keys:
+            got = c.execute("SELECT subject, held FROM v_now WHERE axis = ?", (k,)).fetchall()
+            self.assertEqual(len({r[0] for r in got}), len(got), k)
+            self.assertEqual({r[1] for r in got}, {"worked out"} if got else set(), k)
+            self.assertEqual(sorted(r[0] for r in got), sorted(s for s in subjects if (s, k) in opened), k)
+            if got:
+                seen.add(k)
+        self.assertEqual(seen, set(keys))  # every one of the 46 is shown for someone
+        # stored by no take and no key observation, for any person
+        names = ",".join("'%s'" % k for k in keys)
+        self.assertEqual(c.execute("SELECT count(*) FROM value v JOIN axis a ON a.id = v.axis_id WHERE a.key IN (%s)" % names).fetchone()[0], 0)
+        # a share or line whose home has no take is absent: nobody who took no PAS exam has a PAS share
+        who = lambda prefix: {s for s, k in opened if k.startswith(prefix)}
+        self.assertEqual(who("pas.polar_share."), {self.people[n] for n in ("everything", "pas_only")})
+        self.assertEqual(who("qcae.polar_share."), {self.people[n] for n in ("everything", "qcae_only", "retake")})
+        self.assertEqual(who("soir.polar."), {self.people[n] for n in ("everything", "soir_only")})
+        self.assertEqual(who("raadsr.polar."), {self.people[n] for n in ("everything", "raadsr_only", "retake")})
+        self.assertEqual(who("anima_animus.polar"), {self.people[n] for n in ("everything", "yesod_only")})
+        self.assertEqual(c.execute("SELECT count(*) FROM w_meta WHERE stale <> 0").fetchone()[0], 0)
+
+    def test_the_lines_equal_score_and_the_shares_added_give_its_position(self):
+        """Each person's opened view against modules/polar score.py on the answers the home modules hold: each module's current take
+        (PAS: every take and supplement set its replay reads)."""
+        self.build()
+        checked = {"lines": 0, "pooled": 0}
+        for name, subject in self.people.items():
+            for k, n in self.polar_proof(subject, AS_OF).items():
+                checked[k] += n
+        self.assertGreater(checked["lines"], 5)
+        self.assertGreater(checked["pooled"], 30)
+
+    def test_a_store_built_before_the_polar_keys_is_brought_in_line_by_rebuild_stale(self):
+        """The readings table of an earlier store (built before group 7) holds no polar row. The registry change marks every subject
+        stale; `rebuild-readings --stale` makes the rows again and v_now then equals the opened view."""
+        from uprofile import registry as R
+        self.build()
+        c = self.conn()
+        keys, _ = self.polar()
+        subjects = sorted(self.people.values())
+        names = ",".join("'%s'" % k for k in keys)
+        ids = "SELECT id FROM axis WHERE key IN (%s)" % names
+        old = copy.deepcopy(R.load_data())      # the registry as group 6 left it: none of the 46 keys, and no passages row for them
+        old["axes"] = [a for a in old["axes"] if a["key"] not in set(keys)]
+        old["passages"] = [r for r in old["passages"] if r["key"] not in set(keys)]
+        R.sync(c, data=old)                     # the store opened by the earlier code: its registry digest is the old one
+        c.execute("DELETE FROM w_value WHERE axis_id IN (%s)" % ids)           # the table as the earlier code built it
+        c.execute("UPDATE w_meta SET versions = ?", (readings.versions_text(c),))   # built under that registry, so nothing is due yet
+        c.commit()
+        self.assertEqual(readings.subjects_to_rebuild(c, stale_only=True), [])
+        self.assertEqual(c.execute("SELECT count(*) FROM v_now WHERE axis IN (%s)" % names).fetchone()[0], 0)
+        R.sync(c)                               # opened by the code of group 7: the registry digest has changed
+        self.assertEqual(readings.subjects_to_rebuild(c, stale_only=True), subjects)
+        out = readings.rebuild(c, stale_only=True, as_of=AS_OF)
+        self.assertEqual((out["failed"], out["subjects"]), ({}, len(subjects)))
+        self.assertEqual(readings.subjects_to_rebuild(c, stale_only=True), [])
+        self.assertGreater(c.execute("SELECT count(*) FROM v_now WHERE axis IN (%s)" % names).fetchone()[0], 20)
+        self.assertEqual(equality.problems(c, subjects, AS_OF, keys), {})
 
 
 def without_borderline():

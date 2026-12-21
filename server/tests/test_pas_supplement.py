@@ -31,7 +31,9 @@ class PasSupplement(unittest.TestCase):
         self.assertEqual(validate(ex["profile"]), [])
         # a new take stores no reading (group 5b): the profile as shown is the stored values and the export's readings block
         block = ex["profile"]["modules"]["pas"]
-        return dict(block, values=dict(block["values"], **{k: r["value"] for k, r in ex["readings"].items() if r["home"] == "pas"}))
+        # (the polar shares of group 7 are PAS's too, and are not PAS's scoring: these tests follow the scorer's keys)
+        return dict(block, values=dict(block["values"], **{k: r["value"] for k, r in ex["readings"].items()
+                                                              if r["home"] == "pas" and ".polar_share." not in k}))
 
     def test_after_pasq_the_supplements_add_keys_and_keep_the_take(self):
         self.run_session(["pasq", "pasqb"])

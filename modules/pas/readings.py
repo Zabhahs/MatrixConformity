@@ -21,6 +21,8 @@ The answers of a take, as answer rows (the instrument is the exam):
 """
 import copy
 
+from polar import home as polar_home
+
 from . import observe, signals, supplement
 
 HOME = "pas"
@@ -52,6 +54,10 @@ READINGS.update({
     "pas.regression": tuple("pas.%s.primitive" % d for d in DIMS) + _MOD,
     "pas.stress": ("pas.contact_instability", "pas.repression", "pas.episodic", "pas.regression"),
 })
+
+# The polar readings (X4, T1): this module's share of each line of several spheres (pas.polar_share.*). The rule and the key
+# are modules/polar's; the questions the module owns are read from the item list (PASQ, PASQB and the two supplements).
+READINGS.update(polar_home.readings_map(HOME))
 
 # The side-block fields that only repeat a value the take holds (descent.passage.drop_side_copies; X21, statement 28):
 # the symbol each part reads, held beside the take's own reading of it, and the primitive pole each Basic dimension was
@@ -272,14 +278,34 @@ def _steps(essence):
                                         str((e.take or {}).get("observation_id") or "")))
 
 
+def polar(essence):
+    """The polar readings of the PAS answers (X4, T1): the module's share of each line of several spheres. Made from the
+    latest answer to each question over every take and supplement set the essence holds, in the order they were stored, as
+    the profile holds them now. The take itself must hold answers: a block whose only record is a key observation (the
+    supplements given alone, which store no take) has no vessel to open, and a take stored before answers were kept has none
+    to make a share of."""
+    if not essence.take or not any((essence.answers or {}).values()):
+        return {}
+    answers, pointed = {}, {}
+    for st in _steps(essence):
+        for inst, rows in (st.answers or {}).items():
+            if isinstance(rows, dict):
+                got = {k: v for k, v in rows.items() if v is not None}
+                answers.setdefault(inst, {}).update(got)
+                held = pointed.setdefault(inst, set())
+                held.update(k for k in got if k in ((st.pointed or {}).get(inst) or ()))
+                held.difference_update(k for k in got if k not in ((st.pointed or {}).get(inst) or ()))
+    return polar_home.readings(HOME, answers, pointed=pointed)
+
+
 def work_out(essence, as_of=None):
     """{key: value} of every PAS reading the replay of the essence gives (the block's values as the profile
     shows them for its current take: the take's own and the supplements that outlive it); a take that holds its
-    readings gives them as stored."""
+    readings gives them as stored. Then the shares of the polar lines (`polar`), which are never stored."""
     block = replay(_steps(essence))
-    if not block:
-        return {}
-    return {k: v for k, v in block["values"].items() if k in READINGS}
+    out = {k: v for k, v in block["values"].items() if k in READINGS} if block else {}
+    out.update(polar(essence))
+    return out
 
 
 def work_out_dated(essence, as_of=None):

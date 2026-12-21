@@ -1,5 +1,5 @@
 {
- "about": "Universal Profile axis registry: every dimension the system measures. Data; edit by hand. Design: docs/modules/profile.md. status 'proposed' marks names or ranges this registry or an upstream document had to assume. axes[].held says what a sphere keeps of each key (docs/design/essence.md section 4.1): 'stored' (essence, a value made where spheres meet, bookkeeping), 'passage' (worked out when its vessel is opened, by the function its passages row names) or 'removed' (nothing reads it; the entry stays so old values decode). passages: one row per reading worked out at a passage, with its home, what it is made from, its function and that function's version (section 4.2); `not_made` marks a row whose function does not make the reading yet, so the scorer keeps storing it; `kept_stored` marks a row whose function makes the reading but whose key observation a session with no take of the module still stores, as the scorer made it, with the reason (since group 5b of the essence change, 12 PAS rows carry it: a session that gives the supplements alone has no take, and its key observations are all the profile's PAS block has; a take stores none of the 21 PAS readings, X22 of docs/OPEN-ITEMS.md; the 19 PAS rows that carried it from group 5 to group 5b, and the six dated Jyotish readings before them, are no longer stored on new takes, X17 of docs/OPEN-ITEMS.md). A row's station and passage (path, letter, from, to) are not kept here: uprofile.registry.passages works them out from modules/structure/tree.json, as an axis's station comes from its module's station there. So moving a module to another station is a change of tree.json alone; registry/items.json, which names the paths of the chart pointers, is then made again by `python -m exams build`.",
+ "about": "Universal Profile axis registry: every dimension the system measures. Data; edit by hand. Design: docs/modules/profile.md. status 'proposed' marks names or ranges this registry or an upstream document had to assume. axes[].held says what a sphere keeps of each key (docs/design/essence.md section 4.1): 'stored' (essence, a value made where spheres meet, bookkeeping), 'passage' (worked out when its vessel is opened, by the function its passages row names) or 'removed' (nothing reads it; the entry stays so old values decode). passages: one row per reading worked out at a passage, with its home, what it is made from, its function and that function's version (section 4.2); `not_made` marks a row whose function does not make the reading yet, so the scorer keeps storing it; `kept_stored` marks a row whose function makes the reading but whose key observation a session with no take of the module still stores, as the scorer made it, with the reason (since group 5b of the essence change, 12 PAS rows carry it: a session that gives the supplements alone has no take, and its key observations are all the profile's PAS block has; a take stores none of the 21 PAS readings, X22 of docs/OPEN-ITEMS.md; the 19 PAS rows that carried it from group 5 to group 5b, and the six dated Jyotish readings before them, are no longer stored on new takes, X17 of docs/OPEN-ITEMS.md). A row's station and passage (path, letter, from, to) are not kept here: uprofile.registry.passages works them out from modules/structure/tree.json, as an axis's station comes from its module's station there. So moving a module to another station is a change of tree.json alone; registry/items.json, which names the paths of the chart pointers, is then made again by `python -m exams build`. A row that carries `polar` ({line, as}) is one of the 46 polar readings of group 7 of the essence change (X4 and T1 of docs/OPEN-ITEMS.md): `as` \"line\" for a one-sphere line (`anima_animus.polar.mf` and five more) and \"share\" for a sphere's share of a line that draws on several spheres (`<module>.polar_share.<LINE>`, 40); each is held 'passage', worked out by its home's readings.py through modules/polar/home.py, stored by no take, and no reader counts it as a reading to show (descent.passage.polar_keys).",
  "version": 1,
  "types": {
   "integer": "whole number (num column)",
@@ -4686,6 +4686,512 @@
    "status": "sourced",
    "held": "stored",
    "source": "docs/VISION.md eleventh statement; server/examrunner (app.py put_demographics); docs/modules/server.md; modules/anima_animus/routing.py ENUMS"
+  },
+  {
+   "key": "pas.polar_share.PEOPLE",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the PEOPLE line (Happy on my own to Wants people around me)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line PEOPLE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "raadsr.polar_share.PEOPLE",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the PEOPLE line (Happy on my own to Wants people around me)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line PEOPLE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.EASE",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the EASE line (Shy, nervous with people to At ease with people)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line EASE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "raadsr.polar_share.EASE",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the EASE line (Shy, nervous with people to At ease with people)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line EASE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "anima_animus.polar_share.OPEN",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the OPEN line (Keeps my feelings to myself to Shows and shares my feelings)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line OPEN, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.OPEN",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the OPEN line (Keeps my feelings to myself to Shows and shares my feelings)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line OPEN, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "raadsr.polar_share.OPEN",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the OPEN line (Keeps my feelings to myself to Shows and shares my feelings)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line OPEN, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "anima_animus.polar_share.READ",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the READ line (People are a puzzle to me to Reads people easily)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.READ",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the READ line (People are a puzzle to me to Reads people easily)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "qcae.polar_share.READ",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the READ line (People are a puzzle to me to Reads people easily)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "raadsr.polar_share.READ",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the READ line (People are a puzzle to me to Reads people easily)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.FEEL",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the FEEL line (Unmoved, hard-hearted to Moved by others, tender-hearted)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line FEEL, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "qcae.polar_share.FEEL",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the FEEL line (Unmoved, hard-hearted to Moved by others, tender-hearted)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line FEEL, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "raadsr.polar_share.FEEL",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the FEEL line (Unmoved, hard-hearted to Moved by others, tender-hearted)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line FEEL, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "borderline.polar_share.BONDS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the BONDS line (Steady, secure relationships to Stormy, clinging relationships)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line BONDS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.BONDS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the BONDS line (Steady, secure relationships to Stormy, clinging relationships)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line BONDS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "anima_animus.polar.mf",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided}",
+   "aggregation": "modules/polar score.py on the home module's own answers: the MF line (Masculine to Feminine)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution X4 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "Where the person stands on the line MF, Masculine (-1) to Feminine (+1), from the answers this sphere holds. Worked out when the sphere is opened and never stored; read in the readings table and the opened view."
+  },
+  {
+   "key": "anima_animus.polar_share.FITS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the FITS line (Changes myself to fit in to Stays my own self)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "borderline.polar_share.FITS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the FITS line (Changes myself to fit in to Stays my own self)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.FITS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the FITS line (Changes myself to fit in to Stays my own self)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "raadsr.polar_share.FITS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the FITS line (Changes myself to fit in to Stays my own self)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "raadsr.polar.manner",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided}",
+   "aggregation": "modules/polar score.py on the home module's own answers: the MANNER line (Comes across like most people to Comes across as odd)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution X4 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "Where the person stands on the line MANNER, Comes across like most people (-1) to Comes across as odd (+1), from the answers this sphere holds. Worked out when the sphere is opened and never stored; read in the readings table and the opened view."
+  },
+  {
+   "key": "borderline.polar_share.SELF",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the SELF line (Sure of who I am to Unsure of who I am, empty inside)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line SELF, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.SELF",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the SELF line (Sure of who I am to Unsure of who I am, empty inside)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line SELF, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "borderline.polar_share.MOOD",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the MOOD line (Even-keeled to Moods and temper swing)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line MOOD, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.MOOD",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the MOOD line (Even-keeled to Moods and temper swing)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line MOOD, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "borderline.polar_share.STRESS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the STRESS line (Holds together under pressure to Comes apart under pressure)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line STRESS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.STRESS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the STRESS line (Holds together under pressure to Comes apart under pressure)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line STRESS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "qcae.polar_share.STRESS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the STRESS line (Holds together under pressure to Comes apart under pressure)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line STRESS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "anima_animus.polar_share.MIND",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the MIND line (Down to earth, here and now to Lives in ideas and possibilities)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line MIND, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.MIND",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the MIND line (Down to earth, here and now to Lives in ideas and possibilities)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line MIND, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "anima_animus.polar_share.HEART",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the HEART line (Goes by rules and logic to Goes by feeling)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line HEART, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "borderline.polar_share.HEART",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the HEART line (Goes by rules and logic to Goes by feeling)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line HEART, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.HEART",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the HEART line (Goes by rules and logic to Goes by feeling)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line HEART, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.FOCUS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the FOCUS line (Deep in a few things to Spread across many things, easily distracted)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line FOCUS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "raadsr.polar_share.FOCUS",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the FOCUS line (Deep in a few things to Spread across many things, easily distracted)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line FOCUS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "anima_animus.polar_share.CHANGE",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the CHANGE line (Likes life calm and settled to Craves change and intensity)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "borderline.polar_share.CHANGE",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the CHANGE line (Likes life calm and settled to Craves change and intensity)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.CHANGE",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the CHANGE line (Likes life calm and settled to Craves change and intensity)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "raadsr.polar_share.CHANGE",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the CHANGE line (Likes life calm and settled to Craves change and intensity)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "borderline.polar_share.CARE",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the CARE line (Careful, keeps myself safe to Impulsive, acts against myself)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line CARE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "pas.polar_share.CARE",
+   "type": "vector",
+   "unit": "{pull_sum, answered, shown, pull_square_sum, toward_a, toward_b}",
+   "aggregation": "modules/polar score.py on the home module's own answers: its share of the CARE line (Careful, keeps myself safe to Impulsive, acts against myself)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "What this sphere's answers contribute to the line CARE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+  },
+  {
+   "key": "raadsr.polar.senses",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided}",
+   "aggregation": "modules/polar score.py on the home module's own answers: the SENSES line (Little bothers my senses to My senses are easily overwhelmed)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution X4 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "Where the person stands on the line SENSES, Little bothers my senses (-1) to My senses are easily overwhelmed (+1), from the answers this sphere holds. Worked out when the sphere is opened and never stored; read in the readings table and the opened view."
+  },
+  {
+   "key": "soir.polar.sex",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided}",
+   "aggregation": "modules/polar score.py on the home module's own answers: the SEX line (Sex only with commitment to Sex without commitment)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution X4 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "Where the person stands on the line SEX, Sex only with commitment (-1) to Sex without commitment (+1), from the answers this sphere holds. Worked out when the sphere is opened and never stored; read in the readings table and the opened view."
+  },
+  {
+   "key": "anima_animus.polar.draw",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided (false), sum_e, n_eff}",
+   "aggregation": "modules/polar score.py on the home module's own answers: the DRAW line (Drawn by the body to Drawn by meaning and spirit)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution X4 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "Where the person stands on the line DRAW, Drawn by the body (-1) to Drawn by meaning and spirit (+1), from the answers this sphere holds. Worked out when the sphere is opened and never stored; read in the readings table and the opened view."
+  },
+  {
+   "key": "anima_animus.polar.face",
+   "type": "vector",
+   "unit": "{placed, position -1 to +1, answered, shown, coverage 0-1, sd, half_width, confidence 0-1, one_sided (false), sum_e, n_eff}",
+   "aggregation": "modules/polar score.py on the home module's own answers: the FACE line (My feminine or masculine side brings out my best to My feminine or masculine side brings out my worst)",
+   "retest": "none",
+   "status": "proposed",
+   "held": "passage",
+   "source": "docs/design/polar-axes.md (g), resolution X4 of docs/OPEN-ITEMS.md; modules/polar/home.py",
+   "meaning": "Where the person stands on the line FACE, My feminine or masculine side brings out my best (-1) to My feminine or masculine side brings out my worst (+1), from the answers this sphere holds. Worked out when the sphere is opened and never stored; read in the readings table and the opened view."
   }
  ],
  "passages": [
@@ -7466,6 +7972,1236 @@
    "basis": "intake.last_day - intake.first_day + 1",
    "function": "intake.readings.work_out",
    "version": "1"
+  },
+  {
+   "key": "pas.polar_share.PEOPLE",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasq",
+     "items": "10,30,31,37,52,58"
+    },
+    {
+     "answers": "pasqb",
+     "items": "E8,A12,E14,E19,I19,I26,A30,E31,I31,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the PEOPLE line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "PEOPLE",
+    "as": "share"
+   }
+  },
+  {
+   "key": "raadsr.polar_share.PEOPLE",
+   "home": "raadsr",
+   "made_from": [
+    {
+     "answers": "RAADS-R",
+     "items": "11,14,26,31,61,69,72,77"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the PEOPLE line",
+   "function": "raadsr.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "PEOPLE",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.EASE",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasq",
+     "items": "6,7,13,14,20,27,41,42,49,55,56,62"
+    },
+    {
+     "answers": "pasqb",
+     "items": "U5,U6,U30,U35,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the EASE line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "EASE",
+    "as": "share"
+   }
+  },
+  {
+   "key": "raadsr.polar_share.EASE",
+   "home": "raadsr",
+   "made_from": [
+    {
+     "answers": "RAADS-R",
+     "items": "5,21,23,47,55,58,64"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the EASE line",
+   "function": "raadsr.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "EASE",
+    "as": "share"
+   }
+  },
+  {
+   "key": "anima_animus.polar_share.OPEN",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "type_modes",
+     "items": "aa_type_EF_3,aa_type_IF_2"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the OPEN line",
+   "function": "anima_animus.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "OPEN",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.OPEN",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasq",
+     "items": "17,44"
+    },
+    {
+     "answers": "pasqb",
+     "items": "F21,F22,F28,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the OPEN line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "OPEN",
+    "as": "share"
+   }
+  },
+  {
+   "key": "raadsr.polar_share.OPEN",
+   "home": "raadsr",
+   "made_from": [
+    {
+     "answers": "RAADS-R",
+     "items": "43"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the OPEN line",
+   "function": "raadsr.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "OPEN",
+    "as": "share"
+   }
+  },
+  {
+   "key": "anima_animus.polar_share.READ",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "type_modes",
+     "items": "aa_type_EF_1"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the READ line",
+   "function": "anima_animus.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "READ",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.READ",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasqc",
+     "items": "pasqc.6,pasqc.8"
+    },
+    {
+     "answers": "pasq",
+     "items": "34"
+    },
+    {
+     "answers": "pasqb",
+     "items": "R3,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the READ line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "READ",
+    "as": "share"
+   }
+  },
+  {
+   "key": "qcae.polar_share.READ",
+   "home": "qcae",
+   "made_from": [
+    {
+     "answers": "QCAE",
+     "items": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,27"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the READ line",
+   "function": "qcae.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "READ",
+    "as": "share"
+   }
+  },
+  {
+   "key": "raadsr.polar_share.READ",
+   "home": "raadsr",
+   "made_from": [
+    {
+     "answers": "RAADS-R",
+     "items": "3,6,7,15,18,25,27,28,35,39,44,45,60,66,68,76"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the READ line",
+   "function": "raadsr.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "READ",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.FEEL",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasqb",
+     "items": "F3,A6,R9,F9,R10,R15,F15,F16,U18,A24,E32,F33,R34,U36,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the FEEL line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "FEEL",
+    "as": "share"
+   }
+  },
+  {
+   "key": "qcae.polar_share.FEEL",
+   "home": "qcae",
+   "made_from": [
+    {
+     "answers": "QCAE",
+     "items": "20,21,22,23,24,25,26,28,29,30,31"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the FEEL line",
+   "function": "qcae.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "FEEL",
+    "as": "share"
+   }
+  },
+  {
+   "key": "raadsr.polar_share.FEEL",
+   "home": "raadsr",
+   "made_from": [
+    {
+     "answers": "RAADS-R",
+     "items": "1,37,38,48,53"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the FEEL line",
+   "function": "raadsr.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "FEEL",
+    "as": "share"
+   }
+  },
+  {
+   "key": "borderline.polar_share.BONDS",
+   "home": "borderline",
+   "made_from": [
+    {
+     "answers": "borderline_pas",
+     "items": "dcs.1a,dcs.1b,dcs.2a,dcs.2b,bollas.1,bollas.2,bollas.4,bollas.7,bollas.8,bollas.16,bollas.18"
+    },
+    {
+     "answers": "paibor",
+     "items": "3,6,8,9,12,15,16,20"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the BONDS line",
+   "function": "borderline.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "BONDS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.BONDS",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasq",
+     "items": "38"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the BONDS line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "BONDS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "anima_animus.polar.mf",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "AACS",
+     "items": "2,3,4,5,6"
+    },
+    {
+     "answers": "anima_animus",
+     "items": "presentation,tmf_1,tmf_3,tmf_4,tmf_5,tmf_6"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to the MF line's questions",
+   "function": "anima_animus.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "MF",
+    "as": "line"
+   }
+  },
+  {
+   "key": "anima_animus.polar_share.FITS",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "type_modes",
+     "items": "aa_type_EF_2"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the FITS line",
+   "function": "anima_animus.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "FITS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "borderline.polar_share.FITS",
+   "home": "borderline",
+   "made_from": [
+    {
+     "answers": "borderline_pas",
+     "items": "bollas.12"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the FITS line",
+   "function": "borderline.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "FITS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.FITS",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasqc",
+     "items": "pasqc.9,pasqc.10,pasqc.11,pasqc.12"
+    },
+    {
+     "answers": "pasq",
+     "items": "21,35,48,69"
+    },
+    {
+     "answers": "pasqb",
+     "items": "U12,U17,A35,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the FITS line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "FITS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "raadsr.polar_share.FITS",
+   "home": "raadsr",
+   "made_from": [
+    {
+     "answers": "RAADS-R",
+     "items": "20,22,54"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the FITS line",
+   "function": "raadsr.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "FITS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "raadsr.polar.manner",
+   "home": "raadsr",
+   "made_from": [
+    {
+     "answers": "RAADS-R",
+     "items": "2,4,12,16,17,33,49,51,62,65,79,80"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to the MANNER line's questions",
+   "function": "raadsr.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "MANNER",
+    "as": "line"
+   }
+  },
+  {
+   "key": "borderline.polar_share.SELF",
+   "home": "borderline",
+   "made_from": [
+    {
+     "answers": "borderline_pas",
+     "items": "dcs.3a,dcs.3b,dcs.7a,dcs.7b,bollas.9"
+    },
+    {
+     "answers": "paibor",
+     "items": "2,5,11"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the SELF line",
+   "function": "borderline.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "SELF",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.SELF",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasqb",
+     "items": "E20,F27,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the SELF line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "SELF",
+    "as": "share"
+   }
+  },
+  {
+   "key": "borderline.polar_share.MOOD",
+   "home": "borderline",
+   "made_from": [
+    {
+     "answers": "borderline_pas",
+     "items": "dcs.6a,dcs.6b,dcs.8a,dcs.8b,bollas.10"
+    },
+    {
+     "answers": "paibor",
+     "items": "1,4,7,10,18"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the MOOD line",
+   "function": "borderline.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "MOOD",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.MOOD",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasq",
+     "items": "47,68"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the MOOD line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "MOOD",
+    "as": "share"
+   }
+  },
+  {
+   "key": "borderline.polar_share.STRESS",
+   "home": "borderline",
+   "made_from": [
+    {
+     "answers": "borderline_pas",
+     "items": "dcs.9a,dcs.9b,icd11bp.3,icd11bp.4"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the STRESS line",
+   "function": "borderline.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "STRESS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.STRESS",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasqc",
+     "items": "pasqc.13,pasqc.14,pasqc.15"
+    },
+    {
+     "answers": "pasqb",
+     "items": "I14,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the STRESS line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "STRESS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "qcae.polar_share.STRESS",
+   "home": "qcae",
+   "made_from": [
+    {
+     "answers": "QCAE:ptarousal_responses",
+     "items": "1,2,3,4,5,6"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the STRESS line",
+   "function": "qcae.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "STRESS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "anima_animus.polar_share.MIND",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "type_modes",
+     "items": "aa_type_ES_1,aa_type_ES_2,aa_type_ES_3,aa_type_IS_1,aa_type_IS_2,aa_type_IS_3,aa_type_EN_1,aa_type_EN_3,aa_type_IN_1,aa_type_IN_2,aa_type_IN_3,aa_type_IT_1,aa_type_IT_2,aa_type_IT_3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the MIND line",
+   "function": "anima_animus.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "MIND",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.MIND",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasqc",
+     "items": "pasqc.5"
+    },
+    {
+     "answers": "pasq",
+     "items": "2,9,16,45,51,65,66"
+    },
+    {
+     "answers": "pasqb",
+     "items": "R16,I25,R27,R28,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the MIND line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "MIND",
+    "as": "share"
+   }
+  },
+  {
+   "key": "anima_animus.polar_share.HEART",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "type_modes",
+     "items": "aa_type_ET_1,aa_type_ET_2,aa_type_ET_3,aa_type_IF_1,aa_type_IF_3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the HEART line",
+   "function": "anima_animus.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "HEART",
+    "as": "share"
+   }
+  },
+  {
+   "key": "borderline.polar_share.HEART",
+   "home": "borderline",
+   "made_from": [
+    {
+     "answers": "borderline_pas",
+     "items": "bollas.11"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the HEART line",
+   "function": "borderline.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "HEART",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.HEART",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasqc",
+     "items": "pasqc.7"
+    },
+    {
+     "answers": "pasq",
+     "items": "18,19,33,39,40,46,53,54"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the HEART line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "HEART",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.FOCUS",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasqc",
+     "items": "pasqc.1,pasqc.2,pasqc.3,pasqc.4"
+    },
+    {
+     "answers": "pasq",
+     "items": "24,61,67"
+    },
+    {
+     "answers": "pasqb",
+     "items": "E2,E13,I20,R22,E26,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the FOCUS line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "FOCUS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "raadsr.polar_share.FOCUS",
+   "home": "raadsr",
+   "made_from": [
+    {
+     "answers": "RAADS-R",
+     "items": "8,9,13,24,32,40,41,50,56,78"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the FOCUS line",
+   "function": "raadsr.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "FOCUS",
+    "as": "share"
+   }
+  },
+  {
+   "key": "anima_animus.polar_share.CHANGE",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "type_modes",
+     "items": "aa_type_EN_2"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the CHANGE line",
+   "function": "anima_animus.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "CHANGE",
+    "as": "share"
+   }
+  },
+  {
+   "key": "borderline.polar_share.CHANGE",
+   "home": "borderline",
+   "made_from": [
+    {
+     "answers": "borderline_pas",
+     "items": "bollas.3,bollas.13,bollas.14,bollas.15"
+    },
+    {
+     "answers": "paibor",
+     "items": "19"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the CHANGE line",
+   "function": "borderline.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "CHANGE",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.CHANGE",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasq",
+     "items": "32"
+    },
+    {
+     "answers": "pasqb",
+     "items": "F4,primd1,primd2,primd3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the CHANGE line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "CHANGE",
+    "as": "share"
+   }
+  },
+  {
+   "key": "raadsr.polar_share.CHANGE",
+   "home": "raadsr",
+   "made_from": [
+    {
+     "answers": "RAADS-R",
+     "items": "30,63,75"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the CHANGE line",
+   "function": "raadsr.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "CHANGE",
+    "as": "share"
+   }
+  },
+  {
+   "key": "borderline.polar_share.CARE",
+   "home": "borderline",
+   "made_from": [
+    {
+     "answers": "borderline_pas",
+     "items": "dcs.4a,dcs.4b,dcs.5a,dcs.5b,icd11bp.1,icd11bp.2"
+    },
+    {
+     "answers": "paibor",
+     "items": "13,17,21,22,23,24"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the CARE line",
+   "function": "borderline.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "CARE",
+    "as": "share"
+   }
+  },
+  {
+   "key": "pas.polar_share.CARE",
+   "home": "pas",
+   "made_from": [
+    {
+     "answers": "pasq",
+     "items": "5,59"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to this sphere's questions on the CARE line",
+   "function": "pas.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "CARE",
+    "as": "share"
+   }
+  },
+  {
+   "key": "raadsr.polar.senses",
+   "home": "raadsr",
+   "made_from": [
+    {
+     "answers": "RAADS-R",
+     "items": "10,19,29,36,42,57,59,67,73,74"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to the SENSES line's questions",
+   "function": "raadsr.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "SENSES",
+    "as": "line"
+   }
+  },
+  {
+   "key": "soir.polar.sex",
+   "home": "soir",
+   "made_from": [
+    {
+     "answers": "SOI-R",
+     "items": "1,2,3,4,5,6,7,8,9"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to the SEX line's questions",
+   "function": "soir.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "SEX",
+    "as": "line"
+   }
+  },
+  {
+   "key": "anima_animus.polar.draw",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "anima_animus",
+     "items": "aa_anima_s1_1,aa_anima_s1_2,aa_anima_s1_3,aa_anima_s2_1,aa_anima_s2_2,aa_anima_s2_3,aa_anima_s3_1,aa_anima_s3_2,aa_anima_s3_3,aa_anima_s4_1,aa_anima_s4_2,aa_anima_s4_3,aa_animus_s1_1,aa_animus_s1_2,aa_animus_s1_3,aa_animus_s2_1,aa_animus_s2_2,aa_animus_s2_3,aa_animus_s3_1,aa_animus_s3_2,aa_animus_s3_3,aa_animus_s4_1,aa_animus_s4_2,aa_animus_s4_3"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to the DRAW line's questions",
+   "function": "anima_animus.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "DRAW",
+    "as": "line"
+   }
+  },
+  {
+   "key": "anima_animus.polar.face",
+   "home": "anima_animus",
+   "made_from": [
+    {
+     "answers": "anima_animus",
+     "items": "aa_anima_face_pos_1,aa_anima_face_pos_2,aa_anima_face_neg_1,aa_anima_face_neg_2,aa_animus_face_pos_1,aa_animus_face_pos_2,aa_animus_face_neg_1"
+    },
+    {
+     "from": "modules/polar/data/key.json",
+     "reads": "each question's line and pull"
+    },
+    {
+     "from": "modules/polar/data/rule.json",
+     "reads": "how each answer scores, -1 to +1"
+    }
+   ],
+   "basis": "the polar rule and key (modules/polar) applied to the FACE line's questions",
+   "function": "anima_animus.readings.work_out",
+   "version": "1",
+   "polar": {
+    "line": "FACE",
+    "as": "line"
+   }
   }
  ],
  "families": [

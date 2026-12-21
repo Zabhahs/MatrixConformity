@@ -8,6 +8,8 @@ import math
 import re
 from datetime import date
 
+from descent.passage import polar_keys
+
 from .expr import clamp
 from .norm import normalise
 
@@ -52,8 +54,10 @@ class Daat:
         return (b or {}).get("observation") or {}
 
     def has_data(self, m):
-        v = self.values(m)
-        return any(x is not None for x in v.values())
+        """Whether the sphere holds a reading to show. The polar lines and shares (group 7) are not counted: a take with any
+        answer has them, and a sphere whose answers made no other reading (its items not all answered) has none to show."""
+        polar = polar_keys()
+        return any(x is not None for k, x in self.values(m).items() if k not in polar)
 
     def takes(self, m):
         """[(observation, values)] oldest first, the latest last."""

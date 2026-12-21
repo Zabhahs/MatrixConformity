@@ -2,6 +2,8 @@
 section 3.1). They leave by the first channel of the station's route; the station and the route are data
 (modules/structure/tree.json `ruling`), and the registry's passages rows record them. The scorer
 (`qcae.scoring.score`) calls the same functions for the values it still stores."""
+from polar import home as polar_home
+
 from . import scoring, signals
 
 HOME = "qcae"
@@ -31,6 +33,10 @@ READINGS = {
                                       "qcae.perspective_taking_stability"),
 }
 
+# The polar readings (X4, T1): the one-sphere lines whose namespace is this module's and its share of each line of several
+# spheres. The rule and the key are modules/polar's; the questions each module owns are read from the item list.
+READINGS.update(polar_home.readings_map(HOME))
+
 
 def _answers(rows, valid, name):
     try:
@@ -40,6 +46,14 @@ def _answers(rows, valid, name):
 
 
 def work_out(essence, as_of=None):
+    """{key: value} of every QCAE reading its essence allows, and the polar readings of its answers (X4, T1)."""
+    out = _scored(essence)
+    if essence.take:
+        out.update(polar_home.readings(HOME, essence.answers, pointed=essence.pointed))
+    return out
+
+
+def _scored(essence):
     """{key: value} of every QCAE reading its essence allows; a subscale whose items are not all answered is
     left out, as the scorer leaves it out. The contagion-vs-perspective reading is made from the subscales the
     take holds (a take stored with its readings), else from those worked out here."""

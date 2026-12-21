@@ -159,9 +159,51 @@ class AppCase(unittest.TestCase):
     def check(self, module, essence, stored, as_of=None):
         got = passage.work_out(module, essence, as_of)
         want = {k: v for k, v in stored.items() if HELD.get(k) == "passage" and v is not None and k not in NOT_MADE}
-        got = {k: v for k, v in got.items() if HELD.get(k) == "passage"}
+        # the polar lines and shares (group 7) are readings no scorer stores: they are held to modules/polar's score.py instead
+        # (polar_proof), not to a stored value
+        got = {k: v for k, v in got.items() if HELD.get(k) == "passage" and k not in passage.polar_keys()}
         self.assertEqual(got, want, module)
         return got
+
+    def polar_proof(self, subject, as_of=None):
+        """The polar readings of one person's opened profile against modules/polar score.py on the answers the home modules hold:
+        each module's current take (PAS: every take and supplement set its replay reads). Each one-sphere line must equal score.py's
+        record for the line; the shares of each line, added as the gather's pooling step will add them (polar.home.pooled), must give
+        its position and number answered. -> {"lines": n, "pooled": n} checked."""
+        from polar import home, score as S
+        snap = self.app.store.snapshot(subject, as_of, strict=False)
+        view = passage.open_snapshot(snap, as_of)
+        vals = {k: v for b in view["modules"].values() for k, v in (b.get("values") or {}).items()}
+        m = home.load()
+        rows = []
+        for mod, b in snap["modules"].items():
+            takes = list(b.get("history") or []) + [{"observation": b.get("observation"), "values": b.get("values") or {},
+                                                      "answers": b.get("answers") or {}, "extra": b.get("extra") or {}}]
+            use = takes + list(b.get("answer_sets") or []) if mod == "pas" else takes[-1:]
+            if not any(passage.take_answers(mod, takes[-1], snap).values()):
+                continue  # a block that holds key observations only (the PAS supplements given alone) has no vessel, so no share
+            for t in use:
+                o = t.get("observation") or {}
+                if not o.get("observation_id") or o.get("rater") == "observer":
+                    continue
+                for inst, rr in passage.take_answers(mod, t, snap).items():
+                    for code, v in rr.items():
+                        k = m.to_polar.get((inst, str(code)))
+                        if k and v is not None:
+                            rows.append({"exam": k[0], "item": k[1], "answer": v, "answered_at": o.get("observed_at") or "0"})
+        want = S.score(sorted(rows, key=lambda r: r["answered_at"]), m.data, behind=False)["lines"]
+        done = {"lines": 0, "pooled": 0}
+        for r in home.keys():
+            if r["kind"] == "line" and r["key"] in vals:
+                self.assertEqual(vals[r["key"]], {f: want[r["line"]][f] for f in home.LINE_FIELDS if f in want[r["line"]]}, r["key"])
+                done["lines"] += 1
+        for lid in {r["line"] for r in home.keys() if r["kind"] == "share"}:
+            have = [r for r in home.keys() if r["line"] == lid and r["kind"] == "share" and r["key"] in vals]
+            if have:
+                got = home.pooled([vals[r["key"]] for r in have], lid)
+                self.assertEqual((got["position"], got["answered"]), (want[lid]["position"], want[lid]["answered"]), lid)
+                done["pooled"] += 1
+        return done
 
     def check_battery(self, answer, skip=None, exams=ALL):
         ex = self.run_battery(answer, exams=exams, skip=skip)
@@ -200,6 +242,8 @@ class AppCase(unittest.TestCase):
                 stored = self.scorer_values(module)
             got = self.check(module, ess, stored, ex["profile_loose"]["as_of"])
             checked.append((module, len(got)))
+        subject = self.app.authenticate({"Authorization": "Bearer " + self.token})["subject_uid"]
+        self.polar = self.polar_proof(subject)  # group 7: the polar lines and shares of the same people, against score.py
         return dict(checked)
 
     def scorer_values(self, module):
@@ -243,6 +287,8 @@ class Battery(AppCase):
         for m in ("qcae", "raadsr", "soir", "aacs", "pas", "anima_animus", "borderline", "consistency", "jyotish",
                   "babylonian"):
             self.assertGreater(checked.get(m, 0), 0, m)
+        # group 7: the six one-sphere lines and the 15 lines the shares make, all equal to score.py on the same answers
+        self.assertEqual(self.polar, {"lines": 6, "pooled": 15})
 
     def test_pas_replayed_across_sessions(self):
         """A PASQ session, a Wechsler session, then the supplements alone (stored as an answer set and key
@@ -642,7 +688,8 @@ class EssenceIsEnough(SequenceCase):
         self.assertEqual(doc["as_of"], at[:10])
         opened = as_of_view(dict(ex["profile_loose"], as_of=at[:10]), at[:10])["blocks"]
         for m in doc["modules"]:
-            self.assertEqual(doc["modules"][m]["values"], opened[m]["values"], m)
+            self.assertEqual(doc["modules"][m]["values"], {k: v for k, v in opened[m]["values"].items() if k not in passage.polar_keys()}, m)
+            self.assertFalse(set(doc["modules"][m]["values"]) & passage.polar_keys(), m)  # the scorer is not handed the polar readings
         # a later finish: the chart's running periods are those of the finish date
         self.clock[0] = "2029-03-01T10:00:00Z"
         seen.clear()
@@ -763,7 +810,7 @@ class EssenceIsEnough(SequenceCase):
                 self.session(["borderline_pas"], day=8)
         self.assertEqual(len(priors), 2)
         prior = priors[0]
-        shown = opened(snap)["pas"][-1]  # the profile as shown after the PASQB-only session
+        shown = {k: v for k, v in opened(snap)["pas"][-1].items() if k not in passage.polar_keys()}  # the profile as shown after the PASQB-only session (the polar shares are not PAS scoring and are not handed to the scorer, group 7)
         self.assertEqual({k: v for k, v in prior["values"].items() if k in shown}, shown)
         self.assertEqual({k: v for k, v in prior["values"].items() if k in stored["values"]}, stored["values"])
         self.assertLessEqual({k for k in prior["values"] if k not in shown and HELD.get(k) != "removed"}, set(stored["values"]))
@@ -1003,7 +1050,7 @@ class BirthPointerAndExport(AppCase):
             got = seen[-1]["modules"][m]["values"]
             made = {k: v for k, v in self.scorer_docs[m].items() if HELD.get(k) == "passage"}
             self.assertTrue(made, m)
-            self.assertEqual(got, made, m)
+            self.assertEqual(got, made, m)  # the scorer is handed what it was handed before group 7: the polar keys are left out (pipeline.without_polar)
         self.assertEqual(seen[-1]["modules"]["qcae"]["values"]["qcae.contagion_vs_perspective"],
                          self.scorer_docs["qcae"]["qcae.contagion_vs_perspective"])
 
@@ -1177,7 +1224,7 @@ class BirthPointerAndExport(AppCase):
         self.assertEqual({k: HELD.get(k) for k in stored["modules"]["anima_animus"]["values"]},
                          {k: "stored" for k in stored["modules"]["anima_animus"]["values"]})  # no reading stored
         full = passage.open_snapshot(dict(stored, as_of=at[:10]), at[:10])  # every sphere opened, Anima / Animus among them
-        self.assertEqual(full["modules"]["anima_animus"]["values"],
+        self.assertEqual({k: v for k, v in full["modules"]["anima_animus"]["values"].items() if k not in passage.polar_keys()},
                          {k: v for k, v in self.scorer_docs["anima_animus"].items() if HELD.get(k) in ("stored", "passage")})
         again = real(ans, full, at, earlier)
         self.assertEqual(again["values"], out["values"])

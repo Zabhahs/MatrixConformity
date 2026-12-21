@@ -195,6 +195,7 @@ Decided: at the Yesod gather, at every descent, never stored. Each sphere works 
 Your words: "these axes need to be polar scales" (18); "we should maintain the original essence except where it necessitates contact with other data for transformations upon the descent" (19); "Especially at yesod, where many intakes arrive. This is essentially hidden layers no?" (14); "3) ensure compliance with that style of kabbalah and sefirot" (20).
 What changes: the gather gains POOL; the tree file records the positions at Yesod; the polar design and data files say Yesod.
 Undo: say "no pooling".
+Status: shares built (group 7, 2026-12-20); POOL to apply (group 8). Each of the five spheres that ask polar questions (PAS, QCAE, RAADS-R, Borderline, Anima / Animus) now works out its own share of each of the 15 lines, 40 shares of six numbers in all, named `<module>.polar_share.<LINE>` (for example `pas.polar_share.READ`). They are readings of their sphere, not stored, and nothing adds them up yet. The POOL step, the namespace `polar` at Yesod and the pooled row in the registry are group 8. Undo of what is built: say "no shares" and the 40 keys come out of the registry and the readings files.
 
 **T3. How are sums of answers worked out?**
 Decided: one function per reading, kept in its home module, run each time that sphere is opened, never stored.
@@ -511,6 +512,7 @@ Decided: each in its home module, on that sphere's path out, not stored (as the 
 Your words: "those values need to go with the correct module to comply with the sefira" (16).
 What changes: the polar design and spec name each line's home.
 Undo: name another place.
+Status: applied (group 7, 2026-12-20). The six lines are readings of their home, named `anima_animus.polar.mf`, `anima_animus.polar.draw`, `anima_animus.polar.face`, `soir.polar.sex`, `raadsr.polar.senses` and `raadsr.polar.manner`, worked out when the sphere is opened and stored by no take. Five of MF's eleven questions are AACS answers, so the Anima / Animus essence also holds the latest AACS take's answers.
 
 **P-07 to P-15. Are nine scoring choices made by delegation confirmed?**
 Decided: disagreeing pulls toward the other pole (with a one-sided flag); both inner figures count on DRAW and FACE; the "where I would like to be" items show as a faint "ideal" ghost; each answer counts once; each question counts on one line; a line is placed at half its items (at least 3); RAADS-R time answers use the published spacing; every line's zero is the middle of its answer range; no "made myself over" line.

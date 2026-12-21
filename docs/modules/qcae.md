@@ -152,3 +152,5 @@ what the opening can make (`Pipeline.essence_only` in server/examrunner/pipeline
 - **Counted once in fidelity:** the clarity cross-check `qcae.cognitive` / `raadsr.social_relatedness`
   is skipped in `K_m` when the consistency module compared the group
   `qcae_cognitive-raadsr_social_relatedness` (`docs/visualizer/clarity-and-scene.md` §2.4).
+
+Added on 2026-12-20 (group 7 of the essence change, docs/design/essence.md; resolutions X4 and T1 of docs/OPEN-ITEMS.md, decided by delegation): QCAE works out its share of three polar lines: `qcae.polar_share.READ`, `qcae.polar_share.FEEL` (from the 31 answers) and `qcae.polar_share.STRESS` (from the six perspective-under-arousal answers), each six numbers. Nothing of this is stored by any take: it is worked out when the vessel is opened, by `modules/polar/home.py` (a library over `modules/polar/score.py`), held `passage` in the registry, and leaves on this sphere's first channel with its other readings. A person's screen shows none of it. A take with no answers of the sphere has none, and an old take (stored before its answers) none. See docs/modules/polar.md and docs/design/polar-axes.md section (g).

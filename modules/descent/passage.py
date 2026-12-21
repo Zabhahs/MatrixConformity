@@ -22,6 +22,8 @@ What a home module's readings.py may declare besides HOME, VERSION, READINGS and
     SIDE_BLOCK_ANSWERS  {side-block field: instrument}: answers a take keeps in its side block today; they are
                         read into the Essence's answers (section 6: RAADS-R's `extra.items`, the QCAE, SOI-R and
                         AACS rows the store's export joins back into the side block)
+    SIBLING_ANSWERS     the modules of the same sphere whose latest take's answers the Essence also holds (Anima / Animus: the
+                        AACS answers its polar line MF is made of); the take's own answers win where both hold an instrument
     SECOND_COPIES       the side-block fields that are a second copy of answers the take's answer rows (or the
                         observation it carried them over from) hold: the exam runner leaves each out of a new take
                         when the opening gets the same answers without it (X21, statement 28; with an optional
@@ -121,6 +123,11 @@ class Essence:
     extra: dict = field(default_factory=dict)
     history: list = field(default_factory=list)
 
+    # Not a field (section 3.1 fixes the seven): beside the answers, {instrument: {item}} of those the take holds only by pointer,
+    # set by essence_of. An answer held by pointer is another sphere's answer, counted where it was given: the polar shares skip it,
+    # as score.py skips a row filled `via` another item.
+    pointed = None
+
 
 # ---- where each module's readings are -----------------------------------------------------------
 _REGISTRY = None
@@ -148,6 +155,13 @@ def readings_module(module):
         if row.get("home") == module and row.get("function"):
             return importlib.import_module(row["function"].rsplit(".", 1)[0])
     return None
+
+
+def polar_keys():
+    """The keys of the polar readings (group 7: the 6 one-sphere lines and the 40 shares), found by the registry's passages rows
+    that carry a `polar` field. They are worked out for any take that holds an answer of the sphere, even a partial one, so a
+    reader that asks whether a sphere has a reading to show (Da'at's coverage) does not count them."""
+    return {r["key"] for r in registry_passages()["passages"] if r.get("polar")}
 
 
 def removed_keys(module):
@@ -226,11 +240,13 @@ def _declared(module, name, default=None):
     return getattr(rm, name, default) if rm is not None else default
 
 
-def take_answers(module, take, view=None, _seen=None):
+def take_answers(module, take, view=None, _seen=None, pointed=None):
     """{instrument: {item: answer}} of one take: answer rows it carries, answers its side block keeps (a take
     stored before answer rows; the module's SIDE_BLOCK_ANSWERS), every pointer resolved through the view, and each
-    group it carried over read from the observation it names (CARRIED_OVER)."""
-    answers = _own_answers(module, take, view)
+    group it carried over read from the observation it names (CARRIED_OVER). pointed: a dict the call fills with
+    {instrument: {item}} of the answers the take holds only by pointer (those it carried over, as the source held them)."""
+    pointed = {} if pointed is None else pointed
+    answers = _own_answers(module, take, view, pointed)
     obs = take.get("observation") or {}
     seen = set(_seen or ()) | {obs.get("observation_id")}
     for c in obs.get(CARRIED_OVER) or []:
@@ -240,10 +256,13 @@ def take_answers(module, take, view=None, _seen=None):
         _, s = _find(view, src)
         if s is None:
             continue
-        rows = take_answers(module, s, view, seen).get(inst) or {}
+        sub = {}
+        rows = take_answers(module, s, view, seen, sub).get(inst) or {}
         mine = {k: v for k, v in (answers.get(inst) or {}).items() if not str(k).startswith(pre)}
         mine.update({k: v for k, v in rows.items() if str(k).startswith(pre)})
         answers[inst] = mine
+        pointed[inst] = {k for k in pointed.get(inst, ()) if not str(k).startswith(pre)} | \
+            {k for k in sub.get(inst, ()) if str(k).startswith(pre)}
     if obs.get(FACTS_FROM) and view is not None:  # the "About you" facts the take's readings were made with (T8)
         for k, oid in (obs[FACTS_FROM] or {}).items():
             v = resolve_pointer(view, {"observation_id": oid, "item": k})
@@ -256,7 +275,7 @@ def take_answers(module, take, view=None, _seen=None):
     return answers
 
 
-def _own_answers(module, take, view=None):
+def _own_answers(module, take, view=None, pointed=None):
     answers = {}
     extra = take.get("extra") or {}
     for f, inst in (_declared(module, "SIDE_BLOCK_ANSWERS") or {}).items():
@@ -270,6 +289,8 @@ def _own_answers(module, take, view=None):
         for k, v in list(rows.items()):
             if isinstance(v, dict) and POINTER in v:
                 rows[k] = resolve_pointer(view, v[POINTER])
+                if pointed is not None:
+                    pointed.setdefault(inst, set()).add(k)
     return answers
 
 
@@ -295,14 +316,45 @@ def _answer_sets(module, take, block, as_of):
     return out
 
 
-def essence_of(module, take, block=None, as_of=None, values=None, view=None, history=None):
+def essence_of(module, take, block=None, as_of=None, values=None, view=None, history=None, sibling_until=None):
     """The Essence of one take (section 3.1). values: the take's values as the opening reads them (stored keys,
-    read forward when the take is older than its keys); default the take's own."""
+    read forward when the take is older than its keys); default the take's own. sibling_until: the date the answers of a
+    sibling module (SIBLING_ANSWERS) are read up to; default as_of (an earlier take is given its own date)."""
     block = block or {}
     vals = dict(take.get("values") or {}) if values is None else dict(values)
-    return Essence(module=module, take=copy.deepcopy(take.get("observation") or {}),
-                   answers=take_answers(module, take, view), answer_sets=_answer_sets(module, take, block, as_of),
-                   values=vals, extra=copy.deepcopy(take.get("extra") or {}), history=list(history or []))
+    pointed = {}
+    answers = take_answers(module, take, view, None, pointed)
+    for sib in _declared(module, "SIBLING_ANSWERS") or ():
+        sp = {}
+        for inst, rows in _sibling_answers(sib, view, sibling_until or as_of, sp).items():
+            if inst not in answers:
+                answers[inst] = rows
+                if sp.get(inst):
+                    pointed[inst] = set(sp[inst])
+    ess = Essence(module=module, take=copy.deepcopy(take.get("observation") or {}),
+                  answers=answers, answer_sets=_answer_sets(module, take, block, as_of),
+                  values=vals, extra=copy.deepcopy(take.get("extra") or {}), history=list(history or []))
+    ess.pointed = pointed
+    return ess
+
+
+def _sibling_answers(sibling, view, as_of=None, pointed=None):
+    """The answers of the latest take of another module of the same sphere on or before as_of (the view's date), as its
+    own opening reads them: what a module that declares SIBLING_ANSWERS (Anima / Animus, whose polar line MF has questions
+    of the AACS) adds to its essence. {} when the view holds no take of the module. No reading is made from them here."""
+    from .asof import to_date
+    b = ((view or {}).get("blocks") or (view or {}).get("modules") or {}).get(sibling)
+    if not isinstance(b, dict):
+        return {}
+    takes = list(b.get("history") or []) + [{"observation": b.get("observation"), "values": b.get("values") or {},
+                                              "answers": b.get("answers") or {}, "extra": b.get("extra") or {}}]
+    want = to_date(as_of) if as_of is not None else None
+    kept = [t for t in takes if (t.get("observation") or {}).get("role", "take") == "take"
+            and (t.get("observation") or {}).get("observed_at")
+            and (want is None or to_date(t["observation"]["observed_at"]) <= want)]
+    if not kept:
+        return {}
+    return take_answers(sibling, kept[-1], view, None, pointed)
 
 
 def work_out(module, essence, as_of=None, earlier=False, keep_none=False):
@@ -384,7 +436,8 @@ def open_take(module, take, block=None, as_of=None, *, view=None, earlier=None, 
     history = []
     if _declared(module, "EARLIER_TAKES"):
         history = [essence_of(module, t, block, as_of, view=view) for t in earlier or []]
-    ess = essence_of(module, take, block, as_of, vals, view, history)
+    ess = essence_of(module, take, block, as_of, vals, view, history,
+                     None if current else (obs.get("observed_at") or None))
     keep_none = obs.get(VERSION_FIELD) is not None
     filled = False
     for k, v in work_out(module, ess, as_of, earlier=not current, keep_none=keep_none).items():
@@ -720,5 +773,5 @@ def readings_block(gather, snapshot=None):
     return out
 
 
-__all__ = ["Essence", "readings_block", "open_take", "open_snapshot", "reaching", "resolve_pointer", "essence_of", "work_out", "take_answers",
+__all__ = ["Essence", "polar_keys", "readings_block", "open_take", "open_snapshot", "reaching", "resolve_pointer", "essence_of", "work_out", "take_answers",
            "readings_module", "stored_part", "dated_readings", "disagreements", "as_scored", "shown_block", "session_exact", "worked_out_key", "key_observation_kept", "removed_key", "drop_side_copies", "DROP_REMOVED", "VERSION_FIELD"]

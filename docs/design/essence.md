@@ -306,6 +306,10 @@ positions, each with its band, flag, coverage and confidence, are worked out; th
 are worked out too. Nothing is stored. Under option A, 15 positions per person would be stored and the
 6 one-sphere lines worked out.
 
+And since group 7 (2026-12-20): the 6 one-sphere lines and the 40 shares are registry keys, held "passage" (X4 and T1), so the 46 are
+counted in the registry: 230 passage keys and 407 axes. The 15 pooled positions are not built yet (group 8), and are not registry keys
+until then. The count of 184 in the tables below is of the keys before group 7.
+
 | Polar values | Stored | Worked out at each descent |
 | --- | ---: | ---: |
 | Option B (the council's verdict: complies under a named arrangement, for the owner) | 0 | 40 shares, 15 positions, 6 one-sphere lines |
@@ -624,7 +628,7 @@ as well: they are worked out from the journal's entries, and Da'at's clarity map
 row read 13 and 1, and the totals 172 and 56. Since X13 (2026-12-13) `babylonian.omens` is held stored, not worked
 out: Hod's row reads 14 and the total 173. Since T8 (2026-12-19) Netzach's row reads 15 (the seven norm keys are worked
 out on Tzadi) and the total 180. Since X21 (2026-12-20) Yesod's row reads 39 (the four Anima / Animus routing answers are
-made again from the answer rows) and the total 184. The two read-at columns were counted by the audit before X21 and are
+made again from the answer rows) and the total 184. (Since group 7, 2026-12-20, the 46 polar readings are added to the passage keys, 230 in all; the table below counts the keys as before.) The two read-at columns were counted by the audit before X21 and are
 not counted again: the clarity map reads the four routing answers, so Da'at's column is higher by the keys it reads.
 | Polar values under option B (not registry keys, C9) | Passage | Worked out at each descent |
 | --- | --- | ---: |
@@ -793,7 +797,7 @@ Each entry in `axes[]` gains `held`:
 
 - `"stored"`: essence, made where spheres meet, bookkeeping, or doubtful (118 keys; 103 since T11; 104 since X13; 97
   since T8; 93 since X21);
-- `"passage"`: worked out at the passage (172 keys; 174 since T11; 173 since X13; 180 since T8; 184 since X21);
+- `"passage"`: worked out at the passage (172 keys; 174 since T11; 173 since X13; 180 since T8; 184 since X21; 230 since group 7, with the 46 polar readings);
 - `"removed"`: nothing reads it (71 keys; 84 since T11). The entry stays so that values in old takes still
   decode; the store keeps axis ids (`registry.py` `sync`). In a take stored before its key was removed, the
   reading made from it may still read it when the vessel is opened, before it is dropped: `journal.first` and
@@ -1327,6 +1331,15 @@ equal to the old build's. The comparison used 22 of the 25 entries' keys: the th
 exercised, because no sequence of the comparison gives a PASQB session with the supplements' pasqbs items in the same session (the
 runner words the pasqbs items from the pole the profile already holds); the server tests cover them.
 
+**Added to the list (2026-12-20, for group 7, under X4 and T1 of `docs/OPEN-ITEMS.md`, both decided by delegation).** The 6 one-sphere
+polar lines and the 40 shares are readings of the opened profile that no take stores. 12 entries marked "group 7", each of the 46 keys named,
+none of the kind "ignore", all of the kind "added": in the gather (`keys/<key>` and `history/*/*/<key>`) and in the readings block
+(`*/values/<key>` and `*/history/*/values/<key>`), for the outputs `*gather` and `*readings`. The old build has no such key, so an
+"added" entry sets the key aside whatever its value is: the comparison shows that nothing else moved and cannot show that a value is
+right. The values are held by the tests of modules/polar (`test_home.py`), by `Battery` and `PolarKinds` in the server suite, and by the
+proof on the 313-person population. Nothing on screen differs: Da'at's `has_data` leaves the polar keys out, which keeps the clarity map, the
+scene, the insights and the write-up equal to the old build's.
+
 **M2 (2026-12-20, X24 of `docs/OPEN-ITEMS.md`, decided by delegation).** The one allowed difference the plan listed for M2, the
 `jyotish.dasha` feed record in a Borderline side block written at a finish (C25), does not show: the Borderline take stores only the
 nine feed switches (statement 16), never the values the feeds read. No entry was added and the comparison passes with none; a
@@ -1748,7 +1761,7 @@ to work out with their readers) and in Appendix A.
 | 4 | Anima / Animus | `anima_animus` | 13 | 34 | 62 | 0b |
 | 5 | PAS | `pas` | 16 | 21 | 72 | 0b; the replay of section 5, rule 6 |
 | 6 | Borderline (Tiferet), on its own | `borderline` | 31 | 55 | 67 | 0b; groups 3 and 5 (its feeds); M2's document |
-| 7 | The polar lines | each home module | | 6 one-sphere lines; 40 shares | | 0b; the shares only on ratification of choice 1 |
+| 7 | The polar lines | each home module | | 6 one-sphere lines; 40 shares | | 0b; the shares only on ratification of choice 1 (ratified by T1, 2026-12-13; built 2026-12-20, "Group 7, as built") |
 | 8 | The pooling | the gather | | 15 positions | | the owner's choices 1 and 5a |
 
 *Note, 2026-12-13 (tree-council-4).* The groups are by module. Since the Babylonian reading moved to
@@ -2060,6 +2073,23 @@ itself: every reader groups.json lists for the 55 keys (rules, maps, templates, 
 reads the gathered value (`motion.py` reads it too; its stand-in is Q27, not touched). No second copy of a Borderline value was found: `extra.keys_outside_schema` is always empty (the schema admits every
 registry key).
 The comparison passes with 48 entries marked "group 6". Check 8, the cost, measured once after group 6 (`resolve.gather` on the profile a full battery with the PAI-BOR makes through the app, median of 15): 8.2 ms on the old build and 26.7 ms now, against the estimate of about 23 ms.
+
+*Group 7, as built (2026-12-20; X4 and T1 of `docs/OPEN-ITEMS.md`, both decided by delegation).* The polar lines are worked out by their home
+modules. Nothing a take stores changed: the scorers never made these keys, so there was nothing to stop, and `DROP_REMOVED` stays at 12 modules.
+What was built: (1) the 6 one-sphere lines, as keys of their home (`anima_animus.polar.mf`, `.draw`, `.face`, `soir.polar.sex`,
+`raadsr.polar.senses`, `.manner`), each the line's record as `modules/polar/score.py` gives it, less the answers behind it; (2) the 40 shares
+(`pas` 15, `raadsr` 8, `borderline` 8, `anima_animus` 6, `qcae` 3), each a key `<module>.polar_share.<LINE>` of six numbers (`pull_sum`, `answered`,
+`shown`, `pull_square_sum`, `toward_a`, `toward_b`). All 46 are held `passage` in the registry (230 passage keys now, 407 axes), each with a passages row
+that carries `polar: {line, as}`, which is how group 8 will list the shares of a line; the channel of each is the first channel of its home's route, read
+from tree.json. The home `readings.py` calls `modules/polar/home.py`, a thin library over `score.py` (`score.item_entries` is the one place an answer is read into an
+item score, which `score_items` and the shares both call). A sphere that has a take and an answer of its own has them; a block that holds key observations
+only (the PAS supplements given alone) has none. MF is made of the AACS answers as well as the Anima / Animus answers (5 of its 11 questions), so
+the Anima / Animus essence also holds the latest AACS take's answers (`SIBLING_ANSWERS`), as of the view's date (an earlier Anima / Animus take, as of its own date). PAS makes its shares from the latest answer to
+each question over its takes and supplement sets, as its readings are made. Proven: on the 313-person population the 1,496 lines equal `score.py` on the
+same answers, the shares of 4,271 lines add to its position and number answered, and, where every sphere that asks on a line has a share (2,664),
+to its whole record. What group 8 must know is in the CHANGELOG block "the essence change, group 7". One reader moved: Da'at's `has_data` no longer counts
+the polar keys (a take with any answer has them, where no other reading could be made, which would have opened a gate and changed the clarity, the scene, the insights
+and the write-up). No polar line or share reaches a person's screen. The comparison passes with 12 entries marked "group 7".
 
 Borderline comes after groups 3 and 5 because its coordinate reads the PAS, QCAE and RAADS-R readings they stop storing. The
 counts include keys nothing produces today (3 removed in group 1; 14 removed and 11 worked out in group

@@ -47,7 +47,8 @@
   "one_sphere_lines": "The 6 one-sphere lines are worked out where read by their home module's readings.py, calling modules/polar as a library, and are not stored (resolution X4, TC3-8): MF, DRAW and FACE in anima_animus inside Yesod, leaving on Tav; SEX in soir, on Tzadi; SENSES and MANNER in raadsr, on Nun. TC3-8 gives anima_animus.polar.mf, soir.polar.sex and raadsr.polar.senses as examples; the names anima_animus.polar.draw, anima_animus.polar.face and raadsr.polar.manner follow the same rule (a reading lives under the module whose data it comes from) and are not named in the ruling.",
   "missing_sphere": "When a share is withheld by a closed gate, the position is placed if the shares that reach the gather meet the placement rule, and its record carries the mark 'missing a sphere' beside the list of pooled shares (resolution T5). The explorer shows the mark in the person panel and the print data carries it, once POOL exists.",
   "confidence_field": "Each pooled position carries its confidence in a field named 'confidence' beside 'position', as the explorer export's take lines do; the provenance confidence field is not used for it. T1 leaves this choice to the builders; it is recorded here.",
-  "built": "Built: modules/polar (the rule, the key and the scorer) and tools/explorer. modules/polar works every position out from the answers, for generated people and, for now, for real people too. Not built yet: the POOL step in the gather (built with the storage change, T1); the six one-sphere lines' code in their home modules (X4); real people's positions read from their gather (T7)."
+  "built": "Built: modules/polar (the rule, the key and the scorer), modules/polar/home.py (the home modules' library) and tools/explorer. The six one-sphere lines are worked out by their home modules (anima_animus, soir, raadsr: group 7, X4) and the 40 shares by the five spheres that ask the questions (group 7, T1); each is held 'passage' and stored by no take. modules/polar still works every position out from the answers for generated people and, for now, for real people too. Not built yet: the POOL step in the gather (group 8, T1); real people's positions read from their gather (T7).",
+  "shares": "Built in group 7 (resolution T1): each home module's readings.py (modules/polar/home.py, a library over score.py) works out its share of each of the 15 lines that draw on several spheres, named `<module>.polar_share.<LINE>` (for example `pas.polar_share.READ`), held 'passage' in the registry (axes[].held, a passages row with the field `polar: {line, as: share}`), leaving on the first channel of the module's route. A share is six numbers: pull_sum (the sum of the item scores, each -1 to +1), answered, shown (the items the person can be shown), pull_square_sum, toward_a and toward_b (the answered items worded toward each pole; a forced choice or a scale with both ends named counts toward both). Each axes[].readings lists the keys that make a line: its one key for a one-sphere line, its shares for the others. Nothing pools the shares yet (group 8)."
  },
  "axes": [
   {
@@ -97,6 +98,10 @@
      "angle_deg": 28.0,
      "relation": "opposite sign"
     }
+   ],
+   "readings": [
+    "pas.polar_share.PEOPLE",
+    "raadsr.polar_share.PEOPLE"
    ]
   },
   {
@@ -146,6 +151,10 @@
      "angle_deg": 28.9,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "pas.polar_share.EASE",
+    "raadsr.polar_share.EASE"
    ]
   },
   {
@@ -196,6 +205,11 @@
      "angle_deg": 29.5,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "anima_animus.polar_share.OPEN",
+    "pas.polar_share.OPEN",
+    "raadsr.polar_share.OPEN"
    ]
   },
   {
@@ -247,6 +261,12 @@
      "angle_deg": 29.0,
      "relation": "opposite sign"
     }
+   ],
+   "readings": [
+    "anima_animus.polar_share.READ",
+    "pas.polar_share.READ",
+    "qcae.polar_share.READ",
+    "raadsr.polar_share.READ"
    ]
   },
   {
@@ -297,6 +317,11 @@
      "angle_deg": 28.0,
      "relation": "opposite sign"
     }
+   ],
+   "readings": [
+    "pas.polar_share.FEEL",
+    "qcae.polar_share.FEEL",
+    "raadsr.polar_share.FEEL"
    ]
   },
   {
@@ -346,6 +371,10 @@
      "angle_deg": 27.7,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "borderline.polar_share.BONDS",
+    "pas.polar_share.BONDS"
    ]
   },
   {
@@ -394,6 +423,9 @@
      "angle_deg": 44.2,
      "relation": "opposite sign"
     }
+   ],
+   "readings": [
+    "anima_animus.polar.mf"
    ]
   },
   {
@@ -445,6 +477,12 @@
      "angle_deg": 44.6,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "anima_animus.polar_share.FITS",
+    "borderline.polar_share.FITS",
+    "pas.polar_share.FITS",
+    "raadsr.polar_share.FITS"
    ]
   },
   {
@@ -493,6 +531,9 @@
      "angle_deg": 44.1,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "raadsr.polar.manner"
    ]
   },
   {
@@ -542,6 +583,10 @@
      "angle_deg": 28.6,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "borderline.polar_share.SELF",
+    "pas.polar_share.SELF"
    ]
   },
   {
@@ -591,6 +636,10 @@
      "angle_deg": 28.1,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "borderline.polar_share.MOOD",
+    "pas.polar_share.MOOD"
    ]
   },
   {
@@ -641,6 +690,11 @@
      "angle_deg": 28.1,
      "relation": "opposite sign"
     }
+   ],
+   "readings": [
+    "borderline.polar_share.STRESS",
+    "pas.polar_share.STRESS",
+    "qcae.polar_share.STRESS"
    ]
   },
   {
@@ -690,6 +744,10 @@
      "angle_deg": 28.9,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "anima_animus.polar_share.MIND",
+    "pas.polar_share.MIND"
    ]
   },
   {
@@ -740,6 +798,11 @@
      "angle_deg": 28.6,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "anima_animus.polar_share.HEART",
+    "borderline.polar_share.HEART",
+    "pas.polar_share.HEART"
    ]
   },
   {
@@ -789,6 +852,10 @@
      "angle_deg": 28.4,
      "relation": "opposite sign"
     }
+   ],
+   "readings": [
+    "pas.polar_share.FOCUS",
+    "raadsr.polar_share.FOCUS"
    ]
   },
   {
@@ -840,6 +907,12 @@
      "angle_deg": 28.4,
      "relation": "opposite sign"
     }
+   ],
+   "readings": [
+    "anima_animus.polar_share.CHANGE",
+    "borderline.polar_share.CHANGE",
+    "pas.polar_share.CHANGE",
+    "raadsr.polar_share.CHANGE"
    ]
   },
   {
@@ -889,6 +962,10 @@
      "angle_deg": 29.0,
      "relation": "opposite sign"
     }
+   ],
+   "readings": [
+    "borderline.polar_share.CARE",
+    "pas.polar_share.CARE"
    ]
   },
   {
@@ -937,6 +1014,9 @@
      "angle_deg": 28.2,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "raadsr.polar.senses"
    ]
   },
   {
@@ -985,6 +1065,9 @@
      "angle_deg": 28.3,
      "relation": "opposite sign"
     }
+   ],
+   "readings": [
+    "soir.polar.sex"
    ]
   },
   {
@@ -1033,6 +1116,9 @@
      "angle_deg": 29.5,
      "relation": "same sign"
     }
+   ],
+   "readings": [
+    "anima_animus.polar.draw"
    ]
   },
   {
@@ -1081,6 +1167,9 @@
      "angle_deg": 27.9,
      "relation": "opposite sign"
     }
+   ],
+   "readings": [
+    "anima_animus.polar.face"
    ]
   }
  ],

@@ -5,6 +5,8 @@ the registry's passages rows record it).
 The body is the scoring key and the signal code (`raadsr.key`, `raadsr.signals`) on answers whose pointers are
 already resolved; not `raadsr.scorer.score`, which runs Da'at's consistency check to fill item 68 from QCAE 7
 (C25). The scorer calls the same `key.values` and `signals.readings` for the values it still stores."""
+from polar import home as polar_home
+
 from . import key, signals
 
 HOME = "raadsr"
@@ -24,6 +26,10 @@ READINGS = {"raadsr." + s: (INSTRUMENT, ",".join(str(i) for i in sorted(its))) f
 READINGS["raadsr.total"] = tuple("raadsr." + s for s in key.SUBSCALES)
 READINGS["raadsr.autistic_overlap"] = signals.OVERLAP_FROM
 
+# The polar readings (X4, T1): the one-sphere lines whose namespace is this module's and its share of each line of several
+# spheres. The rule and the key are modules/polar's; the questions each module owns are read from the item list.
+READINGS.update(polar_home.readings_map(HOME))
+
 
 def points(rows):
     """{item number: points} from answer rows {item: option key (or its index)}; items that are not one of
@@ -41,6 +47,14 @@ def points(rows):
 
 
 def work_out(essence, as_of=None):
+    """{key: value} of every RAADS-R reading its essence allows, and the polar readings of its answers (X4, T1)."""
+    out = _scored(essence)
+    if essence.take:
+        out.update(polar_home.readings(HOME, essence.answers, pointed=essence.pointed))
+    return out
+
+
+def _scored(essence):
     """{key: value} of every RAADS-R reading its essence allows (a subscale only when all its items are
     answered). The autistic-overlap reading is made from the scales the take holds, else from those worked
     out here."""

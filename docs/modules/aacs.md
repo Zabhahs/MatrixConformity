@@ -104,3 +104,5 @@ The exam runner offers `aacs` like any exam; at finish the pipeline scores it wi
 rows), the provenance and `readings_version` (the version of modules/aacs/readings.py). No `aacs.continuum`: it is
 worked out by `work_out` in modules/aacs/readings.py when the vessel is opened (at least five of the six answered). A
 session with fewer than five answered is not scored, as before. A take stored before keeps its stored value.
+
+Added on 2026-12-20 (group 7 of the essence change; resolution X4 of docs/OPEN-ITEMS.md): AACS works out no polar reading of its own. Five of the eleven questions of the polar line MF are AACS answers (the other six are Anima / Animus answers), and MF is made inside Yesod by its home module, `anima_animus.polar.mf`; the Anima / Animus essence holds the latest AACS take's answers for it. The AACS take is unchanged.

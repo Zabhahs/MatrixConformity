@@ -147,3 +147,5 @@ that read SOI-R beside Borderline compute them from `soir.behavior` and `soir.de
 - **Form:** the 5-point form is accepted and recorded as `observation.form`; `observation.aggregation`
   is `average`. One range for facets and global serves the Borderline feed
   `soir.desire_behavior_gap` and retest agreement, and a mean tolerates a missing item.
+
+Added on 2026-12-20 (group 7 of the essence change, docs/design/essence.md; resolutions X4 and T1 of docs/OPEN-ITEMS.md, decided by delegation): SOI-R works out the polar line SEX, `soir.polar.sex` (X4), the record of the line from the nine answers on the form the take was answered on (9-point or 5-point). It leaves on Tzadi. Nothing of this is stored by any take: it is worked out when the vessel is opened, by `modules/polar/home.py` (a library over `modules/polar/score.py`), held `passage` in the registry, and leaves on Tzadi with its other readings. A person's screen shows none of it. A take with no answers of the sphere has none, and an old take (stored before its answers) none. See docs/modules/polar.md and docs/design/polar-axes.md section (g).

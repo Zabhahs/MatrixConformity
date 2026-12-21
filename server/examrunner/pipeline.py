@@ -502,6 +502,15 @@ def borderline_items(ans, earlier=None):
     return items
 
 
+def without_polar(snapshot):
+    """The opened profile without the polar readings (group 7): they are readings of the opened profile, not what a scorer
+    is handed (the scorer reads the keys it is mapped to, and is given what it was given before group 7)."""
+    polar = passage.polar_keys()
+    return dict(snapshot, modules={m: dict(b, values={k: v for k, v in (b.get("values") or {}).items() if k not in polar})
+                                   if isinstance(b, dict) and b.get("values") else b
+                                   for m, b in (snapshot.get("modules") or {}).items()})
+
+
 def score_borderline(ans, snapshot, at, earlier=None):
     """earlier: as for score_qcae; the earlier PAI-BOR answers and Borderline item blocks are read when this
     session has none, so a re-score keeps the features and the item-derived parts."""
@@ -680,7 +689,7 @@ class Pipeline:
                 # Tiferet takes in what descends to it (essence.md section 2.2, M2; X24 of docs/OPEN-ITEMS.md): the profile
                 # opened at the finish date for the spheres that reach it (Chokhmah, Binah, Chesed, Gevurah and itself), the
                 # readings each worked out by its home function. SOI-R and Anima / Animus lie below Tiferet and are not in it.
-                snap = passage.open_snapshot(dict(snap, as_of=at[:10]), at[:10], reach)
+                snap = without_polar(passage.open_snapshot(dict(snap, as_of=at[:10]), at[:10], reach))
                 mod = mclog.call("pipeline.score.borderline", score_borderline, ans, snap, at, earlier)
                 self._keep_answers("borderline", [mod], filed, ans, seq, earlier, check, sid, at, subj)
                 mod = _finish(mod, "borderline", sid, at)
@@ -917,7 +926,8 @@ class Pipeline:
         if opened is None:  # no block and no answer set to open: the replay has nothing either
             return block
         values = dict((block or {}).get("values") or {})
-        values.update(opened["values"])
+        polar = passage.polar_keys()  # the polar shares are readings of the opened profile (group 7), not PAS scoring: not handed over
+        values.update({k: v for k, v in opened["values"].items() if k not in polar})
         meta = dict(opened.get("key_meta") or {})
         for k, v in (shown.get("values") or {}).items():
             if k not in values:

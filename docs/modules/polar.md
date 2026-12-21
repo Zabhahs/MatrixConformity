@@ -16,9 +16,13 @@ profile key that holds a score, or a questionnaire score.
 works out its share from its own answers, and the gather's POOL step adds the shares up. The 6
 one-sphere lines are worked out where read by their home modules (anima_animus for MF, DRAW and FACE,
 on Tav; soir for SEX, on Tzadi; raadsr for SENSES and MANNER, on Nun) and never stored. This module is
-the rule and the key those will call as a library. Not built yet: POOL (built with the storage
-change), the home modules' code (X4), and real people's positions read from their gather (T7). Until
-then this module works every position out from the answers, for generated and real people alike.
+the rule and the key those call as a library: `home.py` (group 7, 2026-12-20) is the part the home modules
+`readings.py` call. The 6 lines are keys of their home (`anima_animus.polar.mf`, `.draw`, `.face`,
+`soir.polar.sex`, `raadsr.polar.senses`, `.manner`) and the 40 shares are `<module>.polar_share.<LINE>`
+(pas 15, raadsr 8, borderline 8, anima_animus 6, qcae 3); all are held `passage` in the registry and stored
+by no take. Not built yet: POOL (group 8), and real people's positions read from their gather (T7). Until
+then the explorer works every position out from the answers with `score.py`, for generated and real
+people alike; what `score.py` and `table.py` compute is unchanged.
 
 | File | Role |
 |---|---|
@@ -28,12 +32,13 @@ then this module works every position out from the answers, for generated and re
 | `data/frame.json` | the frame: seven groups of three lines at right angles |
 | `data/views.json` | the PAS's own axes (E-I, R-F, A-U), outside the frame |
 | `build_data.py` | writes the five data files from the spec and the key scripts (`docs/design/polar-scripts`), and `check()` |
-| `score.py` | the rule: one person's answers in, positions out |
+| `score.py` | the rule: one person's answers in, positions out (`item_entries` is the one place an answer is read into an item score; `score_items` and the shares both call it) |
+| `home.py` | what a home module works out of the rule and key (group 7): `keys()` the 46 readings and what each is made of, `readings(module, answers)` its one-sphere lines and its shares, `share`, `line_record`, and `pooled` (the sum of the shares of a line, which the gather's POOL step will make) |
 | `table.py` | the explorer export (the spec's `table_contract`) from the runner's store, export files, or a generated population |
 | `synth.py` | the generated population |
 | `starmap.py` | the weekly star-map print (the spec's `starmap` shape), one file per week kept in a directory |
 | `cli.py` | `python3 -m polar check | score | table | synth | starmap` |
-| `tests/` | `test_data.py` (the files), `test_score.py` (the rule), `test_table.py` (the export, the generator, the CLI), `test_starmap.py` (the print) |
+| `tests/` | `test_data.py` (the files), `test_score.py` (the rule), `test_home.py` (the home modules' readings against `score.py`), `test_table.py` (the export, the generator, the CLI), `test_starmap.py` (the print) |
 
 The data files are the single source: the code reads them and repeats none of their content. Their
 versions: lines-3, key-2, rule-1, frame-1, views-1. lines-3 (2026-12-13) is lines-2 with `made_at`

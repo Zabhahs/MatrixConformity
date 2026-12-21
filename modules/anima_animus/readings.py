@@ -7,6 +7,8 @@ The essence: the routing answers (answer rows, or in a take stored before them `
 and gender identity reach the routing by pointer from "About you"), the self-form answers (polarity, stages, type modes) and each
 observer's answers on an answer set whose rater is the observer. The body is `anima_animus.scorer.values_of`,
 the computation the scorer itself runs."""
+from polar import home as polar_home
+
 from . import routing, scoring
 from .config import Config
 from .scorer import NS, values_of
@@ -15,6 +17,8 @@ HOME = "anima_animus"
 VERSION = "1"
 INSTRUMENT = "anima_animus"       # the anima_animus exam: routing answers and the self form
 TYPE_MODES = "type_modes"         # the type_modes exam
+# The AACS answers (the same sphere, Yesod) are in the essence too: the polar line MF is made of them and of the TMF answers.
+SIBLING_ANSWERS = ("aacs",)
 
 # reading -> what it is made from (registry/axes.json `passages`)
 READINGS = {NS + "figure.step.%d" % k: (INSTRUMENT, ",".join(routing.INPUTS)) for k in range(1, 7)}
@@ -35,6 +39,10 @@ READINGS.update({NS + "polarity.self": (INSTRUMENT, ",".join(scoring.TMF)),
 READINGS.update({NS + "type." + m: (TYPE_MODES, ",".join(_BANK.mode[m])) for m in scoring.MODES})
 READINGS.update({NS + "type." + r: tuple(NS + "type." + m for m in scoring.MODES)
                  for r in ("dominant", "auxiliary", "inferior")})
+
+# The polar readings (X4, T1): the one-sphere lines whose namespace is this module's (MF, DRAW, FACE: anima_animus.polar.*) and
+# its share of each line of several spheres (anima_animus.polar_share.*). The rule and the key are modules/polar's.
+READINGS.update(polar_home.readings_map(HOME))
 
 _CACHE = {}
 
@@ -59,7 +67,15 @@ def _inputs(essence):
 
 def work_out(essence, as_of=None):
     """{key: value} of every Anima / Animus reading its essence allows; {} for a take that keeps no answers
-    (a take stored before its answers: its readings stand as stored)."""
+    (a take stored before its answers: its readings stand as stored). The polar lines and shares (X4, T1) are made
+    from the answers alone, whether or not the routing can be read."""
+    out = _scored(essence)
+    if essence.take:  # a take of its own: a block that holds key observations only has no vessel to open
+        out.update(polar_home.readings(HOME, essence.answers, pointed=essence.pointed))
+    return out
+
+
+def _scored(essence):
     cfg, bank = _setup()
     answers = essence.answers or {}
     pts = cfg["polarity_points"]

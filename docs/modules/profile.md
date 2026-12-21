@@ -1,7 +1,8 @@
 # Universal Profile store (modules/profile)
 
 > **2026-12-12, readings as keys** (docs/VISION.md, fifteenth statement: "should be no values outside" the
-> registry). `registry/axes.json` holds 361 axes (288 before; 360 until 2026-12-13, when
+> registry). `registry/axes.json` holds 407 axes (361 until 2026-12-20, when the 46 polar readings of group 7 were added; 288 before
+> 2026-12-12; 360 until 2026-12-13, when
 > `consistency.score.paibor`, registered before only through the family `consistency.score.*`, was named);
 > every reading a scorer or engine makes is a
 > registered key, and the new rows carry `meaning` (plain words, direction) and `station`. The Jyotish and
@@ -532,7 +533,7 @@ else changes when it is dropped.
 (`uprofile/query.py` `opened`, which is `descent.passage.open_snapshot`), through the same reading functions
 (`modules/<m>/readings.py`). No reading formula is written a second time, in Python or in SQL. A new reading function or a
 new key reaches the table at the next rebuild and needs no change here.
-The registry counts now are 93 stored, 184 passage and 84 removed keys (X21 moved the four Anima / Animus routing answers,
+The registry counts now are 93 stored, 230 passage and 84 removed keys (184 passage until group 7 added the 46 polar readings, below; X21 moved the four Anima / Animus routing answers,
 `anima_animus.input.sex_now`, `orientation`, `presentation` and `partner_presentation`, from stored to passage). A new take of
 that module stores no value for them: they are made again from its answer rows, so they are rows of `w_value` and appear in `v_now`
 as `worked out`. A take stored before X21 holds the four values; they are read as before, and they are in the table too. The
@@ -573,6 +574,23 @@ answers skipped, one that carried its draft answers over, and an old take (store
 (`server/tests/test_readings_table.py` `BorderlineKinds`). A store built before group 6 is marked stale by the change of the
 registry (the digest covers `DROP_REMOVED`); `rebuild-readings --stale` makes its rows again. `uprofile/readings.py` was not changed:
 the table was already right for Borderline.
+
+**The polar readings, since storage group 7 (2026-12-20; X4 and T1 of `docs/OPEN-ITEMS.md`).** The 46 polar readings are keys held
+`passage`, stored by no take: the 6 lines made of one sphere's answers (`anima_animus.polar.mf`, `.draw`, `.face`, `soir.polar.sex`,
+`raadsr.polar.senses`, `.manner`; each a record of the line: `placed`, `position`, `answered`, `shown`, `coverage`, `sd`, `half_width`,
+`confidence`, `one_sided`) and 40 shares of the 15 lines that draw on several spheres (`pas.polar_share.<LINE>` 15,
+`raadsr.polar_share.<LINE>` 8, `borderline.polar_share.<LINE>` 8, `anima_animus.polar_share.<LINE>` 6, `qcae.polar_share.<LINE>` 3; each six
+numbers: `pull_sum`, `answered`, `shown`, `pull_square_sum`, `toward_a`, `toward_b`). They are worked out by each home module's
+`readings.py` (calling `modules/polar/home.py`) and are rows of `w_value` and cells of `v_now`, labelled `worked out`, like any reading
+held `passage`; `rows_for` attaches each to its home's take (a sphere with no take, or a PAS block that holds key observations only, has none).
+The values are JSON (`jsn`), so a question reads them with the database's JSON functions (question 11). Nothing pools the shares: the 15
+positions wait for the pooling step (group 8). The registry sync digest changed with `axes.json`, so a store built before is marked for
+`rebuild-readings --stale`. On a copy of the 313-person population (SQLite and a local PostgreSQL 16, equal): built as an earlier store holds it
+(59,803 `w_value` rows), all 313 were due for `--stale`; the command made 76,746 rows (10.3 s on SQLite, 20.6 s on PostgreSQL), 16,943 of
+them the polar readings (46 keys, 10,870 of them current, which are 10,870 cells of `v_now`), none was due after it, and the 59,803 rows that were
+there are unchanged. `server/tests/test_readings_table.py` `PolarKinds` builds people of every kind through the app and holds `v_now` equal
+to the opened view, the six lines equal to `score.py` on the answers the home modules hold, and the shares of each line, added, equal to
+its position; its third test takes the polar rows out of the built table and marks it as built before the change, finds every subject due, and brings the table in line with `rebuild-readings --stale`.
 
 | Table | One row per | Holds |
 |---|---|---|
@@ -938,9 +956,56 @@ GROUP BY 1 ORDER BY 1;
 
 Measured on the 313-person population: SQLite 2 ms, 2 rows; PostgreSQL 15 ms, 2 rows.
 
-**Not answerable yet.** Three of the fifteen, and one part of question 15:
+**Question 11. Where people sit on the six polar lines that one sphere makes (group 7)**
 
-- **Question 11. Where people sit on the 21 two-pole lines and how they cluster.** The polar positions are never stored: the polar table works them out from answers when asked, from the runner's SQLite file, and the explorer cannot read PostgreSQL. They become readings in a later storage group; this table then holds them.
+Since group 7 the six one-sphere lines are readings in the table: for each person who has a take of the home module, the line's record, as JSON.
+How many people have each, how many are placed, and the mean position (PostgreSQL):
+
+```sql
+SELECT axis, count(*) AS people,
+       count(*) FILTER (WHERE CAST(json AS JSONB) ->> 'placed' = 'true') AS placed,
+       round(CAST(avg(CAST(CAST(json AS JSONB) ->> 'position' AS NUMERIC)) AS NUMERIC), 3) AS mean_position
+FROM v_now
+WHERE axis IN ('anima_animus.polar.mf', 'anima_animus.polar.draw', 'anima_animus.polar.face',
+               'soir.polar.sex', 'raadsr.polar.senses', 'raadsr.polar.manner')
+GROUP BY axis ORDER BY axis;
+```
+
+SQLite:
+
+```sql
+SELECT axis, count(*) AS people, sum(json_extract(json, '$.placed')) AS placed,
+       round(avg(json_extract(json, '$.position')), 3) AS mean_position
+FROM v_now
+WHERE axis IN ('anima_animus.polar.mf', 'anima_animus.polar.draw', 'anima_animus.polar.face',
+               'soir.polar.sex', 'raadsr.polar.senses', 'raadsr.polar.manner')
+GROUP BY axis ORDER BY axis;
+```
+
+Measured on the 313-person population (2026-12-20, median of five): SQLite 4.5 ms, PostgreSQL 17.3 ms, the same 6 rows on both: MF 269 people, 186 placed, mean -0.078; DRAW 269, 194, -0.174; FACE 269, 194, 0.447; MANNER 231, 231, 0.200; SENSES 231, 231, -0.483; SEX 227, 227, -0.068.
+
+The masculine-to-feminine line against gender identity (MF, people for whom it is placed; PostgreSQL, then the SQLite form of the same):
+
+```sql
+SELECT g.txt AS gender_identity, count(*) AS people,
+       round(CAST(avg(CAST(CAST(m.json AS JSONB) ->> 'position' AS NUMERIC)) AS NUMERIC), 3) AS mean_mf
+FROM v_now m JOIN v_now g ON g.subject = m.subject AND g.axis = 'subject.gender_identity'
+WHERE m.axis = 'anima_animus.polar.mf' AND CAST(m.json AS JSONB) ->> 'placed' = 'true'
+GROUP BY g.txt ORDER BY g.txt;
+```
+
+```sql
+SELECT g.txt AS gender_identity, count(*) AS people, round(avg(json_extract(m.json, '$.position')), 3) AS mean_mf
+FROM v_now m JOIN v_now g ON g.subject = m.subject AND g.axis = 'subject.gender_identity'
+WHERE m.axis = 'anima_animus.polar.mf' AND json_extract(m.json, '$.placed') = 1
+GROUP BY g.txt ORDER BY g.txt;
+```
+
+Measured on the 313-person population: SQLite 6.9 ms, PostgreSQL 13.2 ms, the same 4 rows on both: man 81 people, -0.667; non-binary 11, -0.353; unknown 20, -0.227; woman 74, 0.587.
+
+**Not answerable yet.** Two of the fifteen, a part of question 11, and one part of question 15:
+
+- **Question 11, the 15 lines that draw on several spheres.** The table holds each sphere's share of each such line (`<module>.polar_share.<LINE>`, 40 keys), not the position: the position is the pooled sum of the shares, made at the Yesod gather, which is group 8. A query that added the shares in SQL would write the pooling a second time, so none is given here. Where people sit on all 21 lines and how they cluster stays open until then.
 - **Question 12. Which insight rules fire most, and for whom.** The insights are worked out for each request and not stored anywhere. The table holds readings, not the rules that fired. Recording the fired rule ids with each rebuild is a later step.
 - **Question 15, the birth-time uncertainty part.** The minutes of uncertainty are not a reading in the table; the Jyotish take's confidence is derived from them only when they were given. The 313-person population has two charts, so this was not tried.
 - **Question 14. How close a person's own masculine-to-feminine rating is to an observer's (anima_animus.polarity.gap).** No observer answers exist for real people: the observer invitation is not built. The reading is made only where an observer's form was given.

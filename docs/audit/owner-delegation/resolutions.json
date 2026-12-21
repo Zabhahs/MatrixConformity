@@ -25,8 +25,8 @@
  "undo": "Say “no pooling”: the POOL step and the `polar` namespace come out (nothing stored needs moving), and the positions are made by option A, option C, or not at all.",
  "ask": "",
  "meanwhile": "",
- "status": "to apply",
- "notes": "Same question in the tree area (T1) and the polar area (P-05); both resolved B and both challengers let them stand. The P-05 challenger's additions (statement 14 in the basis; build_data.py and the export schema field) are taken."
+ "status": "shares built (group 7); POOL to apply (group 8)",
+ "notes": "Same question in the tree area (T1) and the polar area (P-05); both resolved B and both challengers let them stand. The P-05 challenger's additions (statement 14 in the basis; build_data.py and the export schema field) are taken. Group 7 (2026-12-20) built the shares: each home module's readings.py works out its share of each of the 15 lines, 40 keys named <module>.polar_share.<LINE> (pas 15, raadsr 8, borderline 8, anima_animus 6, qcae 3), held 'passage' in the registry with a passages row that carries polar {line, as: share}, six numbers each (pull_sum, answered, shown, pull_square_sum, toward_a, toward_b). Nothing pools them. Still to apply, in group 8: the POOL step and the pooled namespace polar at Yesod in tree.json, the pooled row kind in the registry, audit.py, and the T1 documents' wording of the pooling. Undo of what is built: say 'no pooling' and the shares stay as readings nothing reads, or say 'no shares' and the 40 keys and their rows come out of the registry and the readings.py files."
 },
 {
  "id": "T2",
@@ -896,8 +896,8 @@
  "undo": "Say where else they should be made; only those entries and functions move.",
  "ask": "",
  "meanwhile": "",
- "status": "to apply",
- "notes": "Listed as missing by the polar challenger (no resolution stated where these lines are made). Source read: tree-council-3 TC3-8."
+ "status": "applied 2026-12-20",
+ "notes": "Listed as missing by the polar challenger (no resolution stated where these lines are made). Source read: tree-council-3 TC3-8. Applied 2026-12-20 (group 7): the six lines are keys of their home, anima_animus.polar.mf, .draw, .face, soir.polar.sex, raadsr.polar.senses and .manner (names from modules/polar/data/lines.json), each the record of the line worked out by score.py without the answers behind it, held 'passage', stored by no take, leaving on the home's first channel (Tav, Tzadi, Nun). MF is made of AACS answers (5 of its 11 questions) as well as Anima / Animus answers; the Anima / Animus essence holds the latest AACS take's answers for it (SIBLING_ANSWERS). docs/design/polar-axes.md (g), polar-spec.json (axes[].readings, where_made) and docs/modules/polar.md say so."
 },
 {
  "id": "P-07",

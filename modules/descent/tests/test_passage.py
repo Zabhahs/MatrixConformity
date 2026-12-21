@@ -21,6 +21,12 @@ FIX = os.path.join(MODULES, "profile", "uprofile", "tests", "fixtures")
 HELD = passage.registry_passages()["held"]
 # readings whose passages row says the function does not make them yet: the scorer keeps storing them
 NOT_MADE = {r["key"] for r in passage.registry_passages()["passages"] if r.get("not_made")}
+# the polar lines and shares (group 7, X4 and T1): readings no scorer stores, so a comparison with what a scorer stored leaves them out
+POLAR = {r["key"] for r in passage.registry_passages()["passages"] if r.get("polar")}
+
+
+def without_polar(values):
+    return {k: v for k, v in values.items() if k not in POLAR}
 
 
 def load(path):
@@ -34,7 +40,8 @@ def essence_keys(values):
 
 
 def readings(values):
-    return {k: v for k, v in values.items() if HELD.get(k) == "passage" and v is not None and k not in NOT_MADE}
+    return {k: v for k, v in values.items() if HELD.get(k) == "passage" and v is not None and k not in NOT_MADE
+            and k not in POLAR}
 
 
 class EssenceObject(unittest.TestCase):
@@ -247,7 +254,8 @@ class WorkOutEqualsTheScorer(unittest.TestCase):
             e.answers[inst] = rows
         e.answer_sets = answer_sets or []
         got = passage.work_out(module, e, as_of)
-        self.assertEqual({k: v for k, v in got.items() if HELD.get(k) == "passage"}, readings(take["values"]), module)
+        self.assertEqual({k: v for k, v in got.items() if HELD.get(k) == "passage" and k not in POLAR},
+                         readings(take["values"]), module)
         return got
 
     def test_qcae(self):
@@ -379,12 +387,162 @@ class WorkOutEqualsTheScorer(unittest.TestCase):
         e = passage.essence_of("pas", take, values=essence_keys(entry["values"]))
         e.answers = {"pasq": pasq, "pasqc": {"pasqc.%d" % i: 1 + i % 5 for i in range(1, 16)}}
         got = readings.work_out(e)
-        self.assertEqual({k: v for k, v in got.items() if HELD.get(k) == "passage"}, readings_of(entry))
+        self.assertEqual({k: v for k, v in got.items() if HELD.get(k) == "passage" and k not in POLAR}, readings_of(entry))
 
     def test_pas_a_stored_take_enters_the_replay_as_stored(self):
         from pas import readings
         e = Essence("pas", take={"observed_at": "2026-01-01"}, values={"pas.ei.primitive": "E", "pas.stress": 0.25})
         self.assertEqual(readings.work_out(e), {"pas.ei.primitive": "E", "pas.stress": 0.25})
+
+
+class GroupSevenWorksOutThePolarReadings(unittest.TestCase):
+    """Group 7 (X4 and T1 of docs/OPEN-ITEMS.md): each home module works out the polar lines of its own answers and its share of the
+    lines that draw on several spheres, by calling modules/polar as a library; held 'passage', stored by no take, attached to the
+    home's own take. The values are the rule and key of modules/polar applied to the answers the essence holds."""
+
+    def rows(self):
+        from polar import home
+        return {r["key"]: r for r in home.keys()}
+
+    def test_the_registry_has_a_row_and_an_axis_for_each_of_the_46(self):
+        from polar import home
+        reg = {r["key"]: r for r in passage.registry_passages()["passages"]}
+        types = passage.registry_passages()["types"]
+        self.assertEqual(len(self.rows()), 46)
+        for k, r in self.rows().items():
+            self.assertEqual(HELD.get(k), "passage", k)
+            self.assertEqual(types.get(k), "vector", k)
+            row = reg[k]
+            self.assertEqual((row["home"], row["function"], row["polar"]), (r["home"], r["home"] + ".readings.work_out",
+                                                                          {"line": r["line"], "as": r["kind"]}), k)
+            made = {m["answers"]: set(m["items"].split(",")) for m in row["made_from"] if "answers" in m}
+            for inst, codes in r["instruments"].items():
+                self.assertTrue(set(codes) <= made[inst], (k, inst))
+        self.assertEqual(passage.polar_keys(), set(self.rows()))
+        for module in {r["home"] for r in self.rows().values()}:
+            rm = passage.readings_module(module)
+            self.assertTrue(set(home.readings_map(module)) <= set(rm.READINGS), module)
+            self.assertEqual(rm.VERSION, "1")  # nothing an earlier take was scored under changed
+
+    def test_a_new_take_stores_none_and_opens_to_all_its_home_gives(self):
+        from polar import home
+        from qcae import scoring
+        from raadsr import key
+        from raadsr.scorer import score as raadsr
+        full = {str(i): (i % 4) + 1 for i in range(1, 32)}
+        takes = {"qcae": scoring.score({"qcae": full, "ptarousal": {str(i): (i % 4) + 1 for i in range(1, 7)}}),
+                 "raadsr": raadsr({"raadsr": {str(i): key.OPTIONS[i % 4] for i in range(1, 81)}}, derive=False)}
+        for module, take in takes.items():
+            take["observation"].update(observation_id=module + "-1", readings_version="1")
+            kept = passage.stored_part(module, take)
+            self.assertFalse(set(kept) & passage.polar_keys(), module)
+            self.assertTrue(all(passage.worked_out_key(module, k) for k in home.readings_map(module)), module)
+            opened = passage.open_take(module, dict(take, values=kept))
+            got = {k: v for k, v in opened.items() if k in passage.polar_keys()}
+            self.assertEqual(set(got), set(home.readings_map(module)), module)
+            self.assertEqual(got, home.readings(module, passage.take_answers(module, take)), module)
+
+    def test_the_numbers_are_the_rule_applied_to_the_answers(self):
+        from polar import home, score as S
+        from qcae import scoring
+        take = scoring.score({"qcae": {str(i): (i % 4) + 1 for i in range(1, 32)}})
+        take["observation"].update(observation_id="qcae-1", readings_version="1")
+        opened = passage.open_take("qcae", dict(take, values=passage.stored_part("qcae", take)))
+        share = opened["qcae.polar_share.READ"]
+        m = home.load()
+        keys = [r for r in home.keys("qcae") if r["line"] == "READ"][0]["items"]
+        latest = home.latest_of(passage.take_answers("qcae", take), m)
+        shown, entries, _ = S.item_entries(m.data, keys, {k: m.data.key[k]["pull"] for k in keys}, latest)
+        self.assertEqual((share["answered"], share["shown"]), (len(entries), len(shown)))
+        self.assertAlmostEqual(share["pull_sum"], sum(e["contribution"] for e in entries), 9)
+        # this take answered no perspective-under-arousal question: the share of STRESS is nothing answered, of six that could be shown
+        self.assertEqual(opened["qcae.polar_share.STRESS"], {"pull_sum": 0, "answered": 0, "shown": 6, "pull_square_sum": 0,
+                                                              "toward_a": 0, "toward_b": 0})
+
+    def test_a_take_with_no_answers_has_no_polar_reading(self):
+        from qcae import scoring
+        take = scoring.score({"qcae": {str(i): (i % 4) + 1 for i in range(1, 32)}})
+        old = {"observation": dict(take["observation"], observation_id="qcae-1"), "values": take["values"]}  # before answers were kept
+        self.assertFalse(set(passage.open_take("qcae", old)) & passage.polar_keys())
+        self.assertFalse(set(passage.open_take("qcae", dict(old, answers={"QCAE": {}}))) & passage.polar_keys())
+
+    def test_soir_reads_the_form_it_was_answered_on(self):
+        from soir import observe
+        for form in ("9-point", "5-point"):
+            top = 9 if form == "9-point" else 5
+            take = observe.build({"responses": {str(i): 1 + i % top for i in range(1, 10)}, "form": form,
+                                  "observed_at": "2026-06-01T00:00:00Z"})
+            take["observation"].update(observation_id="soir-1", readings_version="1")
+            got = passage.open_take("soir", dict(take, values=passage.stored_part("soir", take)))["soir.polar.sex"]
+            self.assertEqual((got["answered"], got["shown"], got["placed"]), (9, 9, True), form)
+
+    def test_mf_is_made_of_the_aacs_answers_and_the_anima_animus_answers(self):
+        tmf = {"tmf_%d" % k: 1 + k % 7 for k in range(1, 7)}
+        aacs = {str(k): 2 + k for k in range(1, 7)}
+        aa = {"observation": {"observation_id": "aa-1", "observed_at": "2026-06-01T10:00:00Z", "readings_version": "1"},
+              "values": {}, "answers": {"anima_animus": dict(tmf, presentation=4)}}
+        ac = {"observation": {"observation_id": "ac-1", "observed_at": "2026-06-02T10:00:00Z", "readings_version": "1"},
+              "values": {}, "answers": {"AACS": aacs}}
+        snap = {"as_of": "2026-12-10", "modules": {"anima_animus": aa, "aacs": ac}}
+        got = passage.open_snapshot(snap, "2026-12-10")["modules"]["anima_animus"]["values"]["anima_animus.polar.mf"]
+        self.assertEqual((got["answered"], got["shown"]), (11, 11))  # TMF 1, 3 to 6 and own presentation, AACS 2 to 6
+        earlier = dict(snap, as_of="2026-06-01")
+        before = passage.open_snapshot(earlier, "2026-06-01")["modules"]["anima_animus"]["values"]["anima_animus.polar.mf"]
+        self.assertEqual((before["answered"], before["shown"]), (6, 11))  # the AACS take is dated after: not yet there
+        alone = {"as_of": "2026-12-10", "modules": {"anima_animus": aa}}
+        self.assertEqual(passage.open_snapshot(alone, "2026-12-10")["modules"]["anima_animus"]["values"]["anima_animus.polar.mf"]["answered"], 6)
+
+    def test_an_earlier_anima_animus_take_reads_the_aacs_take_on_or_before_its_own_date(self):
+        tmf = {"tmf_%d" % k: 1 + k % 7 for k in range(1, 7)}
+        aa = {"observation": {"observation_id": "aa-1", "observed_at": "2026-06-01T10:00:00Z", "readings_version": "1"},
+              "values": {}, "answers": {"anima_animus": dict(tmf, presentation=4)}}
+        ac = {"observation": {"observation_id": "ac-1", "observed_at": "2026-06-15T10:00:00Z", "readings_version": "1"},
+              "values": {}, "answers": {"AACS": {str(k): 2 + k for k in range(1, 7)}}}
+        view = {"as_of": "2026-12-10", "modules": {"anima_animus": aa, "aacs": ac}}
+        mf = "anima_animus.polar.mf"
+        now = passage.open_take("anima_animus", aa, view=view, as_of="2026-12-10")[mf]
+        earlier = passage.open_take("anima_animus", aa, view=view, as_of="2026-12-10", current=False)[mf]
+        self.assertEqual((now["answered"], earlier["answered"]), (11, 6))  # the AACS take is dated after the earlier take
+
+    def test_an_answer_held_by_pointer_is_counted_where_it_was_given(self):
+        from polar import home
+        from raadsr import key
+        m = home.load()
+        shared = [r for r in home.keys("raadsr") if r["line"] == "READ" and r["kind"] == "share"][0]
+        inst = next(iter(shared["instruments"]))
+        codes = shared["instruments"][inst]
+        own = {c: key.OPTIONS[1] for c in codes}
+        other = {"observation": {"observation_id": "q-1", "observed_at": "2026-06-01T00:00:00Z", "readings_version": "1"},
+                 "values": {}, "answers": {"QCAE": {"7": key.OPTIONS[1]}}}
+        ptr = dict(own, **{codes[0]: {passage.POINTER: {"observation_id": "q-1", "instrument": "QCAE", "item": "7", "via": "x.1"}}})
+        take = lambda a: {"observation": {"observation_id": "r-1", "observed_at": "2026-06-02T00:00:00Z", "readings_version": "1"},
+                          "values": {}, "answers": {inst: a}}
+        k = shared["key"]
+        got = lambda a: passage.open_take("raadsr", take(a), view={"as_of": "2026-12-10", "modules": {"raadsr": take(a), "qcae": other}})[k]
+        self.assertEqual(got(own)["answered"] - got(ptr)["answered"], 1)
+        self.assertEqual(got(own)["shown"], got(ptr)["shown"])
+
+    def test_pas_makes_no_share_for_a_block_of_key_observations_only(self):
+        from pas import readings
+        pasq = {str(i): "ab"[i % 2] for i in range(1, 71)}
+        sup = {"pasqc.%d" % i: 1 + i % 5 for i in range(1, 16)}
+        take = {"observation_id": "pas-1", "observed_at": "2026-06-01T00:00:00Z", "readings_version": "1"}
+        e = Essence("pas", take=take, answers={"pasq": pasq})
+        shares = {k: v for k, v in readings.work_out(e).items() if k in passage.polar_keys()}
+        self.assertEqual(len(shares), 15)
+        self.assertEqual(shares["pas.polar_share.PEOPLE"]["answered"], 6)  # the 6 PASQ questions on PEOPLE; PASQB none answered
+        # the same essence, with the take empty (a key observation stands for the block): no vessel, no share
+        self.assertFalse({k for k in readings.work_out(Essence("pas", take={}, answers={}, answer_sets=[
+            {"observation": {"observation_id": "set-1", "observed_at": "2026-06-02T00:00:00Z"}, "answers": {"pasqc": sup}}]))
+            if k in passage.polar_keys()})
+
+    def test_da_ats_coverage_does_not_count_a_polar_reading_as_a_reading_to_show(self):
+        from visualizer.resolver.fidelity import Daat
+        polar = {"qcae.polar_share.READ": {"answered": 3}}
+        view = {"blocks": {"qcae": {"values": dict(polar), "observation": {}}}, "as_of": __import__("datetime").date(2026, 12, 10)}
+        self.assertFalse(Daat(view, {"tables": {}}).has_data("qcae"))
+        view["blocks"]["qcae"]["values"]["qcae.cognitive"] = 40
+        self.assertTrue(Daat(view, {"tables": {}}).has_data("qcae"))
 
 
 def readings_of(entry):
@@ -836,7 +994,7 @@ class GroupThreeStoresTheEssence(unittest.TestCase):
             kept = passage.stored_part(module, take)
             self.assertFalse([k for k in kept if HELD.get(k) in ("passage", "removed")], (module, sorted(kept)))
             opened = passage.open_take(module, dict(take, values=kept))
-            self.assertEqual(opened, {k: v for k, v in made.items() if HELD.get(k) != "removed"}, module)
+            self.assertEqual(without_polar(opened), {k: v for k, v in made.items() if HELD.get(k) != "removed"}, module)
         self.assertIn("qcae.total", takes["qcae"]["values"])  # the scorer still makes it; nothing keeps it
 
     def test_the_norm_position_is_worked_out_from_the_pointers(self):
@@ -849,7 +1007,7 @@ class GroupThreeStoresTheEssence(unittest.TestCase):
         self.assertEqual(kept, {})  # the facets and the whole norm position come back from the answers and pointers
         self.assertEqual(passage.disagreements(self.snap(take)), {})
         got = passage.open_take("soir", dict(take, values=kept), view=view)
-        self.assertEqual(got, {k: v for k, v in made.items() if HELD.get(k) != "removed"})
+        self.assertEqual(without_polar(got), {k: v for k, v in made.items() if HELD.get(k) != "removed"})
         self.assertEqual({k for k in made if k.startswith("soir.norm.")} - set(got),
                          {"soir.norm.z.global", "soir.norm.mean.global"})
 
@@ -902,7 +1060,7 @@ class GroupThreeStoresTheEssence(unittest.TestCase):
         old["observation"].pop("readings_version")
         stored = dict(old["values"])
         got = passage.open_take("soir", old, view=self.snap(old))
-        self.assertEqual(got, {k: v for k, v in stored.items() if HELD.get(k) != "removed"})
+        self.assertEqual(without_polar(got), {k: v for k, v in stored.items() if HELD.get(k) != "removed"})
         self.assertEqual(old["values"], stored)
         # a take that records its version but no pointer (a norm made before the pointers, as stored) keeps it too
         old["observation"]["readings_version"] = "1"
@@ -927,7 +1085,7 @@ class GroupThreeStoresTheEssence(unittest.TestCase):
         got = passage.as_scored(snap, ("qcae", "raadsr"))
         self.assertEqual(snap, before)
         for module, take in takes.items():
-            self.assertEqual(got["modules"][module]["values"],
+            self.assertEqual(without_polar(got["modules"][module]["values"]),
                              {k: v for k, v in take["values"].items() if HELD.get(k) != "removed"}, module)
         old = copy.deepcopy(snap)
         old["modules"]["qcae"]["observation"].pop("readings_version")
@@ -1101,9 +1259,9 @@ class GroupFiveStoresTheEssence(unittest.TestCase):
         scorer (modification, compensation state and contact stability, the formula and the signals made from them), not a
         list. With no take, they are all the profile's PAS block has."""
         from pas import observe
-        rows = {r["key"]: r for r in passage.registry_passages()["passages"] if r.get("home") == "pas"}
+        rows = {r["key"]: r for r in passage.registry_passages()["passages"] if r.get("home") == "pas" and not r.get("polar")}
         kept = {k for k, r in rows.items() if r.get("kept_stored")}
-        self.assertEqual(len(rows), 21)
+        self.assertEqual(len(rows), 21)  # the 15 polar shares of group 7 are readings no scorer stores
         pole = {"ei": "E", "rf": "R", "au": "A"}
         prior = {"values": {"pas.%s.%s" % (d, l): v for d in pole for l, v in (("primitive", pole[d]), ("compensation", "c"))},
                  "key_meta": {"pas.%s.%s" % (d, l): {"observed_at": "2026-01-01T00:00:00Z"} for d in pole
@@ -1252,7 +1410,7 @@ class GroupSixStoresTheEssence(unittest.TestCase):
             kept = passage.stored_part("borderline", t)
             opened = passage.open_take("borderline", dict(t, values=kept))
             want = {k: v for k, v in t["values"].items() if HELD.get(k) != "removed"}
-            self.assertEqual(opened, want)
+            self.assertEqual(without_polar(opened), want)
 
     def test_a_take_whose_answers_cannot_be_followed_keeps_its_readings(self):
         """An answer group carried over from an earlier session that left no observation (from None): the opening cannot
@@ -1264,7 +1422,7 @@ class GroupSixStoresTheEssence(unittest.TestCase):
         kept = passage.stored_part("borderline", t)
         self.assertEqual({k for k in kept if k.startswith("borderline.dsm.")}, {"borderline.dsm.%d" % i for i in range(1, 10)} | {"borderline.dsm.count"})
         self.assertFalse([k for k in kept if k.startswith(("borderline.bollas.", "borderline.features."))])  # their answers are held
-        self.assertEqual(passage.open_take("borderline", dict(t, values=kept)),
+        self.assertEqual(without_polar(passage.open_take("borderline", dict(t, values=kept))),
                          {k: v for k, v in t["values"].items() if HELD.get(k) != "removed"})
 
     def test_a_take_stored_before_group_six_is_read_as_stored(self):
@@ -1272,14 +1430,14 @@ class GroupSixStoresTheEssence(unittest.TestCase):
         t = self.take()
         old = dict(t, observation={k: v for k, v in t["observation"].items() if k != "readings_version"})
         opened = passage.open_take("borderline", old)
-        self.assertEqual(opened, {k: v for k, v in t["values"].items() if HELD.get(k) != "removed"})
+        self.assertEqual(without_polar(opened), {k: v for k, v in t["values"].items() if HELD.get(k) != "removed"})
         noanswers = dict(old, answers={})
-        self.assertEqual(passage.open_take("borderline", noanswers), opened)
+        self.assertEqual(passage.open_take("borderline", noanswers), without_polar(opened))  # no answers: no polar reading either
 
     def test_the_registry_marks_no_borderline_reading_kept_stored(self):
         """Borderline's readings are not key observations, so none is marked kept_stored (X22 (ii) has nothing to hold back);
         the coordinate and the nine feed switches are held stored."""
-        rows = [r for r in passage.registry_passages()["passages"] if r.get("home") == "borderline"]
+        rows = [r for r in passage.registry_passages()["passages"] if r.get("home") == "borderline" and not r.get("polar")]
         self.assertEqual(len(rows), 55)
         self.assertEqual([r["key"] for r in rows if r.get("kept_stored") or r.get("not_made")], [])
         self.assertTrue(all(passage.worked_out_key("borderline", r["key"]) for r in rows))

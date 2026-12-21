@@ -55,9 +55,9 @@ MADE_AT_NOTE = (
     "Where on the tree each position is made (resolutions T1 and X4). made_at 'Yesod gather': the 15 cross-sphere "
     "lines are pooled at the Yesod gather at every descent and never stored; namespace 'polar', route Tav. made_at "
     "'read time': the 6 one-sphere lines are worked out where read by their home module (namespace), leaving on "
-    "the channel named, and never stored. The pooling step at the gather is not built yet: it is built with the "
-    "storage change. The home modules do not yet work out their lines (X4). Until then modules/polar works every "
-    "position out from the answers.")
+    "the channel named, and never stored. The home modules work out their lines (X4) and their share of each of the "
+    "15 (T1) by calling modules/polar/home.py (group 7). The pooling step at the gather is not built yet: it is built "
+    "in group 8. Until then modules/polar works every position out from the answers.")
 
 
 def made_at_label(spec_made_at):

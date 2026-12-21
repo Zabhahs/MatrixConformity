@@ -290,9 +290,11 @@ def _ideal(entries):
     return p, sd, Z * sd / math.sqrt(n_eff), s, n_eff
 
 
-def score_items(data, keys, pulls, kind, latest, forms=None, item_info=True):
-    """Score one line (or view line): keys = the items on it, pulls = {key: d or l}, kind = 'signed' or
-    'location'. -> the line's result with answers_behind."""
+def item_entries(data, keys, pulls, latest, forms=None):
+    """The items of one line that count for a person: keys = the items on it, pulls = {key: d or l}. -> (shown_keys,
+    entries, ignored): the items the person can be shown, one entry per answered item (y, d and contribution as
+    worked out, not yet rounded), and the answers that are not readable. score_items and the home modules'
+    shares (polar/home.py) both read the answers through this one function."""
     forms = forms or {}
     shown_keys = [k for k in keys if shown(data, k, latest)]
     entries, ignored = [], []
@@ -311,32 +313,46 @@ def score_items(data, keys, pulls, kind, latest, forms=None, item_info=True):
                          ("y", y), ("d", d), ("contribution", y * d),
                          ("reverse_keyed", bool(data.item_def[k].get("reverse_keyed")))])
         entries.append(e)
-    n_shown = len(shown_keys)
-    answered = len(entries)
-    out = OrderedDict()
-    sum_e = n_eff = None
-    if kind == "location":
-        p, sd, h, sum_e, n_eff = _ideal(entries)
-    else:
-        p, sd, h = _signed(entries)
+    return shown_keys, entries, ignored
+
+
+def line_numbers(answered, n_shown, p, sd, h, one_sided, can_place=True):
+    """The numbers and flags of a line from its position p, spread sd and band h (None when nothing is answered), the count
+    answered and the count the person can be shown: placed, position, answered, shown, coverage, sd, half_width, confidence,
+    one_sided, each rounded to 4 places. The one place the placement test, coverage and confidence are worked out: score_items
+    gives it what the answers make, polar/home.py (the sum of the home modules' shares) what the sums make."""
     need = max(math.ceil(n_shown / 2.0), 3)
-    placed = answered >= need and p is not None and (kind != "location" or sum_e > 0)
     cov = answered / n_shown if n_shown else 0.0
-    conf = cov * max(0.0, 1 - h) if h is not None else 0.0
-    if kind == "location" or answered == 0:
-        one_sided = False
-    else:
-        two_way = any(data.is_forced(e["exam"], e["item"]) or data.is_bipolar(e["exam"], e["item"]) for e in entries)
-        one_sided = (not two_way) and len({e["d"] for e in entries}) == 1
-    out["placed"] = placed
+    out = OrderedDict()
+    out["placed"] = bool(answered >= need and p is not None and can_place)
     out["position"] = _round(p)
     out["answered"] = answered
     out["shown"] = n_shown
     out["coverage"] = _round(cov)
     out["sd"] = _round(sd)
     out["half_width"] = _round(h)
-    out["confidence"] = _round(conf)
-    out["one_sided"] = one_sided
+    out["confidence"] = _round(cov * max(0.0, 1 - h) if h is not None else 0.0)
+    out["one_sided"] = bool(one_sided)
+    return out
+
+
+def score_items(data, keys, pulls, kind, latest, forms=None, item_info=True):
+    """Score one line (or view line): keys = the items on it, pulls = {key: d or l}, kind = 'signed' or
+    'location'. -> the line's result with answers_behind."""
+    shown_keys, entries, ignored = item_entries(data, keys, pulls, latest, forms)
+    n_shown = len(shown_keys)
+    answered = len(entries)
+    sum_e = n_eff = None
+    if kind == "location":
+        p, sd, h, sum_e, n_eff = _ideal(entries)
+    else:
+        p, sd, h = _signed(entries)
+    if kind == "location" or answered == 0:
+        one_sided = False
+    else:
+        two_way = any(data.is_forced(e["exam"], e["item"]) or data.is_bipolar(e["exam"], e["item"]) for e in entries)
+        one_sided = (not two_way) and len({e["d"] for e in entries}) == 1
+    out = line_numbers(answered, n_shown, p, sd, h, one_sided, kind != "location" or sum_e > 0)
     if kind == "location":
         out["sum_e"] = _round(sum_e)
         out["n_eff"] = _round(n_eff)
