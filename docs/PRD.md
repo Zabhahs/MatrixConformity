@@ -365,7 +365,7 @@ Three pull requests were merged that day:
 
 | Pull request | What it brought |
 |---|---|
-| #8 | The essence changes (groups 5 to 8: what each module stores and what is worked out when a vessel is opened), the polar lines, the hosting work (Vercel layout, container image, PostgreSQL stores, [DEPLOY.md](DEPLOY.md)), VISION statements up to the twenty-ninth, [CHANGELOG.md](../CHANGELOG.md) |
+| #8 | The essence changes (groups 5 to 8: what each module stores and what is worked out when a vessel is opened), the polar lines, the hosting work (Vercel layout, container image, PostgreSQL stores, [DEPLOY.md](DEPLOY.md)), VISION statements up to the thirtieth, [CHANGELOG.md](../CHANGELOG.md) |
 | #10 | This document and the workflow chart |
 | #11 | The single-source audit ([audit/ssot-dry/review.md](audit/ssot-dry/review.md)), dead code removal and the faster answer path ([audit/dead-code-perf/review.md](audit/dead-code-perf/review.md)) |
 
