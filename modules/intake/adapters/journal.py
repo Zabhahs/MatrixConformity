@@ -452,7 +452,7 @@ def read_json(path, clock, opts):
             status = "draft"
         status = str(status).lower() if status else None
         ptype = obj.get("type")
-        types = _post_types(opts)
+        types = E.post_types(opts)
         if isinstance(ptype, str) and ptype in ("post", "page", "attachment", "revision", "nav_menu_item") \
                 and ptype not in types:
             E.skipped(opts, "post_type:" + ptype)
@@ -507,8 +507,3 @@ def read_json(path, clock, opts):
                       title=title if isinstance(title, str) else None,
                       url=url if isinstance(url, str) else None,
                       native_id=str(nid) if nid not in (None, "") else "n%d" % n, attachments=atts, meta=meta)
-
-
-def _post_types(opts):
-    v = getattr(opts, "post_types", None) or "post"
-    return {x.strip() for x in str(v).split(",") if x.strip()}

@@ -1,6 +1,6 @@
 """Build observations in the shape of modules/visualizer/schema/profile.schema.json (modules.pas)."""
 import mclog
-import datetime
+import mcobs
 import json
 import os
 
@@ -51,12 +51,8 @@ def params():
     return out
 
 
-def _now():
-    return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-
-
 def _meta(inp, **kw):
-    obs = {"observed_at": inp.get("observed_at") or _now(),
+    obs = {"observed_at": inp.get("observed_at") or mcobs.now_iso(),
            "retake_count": int(inp.get("retake_count", 0))}
     for f in ("observation_id", "rater"):
         if inp.get(f):
@@ -104,7 +100,7 @@ def from_pasq(inp, key_path=None):
     extra = {"key": key["meta"]}
     key_meta = {}
     source = inp.get("source", "in_app")
-    observed_at = inp.get("observed_at") or _now()
+    observed_at = inp.get("observed_at") or mcobs.now_iso()
     answered = total = 0
     confs = []
     versions = []

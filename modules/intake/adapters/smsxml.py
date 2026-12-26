@@ -14,7 +14,6 @@ Dates are epoch milliseconds (UTC); local time uses --tz. The app writes emoji a
 surrogate character references (&#55357;&#56832;), which are recombined before parsing.
 Parsing is incremental (XMLPullParser) so the file is never held in memory.
 """
-import os
 import re
 import xml.etree.ElementTree as ET
 

@@ -640,7 +640,7 @@ export class StrokeBuilder {
   }
 }
 
-function perpTo(n) {
+export function perpTo(n) {
   return norm(cross(n, Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
 }
 

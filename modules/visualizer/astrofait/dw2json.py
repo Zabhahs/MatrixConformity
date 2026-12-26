@@ -363,7 +363,6 @@ def convert(segs, objects, lons=None, lat=None, digits=4, align=True, keep_glyph
     house_runs = [r for r in glyph_runs if r[0] == "labels" and r[1] == "DkGreen"]
     # The first object's glyph is drawn before its marker, so it is still in the "dirs" phase.
     dir_runs = [r for r in glyph_runs if r[0] == "dirs"][:6]
-    obj_runs = [r for r in glyph_runs if r[0] == "objects"]
 
     def centroid(run):
         pts = [s[1] for s in run[2]] + [s[2] for s in run[2]]

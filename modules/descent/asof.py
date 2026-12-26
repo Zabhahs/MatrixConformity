@@ -10,13 +10,9 @@ as_of)`); it sits here until the Jyotish module takes it over (proposed).
 """
 from datetime import date, datetime, timedelta
 
-SADE_SATI = ("rising (12th)", "peak (1st)", "setting (2nd)")
-DHAIYA = ("dhaiya (4th)", "dhaiya (8th)")
-# Vimshottari order and years (modules/jyotish/jyotish.py SEQ, YR): sub-periods of a period the engine's
-# lists do not cover are laid out from it in proportion, as the engine does.
-VIMSHOTTARI = (("Ketu", 7), ("Venus", 20), ("Sun", 6), ("Moon", 10), ("Mars", 7), ("Rahu", 18), ("Jupiter", 16),
-               ("Saturn", 19), ("Mercury", 17))
-YEAR_DAYS = 365.25
+# The engine's Vimshottari order and years, year length and Saturn phase names: sub-periods of a period
+# the engine's lists do not cover are laid out from them in proportion, as the engine does.
+from jyotish.jyotish import DHAIYA, SADE_SATI, SEQ as VIMSHOTTARI, YR as YEAR_DAYS
 
 
 def to_date(s):

@@ -5,6 +5,9 @@ value), `fixed` (a stated value) or `off` (not applied). The value is recorded i
 own units; signals (0-1) are derived from it here. Signal rules are proposed
 (data/params.json "feeds").
 """
+from pas.pasq import DIMS
+from soir import config as soir_config
+from soir import scoring as soir_scoring
 
 FEED_IDS = (
     "pas.contact", "pas.compensation", "pas.digit_symbol", "pas.regression",
@@ -20,7 +23,6 @@ FEED_IDS = (
 RECORDED_ONLY = ("anima_animus.projection", "anima_animus.stage", "jyotish.dasha", "jyotish.sade_sati")
 
 STATES = ("on", "fixed", "off")
-DIMS = ("ei", "rf", "au")
 
 
 class FeedError(ValueError):
@@ -148,13 +150,11 @@ def _clamp(x):
 
 def soir_span(obs, params):
     """(low, high) of the SOI-R facet scale from the SOI-R observation, else the default."""
-    scale = dict(params["feeds"]["soir_default_scale"])
+    scale = dict(soir_config.PROPOSED)
     if obs:
         scale.update({k: obs[k] for k in ("aggregation", "form") if k in obs})
-    top = 9 if scale["form"] == "9-point" else 5
-    if scale["aggregation"] == "sum":
-        return 3.0, 3.0 * top, scale
-    return 1.0, float(top), scale
+    lo, hi = soir_scoring.facet_range("soir.behavior", scale["aggregation"], scale["form"])
+    return float(lo), float(hi), scale
 
 
 def _cut_scaled(x, cut, mx):

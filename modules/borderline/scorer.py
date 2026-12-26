@@ -6,11 +6,14 @@ modules/visualizer/schema/profile.schema.json. Every value is 0-1 unless the coo
 sets another range (then observation.value_range says which).
 """
 import mclog
+import mcobs
 import copy
-import datetime as _dt
 import json
 import os
 import re
+
+from qcae import scoring as qcae_scoring
+from raadsr import key as raadsr_key
 
 from . import feeds as feeds_mod
 from . import formula as formula_mod
@@ -33,8 +36,15 @@ class InputError(ValueError):
 
 
 def load_params(path=PARAMS_PATH):
+    """The params file, with the RAADS-R cuts and the QCAE ranges read from their scorers."""
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        params = json.load(f)
+    feeds = params["feeds"]
+    feeds["raadsr"] = {k: {"cut": raadsr_key.CUT["raadsr." + k], "max": raadsr_key.MAX["raadsr." + k]}
+                       for k in ("social_relatedness", "sensory_motor")}
+    feeds["qcae"].update((k, list(qcae_scoring.RANGES["qcae." + k]))
+                         for k in ("emotion_contagion", "perspective_taking"))
+    return params
 
 
 def load_items(params):
@@ -506,7 +516,7 @@ def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None
 
     answered_draft = len(ans)
     when = observed_at or answers.get("observed_at") or \
-        _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        mcobs.now_iso()
     obs_out = {
         "observation_id": "obs-bl-" + re.sub(r"[^0-9]", "", when)[:14],
         "instrument": "borderline composite",

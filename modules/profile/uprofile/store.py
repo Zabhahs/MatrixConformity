@@ -23,8 +23,10 @@ PROVENANCE_FIELDS = ("observed_at", "confidence", "retake_count", "rater", "sour
 
 
 class Store:
-    def __init__(self, path):
-        self.conn = db.open_store(path)
+    def __init__(self, path, sync=True):
+        """sync=False only connects: for a caller that has already opened this store once in this process
+        (migrations applied, axis registry synced, views refreshed), which axes.json cannot outdate."""
+        self.conn = db.open_store(path) if sync else db.connect(path)
         self.reg = Registry(self.conn)
         self._tx = False
 
