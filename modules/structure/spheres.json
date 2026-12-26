@@ -1,0 +1,55 @@
+{
+ "about": "The Tree of Life view: where each sphere sits and what gives it its state. Read by modules/structure/spheres.py, for scene.tree and GET /api/me/tree. The owner may change any value here.",
+ "frame": "x to the viewer's right, y up, z towards the viewer; Malkhut at y = 0, Keter at y = 1; the pillar of Chokhmah, Chesed and Netzach is on the viewer's right. The renderer scales and places it.",
+ "positions": {
+  "keter": [0, 1.0, 0],
+  "chokhmah": [0.32, 0.87, 0],
+  "binah": [-0.32, 0.87, 0],
+  "daat": [0, 0.75, 0],
+  "chesed": [0.32, 0.62, 0],
+  "gevurah": [-0.32, 0.62, 0],
+  "tiferet": [0, 0.48, 0],
+  "netzach": [0.32, 0.32, 0],
+  "hod": [-0.32, 0.32, 0],
+  "yesod": [0, 0.19, 0],
+  "malkhut": [0, 0.0, 0]
+ },
+ "states_about": "A station takes the last state in this list whose needs it meets, else dark. held: how many of its modules hold an observation. share: held / all its modules. clarity: Da'at's clarity of the held modules, 0 to 1 (a module Da'at does not measure counts as clear). takes: the fewest takes among the held modules.",
+ "states": [
+  {"state": "kindled", "needs": {"held": 1}},
+  {"state": "revealed", "needs": {"held": 1, "clarity": 0.25}},
+  {"state": "whole", "needs": {"share": 1.0, "clarity": 0.45}},
+  {"state": "deepened", "needs": {"share": 1.0, "clarity": 0.45, "takes": 2}}
+ ],
+ "station_clarity": {"daat": "daat", "malkhut": "total"},
+ "gathers_all": "malkhut",
+ "not_stored": ["clarity"],
+ "titles": {
+  "subject": "About you and your birth data",
+  "jyotish": "Jyotish",
+  "babylonian": "Babylonian sky",
+  "pas": "PAS",
+  "qcae": "QCAE (empathy)",
+  "raadsr": "RAADS-R",
+  "borderline": "Borderline composite",
+  "soir": "SOI-R",
+  "journal": "Journal",
+  "intake": "Chat intake",
+  "anima_animus": "Anima / Animus",
+  "aacs": "AACS (masculine and feminine)",
+  "consistency": "Cross-exam consistency check"
+ },
+ "writeup_sections": {
+  "keter": [],
+  "chokhmah": ["jyotish", "timing"],
+  "binah": ["pas"],
+  "daat": ["consistency"],
+  "chesed": ["qcae"],
+  "gevurah": ["raadsr"],
+  "tiferet": ["borderline"],
+  "netzach": ["soir"],
+  "hod": ["babylonian", "writing"],
+  "yesod": ["anima_animus"],
+  "malkhut": ["synthesis", "changes", "insights"]
+ }
+}

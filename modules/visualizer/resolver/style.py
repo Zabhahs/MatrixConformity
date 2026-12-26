@@ -290,5 +290,11 @@ def run(ctx):
             gap = clamp(abs(g_) / float(r[1] - r[0]))
             s("style.trail_entangle", round(0.2 + 0.5 * (1 - gap), 4), rule=42, inputs=["anima_animus.polarity.gap"])
         s("style.trail_braid", round(0.2 + 0.6 * (ctx.param("form.union", 0.5)), 4), rule=42, inputs=["form.union"])
+    # 43 the alchemical circle: its colours and glyphs, by the lexicon entries tables.circle names
+    forms = ctx.maps["form"]["tables"]["forms"]
+    colour = {i: lex[i]["values"]["colour"] for ids in t["circle"].values() for i in ids}
+    s("style.circle", {"palette": [colour[i] for i in t["circle"]["palette"]],
+                       "glyphs": [{"id": i, "glyph": forms[i]["glyph"], "colour": colour[i]}
+                                  for i in t["circle"]["glyphs"]]}, rule=43, inputs=[])
     s("style.frame_rules", [19, 23, 25, 26, 27, 28, 29, 30, 31], rule=25,
       basis="Per-frame rules (ghost layers, leak, pushes, tear, struggle states) run in the renderer.")

@@ -2214,6 +2214,8 @@
         "keys/polar.change",
         "keys/polar.care"
       ]
-    }
+    },
+    {"name": "phase 11a: scene.tree and style.circle are added to the scene", "group": "phase 11a of implementation_plan.md: the Tree of Life scene data. New scene fields; the old build has none of them.", "kind": "added", "outputs": "*scene", "paths": ["tree", "body/tree", "style/circle", "body/style/circle", "explain/style.circle"]},
+    {"name": "phase 11a: the style map's hash, for tables.circle", "group": "phase 11a of implementation_plan.md: the Tree of Life scene data. New scene fields; the old build has none of them.", "kind": "changed", "old": "b96f275f1422c3594ee2836ec212344084f3d9d8bc7f6326f0479b0d0037505b", "new": "c3fe65583b43d230423a0433e800a277c9e987e2ad43c99112c4c5ecc446412d", "outputs": "*scene", "paths": ["maps/*", "body/maps/*"]}
   ]
 }
