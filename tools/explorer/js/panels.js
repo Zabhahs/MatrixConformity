@@ -41,7 +41,7 @@
   let personCache = { key: null, sc: null };
   function personScore(p) {
     const k = p.i + "|" + S().asOfIso;
-    if (personCache.key !== k) personCache = { key: k, sc: S().model.score(p.rows, S().asOfIso, { behind: true }) };
+    if (personCache.key !== k) personCache = { key: k, sc: PX.data.withGathered(p.raw, S().model.score(p.rows, S().asOfIso, { behind: true }), S().asOfIso) };
     return personCache.sc;
   }
   function person() {
@@ -107,6 +107,7 @@
     const flags = [];
     if (!r.placed) flags.push("<span class='flag'>not yet placed</span>");
     if (r.one_sided) flags.push("<span class='flag'>one-sided: every answered statement leans one way</span>");
+    if (r.missing_sphere && r.missing_sphere.length) flags.push("<span class='flag'>built without " + r.missing_sphere.map(esc).join(", ") + "</span>");
     return "<div class='bar" + (s.focusLine === id ? " on" : "") + "' data-line='" + id + "' title='" + esc(def.meaning || "") + "'>" +
       "<span class='pa'>" + esc(def.pole_a) + "</span>" +
       "<canvas class='barc' data-line='" + id + "' data-p='" + (r.position === null ? "" : r.position) + "' data-h='" + (r.half_width === null ? "" : r.half_width) + "' data-placed='" + (r.placed ? 1 : 0) + "'></canvas>" +
@@ -602,7 +603,7 @@
   // where a line's position is made on the tree (lines.json made_at, namespace, channel; resolutions T1 and X4)
   function madeAt(l) {
     if (!l.made_at) return "";
-    if (l.made_at === "Yesod gather") return "pooled at the Yesod gather (not built yet), not stored";
+    if (l.made_at === "Yesod gather") return "pooled at the Yesod gather, not stored";
     return l.made_at + (l.namespace ? " in " + l.namespace + (l.channel ? ", on " + l.channel : "") : "") + ", not stored";
   }
 

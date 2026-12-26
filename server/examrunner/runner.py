@@ -4,11 +4,13 @@ modules/consistency), the next question, answer checks and the answers in the co
 What a screen gets for a question: wording, response options, block instructions and progress.
 Never a score.
 """
+import contextlib
 import datetime as dt
 import functools
 import json
 import re
 import secrets
+import threading
 
 import mcobs
 from exams import administration, load, load_all
@@ -106,10 +108,32 @@ class Runner:
     def __init__(self, db, decisions=None, profile_values=None, session_record=None):
         self.db = db
         self.decisions = decisions
-        self.profile_values = profile_values or (lambda account_id: {})  # for `fills` and `prefill`
+        self._read_profile = profile_values or (lambda account_id: {})  # for `fills` and `prefill`
+        self._memo = threading.local()  # the profile values read once inside one `_profile_once` call, for that thread only
         # the session's consistency check as Da'at's session record in the profile (the app's
         # _session_record); without a profile, the session's own stored copy
         self.session_record = session_record or (lambda account_id, row: loads(row["consistency"]))
+
+    def profile_values(self, account_id):
+        memo = getattr(self._memo, "values", None)
+        if memo is None:
+            return self._read_profile(account_id)
+        if account_id not in memo:
+            memo[account_id] = self._read_profile(account_id)
+        return memo[account_id]
+
+    @contextlib.contextmanager
+    def _profile_once(self):
+        """One read of the profile for a call that writes answers only (the profile cannot change inside it);
+        nothing is kept after the call, and each thread and account has its own."""
+        if getattr(self._memo, "values", None) is not None:
+            yield
+            return
+        self._memo.values = {}
+        try:
+            yield
+        finally:
+            self._memo.values = None
 
     # ---- sessions ----------------------------------------------------------------------------
     def create(self, account_id, exams):
@@ -318,11 +342,11 @@ class Runner:
         return out
 
     # ---- questions ---------------------------------------------------------------------------
-    def next_question(self, account_id, sid):
+    def next_question(self, account_id, sid, ans=None):
         row = self.session(account_id, sid)
         if row["status"] != "open":
             return {"done": True, "status": row["status"]}
-        pending = self._pending(account_id, row)
+        pending = self._pending(account_id, row, ans)
         if not pending:
             return {"done": True, "status": row["status"]}
         q = pending[0]
@@ -412,11 +436,14 @@ class Runner:
         return value
 
     def save_answer(self, account_id, sid, exam, item, body):
+        return self._save_answer(account_id, sid, exam, item, body)[0]
+
+    def _save_answer(self, account_id, sid, exam, item, body):
         """Record or change one answer, idempotently. body: {answer | skip: true, before_16?, op_id?,
         client_at?}. Any asked subject item of the session is accepted, on the path or not. A write whose
         op_id is the stored one is a replay and changes nothing; a write older (by client_at) than the stored
         one is not applied and comes back with superseded true.
-        -> {saved: {...}, superseded: bool, session: {status, updated_at, progress, frontier}}"""
+        -> ({saved: {...}, superseded: bool, session: {status, updated_at, progress, frontier}}, the session's stored answers)"""
         row = self.session(account_id, sid)
         if row["status"] != "open":
             raise Conflict("this exam session is %s" % row["status"], status=row["status"])
@@ -483,13 +510,14 @@ class Runner:
             stored = self.db.conn.execute("SELECT * FROM answer WHERE session_id = ? AND exam = ? AND item = ?",
                                           (sid, exam, item)).fetchone()
         row = self.session(account_id, sid)
-        progress, frontier = self._summary(account_id, row)
+        ans = self.answers(sid)
+        progress, frontier = self._summary(account_id, row, ans)
         return {"saved": {"exam": exam, "item": item, "answer": loads(stored["answer"]), "before_16": loads(stored["before_16"]),
                           "skipped": bool(stored["skipped"]), "revision": stored["revision"],
                           "answered_at": stored["answered_at"], "client_at": stored["client_at"]},
                 "superseded": superseded,
                 "session": {"status": row["status"], "updated_at": row["updated_at"] or row["created_at"],
-                            "progress": progress, "frontier": frontier}}
+                            "progress": progress, "frontier": frontier}}, ans
 
     def save_batch(self, account_id, sid, body):
         """body: {ops: [{exam, item, answer | skip, before_16?, op_id, client_at}]}, applied in order, each on its
@@ -518,13 +546,14 @@ class Runner:
 
     def answer(self, account_id, sid, body):
         """The original route: record one answer (a revisit is allowed). -> the next question, plus `saved`."""
-        try:
-            out = self.save_answer(account_id, sid, body.get("exam"), body.get("item"), body)
-        except Conflict as e:
-            raise RunnerError(str(e))  # as before: a closed session is 400 here
-        except ItemNotFound as e:
-            raise RunnerError(str(e))
-        nxt = self.next_question(account_id, sid)
+        with self._profile_once():
+            try:
+                out, ans = self._save_answer(account_id, sid, body.get("exam"), body.get("item"), body)
+            except Conflict as e:
+                raise RunnerError(str(e))  # as before: a closed session is 400 here
+            except ItemNotFound as e:
+                raise RunnerError(str(e))
+            nxt = self.next_question(account_id, sid, ans)  # the answers just read, no second read
         nxt["saved"] = out["saved"]
         nxt["superseded"] = out["superseded"]
         return nxt

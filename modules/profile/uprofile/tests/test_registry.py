@@ -128,6 +128,19 @@ class RegistryData(unittest.TestCase):
             self.assertEqual(ALIASES.get(old), new, old)
 
 
+class SettingsFileRead(unittest.TestCase):
+    def test_read_once_and_picked_up_when_the_file_changes(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "axes.json")
+            for text in ('{"axes": []}', '{"axes": [{"key": "x.y"}]}'):
+                with open(p, "w") as f:
+                    f.write(text)
+                got = registry.load_data(p)
+                self.assertEqual(got, json.loads(text))
+                self.assertIs(registry.load_data(p), got)  # the file is not read again while it is the same
+
+
 class RegistryStore(StoreCase):
     def test_stations_and_routes_follow_tree_json(self):
         ruling = load(os.path.join(MODULES, "structure", "tree.json"))["ruling"]

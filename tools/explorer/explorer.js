@@ -241,7 +241,7 @@
     $("asofLabel").textContent = S.asOfIso.slice(0, 10) + (S.asOfMs >= S.maxMs ? " (export)" : "");
     const t0 = performance.now();
     S.people.forEach((p) => {
-      p.cur = S.model.score(p.rows, S.asOfIso, { behind: false });
+      p.cur = D.withGathered(p.raw, S.model.score(p.rows, S.asOfIso, { behind: false }), S.asOfIso);
       p.nAns = p.cur.latestCount;
       p.age = D.age(p.birthMs, S.asOfMs);
     });
@@ -1112,7 +1112,7 @@
       ts.push(S.asOfIso);
     }
     const uniq = [...new Set(ts)].sort();
-    const weeks = uniq.map((iso) => ({ iso, ms: D.msOf(iso), take: p.takeMs.some((t) => D.endOfDayIso(t) === iso), sc: S.model.score(p.rows, iso, { behind: false, ghosts: false }) }))
+    const weeks = uniq.map((iso) => ({ iso, ms: D.msOf(iso), take: p.takeMs.some((t) => D.endOfDayIso(t) === iso), sc: D.withGathered(p.raw, S.model.score(p.rows, iso, { behind: false, ghosts: false }), iso) }))
       .filter((w) => w.sc.latestCount > 0);
     p.cache = { key, weeks };
     return weeks;
@@ -1163,7 +1163,7 @@
       if (members && !members.has(i)) return;
       if (S.selected.indexOf(i) >= 0 && S.trails) return;
       const p = S.people[i];
-      const pts = (p.raw.takes || []).filter((t) => D.msOf(t.as_of) <= S.asOfMs && t.kind !== "now").map((t) => ({ ms: D.msOf(t.as_of), take: true, sc: t }));
+      const pts = (p.raw.takes || []).filter((t) => D.msOf(t.as_of) <= S.asOfMs && t.kind !== "now").map((t) => ({ ms: D.msOf(t.as_of), take: true, sc: D.withGathered(p.raw, t, t.as_of) }));
       pts.push({ ms: S.asOfMs, take: false, sc: p.cur });
       draw1(p, pts, -1);
     });
@@ -1795,6 +1795,11 @@
     while (new Date(t).getUTCDay() !== PRINT.weekday || t > ms) t -= DAY;
     return t;
   }
+  // the spheres a real person's placed gathered lines were built without (T5), as python3 -m polar starmap names them
+  function builtWithout(p, sc, iso) {
+    const g = D.withGathered(p.raw, sc, iso);
+    return [...new Set(S.model.lineIds.flatMap((id) => (g.lines[id].placed ? g.lines[id].missing_sphere || [] : [])))].sort();
+  }
   function starmap(prev) {
     const M = S.model;
     const at = printMoment(S.asOfMs >= S.maxMs ? D.msOf(S.doc.export.as_of) : S.asOfMs + DAY - 1000);
@@ -1819,7 +1824,7 @@
       const placedC = M.lineIds.filter((id) => sc.lines[id].placed).map((id) => sc.lines[id].confidence);
       stars.push({ star_id: p.star, dir, lean: Math.round(lean * 1e4) / 1e4, magnitude: Math.round(lean * 1e4) / 1e4,
         colour: G.rgbHex(lineColour(colourLine, sc.lines[colourLine].position)), confidence: Math.round(mean(placedC) * 1e4) / 1e4,
-        fit: sp.fit, lines_placed: sp.lines_placed, held, first_print: ps ? ps.first_print || prev.print_id : D.isoWeek(at) });
+        fit: sp.fit, lines_placed: sp.lines_placed, held, built_without: builtWithout(p, sc, iso), first_print: ps ? ps.first_print || prev.print_id : D.isoWeek(at) });
     });
     const e = S.doc.export;
     return { print_id: D.isoWeek(at), as_of: iso, made_at: D.isoOf(Date.now()), key_version: e.key_version, frame_version: e.frame_version,

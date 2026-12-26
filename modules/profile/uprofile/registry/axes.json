@@ -4706,7 +4706,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line PEOPLE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line PEOPLE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "raadsr.polar_share.PEOPLE",
@@ -4717,7 +4717,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line PEOPLE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line PEOPLE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.EASE",
@@ -4728,7 +4728,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line EASE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line EASE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "raadsr.polar_share.EASE",
@@ -4739,7 +4739,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line EASE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line EASE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "anima_animus.polar_share.OPEN",
@@ -4750,7 +4750,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line OPEN, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line OPEN, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.OPEN",
@@ -4761,7 +4761,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line OPEN, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line OPEN, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "raadsr.polar_share.OPEN",
@@ -4772,7 +4772,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line OPEN, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line OPEN, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "anima_animus.polar_share.READ",
@@ -4783,7 +4783,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.READ",
@@ -4794,7 +4794,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "qcae.polar_share.READ",
@@ -4805,7 +4805,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "raadsr.polar_share.READ",
@@ -4816,7 +4816,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line READ, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.FEEL",
@@ -4827,7 +4827,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line FEEL, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line FEEL, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "qcae.polar_share.FEEL",
@@ -4838,7 +4838,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line FEEL, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line FEEL, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "raadsr.polar_share.FEEL",
@@ -4849,7 +4849,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line FEEL, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line FEEL, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "borderline.polar_share.BONDS",
@@ -4860,7 +4860,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line BONDS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line BONDS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.BONDS",
@@ -4871,7 +4871,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line BONDS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line BONDS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "anima_animus.polar.mf",
@@ -4893,7 +4893,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "borderline.polar_share.FITS",
@@ -4904,7 +4904,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.FITS",
@@ -4915,7 +4915,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "raadsr.polar_share.FITS",
@@ -4926,7 +4926,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line FITS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "raadsr.polar.manner",
@@ -4948,7 +4948,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line SELF, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line SELF, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.SELF",
@@ -4959,7 +4959,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line SELF, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line SELF, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "borderline.polar_share.MOOD",
@@ -4970,7 +4970,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line MOOD, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line MOOD, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.MOOD",
@@ -4981,7 +4981,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line MOOD, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line MOOD, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "borderline.polar_share.STRESS",
@@ -4992,7 +4992,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line STRESS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line STRESS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.STRESS",
@@ -5003,7 +5003,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line STRESS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line STRESS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "qcae.polar_share.STRESS",
@@ -5014,7 +5014,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line STRESS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line STRESS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "anima_animus.polar_share.MIND",
@@ -5025,7 +5025,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line MIND, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line MIND, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.MIND",
@@ -5036,7 +5036,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line MIND, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line MIND, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "anima_animus.polar_share.HEART",
@@ -5047,7 +5047,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line HEART, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line HEART, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "borderline.polar_share.HEART",
@@ -5058,7 +5058,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line HEART, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line HEART, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.HEART",
@@ -5069,7 +5069,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line HEART, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line HEART, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.FOCUS",
@@ -5080,7 +5080,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line FOCUS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line FOCUS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "raadsr.polar_share.FOCUS",
@@ -5091,7 +5091,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line FOCUS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line FOCUS, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "anima_animus.polar_share.CHANGE",
@@ -5102,7 +5102,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "borderline.polar_share.CHANGE",
@@ -5113,7 +5113,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.CHANGE",
@@ -5124,7 +5124,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "raadsr.polar_share.CHANGE",
@@ -5135,7 +5135,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line CHANGE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "borderline.polar_share.CARE",
@@ -5146,7 +5146,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line CARE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line CARE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "pas.polar_share.CARE",
@@ -5157,7 +5157,7 @@
    "status": "proposed",
    "held": "passage",
    "source": "docs/design/polar-axes.md (g), resolution T1 of docs/OPEN-ITEMS.md; modules/polar/home.py",
-   "meaning": "What this sphere's answers contribute to the line CARE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. Nothing pools them yet; worked out when the sphere is opened and never stored."
+   "meaning": "What this sphere's answers contribute to the line CARE, which draws on several spheres: the sum of the answers' pulls, how many were answered, how many could be shown, the sum of their squares, and how many answered questions are worded toward each pole. The Yesod gather adds the shares of a line (descent/pool.py); worked out when the sphere is opened and never stored."
   },
   {
    "key": "raadsr.polar.senses",
@@ -5212,7 +5212,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line PEOPLE, Happy on my own (-1) to Wants people around me (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line PEOPLE, Happy on my own (-1) to Wants people around me (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.ease",
@@ -5223,7 +5223,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line EASE, Shy, nervous with people (-1) to At ease with people (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line EASE, Shy, nervous with people (-1) to At ease with people (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.open",
@@ -5234,7 +5234,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line OPEN, Keeps my feelings to myself (-1) to Shows and shares my feelings (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line OPEN, Keeps my feelings to myself (-1) to Shows and shares my feelings (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.read",
@@ -5245,7 +5245,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line READ, People are a puzzle to me (-1) to Reads people easily (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line READ, People are a puzzle to me (-1) to Reads people easily (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.feel",
@@ -5256,7 +5256,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line FEEL, Unmoved, hard-hearted (-1) to Moved by others, tender-hearted (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line FEEL, Unmoved, hard-hearted (-1) to Moved by others, tender-hearted (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.bonds",
@@ -5267,7 +5267,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line BONDS, Steady, secure relationships (-1) to Stormy, clinging relationships (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line BONDS, Steady, secure relationships (-1) to Stormy, clinging relationships (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.fits",
@@ -5278,7 +5278,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line FITS, Changes myself to fit in (-1) to Stays my own self (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line FITS, Changes myself to fit in (-1) to Stays my own self (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.self",
@@ -5289,7 +5289,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line SELF, Sure of who I am (-1) to Unsure of who I am, empty inside (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line SELF, Sure of who I am (-1) to Unsure of who I am, empty inside (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.mood",
@@ -5300,7 +5300,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line MOOD, Even-keeled (-1) to Moods and temper swing (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line MOOD, Even-keeled (-1) to Moods and temper swing (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.stress",
@@ -5311,7 +5311,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line STRESS, Holds together under pressure (-1) to Comes apart under pressure (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line STRESS, Holds together under pressure (-1) to Comes apart under pressure (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.mind",
@@ -5322,7 +5322,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line MIND, Down to earth, here and now (-1) to Lives in ideas and possibilities (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line MIND, Down to earth, here and now (-1) to Lives in ideas and possibilities (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.heart",
@@ -5333,7 +5333,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line HEART, Goes by rules and logic (-1) to Goes by feeling (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line HEART, Goes by rules and logic (-1) to Goes by feeling (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.focus",
@@ -5344,7 +5344,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line FOCUS, Deep in a few things (-1) to Spread across many things, easily distracted (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line FOCUS, Deep in a few things (-1) to Spread across many things, easily distracted (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.change",
@@ -5355,7 +5355,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line CHANGE, Likes life calm and settled (-1) to Craves change and intensity (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line CHANGE, Likes life calm and settled (-1) to Craves change and intensity (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   },
   {
    "key": "polar.care",
@@ -5366,7 +5366,7 @@
    "status": "proposed",
    "held": "pooled",
    "source": "docs/design/polar-axes.md (g), resolutions T1 and T5 of docs/OPEN-ITEMS.md; modules/descent/pool.py",
-   "meaning": "Where the person stands on the line CARE, Careful, keeps myself safe (-1) to Impulsive, acts against myself (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
+   "meaning": "Where the person stands on the line CARE, Careful, keeps myself safe (-1) to Impulsive, acts against myself (+1), pooled from the shares of the spheres that ask on it. Made at the Yesod gather and at every opening, never stored. Its `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, so it equals the count the polar scorer makes. Its record names the shares it pooled and, when a sphere that asks on the line sent none (its gate is closed, it has no vessel or it gave no answer), says which is missing."
   }
  ],
  "passages": [

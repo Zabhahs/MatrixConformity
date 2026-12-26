@@ -20,9 +20,8 @@ the rule and the key those call as a library: `home.py` (group 7, 2026-12-20) is
 `readings.py` call. The 6 lines are keys of their home (`anima_animus.polar.mf`, `.draw`, `.face`,
 `soir.polar.sex`, `raadsr.polar.senses`, `.manner`) and the 40 shares are `<module>.polar_share.<LINE>`
 (pas 15, raadsr 8, borderline 8, anima_animus 6, qcae 3); all are held `passage` in the registry and stored
-by no take. The POOL step is built (group 8, 2026-12-26: `modules/descent/pool.py` makes the 15 positions `polar.people` to `polar.care` from the shares that reach the Yesod gather, through `home.pooled`). Not built yet: real people's positions read from their gather (T7). Until
-then the explorer works every position out from the answers with `score.py`, for generated and real
-people alike; what `score.py` and `table.py` compute is unchanged.
+by no take. The POOL step is built (group 8, 2026-12-26: `modules/descent/pool.py` makes the 15 positions `polar.people` to `polar.care` from the shares that reach the Yesod gather, through `home.pooled`; `shown` counts every item the person can be shown on the line, as `score.py` does, X30). Real people's positions in the explorer's file are read from their own
+gather (T7, step T7, 2026-12-26); the explorer works generated people's positions out from the answers with `score.py`, and what `score.py` computes is unchanged.
 
 | File | Role |
 |---|---|
@@ -132,14 +131,21 @@ and `takes`. Each key item whose exam has other forms carries `formats_by_form` 
 
 A take is one row per day on which the person finished an exam session (as of the end of that day,
 UTC), plus the row for now. Each take has `age_at_take`, `soir_form` (the form of the SOI-R answers it
-uses: "9-point", "5-point", "mixed", or null when it uses none; resolution X2), and for every line: placed, position,
+uses: "9-point", "5-point", "mixed", or null when it uses none; resolution X2), `gathered` (a real person's only, T7: for each line the
+gather made, its record at the take's date; below), and for every line: placed, position,
 answered, shown, coverage, sd, half_width, confidence, one_sided, made_at and the answers behind it
 (exam, item, answer as stored, answered_at, y, d, contribution, reverse_keyed); DRAW and FACE add
 sum_e and n_eff, and there y is the endorsement e and d is the location l. Then `sphere` (x, fit,
 visible_share, hidden_share, lines_placed), `ghosts` and `views`.
 
+`gathered` is written for a person whose record holds a profile snapshot (a person from the runner store with a profile store, or from
+an export file): `table.gathered_lines` runs the person's descent at the take's date, with Da'at's gates, and keeps the 21 positions: the
+6 one-sphere lines are keys of their home module and the 15 are `polar.<line>`. Each is the gather's record (placed, position, answered, shown,
+coverage, sd, half_width, confidence, one_sided; the 15 add `pooled_from` and `missing_sphere`). A line the gather made none of is left out. The
+file's format name is unchanged: an older file has no `gathered` and is read as before. The snapshot itself is not written to the file.
+
 Sources: the exam runner's SQLite store (`account`, `birth`, `exam_session`, `answer`) and, when
-given, the profile store's `subject.*` keys from `v_current` (birth data, sex at birth, gender
+given, the profile store's `subject.*` keys from `v_current`, read for everyone in one query (birth data, sex at birth, gender
 identity), both read from a private copy so the stores get no lock and no side files; files from
 `GET /api/me/export`; or the generator. About-you: the profile store first, then the runner's `birth`
 table; sex at birth and gender identity fall back to the person's own Anima / Animus routing answers
@@ -418,16 +424,26 @@ people, 59 takes) and on 5,000 generated people (17,663 takes) none differ. Roun
   week is refused), otherwise none is held. The print is written when the button is pressed; nothing
   in a static page runs it at a fixed time. The fixed weekly run is `python3 -m polar starmap --dir …`
   (see Commands), set up when the print goes live (P-20); it gives the same stars as the button.
-- **Where the positions come from** (resolution T7). Real people's positions will come from their own
-  gather, once the pooling step exists; generated people are worked out with the same library
-  function, as now. Today the export and the page work every position out from the answers with
-  `modules/polar`'s rule, for real people too.
+- **Where the positions come from** (resolution T7). Real people's positions come from their own
+  gather: for a real person the page shows the `gathered` position of the take in force at the chosen date (the date slider, the trails, the
+  person panel, the CSV), and a line the gather made none of shows as not placed. Generated people are worked out with the same
+  library function (the page's port of `score.py`). The page's scorer also gives the answers behind each line, the sphere point, the ghosts, the
+  PAS view and the check at load, for everyone; for a real person those still follow the answers, not a closed gate. So for a real person
+the CSV's `<LINE>_placed` and `_position` columns follow the gather, while `lines_placed`, the sphere point, `fit` and the views follow the
+answers, and the print's star takes direction, colour, confidence and placed count from the answers and only `built_without` from the gather.
+The print made by `python3 -m polar starmap --runner-db` gathers at the print moment; the one made from a table file or the page uses the
+`gathered` of the take in force at that moment.
+- **The missing-sphere mark** (resolution T5). On each pooled line of a real person the person panel says "built without X", with the
+  spheres named (a closed gate, no vessel, or no answer on the line; it is not a fault). The print carries the same as `built_without` on each
+  star, from the person's placed gathered lines. Nothing is added to the person's own screen.
 
 **The SOI-R form** (resolution X2). The export carries each SOI-R answer's form (`_meta.form`) and each
 take's `soir_form`, and the key carries each item's format on the other form, so the page reads a
-5-point answer on the 5-point scale, as `score.py` does. Today no source fills the form: the runner
-asks the 9-point form, and `GET /api/me/export` (`modules/profile/uprofile/export.py`) does not yet
-write `_meta.form`; that change waits on the other workflow's edits to that file.
+5-point answer on the 5-point scale, as `score.py` does. The SOI-R scorer writes the form on each take
+(`observation.form`), so the profile in `GET /api/me/export` already carries it; `table.from_export` reads it
+from the take of each session (a take's observation is `soir-<session>`) and marks that session's SOI-R answers
+`_meta.form`. `modules/profile/uprofile/export.py` is unchanged. No source asks the 5-point form today: the runner
+asks the 9-point form, so no stored take is 5-point yet.
 
 **Tests.** From the repository root: `python3 -m unittest discover -s tools/explorer/tests -v`.
 `test_compact_sample.py`: the bundled sample is what its command writes, is marked generated and is

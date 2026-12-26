@@ -1,5 +1,6 @@
 """pasqbs and pasqc through the runner, the PAS scorer and the profile store into the export
 (docs/modules/pas-scorer.md, PASQ supplements). Run from server/: python -m unittest discover -s tests -t . -v"""
+import time
 import unittest
 
 from tests.test_e2e import pick
@@ -98,6 +99,7 @@ class PasSupplement(unittest.TestCase):
 
     def test_wechsler_keeps_its_modification(self):
         self.run_session(["pas_wechsler"])
+        time.sleep(1.1)  # the sessions finish in distinct seconds, as they do for a person (the clock drops microseconds)
         before = self.pas()["values"]
         sid, seen, fin = self.run_session(["borderline_pas"], answers)
         self.assertEqual(fin["not_scored"], {})

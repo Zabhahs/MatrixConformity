@@ -50,11 +50,19 @@ def column_expr(axis_id, value_type):
     return "MAX(CASE WHEN v.axis_id = %d THEN %s END)" % (axis_id, e)
 
 
+_PIVOTS = {}
+
+
 def pivot_sql(conn):
-    """{view name: CREATE VIEW statement} for every module in the store."""
+    """{view name: CREATE VIEW statement} for every module in the store. Made once for the same modules and axes (every open of
+    a store asks); callers do not change what they are given."""
     modules = [r[0] for r in conn.execute("SELECT code FROM module ORDER BY code")]
+    rows = [(r[0], r[1], r[2], r[3]) for r in conn.execute("SELECT id, key, module, value_type FROM axis ORDER BY id")]
+    memo = (tuple(modules), tuple(rows))
+    if memo in _PIVOTS:
+        return _PIVOTS[memo]
     axes = {}
-    for r in conn.execute("SELECT id, key, module, value_type FROM axis ORDER BY id"):
+    for r in rows:
         axes.setdefault(r[2], []).append((r[0], r[1], r[3]))
     out = {}
     for m in modules:
@@ -73,6 +81,9 @@ def pivot_sql(conn):
             "WHERE o.module = '%s' AND o.role IN ('take', 'key') "
             "GROUP BY o.id, s.uid, o.uid, o.role, o.observed_at, o.confidence"
             % (PREFIX, m, ",\n  ".join(cols), m))
+    if len(_PIVOTS) > 8:
+        _PIVOTS.clear()
+    _PIVOTS[memo] = out
     return out
 
 

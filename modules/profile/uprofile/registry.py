@@ -18,9 +18,19 @@ class RegistryError(Exception):
     pass
 
 
+_DATA = {}
+
+
 def load_data(path=AXES_JSON):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    """registry/axes.json. Read once per change of the file (every open of a store reads it, twice); callers do not
+    change what they are given (a test that wants a changed registry deep-copies it first)."""
+    st = os.stat(path)
+    key = (st.st_mtime_ns, st.st_size)
+    got = _DATA.get(path)
+    if got is None or got[0] != key:
+        with open(path, encoding="utf-8") as f:
+            got = _DATA[path] = (key, json.load(f))
+    return got[1]
 
 
 HELD = ("stored", "passage", "removed", "pooled")  # axes[].held (docs/design/essence.md section 4.1); pooled: made at the Yesod gather (T1)
@@ -199,7 +209,25 @@ def drop_removed():
     return sorted(passage.DROP_REMOVED)
 
 
+_DIGESTS = {}
+
+
 def _sync_digest(data, ns_station, routes, tree_paths=None, item_mod=None, dropped=None):
+    """The digest of what sync() writes. For the registry's own cached objects (load_data, load_tree, item_modules) it is
+    worked out once: the key holds SYNC_VERSION and the objects, which the entry keeps so that an id is never reused.
+    A `data` the caller made is never remembered (it may be changed in place)."""
+    if data is not _DATA.get(AXES_JSON, (None, None))[1]:
+        return _digest_of(data, ns_station, routes, tree_paths, item_mod, dropped)
+    inputs = (data, ns_station, routes, tree_paths, item_mod)
+    key = (SYNC_VERSION,) + tuple(id(x) for x in inputs) + (tuple(dropped) if dropped is not None else None,)
+    if key not in _DIGESTS:
+        if len(_DIGESTS) > 16:
+            _DIGESTS.clear()
+        _DIGESTS[key] = (inputs, _digest_of(data, ns_station, routes, tree_paths, item_mod, dropped))
+    return _DIGESTS[key][1]
+
+
+def _digest_of(data, ns_station, routes, tree_paths, item_mod, dropped):
     blob = json.dumps({"version": SYNC_VERSION, "axes": data, "namespace_stations": ns_station, "routes": routes,
                        "tree_paths": tree_paths, "item_modules": item_mod, "drop_removed": dropped},
                       sort_keys=True, ensure_ascii=False)
@@ -395,6 +423,20 @@ def _infer_type(v):
     return "object"
 
 
+_AXES = {}
+
+
+def _axis_of(row):
+    """The Axis of a stored row, made once for the same row values (every open of a store builds all of them). Nothing
+    writes an attribute of an Axis or changes its `levels` list after it is made, so the object is shared."""
+    key = tuple(row)
+    if key not in _AXES:
+        if len(_AXES) > 5000:
+            _AXES.clear()
+        _AXES[key] = Axis(row)
+    return _AXES[key]
+
+
 class Registry:
     """In-memory view of the axis table, with alias resolution and auto-registration."""
 
@@ -405,7 +447,7 @@ class Registry:
         self.modules = {r["code"]: dict(r) for r in conn.execute("SELECT * FROM module")}
         self.by_key, self.by_id = {}, {}
         for r in conn.execute("SELECT * FROM axis ORDER BY id"):
-            self._add(Axis(r))
+            self._add(_axis_of(r))
         self.alias, self.pre_ruling = {}, {}
         for r in conn.execute("SELECT alias, axis_id, pre_ruling FROM axis_alias"):
             self.alias[r["alias"]] = self.by_id[r["axis_id"]].key

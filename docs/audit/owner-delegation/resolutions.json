@@ -26,7 +26,7 @@
  "ask": "",
  "meanwhile": "",
  "status": "applied (group 8, 2026-12-26); the shares were built in group 7",
- "notes": "Same question in the tree area (T1) and the polar area (P-05); both resolved B and both challengers let them stand. The P-05 challenger's additions (statement 14 in the basis; build_data.py and the export schema field) are taken. Group 7 (2026-12-20) built the shares: each home module's readings.py works out its share of each of the 15 lines, 40 keys named <module>.polar_share.<LINE> (pas 15, raadsr 8, borderline 8, anima_animus 6, qcae 3), held 'passage' in the registry with a passages row that carries polar {line, as: share}, six numbers each (pull_sum, answered, shown, pull_square_sum, toward_a, toward_b). Nothing pools them. Still to apply, in group 8: the POOL step and the pooled namespace polar at Yesod in tree.json, the pooled row kind in the registry, audit.py, and the T1 documents' wording of the pooling. Undo of what is built: say 'no pooling' and the shares stay as readings nothing reads, or say 'no shares' and the 40 keys and their rows come out of the registry and the readings.py files. Applied 2026-12-26 (group 8): modules/descent/pool.py makes the 15 positions (`polar.people` to `polar.care`, held 'pooled', 422 axes) at the Yesod gather and at every opening through home.pooled and score.line_numbers, from the shares that reach the gather after the gates; tree.json has the namespace `polar` at Yesod (route Tav alone), `ruling.pooled_namespaces` and the POOL step; audit.py knows a pooled namespace; the registry has the row kind and `registry.pooled()`; the readings table has `w_pooled` (migration 4) and a `pooled` branch of `v_now`. Nothing is stored. C9's 'not registry keys' no longer holds for the 46 shares and lines since group 7, and not for the 15 positions since group 8. Documents edited in group 8: docs/audit/council/resolution.md section 4.4 (POOL), polar-axes.md, polar-spec.json, docs/modules/polar.md and pas.md. Left, outside group 8's files: the wording 'not built yet' in modules/polar/build_data.py (lines 55-60), modules/polar/data/lines.json (made_at_note) and modules/polar/tests/test_data.py (line 77 asserts it), and the explorer's label in tools/explorer/js/panels.js (line 605); the keeper of modules/polar and T7 change them (build_data.py is re-run, then the polar and explorer tests). The explorer and star-map print belong to T5's to_apply and to T7."
+ "notes": "Same question in the tree area (T1) and the polar area (P-05); both resolved B and both challengers let them stand. The P-05 challenger's additions (statement 14 in the basis; build_data.py and the export schema field) are taken. Group 7 (2026-12-20) built the shares: each home module's readings.py works out its share of each of the 15 lines, 40 keys named <module>.polar_share.<LINE> (pas 15, raadsr 8, borderline 8, anima_animus 6, qcae 3), held 'passage' in the registry with a passages row that carries polar {line, as: share}, six numbers each (pull_sum, answered, shown, pull_square_sum, toward_a, toward_b). Nothing pools them. Still to apply, in group 8: the POOL step and the pooled namespace polar at Yesod in tree.json, the pooled row kind in the registry, audit.py, and the T1 documents' wording of the pooling. Undo of what is built: say 'no pooling' and the shares stay as readings nothing reads, or say 'no shares' and the 40 keys and their rows come out of the registry and the readings.py files. Applied 2026-12-26 (group 8): modules/descent/pool.py makes the 15 positions (`polar.people` to `polar.care`, held 'pooled', 422 axes) at the Yesod gather and at every opening through home.pooled and score.line_numbers, from the shares that reach the gather after the gates; tree.json has the namespace `polar` at Yesod (route Tav alone), `ruling.pooled_namespaces` and the POOL step; audit.py knows a pooled namespace; the registry has the row kind and `registry.pooled()`; the readings table has `w_pooled` (migration 4) and a `pooled` branch of `v_now`. Nothing is stored. C9's 'not registry keys' no longer holds for the 46 shares and lines since group 7, and not for the 15 positions since group 8. Documents edited in group 8: docs/audit/council/resolution.md section 4.4 (POOL), polar-axes.md, polar-spec.json, docs/modules/polar.md and pas.md. The wording 'not built yet' that group 8 left in modules/polar/build_data.py, modules/polar/data/lines.json (made_at_note), modules/polar/tests/test_data.py and the explorer's label in tools/explorer/js/panels.js was reworded in step T7 (2026-12-26; build_data.py re-run, the diff is that note only). The explorer and star-map print were done in step T7 (T5 and T7)."
 },
 {
  "id": "T2",
@@ -103,8 +103,8 @@
  "undo": "Say “(a)” and the mark is dropped, or “(c)” and the position waits until every sphere is open.",
  "ask": "",
  "meanwhile": "",
- "status": "applied (group 8, 2026-12-26) except the explorer and print, which are T7",
- "notes": "The tree resolver chose (a) and the polar resolver (b); both challengers let theirs stand. Taken (b) with the mark kept to the internal tool, which meets the tree resolver's point that nothing is added to the person's screen. Applied 2026-12-26 (group 8): a position is placed when the shares that reached the gather meet the placement rule, read on the arrived shares' own counts (shown is the sum of their shown); the record carries `missing_sphere`, the sorted list of the modules that ask on the line and sent no share (empty when none), beside `pooled_from`. The mark is in the gather, the opened view and the readings table (`w_pooled.jsn`); it reaches no person's screen. The explorer and the print do not carry it yet (T7). On the 313-person copy (as of 2026-12-26), in the 1,254 lines with a missing sphere, answered, position, sd and half_width equal score.py's and shown is smaller in 1,223 of them, which places 351 lines score.py does not place and none the other way."
+ "status": "applied (group 8, 2026-12-26); the explorer and the print in step T7, 2026-12-26; the count of items shown in step T7 by X30",
+ "notes": "The tree resolver chose (a) and the polar resolver (b); both challengers let theirs stand. Taken (b) with the mark kept to the internal tool, which meets the tree resolver's point that nothing is added to the person's screen. Applied 2026-12-26 (group 8): a position is placed when the shares that reached the gather meet the placement rule, read on the arrived shares' own counts (shown is the sum of their shown); the record carries `missing_sphere`, the sorted list of the modules that ask on the line and sent no share (empty when none), beside `pooled_from`. The mark is in the gather, the opened view and the readings table (`w_pooled.jsn`); it reaches no person's screen. As group 8 built it the explorer and the print did not carry it; step T7 added both (below). Corrected 2026-12-26 by X30: 'shown' counts every item on the line the person can be shown, whichever sphere asks it and whether or not it sent a share, as score.py counts it; a withheld sphere's answers are not counted and its items still count as shown. On the 313-person copy the whole record equals score.py's in all 4,371 pooled lines with every gate open. Step T7 (2026-12-26): the explorer's person panel words the mark 'built without X' on each pooled line and the print carries it as `built_without` on each star; nothing is added to the person's own screen."
 },
 {
  "id": "T6",
@@ -146,8 +146,8 @@
  "undo": "Say “work everyone out from stored answers” (or “generated people only”), and table.py and the page change back.",
  "ask": "",
  "meanwhile": "",
- "status": "to apply",
- "notes": "The P-22 challenger showed the page re-scores inside itself for the slider and trails; those are added."
+ "status": "applied (step T7, 2026-12-26)",
+ "notes": "The P-22 challenger showed the page re-scores inside itself for the slider and trails; those are added. Applied 2026-12-26: modules/polar/table.py gives each take of a person who has a profile snapshot (a real person) `gathered`, the 21 positions from the person's own descent at the take's date with Da'at's gates (the six one-sphere lines are keys of their home module, the 15 are polar.<line>; home.line_key names both); the explorer's page shows, for a real person, the gathered position of the take in force at the as-of date (slider, trails, person panel, CSV) and keeps its own scorer for the answers behind, the sphere, the views, generated people and the load-time check. A line the gather made none of is shown as not placed. The sphere view, the ghosts and the views of a real person are still the page's own score; they do not follow a closed gate."
 },
 {
  "id": "T8",
@@ -1218,8 +1218,8 @@
   "docs/modules/polar.md lines 368-369: updated."
  ],
  "undo": "Drop the field; the page reads every take as 9-point again.",
- "ask": "", "meanwhile": "", "status": "to apply",
- "notes": "Listed as missing by the polar challenger. Source read: polar.md at HEAD; the SOI-R definition offers both forms and marks 5-point answers with _meta.form."
+ "ask": "", "meanwhile": "", "status": "applied (step T7, 2026-12-26)",
+ "notes": "Listed as missing by the polar challenger. Source read: polar.md at HEAD; the SOI-R definition offers both forms and marks 5-point answers with _meta.form. Applied 2026-12-26: the SOI-R scorer already writes the form on each take (observation.form), so the snapshot in GET /api/me/export carried it; modules/polar/table.py from_export now reads it (a take's observation_id is 'soir-<session>') and sets _meta.form on that session's SOI-R answers, which modules/polar and the page already scaled by. modules/profile/uprofile/export.py needed no change. No source asks the 5-point form today (the runner asks the 9-point), so no stored take is 5-point yet."
 },
 {
  "id": "P-48",
@@ -2645,5 +2645,26 @@
  "meanwhile": "",
  "status": "applied (group 7)",
  "notes": "Raised by the group 7 builder (C8 is silent on it). Decided by delegation on 2026-12-21 and reported to the owner with its undo word."
+},
+{
+ "id": "X30",
+ "merged": [
+  "step T7: the count of items shown in a pooled position (group 8's open point)"
+ ],
+ "area": "The tree and the data",
+ "question": "In a pooled position, does 'shown' count every item the person can be shown on the line, or only the items of the spheres that sent a share?",
+ "class": "B",
+ "resolution": "Every item the person can be shown on the line, whichever sphere asks it and whether or not that sphere sent a share, as T5's own words say ('at least half the items the person can be shown, never fewer than 3') and as score.py counts. So the pooled record equals score.py's record for the same answers wherever no gate is closed. Where a gate is closed the withheld sphere's answers are not counted and its items still count as shown. The missing-sphere mark stays as built: it names every asking sphere that sent no share (its gate is closed, it has no vessel or it gave no answer on the line), and the explorer words it 'built without X', never as a fault.",
+ "reasoning": "One rule in one place (statement 28); T5's wording. As group 8 was built, 351 of 4,371 positions on the 313-person copy were placed for a real person and not placed by score.py for the same answers, with coverage or confidence different in about 1,000. The strongest case for the other course: a position made of the shares that arrived is read on what arrived, and the mark already says what is missing.",
+ "basis": "Statement 28: \u201cDeduplicate - ssot remember\u201d; statement 20: \u201censure compliance with that style of kabbalah and sefirot\u201d; statement 19: \u201cIf it is possible to reduce derivatives except upon transformation sphere to sphere, do so.\u201d; statement 21",
+ "to_apply": [
+  "modules/descent/pool.py and modules/polar/home.py: the count comes from modules/polar (home.share on the sphere's items, with no answers for a sphere that sent none; the sphere's own count for a share a closed gate withheld); no second copy of the rule.",
+  "docs/OPEN-ITEMS.md, docs/design/essence.md, docs/design/polar-axes.md, docs/modules/polar.md, docs/modules/profile.md, CHANGELOG.md and task.md: the point is recorded as decided and the old count corrected (done 2026-12-26)."
+ ],
+ "undo": "Say 'place on what arrived alone'.",
+ "ask": "",
+ "meanwhile": "",
+ "status": "applied (step T7, 2026-12-26)",
+ "notes": "Decided by delegation on 2026-12-26 by the orchestrator from group 8's open point (settled, not reopened). Proof on a copy of the 313-person store, every gate open: the whole pooled record equals score.py's in all 4,371 pooled lines, 0 differences (1,254 of them carry the missing-sphere mark). The w_pooled rows made before hold the old count; the stale test of rebuild-readings rests on the reading versions and the registry digest, and the code change moves neither, so the text of the 15 pooled axes (and of the 40 shares, which said nothing pools them yet) in axes.json was corrected, which moves the digest: every store is due for rebuild-readings --stale (313 of 313 on the copy; the shown counts of w_pooled then sum to 74,042 from 63,728). No migration. Undo: put the sum of the arrived shares' shown back in modules/descent/pool.py and the old text in axes.json."
 }
 ]

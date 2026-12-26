@@ -8,9 +8,8 @@ the derived keys.
 **Status, 2026-12-13.** Built (commit 3e158b4, finished 2026-12-13): the rule, the key and the scorer
 (`modules/polar`) and the explorer (`tools/explorer`), with a generated population. Built since: the six
 one-sphere lines in their home modules (X4, group 7), the shares (group 7), and the pooling of the 15
-cross-sphere positions at the Yesod gather (resolution T1, group 8, 2026-12-26). Not built yet, and
-waiting: real people's positions read from their own gather (T7). Until then `modules/polar` works every
-position out from the answers. The open points of section (h) were resolved under statement 21; each item there says how.
+cross-sphere positions at the Yesod gather (resolution T1, group 8, 2026-12-26), and in step T7 (2026-12-26) real people's
+positions read from their own gather (T7, T5, X2, X30). `modules/polar` still works generated people's positions out from the answers. The open points of section (h) were resolved under statement 21; each item there says how.
 
 Counts come from the 11 exam definitions (465 items) and from scripts kept beside the builders'
 spec (`fmap.py` holds the whole item-to-line key, `fstats.py` the counts, `frame.py` and
@@ -956,8 +955,8 @@ how they agree") was set aside by the council (TC3-24).*
 Built in group 7 (2026-12-20): the home modules work out their shares (T1) and their one-sphere lines
 (X4), by calling `modules/polar/home.py`, a thin library over `score.py`; the names, the six numbers of
 a share and where each is worked out are in the paragraphs below. Built in group 8 (2026-12-26): the POOL step
-in the gather (T1, `modules/descent/pool.py`). Not built yet: real people's positions read from their gather (T7). Until then `modules/polar`
-works every position out from the answers, for generated people and for real people alike.
+in the gather (T1, `modules/descent/pool.py`). Built in step T7 (2026-12-26): real people's positions read from their gather (T7); `modules/polar`
+works the positions of generated people out from the answers.
 
 **The 15 cross-sphere positions are pooled at the Yesod gather at every descent, and never stored.**
 They are PEOPLE, EASE, OPEN, READ, FEEL, BONDS, FITS, SELF, MOOD, STRESS, MIND, HEART, FOCUS, CHANGE
@@ -1017,11 +1016,13 @@ records this as a named arrangement, "the Yesod gather as the union where the ro
 owner to ratify; it was resolved this way by delegation under statement 21 (resolution T1).
 
 **A closed gate** (T5). A closed gate withholds that sphere's share. The position is placed if the
-shares that reach the gather meet the usual rule (at least half the items the person can be shown,
-never fewer than 3), counted on the shares that arrived: `shown` is the sum of their `shown`. Its record then
-carries a mark, "missing a sphere" (`missing_sphere`, the modules that ask on the line and sent no share), beside
-the list of pooled shares (`pooled_from`). POOL exists (group 8); the explorer will show the mark in the person
-panel and the print data will carry it (T7). The person's own scene draws such a position like any placed position.
+answers that reach the gather meet the usual rule (at least half the items the person can be shown,
+never fewer than 3). `shown` counts every item on the line the person can be shown, whichever sphere asks it and whether or not it sent a
+share (X30, 2026-12-26; group 8 first counted only the arrived shares' items): a sphere that sent none shows what its items show with no
+answers, and a withheld share keeps its own `shown`, though its answers are not counted. So the pooled record equals `score.py`'s wherever no gate
+is closed. Its record carries a mark, "missing a sphere" (`missing_sphere`, the modules that ask on the line and sent no share: a closed gate, no vessel or no
+answer on the line), beside the list of pooled shares (`pooled_from`). The explorer's person panel words it "built without X" and the
+print carries it as `built_without` on each star (T7, 2026-12-26). The person's own scene draws such a position like any placed position.
 
 **The 6 one-sphere positions** (X4, TC3-8). Each is a reading of its home sphere, named under its
 home namespace and worked out by the home `readings.py` on the home's exit channel, and not stored:
@@ -1049,10 +1050,12 @@ answers, both in Yesod; the Anima / Animus essence therefore also holds the late
 answers and shape what is asked, not how it is read: which PASQB variant a person sees is chosen
 from their PAS pole, and (for the left-out supplement only) wording is filled from that pole.
 
-**Where the explorer's positions come from** (T7). Real people's positions will come from their own
-gather, once POOL exists. Generated people (313, seed 786) have no store and no descent: the explorer
-works their positions out with the same library function. Today both are worked out by
-`modules/polar/score.py` (and the page's port of it).
+**Where the explorer's positions come from** (T7, built 2026-12-26). Real people's positions come from their own
+gather: `modules/polar/table.py` gives each take of a person who has a profile snapshot `gathered`, the 21 positions of
+the person's descent at the take's date, with Da'at's gates; the page shows the gathered position of the take in force at the
+chosen date (slider, trails, person panel). Generated people (313, seed 786) have no store and no descent: the explorer
+works their positions out with the same library function, `modules/polar/score.py` (and the page's port of it), which also does the
+answers behind each line, the sphere point and the check at load for everyone.
 
 ---
 
@@ -1116,10 +1119,10 @@ were changed by the third tree council. Each item says which.
    *Changed on 2026-12-13 (T1 and T5, following the third tree council):* the 15 are pooled at the
    Yesod gather at every descent and never stored; the record keeps the name `polar`, now at Yesod,
    route Tav. Option A (made at Da'at and stored) stays recorded as found to deviate. A closed gate
-   withholds that sphere's share; the position is placed if the shares that reach the gather meet the
-   placement rule, and carries the mark "missing a sphere" (choice (b) of T5). The 6 one-sphere lines
+   withholds that sphere's share; the position is placed if the answers that reach the gather meet the
+   placement rule (read on every item the person can be shown, X30), and carries the mark "missing a sphere" (choice (b) of T5). The 6 one-sphere lines
    are worked out by their home modules on their exit channels (X4). Section (g) has the whole of it.
-   Not built yet: POOL waits for the storage change; the home modules' code waits (X4).
+   Built: the home modules' code (group 7), POOL (group 8), and the explorer's reading from the gather and its mark (step T7).
 7. **Disagreeing with a one-sided statement.** Recommended: it pulls toward the other pole as far as
    agreeing pulls toward its own, with the one-sided flag shown. Alternative, for MANNER, SENSES, SEX
    and SELF only: disagreement pulls only to the centre (those lines then can hardly go below 0).
@@ -1199,9 +1202,8 @@ were changed by the third tree council. Each item says which.
     defaults to 313 people with seed 786 (from the register).
     *Resolved on 2026-12-13.* The channels are confirmed (P-21): hue by MF, shape by sex at birth.
     The colours are put back to the owner (P-21c); meanwhile teal, amber and grey as above. Where the
-    positions come from (T7): real people's from their own gather, once POOL exists; generated
-    people's (313, seed 786) worked out in the explorer with the same library function. Today both
-    are worked out by `modules/polar`. The page bundles a compact sample of 12 generated people
+    positions come from (T7): real people's from their own gather; generated
+    people's (313, seed 786) worked out in the explorer with the same library function. Built 2026-12-26: `gathered` on each take of a real person. The page bundles a compact sample of 12 generated people
     (seed 313) so it opens with something to show; the full 313 are written by the command line.
 19. **SOI-R global and SEX.** Recommended: readers of SOI-R global read SEX instead, leaving one
     quantity.

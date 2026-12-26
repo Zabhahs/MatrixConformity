@@ -64,6 +64,15 @@ class Weekly(unittest.TestCase):
         for k in spec["stars"][0]:
             self.assertIn(k, doc["stars"][0])
 
+    def test_a_star_names_the_spheres_its_gathered_lines_were_built_without(self):
+        """Resolution T5: the print carries the missing-sphere mark of the person's placed gathered lines."""
+        gathered = {"READ": {"placed": True, "missing_sphere": ["pas", "raadsr"]}, "FEEL": {"placed": False, "missing_sphere": ["qcae"]},
+                    "MF": {"placed": True}}
+        people = [dict(self.people[0], gathered=gathered)] + self.people[1:]
+        stars = {s["star_id"]: s for s in starmap.build(people, "2026-12-12T23:59:59Z")["stars"]}
+        self.assertEqual(stars[people[0]["star_id"]]["built_without"], ["pas", "raadsr"])
+        self.assertTrue(all(s["built_without"] == [] for k, s in stars.items() if k != people[0]["star_id"]))
+
     def test_week_files_hold_and_never_rewrite(self):
         with tempfile.TemporaryDirectory() as d:
             p1, w1 = starmap.write_week(d, self.people, "2026-12-01T09:00:00Z", made_at="x")

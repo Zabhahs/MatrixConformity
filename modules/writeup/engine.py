@@ -7,7 +7,6 @@ template slot obeys the same words-not-numbers check (insights.keys.disclosure_p
 """
 import mclog
 import glob
-import json
 import os
 
 from insights import engine as ins
@@ -27,8 +26,7 @@ def load_templates(templates_dir=TEMPLATES_DIR):
     """-> (sections sorted by order, word tables). Each section: {section, title, order, paragraphs}."""
     sections, tables = [], {}
     for path in sorted(glob.glob(os.path.join(templates_dir, "*.json"))):
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
+        data = ins.read_json(path)
         if os.path.basename(path) == "tables.json":
             tables.update({k: v for k, v in data.items() if not k.startswith("_")})
         else:

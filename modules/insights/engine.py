@@ -87,11 +87,25 @@ def exam_for(key):
 
 
 # ---- loading -----------------------------------------------------------------------------
+_JSON = {}
+
+
+def read_json(path):
+    """A rules, lexicon or template file, read once per change of the file. What it gives is shared: no caller changes it
+    (load_rules only sets the same `_file` and `value` again each time)."""
+    st = os.stat(path)
+    stamp = (st.st_mtime_ns, st.st_size)
+    got = _JSON.get(path)
+    if got is None or got[0] != stamp:
+        with open(path, encoding="utf-8") as f:
+            got = _JSON[path] = (stamp, json.load(f))
+    return got[1]
+
+
 def load_rules(rules_dir=RULES_DIR):
     rules, tables, thresholds = [], {}, {}
     for path in sorted(glob.glob(os.path.join(rules_dir, "*.json"))):
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
+        data = read_json(path)
         name = os.path.basename(path)
         if name == "thresholds.json":
             thresholds.update(data)
@@ -122,9 +136,8 @@ def threshold_from(ref):
 def load_lexicon(lex_dir=LEXICON_DIR):
     lex = {}
     for path in sorted(glob.glob(os.path.join(lex_dir, "*.json"))):
-        with open(path, encoding="utf-8") as f:
-            for e in json.load(f):
-                lex[e["id"]] = e
+        for e in read_json(path):
+            lex[e["id"]] = e
     return lex
 
 

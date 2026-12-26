@@ -623,9 +623,12 @@ class App:
             raise HTTPError(404, "the profile is empty: take an exam or enter birth data first")
         return snap
 
-    def _profile_values(self, account_id):
+    def _profile_snapshot(self, account_id):
         a = self.db.one("SELECT subject_uid FROM account WHERE id = ?", (account_id,))
-        return self.store.values(a["subject_uid"]) if a else {}
+        return a and self.store.snapshot(a["subject_uid"], None, strict=False)
+
+    def _profile_values(self, account_id):
+        return ProfileStore.values_of(self._profile_snapshot(account_id))
 
     def _exam_reads(self):
         """The profile keys the exam items read to word or skip an item (`fills.by`, `profile_fill.key`,
@@ -645,13 +648,12 @@ class App:
         """The profile values the exam runner reads: the stored values, and, for a key an exam item reads that its home
         sphere works out when its vessel is opened (the registry holds it `passage`: the primitive pole a PASQB or a
         pasqbs item is worded from), the opened value. Only the homes of those keys are opened."""
-        out = self._profile_values(account_id)
+        snap = self._profile_snapshot(account_id)  # one read for both the stored and the opened values
+        out = ProfileStore.values_of(snap)
         reg = passage.registry_passages()
         worked = {k for k in self._exam_reads() if reg["held"].get(k) == "passage"}
         homes = {r["home"] for r in reg["passages"] if r["key"] in worked}
-        a = self.db.one("SELECT subject_uid FROM account WHERE id = ?", (account_id,)) if homes else None
-        snap = a and self.store.snapshot(a["subject_uid"], None, strict=False)
-        if snap:
+        if snap and homes:
             for b in passage.open_snapshot(snap, None, homes)["modules"].values():
                 out.update({k: v for k, v in b["values"].items() if k in worked})
         return out
@@ -680,10 +682,11 @@ class App:
         ins = outputs.insights_full(g)
         birth = self._birth(aid)
         sessions = []
-        for s in self.db.q("SELECT * FROM exam_session WHERE account_id = ? ORDER BY created_at", (aid,)):
-            sessions.append({"session_id": s["id"], "exams": loads(s["exams"]), "status": s["status"],
-                             "created_at": s["created_at"], "finished_at": s["finished_at"],
-                             "answers": [{"exam": e, "item": i, **a} for (e, i), a in self.runner.visible_answers(aid, s).items()]})
+        with self.runner._profile_once():  # the profile is read once for all the sessions, not once for each
+            for s in self.db.q("SELECT * FROM exam_session WHERE account_id = ? ORDER BY created_at", (aid,)):
+                sessions.append({"session_id": s["id"], "exams": loads(s["exams"]), "status": s["status"],
+                                 "created_at": s["created_at"], "finished_at": s["finished_at"],
+                                 "answers": [{"exam": e, "item": i, **a} for (e, i), a in self.runner.visible_answers(aid, s).items()]})
         # format 2 (docs/design/essence.md section 9): the snapshots carry each take's answers and extra
         # (snapshot schema_version 2), and `readings` lists the readings worked out at their passage
         return 200, {"format": EXPORT_FORMAT, "exported_at": now_iso(),

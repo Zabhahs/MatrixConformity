@@ -145,7 +145,7 @@ def cmd_starmap(a):
     at = a.at or table.now_iso()
     if a.table:
         with open(a.table, encoding="utf-8") as f:
-            people, gen = starmap.people_from_table(json.load(f))
+            people, gen = starmap.people_from_table(json.load(f), starmap.print_moment(at))
     else:
         if a.runner_db:
             recs = table.from_runner_db(a.runner_db, a.profile_db)
@@ -202,7 +202,7 @@ def build_parser():
     g.add_argument("--runner-db", help="the exam runner's SQLite store (opened read-only)")
     g.add_argument("--export", nargs="+", help="files as GET /api/me/export returns them")
     g.add_argument("--synth", type=int, metavar="N", help="a generated population of N people")
-    p.add_argument("--profile-db", help="the profile store (SQLite), for the About-you fields (with --runner-db)")
+    p.add_argument("--profile-db", help="the profile store (SQLite), for the About-you fields and real people's gathered positions (with --runner-db)")
     p.add_argument("--seed", type=int, default=synth.DEFAULT_SEED, help="with --synth (default %(default)s)")
     common(p)
     p.set_defaults(fn=cmd_table)
@@ -219,7 +219,7 @@ def build_parser():
     g.add_argument("--runner-db", help="the exam runner's SQLite store (opened read-only)")
     g.add_argument("--export", nargs="+", help="files as GET /api/me/export returns them")
     g.add_argument("--synth", type=int, metavar="N", help="a generated population of N people")
-    p.add_argument("--profile-db", help="with --runner-db")
+    p.add_argument("--profile-db", help="with --runner-db: About-you fields and gathered positions")
     p.add_argument("--seed", type=int, default=synth.DEFAULT_SEED, help="with --synth (default %(default)s)")
     p.add_argument("--salt", default=table.DEFAULT_SALT, help="star_id salt, without --table (default %(default)s)")
     p.add_argument("--at", help="ISO time; the print is for the last Monday 12:13 UTC on or before it (default now)")

@@ -508,7 +508,8 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
 - `test_exam_flow.py`: changing and skipping answers, merged and `part_b` answers, branch changes
   that hide answers (progress, scoring, export), replays, batches, older writes, the closed
   session, Finish with items left, the open-session list, the cursor, the script, an expired
-  sign-in, migration 3 on an older store, concurrent writes.
+  sign-in, migration 3 on an older store, concurrent writes, and that the profile values are read once inside one call that writes answers and
+  are not kept after the call (docs/modules/profile.md, section 3.11).
 - `test_scene.py`: `GET /api/me/scene` with the chart sphere: attached from the birth record
   (birth moment in UTC, the cache directory), `sky.observer` from the birth place, null without
   Astrolog, without a birth time, with a failing or missing binary (logged, no 500); with the

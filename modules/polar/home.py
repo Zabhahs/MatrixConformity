@@ -200,11 +200,15 @@ def readings(module, answers, forms=None, data=None, m=None, pointed=None):
 
 
 # ---- the sum of the shares (what the pooling step in modules/descent/pool.py calls; the proof and the tests use it too) ----
-def pooled(shares, line_id, data=None):
+def pooled(shares, line_id, shown=None):
     """The position of a line of several spheres from the shares of its homes ([{SHARE_FIELDS}], those that reach), as the
     gather's pooling step adds them (C8 of docs/audit/tree-council-3/resolution.md): the sums, the position, the spread and
-    band, the placement test, the one-sided flag, coverage and confidence. -> the record `line_record` gives for the line."""
+    band, the placement test, the one-sided flag, coverage and confidence. `shown`: the count of items the person can be shown on
+    the whole line, when it is not the sum of these shares (a sphere sent none: resolution X30). -> the record `line_record`
+    gives for the line."""
     s = {f: sum(x[f] for x in shares) for f in SHARE_FIELDS}
+    if shown is not None:
+        s["shown"] = shown
     n = s["answered"]
     p = sd = h = None
     if n:

@@ -371,6 +371,20 @@ Group 6 of the build plan (Borderline: `borderline` at Tiferet), with X19 and X2
 - [x] Decided by delegation on 2026-12-20, after group 6 (the three points group 6 put "for the owner, via the orchestrator"): M2 is built (X24; see "2026-12-20 · the essence change, M2" below); the coordinate's record of the feed takes' ids and the reading versions, and the rulings file's identity (TC3-18), is not built now and rides with Q4 (X25). Until Q4 is answered nothing is recorded and every output is identical; a change to the rulings file changes what a new take opens to.
 - [x] Group 5b (X22 (ii), PAS's 19 readings) was built after this group: see "2026-12-20 · the essence change, group 5b" below. Still not built, as instructed: the checks and refusals of section 4.4 (Q5), anything about how the other values made where spheres meet are stored (Q4), pooling (group 7 and 8), the motion map's stand-in (Q27).
 
+## 2026-12-26 · the explorer reads real people's 21 polar positions from their gather (T7, the rest of T5, X2, X30)
+
+T7, the explorer and print of T5, X2 and X30 of `docs/OPEN-ITEMS.md` (X30 decided by delegation on 2026-12-26; undo word 'place on what arrived alone'). Nothing a take stores moves.
+
+- [x] X30: `shown` in a pooled position counts every item the person can be shown on the line (`pool.py`, `home.pooled`, the gather passes the withheld shares); proof on a copy of the 313-person store with every gate open: the whole pooled record equals `score.py`'s in all 4,371 lines, 0 differences.
+- [x] The old counts in `w_pooled` are brought in line: the stale test rests on the registry digest, so the text of the 15 pooled axes and of the 40 shares in `axes.json` was corrected; 313 of 313 subjects due and rebuilt on the copy; no migration.
+- [x] T7: each take of a real person in the explorer's file carries `gathered` (21 positions from the person's own descent, Da'at's gates); the page shows the gathered position of the take in force at the date (slider, trails, person panel, CSV); `score.py` and the page's scorer stay for generated people and the check at load.
+- [x] T5: the person panel words the mark "built without X"; the print carries `built_without` on each star.
+- [x] X2: a SOI-R take's form (9-point or 5-point) is read from the profile's take and set on its answers (`table.py`); `uprofile/export.py` needed no change.
+- [x] Stale wording: `build_data.py` note, `lines.json` (the note only), `test_data.py`, `panels.js`.
+- [x] Comparison: `allowed.json` unchanged (142 entries); PASS, 0 differences.
+- [x] Records: essence.md, polar-axes.md, polar.md, profile.md, OPEN-ITEMS.md and resolutions.json (X30 added; T1, T5, T7, X2 applied; 151 objects), CHANGELOG.
+- [ ] Not done: `docs/design/polar-spec.json` (`table_contract` and the `starmap` shape do not list `gathered` or `built_without`); the sphere point, ghosts and PAS view of a real person still follow the page's own score, not a closed gate; the person-from-profile-store path of `table.from_runner_db` is slow on a large store (the existing `_profile_about` query took 3.4 s a person on the 313 copy).
+
 ## 2026-12-26 · the essence change, group 8
 
 The pooling (T1 and T5 of `docs/OPEN-ITEMS.md`, decided by delegation; X26 to X29 decided by delegation on 2026-12-21): the 15 positions that draw on several spheres are pooled at the Yesod gather and stored by no take. Undo: T1 word 'no pooling', T5 word 'no mark' or 'wait until every sphere is open', X27 word 'no share without a take'; the CHANGELOG block lists what comes out.
@@ -384,10 +398,12 @@ The pooling (T1 and T5 of `docs/OPEN-ITEMS.md`, decided by delegation; X26 to X2
 - [x] The readings table: migration 4 (`w_pooled`, a `pooled` branch of `v_now`), `rows_for` returns the pooled rows, `query.opened` gives `pooled`; `PolarKinds` and the uprofile tests hold `v_now` equal to the opened view (SQLite and PostgreSQL); `rebuild-readings --stale` brings an earlier store in line.
 - [x] Comparison against 747e637: one entry marked "group 8" (142 in all), 15 keys named, none "ignore".
 - [x] After the two checks: migration 4 makes the readings tables itself for a PostgreSQL store whose readings were dropped (tested on PostgreSQL); `query.opened` pools only without a module filter; the 15 axes' text no longer names stations; `pool.rows` is cached with `lru_cache`.
-- [ ] Left for the keeper of modules/polar and T7: the wording "not built yet" in modules/polar/build_data.py (55-60), data/lines.json and tests/test_data.py (77), and the label in tools/explorer/js/panels.js (605).
-- [ ] Owner's point: whether a sphere that was simply not taken counts in `shown` and in the missing-sphere mark (see the report).
+- [x] (done in step T7, 2026-12-26) Left for the keeper of modules/polar and T7: the wording "not built yet" in modules/polar/build_data.py (55-60), data/lines.json and tests/test_data.py (77), and the label in tools/explorer/js/panels.js (605).
+- [x] (decided by delegation 2026-12-26 as X30, built in step T7) Owner's point: whether a sphere that was simply not taken counts in `shown`: it does; the mark stays.
 - [x] Records: `docs/design/essence.md` ("Group 8, as built", counts, section 10), `docs/modules/profile.md` (3.10, question 16), `docs/audit/council/resolution.md` (POOL), polar-axes.md, polar-spec.json, docs/modules/polar.md; OPEN-ITEMS.md and resolutions.json (T1 and T5 applied, X26 to X29 recorded; 150 objects); CHANGELOG.
-- [ ] Not built, as instructed: the explorer reading real people's 21 positions from their gather and showing the mark (T7), then X2 and the whole review; the motion map's stand-in (Q27); the checks of section 4.4 (Q5); anything about how the other values made where spheres meet are stored (Q4).
+- [x] Review of step T7: closed-gate test in polar `test_table.py`, browser check `soir_form`, `printMark` replaced by a `built_without` assertion, `NONE` has `shown`, `_profile_snapshot` reuses `passage._uregistry`, polar-spec.json and T5 notes corrected.
+- [ ] Left from the review, not changed (new points or costs): the print's direction, colour and confidence from the gather; one rule for the print's take in force between `--runner-db` and a table file; `table.from_runner_db` speed on a large store; the pooled rows' declared `version` "1".
+- [ ] Not built, as instructed (the explorer reading real people's 21 positions and the mark, T7 and X2, were built in step T7): the whole review; the motion map's stand-in (Q27); the checks of section 4.4 (Q5); anything about how the other values made where spheres meet are stored (Q4).
 
 ## 2026-12-20 · the essence change, group 7
 
@@ -514,3 +530,19 @@ Statement 28 ("Deduplicate - ssot", `docs/VISION.md`), decided by delegation as 
 - [x] Suites: see the CHANGELOG block for the tests changed and added
 - [ ] Part two, a later step: the polar table and explorer read the profile's answers; the runner's 12 copied birth columns; each question's text kept once instead of in every session; the export's runner answers (`exam_sessions`) and its second profile block (`profile_loose`)
 - [x] Not included: what Da'at keeps in the profile stays stored, and Q4 is still the owner's; the runner's answer rows after a finish stay kept and unread (X21 decided this; deleting them cannot be undone)
+
+## 2026-12-26 · efficiency, step 1: one profile read for each answer, settings files read once, one query for the polar table
+
+Statement 30 (`docs/VISION.md`): the time is the same work done again, not the mathematics. No output, stored value, key, format or migration moves.
+
+- [x] One profile read for each answer: `Runner._profile_once` (one call that writes answers only, one thread, one account; dropped at its end), used in `Runner.answer` and the export's loop; `App._exam_profile_values` takes one snapshot; the frozen question list is parsed once (`Runner._seq`, read-only uses only, read through); `Runner.answer` hands the saved answers to the next question (per answer: answers read 2 to 1, snapshots 4 to 1)
+- [x] Settings files read once by the file's stamp: the registry file, the profile schema, the PASQ key files, the schema's allowed symbols, the insights rule and lexicon files, the write-up templates; the sync digest (with `SYNC_VERSION` in the key), the view SQL and the Axis objects remembered for the same inputs; a changed registry file is picked up (`test_registry.SettingsFileRead`)
+- [x] `ProfileStore.snapshot` asks a SQLite file for the person before it opens the store
+- [x] Polar table: one query for everyone's `subject.*` rows; the view lines' items and pulls made once; the 313-person table is byte-equal old to new (72 MB)
+- [x] `descent/passage.py` `_clone` in place of `copy.deepcopy`: the five readings tables equal row by row on the 313-person copy; no shared container in 26,044 copies
+- [x] Two clock gaps in tests (`test_wechsler_keeps_its_modification`, `test_a_later_session_is_combined_from_the_records`), 12 runs each, 12 passes
+- [x] Comparison against 747e637: PASS, 31 tasks, 734 outputs, 0 with differences; `allowed.json` unchanged (142)
+- [x] Whole battery's finish result and the full export byte-equal with a fixed clock, 54a484a against this tree
+- [x] Suites: see the CHANGELOG block (the times before and after are there)
+- [x] Docs: `docs/modules/profile.md` section 3.11 Speed, `docs/modules/server.md`, `docs/modules/polar.md`
+- [ ] Not built: a kept SQLite connection; anything remembered about a person's profile from one request to the next; the decoding of stored answers; a second step changes how the checks are run

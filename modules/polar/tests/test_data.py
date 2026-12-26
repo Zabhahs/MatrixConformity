@@ -74,7 +74,7 @@ class TestData(unittest.TestCase):
         # modules, on their exit channels) and P-24 (FACE's pole words); lines-3
         L = _read("lines.json")
         self.assertEqual(L["version"], "lines-3")
-        self.assertIn("not built yet", L["made_at_note"])
+        self.assertIn("modules/descent/pool.py", L["made_at_note"])
         by = {l["id"]: l for l in L["lines"]}
         home = {"MF": ("anima_animus.polar", "Tav"), "DRAW": ("anima_animus.polar", "Tav"),
                 "FACE": ("anima_animus.polar", "Tav"), "SEX": ("soir.polar", "Tzadi"),

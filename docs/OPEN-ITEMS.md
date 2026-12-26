@@ -1,9 +1,9 @@
 # Open items: everything that waited for you
 
 This is every point that waited for you, as you asked: "when done package all items i did not respond to in a human-readable and contextual document with updated workflow." (20), and "Ask the questions and auto resolve open points in line with my sensibilities" (21).
-There are 150 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Twenty of them (X10 to X29) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
+There are 151 points, from three areas (the tree and the data, the polar axes, the product and the plan), with duplicates merged. Twenty-one of them (X10 to X30) came up while the storage change was being built, and one (P-49) when the explorer's bundled sample was explained.
 27 points are asked below, in 23 questions (Q6 is settled by your own words, see "Already settled"; Q27 is the newest); the fourth tree council adds three more (Q24 to Q26). Each turns on something only you know, costs money, faces outward, would add a rule to the code or the product, would change how a person at risk is answered, or is a place where your words pull two ways.
-123 are resolved: 16 settled outright by your own words, and 107 resolved in line with them.
+124 are resolved: 16 settled outright by your own words, and 108 resolved in line with them.
 Any resolution is undone by a word from you; each one says how.
 
 - **Still to come: the updated workflow** (the last part). It is added when the changes now being built have landed. It is meant to set out the order of work from there: what is built next, and which steps wait on which of your answers.
@@ -208,7 +208,7 @@ Decided: yes, if enough answers arrive (half the items you can be shown, at leas
 Your words: "I need to fully understand the dimensionality." (14); "Use those values to inform the engine." (15).
 What changes: the POOL step sets the mark; the explorer shows it.
 Undo: say "no mark", or "wait until every sphere is open".
-Status: applied (group 8, 2026-12-26), except the explorer and the star-map print, which are the next step (T7). A position is placed when the shares that reached the gather meet the rule, read on what arrived: half of the items those spheres could show, at least 3. Its record names the spheres that ask on the line and sent no share (`missing_sphere`). On the 313-person copy, 1,254 of the 4,371 pooled lines had a sphere missing: the answers, the position, the spread and the band equal what `score.py` gives, and the items shown are fewer in 1,223 of them, so 351 lines are placed here that `score.py` does not place (it counts every item the person could be shown, the missing sphere's too) and none the other way.
+Status: applied (group 8 and step T7, 2026-12-26). A position is placed when the answers that reached the gather meet the rule: half of all the items the person can be shown on the line, at least 3 (X30). Its record names the spheres that ask on the line and sent no share (`missing_sphere`). The explorer's person panel words the mark "built without X", never as a fault, and the star-map print carries it as `built_without` on each star. Nothing is added to a person's own screen.
 
 **T8. How is the SOI-R norm position kept (where a person sits against the published group for their age and sex)?**
 Decided: the SOI-R take keeps a pointer to the birth date and sex it used; the position is worked out when read, on the path Tzadi. Five fewer stored values per take. That outputs stay the same is the third council's inference.
@@ -526,6 +526,14 @@ What changes: nothing stored.
 Status: applied (group 7).
 Undo: say "count two-way items toward neither pole".
 
+**X30. How many items count as shown in a pooled position?**
+Decided: every item on the line that the person can be shown, whichever sphere asks it and whether or not that sphere sent a share, by your delegation on 2026-12-26. Where a gate is closed, that sphere's answers are not counted and its items still count as shown. The mark that names the spheres without a share stays; the explorer words it "built without X".
+Why it came up: group 8 counted only the items of the spheres that sent a share. On the 313-person copy that placed 351 of 4,371 positions for a real person that `score.py` does not place for the same answers, and changed the coverage or confidence of about 1,000.
+Your words: "Deduplicate - ssot remember" (28); "If it is possible to reduce derivatives except upon transformation sphere to sphere, do so." (19). The wording of T5 ("at least half the items the person can be shown, never fewer than 3").
+What changes: nothing stored. One placement rule holds for real and generated people. On the copy, with every gate open, the pooled record equals `score.py`'s in all 4,371 lines. The pooled rows kept in the readings table hold the old count; the text of the 15 axes changed, so every store is due for `rebuild-readings --stale`.
+Status: applied (step T7, 2026-12-26).
+Undo: say "place on what arrived alone".
+
 ### The polar axes and the explorer
 
 **P-01. Are the 21 two-pole lines and the corrected key final?**
@@ -600,6 +608,7 @@ Decided: real people's from their own gather (the same as their own scene); gene
 Your words: "so that we have an internal tool we can interact with and click any given data, plot trends, sort by birthdate/any given demographic filter and see how the total spread looks for one or many people...this is important to me as a tool" (14).
 What changes: the explorer's table and its date slider read gathered positions for real people.
 Undo: say "work everyone out from answers".
+Status: applied (step T7, 2026-12-26). Each take of a real person in the explorer's file carries `gathered`, the 21 positions from the person's own descent at the take's date, with the gates of Da'at. The page shows them for the take in force at the chosen date (the date slider, the trails, the person panel); it keeps its own scorer for generated people, for the answers behind each line and for the check at load. The sphere point, the ghosts and the PAS view of a real person are still the page's own score and do not follow a closed gate.
 
 **E. Is the explorer plan settled as built? (E-D1 to E-D6)**
 Decided: recorded as built, without claiming your approval: a page on your machine; one person now, with a date slider and trails; the seven polar groups as presets; 313 generated people, kept apart from real data; star brightness from lean and colour from the masculine-to-feminine line; the built explorer replaces the plan's file layout.
@@ -612,6 +621,7 @@ Decided: yes (9-point or 5-point), so the explorer scales it right.
 Your words: "we should maintain the original essence" (19).
 What changes: one field in the export; the page reads it.
 Undo: drop the field.
+Status: applied (step T7, 2026-12-26). The SOI-R scorer already wrote the form on each take, so the export's profile carried it; the explorer's file builder now reads it from the take of each session and marks that session's SOI-R answers with it, so a 5-point answer is scaled as a 5-point answer. No stored take is 5-point yet: the app asks the 9-point form.
 
 **P-48. Are the older axes and dimensionality documents marked as replaced?**
 Decided: each gets a dated status line saying what replaced it; the dimensionality document is rewritten after the reduced build lands, taking in your thoughts when you send them.

@@ -237,6 +237,48 @@ class TestExportFile(unittest.TestCase):
         self.assertEqual(len(person["takes"]), 2)
 
 
+class TestGathered(unittest.TestCase):
+    """Resolution T7: a real person's takes carry the positions of their own gather, all 21 lines; a generated person's do not."""
+    SNAP = {"as_of": "2026-06-10", "modules": {
+        "qcae": {"observation": {"observation_id": "q-1", "observed_at": "2026-06-01T10:00:00Z", "readings_version": "1"},
+                 "values": {}, "answers": {"QCAE": {str(i): 1 + i % 4 for i in range(1, 32)}}}}}
+
+    def test_each_take_of_a_real_person_carries_its_gathered_positions(self):
+        from descent import descend
+        g = descend(dict(self.SNAP, as_of="2026-06-05"), as_of="2026-06-05")
+        got = table.gathered_lines(D, self.SNAP, "2026-06-05T23:59:59Z")
+        self.assertEqual(got["FEEL"], g.get("polar.feel"))
+        self.assertTrue(got["FEEL"]["placed"])
+        person = {"person_id": "r-1", "about_you": table.empty_about_you(), "sessions": [], "snapshot": self.SNAP}
+        doc = table.build([person, dict(person, person_id="g-1", generated=True, snapshot=None)], as_of=AS_OF, made_at=AS_OF)
+        self.assertEqual(doc["people"][0]["takes"][-1]["gathered"]["FEEL"]["position"], got["FEEL"]["position"])
+        self.assertNotIn("snapshot", doc["people"][0])
+        self.assertNotIn("gathered", doc["people"][1]["takes"][-1])
+
+    def test_a_closed_gate_keeps_the_shown_count_loses_the_answers_and_names_the_sphere(self):
+        import sys
+        from unittest import mock
+        import visualizer.resolver.resolve  # noqa: F401  (puts the module in sys.modules; the package name hides it)
+        from raadsr import key as raadsr_key
+        snap = {"as_of": "2026-06-10", "modules": dict(self.SNAP["modules"], raadsr={
+            "observation": {"observation_id": "r-1", "observed_at": "2026-06-02T10:00:00Z", "readings_version": "1"},
+            "values": {}, "answers": {"RAADS-R": {str(i): raadsr_key.OPTIONS[i % 4] for i in range(1, 81)}}})}
+        R = sys.modules["visualizer.resolver.resolve"]
+        phase = R.daat_phase
+
+        def closed(*a, **k):
+            p = phase(*a, **k)
+            p["flat"]["clarity.gate.raadsr"] = False
+            return p
+        open_ = table.gathered_lines(D, snap, "2026-06-05T23:59:59Z")["READ"]
+        with mock.patch.object(R, "daat_phase", closed):
+            shut = table.gathered_lines(D, snap, "2026-06-05T23:59:59Z")["READ"]
+        self.assertEqual(shut["shown"], open_["shown"])
+        self.assertLess(shut["answered"], open_["answered"])
+        self.assertIn("raadsr", shut["missing_sphere"])
+        self.assertNotIn("raadsr", open_["missing_sphere"])
+
+
 class TestSoirForm(unittest.TestCase):
     """Resolution X2: each SOI-R take carries its form, and a 5-point answer is scaled as a 5-point answer."""
 
@@ -269,6 +311,16 @@ class TestSoirForm(unittest.TestCase):
         self.assertNotIn("_meta", p["answers"][-1])
         same = S.score([a for a in p["answers"] if a["session_id"] == "f-1"], D)["lines"]["SEX"]["position"]
         self.assertEqual(same, t[0]["lines"]["SEX"]["position"])
+
+    def test_the_form_comes_from_the_profile_take_when_the_answers_carry_none(self):
+        doc = self.person(meta=False)
+        doc["profile"] = {"modules": {"soir": {"observation": {"observation_id": "soir-f-2", "form": "9-point"},
+                                                "history": [{"observation": {"observation_id": "soir-f-1", "form": "5-point"}}]}}}
+        p = table.from_export(doc)
+        self.assertEqual(p["sessions"][0]["answers"][0]["_meta"], {"form": "5-point"})
+        self.assertEqual(p["sessions"][1]["answers"][0]["_meta"], {"form": "9-point"})
+        t = table.build([p], as_of=AS_OF, made_at=AS_OF)["people"][0]["takes"]
+        self.assertEqual([x["soir_form"] for x in t], ["5-point", "9-point", "9-point"])
 
     def test_no_soir_answers_no_form(self):
         self.assertIsNone(table.soir_form([{"exam": "aacs", "item": "2", "answer": 3, "answered_at": T}], AS_OF))

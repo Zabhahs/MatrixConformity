@@ -11,6 +11,9 @@ Sources, all read-only:
 build(people) scores every person at the end of each day on which they finished an exam session, and now,
 with modules/polar/score.py. A take uses the latest visible answer to each question in the sessions finished
 by its as-of time; open and abandoned sessions are not read.
+
+A person who has a profile snapshot ("snapshot" in the record: a real person) also gets each take's `gathered`: the 21
+positions from their own descent at the take's date, with Da'at's gates (resolution T7). Generated people have none.
 """
 import contextlib
 import datetime as dt
@@ -22,6 +25,7 @@ import sqlite3
 import tempfile
 from collections import OrderedDict
 
+from . import home
 from . import score as S
 
 FORMAT = "matrixconformity-polar-table/1"
@@ -111,14 +115,14 @@ def _snapshot(path):
             conn.close()
 
 
-def _profile_about(conn, subject):
-    """subject.* keys of one subject from the profile store's v_current: the About-you answers and birth data."""
-    vals = {}
-    for r in conn.execute("SELECT axis, num, txt, json FROM v_current WHERE subject = ? AND axis LIKE 'subject.%'",
-                          (subject,)):
+def _profile_about(conn):
+    """{subject: {axis: value}} of the subject.* keys in the profile store's v_current: the About-you answers and birth
+    data. One query for everyone: v_current ranks every value of the store, so a query for each person read it all again."""
+    out = {}
+    for r in conn.execute("SELECT subject, axis, num, txt, json FROM v_current WHERE axis LIKE 'subject.%'"):
         v = r["txt"] if r["txt"] is not None else (r["num"] if r["num"] is not None else _loads(r["json"]))
-        vals[r["axis"]] = v
-    return vals
+        out.setdefault(r["subject"], {})[r["axis"]] = v
+    return out
 
 
 def from_runner_db(runner_db, profile_db=None):
@@ -133,10 +137,11 @@ def from_runner_db(runner_db, profile_db=None):
 def _people(conn, pconn):
     acols = {r[1] for r in conn.execute("PRAGMA table_info(account)")}
     people = []
+    about = _profile_about(pconn) if pconn else {}
     for acc in conn.execute("SELECT * FROM account ORDER BY id").fetchall():
         acc = dict(acc)
         ay = empty_about_you()
-        prof = _profile_about(pconn, acc["subject_uid"]) if pconn else {}
+        prof = about.get(acc["subject_uid"], {})
         b = conn.execute("SELECT * FROM birth WHERE account_id = ?", (acc["id"],)).fetchone()
         b = dict(b) if b else {}
         ay["birth_date"] = prof.get("subject.birth.date") or b.get("date")
@@ -161,10 +166,24 @@ def _people(conn, pconn):
             sessions.append(OrderedDict([("session_id", s["id"]), ("exams", _loads(s["exams"])), ("status", s["status"]),
                                          ("created_at", s["created_at"]), ("finished_at", s["finished_at"]),
                                          ("answers", visible_answers(_loads(s["sequence"]), rows))]))
-        people.append(OrderedDict([("person_id", acc["subject_uid"]), ("about_you", ay), ("sessions", sessions)]))
+        person = OrderedDict([("person_id", acc["subject_uid"]), ("about_you", ay), ("sessions", sessions)])
+        if pconn:
+            person["snapshot"] = _profile_snapshot(pconn, acc["subject_uid"])
+            if person["snapshot"]:
+                _mark_soir_forms(sessions, person["snapshot"])
+        people.append(person)
     return people
 
 
+def _profile_snapshot(pconn, subject):
+    """The person's profile snapshot from a profile store's connection, as the server's gather reads it (not strict); None for
+    a person the store holds nothing of."""
+    from descent import passage
+    passage._uregistry()  # puts modules/profile on the path when it is not
+    from uprofile import export
+    if pconn.execute("SELECT 1 FROM subject WHERE uid = ?", (subject,)).fetchone() is None:
+        return None
+    return export.build(pconn, subject, strict=False)[0]
 
 
 def from_export(doc):
@@ -179,6 +198,7 @@ def from_export(doc):
     for f in ("sex_at_birth", "gender_identity"):
         if acc.get(f):
             ay[f] = acc[f]
+    snapshot = doc.get("profile_loose") or doc.get("profile")  # the gather reads the loose one (server outputs.gathered)
     sessions = []
     for s in doc.get("exam_sessions") or []:
         rows = []
@@ -192,7 +212,32 @@ def from_export(doc):
         sessions.append(OrderedDict([("session_id", s["session_id"]), ("exams", s.get("exams")), ("status", s.get("status")),
                                      ("created_at", s.get("created_at")), ("finished_at", s.get("finished_at")),
                                      ("answers", rows)]))  # the export's answers are already the visible ones
-    return OrderedDict([("person_id", acc.get("subject_id")), ("about_you", ay), ("sessions", sessions)])
+    person = OrderedDict([("person_id", acc.get("subject_id")), ("about_you", ay), ("sessions", sessions)])
+    if snapshot:
+        person["snapshot"] = snapshot
+        _mark_soir_forms(sessions, snapshot)
+    return person
+
+
+def _mark_soir_forms(sessions, snapshot):
+    """Mark each session's SOI-R answers with the form its take was scored on, where the answer carries none (resolution X2)."""
+    forms = _soir_forms(snapshot)
+    for s in sessions:
+        for r in s["answers"] if s["session_id"] in forms else ():
+            if r["exam"] == "soir" and "_meta" not in r:
+                r["_meta"] = OrderedDict([("form", forms[s["session_id"]])])
+
+
+def _soir_forms(snapshot):
+    """{session id: form} of the SOI-R takes a profile snapshot holds: a take's observation is 'soir-<session>' and carries
+    the form it was scored on (resolution X2)."""
+    block = ((snapshot or {}).get("modules") or {}).get("soir") or {}
+    out = {}
+    for t in (block.get("history") or []) + [block]:
+        o = t.get("observation") or {}
+        if o.get("form") and str(o.get("observation_id", "")).startswith("soir-"):
+            out[o["observation_id"][len("soir-"):]] = o["form"]
+    return out
 
 
 def from_export_files(paths):
@@ -254,6 +299,16 @@ def soir_form(rows, as_of, forms=None):
     return used.pop() if len(used) == 1 else "mixed"
 
 
+def gathered_lines(data, snapshot, as_of):
+    """{line id: record} of one real person's positions at `as_of`, from their own descent with Da'at's gates (resolution T7):
+    the 6 one-sphere lines are keys of their home module, the 15 others are polar.<line> (home.line_key names both). A line
+    the gather made none of is left out."""
+    from visualizer.resolver.resolve import gather  # here, not above: the resolver imports the descent, which imports modules/polar
+    day = as_of[:10]
+    g = gather(dict(snapshot, as_of=day), as_of=day)
+    return OrderedDict((l["id"], g.get(home.line_key(l))) for l in data.lines if g.get(home.line_key(l)) is not None)
+
+
 def _take(data, rows, as_of, birth_date, forms=None):
     r = S.score(rows, data, as_of=as_of, forms=forms)
     return OrderedDict([("as_of", as_of), ("age_at_take", _age(birth_date, as_of)),
@@ -280,6 +335,9 @@ def person_entry(data, p, as_of, salt=DEFAULT_SALT, behind="all"):
     now = _take(data, rows, as_of, ay.get("birth_date"), forms)
     now["kind"] = "now"
     takes.append(now)
+    if p.get("snapshot"):
+        for t in takes:
+            t["gathered"] = gathered_lines(data, p["snapshot"], t["as_of"])
     latest = S.latest_answers(rows, as_of)
     ay = OrderedDict(ay)
     for f in ("sex_at_birth", "gender_identity"):

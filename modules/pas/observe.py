@@ -12,15 +12,22 @@ SCORER = "modules/pas"
 LEVELS = ("primitive", "compensation", "modification")
 
 
+_ENUMS = {}
+
+
 def _enums():
-    """Allowed symbols per pas.* key, read from the profile schema at run time."""
+    """Allowed symbols per pas.* key, read from the profile schema at run time (once per change of the file; _place only reads it)."""
     try:
-        with open(SCHEMA, encoding="utf-8") as f:
-            s = json.load(f)
-        props = s["properties"]["modules"]["properties"]["pas"]["properties"]["values"]["properties"]
+        st = os.stat(SCHEMA)
+        stamp = (st.st_mtime_ns, st.st_size)
+        if _ENUMS.get("stamp") != stamp:
+            with open(SCHEMA, encoding="utf-8") as f:
+                s = json.load(f)
+            props = s["properties"]["modules"]["properties"]["pas"]["properties"]["values"]["properties"]
+            _ENUMS.update(stamp=stamp, enums={k: v["enum"] for k, v in props.items() if "enum" in v})
     except (OSError, KeyError, json.JSONDecodeError):
         return {}
-    return {k: v["enum"] for k, v in props.items() if "enum" in v}
+    return _ENUMS["enums"]
 
 
 def _place(values, extra):
