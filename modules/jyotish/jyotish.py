@@ -30,6 +30,8 @@ NAKS = ("Ashwini Bharani Krittika Rohini Mrigashira Ardra Punarvasu Pushya Ashle
         "Shravana Dhanishta Shatabhisha PurvaBhadrapada UttaraBhadrapada Revati").split()
 SEQ = [("Ketu",7),("Venus",20),("Sun",6),("Moon",10),("Mars",7),("Rahu",18),("Jupiter",16),("Saturn",19),("Mercury",17)]
 YR = 365.25
+SADE_SATI = ("rising (12th)", "peak (1st)", "setting (2nd)")
+DHAIYA = ("dhaiya (4th)", "dhaiya (8th)")
 def fmt(lon): s = int(lon // 30); d = lon % 30; return f"{SIGNS[s]} {int(d):02d}°{int((d%1)*60):02d}'"
 ANGLES = ("MC", "RAMC", "Obliquity", "Ayanamsa")  # driver lines that are angles, not chart points
 def horizon(lon, beta, ayanamsa, obliquity, ramc, lat):
@@ -104,7 +106,7 @@ def chart(name, utc, lat, lon, local, run, now):
     # scan 90 years from birth, and at least 5 years past the as-of date so the stay holding it is closed
     m = int(moon // 30); j0 = jd(utc); j1 = max(j0 + 90*YR, jd(NOW) + 5*YR)
     rows = run("sat", f"{j0:.2f}", f"{j1:.2f}", 1).splitlines()
-    ph = {(m - 1) % 12: "rising (12th)", m: "peak (1st)", (m + 1) % 12: "setting (2nd)", (m + 3) % 12: "dhaiya (4th)", (m + 7) % 12: "dhaiya (8th)"}
+    ph = {(m - 1) % 12: SADE_SATI[0], m: SADE_SATI[1], (m + 1) % 12: SADE_SATI[2], (m + 3) % 12: DHAIYA[0], (m + 7) % 12: DHAIYA[1]}
     segs = []; cur = None
     for ln in rows:
         j, l = map(float, ln.split()); p = ph.get(int(l // 30))
@@ -127,7 +129,7 @@ def chart(name, utc, lat, lon, local, run, now):
         **{f"jyotish.positions.{n}": v for n, v in out["positions"].items()},
         "jyotish.mahadasha": out["current"]["mahadasha"], "jyotish.antardasha": out["current"]["antardasha"],
         "jyotish.pratyantardasha": out["current"]["pratyantardasha"],
-        "jyotish.sade_sati_phase": st if st in ("rising (12th)", "peak (1st)", "setting (2nd)") else "none",
+        "jyotish.sade_sati_phase": st if st in SADE_SATI else "none",
         "jyotish.dhaiya": st if "dhaiya" in st else "none"}
     return out
 UTC = ZoneInfo("UTC")

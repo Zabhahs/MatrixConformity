@@ -6,7 +6,9 @@ other maps through the Tiferet relay and the Yesod gather (modules/descent).
 """
 import math
 import re
-from datetime import date
+
+from consistency.registry import exam_module
+from descent.asof import to_date as _date
 
 from .expr import clamp
 from .norm import normalise
@@ -16,14 +18,6 @@ MODULES = ("jyotish", "babylonian", "pas", "qcae", "raadsr", "soir", "anima_anim
 # both count and complement each other: the chart's fidelity is 1 - prod(1 - F) (tables.shared_weight),
 # and where only one can be shown the one with the higher fidelity leads (chart_lead), Jyotish on a tie.
 CHART_READINGS = ("jyotish", "babylonian")
-
-
-def _date(s):
-    if s is None:
-        return None
-    if isinstance(s, date):
-        return s
-    return date.fromisoformat(str(s)[:10])
 
 
 class Daat:
@@ -222,15 +216,6 @@ class Daat:
     def _checked(self, exam):
         return self.values("consistency").get("consistency.score.%s" % exam) is not None
 
-    def _exam_module(self, exam):
-        if exam in MODULES:
-            return exam
-        if exam.startswith("pas"):
-            return "pas"
-        if exam in ("sltdi", "tmf"):
-            return "anima_animus"
-        return exam
-
     def _cross_norm(self, how, key, v, m):
         o = self.obs(m)
         if v is None:
@@ -268,14 +253,14 @@ class Daat:
         cv = self.values("consistency")
         exams = [k.split(".", 2)[2] for k, v in cv.items() if k.startswith("consistency.score.") and v is not None
                  and k != "consistency.score.total"]
-        if not any(self._exam_module(e) == m for e in exams):
+        if not any(exam_module(e) == m for e in exams):
             return None
         divs = cv.get("consistency.divergences")
         cfg = self.t["consistency"]
         S = 0.0
         if isinstance(divs, list):
             for d in divs:
-                mods = {self._exam_module(i.get("exam")) for i in d.get("items") or [] if i.get("exam")}
+                mods = {exam_module(i.get("exam")) for i in d.get("items") or [] if i.get("exam")}
                 if m in mods:
                     mag = float(d.get(cfg["divergence_severity_field"]) or 0)
                     S += mag * (cfg["explained_factor"] if d.get("explanation") else 1.0)

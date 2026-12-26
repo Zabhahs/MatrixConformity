@@ -4,7 +4,7 @@ Item numbers are EMERGE's (items grouped by subscale, numbered 1-31 in that orde
 published form's order.
 """
 import mclog
-from datetime import datetime, timezone
+import mcobs
 
 INSTRUMENT = "QCAE"
 INSTRUMENT_VERSION = "Reniers et al. 2011; EMERGE item order (docs/modules/qcae.md)"
@@ -61,7 +61,7 @@ PT_SPREAD_KEY = "qcae.perspective_taking_spread"  # proposed name
 
 # docs/visualizer/clarity-and-scene.md section 2.5: QCAE default q 0.80 x source factor.
 DEFAULT_Q = 0.80
-SOURCE_FACTOR = {"in_app": 1.0, "transcribed": 0.95, "engine": 1.0, "computed": 1.0, "synthetic": 1.0}
+SOURCE_FACTOR = mcobs.SOURCE_FACTOR
 
 
 class ScoringError(ValueError):
@@ -162,10 +162,6 @@ def pt_spread(pt_values):
     return round((max(pts) - min(pts)) / (hi - lo), SPLIT_DECIMALS)
 
 
-def _now():
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-
-
 @mclog.traced("qcae.score")
 def score(responses, previous=None, observed_at=None, source=None, observation_id=None):
     """Score a responses object and return a module entry in the format of
@@ -195,7 +191,7 @@ def score(responses, previous=None, observed_at=None, source=None, observation_i
         "observation_id": observation_id or meta.get("observation_id") or f"obs-qcae-{len(history) + 1}",
         "instrument": INSTRUMENT,
         "instrument_version": INSTRUMENT_VERSION,
-        "observed_at": observed_at or meta.get("observed_at") or block.get("_at") or meta.get("at") or _now(),
+        "observed_at": observed_at or meta.get("observed_at") or block.get("_at") or meta.get("at") or mcobs.now_iso(),
         "confidence": meta.get("confidence", round(DEFAULT_Q * SOURCE_FACTOR[src], 4)),
         "retake_count": meta.get("retake_count", len(history)),
         "rater": "self",

@@ -1,9 +1,9 @@
 """Build the `modules.soir` block of a profile snapshot
 (modules/visualizer/schema/profile.schema.json): observation, values, extra."""
 import mclog
+import mcobs
 import json
 import os
-from datetime import datetime, timezone
 
 from . import config, scoring
 
@@ -12,7 +12,7 @@ SCHEMA_PATH = os.path.join(config.REPO_ROOT, "modules", "visualizer", "schema", 
 # docs/visualizer/clarity-and-scene.md section 2.5: SOI-R q = .83 (global alpha, both forms in
 # docs/modules/soi-r.md) times the source factor.
 RELIABILITY = 0.83
-SOURCE_FACTOR = {"in_app": 1.0, "transcribed": 0.95, "engine": 1.0, "computed": 1.0, "synthetic": 1.0}
+SOURCE_FACTOR = mcobs.SOURCE_FACTOR
 
 PROFILE_KEYS = ("soir.behavior", "soir.attitude", "soir.desire", "soir.global", "soir.desire_behavior_gap")
 
@@ -28,10 +28,6 @@ def schema_value_keys(path=SCHEMA_PATH):
     if props.get("additionalProperties", True) is not False:
         return None  # open: any key is admitted
     return set(props.get("properties", {}))
-
-
-def _now():
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 @mclog.traced("soir.score")
@@ -51,7 +47,7 @@ def build(inp, aggregation=None, form=None, rulings_path=config.RULINGS_PATH, sc
     obs = {
         "instrument": "SOI-R",
         "instrument_version": "SOI-R %s (Penke & Asendorpf 2008)" % cfg["form"],
-        "observed_at": inp.get("observed_at") or _now(),
+        "observed_at": inp.get("observed_at") or mcobs.now_iso(),
         "confidence": round(RELIABILITY * SOURCE_FACTOR.get(source, 1.0), 4),
         "retake_count": int(inp.get("retake_count", 0)),
         "rater": "self",

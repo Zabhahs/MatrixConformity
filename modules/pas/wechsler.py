@@ -7,6 +7,8 @@
 """
 import decimal
 
+import mcobs
+
 SUBTESTS = ("digit_span", "arithmetic", "information", "block_design", "similarities",
             "comprehension", "picture_arrangement", "picture_completion", "object_assembly",
             "digit_symbol")
@@ -56,7 +58,7 @@ NOTE_B_FLOOR = {TABLE_2: 12, TABLE_1: 11}
 
 # Default confidence (docs/visualizer/clarity-and-scene.md 2.5): 0.80 x form factor x source factor.
 FORM_FACTOR = {"Wechsler-Bellevue": 1.0, "WAIS": 1.0, "WB/G": 1.0, "WAIS-R": 0.95, "later": 0.0}
-SOURCE_FACTOR = {"in_app": 1.0, "transcribed": 0.95, "engine": 1.0, "computed": 1.0, "synthetic": 1.0}
+SOURCE_FACTOR = mcobs.SOURCE_FACTOR
 BASE_CONFIDENCE = 0.80
 
 

@@ -384,12 +384,12 @@ class Ingestor:
 
     def responses(self, doc, subject_uid, observed_at=None):
         """Consistency-format answers: one 'responses' observation per exam."""
+        from consistency.registry import exam_module  # modules/ is on sys.path (see the mclog import)
         ids = []
-        exam_module = _exam_modules()
         for exam, items in doc.items():
             if exam.startswith("_") or not isinstance(items, dict):
                 continue
-            module = exam_module.get(exam, exam)
+            module = exam_module(exam)
             at = items.get("_at") or doc.get("_at") or observed_at or now_iso()
             meta = items.get("_meta") or {}
             obs = dict({"instrument": exam, "observed_at": at, "rater": "self", "source": "in_app"}, **meta)
@@ -411,16 +411,6 @@ def _module_of(values, key_meta):
     if len(mods) > 1:
         raise IngestError("values span several modules: %s" % ", ".join(sorted(mods)))
     return mods.pop() if mods else None
-
-
-def _exam_modules():
-    try:
-        import os
-        from .db import REPO
-        with open(os.path.join(REPO, "modules", "consistency", "registry", "items.json"), encoding="utf-8") as f:
-            return {e: v.get("module", e) for e, v in json.load(f)["exams"].items()}
-    except (OSError, KeyError, ValueError):
-        return {}
 
 
 def _responses(responses):
