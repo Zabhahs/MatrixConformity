@@ -74,6 +74,9 @@ jobs:
         run: |
           python -m unittest discover -s borderline/tests -t . -v
           python -m borderline score --answers borderline/tests/fixtures/answers_full.json --profile visualizer/samples/sample_full.json --validate > /dev/null
+      - name: Garden tests
+        working-directory: modules
+        run: python -m unittest discover -s garden/tests -t . -v
       - name: Jyotish engine tests (stub driver)
         working-directory: modules
         run: python -m unittest discover -s jyotish/tests -t . -v
@@ -158,7 +161,7 @@ jobs:
           MC_LOG_LEVEL: DEBUG
           MC_LOG_FILE: ${{ runner.temp }}/mc-log.jsonl
         run: |
-          (cd modules && for s in consistency qcae soir raadsr anima_animus aacs pas borderline descent insights writeup visualizer/resolver visualizer/astrofait babylonian; do python -m unittest discover -s $s/tests -t . || exit 1; done)
+          (cd modules && for s in garden consistency qcae soir raadsr anima_animus aacs pas borderline descent insights writeup visualizer/resolver visualizer/astrofait babylonian; do python -m unittest discover -s $s/tests -t . || exit 1; done)
           (cd modules/profile && python -m unittest discover -s uprofile/tests -t .)
           (cd server && python -m unittest discover -s tests -t .)
           python -c "import json,sys; n=sum(1 for l in open(sys.argv[1]) if json.loads(l)['stage']); print(n, 'log records')" "$RUNNER_TEMP/mc-log.jsonl"

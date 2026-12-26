@@ -1175,3 +1175,32 @@ Both samples validate against `profile.schema.json` with Python `jsonschema` 4.2
 2020-12, format checking on). A scene resolved from each sample with the clarity formulas (struggle and
 manner included, neutral and two contrasting demeanours) and empty `sky` / `metal` / `form` /
 `motion` / `style` sections validates against `scene.schema.json`.
+
+---
+
+## 8. The garden
+
+The scene has a `garden` part when the server knows the days you signed in. It reads those days
+and nothing else. The map is `modules/visualizer/maps/garden.json`. The code is
+`modules/visualizer/resolver/garden.py`. A scene made without sign-in days has no garden, so the
+sample scenes are as before.
+
+- Each day adds one plant. There are five everyday kinds.
+- Every third day also adds a rosebush. Every fifth and every seventh day add their own plant.
+- Six small creatures arrive over the year, one of each kind: days 5, 7, 30, 91, 180 and 365.
+- A plant keeps its place for good. The place comes from your account and the day's number.
+- The garden stops at 120 plants. After that each new day goes into an older plant, oldest
+  first, and that plant grows. It stops growing at twice its first size.
+
+What the renderer receives:
+
+| Field | Meaning |
+|---|---|
+| `days` | how many days the garden shows |
+| `plants` | `id`, `kind`, `position`, `size`, `merged`, `day`, `date`, `last_day` |
+| `creatures` | `kind`, `position`, `day`, `date` |
+| `newest` | the plant of the latest day: `id`, `day`, `date`, `grew` |
+
+`position` is `[x, z]` on the ground, with the plinth at the centre. `day` is the day the plant
+first appeared and `last_day` the latest day that added to it. `merged` counts the days in it.
+`grew` is true when the latest day went into an older plant.
