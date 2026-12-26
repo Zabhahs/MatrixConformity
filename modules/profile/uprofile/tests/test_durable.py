@@ -18,7 +18,7 @@ from uprofile import adapter, bundle, db, export, ingest, query, views
 from uprofile.registry import Registry, load_data
 from uprofile.store import Store
 
-from .helpers import FIX, PKG_ROOT, REPO, StoreCase, fixture, sample
+from .helpers import FIX, PKG_ROOT, REPO, StoreCase, fixture, pg_url, sample, sqlite_only
 
 PG = os.environ.get("UPROFILE_TEST_PG")
 RUNNER_SQL = os.path.join(REPO, "server", "examrunner", "migrations")
@@ -49,6 +49,7 @@ def dump(conn, store="profile"):
 
 
 class Durability(StoreCase):
+    @sqlite_only
     def test_sqlite_is_opened_durable(self):
         self.assertEqual(self.conn.execute("PRAGMA journal_mode").fetchone()[0], "wal")
         self.assertEqual(self.conn.execute("PRAGMA foreign_keys").fetchone()[0], 1)
@@ -76,7 +77,11 @@ class Durability(StoreCase):
         conn.close()
 
     def test_foreign_keys_are_enforced(self):
-        with self.assertRaises(sqlite3.IntegrityError):
+        errors = (sqlite3.IntegrityError,)
+        if self.conn.dialect == "postgres":
+            import psycopg
+            errors = (psycopg.IntegrityError,)
+        with self.assertRaises(errors):
             self.conn.execute("INSERT INTO value (observation_id, axis_id, num) VALUES (999999, 1, 1)")
         self.conn.rollback()
 
@@ -111,6 +116,7 @@ class Durability(StoreCase):
         with self.assertRaises(ingest.IngestError):  # an id is never overwritten
             self.ingest(take("q0", "2026-01-01T00:00:00Z", qcae(21)), subject="A")
 
+    @sqlite_only
     def test_a_second_writer_waits_instead_of_failing(self):
         other = adapter.connect(self.path, check_same_thread=False)
         other.execute("BEGIN IMMEDIATE")
@@ -122,6 +128,7 @@ class Durability(StoreCase):
         other.close()
         self.assertEqual(self.count("SELECT count(*) FROM subject"), 2)
 
+    @sqlite_only
     def test_online_backup_and_restore(self):
         self.ingest(sample("sample_full.json"))
         reader = adapter.connect(self.path)  # a reader holding the store open does not stop the backup
@@ -180,8 +187,12 @@ class Views(StoreCase):
         self.assertNotIn("subject", self.conn.columns("pivot_intake")[1:])  # intake.subject keeps its full key
 
     def test_population_index_is_used(self):
+        explain = "EXPLAIN QUERY PLAN"
+        if self.conn.dialect == "postgres":  # a few rows: make the planner show whether the index can serve
+            self.conn.execute("SET enable_seqscan = off")
+            explain = "EXPLAIN"
         plan = " ".join(str(tuple(r)) for r in self.conn.execute(
-            "EXPLAIN QUERY PLAN SELECT observation_id FROM value WHERE axis_id = 5 AND num >= 3"))
+            explain + " SELECT observation_id FROM value WHERE axis_id = 5 AND num >= 3"))
         self.assertIn("value_by_axis", plan)
 
     def test_query_cli(self):
@@ -331,8 +342,7 @@ class Postgres(StoreCase):
         self.dbname = "uprofile_test_%s" % uuid.uuid4().hex[:10]
         with psycopg.connect(PG, autocommit=True) as c:
             c.execute('CREATE DATABASE "%s"' % self.dbname)
-        base = PG.rsplit("/", 1)[0]
-        self.url = "%s/%s" % (base, self.dbname)
+        self.url = pg_url(PG, self.dbname)  # keeps ?sslmode=... when the server URL has it
         self.ingest(sample("sample_full.json"))
         self.ingest(fixture("responses.json"), "responses", "R")
         self.ingest(fixture("jyotish_engine_synthetic.json"), "jyotish", "J", observed_at="2026-12-10")

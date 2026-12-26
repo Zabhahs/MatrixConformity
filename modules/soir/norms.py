@@ -123,13 +123,24 @@ def cell(form, sex, age, key, norms=None):
     if sex not in ROWS:
         raise NormError("the SOI-R norm row is male, female or pooled, not %r" % (sex,))
     label, outside = nearest_group(form, age, n)
+    r = group_cell(form, sex, label, key, n)
+    r["age_outside_table"] = outside
+    return r
+
+
+def group_cell(form, sex, label, key, norms=None):
+    """The row (n, m, sd; alpha for a published row) of an age group named by its label, for this form, row
+    sex and scale: the take records the group it read, so its mean is read again from the table
+    (soir.readings)."""
+    n = norms or load()
+    if sex not in ROWS:
+        raise NormError("the SOI-R norm row is male, female or pooled, not %r" % (sex,))
     scale = scale_of(key)
     if sex == "pooled":
         mr, fr = _published(n, form, label, "male", scale), _published(n, form, label, "female", scale)
         r = dict(pooled_row(mr, fr), group=label, page=mr["page"], table=mr["table"], file=mr["file"])
     else:
         r = _published(n, form, label, sex, scale)
-    r["age_outside_table"] = outside
     return r
 
 
@@ -163,7 +174,8 @@ def age_at(birth, when):
 
 
 def reading(scores, aggregation, form, values, when, norms=None):
-    """The SOI-R observation's norm block (extra.norm): the row used and z per scale, or None when no
+    """The SOI-R take's norm block (observe.norm_keys makes its soir.norm.* keys; soir/readings.py works them out when the
+    vessel is opened, from the facts the take points to): the row used and z per scale, or None when no
     birth date is recorded. scores: {soir.* key: value}; values: profile values (the subject.* keys);
     when: the date of the take."""
     import datetime as dt

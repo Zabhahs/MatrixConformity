@@ -1,0 +1,76 @@
+{
+ "lines": 21,
+ "triads": [
+  {
+   "id": "T1",
+   "name": "Meeting people",
+   "lines": [
+    "PEOPLE",
+    "EASE",
+    "OPEN"
+   ]
+  },
+  {
+   "id": "T2",
+   "name": "Close to others",
+   "lines": [
+    "READ",
+    "FEEL",
+    "BONDS"
+   ]
+  },
+  {
+   "id": "T3",
+   "name": "How I come across",
+   "lines": [
+    "MF",
+    "FITS",
+    "MANNER"
+   ]
+  },
+  {
+   "id": "T4",
+   "name": "Holding together",
+   "lines": [
+    "SELF",
+    "MOOD",
+    "STRESS"
+   ]
+  },
+  {
+   "id": "T5",
+   "name": "How I think and choose",
+   "lines": [
+    "MIND",
+    "HEART",
+    "FOCUS"
+   ]
+  },
+  {
+   "id": "T6",
+   "name": "Stimulation and risk",
+   "lines": [
+    "CHANGE",
+    "CARE",
+    "SENSES"
+   ]
+  },
+  {
+   "id": "T7",
+   "name": "Desire and the other side of me",
+   "lines": [
+    "SEX",
+    "DRAW",
+    "FACE"
+   ]
+  }
+ ],
+ "default_triad": "T1",
+ "right_angles": "the three lines of each triad are exactly at right angles",
+ "tight": "sum of u u^T over the 21 lines = 7 I exactly",
+ "smallest_angle_deg": 27.1,
+ "mean_nearest_angle_deg": 27.6,
+ "how_built": "Six rotated copies of the x, y, z triad, chosen by search to make the smallest angle between any two lines as large as found (27.1 deg; not proven best). Script: frame.py.",
+ "placement_rule": "T1 on x, y, z. The other six triads, and the order of lines within each, are placed to minimise the sum over line pairs in different triads of (shared questionnaire share) x cos^2(angle), so lines drawing on the same questionnaire are kept far apart. Script: assign.py. Nearness of two lines carries no finding; each line's nearest lines are listed in axes[].nearest_lines and shown in the tool. frame-1 was placed with the shares of key-1. Re-run with the shares of key-2, the same search finds a layout that turns SELF, MOOD, CHANGE and CARE and lowers the cost from 9.109 to 9.048 (random layouts average 10.73); frame-1 is kept unchanged, so directions do not move with each key correction.",
+ "version": "frame-1"
+}

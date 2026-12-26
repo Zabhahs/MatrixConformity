@@ -1,0 +1,408 @@
+{
+ "version": "views-1",
+ "views": [
+  {
+   "id": "PAS",
+   "name": "The PAS's own axes (E-I, R-F, A-U)",
+   "note": "The PAS's own three polar dimensions, as the instrument names them (docs/modules/pas.md), offered as one extra right-angled group view: E-I on x, R-F on y, A-U on z. Each position is the signed mean, from -1 to +1, of the person's answers to the 20 PASQ Primitive items the PAS key puts on that dimension (modules/exams/defs/pasq.json, probed against PASF's scorer in modules/instruments/pasq_key.json: every item weighs the same, option (a) is always the first pole). Option (a) pulls toward pole_a (E, R, A) and option (b) toward pole_b (I, F, U): P = sum(pull * y) / n with y = +1 for (a), -1 for (b). Answers in, positions out: no stored PAS score is read. Placed when at least 10 of the 20 items are answered. 0 is 10 of 20 first-pole answers; PASF's own dividing line (8 of 20 first-pole answers, strength 0) sits at +0.2. The 10 H/L items (weight 0 in PASF's scorer) and the PASQB Basic variants (which give compensation, not a place on the dimension) are not used. This view is not part of the 21-line frame and takes no part in the sphere view. It is the only place where a question counts on a second line: 49 of these 60 PASQ items also count on one of the 21 lines by their wording. The owner delegated the choice of lines on 2026-12-12.",
+   "outside_frame": true,
+   "lines": [
+    {
+     "id": "E-I",
+     "pole_a": "Externalizer",
+     "pole_b": "Internalizer",
+     "meaning": "Perceptual, environment-dependent, doing (\"out there\") versus ideational, self-sufficient, thinking (\"in here\").",
+     "direction": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "R-F",
+     "pole_a": "Rigid",
+     "pole_b": "Flexible",
+     "meaning": "Narrow, focused, insulated reactivity versus wide, sensitive, easily distracted reactivity.",
+     "direction": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "id": "A-U",
+     "pole_a": "Acceptable",
+     "pole_b": "Unacceptable",
+     "meaning": "Inherent role-playing adaptability: socially versatile versus limited to a few roles.",
+     "direction": [
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "key": [
+    {
+     "exam": "pasq",
+     "item": "2",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "3",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "4",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "5",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "6",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "7",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "9",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "10",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "11",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "12",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "13",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "14",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "16",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "17",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "18",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "19",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "20",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "21",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "23",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "24",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "25",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "26",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "27",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "28",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "30",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "31",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "32",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "33",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "34",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "35",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "37",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "38",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "39",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "40",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "41",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "42",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "44",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "45",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "46",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "47",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "48",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "49",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "51",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "52",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "53",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "54",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "55",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "56",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "58",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "59",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "60",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "61",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "62",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "63",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "65",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "66",
+     "line": "E-I",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "67",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "68",
+     "line": "R-F",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "69",
+     "line": "A-U",
+     "pull": -1
+    },
+    {
+     "exam": "pasq",
+     "item": "70",
+     "line": "A-U",
+     "pull": -1
+    }
+   ]
+  }
+ ]
+}

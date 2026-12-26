@@ -11,7 +11,7 @@ def run(responses, decisions=None, overlaps=None, items=None):
 
 
 def comp(res, gid):
-    return next(c for c in res["extra"]["comparisons"] if c["id"] == gid)
+    return next(c for c in res["values"]["consistency.comparisons"] if c["id"] == gid)
 
 
 def plain(gid):
@@ -353,7 +353,8 @@ class Combine(unittest.TestCase):
         b = check.run(registry(overlaps=g), {"qcae": {"30": 4, "31": 1}}, "2026-12-06T00:00:00+00:00")
         a = check.explain(a, "qcae14-18", "It depends on the day.")
         c = check.combine([a, b])
-        self.assertEqual({x["id"] for x in c["extra"]["comparisons"]}, {"qcae14-18", "qcae30-31"})
+        self.assertEqual({x["id"] for x in c["values"]["consistency.comparisons"]}, {"qcae14-18", "qcae30-31"})
+        self.assertNotIn("comparisons", c["extra"])
         divs = {d["id"]: d for d in c["values"]["consistency.divergences"]}
         self.assertEqual(set(divs), {"qcae14-18", "qcae30-31"})  # a's divergence is not hidden by b
         self.assertEqual(divs["qcae14-18"]["explanation"], "It depends on the day.")
@@ -366,6 +367,16 @@ class Combine(unittest.TestCase):
         d = check.run(registry(overlaps=g), {"qcae": {"14": 3, "18": 3}}, "2026-12-07T00:00:00+00:00")
         e = check.combine([a, b, d])
         self.assertEqual({x["id"] for x in e["values"]["consistency.divergences"]}, {"qcae30-31"})
+
+    def test_a_check_stored_before_comparisons_were_a_key_still_combines(self):
+        """Read-forward: an older result holds its comparisons in extra (docs/VISION.md, fifteenth statement)."""
+        g = [group("qcae14-18")]
+        a = check.run(registry(overlaps=g), {"qcae": {"14": 4, "18": 1}}, NOW)
+        old = dict(a, values={k: v for k, v in a["values"].items() if k != "consistency.comparisons"},
+                   extra=dict(a["extra"], comparisons=a["values"]["consistency.comparisons"]))
+        c = check.combine([old])
+        self.assertEqual([x["id"] for x in c["values"]["consistency.comparisons"]], ["qcae14-18"])
+        self.assertEqual(c["values"]["consistency.count"], a["values"]["consistency.count"])
 
     def test_one_session_combines_to_itself(self):
         a = run({"qcae": {"14": 4, "18": 1}}, overlaps=[group("qcae14-18")])

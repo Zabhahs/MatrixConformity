@@ -96,8 +96,15 @@ class SelfHarm(unittest.TestCase):
         return {"as_of": "2026-12-10", "values": {"borderline.coordinate": 0.4, "borderline.flags.self_harm_positive": flag}}
 
     def test_raised_when_true(self):
-        # no feed on: Da'at closes the Borderline gate, and the answer is raised all the same
-        self.assertIn("borderline", source.gather(self.flat(True)).closed)
+        # Borderline's coverage is its own answered items (docs/VISION.md, seventeenth statement): a take with no
+        # item counted as answered has a closed gate, and the answer is raised all the same
+        closed = {"as_of": "2026-12-10", "modules": {"borderline": {
+            "observation": {"observed_at": "2026-12-01T00:00:00Z", "items_answered": 0, "items_total": 64},
+            "values": self.flat(True)["values"]}}}
+        self.assertIn("borderline", source.gather(closed).closed)
+        ids = [b["id"] for s in writeup.build(closed)["sections"] for b in s["blocks"]]
+        self.assertIn("BL-SELFHARM", ids)
+        self.assertNotIn("borderline", source.gather(self.flat(True)).closed)  # values, no item counts: open
         doc = writeup.build(self.flat(True))
         ids = [b["id"] for s in doc["sections"] for b in s["blocks"]]
         self.assertIn("BL-SELFHARM", ids)

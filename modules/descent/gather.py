@@ -13,7 +13,7 @@ import os
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timezone
 
-from . import asof as asof_mod
+from . import passage, pool
 from .asof import to_date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,14 +24,11 @@ TREE = os.path.join(MODULES, "structure", "tree.json")
 MEASURE_FIELDS = ("aggregation", "form", "polarity_range", "polarity_feminine_high", "type_range", "value_range",
                   "test_form", "chart", "birth_time_uncertainty_min", "birth_time_sources", "ayanamsa", "as_of",
                   "model", "codebook_version", "lexicon_version", "coverage", "input_level")
-# Fields of a take's `extra` that are its scale's reference frame, carried with `measure` like the scale
-# fields above: the SOI-R norm position, computed once at the take (soir.observe; soir.norms.reading)
-# and read from here by the outputs, never recomputed downstream (docs/audit/data-chain/review.md 6).
-MEASURE_EXTRA = {"soir": ("norm", "norm_refused")}
-# Engine blocks the relay forwards as <namespace>.extra.* (part of their station's vessel).
-ENGINE_EXTRA = ("jyotish", "babylonian")
-# The Babylonian and Jyotish readings complement each other: both namespaces relay whenever both
-# are stored (implementation_plan.md D7); where only one reading can be shown, the outputs pick the
+# Every reading is a key (docs/VISION.md, fifteenth statement): nothing of a take's `extra` passes the gather.
+# A take stored before its readings were keys is read forward by descent.legacy.lift, at read time.
+# The Babylonian and Jyotish readings complement each other: both namespaces are gathered whenever
+# both are stored (jyotish.* by the relay, babylonian.* with the lower stations)
+# (implementation_plan.md D7); where only one reading can be shown, the outputs pick the
 # one with the higher fidelity (modules/visualizer/resolver/fidelity.py).
 # Stations below Tiferet whose namespaces the gather adds itself (resolution section 2.3, step 3).
 LOWER = ("netzach", "hod", "yesod")
@@ -209,14 +206,17 @@ def as_of_view(snapshot, as_of=None):
     if snap_as_of and snap_as_of > want:
         raise DescentError("snapshot %s is dated %s, after the gather's as-of %s; export the snapshot at %s"
                            % (data.get("snapshot_id"), snap_as_of, want, want))
-    notes, blocks = [], {}
+    notes, blocks, dated_notes = [], {}, []
     for mod, block in (data.get("modules") or {}).items():
         if not isinstance(block, dict):
             continue
-        takes = [{"observation": h.get("observation") or {}, "values": dict(h.get("values") or {})}
+        # each take keeps its own side block and answers (essence.md section 6): an earlier take carries them
+        # when the snapshot gives them; the block's own belong to its latest take
+        takes = [{"observation": h.get("observation") or {}, "values": dict(h.get("values") or {}),
+                  "extra": h.get("extra") or {}, "answers": h.get("answers") or {}}
                  for h in block.get("history") or []]
         main = {"observation": block.get("observation") if isinstance(block.get("observation"), dict) else None,
-                "values": _block_values(block)}
+                "values": _block_values(block), "extra": block.get("extra") or {}, "answers": block.get("answers") or {}}
         takes.append(main)
         dated = [t for t in takes if t["observation"] and _obs_date(t["observation"])]
         no_take = False
@@ -225,13 +225,44 @@ def as_of_view(snapshot, as_of=None):
                     or _obs_date(t["observation"]) <= want]
             if len(kept) < len(takes):
                 notes.append("%s: %d take(s) observed after %s left out" % (mod, len(takes) - len(kept), want))
+            # the current take is the latest observation of role take (section 5, rule 1): an answer set is
+            # never the current take
+            kept = [t for t in kept if (t["observation"] or {}).get("role", "take") == "take"]
             if kept:
                 main, earlier = kept[-1], kept[:-1]
             else:  # no take yet; a key observation on or before as_of still stands
-                main, earlier, no_take = {"observation": None, "values": {}}, [], True
+                main, earlier, no_take = {"observation": None, "values": {}, "extra": {}, "answers": {}}, [], True
         else:
             earlier = []
         vals, key_meta = _key_values(takes, main, block, want, notes)
+        if key_meta and main["observation"]:
+            # a new take of a module that replays its takes (PAS) stores no reading, so a take, or a key observation it would
+            # have given, that is later than a key observation the store still holds is found in the replay, and stands over
+            # it, as its stored value did (a key observation wins a tie)
+            far = datetime.max.replace(tzinfo=timezone.utc)
+            for k, (v, when) in passage.dated_readings(mod, dict(main, values=vals), block, want, data, earlier).items():
+                m = key_meta.get(k)
+                if m is not None and when is not None and when > (_obs_time(m) or far):
+                    vals[k] = v
+                    del key_meta[k]
+        # every take is opened through the passage (essence.md, Build plan): stored keys as stored, readings the
+        # take lacks worked out by its home module's readings.py; the current Jyotish take re-dated last. Each
+        # take is opened with its own side block: the block's for its latest take, a history entry's own for an
+        # earlier one (none, in a snapshot that does not give history entries theirs)
+        # The side block the opening's legacy fill and dated re-read use is as before: the block's, for its
+        # latest take only (an earlier take kept for the date is read from its values); the Essence a reading
+        # function receives always has the take's own side block.
+        latest = main is takes[-1]
+        vals = passage.open_take(mod, dict(main, values=vals), block, want, view=data, earlier=earlier,
+                                 current=True, default_ref=snap_as_of, notes=dated_notes, side=latest)
+        # an earlier take is opened with every other take the view keeps: a module that replays its takes (PAS)
+        # stops the replay at the end of the take's own session, so a take scored with a later one of its session
+        # is scored as it was (the session's last take is the one the profile's block was handed to)
+        kept = earlier + [main]
+        earlier = [dict(t, values=passage.open_take(mod, t, block, want, view=data,
+                                                    earlier=[x for x in kept if x is not t],
+                                                    current=False, side=False))
+                   for t in earlier]
         if no_take and not key_meta:
             continue
         if no_take:  # as the export: the latest key observation is main
@@ -244,17 +275,7 @@ def as_of_view(snapshot, as_of=None):
         blocks[mod] = out
     view = {PREPARED: True, "source": snapshot, "as_of": want, "snapshot_as_of": snap_as_of,
             "snapshot_id": data.get("snapshot_id"), "subject_id": data.get("subject_id"),
-            "notes": notes, "blocks": blocks}
-    # stations' as-of readers: values descend already dated. A take is re-read whenever the date its values
-    # were computed for (the engine's own as-of, carried on the observation) is not the gather's date, so a
-    # running period stored on the day of entry is not shown as current later.
-    for mod, reader in asof_mod.READERS.items():
-        b = blocks.get(mod)
-        if b and b["extra"]:
-            ref = asof_mod.reference_date(b["observation"], b["extra"]) or snap_as_of
-            if ref != want:
-                b["values"], n = reader(b["values"], b["extra"], want)
-                view["notes"] += n
+            "notes": notes + dated_notes, "blocks": blocks}
     return view
 
 
@@ -313,21 +334,8 @@ def _key_values(takes, main, block, want, notes):
     return vals, key_meta
 
 
-def _flatten(prefix, obj, out):
-    if isinstance(obj, dict) and obj:
-        for k, v in obj.items():
-            _flatten(prefix + "." + str(k), v, out)
-    else:
-        out[prefix] = obj
-    return out
-
-
-def _measure(obs, ns=None, extra=None):
-    m = {f: obs[f] for f in MEASURE_FIELDS if obs and obs.get(f) is not None}
-    for f in MEASURE_EXTRA.get(ns, ()):
-        if extra and extra.get(f) is not None:
-            m[f] = copy.deepcopy(extra[f])
-    return m
+def _measure(obs):
+    return {f: obs[f] for f in MEASURE_FIELDS if obs and obs.get(f) is not None}
 
 
 def _provenance_fields(tree):
@@ -345,8 +353,8 @@ def _is_surround(key, modules):
 @mclog.traced("descent.relay")
 def tiferet_relay(snapshot, daat, tree=None):
     """Forward every namespace of Keter, Da'at, Chokhmah, Binah, Chesed, Gevurah and Tiferet intact,
-    each key tagged with its station and route. The Jyotish and Babylonian engine blocks become
-    jyotish.extra.* and babylonian.extra.*.
+    each key tagged with its station and route. Every reading is a key of its namespace (the engines'
+    frame, period lists and sky detail included); nothing is relayed from a take's extra.
     No gate, no merge, no arithmetic. -> {key: Gathered}"""
     tree = tree or load_tree()
     view = as_of_view(snapshot)
@@ -362,10 +370,6 @@ def tiferet_relay(snapshot, daat, tree=None):
             g = stamp(tree, k, v, ns, km.get("observation_id", oid))
             if g:
                 out[k] = g
-        if mod in ENGINE_EXTRA and mod in relayed and b["extra"]:
-            ex = {k: v for k, v in b["extra"].items() if k != "values_outside_schema"}
-            for k, v in _flatten(mod + ".extra", ex, {}).items():
-                out[k] = stamp(tree, k, v, mod, oid)
     modules = set(view["blocks"]) | set(tree["ruling"].get("namespace_stations", {}))
     for k, v in (daat or {}).items():
         if k.split(".", 1)[0] in relayed:
@@ -392,7 +396,7 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
             continue
         keys[k] = g
     notes = list(view["notes"])
-    # 3. lower stations: soir (Tzadi), intake and journal (Qof), anima_animus (at Yesod)
+    # 3. lower stations: soir (Tzadi), babylonian, intake and journal (Qof), anima_animus (at Yesod)
     for mod, b in view["blocks"].items():
         oid = (b["observation"] or {}).get("observation_id")
         for k, v in b["values"].items():
@@ -411,6 +415,11 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
             g = stamp(tree, k, v, ns, km.get("observation_id", oid))
             if g:
                 keys[k] = g
+    # POOL (resolutions T1, T5): the polar positions made of the shares that arrived after the gates; stored by no take
+    for k, v in pool.pool({k: g.value for k, g in keys.items()}).items():
+        g = stamp(tree, k, v, k.split(".", 1)[0])
+        if g:
+            keys[k] = g
     # letters: symbol.active, each binding with the route of its key
     if active_symbols is not None:
         routes = []
@@ -431,7 +440,7 @@ def yesod_gather(relay, snapshot, daat, active_symbols, tree=None, as_of=None):
         st = ns_st.get(ns)
         if st is None or st in ("malkhut", "vessels"):
             continue
-        m = _measure(b["observation"], ns, b.get("extra"))
+        m = _measure(b["observation"])
         if m:
             measure[ns] = m
         if b["observation"]:

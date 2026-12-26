@@ -110,7 +110,31 @@ published; files, URLs, dates and terms in `docs/research/soir-norms/source.md`.
 
 ## Profile dimensions
 
-`soir.behavior`, `soir.attitude`, `soir.desire`, `soir.global`, `soir.desire_behavior_gap` (desire minus behavior, the Borderline feed)
+`soir.behavior`, `soir.attitude`, `soir.desire`, `soir.global`, `soir.desire_behavior_gap` (behaviour minus desire)
+
+The norm position (see Norms) is a set of keys since 2026-12-12; since T8 (2026-12-19) a new take stores none of them and they are worked out when the take is opened, from its answers and the About you answers it points to, while a take stored before keeps them (docs/VISION.md,
+fifteenth statement; before, the take's `extra.norm`): `soir.norm.sex` (male, female or pooled: the row
+read), `soir.norm.group` (its age group), `soir.norm.age_outside_table`, `soir.norm.z.behavior`,
+`soir.norm.z.attitude`, `soir.norm.z.desire`, `soir.norm.z.global` (standard deviations from the group's
+mean), `soir.norm.mean.behavior`, `soir.norm.mean.attitude`, `soir.norm.mean.desire`,
+`soir.norm.mean.global` (the group's published means), and `soir.norm.refused` (why no position could be
+read). Where the row was found (table, page, file, form, the age and the key that chose the sex) and the
+group's SDs are provenance, in `extra.norm_source`.
+
+**What a new take stores (2026-12-19, docs/design/essence.md, Build plan group 3; T8 of docs/OPEN-ITEMS.md, decided by
+delegation).** The nine answers (`extra.item_codes`, filed as answer rows), the provenance (`extra.norm_source`
+included), `readings_version` (the version of modules/soir/readings.py) and `about_you_from`: for the birth date and
+for each answer the norm row's sex is read from, the observation it was given in at the take (none when "About you"
+was not yet answered). No `soir.*` value. `work_out` in modules/soir/readings.py makes the facets and the gap from the
+answers, and the norm position (`soir.norm.sex`, `group`, `age_outside_table`, `refused`, `z.behavior`, `z.attitude`,
+`z.desire` and `mean.*`) from the answers, the pointed-to answers and the published table, when the vessel is opened.
+Because the take points to the answers it was scored with, a gender identity saved later, or a birth date entered
+again, does not change its position. `soir.norm.z.global` and `soir.norm.mean.global` are removed (nothing reads
+them). A take stored before keeps the norm keys it stored; one whose pointers cannot be followed keeps them too.
+
+SOI-R is no longer a Borderline feed (seventeenth statement: it lies below Tiferet). The 0-1 sex-area and
+avoidance readings that Borderline derived from the gap are not stored (nineteenth statement); the insights
+that read SOI-R beside Borderline compute them from `soir.behavior` and `soir.desire`.
 
 ## Decisions council rulings (proposed)
 
@@ -123,3 +147,5 @@ published; files, URLs, dates and terms in `docs/research/soir-norms/source.md`.
 - **Form:** the 5-point form is accepted and recorded as `observation.form`; `observation.aggregation`
   is `average`. One range for facets and global serves the Borderline feed
   `soir.desire_behavior_gap` and retest agreement, and a mean tolerates a missing item.
+
+Added on 2026-12-20 (group 7 of the essence change, docs/design/essence.md; resolutions X4 and T1 of docs/OPEN-ITEMS.md, decided by delegation): SOI-R works out the polar line SEX, `soir.polar.sex` (X4), the record of the line from the nine answers on the form the take was answered on (9-point or 5-point). It leaves on Tzadi. Nothing of this is stored by any take: it is worked out when the vessel is opened, by `modules/polar/home.py` (a library over `modules/polar/score.py`), held `passage` in the registry, and leaves on Tzadi with its other readings. A person's screen shows none of it. A take with no answers of the sphere has none, and an old take (stored before its answers) none. See docs/modules/polar.md and docs/design/polar-axes.md section (g).

@@ -1,5 +1,62 @@
 # Borderline composite scorer
 
+> **2026-12-12: an instrument and a coordinate, separated** (docs/VISION.md, fifteenth to nineteenth
+> statements). This note supersedes what the sections below say where they differ.
+>
+> - **Pure readings.** Every Borderline reading is computed from its own answers only. `borderline.dsm.4`
+>   is (dcs.4a + dcs.4b) / 8, with no SOI-R blend (`params.dsm.soir_weight_on_criterion_4` removed).
+>   `borderline.ampd.empathy` and `.intimacy` come from the LPFS-BF only; with no LPFS-BF they are not
+>   produced (no QCAE fill; `params.feeds.qcae.weight_on_*` removed). The core deficits are plain means
+>   of their features (no sexual-avoidance term, no autistic-overlap discount;
+>   `differential_discount_on_interpersonal` removed).
+> - **The coordinate is the one mixing point.** It keeps the weights of `rulings.json`
+>   `borderline_coordinate` and the renormalisation over the components present (a missing AMPD component
+>   drops out). `feeds_mean` is taken over the descending feeds only: pas.contact, pas.compensation,
+>   pas.digit_symbol, pas.regression and qcae.contagion_vs_perspective (`data/ruling_adapter.json`; the
+>   SOI-R gap and the Anima / Animus feeds the council named are out). RAADS-R reaches the coordinate only
+>   where the formula reads `autistic_overlap` (the default formula's discount); Jyotish is recorded only.
+> - **Feeds.** Nine, all descending to Tiferet: pas.contact, pas.compensation, pas.digit_symbol,
+>   pas.regression (Binah, Yod), raadsr.social_relatedness, raadsr.sensory_motor (Gevurah, Nun),
+>   qcae.contagion_vs_perspective (Chesed, Lamed), jyotish.dasha, jyotish.sade_sati (Chokhmah, Chet). SOI-R
+>   (Netzach) and Anima / Animus (Yesod) are not feeds. Each signal is its home module's key
+>   (`pas.contact_instability`, `pas.repression`, `pas.episodic`, `pas.regression`, `pas.stress`,
+>   `raadsr.autistic_overlap`, `qcae.contagion_vs_perspective`), read from the profile when its feeds are
+>   on; for a fixed feed the home module's function is applied to the stated value
+>   (`feeds.signals`). The switches are stored as `borderline.feeds.<id>.state` (the run's record); the
+>   feed values are not copied into `borderline.*`.
+> - **Keys.** Removed: the 13 `borderline.feeds.<id>.value`, the 4 switches of the SOI-R and Anima / Animus
+>   feeds, `borderline.sexual_avoidance`, `borderline.states.autistic_overlap` (now
+>   `raadsr.autistic_overlap`). Added (readings that were in `extra`): `borderline.pid5bf.detachment`,
+>   `.psychoticism`, `borderline.msi_bpd.count`, `.criteria`, `borderline.itq.ptsd_met`, `.cptsd_met`.
+>   Registry: 109 Borderline axes before, 96 after.
+> - **extra** keeps provenance only: `scorer`, `formula` (with `used` / `absent`), `keys_outside_schema`,
+>   `flag_rules`, `dsm.count_threshold`, `features.source` / `labels` / `centrality_group`,
+>   `renames_applied`, `key_members` (with `moved_home` for a ruling that still names a moved key),
+>   `feeds_mean.unnormalised`, `rulings_file`. The components and core deficits are not stored (nineteenth
+>   statement); `scorer.components()` returns them for the same arguments.
+> - **Fidelity.** Coverage is the take's own items answered / items total, and fidelity the formula every
+>   instrument uses (no longer the share of feeds on × the mean fidelity of the sources).
+> - **Re-scoring.** The server re-scores Borderline when PAS, QCAE, RAADS-R or Jyotish changed, never for
+>   SOI-R or Anima / Animus. Older stored takes load; their copied and moved keys are ignored at read
+>   (`modules/descent/legacy.py`).
+
+> **2026-12-20: what a new take stores (storage group 6; docs/design/essence.md, "Group 6, as built").** The scorer still makes
+> every key described below, and the exam runner stores less of it. A new take keeps its answers (the 40 draft answers of
+> `dcs`, `icd11bp` and `bollas`, PAI-BOR's 24 as given), `carried_over` and `unanswered`, `readings_version`, the coordinate and
+> the nine feed switches; the coordinate and the switches are made where the spheres meet, so they stay stored until the owner
+> answers question Q4. It stores none of the 31 removed keys (`borderline.paibor.*`, `icd11.*`, `bollas.total`, `pid5bf.*`, `msi_bpd.*`, `itq.*`,
+> `ampd.identity`, `self_direction`, `empathy`, `intimacy`, `disinhibition`, `cptsd.ptsd` and `cptsd.impairment`; nothing reads them),
+> and none of the 44 readings
+> `modules/borderline/readings.py` works out again from the answers when the profile is opened (`dsm.*`, `features.*`, the nine
+> Bollas subscales, the self-harm flag). An older take keeps what it stored and is read as before; its removed keys are not
+> shown. A take whose carried-over group cannot be followed keeps the readings made from that group stored. Since
+> 2026-12-20 (M2, X24 of docs/OPEN-ITEMS.md) the feeds are read from the profile opened at the finish date for the spheres that reach
+> Tiferet (`passage.open_snapshot` over `passage.reaching("borderline")`), so a feed module that no longer stores a reading gives it
+> as its function makes it; a signal whose feeds are all on is its home key in that document, and `feeds.computed()` works a signal
+> out from the feed values only when one of its feeds is fixed or off. A profile file given to the stand-alone command is read as
+> it is: it must already hold the home keys (open it first).
+> `extra` is unchanged (it holds provenance; `keys_outside_schema` is empty, because the schema admits every key).
+
 Code: `modules/borderline/`. Specification: `docs/modules/borderline.md` (the module) and
 `docs/instruments/borderline-and-pas.md` §2 (the drafted blocks `dcs`, `icd11bp`, `bollas` and
 the extant instruments adopted). Item metadata is read from

@@ -77,10 +77,46 @@ def apple_private_pem():
                            serialization.NoEncryption()).decode()
 
 
+PG = os.environ.get("UPROFILE_TEST_PG")
+# UPROFILE_TEST_PG_ALL=1 (with UPROFILE_TEST_PG): every app the tests build keeps both stores in a fresh
+# PostgreSQL database instead of SQLite files, dropped when the test process ends.
+PG_ALL = bool(PG) and os.environ.get("UPROFILE_TEST_PG_ALL") == "1"
+_PG_DBS = []
+
+
+def pg_url(base, dbname):
+    """base's URL with its database name replaced (keeps ?sslmode=... and other parameters)."""
+    p = urllib.parse.urlsplit(base)
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, "/" + dbname, p.query, p.fragment))
+
+
+def pg_database(prefix="examrunner_test"):
+    """A new, empty database on UPROFILE_TEST_PG; returns its URL. Dropped at exit."""
+    import atexit
+    import uuid
+    import psycopg
+    name = "%s_%s" % (prefix, uuid.uuid4().hex[:10])
+    with psycopg.connect(PG, autocommit=True) as c:
+        c.execute('CREATE DATABASE "%s"' % name)
+    if not _PG_DBS:
+        atexit.register(_drop_pg_databases)
+    _PG_DBS.append(name)
+    return pg_url(PG, name)
+
+
+def _drop_pg_databases():
+    import psycopg
+    with psycopg.connect(PG, autocommit=True) as c:
+        for name in _PG_DBS:
+            c.execute('DROP DATABASE IF EXISTS "%s" WITH (FORCE)' % name)
+
+
 def config(tmp, dev_login=True, jyotish=True, babylonian=True):
     c = Config(db_path=os.path.join(tmp, "runner.sqlite"), profile_db_path=os.path.join(tmp, "profile.sqlite"),
                dev_login=dev_login, geocoder="static", timezone_provider="static", static_places_file=PLACES,
                public_url="http://test.local")
+    if PG_ALL:  # both stores in one database, as on a hosted PostgreSQL
+        c.db_path = c.profile_db_path = pg_database()
     if jyotish:
         c.jyotish_drv, c.jyotish_ephe = STUB_DRV, "unused"
     c.astrolog = ASTROLOG  # None: scene.armillary is null

@@ -264,6 +264,19 @@ class Sequence(unittest.TestCase):
             administration(["nope"])
 
 
+class AboutYouPointers(unittest.TestCase):
+    """The pointer row of a take that points to About you answers takes its keys from the module's own FACT_KEYS and
+    names no channel of its own (T8)."""
+
+    def test_the_row_reads_the_modules_fact_keys(self):
+        from soir import readings
+        rows = [r for r in build_mod.chart_pointers() if r["field"] == "about_you_from"]
+        self.assertEqual([r["module"] for r in rows], ["soir"])
+        self.assertEqual(rows[0]["points_to"]["reads"], list(readings.FACT_KEYS))
+        self.assertNotIn("Tzadi", rows[0]["basis"])
+        self.assertEqual(list(build_mod.about_you_modules()), ["soir"])
+
+
 class Cli(unittest.TestCase):
     def run_cli(self, *argv):
         out = io.StringIO()

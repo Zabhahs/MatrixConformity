@@ -763,5 +763,59 @@
   "modules": [
    "borderline"
   ]
+ },
+ {
+  "id": "BL-CORE-EMOTION",
+  "title": "Emotion dysregulation weighs most among your core difficulties",
+  "group": "pattern",
+  "modules": ["borderline"],
+  "requires": ["borderline.features.1", "borderline.features.2", "borderline.features.3", "borderline.features.4", "borderline.features.5", "borderline.features.6", "borderline.features.7", "borderline.features.8", "borderline.features.9", "borderline.features.10", "borderline.features.11", "borderline.features.12", "borderline.features.13", "borderline.features.14", "borderline.features.15", "borderline.features.16", "borderline.features.17", "borderline.features.18", "borderline.features.19", "borderline.features.20", "borderline.features.21", "borderline.features.22", "borderline.features.23", "borderline.features.24"],
+  "when": "argmax(mean(borderline.features.1, borderline.features.4, borderline.features.7, borderline.features.10, borderline.features.13, borderline.features.14, borderline.features.17, borderline.features.18, borderline.features.21, borderline.features.22, borderline.features.23, borderline.features.24), mean(borderline.features.3, borderline.features.6, borderline.features.8, borderline.features.9, borderline.features.12, borderline.features.15, borderline.features.16, borderline.features.20), mean(borderline.features.2, borderline.features.5, borderline.features.11, borderline.features.19)) == 1",
+  "when_text": "of the three core groups of the PAI-BOR features, emotion dysregulation has the highest mean (the largest of the three; no cut-off)",
+  "strength": "clamp(mean(borderline.features.1, borderline.features.4, borderline.features.7, borderline.features.10, borderline.features.13, borderline.features.14, borderline.features.17, borderline.features.18, borderline.features.21, borderline.features.22, borderline.features.23, borderline.features.24), 0, 1) * 0.8 + 0.2",
+  "says": "Of the three core difficulties your borderline answers group into, {=lookup('bl_deficit_text', '1')} weighs most.",
+  "do": [
+   "When a feeling rises, name it and how strong it is before you act on it.",
+   "Learn one way of coming down from a peak (slow breathing, cold water, a walk) and use it before the next hard conversation."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/borderline.md section 6 (the features and their core deficits); grouping in modules/borderline/data/params.json features.deficits; the group means are computed in this rule from the borderline.features.* keys, not stored (docs/VISION.md, nineteenth statement); the largest of the three, no cut-off"
+ },
+ {
+  "id": "BL-CORE-INTERPERSONAL",
+  "title": "Difficulty with closeness weighs most among your core difficulties",
+  "group": "relationship",
+  "modules": ["borderline"],
+  "requires": ["borderline.features.1", "borderline.features.2", "borderline.features.3", "borderline.features.4", "borderline.features.5", "borderline.features.6", "borderline.features.7", "borderline.features.8", "borderline.features.9", "borderline.features.10", "borderline.features.11", "borderline.features.12", "borderline.features.13", "borderline.features.14", "borderline.features.15", "borderline.features.16", "borderline.features.17", "borderline.features.18", "borderline.features.19", "borderline.features.20", "borderline.features.21", "borderline.features.22", "borderline.features.23", "borderline.features.24"],
+  "when": "argmax(mean(borderline.features.1, borderline.features.4, borderline.features.7, borderline.features.10, borderline.features.13, borderline.features.14, borderline.features.17, borderline.features.18, borderline.features.21, borderline.features.22, borderline.features.23, borderline.features.24), mean(borderline.features.3, borderline.features.6, borderline.features.8, borderline.features.9, borderline.features.12, borderline.features.15, borderline.features.16, borderline.features.20), mean(borderline.features.2, borderline.features.5, borderline.features.11, borderline.features.19)) == 2",
+  "when_text": "of the three core groups of the PAI-BOR features, interpersonal problems has the highest mean (the largest of the three; no cut-off)",
+  "strength": "clamp(mean(borderline.features.3, borderline.features.6, borderline.features.8, borderline.features.9, borderline.features.12, borderline.features.15, borderline.features.16, borderline.features.20), 0, 1) * 0.8 + 0.2",
+  "says": "Of the three core difficulties your borderline answers group into, {=lookup('bl_deficit_text', '2')} weighs most.",
+  "do": [
+   "When you feel the pull to hold on or to push away, wait a day before acting on it and see whether it is still there.",
+   "Tell one person you trust what tends to happen to you as someone gets close, so they can recognise it with you."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/borderline.md section 6 (the features and their core deficits); grouping in modules/borderline/data/params.json features.deficits; the group means are computed in this rule from the borderline.features.* keys, not stored (docs/VISION.md, nineteenth statement); the largest of the three, no cut-off"
+ },
+ {
+  "id": "BL-CORE-IDENTITY",
+  "title": "A shifting sense of self weighs most among your core difficulties",
+  "group": "pattern",
+  "modules": ["borderline"],
+  "requires": ["borderline.features.1", "borderline.features.2", "borderline.features.3", "borderline.features.4", "borderline.features.5", "borderline.features.6", "borderline.features.7", "borderline.features.8", "borderline.features.9", "borderline.features.10", "borderline.features.11", "borderline.features.12", "borderline.features.13", "borderline.features.14", "borderline.features.15", "borderline.features.16", "borderline.features.17", "borderline.features.18", "borderline.features.19", "borderline.features.20", "borderline.features.21", "borderline.features.22", "borderline.features.23", "borderline.features.24"],
+  "when": "argmax(mean(borderline.features.1, borderline.features.4, borderline.features.7, borderline.features.10, borderline.features.13, borderline.features.14, borderline.features.17, borderline.features.18, borderline.features.21, borderline.features.22, borderline.features.23, borderline.features.24), mean(borderline.features.3, borderline.features.6, borderline.features.8, borderline.features.9, borderline.features.12, borderline.features.15, borderline.features.16, borderline.features.20), mean(borderline.features.2, borderline.features.5, borderline.features.11, borderline.features.19)) == 3",
+  "when_text": "of the three core groups of the PAI-BOR features, self-identity has the highest mean (the largest of the three; no cut-off)",
+  "strength": "clamp(mean(borderline.features.2, borderline.features.5, borderline.features.11, borderline.features.19), 0, 1) * 0.8 + 0.2",
+  "says": "Of the three core difficulties your borderline answers group into, {=lookup('bl_deficit_text', '3')} weighs most.",
+  "do": [
+   "Write down three things you value that have stayed the same for years, and read them when you feel unsure who you are.",
+   "Before a big choice, ask whether you would make it alone, without the person or group you are with."
+  ],
+  "symbols": [],
+  "status": "proposed",
+  "basis": "docs/modules/borderline.md section 6 (the features and their core deficits); grouping in modules/borderline/data/params.json features.deficits; the group means are computed in this rule from the borderline.features.* keys, not stored (docs/VISION.md, nineteenth statement); the largest of the three, no cut-off"
  }
 ]

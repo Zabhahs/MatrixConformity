@@ -12,7 +12,6 @@ import json
 import os
 import re
 
-from . import feeds as feeds_mod
 from . import formula as formula_mod
 from . import rulings as rulings_mod
 
@@ -25,7 +24,11 @@ DRAFT_BLOCKS = ("dcs", "icd11bp", "bollas")
 
 AMPD_A = ("identity", "self_direction", "empathy", "intimacy")
 AMPD_B = ("negative_affectivity", "antagonism", "disinhibition")
-STATES = ("anxiety", "narcissistic", "ptsd", "cptsd", "depressive", "dissociative", "autistic_overlap")
+STATES = ("anxiety", "narcissistic", "ptsd", "cptsd", "depressive", "dissociative")
+# Keys a ruling may still name that now belong to their home module (docs/VISION.md, seventeenth statement).
+MOVED_HOME = {"borderline.states.autistic_overlap": "raadsr.autistic_overlap",
+              "borderline.sexual_avoidance": "not stored (SOI-R lies below Tiferet; the insights compute it "
+                                             "from soir.behavior and soir.desire)"}
 
 
 class InputError(ValueError):
@@ -328,15 +331,145 @@ def _schema_matchers(path=SCHEMA_PATH):
 # ---- main --------------------------------------------------------------------------------------
 
 @mclog.traced("borderline.score")
-def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None, rulings_path=None,
-          params=None, schema_path=SCHEMA_PATH, observed_at=None, retake_count=0):
-    answers = answers or {}
+def score(*args, **kw):
+    """The Borderline take for the profile (see _score)."""
+    return _score(*args, **kw)[0]
+
+
+def components(*args, **kw):
+    """The coordinate's components for the same arguments as score(): {name: 0-1 or None}. Computed, not
+    stored (docs/VISION.md, nineteenth statement); extra.formula records which were used."""
+    return _score(*args, **kw)[1]
+
+
+def prepared(params=None, rulings_path=None):
+    """(params, items, scales, rulings) as a run reads them: the parameters with the council's self-harm ruling
+    applied, the draft blocks' items and answer scales, the rulings file read."""
     params = copy.deepcopy(params or load_params())
     items, scales = load_items(params)
+    rulings = rulings_mod.read(rulings_path if rulings_path is not None else rulings_mod.RULINGS_PATH)
+    if rulings["self_harm"]:
+        params["flags"]["self_harm_positive"].update(
+            {k: v for k, v in rulings["self_harm"].items() if k in ("items", "positive_at")})
+        params["flags"]["self_harm_positive"]["basis"] = "ruling"
+    return params, items, scales, rulings
+
+
+def own_parts(answers, params, items, scales):
+    """Every Borderline reading made from its own answers, before it is placed on the value range: DSM-5-TR,
+    ICD-11, AMPD, CPTSD and the states, Bollas, PAI-BOR, the features and core deficits, the self-harm flag.
+    No other module's value alters one (docs/VISION.md, seventeenth statement). The one computation: the scorer
+    and borderline.readings both call it."""
     ans = _draft_items(answers, items, scales)
+    p = {"ans": ans}
+    # DSM-5-TR.
+    p["dsm_raw"] = score_dsm(ans)
+    p["dsm"] = dict(p["dsm_raw"])
+    p["have_dsm"] = [v for v in p["dsm"].values() if v is not None]
+    p["th"] = th = params["dsm"]["count_threshold"]
+    p["dsm_count"] = sum(1 for v in p["have_dsm"] if v >= th) if p["have_dsm"] else None
+    p["msi"] = score_msi(answers.get("msi_bpd"), params)
+    # ICD-11.
+    p["pattern"] = score_icd11(ans, p["dsm_raw"], params)
+    p["have_pat"] = [v for v in p["pattern"].values() if v is not None]
+    pds = answers.get("pds_icd11")
+    p["icd_sev"] = score_scaled_total("pds_icd11", pds, {}) if pds is not None else None
+    # AMPD (Section III).
+    p["lpfs"] = score_lpfs(answers.get("lpfs_bf"), params) if answers.get("lpfs_bf") else {}
+    p["pid"] = score_pid(answers.get("pid5bf"), params) if answers.get("pid5bf") else {}
+    ampd = {k: p["lpfs"].get(k) for k in AMPD_A}
+    ampd.update({k: p["pid"].get(k) for k in AMPD_B})
+    p["ampd"] = ampd
+    # CPTSD and related states.
+    p["itq"] = itq = score_itq(answers.get("itq"), params)
+    p["cptsd"] = (itq or {}).get("dso") or {}
+    states = {s: None for s in STATES}
+    for name, spec_ in params["screeners"].items():
+        states[spec_["state"]] = score_scaled_total(name, answers.get(name), spec_)
+    if itq:
+        states["ptsd"], states["cptsd"] = itq["ptsd"], itq["cptsd"]
+    p["states"] = states
+    # Bollas.
+    p["bollas"] = score_bollas(ans, items, params)
+    # Features and core deficits.
+    p["pai"] = score_paibor(answers.get("paibor"), params)
+    p["feats"], p["feat_src"], p["feats_weighted"], p["group"] = score_features(ans, items, p["pai"], params)
+    p["deficits"] = {d: _mean([p["feats"].get(i) for i in idx]) for d, idx in params["features"]["deficits"].items()}
+    # Flag.
+    fl = params["flags"]["self_harm_positive"]
+    answered = [ans[i] for i in fl["items"] if i in ans]
+    p["self_harm"] = any(v >= fl["positive_at"] for v in answered) if answered else None
+    return p
+
+
+def own_keys(p, params, rulings, lo, hi):
+    """The keys of the own-answer readings, on the value range [lo, hi]: (head, tail, members record). head is
+    DSM, the members of each group, the features and PAI-BOR; tail the two PID-5-BF domains, MSI-BPD, the ITQ
+    flags and the self-harm flag. The take's keys are head, the feed switches, tail, in that order."""
+    def scale(x):
+        return None if x is None else lo + (hi - lo) * x
+
+    head = {}
+    for k in range(1, 10):
+        head["borderline.dsm.%d" % k] = scale(p["dsm"][k])
+    head["borderline.dsm.count"] = p["dsm_count"]
+    pth = params["icd11"]["pattern_count_threshold"]
+    lookup = _member_values(p["icd_sev"], p["pattern"], p["have_pat"], p["cptsd"], p["itq"], p["bollas"], params, pth)
+    lookup["ampd"] = p["ampd"]
+    lookup["states"] = p["states"]
+    members = {g: params["key_members"][g] for g in ("ampd", "icd11", "cptsd", "bollas", "states")}
+    member_basis = {g: "proposed" for g in members}
+    for g, r in rulings["keys"].items():
+        if g in members and isinstance(r["members"], list):
+            members[g], member_basis[g] = r["members"], "ruling"
+    unknown_members, moved = [], {}
+    for g, names in members.items():
+        for name in names:
+            if "borderline.%s.%s" % (g, name) in MOVED_HOME:
+                moved["borderline.%s.%s" % (g, name)] = MOVED_HOME["borderline.%s.%s" % (g, name)]
+                continue
+            if name not in lookup[g]:
+                unknown_members.append("borderline.%s.%s" % (g, name))
+                continue
+            v = lookup[g][name]
+            head["borderline.%s.%s" % (g, name)] = v if name == "pattern.count" else scale(v)
+    for i, v in p["feats"].items():
+        head["borderline.features.%d" % i] = scale(v)
+    pai = p["pai"]
+    if pai:  # raw sums in the instrument's own units (0-72 total, 0-18 per subscale); not mapped onto the range
+        head["borderline.paibor.total"] = pai["total"]
+        for name, v in pai["subscales"].items():
+            head["borderline.paibor.%s" % name] = v
+    tail = {}
+    for d, v in (p["pid"] or {}).items():  # the three AMPD trait domains are borderline.ampd.*; the other two here
+        if d not in AMPD_B:
+            tail["borderline.pid5bf." + d] = scale(v)
+    if p["msi"]:
+        tail["borderline.msi_bpd.count"] = p["msi"]["count"]
+        tail["borderline.msi_bpd.criteria"] = p["msi"]["by_criterion"]
+    if p["itq"]:
+        tail["borderline.itq.ptsd_met"] = p["itq"].get("ptsd_met")
+        tail["borderline.itq.cptsd_met"] = p["itq"].get("cptsd_met")
+    tail[params["flags"]["self_harm_positive"]["key"]] = p["self_harm"]
+    return head, tail, {"basis": member_basis, "unknown": unknown_members, "moved": moved}
+
+
+def tidy(keys, rulings):
+    """Rounded, the empty readings left out (a feed switch is kept), the council's renames applied."""
+    keys = {k: (_r(v) if isinstance(v, float) else v) for k, v in keys.items()
+            if v is not None or k.startswith("borderline.feeds.")}
+    renames = rulings["renames"]
+    if renames:
+        keys = {rulings_mod.rename_key(k, renames): v for k, v in keys.items()}
+    return keys
+
+
+def _score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None, rulings_path=None,
+           params=None, schema_path=SCHEMA_PATH, observed_at=None, retake_count=0):
+    answers = answers or {}
+    params, items, scales, rulings = prepared(params, rulings_path)
 
     # Rulings and formula.
-    rulings = rulings_mod.read(rulings_path if rulings_path is not None else rulings_mod.RULINGS_PATH)
     formula_info = {"source": "default", "status": "proposed"}
     if formula_path:
         spec = formula_mod.load(formula_path)
@@ -350,66 +483,20 @@ def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None
         if rulings["coordinate"]:
             formula_info["ruling_unreadable"] = rulings["coordinate"].get("error")
     formula_info["id"] = spec.get("id")
-    if rulings["self_harm"]:
-        params["flags"]["self_harm_positive"].update(
-            {k: v for k, v in rulings["self_harm"].items() if k in ("items", "positive_at")})
-        params["flags"]["self_harm_positive"]["basis"] = "ruling"
 
-    # Feeds.
+    # Feeds. Imported here, not with the module: feeds.py reads other spheres' signal code, and the own-answer
+    # readings above (own_parts, own_keys), which borderline.readings calls, must not load it
+    # (docs/design/essence.md section 3.1, C25).
+    from . import feeds as feeds_mod
     feeds, obs = feeds_mod.resolve(snapshot, feed_overrides, params)
-    sig = feeds_mod.signals(feeds, obs, params)
+    sig = feeds_mod.signals(feeds, obs, params, feeds_mod.flatten(snapshot)[0])
 
-    # DSM-5-TR.
-    dsm_raw = score_dsm(ans)
-    dsm = dict(dsm_raw)
-    w4 = params["dsm"]["soir_weight_on_criterion_4"]
-    if dsm[4] is not None and sig.get("soir_sex_area") is not None:
-        dsm[4] = (1 - w4) * dsm[4] + w4 * sig["soir_sex_area"]
-    have_dsm = [v for v in dsm.values() if v is not None]
-    th = params["dsm"]["count_threshold"]
-    dsm_count = sum(1 for v in have_dsm if v >= th) if have_dsm else None
-    msi = score_msi(answers.get("msi_bpd"), params)
-
-    # ICD-11.
-    pattern = score_icd11(ans, dsm_raw, params)
-    have_pat = [v for v in pattern.values() if v is not None]
-    pds = answers.get("pds_icd11")
-    icd_sev = score_scaled_total("pds_icd11", pds, {}) if pds is not None else None
-
-    # AMPD (Section III).
-    lpfs = score_lpfs(answers.get("lpfs_bf"), params) if answers.get("lpfs_bf") else {}
-    pid = score_pid(answers.get("pid5bf"), params) if answers.get("pid5bf") else {}
-    ampd = {k: lpfs.get(k) for k in AMPD_A}
-    ampd.update({k: pid.get(k) for k in AMPD_B})
-    q = params["feeds"]["qcae"]
-    if sig.get("qcae_signature") is not None:
-        for axis, wk in (("empathy", "weight_on_empathy"), ("intimacy", "weight_on_intimacy")):
-            ampd[axis] = _wmean([(ampd[axis], 1 - q[wk]), (sig["qcae_signature"], q[wk])]) \
-                if ampd[axis] is not None else sig["qcae_signature"]
-
-    # CPTSD and related states.
-    itq = score_itq(answers.get("itq"), params)
-    cptsd = (itq or {}).get("dso") or {}
-    states = {s: None for s in STATES}
-    for name, spec_ in params["screeners"].items():
-        states[spec_["state"]] = score_scaled_total(name, answers.get(name), spec_)
-    if itq:
-        states["ptsd"], states["cptsd"] = itq["ptsd"], itq["cptsd"]
-    states["autistic_overlap"] = sig.get("autistic_overlap")
-
-    # Bollas.
-    bollas = score_bollas(ans, items, params)
-
-    # Features and core deficits.
-    pai = score_paibor(answers.get("paibor"), params)
-    feats, feat_src, feats_weighted, group = score_features(ans, items, pai, params)
-    deficits = {d: _mean([feats.get(i) for i in idx]) for d, idx in params["features"]["deficits"].items()}
-    if sig.get("sexual_avoidance") is not None:
-        members = [feats.get(i) for i in params["features"]["deficits"]["interpersonal_problems"]]
-        deficits["interpersonal_problems"] = _mean(members + [sig["sexual_avoidance"]])
-    if deficits["interpersonal_problems"] is not None and sig.get("autistic_overlap") is not None:
-        deficits["interpersonal_problems"] *= 1 - params["features"]["differential_discount_on_interpersonal"] \
-            * sig["autistic_overlap"]
+    # Every Borderline reading is computed from its own answers only; no other module's value alters one
+    # (docs/VISION.md, seventeenth statement). The coordinate is the one mixing point.
+    p = own_parts(answers, params, items, scales)
+    ans, th, group, feats, feat_src = p["ans"], p["th"], p["group"], p["feats"], p["feat_src"]
+    ampd, cptsd, bollas, deficits = p["ampd"], p["cptsd"], p["bollas"], p["deficits"]
+    have_dsm, have_pat, dsm_count = p["have_dsm"], p["have_pat"], p["dsm_count"]
 
     # Ruled extras: the council's central set and its feeds component.
     c = params["features"]["centrality"]
@@ -417,7 +504,8 @@ def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None
     cw = spec.get("central_weight", c["central_weight"])
     paibor_feats = {i: v for i, v in feats.items() if feat_src.get(i) == "paibor"}
     fm = spec.get("feeds_mean") or _adapter_feeds_mean()
-    fm_parts = {fid: sig.get(sname) for fid, sname in fm["signals"].items() if feeds[fid]["state"] != "off"}
+    fm_parts = {fid: sig.get(sname) for fid, sname in fm["signals"].items()
+                if fid in feeds and feeds[fid]["state"] != "off"}  # only the feeds that descend to Tiferet
     feeds_mean = _mean(list(fm_parts.values()))
 
     # Components and the coordinate.
@@ -428,12 +516,12 @@ def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None
         "dsm_mean": _mean(have_dsm),
         "dsm_count_frac": None if dsm_count is None else dsm_count / 9.0,
         "icd11_pattern": _mean(have_pat),
-        "icd11_severity": icd_sev,
+        "icd11_severity": p["icd_sev"],
         "ampd_a": _mean([ampd[k] for k in AMPD_A]),
         "ampd_b": _mean([ampd[k] for k in AMPD_B]),
         "cptsd_dso": _mean(list(cptsd.values())),
         "bollas_mean": _mean(list(bollas.values())),
-        "features_weighted": feats_weighted,
+        "features_weighted": p["feats_weighted"],
         "deficit_emotion_dysregulation": deficits["emotion_dysregulation"],
         "deficit_interpersonal_problems": deficits["interpersonal_problems"],
         "deficit_self_identity": deficits["self_identity"],
@@ -442,62 +530,29 @@ def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None
         "pas_repression": sig.get("pas_repression"),
         "pas_episodic": sig.get("pas_episodic"),
         "pas_regression": sig.get("pas_regression"),
-        "soir_sex_area": sig.get("soir_sex_area"),
-        "sexual_avoidance": sig.get("sexual_avoidance"),
         "autistic_overlap": sig.get("autistic_overlap"),
         "qcae_signature": sig.get("qcae_signature"),
     }
     comps = {k: _r(v) for k, v in comps.items()}
     coordinate, fdetail = formula_mod.evaluate(spec, comps)
     lo, hi = spec.get("range", [0, 1])
-
-    def scale(x):
-        return None if x is None else lo + (hi - lo) * x
-
-    # Flag.
     fl = params["flags"]["self_harm_positive"]
-    answered = [ans[i] for i in fl["items"] if i in ans]
-    self_harm = any(v >= fl["positive_at"] for v in answered) if answered else None
 
     # Assemble the keys (canonical names, docs/visualizer/clarity-and-scene.md 4.3).
+    head, tail, mrec = own_keys(p, params, rulings, lo, hi)
+    member_basis, unknown_members, moved = mrec["basis"], mrec["unknown"], mrec["moved"]
     keys = {"borderline.coordinate": coordinate}
-    for k in range(1, 10):
-        keys["borderline.dsm.%d" % k] = scale(dsm[k])
-    keys["borderline.dsm.count"] = dsm_count
-    pth = params["icd11"]["pattern_count_threshold"]
-    lookup = _member_values(icd_sev, pattern, have_pat, cptsd, itq, bollas, params, pth)
-    lookup["ampd"] = ampd
-    lookup["states"] = states
-    members = {g: params["key_members"][g] for g in ("ampd", "icd11", "cptsd", "bollas", "states")}
-    member_basis = {g: "proposed" for g in members}
-    for g, r in rulings["keys"].items():
-        if g in members and isinstance(r["members"], list):
-            members[g], member_basis[g] = r["members"], "ruling"
-    unknown_members = []
-    for g, names in members.items():
-        for name in names:
-            if name not in lookup[g]:
-                unknown_members.append("borderline.%s.%s" % (g, name))
-                continue
-            v = lookup[g][name]
-            keys["borderline.%s.%s" % (g, name)] = v if name == "pattern.count" else scale(v)
-    for i, v in feats.items():
-        keys["borderline.features.%d" % i] = scale(v)
-    if pai:  # raw sums in the instrument's own units (0-72 total, 0-18 per subscale); not mapped onto the range
-        keys["borderline.paibor.total"] = pai["total"]
-        for name, v in pai["subscales"].items():
-            keys["borderline.paibor.%s" % name] = v
-    keys["borderline.sexual_avoidance"] = scale(sig.get("sexual_avoidance"))
+    keys.update(head)
+    # The run's feed switches (on / fixed / off) are its record of how it was configured. The feed values are
+    # not stored here: each is its home module's key (docs/VISION.md, sixteenth statement, "drop copied feeds").
     for fid, f in feeds.items():
         keys["borderline.feeds.%s.state" % fid] = f["state"]
-        keys["borderline.feeds.%s.value" % fid] = f["value"]
-    keys[fl["key"]] = self_harm
-    keys = {k: (_r(v) if isinstance(v, float) else v) for k, v in keys.items()
-            if v is not None or k.startswith("borderline.feeds.")}
-
+    # The coordinate's components and the core deficits are means of other Borderline values: not stored
+    # (docs/VISION.md, nineteenth statement: reduce derivatives inside a sphere). The coordinate, the mixing
+    # point at Tiferet, is stored; extra.formula records how it was made.
+    keys.update(tail)
     renames = rulings["renames"]
-    if renames:
-        keys = {rulings_mod.rename_key(k, renames): v for k, v in keys.items()}
+    keys = tidy(keys, rulings)
 
     accepts = _schema_matchers(schema_path) if schema_path else None
     values, outside = {}, {}
@@ -521,37 +576,24 @@ def score(answers=None, snapshot=None, feed_overrides=None, *, formula_path=None
         "value_range": [lo, hi],
     }
     feature_labels = params["features"]["labels"]
+    # Provenance only: how this take was made (scorer, formula and its weights, the rules and switches
+    # applied). Every reading is a key in `values` (docs/VISION.md, fifteenth statement).
     extra = {
         "scorer": {"version": VERSION, "status": "proposed", "doc": "docs/modules/borderline-scorer.md"},
         "formula": dict(formula_info, **fdetail),
-        "components": comps,
         "keys_outside_schema": outside,
-        "flags": {fl["key"]: self_harm},
         "flag_rules": {"self_harm_positive": {k: fl[k] for k in ("items", "positive_at")} |
                        {"basis": fl.get("basis", "proposed")}},
-        "dsm": {"count_threshold": th, "dcs_only": {str(k): _r(v) for k, v in dsm_raw.items()},
-                "soir_weight_on_criterion_4": w4, "msi_bpd": msi},
-        "icd11_pattern": {"descriptors": {str(k): _r(v) for k, v in pattern.items()},
-                          "count": sum(1 for v in have_pat if v >= params["icd11"]["pattern_count_threshold"])
-                          if have_pat else None},
-        "cptsd": None if not itq else {k: (_r(v) if isinstance(v, float) else v)
-                                       for k, v in itq.items() if k != "dso"},
-        "bollas_total": _r(comps["bollas_mean"]),
-        "pid5bf_domains": {k: _r(v) for k, v in pid.items()} if pid else None,
+        "dsm": {"count_threshold": th},
         "features": {"source": {str(i): feat_src[i] for i in sorted(feat_src)},
                      "labels": {str(i): feature_labels[str(i)] for i in sorted(feats)},
-                     "centrality_group": group,
-                     "paibor_total": (pai or {}).get("total"),
-                     "paibor_subscales": (pai or {}).get("subscales")},
-        "core_deficits": {k: _r(v) for k, v in deficits.items()},
-        "feed_signals": sig,
+                     "centrality_group": group},
         "renames_applied": renames or None,
-        "key_members": {"basis": member_basis, "unknown": unknown_members or None},
-        "feeds_mean": {"parts": {k: _r(v) for k, v in fm_parts.items()},
-                       "unnormalised": fm.get("unnormalised", [])},
+        "key_members": {"basis": member_basis, "unknown": unknown_members or None, "moved_home": moved or None},
+        "feeds_mean": {"unnormalised": fm.get("unnormalised", [])},
         "rulings_file": os.path.relpath(rulings["file"], rulings_mod.REPO_ROOT) if rulings["file"] else None,
     }
-    return {"observation": obs_out, "values": values, "extra": extra}
+    return {"observation": obs_out, "values": values, "extra": extra}, comps
 
 
 def merge_into_snapshot(snapshot, module):

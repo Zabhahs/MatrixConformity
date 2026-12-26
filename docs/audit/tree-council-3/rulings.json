@@ -1,0 +1,566 @@
+[
+  {
+    "id": "TC3-1",
+    "ruling": "Each sphere keeps its answers in its own vessel. Named arrangement: each station's answer sheet is its own Atzilut work, handed to that station's scorer and kept in its vessel, filed under the sphere whose readings use it; Keter's input record keeps the givens that belong to no single station (About you, birth data). The delivery stays off the paths until decision 4. Option C (all answers in Keter) is rejected, with polar-axes.md (f) step 2 and (h) item 3.",
+    "applies_to": "docs/design/essence.md §1.2; docs/audit/council/resolution.md §2.1 (Keter row); docs/audit/tree-council-2/resolution.md ruling 3; tree.json ruling.worlds (Atzilut)",
+    "verdict": "complies under a named arrangement",
+    "corrected_by": [
+      "C2",
+      "C16"
+    ]
+  },
+  {
+    "id": "TC3-2",
+    "ruling": "A reading of one sphere is worked out on the first path of its station's route when a descent opens the vessel, only if something below reads it, and then travels as a value. Yesod's own readings are made inside Yesod and leave by Tav; Da'at's leave by Bet from Da'at's place. The label means the channel the reading leaves by. Purity is tested, not only labelled. 'Worked out where they are read' is read as 'worked out only when read, once, on the exit channel' (owner to confirm).",
+    "applies_to": "docs/design/essence.md §2.1, §2.3, §3.1, §4.4",
+    "verdict": "complies",
+    "corrected_by": [
+      "C5",
+      "C14",
+      "C25"
+    ]
+  },
+  {
+    "id": "TC3-3",
+    "ruling": "Da'at reads each vessel at the moment it is opened, off the paths, for measure only. It reads the same single opening, stores none of those readings and sends none down as a value.",
+    "applies_to": "docs/design/essence.md §2.1, §7",
+    "verdict": "complies"
+  },
+  {
+    "id": "TC3-4",
+    "ruling": "The chart engines' essence is the sky's first readings (what needs the ephemeris). The birth instant and latitude the engine ran on are registered as Chokhmah bookkeeping ('the moment and place this chart was computed for'), read only by Chokhmah's own functions.",
+    "applies_to": "docs/design/essence.md §1.3, §1.4, §2.3, Appendix A",
+    "verdict": "complies",
+    "corrected_by": [
+      "C3",
+      "C22"
+    ]
+  },
+  {
+    "id": "TC3-5",
+    "ruling": "Named arrangement: the written page is a given of the input world, held in the intake store and read by nothing downstream; Hod's essence is the page's first readings (the counts). The page reaches Hod off the paths until decision 4. The Sefer Yetzirah seat is overruled on the verdict only.",
+    "applies_to": "docs/design/essence.md §1.5",
+    "verdict": "complies under a named arrangement"
+  },
+  {
+    "id": "TC3-6",
+    "ruling": "The 15 cross-sphere polar positions: option B (shares worked out in each sphere, pooled at the Yesod gather, nothing stored) complies under the named arrangement 'the Yesod gather as the union where the routes meet', to be ratified by the owner. Option A (Da'at, stored) deviates. Option C deviates: the explorer reads B's positions. Option D deviates. The Lurianic and Sefer Yetzirah seats are overruled on C for the tool alone.",
+    "applies_to": "docs/design/essence.md §8; docs/design/polar-axes.md (g), (h) item 6",
+    "verdict": "B complies under a named arrangement; A, C and D deviate",
+    "corrected_by": [
+      "C1",
+      "C5",
+      "C6",
+      "C7",
+      "C9",
+      "C12",
+      "C18"
+    ]
+  },
+  {
+    "id": "TC3-7",
+    "ruling": "Shares are readings of their home sphere, named in its namespace and worked out by its readings.py (calling the polar rule as a library). A share carries the sum of pulls, the number answered, the number shown, the sum of squared pulls and the number answered per pole of wording. Yesod's share is made inside Yesod; Tiferet's leaves on Resh and is never added to the coordinate. The gather pools only registered lines, adds and divides, changes no share. The pooled namespace has the station Yesod and the route Tav; a POOL step joins the gather contract. Nothing is stored. A closed gate withholds a share and the gather records which shares it pooled. Each answer counts once.",
+    "applies_to": "docs/design/essence.md §4, §8; tree.json ruling.gather_contract, ruling.namespace_stations; docs/design/polar-axes.md (c), (g)",
+    "verdict": "conditions of TC3-6",
+    "corrected_by": [
+      "C8"
+    ]
+  },
+  {
+    "id": "TC3-8",
+    "ruling": "The 6 one-sphere polar lines are readings of their sphere, named under the home namespace (for example anima_animus.polar.mf, soir.polar.sex, raadsr.polar.senses), worked out by the home readings.py on the exit channel (MF, DRAW, FACE inside Yesod, leaving by Tav; SEX on Tzadi; SENSES, MANNER on Nun), not stored.",
+    "applies_to": "docs/design/essence.md §8; docs/design/polar-axes.md (g), (h) item 6",
+    "verdict": "complies"
+  },
+  {
+    "id": "TC3-9",
+    "ruling": "The SOI-R norm position stays made once, at the take, and stored. Named arrangement: Keter's birth date and sex reach Netzach on the input route of decision 4, option A (Bet, then Samekh, both downward). Without decision 4 the edge stays listed as off the paths.",
+    "applies_to": "docs/design/essence.md §1.3, §2.2 (M4); docs/ARCHITECTURE.md 'The tree ruling'",
+    "verdict": "complies under a named arrangement",
+    "corrected_by": [
+      "C4"
+    ]
+  },
+  {
+    "id": "TC3-10",
+    "ruling": "A Borderline re-score is stored as key observations of Tiferet. Each stored coordinate records, as bookkeeping, which take of each feed sphere it read and the version of each reading function it used.",
+    "applies_to": "docs/design/essence.md §5, §9",
+    "verdict": "complies"
+  },
+  {
+    "id": "TC3-11",
+    "ruling": "An answer given once is stored once, where it was asked. The receiving sphere stores a pointer (source observation id, item, via), looked up when its vessel is opened and put into its essence. Da'at keeps recording the fill; the pointer is the source and a check asserts the two agree. The Sefer Yetzirah seat is overruled.",
+    "applies_to": "docs/design/essence.md §1.2, §1.3 (Yesod), §4.3",
+    "verdict": "deviates as written; a pointer complies",
+    "corrected_by": [
+      "C14",
+      "C24"
+    ]
+  },
+  {
+    "id": "TC3-12",
+    "ruling": "New consistency takes stop storing extra.filled_responses. Combining sessions and explanations work from the stored comparisons alone; nothing reads the copy in old takes as a source.",
+    "applies_to": "docs/design/essence.md §1.2, §9",
+    "verdict": "complies",
+    "corrected_by": [
+      "C20"
+    ]
+  },
+  {
+    "id": "TC3-13",
+    "ruling": "The relay forwards readings and shares as whole keys, with no arithmetic; answer rows stay in their vessels. Essence stored as keys (About you, PAI-BOR, chart positions, Hod's counts) descends as it is.",
+    "applies_to": "docs/design/essence.md §2.1, §3.2",
+    "verdict": "complies",
+    "corrected_by": [
+      "C21"
+    ]
+  },
+  {
+    "id": "TC3-14",
+    "ruling": "Old takes keep their stored readings, never replaced; the runner's answers are not copied in. Where an earlier instrument of a sphere exists only as stored readings and a later session answers another instrument, the stored reading counts as that earlier instrument's part of the essence.",
+    "applies_to": "docs/design/essence.md §5, §6, §10",
+    "verdict": "complies",
+    "corrected_by": [
+      "C22",
+      "C23"
+    ]
+  },
+  {
+    "id": "TC3-15",
+    "ruling": "The Jyotish as-of reader moves to modules/jyotish/readings.py, called through the opening of Chokhmah's vessel from the gather's as-of view. The gather contract's as-of step is re-worded so there is no second re-read (a change to a proposed contract).",
+    "applies_to": "docs/design/essence.md §2.3; docs/audit/architecture-council/resolution.md §2.3 step 1; tree.json ruling.gather_contract",
+    "verdict": "complies",
+    "corrected_by": [
+      "C19",
+      "C22"
+    ]
+  },
+  {
+    "id": "TC3-16",
+    "ruling": "The registry is the record of every value read, with additions: a held value and row kind for pooled values; pointer rows for filled answers; the chart engine's input as bookkeeping; a check that each passage runs downward (Yesod and Da'at handled); a purity test; one generated item list. The further 'inputs on or above the station' check is the owner's.",
+    "applies_to": "docs/design/essence.md §4",
+    "verdict": "complies",
+    "corrected_by": [
+      "C3",
+      "C14"
+    ]
+  },
+  {
+    "id": "TC3-17",
+    "ruling": "Statement 17's 'the coordinate is the only place mixing happens' is read as the only mixing at Tiferet, because the same accepted recommendation puts other mixing after the gather, in the insights. The owner is asked to confirm.",
+    "applies_to": "docs/design/essence.md §0.6, §8",
+    "verdict": "reading adopted; owner to confirm",
+    "corrected_by": [
+      "C1"
+    ]
+  },
+  {
+    "id": "TC3-18",
+    "ruling": "A worked-out reading does not change after the fact: each reading function carries a version, each take records the version it was scored under, old versions stay callable, and the coordinate records the versions it read.",
+    "applies_to": "docs/design/essence.md §3.1, §10",
+    "verdict": "design change",
+    "corrected_by": [
+      "C14"
+    ]
+  },
+  {
+    "id": "TC3-19",
+    "ruling": "Whether the self-harm flag is stored or worked out stays with the owner. If worked out, it is a Borderline reading from its own two answers, worked out on Resh at every opening whatever the gates decide; the gather keeps raising it through closed gates.",
+    "applies_to": "docs/design/essence.md §1.3, §11.3; docs/design/polar-axes.md (f) step 2",
+    "verdict": "design change; storage left to the owner",
+    "corrected_by": [
+      "C13"
+    ]
+  },
+  {
+    "id": "TC3-20",
+    "ruling": "At M2 score_borderline receives an opened view of Chokhmah, Binah, Chesed, Gevurah and Tiferet only.",
+    "applies_to": "docs/design/essence.md §2.2, §7",
+    "verdict": "design change",
+    "corrected_by": [
+      "C25"
+    ]
+  },
+  {
+    "id": "TC3-21",
+    "ruling": "Named arrangement: Binah's own work in the input world, choosing which of its own questions to ask from its own earlier answers; nothing leaves Binah and nothing is stored.",
+    "applies_to": "docs/design/essence.md §2.2 (M3)",
+    "verdict": "complies under a named arrangement",
+    "corrected_by": [
+      "C17"
+    ]
+  },
+  {
+    "id": "TC3-22",
+    "ruling": "Observer answers are answer rows on an observation whose rater is the observer, not key observations.",
+    "applies_to": "docs/design/essence.md §1.3 (Yesod), §4.3",
+    "verdict": "design change",
+    "corrected_by": [
+      "C23"
+    ]
+  },
+  {
+    "id": "TC3-23",
+    "ruling": "The weekly sky print entering 'beside the gather rather than through it' deviates (Pardes 7:3; council §4.4; read_write_rule SURROUND). A person's own positions come from the gather. How other people's positions may enter one person's scene is the owner's.",
+    "applies_to": "docs/design/polar-axes.md (e), (h) item 17; docs/design/essence.md §8",
+    "verdict": "deviates as planned"
+  },
+  {
+    "id": "TC3-24",
+    "ruling": "polar-axes.md (f) step 2 and (h) item 3 are superseded by statement 20 item 2; (h) item 6 by this council. (g)'s Da'at as composing station and its pre-ratification basis are set aside; the dimensionality.md sentence is not a ruling. (f) step 1's three readings at Tiferet move to Tzadi and inside Yesod.",
+    "applies_to": "docs/design/polar-axes.md (f), (g), (h)",
+    "verdict": "superseded",
+    "corrected_by": [
+      "C11"
+    ]
+  },
+  {
+    "id": "TC3-25",
+    "ruling": "Any path that reads an export back into a store drops the readings block. The runner's answer table is read by nothing downstream after the finish; runner.earlier_answers goes.",
+    "applies_to": "docs/design/essence.md §1.2, §4.4, §9",
+    "verdict": "design change",
+    "corrected_by": [
+      "C14",
+      "C20"
+    ]
+  },
+  {
+    "id": "TC3-26",
+    "ruling": "registry/items.json is generated from the exam definitions, which build.py makes from the consistency registry for the exams it covers; no second list kept in agreement by a check.",
+    "applies_to": "docs/design/essence.md §4.3",
+    "verdict": "design change"
+  },
+  {
+    "id": "TC3-27",
+    "ruling": "The declared Alef feed (QCAE to RAADS-R cross-check) is not built; no change now. If built, its place is ruled then.",
+    "applies_to": "tree.json paths[2] feed; docs/design/essence.md §2.1",
+    "verdict": "no change"
+  },
+  {
+    "id": "TC3-28",
+    "ruling": "Amended on the owner's statements 16 and 20 (item 2): council/resolution.md §2.1 Keter row (answer sheets kept in each station's vessel) and tree-council-2 ruling 3 / ruling.worlds Atzilut writes (adds each station's answer rows). Not amended: council §4.4 (the gather; only on ratification of TC3-6), architecture-council §5.6 (upheld), the proposed gather contract (changes proposed only), data-chain finding 6, tree-council-2 rulings 1-3 otherwise.",
+    "applies_to": "docs/audit/council/resolution.md §2.1, §4.4; docs/audit/tree-council-2/resolution.md ruling 3; docs/audit/architecture-council/resolution.md §2.3, §5.6",
+    "verdict": "two records amended",
+    "corrected_by": [
+      "C1",
+      "C2",
+      "C4",
+      "C15",
+      "C16"
+    ]
+  },
+  {
+    "id": "C1",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-17",
+      "TC3-28",
+      "TC3-6"
+    ],
+    "verifier_findings": "1",
+    "correction": "TC3-17 narrows a recorded ruling: ARCHITECTURE.md:32, system-map.html:488, tree-of-life.md:243 and borderline.md:231 say the coordinate is the one mixing point with no limit to Tiferet. Moved from 'not amended' to 'amended, subject to the owner's confirmation'. Option B of TC3-6 is open only if the owner confirms the narrow reading (choice 5a).",
+    "verdict": "amended, subject to the owner's confirmation",
+    "applies_to": "docs/design/essence.md §0.6, §7; resolution.md For the owner, choice 5a"
+  },
+  {
+    "id": "C2",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-28",
+      "TC3-1"
+    ],
+    "verifier_findings": "2, 38",
+    "correction": "The four-worlds ruling also changes in its Beriah row (reads subject.* and the station's own answers; writes essence, meeting values and bookkeeping; readings worked out by the station's readings.py when a vessel is opened, stored nowhere) and its Beriah-to-Yetzirah boundary (snapshot(as_of) of stored essence, opened through each station's readings.py), on statement 20 item 2. Named arrangement: Beriah's work is done when a vessel is opened; each station's readings.py is its Beriah code, called from Yetzirah. tree.json worlds 'where' and the audit.py path table to follow.",
+    "verdict": "complies under a named arrangement",
+    "applies_to": "docs/design/essence.md §0.1, §12; tree.json ruling.worlds; audit.py"
+  },
+  {
+    "id": "C3",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-4",
+      "TC3-16"
+    ],
+    "verifier_findings": "3, 19",
+    "correction": "Each chart take stores a pointer to the subject.birth observation the engine ran on, as TC3-11 does, not a copy of the birth instant and latitude. Engine settings that are not Keter facts (engine_tz when it differs, ayanamsa, input level) stay Chokhmah bookkeeping. With the period lists kept as essence (C22) only the latitude is read, through the pointer.",
+    "verdict": "complies",
+    "applies_to": "docs/design/essence.md §1.3, §1.4, §2.3, Appendix A"
+  },
+  {
+    "id": "C4",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-9",
+      "TC3-28"
+    ],
+    "verifier_findings": "4",
+    "correction": "Data-chain finding 6 offered two fixes (take-time or read-time); the code took the take-time one. It is not a ruling. Options weighed: (a) stored at the take, (b) a pointer and worked out on Tzadi, (c) worked out at the gather. Put to the owner (choice 8); the design keeps (a) until then.",
+    "verdict": "for the owner",
+    "applies_to": "docs/design/essence.md §1.3, §2.2"
+  },
+  {
+    "id": "C5",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-2",
+      "TC3-6"
+    ],
+    "verifier_findings": "5",
+    "correction": "Statement 20 item 2 amends the ARCHITECTURE.md rule 'Each fact has one place it is computed, at the stage where its inputs are settled, and later stages read it' to 'one function per reading, kept in its home module, run whenever the vessel is opened, never stored'. Listed among the amended records.",
+    "verdict": "amended record",
+    "applies_to": "docs/design/essence.md §2.1, §3.1; docs/ARCHITECTURE.md 'The tree ruling'"
+  },
+  {
+    "id": "C6",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-6"
+    ],
+    "verifier_findings": "6",
+    "correction": "Point 1 of 'Why A deviates' (it rises, against statement 17) is withdrawn: statement 17 removed two rising feeds into the coordinate, not every rise to Da'at. The objection is point 2: what rose would make a value, and Da'at's work is measure.",
+    "verdict": "deviates (unchanged)",
+    "applies_to": "docs/design/essence.md §8"
+  },
+  {
+    "id": "C7",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-6"
+    ],
+    "verifier_findings": "7",
+    "correction": "The nine upper lines first meet at Tiferet only on the ruled routes. A meeting at Gevurah over Dalet, Tet or Alef (option E, for PEOPLE, EASE, FOCUS and FEEL) is weighed: no ruled route on those paths (Dalet deferred, architecture council §4.2), Beriah's 'scored alone', and it serves 4 of 15 lines. The weighing is the corrections' inference.",
+    "verdict": "option E deviates",
+    "applies_to": "docs/design/essence.md §8"
+  },
+  {
+    "id": "C8",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-7"
+    ],
+    "verifier_findings": "8",
+    "correction": "The pool computes, per listed line: the sums across shares, the position, the spread and band (1.96 x spread / sqrt n), the placement test (half the items the person can be shown, at least 3), the one-sided flag, coverage and confidence, and which shares were pooled. The owner ratifies the whole step.",
+    "verdict": "conditions corrected",
+    "applies_to": "docs/design/essence.md §8; resolution.md choice 1"
+  },
+  {
+    "id": "C9",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-6"
+    ],
+    "verifier_findings": "9",
+    "correction": "Option B works out 40 shares of six numbers (240 numbers) and 15 pooled positions at every descent and stores nothing; option A stores 15 positions and works out no shares; the 6 one-sphere lines are worked out under both. Counted in essence.md §1.1 and §2.3 apart from registry keys.",
+    "verdict": "count added",
+    "applies_to": "docs/design/essence.md §1.1, §2.3, §8"
+  },
+  {
+    "id": "C10",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [],
+    "verifier_findings": "10",
+    "correction": "Whether values made where spheres meet (the coordinate and its feed switches, Da'at's comparisons, divergences and ask-once record, the SOI-R norm position, symbol.active, insights.active) may stay stored under statement 20 item 2 is put to the owner (choice 5c). 'The council found this reading compliant' is removed from essence.md §0.6.",
+    "verdict": "for the owner",
+    "applies_to": "docs/design/essence.md §0.6"
+  },
+  {
+    "id": "C11",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-24"
+    ],
+    "verifier_findings": "11",
+    "correction": "polar-axes.md (h) item 6 (positions at Da'at) is found to deviate and held pending choice 1, not superseded. Changes to polar-axes.md (g) and polar-spec.json made_at only on ratification of TC3-6.",
+    "verdict": "held pending the owner",
+    "applies_to": "docs/design/essence.md §7, §8"
+  },
+  {
+    "id": "C12",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-6"
+    ],
+    "verifier_findings": "12",
+    "correction": "Option C is split. Real people worked out in the explorer from the store: not a tree verdict; it would bypass the as-of step and Da'at's gates. Generated people (313, seed 786) have no store or descent and lie outside the tree. Put to the owner (choice 9).",
+    "verdict": "for the owner",
+    "applies_to": "docs/design/essence.md §8"
+  },
+  {
+    "id": "C13",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-19"
+    ],
+    "verifier_findings": "13",
+    "correction": "The self-harm flag is worked out on Resh from Borderline's own two answers once step 0b stores them, at every opening whatever the gates decide, and always raised by the gather; stored as now until then. Choice 8 of the first list becomes a notice.",
+    "verdict": "ruled on statement 20 item 2",
+    "applies_to": "docs/design/essence.md §1.3, §11"
+  },
+  {
+    "id": "C14",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-2",
+      "TC3-11",
+      "TC3-16",
+      "TC3-18",
+      "TC3-25"
+    ],
+    "verifier_findings": "14",
+    "correction": "Every added check and refusal is listed for the owner (choice 7) with the ordained rule it would enforce, or marked new, and is added only on the owner's word.",
+    "verdict": "for the owner",
+    "applies_to": "docs/design/essence.md §4.4, §12"
+  },
+  {
+    "id": "C15",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-28"
+    ],
+    "verifier_findings": "15",
+    "correction": "tree-of-life.md §6 verdict 1 still holds now that Keter keeps only the givens; its arrangement is renamed 'the subject's givens counted as Keter' and added to the amended records.",
+    "verdict": "complies under a named arrangement (renamed)",
+    "applies_to": "docs/audit/tree-of-life.md §3.2, §6"
+  },
+  {
+    "id": "C16",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-1",
+      "TC3-28"
+    ],
+    "verifier_findings": "16",
+    "correction": "The amendment of TC3-1 and TC3-28 rests on statement 20 item 2 alone. Statement 16 is cited only as support; it was said about registering values held outside the registry.",
+    "verdict": "basis corrected",
+    "applies_to": "docs/design/essence.md §1.2"
+  },
+  {
+    "id": "C17",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-21"
+    ],
+    "verifier_findings": "17",
+    "correction": "The step from the four-worlds ruling to Binah choosing its own next questions is the council's inference. The feedback clause ('retakes, explanations and journal entries re-enter as new atzilut observations') is quoted; whether 'no later stage writes into an earlier one' covers the read is the owner's (choice 6).",
+    "verdict": "complies under a named arrangement (inference marked)",
+    "applies_to": "docs/design/essence.md §2.2"
+  },
+  {
+    "id": "C18",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-6"
+    ],
+    "verifier_findings": "18",
+    "correction": "The architecture council's warning 'a merged average loses the faces' is quoted. The council's reading (inference): a pooled position replaces no namespace; every namespace reaches Malkhut intact and the pooled shares are named.",
+    "verdict": "reading added",
+    "applies_to": "docs/design/essence.md §8"
+  },
+  {
+    "id": "C19",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-15"
+    ],
+    "verifier_findings": "20",
+    "correction": "essence.md §0.4 quotes audit.py's actual wording. The words 'call each station's registered as-of reader' are in architecture-council §2.3, which needs the re-wording; tree.json's AS-OF step needs a sentence added.",
+    "verdict": "change list corrected",
+    "applies_to": "docs/design/essence.md §0.4"
+  },
+  {
+    "id": "C20",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-12",
+      "TC3-25"
+    ],
+    "verifier_findings": "27",
+    "correction": "The runner keeps each session's whole check in exam_session.consistency and later finishes, explanations and follow-ups read it. Corrected design: each session's check (without filled_responses) is stored as that session's Da'at record in the profile; the combined consistency is worked out on Bet by combine() from the latest record of each session; the runner copy is no longer read. The export's exam_sessions answers go to the owner (choice 7).",
+    "verdict": "complies as corrected",
+    "applies_to": "docs/design/essence.md §1.2, §5, §9"
+  },
+  {
+    "id": "C21",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-13"
+    ],
+    "verifier_findings": "33",
+    "correction": "borderline.features.* are not plain answers. The raw PAI-BOR answers become answer rows and the 24 features readings worked out on Resh; an old take's stored feature is read as stored.",
+    "verdict": "complies as corrected",
+    "applies_to": "docs/design/essence.md §1.3, §3.2"
+  },
+  {
+    "id": "C22",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-14",
+      "TC3-15",
+      "TC3-4"
+    ],
+    "verifier_findings": "25, 26",
+    "correction": "A stored date-dependent Jyotish reading of an old take holds only on its own reference date; for other as-of dates it is re-read from the lists as asof.jyotish_at does. The engine's three period lists are Chokhmah essence, since a rebuild differs by 1-2 days and changes running periods on boundary dates.",
+    "verdict": "complies as corrected",
+    "applies_to": "docs/design/essence.md §1.4, §2.3, §6"
+  },
+  {
+    "id": "C23",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-14",
+      "TC3-22"
+    ],
+    "verifier_findings": "21, 22, 23, 24",
+    "correction": "The essence rule is today's: the current take is the latest observation of role 'take'; answers given without a take of their sphere (PAS supplements, perspective under arousal) and observer answers are kept on observations of role 'responses' and never become the current take; carry-over across sessions only where today's pipeline does it; PAS replayed through today's scorer in order; pas.normal_level kept as a reading. TC3-22 amended: observer answer rows on a 'responses' observation whose rater is the observer, linked to the take of its session.",
+    "verdict": "complies as corrected",
+    "applies_to": "docs/design/essence.md §3.1, §5, §9"
+  },
+  {
+    "id": "C24",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-11"
+    ],
+    "verifier_findings": "32",
+    "correction": "consistency.asked_once covers only fills made through ask-once overlaps; About-you fills are not in it. The optional check compares only those and follows a pointer chain to its first stored answer.",
+    "verdict": "scope corrected",
+    "applies_to": "docs/design/essence.md §1.2, §4.4"
+  },
+  {
+    "id": "C25",
+    "date": "2026-12-13",
+    "kind": "correction after verification",
+    "corrects": [
+      "TC3-20",
+      "TC3-2"
+    ],
+    "verifier_findings": "39, 34",
+    "correction": "score_borderline is handed a snapshot-shaped document {'modules': {...}} of the five spheres with worked-out readings in values; the jyotish.dasha feed then records the finish date's periods. raadsr/readings.py calls the subscale code, not raadsr.scorer.score; borderline/readings.py does not import feeds; feeds.computed() only for a fixed feed at the coordinate.",
+    "verdict": "complies as corrected",
+    "applies_to": "docs/design/essence.md §2.2, §3.1"
+  }
+]

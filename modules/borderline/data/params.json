@@ -3,8 +3,7 @@
   "note": "Scoring parameters of the Borderline composite that the module documents leave open. Everything here is proposed and meant to be tuned. See docs/modules/borderline-scorer.md.",
   "instrument_file": "instruments/borderline_pas.json",
   "dsm": {
-    "count_threshold": 0.5,
-    "soir_weight_on_criterion_4": 0.2
+    "count_threshold": 0.5
   },
   "icd11": {
     "pattern_from_dsm": [
@@ -331,68 +330,6 @@
         "dcs.8a",
         "dcs.8b"
       ]
-    },
-    "differential_discount_on_interpersonal": 0.25
-  },
-  "feeds": {
-    "primitive_strength": {
-      "E+": 1.0,
-      "I+": 1.0,
-      "R+": 1.0,
-      "F+": 1.0,
-      "A+": 1.0,
-      "U+": 1.0,
-      "E": 0.5,
-      "I": 0.5,
-      "R": 0.5,
-      "F": 0.5,
-      "A": 0.5,
-      "U": 0.5
-    },
-    "level_strength": {
-      "u+": 0.0,
-      "u": 0.3333,
-      "o": 0.5,
-      "c": 0.6667,
-      "c+": 1.0
-    },
-    "compensation_state": {
-      "none": 0.0,
-      "suppressed": 0.5,
-      "repressed": 1.0
-    },
-    "digit_symbol_episodic": {
-      "l+": 1.0,
-      "h+": 1.0,
-      "l": 0.0,
-      "m": 0.0,
-      "h": 0.0
-    },
-    "soir_default_scale": {
-      "aggregation": "average",
-      "form": "9-point"
-    },
-    "raadsr": {
-      "social_relatedness": {
-        "cut": 31,
-        "max": 117
-      },
-      "sensory_motor": {
-        "cut": 16,
-        "max": 60
-      }
-    },
-    "qcae": {
-      "emotion_contagion": [
-        4,
-        16
-      ],
-      "perspective_taking": [
-        10,
-        40
-      ],
-      "weight_on_empathy": 0.25,
-      "weight_on_intimacy": 0.25
     }
   },
   "flags": {
@@ -443,8 +380,7 @@
       "ptsd",
       "cptsd",
       "depressive",
-      "dissociative",
-      "autistic_overlap"
+      "dissociative"
     ]
   }
 }

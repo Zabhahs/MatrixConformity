@@ -14,6 +14,12 @@ Layout of a bundle directory:
     profile/<table>.jsonl    one JSON object per row, columns in table order, rows in primary-key order
     runner/<table>.jsonl     the exam runner's store, when it was included
 
+The readings table (w_value, w_take, w_stored, w_meta, w_pooled) and the tree's reference rows (tree_path, module_route) are left
+out of a bundle: import makes them again from the answers and tree.json, and runs ANALYZE on PostgreSQL. So are the
+columns the registry sync fills at import anyway (axis.held, item.module, module.leaves_by), and the manifest names the
+schema of the data it carries (CARRIED_SCHEMA), so a bundle written now can be read by the code from before the readings
+table, which refuses a column or a schema version it does not have.
+
 Import builds the target's schema from the same migrations, refuses a target that already holds
 data, writes every table in one transaction per store, resets PostgreSQL identities, checks the
 row counts, then syncs the registry (ids are kept; axes added to axes.json since are appended).
@@ -32,6 +38,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 RUNNER_MIGRATIONS = os.path.join(REPO, "server", "examrunner", "migrations")
 
+# The profile store's schema as a bundle carries it: migration 3 added only the readings table, the tree's reference
+# tables and the columns below, none of which a bundle holds, so a bundle is schema 2 data. A test builds a store
+# from the migrations up to this number and checks that every column a bundle holds is in it.
+CARRIED_SCHEMA = 2
+# columns left out of an export: the registry sync fills them at import (registry.sync, item_modules, passage_of)
+NOT_CARRIED = {"profile": {("axis", "held"), ("item", "module"), ("module", "leaves_by")}}
+
 # every table, parents before children, with its primary key
 PROFILE_TABLES = (
     ("station", ("code",)), ("module", ("code",)), ("axis", ("id",)), ("axis_level", ("axis_id", "idx")),
@@ -48,7 +61,9 @@ RUNNER_TABLES = (
 STORES = {
     "profile": {"tables": PROFILE_TABLES, "migrations": db.MIGRATIONS, "version_table": db.VERSION_TABLE,
                 "data_tables": ("subject", "observation"),
-                "bookkeeping": ("schema_migration", "store_meta")},
+                # the readings table (docs/modules/profile.md) and the tree's reference rows are made again, not carried
+                "bookkeeping": ("schema_migration", "store_meta", "w_value", "w_take", "w_stored", "w_meta", "w_pooled",
+                                "tree_path", "module_route")},
     "runner": {"tables": RUNNER_TABLES, "migrations": RUNNER_MIGRATIONS, "version_table": "runner_schema_migration",
                "data_tables": ("account",), "bookkeeping": ("runner_schema_migration",)},
 }
@@ -101,9 +116,11 @@ def _export_store(conn, store, out_dir):
     try:
         for table, pk in spec["tables"]:
             cur = conn.execute('SELECT * FROM "%s"' % table)
-            cols = [d[0] for d in cur.description]
+            every = [d[0] for d in cur.description]
+            keep = [i for i, c in enumerate(every) if (table, c) not in NOT_CARRIED.get(store, ())]
+            cols = [every[i] for i in keep]
             idx = [cols.index(k) for k in pk]
-            rows = sorted(cur.fetchall(), key=lambda r: tuple(r[i] for i in idx))
+            rows = sorted((tuple(r[i] for i in keep) for r in cur.fetchall()), key=lambda r: tuple(r[i] for i in idx))
             rel = "%s/%s.jsonl" % (store, table)
             path = os.path.join(out_dir, rel)
             with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -112,6 +129,8 @@ def _export_store(conn, store, out_dir):
             tables[table] = {"file": rel, "columns": cols, "primary_key": list(pk), "rows": len(rows),
                              "sha256": _sha256(path)}
         version = adapter.schema_version(conn, spec["version_table"])
+        if store == "profile":
+            version = min(version, CARRIED_SCHEMA)
     finally:
         conn.commit()
     return {"schema_version": version, "tables": tables}
@@ -250,8 +269,22 @@ def import_bundle(bundle_dir, profile=None, runner=None):
         try:
             out[store] = _import_store(conn, store, bundle_dir, m["stores"][store])
             if store == "profile":
-                from . import registry
+                from . import readings, registry
                 registry.sync(conn)  # keeps the imported ids; appends axes added to axes.json since
+                # the readings table is left out of a bundle and made again here, from the answers just imported;
+                # then PostgreSQL's statistics (a bulk load has none until autovacuum runs: 2.81 s before, 0.11 s after)
+                res = readings.rebuild(conn)
+                if res["failed"]:  # the table is a copy: the move goes on; those subjects are stale for `rebuild-readings --stale`
+                    import sys
+                    print("warning: the readings of %d subjects could not be worked out after the import (marked stale; "
+                          "`rebuild-readings --stale` tries again): %s"
+                          % (len(res["failed"]), "; ".join("%s: %s" % kv for kv in sorted(res["failed"].items())[:3])),
+                          file=sys.stderr)
+                readings.analyze(conn)
+            elif conn.dialect == "postgres":
+                conn.commit()
+                conn.execute("ANALYZE")   # the runner's tables too: a bulk load leaves a table without statistics
+                conn.commit()
         finally:
             conn.close()
     return out

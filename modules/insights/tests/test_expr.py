@@ -66,9 +66,9 @@ class TestEvaluate(unittest.TestCase):
             ev("T.pas_indirect", snap({}))
 
     def test_short_circuit_skips_missing(self):
-        s = snap({"qcae.total": 50})
-        self.assertFalse(ev("qcae.total > 100 and raadsr.total > 1", s))
-        self.assertTrue(ev("qcae.total > 1 or raadsr.total > 1", s))
+        s = snap({"qcae.cognitive": 50})  # qcae.total is a removed key since group 3 of the storage change
+        self.assertFalse(ev("qcae.cognitive > 100 and raadsr.total > 1", s))
+        self.assertTrue(ev("qcae.cognitive > 1 or raadsr.total > 1", s))
 
     def test_item_mean_and_frac(self):
         s = snap({"qcae.cognitive": 57, "qcae.affective": 24})
@@ -102,12 +102,13 @@ class TestEvaluate(unittest.TestCase):
         self.assertAlmostEqual(ev("soir_frac(soir.desire)", s), 5 / 8)
 
     def test_family_functions(self):
-        # A Borderline take with no feed on has no coverage, so Da'at closes its gate (as in the scene);
-        # the functions are read here on the plain gather.
+        # Borderline's coverage is its own answered items (docs/VISION.md, seventeenth statement): a take with
+        # values passes Da'at's gate, one with no item answered does not. The functions are read here on the
+        # plain gather.
         from descent import descend
         data = {"as_of": "2027-01-01", "modules": {"borderline": {"observation": {}, "values": {
             "borderline.states.anxiety": 0.4, "borderline.states.depressive": 0.6}}}}
-        self.assertNotIn("borderline.states.anxiety", snap({"borderline.states.anxiety": 0.4}).values)
+        self.assertIn("borderline.states.anxiety", snap({"borderline.states.anxiety": 0.4}).values)
         s = profile.Snapshot(gather=descend(data))
         self.assertEqual(ev("top_key(borderline.states.*)", s), "depressive")
         self.assertEqual(ev("top_value(borderline.states.*)", s), 0.6)

@@ -505,6 +505,38 @@ class CombinedSynthesis(unittest.TestCase):
         plain = run_json(self.s, "stats", "--source", "journal")
         self.assertEqual(plain["sources"][0]["kinds"], {"entry": 6})
 
+    def test_entries_are_the_journal_essence_in_the_profile(self):
+        """T11 of docs/OPEN-ITEMS.md (essence.md section 1.5): `stats --journal --entries` gives each writer's
+        entries; the profile store keeps them as answer rows of the journal take and no count; opening the take
+        works out the counts that are read, equal to what `stats --journal` reports; the rest are not kept."""
+        import sys
+        import tempfile
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                        "profile"))
+        from descent import as_of_view, passage
+        from uprofile.store import Store
+        plain = run_json(self.s, "stats", "--journal")
+        doc = run_json(self.s, "stats", "--journal", "--entries")
+        p = doc["profiles"][0]
+        self.assertEqual({k: v for k, v in p.items() if k != "entries"}, plain["profiles"][0])  # the counts as before
+        self.assertEqual(len(p["entries"]), p["journal.entries_count"])
+        with tempfile.TemporaryDirectory() as d:
+            st = Store(os.path.join(d, "p.sqlite"))
+            try:
+                st.ingest(doc, kind="journal", subject_id="alex")
+                snap = st.snapshot("alex", "2026-12-10", strict=False)
+            finally:
+                st.close()
+        j = snap["modules"]["journal"]
+        self.assertEqual(j["values"], {})                       # no count is stored
+        self.assertEqual(len(j["answers"]["journal"]), sum(len([f for f in e if e[f] is not None]) for e in p["entries"]))
+        opened = as_of_view(snap, "2026-12-10")["blocks"]["journal"]["values"]
+        held = passage.registry_passages()["held"]
+        read = {k for k in p if held.get(k) == "passage"}
+        self.assertEqual(read, {"journal.entries_count", "journal.words", "journal.span_days"})
+        self.assertEqual(opened, {k: p[k] for k in read})
+        self.assertEqual(j["observation"]["observed_at"], p["journal.last"])
+
 
 class FeedDedup(unittest.TestCase):
     def test_same_post_in_export_and_feed_kept_once(self):

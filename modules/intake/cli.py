@@ -11,6 +11,7 @@ import time
 
 from . import actors as actors_mod
 from . import adapters, export, flags, synth
+from .readings import entry_of, journal_counts
 from .store import Store, ingest
 
 
@@ -128,6 +129,9 @@ def build_parser():
                    help="report the journal.* profile (entries, words, span ...) per actor, or per source "
                         "identity when no actor is mapped")
     p.add_argument("--actor", help="with --journal: this actor only")
+    p.add_argument("--entries", action="store_true",
+                   help="with --journal: also give each writer's entries, which the profile store keeps as the "
+                        "journal's essence (python3 -m uprofile ingest)")
     return ap
 
 
@@ -201,7 +205,7 @@ def main(argv=None):
             n = flags.mine(st, a.name, a.out, a.n, a.minutes, a.scope, a.format)
             _p({"flags": n, "out": a.out})
         elif a.cmd == "stats":
-            _p(journal_stats(st, a.source, a.actor) if a.journal else stats(st, a.source))
+            _p(journal_stats(st, a.source, a.actor, a.entries) if a.journal else stats(st, a.source))
     finally:
         st.close()
     return 0
@@ -224,10 +228,11 @@ def stats(st, source=None):
     return out
 
 
-def journal_stats(st, source=None, actor=None):
-    """The journal.* profile: one block per writer (actor when mapped, else source + identity)."""
-    from .adapters.entries import word_counts
-    from datetime import datetime
+def journal_stats(st, source=None, actor=None, entries=False):
+    """The journal.* profile: one block per writer (actor when mapped, else source + identity). The counts are
+    readings.journal_counts over the writer's entries. entries: each block also gives the entries themselves
+    (`entries`, the fields readings.ENTRY_FIELDS names), which the profile store keeps as the journal's essence
+    (docs/design/essence.md section 1.5; T11 of docs/OPEN-ITEMS.md)."""
     db = st.db
     where, args = "kind='entry'", []
     if source:
@@ -242,38 +247,10 @@ def journal_stats(st, source=None, actor=None):
         groups.setdefault(key, []).append(r)
     out = []
     for (kind, name), rs in sorted(groups.items()):
-        words = [word_counts(r["text"]) for r in rs]
-        own = sorted(w[0] for w in words)
-        n = len(rs)
-        metas = [json.loads(r["meta"] or "{}") for r in rs]
-        first, last = rs[0], rs[-1]
-        days = sorted({r["local"][:10] for r in rs})
-        gaps = [(datetime.fromisoformat(b) - datetime.fromisoformat(a)).days for a, b in zip(days, days[1:])]
-        years = {}
-        for r in rs:
-            years[r["local"][:4]] = years.get(r["local"][:4], 0) + 1
-        mid = n // 2
-        median = own[mid] if n % 2 else (own[mid - 1] + own[mid]) / 2
-        out.append({
-            "subject": name, "subject_kind": kind,
-            "journal.entries_count": n,
-            "journal.words": sum(own),
-            "journal.quoted_words": sum(w[1] for w in words),
-            "journal.mean_words": round(sum(own) / n, 1),
-            "journal.median_words": median,
-            "journal.max_words": own[-1],
-            "journal.first": first["ts_utc"],
-            "journal.last": last["ts_utc"],
-            "journal.first_local": first["local"],
-            "journal.last_local": last["local"],
-            "journal.span_days": round((last["epoch"] - first["epoch"]) / 86400, 2),
-            "journal.active_days": len(days),
-            "journal.max_gap_days": max(gaps) if gaps else 0,
-            "journal.titled": sum(1 for m in metas if m.get("title")),
-            "journal.time_inferred": sum(1 for r in rs if r["time_inferred"]),
-            "journal.with_quotes": sum(1 for m in metas if m.get("quoted_paragraphs")),
-            "journal.by_year": dict(sorted(years.items())),
-            "journal.sources": sorted({r["source"] for r in rs}),
-            "journal.conversations": len({r["conversation"] for r in rs}),
-        })
+        es = [entry_of(r) for r in rs]
+        block = {"subject": name, "subject_kind": kind}
+        block.update(journal_counts(es))
+        if entries:
+            block["entries"] = es
+        out.append(block)
     return {"profiles": out, "namespace": "journal", "source": source, "actor": actor}

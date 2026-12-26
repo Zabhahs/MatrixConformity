@@ -5,13 +5,27 @@
   var D = window.MC_DATA || {};
   var S = (D.samples || {}).sample_full || { modules: {} };
   var M = S.modules;
+  // The sample as the outputs read it (build_data.py `gathered`): the gather's values, every take opened at
+  // its passage (docs/design/essence.md section 9), and each namespace's earlier takes. A value the gather does
+  // not carry is read from the stored take, as before.
+  var G = (D.gathered || {}).sample_full || { values: {}, history: {} };
   var root = document.documentElement;
 
   // ------------------------------------------------------------------ helpers
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function val(k) { for (var m in M) { var v = M[m].values; if (v && k in v) return v[k]; } return undefined; }
+  function val(k) {
+    if (G.values && k in G.values && G.values[k] != null) return G.values[k];
+    for (var m in M) { var v = M[m].values; if (v && k in v) return v[k]; } return undefined;
+  }
+  // every value of one namespace, the gather's over the stored take's
+  function valsOf(m) {
+    var out = {}, v = (M[m] || {}).values || {}, k;
+    for (k in v) out[k] = v[k];
+    for (k in (G.values || {})) if (k.indexOf(m + ".") === 0 && G.values[k] != null) out[k] = G.values[k];
+    return out;
+  }
   function fmt(x, n) { return typeof x === "number" ? x.toFixed(n == null ? 2 : n) : esc(x); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function day(s) { return new Date(s + "T00:00:00Z").getTime(); }
@@ -130,7 +144,7 @@
     var pd = children(ad, YRS[md.lord] * YRS[ad.lord] / 14400).filter(function (p) { return t >= p.s && t < p.e; })[0];
     return { md: md, ad: ad, pd: pd };
   }
-  var SADE = ((M.jyotish || {}).extra || {}).sade_sati_cycles || [];
+  var SADE = val("jyotish.saturn.sade_sati_cycles") || ((M.jyotish || {}).extra || {}).sade_sati_cycles || [];
   function sadeAt(t) {
     for (var i = 0; i < SADE.length; i++) {
       var s = day(SADE[i].start), e = SADE[i].end ? day(SADE[i].end) : s + 7.5 * YEAR;
@@ -206,7 +220,7 @@
 
   // ------------------------------------------------------------------ birth data
   renders.birth = function (_, first) {
-    var jv = (M.jyotish || {}).values || {}, ex = (M.jyotish || {}).extra || {};
+    var jv = valsOf("jyotish"), ex = (M.jyotish || {}).extra || {};
     var pos = function (k) { var p = jv["jyotish.positions." + k]; return p ? p.sign_pos + " · " + p.nakshatra + " pada " + p.pada : "—"; };
     $("#chartKv").innerHTML = [
       ["Lagna", jv["jyotish.lagna"] + " (" + pos("Asc") + ")"],
@@ -261,7 +275,7 @@
     }
     $("#chatFiles").innerHTML = fileRows(chats, "messages");
     $("#journalFiles").innerHTML = fileRows(journals, "entries");
-    var jv = (M.journal || {}).values || {};
+    var jv = valsOf("journal");
     var words = jv["journal.words"] || 48000, cov = 1 - Math.exp(-words / 20000);
     $("#foundStats").innerHTML = [
       ["29,939", "messages"], ["4", "speakers"], ["11", "conversations"], ["2017-03 → 2026-11", "span"],
@@ -735,9 +749,9 @@
     $("#explainBody").innerHTML = B[ch] || "";
   }
   function polarityWords() {
-    var g = val("anima_animus.polarity.gap"), sf = val("anima_animus.polarity.self"), ob = val("anima_animus.polarity.observer");
+    var g = val("anima_animus.polarity.gap");
     if (g == null) return "not rated yet";
-    return sf > ob ? "you see yourself as more feminine than your observer does" : sf < ob ? "you see yourself as more masculine than your observer does" : "you and your observer see you alike";
+    return g > 0 ? "you see yourself as more feminine than your observer does" : g < 0 ? "you see yourself as more masculine than your observer does" : "you and your observer see you alike";
   }
   function familiarCard() {
     var st = ["Eve", "Helen", "Mary", "Sophia"], stx = ["physical power", "action", "word", "meaning"];
@@ -850,7 +864,11 @@
   };
 
   // ------------------------------------------------------------------ write-up
-  function prevOf(m) { var h = (M[m] || {}).history || []; return h.length ? h[h.length - 1].values : {}; }
+  function prevOf(m) {
+    var g = (G.history || {})[m] || [];
+    if (g.length) return g[g.length - 1];
+    var h = (M[m] || {}).history || []; return h.length ? h[h.length - 1].values : {};
+  }
   function delta(m, k) {
     var a = prevOf(m)[k], b = val(k); if (typeof a !== "number" || typeof b !== "number") return "";
     var d = b - a; if (!d) return ' <span class="dim">(unchanged)</span>';
@@ -908,11 +926,11 @@
     }).join("") + "</div>";
   }
   function tree() {
-    // stations as proposed in docs/audit/tree-of-life.md section 3.1 (as found); Hod also takes journal intake (section 4 proposal)
+    // stations as proposed in docs/audit/tree-of-life.md section 3.1 (as found); Hod also takes journal intake (section 4 proposal); Hod also holds the Babylonian reading (tree-council-4)
     var N = [
       ["Keter", 50, 6, "Inputs", null], ["Chokhmah", 82, 17, "Jyotish", "jyotish"], ["Binah", 18, 17, "PAS", "pas"],
       ["Chesed", 82, 40, "QCAE", "qcae"], ["Gevurah", 18, 40, "RAADS-R", "raadsr"], ["Tiferet", 50, 51, "Borderline", "borderline"],
-      ["Netzach", 82, 67, "SOI-R", "soir"], ["Hod", 18, 67, "Chat + journal", "journal"], ["Yesod", 50, 79, "Anima / Animus", "anima_animus"], ["Malkhut", 50, 94, "Profile, soul, write-up", null]
+      ["Netzach", 82, 67, "SOI-R", "soir"], ["Hod", 18, 67, "Babylonian sky; chat + journal", "journal"], ["Yesod", 50, 79, "Anima / Animus", "anima_animus"], ["Malkhut", 50, 94, "Profile, soul, write-up", null]
     ];
     var E = [[0, 1], [0, 2], [0, 5], [1, 2], [1, 3], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5], [3, 6], [4, 5], [4, 7], [5, 6], [5, 7], [5, 8], [6, 7], [6, 8], [6, 9], [7, 8], [7, 9], [8, 9]];
     var svg = '<svg viewBox="0 0 100 100" style="width:100%;max-height:640px" role="img" aria-label="Modules arranged on the Tree of Life with their clarity">' +
@@ -949,7 +967,7 @@
     $("#nextSteps").innerHTML = steps.map(function (s) {
       return '<div class="next-step"><span class="orb s ' + (ORB[s.m] || "") + '">' + icon(ICON[s.m] || "i-exam") + '</span><div><b>' + esc(s.t) + '</b><br><span class="small dim">' + esc(s.d) + '</span></div><a class="btn pearl small" href="' + s.href + '" aria-label="' + esc(s.t) + ", " + (s.g / gmax > .66 ? "large" : s.g / gmax > .33 ? "medium" : "small") + ' lift">' + pips(s.g / gmax, "lift") + "</a></div>";
     }).join("");
-    var cv = (M.consistency || {}).values || {};
+    var cv = valsOf("consistency");
     $("#consistencyBox").innerHTML = '<p class="small muted">Checked: ' + Object.keys(cv).filter(function (k) { return k.indexOf("consistency.score.") === 0 && k !== "consistency.score.total"; }).map(function (k) { var e = k.slice(18); e = { pasq: "pas", pasqb: "pas" }[e] || e; return NAMES[e] || e; }).join(", ") + ".</p>" + '<ul class="list">' +
       (cv["consistency.divergences"] || []).map(function (d) {
         return '<li><span class="orb s ' + (d.explanation ? "leaf" : "pearl") + '">' + icon(d.explanation ? "i-check" : "i-chat") + '</span><div><b>' + d.items.map(function (i) { return esc(typeof i === "string" ? i : (NAMES[i.exam] || i.exam) + " item " + i.item); }).join(" · ") + '</b><br><span class="small dim">' + (d.magnitude >= .67 ? "far apart" : d.magnitude >= .34 ? "apart" : "slightly apart") + (d.explanation ? " · “" + esc(d.explanation) + "”" : " · no note yet") + "</span></div>" + (d.explanation ? "" : '<span class="spacer"></span><button class="btn pearl small" type="button" data-toast="A note box opens beside both answers.">Add a note</button>') + "</li>";

@@ -108,14 +108,14 @@
    "jyotish.antardasha"
   ],
   "when": "not has_window('antardasha')",
-  "when_text": "Jyotish present but jyotish.extra lacks the antardasha list",
+  "when_text": "Jyotish present but without the period lists (jyotish.periods.*)",
   "strength": "0.4",
   "says": "Your Jyotish reading names the running periods but not their dates, so the timing insights cannot say when your {jyotish.mahadasha} and {jyotish.antardasha} periods end.",
   "do": [
-   "Re-run the Jyotish export with the full mahadasha and antardasha lists (and Saturn transit segments) in its extra block."
+   "Re-run the Jyotish export so the reading carries the full mahadasha and antardasha lists (and Saturn transit segments)."
   ],
   "status": "proposed",
-  "basis": "docs/modules/jyotish.md; modules/visualizer/schema/profile.schema.json (modules.jyotish.extra, gathered as jyotish.extra.*)",
+  "basis": "docs/modules/jyotish.md, Profile dimensions (jyotish.periods.*, jyotish.saturn.transits)",
   "symbols": []
  },
  {

@@ -27,6 +27,14 @@ from .registry import Registry
 OBS_ORDER = ("observation_id", "instrument", "instrument_version", "observed_at", "confidence", "retake_count",
              "rater", "source", "items_answered", "items_total")
 CONFIDENCE_BASIS = "module default, docs/visualizer/clarity-and-scene.md 2.5"
+# The snapshot format. "2" (docs/design/essence.md section 9): each take, the earlier ones too, carries its
+# `answers` ({instrument: {item: answer}}) and its `extra`; a block carries its sphere's `answer_sets` (role
+# 'responses' observations). Readers accept "1" and "2".
+SCHEMA_VERSION = "2"
+SCHEMA_VERSIONS = ("1", "2")
+# The observation roles a snapshot shows: takes, key observations and answer sets. Da'at's session records
+# (role 'record') are read through records().
+SNAPSHOT_ROLES = "('take', 'key', 'responses')"
 # SUPERSEDED (ingest.py), a field of a block's main observation: the dated values of a key that the merged
 # `values` override: the main take's own value when a key observation replaces it ("take", dated by the
 # block's observation), and every other key observation of the key ("key"). With them the descent restores
@@ -103,12 +111,14 @@ def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, re
            "LEFT JOIN instrument i ON i.id = o.instrument_id WHERE ")
     if pinned:
         rows = conn.execute(sel + "o.id IN (SELECT observation_id FROM snapshot_member WHERE snapshot_id = ?) "
-                            "AND o.role IN ('take', 'key') ORDER BY o.observed_at, o.id", (pinned["id"],)).fetchall()
+                            "AND o.role IN %s ORDER BY o.observed_at, o.id" % SNAPSHOT_ROLES, (pinned["id"],)).fetchall()
     else:
-        rows = conn.execute(sel + "o.subject_id = ? AND o.role IN ('take', 'key') AND substr(o.observed_at, 1, 10) <= ? "
-                            "ORDER BY o.observed_at, o.id", (srow["id"], as_of)).fetchall()
+        rows = conn.execute(sel + "o.subject_id = ? AND o.role IN %s AND substr(o.observed_at, 1, 10) <= ? "
+                            "ORDER BY o.observed_at, o.id" % SNAPSHOT_ROLES, (srow["id"], as_of)).fetchall()
     malkhut = {m for m, info in reg.modules.items() if info["station"] == "malkhut"}
     rows = [r for r in rows if r["module"] not in malkhut]
+    sets = [r for r in rows if r["role"] == "responses"]
+    rows = [r for r in rows if r["role"] != "responses"]
     ids = [r["id"] for r in rows]
     values, windows, responses = {}, {}, {}
     if ids:
@@ -118,8 +128,12 @@ def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, re
             values.setdefault(v["observation_id"], {})[a.key] = a.decode(v["num"], v["txt"], v["jsn"])
         for w in conn.execute("SELECT * FROM time_window WHERE observation_id IN (%s)" % q, ids):
             windows.setdefault(w["observation_id"], []).append((w["kind"], w["seq"], w["label"], w["start_date"], w["end_date"]))
+    rids = ids + [r["id"] for r in sets]
+    if rids:
+        q = ",".join("?" * len(rids))
         for x in conn.execute("SELECT r.observation_id, i.instrument, i.code, r.num, r.txt FROM response r "
-                              "JOIN item i ON i.id = r.item_id WHERE r.observation_id IN (%s)" % q, ids):
+                              "JOIN item i ON i.id = r.item_id WHERE r.observation_id IN (%s) "
+                              "ORDER BY r.observation_id, i.id" % q, rids):
             responses.setdefault(x[0], []).append(tuple(x)[1:])
     takes, keyobs = {}, {}
     for r in rows:
@@ -163,13 +177,25 @@ def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, re
         block["values"] = vals
         if key_meta:
             block["key_meta"] = key_meta
-        if len(mt) > 1:
-            block["history"] = [{"observation": _obs(conn, t, reg, report), "values": values.get(t["id"], {})}
-                                for t in mt[:-1]]
-        extra = join_windows(json.loads(main["extra"]) if main["extra"] else None, windows.get(main["id"], []))
-        extra = join_responses(extra, responses.get(main["id"], []))
+        if len(mt) > 1:  # each earlier take with its own side block and answers (essence.md section 6)
+            block["history"] = []
+            for t in mt[:-1]:
+                h = {"observation": _obs(conn, t, reg, report), "values": values.get(t["id"], {})}
+                h_extra = _extra(t, windows, responses)
+                if h_extra is not None:
+                    h["extra"] = h_extra
+                if responses.get(t["id"]):
+                    h["answers"] = answers_of(responses[t["id"]])
+                block["history"].append(h)
+        extra = _extra(main, windows, responses)
         if extra is not None:
             block["extra"] = extra
+        if mt and responses.get(main["id"]):
+            block["answers"] = answers_of(responses[main["id"]])
+        own_sets = [r for r in sets if r["module"] == module]
+        if own_sets:  # the sphere's answer sets: answers given without a take of it, an observer's answers
+            block["answer_sets"] = [{"observation": _obs(conn, r, reg, report), "answers": answers_of(responses.get(r["id"], []))}
+                                    for r in own_sets]
         blocks[module] = block
     if pre_ruling_names and reg.pre_ruling:
         for block in blocks.values():
@@ -208,7 +234,7 @@ def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, re
         p = conn.execute("SELECT uid FROM snapshot WHERE subject_id = ? AND as_of < ? ORDER BY as_of DESC, id DESC LIMIT 1",
                          (srow["id"], as_of)).fetchone()
         prev = p["uid"] if p else None
-    snap = {"schema_version": "1", "snapshot_id": uid, "previous_snapshot_id": prev, "subject_id": srow["uid"],
+    snap = {"schema_version": SCHEMA_VERSION, "snapshot_id": uid, "previous_snapshot_id": prev, "subject_id": srow["uid"],
             "as_of": as_of}
     if "synthetic" in meta:
         snap["synthetic"] = meta["synthetic"]
@@ -218,6 +244,35 @@ def build(conn, subject, as_of=None, snapshot=None, strict=True, schema=None, re
         snap["note"] = meta["note"]
     snap["modules"] = blocks
     return snap, report, ids
+
+
+def answers_of(rows):
+    """Response rows [(instrument, code, num, txt)] as a take's answers {instrument: {code: answer}}, each answer
+    read back as join_responses reads it."""
+    out = {}
+    for inst, code, num, txt in rows:
+        out.setdefault(inst, {})[code] = _pointer_or(txt) if txt is not None else (
+            int(num) if isinstance(num, float) and num.is_integer() else num)
+    return out
+
+
+def _pointer_or(txt):
+    """An answer held by pointer ({"pointer": {"observation_id", "item", ...}}, docs/design/essence.md section
+    1.2) is stored as its JSON text; it is read back as the object. Any other text is the answer."""
+    if txt.startswith('{"pointer"'):
+        try:
+            v = json.loads(txt)
+        except ValueError:
+            return txt
+        if isinstance(v, dict) and set(v) == {"pointer"} and isinstance(v["pointer"], dict):
+            return v
+    return txt
+
+
+def _extra(row, windows, responses):
+    """An observation's side block as stored, with its time windows and its answer maps joined back."""
+    extra = join_windows(json.loads(row["extra"]) if row["extra"] else None, windows.get(row["id"], []))
+    return join_responses(extra, responses.get(row["id"], []))
 
 
 def _module_sort(schema):
@@ -260,6 +315,41 @@ def _obs(conn, r, reg, report, key=None):
     d = {k: v for k, v in d.items() if v is not None}
     d.update(meta)
     return d
+
+
+def records(conn, subject, module, role, as_of=None, reg=None):
+    """The subject's observations of one role of a module, oldest first, as stored: [{"observation" (its id,
+    the provenance columns that are set, and its own fields), "values", "extra", and "answers" when it has answer
+    rows}]. For observations that are neither takes nor key observations (Da'at's session records), which the
+    snapshot does not show, and for every take and answer set of a module whether or not it has a block (the
+    carry-over of section 5, rule 4, at a finish). as_of: only those observed on or before that date."""
+    reg = reg or Registry(conn)
+    sql = ("SELECT o.*, i.name AS instrument, i.version AS instrument_version FROM observation o "
+           "JOIN subject s ON s.id = o.subject_id LEFT JOIN instrument i ON i.id = o.instrument_id "
+           "WHERE s.uid = ? AND o.module = ? AND o.role = ?")
+    args = [subject, module, role]
+    if as_of:
+        sql += " AND substr(o.observed_at, 1, 10) <= ?"
+        args.append(str(as_of)[:10])
+    out = []
+    for r in conn.execute(sql + " ORDER BY o.observed_at, o.id", args).fetchall():
+        obs = {"observation_id": r["uid"], "instrument": r["instrument"], "instrument_version": r["instrument_version"] or None}
+        for c in ("observed_at", "confidence", "retake_count", "rater", "source", "items_answered", "items_total"):
+            obs[c] = r[c]
+        obs = {k: v for k, v in obs.items() if v is not None}
+        obs.update(json.loads(r["meta"]) if r["meta"] else {})
+        vals = {}
+        for v in conn.execute("SELECT axis_id, num, txt, jsn FROM value WHERE observation_id = ? ORDER BY axis_id",
+                              (r["id"],)):
+            a = reg.by_id[v["axis_id"]]
+            vals[a.key] = a.decode(v["num"], v["txt"], v["jsn"])
+        rec = {"observation": obs, "values": vals, "extra": json.loads(r["extra"]) if r["extra"] else {}}
+        rows = conn.execute("SELECT i.instrument, i.code, r.num, r.txt FROM response r JOIN item i ON i.id = r.item_id "
+                            "WHERE r.observation_id = ? ORDER BY i.id", (r["id"],)).fetchall()
+        if rows:  # its answer rows, as a snapshot gives a take's (answers_of)
+            rec["answers"] = answers_of([tuple(x) for x in rows])
+        out.append(rec)
+    return out
 
 
 @mclog.traced("profile.export", arg=None)

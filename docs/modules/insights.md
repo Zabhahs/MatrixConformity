@@ -71,30 +71,34 @@ values after the as-of step and the gates, each with its station and route. Obse
 provenance view, per vessel and per key observed on its own; scale fields (SOI-R `aggregation` and
 `form`, Anima / Animus `polarity_range`, `polarity_feminine_high` and `type_range`, Borderline
 `value_range`, Jyotish `birth_time_uncertainty_min`) from the gather's `measure`; earlier takes
-from the gather's history. The Jyotish engine block arrives as `jyotish.extra.*`, the Babylonian
-engine block as `babylonian.extra.*` (read by the `bab_*` functions: the Moon's sign range, the
+from the gather's history. Every reading is a key of its namespace since 2026-12-12 (docs/VISION.md,
+fifteenth statement; nothing in the gather is named `extra`): the Jyotish lists are `jyotish.periods.*`
+and `jyotish.saturn.*`, the Babylonian detail `babylonian.calendar.*`, `babylonian.eclipses` and the
+fields of `babylonian.positions.<Body>` (read by the `bab_*` functions: the Moon's sign range, the
 calendar and the eclipse records). Both readings are gathered when both exist: they complement each
-other (implementation_plan.md D7).
+other (implementation_plan.md D7). Ranges (`RANGES`) are read from the module that defines each key:
+`qcae.scoring`, `raadsr.key`, and the 0–1 readings in `pas.signals`, `qcae.signals`, `raadsr.signals`
+and `anima_animus.scorer` (stage means 1–5, face scores −4…4).
 
 **Keys.** Module keys are the ones the module documents list under "Profile dimensions". Keys of
 namespaces that have no module document:
 
 | Key | Named in |
 |---|---|
-| `journal.words`, `journal.entries_count`, `journal.span_days` | the producer's names (`python3 -m intake stats --journal`, docs/modules/intake.md 9.7) |
+| `journal.words`, `journal.entries_count`, `journal.span_days` | the producer's names (`python3 -m intake stats --journal`, docs/modules/intake.md 9.7). Since 2026-12-13 (T11 of docs/OPEN-ITEMS.md) the journal take keeps the entries, and these three counts are worked out from them when the vessel is opened; the gather carries them as before |
 | `consistency.divergences` (items with `exam`, `magnitude`, explanation; a divergence's modules are those of `items[].exam`) | docs/modules/consistency.md 5 |
-| `intake.messages`, `intake.coverage`, `intake.chunks_total`, `intake.actors`, `intake.first_day`, `intake.last_day`, `intake.span_days` | docs/audit/architecture-council/resolution.md 5.4: the `intake.*` observation the Hod analyser writes; it descends by Qof (22) and Tav |
+| `intake.messages`, `intake.coverage`, `intake.chunks_total`, `intake.actors`, `intake.first_day`, `intake.last_day`, `intake.span_days` | docs/audit/architecture-council/resolution.md 5.4: the `intake.*` observation the Hod analyser writes; it descends by Qof (22) and Tav. Since 2026-12-13 `intake.span_days` is worked out from the first and last day when the vessel is opened |
 
 Keys that name inputs no module produces yet, usable only in rules marked `blocked_until`:
 `journal.content.*` (content analysis of the subject's writing), `intake.content.*` (the Hod
 analyser, resolution.md §5; both move to the open keys when it writes them), `pas.indirect.*` (PAS indirect assessment by reading
 speeches; no scoring is specified).
 
-**Jyotish timing.** `jyotish.extra.mahadashas`, `jyotish.extra.antardashas_in_current_md`,
-`jyotish.extra.pratyantardashas_in_current_ad` (rows of `lord`, `start`, `end`),
-`jyotish.extra.saturn_transits` (rows of `phase`, `start`, `end`) and
-`jyotish.extra.sade_sati_cycles`. Where a list is absent the engine falls back: the
-pratyantardasha window from `jyotish.extra.current.pratyantardasha_window`; the Sade Sati phase window from the cycle that holds the
+**Jyotish timing.** `jyotish.periods.mahadasha`, `jyotish.periods.antardasha`,
+`jyotish.periods.pratyantardasha` (rows of `lord`, `start`, `end`),
+`jyotish.saturn.transits` (rows of `phase`, `start`, `end`) and
+`jyotish.saturn.sade_sati_cycles`. Where a list is absent the engine falls back: the
+pratyantardasha window from `jyotish.pratyantardasha_window`; the Sade Sati phase window from the cycle that holds the
 date (marked as cycle dates); a sub-period's successor from the fixed Vimshottari order.
 
 ## 4. Rule format
@@ -365,35 +369,39 @@ How the insights layer carries it out:
 
 ### 11.1 Counts
 
-182 rules: 80 sourced, 102 proposed.
+190 rules: 80 sourced, 110 proposed (eight added on 2026-12-12 for the readings that left the takes'
+`extra` and for what SOI-R and Anima / Animus say beside Borderline after the gather: BL-CORE-EMOTION,
+BL-CORE-INTERPERSONAL, BL-CORE-IDENTITY, QCAE-PT-UNDER-AROUSAL, X-DESIRE-AHEAD-CLOSENESS,
+X-BEHAVIOR-AHEAD-IMPULSE, X-POLARITY-GAP-CLOSENESS, X-FIRST-STAGE-IDENTITY; all proposed, words only,
+continuous strength, no new threshold, every combination computed in the rule from the keys it reads).
 
 | Group | Rules |
 |---|---|
 | now | 25 |
-| pattern | 65 |
-| relationship | 54 |
+| pattern | 69 |
+| relationship | 58 |
 | timing | 15 |
 | next_step | 23 |
 
 | File | Rules | What it covers |
 |---|---|---|
 | `pas.json` | 29 | Each primitive pole; compensation, non-compensation and modification per dimension; repression, late surface, unmodified-plus, no / full compensation; Basic type and convergent cluster; undisciplined A; the five Digit Symbol bands; primitive changed between takes; later Wechsler form. |
-| `qcae.json` | 18 | High and low on each of the five subscales; the cognitive-affective split both ways; both high, both low; contagion over perspective taking; change between takes. |
+| `qcae.json` | 19 | High and low on each of the five subscales; the cognitive-affective split both ways; both high, both low; contagion over perspective taking; change between takes; perspective taking under arousal against everyday perspective taking (QCAE-PT-UNDER-AROUSAL). |
 | `raadsr.json` | 9 | Total and each subscale against its cut; subscale-only; sensory without social; crossing the cut between takes; retest due. |
 | `soir.json` | 7 | Each facet gap by sign; the norm position (the facet furthest from its group's mean, and its side, no cut-off); record the scoring. |
 | `aacs.json` | 1 | The side of the line's centre where the AACS self form places the subject. |
 | `anima_animus.json` | 15 | Anima and animus stage; both; divergent routing; negative and positive faces; stage moved up; flat stages, polarity gap sizes, low carrier mode; polarity direction; carrier function; observer missing. |
-| `borderline.json` | 33 | DSM five-or-more and below; the self-harm flag raised (BL-SELF-HARM-MARKED); strongest criterion; coordinate high and moved; each criterion high and identity low; eight Bollas constructs, four central features, depressive state, Antagonism, all-three CPTSD; the heaviest related state; feeds off or fixed. |
+| `borderline.json` | 36 | DSM five-or-more and below; the self-harm flag raised (BL-SELF-HARM-MARKED); strongest criterion; coordinate high and moved; each criterion high and identity low; eight Bollas constructs, four central features, depressive state, Antagonism, all-three CPTSD; the heaviest related state; feeds off or fixed; the core difficulty that weighs most (BL-CORE-EMOTION, -INTERPERSONAL, -IDENTITY: the largest of the three feature-group means, computed in the rule). |
 | `jyotish.json` | 12 | Running mahadasha, antardasha, pratyantardasha; same lord; each ending soon; Sade Sati phase; next Sade Sati; Dhaiya; Saturn period inside Sade Sati; birth-time shift. |
 | `babylonian.json` | 9 | The Babylonian sky, beside the Jyotish rules when both readings exist (section 11.5): the seven bodies by sign and god; the Babylonian date; planets invisible at the birth; the birth-month eclipse with its land and Jupiter's presence; the omen lines of MLC 2190, TCL 6 14 (come forth; sign places) and LBAT 1593; birth time (and place) to add Jyotish, while it is absent. |
-| `cross.json` | 30 | Cross-module (below). |
+| `cross.json` | 34 | Cross-module (below); since 2026-12-12 also SOI-R beside Borderline (X-DESIRE-AHEAD-CLOSENESS, X-BEHAVIOR-AHEAD-IMPULSE) and Anima / Animus beside Borderline (X-POLARITY-GAP-CLOSENESS, X-FIRST-STAGE-IDENTITY), replacing what the removed rising feeds contributed (VISION statement 17). |
 | `writing.json` | 12 | Journal volume, rhythm, sparseness, short span; chat volume and sampled export; no writing; both kinds; journal reaching before Sade Sati; journal content, chat content, PAS from writing (blocked). |
 | `data.json` | 7 | Exam that unlocks most; unfinished exams; oldest single reading; unexplained divergences; consistency check not run; Jyotish period lists missing; low confidence. |
 
-Cross-module rules (two or more exam modules): 31, the 30 of `cross.json` plus
+Cross-module rules (two or more exam modules): 35, the 34 of `cross.json` plus
 `X-JOURNAL-BEFORE-SADE-SATI` (journal with Jyotish). By pair: QCAE with RAADS-R 5, QCAE with PAS 5,
-QCAE with Borderline 1, SOI-R with PAS 2, SOI-R with QCAE 1, SOI-R with Borderline 1, Anima / Animus
-with Borderline 2, with consistency 1, with PAS 1, PAS with RAADS-R 3, PAS with Borderline 2,
+QCAE with Borderline 1, SOI-R with PAS 2, SOI-R with QCAE 1, SOI-R with Borderline 3, Anima / Animus
+with Borderline 4, with consistency 1, with PAS 1, PAS with RAADS-R 3, PAS with Borderline 2,
 RAADS-R with Borderline 2, Jyotish with PAS 1, with Borderline 1, with QCAE 1, with the self-report
 retakes 1, with the journal 1.
 
@@ -671,18 +679,21 @@ shown (`TODO.md` §2). There is no second Desire-minus-Behavior gap from the nor
 | Age bounds | '>40' (9-point) read as 41-50, the sample's age range; '>45' (5-point) with no upper end, as the file gives none |
 
 Where it is computed: once, at the SOI-R take (`soir.observe` calls `soir.norms.reading` with the
-`subject.*` values the pipeline passes), stored on the take as `extra.norm`. The gather carries it
-with the SOI-R `measure` (`descent/gather.py` `MEASURE_EXTRA`) and the `soir_norm_*` functions read
-that block; the engine does not recompute the row, the age or z (`docs/audit/data-chain/review.md`
-6). An answer to "About you" given or changed after the take reaches the norm at the next take.
+`subject.*` values the pipeline passes), stored on the take as the keys `soir.norm.sex`,
+`soir.norm.group`, `soir.norm.age_outside_table`, `soir.norm.z.<scale>` and `soir.norm.mean.<scale>`
+(since 2026-12-12, docs/VISION.md, fifteenth statement; before, `extra.norm`, which the gather reads
+forward for a take stored earlier). The `soir_norm_*` functions read those keys
+(`soir.observe.norm_block`); the engine does not recompute the row, the age or z
+(`docs/audit/data-chain/review.md` 6). An answer to "About you" given or changed after the take reaches
+the norm at the next take.
 
 What the rule does when the data does not fit:
 
 - **No birth date in the profile**: skipped, missing `subject.birth.date`.
-- **A birth date, but the take was scored before it was given**: skipped, missing `soir.extra.norm`
+- **A birth date, but the take was scored before it was given**: skipped, missing `soir.norm.z.*`
   (unlocked by the next SOI-R take).
 - **The take refused a norm** (a birth date after the take): blocked at run time with the take's
-  reason (`extra.norm_refused`).
+  reason (`soir.norm.refused`).
 - **Sum aggregation**: the score is divided by its item count first (`norms.to_item_mean`).
   **No `aggregation` or `form`**: blocked at run time, as the other SOI-R rules.
 
@@ -699,11 +710,11 @@ they are skipped.
 | Missing value | Why | Rules |
 |---|---|---|
 | `anima_animus.polarity.observer`, `.gap` | The observer polarity form is not offered: it needs a way to invite an observer (docs/modules/server.md, open point 1). | AA-POLARITY-DIRECTION, AA-POLARITY-GAP-LARGE, AA-POLARITY-GAP-SMALL, X-POLARITY-GAP-DIVERGENCES |
-| `borderline.ampd.antagonism` (and `identity`, `self_direction`, `negative_affectivity`, `disinhibition`) | LPFS-BF 2.0 and PID-5-BF are scorer inputs, not runner exams; in-app, only `empathy` and `intimacy` come (from the QCAE signature). | BL-AMPD-ANTAGONISM |
+| `borderline.ampd.*` | LPFS-BF 2.0 and PID-5-BF are scorer inputs, not runner exams. Since 2026-12-12 `empathy` and `intimacy` are no longer filled from the QCAE signature (VISION statement 17), so in-app no AMPD key comes. | BL-AMPD-ANTAGONISM |
 | `borderline.cptsd.*`, `borderline.states.ptsd`, `.cptsd` | ITQ is a scorer input, not a runner exam. | BL-CPTSD-ALL |
 | `borderline.states.anxiety`, `.depressive`, `.dissociative`, `.narcissistic` | GAD-7, PHQ-9, DES-B and B-PNI are scorer inputs, not runner exams. | BL-STATE-DEPRESSIVE |
 | `journal.*`, `intake.*` | Written by `python3 -m intake` and the profile store's CLI ingest; the server has no upload for them. | JOURNAL-VOLUME, JOURNAL-RHYTHM, JOURNAL-SPARSE, JOURNAL-SHORT-SPAN, INTAKE-VOLUME, INTAKE-SAMPLE, WRITING-BOTH, X-JOURNAL-BEFORE-SADE-SATI |
-| `qcae.perspective_taking_stability` | Scored by the QCAE scorer from the `ptarousal` block, but kept in `extra.proposed`: the key is not in the profile schema (owner decision open). QCAE-CONTAGION-UNSTABLE-PT reads the item-free reading, the change of `qcae.perspective_taking` between takes. | none directly |
+| `qcae.perspective_taking_stability` | Scored by the QCAE scorer from the `ptarousal` block of `borderline_pas`, and a key of the take since 2026-12-12 (VISION statement 15). Produced whenever the six PT-arousal items are answered. | QCAE-PT-UNDER-AROUSAL |
 
 **Self-harm flag.** `borderline.flags.self_harm_positive` is raised in the analysis by
 BL-SELF-HARM-MARKED (group `now`), in words, with no support card, as the owner decided ("i dont

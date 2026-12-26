@@ -99,7 +99,8 @@ def chart(b, run):
     conj = max(L["conj"] for L in lun if L["conj"] <= J)
     elong = (pos["bodies"]["Moon"]["lon"] - pos["bodies"]["Sun"]["lon"]) % 360
     out["moon"] = {"elongation_deg": round(elong, 2), "illuminated": round(pos["moon_illuminated"], 4),
-                   "waxing": elong < 180, "age_days": round(J - conj, 2)}
+                   "waxing": waxing(pos["bodies"]["Moon"]["lon"], pos["bodies"]["Sun"]["lon"]),
+                   "age_days": round(J - conj, 2)}
     rise = None
     if place:
         d0 = jd(b["day0"])
@@ -152,7 +153,6 @@ def chart(b, run):
                          "land": babcal.land(mm["index"]) if mm else None, "jupiter_present": e["jupiter_present"],
                          "visible_babylon": e["visible_babylon"], "visible_at_place": e.get("visible_at_place"),
                          "magnitude": round(e["magnitude"], 3), "_m": mm})
-    birth_month = [e for e in eclipses if e["_m"] is m]
     for e in eclipses:
         e.pop("_m")
     out["eclipses"] = eclipses
@@ -187,22 +187,98 @@ def chart(b, run):
     ctx = {"positions": positions, "calendar": out["calendar"], "visibility": vis, "events": events, "reading_jd": J,
            "watch": out["watch"], "moon_lat": moon_lat, "come_forth_days": COME_FORTH_DAYS}
     out["omens"] = reading.select(ctx)
-    pe = (sorted(birth_month, key=lambda e: e["kind"] != "lunar") or [None])[0]
+    pe = birth_month_eclipse(eclipses, m["month"], m["intercalary"])
     out["observation"] = {"confidence": CONFIDENCE[lvl], "items_answered": b["items"], "items_total": 3,
                           "input_level": lvl, "source": "engine", "instrument": "babylonian"}
     out["profile"] = {
         "babylonian.input_level": lvl,
         "babylonian.sun_sign": positions["Sun"]["sign"], "babylonian.moon_sign": positions["Moon"]["sign"],
         "babylonian.moon_sign_uncertain": positions["Moon"]["sign_uncertain"],
-        **{f"babylonian.positions.{n}": {k: p[k] for k in ("lon", "sign", "akkadian", "deg", "retro", "sign_uncertain")}
-           for n, p in positions.items()},
         "babylonian.month": out["calendar"]["month"], "babylonian.day": out["calendar"]["day"],
-        "babylonian.eclipse.kind": pe["kind"] if pe else "none",
-        "babylonian.eclipse.land": pe["land"] if pe else "none",
-        "babylonian.eclipse.jupiter_present": pe["jupiter_present"] if pe else False,
+        **{"babylonian.eclipse." + k: x for k, x in eclipse_keys(pe).items()},
         **{f"babylonian.visibility.{n}": v["status"] for n, v in vis.items()},
         "babylonian.omens": [o["id"] for o in out["omens"]]}
+    out["profile"].update(profile_keys(out))
     return out
+
+
+def waxing(moon_lon, sun_lon):
+    """The Moon is waxing when it stands less than 180 degrees east of the Sun."""
+    return (moon_lon - sun_lon) % 360 < 180
+
+
+def birth_month_eclipse(eclipses, month, intercalary):
+    """The eclipse of the birth month (lunar first), or None. An eclipse is in the birth month when its month and
+    intercalary mark are the birth date's: the listed eclipses lie within six lunations of the reading, so no
+    other month of that name falls in the list's span."""
+    same = [e for e in eclipses or [] if e.get("month") is not None and e.get("month") == month
+            and bool(e.get("intercalary")) == bool(intercalary)]
+    return (sorted(same, key=lambda e: e["kind"] != "lunar") or [None])[0]
+
+
+def eclipse_keys(pe):
+    """{kind, land, jupiter_present} of the birth-month eclipse; "none", "none", False without one."""
+    return {"kind": pe["kind"] if pe else "none", "land": pe["land"] if pe else "none",
+            "jupiter_present": pe["jupiter_present"] if pe else False}
+
+
+# Every reading of the sky is a profile key in the namespace's own names (docs/modules/babylonian.md, Profile
+# dimensions). What is left of the engine document is provenance: the birth input it ran on (subject.birth.*
+# is its one store), the zodiac's mode number and name, where the calendar and the visibility were computed,
+# and the omens' texts (data/omens.json; the reading is babylonian.omens, their ids).
+POSITION_FIELDS = ("lon", "sign", "akkadian", "deg", "retro", "sign_uncertain", "lat", "speed", "signs", "lon_range")
+# day_range and month_uncertain restate calendar.dates and are not stored (docs/VISION.md, nineteenth
+# statement); day_uncertain is kept, the insights read it.
+CALENDAR_KEYS = ("se_year", "intercalary", "day_uncertain", "dates")
+# Not stored (docs/VISION.md, nineteenth statement): values made from other values of the reading that nothing
+# downstream reads: the Moon's elongation (Moon less Sun), the watch (the reading time against the day's rise
+# and set), the Normal Star nearest the Moon, and the calendar's day range and month flag.
+MOON_KEYS = {"illuminated": "illuminated", "waxing": "waxing", "age_days": "age_days"}
+FRAME_KEYS = {"frame_known": "known", "ramc_deg": "ramc", "obliquity_deg": "obliquity", "lat": "lat"}
+VECTOR_KEYS = ("window", "solstice_equinox", "rise_set")
+LIST_KEYS = ("eclipses", "normal_stars")
+CONSUMED = ("profile", "observation", "name", "positions", "calendar", "lunar_three", "moon", "frame", "zodiac",
+            "reading_utc", "visibility", "input_level", "omens", "moon_star", "watch") + VECTOR_KEYS + LIST_KEYS
+# The birth input the engine ran on, as its document repeats it. A take that points to the subject.birth observation
+# keeps no copy of it in its side block (essence.md section 9, C3; X18 of docs/OPEN-ITEMS.md); a take without the
+# pointer keeps it, and the readings fall back to it.
+BIRTH_INPUT = ("birth",)
+
+
+def profile_keys(out):
+    """The readings of one engine document as profile keys (also of one stored before they were keys; the
+    descent reads such a take forward with this). The engine's own profile keys are not repeated here."""
+    p = {}
+    for n, pos in (out.get("positions") or {}).items():
+        if isinstance(pos, dict):
+            p["babylonian.positions." + n] = {f: pos[f] for f in POSITION_FIELDS if f in pos}
+    cal = out.get("calendar") or {}
+    for f in CALENDAR_KEYS:
+        if f in cal:
+            p["babylonian.calendar." + f] = cal[f]
+    for f in ("na_day", "kur_day", "prev_month_days"):
+        if (out.get("lunar_three") or {}).get(f) is not None:
+            p["babylonian.lunar_three." + f] = out["lunar_three"][f]
+    for f, name in MOON_KEYS.items():
+        if (out.get("moon") or {}).get(f) is not None:
+            p["babylonian.moon." + name] = out["moon"][f]
+    for f, name in FRAME_KEYS.items():
+        if (out.get("frame") or {}).get(f) is not None:
+            p["babylonian.frame." + name] = out["frame"][f]
+    if (out.get("zodiac") or {}).get("ayanamsa_deg") is not None:
+        p["babylonian.ayanamsa_deg"] = out["zodiac"]["ayanamsa_deg"]
+    if out.get("reading_utc"):
+        p["babylonian.reading_utc"] = out["reading_utc"]
+    for n, v in (out.get("visibility") or {}).items():
+        if isinstance(v, dict):
+            p["babylonian.visibility_event." + n] = {"event": v.get("event"), "event_utc": v.get("event_utc")}
+    for f in VECTOR_KEYS:
+        if isinstance(out.get(f), dict):
+            p["babylonian." + f] = out[f]
+    for f in LIST_KEYS:
+        if isinstance(out.get(f), list):
+            p["babylonian." + f] = out[f]
+    return p
 
 
 def moon_star(moon, stars):

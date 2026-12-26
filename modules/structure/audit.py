@@ -80,8 +80,17 @@ def integrity(t):
     r = t.get("ruling", {})
     # the module list and the graph agree: every namespace a sefirah holds has a graph node there
     # (its id, or a node's "namespace"), so a module registered at a station is drawn (data-chain review 13)
+    pooled = r.get("pooled_namespaces", {})
+    inlet_st = r.get("malkhut_inlet", {}).get("station")
+    for name in pooled:  # a pooled namespace is made at the gather (resolution T1): it sits at the inlet station, with no vessel of its own
+        if r.get("namespace_stations", {}).get(name) != inlet_st:
+            err.append(f"pooled namespace {name}: ruling.namespace_stations must place it at {inlet_st}, the gather's station")
+        if r.get("routes", {}).get(inlet_st) != []:
+            err.append(f"pooled namespace {name}: the inlet station's route must be empty, so that the route of a pooled value is the inlet alone")
     for name, s in r.get("namespace_stations", {}).items():
         if s not in ids or s == "malkhut":  # Malkhut's namespaces are the outputs' own records
+            continue
+        if name in pooled:  # made at the gather, held by no vessel: it has no graph node
             continue
         held = [n for n in nodes.values() if n["id"] == name or n.get("namespace") == name]
         if not held:

@@ -1,5 +1,14 @@
 # Exam runner backend (server/)
 
+> **2026-12-12** (docs/VISION.md, fifteenth to seventeenth statements): the SOI-R take carries its norm
+> position as `soir.norm.*` keys (not `extra.norm`); the engines' readings are stored as keys by the
+> ingest. Borderline is re-scored only when a module that descends to Tiferet changed in the session
+> (PAS, QCAE, RAADS-R, Jyotish: read from tree.json and the registry by `passage.reaching("borderline")` since 2026-12-20, X24 of docs/OPEN-ITEMS.md; no list in code), never because of SOI-R or Anima / Animus;
+> at a finish the Borderline scorer is handed the profile opened at the finish date for those spheres and Tiferet itself (M2);
+> the exam runner reads the primitive pole an exam item is worded from through the opened profile (`App._exam_profile_values`);
+> its self-harm flag is a value of the take (no copy from `extra.flags`). Where this page says
+> `extra.norm`, read the keys.
+
 An HTTP API that the UI prototype (`ui/prototype`) can drive: sign-in, birth data, exams with
 ask-once and split responses, scoring into the Universal Profile, and the outputs (insights,
 write-up, JSON export). It also serves the prototype's live mode and the soul renderer from the
@@ -43,8 +52,8 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `MC_HOST`, `MC_PORT` | `127.0.0.1`, `8750` | listen address |
-| `MC_PUBLIC_URL` | `http://host:port` | base of the default redirect URIs |
+| `MC_HOST`, `MC_PORT` | `127.0.0.1`, `8750` | listen address. Without `MC_PORT` the port is `PORT` when set (container hosts such as Cloud Run set it), else 8750; `server/run.sh` and the codespace set `MC_PORT=8750`, so a stray `PORT` does not move them |
+| `MC_PUBLIC_URL` | `http://host:port` | the public origin: base of the default redirect URIs and of the page a redirect sign-in returns to. Behind Vercel, the Vercel address (§11, `docs/DEPLOY.md`) |
 | `MC_DATA_DIR` | unset | one directory for every store; the three file defaults below are put in it (a persistent volume in deployment) |
 | `MC_DB` | `examrunner.sqlite` | the runner's store: accounts, sign-in sessions, birth data, exam sessions, answers. A path (SQLite) or a `postgresql://` URL (§12) |
 | `MC_PROFILE_DB` | `profile.sqlite` | the Universal Profile store (`modules/profile`); a path or a `postgresql://` URL |
@@ -53,7 +62,7 @@ offline IANA zone lookup from coordinates, **tzdata** (the IANA tz database for 
 | `MC_SERVE_UI` | on | serve `ui/prototype` and the renderer from this origin (§11) |
 | `MC_OWNER_PASS_HASH` | unset | enables owner access (§3.1): the value `python -m examrunner owner-hash` prints |
 | `MC_OWNER_RATE`, `MC_OWNER_RATE_WINDOW` | `5`, `900` | owner access attempts allowed per client address per window (seconds); four times that overall |
-| `MC_TRUST_PROXY` | off | `1`: take the client address from `X-Forwarded-For` (behind a reverse proxy) |
+| `MC_TRUST_PROXY` | off | `1`: take the client address from `X-Forwarded-For`, its first entry (behind a reverse proxy; whether Vercel puts the visitor's address there for an outside origin was not confirmed, and a caller of the container's own address can set the entry itself). Used only by the owner access rate limit |
 | `MC_LOG_LEVEL`, `MC_LOG_FILE`, `MC_LOG_DEBUG` | `INFO` for `serve`, `stderr`, off | structured logs (docs/modules/logging.md) |
 | `MC_CORS_ORIGINS` | none | comma-separated origins allowed to call the API from a browser (`*` for any) |
 | `MC_SESSION_DAYS` | 30 | sign-in session lifetime |
@@ -221,7 +230,9 @@ Woman / Non-binary / Prefer not to say). Age is not asked: it is whole years fro
   there from before has them moved once, at start (`App._demographic_columns_to_profile`): an answer
   the profile lacks is written to it, then the columns are cleared, so no second copy is left.
 - `anima_animus.input.*` are what the Anima / Animus scorer used when the take was scored (a forward
-  derivation at scoring time); a later "About you" answer reaches the next take, not the stored one.
+  derivation at scoring time); a later "About you" answer reaches the next take, not the stored one. A take
+  written since 2026-12-20 (X21) stores none of them as values: `sex_now`, `orientation`, `presentation` and
+  `partner_presentation` are its answer rows, and the reading function makes the four again.
   Readers of the subject's sex at birth or identity read `subject.*`.
 - **Filled, not asked again.** An exam item with `profile_fill: {key, answer, values?}` leaves the
   session's path (`runner._path`, and the script) while it is unanswered and the profile holds a given
@@ -355,9 +366,11 @@ Jyotish engine's `resolve_local` (`modules/jyotish/jyotish.py`), so the server a
   the session stays open. Otherwise it runs the consistency check and the pipeline (§6). Each flagged divergence
   with a ready prompt comes back in `follow_ups` (`id`, `text`), for the short text box; a
   scale-level prompt's percentage is given in words. `POST …/explanations {id, text}` stores the
-  explanation in the session's own result (`consistency.explain`) and appends the subject's
-  consistency combined again from every finished session in the order they finished (§6), so the
-  session keeps its place and a later session's comparisons stay current.
+  explanation as a new session record of that session in the profile (`consistency.explain` on its latest
+  record) and appends the subject's consistency combined again from every finished session in the order they
+  finished (§6), so the session keeps its place and a later session's comparisons stay current. The
+  follow-ups and the explanations read the session's record from the profile (2026-12-13); only a session
+  finished before records were kept is read from the copy on the session row.
 - **dcs.5a / dcs.5b:** owner decision of 2026-12-10 (`rulings.json` `safety`, action `none`): no
   card, pause or interruption. The answer is recorded and scored like any other; the Borderline
   scorer raises `borderline.flags.self_harm_positive` and the write-up discusses it (writeup.md §4).
@@ -370,11 +383,16 @@ Data moves forward only: each step reads the session's answers, the earlier stag
 and the account's earlier finished sessions, and writes its own module. Nothing of a session is
 written back into the subject's intake (`subject.*`, the account).
 
-1. `consistency.check.run` on the registry-backed answers → this session's result, kept on the
-   session (its follow-ups). Its filled responses carry the ask-once answers to the scorers. The
-   profile's `consistency` take is the subject's, not the session's:
-   `consistency.check.combine` over the results of the account's finished sessions in the order they
-   finished, this one last. An overlap's comparison is the one from the latest session that compared
+1. `consistency.check.run` on the registry-backed answers → this session's result. Its filled responses
+   carry the ask-once answers to the scorers, in memory. The result is stored in the profile as the
+   session's record (Da'at's session record, role `record`, id `consistency-record-<session>`: comparisons,
+   divergences and ask-once record, no copy of the answers; `docs/design/essence.md` section 5); the copy on
+   the session row (`exam_session.consistency`) is history: since 2026-12-20 (X21, statement 28) a new finish leaves it
+   empty, and an old row is still read for a session finished before the records were kept (a finish whose record the
+   profile could not keep still writes it, as the only copy). The profile's
+   `consistency` take is the subject's, not the session's: `consistency.readings.combined` (today's
+   `consistency.check.combine`) over the records of the account's finished sessions in the order they
+   finished, this one last, written in the same transaction as the record. An overlap's comparison is the one from the latest session that compared
    it, with its divergence entry and any explanation; the scores (`consistency.score.<exam>`,
    `total`, `severity`) are computed again over those comparisons; the ask-once derivations are the
    latest per item. So a session supersedes a score or a divergence only for what it compared itself.
@@ -397,21 +415,66 @@ written back into the subject's intake (`subject.*`, the account).
 
 **Earlier answers.** Borderline is re-scored after any session that scored a module once the profile
 has a Borderline take (`MC_BORDERLINE_AUTO`), and QCAE scores `ptarousal` with it. When the session
-lacks them, these read the account's earlier answers (`runner.earlier_answers`, groups in
-`pipeline.EARLIER_GROUPS`): `ptarousal`, the PAI-BOR items, and each of the `dcs`, `icd11bp` and
-`bollas` blocks, each group on its own. Only finished (`scored`) sessions are read, only answers
-visible on their path, and the group comes from the most recently finished session whose set is
-complete (every item of the group on its path answered); when none is, from the most recent one with
-any. An open or abandoned session is never read, and a newer partial set does not hide a complete
-older one. So a re-score from a session without these items computes the DSM, ICD-11, Bollas and
-PAI-BOR parts from the same answers as before; only the feeds move.
+lacks them, these read the account's earlier answers (groups in `pipeline.EARLIER_GROUPS`): `ptarousal`,
+the PAI-BOR items, and each of the `dcs`, `icd11bp` and `bollas` blocks, each group on its own. Only
+finished (`scored`) sessions are read, only answers visible on their path, and the group comes from the
+most recently finished session whose set is complete (every item of the group on its path answered); when
+none is, from the most recent one with any. An open or abandoned session is never read, and a newer
+partial set does not hide a complete older one. So a re-score from a session without these items computes
+the DSM, ICD-11, Bollas and PAI-BOR parts from the same answers as before; only the feeds move.
+
+Since step 0b of the essence change (2026-12-13) each session's answers are read from the profile: from
+the sphere's take of that session, or from its answer set. A session finished before the profile kept its
+answers is read from the runner's copy, as before (`runner.earlier_answers` with the app's `_kept_answers`).
+
+**What each take keeps** (step 0b, `docs/design/essence.md` sections 1.2, 1.3 and 5). Each take keeps
+its answers as answer rows, filed under the sphere whose readings use them, by
+`modules/profile/uprofile/registry/items.json`: PAS (PASQ and PASQB on the PASQ take, the Wechsler scores on
+the Wechsler take, `pasqc` and `pasqbs` on the session's last take), Anima / Animus (routing and self
+form; `type_modes`), Borderline (`dcs`, `icd11bp` and `bollas` items, PAI-BOR as given), RAADS-R (the 80
+items; the cover stays in the side block). QCAE, SOI-R and AACS already kept theirs. The readings are still
+stored beside them for now, so each later step can prove its readings equal the stored values.
+
+- An answer filled from "About you" is a **pointer** to the observation that holds it, never a copy:
+  `{"pointer": {"observation_id", "item", "via": "About you"}}`. So are the RAADS-R cover's gender and age,
+  and an answer filled from another item of the session (`via`). The cover's gender points to the Anima /
+  Animus answer when that exam was answered in the session (its raw answer), else to "About you"; the age's pointer
+  goes to the birth date it is counted from, in the subject's record. The cover's own fields in the side block (`extra.cover`) still
+  keep the gender, mapped to the cover's answer words, and the age beside the pointers, as before. They are values
+  worked out from other answers, not copies of an answer, and no reading function makes them yet; they stay until
+  one does (docs/design/essence.md, "Second copies, part one"). `registry/items.json` lists these pointers as the pipeline makes them.
+- A group carried over from an earlier session is not copied either. The take's observation names where it
+  came from: `carried_over` = `[{"instrument", "items", "from"}]` (`from` is null when that session is read
+  from the runner's copy). Since X21 (2026-12-20) a take that carried the group over holds no copy of those answers in its side block; `carried_over` names where they are.
+- `unanswered` = `{instrument: [codes]}`: the carry-over items the session showed and left unanswered. A
+  later session uses it to find the latest complete set.
+- `readings_version`: the version of the module's reading functions the take was scored under.
+- **Answer sets** (role `responses`, observation `session`): `ptarousal` answered in a session with no
+  QCAE take (`qcae-<session>-set`); `pasqc` and `pasqbs` in a session with no PAS take (`pas-<session>-set`,
+  with `pasqbs_poles`), stored beside the supplements' key observations as before. An observer's answers
+  handed to the Anima / Animus scorer come back as answer sets whose `rater` is `observer`, linked to the take.
+- The AACS guard asks whether the reading function yields `aacs.continuum` from the take's answers (5 of
+  6), not whether the take's values are empty. `clear_chart` treats a chart take as holding a reading when
+  it keeps values or answers.
 
 `pasqbs` and `pasqc` (in `borderline_pas`) go to `pas.observe.score` with the profile's current
 PAS block: folded into the session's last PAS take, or, with no PAS take in the session, stored as
 key observations so the current take keeps its values (`docs/modules/pas-scorer.md`, PASQ
 supplements). The `pasqbs` poles are those stored with the answers (§5); answers stored before that
 was kept use the profile's current poles. The PAS scorer runs before the Borderline scorer, so its
-feeds see the new keys.
+feeds see the new keys. Since group 5 (2026-12-20) the profile block the PAS scorer is handed (`prior`) is made again from
+the stored takes (`Pipeline._pas_prior`, `descent.passage.shown_block`), because a new PAS take stores no
+`pas.digit_symbol` or `pas.normal_level`; a session is stored with less only when the replay over the stored takes and the
+session's answers gives what the scorer made (`descent.passage.session_exact`; if not, the log says
+`pipeline.not_exact` and the session is stored as before). The removed keys are not stored, not even as key
+observations, and the side block repeats no symbol the take holds. At a finish the session check's replay and, after the takes are stored, the readings table's refresh (below) each open the PAS take and so each work the readings out again; the PAS scorer's own call is the only one that scores the answers for the take (`test_pasqb_scoring_ignores_hidden_twin` counts that call alone).
+
+**The readings table follows each write** (2026-12-20; `docs/modules/profile.md` §3.10). After a finish, a birth save, an
+About-you save and an explanation, the server works that one subject's readings out again into the readings table
+(`ProfileStore.refresh_readings`, `uprofile/readings.py`) so plain SQL can ask across profiles. It is a rebuildable copy that
+no output reads. If the refresh fails, the request still succeeds, the failure is logged (`profile.refresh_readings`) and the
+subject is marked stale in `w_meta`; `python3 -m uprofile rebuild-readings --stale` picks it up. It costs about 56 to 67 ms on
+PostgreSQL and 33 to 43 ms on SQLite for a subject (measured twice; the refresh runs inside the request, so the table is fresh when a finish returns).
 
 ## 7. Outputs
 
@@ -422,7 +485,7 @@ Screens get words. The JSON export may carry scores (owner decision).
 | `GET /api/me/profile` | which modules the profile holds, observed when, items answered, takes. No values |
 | `GET /api/me/insights` | the insights engine on the gathered profile: title, group, text, actions, timing, symbols, unlock counts. No strength, rank, fidelity, inputs or basis |
 | `GET /api/me/writeup[?format=md\|html]` | the write-up (`modules/writeup`) as JSON blocks, Markdown or HTML |
-| `GET /api/me/export` | everything: the profile snapshot (schema-valid) and the loose one, the full insights result, the write-up, birth data and every answer |
+| `GET /api/me/export` | everything, format `matrixconformity-export/2`: the profile snapshot (schema-valid) and the loose one (schema_version 2: each take with its answers and side block, earlier takes too, and the answer sets), `readings` (every reading of the gather worked out at its passage, with value, home, station, passage, route and whether the take stored it), the full insights result, the write-up, birth data and every answer |
 | `GET /api/me/scene` | the soul viewport's scene: `visualizer.resolver.resolve` on the schema-valid snapshot, without its `explain` and `unresolved` lists. Render parameters for the renderer, not text for the screen. `armillary` is the subject's own chart sphere, computed from the birth record with the headless Astrolog (`modules/visualizer/astrofait/chart_sphere.py`) and cached per birth; it is null when there is no birth time, no `MC_ASTROLOG`, or the run fails (logged as `astrofait.sphere`, never a 500). `sky.observer` is the birth place `{lat, lon, tz}`, for the renderer's real Sun; `style.time_of_day` and `style.armillary` are the palettes of the hour and the landmark's look (docs/visualizer/style.md 7) |
 | `GET /healthz` | `{ok, db, profile_db}`: both stores answer; 503 when one does not. No sign-in |
 
@@ -489,6 +552,25 @@ export, so keys the schema does not admit yet (`borderline.flags.self_harm_posit
   configured; an unrecorded chart failing softly; the configuration.
 - `test_pipeline.py`: all nine exams scored into the store, ask-once, divergence follow-up and
   explanation, the self-harm items, answer checks, retakes, account isolation.
+- `test_hosting.py`: the server behind a host: the port from `PORT` (`MC_PORT` wins, 8750 by default,
+  `run.sh` and the codespace pin 8750), `MC_PUBLIC_URL` as the redirect base, no `Set-Cookie` on any
+  sign-in (guest, owner, the OAuth callback's 303), `Cache-Control: no-store` on the 303, the static 302
+  and the API, the owner rate limit per `X-Forwarded-For` address with `MC_TRUST_PROXY` and per
+  connection without it, `/healthz` 200 and 503.
+- `test_pg_hosting.py`: the hosted URL forms (session pooler, transaction pooler, direct, with `sslmode`)
+  through libpq's parser; with `UPROFILE_TEST_PG`, the app surviving connections the server ends, a
+  connection lost inside a transaction refused until rollback, no server-side prepared statements; with
+  `UPROFILE_TEST_PG_TLS` (`tools/local_pg.sh start --ssl`), the app on `sslmode=require` with both stores'
+  connections encrypted.
+- `test_vercel_layout.py`: the hosted layout locally: `tools/vercel_standin.py` (the site from
+  `tools/build_site.sh` and the routes of `vercel.json`) in front of the server, `tests/browser/vercel_layout.js`
+  in headless Chromium through guest sign-in, birth data, one SOI-R exam, insights, the write-up and its
+  download, the soul (renderer and six shaders from the site's origin), the export; no score on screen,
+  every `/api/` call to the site's origin; repeated on PostgreSQL with `UPROFILE_TEST_PG`; skipped without
+  Node and its playwright package.
+- With `UPROFILE_TEST_PG` and `UPROFILE_TEST_PG_ALL=1`, every app the tests build keeps both stores in a
+  fresh PostgreSQL database (`tests/helpers.py`), dropped when the run ends; the SQLite backup test is
+  skipped there.
 
 ## 9. Assumed here (proposed)
 
@@ -555,13 +637,31 @@ docker run -p 8750:8750 -v mc-data:/data -e MC_PUBLIC_URL=https://app.example \
   -e MC_OWNER_PASS_HASH='pbkdf2_sha256$600000$…' matrixconformity
 ```
 
-The image listens on `0.0.0.0:8750`, keeps both stores in `/data` (`MC_DATA_DIR`; mount a
+The image listens on `0.0.0.0:8750` (or the host's `PORT`), keeps both stores in `/data` (`MC_DATA_DIR`; mount a
 persistent volume), has the GeoNames cities1000 database built in (`--build-arg GEONAMES=0` skips
 it) and the headless Astrolog compiled in its own build stage (`/app/bin/astrolog`, `MC_ASTROLOG`;
 chart spheres cached in `/data/spheres`), logs JSON lines at INFO to stderr, runs as an unprivileged user and checks `/healthz`. Set
 `MC_PUBLIC_URL` to the public origin (the OAuth redirect URIs and the post-sign-in redirect are
 built from it), `MC_TRUST_PROXY=1` behind a reverse proxy that sets `X-Forwarded-For`, and the
 Google and Apple variables (§2) once those credentials exist. TLS is the proxy's or the platform's.
+
+**Hosted proof of concept (`docs/DEPLOY.md`).** Vercel serves the static site that
+`tools/build_site.sh` assembles (the page, the renderer and its shaders, at the repository paths) and
+forwards `/api/*` to the container through the route in `vercel.json`, whose destination is the Vercel
+setting `MC_API_ORIGIN`. Page and API share one origin, so `MC_CORS_ORIGINS` stays unset and the page's
+relative `/api/` calls (`window.MC_API_BASE` empty) need no build step. The container runs this image
+with `MC_DB` and `MC_PROFILE_DB` on Supabase's session pooler (§12), `MC_PUBLIC_URL` set to the Vercel
+address, `MC_TRUST_PROXY=1`, and exactly one instance: the finish guard (which sessions are being
+finished) and the owner rate limit live in the process's memory. Sign-in is a bearer token in the
+`Authorization` header; the server sets no cookie, so no cookie flags are involved. Every API answer, the
+sign-in callback's 303 (which carries the token) and the static 302 send `Cache-Control: no-store`, since
+Vercel may cache rewritten answers that allow it. `/healthz` answers 503 when a store does not answer.
+The image builds the Jyotish driver, the Babylonian driver (with its star file) and the headless Astrolog
+in one build stage, runs each once on the real ephemeris, and sets `MC_JYOTISH_DRV`, `MC_JYOTISH_EPHE`,
+`MC_BABYLONIAN_DRV`, `MC_BABYLONIAN_EPHE` and `MC_ASTROLOG`; it installs `requirements-pg.txt` (psycopg),
+listens on `MC_PORT`, else `PORT`, else 8750, and its health check follows the same port.
+`tools/vercel_standin.py` stands in for Vercel locally, and `tests/test_vercel_layout.py` drives the whole
+flow through it in headless Chromium (`MC_TEST_API_ORIGIN` points it at a running container instead).
 
 **Storage: SQLite on a persistent volume now, PostgreSQL ready (§12).** One instance (the SQLite
 stores are files with in-process locks), `/data` on a volume, `python -m examrunner backup` for
@@ -573,7 +673,29 @@ database) and move the data with `export-bundle` / `import-bundle`; GeoNames is 
 Both stores open through one adapter (`modules/profile/uprofile/adapter.py`; design and SQL
 details: `docs/modules/profile.md` §3.4-3.9). A path is SQLite, opened with WAL,
 `synchronous=NORMAL`, foreign keys and a busy timeout; a `postgresql://` URL is PostgreSQL
-(`pip install 'psycopg[binary]'`). The runner's schema is the numbered migrations in
+(`pip install -r requirements-pg.txt`, psycopg 3.3.10).
+
+**PostgreSQL status (2026-12-13).** Run on a real server (PostgreSQL 16.15, `tools/local_pg.sh`): the
+PostgreSQL tests pass (`test_storage.EndToEndPostgres`, `test_pg_hosting`, the profile store's
+`test_durable.Postgres`), and so do the whole server and profile suites with every test's stores on
+PostgreSQL (`UPROFILE_TEST_PG_ALL=1`; tests about the SQLite file itself are skipped there). The URL is
+passed to libpq as it is, so its parameters go in the query string. For Supabase use the session pooler
+(IPv4 on every plan, port 5432, user `postgres.<project-ref>`):
+`postgresql://postgres.<ref>:<password>@aws-<...>.pooler.supabase.com:5432/postgres?sslmode=require&keepalives=1&keepalives_idle=30`.
+`sslmode=require` was tried against a server that admits the user only over TLS. A connection the
+database ends (a pooler or database restart) is reopened on the next statement when no transaction was
+open; a transaction that loses its connection fails and the connection refuses statements until
+`rollback()`. Statements are never prepared on the server (`prepare_threshold=None`), so the
+transaction pooler (port 6543) works as well. The runner store holds one connection for the life of the
+process, and so does the profile store on PostgreSQL (`pipeline.ProfileStore`, one connection for the
+process, each use ending in a rollback so no transaction stays open between requests; a use opened while
+another is open, such as a read inside a batch, gets a connection of its own; SQLite opens one per use).
+Saving birth data uses the store 3 times, finishing an exam 11, the export 4. Each use used to re-write the
+key registry (418 statements); it is skipped when axes.json and the tree's ruling are unchanged (a
+hash in `store_meta`, key `registry`; the hash covers the whole of axes.json, so a change to `held` or
+`passages` also makes one more sync). On PostgreSQL the server makes that check once, when it starts, so
+an edit to axes.json takes effect at the next restart (SQLite checks at every use). Each statement still crosses the network, so the database belongs in
+the container's region. The runner's schema is the numbered migrations in
 `server/examrunner/migrations/`, tracked in `runner_schema_migration` (the profile store's in
 `schema_migration`); a store made before migrations were tracked is adopted. Every statement is in
 the SQL both databases share (`INSERT … ON CONFLICT … DO UPDATE` replaced `INSERT OR REPLACE`).

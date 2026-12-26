@@ -216,9 +216,27 @@ the value used (the source module's value, the fixed value, or none), under
 
 `borderline.coordinate`, `borderline.dsm.1` … `borderline.dsm.9`, `borderline.dsm.count`,
 `borderline.ampd.*`, `borderline.icd11.*`, `borderline.cptsd.*`, `borderline.bollas.*`, `borderline.features.*`,
-`borderline.paibor.total` and `borderline.paibor.<subscale>` (raw sums), `borderline.states.*`, `borderline.sexual_avoidance`, `borderline.feeds.<feed ID>.state`, `borderline.feeds.<feed ID>.value`,
+`borderline.paibor.total` and `borderline.paibor.<subscale>` (raw sums), `borderline.states.*`, `borderline.feeds.<feed ID>.state`,
 `borderline.flags.self_harm_positive` (true when `dcs.5a` or `dcs.5b` is answered at or above the
-threshold; raised in the analysis phase, owner decision 2026-12-10; docs/modules/borderline-scorer.md section 7)
+threshold; raised in the analysis phase, owner decision 2026-12-10; docs/modules/borderline-scorer.md section 7),
+`borderline.pid5bf.detachment` and `borderline.pid5bf.psychoticism` (the two PID-5-BF domains the AMPD keys do
+not hold), `borderline.msi_bpd.count` and `borderline.msi_bpd.criteria`, `borderline.itq.ptsd_met` and
+`borderline.itq.cptsd_met` (keys since 2026-12-12; before, the take's `extra`; docs/VISION.md, fifteenth statement)
+
+Changed on the owner's sixteenth and seventeenth statements (2026-12-12): the feed values
+(`borderline.feeds.<feed ID>.value`) are no longer copied into this namespace; the SOI-R and Anima / Animus
+feeds are removed (they rise to Tiferet from below); the keys borderline.sexual_avoidance and
+borderline.states.autistic_overlap left the namespace (the RAADS-R one is `raadsr.autistic_overlap`; the
+SOI-R one is not stored); `borderline.dsm.4` is what the person answered (no SOI-R blend); AMPD empathy and
+intimacy come from their own items only. The coordinate is the one mixing point.
+
+Changed on 2026-12-20 (storage group 6; docs/design/essence.md, "Group 6, as built"): a new take stores the coordinate, the nine
+feed switches and the answers, and nothing else of the list above. The `borderline.dsm.*`, `features.*`, nine `bollas.*` and
+`flags.self_harm_positive` readings are worked out from the answers when the profile is opened (44 in all); the 31 keys nobody
+reads (`borderline.ampd.identity`, `borderline.icd11.severity`, `borderline.paibor.total` and the rest) are no longer stored, and an
+old take does not show them. The 11 worked-out slots no question fills (`borderline.ampd.negative_affectivity`, `borderline.ampd.antagonism`, three
+`borderline.cptsd.*` keys and six `borderline.states.*` keys) are unchanged: nothing stores them. The owner's question Q4 (whether the coordinate and its feed
+switches, made where the spheres meet, are worked out too) is not answered, so they stay stored.
 
 ## Decisions council rulings (proposed)
 
@@ -251,3 +269,5 @@ window; neither enters the coordinate. CPTSD stays its own dimensions.
 | `borderline.bollas.*` | `turbulence_as_primary_object`, `borderline_objects`, `widening_gyre`, `merger_through_affliction`, `fullness_and_emptiness`, `screen_objects_and_the_contractual_false_self`, `vertiginous_self`, `catastrophe_affinity`, `retreat_and_return`, `total` |
 | `borderline.features.*` | `1` … `24` |
 | `borderline.states.*` | `anxiety`, `narcissistic`, `ptsd`, `cptsd`, `depressive`, `dissociative`, `autistic_overlap` |
+
+Added on 2026-12-20 (group 7 of the essence change, docs/design/essence.md; resolutions X4 and T1 of docs/OPEN-ITEMS.md, decided by delegation): Borderline works out its share of eight polar lines: `borderline.polar_share.<LINE>` for the lines BONDS, FITS, SELF, MOOD, STRESS, HEART, CHANGE and CARE (T1, from the draft block and the PAI-BOR answers). It is Tiferet's own share, leaves on Resh, and is never added to the coordinate (TC3-7). The coordinate and the nine feed switches still stay stored (Q4, unanswered). Nothing of this is stored by any take: it is worked out when the vessel is opened, by `modules/polar/home.py` (a library over `modules/polar/score.py`), held `passage` in the registry, and leaves on this sphere's first channel with its other readings. A person's screen shows none of it. A take with no answers of the sphere has none, and an old take (stored before its answers) none. See docs/modules/polar.md and docs/design/polar-axes.md section (g).

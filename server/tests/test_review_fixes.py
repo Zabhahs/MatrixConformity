@@ -273,8 +273,16 @@ class Sessions(Base):
         self.assertNotIn("qcae", self.modules())
         st, fin = self.finish(self.start(["qcae"]))
         self.assertEqual(st, 200, fin)
-        extra = self.modules()["qcae"].get("extra") or {}
-        self.assertEqual(sorted(extra.get("ptarousal_responses") or {}), [str(i) for i in range(1, 7)], extra)
+        qcae = self.modules()["qcae"]
+        extra = qcae.get("extra") or {}
+        # the take names the observation it carried the six answers over from and keeps no copy of them (X21, statement
+        # 28); the reading made from them is worked out when the vessel is opened
+        self.assertNotIn("ptarousal_responses", extra)
+        carried = (qcae["observation"].get("carried_over") or [])
+        self.assertEqual([c["instrument"] for c in carried], ["QCAE:ptarousal_responses"], carried)
+        self.assertTrue(carried[0]["from"])
+        st, ex = self.call("GET", "/api/me/export")
+        self.assertIn("qcae.perspective_taking_stability", ex["readings"])
         self.assertIn("ptarousal", (extra.get("proposed") or {}))
 
     def test_ptarousal_in_the_same_session_wins(self):
@@ -302,7 +310,10 @@ class Sessions(Base):
         self.assertIn("pas", fin["scored_modules"])
         p = self.modules()["pas"]
         self.assertEqual(p["observation"]["observation_id"], "pas-%s" % sid)
-        self.assertIn("pas.normal_level", p["values"])
+        # the Wechsler take is the current take: its Normal Level is worked out when the take is opened (group 5)
+        self.assertNotIn("pas.normal_level", p["values"])
+        st, ex = self.call("GET", "/api/me/export")
+        self.assertTrue(ex["readings"]["pas.normal_level"]["worked_out"])
 
     def test_boolean_is_not_an_option(self):
         st, xs = self.call("POST", "/api/exam-sessions", {"exams": ["qcae"]})

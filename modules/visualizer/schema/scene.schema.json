@@ -271,7 +271,7 @@
           "maximum": 1
         },
         "aacs": {
-          "description": "Fidelity of the AACS module (Yesod, a separate reading beside the TMF). Importance weight 0 until the owner sets one: not in clarity.total.",
+          "description": "Fidelity of the AACS module (Yesod, a separate reading beside the TMF). Importance weight 0.04 (set on 2026-12-12 on the owner's instruction, VISION statement 14).",
           "type": "number",
           "minimum": 0,
           "maximum": 1

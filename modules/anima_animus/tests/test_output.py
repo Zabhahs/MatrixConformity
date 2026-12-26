@@ -26,6 +26,9 @@ NOT_OUTPUT = {"anima_animus.anima.stage", "anima_animus.animus.stage", "anima_an
               "anima_animus.K", "anima_animus.Q"}  # app.js: fidelity parts FID.anima_animus.K / .Q
 # Emitted as the record of what this take was scored with; downstream reads subject.* instead.
 RECORD_OF_INPUT = {"anima_animus.input.sex_at_birth", "anima_animus.input.gender_identity"}
+# Direct readings of the answers that were kept in extra and are keys since the owner's fifteenth statement
+# (no tested value outside the registry), whether or not a consumer reads them yet.
+REGISTERED_READINGS = set(scorer.RANGES) | {"anima_animus.polarity.observer_scores"}
 CONSUMERS = (glob.glob(os.path.join(REPO, "modules", "insights", "rules", "*.json"))
              + glob.glob(os.path.join(REPO, "modules", "visualizer", "maps", "*.json"))
              + [os.path.join(REPO, "ui", "prototype", "js", "app.js")])
@@ -53,8 +56,9 @@ class Output(unittest.TestCase):
         self.block = scorer.score(full_input(), cfg())
 
     def test_emits_exactly_the_consumed_keys(self):
-        self.assertEqual(set(self.block["values"]) - RECORD_OF_INPUT, consumer_keys())
+        self.assertEqual(set(self.block["values"]) - RECORD_OF_INPUT - REGISTERED_READINGS, consumer_keys())
         self.assertLessEqual(RECORD_OF_INPUT, set(self.block["values"]))
+        self.assertLessEqual(REGISTERED_READINGS, set(self.block["values"]))
 
     def test_familiar_keys_present(self):
         with open(os.path.join(REPO, "modules", "visualizer", "maps", "familiar.json"), encoding="utf-8") as f:
@@ -83,8 +87,14 @@ class Output(unittest.TestCase):
         self.assertEqual(v["anima_animus.type.inferior"], "IF")
         self.assertAlmostEqual(v["anima_animus.polarity.gap"], 1 / 6.0, places=5)
         self.assertEqual(v["anima_animus.animus.face"], "positive")
-        self.assertIsNotNone(self.block["extra"]["integration"]["value"])
-        self.assertEqual(self.block["extra"]["integration"]["status"], "proposed")
+        # the readings that were in extra are keys (fifteenth statement); the integration value, the routing
+        # summaries and the type ties are made from other values of the module and are not stored (nineteenth)
+        self.assertEqual(v["anima_animus.anima.stage_mean.2"], 4.0)
+        self.assertGreater(v["anima_animus.animus.face_score"], 0)
+        self.assertNotIn("integration", self.block["extra"])
+        self.assertNotIn("stage", self.block["extra"])
+        self.assertFalse([k for k in v if k.startswith("anima_animus.integration.")])
+        self.assertEqual(set(self.block["extra"]), {"item_status", "routing", "polarity", "config"})
 
     def test_missing_reads_leave_keys_out(self):
         d = straight_man()
@@ -117,7 +127,7 @@ class ExamForm(unittest.TestCase):
         b = scorer.score(raw, cfg())
         v = b["values"]
         self.assertEqual((v["anima_animus.figure.operative"], v["anima_animus.figure.basis"]), ("animus", 1))
-        self.assertTrue(b["extra"]["routing"]["same_sex_figure"])
+        self.assertNotIn("same_sex_figure", b["extra"]["routing"])  # derived from the steps; not stored
         self.assertAlmostEqual(v["anima_animus.polarity.self"], 0.25)
         self.assertNotIn("anima_animus.type.inferior", v)  # ranking needs all eight modes
         # an aacs exam in the same document belongs to modules/aacs and is not read here

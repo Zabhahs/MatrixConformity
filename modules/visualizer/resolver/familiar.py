@@ -101,8 +101,6 @@ def functions(ctx):
         n = (d - date(2000, 1, 1)).days + 0.0
         # local mean noon at the birth place when one is known (subject.birth.lon, proposed key), else 12:00 UT
         plon = ctx.gv("subject.birth.lon")
-        if plon is None:
-            plon = ctx.gv("jyotish.extra.lon")
         if isinstance(plon, (int, float)):
             n -= plon / 360.0
         L = 280.460 + 0.9856474 * n
@@ -121,18 +119,23 @@ def functions(ctx):
         """The Babylonian Moon when its sign is certain, else the Sun (rules 6 and 9). The arguments are
         babylonian.positions.Moon, .Sun and babylonian.moon_sign_uncertain as the rule reads them. With
         first_when_uncertain (rule 9, Babylonian council), a unit whose own sign is uncertain over the window
-        takes the first sign of its range."""
+        takes the first sign of its range. The sign is the gathered reading (babylonian.moon_sign or sun_sign,
+        worked out at Hod from the position); only a position the gather gives no sign for has it read from its
+        longitude here."""
         for body, kind, p in (("Moon", "babylonian_moon", moon), ("Sun", "babylonian_sun", sun)):
-            if body == "Moon" and (moon_uncertain or ctx.gv("babylonian.extra.positions.Moon.sign_uncertain")):
+            if body == "Moon" and (moon_uncertain or (isinstance(p, dict) and p.get("sign_uncertain"))):
                 continue
             if not (isinstance(p, dict) and p.get("lon") is not None):
                 continue
             lon = p["lon"] % 360
-            u = {"kind": kind, "lon": round(lon, 4), "sign": jy.sign_of(lon, jy.BABYLONIAN), "sign_deg": round(lon % 30, 4)}
-            rng = ctx.gv("babylonian.extra.positions.%s.lon_range" % body)
+            sign = ctx.gv("babylonian.%s_sign" % body.lower())
+            if sign is None:
+                sign = jy.sign_of(lon, jy.BABYLONIAN)
+            u = {"kind": kind, "lon": round(lon, 4), "sign": sign, "sign_deg": round(lon % 30, 4)}
+            rng = p.get("lon_range")  # the position key holds the range and the signs over the window
             if isinstance(rng, list) and len(rng) == 2:
                 u["lon_range"] = [rng[0], rng[1]]
-            signs = ctx.gv("babylonian.extra.positions.%s.signs" % body)
+            signs = p.get("signs")
             if first_when_uncertain and p.get("sign_uncertain") and isinstance(signs, list) and signs and signs[0] in jy.BAB_SIGNS:
                 u["sign"] = signs[0]
             return u

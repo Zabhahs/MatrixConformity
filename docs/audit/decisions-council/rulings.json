@@ -296,7 +296,7 @@
       },
       "conscious_position": "self-rated (observer kept; the gap is the projection signal)",
       "routing": "polarity does not route; routing uses the presentation input (docs/modules/anima-animus.md:129-131)",
-      "aacs": "not adopted; kept as a convergent-validity target if its paper is obtained",
+      "aacs": "not adopted as the polarity read; superseded by statements 11 to 13, which adopted the AACS as its own module (docs/modules/aacs.md); the TMF stays the polarity read",
       "agency_communion": "not adopted as the polarity coordinates",
       "parameters": {
         "anima_animus.polarity.neutral_band_raw": [
@@ -306,7 +306,8 @@
         "anima_animus.polarity.min_items": 5
       },
       "status": "proposed",
-      "basis": "Unanimous on TMF, band, sign and self-rated position. resolution.md §3."
+      "basis": "Unanimous on TMF, band, sign and self-rated position. resolution.md §3.",
+      "resolved_under_statement_21": "scale and sign (TMF 7-point, sign 1 = very masculine, 7 = very feminine, feminine high) and the self-rating as the conscious position: resolved under statement 21 by delegation (T30 of docs/OPEN-ITEMS.md, 2026-12-20); the neutral band 3.5 to 4.5 stays proposed, a working value revisited after the owner's full test (statement 9). The 'status' field above is left as it was: the Anima / Animus scorer copies it into every take's extra.config, so changing it would change a stored output"
     },
     "anima_routing": {
       "ruling": "C1 and C2 are settled by the owner's ordered-fallback decision of 2026-12-10 (docs/research/anima-animus-routing.md:800-809; docs/modules/anima-animus.md:44-52). C1 = attitude-anchored (step 2, own presentation, before step 4, identity). C2 = eros-first when a partner-presentation preference exists (step 1), then compensatory by presentation (step 2), then eros by partner gender (step 3). Ratify; no change.",

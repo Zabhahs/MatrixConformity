@@ -101,10 +101,12 @@ class Scores(unittest.TestCase):
             "qcae.perspective_taking": 29, "qcae.online_simulation": 27, "qcae.cognitive": 56,
             "qcae.emotion_contagion": 14, "qcae.peripheral_responsivity": 14,
             "qcae.proximal_responsivity": 10, "qcae.affective": 38, "qcae.total": 94,
-            "qcae.split": -0.0731})
+            "qcae.split": -0.0731, "qcae.perspective_taking_stability": 0.2778,
+            # mean of contagion on its range (14 - 4) / 12 and 1 - stability (docs/VISION.md, sixteenth statement)
+            "qcae.contagion_vs_perspective": 0.7778})
         pr = e["extra"]["proposed"]["ptarousal"]
-        self.assertEqual(pr["instability"], 0.7222)
-        self.assertEqual(pr["qcae.perspective_taking_stability"], 0.2778)
+        self.assertNotIn("instability", pr)  # 1 - stability, not stored (nineteenth statement)
+        self.assertNotIn(scoring.PTAROUSAL_KEY, pr)  # the reading is a value now (fifteenth statement)
         self.assertEqual(e["observation"]["observed_at"], "2026-12-01T10:00:00Z")
 
     def test_minimum_and_maximum(self):
@@ -168,10 +170,8 @@ class Scores(unittest.TestCase):
     def test_ptarousal_extremes(self):
         stable = {str(n): (1 if k == "+" else 4) for n, k in scoring.PTAROUSAL_KEYED.items()}
         unstable = {str(n): (4 if k == "+" else 1) for n, k in scoring.PTAROUSAL_KEYED.items()}
-        p = score({"qcae": {}, "ptarousal": stable})["extra"]["proposed"]["ptarousal"]
-        self.assertEqual((p["instability"], p[scoring.PTAROUSAL_KEY]), (0.0, 1.0))
-        p = score({"qcae": {}, "ptarousal": unstable})["extra"]["proposed"]["ptarousal"]
-        self.assertEqual((p["instability"], p[scoring.PTAROUSAL_KEY]), (1.0, 0.0))
+        self.assertEqual(score({"qcae": {}, "ptarousal": stable})["values"][scoring.PTAROUSAL_KEY], 1.0)
+        self.assertEqual(score({"qcae": {}, "ptarousal": unstable})["values"][scoring.PTAROUSAL_KEY], 0.0)
 
 
 class Observation(unittest.TestCase):
@@ -190,8 +190,11 @@ class Observation(unittest.TestCase):
         self.assertEqual(third["observation"]["retake_count"], 2)
         self.assertEqual([h["observation"]["observed_at"][:7] for h in third["history"]], ["2026-01", "2026-06"])
         self.assertNotIn("history", first)
-        sp = third["extra"]["proposed"][scoring.PT_SPREAD_KEY]
-        self.assertEqual((sp["value"], sp["takes"]), (round(20 / 30, 4), 3))  # PT 30, 20, 40
+        # the spread across takes is made from the module's own earlier values: not stored (nineteenth
+        # statement); pt_spread still computes it for a reader
+        self.assertNotIn(scoring.PT_SPREAD_KEY, third["values"])
+        self.assertNotIn("proposed", third["extra"])
+        self.assertEqual(scoring.pt_spread([30, 20, 40]), round(20 / 30, 4))
 
 
 class Contract(unittest.TestCase):
@@ -200,8 +203,9 @@ class Contract(unittest.TestCase):
     # qcae.* names in the consumer files that are not module values: a Borderline feed name
     # (docs/modules/borderline.md: computed there from emotion_contagion and perspective_taking),
     # clarity component arguments, and the module document's file name.
-    NOT_VALUES = {"qcae.contagion_vs_perspective", "qcae.coverage", "qcae.retakes",
-                  "qcae.consistency", "qcae.confidence", "qcae.md"}
+    NOT_VALUES = {"qcae.coverage", "qcae.retakes", "qcae.consistency", "qcae.confidence", "qcae.md"}
+    # the summed scores, the PT-arousal reading and the 0-1 reading Borderline's coordinate reads
+    EMITTED = set(scoring.VALUE_KEYS) | {scoring.PTAROUSAL_KEY, "qcae.contagion_vs_perspective"}
 
     def consumer_keys(self):
         keys = set()
@@ -217,13 +221,13 @@ class Contract(unittest.TestCase):
 
     def test_consumer_keys_are_emitted(self):
         read = self.consumer_keys() - self.NOT_VALUES
-        self.assertEqual(read - set(scoring.VALUE_KEYS), set())
-        self.assertEqual(set(scoring.VALUE_KEYS) - read, set())
+        self.assertEqual(read - self.EMITTED, set())
+        self.assertEqual(self.EMITTED - read, set())
 
     def test_schema_keys_match(self):
         s = _json("modules/visualizer/schema/profile.schema.json")
         props = s["properties"]["modules"]["properties"]["qcae"]["properties"]["values"]["properties"]
-        self.assertEqual(set(props), set(scoring.VALUE_KEYS))
+        self.assertEqual(set(props), self.EMITTED)
 
     def test_output_validates_against_schema(self):
         try:

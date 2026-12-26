@@ -65,6 +65,23 @@ class Store:
                 ing.store(subject_id, namespace, meta, {k: v}, role="key")
             return [self._uid(i) for i in ing.observation_ids]
 
+    def append_record(self, subject_id, namespace, doc, role="record", origin="Store.append_record"):
+        """Store one observation that is not a take ({"observation", "values", "extra", "answers"}): role
+        'record' (Da'at's session records, modules/consistency/readings.py), which the snapshot does not show; or
+        role 'responses' (an answer set: answers given where the sphere has no take, an observer's answers), which
+        the snapshot shows as the module's `answer_sets`. Neither ever becomes the module's current take.
+        answers: {instrument: {item: answer}}, stored as response rows. Returns its observation id."""
+        with self.transaction():
+            ing = ingest.Ingestor(self.conn, self.reg, origin)
+            ing.store(subject_id, namespace, doc.get("observation") or {}, doc.get("values") or {}, role=role,
+                      extra=doc.get("extra"), answers=doc.get("answers"))
+            return self._uid(ing.observation_ids[-1])
+
+    def records(self, subject_id, namespace, role="record", as_of=None):
+        """The observations of one role of a namespace, oldest first: [{"observation", "values", "extra"}]
+        (export.records)."""
+        return export.records(self.conn, subject_id, namespace, role, as_of, self.reg)
+
     def ingest(self, doc, kind="auto", subject_id=None, **opts):
         return ingest.ingest(self.conn, self.reg, doc, kind, subject_id, commit=not self._tx, **opts)
 

@@ -115,6 +115,32 @@ MatrixConformity also stores a derived `qcae.split`. It is the gap between the c
 affective scores, each first expressed as a fraction of its own range. This is a project
 addition; it is not part of the published instrument.
 
+Two more keys of the QCAE take (2026-12-12; docs/VISION.md, fifteenth and sixteenth statements: no
+tested value outside the registry, and each reading in its home module's namespace):
+
+- `qcae.perspective_taking_stability` (0–1, proposed): how well perspective taking holds when the
+  person is stirred up, from the six PT-arousal items of the draft `borderline_pas` exam. It was kept
+  in the take's `extra.proposed` until then.
+- `qcae.contagion_vs_perspective` (0–1, proposed, `modules/qcae/signals.py`): the mean of emotion
+  contagion on its range and perspective-taking weakness. It was the Borderline feed signal
+  `qcae_signature`; Borderline's coordinate now reads it from here.
+
+The spread of perspective taking across takes is not stored (nineteenth statement: a value made from
+the module's own values that nothing reads); the function pt_spread in modules/qcae/scoring.py computes it
+on request.
+
+**What a new take stores (2026-12-19, docs/design/essence.md, Build plan group 3).** The answers (31, and the six
+perspective-under-arousal answers when the session gave them; the profile store files both as answer rows), the
+provenance, and `readings_version` (the version of modules/qcae/readings.py). No `qcae.*` value: the ten readings
+(`qcae.perspective_taking`, `online_simulation`, `cognitive`, `emotion_contagion`, `peripheral_responsivity`,
+`proximal_responsivity`, `affective`, `split`, `perspective_taking_stability` and `contagion_vs_perspective`) are worked
+out by `work_out` in modules/qcae/readings.py when the vessel is opened, equal to what the scorer made.
+`qcae.total` is removed (held "removed"; nothing reads it): it is dropped when any take is opened. When the session
+gave no perspective-under-arousal answers and an earlier one did, the take records where it carried the group over from
+(`carried_over` in its observation) and still keeps its copy of the six rows in `extra`: dropping it is not ruled by the owner. A take stored before keeps its stored readings
+and opens exactly as before. The scorer in modules/qcae/scoring.py still makes every value; the exam runner leaves out
+what the opening can make (`Pipeline.essence_only` in server/examrunner/pipeline.py).
+
 ## Decisions council rulings (proposed)
 
 `docs/audit/decisions-council/resolution.md` §6 and `rulings.json` `keys.qcae`; proposed until the owner ratifies them.
@@ -126,3 +152,5 @@ addition; it is not part of the published instrument.
 - **Counted once in fidelity:** the clarity cross-check `qcae.cognitive` / `raadsr.social_relatedness`
   is skipped in `K_m` when the consistency module compared the group
   `qcae_cognitive-raadsr_social_relatedness` (`docs/visualizer/clarity-and-scene.md` §2.4).
+
+Added on 2026-12-20 (group 7 of the essence change, docs/design/essence.md; resolutions X4 and T1 of docs/OPEN-ITEMS.md, decided by delegation): QCAE works out its share of three polar lines: `qcae.polar_share.READ`, `qcae.polar_share.FEEL` (from the 31 answers) and `qcae.polar_share.STRESS` (from the six perspective-under-arousal answers), each six numbers. Nothing of this is stored by any take: it is worked out when the vessel is opened, by `modules/polar/home.py` (a library over `modules/polar/score.py`), held `passage` in the registry, and leaves on this sphere's first channel with its other readings. A person's screen shows none of it. A take with no answers of the sphere has none, and an old take (stored before its answers) none. See docs/modules/polar.md and docs/design/polar-axes.md section (g).

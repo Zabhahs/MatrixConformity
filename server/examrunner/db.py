@@ -42,7 +42,11 @@ class DB:
 
     def q(self, sql, args=()):
         with self.lock:
-            rows = self.conn.execute(sql, args).fetchall()
+            try:
+                rows = self.conn.execute(sql, args).fetchall()
+            except Exception:
+                self.conn.rollback()  # on PostgreSQL a failed statement leaves the transaction aborted
+                raise
             if self.dialect == "postgres":
                 self.conn.commit()  # end the read's transaction
             return rows
