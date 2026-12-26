@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 3270" width="2560" height="3270" role="img" aria-label="MatrixConformity workflow drawn as the Tree of Life">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#191c33}
+.title{font-size:32px;font-weight:700}.date{font-size:17px;fill:#4a4f6e}.leg{font-size:16px}
+.bh{font-size:21px;font-weight:700}.h{font-size:17px;font-weight:700}.sub{font-size:13px;fill:#4a4f6e;font-style:italic}
+.bt{font-size:15px;font-weight:700}.t{font-size:14px}.sm{font-size:13.5px}.lbl{font-size:14px;font-style:italic;fill:#4a4f6e}
+.frame{fill:none;stroke:#8a90ae;stroke-width:1.5}.band{fill:#f5f6fa;stroke:#c9cde0}.card,.group{fill:#fff;stroke:#8a90ae;stroke-width:1.5}
+.s{stroke-width:2}.ci{fill:#d6ece4;stroke:#1f7a63}.nc{fill:#d6ece4;stroke:#1f7a63;stroke-dasharray:8 4}
+.ds{fill:#fff;stroke:#5d6282;stroke-dasharray:7 4}.tb{fill:#fffaf5;stroke:#b4530f;stroke-dasharray:2 4;stroke-width:2.5;stroke-linecap:round}
+.lt{fill:#ebe9f7;stroke:#7a72b0;stroke-dasharray:12 4 2 4}.io{fill:#e8e6f7;stroke:#8a86bd}
+.ar{fill:none;stroke:#3f4462;stroke-width:1.8}.dash{stroke-dasharray:5 4}.big{fill:#b4530f}
+.trk{fill:#b4530f}.trkt{fill:#fff;font-size:11px;font-weight:700}.bdg{fill:#191c33}.bdgt{fill:#fff;font-size:13px;font-weight:700}
+
+.sph{stroke-width:2.5}.sn{font-size:20px;font-weight:700}.pl{font-size:13px;fill:#7a7f99}
+.pq{fill:none;stroke:#b9bdd0;stroke-width:2}.pd{fill:none;stroke:#2c3a8f;stroke-width:6;stroke-linecap:round}
+.pdl{font-size:14px;font-weight:700;fill:#2c3a8f}.dl{font-size:13.5px;font-style:italic;fill:#2c3a8f}
+.off{fill:none;stroke:#7a7f99;stroke-width:1.8;stroke-dasharray:6 5}.store{fill:#f3f9f6;stroke:#1f7a63;stroke-width:2}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.mk{fill:#fffaf5;stroke:#b4530f;stroke-dasharray:2 4;stroke-width:2.5;stroke-linecap:round}
+</style>
+
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3f4462"/></marker><marker id="md" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2c3a8f"/></marker><marker id="mo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a7f99"/></marker>
+<marker id="c1d4ed8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+<marker id="c7e22ce" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7e22ce"/></marker>
+<marker id="cbe185d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#be185d"/></marker>
+<marker id="c475569" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+<marker id="c854d0e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#854d0e"/></marker>
+<marker id="c0369a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0369a1"/></marker>
+<marker id="c0f766e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
+<marker id="c4d7c0f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4d7c0f"/></marker>
+</defs>
+<rect width="2560" height="3270" fill="#ffffff"/>
+<text x="40" y="52" class="title">MatrixConformity — the workflow as the Tree of Life</text>
+<text x="40" y="80" class="date">2026-12-26 · after pull request #14 · alternate of prd-workflow.svg</text>
+<rect x="1420" y="32" width="42" height="24" rx="5" class="s ci"/>
+<text x="1472" y="50" class="leg">Built and tested in CI</text>
+<rect x="1695" y="32" width="42" height="24" rx="5" class="s nc"/>
+<text x="1747" y="50" class="leg">Built, not tested in CI</text>
+<rect x="1975" y="32" width="42" height="24" rx="5" class="s ds"/>
+<text x="2027" y="50" class="leg">Data or spec</text>
+<rect x="2178" y="32" width="42" height="24" rx="5" class="s tb"/>
+<text x="2230" y="50" class="leg">To build</text>
+<rect x="2342" y="32" width="42" height="24" rx="5" class="s lt"/>
+<text x="2394" y="50" class="leg">Later</text>
+<rect x="1420" y="66" width="30" height="14" rx="4" class="trk"/><text x="1435" y="77" class="trkt" text-anchor="middle">T1</text>
+<text x="1460" y="79" class="t">Build track of a to-build box: T1 daily loop, server · T2 cards, soul, tree, garden · T3 journal, reflection, Homunculus, install · T4 engineering</text>
+
+<path d="M1420 106 L1468 106" class="pd" marker-end="url(#md)"/>
+<text x="1484" y="111" class="t">Path that carries data in the build (arrow = direction of descent)</text>
+<path d="M1985 106 L2033 106" class="pq"/>
+<text x="2043" y="111" class="t">Path in the tree that carries nothing yet</text>
+<g transform="translate(0,36)">
+<rect x="20" y="100" width="2520" height="490" rx="14" class="band"/>
+<text x="40" y="132" class="bh">1  The daily loop (what the person does)</text>
+<rect x="40" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="62" cy="309" r="12" class="bdg"/>
+<text x="62" y="314" class="bdgt" text-anchor="middle">1</text>
+<text x="82" y="315" class="h">Login</text>
+<rect x="48" y="329" width="254" height="30" rx="6" class="s nc"/>
+<text x="57" y="349" class="t">Google / Apple sign-in</text>
+<rect x="48" y="365" width="254" height="30" rx="6" class="s nc"/>
+<text x="57" y="385" class="t">Guest</text>
+<path d="M313 407.5 L350 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="354" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="376" cy="309" r="12" class="bdg"/>
+<text x="376" y="314" class="bdgt" text-anchor="middle">2</text>
+<text x="396" y="315" class="h">About you</text>
+<text x="396" y="333" class="sub">first day only</text>
+<rect x="362" y="341" width="254" height="48" rx="6" class="s nc"/>
+<text x="371" y="361" class="t">Birth data, sex at birth, gender</text>
+<text x="371" y="379" class="t">identity</text>
+<rect x="362" y="395" width="254" height="30" rx="6" class="s nc"/>
+<text x="371" y="415" class="t">Jyotish from the birth data</text>
+<rect x="362" y="431" width="254" height="48" rx="6" class="s tb"/>
+<text x="371" y="451" class="t">Verified birth time recalculates</text>
+<text x="371" y="469" class="t">Jyotish</text>
+<path d="M627 407.5 L664 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="668" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="690" cy="309" r="12" class="bdg"/>
+<text x="690" y="314" class="bdgt" text-anchor="middle">3</text>
+<text x="710" y="315" class="h">Daily horoscope</text>
+<rect x="676" y="329" width="254" height="48" rx="6" class="s nc"/>
+<text x="685" y="349" class="t">Babylonian + Jyotish birth</text>
+<text x="685" y="367" class="t">readings</text>
+<rect x="676" y="383" width="254" height="48" rx="6" class="s tb"/>
+<text x="685" y="403" class="t">Today's sky + personality data to</text>
+<text x="685" y="421" class="t">date</text>
+<rect x="676" y="437" width="254" height="30" rx="6" class="s tb"/>
+<text x="685" y="457" class="t">Synchronicities</text>
+<rect x="676" y="473" width="254" height="30" rx="6" class="s tb"/>
+<text x="685" y="493" class="t">Maxim of the day</text>
+<path d="M941 407.5 L978 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="982" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="1004" cy="309" r="12" class="bdg"/>
+<text x="1004" y="314" class="bdgt" text-anchor="middle">4</text>
+<text x="1024" y="315" class="h">Hand of 7 tarot cards</text>
+<rect x="990" y="329" width="254" height="48" rx="6" class="s nc"/>
+<text x="999" y="349" class="t">Today: whole exams, Back / Next,</text>
+<text x="999" y="367" class="t">saved as you go</text>
+<rect x="990" y="383" width="254" height="30" rx="6" class="s tb"/>
+<text x="999" y="403" class="t">7 cards, swipe left / right</text>
+<rect x="990" y="419" width="254" height="30" rx="6" class="s tb"/>
+<text x="999" y="439" class="t">Up to 2 extra hands a day</text>
+<path d="M1255 407.5 L1292 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="1296" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="1318" cy="309" r="12" class="bdg"/>
+<text x="1318" y="314" class="bdgt" text-anchor="middle">5</text>
+<text x="1338" y="315" class="h">Soul render</text>
+<rect x="1304" y="329" width="254" height="30" rx="6" class="s nc"/>
+<text x="1313" y="349" class="t">Soul image (WebGL)</text>
+<rect x="1304" y="365" width="254" height="48" rx="6" class="s tb"/>
+<text x="1313" y="385" class="t">Garden of the mind, two</text>
+<text x="1313" y="403" class="t">cultivation meters</text>
+<rect x="1304" y="419" width="254" height="30" rx="6" class="s tb"/>
+<text x="1313" y="439" class="t">Clickable anima / animus</text>
+<path d="M1569 407.5 L1606 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="1610" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="1632" cy="309" r="12" class="bdg"/>
+<text x="1632" y="314" class="bdgt" text-anchor="middle">6</text>
+<text x="1652" y="315" class="h">Guidance</text>
+<rect x="1618" y="329" width="254" height="30" rx="6" class="s nc"/>
+<text x="1627" y="349" class="t">Insights and write-up screens</text>
+<rect x="1618" y="365" width="254" height="48" rx="6" class="s tb"/>
+<text x="1627" y="385" class="t">To insights, or to the Homunculus</text>
+<text x="1627" y="403" class="t">(dwarf in the flask)</text>
+<rect x="1618" y="419" width="254" height="30" rx="6" class="s tb"/>
+<text x="1627" y="439" class="t">Homunculus conversation</text>
+<path d="M1883 407.5 L1920 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="1924" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="1946" cy="309" r="12" class="bdg"/>
+<text x="1946" y="314" class="bdgt" text-anchor="middle">7</text>
+<text x="1966" y="315" class="h">Tap the soul</text>
+<rect x="1932" y="329" width="254" height="30" rx="6" class="s tb"/>
+<text x="1941" y="349" class="t">It rises; alchemical circle glows</text>
+<rect x="1932" y="365" width="254" height="48" rx="6" class="s tb"/>
+<text x="1941" y="385" class="t">Tree of Life spheres: what is</text>
+<text x="1941" y="403" class="t">revealed</text>
+<rect x="1932" y="419" width="254" height="30" rx="6" class="s tb"/>
+<text x="1941" y="439" class="t">Day and week insight</text>
+<rect x="1932" y="455" width="254" height="30" rx="6" class="s lt"/>
+<text x="1941" y="475" class="t">Chakra mirror</text>
+<path d="M2197 407.5 L2234 407.5" class="ar" marker-end="url(#m)"/>
+<rect x="2238" y="285" width="270" height="245" rx="10" class="card"/>
+<circle cx="2260" cy="309" r="12" class="bdg"/>
+<text x="2260" y="314" class="bdgt" text-anchor="middle">8</text>
+<text x="2280" y="315" class="h">Journal / reflection</text>
+<rect x="2246" y="329" width="254" height="48" rx="6" class="s ci"/>
+<text x="2255" y="349" class="t">Chat and journal intake (command</text>
+<text x="2255" y="367" class="t">line)</text>
+<rect x="2246" y="383" width="254" height="48" rx="6" class="s tb"/>
+<text x="2255" y="403" class="t">Write in app, or import from</text>
+<text x="2255" y="421" class="t">notes</text>
+<rect x="2246" y="437" width="254" height="30" rx="6" class="s tb"/>
+<text x="2255" y="457" class="t">Reflection screens</text>
+<path d="M1212 285 L1212 263 L1042 263 L1042 282" class="ar" marker-end="url(#m)"/>
+<text x="1127" y="257" class="lbl" text-anchor="middle">extra hand (up to 2 a day)</text>
+<path d="M2373 285 L2373 230 L175 230 L175 282" class="ar" marker-end="url(#m)"/>
+<text x="489" y="222" class="lbl" text-anchor="middle">next day</text>
+<rect x="1330" y="116" width="850" height="96" rx="10" class="group"/>
+<text x="1346" y="140" class="h">Streak bonuses</text>
+<rect x="1344" y="150" width="505" height="50" rx="6" class="s tb"/>
+<text x="1354" y="180" class="t">Wish → burning comet in another person's sky → wishing-well</text>
+<rect x="1861" y="150" width="305" height="50" rx="6" class="s tb"/>
+<text x="1871" y="180" class="t">Shrine: incense stick, message read once</text>
+<path d="M1496 285 L1496 215" class="ar dash" marker-end="url(#m)"/>
+<rect x="580" y="426" width="30" height="14" rx="4" class="trk"/><text x="595" y="437" class="trkt" text-anchor="middle">T1</text>
+<rect x="894" y="378" width="30" height="14" rx="4" class="trk"/><text x="909" y="389" class="trkt" text-anchor="middle">T1</text>
+<rect x="894" y="432" width="30" height="14" rx="4" class="trk"/><text x="909" y="443" class="trkt" text-anchor="middle">T1</text>
+<rect x="894" y="468" width="30" height="14" rx="4" class="trk"/><text x="909" y="479" class="trkt" text-anchor="middle">T2</text>
+<rect x="1208" y="378" width="30" height="14" rx="4" class="trk"/><text x="1223" y="389" class="trkt" text-anchor="middle">T2</text>
+<rect x="1208" y="414" width="30" height="14" rx="4" class="trk"/><text x="1223" y="425" class="trkt" text-anchor="middle">T1</text>
+<rect x="1522" y="360" width="30" height="14" rx="4" class="trk"/><text x="1537" y="371" class="trkt" text-anchor="middle">T2</text>
+<rect x="1522" y="414" width="30" height="14" rx="4" class="trk"/><text x="1537" y="425" class="trkt" text-anchor="middle">T2</text>
+<rect x="1836" y="360" width="30" height="14" rx="4" class="trk"/><text x="1851" y="371" class="trkt" text-anchor="middle">T3</text>
+<rect x="1836" y="414" width="30" height="14" rx="4" class="trk"/><text x="1851" y="425" class="trkt" text-anchor="middle">T3</text>
+<rect x="2150" y="324" width="30" height="14" rx="4" class="trk"/><text x="2165" y="335" class="trkt" text-anchor="middle">T2</text>
+<rect x="2150" y="360" width="30" height="14" rx="4" class="trk"/><text x="2165" y="371" class="trkt" text-anchor="middle">T2</text>
+<rect x="2150" y="414" width="30" height="14" rx="4" class="trk"/><text x="2165" y="425" class="trkt" text-anchor="middle">T1</text>
+<rect x="2464" y="378" width="30" height="14" rx="4" class="trk"/><text x="2479" y="389" class="trkt" text-anchor="middle">T3</text>
+<rect x="2464" y="432" width="30" height="14" rx="4" class="trk"/><text x="2479" y="443" class="trkt" text-anchor="middle">T3</text>
+
+</g>
+<rect x="20" y="700" width="2520" height="2005" rx="14" class="band"/>
+<text x="680" y="734" class="bh">2  The system as the Tree of Life</text>
+<text x="680" y="756" class="sub">what turns answers into the soul: data descends from Keter to Malkhut</text>
+<circle cx="1062" cy="728" r="12" class="bdg"/><text x="1062" y="733" class="bdgt" text-anchor="middle">n</text>
+<text x="1082" y="733" class="lbl">= loop step served</text>
+<rect x="720" y="780" width="1120" height="1900" rx="18" class="store"/>
+<text x="740" y="810" class="bt">Universal Profile store · the vessels</text>
+<text x="740" y="830" class="sub">not a sefirah: the ground every sphere stands in</text>
+<text x="740" y="854" class="sm">Immutable observations,</text>
+<text x="740" y="872" class="sm">one namespace per module.</text>
+<text x="740" y="890" class="sm">Each sphere keeps its answers;</text>
+<text x="740" y="908" class="sm">its readings are worked out</text>
+<text x="740" y="926" class="sm">when its vessel is opened, and</text>
+<text x="740" y="944" class="sm">leave by its route's first path.</text>
+<text x="1820" y="810" class="bt" text-anchor="end">Four worlds, each a whole tree</text>
+<text x="1820" y="832" class="sm" text-anchor="end">Atzilut: input</text>
+<text x="1820" y="850" class="sm" text-anchor="end">Beriah: scoring</text>
+<text x="1820" y="868" class="sm" text-anchor="end">Yetzirah: Da'at, letters, relay, gather</text>
+<text x="1820" y="886" class="sm" text-anchor="end">Assiah: output (on Tav)</text>
+<path d="M1536.0 1140.0 L1024.0 1140.0" class="pq"/><path d="M1536.0 1580.0 L1024.0 1580.0" class="pq"/><path d="M1536.0 2030.0 L1024.0 2030.0" class="pq"/><path d="M1640.0 1244.0 L1640.0 1476.0" class="pq"/><path d="M920.0 1244.0 L920.0 1476.0" class="pq"/><path d="M1640.0 1684.0 L1640.0 1926.0" class="pq"/><path d="M920.0 1684.0 L920.0 1926.0" class="pq"/><path d="M1551.3 1194.2 L1008.7 1525.8" class="pq"/><path d="M1008.7 1194.2 L1551.3 1525.8" class="pq"/><path d="M1367.6 1856.0 L1552.4 1974.0" class="pq"/><path d="M1192.4 1856.0 L1007.6 1974.0" class="pq"/>
+<path d="M1280.0 1904.0 L1280.0 2144.0" class="pd" marker-end="url(#md)"/><path d="M1280.0 2354.0 L1280.0 2402.0" class="pd" marker-end="url(#md)"/><path d="M1367.6 966.0 L1550.7 1082.9" class="pd" marker-end="url(#md)"/><path d="M1192.4 966.0 L1009.3 1082.9" class="pd" marker-end="url(#md)"/><path d="M1590.2 1231.3 L1330.8 1706.9" class="pd" marker-end="url(#md)"/><path d="M969.8 1231.3 L1229.2 1706.9" class="pd" marker-end="url(#md)"/><path d="M1551.3 1634.2 L1370.4 1744.7" class="pd" marker-end="url(#md)"/><path d="M1008.7 1634.2 L1189.6 1744.7" class="pd" marker-end="url(#md)"/><path d="M1551.3 2084.2 L1370.4 2194.7" class="pd" marker-end="url(#md)"/><path d="M1008.7 2084.2 L1189.6 2194.7" class="pd" marker-end="url(#md)"/><path d="M1280 1014 L1280 1172" class="pd" marker-end="url(#md)"/><path d="M1280 1324 L1280 1692" class="pd" marker-end="url(#md)"/>
+<circle cx="1280" cy="910" r="100" class="sph io"/><text x="1280" y="860" class="sn" text-anchor="middle">Keter</text><text x="1280" y="886" class="sm" text-anchor="middle">The subject's record:</text><text x="1280" y="904" class="sm" text-anchor="middle">birth data, Wechsler</text><text x="1280" y="922" class="sm" text-anchor="middle">scores, answer sheets,</text><text x="1280" y="940" class="sm" text-anchor="middle">chat exports, journal</text><text x="1280" y="958" class="sm" text-anchor="middle">and blog texts</text><circle cx="1252" cy="981.5" r="12" class="bdg"/><text x="1252" y="986.5" class="bdgt" text-anchor="middle">2</text><circle cx="1280" cy="981.5" r="12" class="bdg"/><text x="1280" y="986.5" class="bdgt" text-anchor="middle">4</text><circle cx="1308" cy="981.5" r="12" class="bdg"/><text x="1308" y="986.5" class="bdgt" text-anchor="middle">8</text>
+<circle cx="1640" cy="1140" r="100" class="sph ci"/><text x="1640" y="1107" class="sn" text-anchor="middle">Chokhmah</text><text x="1640" y="1135" class="bt" text-anchor="middle">Jyotish</text><text x="1640" y="1155" class="sm" text-anchor="middle">chart engine (CI on</text><text x="1640" y="1173" class="sm" text-anchor="middle">stub drivers)</text><circle cx="1626" cy="1197.0" r="12" class="bdg"/><text x="1626" y="1202.0" class="bdgt" text-anchor="middle">2</text><circle cx="1654" cy="1197.0" r="12" class="bdg"/><text x="1654" y="1202.0" class="bdgt" text-anchor="middle">3</text>
+<circle cx="920" cy="1140" r="100" class="sph ci"/><text x="920" y="1119" class="sn" text-anchor="middle">Binah</text><text x="920" y="1147" class="bt" text-anchor="middle">PAS</text><text x="920" y="1167" class="sm" text-anchor="middle">and its reference</text><text x="920" y="1185" class="sm" text-anchor="middle">corpus</text>
+<circle cx="1280" cy="1250" r="70" class="sph ci"/><text x="1280" y="1221" class="sn" text-anchor="middle">Da'at</text><text x="1280" y="1243" class="sub" text-anchor="middle">uncounted</text><text x="1280" y="1261" class="sm" text-anchor="middle">Consistency</text><text x="1280" y="1278" class="sm" text-anchor="middle">check; clarity</text><text x="1280" y="1295" class="sm" text-anchor="middle">(fidelity), gates</text>
+<circle cx="1640" cy="1580" r="100" class="sph ci"/><text x="1640" y="1577" class="sn" text-anchor="middle">Chesed</text><text x="1640" y="1605" class="bt" text-anchor="middle">QCAE</text>
+<circle cx="920" cy="1580" r="100" class="sph ci"/><text x="920" y="1577" class="sn" text-anchor="middle">Gevurah</text><text x="920" y="1605" class="bt" text-anchor="middle">RAADS-R</text>
+<circle cx="1280" cy="1800" r="100" class="sph ci"/><text x="1280" y="1760" class="sn" text-anchor="middle">Tiferet</text><text x="1280" y="1787" class="bt" text-anchor="middle">Borderline composite</text><text x="1280" y="1806" class="bt" text-anchor="middle">with PAI-BOR</text><text x="1280" y="1827" class="sm" text-anchor="middle">The relay: forwards</text><text x="1280" y="1845" class="sm" text-anchor="middle">every upper namespace</text><text x="1280" y="1863" class="sm" text-anchor="middle">intact, never merged</text>
+<circle cx="1640" cy="2030" r="100" class="sph ci"/><text x="1640" y="2027" class="sn" text-anchor="middle">Netzach</text><text x="1640" y="2055" class="bt" text-anchor="middle">SOI-R</text>
+<circle cx="920" cy="2030" r="100" class="sph ci"/><text x="920" y="1987" class="sn" text-anchor="middle">Hod</text><text x="920" y="2014" class="bt" text-anchor="middle">Babylonian sky</text><text x="920" y="2033" class="bt" text-anchor="middle">reading</text><text x="920" y="2054" class="sm" text-anchor="middle">Text intake: chats,</text><text x="920" y="2072" class="sm" text-anchor="middle">journal entries</text><circle cx="892" cy="2095.75" r="12" class="bdg"/><text x="892" y="2100.75" class="bdgt" text-anchor="middle">2</text><circle cx="920" cy="2095.75" r="12" class="bdg"/><text x="920" y="2100.75" class="bdgt" text-anchor="middle">3</text><circle cx="948" cy="2095.75" r="12" class="bdg"/><text x="948" y="2100.75" class="bdgt" text-anchor="middle">8</text>
+<circle cx="1280" cy="2250" r="100" class="sph ci"/><text x="1280" y="2210" class="sn" text-anchor="middle">Yesod</text><text x="1280" y="2237" class="bt" text-anchor="middle">Anima/Animus + AACS</text><text x="1280" y="2258" class="sm" text-anchor="middle">The gather: as-of date,</text><text x="1280" y="2276" class="sm" text-anchor="middle">Da'at's gates, routes;</text><text x="1280" y="2294" class="sm" text-anchor="middle">makes the 21 polar</text><text x="1280" y="2312" class="sm" text-anchor="middle">positions</text>
+<circle cx="1280" cy="2530" r="122" class="sph card"/>
+<text x="1280" y="2452" class="sn" text-anchor="middle">Malkhut</text>
+<text x="1280" y="2470" class="sub" text-anchor="middle">the outputs</text>
+<rect x="1182" y="2482" width="196" height="34" rx="7" class="s nc"/>
+<text x="1190" y="2504" class="bt">Soul-image resolver</text>
+<rect x="1182" y="2524" width="196" height="34" rx="7" class="s ci"/>
+<text x="1190" y="2546" class="bt">Insights engine</text>
+<rect x="1182" y="2566" width="196" height="34" rx="7" class="s ci"/>
+<text x="1190" y="2588" class="bt">Write-up engine</text>
+<rect x="1716" y="1206" width="118" height="59" rx="6" class="mk"/><text x="1724" y="1224" class="sm">To build:</text><text x="1724" y="1241" class="sm">Phase 5, verified</text><text x="1724" y="1258" class="sm">birth time</text><rect x="1800" y="1199" width="30" height="14" rx="4" class="trk"/><text x="1815" y="1210" class="trkt" text-anchor="middle">T1</text>
+<rect x="1112" y="1146" width="150" height="25" rx="6" class="mk"/><text x="1120" y="1164" class="sm">To build: Phase 14</text><rect x="1194" y="1139" width="30" height="14" rx="4" class="trk"/><text x="1209" y="1150" class="trkt" text-anchor="middle">T1</text><rect x="1228" y="1139" width="30" height="14" rx="4" class="trk"/><text x="1243" y="1150" class="trkt" text-anchor="middle">T3</text>
+<rect x="728" y="1866" width="132" height="76" rx="6" class="mk"/><text x="736" y="1884" class="sm">To build:</text><text x="736" y="1901" class="sm">Hod analyser;</text><text x="736" y="1918" class="sm">Phase 13 journal</text><text x="736" y="1935" class="sm">and import</text><rect x="826" y="1859" width="30" height="14" rx="4" class="trk"/><text x="841" y="1870" class="trkt" text-anchor="middle">T3</text>
+<rect x="1410" y="2604" width="168" height="59" rx="6" class="mk"/><text x="1418" y="2622" class="sm">To build: Phases</text><text x="1418" y="2639" class="sm">11a–11b, Tree of</text><text x="1418" y="2656" class="sm">Life view</text><rect x="1544" y="2597" width="30" height="14" rx="4" class="trk"/><text x="1559" y="2608" class="trkt" text-anchor="middle">T2</text>
+<text x="1394.4" y="1131.0" class="pl halo" text-anchor="middle" transform="rotate(0.00 1394.4 1131.0)">1 Shin ש</text><text x="1108.4" y="1571.0" class="pl halo" text-anchor="middle" transform="rotate(0.00 1108.4 1571.0)">2 Alef א, declared, not built</text><text x="1124.0" y="2021.0" class="pl halo" text-anchor="middle" transform="rotate(0.00 1124.0 2021.0)">3 Mem מ</text><text x="1464.8" y="1017.4" class="pdl halo" text-anchor="middle" transform="rotate(32.57 1464.8 1017.4)">11 He ה</text><text x="1449.8" y="1041.0" class="dl halo" text-anchor="middle" transform="rotate(32.57 1449.8 1041.0)">birth date, time, place</text><text x="1095.2" y="1017.4" class="pdl halo" text-anchor="middle" transform="rotate(-32.57 1095.2 1017.4)">12 Vav ו</text><text x="1110.2" y="1041.0" class="dl halo" text-anchor="middle" transform="rotate(-32.57 1110.2 1041.0)">Wechsler subtest scores</text><text x="1154.5" y="1426.2" class="pl halo" text-anchor="middle" transform="rotate(-31.43 1154.5 1426.2)">13 Zayin ז</text><text x="1163.8" y="1278.5" class="pl halo" text-anchor="middle" transform="rotate(31.43 1163.8 1278.5)">15 Tet ט</text><text x="1429.1" y="1566.3" class="pdl halo" text-anchor="middle" transform="rotate(-61.39 1429.1 1566.3)">14 Chet ח</text><text x="1399.3" y="1562.6" class="dl halo" text-anchor="middle" transform="rotate(-61.39 1399.3 1562.6)">Jyotish readings</text><text x="1035.8" y="1391.9" class="pdl halo" text-anchor="middle" transform="rotate(61.39 1035.8 1391.9)">16 Yod י</text><text x="1055.1" y="1368.8" class="dl halo" text-anchor="middle" transform="rotate(61.39 1055.1 1368.8)">PAS readings</text><text x="1455.3" y="1682.3" class="pdl halo" text-anchor="middle" transform="rotate(-31.43 1455.3 1682.3)">17 Lamed ל</text><text x="1469.9" y="1706.2" class="dl halo" text-anchor="middle" transform="rotate(-31.43 1469.9 1706.2)">QCAE readings</text><text x="1104.7" y="1682.3" class="pdl halo" text-anchor="middle" transform="rotate(31.43 1104.7 1682.3)">18 Nun נ</text><text x="1090.1" y="1706.2" class="dl halo" text-anchor="middle" transform="rotate(31.43 1090.1 1706.2)">RAADS-R readings</text><text x="1464.8" y="1907.4" class="pl halo" text-anchor="middle" transform="rotate(32.57 1464.8 1907.4)">19 Samekh ס</text><text x="1095.2" y="1907.4" class="pl halo" text-anchor="middle" transform="rotate(-32.57 1095.2 1907.4)">20 Ayin ע</text><text x="1455.3" y="2132.3" class="pdl halo" text-anchor="middle" transform="rotate(-31.43 1455.3 2132.3)">21 Tzadi צ</text><text x="1469.9" y="2156.2" class="dl halo" text-anchor="middle" transform="rotate(-31.43 1469.9 2156.2)">SOI-R readings</text><text x="1104.7" y="2132.3" class="pdl halo" text-anchor="middle" transform="rotate(31.43 1104.7 2132.3)">22 Qof ק</text><text x="1078.7" y="2149.3" class="dl halo" text-anchor="middle" transform="rotate(31.43 1078.7 2149.3)">Babylonian, intake, journal</text><text x="1652" y="1365" class="pl halo" text-anchor="start">5 Gimel ג</text><text x="908" y="1365" class="pl halo" text-anchor="end">6 Dalet ד</text><text x="1652" y="1810" class="pl halo" text-anchor="start">7 Kaf כ</text><text x="908" y="1810" class="pl halo" text-anchor="end">8 Peh פ</text><text x="1266" y="1060" class="pdl halo" text-anchor="end">4 Bet ב</text><text x="1294" y="1060" class="dl halo">the subject's record</text><text x="1266" y="1470" class="pdl halo" text-anchor="end">4 Bet ב</text><text x="1294" y="1470" class="dl halo">subject's record,</text><text x="1294" y="1487" class="dl halo">Da'at's consistency</text><text x="1294" y="1504" class="dl halo">and clarity</text><text x="1294" y="1952" class="pdl halo">9 Resh ר</text><text x="1294" y="1971" class="dl halo">the relay: every upper</text><text x="1294" y="1988" class="dl halo">namespace, intact</text><text x="1294" y="2386" class="pdl halo">10 Tav ת</text><text x="1266" y="2386" class="dl halo" text-anchor="end">Malkhut's only inlet</text><text x="1382" y="2386" class="dl halo">the gathered set, 21 polar positions</text><text x="1398" y="1793" class="dl halo">Borderline reads 9 of these</text><text x="1398" y="1810" class="dl halo">as feeds: Chet 2, Yod 4,</text><text x="1398" y="1827" class="dl halo">Lamed 1, Nun 2</text>
+<circle cx="1308" cy="1166" r="12" class="bdg"/><text x="1308" y="1171" class="bdgt" text-anchor="middle">4</text>
+<circle cx="1364" cy="2499" r="12" class="bdg"/><text x="1364" y="2504" class="bdgt" text-anchor="middle">5</text>
+<circle cx="1336" cy="2541" r="12" class="bdg"/><text x="1336" y="2546" class="bdgt" text-anchor="middle">3</text><circle cx="1364" cy="2541" r="12" class="bdg"/><text x="1364" y="2546" class="bdgt" text-anchor="middle">6</text>
+<circle cx="1364" cy="2583" r="12" class="bdg"/><text x="1364" y="2588" class="bdgt" text-anchor="middle">6</text>
+<rect x="40" y="790" width="560" height="112" rx="8" class="s nc"/><text x="50" y="812" class="bt">Exam runner backend</text><text x="50" y="833" class="sm">Sign-in, About you, exam sessions; runs the pipeline.</text><text x="50" y="851" class="sm">Writes each module's answers and scores to its own vessel</text>
+<circle cx="530" cy="885" r="12" class="bdg"/><text x="530" y="890" class="bdgt" text-anchor="middle">1</text><circle cx="558" cy="885" r="12" class="bdg"/><text x="558" y="890" class="bdgt" text-anchor="middle">2</text><circle cx="586" cy="885" r="12" class="bdg"/><text x="586" y="890" class="bdgt" text-anchor="middle">4</text>
+<rect x="40" y="930" width="560" height="96" rx="8" class="group"/>
+<text x="50" y="952" class="bt">Speed (VISION 30th)</text>
+<text x="50" y="973" class="sm">One profile read per answer; suite 41 min → 8–11 min;</text>
+<text x="50" y="990" class="sm">step 2 to build</text>
+<rect x="562" y="924" width="30" height="14" rx="4" class="trk"/><text x="577" y="935" class="trkt" text-anchor="middle">T4</text>
+<rect x="40" y="1210" width="400" height="80" rx="8" class="s ds"/><text x="50" y="1232" class="bt">Item and overlap registries</text><text x="50" y="1253" class="sm">Items shared between exams</text>
+<rect x="40" y="1990" width="400" height="80" rx="8" class="s tb"/><text x="50" y="2012" class="bt">Hod analyser</text><text x="50" y="2033" class="sm">Reads the content (no phase)</text>
+<rect x="1900" y="1300" width="400" height="98" rx="8" class="s ci"/><text x="1910" y="1322" class="bt">Letters: symbol binding</text><text x="1910" y="1343" class="sm">Once per gather; each binding travels</text><text x="1910" y="1361" class="sm">with the route of its station's key</text>
+<rect x="1900" y="1440" width="400" height="50" rx="8" class="s ds"/><text x="1910" y="1462" class="bt">Symbol lexicon: the letters</text>
+<rect x="1900" y="2170" width="400" height="50" rx="8" class="s nc"/><text x="1910" y="2192" class="bt">AstroFAIT chart sphere</text>
+<rect x="1900" y="2270" width="400" height="110" rx="8" class="s nc"/><text x="1910" y="2292" class="bt">WebGL renderer</text><text x="1910" y="2313" class="sm">PS1 / Valheim style; draws the</text><text x="1910" y="2331" class="sm">soul image from scene.json</text>
+<circle cx="2254" cy="2363" r="12" class="bdg"/><text x="2254" y="2368" class="bdgt" text-anchor="middle">5</text><circle cx="2282" cy="2363" r="12" class="bdg"/><text x="2282" y="2368" class="bdgt" text-anchor="middle">7</text>
+<rect x="1900" y="2440" width="400" height="190" rx="8" class="s nc"/><text x="1910" y="2462" class="bt">UI · live web app and prototype</text><text x="1910" y="2483" class="sm">Sign-in, About you, exams</text><text x="1910" y="2501" class="sm">Insights and write-up</text><text x="1910" y="2519" class="sm">Soul screen</text><text x="1910" y="2537" class="sm">Phone layout</text>
+<circle cx="2170" cy="2613" r="12" class="bdg"/><text x="2170" y="2618" class="bdgt" text-anchor="middle">1</text><circle cx="2198" cy="2613" r="12" class="bdg"/><text x="2198" y="2618" class="bdgt" text-anchor="middle">2</text><circle cx="2226" cy="2613" r="12" class="bdg"/><text x="2226" y="2618" class="bdgt" text-anchor="middle">4</text><circle cx="2254" cy="2613" r="12" class="bdg"/><text x="2254" y="2618" class="bdgt" text-anchor="middle">5</text><circle cx="2282" cy="2613" r="12" class="bdg"/><text x="2282" y="2618" class="bdgt" text-anchor="middle">6</text>
+<path d="M600 846 L717 846" class="off" marker-end="url(#mo)"/><text x="610" y="836" class="lbl">answers</text><path d="M440 1250 L1204 1250" class="ar dash" marker-end="url(#m)"/><path d="M440 2030 L814 2030" class="ar dash" marker-end="url(#m)"/><path d="M2100 1440 L2100 1401" class="ar dash" marker-end="url(#m)"/><path d="M1900 1349 L1843 1349" class="ar" marker-end="url(#m)"/><path d="M1378 2499 L1870 2499 L1870 2325 L1897 2325" class="ar" marker-end="url(#m)"/><path d="M2100 2220 L2100 2267" class="ar" marker-end="url(#m)"/><path d="M2100 2380 L2100 2437" class="ar" marker-end="url(#m)"/><path d="M1378 2541 L1897 2541" class="ar" marker-end="url(#m)"/><path d="M1378 2583 L1897 2583" class="ar" marker-end="url(#m)"/>
+<circle cx="150" cy="566" r="4" fill="#4d7c0f"/>
+<path d="M150 566 L150 787" fill="none" stroke="#4d7c0f" stroke-width="2" marker-end="url(#c4d7c0f)"/>
+<circle cx="1117" cy="566" r="4" fill="#854d0e"/>
+<path d="M1117 566 L1117 650 L400 650 L400 787" fill="none" stroke="#854d0e" stroke-width="2" marker-end="url(#c854d0e)"/>
+<circle cx="489" cy="566" r="4" fill="#0f766e"/>
+<path d="M489 566 L489 630 L1250 630 L1250 808" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#c0f766e)"/>
+<circle cx="2373" cy="566" r="4" fill="#1d4ed8"/>
+<path d="M2373 566 L2373 690 L660 690 L660 2050 L816 2050" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#c1d4ed8)"/>
+<circle cx="1431" cy="566" r="4" fill="#0369a1"/>
+<path d="M1431 566 L1431 610 L2400 610 L2400 2300 L2303 2300" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#c0369a1)"/>
+<circle cx="2059" cy="566" r="4" fill="#475569"/>
+<path d="M2059 566 L2059 600 L2440 600 L2440 2340 L2303 2340" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#c475569)"/>
+<circle cx="1745" cy="566" r="4" fill="#be185d"/>
+<path d="M1745 566 L1745 620 L2480 620 L2480 2680 L1280 2680 L1280 2655" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#cbe185d)"/>
+<circle cx="803" cy="566" r="4" fill="#7e22ce"/>
+<path d="M803 566 L803 670 L1870 670 L1870 1140 L1743 1140" fill="none" stroke="#7e22ce" stroke-width="2" marker-end="url(#c7e22ce)"/>
+<path d="M1258.0 2711 h44 v18 h16 L1280.0 2753 L1242.0 2729 h16 z" class="big"/>
+<g transform="translate(0,1366)">
+<rect x="20" y="1394" width="2520" height="486" rx="14" class="band"/>
+<text x="40" y="1428" class="bh">3  To build (phases 4–19 and 13b, approved to build on 2026-12-26, VISION 32nd; phase 3 is built; T1–T4 = build track)</text>
+<rect x="40.0" y="1446" width="393.3333333333333" height="90" rx="8" class="s nc"/>
+<text x="52.0" y="1470" class="bt">Phase 3 · POC hosting</text>
+<text x="52.0" y="1493" class="t">Built, not deployed: Vercel layout, container</text>
+<text x="52.0" y="1511" class="t">image, PostgreSQL stores; owner creates the hosts</text>
+<rect x="457.3333333333333" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="469.3333333333333" y="1470" class="bt">Phase 4 · Today and the daily sky</text>
+<text x="469.3333333333333" y="1493" class="t">Local date, daily sky facts</text>
+<circle cx="832.6666666666666" cy="1518" r="12" class="bdg"/>
+<text x="832.6666666666666" y="1523" class="bdgt" text-anchor="middle">3</text>
+<rect x="874.6666666666666" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="886.6666666666666" y="1470" class="bt">Phase 5 · Verified birth time</text>
+<text x="886.6666666666666" y="1493" class="t">Time source kept; Jyotish recalculated</text>
+<circle cx="1250.0" cy="1518" r="12" class="bdg"/>
+<text x="1250.0" y="1523" class="bdgt" text-anchor="middle">2</text>
+<rect x="1292.0" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1304.0" y="1470" class="bt">Phases 6–7 · Groups and dealer</text>
+<text x="1304.0" y="1493" class="t">Thematic groups; dealer of hands, daily cap of 3</text>
+<circle cx="1667.3333333333333" cy="1518" r="12" class="bdg"/>
+<text x="1667.3333333333333" y="1523" class="bdgt" text-anchor="middle">4</text>
+<rect x="1709.3333333333333" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1721.3333333333333" y="1470" class="bt">Phase 8 · Card hand UI</text>
+<text x="1721.3333333333333" y="1493" class="t">Tarot cards, swipe, plain list</text>
+<circle cx="2084.6666666666665" cy="1518" r="12" class="bdg"/>
+<text x="2084.6666666666665" y="1523" class="bdgt" text-anchor="middle">4</text>
+<rect x="2126.6666666666665" y="1446" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="2138.6666666666665" y="1470" class="bt">Phase 9 · Rescoring after a hand</text>
+<text x="2138.6666666666665" y="1493" class="t">The soul changes after each hand</text>
+<circle cx="2474.0" cy="1518" r="12" class="bdg"/>
+<text x="2474.0" y="1523" class="bdgt" text-anchor="middle">4</text>
+<circle cx="2502.0" cy="1518" r="12" class="bdg"/>
+<text x="2502.0" y="1523" class="bdgt" text-anchor="middle">5</text>
+<rect x="40.0" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="52.0" y="1572" class="bt">Phase 10 · Daily horoscope</text>
+<text x="52.0" y="1595" class="t">Synchronicity rules: today's sky + profile facts</text>
+<circle cx="415.3333333333333" cy="1620" r="12" class="bdg"/>
+<text x="415.3333333333333" y="1625" class="bdgt" text-anchor="middle">3</text>
+<rect x="457.3333333333333" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="469.3333333333333" y="1572" class="bt">Phases 11a–11b · Tree of Life view</text>
+<text x="469.3333333333333" y="1595" class="t">Soul's rise, alchemical circle, spheres, anima /</text>
+<text x="469.3333333333333" y="1613" class="t">animus</text>
+<circle cx="804.6666666666666" cy="1620" r="12" class="bdg"/>
+<text x="804.6666666666666" y="1625" class="bdgt" text-anchor="middle">5</text>
+<circle cx="832.6666666666666" cy="1620" r="12" class="bdg"/>
+<text x="832.6666666666666" y="1625" class="bdgt" text-anchor="middle">7</text>
+<rect x="874.6666666666666" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="886.6666666666666" y="1572" class="bt">Phase 12 · Garden</text>
+<text x="886.6666666666666" y="1595" class="t">Plants, two cultivation meters, maxim of the</text>
+<text x="886.6666666666666" y="1613" class="t">day</text>
+<circle cx="1222.0" cy="1620" r="12" class="bdg"/>
+<text x="1222.0" y="1625" class="bdgt" text-anchor="middle">3</text>
+<circle cx="1250.0" cy="1620" r="12" class="bdg"/>
+<text x="1250.0" y="1625" class="bdgt" text-anchor="middle">5</text>
+<rect x="1292.0" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1304.0" y="1572" class="bt">Phase 13 · Journal and import</text>
+<text x="1304.0" y="1595" class="t">In-app journal; import from notes</text>
+<circle cx="1667.3333333333333" cy="1620" r="12" class="bdg"/>
+<text x="1667.3333333333333" y="1625" class="bdgt" text-anchor="middle">8</text>
+<rect x="1709.3333333333333" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1721.3333333333333" y="1572" class="bt">Phase 13b · Reflection module</text>
+<text x="1721.3333333333333" y="1595" class="t">Journaling and reflection screens</text>
+<circle cx="2084.6666666666665" cy="1620" r="12" class="bdg"/>
+<text x="2084.6666666666665" y="1625" class="bdgt" text-anchor="middle">8</text>
+<rect x="2126.6666666666665" y="1548" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="2138.6666666666665" y="1572" class="bt">Phase 14 · Conflicting answers</text>
+<text x="2138.6666666666665" y="1595" class="t">Prompts to explain the difference</text>
+<circle cx="2446.0" cy="1620" r="12" class="bdg"/>
+<text x="2446.0" y="1625" class="bdgt" text-anchor="middle">4</text>
+<circle cx="2474.0" cy="1620" r="12" class="bdg"/>
+<text x="2474.0" y="1625" class="bdgt" text-anchor="middle">7</text>
+<circle cx="2502.0" cy="1620" r="12" class="bdg"/>
+<text x="2502.0" y="1625" class="bdgt" text-anchor="middle">8</text>
+<rect x="40.0" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="52.0" y="1674" class="bt">Phase 15 · Homunculus guide</text>
+<text x="52.0" y="1697" class="t">No model calls; authored lines</text>
+<circle cx="415.3333333333333" cy="1722" r="12" class="bdg"/>
+<text x="415.3333333333333" y="1727" class="bdgt" text-anchor="middle">6</text>
+<rect x="457.3333333333333" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="469.3333333333333" y="1674" class="bt">Phase 16 · Homunculus conversation</text>
+<text x="469.3333333333333" y="1697" class="t">Hosted model calls; scripted self-harm response</text>
+<text x="469.3333333333333" y="1715" class="t">the owner ruled</text>
+<circle cx="832.6666666666666" cy="1722" r="12" class="bdg"/>
+<text x="832.6666666666666" y="1727" class="bdgt" text-anchor="middle">6</text>
+<rect x="874.6666666666666" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="886.6666666666666" y="1674" class="bt">Phase 17 · Install and reminders</text>
+<text x="886.6666666666666" y="1697" class="t">Installable web app; one reminder a day, opt-in</text>
+<rect x="1292.0" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1304.0" y="1674" class="bt">Phase 18 · Docs</text>
+<text x="1304.0" y="1697" class="t">Docs and housekeeping</text>
+<rect x="1709.3333333333333" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="1721.3333333333333" y="1674" class="bt">Phase 19 · Wish and shrine</text>
+<text x="1721.3333333333333" y="1697" class="t">Comet, wishing-well, shrine with incense</text>
+<text x="1721.3333333333333" y="1715" class="t">Not started; the owner's call</text>
+<rect x="2126.6666666666665" y="1650" width="393.3333333333333" height="90" rx="8" class="s tb"/>
+<text x="2138.6666666666665" y="1674" class="bt">No phase · Hod analyser</text>
+<text x="2138.6666666666665" y="1697" class="t">Reads the content of journals and chats</text>
+<circle cx="2502.0" cy="1722" r="12" class="bdg"/>
+<text x="2502.0" y="1727" class="bdgt" text-anchor="middle">8</text>
+<text x="40" y="1784" class="h">Later</text>
+<rect x="40.0" y="1796" width="602.0" height="68" rx="8" class="s lt"/>
+<text x="52.0" y="1820" class="bt">Tiers and payments</text>
+<text x="52.0" y="1843" class="t">After the proof of concept</text>
+<rect x="666.0" y="1796" width="602.0" height="68" rx="8" class="s lt"/>
+<text x="678.0" y="1820" class="bt">iOS and Android ports</text>
+<text x="678.0" y="1843" class="t">After the proof-of-concept web app</text>
+<rect x="1292.0" y="1796" width="602.0" height="68" rx="8" class="s lt"/>
+<text x="1304.0" y="1820" class="bt">The project's own “matrix”</text>
+<text x="1304.0" y="1843" class="t">Based on the owner's own psychometric tuning</text>
+<rect x="1918.0" y="1796" width="602.0" height="68" rx="8" class="s lt"/>
+<text x="1930.0" y="1820" class="bt">Chakra mirror</text>
+<text x="1930.0" y="1843" class="t">To explore blockages</text>
+<rect x="814.6666666666666" y="1441" width="30" height="14" rx="4" class="trk"/><text x="829.6666666666666" y="1452" class="trkt" text-anchor="middle">T1</text>
+<rect x="1232.0" y="1441" width="30" height="14" rx="4" class="trk"/><text x="1247.0" y="1452" class="trkt" text-anchor="middle">T1</text>
+<rect x="1649.3333333333333" y="1441" width="30" height="14" rx="4" class="trk"/><text x="1664.3333333333333" y="1452" class="trkt" text-anchor="middle">T1</text>
+<rect x="2066.6666666666665" y="1441" width="30" height="14" rx="4" class="trk"/><text x="2081.6666666666665" y="1452" class="trkt" text-anchor="middle">T2</text>
+<rect x="2450.0" y="1441" width="30" height="14" rx="4" class="trk"/><text x="2465.0" y="1452" class="trkt" text-anchor="middle">T1</text><rect x="2484.0" y="1441" width="30" height="14" rx="4" class="trk"/><text x="2499.0" y="1452" class="trkt" text-anchor="middle">T2</text>
+<rect x="397.3333333333333" y="1543" width="30" height="14" rx="4" class="trk"/><text x="412.3333333333333" y="1554" class="trkt" text-anchor="middle">T1</text>
+<rect x="814.6666666666666" y="1543" width="30" height="14" rx="4" class="trk"/><text x="829.6666666666666" y="1554" class="trkt" text-anchor="middle">T2</text>
+<rect x="1232.0" y="1543" width="30" height="14" rx="4" class="trk"/><text x="1247.0" y="1554" class="trkt" text-anchor="middle">T2</text>
+<rect x="1649.3333333333333" y="1543" width="30" height="14" rx="4" class="trk"/><text x="1664.3333333333333" y="1554" class="trkt" text-anchor="middle">T3</text>
+<rect x="2066.6666666666665" y="1543" width="30" height="14" rx="4" class="trk"/><text x="2081.6666666666665" y="1554" class="trkt" text-anchor="middle">T3</text>
+<rect x="2450.0" y="1543" width="30" height="14" rx="4" class="trk"/><text x="2465.0" y="1554" class="trkt" text-anchor="middle">T1</text><rect x="2484.0" y="1543" width="30" height="14" rx="4" class="trk"/><text x="2499.0" y="1554" class="trkt" text-anchor="middle">T3</text>
+<rect x="397.3333333333333" y="1645" width="30" height="14" rx="4" class="trk"/><text x="412.3333333333333" y="1656" class="trkt" text-anchor="middle">T3</text>
+<rect x="814.6666666666666" y="1645" width="30" height="14" rx="4" class="trk"/><text x="829.6666666666666" y="1656" class="trkt" text-anchor="middle">T3</text>
+<rect x="1232.0" y="1645" width="30" height="14" rx="4" class="trk"/><text x="1247.0" y="1656" class="trkt" text-anchor="middle">T3</text>
+<rect x="1649.3333333333333" y="1645" width="30" height="14" rx="4" class="trk"/><text x="1664.3333333333333" y="1656" class="trkt" text-anchor="middle">T4</text>
+
+</g>
+</svg>
