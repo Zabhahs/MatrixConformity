@@ -1004,5 +1004,39 @@ class Garden(unittest.TestCase):
         validate_scene(resolve(sample("sample_full.json"), garden=self.given(365)))
 
 
+class Tree(unittest.TestCase):
+    """scene.tree and style.circle (implementation_plan.md phase 11a)."""
+
+    def test_states_positions_and_paths(self):
+        sc = resolve(sample("sample_full.json"), validate=True)
+        t = sc["tree"]
+        states = {s["id"]: s["state"] for s in t["spheres"]}
+        self.assertEqual(len(states), 11)  # QCAE compared with RAADS-R: Da'at is shown
+        self.assertEqual((states["chesed"], states["hod"]), ("deepened", "revealed"))
+        self.assertEqual(len(t["paths"]), 22)
+        self.assertTrue(all(len(s["position"]) == 3 for s in t["spheres"]))
+        self.assertEqual(t["figure"], {"name": "anima", "familiar": True, "form": True, "opens": "yesod"})
+
+    def test_daat_hidden_and_stations_dark(self):
+        t = resolve(sample("sample_jyotish_only.json"), validate=True)["tree"]
+        states = {s["id"]: s["state"] for s in t["spheres"]}
+        self.assertNotIn("daat", states)
+        self.assertEqual((states["chokhmah"], states["chesed"]), ("whole", "dark"))
+        self.assertIsNone(t["figure"])
+
+    def test_a_comparison_written_as_names_counts(self):
+        from structure.spheres import cross_compared
+        def blocks(items):
+            return {"consistency": {"values": {"consistency.divergences": [{"items": items}]}}}
+        self.assertTrue(cross_compared(blocks(["qcae.item.4", "raadsr.item.20"])))
+        self.assertFalse(cross_compared(blocks(["soir.item.4", "soir.item.5"])))
+
+    def test_circle(self):
+        c = resolve(sample("sample_jyotish_only.json"))["style"]["circle"]
+        self.assertEqual(c["palette"], ["#0b0b0b", "#f4f4f0", "#e4b92b", "#9b111e"])
+        self.assertEqual([g["glyph"] for g in c["glyphs"]],
+                         ["saturn", "jupiter", "mars", "sol", "venus", "mercury", "luna"])
+
+
 if __name__ == "__main__":
     unittest.main()

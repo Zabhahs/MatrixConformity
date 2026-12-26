@@ -165,6 +165,22 @@
           "description": "The dome of the firmament: the chart sphere seen from inside, vaulting over the whole sky; rings red by day and gold by night, glyphs in Astrolog's colours. maps/style.json.",
           "$ref": "#/$defs/armillary_style"
         },
+        "circle": {
+          "description": "The alchemical circle's colours and glyphs, from the symbol lexicon. maps/style.json.",
+          "type": "object",
+          "required": ["palette", "glyphs"],
+          "properties": {
+            "palette": {"type": "array", "items": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}},
+            "glyphs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "glyph", "colour"],
+                "properties": {"id": {"type": "string"}, "glyph": {"type": "string"}, "colour": {"type": "string"}}
+              }
+            }
+          }
+        },
         "sky_bodies": {
           "description": "The Moon and the Eye-moon (an original engraved moon that replaces the Earth). maps/style.json.",
           "$ref": "#/$defs/sky_bodies"
@@ -261,6 +277,53 @@
                 "day": {"type": "integer", "minimum": 1},
                 "date": {"type": "string", "format": "date"},
                 "grew": {"type": "boolean"}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "tree": {
+      "description": "The Tree of Life around the soul: the spheres shown (Da'at only once two instruments have been compared), each with its position and state, the paths between stations, and the operative anima / animus figure. modules/structure/spheres.py, spheres.json.",
+      "type": "object",
+      "required": ["frame", "spheres", "paths", "figure"],
+      "additionalProperties": false,
+      "properties": {
+        "frame": {"type": "string"},
+        "spheres": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "position", "state"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+              "state": {"enum": ["dark", "kindled", "revealed", "whole", "deepened"]}
+            }
+          }
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["joins"],
+            "additionalProperties": false,
+            "properties": {"joins": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}}
+          }
+        },
+        "figure": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["name", "familiar", "form", "opens"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {"enum": ["anima", "animus", "both"]},
+                "familiar": {"type": "boolean"},
+                "form": {"type": "boolean"},
+                "opens": {"const": "yesod"}
               }
             }
           ]

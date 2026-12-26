@@ -488,11 +488,30 @@ Screens get words. The JSON export may carry scores (owner decision).
 | `GET /api/me/export` | everything, format `matrixconformity-export/2`: the profile snapshot (schema-valid) and the loose one (schema_version 2: each take with its answers and side block, earlier takes too, and the answer sets), `readings` (every reading of the gather worked out at its passage, with value, home, station, passage, route and whether the take stored it), the full insights result, the write-up, birth data and every answer |
 | `GET /api/me/scene` | the soul viewport's scene: `visualizer.resolver.resolve` on the schema-valid snapshot, without its `explain` and `unresolved` lists. Render parameters for the renderer, not text for the screen. `armillary` is the subject's own chart sphere, computed from the birth record with the headless Astrolog (`modules/visualizer/astrofait/chart_sphere.py`) and cached per birth; it is null when there is no birth time, no `MC_ASTROLOG`, or the run fails (logged as `astrofait.sphere`, never a 500). `sky.observer` is the birth place `{lat, lon, tz}`, for the renderer's real Sun; `style.time_of_day` and `style.armillary` are the palettes of the hour and the landmark's look (docs/visualizer/style.md 7) |
 | `GET /api/me/garden` | the two meters of days (words and counts), the level, the day's maxim or null, and the garden (docs/modules/garden.md). The scene carries the same garden |
+| `GET /api/me/tree` | the Tree of Life: each station's name, state, stage in words and modules (held or not), and the paths. Da'at is left out until two instruments have been compared |
+| `GET /api/me/tree/{station}` | one sphere opened: the fields above, its insights, its write-up sections, `reveal_more` (what to take or retake), and at Da'at the divergence `prompts`. `group_insights` and `cards` are empty until those are built. 404 for a station that is not shown |
 | `GET /healthz` | `{ok, db, profile_db}`: both stores answer; 503 when one does not. No sign-in |
 
 `?as_of=YYYY-MM-DD` reads the profile as of that date. Outputs read the profile through the Yesod
 gather (`descent.descend()` via `writeup.source.gather`). The gather input is the store's loose
 export, so keys the schema does not admit yet (`borderline.flags.self_harm_positive`) reach it.
+
+### The tree's states
+
+A station takes the highest state whose needs it meets. The thresholds are in
+`modules/structure/spheres.json`.
+
+| State | Needs |
+|---|---|
+| dark | nothing held at the station |
+| kindled | at least one of its modules held |
+| revealed | held, and clarity at least 0.25 |
+| whole | every module held, and clarity at least 0.45 |
+| deepened | whole, and every module taken at least twice |
+
+Clarity is Da'at's figure for the modules held. Malkhut counts every module and the total clarity.
+The birth record has no clarity figure, so Keter is whole once it is given. An insight or a write-up
+section sits at the station that holds its module.
 
 ## 8. Tests (CI step "Exam runner backend")
 

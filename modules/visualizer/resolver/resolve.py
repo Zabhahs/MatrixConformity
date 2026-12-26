@@ -16,6 +16,7 @@ import json
 import os
 
 from descent.gather import as_of_view, descend, load_tree
+from structure.spheres import scene_tree
 
 from . import clarity, engine, familiar, form, metal, motion, sky, style
 from .binder import bind, load_lexicon
@@ -206,6 +207,12 @@ def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, 
     scene["armillary"] = armillary
     if garden is not None:
         scene["garden"] = garden_layer.build(garden)
+    op = g.get("anima_animus.figure.operative")
+    scene["tree"] = scene_tree(tree, maps["clarity"], p["view"]["blocks"], scene["clarity"])
+    # decision S3: the familiar beside the soul, and the figure itself when the form is the anima / animus
+    scene["tree"]["figure"] = None if not op else {
+        "name": op, "familiar": bool(scene["familiar"].get("present")),
+        "form": scene["form"].get("primary") in ("anima_figure", "animus_figure", "syzygy"), "opens": "yesod"}
     scene["explain"] = ctx.explain
     scene["symbols"] = symbols_out(active, lex_index)
     unres = list(bind_unresolved) + list(ctx.unresolved)

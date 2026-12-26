@@ -8904,6 +8904,58 @@
    "status": "proposed",
    "value": 0.73
   },
+  "style.circle": {
+   "basis": "implementation_plan.md phase 11a: the circle's palette and glyph set come from the symbol lexicon (the four colour stages; the seven metals).",
+   "inputs": [],
+   "map": "modules/visualizer/maps/style.json",
+   "rule": 43,
+   "status": "proposed",
+   "value": {
+    "glyphs": [
+     {
+      "colour": "#5b5e66",
+      "glyph": "saturn",
+      "id": "metal_lead"
+     },
+     {
+      "colour": "#c9cbc6",
+      "glyph": "jupiter",
+      "id": "metal_tin"
+     },
+     {
+      "colour": "#5a5c60",
+      "glyph": "mars",
+      "id": "metal_iron"
+     },
+     {
+      "colour": "#d4af37",
+      "glyph": "sol",
+      "id": "metal_gold"
+     },
+     {
+      "colour": "#b87333",
+      "glyph": "venus",
+      "id": "metal_copper"
+     },
+     {
+      "colour": "#c0c6cc",
+      "glyph": "mercury",
+      "id": "metal_quicksilver"
+     },
+     {
+      "colour": "#c0c0c0",
+      "glyph": "luna",
+      "id": "metal_silver"
+     }
+    ],
+    "palette": [
+     "#0b0b0b",
+     "#f4f4f0",
+     "#e4b92b",
+     "#9b111e"
+    ]
+   }
+  },
   "style.demeanour_presets": {
    "basis": "motion.json tables.demeanour_regions (22 names).",
    "inputs": [
@@ -10354,7 +10406,7 @@
   "modules/visualizer/maps/metals.json": "e29bec4f06ade75ef4b285c41796d9775ee4922dd249d7df5e7aad7118602d20",
   "modules/visualizer/maps/motion.json": "580401ef4a64144a67068434f9a09289c0ae36c12fc16e70e75cc372dd07efb6",
   "modules/visualizer/maps/skybox.json": "11ecf90510afa709cdf2a5ab5fac5f41c6cb1b9b7563e442cacc3257ab1c8e70",
-  "modules/visualizer/maps/style.json": "b96f275f1422c3594ee2836ec212344084f3d9d8bc7f6326f0479b0d0037505b"
+  "modules/visualizer/maps/style.json": "c3fe65583b43d230423a0433e800a277c9e987e2ad43c99112c4c5ecc446412d"
  },
  "metal": {
   "aniso_angle": {
@@ -11751,6 +11803,51 @@
   "chroma_angle": 0.0,
   "chroma_px": 2.0,
   "chroma_red": 0.0,
+  "circle": {
+   "glyphs": [
+    {
+     "colour": "#5b5e66",
+     "glyph": "saturn",
+     "id": "metal_lead"
+    },
+    {
+     "colour": "#c9cbc6",
+     "glyph": "jupiter",
+     "id": "metal_tin"
+    },
+    {
+     "colour": "#5a5c60",
+     "glyph": "mars",
+     "id": "metal_iron"
+    },
+    {
+     "colour": "#d4af37",
+     "glyph": "sol",
+     "id": "metal_gold"
+    },
+    {
+     "colour": "#b87333",
+     "glyph": "venus",
+     "id": "metal_copper"
+    },
+    {
+     "colour": "#c0c6cc",
+     "glyph": "mercury",
+     "id": "metal_quicksilver"
+    },
+    {
+     "colour": "#c0c0c0",
+     "glyph": "luna",
+     "id": "metal_silver"
+    }
+   ],
+   "palette": [
+    "#0b0b0b",
+    "#f4f4f0",
+    "#e4b92b",
+    "#9b111e"
+   ]
+  },
   "clut_size": 7,
   "colour_bits": 4,
   "cut_blackout_frames": 1,
@@ -12662,5 +12759,235 @@
    }
   }
  ],
+ "tree": {
+  "figure": null,
+  "frame": "x to the viewer's right, y up, z towards the viewer; Malkhut at y = 0, Keter at y = 1; the pillar of Chokhmah, Chesed and Netzach is on the viewer's right. The renderer scales and places it.",
+  "paths": [
+   {
+    "joins": [
+     "chokhmah",
+     "binah"
+    ]
+   },
+   {
+    "joins": [
+     "chesed",
+     "gevurah"
+    ]
+   },
+   {
+    "joins": [
+     "netzach",
+     "hod"
+    ]
+   },
+   {
+    "joins": [
+     "keter",
+     "tiferet"
+    ]
+   },
+   {
+    "joins": [
+     "chokhmah",
+     "chesed"
+    ]
+   },
+   {
+    "joins": [
+     "binah",
+     "gevurah"
+    ]
+   },
+   {
+    "joins": [
+     "chesed",
+     "netzach"
+    ]
+   },
+   {
+    "joins": [
+     "gevurah",
+     "hod"
+    ]
+   },
+   {
+    "joins": [
+     "tiferet",
+     "yesod"
+    ]
+   },
+   {
+    "joins": [
+     "yesod",
+     "malkhut"
+    ]
+   },
+   {
+    "joins": [
+     "keter",
+     "chokhmah"
+    ]
+   },
+   {
+    "joins": [
+     "keter",
+     "binah"
+    ]
+   },
+   {
+    "joins": [
+     "chokhmah",
+     "gevurah"
+    ]
+   },
+   {
+    "joins": [
+     "chokhmah",
+     "tiferet"
+    ]
+   },
+   {
+    "joins": [
+     "binah",
+     "chesed"
+    ]
+   },
+   {
+    "joins": [
+     "binah",
+     "tiferet"
+    ]
+   },
+   {
+    "joins": [
+     "chesed",
+     "tiferet"
+    ]
+   },
+   {
+    "joins": [
+     "gevurah",
+     "tiferet"
+    ]
+   },
+   {
+    "joins": [
+     "tiferet",
+     "netzach"
+    ]
+   },
+   {
+    "joins": [
+     "tiferet",
+     "hod"
+    ]
+   },
+   {
+    "joins": [
+     "netzach",
+     "yesod"
+    ]
+   },
+   {
+    "joins": [
+     "hod",
+     "yesod"
+    ]
+   }
+  ],
+  "spheres": [
+   {
+    "id": "keter",
+    "position": [
+     0,
+     1.0,
+     0
+    ],
+    "state": "whole"
+   },
+   {
+    "id": "chokhmah",
+    "position": [
+     0.32,
+     0.87,
+     0
+    ],
+    "state": "whole"
+   },
+   {
+    "id": "binah",
+    "position": [
+     -0.32,
+     0.87,
+     0
+    ],
+    "state": "dark"
+   },
+   {
+    "id": "chesed",
+    "position": [
+     0.32,
+     0.62,
+     0
+    ],
+    "state": "dark"
+   },
+   {
+    "id": "gevurah",
+    "position": [
+     -0.32,
+     0.62,
+     0
+    ],
+    "state": "dark"
+   },
+   {
+    "id": "tiferet",
+    "position": [
+     0,
+     0.48,
+     0
+    ],
+    "state": "dark"
+   },
+   {
+    "id": "netzach",
+    "position": [
+     0.32,
+     0.32,
+     0
+    ],
+    "state": "dark"
+   },
+   {
+    "id": "hod",
+    "position": [
+     -0.32,
+     0.32,
+     0
+    ],
+    "state": "dark"
+   },
+   {
+    "id": "yesod",
+    "position": [
+     0,
+     0.19,
+     0
+    ],
+    "state": "dark"
+   },
+   {
+    "id": "malkhut",
+    "position": [
+     0,
+     0.0,
+     0
+    ],
+    "state": "kindled"
+   }
+  ]
+ },
  "unresolved": []
 }

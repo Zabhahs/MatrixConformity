@@ -940,6 +940,24 @@ Schema: `modules/visualizer/schema/scene.schema.json`.
   gather's refusals (a key whose namespace has no station, or a Malkhut namespace offered as a
   source).
 
+### 5.1 The Tree of Life (`scene.tree`)
+
+The scene carries the tree the renderer draws around the soul.
+
+- `frame`: the coordinate frame, in words. x is to the viewer's right, y is up, z is towards the
+  viewer. Malkhut is at y = 0 and Keter at y = 1.
+- `spheres`: one `{id, position: [x, y, z], state}` for each station shown. The id is the station's
+  id in `modules/structure/tree.json`. The state is `dark`, `kindled`, `revealed`, `whole` or
+  `deepened`.
+- Da'at is listed only once two different instruments have been compared.
+- `paths`: the 22 paths, each `{joins: [id, id]}`.
+- `figure`: `null`, or `{name, familiar, form, opens}`. `name` is the operative figure (`anima`,
+  `animus` or `both`). `familiar` says the familiar is present. `form` says the soul's own form is
+  that figure. Both open the station named in `opens`, Yesod.
+
+The positions and the state thresholds are in `modules/structure/spheres.json`. The owner can change
+them there. `GET /api/me/tree` gives the same states (`docs/modules/server.md`).
+
 ---
 
 ## 6. Resolver pipeline

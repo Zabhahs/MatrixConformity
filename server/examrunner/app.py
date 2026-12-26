@@ -25,6 +25,7 @@ from . import garden
 from . import geo as geo_mod
 from . import outputs
 from . import owner
+from . import tree as treeview
 from .config import Config
 from . import REPO
 from .db import DB, dumps, loads
@@ -121,6 +122,8 @@ class App:
             ("GET", r"/api/me/export", self.export, True),
             ("GET", r"/api/me/scene", self.scene, True),
             ("GET", r"/api/me/garden", self.my_garden, True),
+            ("GET", r"/api/me/tree", self.tree, True),
+            ("GET", r"/api/me/tree/([\w-]+)", self.tree_station, True),
         ]
 
     # ---- accounts ----------------------------------------------------------------------------
@@ -722,6 +725,15 @@ class App:
         return chart_sphere.for_birth({k: b[k] for k in ("date", "time", "tz", "lat", "lon", "utc")},
                                       astrolog=self.cfg.astrolog or "", ephe=self.cfg.astrolog_ephe,
                                       cache_dir=self.cfg.sphere_cache)
+
+    def tree(self, req):
+        return 200, treeview.overview(self.store.snapshot(req.account["subject_uid"], req.query.get("as_of")))
+
+    def tree_station(self, req, sid):
+        out = treeview.station(self.store.snapshot(req.account["subject_uid"], req.query.get("as_of")), sid)
+        if out is None:
+            raise HTTPError(404, "no such station")
+        return 200, out
 
     # ---- static files (the UI and the renderer, same origin) -------------------------------------
     def static(self, path):

@@ -410,6 +410,16 @@ in a distinct register (`tables.familiar`):
   (`style.trail_braid = 0.2 + 0.6·form.union`, spacing `style.trail_braid_px` 6) in the mean of
   their two colours. The present figures never blend; only their afterimages touch.
 
+## 8a. The alchemical circle (`style.circle`)
+
+`style.circle` gives the renderer the circle's colours and glyphs.
+
+- `palette`: four colours, for nigredo, albedo, citrinitas and rubedo.
+- `glyphs`: the seven metals, each `{id, glyph, colour}`. `id` is the entry in `modules/symbols/`.
+  `glyph` is the planet glyph the form map gives that entry.
+
+The entries are listed in `tables.circle` of `maps/style.json`.
+
 ## 9. Shaders
 
 GLSL ES 3.00 (WebGL2).
