@@ -1,22 +1,11 @@
 """GET /api/me/tree[/{station}]: the Tree of Life in words. Which stations hold what, and their states, is
 modules/structure/spheres.py (shared with scene.tree). Everything here is for the screen: no instrument score."""
-import re
-
 from descent.gather import as_of_view, load_tree
 from structure.spheres import spheres, table
 from visualizer.resolver.resolve import load_maps
 
 from . import outputs
-
-# the one number a divergence prompt carries (consistency/check.py, a scale compared as a whole)
-SCALE_PERCENT = re.compile(r"at (\d+)% of that scale's range")
-
-
-def _words(m):
-    v = int(m.group(1))
-    return "%s of that scale's range" % ("towards the low end" if v <= 33 else "in the middle" if v < 67
-                                         else "towards the high end")
-
+from .runner import PCT_RE, _pct_words
 
 def _read(snapshot):
     """-> (gather or None for an empty profile, {station: its entry from spheres()})."""
@@ -56,12 +45,15 @@ def station(snapshot, sid):
     if g:
         result = outputs.insights_full(g)
         screen = outputs.insights_screen(result)
+        own = set(s["modules"])
+        if sid == table()["gathers_all"]:  # its list is empty; tree.json still gives it namespaces of its own
+            own |= {m for m, at in load_tree()["ruling"]["namespace_stations"].items() if at == sid}
         out["insights"] = [i for items in screen["groups"].values() for i in items
-                           if set(i.get("modules") or []) & set(s["modules"])]
+                           if set(i.get("modules") or []) & own]
         sections = {x["id"]: x for x in outputs.writeup_screen(outputs.writeup_doc(g, result))["sections"]}
         out["writeup"] = [sections[i] for i in table()["writeup_sections"][sid] if i in sections]
     if sid == "daat":
-        out["prompts"] = [{"id": d.get("id"), "prompt": SCALE_PERCENT.sub(_words, d["prompt"]["text"]),
+        out["prompts"] = [{"id": d.get("id"), "prompt": PCT_RE.sub(_pct_words, d["prompt"]["text"]),
                            "explanation": d.get("explanation")}
-                          for d in (g.get("consistency.divergences") or []) if d.get("prompt")]
+                          for d in (g.get("consistency.divergences") or []) if (d.get("prompt") or {}).get("ready")]
     return out

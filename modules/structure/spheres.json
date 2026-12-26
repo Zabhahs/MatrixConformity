@@ -41,7 +41,7 @@
  },
  "writeup_sections": {
   "keter": [],
-  "chokhmah": ["jyotish", "timing"],
+  "chokhmah": ["timing"],
   "binah": ["pas"],
   "daat": ["consistency"],
   "chesed": ["qcae"],
@@ -49,7 +49,7 @@
   "tiferet": ["borderline"],
   "netzach": ["soir"],
   "hod": ["babylonian", "writing"],
-  "yesod": ["anima_animus"],
-  "malkhut": ["synthesis", "changes", "insights"]
+  "yesod": ["anima"],
+  "malkhut": ["whole", "changes", "insights"]
  }
 }

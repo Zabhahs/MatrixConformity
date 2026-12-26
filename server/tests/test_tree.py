@@ -8,7 +8,9 @@ import unittest
 from tests import helpers as H
 from tests.test_e2e import Client
 from examrunner.app import App, serve
-from examrunner.tree import SCALE_PERCENT, _words
+from examrunner.runner import PCT_RE, _pct_words
+from structure.spheres import table
+from writeup.engine import INSIGHTS_SECTION, load_templates
 
 SAMPLE = os.path.join(H.REPO, "modules", "visualizer", "samples", "sample_full.json")
 BIRTH = {"date": "1990-01-01", "time": "12:00", "time_uncertainty_min": 15, "place": {"query": "Seattle"}}
@@ -76,6 +78,7 @@ class Tree(unittest.TestCase):
         self.assertEqual(states["malkhut"], "kindled")
         self.assertNotIn("daat", states)
         self.assertTrue(self.get("/api/me/tree/chokhmah")["writeup"])
+        self.assertIn("NEXT-EXAM", [i["id"] for i in self.get("/api/me/tree/malkhut")["insights"]])
 
     def test_full_profile(self):
         with open(SAMPLE, encoding="utf-8") as f:
@@ -98,12 +101,13 @@ class Tree(unittest.TestCase):
             self.assertFalse(keys_of(one) & SCORES, sid)
             self.assertEqual(numbers_in(one), [], sid)
             self.assertEqual(one["state"], s["state"])
-            modules = {m["module"] for m in one["modules"]}
+            modules = {m["module"] for m in one["modules"]} | ({"insights"} if sid == "malkhut" else set())
             for i in one["insights"]:
                 self.assertTrue(set(i["modules"]) & modules, (sid, i["id"]))
             insights += one["insights"]
         self.assertTrue(insights)
         self.assertEqual([x["id"] for x in self.get("/api/me/tree/chesed")["writeup"]], ["qcae"])
+        self.assertEqual([x["id"] for x in self.get("/api/me/tree/yesod")["writeup"]], ["anima"])
         prompts = self.get("/api/me/tree/daat")["prompts"]
         self.assertTrue(prompts)
         self.assertNotIn("%", json.dumps(prompts))
@@ -112,10 +116,15 @@ class Tree(unittest.TestCase):
         self.assertEqual({s["id"]: s["state"] for s in scene["spheres"]}, self.states())
         self.assertEqual(scene["figure"], {"name": "anima", "familiar": True, "form": True, "opens": "yesod"})
 
+    def test_every_writeup_section_in_the_table_exists(self):
+        real = {s["section"] for s in load_templates()[0]} | {INSIGHTS_SECTION["id"]}
+        named = {i for ids in table()["writeup_sections"].values() for i in ids}
+        self.assertEqual(named - real, set())
+
     def test_a_scale_prompt_loses_its_percentage(self):
         text = "1. Empathy: your answers place you at 80% of that scale's range."
-        self.assertEqual(SCALE_PERCENT.sub(_words, text),
-                         "1. Empathy: your answers place you towards the high end of that scale's range.")
+        self.assertEqual(PCT_RE.sub(_pct_words, text),
+                         "1. Empathy: your answers place you toward the high end of that scale's range.")
 
 
 if __name__ == "__main__":

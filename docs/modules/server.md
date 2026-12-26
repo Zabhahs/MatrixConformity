@@ -510,7 +510,8 @@ A station takes the highest state whose needs it meets. The thresholds are in
 | deepened | whole, and every module taken at least twice |
 
 Clarity is Da'at's figure for the modules held. Malkhut counts every module and the total clarity.
-The birth record has no clarity figure, so Keter is whole once it is given. An insight or a write-up
+A held module with no clarity figure counts as clear, and the birth record has none, so Keter is whole
+as soon as anything is held there (e.g. only sex at birth and identity). An insight or a write-up
 section sits at the station that holds its module.
 
 ## 8. Tests (CI step "Exam runner backend")
