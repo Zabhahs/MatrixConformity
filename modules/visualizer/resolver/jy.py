@@ -7,8 +7,8 @@ default of every helper) has the 12 rashis, the 9 grahas, the nodes and the Asc;
 import math
 from datetime import date
 
-SIGNS = ["Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanu", "Makara",
-         "Kumbha", "Meena"]
+from jyotish.jyotish import SIGNS
+
 GRAHAS = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]
 POINT = {"Rahu": "RahuMean", "Ketu": "KetuMean"}
 NK = 360.0 / 27

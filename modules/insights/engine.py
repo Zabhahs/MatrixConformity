@@ -390,8 +390,7 @@ class Context:
     def f_plus(self, sym):
         return str(sym).endswith("+")
 
-    def f_comp(self, sym):
-        return str(sym).rstrip("+")
+    f_comp = f_pole
 
     def f_ds_band(self, sym):
         bands = {"l+": "very_low", "l": "low", "m": "moderate", "h": "high", "h+": "very_high",

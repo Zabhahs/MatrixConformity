@@ -8,7 +8,7 @@ import os
 import re
 
 from . import expr
-from .engine import load_lexicon, load_rules
+from .engine import GROUPS, load_lexicon, load_rules
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 NAMESPACES = {"pas", "qcae", "raadsr", "soir", "anima_animus", "aacs", "borderline", "jyotish", "babylonian"}
@@ -131,7 +131,7 @@ def validate(rules=None, tables=None, thresholds=None, lexicon=None, repo=REPO):
                 problems.append("%s: missing field %s" % (rid, f))
         if r.get("status") not in ("sourced", "proposed"):
             problems.append("%s: status must be sourced or proposed" % rid)
-        if r.get("group") not in ("now", "pattern", "relationship", "timing", "next_step"):
+        if r.get("group") not in GROUPS:
             problems.append("%s: unknown group %r" % (rid, r.get("group")))
         if not r.get("do"):
             problems.append("%s: no actions" % rid)

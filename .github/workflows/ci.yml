@@ -192,6 +192,5 @@ jobs:
           cp ~/.cache/geonames/geonames.sqlite "$RUNNER_TEMP/cs-data/"
           MC_DATA_DIR="$RUNNER_TEMP/cs-data" bash .devcontainer/post-create.sh
           bash -n .devcontainer/start.sh
-          bash modules/babylonian/build.sh
           cd modules && python -m unittest discover -s jyotish/tests -t . -v
           python -m unittest discover -s babylonian/tests -t . -v

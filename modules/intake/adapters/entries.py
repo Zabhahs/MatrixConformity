@@ -636,3 +636,9 @@ def html_to_text(html, newlines=False):
 
 
 DAYONE_ESC = re.compile(r"\\([\\`*_{}\[\]()#+\-.!>|~])")
+
+
+def post_types(opts):
+    """--post-types as a set (default: post), for the WordPress export and REST adapters."""
+    v = getattr(opts, "post_types", None) or "post"
+    return {x.strip() for x in str(v).split(",") if x.strip()}

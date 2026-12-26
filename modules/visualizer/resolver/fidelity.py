@@ -14,10 +14,9 @@ from .expr import clamp
 from .norm import normalise
 
 MODULES = ("jyotish", "babylonian", "pas", "qcae", "raadsr", "soir", "anima_animus", "aacs", "journal", "borderline")
-# The two birth-chart readings (Chokhmah). They complement each other (implementation_plan.md D7):
-# both count and complement each other: the chart's fidelity is 1 - prod(1 - F) (tables.shared_weight),
-# and where only one can be shown the one with the higher fidelity leads (chart_lead), Jyotish on a tie.
-CHART_READINGS = ("jyotish", "babylonian")
+# The two birth-chart readings (Chokhmah, tables.shared_weight.modules) complement each other
+# (implementation_plan.md D7): the chart's fidelity is 1 - prod(1 - F), and where only one can be shown
+# the one with the higher fidelity leads (chart_lead), the first listed (Jyotish) on a tie.
 
 
 class Daat:
@@ -361,7 +360,7 @@ class Daat:
     def chart_lead(self):
         """The birth-chart reading with the higher fidelity (Jyotish on a tie); None when neither has data."""
         best = None
-        for m in CHART_READINGS:
+        for m in self.t["shared_weight"]["modules"]:
             f = self.fidelity(m)
             if f > 0 and (best is None or f > self.fidelity(best)):
                 best = m
