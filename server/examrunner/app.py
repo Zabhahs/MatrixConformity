@@ -22,6 +22,7 @@ from uprofile.ingest import IngestError
 
 from . import birthtime
 from . import geo as geo_mod
+from . import journal
 from . import outputs
 from . import owner
 from .config import Config
@@ -119,7 +120,7 @@ class App:
             ("GET", r"/api/me/writeup", self.writeup, True),
             ("GET", r"/api/me/export", self.export, True),
             ("GET", r"/api/me/scene", self.scene, True),
-        ]
+        ] + journal.routes(self)
 
     # ---- accounts ----------------------------------------------------------------------------
     def _account_for(self, provider, sub, email=None):
@@ -545,6 +546,7 @@ class App:
         # the explanation is kept in the profile as a new session record; the runner's copy is written history
         # and is not written again (essence.md section 9: "exam_session.consistency stays as written history")
         self.store.refresh_readings(subject)  # Da'at's combined take is made again, so its readings are
+        journal.add_entry(self.db, aid, text[:2000], "explanation", str(req.body.get("id")))
         return 200, self.runner.state(aid, sid)
 
     def _kept_answers(self, subject):
@@ -693,7 +695,7 @@ class App:
                      "account": self._me(aid), "birth": birth,
                      "profile": self.store.snapshot(req.account["subject_uid"], req.query.get("as_of"), strict=True),
                      "profile_loose": loose, "readings": outputs.readings_block(g, loose), "insights": ins,
-                     "writeup": outputs.writeup_doc(g, ins), "exam_sessions": sessions}
+                     "writeup": outputs.writeup_doc(g, ins), "exam_sessions": sessions, **journal.export(self.db, aid)}
 
     def scene(self, req):
         """The soul viewport's scene: the visualizer resolver on the schema-valid snapshot, with the
@@ -806,7 +808,7 @@ def make_handler(app):
                 self.send_header("Access-Control-Allow-Origin", origin)
                 self.send_header("Vary", "Origin")
                 self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
-                self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
+                self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
 
         def do_OPTIONS(self):
             self.send_response(204)
@@ -859,7 +861,7 @@ def make_handler(app):
             if self._static(u):
                 return
             n = int(self.headers.get("Content-Length") or 0)
-            if n > MAX_BODY:
+            if n > (journal.MAX_IMPORT if u.path == journal.IMPORT_PATH else MAX_BODY):
                 status, body = 413, {"error": "body too large"}
             else:
                 raw = self.rfile.read(n) if n else b""
@@ -896,7 +898,7 @@ def make_handler(app):
             self.end_headers()
             self.wfile.write(data)
 
-        do_GET = do_POST = do_PUT = do_HEAD = _go
+        do_GET = do_POST = do_PUT = do_DELETE = do_HEAD = _go
 
         def log_message(self, fmt, *args):
             # with JSON logging on, server.request records replace the plain access log

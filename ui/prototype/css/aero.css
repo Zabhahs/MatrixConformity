@@ -684,7 +684,7 @@ html { scroll-padding-top: 96px; scroll-padding-bottom: calc(var(--tab-h) + var(
   .hide-compact { display: none !important; }
   .brand span.brand-orb { display: inline-grid; }
   .topbar { margin: max(8px, var(--sa-t)) max(8px, var(--sa-r)) 0 max(8px, var(--sa-l)); padding: 4px 6px 4px 8px; gap: 8px; }
-  .has-tabbar .tabbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
+  .has-tabbar .tabbar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
     min-height: calc(var(--tab-h) + var(--sa-b)); padding: 4px max(6px, var(--sa-r)) max(4px, var(--sa-b)) max(6px, var(--sa-l));
     border-radius: var(--r-lg) var(--r-lg) 0 0; border-bottom: 0; }
   .has-tabbar .main { padding-bottom: calc(var(--tab-h) + var(--sa-b) + 24px); }
@@ -866,3 +866,13 @@ body.sheet-open { overflow: hidden; }
 @media (max-width: 600px) { .bars .b { grid-template-columns: 1fr 1fr 72px; } }
 .ingredients { grid-template-columns: auto 1fr 78px; }
 @media (forced-colors: active) { .pips i { border: 1px solid CanvasText; } .pips i.on { background: CanvasText; } }
+
+/* the journal as a book (js/live/journal.js): a writing page, then the pages written */
+.journal { max-width: 720px; }
+.journal .input { width: 100%; }
+.journal .page { border-left: 4px solid var(--line-strong); padding-left: var(--s-4); overflow-wrap: anywhere; }
+.journal .pages > .page { margin-top: var(--s-5); }
+.journal .page-text { white-space: pre-wrap; margin: 0 0 var(--s-2); }
+.journal code { overflow-wrap: anywhere; }
+.journal summary { min-height: var(--tap); cursor: pointer; font-weight: 600; }
+.journal input[type="file"] { max-width: 100%; min-height: var(--tap); }

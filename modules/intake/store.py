@@ -7,10 +7,13 @@ Layout of a store directory:
     sources/<source>/speakers/<speaker>.txt         plain-text rendering of the same log
                                                     (records of kind message, reaction, system, entry)
     synth/<name>/sequence.jsonl, report.json        synthesized sequences (synth.py)
+
+EntryStore is the other store: the in-app journal's entries in the server's own database.
 """
 import mclog
 import json
 import os
+import re
 import sqlite3
 
 from . import adapters
@@ -256,3 +259,67 @@ def write_logs(store, source):
     with open(os.path.join(store.source_dir(source), "source.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(info, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
+
+
+# ------------------------------------------------------------------ the in-app journal
+ENTRY_COLS = ("kind", "ref", "exercise_id", "title", "text", "ts_utc", "local", "tz", "time_inferred", "source", "meta")
+# must read as the index of server/examrunner/migrations/0010_journal.sql does, or PostgreSQL does not use it
+# shortcut: PostgreSQL searches the first 300000 characters of an entry (a tsvector holds 1 MB)
+PG_VECTOR = "to_tsvector('simple', coalesce(e.title, '') || ' ' || left(e.text, 300000))"
+
+
+class EntryStore:
+    """Journal entries in the server's database. `db` is the server's DB (examrunner/db.py): the storage adapter's
+    connection with q / one / x and a lock, SQLite or PostgreSQL. Every read and write names the account."""
+
+    def __init__(self, db):
+        self.db = db
+
+    def put(self, account_id, row, created_at):
+        """Store one entry (ENTRY_COLS) -> (the stored entry, whether it was added). A row whose (kind, ref) the
+        account already holds adds nothing; an explanation replaces that entry's text instead."""
+        with self.db.lock, self.db.conn.transaction():
+            run = self.db.conn.execute
+            old = None
+            if row["ref"] is not None:
+                old = run("SELECT * FROM journal_entry WHERE account_id = ? AND kind = ? AND ref = ?",
+                          (account_id, row["kind"], row["ref"])).fetchone()
+            if old is None:
+                run("INSERT INTO journal_entry(account_id, created_at, %s) VALUES (%s)"
+                    % (", ".join(ENTRY_COLS), ", ".join("?" * (len(ENTRY_COLS) + 2))),
+                    [account_id, created_at] + [row[c] for c in ENTRY_COLS])
+            elif row["kind"] == "explanation":
+                run("UPDATE journal_entry SET %s WHERE id = ?" % ", ".join(c + " = ?" for c in ENTRY_COLS),
+                    [row[c] for c in ENTRY_COLS] + [old["id"]])
+            if row["ref"] is not None:
+                new = run("SELECT * FROM journal_entry WHERE account_id = ? AND kind = ? AND ref = ?",
+                          (account_id, row["kind"], row["ref"])).fetchone()
+            else:
+                new = run("SELECT * FROM journal_entry WHERE account_id = ? ORDER BY id DESC LIMIT 1",
+                          (account_id,)).fetchone()
+            return dict(new), old is None
+
+    def entries(self, account_id, limit=None, offset=0):
+        """Newest first."""
+        sql, args = "SELECT * FROM journal_entry WHERE account_id = ? ORDER BY ts_utc DESC, id DESC", [account_id]
+        if limit is not None:
+            sql, args = sql + " LIMIT ? OFFSET ?", args + [limit, offset]
+        return [dict(r) for r in self.db.q(sql, args)]
+
+    def search(self, account_id, query, limit, offset=0):
+        """Entries holding every word of `query` (each as the start of a word), newest first."""
+        words = re.findall(r"\w+", query)
+        if not words:
+            return []
+        if self.db.dialect == "postgres":
+            sql = "SELECT e.* FROM journal_entry e WHERE e.account_id = ? AND %s @@ to_tsquery('simple', ?)" % PG_VECTOR
+            match = " & ".join(w + ":*" for w in words)
+        else:
+            sql = ("SELECT e.* FROM journal_fts f JOIN journal_entry e ON e.id = f.rowid "
+                   "WHERE e.account_id = ? AND journal_fts MATCH ?")
+            match = " ".join('"%s"*' % w for w in words)
+        sql += " ORDER BY e.ts_utc DESC, e.id DESC LIMIT ? OFFSET ?"
+        return [dict(r) for r in self.db.q(sql, (account_id, match, limit, offset))]
+
+    def delete(self, account_id, entry_id):
+        return self.db.x("DELETE FROM journal_entry WHERE id = ? AND account_id = ?", (entry_id, account_id)).rowcount > 0

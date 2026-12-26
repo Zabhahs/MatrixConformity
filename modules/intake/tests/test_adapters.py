@@ -266,5 +266,29 @@ class Streaming(unittest.TestCase):
         self.assertEqual(adapters.detect(fx("facebook", "inbox", "samriver_123", "message_1.json")), "facebook")
 
 
+class KeepAndEvernote(unittest.TestCase):
+    def test_keep_takeout_folder(self):
+        s = fresh("keep")
+        info = run_json(s, "ingest", fx("takeout"), "--source", "k", "--tz", "Europe/London")
+        self.assertEqual(info["adapters"], ["keep"])           # not the note's HTML twin, not Labels.txt
+        self.assertEqual(info["skipped"], {"trashed": 1})
+        walk, = [m for m in log(s, "k", "Me") if m["meta"].get("title") == "Evening walk"]
+        self.assertEqual(walk["text"], "Walked to the river.\n\nIt was still.")
+        self.assertEqual(walk["ts_utc"], "2023-11-04T21:40:00Z")
+        self.assertEqual(walk["meta"]["tags"], ["journal"])
+        self.assertIn("[x] call Sam\n[ ] sleep early", [m["text"] for m in log(s, "k", "Me")])
+
+    def test_enex(self):
+        self.assertEqual(adapters.detect(fx("notes.enex")), "enex")
+        s = fresh("enex")
+        run_json(s, "ingest", fx("notes.enex"), "--source", "e", "--tz", "America/New_York")
+        day, = [m for m in log(s, "e", "Me") if m["meta"]["title"] == "A quiet day"]
+        self.assertEqual(day["text"], "Stayed in.\n\nRead & slept.")
+        self.assertEqual(day["local"], "2023-11-04T17:40:00-04:00")
+        self.assertEqual(day["attachments"], ["image/png"])
+        self.assertEqual(day["meta"]["tags"], ["home"])
+        self.assertEqual(len(log(s, "e", "Me")), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -485,7 +485,7 @@ Screens get words. The JSON export may carry scores (owner decision).
 | `GET /api/me/profile` | which modules the profile holds, observed when, items answered, takes. No values |
 | `GET /api/me/insights` | the insights engine on the gathered profile: title, group, text, actions, timing, symbols, unlock counts. No strength, rank, fidelity, inputs or basis |
 | `GET /api/me/writeup[?format=md\|html]` | the write-up (`modules/writeup`) as JSON blocks, Markdown or HTML |
-| `GET /api/me/export` | everything, format `matrixconformity-export/2`: the profile snapshot (schema-valid) and the loose one (schema_version 2: each take with its answers and side block, earlier takes too, and the answer sets), `readings` (every reading of the gather worked out at its passage, with value, home, station, passage, route and whether the take stored it), the full insights result, the write-up, birth data and every answer |
+| `GET /api/me/export` | everything, format `matrixconformity-export/2`: the profile snapshot (schema-valid) and the loose one (schema_version 2: each take with its answers and side block, earlier takes too, and the answer sets), `readings` (every reading of the gather worked out at its passage, with value, home, station, passage, route and whether the take stored it), the full insights result, the write-up, birth data and every answer; `journal`, every journal entry, when there are any (§13) |
 | `GET /api/me/scene` | the soul viewport's scene: `visualizer.resolver.resolve` on the schema-valid snapshot, without its `explain` and `unresolved` lists. Render parameters for the renderer, not text for the screen. `armillary` is the subject's own chart sphere, computed from the birth record with the headless Astrolog (`modules/visualizer/astrofait/chart_sphere.py`) and cached per birth; it is null when there is no birth time, no `MC_ASTROLOG`, or the run fails (logged as `astrofait.sphere`, never a 500). `sky.observer` is the birth place `{lat, lon, tz}`, for the renderer's real Sun; `style.time_of_day` and `style.armillary` are the palettes of the hour and the landmark's look (docs/visualizer/style.md 7) |
 | `GET /healthz` | `{ok, db, profile_db}`: both stores answer; 503 when one does not. No sign-in |
 
@@ -713,3 +713,43 @@ answers it fills, each pipeline stage's observations.
 
 The GeoNames place database is reference data: rebuilt (`geonames_import build`), not backed up
 or bundled. Its PostgreSQL form (`tsvector` with `unaccent`) is in `docs/modules/profile.md` §3.8.
+
+## 13. Journal
+
+The person writes a journal in the app and can bring older notes into it. The entries are kept in the same
+database as the accounts (tables `journal_entry` and `journal_token`, migration 10), so they are backed up and
+moved with everything else. The code is `server/examrunner/journal.py`.
+
+| Route | Does |
+|---|---|
+| `POST /api/me/journal` | keeps one entry: `{text, title?, at?, op_id?}`. `at` is when it was written. Sending the same `op_id` twice keeps one entry |
+| `GET /api/me/journal[?q=words][&offset=n]` | 50 entries, newest first; with `q`, only those holding every word, each word matched from its start |
+| `DELETE /api/me/journal?id=n` | removes one entry |
+| `POST /api/me/journal/import` | brings notes in: `{files: [{name, data, modified?}]}` (data is base64; a ZIP is unpacked), or from a Shortcut `{text, title?, date?}` or `{entries: [...]}`. The same note sent twice is kept once. The answer says how many were added, how many were already there, and what was left out and why |
+| `GET`, `POST`, `DELETE /api/me/journal/tokens` | list, make and revoke (`?id=n`) import tokens |
+
+**Import tokens.** An import token is for an Apple Shortcut, which cannot sign in. It opens the import route and
+nothing else. It is shown once, when it is made; only its hash is stored. It works until it is revoked. The
+import route is the one place where the account is not read through `authenticate()`.
+
+**Size.** The import route takes a request of up to 32 MB (about 23 MB of files), because a Takeout ZIP is far
+larger than the 256 KB every other route takes. A ZIP may unpack to 256 MB.
+
+**Time.** Entries are shown in the account's time zone. Accounts have no time zone yet, so it is UTC. The one
+place that reads it is zone_of in `server/examrunner/journal.py`. An imported note that carries its own zone or
+offset keeps it (Day One, Markdown front matter).
+
+**Kinds.** Each entry is `written` (in the app), `import`, `explanation` or `reflection`. An explanation of
+answers that disagree is also kept as an entry. Answering the same question again replaces it. Other parts of
+the server add entries with add_entry in `server/examrunner/journal.py`.
+
+**What the profile gets.** After an entry is added or removed, the profile gets three figures from the written and
+imported entries: `journal.entries_count`, `journal.words` and `journal.span_days`. No entry text goes to the
+profile. Nothing reads what the writing says yet.
+
+**Export and deletion.** `GET /api/me/export` lists every entry under `journal`. Import tokens are not in it. The
+server has no account deletion route yet. When an account row is deleted, the database deletes its entries and
+tokens with it.
+
+**In the app.** The Journal screen (`ui/prototype/js/live/journal.js`) keeps a new entry on the device first and
+sends it when it can, so an entry written without a connection is not lost. Bringing in files needs a connection.

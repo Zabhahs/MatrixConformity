@@ -18,7 +18,8 @@ VERSION_TABLE = "runner_schema_migration"
 BIRTH_ADDED = (("geonameid", "INTEGER"), ("utc", "TEXT"), ("utc_offset", "TEXT"), ("offset_source", "TEXT"),
                ("time_check", "TEXT"))
 # every table, parents before children (the export / import bundle walks them in this order)
-TABLES = ("account", "identity", "auth_session", "login_state", "birth", "exam_session", "answer")
+TABLES = ("account", "identity", "auth_session", "login_state", "birth", "exam_session", "answer",
+          "journal_entry", "journal_token")
 
 
 def open_db(target, **kw):

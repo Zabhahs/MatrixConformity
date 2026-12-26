@@ -2,12 +2,12 @@
 
 Auto-detection looks at the extension and the first lines/bytes; --adapter overrides it.
 Chat adapters yield records of kind message / reaction / system; the journal and blog adapters
-(journal, html, dayone, journal-json, wordpress, rss, atom) yield records of kind "entry".
+(journal, html, dayone, journal-json, keep, enex, wordpress, rss, atom) yield records of kind "entry".
 """
 import csv
 import os
 
-from . import discord, feeds, generic, imessage, journal, meta, smsxml, telegram, whatsapp
+from . import discord, enex, feeds, generic, imessage, journal, keep, meta, smsxml, telegram, whatsapp
 from ..jsonstream import sniff as sniff_head
 
 ADAPTERS = {
@@ -28,17 +28,19 @@ ADAPTERS = {
     "html": journal.read_html,
     "dayone": journal.read_dayone,
     "journal-json": journal.read_json,
+    "keep": keep.read,
+    "enex": enex.read,
     "wordpress": feeds.read_wordpress,
     "rss": feeds.read_rss,
     "atom": feeds.read_atom,
 }
 
-ENTRY_ADAPTERS = {"journal", "html", "dayone", "journal-json", "wordpress", "rss", "atom"}
+ENTRY_ADAPTERS = {"journal", "html", "dayone", "journal-json", "keep", "enex", "wordpress", "rss", "atom"}
 
 MD_EXT = {".md", ".markdown", ".mdown", ".mkd"}
 HTML_EXT = {".html", ".htm", ".xhtml"}
 DATA_EXT = {".txt", ".json", ".jsonl", ".ndjson", ".csv", ".tsv", ".xml", ".log", ""} \
-    | MD_EXT | HTML_EXT | {".text", ".rss", ".atom"}
+    | MD_EXT | HTML_EXT | {".text", ".rss", ".atom", ".enex"}
 
 
 def _first_lines(path, n=200):
@@ -82,8 +84,12 @@ def detect(path, opts=None, from_dir=False):
         if feeds.sniff_rss(head):
             return "rss"
         return None
+    if ext == ".enex":
+        return "enex"
     if ext == ".json":
         head = sniff_head(path)
+        if keep.sniff(head):
+            return "keep"
         if meta.sniff(head, path):
             return "instagram" if "instagram" in path.lower() else "facebook"
         if discord.sniff(head, path):
