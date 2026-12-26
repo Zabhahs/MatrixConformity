@@ -10,17 +10,17 @@ formula, band, minimum and confidence below is proposed (docs/modules/pas-scorer
 supplements"). `apply` folds the readings into a modules.pas entry; `observe.score` calls it.
 """
 import mclog
+import mcobs
 import json
 import os
 from fractions import Fraction
 
 from . import wechsler
+from .pasq import DIMS, POLES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ITEMS_FILE = os.path.join(os.path.dirname(HERE), "instruments", "borderline_pas.json")
 
-DIMS = ("ei", "rf", "au")
-POLES = {"ei": ("E", "I"), "rf": ("R", "F"), "au": ("A", "U")}
 BLOCKS = ("pasqbs", "pasqc")
 SCALE_MIN, SCALE_MAX = 1, 5          # agree5
 
@@ -210,9 +210,8 @@ def apply(entry, inp, prior=None):
     or, entry None, build a supplement-only entry. prior: the profile's current modules.pas block.
     Also recomposes pas.formula from what the profile will show when no Wechsler take is current, so a
     PASQ-only profile carries its Contact level."""
-    from .observe import _now
     inp = dict(inp)
-    inp.setdefault("observed_at", (entry or {}).get("observation", {}).get("observed_at") or _now())
+    inp.setdefault("observed_at", (entry or {}).get("observation", {}).get("observed_at") or mcobs.now_iso())
     after = _after(entry, prior)
     wechsler_current = "pas.normal_level" in after
     new, key_meta, sup = {}, {}, {"proposed": PROPOSED}

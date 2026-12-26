@@ -368,29 +368,7 @@
       "m": 0.0,
       "h": 0.0
     },
-    "soir_default_scale": {
-      "aggregation": "average",
-      "form": "9-point"
-    },
-    "raadsr": {
-      "social_relatedness": {
-        "cut": 31,
-        "max": 117
-      },
-      "sensory_motor": {
-        "cut": 16,
-        "max": 60
-      }
-    },
     "qcae": {
-      "emotion_contagion": [
-        4,
-        16
-      ],
-      "perspective_taking": [
-        10,
-        40
-      ],
       "weight_on_empathy": 0.25,
       "weight_on_intimacy": 0.25
     }

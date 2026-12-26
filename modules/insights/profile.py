@@ -17,9 +17,9 @@ type_range, value_range, ...) from the gather's `measure`. The Jyotish engine bl
 `jyotish.extra.*`. Chat intake keys (`intake.*`) are an `intake` observation the Hod analyser
 writes; they descend like any other vessel.
 """
-from datetime import date, datetime
 
 from descent import load_gathered as _load_gathered
+from descent.asof import DHAIYA, SADE_SATI, VIMSHOTTARI, YEAR_DAYS, to_date  # noqa: F401  (read from here by the engine)
 from descent.asof import containing as _containing_rows
 
 
@@ -30,22 +30,9 @@ def outputs_gather(data, asof=None):
     from visualizer.resolver.resolve import gather
     return gather(data, as_of=asof)
 
-LORD_YEARS = {"Ketu": 7, "Venus": 20, "Sun": 6, "Moon": 10, "Mars": 7, "Rahu": 18,
-              "Jupiter": 16, "Saturn": 19, "Mercury": 17}  # docs/modules/jyotish.md, Vimshottari Dasha
-LORD_ORDER = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"]
-SADE_SATI = ("rising (12th)", "peak (1st)", "setting (2nd)")
-DHAIYA = ("dhaiya (4th)", "dhaiya (8th)")
+LORD_YEARS = dict(VIMSHOTTARI)  # the engine's Vimshottari table (docs/modules/jyotish.md)
+LORD_ORDER = list(LORD_YEARS)
 EXTRA = "jyotish.extra."
-
-
-def to_date(s):
-    if s is None:
-        return None
-    if isinstance(s, date) and not isinstance(s, datetime):
-        return s
-    if isinstance(s, datetime):
-        return s.date()
-    return date.fromisoformat(str(s)[:10])
 
 
 def module_of(key):
@@ -185,7 +172,7 @@ class Snapshot:
         return {"kind": kind, "label": label, "start": str(s) if s else None, "end": str(e) if e else None,
                 "days_left": (e - self.asof).days if e else None,
                 "days_to_start": (s - self.asof).days if s else None,
-                "years_left": round((e - self.asof).days / 365.25, 1) if e else None,
+                "years_left": round((e - self.asof).days / YEAR_DAYS, 1) if e else None,
                 "next": nxt, "next_start": str(to_date(nxt_start)) if nxt_start else None}
 
 

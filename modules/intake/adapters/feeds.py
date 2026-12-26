@@ -108,11 +108,6 @@ def _conv(path, opts, title):
     return getattr(opts, "conversation", None) or title or os.path.splitext(os.path.basename(path))[0]
 
 
-def _post_types(opts):
-    v = getattr(opts, "post_types", None) or "post"
-    return {x.strip() for x in str(v).split(",") if x.strip()}
-
-
 def _body(html, meta):
     r = E.html_to_text(html or "", newlines=True)
     return r["text"], r["attachments"]
@@ -130,7 +125,7 @@ def _naive(s):
 # ------------------------------------------------------------------ WordPress WXR
 def read_wordpress(path, clock, opts):
     order = getattr(opts, "date_order", None) or "auto"
-    types = _post_types(opts)
+    types = E.post_types(opts)
     for k, (ctitle, it, authors) in enumerate(_items(path, "item", "channel"), 1):
         conv = _conv(path, opts, ctitle)
         ptype = _child_text(it, "post_type", WP_NS_HINT) or "post"

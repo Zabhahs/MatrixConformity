@@ -18,7 +18,7 @@ import writeup
 from anima_animus.routing import ENUMS
 from uprofile.ingest import IngestError
 
-from . import birthtime
+from . import REPO, birthtime
 from . import geo as geo_mod
 from . import outputs
 from . import owner
@@ -26,13 +26,12 @@ from .config import Config
 from .db import DB, dumps, loads
 from .oidc import OIDC, AuthError
 from .pipeline import BIRTH_KEY_FIELDS, EARLIER_GROUPS, Pipeline, ProfileStore
-from .runner import NotFound, Runner, RunnerError, catalogue, now_iso
+from .runner import TIME_RE, NotFound, Runner, RunnerError, catalogue, now_iso
 
 MAX_BODY = 256 * 1024
 DEMOGRAPHIC_FIELDS = ("sex_at_birth", "gender_identity")
 # fields of the birth record kept only in the runner's `birth` table (how the place was found, when)
 BIRTH_RECORD_ONLY = ("geocoder", "country_code", "updated_at")
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Served from the same origin as the API (MC_SERVE_UI): the prototype UI and the soul renderer. The
 # URL paths mirror the repository, so the prototype's relative path to the renderer holds.
 STATIC_ROOTS = {"/ui/prototype/": os.path.join(REPO, "ui", "prototype"),
@@ -327,7 +326,7 @@ class App:
         if born > (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=14)).date():
             raise HTTPError(400, "date: a birth date cannot be in the future")
         t = b.get("time")
-        if t is not None and not re.match(r"^\d{2}:\d{2}$", str(t)):
+        if t is not None and not TIME_RE.match(str(t)):
             raise HTTPError(400, "time: HH:MM (local clock at the birth place), or null when unknown")
         fold = b.get("fold")
         if fold is not None and fold not in (0, 1):
@@ -536,11 +535,7 @@ class App:
 
     def _profile_values(self, account_id):
         a = self.db.one("SELECT subject_uid FROM account WHERE id = ?", (account_id,))
-        snap = a and self.store.snapshot(a["subject_uid"], None, strict=False)
-        out = {}
-        for b in (snap or {}).get("modules", {}).values():
-            out.update(b.get("values") or {})
-        return out
+        return self.store.values(a["subject_uid"]) if a else {}
 
     def profile(self, req):
         return 200, outputs.profile_screen(self.store.snapshot(req.account["subject_uid"], req.query.get("as_of")))

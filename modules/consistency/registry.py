@@ -7,6 +7,8 @@ whether it can be compared, and, for every non-canonical member, what `ask_once`
 import json
 import os
 
+from raadsr import key as raadsr_key
+
 from . import config, scales
 from .extract import ITEMS_PATH, OVERLAPS_PATH
 
@@ -17,10 +19,30 @@ STATUSES = ("sourced", "proposed", "dropped")
 # Split response (ask_once.split): Part B asks whether the statement was true before 16.
 SPLIT_PART_B = {"key": "before_16", "text": "Was this true of you before you were 16?", "options": ["Yes", "No"]}
 
+# Exam ids that are not registry exams (blocks and earlier names), and the module each belongs to.
+EXAM_ALIASES = {"pasqb": "pas", "pas_wechsler": "pas", "tmf": "anima_animus", "type_modes": "anima_animus",
+                "sltdi": "anima_animus", "borderline_pas": "borderline"}
+_exam_modules = None
+
+
+def exam_module(exam):
+    """The profile module an exam's answers belong to: the registry's `module` (items.json `exams`),
+    else the alias above, else any other `pas*` block is PAS, else the exam's own name."""
+    global _exam_modules
+    if _exam_modules is None:
+        with open(ITEMS_PATH, encoding="utf-8") as f:
+            _exam_modules = {e: v.get("module", e) for e, v in json.load(f)["exams"].items()}
+    if exam in _exam_modules:
+        return _exam_modules[exam]
+    return EXAM_ALIASES.get(exam, "pas" if str(exam).startswith("pas") else exam)
+
+
 NORMS = {
-    "raadsr": "The RAADS-R cut points (Social Relatedness 31, Circumscribed Interests 15, Language 4, Sensory Motor 16, "
-              "total 65), sensitivity/specificity and group means (raads-r.md lines 156-183) were obtained with every "
-              "item answered by the subject; they do not describe a total that contains derived answers.",
+    "raadsr": "The RAADS-R cut points (Social Relatedness %d, Circumscribed Interests %d, Language %d, Sensory Motor %d, "
+              "total %d), sensitivity/specificity and group means (raads-r.md lines 156-183) were obtained with every "
+              "item answered by the subject; they do not describe a total that contains derived answers." % tuple(
+                  raadsr_key.CUT["raadsr." + k] for k in ("social_relatedness", "circumscribed_interests", "language",
+                                                          "sensory_motor", "total")),
     "qcae": "The QCAE subscale ranges and validation (Reniers et al., 2011) assume all 31 items answered by the subject; "
             "a derived answer is not covered by them.",
     "soir": "The SOI-R facet alphas (soi-r.md line 42-47) and the author's norms assume every item answered by the "

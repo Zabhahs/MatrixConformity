@@ -9,6 +9,7 @@ import json
 import re
 import secrets
 
+import mcobs
 from exams import administration, load, load_all
 from exams.loader import exam_ids
 
@@ -54,8 +55,7 @@ class Conflict(RunnerError):
         self.extra = extra
 
 
-def now_iso():
-    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+now_iso = mcobs.now_iso
 
 
 def load_decisions(path):

@@ -302,7 +302,7 @@ def run(ctx):
     if vessel is not None or sr is not None:
         vessel = vessel or {"id": None, "nested": None}
         if sr is not None:
-            vessel["closure"] = round(clamp(sr / 117.0, 0, 1), 4)
+            vessel["closure"] = round(clamp(sr / float(ctx.maps["clarity"]["tables"]["key_ranges"]["raadsr.social_relatedness"][1]), 0, 1), 4)
         if vessel["id"]:
             vessel["profile"] = F.forms[vessel["id"]].get("profile")
             vessel["opacity"] = F.forms[vessel["id"]].get("opacity", 0.15)

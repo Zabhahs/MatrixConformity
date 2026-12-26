@@ -9,6 +9,8 @@ import math
 import os
 import re
 
+from consistency.registry import exam_module
+
 from . import expr
 from .expr import Missing, Undefined
 
@@ -123,17 +125,13 @@ def first_sentence(text):
     return (m.group(1) if m else text or "").strip()
 
 
-EXAM_MODULE = {"pasq": "pas", "pasqb": "pas", "pas_wechsler": "pas", "aacs": "aacs", "tmf": "anima_animus",
-               "type_modes": "anima_animus", "borderline_pas": "borderline"}
-
-
 def div_modules(d):
     """Modules of a divergence: those of its items[].exam (docs/modules/consistency.md section 5)."""
     out = []
     if isinstance(d, dict):
         for it in d.get("items") or []:
             ex = it.get("exam") if isinstance(it, dict) else str(it).split(".", 1)[0]
-            m = EXAM_MODULE.get(ex, ex)
+            m = exam_module(ex)
             if m and m not in out:
                 out.append(m)
     return out
@@ -392,8 +390,7 @@ class Context:
     def f_plus(self, sym):
         return str(sym).endswith("+")
 
-    def f_comp(self, sym):
-        return str(sym).rstrip("+")
+    f_comp = f_pole
 
     def f_ds_band(self, sym):
         bands = {"l+": "very_low", "l": "low", "m": "moderate", "h": "high", "h+": "very_high",
@@ -686,8 +683,8 @@ class Context:
         if u is None:
             raise Missing("jyotish observation field birth_time_uncertainty_min")
         lord = self.get("jyotish.mahadasha")
-        from .profile import LORD_YEARS
-        return u * MOON_DEG_PER_MIN / NAKSHATRA_DEG * LORD_YEARS[lord] * 365.25
+        from .profile import LORD_YEARS, YEAR_DAYS
+        return u * MOON_DEG_PER_MIN / NAKSHATRA_DEG * LORD_YEARS[lord] * YEAR_DAYS
 
     def _window(self, kind):
         w = self.s.window(kind)

@@ -18,7 +18,7 @@ import { Program, Target, Mesh, M4, FULLSCREEN_VS, withDefines, texture, hexToLi
 import {
   icosphere, levelForBudget, formShape, blobRadius, radialMesh, innerFigure, familiarMesh,
   terrainField, terrainMesh, plinthMesh, mistCards, hashStr, rng, noise3, TriBuilder,
-  STROKE_LAYOUT, StrokeBuilder, domeStrokes, glyphStrokes, bodySphere, BODY_PAINTERS, W_GLYPH, W_ORB,
+  STROKE_LAYOUT, StrokeBuilder, domeStrokes, glyphStrokes, bodySphere, BODY_PAINTERS, W_GLYPH, W_ORB, perpTo,
 } from "./geometry.js";
 
 export const STAGES = ["membrane", "struggle", "melt", "shake_off", "figure", "manifest"];
@@ -1798,7 +1798,7 @@ export class SoulRenderer {
         const D = R * BODY_DIST, r = D * Math.tan(rDeg * RAD);
         const X = scale(b.dir, -1);
         let Y = sub(upRef, scale(X, dot(upRef, X)));
-        Y = len(Y) < 1e-3 ? perpTo3(X) : norm(Y);
+        Y = len(Y) < 1e-3 ? perpTo(X) : norm(Y);
         let Z = cross(X, Y);
         const c = Math.cos(spinAng), sn = Math.sin(spinAng);
         const X2 = add(scale(X, c), scale(Z, sn)), Z2 = sub(scale(Z, c), scale(X, sn));
@@ -2222,9 +2222,6 @@ export class SoulRenderer {
 
 // ------------------------------------------------------------------ picking helpers
 
-function perpTo3(n) {
-  return norm(cross(n, Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
-}
 
 // Is the point inside any projected triangle of a mesh (positions: un-indexed xyz), with the
 // projected outline scaled by k about the projection of the model's origin?

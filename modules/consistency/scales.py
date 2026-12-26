@@ -7,6 +7,8 @@ applied here; it lives on the item (`reverse_keyed`) and is used only by scale-l
 `from_norm(value, footing)` maps a 0-1 value to the nearest raw answer of the scale; it is
 the derivation rule for `ask_once` groups.
 """
+from anima_animus.routing import ENUMS
+
 from . import config
 
 
@@ -232,9 +234,9 @@ SCALES = {s.id: s for s in [
     ForcedChoice(),
     Likert("presentation7", 1, 7, [(1, "very masculine"), (4, "neither"), (7, "very feminine")],
            "7 = very feminine"),
-    Categorical("sex", ["male", "female", "intersex", "unknown"]),
-    Categorical("gender_identity", ["man", "woman", "non-binary", "unknown"]),
-    Categorical("orientation", ["heterosexual", "homosexual", "bisexual", "asexual", "other", "unknown"]),
+    Categorical("sex", list(ENUMS["sex_at_birth"])),
+    Categorical("gender_identity", list(ENUMS["gender_identity"])),
+    Categorical("orientation", list(ENUMS["orientation"])),
     Categorical("speech_onset", ["usual", "late", "no information"]),
     Categorical("education_class", ["regular class", "special education"]),
     Categorical("unspecified_choice", None),
