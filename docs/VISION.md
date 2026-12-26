@@ -378,3 +378,14 @@ After storage group 8 (pooling at the Yesod gather) stopped on the account's usa
 its builder reported:
 
 > Resume; orchestrated with our lastlaugh skill; install and utilize ponytail to implement
+
+## 2026-12-26 (thirtieth statement)
+
+After being told that one step of the work takes about six hours because the server test suite
+takes about 40 minutes a run and was being run seven times a step. First:
+
+> why does it take so long - are you using ponytail? what about this code takes so fucking longv
+
+Then:
+
+> 40 minutes is insane. Open a ponytail session auditing efficiency here. Whatever tool is doing calculations should never take this long one what is essentially just mathematics. Full optimization and efficiency audit - i want it done NEARLY INSTANTLY. THAT IS THE GOAL. DO THAT WITHOUT COMPROMISING QUALITY
