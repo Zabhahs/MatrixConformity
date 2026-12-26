@@ -3,6 +3,7 @@
 Run from modules/:  python3 -m unittest discover -s visualizer/resolver/tests -t .
 """
 import copy
+import datetime as dt
 import json
 import os
 import shutil
@@ -11,7 +12,7 @@ import sys
 import tempfile
 import unittest
 
-from visualizer.resolver import dumps, resolve, validate_scene
+from visualizer.resolver import dumps, garden, resolve, validate_scene
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MODULES = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -944,6 +945,63 @@ class DataChain(unittest.TestCase):
         for m in ("pas", "qcae", "raadsr", "soir", "borderline"):
             self.assertAlmostEqual(g.get("clarity." + m), sc["clarity"][m], places=6, msg=m)
         self.assertEqual(sorted(a["id"] for a in g.get("symbol.active")), sorted(a["id"] for a in sc["symbols"]))
+
+
+class Garden(unittest.TestCase):
+    """scene.garden: the login days and nothing else (maps/garden.json)."""
+
+    @staticmethod
+    def given(n, seed="u-a"):
+        days = [(dt.date(2026, 1, 1) + dt.timedelta(days=i)).isoformat() for i in range(n)]
+        return {"seed": seed, "days": days, "streak": n}
+
+    def test_only_when_given(self):
+        s = sample("sample_full.json")
+        plain = resolve(s)
+        self.assertNotIn("garden", plain)
+        sc = resolve(s, garden=self.given(8), validate=True)
+        self.assertEqual(sc.pop("garden")["days"], 8)
+        self.assertEqual(sc, plain)
+
+    def test_a_plant_stays_and_each_day_adds_one(self):
+        for n in (1, 2, 14, 15, 34, 35):  # below every cap (the 12th rosebush is day 36)
+            a, b = garden.build(self.given(n)), garden.build(self.given(n + 1))
+            later = {p["id"]: p for p in b["plants"]}
+            for p in a["plants"]:
+                self.assertEqual(later[p["id"]], p, n)
+            daily = [p for p in b["plants"] if p["id"].startswith("daily-")]
+            self.assertEqual(len(daily), n + 1)
+            self.assertEqual((b["newest"]["day"], b["newest"]["grew"]), (n + 1, False))
+        g = garden.build(self.given(105))  # a multiple of 3, 5 and 7
+        self.assertEqual({p["kind"] for p in g["plants"] if p["last_day"] == 105 and not p["id"].startswith("daily")},
+                         {"emberrose", "lanternreed", "tidecup"})
+
+    def test_the_cap_holds(self):
+        data = garden.load()
+        cap = data["density"]["daily"] + len(data["specialties"]) * data["density"]["each_specialty"]
+        self.assertGreaterEqual(sum(r["spots"] for r in data["rings"]["daily"]), data["density"]["daily"])
+        self.assertGreaterEqual(sum(r["spots"] for r in data["rings"]["specialty"]),
+                                len(data["specialties"]) * data["density"]["each_specialty"])
+        before = {}
+        for n, creatures in ((1, 0), (30, 3), (365, 6), (1000, 6)):
+            g = garden.build(self.given(n))
+            self.assertLessEqual(len(g["plants"]), cap, n)
+            self.assertEqual(len(g["creatures"]), creatures, n)
+            spots = [tuple(p["position"]) for p in g["plants"]]
+            self.assertEqual(len(set(spots)), len(spots), n)
+            now = {p["id"]: p for p in g["plants"]}
+            for pid, p in before.items():  # nothing moves, changes kind or shrinks
+                self.assertEqual([now[pid][k] for k in ("kind", "position", "day")], [p[k] for k in ("kind", "position", "day")])
+                self.assertGreaterEqual(now[pid]["size"], p["size"])
+            before = now
+        self.assertEqual(len(before), cap)
+        self.assertTrue(garden.build(self.given(365))["newest"]["grew"])
+        self.assertEqual(max(p["size"] for p in before.values()), data["density"]["size_max"])
+
+    def test_the_same_days_give_the_same_garden(self):
+        self.assertEqual(garden.build(self.given(40)), garden.build(self.given(40)))
+        self.assertNotEqual(garden.build(self.given(40))["plants"], garden.build(self.given(40, "u-b"))["plants"])
+        validate_scene(resolve(sample("sample_full.json"), garden=self.given(365)))
 
 
 if __name__ == "__main__":

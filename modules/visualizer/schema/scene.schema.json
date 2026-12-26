@@ -209,6 +209,64 @@
         }
       ]
     },
+    "garden": {
+      "description": "The garden of the mind, from the login days alone (maps/garden.json; docs/visualizer/clarity-and-scene.md). Present only when the resolver is given the login days (GET /api/me/scene). Positions are [x, z] on the ground, the plinth at [0, 0].",
+      "type": "object",
+      "required": ["days", "plants", "creatures", "newest"],
+      "additionalProperties": false,
+      "properties": {
+        "days": {"type": "integer", "minimum": 0},
+        "plants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind", "position", "size", "merged", "day", "date", "last_day"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "kind": {"type": "string"},
+              "position": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+              "size": {"type": "number", "minimum": 1},
+              "merged": {"type": "integer", "minimum": 1},
+              "day": {"type": "integer", "minimum": 1},
+              "date": {"type": "string", "format": "date"},
+              "last_day": {"type": "integer", "minimum": 1}
+            }
+          }
+        },
+        "creatures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "position", "day", "date"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {"type": "string"},
+              "position": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+              "day": {"type": "integer", "minimum": 1},
+              "date": {"type": "string", "format": "date"}
+            }
+          }
+        },
+        "newest": {
+          "description": "The plant of the latest login day: a new one, or (grew) the older one it went into.",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["id", "day", "date", "grew"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type": "string"},
+                "day": {"type": "integer", "minimum": 1},
+                "date": {"type": "string", "format": "date"},
+                "grew": {"type": "boolean"}
+              }
+            }
+          ]
+        }
+      }
+    },
     "clarity": {
       "type": "object",
       "$comment": "Defined by modules/visualizer/maps/clarity.json (design: docs/visualizer/clarity-and-scene.md).",

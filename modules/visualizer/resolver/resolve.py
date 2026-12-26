@@ -19,6 +19,7 @@ from descent.gather import as_of_view, descend, load_tree
 
 from . import clarity, engine, familiar, form, metal, motion, sky, style
 from .binder import bind, load_lexicon
+from . import garden as garden_layer
 from .fidelity import Daat
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -157,12 +158,13 @@ def gather(snapshot, as_of=None, maps=None, lexicon=None, tree=None):
 
 @mclog.traced("resolver.resolve")
 def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, lexicon=None, tree=None,
-            validate=False, armillary=None, observer=None):
+            validate=False, armillary=None, observer=None, garden=None):
     """-> scene dict. `snapshot`: a profile.schema.json document (uprofile Store.snapshot).
 
     armillary: the subject's chart sphere (visualizer/astrofait/chart_sphere.py), which the resolver does not
     compute: it needs Astrolog, which the server runs (GET /api/me/scene); null when not given.
-    observer: {lat, lon, tz} for sky.observer, in place of the profile's birth place."""
+    observer: {lat, lon, tz} for sky.observer, in place of the profile's birth place.
+    garden: {seed, days, streak}, the login days (resolver/garden.py); scene.garden is there only when given."""
     observer = _observer(observer)
     if maps is None:
         maps, hashes = load_maps()
@@ -202,6 +204,8 @@ def resolve(snapshot, as_of=None, previous_scene=None, emotion=None, maps=None, 
     for ns in ("sky", "metal", "form", "motion", "style", "clarity", "familiar"):
         scene[ns] = ctx.scene[ns]
     scene["armillary"] = armillary
+    if garden is not None:
+        scene["garden"] = garden_layer.build(garden)
     scene["explain"] = ctx.explain
     scene["symbols"] = symbols_out(active, lex_index)
     unres = list(bind_unresolved) + list(ctx.unresolved)

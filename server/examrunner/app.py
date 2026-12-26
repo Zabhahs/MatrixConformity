@@ -21,6 +21,7 @@ from descent import passage
 from uprofile.ingest import IngestError
 
 from . import birthtime
+from . import garden
 from . import geo as geo_mod
 from . import outputs
 from . import owner
@@ -119,6 +120,7 @@ class App:
             ("GET", r"/api/me/writeup", self.writeup, True),
             ("GET", r"/api/me/export", self.export, True),
             ("GET", r"/api/me/scene", self.scene, True),
+            ("GET", r"/api/me/garden", self.my_garden, True),
         ]
 
     # ---- accounts ----------------------------------------------------------------------------
@@ -150,6 +152,7 @@ class App:
                           "WHERE s.token_hash = ?", (_hash(h[7:].strip()),))
         if row is None or row["expires_at"] < dt.datetime.now(dt.timezone.utc).isoformat():
             raise HTTPError(401, "session unknown or expired")
+        garden.record(self.db, row)  # the day's first signed-in request
         return row
 
     def _signed_in(self, provider, claims):
@@ -701,8 +704,13 @@ class App:
         unresolved lists (inputs and values) stay out."""
         from visualizer.resolver.resolve import resolve
         snap = self._snapshot(req, strict=True)
-        scene = resolve(snap, as_of=req.query.get("as_of"), armillary=self._sphere(req.account["id"]))
+        scene = resolve(snap, as_of=req.query.get("as_of"), armillary=self._sphere(req.account["id"]),
+                        garden=garden.scene_input(self.db, req.account))
         return 200, {k: v for k, v in scene.items() if k not in ("explain", "unresolved")}
+
+    def my_garden(self, req):
+        """The two meters, the level, the day's maxim and the garden (examrunner/garden.py)."""
+        return 200, garden.screen(self.db, req.account)
 
     def _sphere(self, account_id):
         """The chart sphere for the account's birth data (cached per birth), or None: no birth time, no

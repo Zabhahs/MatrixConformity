@@ -2214,6 +2214,15 @@
         "keys/polar.change",
         "keys/polar.care"
       ]
+    },
+    {
+      "name": "phase 12: the served scene carries the garden",
+      "group": "phase 12 (implementation_plan.md, the garden of the mind): GET /api/me/scene gains scene.garden from the login days; the old build records none. The resolver run without login days (module_scene) is unchanged.",
+      "kind": "added",
+      "outputs": "*/scene",
+      "paths": [
+        "body/garden"
+      ]
     }
   ]
 }
