@@ -9,8 +9,24 @@ claude/track-4-engineering. The figures are in `CHANGELOG.md` under "Not yet on 
 
 ## Item 1: the cache review
 
-State: the server half is done and merged into the branch. The half under `modules/` is still being
-reviewed.
+State: done. Both halves are merged into the branch.
+
+Done (the half under `modules/`; reviewer: a second independent Opus session):
+
+- Every file-stamp cache (the registry file, the profile schema, the PASQ key files, the schema's
+  symbols, the insights rules and lexicon, the write-up templates), the sync digest, the Axis
+  objects, the pivot-view SQL, the polar view lines, the one-query polar read and the plain copy in
+  modules/descent/passage.py were read with every caller in `modules/`, `server/` and `tools/`.
+  None serves a stale value, and no caller changes a shared object. The caches hold definitions,
+  never a person's values, and nothing in them depends on the date.
+- Tried by script: a file changed on disk by the same and by another process; SYNC_VERSION raised;
+  6 to 8 threads at once; the same id in two stores; a row changed by another connection. After the
+  full server suite, each of the 463 objects still held equals a fresh read.
+- Fault fixed (latent): three bounded memories could raise KeyError if a second thread emptied
+  them between two steps. Reproduced only under a line tracer. Each now reads once.
+- Eleven tests added for refresh and sharing conditions that no test guarded.
+- One mutation is caught by no test and cannot be with today's files: a sync that rewrites the
+  module rows in place writes the values already there.
 
 Done (server half; reviewer: an independent Opus session that did not build step 1):
 
@@ -46,6 +62,17 @@ Found, not built (each is the owner's or the overseer's to decide):
   of the next question, the reply can offer a question that was just answered. Both answers are
   stored correctly and the next request is right. Choices: leave it, or read the answers a second
   time on every answer (step 1 removed that read for speed). Recommended: leave it.
+- A settings file replaced with the same size and the same modification time (a copy that keeps
+  times) stays stale until a restart. Choices: leave it as the documents describe it (no cost), or
+  add the file's inode and change time to the stamp (small; changes documented behaviour).
+  Recommended: leave it.
+- Four older memories keep their first read for the life of the process: the passages registry,
+  the item map, the item modules and the polar data. After an edit to the registry file in a
+  running process they disagree with the caches that do refresh, until a restart. Choices: restart
+  after changing data files (a deployment does), or stamp these too (more file checks per request).
+  Recommended: restart.
+- Seen in passing: ingesting the sample files warns that some readings "could not be worked out".
+  The code before step 1 gives the same warnings. Not looked into.
 - The same unescaped file address remains in server/examrunner/adapter.py (two places) and
   server/examrunner/geo.py (one place). It affects command-line queries, restore and the place
   database on unusual folder names. It is older than step 1.
