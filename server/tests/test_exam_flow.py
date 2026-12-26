@@ -13,7 +13,7 @@ from tests import helpers as H
 from examrunner import db as dbmod
 from examrunner.app import App
 from examrunner.db import DB, VERSION_TABLE, dumps, loads
-from examrunner.runner import Runner, now_iso
+from examrunner.runner import Runner, _sequence, now_iso
 from uprofile import adapter
 
 DECISIONS = {"qcae19-raadsr6": "ask_once"}  # qcae 19 also answers raadsr 6, with a before-16 part
@@ -416,6 +416,24 @@ class ProfileReadOnce(unittest.TestCase):
             self.assertEqual(seen, [{"k": 3}])                          # another thread reads for itself
         self.assertEqual(r.profile_values(1), {"k": 4})                 # outside the call: read again
         self.assertEqual(calls, [1, 2, 1, 1])
+
+
+class FrozenListShared(Base):
+    """A session's frozen question list is parsed once and shared by every session with the same text: no reader changes it."""
+
+    def test_no_reader_changes_the_shared_list(self):
+        self.addCleanup(_sequence.cache_clear)
+        self.app.runner._read_profile = lambda aid: {"pas.%s.primitive" % a: p for a, p in (("ei", "E"), ("rf", "R"), ("au", "A"))}
+        sid = self.new_session(["borderline_pas"])
+        self.assertTrue([i for i in self.script(sid)["items"] if i["item"].startswith("pasqbs.")])  # worded from the pole
+        self.answer_all(sid)
+        self.state(sid)
+        row = self.row_of_session(sid)
+        self.app.runner.by_exam(self.aid(), sid)
+        self.app.runner.consistency_responses(self.aid(), sid)
+        self.assertEqual(_sequence(row["sequence"]), loads(row["sequence"]))
+        self.app.runner.sequence(row).clear()  # what the pipeline is given is its own copy
+        self.assertEqual(_sequence(row["sequence"]), loads(row["sequence"]))
 
 
 class Lifecycle(Base):
