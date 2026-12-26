@@ -3,8 +3,9 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 
-from pas import pasq
+from pas import observe, pasq
 
 def _read(path):
     with open(path, encoding="utf-8") as f:
@@ -216,6 +217,30 @@ class KeyResolution(unittest.TestCase):
             k = pasq.load_key(official=off)
             self.assertEqual(k["meta"]["parts"]["primitive"]["status"], "provisional")
             self.assertIn("fallback_reason", k["meta"])
+
+    def test_a_rewritten_key_file_is_read_again(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "k.json")
+            for n in (1, 2):  # the same size, another time
+                _write(p, dict(_read(pasq.PROVISIONAL_KEY), key_id="key %d" % n))
+                os.utime(p, (n, n))
+                self.assertEqual(pasq.load_key(p)["meta"]["parts"]["basic"]["key_id"], "key %d" % n)
+
+    def test_the_schemas_symbols_are_shared_unchanged_and_read_again_after_a_rewrite(self):
+        def schema(symbols):
+            vals = {"pas.ei.primitive": {"enum": symbols}}
+            return {"properties": {"modules": {"properties": {"pas": {"properties": {"values": {"properties": vals}}}}}}}
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "schema.json")
+            with mock.patch.object(observe, "SCHEMA", p), mock.patch.object(observe, "_ENUMS", {}):
+                for n, symbols in enumerate((["E"], ["I"])):  # the same size, another time
+                    _write(p, schema(symbols))
+                    os.utime(p, (n, n))
+                    for _ in range(2):
+                        extra = {}
+                        observe._place({"pas.ei.primitive": "X"}, extra)
+                        self.assertEqual(extra, {"pending_symbols": {"pas.ei.primitive": "X"}})
+                    self.assertEqual(observe._enums(), {"pas.ei.primitive": symbols})
 
     def test_explicit_bad_key_errors(self):
         with tempfile.TemporaryDirectory() as d:
